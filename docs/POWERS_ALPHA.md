@@ -124,13 +124,16 @@ share the same update and rollback transaction. Worlds, launcher accounts,
 personal controls and tutorial progress stay outside the managed file set.
 
 Studio captures one `main` commit before fetching the pack definition. Its
-dedicated instance is under
-`<Studio data>/modpacks/hunters-and-gates/prism/instances/MTS-Hunters-and-Gates/`.
+dedicated instance will be under the approved shared test Prism instances folder
+(for example `E:\\Minecraft\\MTS-Hunters-and-Gates`). Pack backups and caches stay
+under Studio data. An existing isolated instance is moved only after explicit
+user approval; duplicate destinations and cross-drive moves are rejected.
 The source checkout under `E:\GitHub` is separate. Use **Get latest build** to
 repair a missing managed addon; manual JAR copies can create unmanaged conflicts.
 
-The delivery implementation has 36 pack/release tests and 202 Studio non-GUI
-regression tests. Its dedicated-server CI also boots the actual released JAR
+The earlier isolated-profile delivery implementation passed 36 pack/release
+tests and 202 Studio non-GUI regression tests. The shared Prism follow-up has
+additional migration, rollback and GUI tests awaiting the Windows build. Its dedicated-server CI also boots the actual released JAR
 alongside the pinned dependencies. [The release procedure](RELEASING.md) records
 the application-version gate; passing source tests alone does not publish a
 Windows executable or certify client graphics.

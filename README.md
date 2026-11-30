@@ -20,8 +20,11 @@ Studio also verifies the JAR's mod identity and version before installation.
 
 Use Studio's **Hunters & Gates → Get latest build**, then **Launch test instance**.
 The details should show both **Pack 0.2.0-alpha.1** and **Powers 0.2.0-alpha.1**.
-Studio installs the addon and its dependencies together in the dedicated profile;
-updates and rollback cover the same managed files. See [the release procedure](docs/RELEASING.md)
+Studio installs the addon and its dependencies together in `MTS-Hunters-and-Gates`
+under the approved shared test Prism instances folder; updates and rollback cover
+the same managed files. Open test Prism shows the same instance list as SAO.
+The original isolated profile is moved only on explicit synchronization after
+closing Minecraft and Prism. Direct Prism launches use the last synchronized build. See [the release procedure](docs/RELEASING.md)
 for the Studio-version gate before this definition is promoted to `main`.
 
 ## Core pack and Test Studio

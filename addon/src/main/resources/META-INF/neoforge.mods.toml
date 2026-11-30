@@ -1,0 +1,38 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+issueTrackerURL="https://github.com/anjo7778/Hunters-and-Gates/issues"
+
+[[mods]]
+modId="huntersgates"
+version="${version}"
+displayName="Hunters and Gates"
+description='''Hunter awakening families and native System abilities for the Hunters and Gates pack.'''
+
+[[dependencies.huntersgates]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.259,21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.huntersgates]]
+modId="epicfight"
+type="optional"
+versionRange="[21.17.3.1]"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.huntersgates]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.huntersgates]]
+modId="sololeveling"
+type="required"
+versionRange="[1.3.3]"
+ordering="AFTER"
+side="BOTH"

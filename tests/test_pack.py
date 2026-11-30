@@ -2,6 +2,7 @@ from pathlib import Path
 import hashlib
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -32,9 +33,28 @@ class PackTests(unittest.TestCase):
         self.data=fixture(self.source);self.root=self.base/'runtime'
     def tearDown(self):self.temp.cleanup()
     def sync(self,commit='a'*40):return p.sync(self.root,self.source,commit,lambda _:self.data)
-    def test_real_definition_is_complete_and_no_jars(self):
+    def test_real_definition_is_complete_and_does_not_bundle_mod_jars(self):
         source=Path(__file__).resolve().parents[1];m,lock=p.validate(source)
-        self.assertEqual(len(lock['mods']),6);self.assertFalse(list(source.glob('**/*.jar')))
+        self.assertEqual(len(lock['mods']),6)
+        # Build outputs and hash-verified runtime caches are not source artifacts.
+        # Inspect the Git source set so a normal local build remains testable.
+        if (source/'.git').exists():
+            result=subprocess.run(['git','-C',str(source),'ls-files','--cached','--others',
+                                   '--exclude-standard','-z'],check=True,capture_output=True,text=True)
+            jars={name for name in result.stdout.split('\0') if name.endswith('.jar')}
+        else:
+            # Source archives have no Git index. Exclude only generated addon
+            # directories; a bundled JAR anywhere else must still fail this gate.
+            generated={'build','.gradle','.runtime-libs','.runtime-cache','run','runs','repo'}
+            jars={str(path.relative_to(source)).replace('\\','/') for path in source.rglob('*.jar')
+                  if not (path.relative_to(source).parts[0]=='addon'
+                          and len(path.relative_to(source).parts)>2
+                          and path.relative_to(source).parts[1] in generated)}
+        wrapper='addon/gradle/wrapper/gradle-wrapper.jar'
+        self.assertEqual(jars,{wrapper})
+        # The only committed JAR is the official Gradle 9.2.1 build wrapper.
+        self.assertEqual(hashlib.sha256((source/wrapper).read_bytes()).hexdigest(),
+                         '423cb469ccc0ecc31f0e4e1c309976198ccb734cdcbb7029d4bda0f18f57e8d9')
     def test_separate_profile_backups_and_rollback_preserve_world_and_neighbor(self):
         neighbor=self.base/'MTS-SAO';neighbor.mkdir();(neighbor/'sentinel').write_bytes(b'SAO')
         self.sync();inst=self.root/'prism/instances/MTS-Hunters-and-Gates';game=inst/'.minecraft'

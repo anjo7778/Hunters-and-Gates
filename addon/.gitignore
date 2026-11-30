@@ -1,0 +1,10 @@
+.gradle/
+.runtime-libs/
+.runtime-cache/
+build/
+run/
+runs/
+repo/
+
+# The Gradle wrapper is a build tool, not a bundled Minecraft mod.
+!gradle/wrapper/gradle-wrapper.jar

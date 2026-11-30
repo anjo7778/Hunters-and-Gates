@@ -1,0 +1,78 @@
+name: Hunter powers addon
+
+on:
+  push:
+    branches: [main, 'feature/**']
+    paths:
+      - 'addon/**'
+      - 'tools/fetch_addon_dependencies.py'
+      - 'tools/collect_addon_results.py'
+      - 'tools/packlib.py'
+      - 'tests/**'
+      - 'manifest.json'
+      - 'pack.lock.json'
+      - 'overrides/**'
+      - '.github/workflows/powers.yml'
+  pull_request:
+    paths:
+      - 'addon/**'
+      - 'tools/fetch_addon_dependencies.py'
+      - 'tools/collect_addon_results.py'
+      - 'tools/packlib.py'
+      - 'tests/**'
+      - 'manifest.json'
+      - 'pack.lock.json'
+      - 'overrides/**'
+      - '.github/workflows/powers.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hunter-powers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Validate pack definition
+        run: python -m unittest discover -s tests -v
+      - name: Prepare verified native dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Build addon and run unit tests
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true build
+      - name: Test native System integration in a disposable game world
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true runGameTestServer
+      - name: Collect scrubbed test evidence
+        if: always()
+        run: python tools/collect_addon_results.py
+      - name: Upload addon
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: huntersgates-${{ github.sha }}
+          path: addon/build/libs/huntersgates-*.jar
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: huntersgates-test-results-${{ github.sha }}
+          path: test-results/powers/
+          if-no-files-found: warn
+          retention-days: 7

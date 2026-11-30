@@ -15,15 +15,16 @@ The first implementation is the player-power alpha described in POWERS_ALPHA.md.
 - The approved shared appearance work is the standalone 8K skin/custom-body
   renderer. Its extraction and Epic Fight validation are still pending here.
 
-## 1. First playable power slice — in development
+## 1. First playable power slice — implemented; client acceptance pending
 
 - Native skill registration, mana/cooldown ownership and saved player family.
 - Sans: bones, manual short teleport and one charged blaster.
 - Lightning: reinforcement and a limited chain attack.
 - Spirit Arsenal: a small coordinated floating-weapon formation.
 - Kinetic: verified guard-energy storage and an aimed release.
-- Native GameTests, reproducible build and hosted CI artifact.
-- Follow with Test Studio first-party artifact delivery and real client visual QA.
+- Native GameTests, reproducible build and a verified permanent prerelease.
+- Managed Test Studio delivery code, hashed addon/dependency pins and journaled rollback.
+- Pack activation requires the Studio 0.5.1 Windows release; real client visual QA follows.
 
 ## 2. Combat, appearance and movement baseline — planned
 

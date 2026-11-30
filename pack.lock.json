@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.259",
+  "mods": [
+    {
+      "name": "GeckoLib",
+      "projectID": 388172,
+      "fileID": 9843659,
+      "filename": "geckolib-neoforge-1.21.1-4.9.5.jar",
+      "url": "https://edge.forgecdn.net/files/9843/659/geckolib-neoforge-1.21.1-4.9.5.jar",
+      "sha256": "a2d5340c5977a5fbfc74df12f6b43f9ed8f13960310b38863b87836775e3a6ca",
+      "size": 638963,
+      "side": "both",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/geckolib"
+    },
+    {
+      "name": "Solo Leveling: Reawakening [SLR]",
+      "projectID": 1003429,
+      "fileID": 8845406,
+      "filename": "SLR1.3.3.jar",
+      "url": "https://edge.forgecdn.net/files/8845/406/SLR1.3.3.jar",
+      "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+      "size": 42573194,
+      "side": "both",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/solo-craft-reawakening"
+    },
+    {
+      "name": "SLR | Solo Leveling: System",
+      "projectID": 1666256,
+      "fileID": 9085669,
+      "filename": "sls-1.2.2.jar",
+      "url": "https://edge.forgecdn.net/files/9085/669/sls-1.2.2.jar",
+      "sha256": "04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b",
+      "size": 349626,
+      "side": "both",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/solo-leveling-system"
+    },
+    {
+      "name": "SLR: Forgeworks",
+      "projectID": 1673957,
+      "fileID": 9222309,
+      "filename": "slrforge-1.0.0.jar",
+      "url": "https://edge.forgecdn.net/files/9222/309/slrforge-1.0.0.jar",
+      "sha256": "2bf2a02b9de6238b6aca423aa7448518cafaa90da550e2bf16cf1d8a8eb46f79",
+      "size": 2177802,
+      "side": "both",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/slr-forgeworks"
+    },
+    {
+      "name": "[SLR] Dungeon Expansion",
+      "projectID": 1679201,
+      "fileID": 9144852,
+      "filename": "slrdungeons-0.34.1-beta.jar",
+      "url": "https://edge.forgecdn.net/files/9144/852/slrdungeons-0.34.1-beta.jar",
+      "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+      "size": 89310737,
+      "side": "both",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/solocraft-dungeon-expansion"
+    },
+    {
+      "name": "SLR | Solo Leveling: Hunter Society",
+      "projectID": 1686831,
+      "fileID": 9083180,
+      "filename": "SLHS-1.0.11.jar",
+      "url": "https://edge.forgecdn.net/files/9083/180/SLHS-1.0.11.jar",
+      "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+      "size": 2664252,
+      "side": "both",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/slr-solo-leveling-hunter-society"
+    }
+  ],
+  "overrides": {
+    "overrides/config/fml.toml": "1ac1fd9694773ef1ec8af42c9cc8a908a1b618fa6fb6031c27305383e97f70c7",
+    "overrides/config/hunter_society_tutorial.properties": "c671ab0a6c3a5128712c76bcbffc1bccbfb04234200ae8a2bd63dd8de2fb4b83",
+    "overrides/config/neoforge-client.toml": "d58d93e2c429410d0abf25507d1679f732e1023b03bb52414348efcf5cf3ddb0",
+    "overrides/config/neoforge-common.toml": "fe878a2717a145cd890621eac5b3be1e1fd656f7ff9abc6e8d53f670d37474c4",
+    "overrides/config/neoforge-server.toml": "b1e3b38d612295f8d9dfa0fbdb538a992b7a1a3b7a766c491b4e9fdf3823396f",
+    "overrides/config/slrdungeons-common.toml": "edf5098dffe4dc9a16c0af7d64790a430d8f781f41a8b9de637513caf8ed48a1",
+    "overrides/config/sls-tutorial.properties": "c671ab0a6c3a5128712c76bcbffc1bccbfb04234200ae8a2bd63dd8de2fb4b83",
+    "overrides/config/hunter_society/skin_library.json": "e0a92f291fc3d3bb7b8905154f0ce5f05fbd44abc5cf67146b46225388172573"
+  }
+}

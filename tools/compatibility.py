@@ -37,7 +37,7 @@ def run(source, output, eula=False, seconds=240):
         manifest,lock=packlib.validate(source);result['neoforge']=lock['neoforge'];result['stages']['manifest']='pass'
         if not eula:raise packlib.PackError('Minecraft EULA acceptance is required for a server test.')
         mods=work/'mods';mods.mkdir()
-        for m in lock['mods']:
+        for m in packlib.all_mods(lock):
             data=packlib.mod_bytes(m,work/'cache')
             with zipfile.ZipFile(__import__('io').BytesIO(data)) as z:
                 name='META-INF/neoforge.mods.toml'

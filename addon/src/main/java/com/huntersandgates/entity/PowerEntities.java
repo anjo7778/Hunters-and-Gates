@@ -1,0 +1,17 @@
+package com.huntersandgates.entity;
+
+import com.huntersandgates.HuntersGates;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class PowerEntities {
+    public static final DeferredRegister<EntityType<?>> TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, HuntersGates.ID);
+    public static final DeferredHolder<EntityType<?>, EntityType<PowerConstructEntity>> CONSTRUCT = TYPES.register(
+            "power_construct", () -> EntityType.Builder.<PowerConstructEntity>of(PowerConstructEntity::new, MobCategory.MISC)
+                    .sized(.4f, .4f).clientTrackingRange(8).updateInterval(1).noSave().noSummon()
+                    .build(HuntersGates.ID + ":power_construct"));
+    private PowerEntities() {}
+}

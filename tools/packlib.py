@@ -13,13 +13,22 @@ import shutil
 import stat
 import tempfile
 import time
+import tomllib
 import uuid
 import zipfile
 
 MAX_FILE = 128 * 1024 * 1024
 HEX = re.compile(r'[a-f0-9]{64}\Z')
-HOSTS = {'edge.forgecdn.net', 'mediafilez.forgecdn.net', 'media.forgecdn.net',
-         'maven.neoforged.net', 'codeload.github.com', 'api.github.com'}
+CURSEFORGE_HOSTS = {'edge.forgecdn.net', 'mediafilez.forgecdn.net', 'media.forgecdn.net'}
+FIRST_PARTY_HOSTS = {'github.com', 'release-assets.githubusercontent.com'}
+HOSTS = CURSEFORGE_HOSTS | FIRST_PARTY_HOSTS | {'maven.neoforged.net', 'codeload.github.com', 'api.github.com'}
+FIRST_PARTY_REPOSITORY = 'anjo7778/Hunters-and-Gates'
+FIRST_PARTY_MOD_ID = 'huntersgates'
+SEMVER = re.compile(
+    r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)'
+    r'(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)'
+    r'(?:\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?'
+    r'(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?\Z')
 
 
 class PackError(Exception):
@@ -83,23 +92,37 @@ def write_json(path, data):
     atomic(path, (json.dumps(data, indent=2) + '\n').encode())
 
 
-def checked_url(url):
-    u = urlparse(url)
-    if u.scheme != 'https' or u.hostname not in HOSTS or u.username or u.password or u.port not in {None, 443}:
+def checked_url(url, allowed_hosts=None):
+    hosts = HOSTS if allowed_hosts is None else allowed_hosts
+    try:
+        if not isinstance(url, str) or any(c.isspace() or ord(c) < 32 for c in url):
+            raise ValueError('Invalid URL characters.')
+        u = urlparse(url)
+        safe = u.scheme == 'https' and u.hostname in hosts and not u.username and not u.password and u.port in {None, 443}
+    except (ValueError, TypeError):
+        safe = False
+    if not safe:
         raise PackError('Download host is not allowed.')
     return url
 
 
 class SafeRedirect(HTTPRedirectHandler):
+    def __init__(self, allowed_hosts=None):
+        self.allowed_hosts = HOSTS if allowed_hosts is None else allowed_hosts
+
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        checked_url(newurl)
+        checked_url(newurl, self.allowed_hosts)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def download(url, limit=MAX_FILE):
     checked_url(url)
+    host = urlparse(url).hostname
+    allowed_hosts = (FIRST_PARTY_HOSTS if host in FIRST_PARTY_HOSTS else
+                     CURSEFORGE_HOSTS if host in CURSEFORGE_HOSTS else HOSTS)
     try:
-        with build_opener(SafeRedirect()).open(Request(url, headers={'User-Agent': 'Hunters-and-Gates/0.1'}), timeout=90) as r:
+        with build_opener(SafeRedirect(allowed_hosts)).open(Request(url, headers={'User-Agent': 'Hunters-and-Gates/0.2'}), timeout=90) as r:
+            checked_url(r.geturl(), allowed_hosts)
             data = r.read(limit + 1)
         if len(data) > limit: raise PackError('Download exceeds size limit.')
         return data
@@ -107,29 +130,66 @@ def download(url, limit=MAX_FILE):
     except Exception as e: raise PackError('Download failed; check availability and connection.') from e
 
 
+def all_mods(lock):
+    """All managed artifacts, while the CurseForge manifest retains only mods[]."""
+    return list(lock['mods']) + list(lock.get('first_party', []))
+
+
+def _artifact(mod, filenames=None):
+    if not isinstance(mod, dict) or not isinstance(mod.get('filename'), str):
+        raise PackError('Invalid mod entry.')
+    p = relative(mod['filename'])
+    if (len(p.parts) != 1 or p.suffix != '.jar'
+            or filenames is not None and mod['filename'].lower() in filenames):
+        raise PackError('Invalid or duplicate mod filename.')
+    if filenames is not None: filenames.add(mod['filename'].lower())
+    if (not isinstance(mod.get('sha256'), str) or not HEX.fullmatch(mod['sha256'])
+            or type(mod.get('size')) is not int or not 0 < mod['size'] <= MAX_FILE):
+        raise PackError('Missing mod hash / size.')
+    if not isinstance(mod.get('side'), str) or mod['side'] not in {'both', 'client', 'server'}:
+        raise PackError('Unknown mod side.')
+
+
+def _first_party(mod, filenames=None):
+    _artifact(mod, filenames)
+    version = mod.get('version')
+    if (mod.get('repository') != FIRST_PARTY_REPOSITORY or mod.get('modId') != FIRST_PARTY_MOD_ID
+            or any(key in mod for key in ('projectID', 'fileID'))):
+        raise PackError('Unrecognized first-party mod identity.')
+    if not isinstance(version, str) or len(version) > 128 or not SEMVER.fullmatch(version):
+        raise PackError('First-party version must be a safe semantic version.')
+    tag, filename = 'huntersgates-v' + version, 'huntersgates-' + version + '.jar'
+    url = 'https://github.com/' + FIRST_PARTY_REPOSITORY + '/releases/download/' + tag + '/' + filename
+    if mod.get('tag') != tag or mod['filename'] != filename or mod.get('url') != url:
+        raise PackError('First-party release tag, filename, and URL must match its version.')
+    checked_url(mod['url'], FIRST_PARTY_HOSTS)
+
+
 def validate(root):
     root = Path(root)
     m, lock = read_json(root/'manifest.json'), read_json(root/'pack.lock.json')
-    if (lock.get('schema') != 1 or m.get('manifestVersion') != 1 or m.get('manifestType') != 'minecraftModpack'
+    if (type(lock.get('schema')) is not int or lock['schema'] not in {1, 2}
+        or m.get('manifestVersion') != 1 or m.get('manifestType') != 'minecraftModpack'
         or m.get('overrides') != 'overrides' or m.get('minecraft', {}).get('version') != '1.21.1'
         or lock.get('minecraft') != '1.21.1' or not re.fullmatch(r'21\.1\.[0-9]+', lock.get('neoforge', ''))
         or m['minecraft'].get('modLoaders') != [{'id': 'neoforge-'+lock['neoforge'], 'primary': True}]):
         raise PackError('Unsupported Minecraft / NeoForge manifest.')
     pairs, filenames = set(), set()
-    if not 0 < len(lock.get('mods', [])) <= 150: raise PackError('Invalid mod count.')
+    if not isinstance(lock.get('mods'), list) or not 0 < len(lock['mods']) <= 150: raise PackError('Invalid mod count.')
     for mod in lock['mods']:
-        p = relative(mod['filename'])
-        if len(p.parts) != 1 or p.suffix != '.jar' or mod['filename'].lower() in filenames: raise PackError('Invalid or duplicate mod filename.')
-        filenames.add(mod['filename'].lower())
-        pair = (mod['projectID'], mod['fileID'])
-        if pair in pairs or any(type(i) is not int or i <= 0 for i in pair): raise PackError('Invalid mod IDs.')
+        _artifact(mod, filenames)
+        if any(key in mod for key in ('repository', 'modId')):
+            raise PackError('First-party mods must be listed separately.')
+        pair = (mod.get('projectID'), mod.get('fileID'))
+        if any(type(i) is not int or i <= 0 for i in pair) or pair in pairs: raise PackError('Invalid mod IDs.')
         pairs.add(pair)
-        if not HEX.fullmatch(mod['sha256']) or type(mod['size']) is not int or not 0 < mod['size'] <= MAX_FILE:
-            raise PackError('Missing mod hash / size.')
-        checked_url(mod['url'])
-        if urlparse(mod['url']).hostname not in {'edge.forgecdn.net', 'mediafilez.forgecdn.net', 'media.forgecdn.net'}:
-            raise PackError('Mods must use official CurseForge CDN URLs.')
-        if mod.get('side') not in {'both', 'client', 'server'}: raise PackError('Unknown mod side.')
+        checked_url(mod.get('url'), CURSEFORGE_HOSTS)
+    first_party = lock.get('first_party', [])
+    if (not isinstance(first_party, list) or len(first_party) > 1
+            or lock['schema'] == 1 and first_party
+            or lock['schema'] == 2 and 'first_party' not in lock):
+        raise PackError('Invalid first-party mod list for this lock schema.')
+    for mod in first_party: _first_party(mod, filenames)
     if pairs != {(f['projectID'], f['fileID']) for f in m['files']} or len(m['files']) != len(pairs):
         raise PackError('Manifest and lock disagree.')
     configs = lock.get('overrides', {})
@@ -146,14 +206,43 @@ def validate(root):
     return m, lock
 
 
+def _first_party_metadata(data, mod):
+    """Check the released addon itself, including previously cached bytes."""
+    descriptor = 'META-INF/neoforge.mods.toml'
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as jar:
+            entries = [info for info in jar.infolist() if info.filename.lower() == descriptor.lower()]
+            if len(entries) != 1 or entries[0].filename != descriptor or entries[0].file_size > 256 * 1024:
+                raise PackError('First-party JAR has missing or ambiguous NeoForge metadata.')
+            if any(info.filename.lower() in {'meta-inf/mods.toml', 'fabric.mod.json', 'quilt.mod.json'} for info in jar.infolist()):
+                raise PackError('First-party JAR has ambiguous additional mod metadata.')
+            with jar.open(entries[0]) as metadata:
+                raw = metadata.read(256 * 1024 + 1)
+            if len(raw) > 256 * 1024: raise PackError('First-party mod metadata exceeds size limit.')
+            parsed = tomllib.loads(raw.decode('utf-8'))
+        mods = parsed.get('mods')
+        if (parsed.get('modLoader') != 'javafml' or not isinstance(mods, list) or len(mods) != 1
+                or not isinstance(mods[0], dict) or mods[0].get('modId') != mod['modId']
+                or mods[0].get('version') != mod['version']):
+            raise PackError('First-party JAR mod ID or version does not match the locked release.')
+    except PackError: raise
+    except Exception as e:
+        raise PackError('First-party JAR has invalid NeoForge metadata.') from e
+
+
 def mod_bytes(mod, cache, fetch=download):
+    first_party = 'repository' in mod or 'modId' in mod
+    if first_party: _first_party(mod)
     cache = Path(cache); cache.mkdir(parents=True, exist_ok=True)
     path = inside(cache, cache/(mod['sha256']+'.jar'))
     if path.is_file() and file_hash(path) == mod['sha256'] and path.stat().st_size == mod['size']:
-        return path.read_bytes()
+        data = path.read_bytes()
+        if first_party: _first_party_metadata(data, mod)
+        return data
     data = fetch(mod['url'])
-    if len(data) != mod['size'] or digest(data) != mod['sha256'] or not zipfile.is_zipfile(io.BytesIO(data)):
-        raise PackError('Mod download failed SHA-256 / size / ZIP validation: '+mod['name'])
+    if not isinstance(data, bytes) or len(data) != mod['size'] or digest(data) != mod['sha256'] or not zipfile.is_zipfile(io.BytesIO(data)):
+        raise PackError('Mod download failed SHA-256 / size / ZIP validation: '+mod.get('name', mod['filename']))
+    if first_party: _first_party_metadata(data, mod)
     atomic(path, data)
     return data
 
@@ -220,7 +309,7 @@ def _sync(root, definition, commit, fetch):
     for f in (game/'mods').glob('*.jar'):
         if 'mods/'+f.name not in old['files']: raise PackError('Unmanaged mod in dedicated profile: '+f.name)
     desired = {}
-    for mod in lock['mods']:
+    for mod in all_mods(lock):
         if mod['side'] != 'server': desired['mods/'+mod['filename']] = mod_bytes(mod, inside(root, root/'cache'), fetch)
     for name in lock['overrides']:
         desired[name.removeprefix('overrides/')] = (definition/name).read_bytes()
@@ -239,11 +328,15 @@ def _sync(root, definition, commit, fetch):
         before[name] = f.read_bytes() if f.is_file() else None
         if before[name] is not None: atomic(tx/name, before[name])
     previous_meta = meta.read_bytes() if meta.is_file() else None
-    if (inst/'mmc-pack.json').is_file():atomic(tx/'mmc-pack.json',(inst/'mmc-pack.json').read_bytes())
+    previous_loader = (inst/'mmc-pack.json').read_bytes() if (inst/'mmc-pack.json').is_file() else None
+    if previous_loader is not None:atomic(tx/'mmc-pack.json',previous_loader)
     if previous_meta is not None:atomic(tx/'previous-meta.json',previous_meta)
+    backup_hashes = {name:digest(data) for name,data in before.items() if data is not None}
+    if previous_meta is not None:backup_hashes['previous-meta.json']=digest(previous_meta)
+    if previous_loader is not None:backup_hashes['mmc-pack.json']=digest(previous_loader)
     write_json(tx/'transaction.json', {'commit': commit, 'previous': old, 'files': {k: v is not None for k,v in before.items()},
                                       'had_meta':previous_meta is not None,'had_config':(inst/'instance.cfg').is_file(),
-                                      'had_loader':(inst/'mmc-pack.json').is_file()})
+                                      'had_loader':previous_loader is not None,'backup_hashes':backup_hashes})
     write_json(inside(root,root/'pending.json'),{'backup':tx.name})
     try:
         for name in names:
@@ -259,7 +352,8 @@ def _sync(root, definition, commit, fetch):
         prism = inside(root, root/'prism/prismlauncher.cfg')
         if not prism.exists(): atomic(prism, b'[General]\nConfigVersion=1.3\nInstanceDir=instances\n')
         record = {'schema':1, 'repository':'anjo7778/Hunters-and-Gates', 'commit':commit,
-                  'version':m['version'], 'minecraft':'1.21.1','neoforge':lock['neoforge'], 'files':hashes, 'backup':tx.name}
+                  'version':m['version'], 'minecraft':'1.21.1','neoforge':lock['neoforge'], 'files':hashes, 'backup':tx.name,
+                  'first_party':[mod.copy() for mod in lock.get('first_party', []) if mod['side'] != 'server']}
         write_json(meta, record)
         write_json(tx/'complete.json', {'ok':True})
         inside(root,root/'pending.json').unlink(missing_ok=True)
@@ -278,6 +372,52 @@ def _sync(root, definition, commit, fetch):
         raise
 
 
+def _backup_contents(root, tx, journal):
+    """Read and verify the entire backup before any restore writes are permitted."""
+    try:
+        flags = journal['files']
+        if not isinstance(flags, dict): raise PackError('Invalid transaction file list.')
+        for flag in ('had_meta', 'had_loader', 'had_config'):
+            if type(journal.get(flag)) is not bool: raise PackError('Invalid transaction flags.')
+        for name, exists in flags.items():
+            relative(name)
+            if name.split('/')[0] not in {'mods','config','defaultconfigs'} or type(exists) is not bool:
+                raise PackError('Unsafe recovery path.')
+        names = {name for name, exists in flags.items() if exists}
+        if journal['had_meta']: names.add('previous-meta.json')
+        if journal['had_loader']: names.add('mmc-pack.json')
+        hashes = journal.get('backup_hashes')
+        if hashes is not None and (not isinstance(hashes, dict) or set(hashes) != names):
+            raise PackError('Invalid backup hash record.')
+        contents = {name:inside(root,tx/name).read_bytes() for name in names}
+        if hashes is not None:
+            for name, data in contents.items():
+                if not isinstance(hashes[name], str) or not HEX.fullmatch(hashes[name]) or digest(data) != hashes[name]:
+                    raise PackError('Backup file hash mismatch: '+name)
+        previous = json.loads(contents['previous-meta.json']) if journal['had_meta'] else {'files': {}}
+        if not isinstance(previous.get('files'), dict): raise PackError('Invalid previous ownership record.')
+        if journal['had_meta'] and 'previous' in journal and previous != journal['previous']:
+            raise PackError('Backup ownership record disagrees with its transaction.')
+        # Older schema1 transactions predate backup_hashes; their ownership hashes
+        # still authenticate every backed-up managed mod and configuration file.
+        for name, exists in flags.items():
+            if exists:
+                expected = previous['files'].get(name)
+                if not isinstance(expected, str) or not HEX.fullmatch(expected) or digest(contents[name]) != expected:
+                    raise PackError('Backup file hash mismatch: '+name)
+        if journal['had_loader'] and journal['had_meta']:
+            loader = json.loads(contents['mmc-pack.json'])
+            versions = {component['uid']:component['version'] for component in loader['components']}
+            if (versions.get('net.minecraft') != previous['minecraft']
+                    or versions.get('net.neoforged') != previous['neoforge']):
+                raise PackError('Backup loader disagrees with its ownership record.')
+        return ({name:contents[name] if exists else None for name,exists in flags.items()},
+                contents.get('previous-meta.json'), contents.get('mmc-pack.json'))
+    except PackError: raise
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as e:
+        raise PackError('Backup is missing, damaged, or invalid; no restore files were written.') from e
+
+
 def recover(root):
     """Recover an interrupted transaction before permitting another synchronization."""
     pending=inside(root,root/'pending.json')
@@ -287,15 +427,14 @@ def recover(root):
     tx=inside(root,root/'backups'/name);journal=read_json(tx/'transaction.json')
     if not (tx/'complete.json').is_file():
         inst=inside(root,root/'prism/instances/MTS-Hunters-and-Gates')
-        for name,exists in journal['files'].items():
-            relative(name)
-            if name.split('/')[0] not in {'mods','config','defaultconfigs'}:raise PackError('Unsafe recovery path.')
+        files, metadata, loader = _backup_contents(root, tx, journal)
+        for name,data in files.items():
             f=inside(root,inst/'.minecraft'/name)
-            if exists:atomic(f,inside(root,tx/name).read_bytes())
+            if data is not None:atomic(f,data)
             else:f.unlink(missing_ok=True)
-        for name,flag,backup in [('.mts-pack.json','had_meta','previous-meta.json'),('mmc-pack.json','had_loader','mmc-pack.json')]:
+        for name,data in [('.mts-pack.json',metadata),('mmc-pack.json',loader)]:
             f=inside(root,inst/name)
-            if journal[flag]:atomic(f,inside(root,tx/backup).read_bytes())
+            if data is not None:atomic(f,data)
             else:f.unlink(missing_ok=True)
         if not journal['had_config']:inside(root,inst/'instance.cfg').unlink(missing_ok=True)
     pending.unlink(missing_ok=True)
@@ -306,6 +445,7 @@ def rollback(root):
     with exclusive(root):
         inst = inside(root, root/'prism/instances/MTS-Hunters-and-Gates')
         if game_running(inst): raise PackError('Close Hunters & Gates before rollback.')
+        recover(root)
         meta = inside(root, inst/'.mts-pack.json'); current = read_json(meta)
         for name,sha in current['files'].items():
             relative(name)
@@ -315,15 +455,60 @@ def rollback(root):
         if not re.fullmatch(r'[a-f0-9]{32}', backup): raise PackError('No valid rollback backup.')
         tx = inside(root, root/'backups'/backup); journal = read_json(tx/'transaction.json')
         if not journal['previous'].get('commit'): raise PackError('No earlier installed pack version.')
-        for name, exists in journal['files'].items():
+        if (journal.get('commit') != current.get('commit')
+                or set(journal['files']) != set(current['files']) | set(journal['previous']['files'])):
+            raise PackError('Rollback transaction disagrees with the installed pack.')
+        target, previous_meta, previous_loader = _backup_contents(root, tx, journal)
+        if previous_meta is None: raise PackError('No earlier installed pack ownership record.')
+        # A user may have recreated a filename removed by the upgrade. It is not ours to replace.
+        for name in journal['files']:
             relative(name)
             if name.split('/')[0] not in {'mods','config','defaultconfigs'}: raise PackError('Unsafe rollback path.')
             f = inside(root, inst/'.minecraft'/name)
-            if exists: atomic(f, inside(root, tx/name).read_bytes())
-            else: f.unlink(missing_ok=True)
-        if (tx/'mmc-pack.json').is_file(): atomic(inst/'mmc-pack.json', (tx/'mmc-pack.json').read_bytes())
-        write_json(meta, journal['previous'])
-        return journal['previous']
+            if f.exists() and name not in current['files']:
+                raise PackError('Unmanaged file conflicts with rollback: '+name)
+        for f in (inst/'.minecraft/mods').glob('*.jar'):
+            if 'mods/'+f.name not in current['files']: raise PackError('Unmanaged mod in dedicated profile: '+f.name)
+        # Rollback is itself a transaction. A crash restores this current pack,
+        # rather than leaving a mixture of old and new addons/dependencies.
+        before = {}
+        for name in target:
+            f = inside(root, inst/'.minecraft'/name)
+            before[name] = f.read_bytes() if f.is_file() else None
+        current_meta = meta.read_bytes()
+        loader_path = inside(root, inst/'mmc-pack.json')
+        current_loader = loader_path.read_bytes() if loader_path.is_file() else None
+        undo = inside(root, root/'backups'/uuid.uuid4().hex)
+        undo.mkdir(parents=True)
+        backup_hashes = {}
+        for name, data in before.items():
+            if data is not None:
+                atomic(undo/name, data); backup_hashes[name] = digest(data)
+        atomic(undo/'previous-meta.json', current_meta)
+        backup_hashes['previous-meta.json'] = digest(current_meta)
+        if current_loader is not None:
+            atomic(undo/'mmc-pack.json', current_loader)
+            backup_hashes['mmc-pack.json'] = digest(current_loader)
+        write_json(undo/'transaction.json', {
+            'commit':journal['previous']['commit'], 'previous':current,
+            'files':{name:data is not None for name,data in before.items()},
+            'had_meta':True, 'had_config':(inst/'instance.cfg').is_file(),
+            'had_loader':current_loader is not None, 'backup_hashes':backup_hashes})
+        write_json(inside(root, root/'pending.json'), {'backup':undo.name})
+        try:
+            for name, data in target.items():
+                f = inside(root, inst/'.minecraft'/name)
+                if data is None: f.unlink(missing_ok=True)
+                else: atomic(f, data)
+            if previous_loader is None: loader_path.unlink(missing_ok=True)
+            else: atomic(loader_path, previous_loader)
+            atomic(meta, previous_meta)
+            write_json(undo/'complete.json', {'ok':True})
+            inside(root, root/'pending.json').unlink(missing_ok=True)
+            return journal['previous']
+        except BaseException:
+            recover(root)
+            raise
 
 
 def verify_installed(root):

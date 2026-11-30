@@ -1,0 +1,67 @@
+"""Collect bounded, scrubbed addon test evidence without worlds or dependency JARs."""
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+from compatibility import scrub
+
+
+def counts(files: list[Path]) -> dict:
+    if not files:
+        return {"status": "not_run", "tests": 0, "failed": 0, "skipped": 0}
+    total = failed = skipped = 0
+    invalid = []
+    for path in files:
+        try:
+            document = ET.parse(path).getroot()
+        except (OSError, ET.ParseError):
+            invalid.append(path.name)
+            continue
+        cases = list(document.iter("testcase"))
+        total += len(cases)
+        failed += sum(case.find("failure") is not None or case.find("error") is not None for case in cases)
+        skipped += sum(case.find("skipped") is not None for case in cases)
+    status = "error" if invalid else "fail" if failed else "pass" if total > skipped else "not_run"
+    result = {"status": status, "tests": total, "failed": failed, "skipped": skipped}
+    if invalid:
+        result["invalid_reports"] = invalid
+    return result
+
+
+def collect(root: Path) -> dict:
+    build = root / "addon" / "build"
+    output = root / "test-results" / "powers"
+    output.mkdir(parents=True, exist_ok=True)
+    unit = sorted((build / "test-results" / "test").glob("TEST-*.xml"))
+    native = [p for p in [build / "gametest-world" / "gametest-results.xml"] if p.is_file()]
+    result = {
+        "schema": 1,
+        "commit": os.environ.get("GITHUB_SHA"),
+        "unit_tests": counts(unit),
+        "native_integration": counts(native),
+        "client_visuals": "not_tested",
+    }
+    files = unit + native
+    for directory, pattern in [("logs", "*.log"), ("crash-reports", "*.txt")]:
+        files.extend((build / "gametest-world" / directory).glob(pattern))
+    for source in files:
+        if source.stat().st_size <= 16 * 1024 * 1024:
+            relative = source.relative_to(build)
+            target = output / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(scrub(source.read_text(encoding="utf-8", errors="replace")), encoding="utf-8")
+    text = json.dumps(result, indent=2) + "\n"
+    (output / "result.json").write_text(text, encoding="utf-8")
+    if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(summary, "a", encoding="utf-8") as stream:
+            stream.write("### Hunter powers verification\n```json\n" + text + "```\n")
+            stream.write("Client visuals and the Windows Test Studio profile require a separate client test.\n")
+    print(text)
+    return result
+
+
+if __name__ == "__main__":
+    collect(Path(__file__).resolve().parents[1])

@@ -1,0 +1,176 @@
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+version = mod_version
+group = mod_group_id
+base.archivesName = mod_id
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    mavenCentral()
+}
+
+// Third-party mods remain external dependencies. The downloader verifies the
+// pack's pinned byte size and SHA-256 before placing them in this ignored folder.
+def lockedPack = new JsonSlurper().parse(file('../pack.lock.json'))
+def addonDependencies = new JsonSlurper().parse(file('dependencies.lock.json'))
+if (addonDependencies.schema != 1 || addonDependencies.minecraft != minecraft_version) {
+    throw new GradleException('Unsupported addon dependency lock.')
+}
+def allMods = new ArrayList(lockedPack.mods)
+addonDependencies.mods.each { mod ->
+    def existing = allMods.find { it.projectID == mod.projectID }
+    if (existing != null && (existing.filename != mod.filename || existing.sha256 != mod.sha256)) {
+        throw new GradleException("Pack and addon dependency locks disagree: ${mod.name}")
+    }
+    if (existing == null) allMods.add(mod)
+}
+def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoolean() }.getOrElse(false)
+def requiredProjects = [1003429, 388172, 405076] as Set
+def runtimeMods = allMods.findAll { fullPackRuntime || requiredProjects.contains(it.projectID as Integer) }
+def slr = lockedPack.mods.find { it.projectID == 1003429 }
+def epicFight = allMods.find { it.projectID == 405076 }
+if (slr == null || epicFight == null || lockedPack.minecraft != minecraft_version || lockedPack.neoforge != neo_version) {
+    throw new GradleException('The addon and pack.lock.json must target the same Minecraft, NeoForge and SLR versions.')
+}
+
+sourceSets {
+    gameTest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+    gameTestImplementation.extendsFrom implementation
+    gameTestCompileOnly.extendsFrom compileOnly
+    gameTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
+}
+
+neoForge {
+    version = neo_version
+    addModdingDependenciesTo sourceSets.gameTest
+
+    mods {
+        huntersgates {
+            sourceSet sourceSets.main
+        }
+        huntersgates_test {
+            sourceSet sourceSets.gameTest
+        }
+    }
+
+    runs {
+        client {
+            client()
+            loadedMods = [mods.huntersgates]
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            loadedMods = [mods.huntersgates]
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_test]
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
+            gameDirectory = layout.buildDirectory.dir('gametest-world').get().asFile
+        }
+        configureEach {
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+}
+
+dependencies {
+    compileOnly files(".runtime-libs/${slr.filename}")
+    compileOnly files(".runtime-libs/${epicFight.filename}")
+    runtimeMods.each { mod -> localRuntime files(".runtime-libs/${mod.filename}") }
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+def verifyPinnedDependencies = tasks.register('verifyPinnedDependencies') {
+    group = 'verification'
+    description = 'Checks external runtime mod bytes against the committed pack lock.'
+    doLast {
+        runtimeMods.each { mod ->
+            def artifact = file(".runtime-libs/${mod.filename}")
+            if (!artifact.isFile()) {
+                throw new GradleException("Missing ${mod.filename}. Run python tools/fetch_addon_dependencies.py" +
+                        (fullPackRuntime ? ' --full-pack' : '') + ' from the repository root first.')
+            }
+            def digest = MessageDigest.getInstance('SHA-256')
+            artifact.withInputStream { stream ->
+                byte[] buffer = new byte[65536]
+                int count
+                while ((count = stream.read(buffer)) != -1) digest.update(buffer, 0, count)
+            }
+            if (artifact.length() != mod.size || digest.digest().encodeHex().toString() != mod.sha256) {
+                throw new GradleException("Pinned dependency integrity check failed: ${mod.filename}")
+            }
+        }
+    }
+}
+
+def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
+    group = 'verification'
+    description = 'Prepares only the disposable GameTest directory and its pinned configuration.'
+    doLast {
+        def directory = layout.buildDirectory.dir('gametest-world').get().asFile
+        directory.mkdirs()
+        // A prior successful report must never be mistaken for a crashed rerun.
+        new File(directory, 'gametest-results.xml').delete()
+        new File(directory, 'server.properties').text =
+                'server-ip=127.0.0.1\nonline-mode=false\nenable-query=false\nenable-rcon=false\n'
+        if (fullPackRuntime) {
+            lockedPack.overrides.each { name, expectedHash ->
+                if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+                def source = file('../' + name)
+                def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+                if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+                def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+                if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes GameTest directory.')
+                target.parent.toFile().mkdirs()
+                target.toFile().bytes = source.bytes
+            }
+        }
+    }
+}
+
+tasks.named('runGameTestServer').configure {
+    dependsOn prepareGameTestEnvironment
+}
+
+tasks.withType(JavaCompile).configureEach {
+    dependsOn verifyPinnedDependencies
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+tasks.withType(ProcessResources).configureEach {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand version: project.version
+    }
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    testLogging { events 'failed', 'skipped' }
+}
+
+tasks.named('jar', Jar) {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}

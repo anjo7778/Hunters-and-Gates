@@ -1,11 +1,14 @@
 from pathlib import Path
+from copy import deepcopy
 import hashlib
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+import warnings
 import zipfile
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
@@ -32,9 +35,31 @@ class PackTests(unittest.TestCase):
         self.data=fixture(self.source);self.root=self.base/'runtime'
     def tearDown(self):self.temp.cleanup()
     def sync(self,commit='a'*40):return p.sync(self.root,self.source,commit,lambda _:self.data)
-    def test_real_definition_is_complete_and_no_jars(self):
+    def test_real_definition_is_complete_and_does_not_bundle_mod_jars(self):
         source=Path(__file__).resolve().parents[1];m,lock=p.validate(source)
-        self.assertEqual(len(lock['mods']),6);self.assertFalse(list(source.glob('**/*.jar')))
+        self.assertEqual(len(lock['mods']),6 if lock['schema']==1 else 7)
+        if lock['schema']==2:
+            self.assertEqual(len(lock['first_party']),1)
+            self.assertEqual(lock['first_party'][0]['modId'],'huntersgates')
+        # Build outputs and hash-verified runtime caches are not source artifacts.
+        # Inspect the Git source set so a normal local build remains testable.
+        if (source/'.git').exists():
+            result=subprocess.run(['git','-C',str(source),'ls-files','--cached','--others',
+                                   '--exclude-standard','-z'],check=True,capture_output=True,text=True)
+            jars={name for name in result.stdout.split('\0') if name.endswith('.jar')}
+        else:
+            # Source archives have no Git index. Exclude only generated addon
+            # directories; a bundled JAR anywhere else must still fail this gate.
+            generated={'build','.gradle','.runtime-libs','.runtime-cache','run','runs','repo'}
+            jars={str(path.relative_to(source)).replace('\\','/') for path in source.rglob('*.jar')
+                  if not (path.relative_to(source).parts[0]=='addon'
+                          and len(path.relative_to(source).parts)>2
+                          and path.relative_to(source).parts[1] in generated)}
+        wrapper='addon/gradle/wrapper/gradle-wrapper.jar'
+        self.assertEqual(jars,{wrapper})
+        # The only committed JAR is the official Gradle 9.2.1 build wrapper.
+        self.assertEqual(hashlib.sha256((source/wrapper).read_bytes()).hexdigest(),
+                         '423cb469ccc0ecc31f0e4e1c309976198ccb734cdcbb7029d4bda0f18f57e8d9')
     def test_separate_profile_backups_and_rollback_preserve_world_and_neighbor(self):
         neighbor=self.base/'MTS-SAO';neighbor.mkdir();(neighbor/'sentinel').write_bytes(b'SAO')
         self.sync();inst=self.root/'prism/instances/MTS-Hunters-and-Gates';game=inst/'.minecraft'
@@ -97,6 +122,263 @@ class PackTests(unittest.TestCase):
         self.sync();p.verify_installed(self.root)
         (self.root/'prism/instances/MTS-Hunters-and-Gates/.minecraft/mods/fixture.jar').unlink()
         with self.assertRaises(p.PackError):p.verify_installed(self.root)
+
+
+def released_jar(mod_id='huntersgates',version='0.2.0-alpha.1',extra_mod=False,duplicate=False):
+    metadata='modLoader="javafml"\n[[mods]]\nmodId='+json.dumps(mod_id)+'\nversion='+json.dumps(version)+'\n'
+    if extra_mod:metadata+='[[mods]]\nmodId="unexpected"\nversion="1.0.0"\n'
+    buffer=io.BytesIO()
+    with zipfile.ZipFile(buffer,'w') as jar:
+        info=zipfile.ZipInfo('META-INF/neoforge.mods.toml',(2026,1,1,0,0,0))
+        jar.writestr(info,metadata)
+        if duplicate:
+            with warnings.catch_warnings():
+                warnings.simplefilter('ignore',UserWarning)
+                jar.writestr(info,metadata)
+    return buffer.getvalue()
+
+
+def release_entry(data,version='0.2.0-alpha.1',side='both'):
+    tag='huntersgates-v'+version;filename='huntersgates-'+version+'.jar'
+    return {'name':'Hunters and Gates','repository':'anjo7778/Hunters-and-Gates','modId':'huntersgates',
+            'version':version,'tag':tag,'filename':filename,
+            'url':'https://github.com/anjo7778/Hunters-and-Gates/releases/download/'+tag+'/'+filename,
+            'sha256':p.digest(data),'size':len(data),'side':side}
+
+
+class FirstPartyPackTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.base=Path(self.temp.name).resolve()
+        self.source=self.base/'definition';self.root=self.base/'runtime'
+        self.data=fixture(self.source)
+        lock=p.read_json(self.source/'pack.lock.json')
+        self.blobs={lock['mods'][0]['url']:self.data}
+        self.inst=self.root/'prism/instances/MTS-Hunters-and-Gates';self.game=self.inst/'.minecraft'
+
+    def tearDown(self):self.temp.cleanup()
+
+    def sync(self,commit='a'*40):
+        return p.sync(self.root,self.source,commit,self.blobs.__getitem__)
+
+    def upgrade(self,data=None,version='0.2.0-alpha.1',side='both'):
+        data=released_jar(version=version) if data is None else data
+        manifest=p.read_json(self.source/'manifest.json');lock=p.read_json(self.source/'pack.lock.json')
+        dependency=released_jar('dependency','2.0.0')
+        dep={'name':'Added dependency','projectID':3,'fileID':4,'filename':'dependency-2.0.jar',
+             'url':'https://edge.forgecdn.net/files/0/4/dependency-2.0.jar',
+             'size':len(dependency),'sha256':p.digest(dependency),'side':'both'}
+        lock['mods']=[mod for mod in lock['mods'] if mod['projectID']!=3]+[dep]
+        lock['schema']=2;entry=release_entry(data,version,side);lock['first_party']=[entry]
+        config='overrides/config/example.toml';p.atomic(self.source/config,b'upgraded')
+        lock['overrides'][config]=p.digest(b'upgraded')
+        manifest['version']=version
+        manifest['files']=[{'projectID':mod['projectID'],'fileID':mod['fileID'],'required':True} for mod in lock['mods']]
+        p.write_json(self.source/'manifest.json',manifest);p.write_json(self.source/'pack.lock.json',lock)
+        self.blobs[dep['url']]=dependency;self.blobs[entry['url']]=data
+        return entry
+
+    def personal_files(self):
+        files={self.game/'saves/keep/level.dat':b'world',self.game/'options.txt':b'player options',
+               self.game/'config/sls-tutorial.properties':b'completedChapters=personal-progress',
+               self.inst/'instance.cfg':b'[General]\nname=My Hunters\nMaxMemAlloc=8192\n',
+               self.root/'prism/prismlauncher.cfg':b'[General]\nLastHostname=personal-host\n',
+               self.base/'MTS-SAO/sentinel':b'SAO'}
+        for path,data in files.items():p.atomic(path,data)
+        return files
+
+    def assert_personal_files(self,files):
+        for path,data in files.items():self.assertEqual(path.read_bytes(),data,str(path))
+
+    def test_schema1_upgrade_owns_addon_and_dependency_and_reuses_verified_cache(self):
+        self.sync();entry=self.upgrade();record=self.sync('b'*40)
+        _,lock=p.validate(self.source)
+        self.assertEqual(len(lock['mods']),2);self.assertEqual(len(p.all_mods(lock)),3)
+        self.assertEqual(len(p.read_json(self.source/'manifest.json')['files']),2)
+        self.assertEqual(record['schema'],1);self.assertEqual(record['first_party'],[entry])
+        self.assertEqual((self.game/'mods'/entry['filename']).read_bytes(),self.blobs[entry['url']])
+        self.assertIn('mods/dependency-2.0.jar',record['files'])
+        self.assertIn('mods/'+entry['filename'],record['files'])
+        self.assertEqual(p.verify_installed(self.root),record)
+        with patch.object(p,'_first_party_metadata',wraps=p._first_party_metadata) as check:
+            cached=p.sync(self.root,self.source,'b'*40,lambda _:self.fail('Verified cache should avoid fetching.'))
+            self.assertEqual(cached,record);check.assert_called_once()
+
+    def test_bad_release_hash_or_metadata_cannot_change_existing_install_or_enter_cache(self):
+        self.sync();previous=(self.inst/'.mts-pack.json').read_bytes()
+        variants=[('hash',released_jar()),('mod ID',released_jar('wrong')),
+                  ('version',released_jar(version='9.0.0')),('extra mod',released_jar(extra_mod=True)),
+                  ('duplicate metadata',released_jar(duplicate=True))]
+        for kind,data in variants:
+            with self.subTest(kind=kind):
+                entry=self.upgrade(data)
+                if kind=='hash':
+                    lock=p.read_json(self.source/'pack.lock.json');lock['first_party'][0]['sha256']='0'*64
+                    entry=lock['first_party'][0];p.write_json(self.source/'pack.lock.json',lock)
+                with self.assertRaises(p.PackError):self.sync('b'*40)
+                self.assertEqual((self.inst/'.mts-pack.json').read_bytes(),previous)
+                self.assertEqual((self.game/'config/example.toml').read_bytes(),b'initial')
+                self.assertFalse((self.game/'mods'/entry['filename']).exists())
+                self.assertFalse((self.game/'mods/dependency-2.0.jar').exists())
+                self.assertFalse((self.root/'cache'/(entry['sha256']+'.jar')).exists())
+                self.assertFalse((self.root/'pending.json').exists())
+
+    def test_cached_addon_identity_is_checked_again_before_install(self):
+        self.sync();entry=self.upgrade(released_jar('wrong'))
+        p.atomic(self.root/'cache'/(entry['sha256']+'.jar'),self.blobs[entry['url']])
+        with self.assertRaisesRegex(p.PackError,'mod ID or version'):
+            self.sync('b'*40)
+        self.assertEqual(p.verify_installed(self.root)['commit'],'a'*40)
+
+    def test_lock_rejects_cross_repository_urls_ambiguous_identity_and_unsafe_versions(self):
+        self.upgrade();good=p.read_json(self.source/'pack.lock.json')
+        changes=[('repository','someone-else/Hunters-and-Gates'),('modId','othermod'),
+                 ('url',good['first_party'][0]['url']+'?different=1'),('tag','latest'),
+                 ('filename','../huntersgates.jar'),('version','1.2.3/escape'),
+                 ('version','01.2.3'),('version','1.2.3-01'),('side','unknown'),('projectID',99)]
+        for key,value in changes:
+            with self.subTest(key=key,value=value):
+                lock=deepcopy(good);lock['first_party'][0][key]=value
+                p.write_json(self.source/'pack.lock.json',lock)
+                with self.assertRaises(p.PackError):p.validate(self.source)
+        for kind in ('schema1','missing','twice','filename collision'):
+            with self.subTest(kind=kind):
+                lock=deepcopy(good)
+                if kind=='schema1':lock['schema']=1
+                elif kind=='missing':del lock['first_party']
+                elif kind=='twice':lock['first_party']*=2
+                else:lock['mods'][0]['filename']=lock['first_party'][0]['filename']
+                p.write_json(self.source/'pack.lock.json',lock)
+                with self.assertRaises(p.PackError):p.validate(self.source)
+        # Future explicit releases remain possible; no floating/latest release lookup is used.
+        for version in ('1.2.3','1.2.3-rc.1+build.42'):
+            lock=deepcopy(good);lock['first_party']=[release_entry(released_jar(version=version),version)]
+            p.write_json(self.source/'pack.lock.json',lock);p.validate(self.source)
+
+    def test_redirect_policy_follows_artifact_origin_without_network(self):
+        self.upgrade();entry=p.read_json(self.source/'pack.lock.json')['first_party'][0]
+        cases=[(entry['url'],'https://release-assets.githubusercontent.com/assets/1?signature=test',True),
+               (entry['url'],'https://edge.forgecdn.net/other.jar',False),
+               (entry['url'],'https://github.com.attacker.invalid/asset.jar',False),
+               (entry['url'],'http://github.com/asset.jar',False),
+               ('https://edge.forgecdn.net/original.jar','https://mediafilez.forgecdn.net/asset.jar',True),
+               ('https://edge.forgecdn.net/original.jar','https://github.com/asset.jar',False)]
+        class Response(io.BytesIO):
+            def __init__(self,url):super().__init__(b'payload');self.url=url
+            def geturl(self):return self.url
+        for start,target,allowed in cases:
+            with self.subTest(start=start,target=target):
+                def opener(handler):
+                    class Opener:
+                        def open(self,request,timeout):
+                            handler.redirect_request(request,None,302,'Found',{},target)
+                            return Response(target)
+                    return Opener()
+                with patch.object(p,'build_opener',side_effect=opener):
+                    if allowed:self.assertEqual(p.download(start),b'payload')
+                    else:
+                        with self.assertRaises(p.PackError):p.download(start)
+
+    def test_unmanaged_addon_and_local_modification_are_rejected_before_fetch(self):
+        self.sync();entry=self.upgrade();addon=self.game/'mods'/entry['filename']
+        addon.write_bytes(b'user managed addon')
+        with self.assertRaisesRegex(p.PackError,'Unmanaged mod'):
+            p.sync(self.root,self.source,'b'*40,lambda _:self.fail('Conflict must be checked before fetching.'))
+        self.assertEqual(addon.read_bytes(),b'user managed addon')
+        addon.unlink();self.sync('b'*40);addon.write_bytes(b'local edit')
+        with self.assertRaisesRegex(p.PackError,'Local file changed'):
+            p.sync(self.root,self.source,'c'*40,lambda _:self.fail('Edit must be checked before fetching.'))
+        self.assertEqual(addon.read_bytes(),b'local edit')
+
+    def test_combined_rollback_preserves_world_settings_and_other_profile(self):
+        previous=self.sync();personal=self.personal_files();entry=self.upgrade();self.sync('b'*40)
+        restored=p.rollback(self.root)
+        self.assertEqual(restored,previous)
+        self.assertFalse((self.game/'mods'/entry['filename']).exists())
+        self.assertFalse((self.game/'mods/dependency-2.0.jar').exists())
+        self.assertEqual((self.game/'config/example.toml').read_bytes(),b'initial')
+        self.assert_personal_files(personal);self.assertEqual(p.verify_installed(self.root),previous)
+
+    def test_rollback_does_not_overwrite_recreated_unmanaged_old_filename(self):
+        self.sync();self.upgrade();lock=p.read_json(self.source/'pack.lock.json')
+        lock['mods'][0]['filename']='fixture-new.jar';p.write_json(self.source/'pack.lock.json',lock)
+        current=self.sync('b'*40);old_name=self.game/'mods/fixture.jar';old_name.write_bytes(b'unmanaged replacement')
+        with self.assertRaisesRegex(p.PackError,'Unmanaged file conflicts with rollback'):p.rollback(self.root)
+        self.assertEqual(old_name.read_bytes(),b'unmanaged replacement')
+        self.assertEqual(p.read_json(self.inst/'.mts-pack.json'),current)
+        self.assertTrue((self.game/'mods/fixture-new.jar').exists())
+
+    def test_rollback_checks_entire_backup_before_changing_any_installed_file(self):
+        self.sync();self.upgrade();current=self.sync('b'*40)
+        before={name:(self.game/name).read_bytes() for name in current['files']}
+        backup=self.root/'backups'/current['backup']
+        (backup/'mods/fixture.jar').write_bytes(b'damaged backup')
+        transactions=set((self.root/'backups').iterdir())
+        with self.assertRaisesRegex(p.PackError,'Backup file hash mismatch'):p.rollback(self.root)
+        self.assertEqual(set((self.root/'backups').iterdir()),transactions)
+        self.assertEqual(p.read_json(self.inst/'.mts-pack.json'),current)
+        self.assertFalse((self.root/'pending.json').exists())
+        for name,data in before.items():self.assertEqual((self.game/name).read_bytes(),data)
+        self.assertEqual(p.verify_installed(self.root),current)
+
+    def test_partial_rollback_is_compensated_and_interrupted_rollback_recovers(self):
+        previous=self.sync();personal=self.personal_files();entry=self.upgrade();current=self.sync('b'*40)
+        original=p.atomic
+        for interrupt_recovery in (False,True):
+            with self.subTest(interrupt_recovery=interrupt_recovery):
+                failed=False
+                def failing(path,data):
+                    nonlocal failed
+                    if Path(path)==self.game/'mods/fixture.jar' and not failed:
+                        failed=True;raise OSError('simulated rollback error after config and dependency changed')
+                    if interrupt_recovery and failed and Path(path)==self.game/'config/example.toml':
+                        raise OSError('simulated interrupted rollback compensation')
+                    return original(path,data)
+                with patch.object(p,'atomic',side_effect=failing):
+                    with self.assertRaises(OSError):p.rollback(self.root)
+                self.assertEqual((self.root/'pending.json').exists(),interrupt_recovery)
+                if interrupt_recovery:
+                    self.assertEqual((self.game/'config/example.toml').read_bytes(),b'initial')
+                    self.assertFalse((self.game/'mods/dependency-2.0.jar').exists())
+                self.assertEqual(p.verify_installed(self.root),current)
+                self.assertFalse((self.root/'pending.json').exists())
+                self.assertEqual((self.game/'config/example.toml').read_bytes(),b'upgraded')
+                self.assertTrue((self.game/'mods/dependency-2.0.jar').exists())
+                self.assertTrue((self.game/'mods'/entry['filename']).exists())
+                self.assert_personal_files(personal)
+        self.assertEqual(p.rollback(self.root),previous)
+        self.assert_personal_files(personal)
+
+    def test_failed_combined_update_restores_all_files_and_failed_recovery_resumes_before_launch(self):
+        previous=self.sync();personal=self.personal_files();entry=self.upgrade()
+        original=p.atomic
+        for interrupt_recovery in (False,True):
+            with self.subTest(interrupt_recovery=interrupt_recovery):
+                failed=False
+                def failing(path,data):
+                    nonlocal failed
+                    if Path(path)==self.inst/'mmc-pack.json' and not failed:
+                        failed=True;raise OSError('simulated disk error after managed files changed')
+                    if interrupt_recovery and failed and Path(path)==self.game/'config/example.toml':
+                        raise OSError('simulated interrupted recovery')
+                    return original(path,data)
+                with patch.object(p,'atomic',side_effect=failing):
+                    with self.assertRaises(OSError):self.sync('b'*40)
+                self.assertEqual((self.root/'pending.json').exists(),interrupt_recovery)
+                if interrupt_recovery:self.assertTrue((self.game/'mods'/entry['filename']).exists())
+                self.assertEqual(p.verify_installed(self.root),previous)
+                self.assertFalse((self.root/'pending.json').exists())
+                self.assertFalse((self.game/'mods'/entry['filename']).exists())
+                self.assertFalse((self.game/'mods/dependency-2.0.jar').exists())
+                self.assert_personal_files(personal)
+
+    def test_server_only_addon_is_not_fetched_or_owned_by_client(self):
+        entry=self.upgrade(side='server')
+        def fetch(url):
+            self.assertNotEqual(url,entry['url']);return self.blobs[url]
+        record=p.sync(self.root,self.source,'a'*40,fetch)
+        self.assertEqual(record['first_party'],[])
+        self.assertNotIn('mods/'+entry['filename'],record['files'])
+        p.verify_installed(self.root)
 
 
 if __name__=='__main__':unittest.main()

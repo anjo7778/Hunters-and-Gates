@@ -1,0 +1,37 @@
+package com.huntersandgates;
+
+import com.huntersandgates.command.PowerCommands;
+import com.huntersandgates.entity.PowerEntities;
+import com.huntersandgates.integration.EpicFightGuardBridge;
+import com.huntersandgates.power.PowerAbilities;
+import com.huntersandgates.power.PowerCombat;
+import com.huntersandgates.power.PowerProfiles;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.common.NeoForge;
+
+/** The first-party hunter abilities addon; SLR remains the progression owner. */
+@Mod(HuntersGates.ID)
+public final class HuntersGates {
+    public static final String ID = "huntersgates";
+
+    public HuntersGates(IEventBus modBus) {
+        PowerProfiles.ATTACHMENTS.register(modBus);
+        PowerEntities.TYPES.register(modBus);
+        modBus.addListener(this::commonSetup);
+        NeoForge.EVENT_BUS.register(PowerProfiles.class);
+        NeoForge.EVENT_BUS.register(PowerCombat.class);
+        NeoForge.EVENT_BUS.register(PowerCommands.class);
+    }
+
+    private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> {
+            PowerAbilities.register();
+            if (ModList.get().isLoaded("epicfight")) {
+                EpicFightGuardBridge.register();
+            }
+        });
+    }
+}

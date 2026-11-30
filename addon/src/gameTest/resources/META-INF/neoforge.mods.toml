@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="huntersgates_test"
+version="${version}"
+displayName="Hunters and Gates Game Tests"
+description='''Development-only tests. This mod is excluded from the production addon JAR.'''
+
+[[dependencies.huntersgates_test]]
+modId="huntersgates"
+type="required"
+versionRange="[0.2.0-alpha.1,)"
+ordering="AFTER"
+side="BOTH"

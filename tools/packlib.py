@@ -179,7 +179,7 @@ def exclusive(root):
 
 def game_running(instance):
     """Minecraft keeps latest.log open on Windows; never replace a running pack."""
-    p = Path(instance)/'.minecraft/logs/latest.log'
+    p = inside(Path(instance),Path(instance)/'.minecraft/logs/latest.log')
     if os.name != 'nt' or not p.is_file(): return False
     import ctypes
     from ctypes import wintypes
@@ -324,3 +324,25 @@ def rollback(root):
         if (tx/'mmc-pack.json').is_file(): atomic(inst/'mmc-pack.json', (tx/'mmc-pack.json').read_bytes())
         write_json(meta, journal['previous'])
         return journal['previous']
+
+
+def verify_installed(root):
+    root=Path(root).absolute()
+    with exclusive(root):
+        inst=inside(root,root/'prism/instances/MTS-Hunters-and-Gates')
+        if game_running(inst):raise PackError('Hunters & Gates is already running.')
+        recover(root)
+        record=read_json(inside(root,inst/'.mts-pack.json'))
+        for name,sha in record['files'].items():
+            relative(name)
+            if name.split('/')[0] not in {'mods','config','defaultconfigs'}:raise PackError('Unsafe install record.')
+            f=inside(root,inst/'.minecraft'/name)
+            if not f.is_file() or file_hash(f)!=sha:raise PackError('Managed pack file is missing or changed: '+name)
+        mods={f.name for f in (inst/'.minecraft/mods').glob('*.jar')}
+        if mods!={Path(n).name for n in record['files'] if n.startswith('mods/')}:
+            raise PackError('Unmanaged mod found; synchronize or resolve the conflict before launching.')
+        components=read_json(inside(root,inst/'mmc-pack.json'))['components']
+        versions={c['uid']:c['version'] for c in components}
+        if versions.get('net.minecraft')!=record['minecraft'] or versions.get('net.neoforged')!=record['neoforge']:
+            raise PackError('Profile loader differs from the installed pack.')
+        return record

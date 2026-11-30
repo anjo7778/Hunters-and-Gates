@@ -2,22 +2,13 @@ name: Hunter powers addon
 
 on:
   push:
-    branches: [main, 'feature/**']
-    paths:
-      - 'addon/**'
-      - 'tools/fetch_addon_dependencies.py'
-      - 'tools/collect_addon_results.py'
-      - 'tools/packlib.py'
-      - 'tests/**'
-      - 'manifest.json'
-      - 'pack.lock.json'
-      - 'overrides/**'
-      - '.github/workflows/powers.yml'
+    branches: [main, 'feature/**', 'release/huntersgates-v*']
   pull_request:
     paths:
       - 'addon/**'
       - 'tools/fetch_addon_dependencies.py'
       - 'tools/collect_addon_results.py'
+      - 'tools/publish_power_release.py'
       - 'tools/packlib.py'
       - 'tests/**'
       - 'manifest.json'
@@ -31,12 +22,16 @@ permissions:
 
 concurrency:
   group: hunter-powers-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/heads/release/') }}
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      artifact-id: ${{ steps.addon-artifact.outputs.artifact-id }}
+      sha256: ${{ steps.release-bundle.outputs.sha256 }}
+      size: ${{ steps.release-bundle.outputs.size }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -44,6 +39,9 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
+      - name: Validate exact release branch and addon version
+        if: startsWith(github.ref, 'refs/heads/release/')
+        run: python tools/publish_power_release.py validate-ref
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
@@ -61,11 +59,15 @@ jobs:
       - name: Collect scrubbed test evidence
         if: always()
         run: python tools/collect_addon_results.py
+      - name: Package verified first-party addon and checksums
+        id: release-bundle
+        run: python tools/publish_power_release.py package
       - name: Upload addon
+        id: addon-artifact
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: huntersgates-${{ github.sha }}
-          path: addon/build/libs/huntersgates-*.jar
+          path: addon/build/release/
           if-no-files-found: error
           retention-days: 7
       - name: Upload test results
@@ -76,3 +78,33 @@ jobs:
           path: test-results/powers/
           if-no-files-found: warn
           retention-days: 7
+
+  publish-prerelease:
+    needs: build-and-test
+    if: github.event_name == 'push' && github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/release/huntersgates-v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Download this successful build's exact addon artifact
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          artifact-ids: ${{ needs.build-and-test.outputs.artifact-id }}
+          path: addon/build/release/
+      - name: Verify and publish a new first-party prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA256: ${{ needs.build-and-test.outputs.sha256 }}
+          EXPECTED_SIZE: ${{ needs.build-and-test.outputs.size }}
+        run: >-
+          python tools/publish_power_release.py publish
+          --expected-sha256 "$EXPECTED_SHA256"
+          --expected-size "$EXPECTED_SIZE"

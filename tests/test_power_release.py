@@ -1,0 +1,272 @@
+from copy import deepcopy
+import hashlib
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+import urllib.parse
+import zipfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import publish_power_release as release
+
+
+VERSION = "0.2.0-alpha.1"
+SOURCE = "a" * 40
+MAIN = "b" * 40
+TREE = "c" * 40
+CLASS = b"\xca\xfe\xba\xbe\x00\x00\x00\x41fixture"
+METADATA = '''modLoader="javafml"
+[[mods]]
+modId="huntersgates"
+version="0.2.0-alpha.1"
+[[dependencies.huntersgates]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+[[dependencies.huntersgates]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.259,21.2)"
+[[dependencies.huntersgates]]
+modId="sololeveling"
+type="required"
+versionRange="[1.3.3]"
+'''
+
+
+def make_jar(extra=None, metadata=METADATA, bytecode=CLASS):
+    contents = {"META-INF/neoforge.mods.toml": metadata,
+                "com/huntersandgates/HuntersGates.class": bytecode}
+    contents.update(extra or {})
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream, "w") as jar:
+        for name, data in contents.items():
+            jar.writestr(name, data)
+    return stream.getvalue()
+
+
+class FakeGitHub:
+    """In-memory release API: tests never contact GitHub or publish anything."""
+    def __init__(self):
+        self.calls = []
+        self.release = None
+        self.tag = None
+        self.assets = {}
+        self.source_tree = self.main_tree = TREE
+        self.corrupt_upload = False
+
+    @property
+    def writes(self):
+        return [call for call in self.calls if call[0] != "GET"]
+
+    def request(self, method, path, **options):
+        self.calls.append((method, path, deepcopy(options)))
+        endpoint = path.removeprefix("/repos/" + release.REPOSITORY)
+        payload = options.get("payload", {})
+        if method == "GET":
+            if endpoint == "/git/ref/heads/main":
+                return {"object": {"type": "commit", "sha": MAIN}}
+            if endpoint == "/git/commits/" + SOURCE:
+                return {"tree": {"sha": self.source_tree}}
+            if endpoint == "/git/commits/" + MAIN:
+                return {"tree": {"sha": self.main_tree}}
+            if endpoint.startswith("/releases/tags/"):
+                return deepcopy(self.release)
+            if endpoint.startswith("/releases?"):
+                return [deepcopy(self.release)] if self.release else []
+            if endpoint.startswith("/git/ref/tags/"):
+                return deepcopy(self.tag)
+            if endpoint == "/releases/42/assets":
+                return list(deepcopy(self.assets).values())
+        elif method == "POST":
+            if endpoint == "/git/refs":
+                self.tag = {"object": {"type": "commit", "sha": payload["sha"]}}
+                return deepcopy(self.tag)
+            if endpoint == "/releases":
+                self.release = dict(payload, id=42)
+                return deepcopy(self.release)
+            if endpoint.startswith("/releases/42/assets?name="):
+                name = urllib.parse.parse_qs(urllib.parse.urlparse(endpoint).query)["name"][0]
+                data = options["data"]
+                asset = {"name": name, "state": "uploaded", "size": len(data),
+                         "digest": "sha256:" + ("0" * 64 if self.corrupt_upload else release.digest(data))}
+                self.assets[name] = asset
+                return deepcopy(asset)
+        elif method == "PATCH" and endpoint == "/releases/42":
+            self.release.update(payload)
+            return deepcopy(self.release)
+        raise AssertionError(f"Unexpected API request: {method} {endpoint}")
+
+
+class ReleaseTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        (self.root / "addon/build/libs").mkdir(parents=True)
+        (self.root / "addon/gradle.properties").write_text("mod_version=" + VERSION + "\n")
+        self.jar = make_jar()
+        self.filename = "huntersgates-" + VERSION + ".jar"
+        (self.root / "addon/build/libs" / self.filename).write_bytes(self.jar)
+        self.result_path = self.root / "test-results/powers/result.json"
+        self.result_path.parent.mkdir(parents=True)
+        self.result = {"commit": SOURCE, "unit_tests": {"status": "pass", "tests": 16, "failed": 0, "skipped": 0},
+                       "native_integration": {"status": "pass", "tests": 23, "failed": 0, "skipped": 0}}
+        self.result_path.write_text(json.dumps(self.result))
+        self.output = self.root / "bundle"
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def packaged(self):
+        record = release.package(self.root, self.output, SOURCE)
+        return release.verify_bundle(self.root, self.output, SOURCE, record["sha256"], record["size"])
+
+    def test_only_exact_version_release_push_can_publish(self):
+        env = {"GITHUB_ACTIONS": "true", "GITHUB_EVENT_NAME": "push", "GITHUB_REPOSITORY": release.REPOSITORY,
+               "GITHUB_SHA": SOURCE, "GITHUB_REF": "refs/heads/release/huntersgates-v" + VERSION}
+        release.publish_context(VERSION, SOURCE, env)
+        for key, value in (("GITHUB_REF", "refs/heads/feature/powers"),
+                           ("GITHUB_REF", "refs/heads/release/huntersgates-v9.9.9"),
+                           ("GITHUB_EVENT_NAME", "pull_request"),
+                           ("GITHUB_EVENT_NAME", "workflow_dispatch"),
+                           ("GITHUB_REPOSITORY", "someone/fork"), ("GITHUB_SHA", MAIN),
+                           ("GITHUB_ACTIONS", "false")):
+            with self.subTest(key=key, value=value), self.assertRaises(release.ReleaseError):
+                release.publish_context(VERSION, SOURCE, dict(env, **{key: value}))
+
+    def test_package_roundtrip_records_tested_source_and_reproducible_hash(self):
+        record, jar, checksums = self.packaged()
+        self.assertEqual(jar, self.jar)
+        self.assertEqual(record["source_sha"], SOURCE)
+        self.assertEqual(record["sha256"], hashlib.sha256(self.jar).hexdigest())
+        self.assertEqual(record["tests"], {"unit_tests": 16, "native_integration": 23})
+        self.assertEqual(checksums.decode(), record["sha256"] + "  " + self.filename + "\n")
+        with self.assertRaises(release.ReleaseError):
+            release.package(self.root, self.output, SOURCE)
+
+    def test_test_failures_missing_checks_and_skips_prevent_packaging(self):
+        for section, change in (("unit_tests", {"failed": 1}), ("native_integration", {"status": "not_run"}),
+                                ("native_integration", {"tests": 22}), ("unit_tests", {"skipped": 1})):
+            result = deepcopy(self.result)
+            result[section].update(change)
+            self.result_path.write_text(json.dumps(result))
+            with self.subTest(section=section, change=change), self.assertRaises(release.ReleaseError):
+                release.package(self.root, self.output, SOURCE)
+            self.assertFalse(self.output.exists())
+
+    def test_stale_or_unattributed_test_reports_cannot_authorize_a_release(self):
+        for commit in (MAIN, None):
+            self.result_path.write_text(json.dumps(dict(self.result, commit=commit)))
+            with self.subTest(commit=commit), self.assertRaises(release.ReleaseError):
+                release.package(self.root, self.output, SOURCE)
+            self.assertFalse(self.output.exists())
+
+    def test_archive_rejects_vendor_code_test_mod_and_embedded_dependency(self):
+        for name in ("net/solocraft/Foreign.class", "com/huntersandgates/test/Fixture.class",
+                     "META-INF/jarjar/dependency.jar", "assets/huntersgates/dependency.jar",
+                     "../escape.class", "com\\huntersandgates\\Other.class"):
+            with self.subTest(name=name), self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar({name: CLASS}), VERSION)
+
+    def test_archive_rejects_wrong_version_mod_dependency_and_bytecode(self):
+        for metadata in (METADATA.replace(VERSION, "9.9.9"),
+                         METADATA.replace('modId="huntersgates"', 'modId="foreign"', 1),
+                         METADATA.replace('[1.3.3]', '[1.2.0]'),
+                         METADATA + '\n[[mods]]\nmodId="huntersgates_test"\nversion="1"\n'):
+            with self.subTest(metadata=metadata), self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar(metadata=metadata), VERSION)
+        with self.assertRaises(release.ReleaseError):
+            release.inspect_jar(make_jar(bytecode=CLASS[:7] + b"\x3d" + CLASS[8:]), VERSION)
+
+    def test_downloaded_artifact_tampering_cannot_replace_build_job_digest(self):
+        record, _, _ = self.packaged()
+        modified = make_jar({"assets/huntersgates/changed.txt": "changed"})
+        (self.output / self.filename).write_bytes(modified)
+        record.update(size=len(modified), sha256=release.digest(modified))
+        (self.output / release.RECEIPT).write_text(json.dumps(record))
+        (self.output / release.CHECKSUMS).write_text(record["sha256"] + "  " + self.filename + "\n")
+        with self.assertRaises(release.ReleaseError):
+            release.verify_bundle(self.root, self.output, SOURCE, release.digest(self.jar), len(self.jar))
+
+    def test_unexpected_artifact_file_and_source_substitution_are_rejected(self):
+        record, _, _ = self.packaged()
+        with self.assertRaises(release.ReleaseError):
+            release.verify_bundle(self.root, self.output, MAIN, record["sha256"], record["size"])
+        (self.output / "third-party.jar").write_bytes(b"extra")
+        with self.assertRaises(release.ReleaseError):
+            release.verify_bundle(self.root, self.output, SOURCE, record["sha256"], record["size"])
+
+    def test_success_creates_exact_tag_draft_and_only_two_verified_assets(self):
+        record, jar, checksums = self.packaged()
+        client = FakeGitHub()
+        pin = release.publish_verified(client, record, jar, checksums)
+        self.assertEqual(client.tag["object"]["sha"], SOURCE)
+        create = next(call for call in client.writes if call[1].endswith("/releases"))
+        self.assertTrue(create[2]["payload"]["draft"])
+        self.assertTrue(create[2]["payload"]["prerelease"])
+        self.assertEqual(create[2]["payload"]["target_commitish"], SOURCE)
+        self.assertEqual(set(client.assets), {self.filename, release.CHECKSUMS})
+        self.assertEqual(client.writes[-1][0], "PATCH")
+        self.assertFalse(client.release["draft"])
+        self.assertEqual(pin["sha256"], record["sha256"])
+        self.assertEqual(pin["url"], f"https://github.com/{release.REPOSITORY}/releases/download/{record['tag']}/{self.filename}")
+
+    def test_source_tree_must_match_reviewed_main_before_any_write(self):
+        record, jar, checksums = self.packaged()
+        client = FakeGitHub()
+        client.source_tree = "d" * 40
+        with self.assertRaises(release.ReleaseError):
+            release.publish_verified(client, record, jar, checksums)
+        self.assertEqual(client.writes, [])
+
+    def test_published_versions_and_differently_targeted_tags_are_never_changed(self):
+        record, jar, checksums = self.packaged()
+        for published in (True, False):
+            client = FakeGitHub()
+            if published:
+                client.release = {"id": 42, "tag_name": record["tag"], "draft": False}
+            else:
+                client.tag = {"object": {"type": "commit", "sha": MAIN}}
+            with self.subTest(published=published), self.assertRaises(release.ReleaseError):
+                release.publish_verified(client, record, jar, checksums)
+            self.assertEqual(client.writes, [])
+
+    def test_asset_digest_failure_leaves_only_an_unpublished_draft(self):
+        record, jar, checksums = self.packaged()
+        client = FakeGitHub()
+        client.corrupt_upload = True
+        with self.assertRaises(release.ReleaseError):
+            release.publish_verified(client, record, jar, checksums)
+        self.assertTrue(client.release["draft"])
+        self.assertFalse(any(call[0] == "PATCH" for call in client.calls))
+
+    def test_matching_interrupted_draft_resumes_without_replacing_existing_asset(self):
+        record, jar, checksums = self.packaged()
+        client = FakeGitHub()
+        client.tag = {"object": {"type": "commit", "sha": SOURCE}}
+        client.release = {"id": 42, "tag_name": record["tag"], "draft": True, "prerelease": True,
+                          "target_commitish": SOURCE, "body": release.release_body(record)}
+        client.assets[self.filename] = {"name": self.filename, "state": "uploaded", "size": len(jar),
+                                        "digest": "sha256:" + release.digest(jar)}
+        release.publish_verified(client, record, jar, checksums)
+        self.assertEqual([call[0] for call in client.writes], ["POST", "PATCH"])
+        self.assertIn("?name=SHA256SUMS", client.writes[0][1])
+
+    def test_draft_with_wrong_or_extra_assets_is_not_published_or_overwritten(self):
+        record, jar, checksums = self.packaged()
+        for name in (self.filename, "unexpected.jar"):
+            client = FakeGitHub()
+            client.tag = {"object": {"type": "commit", "sha": SOURCE}}
+            client.release = {"id": 42, "tag_name": record["tag"], "draft": True, "prerelease": True,
+                              "target_commitish": SOURCE, "body": release.release_body(record)}
+            client.assets[name] = {"name": name, "state": "uploaded", "size": len(jar), "digest": "sha256:" + "0" * 64}
+            with self.subTest(name=name), self.assertRaises(release.ReleaseError):
+                release.publish_verified(client, record, jar, checksums)
+            self.assertEqual(client.writes, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

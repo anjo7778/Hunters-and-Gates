@@ -1,0 +1,310 @@
+"""Package a tested first-party addon and publish a new immutable version via CI."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import io
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import sys
+import tomllib
+import urllib.error
+import urllib.parse
+import urllib.request
+import zipfile
+
+
+REPOSITORY = "anjo7778/Hunters-and-Gates"
+MOD_ID = "huntersgates"
+CHECKSUMS = "SHA256SUMS"
+RECEIPT = "release.json"
+MAX_JAR = 20 * 1024 * 1024
+SHA = re.compile(r"[a-f0-9]{40}")
+DIGEST = re.compile(r"[a-f0-9]{64}")
+VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?")
+
+
+class ReleaseError(RuntimeError):
+    pass
+
+
+def digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def version_at(root: Path) -> str:
+    values = re.findall(r"^mod_version=(\S+)\s*$", (root / "addon/gradle.properties").read_text(), re.M)
+    if len(values) != 1 or not VERSION.fullmatch(values[0]):
+        raise ReleaseError("Expected one safe addon mod_version.")
+    return values[0]
+
+
+def release_ref(version: str, ref: str) -> str:
+    tag = "huntersgates-v" + version
+    if ref != "refs/heads/release/" + tag:
+        raise ReleaseError("Release branch must be release/huntersgates-v<addon mod_version>.")
+    return tag
+
+
+def publish_context(version: str, source_sha: str, environment: dict[str, str]) -> None:
+    if (environment.get("GITHUB_ACTIONS") != "true"
+            or environment.get("GITHUB_EVENT_NAME") != "push"
+            or environment.get("GITHUB_REPOSITORY") != REPOSITORY
+            or environment.get("GITHUB_SHA") != source_sha
+            or not SHA.fullmatch(source_sha)):
+        raise ReleaseError("Publishing requires this repository's exact release-branch push context.")
+    release_ref(version, environment.get("GITHUB_REF", ""))
+
+
+def inspect_jar(data: bytes, version: str) -> None:
+    """Allow only our production classes, metadata and namespaced resources."""
+    if not 0 < len(data) <= MAX_JAR:
+        raise ReleaseError("Unexpected addon JAR size.")
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as jar:
+            entries = jar.infolist()
+            if len(entries) > 10000 or sum(entry.file_size for entry in entries) > 100 * 1024 * 1024:
+                raise ReleaseError("Oversized addon archive.")
+            seen = set()
+            for entry in entries:
+                name = entry.filename
+                path = PurePosixPath(name.rstrip("/"))
+                if (not name or "\\" in name or ":" in name or path.is_absolute()
+                        or any(part in {"", ".", ".."} for part in name.rstrip("/").split("/"))
+                        or name.lower() in seen or ((entry.external_attr >> 16) & 0o170000) == 0o120000):
+                    raise ReleaseError("Unsafe or duplicate addon archive entry.")
+                seen.add(name.lower())
+                if entry.is_dir():
+                    continue
+                if name.endswith(".class"):
+                    if not name.startswith("com/huntersandgates/") or name.startswith("com/huntersandgates/test/"):
+                        raise ReleaseError("Production JAR contains test or third-party classes.")
+                    header = jar.read(name)[:8]
+                    if len(header) != 8 or header[:4] != b"\xca\xfe\xba\xbe" or int.from_bytes(header[6:8], "big") != 65:
+                        raise ReleaseError("Expected Java 21 addon bytecode.")
+                elif name not in {"META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta"}:
+                    if not name.startswith(("assets/huntersgates/", "data/huntersgates/")) or name.lower().endswith(".jar"):
+                        raise ReleaseError("Production JAR contains an unexpected bundled file.")
+            if "com/huntersandgates/huntersgates.class" not in seen:
+                raise ReleaseError("Production addon entrypoint is missing.")
+            metadata = tomllib.loads(jar.read("META-INF/neoforge.mods.toml").decode("utf-8"))
+    except (zipfile.BadZipFile, KeyError, UnicodeError, tomllib.TOMLDecodeError) as error:
+        raise ReleaseError("Invalid NeoForge addon archive or metadata.") from error
+    mods = metadata.get("mods", [])
+    if (metadata.get("modLoader") != "javafml" or len(mods) != 1
+            or mods[0].get("modId") != MOD_ID or mods[0].get("version") != version):
+        raise ReleaseError("Addon metadata does not match the sole expected mod and version.")
+    dependencies = {item.get("modId"): item for item in metadata.get("dependencies", {}).get(MOD_ID, [])}
+    for mod, expected in {"minecraft": "[1.21.1]", "neoforge": "[21.1.259,21.2)", "sololeveling": "[1.3.3]"}.items():
+        if dependencies.get(mod, {}).get("type") != "required" or dependencies[mod].get("versionRange") != expected:
+            raise ReleaseError("Addon metadata does not match the tested native dependency versions.")
+
+
+def verified_results(path: Path, source_sha: str) -> dict:
+    result = json.loads(path.read_text())
+    if result.get("commit") != source_sha:
+        raise ReleaseError("Test evidence must belong to the exact source commit being packaged.")
+    for name, minimum in (("unit_tests", 16), ("native_integration", 23)):
+        suite = result.get(name, {})
+        if (suite.get("status") != "pass" or type(suite.get("tests")) is not int
+                or suite["tests"] < minimum or suite.get("failed") != 0 or suite.get("skipped") != 0):
+            raise ReleaseError("Both complete unit and native test suites must pass before packaging.")
+    return {name: result[name]["tests"] for name in ("unit_tests", "native_integration")}
+
+
+def package(root: Path, output: Path, source_sha: str) -> dict:
+    if not SHA.fullmatch(source_sha):
+        raise ReleaseError("A full source commit SHA is required.")
+    version = version_at(root)
+    filename = f"{MOD_ID}-{version}.jar"
+    data = (root / "addon/build/libs" / filename).read_bytes()
+    inspect_jar(data, version)
+    record = {"schema": 1, "repository": REPOSITORY, "source_sha": source_sha,
+              "version": version, "tag": "huntersgates-v" + version, "filename": filename,
+              "size": len(data), "sha256": digest(data),
+              "tests": verified_results(root / "test-results/powers/result.json", source_sha)}
+    if output.exists() and any(output.iterdir()):
+        raise ReleaseError("Packaging destination must be empty; stale artifacts are not reused.")
+    output.mkdir(parents=True, exist_ok=True)
+    (output / filename).write_bytes(data)
+    (output / CHECKSUMS).write_text(f"{record['sha256']}  {filename}\n", encoding="ascii")
+    (output / RECEIPT).write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    return record
+
+
+def verify_bundle(root: Path, folder: Path, source_sha: str, expected_sha256: str, expected_size: int) -> tuple[dict, bytes, bytes]:
+    """Recheck against independent build-job outputs, not just bundled checksums."""
+    version = version_at(root)
+    record = json.loads((folder / RECEIPT).read_text())
+    filename = f"{MOD_ID}-{version}.jar"
+    if {p.name for p in folder.iterdir()} != {filename, CHECKSUMS, RECEIPT} or any(p.is_symlink() or not p.is_file() for p in folder.iterdir()):
+        raise ReleaseError("Only the verified addon, checksum and build receipt may be published.")
+    if (not SHA.fullmatch(source_sha) or not DIGEST.fullmatch(expected_sha256)
+            or record.get("schema") != 1 or record.get("repository") != REPOSITORY
+            or record.get("source_sha") != source_sha or record.get("version") != version
+            or record.get("tag") != "huntersgates-v" + version or record.get("filename") != filename
+            or record.get("sha256") != expected_sha256 or record.get("size") != expected_size):
+        raise ReleaseError("Downloaded artifact does not match the tested source and build outputs.")
+    data = (folder / filename).read_bytes()
+    checksums = (folder / CHECKSUMS).read_bytes()
+    if (len(data) != expected_size or digest(data) != expected_sha256
+            or checksums != f"{expected_sha256}  {filename}\n".encode("ascii")):
+        raise ReleaseError("Downloaded addon checksum or size mismatch.")
+    inspect_jar(data, version)
+    return record, data, checksums
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+class GitHub:
+    def __init__(self, token: str):
+        if not token:
+            raise ReleaseError("The publication job token is missing.")
+        self.token = token
+        self.opener = urllib.request.build_opener(_NoRedirect())
+
+    def request(self, method: str, path: str, *, payload=None, data=None, upload=False, missing=False):
+        host = "uploads.github.com" if upload else "api.github.com"
+        if not path.startswith("/repos/" + REPOSITORY + "/"):
+            raise ReleaseError("Release API request is outside the fixed project.")
+        headers = {"Accept": "application/vnd.github+json", "Authorization": "Bearer " + self.token,
+                   "X-GitHub-Api-Version": "2026-03-10", "User-Agent": "huntersgates-release"}
+        if payload is not None:
+            data = json.dumps(payload).encode()
+            headers["Content-Type"] = "application/json"
+        elif data is not None:
+            headers["Content-Type"] = "application/octet-stream"
+        request = urllib.request.Request("https://" + host + path, data=data, headers=headers, method=method)
+        try:
+            with self.opener.open(request, timeout=60) as response:
+                body = response.read(2 * 1024 * 1024 + 1)
+                if len(body) > 2 * 1024 * 1024:
+                    raise ReleaseError("Unexpectedly large release API response.")
+                return json.loads(body)
+        except urllib.error.HTTPError as error:
+            if missing and error.code == 404:
+                return None
+            raise ReleaseError(f"GitHub release request failed with HTTP {error.code}; no published version is overwritten.") from error
+        except urllib.error.URLError as error:
+            raise ReleaseError("GitHub release service could not be reached.") from error
+
+
+def release_body(record: dict) -> str:
+    return (f"Hunter powers {record['version']} for Minecraft 1.21.1, NeoForge 21.1.259 and SLR 1.3.3.\n\n"
+            f"Source commit: `{record['source_sha']}`\n\n"
+            f"SHA-256: `{record['sha256']}`\n\nSize: {record['size']} bytes.\n\n"
+            f"Passed {record['tests']['unit_tests']} unit tests and {record['tests']['native_integration']} native Minecraft GameTests. "
+            "Client visuals require separate acceptance testing.\n\n"
+            "This download contains only the Hunters & Gates addon. Its third-party dependencies are separate downloads.")
+
+
+def publish_verified(client: GitHub, record: dict, jar: bytes, checksums: bytes) -> dict:
+    """Create or finish our matching draft; never edit a published release or tag."""
+    base = "/repos/" + REPOSITORY
+    tag = record["tag"]
+    main_ref = client.request("GET", base + "/git/ref/heads/main")
+    main_sha = main_ref.get("object", {}).get("sha", "")
+    if main_ref.get("object", {}).get("type") != "commit" or not SHA.fullmatch(main_sha):
+        raise ReleaseError("Cannot verify the reviewed main branch.")
+    source = client.request("GET", base + "/git/commits/" + record["source_sha"])
+    main = client.request("GET", base + "/git/commits/" + main_sha)
+    source_tree = source.get("tree", {}).get("sha", "")
+    if not SHA.fullmatch(source_tree) or source_tree != main.get("tree", {}).get("sha"):
+        raise ReleaseError("Release source tree must match current main before publication.")
+    release = client.request("GET", base + "/releases/tags/" + tag, missing=True)
+    # Include drafts even on API installations where lookup-by-tag only finds published releases.
+    if release is None:
+        for page in range(1, 101):
+            releases = client.request("GET", base + f"/releases?per_page=100&page={page}")
+            release = next((item for item in releases if item.get("tag_name") == tag), None)
+            if release is not None or len(releases) < 100:
+                break
+        else:
+            raise ReleaseError("Release history exceeds the bounded lookup limit.")
+    expected_body = release_body(record)
+    if release is not None and (release.get("draft") is not True
+                                or release.get("prerelease") is not True
+                                or release.get("target_commitish") != record["source_sha"]
+                                or release.get("body") != expected_body):
+        raise ReleaseError("This version already exists or its draft differs; published versions cannot be overwritten.")
+    ref = client.request("GET", base + "/git/ref/tags/" + tag, missing=True)
+    if ref is not None and (ref.get("object", {}).get("type") != "commit"
+                            or ref.get("object", {}).get("sha") != record["source_sha"]):
+        # Annotated or differently targeted tags are deliberately not repointed.
+        raise ReleaseError("Existing release tag does not point directly at the tested source commit.")
+    if ref is None:
+        client.request("POST", base + "/git/refs", payload={"ref": "refs/tags/" + tag, "sha": record["source_sha"]})
+    if release is None:
+        release = client.request("POST", base + "/releases", payload={
+            "tag_name": tag, "target_commitish": record["source_sha"],
+            "name": "Hunters & Gates " + record["version"], "body": expected_body,
+            "draft": True, "prerelease": True, "make_latest": "false"})
+    release_id = release.get("id")
+    if type(release_id) is not int or release_id <= 0:
+        raise ReleaseError("Invalid draft release identifier.")
+    assets_path = base + f"/releases/{release_id}/assets"
+    expected = {record["filename"]: jar, CHECKSUMS: checksums}
+    assets = client.request("GET", assets_path)
+    if len({asset.get("name") for asset in assets}) != len(assets) or any(asset.get("name") not in expected for asset in assets):
+        raise ReleaseError("Draft contains unexpected assets; nothing will be overwritten.")
+    existing = {asset["name"]: asset for asset in assets}
+    for name, data in expected.items():
+        asset = existing.get(name)
+        if asset is None:
+            asset = client.request("POST", assets_path + "?name=" + urllib.parse.quote(name, safe=""), data=data, upload=True)
+        if (asset.get("name") != name or asset.get("state") != "uploaded"
+                or asset.get("size") != len(data) or asset.get("digest") != "sha256:" + digest(data)):
+            raise ReleaseError("Release asset hash/size verification failed; draft remains unpublished.")
+    published = client.request("PATCH", base + f"/releases/{release_id}", payload={"draft": False, "prerelease": True, "make_latest": "false"})
+    if published.get("draft") is not False or published.get("tag_name") != tag or published.get("prerelease") is not True:
+        raise ReleaseError("Release publication response did not match the requested prerelease.")
+    return {"name": "Hunters & Gates powers", "repository": REPOSITORY, "modId": MOD_ID,
+            "version": record["version"], "tag": tag, "filename": record["filename"],
+            "url": f"https://github.com/{REPOSITORY}/releases/download/{tag}/{record['filename']}",
+            "size": record["size"], "sha256": record["sha256"], "side": "both"}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=("validate-ref", "package", "publish"))
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--artifact-dir", type=Path)
+    parser.add_argument("--source-sha", default=os.environ.get("GITHUB_SHA", ""))
+    parser.add_argument("--expected-sha256")
+    parser.add_argument("--expected-size", type=int)
+    args = parser.parse_args()
+    root = args.root.resolve()
+    version = version_at(root)
+    if args.command == "validate-ref":
+        print(release_ref(version, os.environ.get("GITHUB_REF", "")))
+        return
+    folder = args.artifact_dir or root / "addon/build/release"
+    if args.command == "package":
+        record = package(root, folder, args.source_sha)
+        if output := os.environ.get("GITHUB_OUTPUT"):
+            with open(output, "a", encoding="utf-8") as stream:
+                for name in ("version", "filename", "size", "sha256"):
+                    stream.write(f"{name}={record[name]}\n")
+        print(json.dumps(record, indent=2))
+    else:
+        publish_context(version, args.source_sha, dict(os.environ))
+        record, jar, checksums = verify_bundle(root, folder, args.source_sha, args.expected_sha256 or "", args.expected_size)
+        pin = publish_verified(GitHub(os.environ.get("GH_TOKEN", "")), record, jar, checksums)
+        text = json.dumps({"first_party": [pin]}, indent=2)
+        print(text)
+        if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(summary, "a", encoding="utf-8") as stream:
+                stream.write("### Published first-party prerelease\n\n```json\n" + text + "\n```\n")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ReleaseError, OSError, ValueError) as error:
+        print("Release stopped: " + str(error), file=sys.stderr)
+        sys.exit(1)

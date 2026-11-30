@@ -75,6 +75,28 @@ class PackTests(unittest.TestCase):
     def test_logs_scrub_common_private_values(self):
         s=scrub('access_token=secret person@example.com C:\\Users\\personal\\file 192.168.1.2 12345678-1234-1234-1234-123456789abc')
         for secret in ('=secret','person@example','personal','192.168','12345678'):self.assertNotIn(secret,s)
+    def test_runtime_tutorial_progress_survives_sync(self):
+        self.sync();inst=self.root/'prism/instances/MTS-Hunters-and-Gates'
+        tutorial=inst/'.minecraft/config/sls-tutorial.properties';tutorial.write_bytes(b'completedChapters=personal-progress')
+        fixture(self.source,'0.1.1',b'updated');self.sync('b'*40)
+        self.assertEqual(tutorial.read_bytes(),b'completedChapters=personal-progress')
+        self.assertEqual(p.verify_installed(self.root)['commit'],'b'*40)
+    def test_interrupted_transaction_recovers_before_launch(self):
+        self.sync();inst=self.root/'prism/instances/MTS-Hunters-and-Gates'
+        tx=self.root/'backups'/('f'*32);tx.mkdir()
+        p.atomic(tx/'config/example.toml',b'initial')
+        p.atomic(tx/'previous-meta.json',(inst/'.mts-pack.json').read_bytes())
+        p.atomic(tx/'mmc-pack.json',(inst/'mmc-pack.json').read_bytes())
+        p.write_json(tx/'transaction.json',{'files':{'config/example.toml':True},'had_meta':True,'had_loader':True,'had_config':True})
+        p.write_json(self.root/'pending.json',{'backup':tx.name})
+        (inst/'.minecraft/config/example.toml').write_bytes(b'interrupted update')
+        p.verify_installed(self.root)
+        self.assertEqual((inst/'.minecraft/config/example.toml').read_bytes(),b'initial')
+        self.assertFalse((self.root/'pending.json').exists())
+    def test_missing_owned_jar_blocks_launch(self):
+        self.sync();p.verify_installed(self.root)
+        (self.root/'prism/instances/MTS-Hunters-and-Gates/.minecraft/mods/fixture.jar').unlink()
+        with self.assertRaises(p.PackError):p.verify_installed(self.root)
 
 
 if __name__=='__main__':unittest.main()

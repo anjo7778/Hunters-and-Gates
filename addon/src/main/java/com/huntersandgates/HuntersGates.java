@@ -20,6 +20,7 @@ public final class HuntersGates {
     public HuntersGates(IEventBus modBus) {
         PowerProfiles.ATTACHMENTS.register(modBus);
         PowerEntities.TYPES.register(modBus);
+        com.huntersandgates.equipment.EquipmentContent.register(modBus);
         com.huntersandgates.entity.PowerSounds.SOUNDS.register(modBus);
         modBus.addListener(this::commonSetup);
         modBus.addListener(com.huntersandgates.policy.network.PowerPolicyNetwork::register);

@@ -1,0 +1,29 @@
+import json
+import unittest
+from pathlib import Path
+
+RES = Path(__file__).resolve().parents[1] / "addon" / "src" / "main" / "resources"
+DATA = RES / "data" / "huntersgates"
+
+class EquipmentCatalogTests(unittest.TestCase):
+    def test_stable_catalog_and_disabled_acquisition(self):
+        catalog = json.loads((DATA / "equipment" / "catalog.json").read_text())
+        self.assertEqual(len({m["id"] for m in catalog["materials"]}), len(catalog["materials"]))
+        self.assertEqual(catalog["native_crystals"], ["sololeveling:mana_crystal_" + r for r in "edcbas"])
+        for material in catalog["materials"]:
+            self.assertTrue(set(material["grades"]).issubset(catalog["rank_order"]))
+        for flag in ["worldgen_enabled", "gate_rewards_enabled", "rank_enforcement_enabled", "unique_ownership_enabled"]:
+            self.assertFalse(catalog[flag])
+        for item in catalog["items"]:
+            self.assertIn(item["grade"], catalog["rank_order"])
+            self.assertIn(item["rarity"], catalog["rarities"])
+            self.assertEqual(item["effects"], [])
+            name = item["id"].split(":")[1]
+            self.assertTrue((RES / "assets" / "huntersgates" / "models" / "item" / (name + ".json")).is_file())
+    def test_crystal_recipe_consumes_native_input(self):
+        recipe = json.loads((DATA / "recipe" / "resonance_crystal.json").read_text())
+        self.assertIn({"item": "sololeveling:mana_crystal_c"}, recipe["ingredients"])
+        self.assertEqual(recipe["result"], {"id": "huntersgates:resonance_crystal", "count": 1})
+
+if __name__ == "__main__":
+    unittest.main()

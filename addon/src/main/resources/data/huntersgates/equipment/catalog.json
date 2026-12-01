@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "status": "experimental",
+  "rank_order": [
+    "E",
+    "D",
+    "C",
+    "B",
+    "A",
+    "S",
+    "SS",
+    "SSS",
+    "EX",
+    "X",
+    "OMEGA",
+    "GOD"
+  ],
+  "rarities": [
+    "COMMON",
+    "UNCOMMON",
+    "RARE",
+    "EPIC",
+    "LEGENDARY",
+    "MYTHICAL",
+    "UNIQUE",
+    "DIVINE"
+  ],
+  "native_crystals": [
+    "sololeveling:mana_crystal_e",
+    "sololeveling:mana_crystal_d",
+    "sololeveling:mana_crystal_c",
+    "sololeveling:mana_crystal_b",
+    "sololeveling:mana_crystal_a",
+    "sololeveling:mana_crystal_s"
+  ],
+  "materials": [
+    {
+      "id": "mana_iron",
+      "grades": [
+        "E",
+        "D"
+      ],
+      "status": "native_equivalent_review",
+      "role": "basic reinforced equipment"
+    },
+    {
+      "id": "argentite",
+      "grades": [
+        "D",
+        "C"
+      ],
+      "status": "prototype_registered",
+      "ore": "huntersgates:argentite_ore",
+      "raw": "huntersgates:raw_argentite",
+      "refined": "huntersgates:argentite_ingot",
+      "role": "light conductive metal",
+      "acquisition": "creative_or_command_only"
+    },
+    {
+      "id": "mithril",
+      "grades": [
+        "C",
+        "B"
+      ],
+      "status": "planned",
+      "role": "agility"
+    },
+    {
+      "id": "adamantite",
+      "grades": [
+        "B",
+        "A"
+      ],
+      "status": "planned",
+      "role": "heavy defense"
+    },
+    {
+      "id": "orichalcum",
+      "grades": [
+        "A",
+        "S"
+      ],
+      "status": "planned",
+      "role": "magical conductivity"
+    },
+    {
+      "id": "aetherium",
+      "grades": [
+        "S",
+        "SS"
+      ],
+      "status": "planned",
+      "role": "mana efficiency"
+    },
+    {
+      "id": "abyssium",
+      "grades": [
+        "SS",
+        "SSS"
+      ],
+      "status": "planned",
+      "role": "absorption"
+    },
+    {
+      "id": "astralite",
+      "grades": [
+        "SSS",
+        "EX"
+      ],
+      "status": "planned",
+      "role": "spatial properties"
+    },
+    {
+      "id": "voidsteel",
+      "grades": [
+        "EX",
+        "X"
+      ],
+      "status": "planned",
+      "role": "supernatural resistance"
+    },
+    {
+      "id": "primordium",
+      "grades": [
+        "X",
+        "OMEGA"
+      ],
+      "status": "planned",
+      "role": "endgame forging"
+    },
+    {
+      "id": "divine_alloy",
+      "grades": [
+        "GOD"
+      ],
+      "status": "planned",
+      "role": "exceptional artifacts"
+    }
+  ],
+  "items": [
+    {
+      "id": "huntersgates:argentite_sword",
+      "kind": "weapon",
+      "grade": "D",
+      "rarity": "COMMON",
+      "status": "prototype_registered",
+      "moveset": "vanilla_sword_pending_epic_fight_validation",
+      "effects": []
+    },
+    {
+      "id": "huntersgates:resonance_crystal",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": []
+    }
+  ],
+  "worldgen_enabled": false,
+  "gate_rewards_enabled": false,
+  "rank_enforcement_enabled": false,
+  "unique_ownership_enabled": false
+}

@@ -1,0 +1,63 @@
+package com.huntersandgates.equipment;
+
+import com.huntersandgates.HuntersGates;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/** First experimental material family. No worldgen, rewards, wallets or power ownership. */
+public final class EquipmentContent {
+    private static final DeferredRegister<Block> BLOCKS =
+        DeferredRegister.create(Registries.BLOCK, HuntersGates.ID);
+    private static final DeferredRegister<Item> ITEMS =
+        DeferredRegister.create(Registries.ITEM, HuntersGates.ID);
+
+    public static final DeferredHolder<Block, Block> ARGENTITE_ORE = BLOCKS.register(
+        "argentite_ore", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_IRON_ORE)));
+    public static final DeferredHolder<Item, BlockItem> ARGENTITE_ORE_ITEM = ITEMS.register(
+        "argentite_ore", () -> new BlockItem(ARGENTITE_ORE.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, Item> RAW_ARGENTITE = ITEMS.register(
+        "raw_argentite", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> ARGENTITE_INGOT = ITEMS.register(
+        "argentite_ingot", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, Item> RESONANCE_CRYSTAL = ITEMS.register(
+        "resonance_crystal", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    private static final Tier ARGENTITE_TIER = new Tier() {
+        @Override public TagKey<Block> getIncorrectBlocksForDrops() { return BlockTags.INCORRECT_FOR_IRON_TOOL; }
+        @Override public int getUses() { return 320; }
+        @Override public float getSpeed() { return 6.0F; }
+        @Override public float getAttackDamageBonus() { return 2.0F; }
+        @Override public int getEnchantmentValue() { return 16; }
+        @Override public Ingredient getRepairIngredient() { return Ingredient.of(ARGENTITE_INGOT.get()); }
+    };
+    public static final DeferredHolder<Item, SwordItem> ARGENTITE_SWORD = ITEMS.register(
+        "argentite_sword", () -> new SwordItem(ARGENTITE_TIER,
+            new Item.Properties().attributes(SwordItem.createAttributes(ARGENTITE_TIER, 3, -2.4F))));
+
+    public static void register(IEventBus bus) {
+        BLOCKS.register(bus);
+        ITEMS.register(bus);
+        bus.addListener(EquipmentContent::creativeTabs);
+    }
+
+    private static void creativeTabs(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey().equals(CreativeModeTabs.NATURAL_BLOCKS)) event.accept(ARGENTITE_ORE_ITEM.get());
+        if (event.getTabKey().equals(CreativeModeTabs.INGREDIENTS)) {
+            event.accept(RAW_ARGENTITE.get());
+            event.accept(ARGENTITE_INGOT.get());
+            event.accept(RESONANCE_CRYSTAL.get());
+        }
+        if (event.getTabKey().equals(CreativeModeTabs.COMBAT)) event.accept(ARGENTITE_SWORD.get());
+    }
+
+    private EquipmentContent() {}
+}

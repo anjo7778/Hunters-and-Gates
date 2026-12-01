@@ -206,12 +206,69 @@ bounds, texture-consistent tint, geometry budget and distinct frames.
 This correction awaits native retesting and screenshot review. No new
 third-party artwork, gameplay logic or managed pack settings are added.
 
-### Verified model-fit baseline
+## Verified native model alignment and expanded portal styles
 
-Run 46670959904 passed the ordinary full native client with 382 checks
-and 57 screenshots. The actual native portal selected portalgate2.png,
-used 720 vertices, measured model half-width 3.96875 and half-height 4.0,
-and fitted a plane-aligned blue rim. The screenshot confirms alignment;
-its outer edge is subtle. This promoted candidate retains that exact fit
-and color behavior. The expanded brighter rim and additional native
-portal variants are separate experiments, not part of this promotion.
+Run 46670959904 at 4c5a2836 passed 382 native checks and 57 screenshots.
+The actual native blue portal measured 720 rendered vertices, half-width
+3.96875 and half-height 4.0, with a native-plane fit and selected
+sololeveling:textures/entities/portalgate2.png tint. Screenshot inspection
+confirmed the centered fit but a subtle rim. Inspection of the existing
+original 64px rim mask shows its brightest band at approximately 82% of
+its extent; the new 1.22 scale places that band near the model's outer
+edge. The rim core is lifted 18% toward white, sparks 36%, retaining native
+hue and the 0/1/5/9 quad budgets. The independent native framebuffer
+comparison now requires changed chromatic outer pixels, not a generic
+scene hash or blue count. The RedGateEntity class does not itself disclose
+a gate's actual type or rank.
+
+The next candidate includes exact ordinary Portal1Entity and DatapackGateEntity
+renderer pairs, verified through their actual registered entities in the
+isolated world. It requires independent Low and High screenshots, native
+geometry and texture receipts and removal for each; unknown renderers are
+excluded. The red-gate fixture also checks synchronized invisibility and
+actual opaque-wall occlusion, then restoration. No private names, hidden
+rank, entry or dungeon logic is consulted. Real Omega and stability still
+require a disclosed authoritative provider field, not a purple texture.
+The expanded candidate is not yet verified. No managed profile is changed.
+
+### Expanded portal preflight correction
+
+Run 46673040464 passed the focused donor audit but its plain JVM unit job
+failed to compile NativePortalFitTest, because the standalone geometry tests
+intentionally do not include Minecraft classes. The fit now uses the existing
+pure EffectMesh.Point kernel; only the native adapter converts Vec3 inputs
+and output coordinates at the renderer boundary. No fit thresholds, frame
+checks or provider state rules are relaxed. The exact audit confirms that
+DatapackGateEntity extends Portal1Entity and that a separate
+DatapackGateRenderer class is absent in the pinned SLR artifact. The
+allowlist and independent evidence verifier therefore no longer accept
+that nonexistent renderer. Focused GateOpener/registry call-site audit is
+expanded to identify the real registered datapack entity. Native tests
+still must execute the real registered portal variants; a passing audit or
+unit job cannot substitute for the full rendered-client result.
+
+### Expanded baseline passes; active renderer promotion
+
+The corrected pure geometry unit job, gate ABI audit and full native
+baseline passed 46683005654 (06d69874): 414 checks and 61 screenshots.
+The three actual native models produced 3,599 / 585 / 582 changed
+outer-effect samples respectively. The red gate measures roughly 8 x 8
+blocks; ordinary and datapack models measure roughly 4 x 4. All three
+use their actual native texture and plane; visibility, opaque-wall
+occlusion, resumption and removal passed. Direct screenshot review shows
+centered rims on each full model. No hidden rank is revealed.
+
+The earlier unified provider promotion run 46683210652 passed ordinary,
+Iris-off and native Veil but Complementary timed out waiting for the
+Low native gate callback. Collection previously depended on AFTER_SKY,
+which is not guaranteed by an active shader pipeline. The expanded
+provider revision is now promoted to the unified candidate with a frame-
+start collector instead. The optional public Iris isRenderingShadowPass
+API explicitly rejects shadow-pass callbacks/stages and fails closed if
+unavailable. The actual visible AFTER_ENTITIES pass consumes the bounded
+collection exactly once. No native rendering buffers, world scans, gate
+state or rank are changed. The fixture separately confirms the synchronized
+entity and camera before requiring the native callback, retains bounded
+pass diagnostics and requires actual active shader identity at all six
+native portal screenshots. A fresh full five-environment matrix is
+required; active shader native portal compatibility is not yet certified.

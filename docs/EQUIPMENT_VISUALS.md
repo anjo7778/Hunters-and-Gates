@@ -100,8 +100,3 @@ ItemTooltipEvent, verifies the custom native rarity component is respected,
 normal/null-player/non-equipment exclusion, and no item mutation.
 The candidate's real runtime test is pending. Actual held-item UV/animation
 hooks and custom SLR material or elemental metadata remain separate.
-
-The native advanced-tooltip adapter passed in run 46662834413 and all
-later provider baseline runs, including 46670959904. It uses the actual
-native item rarity and leaves material/element unknown. It is included
-in the promoted visual candidate; cross-renderer validation is pending.

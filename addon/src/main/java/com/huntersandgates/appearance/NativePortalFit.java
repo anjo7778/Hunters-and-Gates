@@ -8,9 +8,9 @@ import com.huntersandgates.appearance.EffectMesh.Point;
 public record NativePortalFit(Point center,Point right,Point up,double halfWidth,double halfHeight,
                               double modelHalfWidth,double modelHalfHeight,int vertices,String alignment) {
     public static final int MAX_VERTICES=4096;
-    // Retain the exact already-passed native model fit until the larger
-    // outer-rim candidate passes its own renderer tests.
-    public static final double HALO_SCALE=1.06;
+    // The reviewed rim.png's brightest band is at about .82 of its extent.
+    // Place that band just outside the native portal's visible silhouette.
+    public static final double HALO_SCALE=1.22;
     private static boolean valid(Point p){
         return p!=null&&Double.isFinite(p.x())&&Double.isFinite(p.y())&&Double.isFinite(p.z())
                 &&Math.abs(p.x())<=128&&Math.abs(p.y())<=128&&Math.abs(p.z())<=128;

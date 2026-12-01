@@ -25,19 +25,26 @@ import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import software.bernie.geckolib.event.GeoRenderEvent;
 
-/** Decorate only actual native-rendered, locally visible Red Gates in the reviewed runtime. */
+/** Decorate only actual native-rendered, locally visible portal models in the pinned runtime. */
 @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.GAME,value=Dist.CLIENT)
 public final class NativeGateWorldDecorations {
     private record Candidate(Entity entity,float partial,int light,double distance,
-                             java.util.List<Vec3> vertices,net.minecraft.resources.ResourceLocation texture){}
+                             java.util.List<Vec3> vertices,net.minecraft.resources.ResourceLocation texture,String rendererClass){}
     public record Receipt(int observed,int quads){}
     public record GeometryReceipt(double halfWidth,double halfHeight,double modelHalfWidth,double modelHalfHeight,
-                                  int vertices,int tint,String texture,String alignment){}
+                                  int vertices,int tint,String texture,String alignment,String entityClass,String rendererClass){}
     private static Map<UUID,GeometryReceipt> lastGeometry=Map.of();
     private static final Map<UUID,Candidate> observed=new HashMap<>();
     private static Map<UUID,Receipt> last=Map.of();
     private static boolean collecting;
+    private static int skyStages,entityStages,shadowRejected,nativeCallbacks,accepted,occluded,fitRejected;
     private NativeGateWorldDecorations(){}
+    public static Map<String,Object> passDiagnostic(){
+        return Map.of("sky_stages",skyStages,"entity_stages",entityStages,
+                "shadow_rejected",shadowRejected,"native_callbacks",nativeCallbacks,
+                "accepted",accepted,"occluded",occluded,"fit_rejected",fitRejected,
+                "pass",NativePortalRenderPass.diagnostic(),"collecting",collecting);
+    }
 
     private static final class Pinned{
         static final boolean SUPPORTED=matches("sololeveling",42573194,
@@ -76,18 +83,26 @@ public final class NativeGateWorldDecorations {
     }
 
     @SubscribeEvent public static void frameStart(RenderFrameEvent.Pre event){
-        collecting=false;observed.clear();last=Map.of();lastGeometry=Map.of();
+        // The frame begins before the native world pass. Shader packs may
+        // suppress vanilla sky rendering and therefore AFTER_SKY entirely.
+        // Do not use that optional sky callback as the collection gate.
+        collecting=true;observed.clear();last=Map.of();lastGeometry=Map.of();
+        skyStages=entityStages=shadowRejected=nativeCallbacks=accepted=occluded=fitRejected=0;
     }
 
     @SubscribeEvent public static void nativeRendered(GeoRenderEvent.Entity.Post event){
-        if(!collecting||!isSupported())return;
+        if(!collecting)return;
         var mc=Minecraft.getInstance();
         Entity gate=event.getEntity();
         if(mc.level==null||mc.player==null||gate==null||gate.level()!=mc.level)return;
         double distance=mc.player.distanceToSqr(gate);
         boolean visible=!gate.isRemoved()&&gate.isAlive()&&!gate.isInvisible()&&!gate.isInvisibleTo(mc.player);
-        if(!NativeGateWorldPolicy.eligible(gate.getClass().getName(),event.getRenderer().getClass().getName(),
+        if(!NativeGateWorldPolicy.reviewedPair(gate.getClass().getName(),event.getRenderer().getClass().getName()))return;
+        nativeCallbacks++;
+        if(!isSupported()||!NativeGateWorldPolicy.eligible(gate.getClass().getName(),event.getRenderer().getClass().getName(),
                 visible,distance))return;
+        if(!NativePortalRenderPass.world()){shadowRejected++;return;}
+        accepted++;
         // The actual GeckoLib callback establishes renderer invocation. Retain
         // only a bounded nearest set for this world pass, never scan for gates.
         if(observed.size()>=NativeGateWorldPolicy.MAX_GATES&&!observed.containsKey(gate.getUUID())){
@@ -100,18 +115,21 @@ public final class NativeGateWorldDecorations {
         net.minecraft.resources.ResourceLocation texture=null;
         if(quality!=VisualQuality.LOW){
             var captured=NativePortalGeometry.capture(event.getRenderer(),event.getModel());
-            if(captured.isEmpty())return;
+            if(captured.isEmpty()){fitRejected++;return;}
             vertices=captured.get();
             texture=selectedTexture(event.getRenderer());
         }
-        observed.put(gate.getUUID(),new Candidate(gate,event.getPartialTick(),event.getPackedLight(),distance,vertices,texture));
+        observed.put(gate.getUUID(),new Candidate(gate,event.getPartialTick(),event.getPackedLight(),distance,vertices,texture,event.getRenderer().getClass().getName()));
     }
 
     @SubscribeEvent public static void worldStage(RenderLevelStageEvent event){
-        if(event.getStage()==RenderLevelStageEvent.Stage.AFTER_SKY){
-            observed.clear();last=Map.of();lastGeometry=Map.of();collecting=true;return;
-        }
+        if(event.getStage()==RenderLevelStageEvent.Stage.AFTER_SKY){skyStages++;return;}
         if(event.getStage()!=RenderLevelStageEvent.Stage.AFTER_ENTITIES)return;
+        entityStages++;
+        // Some shader pipelines run an additional entity pass for shadows.
+        // Neither consume the visible collection nor submit geometry there.
+        if(!NativePortalRenderPass.world())return;
+        if(!collecting)return;
         collecting=false;
         var mc=Minecraft.getInstance();
         if(mc.level==null||mc.player==null||observed.isEmpty()){observed.clear();return;}
@@ -134,21 +152,21 @@ public final class NativeGateWorldDecorations {
                         Map.Entry.comparingByValue(Comparator.comparingDouble(Candidate::distance))).toList()){
                     var candidate=entry.getValue();var gate=candidate.entity();
                     if(gate.isRemoved()||gate.level()!=mc.level||gate.isInvisibleTo(mc.player)
-                            ||!mc.player.hasLineOfSight(gate))continue;
+                            ||!mc.player.hasLineOfSight(gate)){occluded++;continue;}
                     int quads=0;
                     if(quality!=VisualQuality.LOW){
                         // Actual animated model pose and selected texture, not
                         // collision dimensions or an inferred Red Gate color.
                         var fit=NativePortalGeometry.fit(candidate.vertices(),event.getPoseStack().last().pose(),forward,up);
                         var tint=NativePortalTint.tint(candidate.texture());
-                        if(fit.isEmpty()||tint.isEmpty())continue;
+                        if(fit.isEmpty()||tint.isEmpty()){fitRejected++;continue;}
                         var frame=fit.get();
                         quads=GateVisualRenderer.nativePortalHalo(event.getPoseStack(),buffers,vec(frame.center()),vec(frame.right()),
                                 vec(frame.up()),frame.halfWidth(),frame.halfHeight(),gate.tickCount+candidate.partial(),
                                 quality,candidate.light(),tint.getAsInt());
                         if(quads>0)geometry.put(entry.getKey(),new GeometryReceipt(frame.halfWidth(),frame.halfHeight(),
                                 frame.modelHalfWidth(),frame.modelHalfHeight(),frame.vertices(),tint.getAsInt(),
-                                candidate.texture().toString(),frame.alignment()));
+                                candidate.texture().toString(),frame.alignment(),gate.getClass().getName(),candidate.rendererClass()));
                     }
                     receipts.put(entry.getKey(),new Receipt(1,quads));
                 }

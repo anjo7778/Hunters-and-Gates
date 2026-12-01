@@ -58,3 +58,20 @@ environments again on this combined revision before accepting it.
 The new 1.22 rim/variant/occlusion candidate stays on visual-providers.
 This source does not install a pack or publish a release. No main gameplay
 files or player profile settings are changed by the promotion.
+
+## Expanded provider promotion and shader-pass correction
+
+The expanded ordinary/datapack/RedGate provider source 06d69874 passed
+414 native checks and 61 screenshots in 46683005654. The previous
+promotion of the smaller native gate rim passed the ordinary baseline,
+Iris-off and native Veil on run 46683210652; Complementary timed out at
+the native gate callback. The newest unified candidate takes the exact
+verified expanded provider tree, retains the other verified systems and
+removes its dependence on AFTER_SKY for native callback collection.
+The optional public Iris shadow-pass API is used to reject shadow
+rendering; active shader pipeline evidence is required at each native
+portal frame. No test color/visibility/geometry checks are removed.
+The entire combined matrix is rerun, not presumed passed. Photon and
+Complementary portal compatibility on this combined revision remain
+pending until the native receipts pass. Main and the managed lock remain
+untouched.

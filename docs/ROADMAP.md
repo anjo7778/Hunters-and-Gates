@@ -438,3 +438,11 @@ verified 1.06 halo fit. Full multi-renderer validation of the promoted
 source is pending. Ordinary and datapack gate variants remain isolated
 until their native evidence passes. Actual Omega and equipped elemental
 UV integration still require authoritative provider data.
+
+### Expanded native portals promoted
+
+414 checks and 61 screenshots passed for all three native portal models
+(46683005654), including actual visible outer pixels, invisibility,
+opaque-wall occlusion and cleanup. The latest combined revision promotes
+that provider tree and corrects shader-pass collection with optional
+Iris shadow rejection. Full combined native verification is pending.

@@ -1856,12 +1856,156 @@
     {
       "schema": 1,
       "family": "gate_of_babylon",
-      "status": "pending",
+      "status": "in_progress",
       "gaps": [
-        "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-        "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+        "Final sound/balance review, Gate-specific repeated/crowded multi-caster workload and shared configurable automation admission remain pending.",
+        "The native player mastery journey passed all six stages with explicit between-encounter fixture reserves. This is not a final combined release or NPC autonomous-campaign receipt."
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "id": "fate_ubw",
+          "source_type": "minecraft_mod",
+          "source_url": "https://github.com/Flemmli97/FateUBW",
+          "author": "Flemmli97",
+          "source_version": "cd836cc594bec623093b29e68514460d56ee0318",
+          "source_files": [
+            "common/src/main/resources/assets/fateubw/textures/entity/babylon.png",
+            "common/src/main/resources/assets/fateubw/shaders/core/babylon.fsh"
+          ],
+          "license": "All Rights Reserved",
+          "license_verified": false,
+          "license_evidence": [
+            "https://www.curseforge.com/minecraft/mc-mods/fate-ubw"
+          ],
+          "decision": "rejected",
+          "asset_refs": [],
+          "reason": "The official project lists All Rights Reserved; public source and a matching treasury shader do not permit importing the art.",
+          "comparison": {
+            "online_vs_mod": "Mod matches the treasury identity, but has no verified reusable art grant. Retain the already approved standalone weapon meshes.",
+            "visible_improvement": "No donor art imported or visual superiority claimed.",
+            "technical_suitability": "Source tree inspected at the pinned commit. Donor shader/gameplay classes and texture are excluded."
+          },
+          "rendered_artifacts": []
+        },
+        {
+          "id": "mahou_tsukai",
+          "source_type": "minecraft_mod",
+          "source_url": "https://www.curseforge.com/minecraft/mc-mods/mahou-tsukai",
+          "author": "stepcros",
+          "source_version": "mahoutsukai-1.21.1-v1.36.31.jar",
+          "source_files": [
+            "mahoutsukai-1.21.1-v1.36.31.jar"
+          ],
+          "license": "All Rights Reserved",
+          "license_verified": false,
+          "license_evidence": [
+            "https://www.curseforge.com/minecraft/mc-mods/mahou-tsukai"
+          ],
+          "decision": "rejected",
+          "asset_refs": [],
+          "reason": "Official matching weapon/projection effect project is All Rights Reserved; no donor archive or assets imported.",
+          "comparison": {
+            "online_vs_mod": "Permitted current Quaternius weapon resources are retained; no reason to replace approved meshes with restricted donor art.",
+            "visible_improvement": "No in-game comparison claimed.",
+            "technical_suitability": "Official project/version/license inspected; donor runtime is not a dependency."
+          },
+          "rendered_artifacts": []
+        },
+        {
+          "id": "quaternius_existing_weapons",
+          "source_type": "online_library",
+          "source_url": "https://quaternius.com/packs/medievalweapons.html",
+          "author": "Quaternius",
+          "source_version": "Preserved manifest original SHA-256 records from READY 09715a8",
+          "source_files": [
+            "sword_2.obj",
+            "claymore.obj",
+            "sword_golden.obj"
+          ],
+          "license": "CC0-1.0",
+          "license_verified": true,
+          "license_evidence": [
+            "https://quaternius.com/packs/medievalweapons.html"
+          ],
+          "decision": "reused",
+          "asset_refs": [
+            "assets:quaternius/spirit_blade_0.json",
+            "assets:quaternius/spirit_blade_1.json",
+            "assets:quaternius/spirit_blade_2.json"
+          ],
+          "reason": "Preserve the reviewed and already packaged weapon geometry and license notices; animate positions from server-owned portal channels.",
+          "comparison": {
+            "online_vs_mod": "Matching Fate/Mahou donor art cannot be reused without permission. Existing approved meshes already have a standalone renderer.",
+            "visible_improvement": "Preserved selection, not a claim of new visual superiority.",
+            "technical_suitability": "Cached three-mesh solid renderer; 942â€“1,033 triangles per weapon and at most 64 logical nodes, with no item passives or separate entity ticks."
+          },
+          "rendered_artifacts": [
+            {
+              "reference": "test-results/gate-abd38a9/probe_gate_of_babylon_kings_procession_apertures.png",
+              "source_commit": "abd38a9098901afcf325e70985eee7614f77615c",
+              "sha256": "f986bb99bd080aa31aaa9d43a3ca0e54e5c6b42ab469c1ddc4b7b94eb7f2371a"
+            },
+            {
+              "reference": "test-results/gate-abd38a9/probe_gate_of_babylon_vault_rampart_apertures.png",
+              "source_commit": "abd38a9098901afcf325e70985eee7614f77615c",
+              "sha256": "ce2ef79e3c176248899ff7db09dd869b81ee629dac5b68e3cd1a1d30f82fe5b9"
+            },
+            {
+              "reference": "test-results/gate-abd38a9/probe_gate_of_babylon_treasury_rain_apertures.png",
+              "source_commit": "abd38a9098901afcf325e70985eee7614f77615c",
+              "sha256": "254c17cde0a25f63b229e13abdc0da0a70183a9ceb9f019b256276da291b97d9"
+            },
+            {
+              "reference": "test-results/gate-abd38a9/probe_gate_of_babylon_treasury_rain_flight.png",
+              "source_commit": "abd38a9098901afcf325e70985eee7614f77615c",
+              "sha256": "2906ae5a9ba97b24888ecbe1964a4e3a51510f5b735d1cb53d39e0ceacdb80c2"
+            }
+          ]
+        },
+        {
+          "id": "treasury_apertures",
+          "source_type": "original",
+          "source_url": null,
+          "author": "Hunters & Gates contributors",
+          "source_version": "power/summons-weapons from READY 09715a8",
+          "source_files": [
+            "addon/src/main/java/com/huntersandgates/families/gate_of_babylon/client/TreasuryRenderer.java"
+          ],
+          "license": "Original source",
+          "license_verified": true,
+          "license_evidence": [],
+          "decision": "original",
+          "asset_refs": [],
+          "reason": "Procedural layered apertures and finite shutter bars fill the remaining portal presentation gap after mod-first permission review.",
+          "comparison": {
+            "online_vs_mod": "No matching reusable mod portal asset was cleared. Procedural apertures avoid copying restricted treasury symbols or shaders.",
+            "visible_improvement": "Actual final implementation abd38a9 passed 3,440 checks / 430 captures. Manual inspection of corrected 32-portal wall/vault and 64-portal rain frames confirmed rear-facing opaque gold apertures and readable finite shutters; final sound/balance/crowded acceptance is still pending.",
+            "technical_suitability": "Cached unit-circle, two-sided opaque bronze/gold annuli/discs and shutter bars; cached shared licensed weapon meshes follow server-synchronized channels. One entity manages at most64 channels; no donor texture, shader, portal entity or per-face Vec3 array is introduced."
+          },
+          "rendered_artifacts": [
+            {
+              "reference": "test-results/gate-abd38a9/probe_gate_of_babylon_kings_procession_apertures.png",
+              "source_commit": "abd38a9098901afcf325e70985eee7614f77615c",
+              "sha256": "f986bb99bd080aa31aaa9d43a3ca0e54e5c6b42ab469c1ddc4b7b94eb7f2371a"
+            },
+            {
+              "reference": "test-results/gate-abd38a9/probe_gate_of_babylon_vault_rampart_apertures.png",
+              "source_commit": "abd38a9098901afcf325e70985eee7614f77615c",
+              "sha256": "ce2ef79e3c176248899ff7db09dd869b81ee629dac5b68e3cd1a1d30f82fe5b9"
+            },
+            {
+              "reference": "test-results/gate-abd38a9/probe_gate_of_babylon_treasury_rain_apertures.png",
+              "source_commit": "abd38a9098901afcf325e70985eee7614f77615c",
+              "sha256": "254c17cde0a25f63b229e13abdc0da0a70183a9ceb9f019b256276da291b97d9"
+            },
+            {
+              "reference": "test-results/gate-abd38a9/probe_gate_of_babylon_treasury_rain_flight.png",
+              "source_commit": "abd38a9098901afcf325e70985eee7614f77615c",
+              "sha256": "2906ae5a9ba97b24888ecbe1964a4e3a51510f5b735d1cb53d39e0ceacdb80c2"
+            }
+          ]
+        }
+      ],
       "existing_asset_refs": [
         "assets:kenney/dirt_01",
         "assets:kenney/flame_01",

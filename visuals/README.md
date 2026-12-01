@@ -386,8 +386,9 @@ schema must manage them transactionally without overwriting user options.
 ## V8 Dungeon environment materials
 
 See [dungeon visual contract](../docs/DUNGEON_VISUALS.md). A third optional
-resource pack generates 24 original 64px textures across cavern, ruins,
-arcane temple, frost, demon castle and Omega palettes. It has no asset
+resource pack generates 40 original 64px textures across cavern, ruins,
+arcane temple, frost, demon castle, Omega, volcanic, enchanted forest,
+celestial and corrupted palettes. It has no asset
 overlap with the city packs except pack metadata/icon. Existing blocks
 retain their native behavior; replacements are global while enabled.
 No new dungeons, puzzles, gate progression or world changes are introduced.
@@ -399,7 +400,8 @@ python -m unittest discover -s visuals -p test_dungeon_pack.py -v
 ```
 
 The disposable client now tests all three generated ZIPs together, including
-24 additional baked dungeon sprites and actual demon/Omega material alcoves.
+40 baked dungeon sprites and actual demon/Omega, volcanic, forest,
+celestial and corrupted material alcoves.
 Static and native tests for the expanded source are pending. No activation
 in the managed Prism profile.
 

@@ -50,9 +50,34 @@ MATERIALS = {
         "amethyst_block": ("Violet dimensional crystal", (118, 74, 167), "crystal"),
         "purple_terracotta": ("Omega etched panel", (70, 43, 93), "seal"),
     },
+    "volcanic": {
+        "smooth_basalt": ("Smooth volcanic basalt", (49, 43, 43), "volcanic_rock"),
+        "blackstone": ("Fractured volcanic rock", (52, 43, 41), "volcanic_rock"),
+        "red_terracotta": ("Red mineral bands", (116, 57, 43), "mineral_bands"),
+        "orange_terracotta": ("Copper-red volcanic paving", (150, 89, 52), "ashlar"),
+    },
+    "forest": {
+        "moss_block": ("Deep emerald moss", (67, 106, 61), "enchanted_moss"),
+        "rooted_dirt": ("Ancient root-laced soil", (95, 76, 51), "roots"),
+        "mud_bricks": ("Forest shrine masonry", (111, 105, 77), "moss"),
+        "stripped_dark_oak_log": ("Dark wood grain", (82, 61, 46), "woodgrain"),
+    },
+    "celestial": {
+        "end_stone_bricks": ("Ivory celestial masonry", (202, 203, 181), "masonry"),
+        "purpur_block": ("Pearlescent astral stone", (158, 134, 184), "celestial_stone"),
+        "gold_block": ("Brushed celestial gold", (192, 157, 75), "celestial_gold"),
+        "chiseled_quartz_block": ("Ivory constellation relief", (222, 220, 212), "constellation"),
+    },
+    "corrupted": {
+        "soul_soil": ("Ashen corrupted ground", (74, 65, 74), "corrupt_soil"),
+        "soul_sand": ("Weathered soul sand", (108, 87, 78), "soul_grain"),
+        "warped_wart_block": ("Teal spreading growth", (37, 89, 88), "corrupt_growth"),
+        "nether_wart_block": ("Crimson spreading growth", (99, 36, 49), "corrupt_growth"),
+    },
 }
 DISPLAY = {"cave":"Cavern", "ruins":"Ancient ruins", "temple":"Arcane temple",
-           "frost":"Frost dungeon", "demon":"Demon castle", "omega":"Omega realm"}
+           "frost":"Frost dungeon", "demon":"Demon castle", "omega":"Omega realm",
+           "volcanic":"Volcanic realm", "forest":"Enchanted forest", "celestial":"Celestial temple", "corrupted":"Corrupted wilderness"}
 
 
 def brick_edges(x, y, width=32, height=16):
@@ -114,11 +139,72 @@ def pixel(x,y,base,kind):
     if kind=="crystal":
         facet=(int((x+y)/8)+int((x-y+64)/16))%4
         return shade(base,(facet-1.5)*10+fine*.7)
+    if kind=="volcanic_rock":
+        # Dark angular fracture planes, with restrained rusty mineral accents.
+        seam=abs(math.sin((x+y)*math.pi/16+periodic_noise(x,y,241,16)*2))
+        band=periodic_noise(x,y,243,8)
+        color=shade(base,coarse*.9+fine)
+        if seam>.986:
+            return mix(color[:3],(108,62,42),.35+.25*band)+(255,)
+        return color
+    if kind=="mineral_bands":
+        layer=math.sin(y*math.pi/8+periodic_noise(x,y,251,16)*2.5)
+        return shade(base,coarse*.45+fine+7*layer)
+    if kind=="enchanted_moss":
+        field=periodic_noise(x,y,257,8)
+        color=shade(base,coarse*.8+fine+12*(field-.5))
+        if field>.72:
+            return mix(color[:3],(111,152,81),.48)+(255,)
+        return color
+    if kind=="roots":
+        root=abs(math.sin(x*math.pi/16+.8*math.sin(y*math.pi/16)+
+                          periodic_noise(x,y,263,16)*1.5))
+        color=shade(base,coarse*.6+fine)
+        if root>.982:
+            return mix(color[:3],(157,122,76),.55)+(255,)
+        return color
+    if kind=="woodgrain":
+        grain=math.sin(x*math.pi/8+periodic_noise(x,y,269,16)*3)
+        thin=math.sin(x*math.pi/2+periodic_noise(x,y,271,16)*2)
+        return shade(base,7*grain+2*thin+fine*.45)
+    if kind=="celestial_stone":
+        vein=abs(math.sin((x-y)*math.pi/16+periodic_noise(x,y,277,16)*2))
+        color=shade(base,coarse*.45+fine*.5)
+        return mix(color[:3],(231,218,245),.48)+(255,) if vein>.982 else color
+    if kind=="celestial_gold":
+        if edge==0:
+            return shade(base,-19)
+        if edge==1:
+            return shade(base,12)
+        stripe=(noise(0,y,281)-.5)*9
+        reflection=6*math.cos(2*math.pi*x/SIZE)
+        return shade(base,stripe+reflection+fine*.4)
+    if kind=="constellation":
+        # Fixed decorative points and relief lines; not clues to puzzles.
+        dx=abs(x-31.5);dy=abs(y-31.5)
+        if edge==0:
+            return shade(base,-23)
+        if abs(dx+dy-22)<1.0 or (dx<.9 and dy<22) or (dy<.9 and dx<22):
+            return shade(base,-31)
+        if any((x-a)**2+(y-b)**2<5 for a,b in ((32,10),(10,32),(32,32),(53,32),(32,53))):
+            return shade(base,-48)
+        return shade(base,coarse*.23+fine*.35)
+    if kind=="corrupt_soil":
+        grain=periodic_noise(x,y,283,8)
+        return shade(base,coarse*.9+fine+(grain-.5)*12)
+    if kind=="soul_grain":
+        # Distinct granular texture retains soul sand's existing recessed top.
+        grain=noise(x//2,y//2,293)
+        return shade(base,coarse*.6+fine+(grain-.5)*16)
+    if kind=="corrupt_growth":
+        cell=periodic_noise(x,y,307,8)
+        ridge=abs(math.sin((x+y)*math.pi/8+periodic_noise(x,y,311,16)*2))
+        return shade(base,coarse*.65+fine+(cell-.5)*20-9*ridge**12)
     raise ValueError("Unknown dungeon material: "+kind)
 
 
 def catalog():
-    files={"pack.mcmeta":metadata("HG Dungeon Environments","Optional cave, ruin, temple, frost, demon and Omega materials")}
+    files={"pack.mcmeta":metadata("HG Dungeon Environments","Optional ten-theme dungeon material library")}
     files["pack.png"]=texture(lambda x,y: (179,118,232,255) if
         abs(math.hypot((x-31.5)/.78,y-31.5)-23)<2 else
         (61,35,91,255) if math.hypot((x-31.5)/.78,y-31.5)<23 else (21,18,31,255))
@@ -136,7 +222,7 @@ def catalog():
 
 def check_catalog(files):
     blocks=[b for materials in MATERIALS.values() for b in materials]
-    if len(blocks)!=len(set(blocks)) or len(blocks)!=24:
+    if len(blocks)!=len(set(blocks)) or len(blocks)!=40:
         raise ValueError("Invalid theme catalog")
     if set(blocks)&(set(ARCH)|set(ROADS)|{"black_concrete"}):
         raise ValueError("Dungeon and city block palettes overlap")
@@ -156,7 +242,7 @@ def build(output):
     gallery=preview(descriptions).decode().replace("City materials","Dungeon environments").replace(
         "City material library","Dungeon material library").replace(
         "Road marks are top-face textures; the underlying blocks and their behavior are unchanged.",
-        "Six independent material themes. Existing blocks and their behavior are unchanged.")
+        "Ten independent material themes. Existing blocks and their behavior are unchanged.")
     (output/"dungeon-material-gallery.html").write_text(gallery,encoding="utf-8",newline="\n")
     manifest={"schema":1,"minecraft":"1.21.1","pack_format":34,
         "provenance":"Original procedural textures generated by visuals/generate_dungeon_pack.py.",
@@ -176,6 +262,6 @@ if __name__=="__main__":
     if args.check:
         files,_=catalog()
         check_catalog(files)
-        print("Validated six dungeon themes and 24 texture overrides.")
+        print("Validated ten dungeon themes and 40 texture overrides.")
     else:
         print(json.dumps(build(args.output),indent=2))

@@ -524,23 +524,29 @@ public final class RenderedClientSmoke {
                     List.of(Blocks.PRISMARINE_BRICKS,Blocks.DARK_PRISMARINE,Blocks.CHISELED_SANDSTONE,Blocks.CUT_SANDSTONE),
                     List.of(Blocks.PACKED_ICE,Blocks.BLUE_ICE,Blocks.SNOW_BLOCK,Blocks.LIGHT_BLUE_TERRACOTTA),
                     List.of(Blocks.NETHER_BRICKS,Blocks.RED_NETHER_BRICKS,Blocks.POLISHED_BLACKSTONE_BRICKS,Blocks.GILDED_BLACKSTONE),
-                    List.of(Blocks.OBSIDIAN,Blocks.CRYING_OBSIDIAN,Blocks.AMETHYST_BLOCK,Blocks.PURPLE_TERRACOTTA));
+                    List.of(Blocks.OBSIDIAN,Blocks.CRYING_OBSIDIAN,Blocks.AMETHYST_BLOCK,Blocks.PURPLE_TERRACOTTA),
+                    List.of(Blocks.SMOOTH_BASALT,Blocks.BLACKSTONE,Blocks.RED_TERRACOTTA,Blocks.ORANGE_TERRACOTTA),
+                    List.of(Blocks.MOSS_BLOCK,Blocks.ROOTED_DIRT,Blocks.MUD_BRICKS,Blocks.STRIPPED_DARK_OAK_LOG),
+                    List.of(Blocks.END_STONE_BRICKS,Blocks.PURPUR_BLOCK,Blocks.GOLD_BLOCK,Blocks.CHISELED_QUARTZ_BLOCK),
+                    List.of(Blocks.SOUL_SOIL,Blocks.SOUL_SAND,Blocks.WARPED_WART_BLOCK,Blocks.NETHER_WART_BLOCK));
             for(int theme=0;theme<palettes.size();theme++){
                 var blocks=palettes.get(theme);
-                int cx=-15+theme*6;
+                int cx=theme<6?-15+theme*6:-9+(theme-6)*6;
+                int zStart=theme<6?26:36;
+                int zEnd=zStart+7;
                 for(int x=cx-2;x<=cx+2;x++){
-                    for(int z=26;z<=33;z++){
+                    for(int z=zStart;z<=zEnd;z++){
                         level.setBlockAndUpdate(new BlockPos(x,80,z),blocks.get(3).defaultBlockState());
                         level.setBlockAndUpdate(new BlockPos(x,85,z),blocks.get(0).defaultBlockState());
                     }
                     for(int y=81;y<=84;y++)
-                        level.setBlockAndUpdate(new BlockPos(x,y,33),blocks.get((x==cx?3:y==83?2:0)).defaultBlockState());
+                        level.setBlockAndUpdate(new BlockPos(x,y,zEnd),blocks.get((x==cx?3:y==83?2:0)).defaultBlockState());
                 }
-                for(int z=26;z<=33;z++)for(int y=81;y<=84;y++){
+                for(int z=zStart;z<=zEnd;z++)for(int y=81;y<=84;y++){
                     level.setBlockAndUpdate(new BlockPos(cx-2,y,z),blocks.get(y==82?1:0).defaultBlockState());
                     level.setBlockAndUpdate(new BlockPos(cx+2,y,z),blocks.get(y==82?1:0).defaultBlockState());
                 }
-                level.setBlockAndUpdate(new BlockPos(cx,85,30),Blocks.SEA_LANTERN.defaultBlockState());
+                level.setBlockAndUpdate(new BlockPos(cx,85,zStart+4),Blocks.SEA_LANTERN.defaultBlockState());
             }
             p.connection.teleport(.5,81,.5,0,14);
             p.setDeltaMovement(Vec3.ZERO);
@@ -581,6 +587,30 @@ public final class RenderedClientSmoke {
         waitFor("Omega environment viewpoint synchronized",()->Math.abs(mc.player.getZ()-27.5)<.2
                 &&Math.abs(mc.player.getX()-15.5)<.2);
         screenshot("dungeon_omega_active", -1);
+        serverAction("move to volcanic environment",p->p.connection.teleport(-8.5,81,37.5,0,0));
+        waitFor("volcanic environment viewpoint synchronized",()->Math.abs(mc.player.getZ()-37.5)<.2
+                &&Math.abs(mc.player.getX()-(-8.5))<.2
+                &&mc.level.getBlockState(new BlockPos(-11,82,40)).is(Blocks.BLACKSTONE)
+                &&mc.level.getBlockState(new BlockPos(-9,83,43)).is(Blocks.ORANGE_TERRACOTTA));
+        screenshot("dungeon_volcanic_active", -1);
+        serverAction("move to forest environment",p->p.connection.teleport(-2.5,81,37.5,0,0));
+        waitFor("forest environment viewpoint synchronized",()->Math.abs(mc.player.getZ()-37.5)<.2
+                &&Math.abs(mc.player.getX()-(-2.5))<.2
+                &&mc.level.getBlockState(new BlockPos(-5,82,40)).is(Blocks.ROOTED_DIRT)
+                &&mc.level.getBlockState(new BlockPos(-3,83,43)).is(Blocks.STRIPPED_DARK_OAK_LOG));
+        screenshot("dungeon_forest_active", -1);
+        serverAction("move to celestial environment",p->p.connection.teleport(3.5,81,37.5,0,0));
+        waitFor("celestial environment viewpoint synchronized",()->Math.abs(mc.player.getZ()-37.5)<.2
+                &&Math.abs(mc.player.getX()-(3.5))<.2
+                &&mc.level.getBlockState(new BlockPos(1,82,40)).is(Blocks.PURPUR_BLOCK)
+                &&mc.level.getBlockState(new BlockPos(3,83,43)).is(Blocks.CHISELED_QUARTZ_BLOCK));
+        screenshot("dungeon_celestial_active", -1);
+        serverAction("move to corrupted environment",p->p.connection.teleport(9.5,81,37.5,0,0));
+        waitFor("corrupted environment viewpoint synchronized",()->Math.abs(mc.player.getZ()-37.5)<.2
+                &&Math.abs(mc.player.getX()-(9.5))<.2
+                &&mc.level.getBlockState(new BlockPos(7,82,40)).is(Blocks.SOUL_SAND)
+                &&mc.level.getBlockState(new BlockPos(9,83,43)).is(Blocks.NETHER_WART_BLOCK));
+        screenshot("dungeon_corrupted_active", -1);
         serverAction("return to street before resource restore",p->p.connection.teleport(.5,81,.5,0,14));
         waitFor("street viewpoint ready for restore",()->Math.abs(mc.player.getZ()-.5)<.2);
         action("disable city packs and restore original selection",cityPacks::disable);

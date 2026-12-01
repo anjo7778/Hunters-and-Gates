@@ -253,7 +253,7 @@ world is complete. The visuals branch is `development/visuals`. See
 | V5 | Gate visuals by rank and type, readable threat telegraphs | Base/Omega/stabilization galleries and read-only inspection verified; native gate hook pending |
 | V6 | Equipment materials, rarity effects and accessories | Catalog, UV material/emission, weapon sweep and preview automated tests passed; equipped hooks pending |
 | V7 | Modern-world roads, architecture, shops and interiors | Native city-pack reload/16 road facings verified; expanded interior palette and corrected quartz fixture candidate; managed delivery and city-provider integration pending |
-| V8 | Gate-world and dungeon environmental textures | Six original material palettes, optional dungeon pack and native environment fixture candidate; actual gate-world mapping pending |
+| V8 | Gate-world and dungeon environmental textures | Ten original material palettes (40 textures), optional dungeon pack and expanded native fixture candidate; actual gate-world mapping pending |
 | V9 | Visual polish and icons for the native SLR/SLS UI | Planned |
 | V10 | Verified third-party resource overrides | Planned |
 | V11 | Iris/shader/no-shader compatibility and optional lighting/bloom | Planned |

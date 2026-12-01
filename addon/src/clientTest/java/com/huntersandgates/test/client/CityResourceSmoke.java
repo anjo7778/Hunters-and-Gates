@@ -62,7 +62,7 @@ final class CityResourceSmoke {
                 }
             }catch(IOException error){throw new IllegalStateException("Cannot read generated city ZIP",error);}
         }
-        check(expected.size()==54,"Combined city/dungeon pack fixture is incomplete");
+        check(expected.size()==70,"Combined city/dungeon pack fixture is incomplete");
         repo.setSelected(selected);
         reload=mc.reloadResourcePacks();
     }
@@ -130,6 +130,22 @@ final class CityResourceSmoke {
         dungeons+=face(Blocks.CRYING_OBSIDIAN,Direction.NORTH,"crying_obsidian");
         dungeons+=face(Blocks.AMETHYST_BLOCK,Direction.NORTH,"amethyst_block");
         dungeons+=face(Blocks.PURPLE_TERRACOTTA,Direction.NORTH,"purple_terracotta");
+        dungeons+=face(Blocks.SMOOTH_BASALT,Direction.NORTH,"smooth_basalt");
+        dungeons+=face(Blocks.BLACKSTONE,Direction.NORTH,"blackstone");
+        dungeons+=face(Blocks.RED_TERRACOTTA,Direction.NORTH,"red_terracotta");
+        dungeons+=face(Blocks.ORANGE_TERRACOTTA,Direction.NORTH,"orange_terracotta");
+        dungeons+=face(Blocks.MOSS_BLOCK,Direction.NORTH,"moss_block");
+        dungeons+=face(Blocks.ROOTED_DIRT,Direction.NORTH,"rooted_dirt");
+        dungeons+=face(Blocks.MUD_BRICKS,Direction.NORTH,"mud_bricks");
+        dungeons+=face(Blocks.STRIPPED_DARK_OAK_LOG,Direction.NORTH,"stripped_dark_oak_log");
+        dungeons+=face(Blocks.END_STONE_BRICKS,Direction.NORTH,"end_stone_bricks");
+        dungeons+=face(Blocks.PURPUR_BLOCK,Direction.NORTH,"purpur_block");
+        dungeons+=face(Blocks.GOLD_BLOCK,Direction.NORTH,"gold_block");
+        dungeons+=face(Blocks.CHISELED_QUARTZ_BLOCK,Direction.NORTH,"chiseled_quartz_block");
+        dungeons+=face(Blocks.SOUL_SOIL,Direction.NORTH,"soul_soil");
+        dungeons+=face(Blocks.SOUL_SAND,Direction.NORTH,"soul_sand");
+        dungeons+=face(Blocks.WARPED_WART_BLOCK,Direction.NORTH,"warped_wart_block");
+        dungeons+=face(Blocks.NETHER_WART_BLOCK,Direction.NORTH,"nether_wart_block");
         evidence.put("baked_dungeon_faces",dungeons);
         evidence.put("baked_interior_faces",interiors);
         evidence.put("loaded_textures",textures);

@@ -37,7 +37,7 @@ class ClientEvidenceTests(unittest.TestCase):
         data = png_fixture()
         self.result = {"schema": 1, "status": "passed", "source_commit": "abc123", "world_frames": 300,
             "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
-            "city_resource_packs": {"loaded_textures": 50, "loaded_models": 4, "baked_road_facings": 16, "baked_interior_faces": 12, "baked_dungeon_faces": 24, "restored": True, "restored_resources": 54, "active_pack_ids": ["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip"]},
+            "city_resource_packs": {"loaded_textures": 66, "loaded_models": 4, "baked_road_facings": 16, "baked_interior_faces": 12, "baked_dungeon_faces": 40, "restored": True, "restored_resources": 70, "active_pack_ids": ["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip"]},
             "observed_render_types": [0, 1, 2], "screenshots": {}, "checks": [
                 "unawakened command rejects assignment", "native skills synchronize before System unlock",
                 "combat off cannot cast", "survival cast consumes native mana", "cooldown repeat does not spend twice",
@@ -72,6 +72,10 @@ class ClientEvidenceTests(unittest.TestCase):
                 "Omega environment fixture synchronized", "dungeon_omega_vanilla screenshot saved",
                 "demon environment viewpoint synchronized", "dungeon_demon_active screenshot saved",
                 "Omega environment viewpoint synchronized", "dungeon_omega_active screenshot saved",
+                "volcanic environment viewpoint synchronized", "dungeon_volcanic_active screenshot saved",
+                "forest environment viewpoint synchronized", "dungeon_forest_active screenshot saved",
+                "celestial environment viewpoint synchronized", "dungeon_celestial_active screenshot saved",
+                "corrupted environment viewpoint synchronized", "dungeon_corrupted_active screenshot saved",
                 "city resource reload completed", "verify loaded city textures and all sixteen road facings",
                 "city_packs_active screenshot saved", "original resource reload completed",
                 "verify all prior resources restored", "city_packs_restored screenshot saved"]}
@@ -204,11 +208,11 @@ class ClientEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "native city resource"):
             client.verify(self.evidence, "abc123")
         self.result["city_resource_packs"]["baked_interior_faces"]=12
-        self.result["city_resource_packs"]["baked_dungeon_faces"]=23
+        self.result["city_resource_packs"]["baked_dungeon_faces"]=39
         self.save()
         with self.assertRaisesRegex(ValueError, "native city resource"):
             client.verify(self.evidence, "abc123")
-        self.result["city_resource_packs"]["baked_dungeon_faces"]=24
+        self.result["city_resource_packs"]["baked_dungeon_faces"]=40
         self.result["city_resource_packs"]["restored"]=False
         self.save()
         with self.assertRaisesRegex(ValueError, "native city resource"):

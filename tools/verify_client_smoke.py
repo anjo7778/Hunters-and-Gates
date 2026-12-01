@@ -99,6 +99,7 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline"):
         "actual bone_barrage synchronized Crimson palette", "actual gaster_blaster synchronized Crimson palette",
         "actual gaster_beam synchronized Crimson palette", "actual Crimson beam framebuffer contains red pixels",
         "actual Shortcut receives Crimson endpoint appearance",
+        "actual blaster eye cue selected from synchronized owner", "expired cast removes player eye cue",
         "gate_gallery_stable screenshot saved", "gate_gallery_break screenshot saved",
         "Low quality retains dungeon break markers", "stable Red Gate has no break warning", "clear isolated gate gallery",
         "Omega emblem retained at Low quality", "Omega break retains warnings", "Explicit stabilization overlay renders",

@@ -1,21 +1,56 @@
 package com.huntersandgates.families.sealing.gametest;
 
 import com.huntersandgates.families.sealing.SealArrayController;
+import com.huntersandgates.families.sealing.SealReadingController;
 import com.huntersandgates.platform.*;
 import com.huntersandgates.test.extensions.FamilyGameTestProbe;
+import java.util.*;
 
 public final class SealingNativeProbe implements FamilyGameTestProbe {
+    private final Map<net.minecraft.world.entity.LivingEntity, SealDuelFixture> duels = new WeakHashMap<>();
+    private record Before(float targetHealth, SealDuelFixture duel) {}
     public String familyId() { return "sealing"; }
-    public boolean supports(PowerCatalog.Ability ability) { return ability.steps().stream().anyMatch(s -> s.text("handler", "").equals("sealing:script")); }
-    public Object capture(Context context) { return context.target().getHealth(); }
+    public boolean supports(PowerCatalog.Ability ability) { return ability.steps().stream().anyMatch(s -> s.text("handler", "").startsWith("sealing:")); }
+    private boolean duel(PowerCatalog.Ability ability) { return ability.id().equals("sealing_seal_reading") || ability.id().equals("sealing_counter_sigil"); }
+    public void beforePreparation(Context context) {
+        if (!duel(context.ability())) return;
+        var old = duels.remove(context.actor()); if (old != null) old.close();
+        duels.put(context.actor(), new SealDuelFixture(context));
+    }
+    public void beforeCast(Context context) {
+        if (duel(context.ability())) duels.get(context.actor()).finalGeometry();
+    }
+    public List<Prerequisite> prerequisites(PowerCatalog.Ability ability) {
+        return ability.id().equals("sealing_counter_sigil") ? List.of(new Prerequisite("sealing_seal_reading", 30)) : List.of();
+    }
+    public Object capture(Context context) { return new Before(context.target().getHealth(), duels.get(context.actor())); }
     public int maximumObservationTicks(PowerCatalog.Ability ability) { return 12; }
     public void verify(Context context, Object before) {
+        var prior = (Before) before;
+        if (duel(context.ability())) {
+            var source = prior.duel();
+            try {
+                context.helper().assertTrue(source != null && source.preparationPaid > 0, "The source was prepared through an actual independent native payment");
+                var readings = context.helper().getLevel().getEntitiesOfClass(SealReadingController.class,
+                        context.actor().getBoundingBox().inflate(12), read -> read.ownedBy(context.actor()));
+                if (context.ability().id().equals("sealing_seal_reading")) {
+                    context.helper().assertTrue(readings.size() == 1 && readings.getFirst().readyFor(context.actor())
+                            && readings.getFirst().observedArray() == source.array && readings.getFirst().root().equals(source.array.nodes().getFirst()),
+                            "The paid native reading observes the exact live opposing array and its real root");
+                } else {
+                    context.helper().assertTrue(readings.isEmpty() && source.array.isRemoved() && PowerOperations.controlled(source.source.player, "suppress"),
+                            "One successful native counter consumes the reading and ends the opposing array through source suppression");
+                }
+                context.helper().assertTrue(context.target().getHealth() == prior.targetHealth(), "Reading and countering invent no damage to satisfy mastery");
+            } finally { duels.remove(context.actor()); if (source != null) source.close(); }
+            return;
+        }
         var fields = context.helper().getLevel().getEntitiesOfClass(SealArrayController.class,
                 context.actor().getBoundingBox().inflate(12), f -> f.ownedBy(context.actor()) && f.sourceAbility().equals(context.ability().id()));
         context.helper().assertTrue(fields.size() == 1, "Native Sealing creates one owned controller");
         var field = fields.getFirst();
         context.helper().assertTrue(field.leaseValid() && field.nodes().size() == context.ability().steps().getFirst().integer("node_count", 0), "All authored nodes retain their canonical source lease");
-        context.helper().assertTrue(context.target().getHealth() == (Float) before, "Sealing does not invent damage for support mastery");
+        context.helper().assertTrue(context.target().getHealth() == prior.targetHealth(), "Sealing does not invent damage for support mastery");
         if (!field.mode().equals("prepared")) {
             context.helper().assertTrue(field.confirmedBindings() == 1 && PowerOperations.controlled(context.target(), field.mode().equals("living") ? "suppress" : "root"), "A real eligible target is bound once through the native control owner");
         }

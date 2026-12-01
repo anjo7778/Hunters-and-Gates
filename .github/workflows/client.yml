@@ -43,6 +43,13 @@ jobs:
           path: addon/build/slr-art-fixture/
           if-no-files-found: error
           retention-days: 7
+      - name: Upload verified optional Forgeworks materials
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: hg-forgeworks-compatibility-art-${{ github.sha }}
+          path: addon/build/forgeworks-art-fixture/
+          if-no-files-found: error
+          retention-days: 7
       - name: Collect bounded scrubbed client diagnostics
         if: always()
         run: python tools/verify_client_smoke.py --collect-only

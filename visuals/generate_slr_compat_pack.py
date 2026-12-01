@@ -166,10 +166,18 @@ def inventory(root):
         verify_pin(path,m["size"],m["sha256"])
         with zipfile.ZipFile(path) as z:
             names=sorted(n for n in z.namelist() if n.startswith("assets/") and not n.endswith("/"))
+            # Inspect names, not donor art. Dungeon mods may store environment
+            # textures outside textures/block; do not infer bindings from names.
+            models=[n for n in names if "/models/block/" in n and n.endswith(".json")]
+            blockstates=[n for n in names if "/blockstates/" in n and n.endswith(".json")]
+            geos=[n for n in names if ("/geo/" in n or "/geckolib/models/" in n) and n.endswith(".json")]
         textures=[n for n in names if "/textures/" in n and n.endswith(".png")]
         records.append({"project_id":m["projectID"],"filename":name,"sha256":m["sha256"],
                         "namespaces":sorted({n.split("/")[1] for n in names if len(n.split("/"))>2}),
                         "asset_count":len(names),"texture_count":len(textures),
+                        "block_model_count":len(models),"blockstate_count":len(blockstates),"geo_count":len(geos),
+                        "block_model_candidates":models[:80],"blockstate_candidates":blockstates[:80],
+                        "material_name_candidates":[n for n in textures if re.search(r"(?:floor|wall|brick|stone|tile|pillar|plank|metal|wood|pavement)",n.rsplit("/",1)[-1],re.I)][:80],
                         "block_candidates":[n for n in textures if "/textures/block/" in n][:64],
                         "gui_candidates":[n for n in textures if any(p in n for p in
                                           ("/textures/gui/","/textures/screens/","/textures/hud/"))][:64]})

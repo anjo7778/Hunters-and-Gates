@@ -255,7 +255,7 @@ world is complete. The visuals branch is `development/visuals`. See
 | V7 | Modern-world roads, architecture, shops and interiors | Expanded city/interior pack native checks passed; managed delivery and city-provider integration pending |
 | V8 | Gate-world and dungeon environmental textures | Ten original material palettes (40 textures), combined native resource and fixture checks passed; actual gate-world mapping pending |
 | V9 | Visual polish and icons for the native SLR/SLS UI | Original atlas, exact-JAR native resolver, packaging and actual equipped-window rendering tests passed; full skill-list navigation/human acceptance pending |
-| V10 | Verified third-party resource overrides | Original optional six-icon SLR pack candidate with exact donor dimensions/identity and combined native reload tests; remaining mod audits pending |
+| V10 | Verified third-party resource overrides | Six-icon SLR pack verified; four Forgeworks station-side materials candidate with pinned model/opacity and native baked-binding checks; expanded mod audit pending |
 | V11 | Iris/shader/no-shader compatibility and optional lighting/bloom | Planned |
 | V12 | Low, Balanced, High and Cinematic presets; client/performance regression evidence | Local shared-renderer quality preference implemented; performance tests pending |
 

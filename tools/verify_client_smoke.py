@@ -13,7 +13,7 @@ from compatibility import scrub
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/client-test-world"
 EVIDENCE = CLIENT / "client-evidence"
-REQUIRED = {"slr_art_original", "slr_art_active", "native_sls_skills", "system_skill_textures", "system_icon_atlas", "dungeon_volcanic_active", "dungeon_forest_active", "dungeon_celestial_active", "dungeon_corrupted_active", "dungeon_omega_vanilla", "dungeon_omega_active", "dungeon_demon_active", "city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
+REQUIRED = {"forgeworks_art_original", "forgeworks_art_active", "slr_art_original", "slr_art_active", "native_sls_skills", "system_skill_textures", "system_icon_atlas", "dungeon_volcanic_active", "dungeon_forest_active", "dungeon_celestial_active", "dungeon_corrupted_active", "dungeon_omega_vanilla", "dungeon_omega_active", "dungeon_demon_active", "city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
 
 
 def collect(client=CLIENT, evidence=EVIDENCE):
@@ -59,6 +59,8 @@ def verify(evidence=EVIDENCE, expected=None):
     if screenshots["fx_animation_early"]["sha256"] == screenshots["fx_animation_late"]["sha256"]:
         raise ValueError("Animated effect frames must differ.")
     required_checks = {
+        "four original Forgeworks textures drawn", "forgeworks_art_original screenshot saved", "original Forgeworks fixture closed",
+        "four replacement Forgeworks textures drawn", "forgeworks_art_active screenshot saved", "replacement Forgeworks fixture closed",
         "six original SLR textures drawn", "slr_art_original screenshot saved", "original artwork fixture closed",
         "six replacement SLR textures drawn", "slr_art_active screenshot saved", "replacement artwork fixture closed",
         "verify actual SLS resolver and native fallback",
@@ -138,12 +140,12 @@ def verify(evidence=EVIDENCE, expected=None):
                                                         for name in ("bone_barrage","shortcut","gaster_blaster")}):
         raise ValueError("Missing actual native equipped-window artwork evidence.")
     city=result.get("city_resource_packs", {})
-    if (city.get("loaded_textures")!=72 or city.get("loaded_models")!=4
+    if (city.get("loaded_textures")!=76 or city.get("loaded_models")!=4
             or city.get("baked_dungeon_faces")!=40
             or city.get("baked_interior_faces")!=12
             or city.get("baked_road_facings")!=16 or city.get("restored") is not True
             or city.get("restored_resources")!=city.get("loaded_textures",0)+4
-            or city.get("active_pack_ids")!=["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip","file/HG-SLR-Skill-Art.zip"]):
+            or city.get("active_pack_ids")!=["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip","file/HG-SLR-Skill-Art.zip","file/HG-Forgeworks-Materials.zip"]):
         raise ValueError("Missing native city resource reload and road model evidence.")
     slr_dimensions=city.get("slr_art_dimensions",{})
     expected_slr_paths={"assets/sololeveling/textures/screens/"+stem+".png" for stem in
@@ -153,6 +155,17 @@ def verify(evidence=EVIDENCE, expected=None):
                    or any(not 16<=int(n)<=512 for n in value.split("x"))
                    for value in slr_dimensions.values())):
         raise ValueError("Missing native SLR artwork dimensions or restoration evidence.")
+    forge_dimensions=city.get("forgeworks_dimensions",{})
+    forge_bindings=city.get("forgeworks_baked_bindings",{})
+    expected_forge={"assets/slrforge/textures/block/"+name+".png" for name in ("forge_side","gem_cutting_station_side","mana_anvil_side","mana_pylon_base_side")}
+    if (set(forge_dimensions)!=expected_forge or set(forge_bindings)!=expected_forge
+            or city.get("restored_forgeworks_art")!=4
+            or any(not isinstance(v,str) or not re.fullmatch(r"slrforge:[a-z0-9_/]+",v) for v in forge_bindings.values())
+            or any(not isinstance(v,str) or not re.fullmatch(r"[0-9]{2,3}x[0-9]{2,3}",v)
+                   or any(not 16<=int(n)<=512 for n in v.split("x")) for v in forge_dimensions.values())):
+        raise ValueError("Missing native Forgeworks material bindings or restoration evidence.")
+    if screenshots["forgeworks_art_original"]["sha256"]==screenshots["forgeworks_art_active"]["sha256"]:
+        raise ValueError("Forgeworks artwork frame did not change.")
     if screenshots["slr_art_original"]["sha256"]==screenshots["slr_art_active"]["sha256"]:
         raise ValueError("SLR artwork frame did not change.")
     if screenshots["city_vanilla"]["sha256"]==screenshots["city_packs_active"]["sha256"]:

@@ -429,14 +429,21 @@ providers and Studio ZIP delivery remain pending.
 ## V10 Optional native SLR compatibility artwork
 
 See [compatibility contract](../docs/THIRD_PARTY_VISUALS.md). The first
-optional override pack contains six original SLR skill texture candidates.
+optional override pack contains six original SLR skill textures, verified in
+native reload and restoration at d799561ccc9de9becb39a067b3506bdbc1634dcd
+(run 46580977552).
 Its generator verifies the actual pinned SLR JAR and original dimensions,
 refuses missing or animated targets, and exports original art only.
 The full-pack client fixture builds the ZIP, captures the actual six
 resource IDs before/after activation, verifies dimensions/loaded bytes,
 and restores all resources. A bounded read-only inventory of all locked
 mod JARs prepares future compatibility work. No candidate mod installation,
-world generation, animation or gameplay changes. New verification pending.
+world generation, animation or gameplay changes. The new Forgeworks candidate
+adds four original opaque station-side textures with exact JAR, dimension,
+opacity and model-binding guards. Native tests require actual baked sprite
+consumers and restoration of every previous resource. Expanded model and
+material-name inventory will guide Dungeon Expansion work without guessing
+its block mappings. New verification pending.
 
 ## Milestone gates
 

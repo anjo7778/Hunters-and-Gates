@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /** Native resource-pack round trip in the disposable client only. */
 final class CityResourceSmoke {
-    private static final List<String> FILENAMES=List.of("HG-City-Architecture.zip","HG-City-Roads.zip","HG-Dungeon-Environments.zip","HG-SLR-Skill-Art.zip");
+    private static final List<String> FILENAMES=List.of("HG-City-Architecture.zip","HG-City-Roads.zip","HG-Dungeon-Environments.zip","HG-SLR-Skill-Art.zip","HG-Forgeworks-Materials.zip");
     private final Minecraft mc;
     private List<String> previousSelection;
     private CompletableFuture<Void> reload;
@@ -30,6 +30,7 @@ final class CityResourceSmoke {
     private final Map<String,String> expected=new LinkedHashMap<>();
     private final Map<String,String> owners=new LinkedHashMap<>();
     private final Map<String,String> slrDimensions=new LinkedHashMap<>();
+    private final Map<String,String> forgeDimensions=new LinkedHashMap<>();
     private final Map<String,Object> evidence=new LinkedHashMap<>();
     CityResourceSmoke(Minecraft mc){this.mc=mc;}
     Map<String,Object> evidence(){return Map.copyOf(evidence);}
@@ -58,23 +59,23 @@ final class CityResourceSmoke {
                     }
                     owners.put(path,packId);
                     String original=resourceHash(path);
-                    if(path.startsWith("assets/minecraft/")||path.startsWith("assets/sololeveling/"))
+                    if(path.startsWith("assets/minecraft/")||path.startsWith("assets/sololeveling/")||path.startsWith("assets/slrforge/"))
                         check(!original.equals("missing"),"Override does not target an existing resource: "+path);
-                    if(path.startsWith("assets/sololeveling/")){
+                    if(path.startsWith("assets/sololeveling/")||path.startsWith("assets/slrforge/")){
                         var loaded=mc.getResourceManager().getResource(id(path)).orElseThrow();
                         try(var originalStream=loaded.open();var newStream=archive.getInputStream(entry)){
                             byte[] a=originalStream.readNBytes(24),b=newStream.readNBytes(24);
                             check(a.length==24&&b.length==24&&Arrays.equals(Arrays.copyOfRange(a,16,24),Arrays.copyOfRange(b,16,24)),
                                     "Native SLR icon dimensions changed: "+path);
                             var dimensions=java.nio.ByteBuffer.wrap(a,16,8);
-                            slrDimensions.put(path,dimensions.getInt()+"x"+dimensions.getInt());
+                            (path.startsWith("assets/slrforge/")?forgeDimensions:slrDimensions).put(path,dimensions.getInt()+"x"+dimensions.getInt());
                         }
                     }
                     before.put(path,original);
                 }
             }catch(IOException error){throw new IllegalStateException("Cannot read generated city ZIP",error);}
         }
-        check(expected.size()==76&&slrDimensions.size()==6,"Combined environment/SLR art fixture is incomplete");
+        check(expected.size()==80&&slrDimensions.size()==6&&forgeDimensions.size()==4,"Combined environment/SLR/Forgeworks art fixture is incomplete");
         repo.setSelected(selected);
         reload=mc.reloadResourcePacks();
     }
@@ -158,6 +159,8 @@ final class CityResourceSmoke {
         dungeons+=face(Blocks.SOUL_SAND,Direction.NORTH,"soul_sand");
         dungeons+=face(Blocks.WARPED_WART_BLOCK,Direction.NORTH,"warped_wart_block");
         dungeons+=face(Blocks.NETHER_WART_BLOCK,Direction.NORTH,"nether_wart_block");
+        evidence.put("forgeworks_dimensions",Map.copyOf(forgeDimensions));
+        evidence.put("forgeworks_baked_bindings",verifyForgeworksBindings());
         evidence.put("slr_art_dimensions",Map.copyOf(slrDimensions));
         evidence.put("baked_dungeon_faces",dungeons);
         evidence.put("baked_interior_faces",interiors);
@@ -165,6 +168,42 @@ final class CityResourceSmoke {
         evidence.put("loaded_models",models);
         evidence.put("baked_road_facings",facings);
         evidence.put("active_pack_ids",FILENAMES.stream().map(n->"file/"+n).toList());
+    }
+
+    /** Require each original texture to occur on an actual loaded station model.
+     * Inspect only the pinned namespace and bounded native block states.
+     */
+    private Map<String,String> verifyForgeworksBindings(){
+        Map<ResourceLocation,String> needed=new LinkedHashMap<>();
+        for(String path:forgeDimensions.keySet()){
+            var resource=id(path);
+            String spritePath=resource.getPath().substring("textures/".length(),resource.getPath().length()-4);
+            needed.put(ResourceLocation.fromNamespaceAndPath(resource.getNamespace(),spritePath),path);
+        }
+        Map<String,String> bindings=new LinkedHashMap<>();
+        int states=0;
+        for(Block block:net.minecraft.core.registries.BuiltInRegistries.BLOCK){
+            var key=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block);
+            if(!key.getNamespace().equals("slrforge"))continue;
+            for(var state:block.getStateDefinition().getPossibleStates()){
+                check(++states<=4096,"Unexpectedly large Forgeworks state inventory");
+                var model=mc.getBlockRenderer().getBlockModel(state);
+                List<net.minecraft.client.renderer.block.model.BakedQuad> quads=new ArrayList<>(
+                        model.getQuads(state,null,RandomSource.create(42)));
+                for(Direction face:Direction.values())quads.addAll(model.getQuads(state,face,RandomSource.create(42)));
+                for(var quad:quads){
+                    var sprite=quad.getSprite().contents();
+                    String path=needed.get(sprite.name());
+                    if(path!=null){
+                        check(forgeDimensions.get(path).equals(sprite.width()+"x"+sprite.height()),
+                                "Forgeworks baked sprite dimension mismatch: "+path);
+                        bindings.putIfAbsent(path,key.toString());
+                    }
+                }
+                if(bindings.size()==needed.size())return Map.copyOf(bindings);
+            }
+        }
+        throw new IllegalStateException("Missing actual Forgeworks baked texture bindings: "+bindings.keySet());
     }
 
     private int face(Block block,Direction direction,String name){
@@ -223,6 +262,7 @@ final class CityResourceSmoke {
         for(var item:before.entrySet())
             check(resourceHash(item.getKey()).equals(item.getValue()),"Resource did not restore after disable: "+item.getKey());
         evidence.put("restored_slr_art",slrDimensions.size());
+        evidence.put("restored_forgeworks_art",forgeDimensions.size());
         evidence.put("restored_resources",before.size());
         evidence.put("restored",true);
     }

@@ -26,6 +26,27 @@ class GateAppearanceTest {
         assertFalse(GateAppearance.State.CLOSED.surfaceVisible());
         assertEquals(10,GateAppearance.Rank.X.pips());
     }
+    @Test void omegaIsExplicitGateRankNotPlayerGodClass(){
+        var omega=GateAppearance.of("omega","STANDARD","STABLE");
+        assertEquals(GateAppearance.Rank.OMEGA,omega.rank());
+        assertEquals(omega,GateAppearance.of("\u03A9","standard","stable"));
+        assertTrue(omega.rank().omega());
+        assertEquals(0,omega.rank().pips());
+        assertEquals("\u03A9 | Standard gate | STABLE",omega.caption());
+        assertEquals(0,omega.state().warningMarkers());
+        assertEquals(2,GateAppearance.of("OMEGA","RED","BREAK").state().warningMarkers());
+        assertEquals(GateAppearance.Rank.UNKNOWN,GateAppearance.of("GOD","RED","STABLE").rank());
+        assertNotEquals(GateAppearance.Rank.X.argb(),omega.rank().argb());
+    }
+    @Test void stabilizationIsAnExplicitFiniteCosmeticTransition(){
+        var early=GateAppearance.stabilization(.2);
+        var late=GateAppearance.stabilization(.8);
+        assertTrue(early.radiusMultiplier()>late.radiusMultiplier());
+        assertTrue(late.radiusMultiplier()>1);
+        assertTrue(early.opacity()>0&&early.opacity()<=.78);
+        for(double invalid:new double[]{-1,0,1,2,Double.NaN,Double.POSITIVE_INFINITY})
+            assertEquals(0,GateAppearance.stabilization(invalid).opacity());
+    }
     @Test void slowMotionIsBoundedAndPeriodic(){
         for(var state:GateAppearance.State.values()){
             var p=new GateAppearance(GateAppearance.Rank.B,GateAppearance.Kind.STANDARD,state);

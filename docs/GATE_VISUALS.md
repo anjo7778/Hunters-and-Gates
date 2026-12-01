@@ -23,10 +23,17 @@ WORLD is only a descriptive adapter input and not an implemented gate type.
 | SSS | Pink-magenta | 8 |
 | EX | Pale purple | 9 |
 | X | White | 10 |
+| Omega (Ω) | Luminous violet eclipse rim | Dedicated Ω glyph |
 | Unknown | Neutral grey | 0 |
 
 These accents are not the official balance ladder or native SLR colors.
-Omega/God is a player-progression concept, not an inferred gate rank.
+An explicit Omega gate rank is now supported above X in the visual catalog.
+OMEGA and Ω map to a dark eclipse interior, luminous violet rim, and dedicated
+Ω symbol. The inner energy ring preserves the actual gate type color.
+Omega is not automatically unstable or a dungeon break. Only the authoritative
+gate provider can classify a gate Omega. Player God-class progression is
+separate; GOD is not a gate rank alias. Spawn rate, difficulty, eligibility,
+and NPC ceilings are not defined by this renderer.
 Unknown rank labels are preserved in gameplay; the visual adapter shows '?'.
 
 | Authoritative state | Mandatory visual |
@@ -57,8 +64,19 @@ masks. Caller owns the local transform, resource availability, culling, buffer
 flush and gameplay/network lifecycle. Gate geometry is depth-tested and does
 not require a shader pack; actual bloom/dynamic illumination require further
 integration. Half-width is bounded to 0.2–3 blocks and half-height to 0.3–5.
-Rank pips and warning glyphs remain visible on every preset, including Low.
+Rank pips (or the dedicated Omega glyph) and warnings remain on Low.
+High/Cinematic Omega gates add four/eight orbiting dimensional sparks.
+Closed gates retain the muted rank emblem without an active surface.
 No packets, world queries, chunk loads, saved data or autonomous effects.
+
+## Stabilization and dimensional turbulence
+
+The integrator may call GateVisualRenderer.stabilization with authoritative
+normalized progress. It draws a contracting teal rim and fades out. It
+creates no gate, state change, timer or effect entity; invalid/completed/closed
+calls draw nothing. It must not suppress mandatory warning shapes.
+Rotating masks and sparks simulate dimensional turbulence, not shader
+refraction or screen-space distortion.
 
 ## Testing
 
@@ -66,6 +84,9 @@ Pure JVM tests check independence, unknown/closed states and bounded periodic
 motion. The rendered-client fixture draws a stable B standard gate and stable
 S Red Gate, then switches only the Red Gate to a break-warning state at Low
 quality. It checks expected surface/rim/pip/warning counts and blue/red pixels
-and captures both frames. The fixture is not a live dungeon; native gate mapping,
+and captures both frames. Those checks passed at ec3cbdacf2bd2719aa1f45c048d05c79386fd2a1.
+The expanded gallery requires Omega Low, Omega break Cinematic, and an explicit
+stabilization overlay frame with geometry counts and violet pixels.
+The fixture is not a live dungeon; native gate mapping,
 visual alignment, human readability, shader compatibility and many-gate frame
 times must still be tested when gameplay integration is ready.

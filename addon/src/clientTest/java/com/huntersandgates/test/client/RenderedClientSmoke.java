@@ -120,6 +120,7 @@ public final class RenderedClientSmoke {
     private VisualQuality galleryQuality;
     private int gateGallery=-1;
     private GateVisualRenderer.Counts stableGateCounts,otherGateCounts;
+    private int stabilizationQuads;
     private double animationGalleryProgress=-1;
     private int animationGalleryQuads;
     private WorldPowerEffects.Counts galleryCounts;
@@ -384,6 +385,12 @@ public final class RenderedClientSmoke {
         screenshot("gate_gallery_stable", -1);
         action("switch to break warning at Low quality", () -> gateGallery=1);
         screenshot("gate_gallery_break", -1);
+        action("sample stable Omega gate on Low", () -> gateGallery=2);
+        screenshot("gate_gallery_omega_low", -1);
+        action("sample Omega break on Cinematic", () -> gateGallery=3);
+        screenshot("gate_gallery_omega_break", -1);
+        action("sample explicit gate stabilization overlay", () -> gateGallery=4);
+        screenshot("gate_gallery_omega_stabilizing", -1);
         action("clear isolated gate gallery", () -> gateGallery=-1);
         action("render evidence complete", () -> {
             check(renderKinds.containsAll(Set.of(PowerConstructEntity.BONE, PowerConstructEntity.SWORD, PowerConstructEntity.BLASTER)),
@@ -727,15 +734,20 @@ public final class RenderedClientSmoke {
         if(right.lengthSqr()<.5)right=new Vec3(1,0,0);
         Vec3 up=right.cross(forward).normalize();
         Vec3 center=forward.scale(4.0);
-        var quality=gateGallery==0?VisualQuality.HIGH:VisualQuality.LOW;
+        var quality=gateGallery==0||gateGallery==4?VisualQuality.HIGH:
+                gateGallery==3?VisualQuality.CINEMATIC:VisualQuality.LOW;
         var normal=GateAppearance.of("B","STANDARD","STABLE");
-        var other=GateAppearance.of("S","RED",gateGallery==0?"STABLE":"BREAK");
+        boolean omega=gateGallery>=2;
+        var other=omega?GateAppearance.of("OMEGA","RED",gateGallery==3?"BREAK":"STABLE"):
+                GateAppearance.of("S","RED",gateGallery==0?"STABLE":"BREAK");
         try(var storage=new ByteBufferBuilder(8192)){
             var buffers=MultiBufferSource.immediate(storage);
             stableGateCounts=GateVisualRenderer.render(event.getPoseStack(),buffers,
                     center.subtract(right.scale(.83)),right,up,.68,1.03,worldFrames,normal,quality,LightTexture.FULL_BRIGHT);
             otherGateCounts=GateVisualRenderer.render(event.getPoseStack(),buffers,
                     center.add(right.scale(.83)),right,up,.68,1.03,worldFrames,other,quality,LightTexture.FULL_BRIGHT);
+            stabilizationQuads=gateGallery==4?GateVisualRenderer.stabilization(event.getPoseStack(),buffers,
+                    center.add(right.scale(.83)),right,up,.68,1.03,.55,other,LightTexture.FULL_BRIGHT):0;
             buffers.endBatch();
         }
     }
@@ -802,7 +814,7 @@ public final class RenderedClientSmoke {
                     LOG.info("Animated gallery progress {} submitted {} quads and {} warm pixels",
                             animationGalleryProgress,animationGalleryQuads,goldPixels);
                 }
-                if(name.startsWith("gate_gallery_")){
+                if(name.equals("gate_gallery_stable")||name.equals("gate_gallery_break")){
                     boolean breaking=name.equals("gate_gallery_break");
                     check(stableGateCounts!=null&&otherGateCounts!=null
                                     &&stableGateCounts.surface()==1&&otherGateCounts.surface()==1
@@ -823,6 +835,25 @@ public final class RenderedClientSmoke {
                     LOG.info("Gate gallery {}: standard {}, red {}, red pixels {}, blue pixels {}",
                             breaking?"break":"stable",stableGateCounts,otherGateCounts,red,blue);
                     passed.add(breaking?"Low quality retains dungeon break markers":"stable Red Gate has no break warning");
+                }
+                if(name.startsWith("gate_gallery_omega_")){
+                    boolean breaking=name.equals("gate_gallery_omega_break");
+                    boolean stabilizing=name.equals("gate_gallery_omega_stabilizing");
+                    check(otherGateCounts!=null&&otherGateCounts.surface()==2&&otherGateCounts.rim()==1
+                                    &&otherGateCounts.rank()==1&&otherGateCounts.warnings()==(breaking?2:0)
+                                    &&otherGateCounts.extra()==(breaking?10:stabilizing?6:0)
+                                    &&stabilizationQuads==(stabilizing?1:0),
+                            "Omega lost mandatory emblem, type ring, warning or expected optional detail: "+otherGateCounts);
+                    int violet=0;
+                    for(int y=image.getHeight()/8;y<image.getHeight()*7/8;y+=2)
+                        for(int x=image.getWidth()/8;x<image.getWidth()*7/8;x+=2){
+                            int rgba=image.getPixelRGBA(x,y);
+                            int r=rgba&255,g=rgba>>8&255,b=rgba>>16&255;
+                            if(r>130&&b>150&&r>g+24&&b>g+36)violet++;
+                        }
+                    check(violet>12,"Omega renderer missing luminous violet pixels: "+violet);
+                    LOG.info("Omega gate {}: {} / violet pixels {} / stabilization {}",name,otherGateCounts,violet,stabilizationQuads);
+                    passed.add(breaking?"Omega break retains warnings":stabilizing?"Explicit stabilization overlay renders":"Omega emblem retained at Low quality");
                 }
                 image.writeToFile(output.resolve(name + ".png"));
                 screenshots.put(name, Map.of("filename", name + ".png", "width", image.getWidth(), "height", image.getHeight(),

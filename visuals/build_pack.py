@@ -90,7 +90,7 @@ def validate():
         expected = f"huntersgates:textures/appearance/sans/{name}.png"
         require(definition["textures"][name] == expected, f"Bad texture ID: {name}")
         check_png(ASSETS / "textures" / "appearance" / "sans" / f"{name}.png", dimensions)
-    for name in ("surface", "rim", "warning", "question"):
+    for name in ("surface", "rim", "warning", "question", "eclipse", "omega"):
         check_png(ASSETS / "textures" / "appearance" / "gate" / f"{name}.png", (64,64))
     check_png(PACK / "pack.png", (64, 64), neutral=False)
     studio = (ROOT / "appearance-studio.html").read_text(encoding="utf-8")
@@ -130,7 +130,7 @@ def validate():
     expected_files.update(f"assets/huntersgates/textures/appearance/sans/{n}.png"
                           for n in TEXTURES)
     expected_files.update(f"assets/huntersgates/textures/appearance/gate/{n}.png"
-                          for n in ("surface", "rim", "warning", "question"))
+                          for n in ("surface", "rim", "warning", "question", "eclipse", "omega"))
     actual = {p.relative_to(PACK).as_posix() for p in PACK.rglob("*") if p.is_file()}
     require(actual == expected_files, "Unexpected or missing pack files")
     return sorted(actual)

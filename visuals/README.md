@@ -321,8 +321,11 @@ mandatory warning path. Stable Red Gates and actual dungeon breaks are
 visually distinguished. The renderer is stateless, not a new portal entity,
 gate spawn system, dungeon or teleport operator. The actual gate-state adapter,
 in-world labels and full shader/performance testing remain unimplemented.
-The isolated rendered client now requires stable and break gallery frames;
-these are test fixtures, not functional gates.
+The isolated rendered client passed stable and break gallery checks at
+ec3cbdacf2bd2719aa1f45c048d05c79386fd2a1 (run 46568759822).
+The expanded source adds an explicit Omega rank, dark eclipse mask and Ω
+rank glyph, mandatory type ring, optional orbital sparks and a caller-driven
+stabilization overlay. New gallery checks are not functional gate gameplay.
 
 ## Milestone gates
 

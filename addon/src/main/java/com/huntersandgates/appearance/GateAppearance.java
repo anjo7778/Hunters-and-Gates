@@ -19,12 +19,13 @@ public record GateAppearance(Rank rank, Kind kind, State state) {
         E(0xA9BBCD,1), D(0x7AD9C9,2), C(0x72DD8D,3),
         B(0x51B9FF,4), A(0xA68DFF,5), S(0xFFDA78,6),
         SS(0xFFB45E,7), SSS(0xFF8EE0,8), EX(0xD7BDFF,9),
-        X(0xF7F5FF,10), UNKNOWN(0x9BA5B4,0);
+        X(0xF7F5FF,10), OMEGA(0xE4AEFF,0), UNKNOWN(0x9BA5B4,0);
         private final int rgb, pips;
         Rank(int rgb,int pips){this.rgb=rgb;this.pips=pips;}
         public int argb(){return 0xFF000000|rgb;}
         public int pips(){return pips;}
-        public String label(){return this==UNKNOWN?"?":name();}
+        public boolean omega(){return this==OMEGA;}
+        public String label(){return this==UNKNOWN?"?":this==OMEGA?"\u03A9":name();}
     }
 
     public enum Kind {
@@ -60,7 +61,8 @@ public record GateAppearance(Rank rank, Kind kind, State state) {
     }
 
     public static GateAppearance of(String rank,String kind,String state){
-        return new GateAppearance(parse(Rank.class,rank,Rank.UNKNOWN),
+        Rank parsed=rank!=null&&rank.trim().equalsIgnoreCase("\u03A9")?Rank.OMEGA:parse(Rank.class,rank,Rank.UNKNOWN);
+        return new GateAppearance(parsed,
                 parse(Kind.class,kind,Kind.UNKNOWN),parse(State.class,state,State.UNKNOWN));
     }
     private static <T extends Enum<T>> T parse(Class<T> type,String text,T fallback){
@@ -79,4 +81,12 @@ public record GateAppearance(Rank rank, Kind kind, State state) {
         return new Motion(phase*Math.PI*2,pulse);
     }
     public record Motion(double angle,double pulse){}
+
+    /** Caller-driven decorative transition; never changes authoritative state. */
+    public static Stabilization stabilization(double progress){
+        if(!Double.isFinite(progress)||progress<=0||progress>=1)return new Stabilization(1,0);
+        double remaining=1-progress;
+        return new Stabilization(1+.24*remaining*remaining,.78*Math.sin(Math.PI*progress));
+    }
+    public record Stabilization(double radiusMultiplier,double opacity){}
 }

@@ -54,7 +54,9 @@ class ClientEvidenceTests(unittest.TestCase):
                 "actual gaster_beam synchronized Crimson palette", "actual Crimson beam framebuffer contains red pixels",
                 "actual Shortcut receives Crimson endpoint appearance",
                 "gate_gallery_stable screenshot saved", "gate_gallery_break screenshot saved",
-                "Low quality retains dungeon break markers", "stable Red Gate has no break warning", "clear isolated gate gallery"]}
+                "Low quality retains dungeon break markers", "stable Red Gate has no break warning", "clear isolated gate gallery",
+                "Omega emblem retained at Low quality", "Omega break retains warnings", "Explicit stabilization overlay renders",
+                "gate_gallery_omega_low screenshot saved", "gate_gallery_omega_break screenshot saved", "gate_gallery_omega_stabilizing screenshot saved"]}
         for name in client.REQUIRED:
             frame = data if name != "fx_animation_late" else png_fixture_variant()
             (self.evidence / (name + ".png")).write_bytes(frame)
@@ -125,6 +127,17 @@ class ClientEvidenceTests(unittest.TestCase):
             client.verify(self.evidence, "abc123")
         self.result["checks"].append("Low quality retains dungeon break markers")
         del self.result["screenshots"]["gate_gallery_break"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            client.verify(self.evidence, "abc123")
+
+    def test_omega_evidence_is_mandatory(self):
+        self.result["checks"].remove("Omega emblem retained at Low quality")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "behavior check"):
+            client.verify(self.evidence, "abc123")
+        self.result["checks"].append("Omega emblem retained at Low quality")
+        del self.result["screenshots"]["gate_gallery_omega_break"]
         self.save()
         with self.assertRaisesRegex(ValueError, "missing"):
             client.verify(self.evidence, "abc123")

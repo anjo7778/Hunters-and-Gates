@@ -17,6 +17,8 @@ public final class FamilyTestFixture implements AutoCloseable {
     public final ServerPlayer player;
     private FamilyTestFixture(TestHunters fixture){this.fixture=fixture;this.player=fixture.player;}
     public static FamilyTestFixture awakened(GameTestHelper helper){return new FamilyTestFixture(TestHunters.awakened(helper));}
+    /** Unique-name native Survival login fixture; call observeNativePresences and wait real startup grace before casts. */
+    public static FamilyTestFixture opposing(GameTestHelper helper){return new FamilyTestFixture(TestHunters.opposing(helper));}
     public static FamilyTestFixture unawakened(GameTestHelper helper){return new FamilyTestFixture(TestHunters.unawakened(helper));}
     public static FamilyTestFixture formationArena(GameTestHelper helper,PowerMastery mastery){return new FamilyTestFixture(FormationGameTests.prepare(helper,mastery));}
     public static LivingEntity enemy(GameTestHelper helper){return FormationGameTests.enemy(helper);}

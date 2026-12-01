@@ -280,7 +280,7 @@ public final class NativeSocietyPowerBridge {
                 || !(hunter.level() instanceof ServerLevel level) || !level.getServer().isSameThread()
                 || !CASTING.add(hunter)) return false;
         try {
-            return performCast(hunter, ability);
+            return com.huntersandgates.power.NativeCastCommits.managedCast(hunter,ability,profile(hunter),()->performCast(hunter,ability));
         } finally {
             // Outgoing damage can synchronously trigger another guard/counterattack. Keep its
             // earned energy, but never enter a second cast before this one's resource commit.
@@ -331,7 +331,8 @@ public final class NativeSocietyPowerBridge {
         // with the snapshot taken before the outgoing world operation.
         next = new NativePowerState(next.hunterId(), next.familyId(), next.globalReadyAt(), next.readyAt(),
                 latest.portfolio().families().isEmpty()?PowerMastery.max(next.earnedMastery(),latest.earnedMastery()):latest.earnedMastery(),latest.portfolio()).observeMastery(currentProfile.level);
-        int committedFatigue = Math.min(100, nativeFatigue(tag, fatigue) + cost);
+        int beforeCommitFatigue=nativeFatigue(tag,fatigue);
+        int committedFatigue = Math.min(100, beforeCommitFatigue + cost);
         long committedReadyAt = Math.max(nativeReadyAt(tag, 0), saturatingAdd(nativeNow, delay));
 
         tag.putInt(HunterCombatAIManager.TAG_FATIGUE, committedFatigue);
@@ -345,6 +346,8 @@ public final class NativeSocietyPowerBridge {
         NativePowerStorage.setState(hunter, next);
         if (eligible(hunter)) HunterEquipmentManager.triggerCombat(hunter);
         else PowerCombat.clear(hunter);
+        if(committedFatigue-beforeCommitFatigue==cost)
+            com.huntersandgates.power.NativeCastCommits.managedCommitted(hunter,ability,currentProfile,cost);
         return true;
     }
 

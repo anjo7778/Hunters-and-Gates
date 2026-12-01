@@ -34,12 +34,12 @@ public final class OpposingPlayerGameTests {
     }
 
     private static final class Pair {
-        final GameTestHelper h;final boolean enabled;TestHunters caster,patient;PvpBatchFixture.Registration registration;boolean closed;
+        final GameTestHelper h;final boolean enabled;FamilyTestFixture caster,patient;PvpBatchFixture.Registration registration;boolean closed;
         Pair(GameTestHelper h,boolean enabled){this.h=h;this.enabled=enabled;}
         void start(){
             registration=PvpBatchFixture.observe(h,enabled,this::close);
             try{
-                caster=TestHunters.opposing(h);patient=TestHunters.opposing(h);
+                caster=FamilyTestFixture.opposing(h);patient=FamilyTestFixture.opposing(h);
                 caster.observeNativePresences();patient.observeNativePresences();
                 h.assertTrue(caster.player.gameMode.getGameModeForPlayer()==GameType.SURVIVAL&&patient.player.gameMode.getGameModeForPlayer()==GameType.SURVIVAL
                         &&NativeHunterAccess.isAwakened(caster.player)&&NativeHunterAccess.isAwakened(patient.player),

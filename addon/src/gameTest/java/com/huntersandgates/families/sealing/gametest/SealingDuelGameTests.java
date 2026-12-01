@@ -20,7 +20,7 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SealingDuelGameTests {
     static FamilyTestFixture reader(GameTestHelper helper) {
-        var fixture = FamilyTestFixture.awakened(helper);
+        var fixture = FamilyTestFixture.opposing(helper);
         fixture.observeNativePresences();
         fixture.player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         fixture.player.getAbilities().instabuild=false;fixture.player.getAbilities().invulnerable=false;

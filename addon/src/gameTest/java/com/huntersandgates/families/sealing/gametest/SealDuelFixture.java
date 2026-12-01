@@ -47,7 +47,7 @@ final class SealDuelFixture implements AutoCloseable {
         this.context = context; actor = context.actor(); start = actor.position(); deadline = actor.level().getGameTime() + 2000;
         if (LIVE.size() >= 32) throw new IllegalStateException("Bounded Sealing test fixture capacity exceeded");
         borrowed = context.actor() instanceof ServerPlayer && context.target() instanceof ServerPlayer;
-        source = borrowed ? null : FamilyTestFixture.awakened(context.helper());
+        source = borrowed ? null : FamilyTestFixture.opposing(context.helper());
         caster = borrowed ? (ServerPlayer)context.target() : source.player;
         try {
             if (source != null) source.observeNativePresences();

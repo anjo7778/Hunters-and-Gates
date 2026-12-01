@@ -147,6 +147,7 @@ public final class RenderedClientSmoke {
     private int sweepQuads;
     private double animationGalleryProgress=-1;
     private int animationGalleryQuads;
+    private int soulEchoGalleryQuads;
     private WorldPowerEffects.Counts galleryCounts;
     private int captureKind = -1;
     private int captureMinimumAge;
@@ -292,6 +293,7 @@ public final class RenderedClientSmoke {
                 if(entity instanceof PowerEffectEntity fx&&fx.style()==PowerEffectEntity.SHORTCUT
                         &&fx.colorArgb()==SansAppearance.preset("crimson").glowArgb(SansAppearance.Channel.SHORTCUT)
                         &&fx.auraArgb()==SansAppearance.preset("crimson").opaqueArgb(SansAppearance.Channel.AURA)
+                        &&fx.soulArgb()==SansAppearance.preset("crimson").glowArgb(SansAppearance.Channel.SOUL)
                         &&fx.end().length()>1&&fx.end().length()<=6.01)return true;
             }
             return false;
@@ -1044,6 +1046,14 @@ public final class RenderedClientSmoke {
                 }
                 animationGalleryQuads+=WorldPowerEffects.trail(pose,buffers,SansEffectTexture.BEAM_PROFILE.location(),
                         samples,Vec3.ZERO,.09,24,steel.trailArgb(),galleryQuality);
+                soulEchoGalleryQuads=AnimatedPowerEffects.soulEcho(pose,buffers,
+                        center.subtract(right.scale(1.35)),Vec3.ZERO,.60,progress,
+                        red.glowArgb(SansAppearance.Channel.SOUL),red.opaqueArgb(SansAppearance.Channel.AURA),
+                        galleryQuality,LightTexture.FULL_BRIGHT);
+                soulEchoGalleryQuads+=AnimatedPowerEffects.soulEcho(pose,buffers,
+                        center.add(right.scale(1.35)),Vec3.ZERO,.60,progress,
+                        blue.glowArgb(SansAppearance.Channel.SOUL),blue.opaqueArgb(SansAppearance.Channel.AURA),
+                        galleryQuality,LightTexture.FULL_BRIGHT);
             }
             buffers.endBatch();
         }
@@ -1224,6 +1234,7 @@ public final class RenderedClientSmoke {
                 if(name.startsWith("fx_animation_")) {
                     check(animationGalleryProgress>=0 && animationGalleryQuads==17,
                             "Animated renderer did not submit expected charge, ring and trail geometry: "+animationGalleryQuads);
+                    check(soulEchoGalleryQuads==4,"Expected two independent tinted soul echoes and optional aura layers: "+soulEchoGalleryQuads);
                     int goldPixels=0;
                     for(int y=image.getHeight()/6;y<image.getHeight()*5/6;y+=2)
                         for(int x=image.getWidth()/6;x<image.getWidth()*5/6;x+=2) {

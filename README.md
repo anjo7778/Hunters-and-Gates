@@ -1,6 +1,6 @@
 # Hunters & Gates
 
-World power settings and NPC mastery are implemented in the current source candidate: see the [policy/settings contract](docs/POWER_POLICY.md) for creation/ESC controls, ownership, awakening odds and preserved earned stages. The active pack remains `0.3.0-alpha.1` until release promotion.
+The `0.4.0-alpha.1` source candidate retains Hunter Society and connects all four implemented power families to its managed hunters. Kinetic now uses confirmed native blocks and normal native AI releases; see the [native combat contract](docs/NPC_COMBAT_INTEGRATION.md). World creation/ESC controls, ownership, awakening odds and earned NPC mastery are covered by the [policy/settings contract](docs/POWER_POLICY.md). The active pack remains `0.3.0-alpha.1` until release promotion.
 
 ## Managed hunter powers alpha
 

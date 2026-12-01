@@ -59,7 +59,7 @@
       "authority_eligible": true,
       "status": "candidate",
       "player_use": true,
-      "npc_use": false,
+      "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
       "restricted": false,
       "default_availability": "shared",

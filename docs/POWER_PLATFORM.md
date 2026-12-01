@@ -95,10 +95,12 @@ native player-mana capability is absent.
 
 The optional combat hook offers custom abilities before native
 `HunterSkillLibrary.skillsFor`, after canonical-vessel priority. Sans, Lightning
-and Spirit Arsenal use native fatigue, action pacing and current targets. Shared
+Spirit Arsenal and Kinetic use native fatigue, action pacing and current targets. Shared
 effects respect native hostility, detection, raid/support protections, loaded
 line of sight, the hunter's own stats and eligibility/family cleanup. Kinetic
-release remains disabled for NPCs pending a verified native blocked-hit contract.
+uses confirmed SLR block reactions, bounded transient charge and a target-directed
+release. Only the suppressed native defensive countdown is restored; native AI
+continues to choose the block and release timing.
 No NPC mana pool or donor item is introduced.
 
 E through X are legal human ceilings; NPC God ceilings are rejected. Native rank

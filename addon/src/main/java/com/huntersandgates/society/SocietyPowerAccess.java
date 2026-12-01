@@ -4,8 +4,11 @@ import com.huntersandgates.platform.HumanPotential;
 import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.power.PowerFamily;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import java.util.Optional;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.fml.ModList;
 import net.solocraft.entity.HunterEntity;
 
@@ -41,5 +44,13 @@ public final class SocietyPowerAccess {
     }
     public static boolean tryCast(HunterEntity hunter, PowerCatalog.Ability ability) {
         return loaded() && NativeSocietyPowerBridge.tryCast(hunter, ability);
+    }
+    public static boolean observeNativeBlock(ICancellableEvent event, LivingEntity defender, Entity attacker,
+                                             int rank, boolean tanker, Operation<Boolean> original) {
+        return loaded() ? NativeSocietyGuardBridge.observeBlock(event, defender, attacker, rank, tanker, original)
+                : original.call(event, defender, attacker, rank, tanker);
+    }
+    public static void tickNativeDefense(HunterEntity hunter) {
+        if (loaded()) NativeSocietyGuardBridge.tickDefense(hunter);
     }
 }

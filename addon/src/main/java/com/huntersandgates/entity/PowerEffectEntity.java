@@ -29,6 +29,7 @@ public final class PowerEffectEntity extends Entity {
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){b.define(STYLE,0);b.define(AGE,0);b.define(LIFE,8);b.define(X,0f);b.define(Y,0f);b.define(Z,0f);b.define(RADIUS,.1f);}
     public int style(){return entityData.get(STYLE);}public int age(){return entityData.get(AGE);}public int lifetime(){return entityData.get(LIFE);}
     public float radius(){return entityData.get(RADIUS);}public Vec3 end(){return new Vec3(entityData.get(X),entityData.get(Y),entityData.get(Z));}
+    public boolean ownedBy(LivingEntity actor){return actor.getUUID().equals(owner);}
     public String abilityId(){return abilityId;}
     @Override public void tick(){super.tick();if(level() instanceof ServerLevel l){int age=age()+1;entityData.set(AGE,age);Entity o=owner==null?null:l.getEntity(owner);if(age>=lifetime()||!(o instanceof LivingEntity living)||!living.isAlive()||!PowerCombat.canUseAbility(living,abilityId)||!PowerCombat.isCurrentSession(living,session))discard();}}
     @Override protected void readAdditionalSaveData(CompoundTag tag){owner=null;}

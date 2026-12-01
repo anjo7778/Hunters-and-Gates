@@ -18,6 +18,7 @@ REQUIRED = {"bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightn
 SETTINGS_PAGES = {"settings_creation": "MASTERY", "settings_availability": "AVAILABILITY",
                   "settings_awakening": "AWAKENING", "settings_mastery": "MASTERY", "settings_conflict": "AWAKENING"}
 REQUIRED |= SETTINGS_PAGES.keys()
+REQUIRED.add("npc_kinetic_release")
 
 
 def collect(client=CLIENT, evidence=EVIDENCE):
@@ -76,6 +77,9 @@ def verify(evidence=EVIDENCE, expected=None):
         "stale settings response preserves the unsaved draft", "stale payload cannot overwrite current world settings",
         "explicit settings reload adopts current revision", "owner payload commits the displayed world settings",
         "world power settings survive actual reconnect",
+        "actual native NPC guard earns Kinetic energy", "native NPC Kinetic AI spends charge and native fatigue",
+        "native NPC Kinetic wave rendered screenshot", "native Kinetic state saved without transient charge",
+        "native Kinetic family and cooldown survive actual reconnect",
     }
     if not required_checks.issubset(result.get("checks", [])):
         raise ValueError("Rendered client evidence is missing a required behavior check.")
@@ -111,6 +115,43 @@ def verify(evidence=EVIDENCE, expected=None):
             or not 0 < beam_length <= 64
             or capture.get("construct_uuid") != construct_id):
         raise ValueError("Missing native NPC damage, resource cost, or matching rendered cast evidence.")
+    kinetic = result.get("npc_kinetic", {})
+    wave = screenshots["npc_kinetic_release"]
+    try:
+        kinetic_ids = [str(UUID(kinetic.get(key, ""))) for key in ("caster_entity_uuid", "target_entity_uuid", "effect_uuid")]
+    except (ValueError, TypeError, AttributeError) as error:
+        raise ValueError("Missing actual native Kinetic NPC identities.") from error
+    kinetic_flags = ("actual_damage_event", "guard_event_canceled", "normal_native_tick",
+                     "transient_charge_cleared", "save_rejoin_verified")
+    measurements = [kinetic.get(key) for key in ("incoming_damage", "blocked_damage", "guard_health_before",
+                    "guard_health_after", "energy_before", "energy_after_guard", "energy_after_release",
+                    "target_health_before", "target_health_after")]
+    deadlines = [kinetic.get(key) for key in ("guard_game_tick", "cast_game_tick", "ability_ready_at", "global_ready_at")]
+    fatigue = [kinetic.get(key) for key in ("native_fatigue_before", "native_fatigue_after")]
+    if (kinetic.get("family") != "kinetic" or kinetic.get("ability") != "kinetic_release"
+            or kinetic.get("guard_source") != "slr_hunter_ai_block" or len(set(kinetic_ids)) != 3
+            or any(kinetic.get(flag) is not True for flag in kinetic_flags)
+            or any(type(value) not in (int, float) or not math.isfinite(value) for value in measurements)
+            or any(type(value) is not int or value < 0 for value in deadlines)
+            or any(type(value) is not int for value in fatigue)
+            or type(kinetic.get("native_skill_uses")) is not int or kinetic["native_skill_uses"] != 1
+            or type(kinetic.get("defense_cooldown_after_guard")) is not int
+            or not 0 < kinetic["defense_cooldown_after_guard"] <= 26):
+        raise ValueError("Missing native Kinetic NPC guard, cost, damage, or persistence evidence.")
+    incoming, blocked, health_before, health_after, empty, earned, spent, target_before, target_after = measurements
+    guard_tick, cast_tick, ability_ready, global_ready = deadlines
+    if (not 0 < blocked <= incoming or not 0 < health_before == health_after
+            or empty != 0 or not math.isclose(earned, min(40, blocked * .5), rel_tol=1e-6, abs_tol=1e-4)
+            or earned < 1 or spent != 0 or not 0 <= target_after < target_before
+            or not 0 <= fatigue[0] < fatigue[1] <= 100
+            or not guard_tick <= cast_tick < min(ability_ready, global_ready)):
+        raise ValueError("Native Kinetic NPC evidence must earn real guard charge and spend it with native resources.")
+    age, life, radius = wave.get("effect_age"), wave.get("effect_lifetime"), wave.get("effect_radius")
+    if (wave.get("actor") != "managed_native_npc" or wave.get("construct_kind") != -3
+            or wave.get("effect_uuid") != kinetic_ids[2] or wave.get("effect_style") != 1
+            or type(age) is not int or type(life) is not int or not 2 <= age <= 8 or not age < life <= 40
+            or type(radius) not in (int, float) or not math.isfinite(radius) or not 0 < radius <= 5.5):
+        raise ValueError("Native Kinetic NPC frame must show the matching live synchronized wave.")
     settings = result.get("world_settings", {})
     flags = ("creation_handoff", "owner_authorized", "planned_locked", "stale_rejected",
              "draft_preserved", "owner_packet_apply", "save_rejoin_verified",
@@ -143,7 +184,7 @@ def main():
     collect()
     if not args.collect_only:
         result = verify()
-        print(f"Rendered client passed {len(result['checks'])} steps; world settings, player powers, a native NPC cast, and reconnect have current frame evidence.")
+        print(f"Rendered client passed {len(result['checks'])} steps; world settings, player powers, native NPC beam/Kinetic casts, and reconnect have current frame evidence.")
 
 
 if __name__ == "__main__":

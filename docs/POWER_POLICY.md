@@ -18,8 +18,8 @@ ESC > Hunters & Gates Settings opens the same three-page editor:
 
 The editor follows the catalog. It shows all 74 family entries and identifies
 planned entries, whose controls are disabled. Only Sans, Lightning, Spirit
-Arsenal and player Kinetic have executable kits. Kinetic is NPC-ineligible until
-a native guard-energy contract exists; legacy Kinetic ownership is preserved.
+Arsenal and Kinetic have executable kits. Managed NPC Kinetic now uses confirmed
+native blocks and the native fatigue/action adapter; saved ownership is preserved.
 Adding a settings row does not implement an ability or enable a planned kit.
 
 Creation drafts are associated with their exact screen, confirmed save directory
@@ -179,7 +179,7 @@ Current ability requirements are:
 | Lightning Mantle | Beginner |
 | Arc Lightning | Intermediate |
 | Spirit Arsenal | Intermediate |
-| Kinetic Release | Beginner metadata; NPC execution unavailable |
+| Kinetic Release | Beginner; requires energy from a confirmed native block |
 
 The same checks guard native AI choice, direct casts, shared runtime helpers and
 active constructs, visuals, defenses, buffs, debuffs, summons and pulses. Lowering

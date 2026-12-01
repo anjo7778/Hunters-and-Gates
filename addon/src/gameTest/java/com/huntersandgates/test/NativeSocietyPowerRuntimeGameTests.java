@@ -234,7 +234,8 @@ public final class NativeSocietyPowerRuntimeGameTests {
         hunter.getPersistentData().putBoolean(HunterPresenceManager.TAG_MANAGED, true);
         hunter.getPersistentData().putString(HunterPresenceManager.TAG_PROFILE_ID, profile.hunterId.toString());
         hunter.getPersistentData().putDouble("int", 100);
-        hunter.getPersistentData().putBoolean(HunterCombatAIManager.TAG_AI_INITIALIZED, true);
+        // Initialize the actual native resource fields before holding fixture decisions.
+        HunterCombatAIManager.applyProfile(hunter, profile);
         hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, Long.MAX_VALUE);
         hunter.getEntityData().set(HunterEntity.DATA_Rank, "E");
         hunter.getEntityData().set(HunterEntity.DATA_HunterClass, "Mage");

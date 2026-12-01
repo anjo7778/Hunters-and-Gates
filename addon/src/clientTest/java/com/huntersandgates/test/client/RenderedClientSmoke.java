@@ -2,12 +2,14 @@ package com.huntersandgates.test.client;
 
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.client.PowerConstructRenderer;
+import com.huntersandgates.client.PowerEffectRenderer;
 import com.huntersandgates.client.settings.PowerSettingsClient;
 import com.huntersandgates.client.settings.PowerSettingsScreen;
 import com.huntersandgates.policy.PowerHolder;
 import com.huntersandgates.policy.PowerPolicy;
 import com.huntersandgates.policy.PowerPolicyServer;
 import com.huntersandgates.entity.PowerConstructEntity;
+import com.huntersandgates.entity.PowerEffectEntity;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.power.PowerAbilities;
 import com.huntersandgates.power.PowerCombat;
@@ -95,6 +97,7 @@ import org.slf4j.Logger;
 public final class RenderedClientSmoke {
     private static final Logger LOG = LogUtils.getLogger();
     private static final String WORLD = "hunters-gates-client-smoke";
+    private static final int KINETIC_EFFECT_CAPTURE = -3;
     private static final ResourceLocation MANTLE = ResourceLocation.fromNamespaceAndPath("huntersgates", "lightning_mantle");
     private final Minecraft mc = Minecraft.getInstance();
     private final Queue<Step> steps = new ArrayDeque<>();
@@ -116,6 +119,10 @@ public final class RenderedClientSmoke {
     private int frameConstructAge;
     private int frameNpcConstructAge;
     private float frameNpcBeamLength;
+    private UUID frameNpcWaveId;
+    private int frameNpcWaveAge;
+    private int frameNpcWaveLifetime;
+    private float frameNpcWaveRadius;
     private int captureAfterFrames;
     private String captureName;
     private int captureKind = -1;
@@ -349,6 +356,12 @@ public final class RenderedClientSmoke {
             waitFor("native NPC blaster rendered screenshot", () -> screenshots.containsKey("npc_gaster_blaster"));
             serverAwait("native NPC beam damages target with native fatigue cost", NativeSocietyClientProbe::observeDamage);
             serverAction("native NPC growth saved with native profile", NativeSocietyClientProbe::beforeSave);
+            serverAction("prepare managed native Kinetic fixture", NativeKineticClientProbe::prepare);
+            action("arm native NPC Kinetic wave framebuffer capture", () -> beginCapture("npc_kinetic_release", KINETIC_EFFECT_CAPTURE));
+            serverAction("actual native NPC guard earns Kinetic energy", NativeKineticClientProbe::earnGuard);
+            serverAwait("native NPC Kinetic AI spends charge and native fatigue", NativeKineticClientProbe::observeRelease);
+            waitFor("native NPC Kinetic wave rendered screenshot", () -> screenshots.containsKey("npc_kinetic_release"));
+            serverAction("native Kinetic state saved without transient charge", NativeKineticClientProbe::beforeSave);
         }
         serverAction("save native progress before reconnect", p -> {
             clearTargets(p);
@@ -382,6 +395,7 @@ public final class RenderedClientSmoke {
         if (ModList.get().isLoaded("hunter_society")) {
             serverAction("native NPC growth survives actual reconnect", NativeSocietyClientProbe::afterReconnect);
             serverAction("native NPC family and cooldown survive actual reconnect", NativeSocietyClientProbe::afterPowerReconnect);
+            serverAction("native Kinetic family and cooldown survive actual reconnect", NativeKineticClientProbe::afterReconnect);
         }
         serverAction("world power settings survive actual reconnect", p -> {
             var snapshot = PowerPolicyServer.snapshot(p);
@@ -625,12 +639,14 @@ public final class RenderedClientSmoke {
         captureKind = kind;
         captureMinimumAge = name.equals("npc_gaster_blaster") ? 0
                 : kind == PowerConstructEntity.SWORD ? 6 : kind >= 0 ? 4 : 0;
-        captureAfterFrames = kind == -2 ? renderedFrames + 2 : worldFrames + (kind < 0 ? 4 : 0);
+        captureAfterFrames = kind == -2 ? renderedFrames + 2
+                : worldFrames + (kind < 0 && kind != KINETIC_EFFECT_CAPTURE ? 4 : 0);
         captureViewApplied = false;
     }
 
     private void captureView(ViewportEvent.ComputeCameraAngles event) {
-        if (finished || captureName == null || captureKind < 0 || mc.level == null || mc.player == null) return;
+        if (finished || captureName == null || captureKind < 0 && captureKind != KINETIC_EFFECT_CAPTURE
+                || mc.level == null || mc.player == null) return;
         // NeoForge fires this event BEFORE Camera.setup applies its third-person
         // offset. Changing only the render angles naturally orbits that camera;
         // the real camera/input entity and player aim remain unchanged. Never
@@ -824,6 +840,9 @@ public final class RenderedClientSmoke {
         frameConstructAge = 0;
         frameNpcConstructAge = 0;
         frameNpcBeamLength = 0;
+        frameNpcWaveId = null;
+        frameNpcWaveAge = frameNpcWaveLifetime = 0;
+        frameNpcWaveRadius = 0;
         for (var entity : mc.level.entitiesForRendering()) {
             if (entity instanceof PowerConstructEntity construct && event.getFrustum().isVisible(construct.getBoundingBox().inflate(1))) {
                 // Correlate the native NPC capture with the exact construct
@@ -843,6 +862,15 @@ public final class RenderedClientSmoke {
                     beamGeometry.put("length",construct.beamLength());beamGeometry.put("direction",List.of(construct.visualDirection().x,construct.visualDirection().y,construct.visualDirection().z));
                     beamGeometry.put("yaw",construct.getYRot());beamGeometry.put("pitch",construct.getXRot());
                 }
+            } else if (entity instanceof PowerEffectEntity effect && "npc_kinetic_release".equals(captureName)
+                    && effect.getUUID().equals(NativeKineticClientProbe.observedEffectId())
+                    && effect.style() == PowerEffectEntity.WAVE && event.getFrustum().isVisible(effect.getBoundingBoxForCulling())) {
+                check(mc.getEntityRenderDispatcher().getRenderer(effect) instanceof PowerEffectRenderer,
+                        "Synchronized Kinetic wave is missing its production renderer");
+                frameNpcWaveId = effect.getUUID();
+                frameNpcWaveAge = effect.age();
+                frameNpcWaveLifetime = effect.lifetime();
+                frameNpcWaveRadius = effect.radius();
             }
         }
     }
@@ -859,6 +887,8 @@ public final class RenderedClientSmoke {
         if (captureMinimumAge > frameConstructAge) return;
         if ("npc_gaster_blaster".equals(captureName)
                 && (frameNpcConstructAge < npcBeamChargeTicks() || frameNpcBeamLength <= 0)) return;
+        if (captureKind == KINETIC_EFFECT_CAPTURE && (!captureViewApplied || frameNpcWaveId == null
+                || frameNpcWaveAge < 2 || frameNpcWaveAge >= Math.min(9, frameNpcWaveLifetime))) return;
         try {
             Files.createDirectories(output);
             String name = captureName;
@@ -875,13 +905,22 @@ public final class RenderedClientSmoke {
                 capture.put("world_frame", worldFrames);
                 capture.put("construct_kind", captureKind);
                 capture.put("construct_age", name.equals("npc_gaster_blaster") ? frameNpcConstructAge : frameConstructAge);
-                capture.put("viewpoint", guiCapture ? "native world settings screen" : captureKind >= 0 ? "test-only oblique viewport; player aim unchanged" : "normal third-person");
+                capture.put("viewpoint", guiCapture ? "native world settings screen" : captureKind >= 0 || captureKind == KINETIC_EFFECT_CAPTURE
+                        ? "test-only oblique viewport; player aim unchanged" : "normal third-person");
                 capture.put("sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png")))));
                 if (name.equals("npc_gaster_blaster")) {
                     capture.put("actor", "managed_native_npc");
                     capture.put("construct_uuid", NativeSocietyClientProbe.observedConstructId().toString());
                     capture.put("charge_ticks", npcBeamChargeTicks());
                     capture.put("beam_length", frameNpcBeamLength);
+                }
+                if (captureKind == KINETIC_EFFECT_CAPTURE) {
+                    capture.put("actor", "managed_native_npc");
+                    capture.put("effect_uuid", frameNpcWaveId.toString());
+                    capture.put("effect_style", PowerEffectEntity.WAVE);
+                    capture.put("effect_age", frameNpcWaveAge);
+                    capture.put("effect_lifetime", frameNpcWaveLifetime);
+                    capture.put("effect_radius", frameNpcWaveRadius);
                 }
                 if (guiCapture) {
                     var screen = settingsScreen();
@@ -932,7 +971,10 @@ public final class RenderedClientSmoke {
             evidence.put("screenshots", screenshots);
             evidence.put("observed_beam_geometry",beamGeometry);
             evidence.put("world_settings", settingsEvidence);
-            if (ModList.get().isLoaded("hunter_society")) evidence.put("npc_combat", NativeSocietyClientProbe.combatEvidence());
+            if (ModList.get().isLoaded("hunter_society")) {
+                evidence.put("npc_combat", NativeSocietyClientProbe.combatEvidence());
+                evidence.put("npc_kinetic", NativeKineticClientProbe.evidence());
+            }
             if (current != null) evidence.put("current_step", current.name());
             if (error != null) evidence.put("error", error);
             Files.writeString(output.resolve("result.json"), new GsonBuilder().setPrettyPrinting().create().toJson(evidence));

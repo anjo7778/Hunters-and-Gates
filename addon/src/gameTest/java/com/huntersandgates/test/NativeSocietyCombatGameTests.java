@@ -178,7 +178,7 @@ public final class NativeSocietyCombatGameTests {
                     "Generic fatigue, evasion or passive armor cannot manufacture guard energy");
             helper.assertTrue(state.equals(NativePowerStorage.state(fixture.hunter()).orElseThrow())
                             && fixture.profile().combatFatigue == 0,
-                    "The unavailable kinetic operator spends no native resource");
+                    "A Kinetic release without earned guard charge spends no native resource");
         }
         helper.succeed();
     }

@@ -188,9 +188,10 @@ Exact counts and the rendered-client evidence contract are recorded in
 [NPC_COMBAT_INTEGRATION.md](NPC_COMBAT_INTEGRATION.md). Neither disk persistence
 nor save/rejoin fixtures certify crash recovery.
 
-Sans, Lightning and Spirit Arsenal now have a native fatigue/action adapter in
-source. Kinetic still needs a verified native guard-energy contract. Broader squad
-tactics, expanded encounter/loot mappings and visible extended-rank presentation
+Sans, Lightning, Spirit Arsenal and Kinetic now have a native fatigue/action
+adapter in source. Kinetic observes confirmed native blocks and restores the
+suppressed native defensive countdown. Broader squad tactics, expanded
+encounter/loot mappings and visible extended-rank presentation
 remain follow-up work. Physical client play, crash recovery and real population
 performance require their own evidence. Phase 3 is not declared fully complete.
 See [NPC_COMBAT_INTEGRATION.md](NPC_COMBAT_INTEGRATION.md) for the combat contract and

@@ -19,11 +19,16 @@ import com.nexshey.huntersociety.gate.GateEntryManager;
 import com.nexshey.huntersociety.gate.GuildSupportManager;
 import com.nexshey.huntersociety.hunter.HunterProgressionRules;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
+import java.util.Collections;
 import java.util.Comparator;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
@@ -34,6 +39,7 @@ import net.solocraft.util.MageCombatHelper;
 public final class NativeSocietyPowerBridge {
     private static final String CUSTOM_SKILL_PREFIX = "huntersgates:";
     private static final int MAX_ABILITIES_PER_FAMILY = 32;
+    private static final Set<HunterEntity> CASTING = Collections.newSetFromMap(new IdentityHashMap<>());
     private static final Map<String, List<PowerCatalog.Ability>> ABILITIES =
             PowerCatalog.get().abilities().values().stream()
                     .collect(Collectors.groupingBy(PowerCatalog.Ability::family,
@@ -154,13 +160,25 @@ public final class NativeSocietyPowerBridge {
     /** Only a completed world operation spends native fatigue and advances checkpoints. */
     public static boolean tryCast(HunterEntity hunter, PowerCatalog.Ability ability) {
         if (hunter == null || ability == null
-                || PowerCatalog.get().abilities().get(ability.id()) != ability) return false;
+                || PowerCatalog.get().abilities().get(ability.id()) != ability
+                || !(hunter.level() instanceof ServerLevel level) || !level.getServer().isSameThread()
+                || !CASTING.add(hunter)) return false;
+        try {
+            return performCast(hunter, ability);
+        } finally {
+            // Outgoing damage can synchronously trigger another guard/counterattack. Keep its
+            // earned energy, but never enter a second cast before this one's resource commit.
+            CASTING.remove(hunter);
+        }
+    }
+
+    private static boolean performCast(HunterEntity hunter, PowerCatalog.Ability ability) {
         NativePowerStorage.ensure(hunter);
         if (!eligible(hunter)) return false;
         var level = (ServerLevel) hunter.level();
         SocietyHunterProfile profile = profile(hunter);
         NativePowerState state = NativePowerStorage.state(hunter).orElseThrow();
-        if (!canUseAbility(hunter, ability) || !supported(ability)
+        if (!canUseAbility(hunter, ability) || !supported(hunter, ability)
                 || !validTarget(hunter, hunter.getTarget())
                 || !PowerCombat.hasLoadedLineOfSight(hunter, hunter.getTarget())
                 || !useful(hunter, ability)) return false;
@@ -170,37 +188,65 @@ public final class NativeSocietyPowerBridge {
         long now = level.getServer().overworld().getGameTime();
         long nativeNow = level.getGameTime();
         if (!state.ready(ability.id(), now)
-                || nativeNow < tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY)) return false;
-        int fatigue = tag.getInt(HunterCombatAIManager.TAG_FATIGUE);
+                || nativeNow < nativeReadyAt(tag, Long.MAX_VALUE)) return false;
+        int fatigue = nativeFatigue(tag, -1);
         int cost = fatigueCost(profile, ability.cost());
         if (fatigue < 0 || fatigue > 100 || cost <= 0 || cost > 100 - fatigue) return false;
         int delay = globalDelay(profile);
         NativePowerState next = state.afterCast(ability.id(), now, cooldown(ability), delay);
         if (!PowerEngine.execute(hunter, ability)) return false;
 
-        // World operations may synchronously trigger native XP callbacks. Keep their observed progress
-        // while committing the deadlines prepared for this action; never roll the checkpoint back.
-        var latest = NativePowerStorage.state(hunter).orElse(state);
-        next = new NativePowerState(next.hunterId(), next.familyId(), next.globalReadyAt(), next.readyAt(),
-                PowerMastery.max(next.earnedMastery(), latest.earnedMastery())).observeMastery(profile.level);
+        // Damage callbacks can retire/kill a character or replace/remove its record. Pay only
+        // the still-registered identity; a completed effect must not launch a native fallback
+        // or create a fresh power record when its original owner has disappeared.
+        SocietyHunterProfile currentProfile = profile(hunter);
+        var owner = currentProfile == null ? null : (NativeGrowthCarrier) (Object) currentProfile;
+        var latest = owner == null ? null : owner.hg$getPowers();
+        if (currentProfile == null || !currentProfile.hunterId.equals(state.hunterId())
+                || latest == null || !latest.hunterId().equals(state.hunterId())
+                || !latest.familyId().equals(state.familyId()) || owner.hg$getPendingPowers() != null
+                || owner.hg$getQuarantinedPowers() != null || owner.hg$getGrowth() == null
+                || owner.hg$getQuarantinedGrowth() != null) {
+            PowerCombat.clear(hunter);
+            return true;
+        }
 
-        tag.putInt(HunterCombatAIManager.TAG_FATIGUE, fatigue + cost);
-        tag.putLong(HunterCombatAIManager.TAG_GLOBAL_READY, saturatingAdd(nativeNow, delay));
+        // Keep synchronous native progression/counter expenditure instead of overwriting it
+        // with the snapshot taken before the outgoing world operation.
+        next = new NativePowerState(next.hunterId(), next.familyId(), next.globalReadyAt(), next.readyAt(),
+                PowerMastery.max(next.earnedMastery(), latest.earnedMastery())).observeMastery(currentProfile.level);
+        int committedFatigue = Math.min(100, nativeFatigue(tag, fatigue) + cost);
+        long committedReadyAt = Math.max(nativeReadyAt(tag, 0), saturatingAdd(nativeNow, delay));
+
+        tag.putInt(HunterCombatAIManager.TAG_FATIGUE, committedFatigue);
+        tag.putLong(HunterCombatAIManager.TAG_GLOBAL_READY, committedReadyAt);
         tag.putString(HunterCombatAIManager.TAG_LAST_SKILL, CUSTOM_SKILL_PREFIX + ability.id());
-        profile.combatFatigue = fatigue + cost;
-        profile.combatSkillsUsed = saturatingAdd(profile.combatSkillsUsed, 1);
+        currentProfile.combatFatigue = committedFatigue;
+        currentProfile.combatSkillsUsed = saturatingAdd(currentProfile.combatSkillsUsed, 1);
         if (ability.cost().equals("HIGH") || ability.cost().equals("APEX")) {
-            profile.combatMajorSkillsUsed = saturatingAdd(profile.combatMajorSkillsUsed, 1);
+            currentProfile.combatMajorSkillsUsed = saturatingAdd(currentProfile.combatMajorSkillsUsed, 1);
         }
         NativePowerStorage.setState(hunter, next);
-        HunterEquipmentManager.triggerCombat(hunter);
+        if (eligible(hunter)) HunterEquipmentManager.triggerCombat(hunter);
+        else PowerCombat.clear(hunter);
         return true;
     }
 
-    private static boolean supported(PowerCatalog.Ability ability) {
-        // A real native guard-energy source is required before NPC kinetic release is enabled.
+    private static int nativeFatigue(CompoundTag tag, int fallback) {
+        if (!tag.contains(HunterCombatAIManager.TAG_FATIGUE, Tag.TAG_INT)) return fallback;
+        int value = tag.getInt(HunterCombatAIManager.TAG_FATIGUE);
+        return value >= 0 && value <= 100 ? value : fallback;
+    }
+
+    private static long nativeReadyAt(CompoundTag tag, long fallback) {
+        if (!tag.contains(HunterCombatAIManager.TAG_GLOBAL_READY, Tag.TAG_LONG)) return fallback;
+        long value = tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY);
+        return value >= 0 ? value : fallback;
+    }
+
+    private static boolean supported(HunterEntity hunter, PowerCatalog.Ability ability) {
         return ability.steps().stream().noneMatch(step ->
-                step.type() == PowerCatalog.Operator.KINETIC_RELEASE);
+                step.type() == PowerCatalog.Operator.KINETIC_RELEASE && PowerCombat.kineticEnergy(hunter) < 1);
     }
 
     private static boolean useful(HunterEntity hunter, PowerCatalog.Ability ability) {
@@ -211,6 +257,7 @@ public final class NativeSocietyPowerBridge {
                         step.number("speed", 1) * step.number("lifetime", 60));
                 case BEAM -> step.number("range", 24);
                 case CHAIN -> step.number("range", 18);
+                case KINETIC_RELEASE -> step.number("range", 5.5);
                 case DEBUFF -> step.number("range", 12);
                 case AREA_ATTACK, DOMAIN -> step.number("radius", 5);
                 case TELEPORT -> 32;

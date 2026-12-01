@@ -72,7 +72,7 @@ public final class PowerEngine {
                 yield PowerRuntime.buff(actor,id,step);
             }
             case CHAIN -> actor instanceof ServerPlayer player?PowerCombat.arcLightning(player,step):PowerRuntime.chain(actor,id,step);
-            case KINETIC_RELEASE -> actor instanceof ServerPlayer player&&PowerCombat.releaseKinetic(player,step);
+            case KINETIC_RELEASE -> PowerCombat.releaseKinetic(actor,id,step);
             default -> PowerRuntime.activate(actor,id,step);
         };
     }

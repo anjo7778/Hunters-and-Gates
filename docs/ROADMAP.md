@@ -53,8 +53,8 @@ enabled for awakening; entries alone are not implemented powers.
 | Sans | Existing bones/loaded-ground Shortcut/charged wall-clipped beam; extracted animated skull, bone, eyes and charge/fire audio; no donor mod/items; alignment reviewed in actual Minecraft captures | Human camera/audio/combat acceptance; no claim that every Undertale ability exists |
 | Lightning | Original attribute mantle and protected chain damage; emissive aura/arcs | Dedicated sound pass and human crowded-combat polish |
 | Spirit Arsenal | Original orbit/retract/release collision behavior; three CC0 3D blades | Weapon variety, family-specific formation upgrades, crowded-fight review |
-| Kinetic | Existing confirmed vanilla/Epic guard accumulation, deduplication, decay and discharge; expanding shockwave | Human Epic Fight/WoM weapon-and-guard playtest, broader NPC guard contract |
-| NPC integration candidate | Stable native profile family/cooldowns and earned mastery; capture before presence removal; growth-owned hidden ceiling and progression to X; native fatigue/action hook for Sans, Lightning and Spirit Arsenal; selective cap enforcement and target/team protection | Native Kinetic guard contract, broader squad tactics, encounter balance and release promotion |
+| Kinetic | Confirmed player guards and native NPC block reactions; bounded charge, decay and target-directed release; native defense countdown restored; expanding shockwave | Human Epic Fight/WoM weapon-and-guard playtest and natural NPC encounter balance |
+| NPC integration candidate | Stable native profile family/cooldowns and earned mastery; capture before presence removal; growth-owned hidden ceiling and progression to X; native fatigue/action hook for all four implemented families; selective cap enforcement and target/team protection | Broader squad tactics, encounter balance and release promotion |
 | World settings candidate | Creation/ESC editor; separate availability, eligible odds and NPC mastery; typed saved ownership and owner-only revisioned edits; legacy preservation | Full old-world ownership reconciliation, crash recovery, fusion controls, physical playtesting and release promotion |
 | Delivery | Existing immutable release, exact source gates, hashed pack pin and Studio rollback protocol retained; licensed notices verified in the JAR | Promote only after build, GameTests and rendered client pass for exact source, then test released pack/Studio sync |
 
@@ -96,9 +96,9 @@ it does not introduce a second System, mana/cooldown owner, XP economy or custom
 player combat-animation pipeline. The existing family IDs, native skills and
 saved progression must remain compatible. The source candidate now implements
 availability, eligible player/NPC draws, persistent typed ownership, six earned
-NPC mastery stages and world-creation/ESC settings. The four player kits remain
-the only enabled families; native NPC Kinetic acquisition is excluded pending a
-guard-energy contract. The active pack retains its published behavior until
+NPC mastery stages and world-creation/ESC settings. The four existing kits remain
+the only enabled families; managed NPC Kinetic now has confirmed native guards
+and native AI release. The active pack retains its published behavior until
 promotion. See [POWER_POLICY.md](POWER_POLICY.md) for implemented rules, validation
 boundaries and the older-world unique-ownership safeguard.
 
@@ -229,14 +229,15 @@ checkpointed. Native classes, mastery, equipment, injuries, scheduling and comba
 AI retain their ownership; the extension projects earned numeric power through
 native recalculation. These changes are not yet a new active pack release.
 
-The optional combat adapter now offers Sans, Lightning and Spirit Arsenal powers
+The optional combat adapter now offers Sans, Lightning, Spirit Arsenal and Kinetic powers
 inside the native decision window, after canonical-vessel priority. It uses
 native fatigue and global-action pacing, protected native targets and shared
 effects with validated aim, own-stat damage and lifecycle cleanup. First binding
 adopts valid legacy family/cooldown data and reconciles initial potential into
-the native growth authority. Legacy Kinetic assignments remain saved, but new
-NPC Kinetic acquisition and release are disabled until a native
-blocked-hit/guard-energy contract is verified.
+the native growth authority. Kinetic observes actual SLR block reactions, stores
+bounded transient energy and releases it through normal native AI. The adapter
+also restores the native defensive countdown suppressed by managed presence AI,
+without running a second action loop.
 
 Human ranks are E, D, C, B, A, S, SS, SSS, EX and X. Starting strength, current
 strength, registered rank and fixed potential are different values. No NPC gains

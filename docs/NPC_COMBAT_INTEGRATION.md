@@ -87,8 +87,10 @@ updates both native entity fatigue and profile fatigue, the native global-action
 deadline, native skill-use counters and the saved family/ability deadlines, then
 retains the native equipment combat trigger. A synchronous XP callback during
 execution is merged into the final cast commit, preserving the newly earned
-mastery and paying the successful cast once. It creates no player capability or
-NPC mana balance.
+mastery and paying the successful cast once. Reentrant casts are rejected until
+that commit finishes. Native counterattack expenditure and any later native
+global deadline are retained when committing the outer cast. It creates no player
+capability or NPC mana balance.
 
 The initial cost mapping is provisional:
 
@@ -109,6 +111,49 @@ fit its bounded useful range, meet its configured effective NPC mastery stage
 and have a valid visible native target. Teleport
 also rejects passengers and targets already close enough. Unsupported or
 unsuccessful choices leave the native skill path available.
+
+## Confirmed NPC Kinetic guards
+
+Kinetic NPC acquisition is enabled in this source candidate. The exact pinned SLR
+`1.3.3` integration observes `HunterAIHelper.block` as called by
+`HunterHurtProcedure.onEntityAttacked(LivingIncomingDamageEvent)`. Native SLR
+still decides whether to block and performs the defense. The observer calls the
+original method once and credits charge only when an initially uncanceled,
+positive finite incoming hit is canceled by that successful block branch for
+the same eligible managed defender and hostile attacking entity. Native target,
+raid, guild and team protection still applies.
+
+The credited amount is the incoming damage canceled at that event stage, before
+armor and potion reductions. It is not an estimate of health loss. Dodge, ward,
+ordinary hits, passive damage reductions, ally hits and unrelated canceled events
+do not earn energy. The NPC block uses native particles and a shield-block sound;
+it has no held-shield pose. The existing Epic Fight player guard bridge remains
+separate because its pinned guard producers use player skill patches.
+
+The shared transient charge keeps the player rules: 50% of confirmed blocked
+damage, capacity 40, decay 0.05 per elapsed game tick, and at most one guard credit
+per game tick. An eligible Beginner can release at least one charge toward its
+validated native target. The release requires loaded line of sight and hostile
+targets inside the 5.5-block range and forward cone, hits at most eight in stable
+nearest-first order, and drains the stored charge before damage callbacks. Real
+counterattacks may earn new charge, but cannot recursively release it before the
+current action and native resource commit finish. Invalid targets or insufficient
+charge do not spend charge, fatigue or cooldowns.
+
+A successful release retains the existing `3 + energy × 0.65` damage and short
+expanding wave. The wave records its originating ability and caster, so normal
+eligibility, mastery and lifecycle rules also apply to it. Charge is tied to the
+physical presence and is never saved in the native character profile; replacement,
+level departure, death or loss of eligibility clears it. Saved family and
+ability/global deadlines remain attached to the stable native identity.
+
+Hunter Society cancels SLR's original hunter tick, including the only call that
+normally advances `slr_hunter_defense_cd`. This previously left a managed
+hunter's first defensive reaction on a permanent countdown. The existing server
+entity-tick hook now decrements only that positive native counter once per
+physical entity per server tick. It does not run suppressed SLR AI, touch unrelated
+skill/backline timers, add a scheduler or fabricate a successful guard. The native
+block still chooses and sets its own cooldown.
 
 ## Targets, aim and lifecycle
 
@@ -145,12 +190,12 @@ a safe population size or large-battle frame rate.
 | Sans | Bone barrage, target-directed loaded-ground Shortcut and charged Gaster Blaster |
 | Lightning | Native-stat reinforcement and protected target-led chain attack |
 | Spirit Arsenal | Bounded floating-weapon formation with validated target aim on release |
-| Kinetic | Legacy assignment is preserved; new NPC acquisition and release are disabled until a real native blocked-hit/guard-energy contract is verified |
+| Kinetic | Confirmed native blocks earn bounded transient energy; normal native AI releases a protected forward shockwave using native fatigue and pacing |
 
 The adapter does not equip donor items. Other catalog families, Authority abilities
-and their distinct kits remain planned. Further Phase 3 work includes native NPC
-Kinetic guard integration, broader squad tactics, extended public-rank
-presentation, encounter/loot mappings, balance and population workloads.
+and their distinct kits remain planned. Further Phase 3 work includes broader
+squad tactics, extended public-rank presentation, encounter/loot mappings, balance
+and population workloads.
 The candidate now applies Phase 2.5 availability/ownership and NPC mastery
 policies to new assignment and existing custom effects. Human NPCs remain capped
 at X Hunter rank. Earned Transcendent power mastery does not confer the player's
@@ -158,11 +203,12 @@ System or beyond-X Authority path, and no Transcendent family kit is added here.
 
 ## Evidence and release gates
 
-The earlier combat checkpoint passed compilation, 57 JUnit tests, 67 full-pack
-native GameTests, 40 GameTests with Hunter Society absent and 54 Python tests.
-The settings/mastery extension adds separate policy, persistence, acquisition,
-mastery, effect ownership and native-widget evidence; its final counts must be
-read from the matching source run. Production JAR checks retain all 23 licensed
+The preceding settings/mastery checkpoint passed compilation, 80 JUnit tests,
+91 full-pack native GameTests, 54 GameTests with Hunter Society absent and 56
+Python tests. Its rendered client passed 179 checks with 16 screenshots. The
+Kinetic checkpoint adds actual native block/release, repeated defense, reentrancy,
+lifecycle and owned-wave evidence; completed counts must be read from its matching
+source run. Production JAR checks retain all 23 licensed
 asset records and required notices.
 CI and rendered-client run references are recorded against their source revisions
 in [PR #5](https://github.com/anjo7778/Hunters-and-Gates/pull/5). Both native and
@@ -177,15 +223,23 @@ The evidence layers exercise different contracts:
   then verify pending save/load, replacement and offscreen binding; they do not
   rerun global startup reconciliation over the shared test server.
 - Combat GameTests exercise the native decision hook, costs, eligibility, target
-  protections and the disabled Kinetic path. Shared runtime fixtures cover chain
-  target choice, formation aim, own-stat damage and lifecycle cleanup.
+  protections and Kinetic guard/release behavior. Kinetic fixtures trigger actual
+  incoming damage, preserve normal native reaction selection, check recurring
+  defense countdowns and reject false credit or recursive casts. Shared runtime
+  fixtures cover chain target choice, formation aim, own-stat damage and cleanup.
 - The rendered fixture enables normal native AI on a managed Sans hunter, observes
   its actual cast, one native skill use, fatigue cost and target health loss, then
   requires a firing Gaster Blaster frame with the exact observed construct UUID,
-  completed charge and positive beam length. It retains the player visual checks.
+  completed charge and positive beam length. A separate managed Tanker receives a
+  real native blocked hit, then releases Kinetic through normal AI; capture must
+  show the exact server-observed wave UUID while its production renderer is live.
+  Guard charge, damage, native expenditure and deadlines are independently checked.
+  The fixture retains the player visual checks.
 - The client save/rejoin fixture stops and reopens the integrated server, compares
   a fresh native profile's growth/resources and checks family/cooldowns through a
-  new presence UUID. The fixture is retired only after cast/damage capture. Hidden
+  new presence UUID. It also checks saved Kinetic family/cooldowns without carrying
+  transient energy into the replacement. Fixtures freeze only after their
+  cast/damage captures. Hidden
   potential remains server-side; no inspection UI is added.
 
 Fixtures use controlled targets and deterministic test setup. They do not replace

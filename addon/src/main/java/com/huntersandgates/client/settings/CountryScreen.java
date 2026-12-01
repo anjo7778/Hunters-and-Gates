@@ -167,7 +167,7 @@ public final class CountryScreen extends Screen {
 
     private void addDirectory() {
         int x = layout.left + 5, w = layout.railWidth - 10;
-        var search = new EditBox(font, x, 111, w, 18, Component.literal("Search countries"));
+        var search = new CivicEditBox(font, x, 111, w, 18, Component.literal("Search countries"));
         search.setMaxLength(48); search.setHint(Component.literal("Search countries"));
         search.setValue(directoryQuery); addRenderableWidget(search);
         int count = Math.max(1, (layout.bottom - 157) / 22);
@@ -621,7 +621,7 @@ public final class CountryScreen extends Screen {
             button.active = active; button.setTooltip(Tooltip.create(Component.literal(hint))); widgets.add(button); return button;
         }
         EditBox text(String label, String value, Consumer<String> change, boolean active) {
-            var box = new EditBox(font, 0, 0, 100, 20, Component.literal(label));
+            var box = new CivicEditBox(font, 0, 0, 100, 20, Component.literal(label));
             box.setMaxLength(48); box.setValue(value); box.setHint(Component.literal(label));
             box.setFilter(input -> input.codePoints().noneMatch(Character::isISOControl));
             box.setResponder(change); box.active = active;
@@ -703,7 +703,7 @@ public final class CountryScreen extends Screen {
         final String information;
         NumberRow(String name, String key, int min, int max, String information) {
             super(name); this.information = information;
-            var field = new EditBox(font, 0, 0, 100, 20, Component.literal(name));
+            var field = new CivicEditBox(font, 0, 0, 100, 20, Component.literal(name));
             field.setMaxLength(5);
             field.setFilter(text -> text.matches("[0-9]{0,5}") && (text.isEmpty() || Integer.parseInt(text) <= max));
             field.setValue(creationInputs.get(key)); field.setHint(Component.literal(Integer.toString(min)));

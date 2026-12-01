@@ -1,0 +1,698 @@
+{
+  "schema": 1,
+  "status": "READY",
+  "source_sha": "09715a8d83e702d53210b8a11a768352b99ec642",
+  "integration_branch": "feature/complete-power-families",
+  "checkpoint_branch": "checkpoint/power-parallel-ready",
+  "checkpoint_tag": "parallel-powers-ready-v1",
+  "workflow_run": 46673219622,
+  "native": {
+    "artifact_id": 15502956459,
+    "kind": "native",
+    "archive_sha256": "374b3ccfb16df5d3bfba17e659e8904a7a31a363173ddbfd792de4f02a5b5ee9",
+    "commit": "09715a8d83e702d53210b8a11a768352b99ec642",
+    "unit_tests": {
+      "status": "pass",
+      "tests": 194,
+      "failed": 0,
+      "skipped": 0
+    },
+    "native_integration": {
+      "status": "pass",
+      "tests": 397,
+      "failed": 0,
+      "skipped": 0
+    },
+    "without_optional_society": {
+      "status": "pass",
+      "tests": 199,
+      "failed": 0,
+      "skipped": 0
+    },
+    "family_coverage": {
+      "status": "pass",
+      "families": 74,
+      "player_abilities": 277,
+      "npc_abilities": 261,
+      "npc_authority_denied": 16
+    },
+    "family_coverage_without_society": {
+      "status": "pass",
+      "families": 74,
+      "player_abilities": 277,
+      "mode": "without_optional_society"
+    }
+  },
+  "client": {
+    "artifact_id": 15503440276,
+    "kind": "client",
+    "archive_sha256": "b529b83814cd986db05e22294ab192e9af67ddcfa300eb59edd768cf80c48403",
+    "status": "passed",
+    "source_commit": "09715a8d83e702d53210b8a11a768352b99ec642",
+    "checks": 3216,
+    "screenshots": 399,
+    "performance_cases": 12
+  },
+  "contribution": {
+    "schema": 1,
+    "base_sha": "e7d216d493eef7ade2d338ff3265ff349331bd4e",
+    "base_addon_tree": "d4b1f09a26d82c13103b3580d0040b66579773bf",
+    "candidate_sha": "b1e7aa5dd97460199003bc422c97b06c740aa9df",
+    "source_only_tip": "c0de3628d73bc2ffdf0b411fa94bda90a581c308",
+    "generated_tip": "b1e7aa5dd97460199003bc422c97b06c740aa9df",
+    "worktree_clean": true,
+    "compile_and_jvm": {
+      "status": "passed",
+      "jvm_tests": 194
+    },
+    "native": {
+      "full": {
+        "cases": 400,
+        "failures": 0,
+        "source_commit": "b1e7aa5dd97460199003bc422c97b06c740aa9df",
+        "new_ability_player": true,
+        "new_ability_npc": true,
+        "report_sha256": "fbda79800c4825bf502289e230306aed46b42f94f908b2f4a6ee24a3ac4fa11c"
+      },
+      "without_society": {
+        "cases": 202,
+        "failures": 0,
+        "source_commit": "b1e7aa5dd97460199003bc422c97b06c740aa9df",
+        "new_ability_player": true,
+        "new_ability_npc": false,
+        "report_sha256": "3b90e0d8a4b19b37105d1a4d9064cbb68af3398ffd2d5a4f5b646fa7489a2956"
+      }
+    },
+    "client": {
+      "status": "passed",
+      "strict_verifier": "passed (GITHUB_SHA exact candidate SHA)",
+      "source_commit": "b1e7aa5dd97460199003bc422c97b06c740aa9df",
+      "catalog_sha256": "ce05cf179ce99a3ee3f1aee9918ba5e9de3712280cdb4026fd83d88410a3409e",
+      "checks": 3233,
+      "screenshots": 401,
+      "world_frames": 25723,
+      "family_native_casts": 271,
+      "probe_checks": {
+        "water_ready_contract_cells": [
+          "Nine synchronized Water contract cells were drawn by their registered production renderer",
+          "The rendered nodes belong to one live canonical server controller"
+        ]
+      },
+      "result_sha256": "9785fedb3c7376f3634984b344aee857c731d4058ff93c31c31bf67543628ec3",
+      "result_path": "work\\gravity-ready-candidate\\addon\\build\\client-test-world\\client-evidence\\result.json",
+      "runtime_log": "work/wip-gravity/ready-fixture-client.log"
+    },
+    "screenshots": {
+      "family_water_ready_contract_cells.png": {
+        "sha256": "9d169f44f7a35d8c957fb66e63ceade18ae0cadc169ccc8a235a2b2e8a5efc1c",
+        "review": "Actual source-matched procedural cyan cells visible around native hostile; API proof only, no completed Water art claim."
+      },
+      "probe_water_ready_contract_cells_nine_cells.png": {
+        "sha256": "1dde6afe7539e384584f76a241755e7f301142471f1d9b84cc5d8a6be723a4ff",
+        "review": "Actual source-matched procedural cyan cells visible around native hostile; API proof only, no completed Water art claim."
+      }
+    },
+    "performance": {
+      "cases": 12,
+      "controller_leaks": 0,
+      "production_casts": 36,
+      "frame_samples": 16101,
+      "server_tick_samples": 1567,
+      "p95_frame_ms_range": [
+        15.1102,
+        23.3758
+      ],
+      "p95_server_tick_ms_range": [
+        2.589,
+        32.426
+      ],
+      "scope": "Warm-cache repeated native production casts; real integrated server/render contention; concurrent development environment; not a pristine hardware benchmark.",
+      "records": {
+        "sans_quad_blasters": {
+          "max_firing": 4,
+          "controller_leaks": 0,
+          "native_mana_spent": 1320.0,
+          "server_tick_ms": {
+            "p99": 4.0733,
+            "max": 5.2138,
+            "mean": 2.2807455882352943,
+            "p95": 3.2217,
+            "samples": 68,
+            "p50": 2.1217
+          },
+          "frame_ms": {
+            "p99": 17.1032,
+            "max": 22.0012,
+            "mean": 8.879528631875882,
+            "p95": 15.6108,
+            "samples": 709,
+            "p50": 8.4899
+          },
+          "visible_capacity": 4,
+          "firing_frame_ms": {
+            "p99": 17.1032,
+            "max": 19.4695,
+            "mean": 8.85196568627451,
+            "p95": 15.6449,
+            "samples": 306,
+            "p50": 8.4991
+          },
+          "heap_after_bytes": 2018956984,
+          "heap_max_bytes": 17163091968,
+          "duration_ticks": 137,
+          "frame_cap": 120,
+          "max_visible": 4,
+          "production_casts": 3,
+          "scope": "Warm-cache repeated native production casts; real frames include integrated server contention. Heap values include normal GC variation; no forced collection.",
+          "heap_before_bytes": 932632248
+        },
+        "sans_blaster_tunnel": {
+          "max_firing": 32,
+          "controller_leaks": 0,
+          "native_mana_spent": 5940.0,
+          "server_tick_ms": {
+            "p99": 4.239,
+            "max": 5.1562,
+            "mean": 2.1753785714285714,
+            "p95": 3.4778,
+            "samples": 98,
+            "p50": 1.9818
+          },
+          "frame_ms": {
+            "p99": 20.3851,
+            "max": 23.5161,
+            "mean": 10.184544104803495,
+            "p95": 16.1063,
+            "samples": 916,
+            "p50": 8.8446
+          },
+          "visible_capacity": 32,
+          "firing_frame_ms": {
+            "p99": 20.1789,
+            "max": 23.1145,
+            "mean": 10.256352285714286,
+            "p95": 16.2049,
+            "samples": 350,
+            "p50": 8.9494
+          },
+          "heap_after_bytes": 2174799400,
+          "heap_max_bytes": 17163091968,
+          "duration_ticks": 197,
+          "frame_cap": 120,
+          "max_visible": 32,
+          "production_casts": 3,
+          "scope": "Warm-cache repeated native production casts; real frames include integrated server contention. Heap values include normal GC variation; no forced collection.",
+          "heap_before_bytes": 2242090760
+        },
+        "sans_blaster_barrage": {
+          "max_firing": 8,
+          "controller_leaks": 0,
+          "native_mana_spent": 2970.0,
+          "server_tick_ms": {
+            "p99": 35.0534,
+            "max": 38.7207,
+            "mean": 5.113075581395349,
+            "p95": 29.4409,
+            "samples": 86,
+            "p50": 1.9541
+          },
+          "frame_ms": {
+            "p99": 16.3983,
+            "max": 21.9085,
+            "mean": 8.818672156013001,
+            "p95": 15.3306,
+            "samples": 923,
+            "p50": 8.4993
+          },
+          "visible_capacity": 8,
+          "firing_frame_ms": {
+            "p99": 16.4841,
+            "max": 17.7026,
+            "mean": 8.890063147410359,
+            "p95": 15.418,
+            "samples": 502,
+            "p50": 8.4849
+          },
+          "heap_after_bytes": 1972561912,
+          "heap_max_bytes": 17163091968,
+          "duration_ticks": 173,
+          "frame_cap": 120,
+          "max_visible": 8,
+          "production_casts": 3,
+          "scope": "Warm-cache repeated native production casts; real frames include integrated server contention. Heap values include normal GC variation; no forced collection.",
+          "heap_before_bytes": 2060900024
+        },
+        "arsenal_guided_volley": {
+          "heap_before_bytes": 2354693296,
+          "activity_mode": "flight",
+          "controller_leaks": 0,
+          "native_mana_spent": 1320.0,
+          "frame_ms": {
+            "p99": 18.0847,
+            "max": 25.1164,
+            "mean": 9.00268474903475,
+            "p95": 15.6871,
+            "samples": 518,
+            "p50": 8.4821
+          },
+          "presentation": "licensed_projected_weapons",
+          "duration_ticks": 97,
+          "max_active": 8,
+          "max_visible": 8,
+          "heap_max_bytes": 17163091968,
+          "production_casts": 3,
+          "server_tick_ms": {
+            "p99": 39.7031,
+            "max": 43.9486,
+            "mean": 5.533270833333333,
+            "p95": 32.426,
+            "samples": 48,
+            "p50": 1.8599
+          },
+          "heap_after_bytes": 1525499056,
+          "scope": "Warm-cache repeated native production casts; real frames include integrated server contention. Heap values include normal GC variation; no forced collection.",
+          "frame_cap": 120,
+          "visible_capacity": 8,
+          "active_frame_ms": {
+            "p99": 16.6057,
+            "max": 18.9919,
+            "mean": 8.830684083044982,
+            "p95": 15.2044,
+            "samples": 289,
+            "p50": 8.4821
+          }
+        },
+        "arsenal_blade_guard": {
+          "heap_before_bytes": 1545274128,
+          "activity_mode": "guard",
+          "controller_leaks": 0,
+          "native_mana_spent": 1320.0,
+          "frame_ms": {
+            "p99": 17.2327,
+            "max": 23.2185,
+            "mean": 8.719965751978892,
+            "p95": 15.1102,
+            "samples": 1895,
+            "p50": 8.4526
+          },
+          "presentation": "licensed_projected_weapons",
+          "duration_ticks": 335,
+          "max_active": 4,
+          "max_visible": 4,
+          "heap_max_bytes": 17163091968,
+          "production_casts": 3,
+          "server_tick_ms": {
+            "p99": 3.0951,
+            "max": 3.2651,
+            "mean": 1.8210149700598803,
+            "p95": 2.589,
+            "samples": 167,
+            "p50": 1.684
+          },
+          "heap_after_bytes": 2316944560,
+          "scope": "Warm-cache repeated native production casts; real frames include integrated server contention. Heap values include normal GC variation; no forced collection.",
+          "frame_cap": 120,
+          "visible_capacity": 4,
+          "active_frame_ms": {
+            "p99": 17.0274,
+            "max": 18.5635,
+            "mean": 8.698946167247387,
+            "p95": 15.0818,
+            "samples": 1722,
+            "p50": 8.4508
+          }
+        },
+        "gaster_blaster": {
+          "max_firing": 1,
+          "controller_leaks": 0,
+          "native_mana_spent": 2970.0,
+          "server_tick_ms": {
+            "p99": 35.6417,
+            "max": 37.3072,
+            "mean": 4.752108510638298,
+            "p95": 28.5696,
+            "samples": 47,
+            "p50": 1.9537
+          },
+          "frame_ms": {
+            "p99": 17.8036,
+            "max": 23.9821,
+            "mean": 8.788986407766991,
+            "p95": 15.7141,
+            "samples": 515,
+            "p50": 8.4704
+          },
+          "visible_capacity": 1,
+          "firing_frame_ms": {
+            "p99": 17.8037,
+            "max": 23.9821,
+            "mean": 8.97169306930693,
+            "p95": 16.0542,
+            "samples": 101,
+            "p50": 8.4697
+          },
+          "heap_after_bytes": 886497560,
+          "heap_max_bytes": 17163091968,
+          "duration_ticks": 95,
+          "frame_cap": 120,
+          "max_visible": 1,
+          "production_casts": 3,
+          "scope": "Warm-cache repeated native production casts; real frames include integrated server contention. Heap values include normal GC variation; no forced collection.",
+          "heap_before_bytes": 1885325480
+        },
+        "sans_blaster_wall": {
+          "max_firing": 24,
+          "controller_leaks": 0,
+          "native_mana_spent": 5940.0,
+          "server_tick_ms": {
+            "p99": 33.3111,
+            "max": 38.831,
+            "mean": 4.812087368421053,
+            "p95": 29.4324,
+            "samples": 95,
+            "p50": 1.9405
+          },
+          "frame_ms": {
+            "p99": 17.9698,
+            "max": 22.1291,
+            "mean": 9.446329842931938,
+            "p95": 15.4991,
+            "samples": 955,
+            "p50": 8.5364
+          },
+          "visible_capacity": 24,
+          "firing_frame_ms": {
+            "p99": 17.5365,
+            "max": 19.3098,
+            "mean": 9.392025,
+            "p95": 15.4535,
+            "samples": 384,
+            "p50": 8.488
+          },
+          "heap_after_bytes": 2204342024,
+          "heap_max_bytes": 17163091968,
+          "duration_ticks": 191,
+          "frame_cap": 120,
+          "max_visible": 24,
+          "production_casts": 3,
+          "scope": "Warm-cache repeated native production casts; real frames include integrated server contention. Heap values include normal GC variation; no forced collection.",
+          "heap_before_bytes": 1079731096
+        },
+        "arsenal_thousandfold_phalanx": {
+          "heap_before_bytes": 1631808424,
+          "activity_mode": "flight",
+          "controller_leaks": 0,
+          "native_mana_spent": 5940.0,
+          "frame_ms": {
+            "p99": 18.9448,
+            "max": 30.9439,
+            "mean": 9.652809379968204,
+            "p95": 15.5641,
+            "samples": 629,
+            "p50": 8.6073
+          },
+          "presentation": "licensed_projected_weapons",
+          "duration_ticks": 125,
+          "max_active": 32,
+          "max_visible": 32,
+          "heap_max_bytes": 17163091968,
+          "production_casts": 3,
+          "server_tick_ms": {
+            "p99": 35.4856,
+            "max": 38.2435,
+            "mean": 5.174273770491803,
+            "p95": 28.3346,
+            "samples": 61,
+            "p50": 1.7297
+          },
+          "heap_after_bytes": 1788988960,
+          "scope": "Warm-cache repeated native production casts; real frames include integrated server contention. Heap values include normal GC variation; no forced collection.",
+          "frame_cap": 120,
+          "visible_capacity": 32,
+          "active_frame_ms": {
+            "p99": 16.5301,
+            "max": 19.0847,
+            "mean": 9.384175384615386,
+            "p95": 15.3962,
+            "samples": 260,
+            "p50": 8.5618
+          }
+        },
+        "arsenal_infinite_blade_dominion": {
+          "heap_before_bytes": 1563074920,
+          "activity_mode": "mixed",
+          "controller_leaks": 0,
+          "native_mana_spent": 5940.0,
+          "frame_ms": {
+            "p99": 17.2777,
+            "max": 27.8807,
+            "mean": 9.025931926578986,
+            "p95": 15.2529,
+            "samples": 6919,
+            "p50": 8.4869
+          },
+          "presentation": "licensed_projected_weapons",
+          "duration_ticks": 1253,
+          "max_active": 16,
+          "max_visible": 16,
+          "heap_max_bytes": 17163091968,
+          "production_casts": 3,
+          "server_tick_ms": {
+            "p99": 4.5334,
+            "max": 6.3391,
+            "mean": 1.8939287539936103,
+            "p95": 3.0853,
+            "samples": 626,
+            "p50": 1.6828
+          },
+          "heap_after_bytes": 1589829576,
+          "scope": "Warm-cache repeated native production casts; real frames include integrated server contention. Heap values include normal GC variation; no forced collection.",
+          "frame_cap": 120,
+          "visible_capacity": 16,
+          "active_frame_ms": {
+            "p99": 17.2781,
+            "max": 27.8807,
+            "mean": 9.028756914973664,
+            "p95": 15.271,
+            "samples": 6645,
+            "p50": 8.4888
+          }
+        },
+        "sans_blaster_formation": {
+          "max_firing": 16,
+          "controller_leaks": 0,
+          "native_mana_spent": 5940.0,
+          "server_tick_ms": {
+            "p99": 5.0499,
+            "max": 5.7164,
+            "mean": 2.246926315789474,
+            "p95": 3.9009,
+            "samples": 95,
+            "p50": 1.975
+          },
+          "frame_ms": {
+            "p99": 18.8786,
+            "max": 22.7349,
+            "mean": 9.365723492723491,
+            "p95": 15.9855,
+            "samples": 962,
+            "p50": 8.5853
+          },
+          "visible_capacity": 16,
+          "firing_frame_ms": {
+            "p99": 17.4909,
+            "max": 22.7349,
+            "mean": 9.337674279379158,
+            "p95": 15.7348,
+            "samples": 451,
+            "p50": 8.6038
+          },
+          "heap_after_bytes": 1037788056,
+          "heap_max_bytes": 17163091968,
+          "duration_ticks": 191,
+          "frame_cap": 120,
+          "max_visible": 16,
+          "production_casts": 3,
+          "scope": "Warm-cache repeated native production casts; real frames include integrated server contention. Heap values include normal GC variation; no forced collection.",
+          "heap_before_bytes": 2010310648
+        },
+        "sans_judgment_rain": {
+          "max_firing": 64,
+          "controller_leaks": 0,
+          "native_mana_spent": 5940.0,
+          "server_tick_ms": {
+            "p99": 32.5529,
+            "max": 41.2509,
+            "mean": 5.3170245454545455,
+            "p95": 29.0636,
+            "samples": 110,
+            "p50": 2.035
+          },
+          "frame_ms": {
+            "p99": 27.7157,
+            "max": 42.0684,
+            "mean": 15.89935705882353,
+            "p95": 23.3758,
+            "samples": 680,
+            "p50": 14.2771
+          },
+          "visible_capacity": 64,
+          "firing_frame_ms": {
+            "p99": 26.1296,
+            "max": 29.022,
+            "mean": 15.804982456140351,
+            "p95": 22.5831,
+            "samples": 228,
+            "p50": 14.0224
+          },
+          "heap_after_bytes": 1503331768,
+          "heap_max_bytes": 17163091968,
+          "duration_ticks": 227,
+          "frame_cap": 120,
+          "max_visible": 64,
+          "production_casts": 3,
+          "scope": "Warm-cache repeated native production casts; real frames include integrated server contention. Heap values include normal GC variation; no forced collection.",
+          "heap_before_bytes": 2216742440
+        },
+        "arsenal_skyfall": {
+          "heap_before_bytes": 1826737696,
+          "activity_mode": "flight",
+          "controller_leaks": 0,
+          "native_mana_spent": 5940.0,
+          "frame_ms": {
+            "p99": 22.8108,
+            "max": 28.6422,
+            "mean": 13.45863875,
+            "p95": 20.1019,
+            "samples": 480,
+            "p50": 12.3318
+          },
+          "presentation": "licensed_projected_weapons",
+          "duration_ticks": 133,
+          "max_active": 64,
+          "max_visible": 64,
+          "heap_max_bytes": 17163091968,
+          "production_casts": 3,
+          "server_tick_ms": {
+            "p99": 3.9791,
+            "max": 7.3665,
+            "mean": 2.0204651515151513,
+            "p95": 2.9534,
+            "samples": 66,
+            "p50": 1.7869
+          },
+          "heap_after_bytes": 2313752312,
+          "scope": "Warm-cache repeated native production casts; real frames include integrated server contention. Heap values include normal GC variation; no forced collection.",
+          "frame_cap": 120,
+          "visible_capacity": 64,
+          "active_frame_ms": {
+            "p99": 20.9391,
+            "max": 25.6147,
+            "mean": 11.963033333333334,
+            "p95": 18.376,
+            "samples": 162,
+            "p50": 10.9155
+          }
+        }
+      }
+    },
+    "python_contribution_helpers": {
+      "status": "passed",
+      "cases": 174,
+      "passed": 173,
+      "skipped": [
+        {
+          "test": "test_shared_target_rejects_another_profile_and_linked_loader_settings",
+          "reason": "Symbolic links are unavailable in this environment."
+        }
+      ],
+      "failures": 0,
+      "duration_seconds": 289.84,
+      "tested_source": "9742142e6501a1c14861bc36230f0224cf49533d",
+      "report_sha256": "d2ba9badff1190539b3b33dc9985ecd2a630f8d23ece1d28116cc42769ce46e7",
+      "focused_client_evidence": {
+        "passed": 55,
+        "duration_seconds": 136.36
+      }
+    },
+    "final_source_baseline": {
+      "sha": "9bb822a5712130b18a093b860ed44f06423beaf8",
+      "source_only_fixture_sha": "0aa30992ede254b8451a64811b434817e0db9235",
+      "generated_fixture_sha": "5736865f8ae3884de9dafe3fe7de058faf9a9f4a",
+      "ownership_check": "passed Elemental --base 9bb822a, ten authored paths",
+      "baseline_addon_tree": "d4b1f09a26d82c13103b3580d0040b66579773bf",
+      "original_baseline_addon_tree": "d4b1f09a26d82c13103b3580d0040b66579773bf",
+      "tested_fixture_addon_tree": "79d6f4b8d085c8cc1ccffb3c6f8dbdc0d9ca0fae",
+      "final_fixture_addon_tree": "79d6f4b8d085c8cc1ccffb3c6f8dbdc0d9ca0fae",
+      "generator_check": "passed, 74 families/278 abilities plus current research index",
+      "worktree_clean": true,
+      "python_suite": "running",
+      "paths_added_or_changed": [
+        "addon/src/clientTest/java/com/huntersandgates/families/water/clienttest/ReadyWaterClientProbe.java",
+        "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java",
+        "addon/src/gameTest/java/com/huntersandgates/families/water/gametest/ReadyWaterContractGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/families/water/gametest/ReadyWaterNativeProbe.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java",
+        "addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java",
+        "addon/src/main/java/com/huntersandgates/families/water/ReadyWaterCells.java",
+        "addon/src/main/java/com/huntersandgates/families/water/ReadyWaterModule.java",
+        "addon/src/main/java/com/huntersandgates/families/water/client/ReadyWaterClientModule.java",
+        "addon/src/main/java/com/huntersandgates/families/water/client/ReadyWaterRenderer.java",
+        "addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java",
+        "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+        "powers/families/water/abilities.json",
+        "powers/families/water/family.json",
+        "powers/families/water/status.md"
+      ]
+    },
+    "final_c6_source_equivalence": {
+      "baseline_sha": "09715a8d83e702d53210b8a11a768352b99ec642",
+      "source_only_sha": "bec641237cff066dfe77448ec47432b3c6eecc24",
+      "generated_sha": "0d3f17f2a21d04ffba51ce504d3c7979caa4e685",
+      "ownership": "passed Elemental --base final baseline, ten authored paths only",
+      "families": 74,
+      "abilities": 278,
+      "generator_check": "passed including current research index",
+      "worktree_clean": true,
+      "whole_tree": "0fa71d674b88e18515bcd2f38789d5e5005e5f74",
+      "python_tested_sha": "9742142e6501a1c14861bc36230f0224cf49533d",
+      "python_tested_whole_tree": "0fa71d674b88e18515bcd2f38789d5e5005e5f74",
+      "addon_tree": "79d6f4b8d085c8cc1ccffb3c6f8dbdc0d9ca0fae",
+      "minecraft_tested_sha": "b1e7aa5dd97460199003bc422c97b06c740aa9df",
+      "minecraft_tested_addon_tree": "79d6f4b8d085c8cc1ccffb3c6f8dbdc0d9ca0fae",
+      "baseline_addon_tree": "d4b1f09a26d82c13103b3580d0040b66579773bf",
+      "original_runtime_baseline_addon_tree": "d4b1f09a26d82c13103b3580d0040b66579773bf",
+      "authored_paths": [
+        "addon/src/clientTest/java/com/huntersandgates/families/water/clienttest/ReadyWaterClientProbe.java",
+        "addon/src/gameTest/java/com/huntersandgates/families/water/gametest/ReadyWaterContractGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/families/water/gametest/ReadyWaterNativeProbe.java",
+        "addon/src/main/java/com/huntersandgates/families/water/ReadyWaterCells.java",
+        "addon/src/main/java/com/huntersandgates/families/water/ReadyWaterModule.java",
+        "addon/src/main/java/com/huntersandgates/families/water/client/ReadyWaterClientModule.java",
+        "addon/src/main/java/com/huntersandgates/families/water/client/ReadyWaterRenderer.java",
+        "powers/families/water/abilities.json",
+        "powers/families/water/family.json",
+        "powers/families/water/status.md"
+      ],
+      "generated_paths": [
+        "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java",
+        "addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java",
+        "addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java",
+        "addon/src/main/resources/data/huntersgates/powers/catalog.json"
+      ]
+    },
+    "limitations": [
+      "Synthetic nine-cell Water contribution is a disposable API proof, not completed Water power/art; production baseline excludes it.",
+      "Runtime/native/client results retain exact original b1e tested SHA; final C6 contribution addon Git tree is identical. Python results retain9742142 tested SHA; final C6 contribution complete Git tree is identical.",
+      "Warm-cache performance includes integrated server and concurrent development contention; not a pristine hardware benchmark."
+    ]
+  },
+  "families": 74,
+  "registered_abilities": 277,
+  "mastery_ids": 370,
+  "asset_records": 67,
+  "research_completed_families": 0,
+  "runtime_release_promoted": false,
+  "existing_minecraft_installations_modified": false
+}

@@ -5,7 +5,8 @@
   "gaps": [
     "Stone ramparts, terraced ground eruptions and linked support sectors need solid readable silhouettes, not recolored flame cells. No terrain replacement.",
     "No new art or audio imported. Additional permitted mod candidates and online comparisons may still be needed for the missing components.",
-    "Actual family-specific rendered comparisons, timings, sound audition, player/NPC parity, crowded workload and exact-source capture hashes remain pending."
+    "Actual family-specific rendered comparisons, timings, sound audition, player/NPC parity, crowded workload and exact-source capture hashes remain pending.",
+    "The first Earth wave authors Fault Line and Terraced Battlefield only; all remaining techniques, unique Transcendence, balance and rendered acceptance remain pending."
   ],
   "candidates": [
     {
@@ -58,6 +59,51 @@
         "online_vs_mod": "The matching donor above was excluded or unresolved. Preserve already reviewed library sprites while pursuing family-specific geometry. No claim of superior visual quality over a permission-cleared mod candidate.",
         "visible_improvement": "No new online asset chosen over a suitable permitted mod; this is reuse of existing bytes.",
         "technical_suitability": "Existing renderer-ready transparent sprites, verified against canonical SHA-256; use bounded emitters as accents, not as the complete family presentation."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "native_stone_surfaces",
+      "source_type": "native",
+      "source_url": "https://www.minecraft.net/en-us/about-minecraft",
+      "author": "Mojang",
+      "source_version": "Minecraft 1.21.1",
+      "source_files": [
+        "minecraft:block/stone",
+        "minecraft:block/deepslate"
+      ],
+      "license": null,
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "native_reference",
+      "asset_refs": [],
+      "reason": "Reference native block models through BlockRenderDispatcher; no Minecraft texture bytes are copied or redistributed.",
+      "comparison": {
+        "online_vs_mod": "The inspected matching mod art is permission-restricted. Runtime stone surfaces fit temporary terrain-shaped Earth constructs without adding a donor gameplay dependency.",
+        "visible_improvement": "",
+        "technical_suitability": "Native atlas/model rendering retains Minecraft surface scale and lighting; family code supplies synchronized growth geometry."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "earth_ground_extrusions",
+      "source_type": "original",
+      "source_url": null,
+      "author": "Hunters and Gates contributors",
+      "source_version": "Elemental wave after READY 09715a8",
+      "source_files": [
+        "addon/src/main/java/com/huntersandgates/families/earth/client/FaultRenderer.java"
+      ],
+      "license": null,
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "original",
+      "asset_refs": [],
+      "reason": "Original finite layered extrusion animation and warning fissures; no donor code or model conversion. Selected to make phase and terrain support readable instead of recoloring existing flame particles.",
+      "comparison": {
+        "online_vs_mod": "Kenney accents remain optional reused supporting sprites. No suitable permission-cleared donor stone eruption model was selected from the inspected sources.",
+        "visible_improvement": "Proposed solid stone silhouettes and phase-timed rise; actual rendered assessment remains pending.",
+        "technical_suitability": "At most nine logical nodes share one leased controller; the renderer references native blocks and adds no ticking stone entities."
       },
       "rendered_artifacts": []
     }

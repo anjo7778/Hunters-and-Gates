@@ -24,7 +24,7 @@
         "name": "Fault Line",
         "mastery": "advanced",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_rendered_and_balance_acceptance"
       },
       {
         "name": "Stone Step",
@@ -54,7 +54,7 @@
         "name": "Terraced Battlefield",
         "mastery": "master",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_rendered_and_balance_acceptance"
       },
       {
         "name": "Mountain Keep",

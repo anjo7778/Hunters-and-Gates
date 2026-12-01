@@ -36,3 +36,13 @@ and wound-ledger healing) and ELEM-003 (validated owned-node routed damage with
 a conserved split budget) are accepted by the lead and pending implementation.
 Use their reviewed interfaces when supplied; do not bypass actor line of sight,
 native eligibility, resource admission or useful-outcome credit.
+
+## Grounded Earth wave in development
+
+Fault Line and Terraced Battlefield now use one source-leased controller per
+cast, finite ground-connected sectors and real native damage admission. Gaps,
+opaque passages and airborne enemies counter the grounded pattern. The stone
+extrusions reference native Minecraft surfaces and never place blocks or create
+physical walls. Native player/NPC, support severance, ally safety, cleanup and
+production-renderer probes are authored but acceptance is pending. Remaining
+moves and Worldbearing Foundation are not implemented by this wave.

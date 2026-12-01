@@ -520,16 +520,24 @@ It skips hidden heads, invisibility, spectators, sleeping and head-slot
 equipment. Low retains one eye quad; higher quality adds a soft accent.
 Outer-layer hair may occlude the effect. This is resolution-independent
 head geometry, not automatic eye detection or proof of compatibility
-with custom HD head meshes, nonstandard eye placement or Epic Fight's
-alternate player renderer. No surrounding block illumination is claimed.
+with custom HD head meshes or nonstandard eye placement. No surrounding
+block illumination is claimed. An optional Epic Fight patched-renderer
+adapter now reuses the existing mask via its animated Head joint; it does
+not replace the model or animation and requires compilation and rendering
+verification against the locked JAR.
 
 New unit and native GameTests cover the bounded pulse, independent
 owner/tint snapshot and expiry. The disposable rendered-client check
 requires an actual synchronized Crimson blaster cue, native player
 head-layer vertex submission (test-only observer), and cue removal
 after the cast. Vertex submission is not pixel-level alignment evidence.
-A dedicated front-facing capture, custom HD skin validation, alternate
-renderer integration, and successful current CI are still required.
+The first current native client failed at the Gaster Blaster capture
+(run 46588734669), despite successful compilation/unit/GameTests. The
+alternate-renderer adapter is a candidate correction, not a proven root
+cause or validated fix. Separate cue/submission/camera diagnostics have
+been added; the original strict screenshot gate is retained. A dedicated
+front-facing capture, custom HD skin validation, and successful current
+CI are still required.
 The main branch, managed modpack and user's Prism settings are unchanged.
 
 ## Milestone gates

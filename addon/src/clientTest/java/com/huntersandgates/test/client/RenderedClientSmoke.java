@@ -603,6 +603,8 @@ public final class RenderedClientSmoke {
             serverAction("save registered native presentation identities", NativePresentationClientProbe::beforeSave);
         }
         if (ModList.get().isLoaded("hunter_society")) societyPlan();
+        if (ModList.get().isLoaded("hunter_society"))
+            serverAction("owner gate commands prepare persisted entry permissions", NativeGateRightsClientProbe::beforeSave);
         serverAction("save native progress before reconnect", p -> {
             clearTargets(p);
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
@@ -644,6 +646,7 @@ public final class RenderedClientSmoke {
             serverAction("native Kinetic family and cooldown survive actual reconnect", NativeKineticClientProbe::afterReconnect);
             serverAction("registered native rank and skin survive actual reconnect", NativePresentationClientProbe::afterReconnect);
             serverAction("society services survive actual reconnect", NativeSocietyServicesClientProbe::afterReconnect);
+            serverAwait("gate access survives actual reconnect", NativeGateRightsClientProbe::afterReconnect);
         }
         serverAction("world power settings survive actual reconnect", p -> {
             var snapshot = PowerPolicyServer.snapshot(p);
@@ -664,6 +667,14 @@ public final class RenderedClientSmoke {
             countryEvidence.put("reconnected_revision", snapshot.revision());
             countryEvidence.put("save_rejoin_verified", true);
         });
+        if (ModList.get().isLoaded("hunter_society")) {
+            action("prepare actual gate command feedback capture", NativeGateRightsClientProbe::prepareClientStatus);
+            serverAction("show restored gate status through real command", NativeGateRightsClientProbe::showStatus);
+            waitFor("connected client receives restored gate status", NativeGateRightsClientProbe::clientStatusVisible);
+            screenshot("gate_access_status", -1);
+            action("restore client chat size after gate capture", NativeGateRightsClientProbe::restoreClientStatus);
+            serverAction("clean gate command fixture without changing native ownership", NativeGateRightsClientProbe::cleanup);
+        }
         if (ModList.get().isLoaded("hunter_society")) societyReconnectPlan();
         waitFor("saved native skills synchronize again", () -> NativeHunterAccess.hasLearned(mc.player, ability("gaster_blaster")));
         screenshot("reconnected", -1);
@@ -1831,6 +1842,13 @@ public final class RenderedClientSmoke {
                     capture.put("visible_actor_count", framePresentationActors.size());
                     capture.put("registered_ranks", NativePresentationClientProbe.registeredRanks());
                 }
+                if (name.equals("gate_access_status")) {
+                    check(NativeGateRightsClientProbe.clientStatusVisible(), "Restored gate status is no longer present in connected-client chat");
+                    capture.put("actor", "native_gate_command_status");
+                    capture.put("gate_uuid", NativeGateRightsClientProbe.gateId().toString());
+                    capture.put("status_feedback_received", true);
+                    capture.put("client_gate_synced", true);
+                }
                 if (guiCapture) {
                     if (mc.screen instanceof PowerSettingsScreen screen) {
                         capture.put("screen", "huntersgates_settings");
@@ -2029,6 +2047,7 @@ public final class RenderedClientSmoke {
             evidence.put("world_settings", settingsEvidence);
             evidence.put("countries", countryEvidence);
             if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
+            if (ModList.get().isLoaded("hunter_society")) evidence.put("gate_access", NativeGateRightsClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) {
                 evidence.put("npc_combat", NativeSocietyClientProbe.combatEvidence());
                 evidence.put("npc_kinetic", NativeKineticClientProbe.evidence());

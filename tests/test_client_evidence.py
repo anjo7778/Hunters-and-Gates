@@ -149,11 +149,38 @@ class ClientEvidenceTests(unittest.TestCase):
             "reviewing service quote leaves native gold untouched", "accepted service pays exactly one native premium",
             "society owner packet changes actual policy", "stale society packet preserves current policy",
             "society services survive actual reconnect", "claim after reconnect returns only original item"]
+        gate_id, player_id, mandate = ("41111111-1111-4111-8111-111111111111",
+                                      "42222222-2222-4222-8222-222222222222", "43333333-3333-4333-8333-333333333333")
+        rule = {"gate_uuid": gate_id, "dimension": "minecraft:overworld", "country": 4,
+                "restriction": "ASSOCIATION", "mandate": mandate, "issued_cycle": 7}
+        grant = {"gate_uuid": gate_id, "dimension": "minecraft:overworld", "recipient": player_id,
+                 "mode": "BOTH", "authority": "ASSOCIATION", "issuer": mandate, "country": 4,
+                 "mandate": mandate, "issued_cycle": 7, "expires_cycle": 8}
+        self.result["gate_access"] = {key: True for key in (
+            "active_recognized_license", "owner_authorized", "government_configured", "government_granted",
+            "government_revoked", "public_cleared", "association_self_permit", "authenticated_commands",
+            "no_currency_change", "no_membership_change", "no_registration_change", "no_inventory_change",
+            "native_owner_unchanged", "gate_entity_reloaded", "save_rejoin_verified", "status_feedback_received",
+            "client_gate_synced", "fixture_cleaned")}
+        self.result["gate_access"].update({"player_uuid": player_id, "gate_uuid": gate_id,
+            "reconnected_gate_uuid": gate_id, "gate_dimension": "minecraft:overworld", "country_id": 4,
+            "license_country": 1, "command_permission_level": 0, "command_count": 10, "government_duration": 3,
+            "wallet_before": 9650, "wallet_after_commands": 9650, "wallet_after_rejoin": 9650, "wallet_after_cleanup": 9650,
+            "saved_rule": rule, "saved_grant": grant, "reconnected_rule": deepcopy(rule), "reconnected_grant": deepcopy(grant),
+            "reconnected_cycle": 7, "reconnected_permit_active": True, "status_message_count": 6})
+        lifecycle = ["owner gate commands prepare persisted entry permissions", "save native progress before reconnect",
+            "save and disconnect actual singleplayer session", "world fully disconnected", "reopen saved test world",
+            "saved singleplayer rejoins", "society services survive actual reconnect", "gate access survives actual reconnect",
+            "show restored gate status through real command", "connected client receives restored gate status",
+            "gate_access_status screenshot saved", "clean gate command fixture without changing native ownership"]
+        self.result["checks"] = [name for name in self.result["checks"] if name not in lifecycle] + lifecycle
         for name in client.REQUIRED:
             (self.evidence / (name + ".png")).write_bytes(data)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
                 "client_actor_scale":2 if name in {"family_titan_1","family_titan_authority"} else 1,
                 "sampled_colors": 120, "sha256": hashlib.sha256(data).hexdigest()}
+        self.result["screenshots"]["gate_access_status"].update({"actor": "native_gate_command_status", "construct_kind": -1,
+            "gate_uuid": gate_id, "status_feedback_received": True, "client_gate_synced": True})
         for key in client.BEAMS:
             ability=client.GALLERY[key]
             step=next(s for s in ability["operators"] if s["type"]=="beam")
@@ -281,6 +308,55 @@ class ClientEvidenceTests(unittest.TestCase):
                 client.verify(self.evidence, "abc123")
         self.result = deepcopy(good); self.result["screenshots"]["society_conflict"]["result_status"] = "loaded"; self.save()
         with self.assertRaisesRegex(ValueError, "Society"):
+            client.verify(self.evidence, "abc123")
+
+    def test_gate_access_rejects_missing_owner_commands_or_substitute_persistence(self):
+        good = deepcopy(self.result)
+        for field, value in (("owner_authorized", False), ("command_permission_level", 2),
+                             ("government_revoked", False), ("gate_entity_reloaded", False),
+                             ("wallet_after_rejoin", 10000), ("command_count", 9)):
+            self.result = deepcopy(good); self.result["gate_access"][field] = value; self.save()
+            with self.assertRaisesRegex(ValueError, "[Gg]ate"):
+                client.verify(self.evidence, "abc123")
+        for section, field, value in (("reconnected_grant", "expires_cycle", 9),
+                                      ("reconnected_rule", "mandate", "45555555-5555-4555-8555-555555555555")):
+            self.result = deepcopy(good); self.result["gate_access"][section][field] = value; self.save()
+            with self.assertRaisesRegex(ValueError, "[Gg]ate"):
+                client.verify(self.evidence, "abc123")
+
+    def test_gate_access_binds_authority_recipient_mode_and_original_expiry(self):
+        good = deepcopy(self.result)
+        for field, value in (("recipient", "46666666-6666-4666-8666-666666666666"),
+                             ("issuer", good["gate_access"]["player_uuid"]), ("mode", "SOLO"),
+                             ("authority", "GOVERNMENT"), ("expires_cycle", 9)):
+            self.result = deepcopy(good)
+            for section in ("saved_grant", "reconnected_grant"):
+                self.result["gate_access"][section][field] = value
+            self.save()
+            with self.assertRaisesRegex(ValueError, "[Gg]ate"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(good)
+        self.result["gate_access"].update({"reconnected_cycle": 8, "reconnected_permit_active": False})
+        self.save()
+        self.assertEqual(client.verify(self.evidence, "abc123")["status"], "passed")
+        self.result["gate_access"]["reconnected_permit_active"] = True; self.save()
+        with self.assertRaisesRegex(ValueError, "[Gg]ate"):
+            client.verify(self.evidence, "abc123")
+
+    def test_gate_access_requires_same_gate_client_feedback_after_actual_rejoin(self):
+        good = deepcopy(self.result)
+        for field, value in (("gate_uuid", "47777777-7777-4777-8777-777777777777"),
+                             ("status_feedback_received", False), ("client_gate_synced", False)):
+            self.result = deepcopy(good); self.result["screenshots"]["gate_access_status"][field] = value; self.save()
+            with self.assertRaisesRegex(ValueError, "[Gg]ate"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(good)
+        sequence = self.result["checks"]
+        first = sequence.index("owner gate commands prepare persisted entry permissions")
+        last = sequence.index("gate access survives actual reconnect")
+        sequence[first], sequence[last] = sequence[last], sequence[first]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "[Gg]ate"):
             client.verify(self.evidence, "abc123")
 
     def test_failed_or_incomplete_run_cannot_pass(self):

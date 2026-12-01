@@ -948,6 +948,31 @@ Connected roads, vehicle trials, furnished services, civilian routines and publi
 transport retain their later subphases and acceptance gates. The active eight-mod
 `0.5.0-alpha.3` pack remains unchanged by this optional development integration.
 
+### Phase 4.2 gate access — development verification
+
+The [gate-access implementation](PHASE4_GATE_ACCESS.md) adds temporary entry
+permissions around the pinned native gate owner and raid transaction. Guild
+masters can authorize independent Hunters; Association and government policies
+use scoped permits. Rights bind the gate, dimension, recipient, actual entry
+mode, current owner or civic mandate, and native expiry cycle. A singleton
+player lobby still requires solo permission and native solo readiness.
+
+Direct actions, native raid starts, party/finder requests and every human party
+member are checked before new entry. Existing committed return travel remains
+available after revocation or expiry. Ownership changes invalidate old grants,
+and native payments, reservations, helpers, dungeon entry and rewards remain
+with their original owners. The [exact native contract audit](PHASE4_GATE_ACCESS_NATIVE_AUDIT.md)
+records the pinned APIs and the distinction between entry rights and the native
+paid solo-power override.
+
+This development work includes strict civic-save migration and `/huntergates`
+controls. Its validation record distinguishes actual entry/payment and
+save/reopen observations from instrumented completion boundaries. Autonomous
+selectors conservatively skip restricted sites until candidate-specific
+permissions can be evaluated. Physical facilities and broader autonomous
+permit management retain their separate requirements. No release or active
+pack pin is changed by this work.
+
 ### Modern countries, cities and transportation — accepted scope
 
 | Subphase | Accepted scope |

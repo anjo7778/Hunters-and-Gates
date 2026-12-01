@@ -14,6 +14,7 @@ import re
 import shutil
 import subprocess
 import sys
+from family_research import assemble as assemble_research, initial_record, canonical_refs, encode as encode_research, ResearchError
 import tempfile
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -149,6 +150,7 @@ def migrate(root,source_sha):
             'design':envelope(family_id,definition=design),
             'assets':envelope(family_id,records=asset_records[family_id],shared_refs=shared_refs)}
         for name,value in records.items():plan[directory/(name+'.json')]=encode(value)
+        plan[directory/'research.json']=encode_research(initial_record(family_id,canonical_refs(records['assets'])))
         row=next((line for line in original_status.splitlines()if line.startswith('| '+family['name']+' |')),'No current aggregate verification row was present.')
         status=f"# {family['name']} — implementation status\n\nOwner: `{lane_inventory(families,lanes)[family_id]}`. Stable family ID: `{family_id}`.\n\nFull-family acceptance: **pending**. Preserved registration, starter or component\nevidence does not establish complete moveset, mastery, Transcendence, Authority,\nfusion, balance or performance acceptance. Keep unverified content explicit.\n\n## Preserved checkpoint row\n\n{row}\n\n## Lane evidence\n\nRecord source SHA, commands, native outcomes, rendered artifact links, counters,\ncleanup/save checks and remaining shared-interface requests here. Do not commit\nruntime worlds, private logs, credentials or third-party mod JARs.\n"
         plan[directory/'status.md']=status.encode('utf-8')
@@ -302,6 +304,8 @@ def assemble(root):
     validate_assets(root,shared['assets'],asset_sources,baseline)
     generated={OUTPUTS[key]:encode(value)for key,value in shared.items()}
     for kind,spec in PROVIDERS.items():generated[spec[0]]=provider_source(kind,[value for _,value in sorted(providers[kind])])
+    try:generated['asset-library/research.json']=encode_research(assemble_research(root,shared['assets']))
+    except ResearchError as error:raise ContentError('Family research validation failed: '+str(error))from error
     return generated
 
 def generate(root,check=False,write=False,family=None):
@@ -340,15 +344,19 @@ def smoke_contributions(root):
     All Git repositories, worktrees and modified source are disposable. No remote, runtime
     world, dependency JAR, credential store or existing checkout is mutated.
     """
-    generated=assemble(root);baseline=load(root/'powers/baseline.json');expected_old=[a['id']for a in baseline['abilities']]
+    generated=assemble(root);baseline=load(root/'powers/baseline.json')
+    expected_old=[a['id']for a in json.loads(generated[OUTPUTS['catalogue']])['abilities']]
+    preserved=[a['id']for a in baseline['abilities']]
+    if expected_old[:len(preserved)]!=preserved:fail('Current contribution input changed its preserved baseline prefix')
     selected={'elemental':'fire','physical-energy':'kinetic','spatial-field':'gravity',
               'summons-weapons':'spirit_arsenal','forms-support':'regeneration','soul-conceptual':'copy'}
     with tempfile.TemporaryDirectory(prefix='hg-family-merge-')as temporary:
         directory=Path(temporary);seed=directory/'integration';seed.mkdir();empty_hooks=directory/'empty-hooks';empty_hooks.mkdir()
-        paths=set(OUTPUTS.values())|{'powers/baseline.json','powers/lanes.json','tools/family_content.py'}
+        paths=set(OUTPUTS.values())|{'powers/baseline.json','powers/lanes.json','tools/family_content.py','tools/family_research.py'}
         paths.update('powers/shared/'+key+'.json'for key in OUTPUTS)
         for family in baseline['families']:
             paths.update('powers/families/'+family+'/'+name+'.json'for name in SOURCE_FILES);paths.add('powers/families/'+family+'/status.md')
+            paths.add('powers/families/'+family+'/research.json')
             document=source(root,family,'family')
             for kind in PROVIDERS:
                 if document.get(kind):paths.add('addon/src/'+SOURCE_SETS[kind]+'/java/'+document[kind].replace('.','/')+'.java')
@@ -381,10 +389,10 @@ def smoke_contributions(root):
         if git(seed,'status','--porcelain'):fail('Source-only branch merges dirtied shared outputs before lead generation')
         # No worker committed an aggregate or took a shared numeric ordering slot.
         self_generated=assemble(seed);catalogue=json.loads(self_generated[OUTPUTS['catalogue']]);ids=[ability['id']for ability in catalogue['abilities']]
-        if ids[:len(expected_old)]!=expected_old or set(ids[len(expected_old):])!=set(expected_new)or len(ids)!=len(expected_old)+6:fail('Six-branch merge did not preserve the exact ability union')
+        if ids[:len(preserved)]!=preserved or set(ids)!=set(expected_old)|set(expected_new)or len(ids)!=len(expected_old)+6:fail('Six-branch merge did not preserve the exact ability union')
         for branch in branches:git(seed,'merge-base','--is-ancestor',branch['commit'],'HEAD')
         generate(seed,write=True);generate(seed,check=True)
-        return {'status':'passed','source_baseline':baseline['source_sha'],'families':74,'preserved_abilities':len(expected_old),
+        return {'status':'passed','source_baseline':baseline['source_sha'],'input_catalog_sha256':digest(generated[OUTPUTS['catalogue']]),'families':74,'preserved_abilities':len(expected_old),
                 'added_smoke_abilities':len(expected_new),'total_smoke_abilities':len(ids),'source_only_commits':branches,
                 'merge_commit':git(seed,'rev-parse','HEAD'),'clean_worker_checkouts':True,'source_only_merges_clean':True,'remote_access':False,'runtime_worlds_used':False}
 

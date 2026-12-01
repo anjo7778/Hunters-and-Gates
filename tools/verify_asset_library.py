@@ -178,6 +178,12 @@ def verify(root=ROOT, jar=None):
             for name, expected in packaged.items():
                 if name not in archive.namelist() or archive.read(name) != expected:
                     raise ValueError("Packaged asset/notice differs from verified source: " + name)
+    if (root / "powers/baseline.json").is_file():
+        from family_research import assemble, encode
+        research=root / "asset-library/research.json"
+        expected=encode(assemble(root,manifest))
+        if not research.is_file() or research.read_bytes()!=expected:
+            raise ValueError("Family research aggregate is missing or stale; regenerate the authored fragments")
     return len(manifest["assets"]) + len(first_party)
 
 

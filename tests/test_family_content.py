@@ -4,21 +4,31 @@ from copy import deepcopy
 import importlib.util
 import json
 import shutil
+import sys
 import tempfile
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'tools'))
 spec=importlib.util.spec_from_file_location('family_content',ROOT/'tools/family_content.py')
 content=importlib.util.module_from_spec(spec);spec.loader.exec_module(content)
 
 def copy_fixture(destination,sources=True):
     tool=destination/'tools/family_content.py';tool.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/'tools/family_content.py',tool)
+    research=ROOT/'tools/family_research.py'
+    if research.is_file():shutil.copy2(research,tool.with_name(research.name))
     for path in content.OUTPUTS.values():
         target=destination/path;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/path,target)
     manifest=content.load(ROOT/'asset-library/manifest.json')
     for section in('assets','first_party_assets'):
         for asset in manifest[section]:
             target=destination/asset['path'];target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/asset['path'],target)
+    # Providers are validated from their real source sets. Include their family
+    # siblings too, so game/client test package isolation is checked in fixtures.
+    for source_set in sorted(set(content.SOURCE_SETS.values())):
+        directory=ROOT/('addon/src/'+source_set+'/java/com/huntersandgates/families')
+        for path in directory.rglob('*.java'):
+            target=destination/path.relative_to(ROOT);target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(path,target)
     if sources:shutil.copytree(ROOT/'powers',destination/'powers')
 
 class FamilyContentTests(unittest.TestCase):
@@ -32,9 +42,10 @@ class FamilyContentTests(unittest.TestCase):
     def test_migration_preserves_every_aggregate_byte_and_all_current_ids(self):
         with tempfile.TemporaryDirectory(prefix='hunters-family-migration-')as temporary:
             root=Path(temporary);copy_fixture(root,sources=False);before={key:(root/path).read_bytes()for key,path in content.OUTPUTS.items()}
-            baseline=content.load(ROOT/'powers/baseline.json');receipt=content.migrate(root,baseline['source_sha']);generated=content.assemble(root)
-            self.assertEqual(receipt['families'],74);self.assertEqual(receipt['abilities'],len(baseline['abilities']))
-            self.assertGreaterEqual(receipt['abilities'],277)
+            baseline=content.load(ROOT/'powers/baseline.json');current=json.loads(before['catalogue'])
+            receipt=content.migrate(root,baseline['source_sha']);generated=content.assemble(root)
+            self.assertEqual(receipt['families'],len(current['families']));self.assertEqual(receipt['abilities'],len(current['abilities']))
+            self.assertGreaterEqual(receipt['abilities'],len(baseline['abilities']))
             for key,path in content.OUTPUTS.items():self.assertEqual(generated[path],before[key],path)
             with self.assertRaisesRegex(content.ContentError,'never overwrites'):content.migrate(root,baseline['source_sha'])
 
@@ -98,14 +109,19 @@ class FamilyContentTests(unittest.TestCase):
         with self.assertRaisesRegex(content.ContentError,'Default acquisition'):content.assemble(self.root)
 
     def test_worker_changes_append_without_shared_order_numbers(self):
-        old=content.load(self.root/'powers/baseline.json')['abilities'];added=[]
+        old=content.load(self.root/'powers/baseline.json')['abilities'];old_ids=[ability['id']for ability in old]
+        current=json.loads(content.assemble(self.root)[content.OUTPUTS['catalogue']])['abilities'];added=[]
         for family in('fire','ice'):
             def add(value,family=family):
                 technique=deepcopy(value['abilities'][0]);technique.update(id=family+'_contribution_probe',name='Hunter '+family.title()+' Contribution Probe')
-                value['abilities'].append(technique);added.append(technique['id'])
+                value['abilities'].append(technique);added.append(technique)
             self.change(family,'abilities',add)
         generated=content.assemble(self.root);abilities=json.loads(generated[content.OUTPUTS['catalogue']])['abilities']
-        self.assertEqual([a['id']for a in abilities[:len(old)]],[a['id']for a in old]);self.assertEqual([a['id']for a in abilities[-2:]],added)
+        self.assertEqual([a['id']for a in abilities[:len(old)]],old_ids)
+        appended=[ability for ability in current if ability['id']not in set(old_ids)]+added
+        self.assertEqual([a['id']for a in abilities[len(old):]],
+                         [a['id']for a in sorted(appended,key=lambda ability:(ability['family'],ability['id']))])
+        self.assertEqual(len(abilities),len(current)+len(added))
         content.generate(self.root,write=True,family='fire');self.assertEqual(content.generate(self.root,check=True,family='fire')['status'],'passed')
 
     def test_ownership_rejects_other_lanes_shared_outputs_and_runtime_data(self):
@@ -138,8 +154,9 @@ class FamilyContentTests(unittest.TestCase):
         with self.assertRaisesRegex(content.ContentError,'family implementation package'):content.assemble(self.root)
 
     def test_six_source_only_git_branches_merge_and_assemble_the_exact_union(self):
+        current=json.loads(content.assemble(self.root)[content.OUTPUTS['catalogue']])['abilities']
         result=content.smoke_contributions(self.root)
-        self.assertEqual(result['status'],'passed');self.assertEqual(result['preserved_abilities'],len(content.load(self.root/'powers/baseline.json')['abilities']))
+        self.assertEqual(result['status'],'passed');self.assertEqual(result['preserved_abilities'],len(current))
         self.assertEqual(len(result['source_only_commits']),6);self.assertEqual(result['added_smoke_abilities'],6)
         self.assertEqual(result['total_smoke_abilities'],result['preserved_abilities']+6)
         self.assertFalse(result['remote_access']);self.assertFalse(result['runtime_worlds_used'])

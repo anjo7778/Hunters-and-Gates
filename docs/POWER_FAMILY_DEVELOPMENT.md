@@ -26,6 +26,7 @@ For an assigned `<id>`, ordinary worker changes are restricted to:
 | `powers/families/<id>/visuals.json` | Family visual descriptions and renderer configuration |
 | `powers/families/<id>/design.json` | Intended techniques, Authority/fusion content and limitations |
 | `powers/families/<id>/assets.json` | Verified family provenance or references to shared asset IDs |
+| `powers/families/<id>/research.json` | Mod-first asset search, decisions, comparisons, gaps and rendered evidence |
 | `powers/families/<id>/status.md` | Implemented/tested/pending status, commands and evidence links |
 | `addon/src/main/java/com/huntersandgates/families/<id>/**` | Family providers, controllers and client renderers |
 | `addon/src/test/java/com/huntersandgates/families/<id>/**` | Family JVM tests |
@@ -77,6 +78,18 @@ merging contributions. Do not commit global outputs to a worker PR. Never use
 the lead-only `migrate` snapshot operation to conceal an incompatible edit.
 Historical `build_*_techniques.py` scripts are pre-split development tools;
 they are not the authoring workflow after READY.
+
+Follow the handoff's mandatory asset workflow before family implementation:
+research matching Minecraft mods first and compare permitted online candidates.
+Record the source version/files, author, permission, decision and visual/rig/cost
+comparison in `research.json`; selected online art needs a visible improvement
+over suitable mod candidates. Record native references and existing resources
+as such. Keep donor JARs and raw archives outside Git. Research is aggregated
+deterministically into lead-owned `asset-library/research.json`, referencing the
+canonical asset manifest. The asset verifier checks source/index drift too.
+The 74 initial records honestly mark new family-specific research as pending;
+they preserve available approved assets and historical exclusions. They do not
+claim a search, visual comparison or full family acceptance has been completed.
 
 ## Shared owners and extension boundaries
 

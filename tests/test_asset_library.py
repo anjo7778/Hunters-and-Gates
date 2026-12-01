@@ -191,6 +191,20 @@ class FamilyAssetLibraryTests(unittest.TestCase):
         document = json.loads(canonical.read_text(encoding="utf-8"))
         document["records"]["assets"].append(self.record)
         canonical.write_text(json.dumps(document), encoding="utf-8")
+        research_path = complete / "powers/families/fire/research.json"
+        research_document = json.loads(research_path.read_text(encoding="utf-8"))
+        research_document["existing_asset_refs"].append("assets:" + self.record["id"])
+        research_document["candidates"].append({
+            "id": "reviewed_test_model", "source_type": "online_library",
+            "source_url": self.record["source_url"], "author": self.record["author"], "source_version": "v1-exact-fixture",
+            "source_files": [self.record["source_path"]], "license": self.record["license"], "license_verified": True,
+            "license_evidence": [self.record["license_evidence"]], "decision": "approved",
+            "asset_refs": ["assets:" + self.record["id"]], "reason": "Reviewed fixture art with explicit MIT provenance.",
+            "comparison": {"online_vs_mod": "Fixture comparison records the reviewed independent source against mod candidates.",
+                "visible_improvement": "The selected fixture has the required family silhouette.",
+                "technical_suitability": "A finite model is supported by the existing standalone renderer."},
+            "rendered_artifacts": []})
+        research_path.write_text(json.dumps(research_document), encoding="utf-8")
         for field in ("path", "notice_path"):
             target = complete / self.record[field]
             target.parent.mkdir(parents=True, exist_ok=True)

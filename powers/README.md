@@ -15,6 +15,7 @@ Each `families/<id>/` directory owns:
 - `visuals.json`: the existing family theme/visual configuration.
 - `design.json`: the authored intended moveset, Transcendence and pending work.
 - `assets.json`: family-owned provenance records and shared-library references.
+- `research.json`: mandatory mod-first searches, source decisions, comparison evidence and missing components.
 - `status.md`: exact component evidence, rendered/tested status and remaining work.
 
 The `definition`, `abilities` and `challenges` values preserve existing runtime

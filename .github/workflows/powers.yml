@@ -8,6 +8,7 @@ on:
       - 'addon/**'
       - 'powers/**'
       - 'tools/family_content.py'
+      - 'tools/family_research.py'
       - 'tools/fetch_addon_dependencies.py'
       - 'tools/collect_addon_results.py'
       - 'tools/publish_power_release.py'

@@ -1,0 +1,29 @@
+package com.huntersandgates.client.settings;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+final class SocietyPageLayoutTest {
+    @Test void commonGuiScalesRetainUsableRecordViewport(){
+        for(int[] screen:new int[][]{{480,270},{640,360},{960,540},{1920,1080},{320,240}}){
+            var layout=new CivicLayout(screen[0],screen[1],true,79,16,false);
+            var tabs=new CivicTabs(layout.left,layout.width,8,72);
+            for(boolean metrics:new boolean[]{false,layout.wide}){
+                var d=new SocietyPageLayout(tabs.bodyTop(),layout.bottom,screen[1],metrics);
+                assertTrue(d.listHeight>=48);
+                assertTrue(d.listTop+d.listHeight<=layout.bottom);
+                if(d.searchInBody)assertTrue(d.filterY+18<=d.listTop);
+                else assertEquals(screen[1]-72,d.filterY);
+                if(metrics)assertTrue(d.metricsY+40<=d.listTop);
+            }
+        }
+    }
+
+    @Test void tightViewportsRetainFooterSearch(){
+        var d=new SocietyPageLayout(88,161,240,false);
+        assertTrue(d.showHeading);
+        assertFalse(d.searchInBody);
+        assertEquals(168,d.filterY);
+        assertEquals(51,d.listHeight);
+    }
+}

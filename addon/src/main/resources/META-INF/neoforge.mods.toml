@@ -49,3 +49,6 @@ config="huntersgates.sls_icons.mixins.json"
 
 [[mixins]]
 config="huntersgates.native_gate_visuals.mixins.json"
+
+[[mixins]]
+config="huntersgates.equipment_glow.mixins.json"

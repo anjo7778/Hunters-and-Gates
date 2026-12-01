@@ -37,6 +37,10 @@ final class EquipmentResourceSmoke {
     private volatile List<UUID> stands=List.of();
     private final Set<UUID> rendered=new HashSet<>();
     private List<String> prior;
+    private List<String> priorGlow;
+    private final Map<ResourceLocation,String> glowHashes=new LinkedHashMap<>();
+    private long glowFrame;
+    private com.huntersandgates.appearance.VisualQuality priorQuality;
     private CompletableFuture<Void> reload;
     EquipmentResourceSmoke(Minecraft mc){this.mc=mc;}
     Map<String,Object> evidence(){return Map.copyOf(evidence);}
@@ -152,6 +156,123 @@ final class EquipmentResourceSmoke {
         evidence.put("loaded_resources",expected.size());evidence.put("baked_item_sprites",sprites);
         evidence.put("worn_layer_resources",6);
         resetRenderObservation();
+    }
+    private static com.huntersandgates.client.appearance.NativeArmorGlow.Receipt glowReceipt(){
+        return com.huntersandgates.client.appearance.NativeArmorGlow.lastReceipt();
+    }
+    void darken(ServerPlayer p){p.serverLevel().setDayTime(18000);}
+    void restoreDay(ServerPlayer p){p.serverLevel().setDayTime(6000);}
+    void beginGlow(){
+        var repo=mc.getResourcePackRepository();
+        priorGlow=List.copyOf(repo.getSelectedIds());
+        String pack=com.huntersandgates.client.appearance.NativeArmorGlow.GLOW_PACK;
+        check(priorGlow.contains(ID)&&repo.getAvailableIds().contains(pack)&&!priorGlow.contains(pack),
+                "Independent glow pack not available or already enabled");
+        priorQuality=com.huntersandgates.client.appearance.ClientVisualSettings.quality();
+        check(com.huntersandgates.client.appearance.ClientVisualSettings.set(
+                com.huntersandgates.appearance.VisualQuality.HIGH),"Cannot set test glow quality");
+        Path file=mc.gameDirectory.toPath().resolve("resourcepacks").resolve("HG-Equipment-Glow-Pilot.zip");
+        try(var archive=new ZipFile(file.toFile())){
+            var names=new HashSet<String>();
+            for(String m:MATERIALS)for(int layer=1;layer<=2;layer++){
+                String path="textures/appearance/equipment/pilot/"+m+"_layer_"+layer+".png";
+                var resource=ResourceLocation.fromNamespaceAndPath("huntersgates",path);
+                String entry="assets/huntersgates/"+path;names.add(entry);
+                check(mc.getResourceManager().getResource(resource).isEmpty(),"Glow mask unexpectedly supplied before opt-in");
+                try(var in=archive.getInputStream(archive.getEntry(entry))){
+                    glowHashes.put(resource,hash(in.readAllBytes()));
+                }
+            }
+            names.add("pack.mcmeta");names.add("pack.png");
+            check(archive.size()==names.size()&&archive.stream().allMatch(e->names.contains(e.getName())),
+                    "Unexpected glow pilot content");
+        }catch(IOException error){throw new IllegalStateException(error);}
+        var selected=new ArrayList<>(priorGlow);selected.add(pack);
+        repo.setSelected(selected);reload=mc.reloadResourcePacks();
+    }
+    void verifyGlowResources(){
+        var manager=mc.getResourceManager();
+        for(var e:glowHashes.entrySet()){
+            var resource=manager.getResource(e.getKey()).orElseThrow();
+            check(resource.sourcePackId().equals(com.huntersandgates.client.appearance.NativeArmorGlow.GLOW_PACK),
+                    "Glow mask is not from the opt-in pack");
+            try(var in=resource.open()){check(hash(in.readAllBytes()).equals(e.getValue()),"Glow mask hash changed");}
+            catch(IOException error){throw new IllegalStateException(error);}
+        }
+        for(var e:expected.entrySet())check(resourceHash(e.getKey()).equals(e.getValue()),
+                "Glow selection changed base artwork");
+        evidence.put("glow_masks",glowHashes.size());glowFrame=glowReceipt().frame();
+    }
+    boolean glowRendered(){
+        var r=glowReceipt();
+        if(r.frame()<=glowFrame+2||r.overlays()<12||r.minimumBlockLight()>7||r.masks().size()!=6)return false;
+        for(String m:MATERIALS)for(int layer=1;layer<=2;layer++){
+            int n=r.masks().getOrDefault("huntersgates:textures/appearance/equipment/pilot/"+m+"_layer_"+layer+".png",0);
+            if(n<(layer==1?3:1))return false;
+        }
+        return visible();
+    }
+    void recordGlow(){
+        check(glowRendered(),"Native fullbright armor layers not observed");
+        var r=glowReceipt();
+        evidence.put("glow_native_overlays",r.overlays());
+        evidence.put("glow_base_block_light",r.minimumBlockLight());
+        evidence.put("glow_native_masks",r.masks());
+    }
+    void setGlowLow(){
+        check(com.huntersandgates.client.appearance.ClientVisualSettings.set(
+                com.huntersandgates.appearance.VisualQuality.LOW),"Cannot set Low quality");
+        glowFrame=glowReceipt().frame();
+    }
+    boolean glowAbsent(){
+        var r=glowReceipt();
+        return r.frame()>glowFrame+2&&r.overlays()==0&&r.masks().isEmpty()&&visible();
+    }
+    void recordGlowLow(){
+        check(glowAbsent(),"Low quality still submits optional glow");
+        evidence.put("glow_low_disabled",true);
+    }
+    void removeGlow(){
+        check(com.huntersandgates.client.appearance.ClientVisualSettings.set(
+                com.huntersandgates.appearance.VisualQuality.HIGH),"Cannot restore High for opt-out check");
+        mc.getResourcePackRepository().setSelected(priorGlow);
+        reload=mc.reloadResourcePacks();
+    }
+    void verifyGlowRemoved(){
+        check(List.copyOf(mc.getResourcePackRepository().getSelectedIds()).equals(priorGlow),"Glow selection failed to restore");
+        for(var id:glowHashes.keySet())check(mc.getResourceManager().getResource(id).isEmpty(),"Glow mask remains after opt-out");
+        for(var e:expected.entrySet())check(resourceHash(e.getKey()).equals(e.getValue()),"Glow opt-out changed base artwork");
+        glowFrame=glowReceipt().frame();
+    }
+    void recordGlowRemoved(){
+        check(glowAbsent(),"Glow still submitted with only the base pack enabled");
+        evidence.put("glow_optout_disabled",true);
+        check(com.huntersandgates.client.appearance.ClientVisualSettings.set(priorQuality),"Cannot restore prior quality");
+    }
+    void compareGlowFrames(Path output){
+        try(var before=com.mojang.blaze3d.platform.NativeImage.read(Files.newInputStream(output.resolve("equipment_glow_dark_base.png")));
+            var active=com.mojang.blaze3d.platform.NativeImage.read(Files.newInputStream(output.resolve("equipment_glow_dark_active.png")));
+            var low=com.mojang.blaze3d.platform.NativeImage.read(Files.newInputStream(output.resolve("equipment_glow_dark_low.png")));
+            var restored=com.mojang.blaze3d.platform.NativeImage.read(Files.newInputStream(output.resolve("equipment_glow_dark_restored.png")))){
+            int w=before.getWidth(),h=before.getHeight();
+            for(var image:List.of(active,low,restored))check(w==image.getWidth()&&h==image.getHeight(),"Glow fixture viewport changed");
+            int changes=0,lowRevert=0,removedRevert=0;
+            for(int y=h/5;y<4*h/5;y++)for(int x=w/5;x<4*w/5;x++){
+                int a=before.getPixelRGBA(x,y),b=active.getPixelRGBA(x,y);
+                // Require actual brighter accent pixels, not just a changed screenshot.
+                int oldMax=Math.max(a&255,Math.max(a>>8&255,a>>16&255));
+                int newMax=Math.max(b&255,Math.max(b>>8&255,b>>16&255));
+                if(delta(a,b)<28||newMax-oldMax<25)continue;
+                changes++;
+                if(delta(a,low.getPixelRGBA(x,y))<16)lowRevert++;
+                if(delta(a,restored.getPixelRGBA(x,y))<16)removedRevert++;
+            }
+            check(changes>=30&&lowRevert>=changes*.50&&removedRevert>=changes*.50,
+                    "Fullbright world pixel difference/opt-out not proven: "+changes+"/"+lowRevert+"/"+removedRevert);
+            evidence.put("glow_brightened_pixels",changes);
+            evidence.put("glow_low_reverted_pixels",lowRevert);
+            evidence.put("glow_removed_reverted_pixels",removedRevert);
+        }catch(IOException error){throw new IllegalStateException(error);}
     }
     void disable(){
         mc.getResourcePackRepository().setSelected(prior);

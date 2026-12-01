@@ -18,6 +18,8 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s visuals -p 'test_equipment_pilot.py' -v
       - run: python visuals/generate_equipment_pilot.py --output dist/pilot/
+      - run: python -m unittest discover -s visuals -p 'test_equipment_glow.py' -v
+      - run: python visuals/generate_equipment_glow.py --output dist/pilot/
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: hg-equipment-pilot-static
@@ -62,7 +64,15 @@ jobs:
           assert all(p[k]==3 for k in ("baseline_renderers","active_renderers","restored_renderers"))
           assert p["selection_restored"] is True and p["fixture_removed"] is True
           assert p["changed_world_pixels"]>=120 and p["restored_world_pixels"]>=p["changed_world_pixels"]*.5
-          for n in ("equipment_pilot_before","equipment_pilot_active","equipment_pilot_restored"):
+          assert p["glow_masks"]==6 and p["glow_native_overlays"]>=12
+          assert len(p["glow_native_masks"])==6 and p["glow_base_block_light"]<=7
+          assert p["glow_low_disabled"] is True and p["glow_optout_disabled"] is True
+          assert p["glow_brightened_pixels"]>=30
+          assert p["glow_low_reverted_pixels"]>=p["glow_brightened_pixels"]*.5
+          assert p["glow_removed_reverted_pixels"]>=p["glow_brightened_pixels"]*.5
+          for n in ("equipment_pilot_before","equipment_pilot_active","equipment_pilot_restored",
+                    "equipment_glow_dark_base","equipment_glow_dark_active","equipment_glow_dark_low",
+                    "equipment_glow_dark_restored"):
               assert r["screenshots"][n]["sha256"]==hashlib.sha256((root/(n+".png")).read_bytes()).hexdigest()
           PY
       - name: Collect bounded client diagnostics

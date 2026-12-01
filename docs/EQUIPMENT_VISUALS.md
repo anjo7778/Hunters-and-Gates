@@ -129,3 +129,37 @@ are candidate gates, not yet verified results. Player-specific Epic
 Fight armor and held renderers, native SLR/WoM custom-model gear,
 provider-reported materials/elements, actual emissive UV layers and
 animation-driven weapon sweeps are still separate acceptance steps.
+
+## Verified previous candidate and optional native glow
+
+The ordinary 21-resource equipment pilot at f2d19605 passed its static
+and native jobs in run 46691639511. All previous full integrated visual
+matrix jobs at 38855cc8 also passed (run 46689443949), including both
+active shader round trips and the isolated Veil test. These exact-source
+receipts do not prove the new glow candidate.
+
+The second, separately selectable HG-Equipment-Glow-Pilot.zip contains six
+original 128x64 masks. Each mask emits only the exact corresponding authored
+accent pixels of the already-reviewed armor UV artwork. Iron is cool blue,
+diamond turquoise, netherite crimson. The first ZIP and its 21 resources
+are unchanged. Both ZIPs must be active and own their exact resource paths
+before the adapter renders. If a different pack overrides either surface,
+the glow fails closed. Low quality disables the optional layer; other
+qualities use one additional fullbright cutout pass per native armor piece,
+bounded to 96 overlays per frame. No shader, dynamic point light, item
+component, equipment rarity/element inference, attribute or model mutation
+is introduced. The original layer, trims and glint continue through
+NeoForge's existing pipeline. Custom substituted armor models are excluded.
+
+The native adapter hooks the NeoForge 1.21.1 Model overload after the real
+armor layer draw, using the original layer's own inner/outer model, pose,
+slot visibility and matching depth state. The shader shadow pass is
+excluded. This is a fullbright cosmetic mask, not guaranteed bloom or
+physical lighting. The new fixture requires actual native mask draws in
+low block light, six exact source hashes, brighter world pixels and
+substantial pixel restoration both at Low and after pack opt-out. It
+retains the existing base-art restoration checks. The shader-free native
+test is pending; Epic Fight patched armor, mod-specific model UVs, held
+weapon glow, shader compatibility of this new layer and animation-driven
+sweeps remain separate work. No managed pack, main branch or published
+release is changed.

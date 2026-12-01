@@ -35,6 +35,21 @@ class AnimatedEffectTest {
         assertEquals(0x80FF0000,EffectMotion.opacity(0xFFFF0000,.5));
     }
 
+    @Test void soulEchoEmergesAndExpiresWithoutState() {
+        assertEquals(EffectMotion.Frame.HIDDEN,EffectMotion.soulEcho(0));
+        assertEquals(EffectMotion.Frame.HIDDEN,EffectMotion.soulEcho(1));
+        for(double invalid:new double[]{-.1,1.1,Double.NaN,Double.POSITIVE_INFINITY})
+            assertEquals(EffectMotion.Frame.HIDDEN,EffectMotion.soulEcho(invalid));
+        for(int i=1;i<100;i++){
+            var frame=EffectMotion.soulEcho(i/100.0);
+            assertTrue(frame.scale()>0&&frame.scale()<=1);
+            assertTrue(frame.opacity()>0&&frame.opacity()<=1);
+        }
+        assertEquals(1,EffectMotion.soulEcho(.5).opacity(),1e-9);
+        assertTrue(EffectMotion.soulEcho(.2).opacity()<EffectMotion.soulEcho(.5).opacity());
+        assertTrue(EffectMotion.soulEcho(.8).opacity()<EffectMotion.soulEcho(.5).opacity());
+    }
+
     @Test void trailIsTaperedJoinedAndQualityBounded() {
         List<TrailMesh.Sample> samples=new ArrayList<>();
         for(int i=0;i<=20;i++)samples.add(new TrailMesh.Sample(

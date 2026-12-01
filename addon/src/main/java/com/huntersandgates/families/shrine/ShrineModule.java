@@ -25,6 +25,7 @@ public final class ShrineModule implements FamilyModule {
             return Set.of("mode", "node_count", "range", "duration_ticks", "damage");
         }
         @Override public Limits limits() { return new Limits(1, 5, 180, 24); }
+        @Override public boolean fundedControllerAdmission() { return true; }
         @Override public MasteryEvidence.Kind damageKind() { return MasteryEvidence.Kind.DOMAIN; }
 
         @Override public void validate(PowerCatalog.Step step) {
@@ -41,7 +42,7 @@ public final class ShrineModule implements FamilyModule {
                     execution.actor().getBoundingBox().inflate(48),
                     cut -> cut.ownedBy(execution.actor()) && cut.sourceAbility().equals(execution.abilityId())).size() > 0)
                 return false;
-            return execution.spawn(new ShrineCuts(CUTS.get(), execution.level()));
+            return execution.spawnFunded(new ShrineCuts(CUTS.get(), execution.level()));
         }
 
         @Override public boolean npcUseful(HunterEntity hunter, PowerCatalog.Step step) {

@@ -41,6 +41,18 @@ public final class CognitionLinks extends LeasedFamilyController {
         if (mode.equals("reading")) { entityData.set(TARGETS.getFirst(),candidates.getFirst().getId()); entityData.set(ACTIVE,1); }
         return true;
     }
+    @Override protected boolean validateFundedPlan(FamilyExecution execution) {
+        if(!execution.planningValid()||budget==null||!links.isEmpty()||confirmed!=0)return false;
+        if(reading()) {
+            var observed=target(0);
+            return observed instanceof LivingEntity living&&active(0)
+                    &&execution.hostiles(16,8).contains(living)&&threatening(execution.actor(),living)
+                    &&execution.loaded(living.getBoundingBox());
+        }
+        return execution.hostiles(16,8).stream().anyMatch(target->threatening(execution.actor(),target)
+                &&(!mode.equals("boundary")||execution.actor().distanceToSqr(target)<=36)
+                &&execution.loaded(target.getBoundingBox()));
+    }
     public Entity target(int slot) { return level().getEntity(entityData.get(TARGETS.get(slot))); }
     public boolean active(int slot) { return (entityData.get(ACTIVE) & (1 << slot)) != 0; }
     public boolean reading() { return entityData.get(READING); }

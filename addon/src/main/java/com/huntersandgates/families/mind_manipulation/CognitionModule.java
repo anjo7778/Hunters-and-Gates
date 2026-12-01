@@ -17,6 +17,7 @@ public final class CognitionModule implements FamilyModule {
     public static final class AttentionHandler implements Handler {
         @Override public Set<String> parameters() { return Set.of("mode", "node_count", "range", "duration_ticks"); }
         @Override public Limits limits() { return new Limits(1, 3, 180, 16); }
+        @Override public boolean fundedControllerAdmission() { return true; }
         @Override public Set<String> controls() { return Set.of("confuse", "interrupt"); }
         @Override public void validate(PowerCatalog.Step step) {
             if (!Set.of("reading", "boundary", "conflict", "theatre", "cognition").contains(step.text("mode", ""))
@@ -24,7 +25,7 @@ public final class CognitionModule implements FamilyModule {
                 throw new IllegalArgumentException("Unsupported cognitive attention mode");
         }
         @Override public boolean execute(FamilyExecution execution) {
-            return execution.spawn(new CognitionLinks(LINKS.get(), execution.level()));
+            return execution.spawnFunded(new CognitionLinks(LINKS.get(), execution.level()));
         }
         @Override public boolean npcUseful(HunterEntity hunter, PowerCatalog.Step step) {
             return hunter != null && PowerTargets.hostiles(hunter, 16, 8).stream().anyMatch(target -> CognitionLinks.threatening(hunter, target));

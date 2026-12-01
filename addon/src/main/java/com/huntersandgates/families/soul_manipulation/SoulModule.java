@@ -17,6 +17,7 @@ public final class SoulModule implements FamilyModule {
     public static final class Links implements Handler {
         @Override public Set<String> parameters() { return Set.of("mode","node_count","range","duration_ticks"); }
         @Override public Limits limits() { return new Limits(1,6,180,16); }
+        @Override public boolean fundedControllerAdmission() { return true; }
         @Override public Set<String> controls() { return Set.of("soul_lock"); }
         @Override public void validate(PowerCatalog.Step step) {
             if(!Set.of("reading","trace","pin","constellation").contains(step.text("mode",""))||step.integer("node_count",0)!=6)
@@ -25,7 +26,7 @@ public final class SoulModule implements FamilyModule {
         @Override public boolean execute(FamilyExecution execution) {
             if(!execution.level().getEntitiesOfClass(SoulLinks.class,execution.actor().getBoundingBox().inflate(32),
                     link->link.ownedBy(execution.actor())&&link.sourceAbility().equals(execution.abilityId())).isEmpty())return false;
-            return execution.spawn(new SoulLinks(LINKS.get(),execution.level()));
+            return execution.spawnFunded(new SoulLinks(LINKS.get(),execution.level()));
         }
         @Override public boolean npcUseful(HunterEntity hunter,PowerCatalog.Step step) {
             var target=PowerTargets.aimed(hunter,16);

@@ -63,6 +63,28 @@ public final class ShrineCuts extends LeasedFamilyController {
         return entityData.get(EXPOSED) != 0;
     }
 
+    @Override protected boolean validateFundedPlan(FamilyExecution execution) {
+        if(!execution.planningValid()||observed==null||struck||hits!=0||remainingCuts()!=24)return false;
+        var target=execution.level().getEntity(observed);
+        if(!(target instanceof LivingEntity living)||!execution.hostiles(mode.equals("cleave")?3:20,16).contains(living))return false;
+        var cuts=originalCuts();int mask=0;
+        for(int i=0;i<5;i++) {
+            float fraction=entityData.get(CLIPS.get(i));
+            if(!Float.isFinite(fraction)||fraction<0||fraction>1||i>=cuts.size()&&fraction!=0)return false;
+            if(fraction==0)continue;
+            var cut=cuts.get(i);var end=cut.from().lerp(cut.to(),fraction);
+            int slices=Math.max(1,Math.min(64,(int)Math.ceil(cut.from().distanceTo(end)*4)));
+            Vec3 previous=cut.from();
+            for(int slice=1;slice<=slices;slice++) {
+                var next=cut.from().lerp(end,slice/(double)slices);
+                if(!loaded(execution,new Surface(previous,next)))return false;
+                previous=next;
+            }
+            mask|=1<<i;
+        }
+        return mask!=0&&mask==entityData.get(EXPOSED);
+    }
+
     public CutLattice.Pattern pattern() { return CutLattice.Pattern.values()[entityData.get(PATTERN)]; }
     public int visibleAge() { return entityData.get(AGE); }
     public int remainingCuts() { return entityData.get(REMAINING); }

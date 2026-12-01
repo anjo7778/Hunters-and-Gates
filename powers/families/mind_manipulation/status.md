@@ -73,3 +73,11 @@ Consumed exact tested shared source `dbf6e1c9dc45f8b7da6e7c64f02e26e927f88630`. 
 The family revalidates its canonical execution after native control admission before retaining any family bookkeeping. Exact-source cleanup remains permitted after retirement and preserves other sources. This consumes the delivered narrower per-source lease lifecycle; it adds no common control owner. The previously earned six-stage journey is retained. Autonomous tactics, final visual/workload quality and native reconnect remain pending.
 
 Full-family acceptance remains pending; no new borrowing, scoped theft, Authority, fusion or shared system is delivered by this checkpoint.
+
+## Funded fresh controller checkpoint
+
+Consumed exact tested shared API `47f2afb4b52fac7e3f13be6ceecfd69d78cb109d`. This family's fresh single-EXTENSION controller now opts into funded admission and uses spawnFunded with pure fresh validation of its bounded targets, geometry and authored conditions. Root initialization only plans state; actual native payment activates the exact scoped controller before gameplay or presentation.
+
+All 527 full native, 319 Society-absent and 217 JVM tests pass; all four source sets compile. The combined suite includes nine real-technique funding cases across Shrine, cognition and Soul: pending sources are counted but cannot tick gameplay or render; successful actual payment admits the real mechanic; an actual external native MP debit or changed target plan retires pending work without a free effect or opted-in cooldown. Existing native player/NPC matrix casts and earned player journeys remain green. Full report SHA-256: `f5247c57d49586bab9a1a0bec59daffd50b97bf5efba606a04e88175efc9622f`; absence: `d00ca1623c8908081c4fc3d2f06dc6e95f3a824da06e0150f24d9863ad74fddb`. Exact canonical source hashes are retained separately from every prior source.
+
+This uses only the delivered NEW-controller contract. It does not certify old-allocation custody, nonspawn actions, mixed image paths, recovery/interception/status content, qualified borrowing, Authority/fusion, real reconnect, final human visual/input quality, autonomous tactics or workload/balance. Soul's SC-010 rendered native-caster registration remains pending its own tested delivery and actual draw/capture. Full-family acceptance remains pending.

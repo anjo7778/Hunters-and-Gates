@@ -48,6 +48,18 @@ public final class SoulLinks extends LeasedFamilyController {
         }
         return true;
     }
+    @Override protected boolean validateFundedPlan(FamilyExecution execution) {
+        if(!execution.planningValid()||subjects.isEmpty()||subjects.size()>(mode().equals("constellation")?3:1)
+                ||anchors.size()!=subjects.size()||confirmed!=0||entityData.get(PINNED)!=0)return false;
+        for(int slot=0;slot<subjects.size();slot++) {
+            var target=subjects.get(slot);
+            if(!active(slot)||target.isRemoved()||target.level()!=level()||!NativeHunterAccess.isValidTarget(execution.actor(),target)
+                    ||execution.actor().distanceToSqr(target)>256||!PowerCombat.hasLoadedLineOfSight(execution.actor(),target)
+                    ||!execution.loaded(target.getBoundingBox())
+                    ||!observing(mode())&&(!mayPin(target)||target.position().distanceToSqr(anchors.get(slot))>9))return false;
+        }
+        return true;
+    }
     private static boolean observing(String mode) { return mode.equals("reading")||mode.equals("trace"); }
     public String mode() { return entityData.get(MODE); }
     public boolean active(int slot) { return (entityData.get(ACTIVE)&(1<<slot))!=0; }

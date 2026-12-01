@@ -18,5 +18,6 @@ public abstract class EpicTrailObservationMixin {
             remap=false,require=0)
     private void huntersgatesTest$nativeTrail(VertexConsumer vertices,Camera camera,float partial,CallbackInfo ci){
         NativeEpicTrailSmoke.observe(this);
+        com.huntersandgates.test.client.NativeWomTrailSmoke.observe(this);
     }
 }

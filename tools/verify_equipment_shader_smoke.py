@@ -14,6 +14,7 @@ FRAMES={
     "equipment_glow_dark_restored","weapon_glow_dark_base","weapon_glow_dark_active",
     "weapon_glow_dark_restored","equipment_all_effects_active","epic_trail_crimson",
     "epic_armor_idle_high","epic_armor_idle_low","epic_armor_optout",
+    "wom_trail_attack_netherite_greataxe","wom_trail_attack_satsujin","wom_trail_attack_moonless","wom_trail_attack_antitheus",
 }
 STAGES={"title","joined","equipment-ready","completed"}|{"frame/"+f for f in FRAMES}
 
@@ -59,7 +60,9 @@ def verify(root,mode):
               "complete dedicated equipment shader regression","clean singleplayer shutdown"}
     # The actual animation capture loop uses its specific moving-vertex
     # completion label, rather than screenshot()'s generic wait label.
-    required.update(f+" screenshot saved" for f in FRAMES-{"epic_trail_crimson"})
+    required.update(f+" screenshot saved" for f in FRAMES-{"epic_trail_crimson"} if not f.startswith("wom_trail_attack_"))
+    required.update("capture actual native "+m+" moving trail vertices" for m in ("netherite_greataxe","satsujin","moonless","antitheus"))
+    required.update(("actual local animated armor remains active with all six packs","animated armor remains active after WoM pack opt-out"))
     required.add("capture actual Epic Fight animated trail vertex submission")
     missing=required-set(r.get("checks",[]))
     if missing:
@@ -111,6 +114,22 @@ def verify(root,mode):
     for name in ("epic_armor_idle_high","epic_armor_idle_low","epic_armor_optout"):
         assert r["screenshots"][name]["sha256"]==hashlib.sha256((root/(name+".png")).read_bytes()).hexdigest()
     assert r["screenshots"]["epic_armor_idle_high"]["sha256"]!=r["screenshots"]["epic_armor_idle_low"]["sha256"]
+    wom=r["wom_trail_pilot"]
+    assert wom["loaded_resources"]==14 and wom["restored_resources"]==14 and wom["native_skins_restored"] is True
+    assert set(wom["native_skins"])=={"diamond_greataxe","golden_greataxe","iron_greataxe",
+        "netherite_greataxe","satsujin","moonless","antitheus"}
+    assert set(wom["native_attacks"])=={"netherite_greataxe","satsujin","moonless","antitheus"}
+    packs={"file/HG-Equipment-Pilot.zip","file/HG-Equipment-Glow-Pilot.zip",
+           "file/HG-Weapon-Glow-Pilot.zip","file/HG-EpicFight-Weapon-Trails.zip",
+           "file/HG-WoM-Weapon-Trails-Pilot.zip","file/HG-WoM-Signature-Trails-Pilot.zip"}
+    assert p["combined_equipment_resources"]+t["loaded_resources"]+wom["loaded_resources"]==56
+    for item,receipt in wom["native_attacks"].items():
+        assert receipt["native_render_calls"]>=1 and receipt["native_edges"]>=2 and receipt["motion_blocks"]>=.04
+        assert receipt["texture"]==wom["native_skins"][item]["texture"]
+        assert set(receipt["equipment_packs"])==packs
+        assert receipt["armor_base_layers"]>=4 and receipt["armor_glow_layers"]>=4
+        name="wom_trail_attack_"+item
+        assert r["screenshots"][name]["sha256"]==hashlib.sha256((root/(name+".png")).read_bytes()).hexdigest()
     return r
 
 

@@ -1,14 +1,14 @@
-name: Epic Fight skinned armor glow
+name: Six-pack equipment delivery candidate
 on:
   push:
-    branches: [development/visual-epic-armor]
+    branches: [development/visual-equipment-release]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   static:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -27,9 +27,16 @@ jobs:
       - run: python visuals/generate_epic_trails.py --output dist/pilot/
       - run: python -m unittest discover -s visuals -p 'test_equipment_bundle.py' -v
       - run: python visuals/index_equipment_bundle.py dist/pilot/
+      - run: python tools/fetch_addon_dependencies.py --full-pack
+      - run: python -m unittest discover -s visuals -p 'test_wom_visual_audit.py' -v
+      - run: python -m unittest discover -s visuals -p 'test_wom_signature_trails.py' -v
+      - run: python -m unittest discover -s visuals -p 'test_combat_visual_bundle.py' -v
+      - run: python visuals/audit_wom_visuals.py --output dist/pilot/
+      - run: python visuals/generate_wom_signature_trails.py --output dist/pilot/
+      - run: python visuals/index_combat_visual_bundle.py dist/pilot/
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: hg-epic-armor-static
+          name: hg-six-pack-equipment-candidate
           path: dist/pilot/
           if-no-files-found: error
           retention-days: 7
@@ -110,6 +117,22 @@ jobs:
                     "equipment_glow_dark_base","equipment_glow_dark_active","equipment_glow_dark_low",
                     "equipment_glow_dark_restored","equipment_all_effects_active"):
               assert r["screenshots"][n]["sha256"]==hashlib.sha256((root/(n+".png")).read_bytes()).hexdigest()
+          wom=r["wom_trail_pilot"]
+          assert wom["loaded_resources"]==14 and wom["restored_resources"]==14 and wom["native_skins_restored"] is True
+          assert set(wom["native_skins"])=={"diamond_greataxe","golden_greataxe","iron_greataxe",
+              "netherite_greataxe","satsujin","moonless","antitheus"}
+          assert set(wom["native_attacks"])=={"netherite_greataxe","satsujin","moonless","antitheus"}
+          packs={"file/HG-Equipment-Pilot.zip","file/HG-Equipment-Glow-Pilot.zip",
+                 "file/HG-Weapon-Glow-Pilot.zip","file/HG-EpicFight-Weapon-Trails.zip",
+                 "file/HG-WoM-Weapon-Trails-Pilot.zip","file/HG-WoM-Signature-Trails-Pilot.zip"}
+          assert p["combined_equipment_resources"]+t["loaded_resources"]+wom["loaded_resources"]==56
+          for item,receipt in wom["native_attacks"].items():
+              assert receipt["native_render_calls"]>=1 and receipt["native_edges"]>=2 and receipt["motion_blocks"]>=.04
+              assert receipt["texture"]==wom["native_skins"][item]["texture"]
+              assert set(receipt["equipment_packs"])==packs
+              assert receipt["armor_base_layers"]>=4 and receipt["armor_glow_layers"]>=4
+              name="wom_trail_attack_"+item
+              assert r["screenshots"][name]["sha256"]==hashlib.sha256((root/(name+".png")).read_bytes()).hexdigest()
           PY
       - name: Collect bounded client diagnostics
         if: always()
@@ -118,7 +141,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: hg-epic-armor-native
+          name: hg-six-pack-native-baseline
           path: addon/build/client-test-world/client-evidence/
           if-no-files-found: warn
           retention-days: 7

@@ -116,6 +116,7 @@ public final class RenderedClientSmoke {
     private final CityResourceSmoke cityPacks=new CityResourceSmoke(mc);
     private final EquipmentResourceSmoke equipmentPilot=new EquipmentResourceSmoke(mc);
     private final NativeEpicTrailSmoke epicTrails=new NativeEpicTrailSmoke(mc);
+    private final NativeWomTrailSmoke womTrails=new NativeWomTrailSmoke(mc);
     private final AnimatedArmorSmoke animatedArmor=new AnimatedArmorSmoke(mc);
     private int nextTrailAttack;
     private final ShaderSmokeEnvironment shaderEnvironment=new ShaderSmokeEnvironment();
@@ -189,6 +190,7 @@ public final class RenderedClientSmoke {
         NeoForge.EVENT_BUS.addListener(this::captureView);
         NeoForge.EVENT_BUS.addListener(equipmentPilot::observed);
         NeoForge.EVENT_BUS.addListener(NativeEpicTrailSmoke::startFrame);
+        NeoForge.EVENT_BUS.addListener(NativeWomTrailSmoke::startFrame);
         plan();
         report("running", null);
     }
@@ -1287,7 +1289,8 @@ public final class RenderedClientSmoke {
             check(equipmentPilot.evidence().get("combined_optout_restored")==Boolean.TRUE
                     &&epicTrails.evidence().get("native_skins_restored")==Boolean.TRUE
                     &&animatedArmor.evidence().get("original_armor_restored")==Boolean.TRUE
-                    &&animatedArmor.evidence().get("optout_disabled")==Boolean.TRUE,
+                    &&animatedArmor.evidence().get("optout_disabled")==Boolean.TRUE
+                    &&womTrails.evidence().get("native_skins_restored")==Boolean.TRUE,
                     "Dedicated gear smoke requires exact native restoration");
         });
         action("clean singleplayer shutdown",this::disconnectTestWorld);
@@ -1320,6 +1323,7 @@ public final class RenderedClientSmoke {
         });
         waitTicks("let actual attack trail finish naturally",60);
         action("native attack particle stops submitting after completion",()->check(epicTrails.quiet(),"Trail did not expire"));
+        planWomTrails();
         serverAction("restore original held weapon and fixture position; retain armor for opt-out",p->{epicTrails.restoreHand(p);resetPosition(p);});
         action("disable all three combined effect packs while retaining base art",epicTrails::disable);
         waitFor("native combined effects opt-out reload",epicTrails::reloadComplete);
@@ -1339,6 +1343,37 @@ public final class RenderedClientSmoke {
         waitFor("equipped fixture viewpoint restored",equipmentPilot::visible);
         waitFor("combined opt-out stops native armor glow",equipmentPilot::glowAbsent);
         action("record combined opt-out and restore prior visual quality",equipmentPilot::recordCombinedRestored);
+    }
+
+    private void planWomTrails(){
+        action("enable exact WoM generic and signature trail candidates",womTrails::enable);
+        waitFor("WoM native item skin reload completed",womTrails::reloadComplete);
+        action("verify seven actual WoM renderers and all native skin fields",womTrails::verifyActive);
+        waitFor("actual local animated armor remains active with all six packs",animatedArmor::active);
+        serverAction("save both original held stacks for WoM attack fixture",womTrails::saveHands);
+        action("prepare actual native Epic Fight player for WoM attacks",womTrails::begin);
+        for(String m:NativeWomTrailSmoke.ATTACKS){
+            serverAction("equip actual native WoM "+m,p->womTrails.equip(p,m));
+            waitFor("actual WoM "+m+" equipment synchronized",()->womTrails.equipped(m));
+            action("resolve native "+m+" combo animation and trail",()->womTrails.arm(m));
+            waitTicks("confirm no idle "+m+" native trail",10);
+            action("require idle "+m+" trail absent",()->check(womTrails.quiet(),"Idle native WoM weapon drew trail"));
+            String capture="wom_trail_attack_"+m;
+            action("request actual native "+m+" attack screenshot",()->{beginCapture(capture,-1);nextTrailAttack=tick;});
+            waitFor("capture actual native "+m+" moving trail vertices",()->{
+                if(screenshots.containsKey(capture))return true;
+                if(tick>=nextTrailAttack){womTrails.attack();nextTrailAttack=tick+80;}
+                return false;
+            });
+            waitTicks("let native "+m+" trail expire normally",100);
+            action("require natural "+m+" trail expiry",womTrails::disarm);
+        }
+        action("restore original camera and combat mode",womTrails::finish);
+        serverAction("restore original both hand stacks and fixture position",p->{womTrails.restoreHands(p);resetPosition(p);});
+        action("remove both optional WoM trail packs",womTrails::disable);
+        waitFor("WoM original native skin reload",womTrails::reloadComplete);
+        action("verify all seven original native WoM skins and resources restored",womTrails::verifyRestored);
+        waitFor("animated armor remains active after WoM pack opt-out",animatedArmor::active);
     }
 
     private void planEquipmentPilot(){
@@ -2123,6 +2158,8 @@ public final class RenderedClientSmoke {
         if(captureName.equals("epic_armor_idle_high")&&!animatedArmor.active())return;
         if((captureName.equals("epic_armor_idle_low")||captureName.equals("epic_armor_optout"))&&!animatedArmor.absent())return;
 
+        if(captureName.startsWith("wom_trail_attack_")&&(!NativeWomTrailSmoke.visibleFrame()||!animatedArmor.active()))return;
+        if(captureName.startsWith("wom_trail_attack_"))womTrails.recordFrame(captureName);
         boolean appearanceCapture = captureName.equals("appearance_studio");
         boolean inspectionCapture=captureName.equals("gate_inspection")||captureName.equals("gate_inspection_break");
         boolean equipmentCapture=captureName.startsWith("equipment_preview_");
@@ -2479,6 +2516,7 @@ public final class RenderedClientSmoke {
             evidence.put("equipment_pilot",equipmentPilot.evidence());
             evidence.put("epic_trail_pilot",epicTrails.evidence());
             evidence.put("epic_animated_armor",animatedArmor.evidence());
+            evidence.put("wom_trail_pilot",womTrails.evidence());
             evidence.put("native_sls_icons",nativeSlsIcons);
             evidence.put("native_sls_window",nativeSlsWindowEvidence);
             evidence.put("icon_visible_cells",iconCellEvidence);

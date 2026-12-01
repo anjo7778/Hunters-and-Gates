@@ -1,14 +1,14 @@
-name: Animated player armor and equipment shader matrix
+name: Six-pack equipment and WoM shader acceptance
 on:
   push:
-    branches: [development/visual-animated-shaders]
+    branches: [development/visual-equipment-release]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: animated-gear-shaders-${{ github.ref }}
+  group: six-pack-gear-shaders-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -65,7 +65,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: hg-animated-gear-shader-${{ matrix.mode }}-${{ github.sha }}
+          name: hg-six-pack-gear-shader-${{ matrix.mode }}-${{ github.sha }}
           path: addon/build/${{ matrix.directory }}/client-evidence/
           if-no-files-found: warn
           retention-days: 7

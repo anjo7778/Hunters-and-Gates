@@ -25,7 +25,8 @@ final class ShaderSmokeEnvironment {
             "equipment_glow_dark_base","equipment_glow_dark_active","equipment_glow_dark_low",
             "equipment_glow_dark_restored","weapon_glow_dark_base","weapon_glow_dark_active",
             "weapon_glow_dark_restored","equipment_all_effects_active","epic_trail_crimson",
-            "epic_armor_idle_high","epic_armor_idle_low","epic_armor_optout");
+            "epic_armor_idle_high","epic_armor_idle_low","epic_armor_optout",
+            "wom_trail_attack_netherite_greataxe","wom_trail_attack_satsujin","wom_trail_attack_moonless","wom_trail_attack_antitheus");
     static boolean equipmentRequested(){
         check(!EQUIPMENT||(!TOGGLE&&!MODE.equals("baseline")&&!VeilLightingProbe.requested()),
                 "Dedicated gear smoke requires one pinned Iris profile");

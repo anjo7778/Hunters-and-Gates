@@ -378,8 +378,40 @@ def generateClientEquipmentGlow = tasks.register('generateClientEquipmentGlow', 
             layout.buildDirectory.dir('equipment-glow-fixture').get().asFile.absolutePath
 }
 
+// Gradle 9 removed the old Project.exec method. Keep each generator in a
+// typed Exec task; give them distinct outputs so parallel/up-to-date checks
+// cannot retain or overwrite stale artifacts from the other generator.
+def generateClientWomGenericTrails = tasks.register('generateClientWomGenericTrails', Exec) {
+    group = 'verification'
+    dependsOn verifyPinnedDependencies
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
+            file('../visuals/generate_combat_compat_packs.py'), file('../visuals/audit_wom_visuals.py'),
+            file('../pack.lock.json'), file('dependencies.lock.json')
+    inputs.files fileTree('.runtime-libs')
+    outputs.dir layout.buildDirectory.dir('wom-generic-trails-fixture')
+    doFirst { delete layout.buildDirectory.dir('wom-generic-trails-fixture').get().asFile }
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/audit_wom_visuals.py', '--output',
+            layout.buildDirectory.dir('wom-generic-trails-fixture').get().asFile.absolutePath
+}
+def generateClientWomSignatureTrails = tasks.register('generateClientWomSignatureTrails', Exec) {
+    group = 'verification'
+    dependsOn verifyPinnedDependencies
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
+            file('../visuals/generate_combat_compat_packs.py'), file('../visuals/audit_wom_visuals.py'),
+            file('../visuals/generate_wom_signature_trails.py'), file('../pack.lock.json'), file('dependencies.lock.json')
+    inputs.files fileTree('.runtime-libs')
+    outputs.dir layout.buildDirectory.dir('wom-signature-trails-fixture')
+    doFirst { delete layout.buildDirectory.dir('wom-signature-trails-fixture').get().asFile }
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_wom_signature_trails.py', '--output',
+            layout.buildDirectory.dir('wom-signature-trails-fixture').get().asFile.absolutePath
+}
+
 def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironment') {
-    dependsOn generateClientCityPacks, generateClientDungeonPack, generateClientSlrArtPack, generateClientForgeworksPack, generateClientCombatArtPacks, generateClientSocietyPack, generateClientEquipmentPilot, generateClientEquipmentGlow, generateClientWeaponGlow, generateClientEpicTrails, verifyShaderTestPins
+    dependsOn generateClientCityPacks, generateClientDungeonPack, generateClientSlrArtPack, generateClientForgeworksPack, generateClientCombatArtPacks, generateClientSocietyPack, generateClientEquipmentPilot, generateClientEquipmentGlow, generateClientWeaponGlow, generateClientEpicTrails, generateClientWomGenericTrails, generateClientWomSignatureTrails, verifyShaderTestPins
     group = 'verification'
     description = 'Prepares the isolated rendered client test; never touches a launcher profile.'
     doLast {
@@ -434,6 +466,16 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
         copy {
             from layout.buildDirectory.dir('equipment-glow-fixture')
             include 'HG-Equipment-Glow-Pilot.zip'
+            into new File(directory, 'resourcepacks')
+        }
+        copy {
+            from layout.buildDirectory.dir('wom-generic-trails-fixture')
+            include 'HG-WoM-Weapon-Trails-Pilot.zip'
+            into new File(directory, 'resourcepacks')
+        }
+        copy {
+            from layout.buildDirectory.dir('wom-signature-trails-fixture')
+            include 'HG-WoM-Signature-Trails-Pilot.zip'
             into new File(directory, 'resourcepacks')
         }
         // Avoid first-launch accessibility prompts and retain the simulated input

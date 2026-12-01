@@ -51,6 +51,35 @@ def verify(root=ROOT, jar=None):
         if not source_notice.is_file() or source_notice.read_bytes() != packed_notice.read_bytes():
             raise ValueError("License notice must be retained verbatim in the addon")
         packaged["META-INF/licenses/" + notice] = packed_notice.read_bytes()
+    # Original visual-track assets use a separate, restricted provenance record.
+    # No external license is assigned or assumed for the project's own work.
+    first_party = manifest.get("first_party_assets", [])
+    if not isinstance(first_party, list):
+        raise ValueError("Invalid first-party asset catalog")
+    original_prefix = PREFIX + "assets/huntersgates/"
+    for item in first_party:
+        path = item["path"]
+        relative = path.removeprefix(original_prefix)
+        if (not path.startswith(original_prefix) or
+                not re.fullmatch(r"(?:appearance/[a-z0-9_]+\.json|textures/appearance/[a-z0-9_]+/[a-z0-9_]+\.png)", relative)
+                or path.lower() in tracked
+                or item.get("source_path") != "visuals/resourcepack/assets/huntersgates/" + relative
+                or not re.fullmatch(r"[a-f0-9]{40}", item.get("source_commit", ""))):
+            raise ValueError("Unsafe or unrecorded first-party asset path")
+        if any(not isinstance(item.get(k), str) or not item[k].strip() for k in ("provenance", "purpose")):
+            raise ValueError("Incomplete first-party provenance")
+        tracked.add(path.lower())
+        file = root / path
+        source = root / item["source_path"]
+        if (file.is_symlink() or source.is_symlink() or not file.is_file() or not source.is_file()
+                or root not in file.resolve().parents or root not in source.resolve().parents
+                or file.stat().st_size > 4_000_000 or source.stat().st_size > 4_000_000):
+            raise ValueError("Missing, linked or oversized original art")
+        data = file.read_bytes()
+        if (not re.fullmatch(r"[a-f0-9]{64}", item.get("sha256", ""))
+                or hashlib.sha256(data).hexdigest() != item["sha256"] or source.read_bytes() != data):
+            raise ValueError("First-party asset integrity mismatch: " + path)
+        packaged[path.removeprefix(PREFIX)] = data
     for folder in (root / PREFIX / "assets/huntersgates", root / "asset-library/sources"):
         for file in folder.rglob("*"):
             if file.is_file() and file.name != "sounds.json" and file.relative_to(root).as_posix().lower() not in tracked:
@@ -60,7 +89,7 @@ def verify(root=ROOT, jar=None):
             for name, expected in packaged.items():
                 if archive.read(name) != expected:
                     raise ValueError("Packaged asset/notice differs from verified source: " + name)
-    return len(manifest["assets"])
+    return len(manifest["assets"]) + len(first_party)
 
 
 if __name__ == "__main__":

@@ -27,6 +27,7 @@ class AssetTests(unittest.TestCase):
             root=Path(temp)
             shutil.copytree(ROOT/"asset-library",root/"asset-library")
             shutil.copytree(ROOT/"addon/src/main/resources",root/"addon/src/main/resources")
+            shutil.copytree(ROOT/"visuals/resourcepack",root/"visuals/resourcepack")
             manifest=root/"asset-library/manifest.json"
             original=manifest.read_text();data=json.loads(original)
             data["assets"][0]["license_verified"]=False;manifest.write_text(json.dumps(data))
@@ -34,3 +35,22 @@ class AssetTests(unittest.TestCase):
             manifest.write_text(original)
             target=root/json.loads(original)["assets"][0]["path"];target.write_text("tampered")
             with self.assertRaisesRegex(ValueError,"integrity"):assets.verify(root)
+
+    def test_original_asset_provenance_and_hash_are_required(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            shutil.copytree(ROOT/"asset-library",root/"asset-library")
+            shutil.copytree(ROOT/"addon/src/main/resources",root/"addon/src/main/resources")
+            shutil.copytree(ROOT/"visuals/resourcepack",root/"visuals/resourcepack")
+            self.assertGreaterEqual(assets.verify(root),32)
+            manifest=root/"asset-library/manifest.json"
+            original=json.loads(manifest.read_text())
+            record=original["first_party_assets"][0]
+            (root/record["source_path"]).write_text("tampered source")
+            with self.assertRaisesRegex(ValueError,"First-party asset integrity"):
+                assets.verify(root)
+            shutil.copyfile(ROOT/record["source_path"],root/record["source_path"])
+            record["source_path"]="asset-library/manifest.json"
+            manifest.write_text(json.dumps(original))
+            with self.assertRaisesRegex(ValueError,"first-party asset path"):
+                assets.verify(root)

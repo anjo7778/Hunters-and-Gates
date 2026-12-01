@@ -386,5 +386,79 @@
       "modifications": [],
       "purpose": "Blaster charge/fire sound; isolated from donor items and runtime code."
     }
+  ],
+  "first_party_assets": [
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/appearance/sans.json",
+      "source_path": "visuals/resourcepack/assets/huntersgates/appearance/sans.json",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "74bd2e44e8bc64348a3408e815e98cac412d7d84617de58678c7210d9f6e13b6",
+      "purpose": "Versioned Sans cosmetic palette definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/aura.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/aura.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "375303b31cb9dcef0256858928a672f79f4c95f6a642b7c925feb3c5ed178b45",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/beam_profile.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/beam_profile.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "501a5148b869ef09c610e39ea0f07fc4bf9c5b63",
+      "sha256": "e35edfab1c32281ccab298c4e6b2532fa68ae5c2e6b8d46eca0617a700fbd3eb",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/charge.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/charge.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "5b2debf5d74f35af75e26b773f30479425048383874dbbd5499d2e0c5644be92",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/eye_flare.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/eye_flare.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "2131a27db9841a5ca3359e7c7dda2fd0a6d584516ebe37aec48b6312c44702d0",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/impact_ring.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/impact_ring.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "63b7ff6bd368de838fbe6b2bd30a127eb3390818b2be6242d0789e1b6d3c6137",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/soul.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/soul.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "138d0f46716cf32c294ae76c0427f98ec58a495c1bcb6210b8910159f109a92e",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/spark.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/spark.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "9aaa63c2e65069c06893ba22508d3d1437d25b91323ad7aaf26051f6d6ea4304",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/trail.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/trail.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "f9a071cfb65f795de1454231cc8dd380ab2501ad2fedb76ea6fde0e5e3e00d5e",
+      "purpose": "Original neutral RGBA effect mask"
+    }
   ]
 }

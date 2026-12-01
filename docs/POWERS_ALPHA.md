@@ -1,4 +1,4 @@
-# Hunter powers — 0.3.0-alpha.1 source candidate
+# Hunter powers — 0.3.0-alpha.1
 
 This is the first playable **player-power implementation**, not the complete
 Hunters & Gates world overhaul. It uses Minecraft 1.21.1, NeoForge 21.1.259,

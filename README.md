@@ -2,7 +2,7 @@
 
 ## Managed hunter powers alpha
 
-The gameplay addon is in [`addon/`](addon/): **0.3.0-alpha.1 source candidate**, for the exact
+The gameplay addon is in [`addon/`](addon/): **0.3.0-alpha.1**, for the exact
 Minecraft / NeoForge / SLR versions below. It adds saved awakening families and
 seven contributed skills through SLR's existing skill, mana and cooldown APIs.
 It includes an optional Epic Fight guard adapter and keeps native weapon movesets.
@@ -29,7 +29,9 @@ addon is pinned to a permanent GitHub prerelease, including its size and SHA-256
 Studio also verifies the JAR's mod identity and version before installation.
 
 Use Studio's **Hunters & Gates → Get latest build**, then **Launch test instance**.
-The active pack remains **0.2.0-alpha.2** until the next verified release is pinned.
+The details should show **Pack 0.3.0-alpha.1** and **Powers 0.3.0-alpha.1**.
+The [published addon](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.3.0-alpha.1)
+passed hosted build, native GameTests and rendered-client gates before activation.
 Studio installs the addon and its dependencies together in `MTS-Hunters-and-Gates`
 under the approved shared test Prism instances folder; updates and rollback cover
 the same managed files. Open test Prism shows the same instance list as SAO.

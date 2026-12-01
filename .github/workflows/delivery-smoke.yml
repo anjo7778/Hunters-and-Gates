@@ -73,7 +73,9 @@ jobs:
           # A real Windows runner, fresh cache, and published artifacts; no mocks
           # and no existing Minecraft installations or launcher accounts.
           with tempfile.TemporaryDirectory(prefix='hg-delivery-') as temp:
-              work = Path(temp)
+              # Windows may return an 8.3 temp alias. Match Studio's canonical
+              # approved-root contract instead of weakening its redirect guard.
+              work = Path(temp).resolve()
               root = work / 'studio' / 'modpacks' / 'hunters-and-gates'
               instance = work / 'prism' / 'instances' / 'MTS-Hunters-and-Gates'
               packlib.sync(root, old, old_commit, instance=instance)

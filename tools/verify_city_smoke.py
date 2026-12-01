@@ -3,6 +3,10 @@
 This is an evidence gate, not a claim of human visual approval, vehicle clearance,
 intercity roads, multiple seeds, or reversed chunk generation order. PNG pixels
 are decoded here; block measurements come from the server's bounded FULL scans.
+
+This contract requires the saved terrain policy and the calibrated seed 9 world.
+Historical pre-terrain evidence (including seed 4781901) must be checked with the
+verifier at its own source revision; it cannot establish a current terrain pass.
 """
 from pathlib import Path
 import argparse
@@ -16,24 +20,26 @@ import struct
 import zlib
 
 from verify_client_smoke import collect as collect_client_diagnostics
+from city_terrain_evidence import validate_terrain
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/city-test-world"
 EVIDENCE = CLIENT / "city-evidence"
 PROFILE = "huntersgates_modern_v1"
 LOST_CITIES_VERSION = "1.21-8.4.8"
-SEED = 4_781_901
+SEED = 9
 MAX_CHUNK_REQUESTS = 104
 HASH_SCOPE = "all block registry IDs in the recorded 16x16 chunk/Y slab, ordered y/z/x; mutable state properties excluded"
 ORDER_LIMIT = "one world plus same-world save/rejoin; capital can generate during native spawn preparation"
 CHUNK_SCOPE = "only fixture FULL requests; ordinary spawn preparation and client render-distance loading are separate"
-FINGERPRINT = "10a13f3cfae3ea5d199ec032d15c2381d474593af22e06c03f062cc5487271c6"
+FINGERPRINT = "4c0b3523ae6a5aafe7f40e99a6b1535a9f965b7b4523e00ef56e521822de1db3"
+TERRAIN_FINGERPRINT = "9e428a6f3e0199449da306f50a9cd7ad3df4bd93951079869c675303b6284556"
 # Fixed regression fixture, independent of the Java generator and submitted JSON.
 GEOMETRY = {
-    "capital": {"country_id": 0, "city_id": 0, "center_x": 16, "center_z": -10,
-                "radius": 96, "capital": True, "chunk_bounds": [-5, -6, 6, 4]},
-    "regional": {"country_id": 0, "city_id": 1, "center_x": -353, "center_z": -335,
-                 "radius": 64, "capital": False, "chunk_bounds": [-26, -24, -19, -18]},
+    "capital": {"country_id": 0, "city_id": 0, "center_x": -95, "center_z": 89,
+                "radius": 96, "capital": True, "chunk_bounds": [-11, 0, -1, 10]},
+    "regional": {"country_id": 0, "city_id": 1, "center_x": -357, "center_z": -327,
+                 "radius": 64, "capital": False, "chunk_bounds": [-26, -24, -20, -18]},
 }
 SCREENSHOTS = ("cities_creation", "capital_skyline", "regional_skyline", "city_rejoined")
 REQUIRED_CHECKS = (
@@ -288,6 +294,41 @@ def _capture(evidence, value, name):
     return capture
 
 
+
+def _terrain(value, geometry_fingerprint):
+    """Bind independently checked saved decisions to the calibrated rendered sites."""
+    terrain = mapping(value, "City terrain")
+    require(type(terrain.get("policy_version")) is int and terrain["policy_version"] == 1,
+            "City terrain must identify the saved policy version.")
+    require(type(terrain.get("seed")) is int and terrain["seed"] == SEED,
+            "City terrain seed must match the actual fixed-seed world.")
+    digest(terrain.get("fingerprint"), "City terrain fingerprint")
+    integer(terrain.get("sampled_coordinates"), 0, 50, "City terrain measured coordinate count")
+    facts = validate_terrain(terrain, expected_seed=SEED,
+                             expected_config={"country_count": 1, "country_size": 1024, "regional_cities": 1})
+    decisions = {(decision["country_id"], decision["city_id"]): decision for decision in facts["decisions"]}
+    require(set(decisions) == {(0, 0), (0, 1)}
+            and all(decision["outcome"] in ("READY", "RELOCATED") for decision in decisions.values()),
+            "Both rendered city sites must be admitted by their independently checked saved terrain decisions.")
+    for geometry in GEOMETRY.values():
+        decision = decisions[(geometry["country_id"], geometry["city_id"])]
+        require((decision["selected_x"], decision["selected_z"], decision["radius"])
+                == (geometry["center_x"], geometry["center_z"], geometry["radius"]),
+                "Rendered city geometry must match the saved terrain placement.")
+    require(facts["geometry_fingerprint"] == geometry_fingerprint == FINGERPRINT,
+            "City terrain country geometry does not match the rendered plan fingerprint.")
+    require(facts["fingerprint"] == TERRAIN_FINGERPRINT,
+            "City terrain decisions differ from the pinned seed 9 calibration.")
+    require(facts["sampled_coordinates"] == terrain["sampled_coordinates"] == 33,
+            "City terrain must account for 24 capital and 9 regional coordinate pairs.")
+    diagnostics = mapping(terrain.get("sampler_diagnostics"), "City terrain sampler diagnostics")
+    for field, expected in {"sampleRequests": 33, "sampledCoordinates": 33, "baseHeightCalls": 66}.items():
+        require(type(diagnostics.get(field)) is int and diagnostics[field] == expected,
+                "City terrain sampler diagnostics do not account for the actual bounded height queries.")
+    integer(diagnostics.get("elapsedNanos"), 0, 1_080_000_000_000, "City terrain sampler elapsedNanos")
+    return facts
+
+
 def collect(client=CLIENT, evidence=EVIDENCE):
     """Use the shared bounded/scrubbed log collector with the isolated city paths."""
     collect_client_diagnostics(client, evidence)
@@ -334,6 +375,7 @@ def verify(evidence=EVIDENCE, expected=None):
     cities = mapping(result.get("cities"), "Cities")
     require(cities.get("profile") == PROFILE and digest(cities.get("plan_fingerprint"), "City plan") == FINGERPRINT,
             "City profile or fixed-seed country geometry fingerprint changed.")
+    terrain = _terrain(cities.get("terrain"), cities["plan_fingerprint"])
     sites = mapping(cities.get("sites"), "City sites")
     require(set(sites) == set(GEOMETRY), "Exactly one capital and one regional site must be verified.")
     samples, candidate_requests = {}, 0
@@ -363,12 +405,15 @@ def verify(evidence=EVIDENCE, expected=None):
     require(requests == candidate_requests + 6, "City request accounting must include outside and all five rejoin FULL requests.")
     outside = _sample(cities.get("outside"), "outside", "outside")
     require(not any(_inside(outside, geometry) for geometry in GEOMETRY.values()), "Outside probe is inside an approved city footprint.")
-    require((outside["chunk_x"], outside["chunk_z"]) == (10, 8), "Outside probe escaped the bounded fixed-seed fixture.")
+    require((outside["chunk_x"], outside["chunk_z"]) == (3, 14), "Outside probe escaped the bounded fixed-seed fixture.")
     samples["outside"] = outside
     rejoin = mapping(cities.get("rejoin"), "City rejoin")
     require(all(rejoin.get(flag) is True for flag in ("profile_unchanged", "geometry_unchanged", "hashes_unchanged"))
             and rejoin.get("profile") == cities["profile"] and rejoin.get("plan_fingerprint") == cities["plan_fingerprint"]
             and rejoin.get("world_folder") == folder, "Actual save/rejoin must preserve the same world, native profile, and city geometry.")
+    require(rejoin.get("terrain_unchanged") is True and rejoin.get("terrain_resampled") is False
+            and rejoin.get("terrain_fingerprint") == terrain["fingerprint"],
+            "Actual save/rejoin must preserve the saved terrain decisions without resampling or relocating sites.")
     hashes = mapping(rejoin.get("hashes"), "City rejoin hashes")
     require(set(hashes) == set(samples) and all(hashes[key] == sample["sha256"] for key, sample in samples.items()),
             "Actual save/rejoin must preserve all five generated block hashes.")
@@ -423,7 +468,7 @@ def main():
     collect(CLIENT, args.evidence)
     if not args.collect_only:
         result = verify(args.evidence, args.expected_source)
-        print(f"Verified fixed-seed native capital/regional cities, screenshots, outside denial and save/rejoin ({result['explicit_chunk_requests']}/104 fixture FULL requests); generation-order comparison: not_run.")
+        print(f"Verified fixed-seed native capital/regional cities, frozen terrain decisions, screenshots, outside denial and save/rejoin ({result['explicit_chunk_requests']}/104 fixture FULL requests); generation-order comparison: not_run.")
 
 
 if __name__ == "__main__":

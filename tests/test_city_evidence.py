@@ -105,21 +105,67 @@ def block_sample(kind, x, z):
     return result
 
 
+
+def terrain_fingerprint(decisions, seed=9):
+    """Independent test encoder for the frozen policy-v1 checkpoint format."""
+    canonical = f"huntersgates:city-terrain:1\nsampled_native_grade_v1\n{seed}\n{len(decisions)}\n"
+    fields = ("countryId", "cityId", "originX", "originZ", "selectedX", "selectedZ", "radius",
+              "candidateIndex", "sampledCoordinates", "outcome", "reason")
+    for decision in sorted(decisions, key=lambda item: (item["countryId"], item["cityId"])):
+        canonical += ":".join(str(decision[field]) for field in fields) + f":{len(decision['samples'])}\n"
+        for sample in sorted(decision["samples"], key=lambda item: (item["z"], item["x"])):
+            canonical += ":".join(str(sample[field]) for field in ("x", "z", "oceanFloorHeight", "surfaceHeight")) + "\n"
+    return hashlib.sha256(canonical.encode()).hexdigest()
+
+
+def terrain_fixture():
+    # Calibrated geometry and the 18 retained dry height pairs for seed 9 are
+    # embedded in an otherwise synthetic verifier report, never a runtime pass.
+    specifications = (
+        (0, 1, -7, -95, 89, 96, 7, 24, "RELOCATED", (66, 68, 71, 66, 70, 67, 71, 74, 70)),
+        (1, -357, -327, -357, -327, 64, 0, 9, "READY", (64, 72, 75, 68, 72, 71, 70, 69, 76)),
+    )
+    decisions = []
+    for city_id, ox, oz, x, z, radius, candidate, count, outcome, heights in specifications:
+        samples = []
+        for index, (dz, dx) in enumerate((dz, dx) for dz in (-1, 0, 1) for dx in (-1, 0, 1)):
+            samples.append({"x": x + dx * radius, "z": z + dz * radius,
+                            "oceanFloorHeight": heights[index], "surfaceHeight": heights[index]})
+        decisions.append({"countryId": 0, "cityId": city_id, "originX": ox, "originZ": oz,
+                          "selectedX": x, "selectedZ": z, "radius": radius, "candidateIndex": candidate,
+                          "sampledCoordinates": count, "outcome": outcome, "reason": "SUITABLE", "samples": samples})
+    countries = [{"id": 0, "name": "Keldara", "government": "Civic Assembly", "association": "Keldara Hunter Association",
+                  "bounds": {"minX": -512, "minZ": -512, "maxX": 512, "maxZ": 512},
+                  "cities": [{"id": 0, "name": "Keldara City", "x": -95, "z": 89, "radius": 96, "capital": True},
+                             {"id": 1, "name": "Keldara Northport", "x": -357, "z": -327, "radius": 64, "capital": False}],
+                  "policy": {"border": "OPEN", "migrationAllowed": True, "internationalAid": True}}]
+    return {"policy_version": 1, "seed": 9, "fingerprint": terrain_fingerprint(decisions), "decisions": decisions,
+            "countries": countries, "sampled_coordinates": 33,
+            "sampler_diagnostics": {"sampleRequests": 33, "sampledCoordinates": 33, "baseHeightCalls": 66, "elapsedNanos": 123456}}
+
+
+def refresh_terrain_hash(report):
+    terrain = report["cities"]["terrain"]
+    terrain["fingerprint"] = terrain_fingerprint(terrain["decisions"], terrain["seed"])
+    report["cities"]["rejoin"]["terrain_fingerprint"] = terrain["fingerprint"]
+
+
 def report_fixture(image_data, colors):
-    fingerprint = "10a13f3cfae3ea5d199ec032d15c2381d474593af22e06c03f062cc5487271c6"
+    fingerprint = "4c0b3523ae6a5aafe7f40e99a6b1535a9f965b7b4523e00ef56e521822de1db3"
     sites = {
         "capital": {
-            "geometry": {"country_id": 0, "city_id": 0, "center_x": 16, "center_z": -10,
-                         "radius": 96, "capital": True, "chunk_bounds": [-5, -6, 6, 4]},
-            "candidate_requests": 7, "native_noncity_candidates": 0, "building": block_sample("building", 1, -1), "street": block_sample("street", 2, -1),
+            "geometry": {"country_id": 0, "city_id": 0, "center_x": -95, "center_z": 89,
+                         "radius": 96, "capital": True, "chunk_bounds": [-11, 0, -1, 10]},
+            "candidate_requests": 7, "native_noncity_candidates": 0, "building": block_sample("building", -6, 5), "street": block_sample("street", -5, 5),
         },
         "regional": {
-            "geometry": {"country_id": 0, "city_id": 1, "center_x": -353, "center_z": -335,
-                         "radius": 64, "capital": False, "chunk_bounds": [-26, -24, -19, -18]},
+            "geometry": {"country_id": 0, "city_id": 1, "center_x": -357, "center_z": -327,
+                         "radius": 64, "capital": False, "chunk_bounds": [-26, -24, -20, -18]},
             "candidate_requests": 7, "native_noncity_candidates": 0, "building": block_sample("building", -23, -21), "street": block_sample("street", -22, -21),
         },
     }
-    outside = block_sample("outside", 10, 8)
+    terrain = terrain_fixture()
+    outside = block_sample("outside", 3, 14)
     hashes = {f"{name}_{kind}": site[kind]["sha256"] for name, site in sites.items() for kind in ("building", "street")}
     hashes["outside"] = outside["sha256"]
     result = {
@@ -130,14 +176,15 @@ def report_fixture(image_data, colors):
         "generation_order_limit": "one world plus same-world save/rejoin; capital can generate during native spawn preparation",
         "vehicle_driveability": "not_tested", "intercity_connectivity": "not_tested",
         "lostcities_version": "1.21-8.4.8",
-        "world": {"seed": 4781901, "preset": "minecraft:normal", "folder": "hunters-gates-city-smoke",
+        "world": {"seed": 9, "preset": "minecraft:normal", "folder": "hunters-gates-city-smoke",
                   "country_count": 1, "country_size": 1024, "regional_cities": 1},
         "world_frames": 400, "explicit_chunk_requests": 20, "explicit_chunk_request_limit": 104,
         "chunk_request_scope": "only fixture FULL requests; ordinary spawn preparation and client render-distance loading are separate",
-        "cities": {"profile": "huntersgates_modern_v1", "plan_fingerprint": fingerprint, "sites": sites, "outside": outside,
+        "cities": {"profile": "huntersgates_modern_v1", "plan_fingerprint": fingerprint, "sites": sites, "outside": outside, "terrain": terrain,
                    "rejoin": {"profile_unchanged": True, "geometry_unchanged": True, "hashes_unchanged": True,
                               "profile": "huntersgates_modern_v1", "plan_fingerprint": fingerprint,
-                              "world_folder": "hunters-gates-city-smoke", "hashes": hashes}},
+                              "world_folder": "hunters-gates-city-smoke", "hashes": hashes,
+                              "terrain_unchanged": True, "terrain_fingerprint": terrain["fingerprint"], "terrain_resampled": False}},
         "checks": [
             "open actual normal world creation", "set fixed normal-noise seed and disposable observation rules",
             "edit country and regional-site counts", "enable physical cities through real toggle",
@@ -233,6 +280,103 @@ class CityEvidenceTests(unittest.TestCase):
         collect.assert_called_once_with(city.CLIENT, self.evidence)
         verify.assert_not_called()
 
+    def test_saved_terrain_policy_and_calibrated_decisions_are_required(self):
+        self.assertEqual(self.result["cities"]["terrain"]["fingerprint"],
+                         "9e428a6f3e0199449da306f50a9cd7ad3df4bd93951079869c675303b6284556")
+        self.reject(lambda report: report["cities"].pop("terrain"), "terrain")
+        for key, value in (("policy_version", True), ("policy_version", 2), ("seed", 10), ("seed", 9.0),
+                           ("sampled_coordinates", 32), ("sampled_coordinates", True), ("fingerprint", "a" * 64)):
+            with self.subTest(key=key, value=value):
+                self.reject(lambda report: report["cities"]["terrain"].__setitem__(key, value))
+        def suitable_but_uncalibrated(report):
+            sample = report["cities"]["terrain"]["decisions"][0]["samples"][0]
+            sample.update({"oceanFloorHeight": 67, "surfaceHeight": 67})
+            refresh_terrain_hash(report)
+        self.reject(suitable_but_uncalibrated, "calibration")
+
+    def test_terrain_thresholds_are_recomputed_even_when_claims_and_hashes_agree(self):
+        bad_heights = (
+            ("wet", [(65, 66)] + [(65, 65)] * 8),
+            ("relief", [(64, 64), (77, 77)] + [(65, 65)] * 7),
+            ("fill", [(63, 63)] * 9),
+            ("cut", [(105, 105)] * 9),
+            ("native_levels", [(74, 74), (83, 83)] + [(75, 75)] * 7),
+        )
+        for label, heights in bad_heights:
+            def mutate(report):
+                decision = report["cities"]["terrain"]["decisions"][0]
+                # Keep RELOCATED/SUITABLE and recompute the claimed SHA, so
+                # actual heights must invalidate the metadata-only claim.
+                for sample, (floor, surface) in zip(decision["samples"], heights):
+                    sample.update({"oceanFloorHeight": floor, "surfaceHeight": surface})
+                refresh_terrain_hash(report)
+            with self.subTest(reason=label):
+                self.reject(mutate)
+
+    def test_terrain_sample_lattice_and_original_seed_geometry_are_independent_checks(self):
+        def missing_sample(report):
+            report["cities"]["terrain"]["decisions"][0]["samples"].pop()
+            refresh_terrain_hash(report)
+        def duplicate_sample(report):
+            samples = report["cities"]["terrain"]["decisions"][0]["samples"]
+            samples[0] = deepcopy(samples[1])
+            refresh_terrain_hash(report)
+        def off_lattice(report):
+            report["cities"]["terrain"]["decisions"][0]["samples"][0]["x"] += 1
+            refresh_terrain_hash(report)
+        def wrong_original(report):
+            report["cities"]["terrain"]["decisions"][0]["originX"] += 16
+            refresh_terrain_hash(report)
+        for mutate in (missing_sample, duplicate_sample, off_lattice, wrong_original):
+            with self.subTest(mutation=mutate.__name__):
+                self.reject(mutate)
+        self.reject(lambda report: report["cities"]["terrain"]["countries"][0]["bounds"].__setitem__("maxX", 1024))
+        self.reject(lambda report: report["cities"]["terrain"]["countries"][0]["cities"][0].__setitem__("x", -79))
+
+    def test_terrain_sample_accounting_cannot_be_refunded_or_replaced_by_claimed_counters(self):
+        def omitted_candidate_samples(report):
+            terrain = report["cities"]["terrain"]
+            terrain["decisions"][0]["sampledCoordinates"] = 23
+            terrain["sampled_coordinates"] = 32
+            terrain["sampler_diagnostics"].update({"sampleRequests": 32, "sampledCoordinates": 32, "baseHeightCalls": 64})
+            refresh_terrain_hash(report)
+        self.reject(omitted_candidate_samples)
+        for key, value in (("sampleRequests", 32), ("sampledCoordinates", 32), ("baseHeightCalls", 64),
+                           ("baseHeightCalls", True), ("elapsedNanos", -1), ("elapsedNanos", 0.5)):
+            with self.subTest(key=key, value=value):
+                self.reject(lambda report: report["cities"]["terrain"]["sampler_diagnostics"].__setitem__(key, value))
+        self.reject(lambda report: report["cities"]["terrain"].pop("sampler_diagnostics"))
+
+    def test_physically_rendered_samples_cannot_replace_saved_site_admission(self):
+        def reject_regional(report):
+            terrain = report["cities"]["terrain"]
+            regional = terrain["decisions"][1]
+            regional.update({"candidateIndex": -1, "sampledCoordinates": 25,
+                             "outcome": "UNSUITABLE", "reason": "NO_SUITABLE_CANDIDATE"})
+            regional["samples"][0].update({"oceanFloorHeight": 63, "surfaceHeight": 64})
+            terrain["sampled_coordinates"] = 49
+            terrain["sampler_diagnostics"].update({"sampleRequests": 49, "sampledCoordinates": 49, "baseHeightCalls": 98})
+            refresh_terrain_hash(report)
+        self.reject(reject_regional, "Both rendered city sites")
+
+    def test_actual_rejoin_requires_matching_terrain_fingerprint_and_no_resurvey(self):
+        for key, value in (("terrain_unchanged", False), ("terrain_unchanged", 1),
+                           ("terrain_resampled", True), ("terrain_resampled", 0), ("terrain_fingerprint", "c" * 64)):
+            with self.subTest(key=key, value=value):
+                self.reject(lambda report: report["cities"]["rejoin"].__setitem__(key, value), "saved terrain decisions")
+        self.reject(lambda report: report["cities"]["rejoin"].pop("terrain_resampled"), "saved terrain decisions")
+
+    def test_historical_preterrain_contract_requires_its_own_matching_verifier(self):
+        self.result["source_commit"] = "historical-source"
+        self.result["cities"].pop("terrain")
+        for key in ("terrain_unchanged", "terrain_resampled", "terrain_fingerprint"):
+            self.result["cities"]["rejoin"].pop(key)
+        self.save()
+        with self.assertRaisesRegex(ValueError, "current source"):
+            city.verify(self.evidence, "current-source")
+        with self.assertRaisesRegex(ValueError, "terrain"):
+            city.verify(self.evidence, "historical-source")
+
     def test_failed_running_wrong_schema_or_current_step_cannot_pass(self):
         for key, value in (("status", "running"), ("status", "failed"), ("status", "not_run"),
                            ("schema", True), ("schema", 2), ("error", "runtime error"), ("current_step", "save world")):
@@ -241,7 +385,7 @@ class CityEvidenceTests(unittest.TestCase):
 
     def test_pinned_runtime_normal_world_and_country_configuration_are_required(self):
         self.reject(lambda report: report.__setitem__("lostcities_version", "1.21-8.4.9"), "pinned")
-        for key, value in (("seed", 42), ("seed", 4781901.0), ("country_count", True),
+        for key, value in (("seed", 42), ("seed", 9.0), ("country_count", True),
                            ("country_size", 2048), ("regional_cities", 2), ("preset", "minecraft:flat"),
                            ("folder", "../another-world")):
             with self.subTest(key=key):
@@ -356,11 +500,11 @@ class CityEvidenceTests(unittest.TestCase):
         self.reject(hash_omits_third_clearance_block, "three-block clearance")
 
     def test_whole_chunk_containment_and_candidate_search_reject_partial_negative_edges(self):
-        # The regional square ends at x=-289. Chunk-18 starts at-288, outside it.
-        self.reject(lambda report: report["cities"]["sites"]["regional"]["building"].__setitem__("chunk_x", -18), "wholly inside")
-        # Capital chunk-6 straddles the left edge x=-80, even though its right edge lies inside.
-        self.reject(lambda report: report["cities"]["sites"]["capital"]["building"].__setitem__("chunk_x", -6), "wholly inside")
-        self.reject(lambda report: report["cities"]["sites"]["capital"]["building"].__setitem__("chunk_x", 6), "candidate search")
+        # Regional chunk-19 spans -304..-289 and crosses the square's right edge at-293.
+        self.reject(lambda report: report["cities"]["sites"]["regional"]["building"].__setitem__("chunk_x", -19), "wholly inside")
+        # Capital chunk-12 starts at-192, one block beyond the left edge at-191.
+        self.reject(lambda report: report["cities"]["sites"]["capital"]["building"].__setitem__("chunk_x", -12), "wholly inside")
+        self.reject(lambda report: report["cities"]["sites"]["capital"]["building"].__setitem__("chunk_x", -1), "candidate search")
         self.reject(lambda report: report["cities"]["sites"]["capital"]["building"].__setitem__("chunk_x", -2**31), "bounded integer")
 
     def test_building_and_street_must_be_distinct_actual_chunks(self):
@@ -373,7 +517,7 @@ class CityEvidenceTests(unittest.TestCase):
         for key, value in (("native_city", True), ("native_building", "building1"), ("city_factor", 1), ("city_factor", False)):
             with self.subTest(key=key):
                 self.reject(lambda report: report["cities"]["outside"].__setitem__(key, value), "Outside")
-        self.reject(lambda report: report["cities"]["outside"].update({"chunk_x": 1, "chunk_z": -1}), "inside an approved")
+        self.reject(lambda report: report["cities"]["outside"].update({"chunk_x": -6, "chunk_z": 5}), "inside an approved")
         self.reject(lambda report: report["cities"]["outside"].__setitem__("chunk_x", 10000), "bounded fixed-seed")
 
     def test_save_rejoin_requires_same_world_profile_geometry_and_all_five_hashes(self):

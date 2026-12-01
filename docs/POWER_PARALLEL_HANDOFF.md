@@ -1,21 +1,63 @@
 # Parallel power-family implementation handoff
 
-Status: **coordination plan; implementation lanes are BLOCKED until the lead
-publishes a verified READY baseline**. This document assigns ownership; it does
-not claim the refactor or branches already exist.
+Status: **READY for all six parallel implementation lanes**.
+
+Verified source SHA: `09715a8d83e702d53210b8a11a768352b99ec642`.
+Stable branch: `checkpoint/power-parallel-ready`.
+Checkpoint tag: `parallel-powers-ready-v1`.
+Integration branch / PR target: `feature/complete-power-families`.
+[Exact-source hosted gates](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46673219622) passed.
+
+All six sessions may start from this same SHA using separate clones/worktrees
+and their assigned branches below. The source SHA precedes this documentation
+attestation; its historical local handoff still contains the pre-verification
+BLOCKED marker. This published handoff is the authoritative READY decision.
+Do not branch from stale main or another session's checkout.
 
 Repository: anjo7778/Hunters-and-Gates.
 Lead integration lane: [PR #11](https://github.com/anjo7778/Hunters-and-Gates/pull/11),
 `feature/complete-power-families`.
-Assignment inventory checked against source commit `aab5133b67b2eee20b39b8e33df5b762daba3984`,
-catalogue blob `3c08f29b9739f97aca83f2d1fe5491bab6f04c8b`: **74 distinct families, 266 registered
+Assignment inventory preserved from power checkpoint `822e35b4b9eb7b8eb0bbbbb687d9e12d6109b0f9`,
+catalogue blob `cc74fcc074822786c6b967f39445b9a52863c5bc`: **74 distinct families, 277 registered
 abilities**. All 74 IDs are assigned exactly once (73 delegated, one lead).
-This checked source is NOT the READY branch point. The lead must reconcile
-latest main and publish the tested readiness SHA before workers branch.
+The inventory checkpoint above is historical; use the verified source SHA at
+the top of this published handoff as the implementation branch point.
+
+The lead reconciled main through `70427b8` and visuals through `be6e10d`,
+preserving Society 0.5 and the existing power/visual work. All 277 skills,
+370 mastery IDs, five legacy aggregate byte streams and 67 asset records are
+preserved. The original four awakening defaults and 16 Authority candidates
+are unchanged. Fire, Arsenal and Ten Shadows implementation/tests now live
+in their corresponding family paths.
+
+Read the [development contract](https://github.com/anjo7778/Hunters-and-Gates/blob/09715a8d83e702d53210b8a11a768352b99ec642/docs/POWER_FAMILY_DEVELOPMENT.md),
+[extension API](https://github.com/anjo7778/Hunters-and-Gates/blob/09715a8d83e702d53210b8a11a768352b99ec642/docs/POWER_FAMILY_EXTENSION_API.md),
+[source/generator guide](https://github.com/anjo7778/Hunters-and-Gates/blob/09715a8d83e702d53210b8a11a768352b99ec642/powers/README.md) and
+[verification record](POWER_READY_VERIFICATION.md).
+They define exact allowed paths, the seven family JSON sources, provider
+interfaces, disjoint test packages, generation/ownership/build/test commands,
+asset research/notice admission and remaining shared-engine blockers.
+
+The verified baseline is 0.6 development source. The installed Studio/pack
+release remains Society 0.5; this checkpoint creates no release or instance update.
+
+Start each lane with its assigned branch name:
+
+```text
+git fetch origin
+git switch -c <assigned-power-branch> 09715a8d83e702d53210b8a11a768352b99ec642
+python tools/family_content.py generate --check
+```
+
+Generate locally after source edits, stage only assigned authored files, run
+`python tools/family_content.py owners --lane <lane> --staged`, and target PRs
+at the lead integration branch. Workers do not commit global generated outputs.
+All 74 `research.json` files honestly start pending; perform the mandatory
+family-specific research before implementation and preserve existing approved work.
 
 ## Lane ownership
 
-| Lane | Proposed branch | Families | Exact catalogue IDs |
+| Lane | Assigned branch | Families | Exact catalogue IDs |
 |---|---|---:|---|
 | Lead | `feature/complete-power-families` | 1 | `sans` |
 | 1 — Elemental | `power/elemental` | 13 | `lightning`, `crystal`, `earth`, `fire`, `ice`, `lava`, `nature`, `water`, `weather`, `wind`, `darkness`, `light`, `plasma` |
@@ -26,8 +68,8 @@ latest main and publish the tested readiness SHA before workers branch.
 | 6 — Soul and conceptual | `power/soul-conceptual` | 12 | `ability_theft`, `copy`, `cursed_energy`, `illusions`, `mind_manipulation`, `shrine`, `soul_manipulation`, `telepathy`, `creation`, `destruction`, `divine_energy`, `nullification` |
 
 The assignment is by existing stable IDs, not new family definitions. Existing
-Fire and Ten Shadows work transfers to their corresponding lanes after the
-lead checkpoints it; preserve the completed implementations and evidence.
+Fire, Ten Shadows and Arsenal work is checkpointed and transferred to the
+corresponding lanes; preserve the implementations and source-specific evidence.
 The lead retains Sans. Each lane owns its assigned family content, not
 shared runtime authority. The visual lane and main world/society lane remain
 separate. No lane may replace the native SLR/SLHS progression, combat,
@@ -55,6 +97,9 @@ inventory, economy or identity owner.
    names, invalid cross-references, source/generated drift, provenance and
    one-owner lane coverage. Preserve all existing registered abilities and
    mastery data, not just the original 223.
+   Define family-scoped asset research and provenance paths, deterministic
+   aggregation and mandatory asset review/testing for all six workers as
+   specified below.
 3. Define stable, documented shared extension contracts for ability
    registration, typed operator/controller extension, mastery/outcome credit,
    native costs/cooldowns and NPC AI, bounded formations, visuals, lifecycle,
@@ -139,6 +184,105 @@ inventory, economy or identity owner.
   continue independently. Release in verified waves, not a single massive
   unreviewed merge.
 
+## Mandatory asset research and acquisition for all six workers
+
+For every assigned power family, research existing assets before creating new
+models, textures, animations, sound effects or visual effects. This applies
+to every lane, not only anime-inspired powers and summons. Preserve approved
+assets that already work; do not restart completed visual work.
+
+**Default selection rule: prefer suitable assets from existing Minecraft mods.
+Use a better-looking asset found online instead if it is demonstrably superior,
+legally reusable, compatible with the family's visual identity and practical
+to render in Minecraft.** The goal is the best-looking in-game result without
+unnecessary asset creation, not importing a donor asset just because it exists.
+
+### Required research and selection workflow
+
+1. Inspect the family's design catalogue, existing abilities, asset-library
+   manifest and docs/ASSET_RESEARCH.md. Identify missing models, rigs,
+   animations, textures, emissive masks, transformations, beams, trails,
+   particles, charging/impact effects and sounds as applicable.
+2. Search matching Minecraft mods on their official project pages,
+   repositories and releases. Inspect relevant models, textures, animations
+   and audio when accessible. Older Minecraft versions and other loaders can
+   be considered as art sources; donor gameplay compatibility is not required
+   for permitted standalone asset conversion.
+3. Compare suitable donor assets with better-looking candidates from licensed
+   online libraries and creators. Assess actual model detail and style,
+   animation fluidity, visual fidelity to the intended power, texture quality,
+   emissive effects, Minecraft scale, rig compatibility and rendering cost.
+   Prefer the mod asset when candidates are comparable; choose an online
+   alternative when it is clearly better and meets the same technical and
+   permission requirements. Different components of a power may use different
+   approved sources. A matching donor is not guaranteed to exist.
+4. Verify asset-specific permission at the original source and exact
+   version/commit before importing, converting or redistributing. A public
+   download, personal-use intention, code license or repository visibility
+   alone does not establish art/audio permission. Follow the existing
+   asset-library admission policy (MIT/CC0; other licenses require documented
+   lead review and a compatible policy change). Do not import unlicensed,
+   restricted or unresolved assets. Record exclusions and request permission
+   where appropriate. Preserve required license notices and attribution.
+5. Extract only the approved, necessary files and convert them into our
+   standalone renderer, GeckoLib or native-skeleton-compatible formats.
+   Record source URL, version, author, permission evidence, original and
+   derived hashes, conversion steps and required notices. Keep donor JARs,
+   raw archives, unrelated content and donor gameplay classes outside the
+   repository and releases. Do not add a gameplay dependency solely for art.
+6. If no suitable permitted donor exists, search reputable external libraries
+   such as Kenney and Quaternius. Reference native Minecraft/SLR resources
+   through existing supported runtime interfaces without copying their files.
+   Create original models or procedural effects only for remaining gaps or
+   where they produce a better result than the available assets.
+7. Verify real Minecraft rendering: models, animation timing, aiming, beams,
+   collision alignment, scale, charging/firing/impact phases, sounds, player
+   and NPC appearance, visibility and performance. Reuse native Epic Fight
+   and WoM animations where appropriate instead of unnecessary custom player
+   animations. Do not call a family visually complete solely because its
+   abilities use generic recolored particles or because compilation succeeds.
+
+### Research leads by lane (not preapproved donors)
+
+| Lane | Starting points |
+|---|---|
+| Elemental | Fire, ice, water, wind and earth magic mods; storm effects, crystal constructs and licensed effect libraries. Preserve existing Fire work. |
+| Physical and energy | Dragon Block C and other Ki/Ultra Instinct inspirations; Naruto/Chakra and Hunter x Hunter/Nen mods; AcademyCraft for relevant effects. |
+| Spatial and field | Jujutsu Craft for Limitless; AcademyCraft for electromagnetism, teleportation and vector effects; portal and field assets. |
+| Summons and weapons | Jujutsu Craft Shikigami research; licensed animated creatures and weapon libraries; retain Divine Dogs, Round Deer and Spirit Arsenal assets. |
+| Transformations and support | Saiyan and transformation mods; animated dragon, phoenix and beast models; approved Wings rig; defensive and healing effects. |
+| Soul and conceptual | Jujutsu Craft Shrine and cursed-energy research; distinctive domain, slash, soul, illusion, creation and destruction effects and audio. |
+
+These are research candidates only, not verified sources of reusable art
+or requirements to install additional mods. Preserve existing exclusions
+for Iron's Spells, Ars Nouveau, Weapons of Miracles and other restricted
+or unresolved sources unless explicit compatible permission is established
+and reviewed. Native WoM combat integration does not authorize extracting
+its art. When no appropriate donor can be found, record the result and use
+permitted alternatives without blocking unrelated families.
+
+### Required evidence and parallel ownership
+
+Every family must have a family-scoped research record using the paths
+defined by the lead's READY checkpoint. Include source links, matching
+techniques/assets, exact source versions/files when available, permission
+evidence, decision (approved/rejected/unresolved/native reference/original),
+missing components and selected assets. Document why an online alternative
+was selected over suitable mod assets, including its visible improvement and
+technical suitability. Record existing approved assets as reused, not new
+imports. Include actual rendered comparisons/captures where useful.
+
+The lead must define the research/provenance fragment paths and incorporate
+them into the deterministic asset manifest and validation workflow. Workers
+own research for their assigned families and may research unblocked families
+while shared engine work is pending. Coordinate shared assets and
+deduplication with the lead and visual lane; do not independently edit the
+global manifest, shared renderer or another family's files. Run the existing
+asset verification and production JAR checks through the READY procedure.
+Per-family implementation acceptance requires completed asset research,
+permission-cleared selected assets, and actual in-game visual evidence, not
+just links or a prospective plan.
+
 ## Lane-specific focus
 
 - **Lead:** Shared engine and integration; complete remaining Sans work, selective Authority fragment/attunement/trial runtime, authored fusion framework and cross-family verification.
@@ -154,36 +298,36 @@ inventory, economy or identity owner.
 ### 1 — Elemental
 
 ```text
-You are the Elemental implementation lane for anjo7778/Hunters-and-Gates. Read docs/POWER_PARALLEL_HANDOFF.md, the lead's published READY checkpoint, docs/COMPLETE_FAMILY_EXPANSION.md, docs/POWER_DESIGN_CATALOGUE.md and docs/EXPANSION_STATUS.md. Use an isolated worktree and create power/elemental from the exact READY commit; do not start from stale main. Own only these 13 family IDs: lightning, crystal, earth, fire, ice, lava, nature, water, weather, wind, darkness, light, plasma. Elemental fields, environmental effects, precision and large signature attacks. Preserve the already implemented Fire expansion and finish its acceptance, not rewrite it. Follow the common lane acceptance contract in POWER_PARALLEL_HANDOFF.md. Implement real gameplay and each family's six mastery stages/unique Transcendence, assigned-family assets, tactical NPC use, eligibility checks and test evidence. Preserve registered IDs and existing completed work. For true Authority candidates implement family content only against the lead's reviewed interfaces; do not create an alternative Authority/fusion/progression engine. Ask the lead for missing shared capabilities via a documented request; work on unblocked families meanwhile. Do not edit shared runtime/catalogue outputs, release pins or other lanes' files. Push your branch and open a review PR targeting the lead's integration branch; never merge or publish it yourself. Report exactly what is implemented, rendered/tested and pending. Do not label a designed family complete.
+You are the Elemental implementation lane for anjo7778/Hunters-and-Gates. Read docs/POWER_PARALLEL_HANDOFF.md, the lead's published READY checkpoint, docs/COMPLETE_FAMILY_EXPANSION.md, docs/POWER_DESIGN_CATALOGUE.md and docs/EXPANSION_STATUS.md. Use an isolated worktree and create power/elemental from the exact READY commit; do not start from stale main. Own only these 13 family IDs: lightning, crystal, earth, fire, ice, lava, nature, water, weather, wind, darkness, light, plasma. Elemental fields, environmental effects, precision and large signature attacks. Preserve the already implemented Fire expansion and finish its acceptance, not rewrite it. Follow the common lane acceptance contract in POWER_PARALLEL_HANDOFF.md. Perform the mandatory per-family asset research before implementation: prefer permission-cleared assets from existing mods unless a compatible online asset looks demonstrably better; document the choice, extract/convert only permitted files, and verify the result in rendered Minecraft. Implement real gameplay and each family's six mastery stages/unique Transcendence, assigned-family assets, tactical NPC use, eligibility checks and test evidence. Preserve registered IDs and existing completed work. For true Authority candidates implement family content only against the lead's reviewed interfaces; do not create an alternative Authority/fusion/progression engine. Ask the lead for missing shared capabilities via a documented request; work on unblocked families meanwhile. Do not edit shared runtime/catalogue outputs, release pins or other lanes' files. Push your branch and open a review PR targeting the lead's integration branch; never merge or publish it yourself. Report exactly what is implemented, rendered/tested and pending. Do not label a designed family complete.
 ```
 
 ### 2 — Physical and energy
 
 ```text
-You are the Physical and energy implementation lane for anjo7778/Hunters-and-Gates. Read docs/POWER_PARALLEL_HANDOFF.md, the lead's published READY checkpoint, docs/COMPLETE_FAMILY_EXPANSION.md, docs/POWER_DESIGN_CATALOGUE.md and docs/EXPANSION_STATUS.md. Use an isolated worktree and create power/physical-energy from the exact READY commit; do not start from stale main. Own only these 12 family IDs: kinetic, adaptation, bloodcraft, poison, predator, super_speed, super_strength, ultra_instinct, absorption, chakra, ki, nen. Movement, confirmed defensive events, physical reinforcement, reactive mechanics, energy control and bounded adaptation. Preserve native Epic Fight/WoM moves and SLR guard/resource contracts. Follow the common lane acceptance contract in POWER_PARALLEL_HANDOFF.md. Implement real gameplay and each family's six mastery stages/unique Transcendence, assigned-family assets, tactical NPC use, eligibility checks and test evidence. Preserve registered IDs and existing completed work. For true Authority candidates implement family content only against the lead's reviewed interfaces; do not create an alternative Authority/fusion/progression engine. Ask the lead for missing shared capabilities via a documented request; work on unblocked families meanwhile. Do not edit shared runtime/catalogue outputs, release pins or other lanes' files. Push your branch and open a review PR targeting the lead's integration branch; never merge or publish it yourself. Report exactly what is implemented, rendered/tested and pending. Do not label a designed family complete.
+You are the Physical and energy implementation lane for anjo7778/Hunters-and-Gates. Read docs/POWER_PARALLEL_HANDOFF.md, the lead's published READY checkpoint, docs/COMPLETE_FAMILY_EXPANSION.md, docs/POWER_DESIGN_CATALOGUE.md and docs/EXPANSION_STATUS.md. Use an isolated worktree and create power/physical-energy from the exact READY commit; do not start from stale main. Own only these 12 family IDs: kinetic, adaptation, bloodcraft, poison, predator, super_speed, super_strength, ultra_instinct, absorption, chakra, ki, nen. Movement, confirmed defensive events, physical reinforcement, reactive mechanics, energy control and bounded adaptation. Preserve native Epic Fight/WoM moves and SLR guard/resource contracts. Follow the common lane acceptance contract in POWER_PARALLEL_HANDOFF.md. Perform the mandatory per-family asset research before implementation: prefer permission-cleared assets from existing mods unless a compatible online asset looks demonstrably better; document the choice, extract/convert only permitted files, and verify the result in rendered Minecraft. Implement real gameplay and each family's six mastery stages/unique Transcendence, assigned-family assets, tactical NPC use, eligibility checks and test evidence. Preserve registered IDs and existing completed work. For true Authority candidates implement family content only against the lead's reviewed interfaces; do not create an alternative Authority/fusion/progression engine. Ask the lead for missing shared capabilities via a documented request; work on unblocked families meanwhile. Do not edit shared runtime/catalogue outputs, release pins or other lanes' files. Push your branch and open a review PR targeting the lead's integration branch; never merge or publish it yourself. Report exactly what is implemented, rendered/tested and pending. Do not label a designed family complete.
 ```
 
 ### 3 — Spatial and field
 
 ```text
-You are the Spatial and field implementation lane for anjo7778/Hunters-and-Gates. Read docs/POWER_PARALLEL_HANDOFF.md, the lead's published READY checkpoint, docs/COMPLETE_FAMILY_EXPANSION.md, docs/POWER_DESIGN_CATALOGUE.md and docs/EXPANSION_STATUS.md. Use an isolated worktree and create power/spatial-field from the exact READY commit; do not start from stale main. Own only these 12 family IDs: dimensional_manipulation, gravity, limitless, magnetism, portals, probability, reality, telekinesis, teleportation, time, vector_manipulation, intangibility. Loaded-space-safe portals/teleports, movement, field control, collision/phase recovery, time and reality effects within explicit limits; avoid arbitrary world rewrites. Follow the common lane acceptance contract in POWER_PARALLEL_HANDOFF.md. Implement real gameplay and each family's six mastery stages/unique Transcendence, assigned-family assets, tactical NPC use, eligibility checks and test evidence. Preserve registered IDs and existing completed work. For true Authority candidates implement family content only against the lead's reviewed interfaces; do not create an alternative Authority/fusion/progression engine. Ask the lead for missing shared capabilities via a documented request; work on unblocked families meanwhile. Do not edit shared runtime/catalogue outputs, release pins or other lanes' files. Push your branch and open a review PR targeting the lead's integration branch; never merge or publish it yourself. Report exactly what is implemented, rendered/tested and pending. Do not label a designed family complete.
+You are the Spatial and field implementation lane for anjo7778/Hunters-and-Gates. Read docs/POWER_PARALLEL_HANDOFF.md, the lead's published READY checkpoint, docs/COMPLETE_FAMILY_EXPANSION.md, docs/POWER_DESIGN_CATALOGUE.md and docs/EXPANSION_STATUS.md. Use an isolated worktree and create power/spatial-field from the exact READY commit; do not start from stale main. Own only these 12 family IDs: dimensional_manipulation, gravity, limitless, magnetism, portals, probability, reality, telekinesis, teleportation, time, vector_manipulation, intangibility. Loaded-space-safe portals/teleports, movement, field control, collision/phase recovery, time and reality effects within explicit limits; avoid arbitrary world rewrites. Follow the common lane acceptance contract in POWER_PARALLEL_HANDOFF.md. Perform the mandatory per-family asset research before implementation: prefer permission-cleared assets from existing mods unless a compatible online asset looks demonstrably better; document the choice, extract/convert only permitted files, and verify the result in rendered Minecraft. Implement real gameplay and each family's six mastery stages/unique Transcendence, assigned-family assets, tactical NPC use, eligibility checks and test evidence. Preserve registered IDs and existing completed work. For true Authority candidates implement family content only against the lead's reviewed interfaces; do not create an alternative Authority/fusion/progression engine. Ask the lead for missing shared capabilities via a documented request; work on unblocked families meanwhile. Do not edit shared runtime/catalogue outputs, release pins or other lanes' files. Push your branch and open a review PR targeting the lead's integration branch; never merge or publish it yourself. Report exactly what is implemented, rendered/tested and pending. Do not label a designed family complete.
 ```
 
 ### 4 — Summons and weapons
 
 ```text
-You are the Summons and weapons implementation lane for anjo7778/Hunters-and-Gates. Read docs/POWER_PARALLEL_HANDOFF.md, the lead's published READY checkpoint, docs/COMPLETE_FAMILY_EXPANSION.md, docs/POWER_DESIGN_CATALOGUE.md and docs/EXPANSION_STATUS.md. Use an isolated worktree and create power/summons-weapons from the exact READY commit; do not start from stale main. Own only these 9 family IDs: spirit_arsenal, beast_summoning, gate_of_babylon, puppet_master, spirit_contract, ten_shadows, weapon_morphing, weapon_projection, necromancy. Coordinated formations, licensed summon rigs, autonomous roles, weapon projection and ownership/lifecycle. Preserve existing Ten Shadows Divine Dogs/Round Deer and Spirit Arsenal work. This lane has fewer but asset-intensive families. Follow the common lane acceptance contract in POWER_PARALLEL_HANDOFF.md. Implement real gameplay and each family's six mastery stages/unique Transcendence, assigned-family assets, tactical NPC use, eligibility checks and test evidence. Preserve registered IDs and existing completed work. For true Authority candidates implement family content only against the lead's reviewed interfaces; do not create an alternative Authority/fusion/progression engine. Ask the lead for missing shared capabilities via a documented request; work on unblocked families meanwhile. Do not edit shared runtime/catalogue outputs, release pins or other lanes' files. Push your branch and open a review PR targeting the lead's integration branch; never merge or publish it yourself. Report exactly what is implemented, rendered/tested and pending. Do not label a designed family complete.
+You are the Summons and weapons implementation lane for anjo7778/Hunters-and-Gates. Read docs/POWER_PARALLEL_HANDOFF.md, the lead's published READY checkpoint, docs/COMPLETE_FAMILY_EXPANSION.md, docs/POWER_DESIGN_CATALOGUE.md and docs/EXPANSION_STATUS.md. Use an isolated worktree and create power/summons-weapons from the exact READY commit; do not start from stale main. Own only these 9 family IDs: spirit_arsenal, beast_summoning, gate_of_babylon, puppet_master, spirit_contract, ten_shadows, weapon_morphing, weapon_projection, necromancy. Coordinated formations, licensed summon rigs, autonomous roles, weapon projection and ownership/lifecycle. Preserve existing Ten Shadows Divine Dogs/Round Deer and Spirit Arsenal work. This lane has fewer but asset-intensive families. Follow the common lane acceptance contract in POWER_PARALLEL_HANDOFF.md. Perform the mandatory per-family asset research before implementation: prefer permission-cleared assets from existing mods unless a compatible online asset looks demonstrably better; document the choice, extract/convert only permitted files, and verify the result in rendered Minecraft. Implement real gameplay and each family's six mastery stages/unique Transcendence, assigned-family assets, tactical NPC use, eligibility checks and test evidence. Preserve registered IDs and existing completed work. For true Authority candidates implement family content only against the lead's reviewed interfaces; do not create an alternative Authority/fusion/progression engine. Ask the lead for missing shared capabilities via a documented request; work on unblocked families meanwhile. Do not edit shared runtime/catalogue outputs, release pins or other lanes' files. Push your branch and open a review PR targeting the lead's integration branch; never merge or publish it yourself. Report exactly what is implemented, rendered/tested and pending. Do not label a designed family complete.
 ```
 
 ### 5 — Transformations and support
 
 ```text
-You are the Transformations and support implementation lane for anjo7778/Hunters-and-Gates. Read docs/POWER_PARALLEL_HANDOFF.md, the lead's published READY checkpoint, docs/COMPLETE_FAMILY_EXPANSION.md, docs/POWER_DESIGN_CATALOGUE.md and docs/EXPANSION_STATUS.md. Use an isolated worktree and create power/forms-support from the exact READY commit; do not start from stale main. Own only these 15 family IDs: angel, beast_transformation, devil, dragon, elemental_body, phoenix, saiyan, titan, barriers, healing, purification, reflection, reinforcement, sealing, regeneration. Reversible transformations, native-skeleton compatibility, bounded flight/scale/collision where supported, healing, cleansing, finite defenses, reflection recursion protection, and meaningful non-destructive Transcendence. Follow the common lane acceptance contract in POWER_PARALLEL_HANDOFF.md. Implement real gameplay and each family's six mastery stages/unique Transcendence, assigned-family assets, tactical NPC use, eligibility checks and test evidence. Preserve registered IDs and existing completed work. For true Authority candidates implement family content only against the lead's reviewed interfaces; do not create an alternative Authority/fusion/progression engine. Ask the lead for missing shared capabilities via a documented request; work on unblocked families meanwhile. Do not edit shared runtime/catalogue outputs, release pins or other lanes' files. Push your branch and open a review PR targeting the lead's integration branch; never merge or publish it yourself. Report exactly what is implemented, rendered/tested and pending. Do not label a designed family complete.
+You are the Transformations and support implementation lane for anjo7778/Hunters-and-Gates. Read docs/POWER_PARALLEL_HANDOFF.md, the lead's published READY checkpoint, docs/COMPLETE_FAMILY_EXPANSION.md, docs/POWER_DESIGN_CATALOGUE.md and docs/EXPANSION_STATUS.md. Use an isolated worktree and create power/forms-support from the exact READY commit; do not start from stale main. Own only these 15 family IDs: angel, beast_transformation, devil, dragon, elemental_body, phoenix, saiyan, titan, barriers, healing, purification, reflection, reinforcement, sealing, regeneration. Reversible transformations, native-skeleton compatibility, bounded flight/scale/collision where supported, healing, cleansing, finite defenses, reflection recursion protection, and meaningful non-destructive Transcendence. Follow the common lane acceptance contract in POWER_PARALLEL_HANDOFF.md. Perform the mandatory per-family asset research before implementation: prefer permission-cleared assets from existing mods unless a compatible online asset looks demonstrably better; document the choice, extract/convert only permitted files, and verify the result in rendered Minecraft. Implement real gameplay and each family's six mastery stages/unique Transcendence, assigned-family assets, tactical NPC use, eligibility checks and test evidence. Preserve registered IDs and existing completed work. For true Authority candidates implement family content only against the lead's reviewed interfaces; do not create an alternative Authority/fusion/progression engine. Ask the lead for missing shared capabilities via a documented request; work on unblocked families meanwhile. Do not edit shared runtime/catalogue outputs, release pins or other lanes' files. Push your branch and open a review PR targeting the lead's integration branch; never merge or publish it yourself. Report exactly what is implemented, rendered/tested and pending. Do not label a designed family complete.
 ```
 
 ### 6 — Soul and conceptual
 
 ```text
-You are the Soul and conceptual implementation lane for anjo7778/Hunters-and-Gates. Read docs/POWER_PARALLEL_HANDOFF.md, the lead's published READY checkpoint, docs/COMPLETE_FAMILY_EXPANSION.md, docs/POWER_DESIGN_CATALOGUE.md and docs/EXPANSION_STATUS.md. Use an isolated worktree and create power/soul-conceptual from the exact READY commit; do not start from stale main. Own only these 12 family IDs: ability_theft, copy, cursed_energy, illusions, mind_manipulation, shrine, soul_manipulation, telepathy, creation, destruction, divine_energy, nullification. Soul/mind controls with bounded duration, illusions, safe copy/theft, conceptual attacks and creation, suppression/cleansing interactions, no recursive copies or restriction bypasses. Follow the common lane acceptance contract in POWER_PARALLEL_HANDOFF.md. Implement real gameplay and each family's six mastery stages/unique Transcendence, assigned-family assets, tactical NPC use, eligibility checks and test evidence. Preserve registered IDs and existing completed work. For true Authority candidates implement family content only against the lead's reviewed interfaces; do not create an alternative Authority/fusion/progression engine. Ask the lead for missing shared capabilities via a documented request; work on unblocked families meanwhile. Do not edit shared runtime/catalogue outputs, release pins or other lanes' files. Push your branch and open a review PR targeting the lead's integration branch; never merge or publish it yourself. Report exactly what is implemented, rendered/tested and pending. Do not label a designed family complete.
+You are the Soul and conceptual implementation lane for anjo7778/Hunters-and-Gates. Read docs/POWER_PARALLEL_HANDOFF.md, the lead's published READY checkpoint, docs/COMPLETE_FAMILY_EXPANSION.md, docs/POWER_DESIGN_CATALOGUE.md and docs/EXPANSION_STATUS.md. Use an isolated worktree and create power/soul-conceptual from the exact READY commit; do not start from stale main. Own only these 12 family IDs: ability_theft, copy, cursed_energy, illusions, mind_manipulation, shrine, soul_manipulation, telepathy, creation, destruction, divine_energy, nullification. Soul/mind controls with bounded duration, illusions, safe copy/theft, conceptual attacks and creation, suppression/cleansing interactions, no recursive copies or restriction bypasses. Follow the common lane acceptance contract in POWER_PARALLEL_HANDOFF.md. Perform the mandatory per-family asset research before implementation: prefer permission-cleared assets from existing mods unless a compatible online asset looks demonstrably better; document the choice, extract/convert only permitted files, and verify the result in rendered Minecraft. Implement real gameplay and each family's six mastery stages/unique Transcendence, assigned-family assets, tactical NPC use, eligibility checks and test evidence. Preserve registered IDs and existing completed work. For true Authority candidates implement family content only against the lead's reviewed interfaces; do not create an alternative Authority/fusion/progression engine. Ask the lead for missing shared capabilities via a documented request; work on unblocked families meanwhile. Do not edit shared runtime/catalogue outputs, release pins or other lanes' files. Push your branch and open a review PR targeting the lead's integration branch; never merge or publish it yourself. Report exactly what is implemented, rendered/tested and pending. Do not label a designed family complete.
 ```
 

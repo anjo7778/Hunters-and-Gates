@@ -347,7 +347,7 @@ public final class CountryScreen extends Screen {
                 "Each country also has one capital. Choose 0–8 additional planned sites."));
         list.row(new PhysicalCitiesRow());
         list.row(new InfoRow("City sites and buildings", physicalCitiesAvailable()
-                ? "Modern buildings appear as new areas generate when Physical cities is on. Turning it off keeps country and city-site records."
+                ? "New cities use nearby suitable land. Sites without a suitable location keep their country records but remain unbuilt."
                 : "Country boundaries and city sites remain available. This setup does not include physical city generation."));
         list.row(new InfoRow("Borders and migration", "Laws govern registration and travel permissions, not invisible walls. Countries do not make NPCs hostile to every foreigner."));
     }

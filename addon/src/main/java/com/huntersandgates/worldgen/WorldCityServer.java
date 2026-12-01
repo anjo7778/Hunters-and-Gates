@@ -19,21 +19,53 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
-/** Publishes immutable geometry before spawn generation. Worldgen never accesses mutable society data. */
+/** Publishes immutable geometry/admission before spawn. Worldgen never reads mutable country records. */
 @EventBusSubscriber(modid = HuntersGates.ID)
 public final class WorldCityServer {
-    private static final Map<ServerLevel, CitySitePlan> PLANS = new ConcurrentHashMap<>();
+    private record ActivePlan(CitySitePlan geometry, CityTerrainSurvey.Result terrain, CityTerrainSampler.Diagnostics diagnostics) {}
+    private static final Map<ServerLevel, ActivePlan> PLANS = new ConcurrentHashMap<>();
+    private static final Map<ServerLevel, String> NOTICES = new ConcurrentHashMap<>();
+    private static final String DISABLED = "Country records include planned city sites. Physical city generation is off in this world.";
     private WorldCityServer() {}
 
-    public static Optional<CitySitePlan> planFor(ServerLevel level) { return Optional.ofNullable(PLANS.get(level)); }
+    /** All logical sites, including any site that the saved terrain survey did not admit. */
+    public static Optional<CitySitePlan> planFor(ServerLevel level) {
+        return Optional.ofNullable(PLANS.get(level)).map(ActivePlan::geometry);
+    }
+    public static Optional<CityTerrainSurvey.Result> terrainFor(ServerLevel level) {
+        return Optional.ofNullable(PLANS.get(level)).map(ActivePlan::terrain);
+    }
+    /** Present only in the creation session that actually sampled terrain; rejoin never resamples. */
+    public static Optional<CityTerrainSampler.Diagnostics> terrainDiagnosticsFor(ServerLevel level) {
+        return Optional.ofNullable(PLANS.get(level)).map(ActivePlan::diagnostics);
+    }
     public static float cityFactor(ServerLevel level, int chunkX, int chunkZ) {
-        CitySitePlan plan = PLANS.get(level); return plan == null ? 0.0f : plan.cityFactor(chunkX, chunkZ);
+        ActivePlan active = PLANS.get(level);
+        if (active == null) return 0;
+        if (active.terrain() == null) return active.geometry().cityFactor(chunkX, chunkZ);
+        return active.geometry().cityAtChunk(chunkX, chunkZ)
+                .filter(site -> active.terrain().admitted(site.countryId(), site.cityId())).isPresent() ? 1 : 0;
+    }
+    public static String statusNotice(ServerLevel level) {
+        ActivePlan active = PLANS.get(level);
+        if (active == null) return NOTICES.getOrDefault(level, DISABLED);
+        if (active.terrain() == null) return "City generation uses this world's saved city locations. Buildings appear as new areas generate.";
+        var terrain = active.terrain();
+        int total = terrain.decisions().size(), admitted = terrain.admittedSiteCount();
+        long moved = terrain.decisions().stream().filter(d -> d.outcome() == CityTerrainSurvey.Outcome.RELOCATED).count();
+        boolean unsupported = terrain.decisions().stream().anyMatch(d -> d.outcome() == CityTerrainSurvey.Outcome.UNSUPPORTED);
+        return "Physical cities: " + admitted + " of " + total + " sites approved" + (moved > 0 ? ", " + moved + " moved to nearby land" : "") + ". "
+                + (unsupported ? "This terrain generator is not supported for physical city placement."
+                : admitted < total ? "Remaining sites keep their country records but have no suitable nearby location for buildings."
+                : "Buildings appear as new areas generate.");
     }
 
     @SubscribeEvent(priority = EventPriority.NORMAL)
     public static void loaded(LevelEvent.Load event) {
         if (!(event.getLevel() instanceof ServerLevel level) || !level.dimension().equals(Level.OVERWORLD)) return;
-        var server = level.getServer(); CountryServer.requireThread(server); PLANS.remove(level);
+        var server = level.getServer(); CountryServer.requireThread(server);
+        PLANS.remove(level); NOTICES.remove(level);
+        boolean newGeography = CountryServer.consumeNewGeography(server);
         var root = server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
         var owner = server.getSingleplayerProfile();
         Optional<Boolean> request = owner != null && owner.getId() != null
@@ -42,48 +74,83 @@ public final class WorldCityServer {
         if (!LostCitiesIntegration.available()) return;
         var country = CountryServer.data(server);
         if (!country.healthy()) {
-            LogUtils.getLogger().error("Physical city generation is paused because the saved country geography is unreadable.");
+            pause(level, "Saved country geography could not be read. Physical city generation is paused.");
             return;
         }
-        CitySitePlan plan;
-        try { plan = CitySitePlan.of(level.getSeed(), country.state().countries()); }
+        CitySitePlan geometry;
+        try { geometry = CitySitePlan.of(level.getSeed(), country.state().countries()); }
         catch (IllegalArgumentException invalid) {
-            LogUtils.getLogger().error("Physical city generation is paused because saved city footprints are invalid: {}", invalid.getMessage());
-            return;
-        }
-        boolean fresh = !((ServerLevelData) level.getLevelData()).isInitialized();
-        if (fresh && request.orElse(false) && !LostCitiesIntegration.bindNewWorldProfile(level)) {
-            LogUtils.getLogger().error("The new world's physical city profile could not be initialized; no city geometry was activated.");
-            return;
+            pause(level, "Saved city footprints are invalid. Physical city generation is paused."); return;
         }
         var storage = level.getDataStorage();
-        var factory = new SavedData.Factory<WorldCitySavedData>(() -> WorldCitySavedData.create(false, plan), WorldCitySavedData::load, null);
+        CitySitePlan initialGeometry = geometry;
+        var factory = new SavedData.Factory<WorldCitySavedData>(
+                () -> WorldCitySavedData.create(false, initialGeometry), WorldCitySavedData::load, null);
         WorldCitySavedData saved = storage.get(factory, WorldCitySavedData.NAME);
-        boolean selected = LostCitiesIntegration.selectedProfile(level).equals(LostCitiesIntegration.PROFILE);
-        if (saved == null) {
-            if (Files.exists(root.resolve("data").resolve(WorldCitySavedData.NAME + ".dat"))) {
-                saved = WorldCitySavedData.unreadableFile();
-            } else {
-                saved = WorldCitySavedData.create(fresh && request.orElse(false) && selected, plan);
-                storage.set(WorldCitySavedData.NAME, saved);
+        boolean checkpointFileExists = Files.exists(root.resolve("data").resolve(WorldCitySavedData.NAME + ".dat"));
+        if (saved == null && checkpointFileExists) saved = WorldCitySavedData.unreadableFile();
+        boolean fresh = !((ServerLevelData) level.getLevelData()).isInitialized();
+
+        // A saved/corrupt checkpoint or an imported country ledger must never be
+        // treated as fresh just because a world-init flag or revision is zero.
+        if (fresh && request.orElse(false) && newGeography && saved == null && !checkpointFileExists) {
+            try {
+                var sampler = CityTerrainSampler.create(level);
+                var terrain = sampler.supported()
+                        ? CityTerrainSurvey.survey(level.getSeed(), country.state().countries(), sampler)
+                        : CityTerrainSurvey.unsupported(level.getSeed(), country.state().countries());
+                var proposed = country.state().validateInitialCitySites(terrain.countries());
+                geometry = CitySitePlan.of(level.getSeed(), proposed);
+                WorldCitySavedData checkpoint = WorldCitySavedData.createSurvey(geometry, terrain);
+                if (!LostCitiesIntegration.bindNewWorldProfile(level)
+                        || !LostCitiesIntegration.PROFILE.equals(LostCitiesIntegration.selectedProfile(level))) {
+                    pause(level, "The new world's city profile could not be initialized. Physical city generation is paused."); return;
+                }
+                // Both results have been validated before either first-party
+                // ledger is changed. Normal Minecraft saves still span two files.
+                if (country.state().applyInitialCitySites(proposed)) country.setDirty();
+                storage.set(WorldCitySavedData.NAME, checkpoint);
+                PLANS.put(level, new ActivePlan(geometry, terrain, sampler.diagnostics()));
+                LogUtils.getLogger().info("Surveyed {} city sites: {} admitted, {} paired samples, {} native height calls, geography {}, survey {}.",
+                        terrain.decisions().size(), terrain.admittedSiteCount(), sampler.diagnostics().sampledCoordinates(),
+                        sampler.diagnostics().baseHeightCalls(), geometry.fingerprint(), terrain.fingerprint());
+                return;
+            } catch (IllegalArgumentException | IllegalStateException invalid) {
+                pause(level, "The initial city placement could not be validated. Physical city generation is paused.");
+                LogUtils.getLogger().error("City terrain initialization failed: {}", invalid.getMessage());
+                return;
             }
         }
-        if (!saved.healthy() || saved.enabled() && (!saved.matches(plan) || !selected)) {
-            LogUtils.getLogger().error("Physical city generation is paused: saved profile or geography does not match; existing chunks are preserved.");
+        if (saved == null) {
+            storage.set(WorldCitySavedData.NAME, WorldCitySavedData.create(false, geometry));
+            if (request.orElse(false)) pause(level, "Existing country geography was preserved. New physical city placement was not enabled.");
             return;
         }
-        if (saved.matches(plan) && selected) {
-            PLANS.put(level, plan);
-            LogUtils.getLogger().info("Published {} physical city sites ({} complete chunks), geography {}.",
-                    plan.siteCount(), plan.coveredChunkCount(), plan.fingerprint());
+        if (!saved.healthy()) {
+            pause(level, "Saved physical city data could not be read. It is preserved and city generation is paused."); return;
+        }
+        if (!saved.enabled()) return;
+        if (!saved.matches(geometry) || !LostCitiesIntegration.PROFILE.equals(LostCitiesIntegration.selectedProfile(level))) {
+            pause(level, "Saved city profile or geography does not match. Existing buildings are preserved and new city generation is paused."); return;
+        }
+        try {
+            var terrain = saved.hasTerrainSurvey() ? saved.restoreSurvey(level.getSeed(), country.state().countries()) : null;
+            PLANS.put(level, new ActivePlan(geometry, terrain, null));
+            LogUtils.getLogger().info("Restored physical city plan without resampling terrain: geography {}, checkpoint schema {}.",
+                    geometry.fingerprint(), saved.schema());
+        } catch (IllegalArgumentException | IllegalStateException invalid) {
+            pause(level, "Saved terrain decisions do not match the country records. City generation is paused.");
         }
     }
+    private static void pause(ServerLevel level, String notice) {
+        PLANS.remove(level); NOTICES.put(level, notice); LogUtils.getLogger().error(notice);
+    }
     @SubscribeEvent public static void unloaded(LevelEvent.Unload event) {
-        if (event.getLevel() instanceof ServerLevel level) PLANS.remove(level);
+        if (event.getLevel() instanceof ServerLevel level) { PLANS.remove(level); NOTICES.remove(level); }
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event) {
         PLANS.keySet().removeIf(level -> level.getServer() == event.getServer());
-        // A draft for the next world may already exist while an old server stops.
-        // Only an exact-world consume or an explicit creation cancellation clears it.
+        NOTICES.keySet().removeIf(level -> level.getServer() == event.getServer());
+        // A next-world draft may already exist while an old server stops.
     }
 }

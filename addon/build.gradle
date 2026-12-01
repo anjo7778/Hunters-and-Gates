@@ -105,6 +105,7 @@ neoForge {
             sourceSet = sourceSets.gameTest
             loadedMods = [mods.huntersgates, mods.huntersgates_test]
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
+            systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')
             gameDirectory = layout.buildDirectory.dir(withoutSociety ? 'gametest-without-society' : 'gametest-world').get().asFile
         }
         clientSmoke {
@@ -122,6 +123,15 @@ neoForge {
             gameDirectory = layout.buildDirectory.dir('city-test-world').get().asFile
             systemProperty 'huntersgates.citySmoke', 'true'
             programArguments.addAll('--username', 'HG_City_Test', '--width', '960', '--height', '540')
+        }
+        cityTerrainAudit {
+            client()
+            sourceSet = sourceSets.clientTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
+            gameDirectory = layout.buildDirectory.dir('city-audit-world').get().asFile
+            systemProperty 'huntersgates.cityAudit', 'true'
+            systemProperty 'huntersgates.cityAuditSeed', providers.gradleProperty('cityAuditSeed').getOrElse('3')
+            programArguments.addAll('--username', 'HG_City_Audit', '--width', '960', '--height', '540')
         }
         configureEach {
             logLevel = org.slf4j.event.Level.INFO
@@ -174,6 +184,7 @@ def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
         // A prior successful report must never be mistaken for a crashed rerun.
         new File(directory, 'gametest-results.xml').delete()
         new File(directory, 'family-evidence.json').delete()
+        delete new File(directory, 'terrain-evidence')
         new File(directory, 'server.properties').text =
                 'server-ip=127.0.0.1\nonline-mode=false\nenable-query=false\nenable-rcon=false\n'
         if (fullPackRuntime) {
@@ -246,6 +257,30 @@ def prepareCitySmokeEnvironment = tasks.register('prepareCitySmokeEnvironment') 
 }
 
 tasks.named('runCityClientSmoke').configure { dependsOn prepareCitySmokeEnvironment }
+
+def prepareCityTerrainAuditEnvironment = tasks.register('prepareCityTerrainAuditEnvironment') {
+    group = 'verification'
+    description = 'Prepares only the disposable pair of independent city generation-order worlds.'
+    doLast {
+        if (!fullPackRuntime || !cityRuntime) throw new GradleException('City audit requires -PfullPackRuntime=true -PcityRuntime=true.')
+        def directory = layout.buildDirectory.dir('city-audit-world').get().asFile
+        delete directory
+        directory.mkdirs()
+        new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
+        lockedPack.overrides.each { name, expectedHash ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+            def source = file('../' + name)
+            def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+            if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+            def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes city audit directory.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+    }
+}
+
+tasks.named('runCityTerrainAudit').configure { dependsOn prepareCityTerrainAuditEnvironment }
 
 tasks.withType(JavaCompile).configureEach {
     dependsOn verifyPinnedDependencies

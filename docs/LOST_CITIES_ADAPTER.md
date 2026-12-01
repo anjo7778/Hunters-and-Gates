@@ -32,6 +32,11 @@ This ordering matters because native `Config.getProfileForDimension` gives a non
 
 The first-party handoff also saves whether physical cities were enabled and the immutable geometry fingerprint. A native profile name alone does not authorize generation. Missing, incompatible, quarantined, or changed geometry has no published plan and therefore yields a zero city factor.
 
+New opt-in worlds additionally use the [bounded initial terrain survey](CITY_TERRAIN_POLICY.md).
+Only sites admitted by their saved schema-2 decisions can generate physical city
+chunks. Unsuitable sites remain in the country ledger without physical admission;
+legacy schema-1 worlds retain their saved geometry and are never surveyed again.
+
 ## Generation hook and lifecycle
 
 The optional Mixin changes only this method and profile:

@@ -1,5 +1,10 @@
 # First physical country-city verification
 
+This is the historical first-generation proof. The subsequent
+[terrain policy and independent-world audit](CITY_TERRAIN_POLICY.md) adds bounded
+placement decisions; the original wet-ground seed below is now a rejection case
+for fresh worlds. Earlier saved schema-1 worlds retain their original placement.
+
 The first optional Phase 4.1 integration has passed actual Minecraft generation
 and same-world save/rejoin. This is a bounded development result for one normal
 world, not completion of the wider country terrain and transport requirements.

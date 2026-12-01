@@ -22,7 +22,8 @@ BEAMS={key for key,a in GALLERY.items() if any(s["type"]=="beam" for s in a["ope
 REQUIRED = LEGACY | {"gaster_beam","reconnected","phase_wall_passage"} | {"family_"+key for key in GALLERY} | {"firing_"+key for key in BEAMS}
 REQUIRED |= {"bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected", "npc_gaster_blaster"}
 SETTINGS_PAGES = {"settings_creation": "MASTERY", "settings_availability": "AVAILABILITY",
-                  "settings_awakening": "AWAKENING", "settings_mastery": "MASTERY", "settings_conflict": "AWAKENING"}
+                  "settings_awakening": "AWAKENING", "settings_mastery": "MASTERY", "settings_mastery_wide": "MASTERY",
+                  "settings_conflict": "AWAKENING"}
 REQUIRED |= SETTINGS_PAGES.keys()
 REQUIRED.add("npc_kinetic_release")
 COUNTRY_PAGES = {"countries_creation": "CREATION", "countries_overview": "OVERVIEW",
@@ -229,6 +230,11 @@ def verify(evidence=EVIDENCE, expected=None):
                 or capture.get("creation") is not (name == "settings_creation")
                 or capture.get("construct_kind") != -2):
             raise ValueError("World settings evidence must capture each actual native screen page.")
+    wide = screenshots["settings_mastery_wide"]
+    if (wide.get("desktop_inspector") is not True or wide.get("dense_rows") is not True
+            or type(wide.get("gui_width")) is not int or wide["gui_width"] < 600
+            or type(wide.get("gui_height")) is not int or wide["gui_height"] < 274):
+        raise ValueError("Desktop settings evidence must exercise the three-panel layout and compact rows.")
     if (screenshots["settings_creation"].get("result_status") != "draft_applied"
             or screenshots["settings_conflict"].get("result_status") != "conflict"):
         raise ValueError("World settings frames are missing the committed creation draft or rejected stale edit.")

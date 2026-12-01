@@ -9,7 +9,10 @@ public final class ClientTestEntrypoint {
     public ClientTestEntrypoint() {
         boolean powers = Boolean.getBoolean("huntersgates.clientSmoke");
         boolean cities = Boolean.getBoolean("huntersgates.citySmoke");
-        if (powers == cities) throw new IllegalStateException("Select exactly one isolated client test profile.");
-        if (cities) new RenderedCitySmoke(); else new RenderedClientSmoke();
+        boolean terrain = Boolean.getBoolean("huntersgates.cityAudit");
+        if ((powers ? 1 : 0) + (cities ? 1 : 0) + (terrain ? 1 : 0) != 1)
+            throw new IllegalStateException("Select exactly one isolated client test profile.");
+        if (terrain) new RenderedCityTerrainAudit();
+        else if (cities) new RenderedCitySmoke(); else new RenderedClientSmoke();
     }
 }

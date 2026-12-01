@@ -449,13 +449,23 @@ presentation changes require a fresh CI run; the first result is not evidence
 for an untested revision. This fixture covers one fixed-seed world and its
 rejoin, not independent generation orders or multiple seeds.
 
-Phase 4.1 remains partial: terrain suitability, foundations, coast/river and
-slope handling, representative native structure conflicts, broader city/style
-acceptance, multiple seeds and independent generation-order checks remain.
+That first proof left terrain suitability, foundations, coast/river and slope
+handling, representative native structure conflicts, broader city/style
+acceptance, multiple seeds and independent generation-order checks open.
 Connected roads, vehicle trials and rail/public transport retain the subphases
 and acceptance gates below. Hunter Society and completed Phase 3 remain in the
 active eight-mod `0.5.0-alpha.1` pack; this development integration changes no
 release or installed-pack pin.
+
+The next development increment implements a [bounded initial terrain survey](CITY_TERRAIN_POLICY.md),
+saved per-site admission and nearby relocation. Existing city worlds retain
+their saved geometry and are never surveyed again. Its native calibration and
+separate independent-world audit cover selected seeds, and the save/rejoin
+fixture now checks that terrain decisions are not recomputed. The historical
+first-generation proof above remains tied to its own source. Complete terrain
+construction, foundations, coast/river handling and broad city acceptance still
+remain Phase 4.1 requirements; the conservative survey does not guarantee a
+physical city at every logical country site.
 
 ### Modern countries, cities and transportation — accepted scope
 

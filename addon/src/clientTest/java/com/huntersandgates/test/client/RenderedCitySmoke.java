@@ -8,6 +8,7 @@ import com.huntersandgates.client.settings.PowerSettingsScreen;
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.worldgen.CitySitePlan;
+import com.huntersandgates.worldgen.CityTerrainSurvey;
 import com.huntersandgates.worldgen.WorldCityServer;
 import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;
 import com.mojang.blaze3d.platform.NativeImage;
@@ -79,7 +80,7 @@ import org.slf4j.Logger;
  */
 public final class RenderedCitySmoke {
     private static final Logger LOG = LogUtils.getLogger();
-    private static final long SEED = 4_781_901L;
+    private static final long SEED = 9L;
     private static final String WORLD = "hunters-gates-city-smoke";
     private static final CountryConfig COUNTRIES = new CountryConfig(1, 1024, 1);
     private static final int MAX_SITE_CANDIDATES = 49;
@@ -109,6 +110,8 @@ public final class RenderedCitySmoke {
     private int captureAfterFrame;
     private volatile int chunkRequests;
     private volatile CitySitePlan cityPlan;
+    private volatile CityTerrainSurvey.Result initialTerrain;
+    private volatile Map<String, Object> terrainEvidence = Map.of();
     private volatile String profile = "";
     private volatile Observer observer;
     // Immutable publications prevent report writes racing the server probes.
@@ -252,6 +255,13 @@ public final class RenderedCitySmoke {
         check(CountryServer.data(player.server).state().config().equals(COUNTRIES), "Country creation settings were not persisted");
         cityPlan = WorldCityServer.planFor(level).orElseThrow(() -> new IllegalStateException("Physical city generation is not active"));
         check(cityPlan.siteCount() == 2, "Expected one capital and one regional city site");
+        initialTerrain = WorldCityServer.terrainFor(level).orElseThrow(() -> new IllegalStateException("Fresh city world has no saved terrain survey"));
+        check(initialTerrain.admittedSiteCount() == 2, "Both fixed smoke sites must be admitted naturally by the terrain survey");
+        var diagnostics = WorldCityServer.terrainDiagnosticsFor(level).orElseThrow(() -> new IllegalStateException("Fresh city creation did not sample terrain"));
+        terrainEvidence = Map.of("policy_version", CityTerrainSurvey.POLICY_VERSION, "seed", initialTerrain.seed(),
+                "fingerprint", initialTerrain.fingerprint(), "decisions", initialTerrain.decisions(),
+                "countries", initialTerrain.countries(), "sampled_coordinates", initialTerrain.sampledCoordinates(),
+                "sampler_diagnostics", diagnostics);
         profile = LostCitiesIntegration.selectedProfile(level);
         check(LostCitiesIntegration.PROFILE.equals(profile), "The actual native Lost Cities profile is not selected: " + profile);
         for (var site : cityPlan.sites()) {
@@ -333,11 +343,17 @@ public final class RenderedCitySmoke {
         check(profile.equals(LostCitiesIntegration.selectedProfile(level)), "The saved native city profile changed after rejoin");
         check(cityPlan.fingerprint().equals(reopened.fingerprint()) && cityPlan.sites().equals(reopened.sites()),
                 "City geometry changed after rejoin");
+        var restoredTerrain = WorldCityServer.terrainFor(level).orElseThrow(() -> new IllegalStateException("Saved terrain decisions vanished after rejoin"));
+        check(initialTerrain.fingerprint().equals(restoredTerrain.fingerprint())
+                        && initialTerrain.decisions().equals(restoredTerrain.decisions())
+                        && WorldCityServer.terrainDiagnosticsFor(level).isEmpty(),
+                "Saved terrain decisions changed or terrain was resampled on rejoin");
         player.setGameMode(GameType.SPECTATOR);
         level.setDayTime(6000);
         rejoinEvidence = Map.of("profile_unchanged", true, "geometry_unchanged", true, "hashes_unchanged", false,
                 "profile", LostCitiesIntegration.selectedProfile(level), "plan_fingerprint", reopened.fingerprint(),
-                "hashes", Map.of(), "world_folder", savedWorldFolder);
+                "hashes", Map.of(), "world_folder", savedWorldFolder,
+                "terrain_unchanged", true, "terrain_fingerprint", restoredTerrain.fingerprint(), "terrain_resampled", false);
         reloading = false;
     }
 
@@ -358,7 +374,8 @@ public final class RenderedCitySmoke {
         rejoinEvidence = Map.of("profile_unchanged", true, "geometry_unchanged", true, "hashes_unchanged", complete,
                 "profile", LostCitiesIntegration.selectedProfile(level),
                 "plan_fingerprint", WorldCityServer.planFor(level).orElseThrow().fingerprint(),
-                "hashes", Map.copyOf(reopenedHashes), "world_folder", savedWorldFolder);
+                "hashes", Map.copyOf(reopenedHashes), "world_folder", savedWorldFolder,
+                "terrain_unchanged", true, "terrain_fingerprint", initialTerrain.fingerprint(), "terrain_resampled", false);
         return complete;
     }
 
@@ -758,6 +775,7 @@ public final class RenderedCitySmoke {
             Map<String, Object> cities = new LinkedHashMap<>();
             cities.put("profile", profile); cities.put("plan_fingerprint", cityPlan == null ? "" : cityPlan.fingerprint());
             cities.put("sites", siteEvidence); cities.put("outside", outsideEvidence); cities.put("rejoin", rejoinEvidence);
+            cities.put("terrain", terrainEvidence);
             evidence.put("cities", cities); evidence.put("checks", List.copyOf(passed)); evidence.put("screenshots", Map.copyOf(screenshots));
             if (current != null) evidence.put("current_step", current.name());
             if (error != null) evidence.put("error", error);

@@ -63,6 +63,20 @@ native routing regression rejects foreign/missing/non-extension metadata and
 proves the default NPC action/movement permissions remain denied.
 See the [source-specific receipt](verification/shared-api-beda457.json).
 
+## Verified opposing-player fixture follow-up
+
+`d1f310fce75fb7b3fd05280734c427ca1fca303a` delivers test-only
+`FamilyGameTestProbe.opposingPlayers(ability)` (default false) and
+`cleanup(Context)` (once per case). Opted-in player kits enter a serialized
+native PvP batch. Actual Survival login, 65 real startup ticks, enabled/disabled
+native targeting, real single-caster payment and exact policy restoration are
+covered. No production target override or server configuration file changes.
+All 438 full and 238 absent-Society native cases pass; all four source sets
+compile and the 200 existing JVM tests remain green. The Forms lane must still
+consume this source and verify its real two-caster Sealing scenarios.
+See [source-specific receipt](verification/shared-pvp-d1f310f.json) and the
+[fixture concurrency/lifecycle contract](POWER_FAMILY_EXTENSION_API.md).
+
 ## Shared requests awaiting implementation and acceptance
 
 These are reviewed requirements and dependencies, not delivered capabilities.

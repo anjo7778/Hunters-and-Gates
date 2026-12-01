@@ -4,7 +4,9 @@ package com.huntersandgates.test.client.extensions;
 public final class GeneratedFamilyClientProbes {
     private GeneratedFamilyClientProbes() {}
     public static java.util.List<FamilyClientProbe> create() {
-        return java.util.List.of();
+        return java.util.List.of(
+                scoped("sans", new com.huntersandgates.families.sans.clienttest.SansCastClientProbe())
+        );
     }
     private static <T extends FamilyClientProbe> T scoped(String family,T provider) {
         if (!family.equals(provider.familyId())) throw new IllegalArgumentException("Provider family differs from its authored namespace");

@@ -17,5 +17,7 @@
     "restricted": true,
     "default_availability": "player_exclusive",
     "rarity": "restricted"
-  }
+  },
+  "module_provider": "com.huntersandgates.families.sans.SansModule",
+  "client_test_provider": "com.huntersandgates.families.sans.clienttest.SansCastClientProbe"
 }

@@ -414,18 +414,13 @@ public final class PowerSettingsScreen extends Screen {
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        // Screen.render invokes renderBackground before its widgets. Paint AFTER
-        // the vanilla blur/dim pass so the header and panel chrome stay sharp.
+        // Opaque dashboard surface: no world blur or fractional GUI transform.
         CivicTheme.background(g,width,height);
         String state = isCreationDraft() ? "New world setup" : revision < 0 ? "Requesting server settings"
                 : (canEdit ? "World owner" : "Read-only: world-owner editing") + "  |  Revision " + revision;
         if (draft != null && !draft.equals(baseline)) state += "  |  Unapplied changes";
         CivicTheme.header(g,font,layout.left,3,layout.width,"HUNTERS & GATES SETTINGS",state);
-        if (layout.wide) {
-            frame(g, layout.left, layout.bodyTop, layout.navWidth, layout.bottom - layout.bodyTop, 0xF92C3849, 0xF9111926, EDGE, true);
-            line(g, "WORLD SETTINGS", layout.left + 8, layout.bodyTop + 10, layout.navWidth - 16, BLUE);
-
-        }
+        CivicTheme.tabBar(g,layout.tabs);
         frame(g, layout.bodyX, layout.bodyTop, layout.bodyWidth, layout.bottom - layout.bodyTop, 0xFC243346, 0xFC111C2A, EDGE, true);
         line(g, page.title, layout.bodyX + 9, layout.bodyTop + 6, layout.bodyWidth - 18, TEXT);
         if (layout.description) line(g, page.description, layout.bodyX + 9, layout.bodyTop + 17, layout.bodyWidth - 18, MUTED);
@@ -696,11 +691,11 @@ public final class PowerSettingsScreen extends Screen {
             int color = active || selected ? TEXT : MUTED;
             if (!titleButton || lit) CivicTheme.action(g,x,y,w,h,active,selected,isHoveredOrFocused()||this==apply,navigation);
             if (titleButton) line(g, getMessage().getString(), x + 3, y + (h - 9) / 2, w - 6, color);
-            else if (navigation && h >= 22) {
-                int inset = layout.wide && navIcon >= 0 ? 24 : 0;
+            else if (navigation) {
+                int inset = 0;
                 if (inset > 0) navigationIcon(g, navIcon, x + 5, y + (h - 16) / 2, selected ? 0xFFBCE6FF : 0xFFBAC9DA);
                 var lines = font.split(getMessage(), Math.max(1, w - 10 - inset));
-                int n = Math.min(2, lines.size());
+                int n = Math.min(h>=20?2:1, lines.size());
                 int y0 = y + (h - n * 10) / 2 + 1;
                 for (int i = 0; i < n; i++) g.drawString(font, lines.get(i),
                         x + inset + (w - inset - font.width(lines.get(i))) / 2, y0 + 10 * i, color, false);

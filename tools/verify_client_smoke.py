@@ -36,7 +36,8 @@ SOCIETY_PAGES = {"society_overview": "OVERVIEW", "society_hunters": "HUNTERS", "
                  "society_services": "SERVICES", "society_quote": "SERVICES", "society_settings": "SETTINGS",
                  "society_conflict": "SETTINGS", "society_rejoined_claim": "MARKET", "society_overview_wide": "OVERVIEW"}
 REQUIRED |= SOCIETY_PAGES.keys()
-REQUIRED |= {"hunter_tablet_home", "hunter_tablet_home_wide"}
+FLAT_DASHBOARDS = set(SETTINGS_PAGES) | set(COUNTRY_PAGES) | set(SOCIETY_PAGES) | {"hunter_tablet_home", "hunter_tablet_home_wide"}
+REQUIRED |= FLAT_DASHBOARDS
 REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
              "native_registered_nameplates", "native_registered_roster",
              "native_registered_roster_wide", "native_registered_roster_full_size", "native_registered_roster_original_default",
@@ -113,7 +114,17 @@ def verify(evidence=EVIDENCE, expected=None):
         if hashlib.sha256(data).hexdigest() != entry.get("sha256"):
             raise ValueError("Client screenshot does not match its recorded hash.")
         width, height = struct.unpack(">II", data[16:24])
-        if (width, height) != (entry.get("width"), entry.get("height")) or width < 640 or height < 360 or entry.get("sampled_colors", 0) <= 32:
+        if (width, height) != (entry.get("width"), entry.get("height")) or width < 640 or height < 360:
+            raise ValueError("Blank or inconsistent framebuffer capture.")
+        colors = entry.get("sampled_colors")
+        if name in FLAT_DASHBOARDS:
+            cells, rows, columns = (entry.get("dashboard_contrast_"+key) for key in ("cells", "rows", "columns"))
+            if (type(colors) is not int or colors < 5
+                    or any(type(value) is not int for value in (cells, rows, columns))
+                    or not 6 <= cells <= 48 or not 2 <= rows <= 6 or not 2 <= columns <= 8
+                    or cells > rows * columns or cells < max(rows, columns)):
+                raise ValueError("Blank or inconsistent dashboard framebuffer capture: "+name)
+        elif type(colors) is not int or colors <= 32:
             raise ValueError("Blank or inconsistent framebuffer capture.")
     required_checks = {
         "unawakened command rejects assignment", "native skills synchronize before System unlock",

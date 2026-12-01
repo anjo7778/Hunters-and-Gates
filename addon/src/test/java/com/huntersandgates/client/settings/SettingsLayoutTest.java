@@ -19,10 +19,10 @@ final class SettingsLayoutTest {
             for (int i=0;i<(creation?4:5);i++) {
                 assertTrue(l.navButtonWidth(i) > 0 && l.navX(i) >= l.left, label);
                 assertTrue(l.navX(i)+l.navButtonWidth(i) <= l.left+l.width, label);
-                assertTrue(l.navY(i)+l.navButtonHeight() <= (l.wide?l.bottom:l.bodyTop), label);
+                assertTrue(l.navY(i)+l.navButtonHeight() <= l.bodyTop, label);
             }
             if(l.wide) {
-                assertTrue(l.left+l.navWidth<l.bodyX, label);
+                assertEquals(l.left,l.bodyX,label);
                 assertTrue(l.bodyX+l.bodyWidth<l.detailX, label);
                 assertEquals(l.left+l.width,l.detailX+l.detailWidth,label);
                 assertTrue(l.bodyTop+184 <= l.bottom,label);
@@ -34,7 +34,8 @@ final class SettingsLayoutTest {
         var desktop = new SettingsLayout(836,470,false,true);
         var compact = new SettingsLayout(426,240,false,true);
         assertTrue(desktop.wide);
-        assertEquals(1,desktop.navColumns);
+        assertEquals(5,desktop.navColumns);
+        assertEquals(1,desktop.navRows);
         assertTrue(desktop.banner);
         assertFalse(compact.wide);
         assertEquals(2,compact.navRows);

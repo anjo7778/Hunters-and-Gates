@@ -41,6 +41,9 @@ final class CivicTheme {
         g.fill(x+1,y+1,x+w-1,y+18,CivicStyle.HEADER);
         line(g,f,title,x+7,y+6,w-14,BLUE);
     }
+    static void tabBar(GuiGraphics g,CivicTabs tabs){
+        surface(g,tabs.left,CivicTabs.TOP-2,tabs.width,tabs.bottom()-CivicTabs.TOP+4,CivicStyle.HEADER,CivicStyle.EDGE);
+    }
     static void action(GuiGraphics g,int x,int y,int w,int h,boolean active,boolean selected,boolean hover,boolean tab){
         var paint=CivicStyle.action(active,selected,hover,tab);
         surface(g,x,y,w,h,paint.surface(),paint.edge());

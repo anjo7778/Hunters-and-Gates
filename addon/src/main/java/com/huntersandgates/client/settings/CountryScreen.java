@@ -112,7 +112,7 @@ public final class CountryScreen extends Screen {
                     page = value; pageIndex = 0; rebuildWidgets();
                 }).bounds(left + value.ordinal() * (tabWidth + 4), 40, tabWidth, 20)
                         .icon(value.ordinal() == 0 ? 0 : value.ordinal() == 1 ? 2 : value.ordinal() == 2 ? 1 : value.ordinal() == 3 ? 5 : 7)
-                        .selected(value == page).build();
+                        .selected(value == page).tab().build();
                 button.active = value != page;
                 addRenderableWidget(button);
             }
@@ -340,6 +340,7 @@ public final class CountryScreen extends Screen {
         else if (!snapshot.healthy() || snapshot.player() == null) subtitle = "Country records are unavailable";
         else subtitle = "Nationality: " + countryName(snapshot.player().nationality()) + " • Residence: " + countryName(snapshot.player().residence());
         CivicTheme.header(graphics, font, layout.left, 4, layout.width, "COUNTRIES • HUNTERS & GATES", subtitle);
+        if(!isCreationDraft())CivicTheme.surface(graphics,layout.left,38,layout.width,24,CivicStyle.HEADER,CivicStyle.EDGE);
         int top = isCreationDraft() ? 48 : 92;
         CivicTheme.panel(graphics, layout.bodyX, top, layout.bodyWidth, layout.bottom - top, false);
         if (layout.wide) {

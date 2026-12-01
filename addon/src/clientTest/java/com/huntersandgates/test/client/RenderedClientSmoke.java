@@ -1701,15 +1701,46 @@ public final class RenderedClientSmoke {
             Files.createDirectories(output);
             String name = captureName;
             try (NativeImage image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
+                // A deliberately limited dashboard palette is not a blank frame.
+                // Use spatial contrast for our opaque, flat screens; preserve
+                // the existing >32-color guard for every world and donor capture.
+                boolean flatDashboard=guiCapture&&!isNativeHubScreen();
                 Set<Integer> colors = new HashSet<>();
-                for (int y = 0; y < image.getHeight(); y += 11) for (int x = 0; x < image.getWidth(); x += 11) colors.add(image.getPixelRGBA(x, y));
-                check(image.getWidth() >= 640 && image.getHeight() >= 360 && colors.size() > 32, "Framebuffer is too small or blank");
+                int stride=flatDashboard?2:11;
+                int[] minimum=new int[48],maximum=new int[48];
+                java.util.Arrays.fill(minimum,255);
+                for (int y=0;y<image.getHeight();y+=stride) for(int x=0;x<image.getWidth();x+=stride){
+                    int pixel=image.getPixelRGBA(x,y);
+                    colors.add(pixel&0xffffff);
+                    if(flatDashboard){
+                        int luma=(299*(pixel&255)+587*((pixel>>>8)&255)+114*((pixel>>>16)&255))/1000;
+                        int cell=Math.min(5,y*6/image.getHeight())*8+Math.min(7,x*8/image.getWidth());
+                        minimum[cell]=Math.min(minimum[cell],luma);
+                        maximum[cell]=Math.max(maximum[cell],luma);
+                    }
+                }
+                int contrastCells=0,contrastRows=0,contrastColumns=0;
+                for(int i=0;i<48;i++)if(maximum[i]-minimum[i]>=48){
+                    contrastCells++;contrastRows|=1<<(i/8);contrastColumns|=1<<(i%8);
+                }
+                int activeRows=Integer.bitCount(contrastRows),activeColumns=Integer.bitCount(contrastColumns);
+                // Retain the actual failed framebuffer for debugging instead of
+                // losing the only visual evidence when the assertion fails.
                 image.writeToFile(output.resolve(name + ".png"));
+                check(image.getWidth()>=640&&image.getHeight()>=360&&
+                        (flatDashboard?colors.size()>=5&&contrastCells>=6&&activeRows>=2&&activeColumns>=2:colors.size()>32),
+                        "Framebuffer is too small or blank: "+name+" colors="+colors.size()+" contrastCells="+contrastCells
+                                +" rows="+activeRows+" columns="+activeColumns);
                 Map<String, Object> capture = new LinkedHashMap<>();
                 capture.put("filename", name + ".png");
                 capture.put("width", image.getWidth());
                 capture.put("height", image.getHeight());
                 capture.put("sampled_colors", colors.size());
+                if(flatDashboard){
+                    capture.put("dashboard_contrast_cells",contrastCells);
+                    capture.put("dashboard_contrast_rows",activeRows);
+                    capture.put("dashboard_contrast_columns",activeColumns);
+                }
                 if (mc.player != null) capture.put("client_actor_scale", mc.player.getAttributeValue(Attributes.SCALE));
                 capture.put("world_frame", worldFrames);
                 capture.put("construct_kind", captureKind);

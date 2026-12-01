@@ -36,6 +36,7 @@ public final class SocietyScreen extends Screen {
     private EditBox input;
     private Component hoveredRowTitle;
     private CivicLayout layout;
+    private CivicTabs tabs;
     private String query = "";
     private Row inspected;
     public boolean hasDesktopSidebar() { return layout != null && layout.wide; }
@@ -54,22 +55,19 @@ public final class SocietyScreen extends Screen {
     public int rowItemHeight() { return rows == null ? MIN_ROW_HEIGHT : rows.rowItemHeight(); }
 
     @Override protected void init() {
-        layout = new CivicLayout(width,height,true,79);
+        layout = new CivicLayout(width,height,true,79,16,false);
         int contentWidth=layout.width,left=layout.left;
-        int tabWidth=(contentWidth-12)/4;
-        int navStep=Math.min(28, Math.max(22,(layout.bottom-56)/8));
+        tabs=new CivicTabs(left,contentWidth,Page.values().length,Math.max(72,(contentWidth-12)/4>=72?72:60));
         for (Page choice : Page.values()) {
-            int navX=layout.wide?left+5:left+(choice.ordinal()%4)*(tabWidth+4);
-            int navY=layout.wide?53+choice.ordinal()*navStep:40+(choice.ordinal()/4)*23;
-            int navW=layout.wide?layout.railWidth-10:tabWidth;
+            int navX=tabs.x(choice.ordinal()),navY=tabs.y(choice.ordinal()),navW=tabs.width(choice.ordinal());
             var button=addRenderableWidget(CivicTheme.button(Component.literal(choice.label()), ignored -> {
                 page=choice;offset=0;snapshot=null;query="";inspected=null;rebuildWidgets();SocietyClient.request(this,"read","","");
-            }).bounds(navX,navY,navW,layout.wide?navStep-3:20).icon(choice.ordinal()).selected(choice==page).tab().build());
+            }).bounds(navX,navY,navW,CivicTabs.HEIGHT).selected(choice==page).tab().build());
             button.active=choice!=page&&!pending;
         }
-        int filterY=layout.wide?43:height-72;
+        int filterY=layout.wide?tabs.bodyTop()+4:height-72;
         metrics=layout.wide&&page==Page.OVERVIEW?SocietyDashboard.from(snapshot):null;
-        int listTop=layout.wide?67+(metrics==null?0:47):88;
+        int listTop=layout.wide?filterY+24+(metrics==null?0:47):tabs.bodyTop()+4;
         int bodyWidth=layout.bodyWidth-6,bodyX=layout.bodyX+3;
         int textWidth=Math.max(1,bodyWidth-18-14);
         int actionColumns=Math.max(1,Math.min(4,textWidth/88));
@@ -144,11 +142,10 @@ public final class SocietyScreen extends Screen {
         String subtitle=snapshot==null?"Loading authenticated records":page.label()+"  •  Society day "+snapshot.cycle()
                 +"  •  "+(snapshot.healthy()?"Connected":"Unavailable");
         CivicTheme.header(graphics,font,layout.left,4,layout.width,"HUNTER SOCIETY • HUNTERS & GATES",subtitle);
-        int top=layout.wide?39:84;
+        CivicTheme.tabBar(graphics,tabs);
+        int top=tabs.bodyTop();
         CivicTheme.panel(graphics,layout.bodyX,top,layout.bodyWidth,layout.bottom-top,false);
         if(layout.wide){
-            CivicTheme.panel(graphics,layout.left,39,layout.railWidth,layout.bottom-39,false);
-            CivicTheme.line(graphics,font,"SOCIETY NETWORK",layout.left+6,43,layout.railWidth-12,CivicTheme.BLUE);
             if(metrics!=null)renderDashboardMetrics(graphics);
             renderInspector(graphics);
         }
@@ -160,11 +157,11 @@ public final class SocietyScreen extends Screen {
         int[] types={1,0,2,5};
         for(int i=0;i<4;i++){
             int xx=x+i*span/4,ww=x+(i+1)*span/4-4-xx;
-            CivicTheme.metric(g,font,xx,66,ww,40,labels[i],String.format(java.util.Locale.ROOT,"%,d",values[i]),types[i],CivicTheme.TEXT);
+            CivicTheme.metric(g,font,xx,tabs.bodyTop()+27,ww,40,labels[i],String.format(java.util.Locale.ROOT,"%,d",values[i]),types[i],CivicTheme.TEXT);
         }
     }
     private void renderInspector(GuiGraphics g){
-        int x=layout.detailX,y=39,w=layout.detailWidth,h=layout.bottom-y;
+        int x=layout.detailX,y=tabs.bodyTop(),w=layout.detailWidth,h=layout.bottom-y;
         CivicTheme.panel(g,x,y,w,h,false);
         CivicTheme.section(g,font,"PUBLIC RECORDS",x,y,w);
         if(snapshot==null){CivicTheme.line(g,font,"Requesting records...",x+7,y+25,w-14,CivicTheme.MUTED);return;}

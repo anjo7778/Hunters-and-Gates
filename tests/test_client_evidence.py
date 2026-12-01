@@ -156,6 +156,9 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
                 "client_actor_scale":2 if name in {"family_titan_1","family_titan_authority"} else 1,
                 "sampled_colors": 120, "sha256": hashlib.sha256(data).hexdigest()}
+            if name in client.FLAT_DASHBOARDS:
+                self.result["screenshots"][name].update({"dashboard_contrast_cells": 24,
+                    "dashboard_contrast_rows": 6, "dashboard_contrast_columns": 8})
         for key in client.BEAMS:
             ability=client.GALLERY[key]
             step=next(s for s in ability["operators"] if s["type"]=="beam")
@@ -293,6 +296,25 @@ class ClientEvidenceTests(unittest.TestCase):
             self.save()
             with self.subTest(field=field), self.assertRaisesRegex(ValueError,"firing-stage beam frame"):
                 client.verify(self.evidence,"abc123")
+
+    def test_flat_dashboard_uses_spatial_contrast_not_world_color_count(self):
+        good=deepcopy(self.result)
+        self.result["screenshots"]["settings_creation"]["sampled_colors"]=8
+        self.save()
+        self.assertEqual(client.verify(self.evidence,"abc123")["status"],"passed")
+        for field,value in (("sampled_colors",1),("dashboard_contrast_cells",1),
+                            ("dashboard_contrast_rows",1),("dashboard_contrast_columns",1),
+                            ("dashboard_contrast_cells",49),("dashboard_contrast_rows",True)):
+            self.result=deepcopy(good)
+            self.result["screenshots"]["settings_creation"][field]=value
+            self.save()
+            with self.subTest(field=field,value=value),self.assertRaisesRegex(ValueError,"dashboard framebuffer"):
+                client.verify(self.evidence,"abc123")
+        self.result=deepcopy(good)
+        self.result["screenshots"]["gaster_blaster"]["sampled_colors"]=8
+        self.save()
+        with self.assertRaisesRegex(ValueError,"framebuffer"):
+            client.verify(self.evidence,"abc123")
 
     def test_altered_image_and_unexpected_path_are_rejected(self):
         path = self.evidence / "gaster_blaster.png"

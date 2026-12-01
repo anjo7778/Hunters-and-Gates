@@ -440,6 +440,7 @@ inspired by the setting, not a replay of the manhwa storyline.
 | 3.16.7 | Autonomous Association/government decisions, international cooperation, summits and national/international tournaments |
 | 3.16.8 | Dynamic public news, interviews, breaking reports, archives, rankings, legendary achievements and historical/generational change |
 | 3.16.9 | World-creation controls, migration, privacy, stable persistence, bounded offscreen simulation and exact-source acceptance |
+| 3.16.10 | Advanced autonomous raid and tactical simulation: contextual risk, preparation, encounters, individual capabilities, rescue/retreat, physical/offscreen handoff and conserved outcomes |
 
 #### Original world generation and persistent identity
 
@@ -611,6 +612,248 @@ rendered clients against their authoritative server state. Physical facilities
 and transport retain their separate Phase 4 acceptance gates. Promote
 through the existing exact-source, native, rendered-client, compatibility
 and release gates; no roadmap entry alone counts as implementation.
+
+
+#### Phase 3.16.10 — Advanced Autonomous Raid and Tactical Simulation (planned)
+
+Expand native raid resolution into bounded expedition/encounter simulation for
+unloaded operations and improve corresponding loaded NPC tactics. This is a
+functional expansion of the existing Hunter Society, not a new population,
+combat engine, dungeon generator or reward economy. See the preserved native
+baseline in [NATIVE_ENCOUNTER_BALANCE.md](NATIVE_ENCOUNTER_BALANCE.md) and
+[NPC_COMBAT_INTEGRATION.md](NPC_COMBAT_INTEGRATION.md). The currently released
+native team-power checks remain in effect until a compatible replacement passes
+all gates. Do not present this specification as existing gameplay.
+
+| Lane | Scope |
+|---|---|
+| 3.16.10a | Audit native raid entry, independent/guild team selection, gate ownership, deployment, completion/failure, physical instance and reward hooks; define single authoritative operation lifecycle |
+| 3.16.10b | Hunter capability and role model, enemy/environment profiles, uncertain scouting and contextual raid risk; replace sum-of-power dominance |
+| 3.16.10c | Autonomous recruitment, leader/role assignment, planning, supplies, preparation, access, travel and support contracts |
+| 3.16.10d | Deterministic bounded encounter simulation with individual decisions, ability synergy, resource/condition tracking, enemy tactics and boss phases |
+| 3.16.10e | Adaptation, morale, communication, rest, withdrawal, casualty recovery, rescue, reinforcements, gate-break and partial/failed outcomes |
+| 3.16.10f | Single-authority physical/offscreen transitions, persistence, replay-safe native settlement, observed reports and UI exposure |
+| 3.16.10g | Comparative balance, scripted scenario tests, actual native/live combat checks, long-run population and performance acceptance |
+
+**Strength assessment, not a universal power threshold.**
+
+- Preserve Hunter ranks, registered assessments, existing gate threat/rank API,
+  innate power, fixed human potential and the unique player's System. Keep
+  numeric power and optional combined strength as approximate planning,
+  balancing and legacy compatibility statistics, not the sole determinant of
+  success. Neither an A-rank label nor a large sum of weak participants proves
+  the ability to defeat a particular enemy.
+- Audit every native hard team-power gate and downstream consumer before
+  changing it. Replace hard aggregate-power requirements in supported raids
+  with contextual risk assessment and lawful, configurable Association/guild
+  admission rules. Preserve genuine ownership, licensing, gate availability,
+  party limits, equipment/readiness and other verified native safety contracts.
+  Do not bypass native authorization or silently weaken unsupported encounters.
+  Dangerous legal raids may proceed with explicit warnings/appropriate informed
+  decisions; NPCs consider personal risk and may refuse a plan.
+- Permit viable solos, unconventional squads and specialized teams; never
+  require a tanker/healer or a fixed number of every class universally.
+  A powerful solo hunter may outperform an uncoordinated group; a weaker team
+  with the right counters may outperform a numerically stronger team. Do not
+  guarantee the weaker team wins or scale enemies to the player.
+- Estimate risk from individual offense, defense, speed, perception, endurance,
+  range, mobility, control, support, training, combat experience, available
+  power-family abilities/mastery, equipment quality/durability and condition.
+  Derive capabilities from authoritative native data and reviewed ability
+  metadata, not a duplicate RPG stat allocation or XP system. Distinguish
+  approximate intelligence from actual private combat capability. Native NPC
+  fatigue, cooldowns and existing resources remain authoritative; do not invent
+  a second NPC mana pool. Assess survivability, objectives and ability matchups
+  separately from damage output. Return explainable risk bands and uncertainty,
+  rather than false exact success percentages from incomplete intelligence.
+- Enemy profiles use actual registered gate/monster content: anatomy, attacks,
+  defenses, armor, resistances/weaknesses, mobility, range, senses, crowd
+  behavior, regeneration, summons, threat targeting and boss phases where
+  supported. Environmental profiles account for layout/choke points, cover,
+  visibility, hazards, isolation, escape routes and objective deadlines. Use
+  reviewed data adapters for real content; unknown mechanics are explicitly
+  unsupported or conservatively approximated, never silently treated as a
+  verified physical encounter. Phase 6 owns new gates/monsters/boss content.
+
+**Autonomous expedition preparation and command.**
+
+- Discover or receive legitimate gate reports; verify ownership/permits and
+  reserve exactly one existing operation. Scout and identify threat estimates,
+  enemy types, environmental conditions and possible escape routes; intelligence
+  can be incomplete, outdated or wrong. Only lawful observed discoveries
+  become public. Hidden boss traits and undiscovered locations are not
+  automatically revealed through the tablet or used as omniscient NPC knowledge.
+- Recruit available independent/guild hunters by fit, contracts, finances,
+  residence/travel eligibility, prior teamwork, risk appetite, goals, fatigue,
+  injuries and resources. Respect current commitments; no duplicate concurrent
+  deployments, forced recruits or fictitious availability. Select a capable
+  leader, deputy and mission-dependent combat, reconnaissance, support,
+  extraction and reserve assignments. Roles are tactical, not new permanent
+  classes; a hunter may cover several when their actual abilities allow it.
+- Compare candidate strategies and risk/expected cost rather than always
+  selecting highest total power. Use personality, caution, ambition,
+  confidence, leadership, reputation, relationships, communication and trust
+  to shape choices; do not force irrational suicidal behavior or unavoidable
+  scripted betrayals. Reserve actual owned gear, consumables, budget, transport
+  and optional medical/support contracts. Purchase only available finite stock
+  through the existing economy. Phase 4 physical travel/gate access is a
+  dependency; abstract travel must honor distance, access and elapsed world
+  time without teleporting a physical hunter or forcing chunks.
+- Persist a mission plan: objective, operation/gate ID, participant IDs, roles,
+  strategy, known intel, risk limits, planned supplies, reserves, evacuation
+  route and fallback leader. Plans may be revised by actual decisions after
+  new information. Unavailable supplies or recruits can delay, resize or
+  cancel a plan without granting rewards.
+
+**Encounter-by-encounter simulation.**
+
+Use a persistent expedition state machine, for example: discovered -> planning
+-> assembly/travel -> entry -> exploration/scouting -> encounter -> reassessment
+-> boss/objective -> extraction -> settlement/recovery. Retreat, rescue,
+reinforcement, abandonment, gate break, death and cancellation are explicit
+branches rather than automatic success/failure flags. Consume real world time
+and finite actions/resources; multiple encounters may take multiple native
+cycles. Supported gates need a shared content descriptor for encounter groups,
+boss/objective requirements and relevant environment, not an invented live
+Minecraft dungeon layout. Seed abstract scenario generation by stable world
+and operation identities, and persist generated scenario/progress. Real
+physical instance geometry, enemies and observed results take precedence
+whenever the native instance is authoritative.
+
+- Resolve combat in bounded turns or tactical phases, not one total-power
+  comparison and not a full per-tick physics/animation simulation. Track
+  individual positions/zones (front, backline, cover, flank, separation),
+  target, health, condition, fatigue, cooldowns, ammunition/consumables,
+  equipment wear and status effects as supported by authoritative data.
+  Apply the actual ability's capability, cost, cooldown, target constraints,
+  effect/duration, mastery and matchup tags. Reuse the loaded combat decision
+  policy and common effect metadata where possible; abstract outcomes must
+  not execute physical-only world effects or pretend to have played animations.
+- Choose actions by current threat, role, objectives, visible intel, available
+  resources and tactical situation: scout, attack, defend, dodge, interrupt,
+  draw aggro, protect an ally, heal, shield, support, cleanse, reposition,
+  focus fire, kite, crowd control, disengage or recover. Do not implement a
+  separate set of unrestricted powers; only the hunter's earned abilities
+  and compatible native equipment/actions may contribute. Area effects,
+  immunities, range, friendly protection and target eligibility remain
+  respected. Utility, support and defensive abilities matter alongside DPS.
+- Enemies make bounded choices consistent with their actual traits and phase:
+  pressure exposed hunters, counter repeated tactics, swarm, disengage,
+  ambush or use supported special mechanics. Terrain and objectives change
+  action utility. Simulate relevant encounters in sequence, with health,
+  fatigue, damage, broken gear, consumables, deaths and elapsed time carried
+  forward. No free full recovery between fights; rest costs time and cannot
+  be performed when unsafe. No generic instant boss victory from rank,
+  arbitrary superiority bonuses or endless damage sponge fights.
+- Teamwork can improve protection, communication, timing and combo
+  effectiveness, and rivalries/poor leadership can impair coordination.
+  Model morale from danger, casualties, experience and leadership, with
+  bounded effects; individuals may warn allies, break formation, refuse an
+  order, protect a teammate or retreat. A lost leader triggers actual deputy
+  succession or disorganization, not automatic party annihilation.
+- After an encounter, reassess remaining supplies, injuries, opponent intel,
+  fatigue, morale, escape options, gate stability and mission progress.
+  Permit continuing, changing formations, retreating, resting, using support
+  items, abandoning an optional objective, requesting aid or evacuating a
+  casualty. Requests create actual eligible/resourced rescue or reinforcement
+  commitments with communication/travel time; aid is not guaranteed to arrive.
+  No unlimited rescues, repeated heal loops or unexplained instant extraction.
+
+**Outcomes, consequence chains and authority.**
+
+- Distinguish completed objective, verified clear, partial progress, orderly
+  retreat, emergency extraction, failed raid, cancellation, missing/rescued
+  hunters and casualties. A boss defeat is a gate clear only when the native
+  objective/completion contract says so. Support incapacitation or lasting
+  injury only through compatible condition/recovery rules; preserve existing
+  mortality policy. Fatalities, recovery, lost/retained gear, outstanding
+  expenses, salvage and rescue outcomes must follow committed events.
+- Integrate gate deadlines, break risk, rescue requests, containment and
+  civilian emergencies with the existing gate and civic authority, and
+  Phase 4's future physical emergency response. Only committed operations
+  may generate guild financial consequences, succession, fame, investigation,
+  insurance or news. Optional investigations after failure and debriefs
+  should attribute actual known decisions and outcomes, not fabricate guilt
+  or publish secret powers. No rewards for cancelled/aborted activities
+  beyond verified eligible partial-work rules.
+- Preserve native party, deployment, hunter, guild, inventory, gate,
+  progression and completion/failure owners. One stable operation ID plus
+  sequenced encounter/action/settlement IDs; persist random state or
+  deterministic event keys, participant reservations, pending actions,
+  consumption, recovery, partial loot and completion state. Replaying a
+  tick, callback, save or reconnect must not spend supplies twice, reroll
+  casualties, respawn a defeated boss, duplicate items, pay rewards twice
+  or create extra XP/levels. Keep the existing native historical/reward
+  contracts for successful and failed raids and explicitly migrate/reconcile
+  any changed partial-outcome contract. Use finite owned inventory/treasury
+  and native loot tables, not parallel item/gold/XP systems.
+- While an operation is abstract, advance only its authoritative saved
+  expedition state. When actual live combat is active, the native physical
+  dungeon/AI owns encounters and commits observed events; abstract resolution
+  cannot run concurrently or overwrite physical casualties/loot. Define a
+  verified handoff at supported safe checkpoints, preserving participant
+  identity, enemies/objectives, current condition, costs, loot and remaining
+  time. If equivalent physical materialization or reconciliation is not
+  supported, defer the transition or keep that operation in its existing
+  native authoritative mode; never generate a second copy or invent a
+  precise physical scene from an abstract summary. Player joins/leaves,
+  unloading, death, disconnect and save/reload must not reset the operation
+  or resurrect someone. No forced chunks or simulation while the
+  singleplayer world is closed.
+- Extend existing Guild, Operations, Emergency, Hunter, Association, News
+  and Tablet views with authorized scout reports, role composition, known
+  strengths/weaknesses, risk and confidence, planned supplies, raid phase,
+  elapsed time, distress/rescue requests, casualties, retreat/clear outcome
+  and debrief. Provide inspectable reasons for recruitment, risk rejection
+  and major tactical decisions where appropriate. Public data is limited
+  to disclosed reports/registered information; private potential, personal
+  powers, secret intel and unique System data stay protected. Debug tools
+  may expose diagnostic state only to authorized owners; not a second
+  transaction/command authority.
+
+**Performance, sequencing and acceptance.**
+
+Implement incrementally: audit and deterministic scenario model; preparation
+and contextual risk; low-rank abstract encounters; supported ability/enemy
+matchups, bosses, injuries/rescue; then physical handoffs and higher threats,
+UI/long-run performance. Keep existing live/native behavior for unsupported
+gates and old worlds until tested, and version/migrate in-progress operations
+without losing rights, participants, costs or rewards. Phase 2.5 supplies
+reviewed family/mastery and casting metadata; Phase 4 owns physical sites,
+movement, emergencies and access; Phase 6 owns new encounter/content assets;
+Phase 8 owns large-scale integration. Do not block these independent lanes
+or claim full physical raid parity from abstract tests.
+
+Schedule due operation work through the shared server-thread world-cycle
+scheduler with bounded per-tick time/work, encounter sizes, participant counts,
+queue sizes and adaptive detail. Near/active raids retain physical simulation;
+distant routine raids may use coarser tactical phases with the same conserved
+outcomes. No unlimited nested simulation, forced terrain generation, full
+offscreen pathfinding or wall-clock catch-up. Persist backlogs/fair cursors,
+report capacity limits, and defer rather than discard due outcomes. A numeric
+power comparison may support cheap scouting or candidate ranking, not
+silently replace the new encounter authority for supported operations.
+Benchmark active raids and wider world populations on representative hardware;
+50,000 stored hunters are a target, not 50,000 simultaneous combat entities.
+
+Require unit/property tests and native integration tests for: same-power
+different composition and enemy matchup outcomes across deterministic scenario
+sets; capable solo, unconventional team and failed overconfident high-power
+team; incomplete/false intel; role and power synergy, counters, cooldown and
+fatigue/resource conservation; rest, retreat, leader loss, injury, death and
+rescue with and without aid; scarce equipment and funds; objective/boss
+conditions and gate deadlines; unsupported-ability fallback; no duplicate
+participants or overlapping commitments; deterministic checkpoint/reload,
+retry/replay protection, old-world migration, corruption quarantine;
+physical/abstract handoff and native reward conservation; authorization and
+information redaction; bounded work/fairness with many simultaneous raids.
+Compare aggregate failure, casualty, retreat, clear and economy rates with
+the native baseline and supported live-combat fixtures to tune credible
+balance. Do not require a particular weak team to win every seeded fight or
+claim exact live/abstract equivalence from scripted examples. Test actual
+Minecraft encounters, rendered UI, ordinary play, save/rejoin and full
+compatibility before promotion. Native Phase 3 verification is the preserved
+baseline, not proof of the new mechanics.
 
 
 ## 4. Living world and gates — planned

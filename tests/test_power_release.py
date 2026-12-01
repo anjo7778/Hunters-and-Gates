@@ -168,12 +168,25 @@ class ReleaseTests(unittest.TestCase):
                 release.package(self.root, self.output, SOURCE)
             self.assertFalse(self.output.exists())
 
+    def test_expanded_society_source_requires_its_exact_native_evidence(self):
+        production = self.root / "addon/src/main/java/com/huntersandgates/society/SocietyServices.java"
+        production.parent.mkdir(parents=True)
+        production.write_text("class SocietyServices {}", encoding="utf-8")
+        with self.assertRaisesRegex(release.ReleaseError, "expanded society"):
+            release.package(self.root, self.output, SOURCE)
+        self.assertFalse(self.output.exists())
+
     def test_archive_rejects_vendor_code_test_mod_and_embedded_dependency(self):
         for name in ("net/solocraft/Foreign.class", "com/huntersandgates/test/Fixture.class",
                      "META-INF/jarjar/dependency.jar", "assets/huntersgates/dependency.jar",
-                     "../escape.class", "com\\huntersandgates\\Other.class"):
+                     "../escape.class", "com\\huntersandgates\\Other.class", "foreign.mixins.json"):
             with self.subTest(name=name), self.assertRaises(release.ReleaseError):
                 release.inspect_jar(make_jar({name: CLASS}), VERSION)
+
+    def test_archive_accepts_our_native_society_mixin_configuration(self):
+        name = "huntersgates.society.mixins.json"
+        config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
+        release.inspect_jar(make_jar({name: config.read_bytes()}), VERSION)
 
     def test_archive_rejects_wrong_version_mod_dependency_and_bytecode(self):
         for metadata in (METADATA.replace(VERSION, "9.9.9"),

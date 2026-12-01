@@ -16,10 +16,19 @@ public final class PowerDecoyEntity extends PathfinderMob {
     private static final EntityDataAccessor<Integer> ACTOR=SynchedEntityData.defineId(PowerDecoyEntity.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<String> SOURCE=SynchedEntityData.defineId(PowerDecoyEntity.class,EntityDataSerializers.STRING);
     private UUID session;private int lifetime=100;
+    private com.huntersandgates.platform.PowerEngine.StepLease lease;
     public PowerDecoyEntity(EntityType<? extends PathfinderMob> type,Level level){super(type,level);setNoAi(true);}
     public static AttributeSupplier.Builder attributes(){return Mob.createMobAttributes().add(Attributes.MAX_HEALTH,1).add(Attributes.MOVEMENT_SPEED,0);}
     public static PowerDecoyEntity create(LivingEntity owner,Vec3 position,int lifetime){
-        var image=new PowerDecoyEntity(PowerEntities.DECOY.get(),owner.level());image.entityData.set(OWNER,java.util.Optional.of(owner.getUUID()));image.entityData.set(ACTOR,owner.getId());image.entityData.set(SOURCE,com.huntersandgates.platform.PowerEngine.currentAbility());image.session=PowerCombat.castSession(owner);image.setPos(position);image.lifetime=Math.min(200,lifetime);image.setYRot(owner.getYRot());return image;
+        return create(owner,position,lifetime,null);
+    }
+    public static PowerDecoyEntity create(LivingEntity owner,Vec3 position,int lifetime,com.huntersandgates.platform.PowerEngine.StepLease lease){
+        var image=new PowerDecoyEntity(PowerEntities.DECOY.get(),owner.level());
+        if(owner instanceof net.solocraft.entity.HunterEntity&&(lease==null||!lease.valid(owner)||lease.step().type()!=com.huntersandgates.platform.PowerCatalog.Operator.DECOY)){image.discard();return image;}
+        image.lease=lease;image.entityData.set(OWNER,java.util.Optional.of(owner.getUUID()));image.entityData.set(ACTOR,owner.getId());
+        String abilityId=lease==null?com.huntersandgates.platform.PowerEngine.currentAbility(owner):lease.abilityId();
+        image.entityData.set(SOURCE,abilityId==null?"":abilityId);image.session=PowerCombat.castSession(owner);image.setPos(position);image.lifetime=Math.max(1,Math.min(200,lifetime));image.setYRot(owner.getYRot());
+        PowerCombat.trackDecoy(owner,image);return image;
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder){super.defineSynchedData(builder);builder.define(OWNER,java.util.Optional.empty());builder.define(ACTOR,0);builder.define(SOURCE,"");}
     public UUID ownerId(){return entityData.get(OWNER).orElse(new UUID(0,0));}
@@ -27,7 +36,7 @@ public final class PowerDecoyEntity extends PathfinderMob {
     public String sourceAbility(){return entityData.get(SOURCE);}
     @Override public void tick(){
         super.tick();if(!(level() instanceof ServerLevel level))return;
-        Entity owner=level.getEntity(ownerId());if(!(owner instanceof LivingEntity living)||!living.isAlive()||!PowerCombat.isCurrentSession(living,session)||tickCount>=lifetime){discard();return;}
+        Entity owner=level.getEntity(ownerId());if(!(owner instanceof LivingEntity living)||!living.isAlive()||!PowerCombat.canUseAbility(living,sourceAbility())||!PowerCombat.isCurrentSession(living,session)||lease!=null&&!lease.valid(living)||tickCount>=lifetime){discard();return;}
         setYRot(living.getYRot());yBodyRot=living.getYRot();yHeadRot=living.getYRot();setXRot(living.getXRot());
     }
     @Override protected boolean shouldDropLoot(){return false;}

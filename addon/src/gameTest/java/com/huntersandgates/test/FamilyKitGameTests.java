@@ -5,6 +5,7 @@ import com.huntersandgates.entity.*;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.platform.*;
 import com.huntersandgates.power.*;
+import com.huntersandgates.policy.PowerMastery;
 import java.nio.file.*;
 import java.util.*;
 import net.minecraft.core.BlockPos;
@@ -19,6 +20,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.*;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -31,6 +33,9 @@ import net.solocraft.entity.HunterEntity;
 public final class FamilyKitGameTests {
     private static final Map<String,Set<String>> PLAYERS=new LinkedHashMap<>(),NPCS=new LinkedHashMap<>();
     private static final Map<LivingEntity,Float> DAMAGE=new WeakHashMap<>();
+    private static final Map<String,Set<String>> NPC_MASTERY_DENIED=new LinkedHashMap<>();
+    private static final Map<String,String> NPC_ACTOR_CONTRACTS=new LinkedHashMap<>();
+    private static final Set<String> MANAGED_FAMILIES=Set.of("sans","lightning","spirit_arsenal");
     private static final Set<String> NPC_AUTHORITY_DENIED=new LinkedHashSet<>();
     private static boolean listening;
     private FamilyKitGameTests() {}
@@ -44,24 +49,51 @@ public final class FamilyKitGameTests {
         }
         return tests;
     }
+    /** No optional Society types appear in this always-loaded test class. */
+    interface ManagedFixture extends AutoCloseable {
+        HunterEntity hunter();
+        LivingEntity target();
+        void reset();
+        void beforeCast(PowerCatalog.Ability ability);
+        void verifyPayment(PowerCatalog.Ability ability);
+        @Override void close();
+    }
+    private static ManagedFixture managedFixture(GameTestHelper helper,String family) {
+        try {
+            // The adapter follows the existing NativeSociety*GameTests source exclusion.
+            return (ManagedFixture)Class.forName("com.huntersandgates.test.NativeSocietyFamilyGameTests")
+                    .getMethod("create",GameTestHelper.class,String.class).invoke(null,helper,family);
+        } catch (ReflectiveOperationException error) {
+            throw new AssertionError("Cannot create the real managed family fixture",error);
+        }
+    }
     private static final class Trial {
         final GameTestHelper h;final String family;final boolean npc;final List<PowerCatalog.Ability> kit;
-        TestHunters fixture;LivingEntity actor,target;TestHunters enemy;
+        TestHunters fixture;LivingEntity actor,target;TestHunters enemy;ManagedFixture managed;boolean closed;
         double nativeLevel;String nativeRank,nativeClass;Vec3 start;float beforeHealth,beforeTarget;int beforeRepair;double beforeAttack,beforeSpeed,beforeArmor,beforeScale,beforeAttackSpeed;
         Trial(GameTestHelper h,String family,boolean npc){this.h=h;this.family=family;this.npc=npc;kit=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family)&&(!npc||a.tier().equals("awakening"))).toList();}
         void start(){
             fixture=TestHunters.awakened(h);
             if(npc){
-                var type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse("sololeveling:hunter"));
-                var hunter=(HunterEntity)type.create(h.getLevel());hunter.setNoAi(true);hunter.setNoGravity(true);hunter.getPersistentData().putString("huntersgates_family_v1",family);hunter.getPersistentData().putDouble("int",10);NpcPowerProfiles.ensure(hunter);actor=hunter;
-                place(actor,3.5,1.5);h.getLevel().addFreshEntity(actor);
+                HunterEntity hunter;
+                if(MANAGED_FAMILIES.contains(family)&&ModList.get().isLoaded("hunter_society")) {
+                    managed=managedFixture(h,family);hunter=managed.hunter();actor=hunter;target=managed.target();
+                    NPC_ACTOR_CONTRACTS.put(family,"managed_native_mastery_fatigue");
+                } else {
+                    var type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse("sololeveling:hunter"));
+                    hunter=(HunterEntity)type.create(h.getLevel());hunter.setNoAi(true);hunter.setNoGravity(true);hunter.getPersistentData().putString("huntersgates_family_v1",family);hunter.getPersistentData().putDouble("int",10);NpcPowerProfiles.ensure(hunter);actor=hunter;
+                    place(actor,3.5,1.5);h.getLevel().addFreshEntity(actor);
+                    NPC_ACTOR_CONTRACTS.put(family,"unmanaged_beginner_native_cooldowns");
+                }
                 h.assertTrue(!PowerEngine.castNpc(hunter,PowerCatalog.get().abilities().get(family+"_authority")),"NPC Authority must fail without granting player progression");NPC_AUTHORITY_DENIED.add(family);
             }else{
                 actor=fixture.player;place(actor,3.5,1.5);actor.setNoGravity(true);h.getLevel().addNewPlayer(fixture.player);
                 for(int i=0;i<61;i++)fixture.player.tick(); // Real vanilla spawn grace, not an invulnerability bypass.
                 fixture.state().Intelligence=100;PowerProfiles.assignForTest(fixture.player,PowerFamily.fromId(family).orElseThrow());
             }
-            if(family.equals("copy")||family.equals("ability_theft")){
+            if(managed!=null) {
+                // The adapter owns the actual native hostile target and its lifecycle.
+            }else if(family.equals("copy")||family.equals("ability_theft")){
                 var type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse("sololeveling:hunter"));
                 var opponent=(HunterEntity)type.create(h.getLevel());opponent.setNoAi(true);opponent.setNoGravity(true);opponent.getPersistentData().putString("huntersgates_family_v1","fire");NpcPowerProfiles.ensure(opponent);target=opponent;
                 place(target,3.5,4.5);h.getLevel().addFreshEntity(target);
@@ -73,18 +105,29 @@ public final class FamilyKitGameTests {
         }
         void place(LivingEntity entity,double x,double z){var origin=h.absolutePos(BlockPos.ZERO);entity.setPos(origin.getX()+x,origin.getY()+2,origin.getZ()+z);entity.setYRot(0);entity.setXRot(0);}
         void reset(){
-            if(actor instanceof ServerPlayer p){PowerCombat.clear(p);fixture.state().MP=HunterMana.maximum(p);}else PowerRuntime.clear(actor);
+            PowerCombat.clear(actor);PowerOperations.clear(actor);
+            if(actor instanceof ServerPlayer p)fixture.state().MP=HunterMana.maximum(p);
+            for(var ability:kit)AbilityCooldowns.clear(actor,"huntersgates",ability.id());
+            AbilityCooldowns.clear(actor,"huntersgates","npc_cast_interval");
             for(var e:h.getLevel().getEntitiesOfClass(PowerConstructEntity.class,actor.getBoundingBox().inflate(40),e->e.ownedBy(actor)))e.discard();
             for(var e:h.getLevel().getEntitiesOfClass(PowerDecoyEntity.class,actor.getBoundingBox().inflate(40),e->e.ownerId().equals(actor.getUUID())))e.discard();
             place(actor,3.5,1.5);place(target,3.5,4.5);actor.setDeltaMovement(Vec3.ZERO);target.setDeltaMovement(Vec3.ZERO);target.setHealth(target.getMaxHealth());target.invulnerableTime=0;actor.invulnerableTime=0;
             actor.removeAllEffects();target.removeAllEffects();actor.setHealth(Math.max(1,actor.getMaxHealth()*.5f));actor.clearFire();target.clearFire();
             var blade=new ItemStack(Items.IRON_SWORD);blade.setDamageValue(100);actor.setItemInHand(InteractionHand.MAIN_HAND,blade);
             if(actor instanceof HunterEntity hunter)hunter.setTarget(target);
+            if(managed!=null)managed.reset();
         }
         void run(int index){
             if(index>=kit.size()){close();writeEvidence();h.succeed();return;}
-            try{
+            safely(()->{
                 reset();var ability=kit.get(index);
+                if(npc&&managed==null&&ability.requiredMastery()!=PowerMastery.BEGINNER){
+                    h.assertTrue(!PowerCombat.canUseAbility(actor,ability.id())
+                                    &&!PowerEngine.castNpc((HunterEntity)actor,ability),
+                            "An unmanaged Beginner cannot manufacture verified native mastery: "+ability.id());
+                    NPC_MASTERY_DENIED.computeIfAbsent(family,k->new LinkedHashSet<>()).add(ability.id());
+                    run(index+1);return;
+                }
                 if(ability.steps().stream().anyMatch(s->s.integer("cleanse",0)>0))actor.addEffect(new MobEffectInstance(MobEffects.POISON,200),actor);
                 if(!npc){
                     fixture.state().Player=ability.tier().equals("authority");fixture.state().Level=ability.tier().equals("authority")?100:1;fixture.state().prevLevel=fixture.state().Level;
@@ -92,28 +135,57 @@ public final class FamilyKitGameTests {
                     net.solocraft.util.CooldownManager.set(fixture.player,"mana_refresh",12000);
                     nativeLevel=fixture.state().Level;nativeRank=NativeHunterAccess.rank(actor);nativeClass=NativeHunterAccess.hunterClass(actor).toString();
                 }
-                AbilityCooldowns.clear(actor,"huntersgates",ability.id());AbilityCooldowns.clear(actor,"huntersgates","npc_cast_interval");
+                boolean needsPrelude=false;
                 if(ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.COPY&&s.text("mode","").equals("replay"))){
-                    var capture=PowerCatalog.get().abilities().get(family+"_1");PowerEngine.execute(actor,capture);
+                    cast(PowerCatalog.get().abilities().get(family+"_1"));needsPrelude=true;
                 }
-                if(ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.KINETIC_RELEASE)){
-                    PowerRuntime.activate(actor,"fixture_kinetic_brace",new PowerCatalog.Step(PowerCatalog.Operator.BARRIER,Map.of("mode",new com.google.gson.JsonPrimitive("kinetic_guard"),"capacity",new com.google.gson.JsonPrimitive(4))));
-                    actor.hurt(actor.damageSources().mobAttack(target),6);actor.invulnerableTime=0;
-                    h.assertTrue(PowerCombat.kineticEnergy(actor)>0,"Kinetic fixture must absorb an actual reduced hit");
+                boolean kineticRelease=ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.KINETIC_RELEASE);
+                if(kineticRelease){
+                    h.assertTrue(PowerCombat.kineticEnergy(actor)==0,"The independent release case starts without fabricated charge");
+                    cast(PowerCatalog.get().abilities().get("kinetic_brace"));needsPrelude=true;
                 }
-                start=actor.position();beforeHealth=actor.getHealth();beforeTarget=target.getHealth();beforeRepair=actor.getMainHandItem().getDamageValue();
-                beforeAttack=value(Attributes.ATTACK_DAMAGE);beforeSpeed=value(Attributes.MOVEMENT_SPEED);beforeArmor=value(Attributes.ARMOR);beforeScale=value(Attributes.SCALE);beforeAttackSpeed=value(Attributes.ATTACK_SPEED);
-                double mana=npc?0:HunterMana.current(actor);
-                boolean performed;
-                if(npc)performed=PowerEngine.castNpc((HunterEntity)actor,ability);
-                else{h.assertTrue(NativeHunterAccess.hasLearned(actor,PowerAbilities.byId(ability.id()).name()),"Native skill must be learned before cast: "+ability.id());HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(ability.id()).name());performed=AbilityCooldowns.isOnCooldown(actor,"huntersgates",ability.id());}
-                h.assertTrue(performed,"Real family cast failed: "+ability.id());
-                h.assertTrue(AbilityCooldowns.isOnCooldown(actor,"huntersgates",ability.id()),"Native cooldown missing: "+ability.id());
-                if(!npc)h.assertTrue(HunterMana.current(actor)<mana,"Native survival mana must be spent exactly through the existing registry: "+ability.id()+"; actionLocked="+com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(fixture.player)+"; targetRange="+actor.distanceTo(target)+"; targetValid="+NativeHunterAccess.isValidTarget(actor,target)+"; targetInvulnerability="+target.invulnerableTime+"; targetHealth="+target.getHealth());
-                trigger(ability);
-                h.runAfterDelay(30,()->{try{verify(ability);(npc?NPCS:PLAYERS).computeIfAbsent(family,k->new LinkedHashSet<>()).add(ability.id());run(index+1);}catch(Throwable error){close();throw error;}});
-            }catch(Throwable error){close();throw error;}
+                // Pay the preparatory cast and let real NPC pacing expire before the incoming hit.
+                // Four prevented damage earns two charge; waiting 21 ticks after that hit would
+                // decay it to 0.95, below the release threshold, even while the brace remains active.
+                if(needsPrelude)h.runAfterDelay(21,()->safely(()->{
+                    if(kineticRelease){
+                        h.assertTrue(PowerCombat.kineticEnergy(actor)==0,"The brace alone cannot manufacture energy while pacing expires");
+                        DAMAGE.remove(actor);actor.hurt(actor.damageSources().mobAttack(target),6);
+                        h.assertTrue(DAMAGE.getOrDefault(actor,0f)>0&&DAMAGE.getOrDefault(actor,6f)<6
+                                        &&PowerCombat.kineticEnergy(actor)>=1,
+                                "The active catalogue brace earns releasable energy from an actual uncanceled, reduced hostile hit");
+                    }
+                    perform(index,ability);
+                }));
+                else perform(index,ability);
+            });
         }
+        void perform(int index,PowerCatalog.Ability ability){
+            start=actor.position();beforeHealth=actor.getHealth();beforeTarget=target.getHealth();beforeRepair=actor.getMainHandItem().getDamageValue();
+            beforeAttack=value(Attributes.ATTACK_DAMAGE);beforeSpeed=value(Attributes.MOVEMENT_SPEED);beforeArmor=value(Attributes.ARMOR);beforeScale=value(Attributes.SCALE);beforeAttackSpeed=value(Attributes.ATTACK_SPEED);
+            cast(ability);trigger(ability);
+            boolean capture=ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.COPY&&!s.text("mode","").equals("replay"));
+            h.runAfterDelay(capture?51:30,()->safely(()->{
+                verify(ability);(npc?NPCS:PLAYERS).computeIfAbsent(family,k->new LinkedHashSet<>()).add(ability.id());run(index+1);
+            }));
+        }
+        void cast(PowerCatalog.Ability ability){
+            h.assertTrue(ability!=null,"A canonical catalogue action exists for this fixture");
+            if(managed!=null)managed.beforeCast(ability);
+            double mana=npc?0:HunterMana.current(actor);
+            boolean performed;
+            if(npc)performed=PowerEngine.castNpc((HunterEntity)actor,ability);
+            else{
+                h.assertTrue(NativeHunterAccess.hasLearned(actor,PowerAbilities.byId(ability.id()).name()),"Native skill must be learned before cast: "+ability.id());
+                HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(ability.id()).name());
+                performed=AbilityCooldowns.isOnCooldown(actor,"huntersgates",ability.id());
+            }
+            h.assertTrue(performed,"Real family cast failed: "+ability.id());
+            if(managed!=null)managed.verifyPayment(ability);
+            else h.assertTrue(AbilityCooldowns.isOnCooldown(actor,"huntersgates",ability.id()),"Native cooldown missing: "+ability.id());
+            if(!npc)h.assertTrue(HunterMana.current(actor)<mana,"Native survival mana must be spent exactly through the existing registry: "+ability.id()+"; actionLocked="+com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(fixture.player)+"; targetRange="+actor.distanceTo(target)+"; targetValid="+NativeHunterAccess.isValidTarget(actor,target)+"; targetInvulnerability="+target.invulnerableTime+"; targetHealth="+target.getHealth());
+        }
+        void safely(Runnable action){try{action.run();}catch(Throwable error){close();throw error;}}
         double value(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute){var a=actor.getAttribute(attribute);return a==null?0:a.getValue();}
         void trigger(PowerCatalog.Ability ability){
             for(var spec:ability.steps()){
@@ -125,7 +197,7 @@ public final class FamilyKitGameTests {
                     if(!spec.text("mode","").equals("reflect_projectiles")&&!spec.text("mode","").equals("infinity"))h.assertTrue(reduced,"Defense must reduce a real incoming hit: "+ability.id());
                 }
                 if(spec.type()==PowerCatalog.Operator.COPY&&!spec.text("mode","").equals("replay")){
-                    h.assertTrue(PowerOperations.execute(actor,"test_replay",new PowerCatalog.Step(PowerCatalog.Operator.COPY,Map.of("mode",new com.google.gson.JsonPrimitive("replay")))),"Captured technique must actually replay");
+                    h.runAfterDelay(21,()->safely(()->cast(PowerCatalog.get().abilities().get(family+"_2"))));
                 }
             }
         }
@@ -152,10 +224,10 @@ public final class FamilyKitGameTests {
             h.assertTrue(evidence,"No functional gameplay outcome for "+ability.id());
             if(!npc){h.assertTrue(fixture.state().Level==nativeLevel&&NativeHunterAccess.rank(actor).equals(nativeRank)&&NativeHunterAccess.hunterClass(actor).toString().equals(nativeClass),"Power changed native progression: "+ability.id());}
         }
-        void close(){if(actor!=null){if(actor instanceof ServerPlayer p)PowerCombat.clear(p);else PowerRuntime.clear(actor);actor.discard();}if(target!=null)target.discard();if(enemy!=null)enemy.close();if(fixture!=null)fixture.close();}
+        void close(){if(closed)return;closed=true;if(actor!=null){PowerCombat.clear(actor);PowerOperations.clear(actor);actor.discard();}if(target!=null)target.discard();if(managed!=null)managed.close();if(enemy!=null)enemy.close();if(fixture!=null)fixture.close();}
     }
     private static void writeEvidence(){
-        try{var result=new LinkedHashMap<String,Object>();result.put("schema",1);result.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));result.put("catalog_sha256",PowerCatalog.fingerprint());result.put("players",PLAYERS);result.put("npcs",NPCS);result.put("npc_authority_denied",NPC_AUTHORITY_DENIED);Files.writeString(Path.of("family-evidence.json"),new GsonBuilder().setPrettyPrinting().create().toJson(result));}
+        try{var result=new LinkedHashMap<String,Object>();result.put("schema",1);result.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));result.put("catalog_sha256",PowerCatalog.fingerprint());result.put("players",PLAYERS);result.put("npcs",NPCS);result.put("npc_authority_denied",NPC_AUTHORITY_DENIED);result.put("npc_mastery_denied",NPC_MASTERY_DENIED);result.put("npc_actor_contracts",NPC_ACTOR_CONTRACTS);Files.writeString(Path.of("family-evidence.json"),new GsonBuilder().setPrettyPrinting().create().toJson(result));}
         catch(java.io.IOException e){throw new IllegalStateException("Cannot write family gameplay evidence",e);}
     }
 }

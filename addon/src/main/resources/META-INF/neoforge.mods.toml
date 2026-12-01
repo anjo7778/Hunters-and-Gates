@@ -12,6 +12,20 @@ version="${version}"
 displayName="Hunters and Gates"
 description='''Hunter awakening families and native System abilities for the Hunters and Gates pack.'''
 
+[[mixins]]
+config="huntersgates.society.mixins.json"
+
+[[mixins]]
+config="huntersgates.client.mixins.json"
+
+[[dependencies.huntersgates]]
+modId="hunter_society"
+type="optional"
+# The locked SLHS-1.0.11.jar advertises this internal mod version.
+versionRange="[0.17.0.14]"
+ordering="AFTER"
+side="BOTH"
+
 [[dependencies.huntersgates]]
 modId="neoforge"
 type="required"

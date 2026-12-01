@@ -66,6 +66,9 @@ jobs:
       - name: Test native System integration in a disposable game world
         working-directory: addon
         run: ./gradlew --no-daemon -PfullPackRuntime=true runGameTestServer
+      - name: Verify player powers with optional Hunter Society absent
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PwithoutSociety=true runGameTestServer
       - name: Collect scrubbed test evidence
         if: always()
         run: python tools/collect_addon_results.py

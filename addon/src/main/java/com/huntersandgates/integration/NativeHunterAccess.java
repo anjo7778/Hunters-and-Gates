@@ -187,6 +187,10 @@ public final class NativeHunterAccess {
     /** Keeps native party, pet, shadow-ownership, team and PvP protections. */
     public static boolean isValidTarget(Entity caster, Entity target) {
         if(caster==null||target==null)return false;
+        if(caster instanceof net.solocraft.entity.HunterEntity hunter
+                && com.huntersandgates.society.SocietyPowerAccess.isManaged(hunter)
+                && (!(target instanceof net.minecraft.world.entity.LivingEntity livingTarget)
+                    || !com.huntersandgates.society.SocietyPowerAccess.validTarget(hunter,livingTarget)))return false;
         String summonedBy=target.getPersistentData().getString("huntersgates_summoner");
         java.util.UUID imageOwner=target instanceof com.huntersandgates.entity.PowerDecoyEntity image?image.ownerId():null;
         if(caster.getUUID().toString().equals(summonedBy)||caster.getUUID().equals(imageOwner))return false;
@@ -201,6 +205,19 @@ public final class NativeHunterAccess {
 
     /** Uses SLR's attributed magic damage, preserving its damage event pipeline. */
     public static boolean hurt(Entity caster, Entity target, float amount) {
+        if(caster instanceof net.solocraft.entity.HunterEntity hunter
+                &&com.huntersandgates.society.SocietyPowerAccess.isManaged(hunter)){
+            if(!Float.isFinite(amount)||amount<=0||!isValidTarget(caster,target))return false;
+            // The native helper resolves owned animals to their player owner. Managed
+            // hunters are independent characters and must remain the credited attacker.
+            var damageType=net.minecraft.resources.ResourceKey.create(
+                    net.minecraft.core.registries.Registries.DAMAGE_TYPE,
+                    ResourceLocation.fromNamespaceAndPath("sololeveling","mage"));
+            var damage=new net.minecraft.world.damagesource.DamageSource(
+                    caster.level().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
+                            .getHolderOrThrow(damageType),hunter);
+            return target.hurt(damage,amount);
+        }
         return Float.isFinite(amount) && amount > 0.0f && isValidTarget(caster, target)
                 && MageCombatHelper.hurt(caster.level(), caster, target, amount);
     }

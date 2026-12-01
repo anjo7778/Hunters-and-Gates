@@ -1,10 +1,12 @@
 # Hunters & Gates
 
-The **0.4.0-alpha.1 starter-kit alpha** implements starter kits for all **74 requested families** (223 native skills, including 74 progression-gated Authorities). See the [per-family implementation/evidence table](docs/FAMILY_STATUS.md) and [engine contract](docs/POWER_PLATFORM.md). The installed pack follows its verified release pin; the pack is activated only after distributable-package verification. Natural awakenings temporarily retain the original four; all 74 kits support explicit assignment pending shared world-policy settings.
+The **0.5.0-alpha.1 source candidate** implements the expanded **Phase 3.1–3.15 Hunter society** around the native Hunter Society population: careers and academies, relationships and families, licensing and investigations, guild succession and regional offices, markets and specialist services, public news and recorded achievements. It retains all **74 requested power families** (149 starters and 74 player-only Authorities). See the [society guide](docs/SOCIETY_GUIDE.md), [acceptance matrix](docs/PHASE3_ACCEPTANCE.md), [family table](docs/FAMILY_STATUS.md), and [native combat contract](docs/NPC_COMBAT_INTEGRATION.md).
+
+The repository's [manifest](manifest.json) and [lock](pack.lock.json) now pin the verified **0.4.0-alpha.1 starter-kit release** for managed installation. The 0.5 society candidate has a distinct version and must pass its exact-source native and rendered-client gates before release promotion. The source version does not change the managed pack pin.
 
 ## Managed hunter powers alpha
 
-The gameplay addon source is in [`addon/`](addon/): **0.4.0-alpha.1**, for the exact
+The gameplay addon source is in [`addon/`](addon/), on the combined **0.5 development** line for the exact
 Minecraft / NeoForge / SLR versions below. It adds 74 saved awakening families and
 223 contributed skills through SLR's existing skill, mana and cooldown APIs.
 It includes an optional Epic Fight guard adapter and keeps native weapon movesets.
@@ -12,18 +14,22 @@ It includes an optional Epic Fight guard adapter and keeps native weapon moveset
 The [power platform](docs/POWER_PLATFORM.md) moves the existing skills into a
 bounded JSON engine with 26 effect operators, 74 enabled family kits,
 and room for 256 families. The [licensed asset library](asset-library/) adds
-standalone animated FxUndertale Sans visuals and Quaternius Spirit Arsenal meshes.
+standalone animated FxUndertale Sans visuals, Quaternius Spirit Arsenal meshes,
+Kenney effects and licensed Wings art.
 [Research decisions](docs/ASSET_RESEARCH.md) record licenses and rejected sources.
-Expanded NPC society progression and broader family move sets remain planned; see the
-explicit implementation boundaries in the platform guide.
+Native profile growth, mixed-squad power integration, registered-rank presentation
+and abstract country policies are retained. The expanded society now adds functional
+careers, relationships, bounded family continuity, organizations and finite services.
+Existing native Society identities, AI, wallets and progression keep their original
+owners. Broader family move sets remain in the separate Phase 2.5 work.
 
 See [the alpha guide](docs/POWERS_ALPHA.md) for abilities, building, controls and
 the current testing boundary, [native integration notes](docs/SLR_INTEGRATION.md)
 for the exact upstream APIs, and [the project roadmap](docs/ROADMAP.md) for the
 accepted systems that are still planned. The [powers workflow](.github/workflows/powers.yml)
 builds the addon, runs real Minecraft GameTests, and requires a separate rendered
-singleplayer client job with the pinned pack before publication. Source version
-and the currently published pack pin are distinct until release activation.
+singleplayer client job with the pinned pack before publication. This branch's
+additional source changes are distinct from the currently published artifact.
 
 This pack definition adds **Epic Fight 21.17.3.1 and the hunter powers addon** to
 the six-mod baseline. It requires **Minecraft Test Studio 0.5.1 or newer**. The

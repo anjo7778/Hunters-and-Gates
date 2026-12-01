@@ -2,6 +2,19 @@ package com.huntersandgates.test.client;
 
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.client.PowerConstructRenderer;
+import com.huntersandgates.client.PowerEffectRenderer;
+import com.huntersandgates.client.settings.PowerSettingsClient;
+import com.huntersandgates.client.settings.PowerSettingsScreen;
+import com.huntersandgates.client.settings.CountryClient;
+import com.huntersandgates.client.settings.CountryScreen;
+import com.huntersandgates.client.settings.SocietyScreen;
+import com.huntersandgates.society.network.SocietyView;
+import com.huntersandgates.country.CountryConfig;
+import com.huntersandgates.country.CountryModel;
+import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.policy.PowerHolder;
+import com.huntersandgates.policy.PowerPolicy;
+import com.huntersandgates.policy.PowerPolicyServer;
 import com.huntersandgates.client.FamilyRenderAudit;
 import com.huntersandgates.platform.*;
 import com.huntersandgates.entity.PowerEffectEntity;
@@ -37,8 +50,18 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.TabButton;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.AbstractSelectionList;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.events.ContainerEventHandler;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.BackupConfirmScreen;
+import net.minecraft.client.gui.screens.ConfirmScreen;
+import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
+import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -60,6 +83,7 @@ import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
@@ -83,6 +107,8 @@ import org.slf4j.Logger;
 public final class RenderedClientSmoke {
     private static final Logger LOG = LogUtils.getLogger();
     private static final String WORLD = "hunters-gates-client-smoke";
+    private static final int KINETIC_EFFECT_CAPTURE = -3;
+    private static final int NATIVE_LOOT_CAPTURE = -4;
     private static final ResourceLocation MANTLE = ResourceLocation.fromNamespaceAndPath("huntersgates", "lightning_mantle");
     private final Minecraft mc = Minecraft.getInstance();
     private final Queue<Step> steps = new ArrayDeque<>();
@@ -95,11 +121,26 @@ public final class RenderedClientSmoke {
     private long totalStart = System.nanoTime();
     private int tick;
     private int worldFrames;
+    private int renderedFrames;
+    private int lastGuiStepFrame = -1;
     private long previousFrame;
     private final List<Double> frameIntervals=new ArrayList<>();
     private final Map<String,Object> beamGeometry=new LinkedHashMap<>();
     private int frameKinds;
     private int frameConstructAge;
+    private int frameNpcConstructAge;
+    private float frameNpcBeamLength;
+    private UUID frameNpcWaveId;
+    private int frameNpcWaveAge;
+    private int frameNpcWaveLifetime;
+    private float frameNpcWaveRadius;
+    private final Set<UUID> framePresentationActors = new HashSet<>();
+    private UUID frameLootId;
+    private String frameLootItem;
+    private int frameLootCount;
+    private double frameLootCameraDistance, frameLootPlayerDistance, frameLootCenterDot;
+    private CameraType cameraBeforeLootCapture;
+    private Vec3 lootViewPosition;
     private int captureAfterFrames;
     private String captureName;
     private int captureKind = -1;
@@ -116,9 +157,13 @@ public final class RenderedClientSmoke {
     private double galleryMana;
     private double galleryBaseScale=1;
     private UUID galleryOpponent;
+    // Accessed only by the owning integrated server thread. Keep only the exact
+    // native actors created by our explicit fixtures out of background cleanup.
+    private final Set<UUID> protectedNativeHunters = new HashSet<>();
     private boolean inTick;
     private boolean finished;
     private boolean reloading;
+    private boolean creating;
     private UUID playerId;
     private UUID targetId;
     private double manaBefore;
@@ -126,6 +171,24 @@ public final class RenderedClientSmoke {
     private String savedFamily;
     private String savedClass;
     private String savedRank;
+    private String savedWorldFolder = WORLD;
+    private PowerPolicy createdPolicy;
+    private PowerPolicy settingsDraft;
+    private PowerPolicy savedPolicy;
+    private long settingsBaseRevision;
+    private long settingsConflictRevision;
+    private long savedPolicyRevision;
+    private final Map<String, Object> settingsEvidence = new LinkedHashMap<>();
+    private CountryConfig createdCountries;
+    private int editedCountry;
+    private int originalNationality;
+    private long countryBaseRevision;
+    private long countryConflictRevision;
+    private long savedCountryRevision;
+    private Vec3 migrationPosition;
+    private CountryServer.CitizenView savedCitizenship;
+    private List<Object> savedCountryGeometry;
+    private final Map<String, Object> countryEvidence = new LinkedHashMap<>();
 
     public RenderedClientSmoke() {
         if (!Boolean.getBoolean("huntersgates.clientSmoke")) {
@@ -147,7 +210,9 @@ public final class RenderedClientSmoke {
             // background population must not attack/interfere with cast fixtures.
             if(finished||playerId==null)return;
             var player=event.getServer().getPlayerList().getPlayer(playerId);if(player==null)return;
-            player.serverLevel().getEntitiesOfClass(net.solocraft.entity.HunterEntity.class,player.getBoundingBox().inflate(96),h->!h.getUUID().equals(galleryOpponent)).forEach(net.minecraft.world.entity.Entity::discard);
+            player.serverLevel().getEntitiesOfClass(net.solocraft.entity.HunterEntity.class, player.getBoundingBox().inflate(96),
+                    hunter -> !hunter.getUUID().equals(galleryOpponent) && !protectedNativeHunters.contains(hunter.getUUID()))
+                    .forEach(net.minecraft.world.entity.Entity::discard);
         });
         plan();
         report("running", null);
@@ -155,7 +220,7 @@ public final class RenderedClientSmoke {
 
     private void plan() {
         waitFor("title screen ready", () -> mc.screen instanceof TitleScreen && mc.getOverlay() == null);
-        action("create isolated flat survival world", () -> {
+        action("open native creation screen for isolated flat world", () -> {
             mc.options.pauseOnLostFocus = false;
             mc.options.renderDistance().set(4);
             mc.options.simulationDistance().set(5);
@@ -163,18 +228,72 @@ public final class RenderedClientSmoke {
             mc.options.enableVsync().set(false);
             mc.options.guiScale().set(2);
             mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
-            var rules = new GameRules();
-            rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null);
-            rules.getRule(GameRules.RULE_DAYLIGHT).set(false, null);
-            var settings = new LevelSettings("Hunters and Gates client verification", GameType.SURVIVAL,
-                    false, Difficulty.NORMAL, true, rules, WorldDataConfiguration.DEFAULT);
-            mc.createWorldOpenFlows().createFreshLevel(WORLD, settings, new WorldOptions(4781901L, false, false),
-                    access -> access.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT)
-                            .value().createWorldDimensions(), new TitleScreen());
+            CreateWorldScreen.openFresh(mc, new TitleScreen());
+        });
+        waitFor("native creation screen ready", () -> mc.screen instanceof CreateWorldScreen);
+        action("prepare disposable flat creation settings", () -> {
+            var screen = (CreateWorldScreen) mc.screen;
+            var state = screen.getUiState();
+            state.setName(WORLD);
+            savedWorldFolder = state.getTargetFolder();
+            state.setGameMode(WorldCreationUiState.SelectedGameMode.SURVIVAL);
+            state.setDifficulty(Difficulty.NORMAL);
+            state.setAllowCommands(true);
+            state.setSeed("4781901");
+            state.setGenerateStructures(false);
+            state.setBonusChest(false);
+            state.setWorldType(state.getNormalPresetList().stream()
+                    .filter(type -> type.preset() != null && type.preset().is(WorldPresets.FLAT)).findFirst().orElseThrow());
+            state.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, null);
+            state.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false, null);
+        });
+        action("open Hunters and Gates creation tab", () -> clickWidget("Hunters & Gates"));
+        action("open new world settings editor", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
+        waitFor("new world settings use a local draft", () -> mc.screen instanceof PowerSettingsScreen screen && screen.isCreationDraft());
+        action("choose owner initial family page", () -> clickWidget("Awakening odds"));
+        action("choose owner initial rarity mode", () -> clickWidget("Random family"));
+        action("choose owner initial family mode", () -> clickWidget("Choose rarity"));
+        action("verify owner initial Sans choice", () -> check(settingsScreen().draft().playerStart().mode() == PowerPolicy.StartMode.FAMILY
+                && settingsScreen().draft().playerStart().familyId().equals("sans"), "Creation editor did not retain the selected initial family"));
+        action("open creation NPC mastery page", () -> clickWidget("NPC mastery"));
+        action("select unrestricted draft mode", () -> clickWidget("Balanced"));
+        action("select restricted draft mode", () -> clickWidget("Unrestricted"));
+        action("apply new world power draft", () -> {
+            clickWidget("Use for this world");
+            createdPolicy = settingsScreen().draft();
+            check(settingsScreen().resultStatus().equals("draft_applied")
+                    && createdPolicy.npcMastery().mode() == PowerPolicy.MasteryMode.RESTRICTED,
+                    "Native creation editor did not commit its local draft");
+        });
+        screenCapture("settings_creation");
+        action("open country creation draft from world settings", () -> clickWidget(CountryClient.ENTRY_LABEL));
+        waitFor("country creation uses native draft controls", () -> mc.screen instanceof CountryScreen screen && screen.isCreationDraft());
+        action("edit country creation geometry through native fields", () -> {
+            editWidget("Countries").setValue("7");
+            editWidget("Country size in blocks").setValue("2048");
+            editWidget("Regional city sites per country").setValue("2");
+        });
+        action("commit country creation draft", () -> {
+            clickWidget("Use for this world");
+            createdCountries = countryScreen().configDraft();
+            check(countryScreen().resultStatus().equals("draft_applied")
+                    && createdCountries.equals(new CountryConfig(7, 2048, 2)), "Country geometry draft was not committed");
+        });
+        screenCapture("countries_creation");
+        action("return from countries to creation power settings", () -> clickWidget("Done"));
+        action("return to native world creation", () -> clickWidget("Done"));
+        action("create configured disposable world", () -> {
+            creating = true;
+            clickWidget(Component.translatable("selectWorld.create").getString());
         });
         waitFor("singleplayer joined", () -> mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null);
-        action("retain client identity", () -> {playerId = mc.player.getUUID();mc.getWindow().setTitle("Hunters & Gates automated verification - disposable");});
-        waitTicks("settle native startup and tutorial before short-lived casts",160);
+        action("retain client identity", () -> {
+            playerId = mc.player.getUUID(); creating = false;
+            mc.getWindow().setTitle("Hunters & Gates automated verification - disposable");
+        });
+        settingsPlan();
+        countryPlan();
+        waitTicks("settle native startup and tutorial before short-lived casts", 160);
         serverAction("unawakened command rejects assignment", p -> {
             check(!NativeHunterAccess.isAwakened(p), "Fresh survival fixture must be unawakened");
             check(!NativeHunterAccess.isSystemPlayer(p), "Fresh survival fixture must not own the System");
@@ -188,7 +307,7 @@ public final class RenderedClientSmoke {
             vars(p).Player = false;
             vars(p).PskillPage = 1;
             vars(p).combatmode = false;
-            PowerProfiles.assignForTest(p, PowerFamily.SANS);
+            acquireSelectedUniqueStart(p);
             refill(p);
             manaBefore = HunterMana.current(p);
         });
@@ -307,6 +426,68 @@ public final class RenderedClientSmoke {
 
         planFamilyGallery();
         prepareFamily(PowerFamily.SANS);
+        if (ModList.get().isLoaded("hunter_society")) {
+            serverAwait("native society initialization completes", NativeSocietyClientProbe::ready);
+            serverFixture("prepare registered native presentation identities", NativePresentationClientProbe::prepare);
+            waitFor("extended registered nameplates and native skins synchronize", NativePresentationClientProbe::clientReady);
+            action("observe synchronized public native nameplates", NativePresentationClientProbe::observeClientNames);
+            screenshot("native_registered_nameplates", -1);
+            serverAction("open actual native tablet for public roster", NativePresentationClientProbe::openTablet);
+            waitFor("actual native tablet viewer opens", this::isNativeHubScreen);
+            action("request authorized native guild roster payload", NativePresentationClientProbe::requestRoster);
+            waitFor("native guild roster receives four registered ranks", NativePresentationClientProbe::rosterReady);
+            action("observe registered ranks in native roster", NativePresentationClientProbe::observeRoster);
+            screenCapture("native_registered_roster");
+            action("close actual native tablet viewer", () -> mc.screen.onClose());
+            waitFor("native tablet closes to the world", () -> mc.screen == null);
+            serverAction("restore fixture item after native tablet", NativePresentationClientProbe::closeTablet);
+            serverAwait("national rankings observe registered native identities", NativePresentationClientProbe::observeCountryRankings);
+            registeredCountryPlan();
+            serverFixture("prepare managed native NPC combat fixture", NativeSocietyClientProbe::prepareCombat);
+            action("arm native NPC blaster framebuffer capture", () -> beginCapture("npc_gaster_blaster", PowerConstructEntity.BLASTER));
+            serverAction("give native NPC its hostile target", NativeSocietyClientProbe::startCombat);
+            serverAwait("native NPC casts through existing combat AI", NativeSocietyClientProbe::observeCast);
+            waitFor("native NPC blaster rendered screenshot", () -> screenshots.containsKey("npc_gaster_blaster"));
+            serverAwait("native NPC beam damages target with native fatigue cost", NativeSocietyClientProbe::observeDamage);
+            serverAction("native NPC growth saved with native profile", NativeSocietyClientProbe::beforeSave);
+            serverFixture("prepare managed native Kinetic fixture", NativeKineticClientProbe::prepare);
+            action("arm native NPC Kinetic wave framebuffer capture", () -> beginCapture("npc_kinetic_release", KINETIC_EFFECT_CAPTURE));
+            serverAction("actual native NPC guard earns Kinetic energy", NativeKineticClientProbe::earnGuard);
+            serverAwait("native NPC Kinetic AI spends charge and native fatigue", NativeKineticClientProbe::observeRelease);
+            waitFor("native NPC Kinetic wave rendered screenshot", () -> screenshots.containsKey("npc_kinetic_release"));
+            serverAction("native Kinetic state saved without transient charge", NativeKineticClientProbe::beforeSave);
+            serverFixture("prepare mixed native squad encounter", NativeSquadClientProbe::prepare);
+            serverAction("start mixed native squad encounter", NativeSquadClientProbe::start);
+            serverAwait("native squad heals ally before custom offense", NativeSquadClientProbe::observeHeal);
+            waitFor("native squad healing synchronizes to client", () -> clientEntity(NativeSquadClientProbe.allyEntityId())
+                    instanceof net.minecraft.world.entity.LivingEntity ally && ally.getHealth() >= NativeSquadClientProbe.healedAllyHealth());
+            screenshot("npc_squad_heal", -1);
+            action("arm native squad blaster framebuffer capture", () -> beginCapture("npc_squad_beam", PowerConstructEntity.BLASTER));
+            serverAwait("native squad custom offense waits for native heal cooldown", NativeSquadClientProbe::observeCast);
+            waitFor("native squad blaster rendered screenshot", () -> screenshots.containsKey("npc_squad_beam"));
+            serverAwait("native squad defeats adopted hostile with attributed beam", NativeSquadClientProbe::observeDefeat);
+            screenshot("npc_squad_defeat", -1);
+            // The pinned Goblin King keeps its corpse for 80 native ticks. The
+            // ordinary 120-second serverAwait budget covers that full animation.
+            serverAwait("native squad corpse clears naturally before loot capture", NativeSquadClientProbe::observeLootReady);
+            waitFor("native squad corpse removal synchronizes before loot capture", () ->
+                    clientEntity(NativeSquadClientProbe.targetEntityId()) == null
+                            && clientEntity(NativeSquadClientProbe.observedLootId()) instanceof net.minecraft.world.entity.item.ItemEntity);
+            serverAction("view actual native enemy loot after squad defeat", p -> {
+                var loot = p.serverLevel().getEntity(NativeSquadClientProbe.observedLootId());
+                check(loot instanceof net.minecraft.world.entity.item.ItemEntity, "The native enemy drop must remain a real item entity");
+                // Move only the observer, keeping beyond the player's pickup box.
+                lootViewPosition = new Vec3(loot.getX(), 81, loot.getZ() - 2.25);
+                p.connection.teleport(lootViewPosition.x, lootViewPosition.y, lootViewPosition.z, 0, 0);
+                p.setDeltaMovement(Vec3.ZERO);
+            });
+            waitFor("native loot viewpoint synchronizes", () -> mc.player != null && lootViewPosition != null
+                    && mc.player.position().distanceToSqr(lootViewPosition) < .01);
+            screenshot("npc_squad_loot", NATIVE_LOOT_CAPTURE);
+            serverAction("finish mixed native squad encounter", NativeSquadClientProbe::finish);
+            serverAction("save registered native presentation identities", NativePresentationClientProbe::beforeSave);
+        }
+        if (ModList.get().isLoaded("hunter_society")) societyPlan();
         serverAction("save native progress before reconnect", p -> {
             clearTargets(p);
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
@@ -314,6 +495,16 @@ public final class RenderedClientSmoke {
             savedClass = NativeHunterAccess.hunterClass(p).toString();
             savedRank = NativeHunterAccess.rank(p);
             check(!NativeHunterAccess.isSystemPlayer(p), "Power tests must not grant System eligibility");
+            var policy = PowerPolicyServer.snapshot(p);
+            check(savedPolicy.equals(policy.policy()), "Power gameplay changed the configured world rules");
+            savedPolicyRevision = policy.revision();
+            settingsEvidence.put("saved_revision", savedPolicyRevision);
+            var countries = CountryServer.snapshot(p);
+            savedCountryRevision = countries.revision();
+            savedCitizenship = countries.player();
+            savedCountryGeometry = countryGeometry(countries);
+            countryEvidence.put("saved_revision", savedCountryRevision);
+            if (ModList.get().isLoaded("hunter_society")) NativeSocietyServicesClientProbe.beforeSave(p);
         });
         castWithCapture("gaster_blaster", 3, PowerConstructEntity.BLASTER, "reconnect_gaster_fixture");
         action("save and disconnect actual singleplayer session", () -> {
@@ -321,7 +512,7 @@ public final class RenderedClientSmoke {
             disconnectTestWorld();
         });
         waitFor("world fully disconnected", () -> mc.player == null && mc.level == null && mc.getSingleplayerServer() == null);
-        action("reopen saved test world", () -> mc.createWorldOpenFlows().openWorld(WORLD, () -> fail(new IllegalStateException("Saved client test world did not reopen"))));
+        action("reopen saved test world", () -> mc.createWorldOpenFlows().openWorld(savedWorldFolder, () -> fail(new IllegalStateException("Saved client test world did not reopen"))));
         waitFor("saved singleplayer rejoins", () -> mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null);
         serverAction("family and native progress survive actual reconnect", p -> {
             check(savedFamily.equals(p.getData(PowerProfiles.FAMILY)), "Family changed after saving and reconnecting");
@@ -332,14 +523,526 @@ public final class RenderedClientSmoke {
             check(constructs(p) == 0, "Transient constructs restored from save");
             check(PowerCombat.kineticEnergy(p) == 0, "Transient energy restored from save");
         });
+        if (ModList.get().isLoaded("hunter_society")) {
+            serverAction("native NPC growth survives actual reconnect", NativeSocietyClientProbe::afterReconnect);
+            serverAction("native NPC family and cooldown survive actual reconnect", NativeSocietyClientProbe::afterPowerReconnect);
+            serverAction("native Kinetic family and cooldown survive actual reconnect", NativeKineticClientProbe::afterReconnect);
+            serverAction("registered native rank and skin survive actual reconnect", NativePresentationClientProbe::afterReconnect);
+            serverAction("society services survive actual reconnect", NativeSocietyServicesClientProbe::afterReconnect);
+        }
+        serverAction("world power settings survive actual reconnect", p -> {
+            var snapshot = PowerPolicyServer.snapshot(p);
+            check(savedPolicy.equals(snapshot.policy()) && snapshot.revision() >= savedPolicyRevision,
+                    "World settings or their revision changed across actual save/rejoin");
+            settingsEvidence.put("reconnected_revision", snapshot.revision());
+            settingsEvidence.put("save_rejoin_verified", true);
+        });
+        serverAction("countries and player residence survive actual reconnect", p -> {
+            var snapshot = CountryServer.snapshot(p);
+            check(snapshot.healthy() && snapshot.config().equals(createdCountries)
+                    && snapshot.revision() == savedCountryRevision && snapshot.player().equals(savedCitizenship)
+                    && countryGeometry(snapshot).equals(savedCountryGeometry), "Country geometry or player registration changed across save/rejoin");
+            var country = snapshot.countries().stream().filter(value -> value.id() == editedCountry).findFirst().orElseThrow();
+            check(country.name().equals("Smoke Republic") && country.cities().getFirst().name().equals("Smoke Capital")
+                    && country.border() == CountryModel.BorderPolicy.ALLIES && !country.migrationAllowed()
+                    && !country.internationalAid(), "Saved country names or laws changed after rejoin");
+            countryEvidence.put("reconnected_revision", snapshot.revision());
+            countryEvidence.put("save_rejoin_verified", true);
+        });
+        if (ModList.get().isLoaded("hunter_society")) societyReconnectPlan();
         waitFor("saved native skills synchronize again", () -> NativeHunterAccess.hasLearned(mc.player, ability("gaster_blaster")));
         screenshot("reconnected", -1);
         action("render evidence complete", () -> {
-            check(renderKinds.containsAll(Set.of(PowerConstructEntity.BONE, PowerConstructEntity.SWORD, PowerConstructEntity.BLASTER)),
+            check(renderKinds.containsAll(Set.of(PowerConstructEntity.BONE, PowerConstructEntity.SWORD, PowerConstructEntity.BLASTER,
+                            PowerConstructEntity.SPELL, PowerConstructEntity.SPELL_BEAM)),
                     "Missing a synchronized construct renderer in actual world frames");
             check(screenshots.size() >= 8, "Missing client frame evidence");
         });
         action("clean singleplayer shutdown", this::disconnectTestWorld);
+    }
+
+    private void acquireSelectedUniqueStart(ServerPlayer player) {
+        check(!player.hasData(PowerProfiles.FAMILY), "First awakening already has a power attachment");
+        var before = PowerPolicyServer.snapshot(player);
+        check(before.policy().equals(savedPolicy), "Unique acquisition fixture must begin with the exact UI policy");
+        var rules = new LinkedHashMap<>(before.policy().families());
+        var sans = rules.get("sans");
+        rules.put("sans", new PowerPolicy.FamilyRule(PowerPolicy.Availability.UNIQUE, sans.rarity(),
+                sans.playerWeight(), sans.npcWeight(), sans.npcOptIn(), true, sans.npcMastery()));
+        var unique = new PowerPolicy(rules, before.policy().playerPools(), before.policy().npcPools(),
+                before.policy().npcMastery(), before.policy().playerStart());
+        check(PowerPolicyServer.update(player.server, before.revision(), unique).status().equals("applied"),
+                "Unable to prepare the authoritative unique reservation");
+        check(PowerProfiles.ensureAwakening(player) && PowerProfiles.family(player).orElseThrow() == PowerFamily.SANS,
+                "The world owner's selected initial family was not granted by normal awakening");
+        check(PowerPolicyServer.snapshot(player).holders().getOrDefault("sans", 0) == 1,
+                "Normal owner awakening did not commit exactly one unique holder");
+        settingsEvidence.put("selected_start_applied", true);
+        settingsEvidence.put("unique_owner_claim", true);
+        var competitor = PowerHolder.player(new UUID(0L, 4719231L));
+        check(!competitor.id().equals(player.getUUID())
+                && PowerPolicyServer.tryReplace(player.server, competitor, "sans").isPresent()
+                && PowerPolicyServer.snapshot(player).holders().getOrDefault("sans", 0) == 1,
+                "A competing player acquired the owner's worldwide unique family");
+        check(PowerPolicyServer.acquireInitial(player.server, PowerHolder.player(player.getUUID())).orElseThrow().equals("sans")
+                && !PowerProfiles.ensureAwakening(player) && PowerProfiles.family(player).orElseThrow() == PowerFamily.SANS,
+                "Existing owner lost or rerolled a committed unique power");
+        settingsEvidence.put("unique_competitor_rejected", true);
+        check(PowerPolicyServer.update(player.server, PowerPolicyServer.revision(player.server), savedPolicy).status().equals("applied")
+                && PowerPolicyServer.snapshot(player).policy().equals(savedPolicy),
+                "Unique acquisition fixture did not restore the exact saved UI policy");
+    }
+
+    private void societyPlan() {
+        serverAction("prepare funded society UI fixture", NativeSocietyServicesClientProbe::prepare);
+        openSocietyPlan("initial");
+        screenCapture("society_overview");
+        for (var page : List.of(SocietyView.Page.HUNTERS, SocietyView.Page.ACADEMY)) {
+            societyPage(page); screenCapture("society_" + page.name().toLowerCase(java.util.Locale.ROOT));
+        }
+        societyPage(SocietyView.Page.ASSOCIATION);
+        action("register awakened Hunter through Association widget", () -> clickWidget("Register"));
+        societyApplied("registration");
+        serverAction("Association packet registers actual native player", NativeSocietyServicesClientProbe::registered);
+        screenCapture("society_association");
+        societyPage(SocietyView.Page.NEWS); screenCapture("society_news");
+        societyPage(SocietyView.Page.MARKET);
+        action("enter auction reserve through native edit box", () -> editWidget("Amount or selection").setValue("1000000000"));
+        action("auction held item through real client packet", () -> clickWidget("Auction held item"));
+        societyApplied("auction");
+        serverAction("auction packet preserves original item in escrow", NativeSocietyServicesClientProbe::auctionOpened);
+        screenCapture("society_market");
+        societyPage(SocietyView.Page.SERVICES);
+        action("review insurance before payment", () -> clickWidget("Review coverage"));
+        societyApplied("insurance quote");
+        serverAction("reviewing service quote leaves native gold untouched", NativeSocietyServicesClientProbe::quoteReviewed);
+        screenCapture("society_quote");
+        action("accept displayed insurance fee through client widget", () -> clickWidget("Accept service"));
+        societyApplied("insurance purchase");
+        serverAction("accepted service pays exactly one native premium", NativeSocietyServicesClientProbe::insurancePaid);
+        action("scroll to purchased native service contract", () -> scrollSocietyRow(NativeSocietyServicesClientProbe.contractId().toString()));
+        waitTicks("render purchased service row", 3);
+        screenCapture("society_services");
+        societyPage(SocietyView.Page.SETTINGS);
+        action("owner changes career policy through native widget", () -> clickWidget("Toggle careers"));
+        societyApplied("owner policy");
+        serverAction("society owner packet changes actual policy", NativeSocietyServicesClientProbe::careersChanged);
+        screenCapture("society_settings");
+        serverAction("concurrent society policy edit advances server revision", NativeSocietyServicesClientProbe::concurrentPolicyChange);
+        action("send stale society policy choice", () -> clickWidget("Toggle careers"));
+        waitFor("stale society choice receives conflict", () -> societyReady(SocietyView.Page.SETTINGS)
+                && societyScreen().snapshot().status().equals("conflict"));
+        serverAction("stale society packet preserves current policy", NativeSocietyServicesClientProbe::staleRejected);
+        screenCapture("society_conflict");
+        action("close society UI after verification", () -> mc.setScreen(null));
+    }
+
+    private void societyReconnectPlan() {
+        openSocietyPlan("reconnected");
+        societyPage(SocietyView.Page.MARKET);
+        action("scroll to saved auction after reconnect", () -> scrollSocietyRow(NativeSocietyServicesClientProbe.auctionId().toString()));
+        waitTicks("render saved auction action row", 3);
+        action("cancel saved unbid auction through client widget", () -> clickSocietyRowAction(NativeSocietyServicesClientProbe.auctionId().toString(), "Cancel auction"));
+        societyApplied("saved auction cancellation");
+        action("scroll to returned warehouse lot", () -> scrollSocietyRow(NativeSocietyServicesClientProbe.auctionId().toString()));
+        waitTicks("render claim action row", 3);
+        action("claim original saved item through client widget", () -> clickSocietyRowAction(NativeSocietyServicesClientProbe.auctionId().toString(), "Collect item"));
+        societyApplied("saved item claim");
+        serverAction("claim after reconnect returns only original item", NativeSocietyServicesClientProbe::auctionReturned);
+        screenCapture("society_rejoined_claim");
+        action("return to world after society rejoin check", () -> mc.setScreen(null));
+    }
+
+    private void openSocietyPlan(String label) {
+        action("open pause settings for " + label + " society", () -> mc.setScreen(new PauseScreen(true)));
+        action("open shared settings for " + label + " society", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
+        waitFor(label + " shared settings loaded", () -> mc.screen instanceof PowerSettingsScreen screen && !screen.pending());
+        action("open society through shared native settings", () -> clickWidget("Hunter society"));
+        waitFor(label + " society receives public server snapshot", () -> societyReady(SocietyView.Page.OVERVIEW)
+                && societyScreen().snapshot().canEdit());
+    }
+    private void societyPage(SocietyView.Page page) {
+        action("open society " + page.label() + " page", () -> clickWidget(page.label()));
+        waitFor("society " + page.label() + " snapshot arrives", () -> societyReady(page));
+    }
+    private void societyApplied(String action) {
+        waitFor("society " + action + " accepted", () -> mc.screen instanceof SocietyScreen screen && !screen.pending()
+                && screen.snapshot() != null && screen.snapshot().status().equals("applied"));
+    }
+    private boolean societyReady(SocietyView.Page page) {
+        return mc.screen instanceof SocietyScreen screen && screen.page() == page && !screen.pending()
+                && screen.snapshot() != null && screen.snapshot().healthy();
+    }
+    private SocietyScreen societyScreen() {
+        check(mc.screen instanceof SocietyScreen, "The native Hunter society screen is not open");
+        return (SocietyScreen) mc.screen;
+    }
+    private AbstractSelectionList<?> societyList() {
+        return widgets(societyScreen().children()).stream().filter(AbstractSelectionList.class::isInstance)
+                .map(widget -> (AbstractSelectionList<?>) widget).findFirst().orElseThrow();
+    }
+    private int societyRowIndex(String id) {
+        var rows = societyScreen().snapshot().rows();
+        for (int i = 0; i < rows.size(); i++) if (rows.get(i).id().equals(id)) return i;
+        throw new IllegalStateException("Society row is absent from the current page: " + id);
+    }
+    private void scrollSocietyRow(String id) {
+        societyList().setScrollAmount(societyRowIndex(id) * societyScreen().rowItemHeight());
+    }
+    private void clickSocietyRowAction(String id, String label) {
+        GuiEventListener entry = (GuiEventListener) ((List<?>) societyList().children()).get(societyRowIndex(id));
+        var widget = widgets(List.of(entry)).stream().filter(w -> w.active && w.getMessage().getString().equals(label)).findFirst().orElseThrow();
+        clickWidget(widget, label);
+    }
+
+    private void settingsPlan() {
+        serverAction("creation power draft reaches the real server", p -> {
+            var snapshot = PowerPolicyServer.snapshot(p);
+            check(snapshot.policy().equals(createdPolicy) && snapshot.canEdit() && !snapshot.legacyUniqueBlocked(),
+                    "The exact creation draft was not initialized in its new world");
+            settingsEvidence.put("creation_handoff", true);
+            settingsEvidence.put("owner_authorized", true);
+            settingsEvidence.put("creation_mastery_mode", snapshot.policy().npcMastery().mode().name());
+            settingsEvidence.put("creation_start_family", snapshot.policy().playerStart().familyId());
+        });
+        action("open native pause menu for world settings", () -> mc.setScreen(new PauseScreen(true)));
+        action("open world settings through pause entry", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
+        waitFor("world settings receive server snapshot", () -> mc.screen instanceof PowerSettingsScreen screen
+                && !screen.pending() && screen.resultStatus().equals("loaded") && screen.revision() >= 0);
+        screenCapture("settings_availability");
+        action("planned power settings remain locked", () -> {
+            var catalog = PowerCatalog.get();
+            var planned = catalog.families().values().stream().filter(family -> !family.enabled()).toList();
+            if (!planned.isEmpty()) {
+                editWidget("Find family or category").setValue(planned.getFirst().name());
+                var ruleList = mc.screen.children().stream().filter(AbstractSelectionList.class::isInstance).findFirst().orElseThrow();
+                var controls = widgets(((ContainerEventHandler) ruleList).children()).stream().filter(Button.class::isInstance).toList();
+                check(!controls.isEmpty() && controls.stream().noneMatch(control -> control.active),
+                        "A planned family must not expose active gameplay controls");
+            } else {
+                check(!catalog.families().isEmpty() && catalog.families().values().stream().allMatch(family ->
+                                catalog.abilities().values().stream().anyMatch(ability -> ability.family().equals(family.id()))),
+                        "Every implemented catalog family must have its real kit");
+            }
+            settingsEvidence.put("planned_locked", true);
+            settingsEvidence.put("catalog_family_count", catalog.families().size());
+            settingsEvidence.put("planned_family_count", planned.size());
+            settingsEvidence.put("planned_rows_checked", planned.isEmpty() ? 0 : 1);
+            editWidget("Find family or category").setValue("");
+        });
+        action("edit availability only in the local draft", () -> {
+            clickWidget("Player exclusive");
+            check(settingsScreen().draft().family("sans").availability() == PowerPolicy.Availability.DISABLED,
+                    "Availability control did not change the local draft");
+        });
+        serverAction("unapplied settings never change the server", p -> check(PowerPolicyServer.snapshot(p).policy().equals(createdPolicy),
+                "Local availability edits mutated the running server before Apply"));
+        action("reload discards an unapplied availability edit", () -> clickWidget("Reload current"));
+        waitFor("availability reload restores the server value", () -> !settingsScreen().pending()
+                && settingsScreen().draft().family("sans").availability() == PowerPolicy.Availability.PLAYER_EXCLUSIVE);
+        action("open awakening settings page", () -> clickWidget("Awakening odds"));
+        action("open individual family weight controls", () -> clickWidget("Rarity pools"));
+        action("edit a family awakening weight", () -> {
+            editWidget("Find family or category").setValue("Lightning");
+            editWidget("Lightning player weight").setValue("5");
+            settingsDraft = settingsScreen().draft();
+            settingsBaseRevision = settingsScreen().revision();
+            check(settingsDraft.family("lightning").playerWeight() == 5, "Weight field did not update its draft");
+        });
+        screenCapture("settings_awakening");
+        serverAction("prepare concurrent authoritative settings revision", p -> {
+            var current = PowerPolicyServer.snapshot(p);
+            var pools = new java.util.EnumMap<PowerPolicy.Rarity, Integer>(PowerPolicy.Rarity.class);
+            pools.putAll(current.policy().npcPools());
+            pools.put(PowerPolicy.Rarity.COMMON, pools.get(PowerPolicy.Rarity.COMMON) + 1);
+            var changed = new PowerPolicy(current.policy().families(), current.policy().playerPools(), pools,
+                    current.policy().npcMastery(), current.policy().playerStart());
+            var result = PowerPolicyServer.update(p.server, current.revision(), changed);
+            check(result.status().equals("applied"), "Concurrent fixture update was rejected");
+            settingsConflictRevision = result.snapshot().revision();
+        });
+        action("submit stale editor revision through actual payload", () -> clickWidget("Apply changes"));
+        waitFor("stale settings response preserves the unsaved draft", () -> {
+            var screen = settingsScreen();
+            if (screen.pending() || !screen.resultStatus().equals("conflict")) return false;
+            check(screen.revision() == settingsBaseRevision && screen.draft().equals(settingsDraft),
+                    "Conflict response overwrote the user's draft or silently advanced its base revision");
+            settingsEvidence.put("stale_rejected", true);
+            settingsEvidence.put("draft_preserved", true);
+            settingsEvidence.put("base_revision", settingsBaseRevision);
+            settingsEvidence.put("conflict_revision", settingsConflictRevision);
+            return true;
+        });
+        serverAction("stale payload cannot overwrite current world settings", p -> {
+            var snapshot = PowerPolicyServer.snapshot(p);
+            check(snapshot.revision() == settingsConflictRevision && snapshot.policy().family("lightning").playerWeight() == 4
+                    && snapshot.policy().npcPools().get(PowerPolicy.Rarity.COMMON) == createdPolicy.npcPools().get(PowerPolicy.Rarity.COMMON) + 1,
+                    "A stale payload changed the server's committed policy");
+        });
+        screenCapture("settings_conflict");
+        action("explicitly reload after settings conflict", () -> clickWidget("Reload current"));
+        waitFor("explicit settings reload adopts current revision", () -> !settingsScreen().pending()
+                && settingsScreen().resultStatus().equals("loaded") && settingsScreen().revision() == settingsConflictRevision
+                && settingsScreen().draft().family("lightning").playerWeight() == 4);
+        action("open in-game NPC mastery settings", () -> clickWidget("NPC mastery"));
+        action("choose balanced NPC mastery through native control", () -> clickWidget("Restricted"));
+        screenCapture("settings_mastery");
+        action("owner applies world settings through actual payload", () -> clickWidget("Apply changes"));
+        waitFor("owner settings apply is acknowledged", () -> !settingsScreen().pending()
+                && settingsScreen().resultStatus().equals("applied")
+                && settingsScreen().draft().npcMastery().mode() == PowerPolicy.MasteryMode.BALANCED);
+        serverAction("owner payload commits the displayed world settings", p -> {
+            var snapshot = PowerPolicyServer.snapshot(p);
+            check(snapshot.canEdit() && snapshot.policy().npcMastery().mode() == PowerPolicy.MasteryMode.BALANCED
+                    && snapshot.policy().npcPools().get(PowerPolicy.Rarity.COMMON) == createdPolicy.npcPools().get(PowerPolicy.Rarity.COMMON) + 1,
+                    "The owner's editor payload did not commit its exact draft");
+            savedPolicy = snapshot.policy();
+            savedPolicyRevision = snapshot.revision();
+            settingsEvidence.put("owner_packet_apply", true);
+            settingsEvidence.put("applied_revision", snapshot.revision());
+            settingsEvidence.put("applied_mastery_mode", snapshot.policy().npcMastery().mode().name());
+            settingsEvidence.put("pages", List.of("AVAILABILITY", "AWAKENING", "MASTERY"));
+        });
+        action("return from world settings to pause menu", () -> clickWidget("Done"));
+        action("resume from native pause menu", () -> clickWidget(Component.translatable("menu.returnToGame").getString()));
+        waitFor("world resumed after policy editor", () -> mc.screen == null);
+    }
+
+    private void countryPlan() {
+        serverAction("creation country draft reaches the real server", p -> {
+            var snapshot = CountryServer.snapshot(p);
+            check(snapshot.healthy() && snapshot.canEdit() && snapshot.config().equals(createdCountries)
+                    && snapshot.countries().size() == 7 && snapshot.countries().stream().allMatch(country -> country.cities().size() == 3),
+                    "Country creation draft did not initialize its new world");
+            originalNationality = snapshot.player().nationality();
+            savedCountryGeometry = countryGeometry(snapshot);
+            countryEvidence.put("creation_handoff", true);
+            countryEvidence.put("owner_authorized", true);
+            countryEvidence.put("country_count", createdCountries.countryCount());
+            countryEvidence.put("country_size", createdCountries.countrySize());
+            countryEvidence.put("regional_cities", createdCountries.regionalCities());
+        });
+        action("open pause menu for country records", () -> mc.setScreen(new PauseScreen(true)));
+        action("open world settings for country records", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
+        waitFor("power settings ready for country entry", () -> mc.screen instanceof PowerSettingsScreen screen && !screen.pending());
+        action("open country records through native settings entry", () -> clickWidget(CountryClient.ENTRY_LABEL));
+        waitFor("country records receive authenticated snapshot", () -> mc.screen instanceof CountryScreen screen
+                && !screen.pending() && screen.resultStatus().equals("loaded") && screen.snapshot().healthy());
+        screenCapture("countries_overview");
+        action("page national overview through native control", () -> clickRightmostWidget(">"));
+        action("verify paged overview retains authoritative countries", () -> {
+            check(countryScreen().pageIndex() == 1 && countryScreen().snapshot().countries().size() == 7,
+                    "Country overview pagination did not use its second page");
+            countryEvidence.put("overview_paged", true);
+        });
+        action("select another country through native selector", () -> clickWidget(">"));
+        action("open country planned city sites", () -> clickWidget("City sites"));
+        serverAction("retain player registration before residence request", p -> {
+            migrationPosition = p.position();
+            check(CountryServer.snapshot(p).player().nationality() == originalNationality, "Nationality changed before migration");
+        });
+        action("request own residence through native city control", () -> {
+            editedCountry = countryScreen().selectedCountryId();
+            check(editedCountry != countryScreen().snapshot().player().residence(), "Migration must select another country");
+            clickWidget("Request residence");
+        });
+        waitFor("own residence payload is acknowledged", () -> !countryScreen().pending()
+                && countryScreen().resultStatus().equals("applied") && countryScreen().snapshot().player().residence() == editedCountry);
+        serverAction("residence changes without teleport or nationality change", p -> {
+            var snapshot = CountryServer.snapshot(p);
+            check(snapshot.player().residence() == editedCountry && snapshot.player().city() == 0
+                    && snapshot.player().nationality() == originalNationality && p.position().distanceToSqr(migrationPosition) < 1.0e-9,
+                    "Administrative migration teleported the player or changed nationality");
+            countryEvidence.put("own_migration_packet", true);
+            countryEvidence.put("nationality_preserved", true);
+            countryEvidence.put("no_migration_teleport", true);
+            countryEvidence.put("nationality", originalNationality);
+            countryEvidence.put("residence", editedCountry);
+        });
+        screenCapture("countries_cities");
+        action("open national registered rankings", () -> clickWidget("Rankings"));
+        screenCapture("countries_rankings");
+        action("open international relations", () -> clickWidget("Relations"));
+        action("change international relation through actual payload", () -> clickWidget("Neutral"));
+        waitFor("international relation payload is acknowledged", () -> !countryScreen().pending()
+                && countryScreen().resultStatus().equals("applied") && countryScreen().snapshot().relations().stream()
+                .anyMatch(relation -> (relation.first() == editedCountry || relation.second() == editedCountry)
+                        && relation.relation() == CountryModel.Relation.COOPERATIVE));
+        screenCapture("countries_relations");
+        action("open country owner names and laws", () -> clickWidget("Names & laws"));
+        action("edit local country and capital names", () -> {
+            editWidget("Country name").setValue("Smoke Republic");
+            editWidget("Capital name").setValue("Smoke Capital");
+            countryBaseRevision = countryScreen().snapshot().revision();
+        });
+        serverAction("unapplied country names never change world records", p -> {
+            var snapshot = CountryServer.snapshot(p);
+            check(!snapshot.countries().get(editedCountry).name().equals("Smoke Republic"), "Local country name changed server before Apply");
+            int other = snapshot.countries().stream().filter(country -> country.id() != editedCountry).findFirst().orElseThrow().id();
+            var result = CountryServer.diplomacy(p, snapshot.revision(), editedCountry, other, CountryModel.Relation.CLOSED);
+            check(result.status().equals("applied") && result.snapshot().revision() > countryBaseRevision,
+                    "Concurrent country policy revision was not prepared");
+            countryConflictRevision = result.snapshot().revision();
+        });
+        action("submit stale country draft through actual payload", () -> clickWidget("Apply country changes"));
+        waitFor("stale country response preserves local name draft", () -> {
+            var screen = countryScreen();
+            if (screen.pending() || !screen.resultStatus().equals("conflict")) return false;
+            var name = widgets(screen.children()).stream().filter(EditBox.class::isInstance).map(EditBox.class::cast)
+                    .filter(field -> field.getMessage().getString().equals("Country name")).findFirst().orElseThrow();
+            check(screen.snapshot().revision() == countryBaseRevision && name.getValue().equals("Smoke Republic"),
+                    "Stale country response replaced the draft or its revision");
+            countryEvidence.put("stale_rejected", true);
+            countryEvidence.put("draft_preserved", true);
+            countryEvidence.put("base_revision", countryBaseRevision);
+            countryEvidence.put("conflict_revision", countryConflictRevision);
+            return true;
+        });
+        screenCapture("countries_conflict");
+        action("reload country records after revision conflict", () -> clickWidget("Reload current"));
+        waitFor("country reload adopts current revision", () -> !countryScreen().pending()
+                && countryScreen().resultStatus().equals("loaded") && countryScreen().snapshot().revision() == countryConflictRevision);
+        action("edit country names on current revision", () -> {
+            editWidget("Country name").setValue("Smoke Republic");
+            editWidget("Capital name").setValue("Smoke Capital");
+        });
+        action("scroll country laws into the native viewport", () -> mc.screen.children().stream()
+                .filter(AbstractSelectionList.class::isInstance).map(AbstractSelectionList.class::cast)
+                .findFirst().orElseThrow().setScrollAmount(60));
+        action("edit country border law", () -> clickWidget("Borders: Open"));
+        action("edit country migration law", () -> clickWidget("Migration: On"));
+        action("edit country international aid law", () -> clickWidget("Aid: On"));
+        action("apply country names and laws through actual payload", () -> clickWidget("Apply country changes"));
+        waitFor("country owner policy payload is acknowledged", () -> !countryScreen().pending()
+                && countryScreen().resultStatus().equals("applied"));
+        serverAction("country owner payload commits names laws and fixed geometry", p -> {
+            var snapshot = CountryServer.snapshot(p);
+            var country = snapshot.countries().stream().filter(value -> value.id() == editedCountry).findFirst().orElseThrow();
+            check(country.name().equals("Smoke Republic") && country.cities().getFirst().name().equals("Smoke Capital")
+                    && country.border() == CountryModel.BorderPolicy.ALLIES && !country.migrationAllowed()
+                    && !country.internationalAid() && countryGeometry(snapshot).equals(savedCountryGeometry),
+                    "Country owner edit changed the wrong records or regenerated geometry");
+            countryEvidence.put("owner_packet_apply", true);
+            countryEvidence.put("diplomacy_packet_apply", true);
+            countryEvidence.put("geometry_preserved", true);
+            countryEvidence.put("applied_revision", snapshot.revision());
+            countryEvidence.put("pages", List.of("OVERVIEW", "CITIES", "RANKINGS", "RELATIONS", "POLICY"));
+        });
+        screenCapture("countries_policy");
+        action("return from countries to world power settings", () -> clickWidget("Done"));
+        action("return from country settings to native pause menu", () -> clickWidget("Done"));
+        action("resume world after country administration", () -> clickWidget(Component.translatable("menu.returnToGame").getString()));
+        waitFor("world resumed after country editor", () -> mc.screen == null);
+    }
+
+    private void registeredCountryPlan() {
+        action("open pause menu for registered national ranking", () -> mc.setScreen(new PauseScreen(true)));
+        action("open settings for registered national ranking", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
+        waitFor("settings ready for registered country ranking", () -> mc.screen instanceof PowerSettingsScreen screen && !screen.pending());
+        action("open countries for registered national ranking", () -> clickWidget(CountryClient.ENTRY_LABEL));
+        waitFor("country ranking snapshot arrives", () -> mc.screen instanceof CountryScreen screen && !screen.pending()
+                && screen.snapshot() != null && screen.snapshot().healthy());
+        for (int attempt = 0; attempt < 7; attempt++) {
+            action("select registered native country " + (attempt + 1), () -> {
+                if (countryScreen().selectedCountryId() != NativePresentationClientProbe.countryId()) clickWidget(">");
+            });
+        }
+        action("open populated national registered ranks", () -> {
+            check(countryScreen().selectedCountryId() == NativePresentationClientProbe.countryId(), "Native registration country was not selected");
+            clickWidget("Rankings");
+        });
+        action("page to registered X country row", () -> { if (registeredCountryRow() >= 6) clickRightmostWidget(">"); });
+        action("scroll registered X country row into view", () -> {
+            int row = registeredCountryRow();
+            check(row >= 0, "The country screen lost the registered X fixture row");
+            int offset = row % 6 + (countryScreen().pageIndex() == 0 ? 1 : 0);
+            mc.screen.children().stream().filter(AbstractSelectionList.class::isInstance).map(AbstractSelectionList.class::cast)
+                    .findFirst().orElseThrow().setScrollAmount(offset * 60);
+        });
+        screenCapture("countries_registered_rankings");
+        action("return from national ranking to power settings", () -> clickWidget("Done"));
+        action("return from national ranking settings to pause", () -> clickWidget("Done"));
+        action("resume world after registered national ranking", () -> clickWidget(Component.translatable("menu.returnToGame").getString()));
+        waitFor("world resumes after registered national ranking", () -> mc.screen == null);
+    }
+
+    private int registeredCountryRow() {
+        var country = countryScreen().snapshot().countries().stream()
+                .filter(value -> value.id() == countryScreen().selectedCountryId()).findFirst().orElseThrow();
+        for (int i = 0; i < country.rankings().size(); i++) {
+            var row = country.rankings().get(i);
+            if (row.name().equals("Public X") && row.rank().equals("X")) return i;
+        }
+        return -1;
+    }
+
+    private static List<Object> countryGeometry(CountryServer.Snapshot snapshot) {
+        return snapshot.countries().stream().map(country -> (Object) List.of(country.id(), country.minX(), country.minZ(),
+                country.maxX(), country.maxZ(), country.cities().stream().map(city -> List.of(city.id(), city.x(), city.z(), city.radius(), city.capital())).toList())).toList();
+    }
+
+    private CountryScreen countryScreen() {
+        check(mc.screen instanceof CountryScreen, "The native country screen is not open");
+        return (CountryScreen) mc.screen;
+    }
+
+    private net.minecraft.world.entity.Entity clientEntity(UUID id) {
+        if (mc.level == null || id == null) return null;
+        for (var entity : mc.level.entitiesForRendering()) if (entity.getUUID().equals(id)) return entity;
+        return null;
+    }
+
+    private PowerSettingsScreen settingsScreen() {
+        check(mc.screen instanceof PowerSettingsScreen, "The native settings screen is not open");
+        return (PowerSettingsScreen) mc.screen;
+    }
+
+    private static List<AbstractWidget> widgets(List<? extends GuiEventListener> children) {
+        var result = new ArrayList<AbstractWidget>();
+        for (GuiEventListener child : children) {
+            if (child instanceof AbstractWidget widget) result.add(widget);
+            if (child instanceof ContainerEventHandler container) result.addAll(widgets(container.children()));
+        }
+        return result;
+    }
+
+    private void clickWidget(String message) {
+        var widget = widgets(mc.screen.children()).stream()
+                .filter(candidate -> candidate.active && candidate.visible && candidate.getMessage().getString().equals(message))
+                .findFirst().orElseThrow(() -> new IllegalStateException("Missing active native widget: " + message));
+        clickWidget(widget, message);
+    }
+
+    private void clickRightmostWidget(String message) {
+        var widget = widgets(mc.screen.children()).stream()
+                .filter(candidate -> candidate.active && candidate.visible && candidate.getMessage().getString().equals(message))
+                .max(java.util.Comparator.comparingInt(AbstractWidget::getX)).orElseThrow();
+        clickWidget(widget, message);
+    }
+
+    private void clickWidget(AbstractWidget widget, String message) {
+        var screen = mc.screen;
+        double x = widget.getX() + widget.getWidth() / 2.0;
+        double y = widget.getY() + widget.getHeight() / 2.0;
+        check(widget.getX() >= 0 && widget.getY() >= 0 && widget.getRight() <= screen.width
+                && widget.getBottom() <= screen.height, "Native widget has no visible layout: " + message);
+        // Route through the same screen/container hierarchy as a mouse click.
+        // TabNavigationBar selects its tab when parent focus changes; a direct
+        // TabButton.mouseClicked call accepts the click without selecting it.
+        check(screen.mouseClicked(x, y, 0), "Native screen rejected its widget click: " + message);
+        screen.mouseReleased(x, y, 0);
+        if (widget instanceof TabButton tab) check(tab.isSelected(), "Native tab did not become selected: " + message);
+    }
+
+    private EditBox editWidget(String message) {
+        return widgets(mc.screen.children()).stream().filter(EditBox.class::isInstance).map(EditBox.class::cast)
+                .filter(field -> field.active && field.getMessage().getString().equals(message)).findFirst()
+                .orElseThrow(() -> new IllegalStateException("Missing active native edit box: " + message));
+    }
+
+    private void screenCapture(String name) {
+        action("capture " + name + " native settings screen", () -> beginCapture(name, -2));
+        waitFor(name + " native screen captured", () -> screenshots.containsKey(name));
     }
 
     private void planFamilyGallery(){
@@ -371,7 +1074,8 @@ public final class RenderedClientSmoke {
                     if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.COPY&&s.text("mode","").equals("replay")))check(PowerEngine.execute(p,PowerCatalog.get().abilities().get(skill.family()+"_1")),"Cannot prepare captured echo");
                 }
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.KINETIC_RELEASE)){
-                    PowerRuntime.activate(p,"gallery_brace",new PowerCatalog.Step(PowerCatalog.Operator.BARRIER,Map.of("capacity",new com.google.gson.JsonPrimitive(4),"mode",new com.google.gson.JsonPrimitive("kinetic_guard"))));
+                    check(PowerEngine.execute(p, PowerCatalog.get().abilities().get("kinetic_brace")),
+                            "Cannot prepare the catalog Kinetic brace for real mitigation");
                     p.invulnerableTime=0;p.hurt(p.damageSources().mobAttack(target(p)),8);check(PowerCombat.kineticEnergy(p)>0,"Gallery kinetic charge must come from real mitigation");resetPosition(p);
                 }
                 refill(p);
@@ -466,17 +1170,35 @@ public final class RenderedClientSmoke {
         waitFor(name + " screenshot saved", () -> screenshots.containsKey(name));
     }
     private void beginCapture(String name, int kind) {
-        mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        if (kind == NATIVE_LOOT_CAPTURE) {
+            cameraBeforeLootCapture = mc.options.getCameraType();
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+        } else mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         captureSource=null;
         captureName = name;
         captureKind = kind;
-        captureMinimumAge = kind == PowerConstructEntity.SWORD ? 6 : kind >= 0 ? 4 : 0;
-        captureAfterFrames = worldFrames + (kind < 0 ? 4 : 0);
+        captureMinimumAge = isNpcBeamCapture(name) ? 0
+                : kind == PowerConstructEntity.SWORD ? 6 : kind >= 0 ? 4 : 0;
+        captureAfterFrames = kind == -2 ? renderedFrames + 2
+                : worldFrames + (kind < 0 && kind != KINETIC_EFFECT_CAPTURE ? 4 : 0);
         captureViewApplied = false;
     }
 
     private void captureView(ViewportEvent.ComputeCameraAngles event) {
-        if (finished || captureName == null || captureKind < 0&&captureSource==null || mc.level == null || mc.player == null) return;
+        if (finished || captureName == null
+                || captureKind < 0 && captureSource == null && captureKind != KINETIC_EFFECT_CAPTURE && captureKind != NATIVE_LOOT_CAPTURE
+                || mc.level == null || mc.player == null) return;
+        if (captureKind == NATIVE_LOOT_CAPTURE) {
+            var item = clientEntity(NativeSquadClientProbe.observedLootId());
+            if (!(item instanceof net.minecraft.world.entity.item.ItemEntity)
+                    || clientEntity(NativeSquadClientProbe.targetEntityId()) != null) return;
+            Vec3 direction = item.position().add(0, .2, 0).subtract(mc.player.getEyePosition());
+            event.setYaw((float) Math.toDegrees(Math.atan2(-direction.x, direction.z)));
+            event.setPitch((float) -Math.toDegrees(Math.atan2(direction.y, Math.hypot(direction.x, direction.z))));
+            event.setRoll(0);
+            captureViewApplied = true;
+            return;
+        }
         // NeoForge fires this event BEFORE Camera.setup applies its third-person
         // offset. Changing only the render angles naturally orbits that camera;
         // the real camera/input entity and player aim remain unchanged. Never
@@ -565,6 +1287,16 @@ public final class RenderedClientSmoke {
     private void serverAction(String name, Consumer<ServerPlayer> action) {
         serverAwait(name, p -> { action.accept(p); return true; });
     }
+    private void serverFixture(String name, Consumer<ServerPlayer> action) {
+        serverAction(name, player -> {
+            var before = new HashSet<UUID>();
+            for (var hunter : player.serverLevel().getEntitiesOfClass(net.solocraft.entity.HunterEntity.class,
+                    player.getBoundingBox().inflate(96))) before.add(hunter.getUUID());
+            action.accept(player);
+            for (var hunter : player.serverLevel().getEntitiesOfClass(net.solocraft.entity.HunterEntity.class,
+                    player.getBoundingBox().inflate(96))) if (!before.contains(hunter.getUUID())) protectedNativeHunters.add(hunter.getUUID());
+        });
+    }
     private void serverAwait(String name, Function<ServerPlayer, Boolean> condition) {
         class Poll implements BooleanSupplier {
             CompletableFuture<Boolean> pending;
@@ -594,6 +1326,13 @@ public final class RenderedClientSmoke {
         try {
             tick++;
             if (System.nanoTime() - totalStart > 1_200_000_000_000L) throw new IllegalStateException("Rendered all-family verification exceeded twenty minutes");
+            if (creating && mc.screen instanceof ConfirmScreen screen
+                    && (screen.getTitle().equals(Component.translatable("selectWorld.warning.experimental.title"))
+                    || screen.getTitle().equals(Component.translatable("selectWorld.warning.deprecated.title")))) {
+                clickWidget(Component.translatable("gui.yes").getString());
+                passed.add("confirmed native creation warning for disposable world");
+                return;
+            }
             String screenClass=mc.screen==null?"":mc.screen.getClass().getName();
             boolean societyTutorial=screenClass.equals("com.nexshey.huntersociety.client.HunterSocietyTutorialWelcomeScreen");
             boolean systemTutorial=screenClass.equals("com.nexs.sls.client.SLSTutorialWelcomeScreen");
@@ -623,6 +1362,9 @@ public final class RenderedClientSmoke {
                 return;
             }
             if (current == null) {
+                // A frame places row widgets after page changes, filtering or
+                // network replies. Catch-up client ticks can share a frame.
+                if (mc.screen != null && renderedFrames == lastGuiStepFrame) return;
                 current = steps.poll();
                 if (current == null) {
                     finished = true;
@@ -640,6 +1382,7 @@ public final class RenderedClientSmoke {
             if (current.done().getAsBoolean()) {
                 passed.add(current.name());
                 current = null;
+                if (mc.screen != null) lastGuiStepFrame = renderedFrames;
             } else if (System.nanoTime() - stepStart > 120_000_000_000L) {
                 throw new IllegalStateException("Timed out: " + current.name() + "; screen=" + (mc.screen == null ? "none" : mc.screen.getClass().getName()));
             }
@@ -658,13 +1401,43 @@ public final class RenderedClientSmoke {
         previousFrame=now;
         frameKinds = 0;
         frameConstructAge = 0;
+        frameNpcConstructAge = 0;
+        frameNpcBeamLength = 0;
+        frameNpcWaveId = null;
+        frameNpcWaveAge = frameNpcWaveLifetime = 0;
+        frameNpcWaveRadius = 0;
+        framePresentationActors.clear();
+        frameLootId = null; frameLootItem = null; frameLootCount = 0;
+        frameLootCameraDistance = frameLootPlayerDistance = frameLootCenterDot = 0;
         for (var entity : mc.level.entitiesForRendering()) {
+            if ("native_registered_nameplates".equals(captureName)
+                    && NativePresentationClientProbe.actorIds().contains(entity.getUUID())
+                    && event.getFrustum().isVisible(entity.getBoundingBox().inflate(1))) framePresentationActors.add(entity.getUUID());
+            if (captureKind == NATIVE_LOOT_CAPTURE && entity instanceof net.minecraft.world.entity.item.ItemEntity loot
+                    && loot.getUUID().equals(NativeSquadClientProbe.observedLootId())
+                    && event.getFrustum().isVisible(loot.getBoundingBoxForCulling())) {
+                frameLootId = loot.getUUID();
+                frameLootItem = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(loot.getItem().getItem()).toString();
+                frameLootCount = loot.getItem().getCount();
+                Vec3 direction = loot.position().add(0, .2, 0).subtract(event.getCamera().getPosition());
+                var look = event.getCamera().getLookVector();
+                frameLootCameraDistance = direction.length();
+                frameLootPlayerDistance = mc.player.distanceTo(loot);
+                frameLootCenterDot = direction.normalize().dot(new Vec3(look.x(), look.y(), look.z()));
+            }
             if(captureSource!=null&&event.getFrustum().isVisible(entity.getBoundingBox())){
                 var skill=PowerCatalog.get().abilities().get(captureSource);
                 String type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString();
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.SUMMON&&s.text("entity","").equals(type)))galleryNativeModels.computeIfAbsent(captureSource,k->new HashSet<>()).add(type);
             }
             if (entity instanceof PowerConstructEntity construct && event.getFrustum().isVisible(construct.getBoundingBox().inflate(1))) {
+                // Correlate the native NPC capture with the exact construct
+                // observed on the server, not any player cast in the same scene.
+                if (isNpcBeamCapture(captureName) && !construct.getUUID().equals(npcBeamId(captureName))) continue;
+                if (isNpcBeamCapture(captureName)) {
+                    frameNpcConstructAge = construct.visualAge();
+                    frameNpcBeamLength = construct.beamLength();
+                }
                 check(mc.getEntityRenderDispatcher().getRenderer(construct) instanceof PowerConstructRenderer,
                         "Synchronized construct is missing its production renderer");
                 renderKinds.add(construct.kind());
@@ -674,18 +1447,46 @@ public final class RenderedClientSmoke {
                     beamGeometry.put("length",construct.beamLength());beamGeometry.put("direction",List.of(construct.visualDirection().x,construct.visualDirection().y,construct.visualDirection().z));
                     beamGeometry.put("yaw",construct.getYRot());beamGeometry.put("pitch",construct.getXRot());
                 }
+            } else if (entity instanceof PowerEffectEntity effect && "npc_kinetic_release".equals(captureName)
+                    && effect.getUUID().equals(NativeKineticClientProbe.observedEffectId())
+                    && effect.style() == PowerEffectEntity.WAVE && event.getFrustum().isVisible(effect.getBoundingBoxForCulling())) {
+                check(mc.getEntityRenderDispatcher().getRenderer(effect) instanceof PowerEffectRenderer,
+                        "Synchronized Kinetic wave is missing its production renderer");
+                frameNpcWaveId = effect.getUUID();
+                frameNpcWaveAge = effect.age();
+                frameNpcWaveLifetime = effect.lifetime();
+                frameNpcWaveRadius = effect.radius();
             }
         }
     }
 
     private void frameRendered(RenderFrameEvent.Post event) {
-        if (finished || captureName == null || mc.level == null || mc.screen != null || worldFrames < captureAfterFrames) return;
+        renderedFrames++;
+        boolean guiCapture = captureKind == -2;
+        if (finished || captureName == null) return;
+        if (guiCapture) {
+            if (!(mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
+                    || isNativeHubScreen()) || renderedFrames < captureAfterFrames) return;
+        } else if (mc.level == null || mc.screen != null || worldFrames < captureAfterFrames) return;
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
         if (captureKind >= 0 && !captureViewApplied) return;
         if(captureSource!=null&&!FamilyRenderAudit.inFrame(captureSource))return;
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.parameters().containsKey("scale")).anyMatch(s->Math.abs(mc.player.getAttributeValue(Attributes.SCALE)-galleryBaseScale*s.number("scale",1))>.01))return;
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity",""))))return;
         if (captureMinimumAge > frameConstructAge) return;
+        if (isNpcBeamCapture(captureName)
+                && (frameNpcConstructAge < npcBeamChargeTicks() || frameNpcBeamLength <= 0)) return;
+        if (captureKind == KINETIC_EFFECT_CAPTURE && (!captureViewApplied || frameNpcWaveId == null
+                || frameNpcWaveAge < 2 || frameNpcWaveAge >= Math.min(9, frameNpcWaveLifetime))) return;
+        if ("native_registered_nameplates".equals(captureName)
+                && (framePresentationActors.size() != 4 || !NativePresentationClientProbe.clientReady())) return;
+        if (captureKind == NATIVE_LOOT_CAPTURE && (!captureViewApplied || frameLootId == null
+                || !frameLootItem.equals(NativeSquadClientProbe.observedLootItem())
+                || frameLootCount != NativeSquadClientProbe.observedLootCount()
+                || clientEntity(NativeSquadClientProbe.targetEntityId()) != null
+                || mc.options.getCameraType() != CameraType.FIRST_PERSON
+                || frameLootPlayerDistance < 1.8 || frameLootPlayerDistance > 2.7
+                || frameLootCameraDistance > 3.5 || frameLootCenterDot < .995)) return;
         try {
             Files.createDirectories(output);
             String name = captureName;
@@ -694,18 +1495,121 @@ public final class RenderedClientSmoke {
                 for (int y = 0; y < image.getHeight(); y += 11) for (int x = 0; x < image.getWidth(); x += 11) colors.add(image.getPixelRGBA(x, y));
                 check(image.getWidth() >= 640 && image.getHeight() >= 360 && colors.size() > 32, "Framebuffer is too small or blank");
                 image.writeToFile(output.resolve(name + ".png"));
-                screenshots.put(name, Map.of("filename", name + ".png", "width", image.getWidth(), "height", image.getHeight(),
-                        "sampled_colors", colors.size(), "world_frame", worldFrames, "construct_kind", captureKind,
-                        "construct_age", frameConstructAge, "client_actor_scale",mc.player.getAttributeValue(Attributes.SCALE),"viewpoint", captureKind >= 0||captureSource!=null ? "test-only oblique viewport; player aim unchanged" : "normal third-person",
-                        "sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png"))))));
+                Map<String, Object> capture = new LinkedHashMap<>();
+                capture.put("filename", name + ".png");
+                capture.put("width", image.getWidth());
+                capture.put("height", image.getHeight());
+                capture.put("sampled_colors", colors.size());
+                if (mc.player != null) capture.put("client_actor_scale", mc.player.getAttributeValue(Attributes.SCALE));
+                capture.put("world_frame", worldFrames);
+                capture.put("construct_kind", captureKind);
+                capture.put("construct_age", isNpcBeamCapture(name) ? frameNpcConstructAge : frameConstructAge);
+                capture.put("viewpoint", guiCapture ? "native game screen" : captureKind == NATIVE_LOOT_CAPTURE
+                        ? "test-only close first-person item view; reward unchanged"
+                        : captureKind >= 0 || captureKind == KINETIC_EFFECT_CAPTURE || captureSource != null
+                        ? "test-only oblique viewport; player aim unchanged" : "normal third-person");
+                capture.put("sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png")))));
+                if (isNpcBeamCapture(name)) {
+                    capture.put("actor", "managed_native_npc");
+                    capture.put("construct_uuid", npcBeamId(name).toString());
+                    capture.put("charge_ticks", npcBeamChargeTicks());
+                    capture.put("beam_length", frameNpcBeamLength);
+                }
+                if (captureKind == KINETIC_EFFECT_CAPTURE) {
+                    capture.put("actor", "managed_native_npc");
+                    capture.put("effect_uuid", frameNpcWaveId.toString());
+                    capture.put("effect_style", PowerEffectEntity.WAVE);
+                    capture.put("effect_age", frameNpcWaveAge);
+                    capture.put("effect_lifetime", frameNpcWaveLifetime);
+                    capture.put("effect_radius", frameNpcWaveRadius);
+                }
+                if (name.equals("npc_squad_heal") || name.equals("npc_squad_defeat")) {
+                    capture.put("actor", "managed_native_squad");
+                    capture.put("caster_entity_uuid", NativeSquadClientProbe.healerEntityId().toString());
+                    capture.put("ally_entity_uuid", NativeSquadClientProbe.allyEntityId().toString());
+                    capture.put("target_entity_uuid", NativeSquadClientProbe.targetEntityId().toString());
+                    if (name.equals("npc_squad_heal") && clientEntity(NativeSquadClientProbe.allyEntityId())
+                            instanceof net.minecraft.world.entity.LivingEntity ally) capture.put("ally_health", ally.getHealth());
+                }
+                if (captureKind == NATIVE_LOOT_CAPTURE) {
+                    capture.put("actor", "native_enemy_loot");
+                    capture.put("item_entity_uuid", frameLootId.toString());
+                    capture.put("item_id", frameLootItem); capture.put("item_count", frameLootCount);
+                    capture.put("client_corpse_absent", true);
+                    capture.put("camera_type", mc.options.getCameraType().name());
+                    capture.put("item_camera_distance", frameLootCameraDistance);
+                    capture.put("item_player_distance", frameLootPlayerDistance);
+                    capture.put("item_center_dot", frameLootCenterDot);
+                }
+                if (name.equals("native_registered_nameplates")) {
+                    capture.put("actor", "managed_native_npcs");
+                    capture.put("entity_ids", NativePresentationClientProbe.actorIds().stream().map(UUID::toString).toList());
+                    capture.put("visible_actor_count", framePresentationActors.size());
+                    capture.put("registered_ranks", NativePresentationClientProbe.registeredRanks());
+                }
+                if (guiCapture) {
+                    if (mc.screen instanceof PowerSettingsScreen screen) {
+                        capture.put("screen", "huntersgates_settings");
+                        capture.put("page", screen.page().name());
+                        capture.put("creation", screen.isCreationDraft());
+                        capture.put("result_status", screen.resultStatus());
+                    } else if (mc.screen instanceof CountryScreen screen) {
+                        capture.put("screen", "huntersgates_countries");
+                        capture.put("page", screen.isCreationDraft() ? "CREATION" : screen.page().name());
+                        capture.put("page_index", screen.pageIndex());
+                        capture.put("creation", screen.isCreationDraft());
+                        capture.put("result_status", screen.resultStatus());
+                        if (name.equals("countries_registered_rankings")) {
+                            capture.put("country_id", screen.selectedCountryId());
+                            capture.put("displayed_registered_rank", "X");
+                        }
+                    } else if (mc.screen instanceof SocietyScreen screen) {
+                        capture.put("screen", "huntersgates_society");
+                        capture.put("page", screen.page().name());
+                        capture.put("result_status", screen.snapshot().status());
+                        capture.put("owner_authorized", screen.snapshot().canEdit());
+                        capture.put("rows", screen.snapshot().rows().size());
+                    } else {
+                        capture.put("screen", "hunter_society_hub");
+                        capture.put("page", "hunters");
+                        capture.put("registered_ranks", NativePresentationClientProbe.registeredRanks());
+                    }
+                }
+                screenshots.put(name, Map.copyOf(capture));
             }
             captureName = null;
+            restoreLootCamera();
         } catch (Throwable error) { fail(error); }
+    }
+
+    private void restoreLootCamera() {
+        if (cameraBeforeLootCapture != null) {
+            mc.options.setCameraType(cameraBeforeLootCapture);
+            cameraBeforeLootCapture = null;
+        }
+    }
+
+    private static int npcBeamChargeTicks() {
+        return com.huntersandgates.platform.PowerCatalog.get().abilities().get("gaster_blaster")
+                .steps().getFirst().integer("charge_ticks", 24);
+    }
+
+    private static boolean isNpcBeamCapture(String name) {
+        return "npc_gaster_blaster".equals(name) || "npc_squad_beam".equals(name);
+    }
+
+    private static UUID npcBeamId(String name) {
+        return "npc_squad_beam".equals(name) ? NativeSquadClientProbe.observedConstructId() : NativeSocietyClientProbe.observedConstructId();
+    }
+
+    private boolean isNativeHubScreen() {
+        return mc.screen != null && mc.screen.getClass().getName().equals("com.nexshey.huntersociety.client.HunterSocietyHubScreen");
     }
 
     private void fail(Throwable error) {
         if (finished) return;
         finished = true;
+        restoreLootCamera();
         galleryInput=null;holdNativeUse=false;holdPhaseForward=false;mc.options.keyHotbarSlots[0].setDown(false);mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);
         LOG.error("HUNTERS_GATES_CLIENT_SMOKE_FAILED at {}", current == null ? "startup" : current.name(), error);
         report("failed", error.toString());
@@ -721,7 +1625,7 @@ public final class RenderedClientSmoke {
             evidence.put("source_commit", System.getenv().getOrDefault("GITHUB_SHA", "local"));
             evidence.put("catalog_sha256",PowerCatalog.fingerprint());
             evidence.put("recorded_at", Instant.now().toString());
-            evidence.put("input", "synthetic KeyMapping transitions through native SLR mixin and local network connection");
+            evidence.put("input", "synthetic native-widget clicks/edits and KeyMapping transitions through native SLR mixin and local network connection");
             evidence.put("fixture", "isolated flat survival world; native class setup is test-only; Authority gallery temporarily sets native System/level 100 on this disposable player and restores both before reconnect");
             evidence.put("human_visual_acceptance", "not_claimed");
             evidence.put("physical_keyboard_and_epic_fight_guard", "not_claimed");
@@ -741,6 +1645,15 @@ public final class RenderedClientSmoke {
             evidence.put("checks", passed);
             evidence.put("screenshots", screenshots);
             evidence.put("observed_beam_geometry",beamGeometry);
+            evidence.put("world_settings", settingsEvidence);
+            evidence.put("countries", countryEvidence);
+            if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
+            if (ModList.get().isLoaded("hunter_society")) {
+                evidence.put("npc_combat", NativeSocietyClientProbe.combatEvidence());
+                evidence.put("npc_kinetic", NativeKineticClientProbe.evidence());
+                evidence.put("npc_squad", NativeSquadClientProbe.evidence());
+                evidence.put("native_presentation", NativePresentationClientProbe.evidence());
+            }
             if (current != null) evidence.put("current_step", current.name());
             if (error != null) evidence.put("error", error);
             Files.writeString(output.resolve("result.json"), new GsonBuilder().setPrettyPrinting().create().toJson(evidence));

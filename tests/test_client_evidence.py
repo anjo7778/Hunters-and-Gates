@@ -1,5 +1,6 @@
 """The client gate must reject stale evidence, incomplete runs, and changed images."""
 from pathlib import Path
+from copy import deepcopy
 import hashlib
 import json
 import struct
@@ -40,12 +41,140 @@ class ClientEvidenceTests(unittest.TestCase):
                 "mantle buffs actual player attributes", "arc damages native-valid target", "family change clears mantle",
                 "real damage event credits guard energy", "kinetic release damages target and spends charge",
                 "family and native progress survive actual reconnect", "clean singleplayer shutdown",
-                "phase native movement crosses solid wall", "phase restores native collision and gravity", "phase client collision restores"]}
+                "native NPC growth saved with native profile", "native NPC growth survives actual reconnect",
+                "native NPC casts through existing combat AI", "native NPC beam damages target with native fatigue cost",
+                "native NPC family and cooldown survive actual reconnect",
+                "creation power draft reaches the real server", "open world settings through pause entry",
+                "planned power settings remain locked", "unapplied settings never change the server",
+                "stale settings response preserves the unsaved draft", "stale payload cannot overwrite current world settings",
+                "explicit settings reload adopts current revision", "owner payload commits the displayed world settings",
+                "world power settings survive actual reconnect",
+                "actual native NPC guard earns Kinetic energy", "native NPC Kinetic AI spends charge and native fatigue",
+                "native NPC Kinetic wave rendered screenshot", "native Kinetic state saved without transient charge",
+                "native Kinetic family and cooldown survive actual reconnect",
+                "creation country draft reaches the real server", "open country records through native settings entry",
+                "verify paged overview retains authoritative countries", "residence changes without teleport or nationality change",
+                "unapplied country names never change world records", "stale country response preserves local name draft",
+                "country owner payload commits names laws and fixed geometry", "countries and player residence survive actual reconnect",
+                "native squad heals ally before custom offense", "native squad healing synchronizes to client",
+                "native squad custom offense waits for native heal cooldown", "native squad blaster rendered screenshot",
+                "native squad defeats adopted hostile with attributed beam",
+                "native squad corpse clears naturally before loot capture",
+                "native squad corpse removal synchronizes before loot capture",
+                "view actual native enemy loot after squad defeat", "npc_squad_loot screenshot saved",
+                "extended registered nameplates and native skins synchronize", "observe synchronized public native nameplates",
+                "request authorized native guild roster payload", "native guild roster receives four registered ranks",
+                "national rankings observe registered native identities", "registered native rank and skin survive actual reconnect",
+                "phase native movement crosses solid wall", "phase restores native collision and gravity", "phase client collision restores"],
+            "world_settings": {"creation_handoff": True, "owner_authorized": True, "planned_locked": True,
+                "catalog_family_count": len(client.CATALOG["families"]),
+                "planned_family_count": sum(not family.get("enabled", False) for family in client.CATALOG["families"]),
+                "planned_rows_checked": 1 if any(not family.get("enabled", False) for family in client.CATALOG["families"]) else 0,
+                "stale_rejected": True, "draft_preserved": True, "owner_packet_apply": True, "save_rejoin_verified": True,
+                "selected_start_applied": True, "unique_owner_claim": True, "unique_competitor_rejected": True,
+                "pages": ["AVAILABILITY", "AWAKENING", "MASTERY"], "creation_mastery_mode": "RESTRICTED",
+                "applied_mastery_mode": "BALANCED", "creation_start_family": "sans", "base_revision": 1,
+                "conflict_revision": 2, "applied_revision": 3, "saved_revision": 8, "reconnected_revision": 8},
+            "npc_combat": {"family": "sans", "ability": "gaster_blaster", "normal_native_tick": True,
+                "caster_entity_uuid": "11111111-1111-4111-8111-111111111111",
+                "construct_uuid": "22222222-2222-4222-8222-222222222222",
+                "native_fatigue_before": 0, "native_fatigue_after": 18, "native_skill_uses": 1,
+                "target_health_before": 200, "target_health_after": 180},
+            "npc_kinetic": {"family": "kinetic", "ability": "kinetic_release", "guard_source": "slr_hunter_ai_block",
+                "actual_damage_event": True, "guard_event_canceled": True, "normal_native_tick": True,
+                "transient_charge_cleared": True, "save_rejoin_verified": True,
+                "caster_entity_uuid": "33333333-3333-4333-8333-333333333333",
+                "target_entity_uuid": "44444444-4444-4444-8444-444444444444",
+                "effect_uuid": "55555555-5555-4555-8555-555555555555",
+                "incoming_damage": 12, "blocked_damage": 12, "guard_health_before": 100, "guard_health_after": 100,
+                "energy_before": 0, "energy_after_guard": 6, "energy_after_release": 0,
+                "defense_cooldown_after_guard": 24, "guard_game_tick": 100, "cast_game_tick": 101,
+                "native_fatigue_before": 0, "native_fatigue_after": 10, "native_skill_uses": 1,
+                "target_health_before": 200, "target_health_after": 193.1, "ability_ready_at": 201, "global_ready_at": 211},
+            "countries": {"creation_handoff": True, "owner_authorized": True, "overview_paged": True,
+                "own_migration_packet": True, "nationality_preserved": True, "no_migration_teleport": True,
+                "stale_rejected": True, "draft_preserved": True, "owner_packet_apply": True,
+                "diplomacy_packet_apply": True, "geometry_preserved": True, "save_rejoin_verified": True,
+                "country_count": 7, "country_size": 2048, "regional_cities": 2, "nationality": 0, "residence": 1,
+                "pages": ["OVERVIEW", "CITIES", "RANKINGS", "RELATIONS", "POLICY"],
+                "base_revision": 1, "conflict_revision": 2, "applied_revision": 3, "saved_revision": 3, "reconnected_revision": 3},
+            "npc_squad": {"group_id": "66666666-6666-4666-8666-666666666666",
+                "caster_entity_uuid": "77777777-7777-4777-8777-777777777777",
+                "ally_entity_uuid": "88888888-8888-4888-8888-888888888888",
+                "target_entity_uuid": "99999999-9999-4999-8999-999999999999",
+                "construct_uuid": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", "roles": ["Healer", "Tanker"],
+                "family": "sans", "ability": "gaster_blaster", "normal_native_tick": True,
+                "native_team_target_adopted": True, "native_heal_skill": "Heal Beam",
+                "custom_cooldown_untouched_at_heal": True, "native_resource_commit_observed": True, "enemy_defeated": True,
+                "no_manual_cast_or_resource_action": True, "native_skill_uses_after_heal": 1,
+                "native_skill_uses_after_custom": 2, "native_fatigue_before": 0,
+                "native_fatigue_after_heal": 8, "native_fatigue_after_custom": 24,
+                "ally_health_before": 10, "ally_health_after_heal": 40, "ally_max_health": 100,
+                "target_health_before": 8, "target_health_after": 0,
+                "heal_game_tick": 100, "native_ready_after_heal": 130, "cast_game_tick": 132,
+                "defeat_game_tick": 157, "ability_ready_at": 250, "custom_global_ready_at": 200,
+                "damage_owner_uuid": "77777777-7777-4777-8777-777777777777",
+                "target_type": "sololeveling:goblin_king", "native_loot_drop": True, "no_manual_reward_action": True,
+                "loot_entity_uuid": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", "loot_item_id": "sololeveling:mana_crystal_a", "loot_count": 1,
+                "corpse_cleared_naturally": True, "corpse_removal_reason": "KILLED", "corpse_clear_game_tick": 237,
+                "loot_same_entity_after_corpse": True},
+            "native_presentation": {"registered_ranks": ["SS", "SSS", "EX", "X"],
+                "roster_registered_ranks": ["SS", "SSS", "EX", "X"], "native_functional_ranks": ["S"] * 4,
+                "profile_ids": [f"10000000-0000-4000-8000-{index:012d}" for index in range(4)],
+                "entity_ids": [f"20000000-0000-4000-8000-{index:012d}" for index in range(4)],
+                "client_nameplates_synced": True, "packaged_skin_identity_preserved": True, "functional_rank_preserved": True,
+                "hidden_state_not_published": True, "native_tablet_authorized": True, "native_roster_payload_received": True,
+                "national_rankings_observed": True, "save_rejoin_verified": True, "restored_public_projection_verified": True,
+                "native_roster_tab": "hunters", "country_id": 4, "national_registered_ranks": ["SS", "SSS", "EX", "X"]}}
+        self.result["society_services"] = {"registration_packet": True, "auction_packet": True, "quote_before_payment": True,
+            "service_packet": True, "owner_packet": True, "stale_rejected": True, "save_rejoin_verified": True,
+            "claim_after_rejoin": True, "wallet_before": 10000, "wallet_after": 9650, "premium": 350,
+            "saved_policy_revision": 2, "reconnected_policy_revision": 2, "returned_item_count": 1,
+            "auction_uuid": "31111111-1111-4111-8111-111111111111", "contract_uuid": "32222222-2222-4222-8222-222222222222"}
+        self.result["checks"] += ["Association packet registers actual native player", "auction packet preserves original item in escrow",
+            "reviewing service quote leaves native gold untouched", "accepted service pays exactly one native premium",
+            "society owner packet changes actual policy", "stale society packet preserves current policy",
+            "society services survive actual reconnect", "claim after reconnect returns only original item"]
         for name in client.REQUIRED:
             (self.evidence / (name + ".png")).write_bytes(data)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
                 "client_actor_scale":2 if name in {"family_titan_1","family_titan_authority"} else 1,
                 "sampled_colors": 120, "sha256": hashlib.sha256(data).hexdigest()}
+        for name, page in client.SOCIETY_PAGES.items():
+            self.result["screenshots"][name].update({"screen": "huntersgates_society", "page": page,
+                "construct_kind": -2, "owner_authorized": True, "rows": 4,
+                "result_status": "conflict" if name == "society_conflict" else "applied"})
+        self.result["screenshots"]["npc_gaster_blaster"].update({"actor": "managed_native_npc",
+            "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 24,
+            "construct_uuid": self.result["npc_combat"]["construct_uuid"]})
+        self.result["screenshots"]["npc_kinetic_release"].update({"actor": "managed_native_npc", "construct_kind": -3,
+            "effect_uuid": self.result["npc_kinetic"]["effect_uuid"], "effect_style": 1,
+            "effect_age": 3, "effect_lifetime": 12, "effect_radius": 5.5})
+        for name, page in client.SETTINGS_PAGES.items():
+            self.result["screenshots"][name].update({"screen": "huntersgates_settings", "page": page,
+                "creation": name == "settings_creation", "construct_kind": -2,
+                "result_status": "draft_applied" if name == "settings_creation" else "conflict" if name == "settings_conflict" else "loaded"})
+        for name, page in client.COUNTRY_PAGES.items():
+            self.result["screenshots"][name].update({"screen": "huntersgates_countries", "page": page,
+                "creation": name == "countries_creation", "construct_kind": -2,
+                "result_status": "draft_applied" if name == "countries_creation" else "conflict" if name == "countries_conflict"
+                    else "applied" if name == "countries_policy" else "loaded"})
+        self.result["screenshots"]["npc_squad_beam"].update({"actor": "managed_native_npc",
+            "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 16,
+            "construct_uuid": self.result["npc_squad"]["construct_uuid"]})
+        for name in ("npc_squad_heal", "npc_squad_defeat"):
+            self.result["screenshots"][name].update({"actor": "managed_native_squad", "construct_kind": -1,
+                **{key: self.result["npc_squad"][key] for key in ("caster_entity_uuid", "ally_entity_uuid", "target_entity_uuid")}})
+        self.result["screenshots"]["npc_squad_heal"]["ally_health"] = 40
+        self.result["screenshots"]["npc_squad_loot"].update({"actor": "native_enemy_loot", "construct_kind": -4,
+            "item_entity_uuid": self.result["npc_squad"]["loot_entity_uuid"], "item_id": "sololeveling:mana_crystal_a", "item_count": 1,
+            "client_corpse_absent": True, "camera_type": "FIRST_PERSON", "item_camera_distance": 2.65,
+            "item_player_distance": 2.25, "item_center_dot": 1.0})
+        self.result["screenshots"]["native_registered_nameplates"].update({"actor": "managed_native_npcs", "construct_kind": -1,
+            "visible_actor_count": 4, "entity_ids": self.result["native_presentation"]["entity_ids"], "registered_ranks": ["SS", "SSS", "EX", "X"]})
+        self.result["screenshots"]["native_registered_roster"].update({"screen": "hunter_society_hub", "construct_kind": -2,
+            "page": "hunters", "registered_ranks": ["SS", "SSS", "EX", "X"]})
+        self.result["screenshots"]["countries_registered_rankings"].update({"country_id": 4, "displayed_registered_rank": "X"})
         self.save()
 
     def save(self):
@@ -55,6 +184,17 @@ class ClientEvidenceTests(unittest.TestCase):
         self.assertEqual(client.verify(self.evidence, "abc123")["status"], "passed")
         with self.assertRaisesRegex(ValueError, "current source"):
             client.verify(self.evidence, "different")
+
+    def test_society_requires_actual_money_item_and_rejoin_evidence(self):
+        good = deepcopy(self.result)
+        for field, bad in (("wallet_after", 10000), ("returned_item_count", 2), ("reconnected_policy_revision", 0),
+                           ("quote_before_payment", False), ("save_rejoin_verified", False)):
+            self.result = deepcopy(good); self.result["society_services"][field] = bad; self.save()
+            with self.assertRaisesRegex(ValueError, "society"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(good); self.result["screenshots"]["society_conflict"]["result_status"] = "loaded"; self.save()
+        with self.assertRaisesRegex(ValueError, "Society"):
+            client.verify(self.evidence, "abc123")
 
     def test_failed_or_incomplete_run_cannot_pass(self):
         for status in ("running", "failed", "not_run"):
@@ -130,6 +270,188 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result["compatibility_mods"]["wom"]=True
         self.result["observed_beam_geometry"]["direction"]=[float("nan"),0,1];self.save()
         with self.assertRaisesRegex(ValueError,"beam geometry"):client.verify(self.evidence,"abc123")
+
+    def test_npc_capture_requires_damage_cost_and_matching_server_construct(self):
+        original = deepcopy(self.result)
+        for field, value in (("native_fatigue_after", 0), ("native_skill_uses", 2),
+                             ("target_health_after", 200), ("normal_native_tick", False)):
+            self.result = deepcopy(original)
+            self.result["npc_combat"][field] = value
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "NPC"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(original)
+        self.result["screenshots"]["npc_gaster_blaster"]["construct_uuid"] = original["npc_combat"]["caster_entity_uuid"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "NPC"):
+            client.verify(self.evidence, "abc123")
+        for field, value in (("construct_age", 8), ("beam_length", 0)):
+            self.result = deepcopy(original)
+            self.result["screenshots"]["npc_gaster_blaster"][field] = value
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "NPC"):
+                client.verify(self.evidence, "abc123")
+
+
+    def test_kinetic_npc_requires_real_guard_charge_cost_and_native_cooldowns(self):
+        original = deepcopy(self.result)
+        for field, value in (("actual_damage_event", False), ("guard_event_canceled", False),
+                             ("guard_source", "damage_canceled"), ("normal_native_tick", False),
+                             ("energy_before", 1), ("energy_after_guard", 40), ("energy_after_release", 1),
+                             ("blocked_damage", float("nan")), ("guard_health_after", 99),
+                             ("defense_cooldown_after_guard", 0), ("native_fatigue_after", 0),
+                             ("native_skill_uses", 2), ("target_health_after", 200),
+                             ("ability_ready_at", 101), ("global_ready_at", 101),
+                             ("transient_charge_cleared", False), ("save_rejoin_verified", False)):
+            self.result = deepcopy(original)
+            self.result["npc_kinetic"][field] = value
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Kinetic NPC"):
+                client.verify(self.evidence, "abc123")
+
+    def test_kinetic_npc_frame_must_match_an_owned_live_wave(self):
+        original = deepcopy(self.result)
+        for field, value in (("effect_uuid", original["npc_kinetic"]["caster_entity_uuid"]),
+                             ("effect_style", 0), ("effect_age", 0), ("effect_age", 12),
+                             ("effect_lifetime", 3), ("effect_radius", 6), ("effect_radius", float("nan"))):
+            self.result = deepcopy(original)
+            self.result["screenshots"]["npc_kinetic_release"][field] = value
+            self.save()
+            with self.subTest(field=field, value=value), self.assertRaisesRegex(ValueError, "Kinetic NPC"):
+                client.verify(self.evidence, "abc123")
+
+    def test_world_settings_require_authority_conflict_and_persistence(self):
+        original = deepcopy(self.result)
+        for field, value in (("creation_handoff", False), ("owner_packet_apply", False),
+                             ("draft_preserved", False), ("selected_start_applied", False),
+                             ("unique_owner_claim", False), ("unique_competitor_rejected", False),
+                             ("reconnected_revision", 1), ("pages", ["AVAILABILITY"])):
+            self.result = deepcopy(original)
+            self.result["world_settings"][field] = value
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "world settings"):
+                client.verify(self.evidence, "abc123")
+
+    def test_world_settings_frames_must_show_real_pages_and_conflict(self):
+        original = deepcopy(self.result)
+        for name, field, value in (("settings_creation", "creation", False),
+                                   ("settings_mastery", "page", "AVAILABILITY"),
+                                   ("settings_conflict", "result_status", "applied")):
+            self.result = deepcopy(original)
+            self.result["screenshots"][name][field] = value
+            self.save()
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "World settings"):
+                client.verify(self.evidence, "abc123")
+
+    def test_country_evidence_requires_real_mutation_conflict_geometry_and_rejoin(self):
+        original = deepcopy(self.result)
+        for field, value in (("creation_handoff", False), ("own_migration_packet", False),
+                             ("nationality_preserved", False), ("no_migration_teleport", False),
+                             ("geometry_preserved", False), ("draft_preserved", False),
+                             ("owner_packet_apply", False), ("diplomacy_packet_apply", False),
+                             ("reconnected_revision", 4), ("residence", 0), ("country_count", 8)):
+            self.result = deepcopy(original)
+            self.result["countries"][field] = value
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Country"):
+                client.verify(self.evidence, "abc123")
+
+    def test_country_frames_require_actual_pages_and_acknowledged_changes(self):
+        original = deepcopy(self.result)
+        for name, field, value in (("countries_creation", "creation", False),
+                                   ("countries_rankings", "screen", "huntersgates_settings"),
+                                   ("countries_policy", "result_status", "loaded"),
+                                   ("countries_conflict", "result_status", "applied")):
+            self.result = deepcopy(original)
+            self.result["screenshots"][name][field] = value
+            self.save()
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "Country"):
+                client.verify(self.evidence, "abc123")
+
+    def test_squad_requires_actual_heal_native_delay_and_attributed_defeat(self):
+        original = deepcopy(self.result)
+        for field, value in (("native_team_target_adopted", False), ("native_heal_skill", "test heal"),
+                             ("ally_health_after_heal", 10), ("cast_game_tick", 129),
+                             ("custom_cooldown_untouched_at_heal", False), ("native_skill_uses_after_custom", 3),
+                             ("native_skill_uses_after_heal", True), ("native_resource_commit_observed", False),
+                             ("native_fatigue_after_custom", 0), ("target_health_after", 1),
+                             ("damage_owner_uuid", original["npc_squad"]["ally_entity_uuid"])):
+            self.result = deepcopy(original)
+            self.result["npc_squad"][field] = value
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Native squad"):
+                client.verify(self.evidence, "abc123")
+
+    def test_squad_frames_require_matching_actors_live_beam_and_synced_heal(self):
+        original = deepcopy(self.result)
+        for name, field, value in (("npc_squad_beam", "construct_uuid", original["npc_squad"]["caster_entity_uuid"]),
+                                   ("npc_squad_beam", "construct_age", 1), ("npc_squad_beam", "beam_length", 0),
+                                   ("npc_squad_heal", "ally_health", 10),
+                                   ("npc_squad_defeat", "target_entity_uuid", original["npc_squad"]["ally_entity_uuid"])):
+            self.result = deepcopy(original)
+            self.result["screenshots"][name][field] = value
+            self.save()
+            with self.subTest(name=name, field=field), self.assertRaisesRegex(ValueError, "Native squad"):
+                client.verify(self.evidence, "abc123")
+
+    def test_squad_native_loot_requires_actual_drop_and_matching_frame(self):
+        original = deepcopy(self.result)
+        for field, value in (("native_loot_drop", False), ("no_manual_reward_action", False),
+                             ("target_type", "minecraft:husk"), ("loot_item_id", "minecraft:diamond"),
+                             ("loot_count", 0), ("loot_entity_uuid", original["npc_squad"]["caster_entity_uuid"])):
+            self.result = deepcopy(original)
+            self.result["npc_squad"][field] = value
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Native squad loot"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(original)
+        self.result["screenshots"]["npc_squad_loot"]["item_entity_uuid"] = original["npc_squad"]["target_entity_uuid"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Native squad loot"):
+            client.verify(self.evidence, "abc123")
+
+    def test_squad_loot_rejects_corpse_occlusion_and_distant_or_pickup_views(self):
+        original = deepcopy(self.result)
+        for field, value in (("corpse_cleared_naturally", False), ("corpse_removal_reason", "DISCARDED"),
+                             ("loot_same_entity_after_corpse", False), ("corpse_clear_game_tick", 157)):
+            self.result = deepcopy(original)
+            self.result["npc_squad"][field] = value
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Native squad loot"):
+                client.verify(self.evidence, "abc123")
+        for field, value in (("client_corpse_absent", False), ("camera_type", "THIRD_PERSON_BACK"),
+                             ("item_camera_distance", 8), ("item_camera_distance", float("nan")),
+                             ("item_player_distance", 1), ("item_center_dot", .5)):
+            self.result = deepcopy(original)
+            self.result["screenshots"]["npc_squad_loot"][field] = value
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Native squad loot"):
+                client.verify(self.evidence, "abc123")
+
+    def test_public_native_rank_evidence_requires_real_viewers_and_saved_identities(self):
+        original = deepcopy(self.result)
+        for field, value in (("client_nameplates_synced", False), ("packaged_skin_identity_preserved", False),
+                             ("native_tablet_authorized", False), ("hidden_state_not_published", False),
+                             ("save_rejoin_verified", False), ("native_functional_ranks", ["X"] * 4),
+                             ("roster_registered_ranks", ["X"] * 4), ("national_registered_ranks", [])):
+            self.result = deepcopy(original)
+            self.result["native_presentation"][field] = value
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Native presentation"):
+                client.verify(self.evidence, "abc123")
+
+    def test_public_native_rank_frames_require_visible_actors_and_registered_pages(self):
+        original = deepcopy(self.result)
+        for name, field, value in (("native_registered_nameplates", "visible_actor_count", 3),
+                                   ("native_registered_nameplates", "registered_ranks", ["X"] * 4),
+                                   ("native_registered_roster", "screen", "huntersgates_settings"),
+                                   ("native_registered_roster", "page", "debug"),
+                                   ("countries_registered_rankings", "displayed_registered_rank", "S")):
+            self.result = deepcopy(original)
+            self.result["screenshots"][name][field] = value
+            self.save()
+            with self.subTest(name=name, field=field), self.assertRaisesRegex(ValueError, "Native presentation"):
+                client.verify(self.evidence, "abc123")
 
 
 if __name__ == "__main__":

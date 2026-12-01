@@ -1,0 +1,50 @@
+package com.huntersandgates.society;
+
+import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.society.civic.CivicService;
+import com.huntersandgates.society.commerce.CommerceService;
+import com.huntersandgates.society.life.LifeService;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.guild.NpcGuildBootstrap;
+import net.minecraft.server.MinecraftServer;
+
+/** Server-thread service coordination; the native world cycle remains the clock. */
+public final class SocietyServices {
+    public static final int DOMAIN_BUDGET = 8;
+    private SocietyServices() {}
+
+    public static HunterSocietySavedData nativeData(MinecraftServer server) {
+        CountryServer.requireThread(server);
+        return HunterSocietySavedData.get(server.overworld());
+    }
+
+    /** Null means preserved, unreadable data; callers must not synthesize defaults. */
+    public static SocietyServicesState state(MinecraftServer server) {
+        var data = nativeData(server);
+        var carrier = (SocietyServicesCarrier) (Object) data;
+        if (carrier.hg$getQuarantinedServices() != null) return null;
+        if (carrier.hg$getServices() == null) {
+            carrier.hg$setServices(new SocietyServicesState());
+            data.setDirty();
+        }
+        return carrier.hg$getServices();
+    }
+
+    public static void changed(MinecraftServer server) { nativeData(server).setDirty(); }
+
+    public static void tick(MinecraftServer server) {
+        var data = nativeData(server);
+        if (!NpcGuildBootstrap.isComplete(server) || !data.isWorldAgeInitialized()) return;
+        var state = state(server);
+        if (state == null) return;
+        long lifeBefore = state.life().changes();
+        long civicBefore = state.civic().changes();
+        long commerceBefore = state.commerce().changes();
+        long cycle = Math.max(0, data.getSimulationCycle());
+        LifeService.advance(server, data, state.life(), cycle, DOMAIN_BUDGET);
+        CivicService.advance(server, data, state.civic(), cycle, DOMAIN_BUDGET);
+        CommerceService.advance(server, data, state.commerce(), cycle, DOMAIN_BUDGET);
+        if (lifeBefore != state.life().changes() || civicBefore != state.civic().changes()
+                || commerceBefore != state.commerce().changes()) data.setDirty();
+    }
+}

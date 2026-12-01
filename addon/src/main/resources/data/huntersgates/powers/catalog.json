@@ -13,7 +13,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": true
+      "automatic_awakening": true,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "lightning",
@@ -27,7 +30,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": true
+      "automatic_awakening": true,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
     },
     {
       "id": "spirit_arsenal",
@@ -41,7 +47,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": true
+      "automatic_awakening": true,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "kinetic",
@@ -55,7 +64,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": true
+      "automatic_awakening": true,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
     },
     {
       "id": "crystal",
@@ -69,7 +81,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
     },
     {
       "id": "earth",
@@ -83,7 +98,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
     },
     {
       "id": "fire",
@@ -97,7 +115,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
     },
     {
       "id": "ice",
@@ -111,7 +132,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
     },
     {
       "id": "lava",
@@ -125,7 +149,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
     },
     {
       "id": "nature",
@@ -139,7 +166,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
     },
     {
       "id": "water",
@@ -153,7 +183,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
     },
     {
       "id": "weather",
@@ -167,7 +200,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
     },
     {
       "id": "wind",
@@ -181,7 +217,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
     },
     {
       "id": "adaptation",
@@ -195,7 +234,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
     },
     {
       "id": "bloodcraft",
@@ -209,7 +251,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
     },
     {
       "id": "poison",
@@ -223,7 +268,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
     },
     {
       "id": "predator",
@@ -237,7 +285,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "regeneration",
@@ -251,7 +302,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
     },
     {
       "id": "super_speed",
@@ -265,7 +319,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
     },
     {
       "id": "super_strength",
@@ -279,7 +336,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
     },
     {
       "id": "ultra_instinct",
@@ -293,7 +353,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "vector_manipulation",
@@ -307,7 +370,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
     },
     {
       "id": "absorption",
@@ -321,7 +387,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "chakra",
@@ -335,7 +404,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "creation",
@@ -349,7 +421,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "darkness",
@@ -363,7 +438,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "destruction",
@@ -377,7 +455,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "divine_energy",
@@ -391,7 +472,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "ki",
@@ -405,7 +489,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "light",
@@ -419,7 +506,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "nen",
@@ -433,7 +523,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "plasma",
@@ -447,7 +540,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "dimensional_manipulation",
@@ -461,7 +557,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "gravity",
@@ -475,7 +574,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "limitless",
@@ -489,7 +591,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "magnetism",
@@ -503,7 +608,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "portals",
@@ -517,7 +625,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "probability",
@@ -531,7 +642,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "reality",
@@ -545,7 +659,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "telekinesis",
@@ -559,7 +676,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "teleportation",
@@ -573,7 +693,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "time",
@@ -587,7 +710,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "ability_theft",
@@ -601,7 +727,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "copy",
@@ -615,7 +744,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "cursed_energy",
@@ -629,7 +761,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "illusions",
@@ -643,7 +778,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "epic"
     },
     {
       "id": "mind_manipulation",
@@ -657,7 +795,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "epic"
     },
     {
       "id": "necromancy",
@@ -671,7 +812,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "epic"
     },
     {
       "id": "shrine",
@@ -685,7 +829,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "soul_manipulation",
@@ -699,7 +846,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "epic"
     },
     {
       "id": "telepathy",
@@ -713,7 +863,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "epic"
     },
     {
       "id": "beast_summoning",
@@ -727,7 +880,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "gate_of_babylon",
@@ -741,7 +897,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "puppet_master",
@@ -755,7 +914,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "spirit_contract",
@@ -769,7 +931,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "ten_shadows",
@@ -783,7 +948,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "weapon_morphing",
@@ -797,7 +965,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "weapon_projection",
@@ -811,7 +982,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "angel",
@@ -825,7 +999,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "beast_transformation",
@@ -839,7 +1016,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "devil",
@@ -853,7 +1033,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "dragon",
@@ -867,7 +1050,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "elemental_body",
@@ -881,7 +1067,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "phoenix",
@@ -895,7 +1084,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "saiyan",
@@ -909,7 +1101,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "titan",
@@ -923,7 +1118,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "barriers",
@@ -937,7 +1135,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "healing",
@@ -951,7 +1152,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "intangibility",
@@ -965,7 +1169,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "nullification",
@@ -979,7 +1186,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "purification",
@@ -993,7 +1203,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "reflection",
@@ -1007,7 +1220,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "reinforcement",
@@ -1021,7 +1237,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "sealing",
@@ -1035,7 +1254,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     }
   ],
   "abilities": [
@@ -1058,7 +1280,8 @@
           "visual": "sans_bone",
           "lifetime": 70
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "shortcut",
@@ -1075,7 +1298,8 @@
           "range": 6,
           "visual": "shortcut"
         }
-      ]
+      ],
+      "npc_mastery": "intermediate"
     },
     {
       "id": "gaster_blaster",
@@ -1095,7 +1319,8 @@
           "duration_ticks": 7,
           "visual": "gaster_blaster"
         }
-      ]
+      ],
+      "npc_mastery": "advanced"
     },
     {
       "id": "lightning_mantle",
@@ -1114,7 +1339,8 @@
           "attack_damage": 0.2,
           "visual": "lightning_aura"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "arc_lightning",
@@ -1135,7 +1361,8 @@
           "damage": 5,
           "visual": "lightning_arc"
         }
-      ]
+      ],
+      "npc_mastery": "intermediate"
     },
     {
       "id": "spirit_arsenal",
@@ -1157,7 +1384,8 @@
           "visual": "spirit_blade",
           "lifetime": 70
         }
-      ]
+      ],
+      "npc_mastery": "intermediate"
     },
     {
       "id": "kinetic_release",
@@ -1176,7 +1404,8 @@
           "damage_per_energy": 0.65,
           "visual": "kinetic_wave"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "fire_1",

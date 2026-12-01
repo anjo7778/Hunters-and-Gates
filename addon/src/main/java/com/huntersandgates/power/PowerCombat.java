@@ -2,9 +2,13 @@ package com.huntersandgates.power;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.integration.NativeHunterAccess;
+import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.policy.PowerMastery;
+import com.huntersandgates.policy.PowerPolicyServer;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
@@ -15,6 +19,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -40,8 +45,13 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.solocraft.entity.HunterEntity;
+import com.huntersandgates.platform.NpcPowerProfiles;
+import com.huntersandgates.society.SocietyPowerAccess;
 
 /** Server-owned temporary combat state. No second mana pool or XP progression. */
 public final class PowerCombat {
@@ -51,11 +61,17 @@ public final class PowerCombat {
     private PowerCombat() {}
 
     private static State state(LivingEntity player) {
-        return STATES.computeIfAbsent(player, p -> new State(p.level().getGameTime()));
+        State existing=STATES.get(player);
+        if(existing!=null&&player instanceof HunterEntity hunter
+                &&(!Objects.equals(existing.npcFamily,NpcPowerProfiles.family(hunter).map(PowerFamily::id).orElse(null))
+                    ||!Objects.equals(existing.nativeHunterId,SocietyPowerAccess.identity(hunter).orElse(null))))clear(player);
+        return STATES.computeIfAbsent(player, State::new);
     }
 
     public static UUID castSession(LivingEntity player) { return state(player).session; }
     public static void trackConstruct(LivingEntity owner,com.huntersandgates.entity.PowerConstructEntity construct){state(owner).constructs.add(construct);}
+    public static void trackEffect(LivingEntity owner,com.huntersandgates.entity.PowerEffectEntity effect){state(owner).effects.add(effect);}
+    public static void trackDecoy(LivingEntity owner,com.huntersandgates.entity.PowerDecoyEntity decoy){state(owner).decoys.add(decoy);}
     public static int activeConstructs(LivingEntity owner){
         var constructs=state(owner).constructs;
         constructs.removeIf(Entity::isRemoved);
@@ -64,16 +80,70 @@ public final class PowerCombat {
 
     public static boolean isCurrentSession(LivingEntity player, UUID session) {
         State state = STATES.get(player);
-        return state != null && state.session.equals(session);
+        return state != null && state.session.equals(session)
+                &&(!(player instanceof HunterEntity hunter)||Objects.equals(state.nativeHunterId,SocietyPowerAccess.identity(hunter).orElse(null)));
     }
 
     public static boolean eligible(LivingEntity player, PowerFamily family) {
         if(family==null)return false;
         if(!(player instanceof ServerPlayer serverPlayer))return player instanceof net.solocraft.entity.HunterEntity hunter
-                && player.isAlive()&&!player.isRemoved()&&com.huntersandgates.platform.NpcPowerProfiles.family(hunter).filter(family::equals).isPresent();
+                && player.isAlive()&&!player.isRemoved()
+                &&(!SocietyPowerAccess.isManaged(hunter)||SocietyPowerAccess.eligible(hunter))
+                &&NpcPowerProfiles.family(hunter).filter(family::equals).isPresent();
         return player.isAlive() && !player.isSpectator() && !player.isRemoved()
                 && NativeHunterAccess.isAwakened(player)
                 && PowerProfiles.family(serverPlayer).filter(family::equals).isPresent();
+    }
+
+    /** NPC-only ability admission; the player's native progression and resource rules remain authoritative. */
+    public static boolean canUseAbility(LivingEntity actor, String abilityId) {
+        if (!(actor instanceof HunterEntity hunter)) return true;
+        if (!(hunter.level() instanceof ServerLevel level) || !level.getServer().isSameThread()) return false;
+        var ability = abilityId == null ? null : PowerCatalog.get().abilities().get(abilityId);
+        if (ability == null || !eligible(hunter, PowerFamily.fromId(ability.family()).orElse(null))
+                || !com.huntersandgates.platform.PowerEvolution.canUse(hunter,ability)) return false;
+        if (SocietyPowerAccess.isManaged(hunter)) return SocietyPowerAccess.canUseAbility(hunter, ability);
+        // Unmanaged SLR hunters have no verified progression authority beyond this initial stage.
+        return PowerPolicyServer.healthy(level.getServer())
+                && ability.requiredMastery().ordinal() <= PowerPolicyServer.policy(level.getServer())
+                    .npcMasteryFor(ability.family()).effective(PowerMastery.BEGINNER, 1).ordinal();
+    }
+
+    /** Only an already-issued REVIVE lease uses this during the native lethal-damage event. */
+    public static boolean canUseAbilityAtDeath(LivingEntity actor,String abilityId,PowerFamily family){
+        if(actor==null||family==null||actor.isRemoved()||!(actor.level() instanceof ServerLevel level)
+                ||!level.getServer().isSameThread())return false;
+        var ability=abilityId==null?null:PowerCatalog.get().abilities().get(abilityId);
+        if(actor instanceof HunterEntity hunter){
+            if(ability==null||!NpcPowerProfiles.family(hunter).filter(family::equals).isPresent()
+                    ||!ability.family().equals(family.id())||!com.huntersandgates.platform.PowerEvolution.canUse(hunter,ability))return false;
+            if(SocietyPowerAccess.isManaged(hunter))return SocietyPowerAccess.canUseAbilityAtDeath(hunter,ability);
+            return PowerPolicyServer.healthy(level.getServer())&&ability.requiredMastery().ordinal()<=PowerPolicyServer.policy(level.getServer())
+                    .npcMasteryFor(family.id()).effective(PowerMastery.BEGINNER,1).ordinal();
+        }
+        return actor instanceof ServerPlayer player&&!player.isSpectator()&&NativeHunterAccess.isAwakened(player)
+                &&PowerProfiles.family(player).filter(family::equals).isPresent()
+                &&(ability==null||com.huntersandgates.platform.PowerEvolution.canUse(player,ability));
+    }
+
+    /** Public operation helpers cannot attach an unrelated operation to a permitted low-stage ability. */
+    public static boolean canUseStep(LivingEntity actor, String abilityId, PowerCatalog.Step step) {
+        if (!(actor instanceof HunterEntity)) return true;
+        String parent=com.huntersandgates.platform.PowerEngine.authorizationId(actor,abilityId,step);
+        return com.huntersandgates.platform.PowerEngine.definesStep(actor,parent,step)
+                && canUseAbility(actor,parent);
+    }
+
+    public static String abilityForStep(LivingEntity actor, PowerCatalog.Step step) {
+        String current=com.huntersandgates.platform.PowerEngine.currentAbility(actor);
+        if(current!=null&&com.huntersandgates.platform.PowerEngine.definesStep(actor,current,step))return current;
+        if (!(actor instanceof HunterEntity hunter)) return null;
+        var family = NpcPowerProfiles.family(hunter).orElse(null);
+        if (family == null) return null;
+        return PowerCatalog.get().abilities().values().stream()
+                .filter(ability -> ability.family().equals(family.id())
+                        && ability.steps().stream().anyMatch(candidate -> candidate == step))
+                .map(PowerCatalog.Ability::id).findFirst().orElse(null);
     }
 
     public static float damage(ServerPlayer player, float base) {
@@ -81,51 +151,123 @@ public final class PowerCombat {
         return (float) Math.min(1024.0, base + Math.sqrt(NativeHunterAccess.intelligence(player)) * 0.65);
     }
 
-    public static void recordGuard(LivingEntity player, float blockedDamage) {
-        if (!eligible(player, PowerFamily.KINETIC) || !Float.isFinite(blockedDamage) || blockedDamage <= 0) return;
-        State state = state(player);
-        long now = player.level().getGameTime();
-        // The same guard can surface through a native combat hook and a shield hook.
-        // Conservatively credit at most one confirmed guard per game tick.
-        if (state.lastGuardTick == now) return;
+    /** NPC constructs follow their validated combat target; player constructs retain live look aim. */
+    public static Vec3 aim(LivingEntity actor) {
+        if(actor instanceof HunterEntity hunter&&SocietyPowerAccess.isManaged(hunter)){
+            LivingEntity target=hunter.getTarget();
+            return target!=null&&NativeHunterAccess.isValidTarget(hunter,target)&&hasLoadedLineOfSight(hunter,target)
+                    ?target.getEyePosition().subtract(hunter.getEyePosition()).normalize():Vec3.ZERO;
+        }
+        if(actor instanceof net.minecraft.world.entity.Mob mob&&mob.getTarget()!=null)
+            return mob.getTarget().getEyePosition().subtract(actor.getEyePosition()).normalize();
+        return actor.getLookAngle().normalize();
+    }
+
+    public static void recordGuard(ServerPlayer player, float blockedDamage) {
+        recordGuard((LivingEntity) player, blockedDamage);
+    }
+
+    /** The native guard observer supplies the confirmed canceled portion of an incoming hit. */
+    public static void recordGuard(LivingEntity actor, float blockedDamage) {
+        if (!kineticActor(actor) || !Float.isFinite(blockedDamage) || blockedDamage <= 0) return;
+        State state = state(actor);
+        long now = actor.level().getGameTime();
+        // A guard can surface through more than one integration hook. Never credit it twice,
+        // including if the world clock moves backward before the last observed guard.
+        if (now <= state.lastGuardTick) return;
         state.lastGuardTick = now;
         state.charge.absorb(blockedDamage, true, now);
-        if(player instanceof ServerPlayer p)p.displayClientMessage(Component.literal("Kinetic energy: "
-                + Math.round(state.charge.amount(now)) + "/40"), true);
-        ((ServerLevel)player.level()).sendParticles(ParticleTypes.CRIT, player.getX(), player.getY() + 1,
-                player.getZ(), 8, .35, .45, .35, .05);
+        if (actor instanceof ServerPlayer player) {
+            player.displayClientMessage(Component.literal("Kinetic energy: "
+                    + Math.round(state.charge.amount(now)) + "/40"), true);
+            player.serverLevel().sendParticles(ParticleTypes.CRIT, player.getX(), player.getY() + 1,
+                    player.getZ(), 8, .35, .45, .35, .05);
+        }
+        // SLR's NPC block already emits its own particles and shield-block sound.
     }
 
-    public static double kineticEnergy(LivingEntity player) {
-        return state(player).charge.amount(player.level().getGameTime());
+    private static boolean kineticActor(LivingEntity actor) {
+        return actor != null && actor.level() instanceof ServerLevel level
+                && level.getServer().isSameThread() && eligible(actor, PowerFamily.KINETIC)
+                && (!(actor instanceof HunterEntity hunter) || canUseAbility(hunter, "kinetic_release"));
     }
 
-    public static boolean releaseKinetic(LivingEntity player) {
-        return releaseKinetic(player,com.huntersandgates.platform.PowerCatalog.get().abilities().get("kinetic_release").steps().getFirst());
+    public static double kineticEnergy(ServerPlayer player) {
+        return kineticEnergy((LivingEntity) player);
     }
-    public static boolean releaseKinetic(LivingEntity player,com.huntersandgates.platform.PowerCatalog.Step spec) {
-        double stored = kineticEnergy(player);
-        if (stored < 1) return false;
-        Vec3 direction = com.huntersandgates.platform.PowerTargets.aim(player).multiply(1, 0, 1).normalize();
-        List<LivingEntity> targets = ((ServerLevel)player.level()).getEntitiesOfClass(LivingEntity.class,
-                player.getBoundingBox().inflate(spec.number("range",5.5)), target -> NativeHunterAccess.isValidTarget(player, target)
-                        && hasLoadedLineOfSight(player, target)
-                        && target.position().subtract(player.position()).normalize().dot(direction) > .2);
-        if (targets.isEmpty()) return false;
-        double spent = state(player).charge.discharge(player.level().getGameTime());
-        for (LivingEntity target : targets.stream().limit(spec.integer("target_limit",8)).toList()) {
-            if (NativeHunterAccess.hurt(player, target, (float) (3 + spent * spec.number("damage_per_energy",.65)))) {
-                target.knockback(.7, player.getX() - target.getX(), player.getZ() - target.getZ());
+
+    public static double kineticEnergy(LivingEntity actor) {
+        if (!kineticActor(actor)) {
+            if (actor != null && actor.level() instanceof ServerLevel level && level.getServer().isSameThread()) {
+                State existing = STATES.get(actor);
+                if (existing != null && PowerFamily.KINETIC.id().equals(existing.npcFamily)) clear(actor);
             }
+            return 0;
         }
-        for (int i = -5; i <= 5; i++) {
-            Vec3 edge = player.position().add(0, .7, 0).add(direction.yRot(i * .12f).scale(5));
-            particles((ServerLevel)player.level(), ParticleTypes.CRIT, player.position().add(0, .7, 0), edge, 12);
+        State existing = STATES.get(actor);
+        return existing == null ? 0 : state(actor).charge.amount(actor.level().getGameTime());
+    }
+
+    public static boolean releaseKinetic(ServerPlayer player) {
+        return releaseKinetic(player, PowerCatalog.get().abilities().get("kinetic_release").steps().getFirst());
+    }
+
+    public static boolean releaseKinetic(ServerPlayer player, PowerCatalog.Step spec) {
+        return releaseKinetic(player, "kinetic_release", spec);
+    }
+    public static boolean releaseKinetic(LivingEntity actor) {
+        return releaseKinetic(actor,"kinetic_release",PowerCatalog.get().abilities().get("kinetic_release").steps().getFirst());
+    }
+    public static boolean releaseKinetic(LivingEntity actor,PowerCatalog.Step spec) {
+        return releaseKinetic(actor,"kinetic_release",spec);
+    }
+
+    /** Shared world operation; the caller retains the player's mana or the NPC's native fatigue rules. */
+    public static boolean releaseKinetic(LivingEntity actor, String abilityId, PowerCatalog.Step spec) {
+        if (!kineticActor(actor) || !"kinetic_release".equals(abilityId)
+                || spec == null || !canUseStep(actor, abilityId, spec)) return false;
+        State state = state(actor);
+        long now = actor.level().getGameTime();
+        if (state.kineticReleasing || state.charge.amount(now) < 1) return false;
+        Vec3 direction = aim(actor).multiply(1, 0, 1).normalize();
+        if (direction.lengthSqr() < 1.0e-8) return false;
+        double range = spec.number("range", 5.5);
+        int targetLimit = spec.integer("target_limit", 8);
+        if (!Double.isFinite(range) || range <= 0 || targetLimit <= 0) return false;
+        ServerLevel level = (ServerLevel) actor.level();
+        List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class,
+                actor.getBoundingBox().inflate(range), target -> NativeHunterAccess.isValidTarget(actor, target)
+                        && actor.distanceToSqr(target) <= range * range
+                        && hasLoadedLineOfSight(actor, target)
+                        && target.position().subtract(actor.position()).normalize().dot(direction) > .2)
+                .stream().sorted(Comparator.comparingDouble((LivingEntity target) -> actor.distanceToSqr(target))
+                        .thenComparing(Entity::getUUID)).limit(targetLimit).toList();
+        if (targets.isEmpty()) return false;
+
+        state.kineticReleasing = true;
+        try {
+            // Drain before outgoing damage callbacks. A real counterattack may earn fresh charge;
+            // keep that new charge, while denying a recursive release before this action completes.
+            double spent = state.charge.discharge(now);
+            for (LivingEntity target : targets) {
+                if(!kineticActor(actor)||!canUseAbility(actor,abilityId)||!isCurrentSession(actor,state.session))break;
+                if (NativeHunterAccess.hurt(actor, target, (float) (3 + spent * spec.number("damage_per_energy", .65)))) {
+                    target.knockback(.7, actor.getX() - target.getX(), actor.getZ() - target.getZ());
+                }
+            }
+            for (int i = -5; i <= 5; i++) {
+                Vec3 edge = actor.position().add(0, .7, 0).add(direction.yRot(i * .12f).scale(Math.min(5, range)));
+                particles(level, ParticleTypes.CRIT, actor.position().add(0, .7, 0), edge, 12);
+            }
+            level.playSound(null, actor.blockPosition(), SoundEvents.PLAYER_ATTACK_KNOCKBACK,
+                    actor instanceof ServerPlayer ? SoundSource.PLAYERS : SoundSource.NEUTRAL, .8f, 1.1f);
+            com.huntersandgates.entity.PowerEffectEntity.spawn(actor, abilityId,
+                    com.huntersandgates.entity.PowerEffectEntity.WAVE,
+                    actor.position().add(0, .7, 0), actor.position().add(direction), (float) range, 12);
+            return true;
+        } finally {
+            state.kineticReleasing = false;
         }
-        sound(player, SoundEvents.PLAYER_ATTACK_KNOCKBACK, .8f);
-        com.huntersandgates.entity.PowerEffectEntity.spawn(player,com.huntersandgates.entity.PowerEffectEntity.WAVE,
-                player.position().add(0,.7,0),player.position().add(direction), (float)spec.number("range",5.5),12);
-        return true;
     }
 
     public static void lightningMantle(ServerPlayer player) {
@@ -247,10 +389,58 @@ public final class PowerCombat {
         ((ServerLevel)player.level()).playSound(null, player.blockPosition(), sound, SoundSource.PLAYERS, volume, 1.1f);
     }
 
+    public static void clear(ServerPlayer player) {
+        com.huntersandgates.platform.PowerRuntime.clear(player);
+        clearMantle(player);
+        State state=STATES.remove(player);
+        if(state!=null){List.copyOf(state.constructs).forEach(Entity::discard);List.copyOf(state.effects).forEach(Entity::discard);List.copyOf(state.decoys).forEach(Entity::discard);}
+    }
+
+    /** Invalidate a non-player cast session and promptly remove its temporary combat effects. */
     public static void clear(LivingEntity actor) {
+        if(actor instanceof ServerPlayer player){clear(player);return;}
         com.huntersandgates.platform.PowerRuntime.clear(actor);
-        if(actor instanceof ServerPlayer player)clearMantle(player);
-        STATES.remove(actor);
+        State state=STATES.remove(actor);
+        if(state!=null){List.copyOf(state.constructs).forEach(Entity::discard);List.copyOf(state.effects).forEach(Entity::discard);List.copyOf(state.decoys).forEach(Entity::discard);}
+    }
+
+    /** Called after a committed world-policy update; retain lower-stage effects from the same family. */
+    public static void refreshNpcPolicy(MinecraftServer server) {
+        if (server == null || !server.isSameThread()) return;
+        for (LivingEntity actor : List.copyOf(STATES.keySet())) {
+            if (actor instanceof HunterEntity hunter && hunter.getServer() == server) refreshNpc(hunter);
+        }
+        com.huntersandgates.platform.PowerRuntime.refreshNpcPolicy(server);
+    }
+
+    private static void refreshNpc(HunterEntity hunter) {
+        State state = STATES.get(hunter);
+        if (state == null) return;
+        if (!Objects.equals(state.nativeHunterId,SocietyPowerAccess.identity(hunter).orElse(null))
+                || !eligible(hunter, PowerFamily.fromId(state.npcFamily).orElse(null))
+                || PowerFamily.KINETIC.id().equals(state.npcFamily) && !canUseAbility(hunter, "kinetic_release")) {
+            clear(hunter);
+            return;
+        }
+        List.copyOf(state.constructs).stream().filter(construct -> !canUseAbility(hunter, construct.abilityId()))
+                .forEach(Entity::discard);
+        List.copyOf(state.effects).stream().filter(effect -> !canUseAbility(hunter, effect.abilityId()))
+                .forEach(Entity::discard);
+        List.copyOf(state.decoys).stream().filter(decoy -> !canUseAbility(hunter, decoy.sourceAbility()))
+                .forEach(Entity::discard);
+        state.constructs.removeIf(Entity::isRemoved);
+        state.effects.removeIf(Entity::isRemoved);
+        state.decoys.removeIf(Entity::isRemoved);
+    }
+
+    @SubscribeEvent public static void npcTick(EntityTickEvent.Post event) {
+        if(!(event.getEntity() instanceof HunterEntity hunter)||hunter.level().isClientSide)return;
+        SocietyPowerAccess.tickNativeDefense(hunter);
+        refreshNpc(hunter);
+    }
+
+    @SubscribeEvent public static void npcLeaves(EntityLeaveLevelEvent event) {
+        if(!event.getLevel().isClientSide&&event.getEntity() instanceof HunterEntity hunter)clear(hunter);
     }
 
     private static void clearMantle(ServerPlayer player) {
@@ -262,8 +452,8 @@ public final class PowerCombat {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void shieldBlock(LivingShieldBlockEvent event) {
-        if (!event.isCanceled() && event.getBlocked() && !event.getEntity().level().isClientSide) {
-            recordGuard(event.getEntity(), event.getBlockedDamage());
+        if (!event.isCanceled() && event.getBlocked() && event.getEntity() instanceof ServerPlayer player) {
+            recordGuard(player, event.getBlockedDamage());
         }
     }
 
@@ -366,9 +556,18 @@ public final class PowerCombat {
     private static final class State {
         final UUID session = UUID.randomUUID();
         final java.util.Set<com.huntersandgates.entity.PowerConstructEntity> constructs=java.util.Collections.newSetFromMap(new WeakHashMap<>());
+        final java.util.Set<com.huntersandgates.entity.PowerEffectEntity> effects=java.util.Collections.newSetFromMap(new WeakHashMap<>());
+        final java.util.Set<com.huntersandgates.entity.PowerDecoyEntity> decoys=java.util.Collections.newSetFromMap(new WeakHashMap<>());
         final KineticCharge charge;
+        final String npcFamily;
+        final UUID nativeHunterId;
         long mantleUntil;
         long lastGuardTick = Long.MIN_VALUE;
-        State(long now) { charge = KineticCharge.standard(now); }
+        boolean kineticReleasing;
+        State(LivingEntity actor) {
+            charge = KineticCharge.standard(actor.level().getGameTime());
+            npcFamily=actor instanceof HunterEntity hunter?NpcPowerProfiles.family(hunter).map(PowerFamily::id).orElse(null):null;
+            nativeHunterId=actor instanceof HunterEntity hunter?SocietyPowerAccess.identity(hunter).orElse(null):null;
+        }
     }
 }

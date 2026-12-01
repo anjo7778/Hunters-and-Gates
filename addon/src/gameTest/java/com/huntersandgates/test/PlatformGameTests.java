@@ -29,10 +29,26 @@ public final class PlatformGameTests {
             h.assertTrue(PowerRuntime.activate(f.player,"test_form",spec),"Transform activates");h.assertTrue(f.player.getAttributeValue(Attributes.SCALE)>scale,"Real scale attribute changes");
             h.assertTrue(!PowerRuntime.activate(f.player,"test_form",spec),"Duplicate cannot prematurely clean another modifier");PowerRuntime.clear(f.player);h.assertTrue(f.player.getAttributeValue(Attributes.SCALE)==scale,"Clear restores scale");}h.succeed();
     }
-    @GameTest(template="empty",timeoutTicks=40) public static void barrierReducesActualIncomingDamageAndCleanupRestoresIt(GameTestHelper h){
-        var actor=h.spawnWithNoFreeWill(EntityType.COW,new BlockPos(3,2,3));float before=actor.getHealth();
-        PowerRuntime.activate(actor,"test_barrier",step(PowerCatalog.Operator.BARRIER,"capacity",3,"duration_ticks",20));actor.hurt(actor.damageSources().generic(),5);float protectedHealth=actor.getHealth();
-        h.assertTrue(protectedHealth==before-2,"Barrier blocks three damage from a real event: "+protectedHealth);PowerRuntime.clear(actor);actor.invulnerableTime=0;actor.hurt(actor.damageSources().generic(),5);h.assertTrue(actor.getHealth()==protectedHealth-5,"Cleanup removes defense");h.succeed();
+    @GameTest(template="empty",timeoutTicks=40)
+    public static void barrierReducesActualIncomingDamageAndCleanupRestoresIt(GameTestHelper h) {
+        try(var fixture=player(h)) {
+            var actor=fixture.player;
+            for(int i=0;i<61;i++)actor.tick();
+            actor.removeAllEffects();actor.setAbsorptionAmount(0);actor.invulnerableTime=0;
+            actor.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20);actor.setHealth(20);
+            float before=actor.getHealth();
+            try {
+                h.assertTrue(PowerRuntime.activate(actor,"test_barrier",step(PowerCatalog.Operator.BARRIER,
+                        "capacity",3,"duration_ticks",20)),"Assigned survival hunter activates the test barrier");
+                // This real damage type bypasses unrelated armor/resistance, isolating the barrier's amount.
+                actor.hurt(actor.damageSources().genericKill(),5);float protectedHealth=actor.getHealth();
+                h.assertTrue(protectedHealth==before-2,"Barrier blocks three damage from a real event: "+protectedHealth);
+                PowerRuntime.clear(actor);actor.invulnerableTime=0;
+                actor.hurt(actor.damageSources().genericKill(),5);
+                h.assertTrue(actor.getHealth()==protectedHealth-5,"Cleanup removes defense");
+            } finally {PowerCombat.clear(actor);}
+        }
+        h.succeed();
     }
     @GameTest(template="empty",timeoutTicks=40) public static void nativeDebuffAndAreaUseRealEffectsAndTargetLimits(GameTestHelper h){
         try(var f=player(h)){var a=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(3,2,4));var b=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(4,2,4));a.setNoGravity(true);b.setNoGravity(true);

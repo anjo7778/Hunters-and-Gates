@@ -129,6 +129,60 @@
         "technical_suitability": "Sixteen-part attached mantle keeps Epic Fight and WoM actor combat animations. Flight mechanics are not copied from Wings."
       },
       "rendered_artifacts": []
+    },
+    {
+      "id": "skywyrms_official_130",
+      "source_type": "minecraft_mod",
+      "source_url": "https://github.com/Pokatocz/dragons",
+      "author": "Pokato / Pokatocz",
+      "source_version": "Creator commit d006a29621fe7e880dad871c2c8c3fae09ac0f4d inspected 2026-12-01. Geometry SHA-256 0756a180ca7243a51fbaabcf8cae7d7b193c83215c8bce407f50da4fed66b76b; texture SHA-256 392bcb2546d465b39fbe9971e48ed4c441528f8936c0c52044268dee7a8cbf80.",
+      "source_files": [
+        "src/resources/common/assets/skywyrms/dragon_geo/ember_wyrm.json",
+        "src/resources/common/assets/skywyrms/textures/entity/ember_wyrm.png",
+        "src/common/java/com/pokato/skywyrms/anim/DragonAnimator.java",
+        "src/common/java/com/pokato/skywyrms/client/render/DragonModel.java",
+        "src/resources/common/LICENSE_skywyrms"
+      ],
+      "license": "MIT code/resource notice; model/texture scope awaiting review",
+      "license_verified": false,
+      "license_evidence": [
+        "https://github.com/Pokatocz/dragons/blob/d006a29621fe7e880dad871c2c8c3fae09ac0f4d/LICENSE",
+        "https://github.com/Pokatocz/dragons/blob/d006a29621fe7e880dad871c2c8c3fae09ac0f4d/src/resources/common/LICENSE_skywyrms",
+        "https://github.com/Pokatocz/dragons/blob/d006a29621fe7e880dad871c2c8c3fae09ac0f4d/README.md",
+        "https://www.curseforge.com/minecraft/mc-mods/dragonss/license"
+      ],
+      "decision": "unresolved",
+      "asset_refs": [],
+      "reason": "The current official creator repository, linked from CurseForge, supersedes reliance on a decompiled fork. Root and packaged resource MIT notices are present; README explicitly labels code MIT and excludes Mojang-derived voices, so record model/texture scope for review. Seven source files were fetched through GitHub, verified against immutable Git blob hashes and inspected privately outside this checkout. No donor model, texture, animation, sound or runtime is imported.",
+      "comparison": {
+        "online_vs_mod": "Official Minecraft donor source and exact files were inspected before choosing an online replacement. Retain the admitted Wings rig until a licensed/native-compatible replacement is accepted.",
+        "visible_improvement": "No superiority claim. The actual 512-pixel UV atlas was inspected; in-Minecraft comparison and full-form visual acceptance remain pending.",
+        "technical_suitability": "103-part/211-cube ModelPart rig, logical UV size256x256, actual PNG512x512 and declared bbox2.4x2.56. A1.21.1 rendering branch exists. Jaw, neck, horns, wings and tail are distinct. Requires bounded native body/anchor admission and animation retargeting; donor movement/AI and repitched Minecraft audio must not be copied."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "quaternius_ultimate_monsters_2022",
+      "source_type": "online_library",
+      "source_url": "https://quaternius.com/packs/ultimatemonsters.html",
+      "author": "Quaternius",
+      "source_version": "October2022 pack page inspected2026-12-01; no exact archive selected or downloaded",
+      "source_files": [],
+      "license": "Per-pack CC0 badge; current general site QALv1.0 requires clarification",
+      "license_verified": false,
+      "license_evidence": [
+        "https://quaternius.com/packs/ultimatemonsters.html",
+        "https://quaternius.com/license.html"
+      ],
+      "decision": "unresolved",
+      "asset_refs": [],
+      "reason": "The pack advertises animated models and CC0, while the current general QAL license updated2026-08-28 restricts standalone asset redistribution and speaks to versions obtained earlier. Do not infer an exact newly downloaded archive is covered by the older CC0 badge. No content downloaded or admitted.",
+      "comparison": {
+        "online_vs_mod": "Reviewed after the Minecraft donor candidates; the official Skywyrms source supplies native cuboid geometry whereas this pack advertises FBX/OBJ/Blend/glTF.",
+        "visible_improvement": "No rendered comparison or improvement claimed.",
+        "technical_suitability": "Exact dragon rig, texture, animation and native skeleton/collision compatibility remain uninspected; arbitrary non-native mesh animation is not a proven Epic Fight replacement."
+      },
+      "rendered_artifacts": []
     }
   ],
   "existing_asset_refs": [

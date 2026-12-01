@@ -539,6 +539,14 @@
       "source_commit": "70eae53943abddc8cca99d4ba3234f92a739ee01",
       "sha256": "2d20d860b107cb674752033242b2e0eee72ab13c636b89bb80c93c607b508e73",
       "purpose": "Independent emissive rune mask matched to original three-face sample panel UVs"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/ui/icons.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/ui/icons.png",
+      "source_commit": "d8ee139ed1cc0f618ead80700082247cf7b19be5",
+      "provenance": "Original vector line-art atlas generated from visuals/generate_system_icons.cjs; no third-party art.",
+      "purpose": "Neutral 25-cell native GUI artwork for skills, categories, equipment and gate status",
+      "sha256": "8d72209918434b1c1be60feb72e91a726fd6b02cc12200c9166d041bdf058b09"
     }
   ]
 }

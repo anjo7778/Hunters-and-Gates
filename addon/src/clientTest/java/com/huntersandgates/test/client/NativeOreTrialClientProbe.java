@@ -4,7 +4,9 @@ import com.huntersandgates.equipment.*;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -15,67 +17,106 @@ import net.solocraft.dungeon.runtime.DungeonInstanceSavedData;
 import net.solocraft.dungeon.runtime.DungeonRuntimeGenerator;
 import net.solocraft.dungeon.runtime.DungeonSiteAllocator;
 
-/** Actual native generation, never fabricate a GenerationResult or manually allocate ore. */
+/** Real native generation in each ranked dimension. Never fabricate a GenerationResult or allocate before the assertion. */
 public final class NativeOreTrialClientProbe {
     private static volatile Map<String,Object> evidence=Map.of();
     public static Map<String,Object> evidence(){return evidence;}
 
     public static void run(ServerPlayer player){
+        evidence=Map.of();
+        var results=new ArrayList<Map<String,Object>>();
+        for(var trial:NativeOreTrial.trials())results.add(runTrial(player,trial));
+        check(results.size()==5,"Exactly five authored D-S trials generated");
+        // Keep existing D-pilot evidence keys for downstream diagnostics.
+        var combined=new LinkedHashMap<String,Object>(results.getFirst());
+        combined.put("ranked_trials",List.copyOf(results));
+        combined.put("all_five_ranked_trials_generated",true);
+        evidence=Map.copyOf(combined);
+    }
+    private static Map<String,Object> runTrial(ServerPlayer player,NativeOreTrial.Trial trial){
         var server=player.getServer();
         check(server!=null&&server.isSameThread(),"Native trial executes on server thread");
-        var dimension=ResourceKey.create(Registries.DIMENSION,NativeOreTrial.DIMENSION);
+        var dimension=ResourceKey.create(Registries.DIMENSION,trial.dimension());
         var level=server.getLevel(dimension);
-        check(level!=null&&NativeOreTrial.definitionMatches(),"Native D dimension and authored definition");
+        check(level!=null&&NativeOreTrial.definitionMatches(trial),"Native dimension and authored definition: "+trial.rank());
         UUID lease=UUID.randomUUID();
         var site=DungeonSiteAllocator.claim(level,dimension,lease);
-        check(site!=null,"Disposable native site");
+        check(site!=null,"Disposable native site: "+trial.rank());
         var registry=DungeonInstanceSavedData.get(level);
         var prior=new LinkedHashMap<BlockPos,BlockState>();
         UUID generatedId=null;
         try{
             int cx=site.getX()>>4,cz=site.getZ()>>4;
-            // Test-only preload. The actual production hook has no chunk loader.
+            // Test-only preparation. The production hook never loads chunks.
             for(int x=-1;x<=2;x++)for(int z=-1;z<=2;z++)level.getChunk(cx+x,cz+z);
             for(BlockPos mutable:BlockPos.betweenClosed(site.offset(-2,-2,-2),site.offset(16,8,14))){
                 var p=mutable.immutable();
                 check(level.getBlockEntity(p)==null,"Disposable site is clear");
                 prior.put(p,level.getBlockState(p));
             }
-            var result=DungeonRuntimeGenerator.generate(level,NativeOreTrial.DUNGEON,site,81273L,List.of(player),2);
-            check(result.success()&&result.instanceId()!=null,"Actual native generator succeeded: "+result.message());
+            var result=DungeonRuntimeGenerator.generate(level,trial.dungeon(),site,81273L+trial.threat(),List.of(player),trial.level());
+            check(result.success()&&result.instanceId()!=null,"Actual native generator succeeded: "+trial.rank()+" "+result.message());
             generatedId=result.instanceId();
             var instance=registry.getInstance(generatedId).orElseThrow();
             check(NativeGateDepositContext.matchesGeneration(instance,result)
-                &&instance.participants().contains(player.getUUID())&&instance.rooms().size()==1,
-                "Native generation owns instance, participant and room");
+                &&instance.participants().contains(player.getUUID())&&instance.rooms().size()==1
+                &&instance.effectiveLevel()==trial.level(),"Native generation owns instance, participant, room and effective level");
             check(instance.encounters().size()==2&&instance.encounters().stream().filter(e->e.boss()).count()==1
                 &&instance.encounters().stream().mapToInt(e->e.markers().size()).sum()==3,
-                "Native generator persisted two slime and one orc markers");
+                "Native generator persisted two normal and one boss marker");
             var first=instance.encounters().stream().filter(e->!e.boss()).findFirst().orElseThrow();
             var last=instance.encounters().stream().filter(e->e.boss()).findFirst().orElseThrow();
             check(first.sequenced()&&last.sequenced()&&first.sequenceKey().equals(last.sequenceKey())
                 &&first.sequenceOrder()==0&&last.sequenceOrder()==1&&last.delayTicks()==20
-                &&first.triggerBounds().isPresent(),"Actual native saved wave sequence and trigger");
+                &&first.triggerBounds().isPresent()&&trial.normalPool().equals(first.poolId())
+                &&trial.bossPool().equals(last.poolId()),"Actual native saved wave sequence and intended pools");
             var authored=NativeMineGallery.resolve(level,instance.rooms().getFirst()).orElseThrow();
-            var ore=EquipmentContent.ARGENTITE_ORE.get();
-            var positions=authored.cells().stream().filter(p->level.getBlockState(p).is(ore)).toList();
-            // No call to the deposit service preceded this assertion.
-            check(positions.size()==6,"Native RETURN hook automatically filled six Argentite blocks; found "+positions.size());
+            var expected=new EnumMap<GateDepositPlan.Metal,Integer>(GateDepositPlan.Metal.class);
+            for(var quota:GateDepositPlan.quotas(trial.threat()))expected.put(quota.metal(),quota.count());
+            var oreCounts=new LinkedHashMap<String,Integer>();
+            var extracted=new LinkedHashMap<BlockPos,Block>();
+            // No call to NativeMineGallery.afterGeneration preceded these assertions.
+            // Count all nine first-party ore types, including forbidden higher-tier ores.
+            for(var metal:GateDepositPlan.Metal.values()){
+                var oreId=ResourceLocation.parse(metal.oreId());
+                var rawId=ResourceLocation.parse(metal.rawId());
+                check(BuiltInRegistries.BLOCK.containsKey(oreId)&&BuiltInRegistries.ITEM.containsKey(rawId),"Registered ore and raw material");
+                var ore=BuiltInRegistries.BLOCK.get(oreId);
+                var positions=authored.cells().stream().filter(pos->level.getBlockState(pos).is(ore)).toList();
+                int count=expected.getOrDefault(metal,0);
+                check(positions.size()==count,trial.rank()+" automatic "+metal+" quota: expected "+count+", found "+positions.size());
+                if(count==0)continue;
+                oreCounts.put(metal.oreId(),count);
+                var pos=positions.getFirst();
+                var tool=new ItemStack(metal==GateDepositPlan.Metal.ARGENTITE||metal==GateDepositPlan.Metal.MITHRIL
+                    ?Items.IRON_PICKAXE:Items.DIAMOND_PICKAXE);
+                var state=level.getBlockState(pos);
+                check(tool.isCorrectToolForDrops(state),"Correct native mining tool for "+metal);
+                var drops=Block.getDrops(state,level,pos,null,null,tool);
+                check(drops.size()==1&&drops.getFirst().getCount()==1
+                    &&drops.getFirst().is(BuiltInRegistries.ITEM.get(rawId)),"Actual raw material loot for "+metal);
+                check(level.setBlock(pos,Blocks.AIR.defaultBlockState(),Block.UPDATE_CLIENTS),"Remove one extracted block");
+                extracted.put(pos,ore);
+            }
+            int total=oreCounts.values().stream().mapToInt(Integer::intValue).sum();
+            check(total==GateDepositPlan.count(trial.threat()),"Complete finite native rank budget");
             var ledger=GateDepositLedger.get(server);
-            check(ledger.receipt(generatedId).orElseThrow().nativeThreat()==2,
-                "Native D-only allocation receipt");
-            var mined=positions.getFirst();
-            var drops=Block.getDrops(level.getBlockState(mined),level,mined,null,null,new ItemStack(Items.IRON_PICKAXE));
-            check(drops.size()==1&&drops.getFirst().is(EquipmentContent.RAW_ARGENTITE.get()),"Actual ore loot");
-            check(level.setBlock(mined,Blocks.AIR.defaultBlockState(),Block.UPDATE_CLIENTS),"Extract one block");
-            // Explicit replay of the generation observer, not a second generator.
-            NativeOreTrial.generated(level,NativeOreTrial.DUNGEON,result);
-            check(level.getBlockState(mined).isAir()
-                &&authored.cells().stream().filter(p->level.getBlockState(p).is(ore)).count()==5,
-                "Automatic deposit observer cannot refill mined block");
-            evidence=Map.of("definition",NativeOreTrial.DUNGEON.toString(),"dimension",dimension.location().toString(),
-                "native_generator",true,"native_rank",2,"encounters",2,"spawn_markers",3,
-                "automatic_ore_blocks",6,"no_refill",true,"actual_portal_entry",false);
+            var receipt=ledger.receipt(generatedId).orElseThrow();
+            check(receipt.nativeThreat()==trial.threat()&&receipt.plannedBlocks()==total
+                &&receipt.dimension().equals(trial.dimension().toString()),"Correct native ranked allocation receipt");
+            NativeOreTrial.generated(level,trial.dungeon(),result);
+            check(extracted.keySet().stream().allMatch(p->level.getBlockState(p).isAir()),"Replay cannot refill any extracted block");
+            for(var entry:expected.entrySet()){
+                var ore=BuiltInRegistries.BLOCK.get(ResourceLocation.parse(entry.getKey().oreId()));
+                long remaining=authored.cells().stream().filter(p->level.getBlockState(p).is(ore)).count();
+                check(remaining==entry.getValue()-1,"Remaining finite ore after replay: "+entry.getKey());
+            }
+            return Map.ofEntries(
+                Map.entry("definition",trial.dungeon().toString()),Map.entry("dimension",trial.dimension().toString()),
+                Map.entry("native_generator",true),Map.entry("rank",trial.rank().name()),Map.entry("native_rank",trial.threat()),
+                Map.entry("effective_level",result.effectiveLevel()),Map.entry("encounters",2),Map.entry("spawn_markers",3),
+                Map.entry("automatic_ore_blocks",total),Map.entry("ore_counts",Map.copyOf(oreCounts)),
+                Map.entry("native_loot_types_checked",extracted.size()),Map.entry("no_refill",true),Map.entry("actual_portal_entry",false));
         }finally{
             if(generatedId!=null){
                 var instance=registry.getInstance(generatedId).orElse(null);

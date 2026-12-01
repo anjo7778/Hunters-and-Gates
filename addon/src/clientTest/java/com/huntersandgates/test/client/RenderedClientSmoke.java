@@ -619,7 +619,7 @@ public final class RenderedClientSmoke {
             if(slime!=null)slime.discard();
         });
         serverAction("native authored ore gallery placement and finite extraction", NativeGateDepositClientProbe::run);
-        serverAction("actual SLR D-trial generator automatically allocates ore", NativeOreTrialClientProbe::run);
+        serverAction("actual SLR generators allocate exact D-S ore budgets without refill", NativeOreTrialClientProbe::run);
         serverAction("save native progress before reconnect", p -> {
             clearTargets(p);
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);

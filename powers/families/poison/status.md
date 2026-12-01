@@ -216,3 +216,27 @@ reports. Both archives are checksum-verified. Current player Gyo/grapple/thread
 frames are source/hash-linked; NPC journey proof is native server evidence,
 not a new family-specific NPC visual claim. Later Adhesive Venom work and all
 remaining full-family/Transcendence/Authority acceptance are outside this cohort.
+
+## Verified Adhesive Venom cohort at d03fc0b
+
+Authored `d03fc0be343f280c544a8a665554f2129b977b50` / exact hosted combined
+`065cc64c2fa8df668c937846837d457ae77886e1` passes all
+[hosted gates](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46736384953)
+and the separate compatibility run: 202 JVM, 484 full native, 280 absent-Society,
+3,620 rendered checks and 450 frames. The integration base is the lead's
+`9c697ecf96946fcf3a509bb56fd549d3d60f6103` attestation, including the reviewed
+`dc319f69e308323183e1562c0f0c0cdbdc7f48f1` native observation/fixture source.
+Both archives were downloaded and checksum-verified. The actual close and wide
+adhesive contact frames were inspected and source/hash-linked in research.json;
+the close frame shows a bounded floor bond on the actual hostile feet. At the
+wide camera distance the effect is small. Source-specific native assertions,
+rather than an image alone, establish the real restraint and paid cast.
+
+All twelve earned player paths and both Ki/Nen NPC paths remain green, with NPC
+generators correctly absent without Society. Six Adhesive component tests prove
+actual contact, jump/water escape, protected-body interception, resistance,
+preservation of another caster's paid tether and timed cleanup. Native cleansing
+remains the preserved failing PHY004 acceptance case above. This source still
+uses the original Poison milestone paths; additional technique paths are a
+separate follow-up. No full-family, NPC visual, crowded workload, funded pending
+activation or true Authority acceptance is claimed by this cohort.

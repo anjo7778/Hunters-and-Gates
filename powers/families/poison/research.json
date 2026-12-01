@@ -89,6 +89,16 @@
           "reference": "test-results/physical-energy/rendered-3930832/probe_poison_corrosive_spit_close.png",
           "source_commit": "39308323025b2eec507568f87947bade3fc00301",
           "sha256": "4704b87e1eef571fe06adc42522ba840ff7e0e32800022c346b09323ed4ba40b"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-065cc64/probe_poison_adhesive_venom_close.png",
+          "source_commit": "065cc64c2fa8df668c937846837d457ae77886e1",
+          "sha256": "854c3784089bfc74e04cd4e9c9f1206fbbd791c4ac139715a80ec6764aa13041"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-065cc64/probe_poison_adhesive_venom_bond.png",
+          "source_commit": "065cc64c2fa8df668c937846837d457ae77886e1",
+          "sha256": "0896196f1bd22b6ac4bb740c2b7a6ee0f00f47e493487a00725766da673b0dbd"
         }
       ]
     },

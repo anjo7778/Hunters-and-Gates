@@ -27,6 +27,7 @@ public final class NativeTabletShell {
     private static Screen nativeScreen;
     private static HunterTabletScreen home;
     private static boolean fullSize,rendering,drewFrame;
+    private static int themedSurfaces,themedLabels;
     private static final Set<Integer> FORWARDED=new HashSet<>();
 
     private NativeTabletShell(){}
@@ -38,11 +39,27 @@ public final class NativeTabletShell {
         if(mc.screen!=hub){detach();return false;}
         return true;
     }
-    private static void detach(){nativeScreen=null;home=null;fullSize=false;drewFrame=false;FORWARDED.clear();}
+    private static void detach(){nativeScreen=null;home=null;fullSize=false;drewFrame=false;themedSurfaces=themedLabels=0;FORWARDED.clear();}
     public static boolean attached(Screen screen){return screen!=null&&screen==nativeScreen&&home!=null;}
     public static NativeHubViewport viewport(Screen screen){return NativeHubViewport.fit(screen.width,screen.height);}
     public static boolean framed(Screen screen){return attached(screen)&&!fullSize&&viewport(screen).framed();}
     public static boolean hasRenderedFrame(Screen screen){return framed(screen)&&drewFrame;}
+    public static int themedSurfaceCount(Screen screen){return hasRenderedFrame(screen)?themedSurfaces:0;}
+    public static int themedLabelCount(Screen screen){return hasRenderedFrame(screen)?themedLabels:0;}
+    // Called only from the final GUI drawing overloads. Outside the framed
+    // native draw, pass every color through without examining or changing it.
+    public static int surfaceColor(int color){
+        if(!rendering)return color;
+        int themed=NativeHubPalette.surface(color);
+        if(themed!=color)themedSurfaces++;
+        return themed;
+    }
+    public static int labelColor(int color){
+        if(!rendering)return color;
+        int themed=NativeHubPalette.label(color);
+        if(themed!=color)themedLabels++;
+        return themed;
+    }
     private static void sound(){Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK,1f));}
     private static void goHome(){
         var parent=home;
@@ -50,7 +67,7 @@ public final class NativeTabletShell {
         detach();
         Minecraft.getInstance().setScreen(parent);
     }
-    private static void toggleFull(){fullSize=!fullSize;drewFrame=false;FORWARDED.clear();}
+    private static void toggleFull(){fullSize=!fullSize;drewFrame=false;themedSurfaces=themedLabels=0;FORWARDED.clear();}
     @SubscribeEvent
     public static void closing(ScreenEvent.Opening event){
         if(attached(Minecraft.getInstance().screen)&&event.getNewScreen()!=nativeScreen)detach();
@@ -65,6 +82,7 @@ public final class NativeTabletShell {
         event.setCanceled(true);
         CivicTheme.bezel(g,1,1,screen.width-2,screen.height-2);
         g.flush();
+        themedSurfaces=themedLabels=0;
         rendering=true;
         g.pose().pushPose();
         try {

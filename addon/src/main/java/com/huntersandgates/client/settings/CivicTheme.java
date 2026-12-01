@@ -12,11 +12,19 @@ final class CivicTheme {
     static final int TEXT=0xffe6f3ff, MUTED=0xffa0b9d0, BLUE=0xff86d8ff, GOLD=0xffe8c47a, GREEN=0xff91deb6;
     static final ResourceLocation ATLAS=ResourceLocation.fromNamespaceAndPath("huntersgates","textures/gui/civic_theme.png");
     static final ResourceLocation DETAIL=ResourceLocation.fromNamespaceAndPath("huntersgates","textures/gui/civic_detail.png");
+    static final ResourceLocation PANORAMA=ResourceLocation.fromNamespaceAndPath("huntersgates","textures/gui/civic_panorama.png");
     private CivicTheme() {}
     static void detail(GuiGraphics g,int x,int y,int w,int h,int u,int v,int sw,int sh){
         if(w>0&&h>0)g.blit(DETAIL,x,y,w,h,u,v,sw,sh,192,96);
     }
-    static void panorama(GuiGraphics g,int x,int y,int w,int h){detail(g,x,y,w,h,0,64,128,32);}
+    static void panorama(GuiGraphics g,int x,int y,int w,int h){
+        if(w<=0||h<=0)return;
+        // Preserve the proportions of the original higher-resolution artwork.
+        double ratio=w/(double)h;
+        int sw=ratio>=4d?256:Math.max(1,(int)Math.round(64*ratio));
+        int sh=ratio>=4d?Math.max(1,(int)Math.round(256/ratio)):64;
+        g.blit(PANORAMA,x,y,w,h,(256-sw)/2,(64-sh)/2,sw,sh,256,64);
+    }
     static void bezel(GuiGraphics g,int x,int y,int w,int h){
         if(w<60||h<60)return;
         g.fillGradient(x,y,x+w,y+h,0xffb1b7c7,0xff454a58);

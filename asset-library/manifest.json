@@ -623,6 +623,22 @@
         "Scale and quantize into a transparent 192x96 atlas"
       ],
       "purpose": "Shared full-color native app and navigation artwork, device bezel and decorative skyline; no baked statistics."
+    },
+    {
+      "id": "huntersgates/gui/civic_panorama.png",
+      "source": "Hunters & Gates original civic concept",
+      "source_path": "Approved Hunter Tablet generated concept; source image hash in docs/CIVIC_UI_REDESIGN.md",
+      "author": "Hunters & Gates project (generated concept artwork)",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original generated UI art; no third-party donor art or separate license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/gui/civic_panorama.png",
+      "sha256": "06aab89a689291f791e2751c2f0af1601c3a5d79d745ea23ae015d8a9dc96643",
+      "modifications": [
+        "Crop text-free skyline directly from original 1672x941 tablet concept",
+        "Aspect-preserving fit to 256x64 and indexed PNG compression"
+      ],
+      "purpose": "Higher-resolution shared decorative panorama, with no baked statistics or controls."
     }
   ]
 }

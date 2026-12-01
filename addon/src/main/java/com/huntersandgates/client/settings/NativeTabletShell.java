@@ -26,22 +26,23 @@ public final class NativeTabletShell {
     private static final String HUB="com.nexshey.huntersociety.client.HunterSocietyHubScreen";
     private static Screen nativeScreen;
     private static HunterTabletScreen home;
-    private static boolean fullSize,rendering;
+    private static boolean fullSize,rendering,drewFrame;
     private static final Set<Integer> FORWARDED=new HashSet<>();
 
     private NativeTabletShell(){}
     static boolean open(HunterTabletScreen parent,Screen hub){
         var mc=Minecraft.getInstance();
         if(mc.screen!=parent||mc.level==null||mc.player==null||hub==null||!hub.getClass().getName().equals(HUB))return false;
-        nativeScreen=hub;home=parent;fullSize=false;FORWARDED.clear();
+        nativeScreen=hub;home=parent;fullSize=false;drewFrame=false;FORWARDED.clear();
         mc.setScreen(hub);
         if(mc.screen!=hub){detach();return false;}
         return true;
     }
-    private static void detach(){nativeScreen=null;home=null;fullSize=false;FORWARDED.clear();}
+    private static void detach(){nativeScreen=null;home=null;fullSize=false;drewFrame=false;FORWARDED.clear();}
     public static boolean attached(Screen screen){return screen!=null&&screen==nativeScreen&&home!=null;}
     public static NativeHubViewport viewport(Screen screen){return NativeHubViewport.fit(screen.width,screen.height);}
     public static boolean framed(Screen screen){return attached(screen)&&!fullSize&&viewport(screen).framed();}
+    public static boolean hasRenderedFrame(Screen screen){return framed(screen)&&drewFrame;}
     private static void sound(){Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK,1f));}
     private static void goHome(){
         var parent=home;
@@ -49,7 +50,7 @@ public final class NativeTabletShell {
         detach();
         Minecraft.getInstance().setScreen(parent);
     }
-    private static void toggleFull(){fullSize=!fullSize;FORWARDED.clear();}
+    private static void toggleFull(){fullSize=!fullSize;drewFrame=false;FORWARDED.clear();}
     @SubscribeEvent
     public static void closing(ScreenEvent.Opening event){
         if(attached(Minecraft.getInstance().screen)&&event.getNewScreen()!=nativeScreen)detach();
@@ -80,6 +81,7 @@ public final class NativeTabletShell {
         // Reserve header and footer outside the native viewport. Do not cover
         // any native table cells, hover targets, modal controls or tooltips.
         drawChrome(g,v,event.getMouseX(),event.getMouseY());
+        drewFrame=true;
     }
     private static void drawChrome(GuiGraphics g,NativeHubViewport v,int mouseX,int mouseY){
         var font=Minecraft.getInstance().font;

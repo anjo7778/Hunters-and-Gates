@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "addon/src/main/resources/"
 ORIGINAL_SOURCE = "Hunters & Gates original civic concept"
 ORIGINAL_PATH = PREFIX + "assets/huntersgates/textures/gui/civic_theme.png"
-ORIGINAL_PATHS = {ORIGINAL_PATH, PREFIX + "assets/huntersgates/textures/gui/civic_detail.png"}
+ORIGINAL_PATHS = {ORIGINAL_PATH, PREFIX + "assets/huntersgates/textures/gui/civic_detail.png",
+                  PREFIX + "assets/huntersgates/textures/gui/civic_panorama.png"}
 NOTICES = {ORIGINAL_SOURCE: "Civic-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
 
 

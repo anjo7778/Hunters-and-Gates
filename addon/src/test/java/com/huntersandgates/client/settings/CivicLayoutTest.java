@@ -45,6 +45,12 @@ final class CivicLayoutTest {
                         ||grid.y(i)+grid.tileHeight<=grid.y(j)||grid.y(j)+grid.tileHeight<=grid.y(i));
         }
     }
+    @Test void higherResolutionPanoramaDecodes() throws IOException {
+        try(var in=getClass().getResourceAsStream("/assets/huntersgates/textures/gui/civic_panorama.png")){
+            assertNotNull(in);var image=ImageIO.read(in);assertNotNull(image);
+            assertEquals(256,image.getWidth());assertEquals(64,image.getHeight());
+        }
+    }
     @Test void normalAutoScaleCanUseCompactAndScaleTwoCanUseDesktop() {
         assertFalse(new CivicLayout(480,270,true,79).wide);
         assertTrue(new CivicLayout(800,450,true,79).wide);

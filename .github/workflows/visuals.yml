@@ -35,6 +35,8 @@ jobs:
           python -m unittest discover -s visuals -p 'test_slr_compat_pack.py' -v
           python visuals/generate_forgeworks_pack.py --check
           python -m unittest discover -s visuals -p 'test_forgeworks_pack.py' -v
+          python visuals/generate_combat_compat_packs.py --check
+          python -m unittest discover -s visuals -p 'test_combat_compat_packs.py' -v
       - name: Verify deterministic resource pack
         run: |
           python visuals/build_pack.py --output dist/HG-Visual-Starter.zip

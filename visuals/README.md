@@ -438,12 +438,19 @@ The full-pack client fixture builds the ZIP, captures the actual six
 resource IDs before/after activation, verifies dimensions/loaded bytes,
 and restores all resources. A bounded read-only inventory of all locked
 mod JARs prepares future compatibility work. No candidate mod installation,
-world generation, animation or gameplay changes. The new Forgeworks candidate
-adds four original opaque station-side textures with exact JAR, dimension,
-opacity and model-binding guards. Native tests require actual baked sprite
+world generation, animation or gameplay changes. The Forgeworks pack adds four original opaque station-side textures with
+exact JAR, dimension, opacity and model-binding guards. All native baked
+bindings and restoration checks passed at a89ef28bfd2e5db7a62b9f47e98af6f5e4e89931
+(run 46581867771). Native tests require actual baked sprite
 consumers and restoration of every previous resource. Expanded model and
 material-name inventory will guide Dungeon Expansion work without guessing
-its block mappings. New verification pending.
+its block mappings. Two further independent candidates cover five original
+Epic Fight and five original Weapons of Miracles dodge/guard skill textures.
+The exact donor pin and native image dimensions are required. The expanded
+client test captures both original/active icon sets and checks restoration.
+Hunter Society's guild computer receives a read-only model-binding and UV
+metadata audit; no texture or UI replacement is inferred from it. Latest
+combat artwork verification pending.
 
 ## Milestone gates
 

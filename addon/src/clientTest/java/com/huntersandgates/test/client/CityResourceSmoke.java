@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /** Native resource-pack round trip in the disposable client only. */
 final class CityResourceSmoke {
-    private static final List<String> FILENAMES=List.of("HG-City-Architecture.zip","HG-City-Roads.zip","HG-Dungeon-Environments.zip","HG-SLR-Skill-Art.zip","HG-Forgeworks-Materials.zip");
+    private static final List<String> FILENAMES=List.of("HG-City-Architecture.zip","HG-City-Roads.zip","HG-Dungeon-Environments.zip","HG-SLR-Skill-Art.zip","HG-Forgeworks-Materials.zip","HG-EpicFight-Skill-Art.zip","HG-WoM-Skill-Art.zip");
     private final Minecraft mc;
     private List<String> previousSelection;
     private CompletableFuture<Void> reload;
@@ -31,6 +31,7 @@ final class CityResourceSmoke {
     private final Map<String,String> owners=new LinkedHashMap<>();
     private final Map<String,String> slrDimensions=new LinkedHashMap<>();
     private final Map<String,String> forgeDimensions=new LinkedHashMap<>();
+    private final Map<String,String> combatDimensions=new LinkedHashMap<>();
     private final Map<String,Object> evidence=new LinkedHashMap<>();
     CityResourceSmoke(Minecraft mc){this.mc=mc;}
     Map<String,Object> evidence(){return Map.copyOf(evidence);}
@@ -59,23 +60,25 @@ final class CityResourceSmoke {
                     }
                     owners.put(path,packId);
                     String original=resourceHash(path);
-                    if(path.startsWith("assets/minecraft/")||path.startsWith("assets/sololeveling/")||path.startsWith("assets/slrforge/"))
+                    boolean combat=path.startsWith("assets/epicfight/")||path.startsWith("assets/wom/");
+                    if(path.startsWith("assets/minecraft/")||path.startsWith("assets/sololeveling/")||path.startsWith("assets/slrforge/")||combat)
                         check(!original.equals("missing"),"Override does not target an existing resource: "+path);
-                    if(path.startsWith("assets/sololeveling/")||path.startsWith("assets/slrforge/")){
+                    if(path.startsWith("assets/sololeveling/")||path.startsWith("assets/slrforge/")||combat){
                         var loaded=mc.getResourceManager().getResource(id(path)).orElseThrow();
                         try(var originalStream=loaded.open();var newStream=archive.getInputStream(entry)){
                             byte[] a=originalStream.readNBytes(24),b=newStream.readNBytes(24);
                             check(a.length==24&&b.length==24&&Arrays.equals(Arrays.copyOfRange(a,16,24),Arrays.copyOfRange(b,16,24)),
                                     "Native SLR icon dimensions changed: "+path);
                             var dimensions=java.nio.ByteBuffer.wrap(a,16,8);
-                            (path.startsWith("assets/slrforge/")?forgeDimensions:slrDimensions).put(path,dimensions.getInt()+"x"+dimensions.getInt());
+                            (combat?combatDimensions:path.startsWith("assets/slrforge/")?forgeDimensions:slrDimensions)
+                                    .put(path,dimensions.getInt()+"x"+dimensions.getInt());
                         }
                     }
                     before.put(path,original);
                 }
             }catch(IOException error){throw new IllegalStateException("Cannot read generated city ZIP",error);}
         }
-        check(expected.size()==80&&slrDimensions.size()==6&&forgeDimensions.size()==4,"Combined environment/SLR/Forgeworks art fixture is incomplete");
+        check(expected.size()==90&&slrDimensions.size()==6&&forgeDimensions.size()==4&&combatDimensions.size()==10,"Combined environment/SLR/Forgeworks/combat art fixture is incomplete");
         repo.setSelected(selected);
         reload=mc.reloadResourcePacks();
     }
@@ -159,6 +162,7 @@ final class CityResourceSmoke {
         dungeons+=face(Blocks.SOUL_SAND,Direction.NORTH,"soul_sand");
         dungeons+=face(Blocks.WARPED_WART_BLOCK,Direction.NORTH,"warped_wart_block");
         dungeons+=face(Blocks.NETHER_WART_BLOCK,Direction.NORTH,"nether_wart_block");
+        evidence.put("combat_art_dimensions",Map.copyOf(combatDimensions));
         evidence.put("forgeworks_dimensions",Map.copyOf(forgeDimensions));
         evidence.put("forgeworks_baked_bindings",verifyForgeworksBindings());
         evidence.put("slr_art_dimensions",Map.copyOf(slrDimensions));
@@ -263,6 +267,7 @@ final class CityResourceSmoke {
             check(resourceHash(item.getKey()).equals(item.getValue()),"Resource did not restore after disable: "+item.getKey());
         evidence.put("restored_slr_art",slrDimensions.size());
         evidence.put("restored_forgeworks_art",forgeDimensions.size());
+        evidence.put("restored_combat_art",combatDimensions.size());
         evidence.put("restored_resources",before.size());
         evidence.put("restored",true);
     }

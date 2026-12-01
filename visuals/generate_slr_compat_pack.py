@@ -172,9 +172,35 @@ def inventory(root):
             blockstates=[n for n in names if "/blockstates/" in n and n.endswith(".json")]
             geos=[n for n in names if ("/geo/" in n or "/geckolib/models/" in n) and n.endswith(".json")]
         textures=[n for n in names if "/textures/" in n and n.endswith(".png")]
+        computer_audit=None
+        if m["projectID"]==1686831:
+            model_path="assets/hunter_society/models/block/guild_computer.json"
+            with zipfile.ZipFile(path) as archive:
+                model=json.loads(archive.read(model_path))
+                bindings=model.get("textures",{})
+                face_count=0;keys=set();uv_min=16.0;uv_max=0.0
+                for element in model.get("elements",[]):
+                    for face in element.get("faces",{}).values():
+                        face_count+=1
+                        keys.add(face.get("texture",""))
+                        for uv in face.get("uv",[]):
+                            if isinstance(uv,(int,float)):
+                                uv_min=min(uv_min,uv);uv_max=max(uv_max,uv)
+                images=[]
+                for resource in textures:
+                    if "/textures/block/computer/" not in resource:continue
+                    image=archive.read(resource)
+                    if len(image)>=33 and image[:8]==b"\x89PNG\r\n\x1a\n":
+                        images.append({"path":resource,"dimensions":list(struct.unpack(">II",image[16:24])),
+                                       "png_color_type":image[25],"sha256":digest(image),
+                                       "metadata":resource+".mcmeta" in names})
+                computer_audit={"model":model_path,"bindings":bindings,"face_count":face_count,
+                                "face_texture_keys":sorted(keys),"uv_range":[uv_min,uv_max],
+                                "images":images,"status":"inspection_only_no_overrides"}
         records.append({"project_id":m["projectID"],"filename":name,"sha256":m["sha256"],
                         "namespaces":sorted({n.split("/")[1] for n in names if len(n.split("/"))>2}),
                         "asset_count":len(names),"texture_count":len(textures),
+                        "guild_computer_audit":computer_audit,
                         "block_model_count":len(models),"blockstate_count":len(blockstates),"geo_count":len(geos),
                         "block_model_candidates":models[:80],"blockstate_candidates":blockstates[:80],
                         "material_name_candidates":[n for n in textures if re.search(r"(?:floor|wall|brick|stone|tile|pillar|plank|metal|wood|pavement)",n.rsplit("/",1)[-1],re.I)][:80],

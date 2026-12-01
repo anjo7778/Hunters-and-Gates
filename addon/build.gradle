@@ -221,8 +221,21 @@ def generateClientForgeworksPack = tasks.register('generateClientForgeworksPack'
             layout.buildDirectory.dir('forgeworks-art-fixture').get().asFile.absolutePath
 }
 
+def generateClientCombatArtPacks = tasks.register('generateClientCombatArtPacks', Exec) {
+    group = 'verification'
+    dependsOn verifyPinnedDependencies
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
+            file('../visuals/generate_combat_compat_packs.py'), file('../pack.lock.json'), file('dependencies.lock.json')
+    inputs.files runtimeMods.collect { file(".runtime-libs/${it.filename}") }
+    outputs.dir layout.buildDirectory.dir('combat-art-fixture')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_combat_compat_packs.py', '--output',
+            layout.buildDirectory.dir('combat-art-fixture').get().asFile.absolutePath
+}
+
 def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironment') {
-    dependsOn generateClientCityPacks, generateClientDungeonPack, generateClientSlrArtPack, generateClientForgeworksPack
+    dependsOn generateClientCityPacks, generateClientDungeonPack, generateClientSlrArtPack, generateClientForgeworksPack, generateClientCombatArtPacks
     group = 'verification'
     description = 'Prepares the isolated rendered client test; never touches a launcher profile.'
     doLast {
@@ -247,6 +260,11 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
         copy {
             from layout.buildDirectory.dir('forgeworks-art-fixture')
             include 'HG-Forgeworks-Materials.zip'
+            into new File(directory, 'resourcepacks')
+        }
+        copy {
+            from layout.buildDirectory.dir('combat-art-fixture')
+            include 'HG-EpicFight-Skill-Art.zip', 'HG-WoM-Skill-Art.zip'
             into new File(directory, 'resourcepacks')
         }
         // Avoid first-launch accessibility prompts and retain the simulated input

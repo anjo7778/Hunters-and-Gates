@@ -571,6 +571,16 @@ public final class RenderedClientSmoke {
         screenshot("forgeworks_art_original",-1);
         action("close original Forgeworks material fixture",()->mc.screen.onClose());
         waitFor("original Forgeworks fixture closed",()->mc.screen==null);
+        action("open original Epic Fight artwork fixture",()->mc.setScreen(new SlrArtSmokeScreen(SlrArtSmokeScreen.Gallery.EPIC_FIGHT)));
+        waitFor("five original Epic Fight textures drawn",()->mc.screen instanceof SlrArtSmokeScreen screen&&screen.drawn()==5);
+        screenshot("epicfight_art_original",-1);
+        action("close original Epic Fight artwork fixture",()->mc.screen.onClose());
+        waitFor("original Epic Fight artwork fixture closed",()->mc.screen==null);
+        action("open original Weapons of Miracles artwork fixture",()->mc.setScreen(new SlrArtSmokeScreen(SlrArtSmokeScreen.Gallery.WOM)));
+        waitFor("five original Weapons of Miracles textures drawn",()->mc.screen instanceof SlrArtSmokeScreen screen&&screen.drawn()==5);
+        screenshot("wom_art_original",-1);
+        action("close original Weapons of Miracles artwork fixture",()->mc.screen.onClose());
+        waitFor("original Weapons of Miracles artwork fixture closed",()->mc.screen==null);
         serverAction("move to office interior baseline",p->p.connection.teleport(.5,81,12.5,0,0));
         waitFor("office interior synchronized",()->Math.abs(mc.player.getZ()-12.5)<.2
                 &&mc.level.getBlockState(new BlockPos(-2,81,17)).is(Blocks.IRON_BLOCK)
@@ -600,6 +610,16 @@ public final class RenderedClientSmoke {
         screenshot("forgeworks_art_active",-1);
         action("close replacement Forgeworks material fixture",()->mc.screen.onClose());
         waitFor("replacement Forgeworks fixture closed",()->mc.screen==null);
+        action("open replacement Epic Fight artwork fixture",()->mc.setScreen(new SlrArtSmokeScreen(SlrArtSmokeScreen.Gallery.EPIC_FIGHT)));
+        waitFor("five replacement Epic Fight textures drawn",()->mc.screen instanceof SlrArtSmokeScreen screen&&screen.drawn()==5);
+        screenshot("epicfight_art_active",-1);
+        action("close replacement Epic Fight artwork fixture",()->mc.screen.onClose());
+        waitFor("replacement Epic Fight artwork fixture closed",()->mc.screen==null);
+        action("open replacement Weapons of Miracles artwork fixture",()->mc.setScreen(new SlrArtSmokeScreen(SlrArtSmokeScreen.Gallery.WOM)));
+        waitFor("five replacement Weapons of Miracles textures drawn",()->mc.screen instanceof SlrArtSmokeScreen screen&&screen.drawn()==5);
+        screenshot("wom_art_active",-1);
+        action("close replacement Weapons of Miracles artwork fixture",()->mc.screen.onClose());
+        waitFor("replacement Weapons of Miracles artwork fixture closed",()->mc.screen==null);
         serverAction("move to active office interior",p->p.connection.teleport(.5,81,12.5,0,0));
         waitFor("active office viewpoint synchronized",()->Math.abs(mc.player.getZ()-12.5)<.2);
         screenshot("city_interior_active", -1);
@@ -1128,7 +1148,7 @@ public final class RenderedClientSmoke {
                 equipmentCapture ? !(mc.screen instanceof EquipmentPreviewScreen) :
                 (captureName.equals("system_icon_atlas")||captureName.equals("system_skill_textures")) ? !(mc.screen instanceof SystemIconSmokeScreen) :
                 captureName.equals("native_sls_skills") ? !nativeSlsWindow.ready() :
-                (captureName.startsWith("slr_art_")||captureName.startsWith("forgeworks_art_")) ? !(mc.screen instanceof SlrArtSmokeScreen) : mc.screen!=null)return;
+                (captureName.startsWith("slr_art_")||captureName.startsWith("forgeworks_art_")||captureName.startsWith("epicfight_art_")||captureName.startsWith("wom_art_")) ? !(mc.screen instanceof SlrArtSmokeScreen) : mc.screen!=null)return;
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
         if (captureKind >= 0 && !captureViewApplied) return;
         if (captureMinimumAge > frameConstructAge) return;

@@ -56,7 +56,7 @@ restoration tests at d799561ccc9de9becb39a067b3506bdbc1634dcd
 No full interactive third-party UI or shader compatibility is claimed.
 Automatic Studio ZIP delivery and production activation remain pending.
 
-## Forgeworks station-side materials candidate
+## Forgeworks station-side materials
 
 The verified mod inventory exposed explicit slrforge block texture paths.
 The new independent `HG-Forgeworks-Materials.zip` generator targets only:
@@ -76,9 +76,47 @@ missing, transparent, animated or unbound, the build fails closed.
 The combined client fixture checks all 76 texture resources and four model
 files, all four station textures' source dimensions and actual baked sprite
 bindings in loaded slrforge block states, before/after material captures,
-and restoration of all 80 resources. The new Forgeworks checks are pending.
+and restoration of all 80 resources. All Forgeworks checks passed at
+a89ef28bfd2e5db7a62b9f47e98af6f5e4e89931 (run 46581867771).
 The expanded read-only inventory also reports bounded conventional model,
 blockstate, geometry counts and material-like paths outside textures/block.
 Dungeon Expansion currently has no conventional block-texture candidates;
 no replacement will be selected without actual binding evidence. Candidate
 external city/furniture mods remain unpinned. No production activation.
+
+
+## Epic Fight and Weapons of Miracles skill artwork candidates
+
+Two separately installable packs retain the actual locked mod PNG dimensions
+and replace only the exact standalone dodge/guard resource paths confirmed by
+the read-only inventory. No cooldown, stamina, guard timing, combat modes,
+status overlays, gauge artwork, weapon models, skill trees or animations
+are changed.
+
+| Mod | Original replacement designs |
+| --- | --- |
+| Epic Fight 21.17.3.1 | Roll, Step, Guard, Impact guard, Parrying |
+| Weapons of Miracles 2.0.178 | Precise roll, Ender step, Counter attack, Perfect bulwark, Vengeful parry |
+
+The generator `visuals/generate_combat_compat_packs.py` verifies both exact
+locked JAR sizes/digests and existing static image dimensions, refuses missing,
+ambiguous or metadata-bearing images, generates original colored line-art
+and exports two ZIPs plus a provenance manifest and portable gallery.
+The combined native client now requires all 86 texture hashes, four road
+models, all prior baked/renderer checks, both five-icon original/active
+texture galleries and restoration of all 90 resources. It checks actual
+resource IDs and dimensions; these galleries do not certify that every
+interactive skill screen or HUD state uses the replacement art correctly.
+
+### Remaining mod audit boundaries
+
+The actual Dungeon Expansion inventory has zero blockstates/conventional
+block models and 276 geometry entries. Its material-like filenames are
+entity/item textures, not established environmental block bindings.
+Do not replace dungeon entity UV atlases using a generic material mask.
+Hunter Society exposes one guild computer block model and six computer
+textures; the next inventory includes dimensions, original digests, face
+texture keys and UV ranges without copying any donor model or texture.
+No computer, operating display, keyboard or status indicator override is
+approved by that metadata alone. No new dependencies are installed.
+The latest combat pack checks are pending; no production activation.

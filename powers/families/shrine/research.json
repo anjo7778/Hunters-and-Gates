@@ -3,7 +3,7 @@
   "family": "shrine",
   "status": "in_progress",
   "gaps": [
-    "Implement and inspect family-specific production geometry for exposed surface cut lattice, narrow cutting line and structural exclusion gaps.",
+    "Family-specific production geometry is authored; actual Minecraft rendered inspection and acceptance remain pending.",
     "Capture actual native player and NPC rendering, aiming, timing, collision and crowded performance before visual acceptance.",
     "No donor JAR, model, texture, animation or audio has been newly imported in this research pass.",
     "Online assets are preserved approved sprites; no unsupported claim of visual superiority or completed rendered comparison is made."
@@ -128,6 +128,26 @@
         "online_vs_mod": "Existing approved shared art is retained after the matching mod candidates failed asset admission.",
         "visible_improvement": "No completed in-game comparison is claimed. Readability must be established by the family renderer, not a recolor alone.",
         "technical_suitability": "Shared sprite with verified canonical hashes; use bounded source-derived geometry and no additional entity per visible node."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "original_bounded_geometry",
+      "source_type": "original",
+      "source_url": null,
+      "author": "Hunters & Gates contributors",
+      "source_version": "Family-scoped Java implementation; exact native source recorded in status and Git history",
+      "source_files": [],
+      "license": null,
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "original",
+      "asset_refs": [],
+      "reason": "After the matching mod candidates failed permission admission, authored source-bound geometry expresses the actual finite mechanic rather than substituting a generic recolored projectile.",
+      "comparison": {
+        "online_vs_mod": "Preserve approved shared sprites and the existing renderer helpers; no reserved donor files are copied.",
+        "visible_improvement": "No completed rendered comparison or visual-quality acceptance is claimed.",
+        "technical_suitability": "One leased controller, bounded synchronized logical geometry and no custom player rig or per-node entity army."
       },
       "rendered_artifacts": []
     }

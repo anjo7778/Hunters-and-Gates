@@ -6,7 +6,7 @@
       "id": "shrine_1",
       "family": "shrine",
       "name": "Hunter Dismantle",
-      "summary": "Dismantle \u2014 Shrine",
+      "summary": "Dismantle — Shrine",
       "detail": "Uses native hunter mana and cooldowns. beam.",
       "color": "AQUA",
       "cost": "MEDIUM",
@@ -28,7 +28,7 @@
       "id": "shrine_2",
       "family": "shrine",
       "name": "Hunter Malevolent Shrine",
-      "summary": "Malevolent Shrine \u2014 Shrine",
+      "summary": "Malevolent Shrine — Shrine",
       "detail": "Uses native hunter mana and cooldowns. domain.",
       "color": "LIGHT_PURPLE",
       "cost": "MEDIUM",
@@ -74,6 +74,121 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "shrine_cut_reading",
+      "family": "shrine",
+      "name": "Hunter Cut Reading",
+      "summary": "Cut Reading — Shrine",
+      "detail": "Read one exposed hostile surface. The finite reading tracks its actual identity for a subsequent close Cleave; losing sight, range or the source lease ends it. Reading grants no damage or cast-count mastery.",
+      "color": "DARK_RED",
+      "cost": "LOW",
+      "cooldown_ticks": 90,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "shrine:surface_cuts",
+          "mode": "reading",
+          "node_count": 5,
+          "range": 24,
+          "duration_ticks": 80,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "id": "shrine_cleave",
+      "family": "shrine",
+      "name": "Hunter Cleave",
+      "summary": "Cleave — Shrine",
+      "detail": "Cut one close exposed surface after a visible windup. A valid reading retains its hostile target when the reticle crosses another enemy. Escape from the plane, occlusion and melee reach still counter the cut.",
+      "color": "DARK_RED",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 120,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "shrine:surface_cuts",
+          "mode": "cleave",
+          "node_count": 5,
+          "range": 24,
+          "duration_ticks": 60,
+          "damage": 5
+        }
+      ]
+    },
+    {
+      "id": "shrine_crosscut_lanes",
+      "family": "shrine",
+      "name": "Hunter Crosscut Lanes",
+      "summary": "Crosscut Lanes — Shrine",
+      "detail": "Anchor two crossing cut planes, spending a finite shared allocation on each measured cadence. Targets can leave the narrow surfaces; walls and native ally protection remain effective.",
+      "color": "DARK_RED",
+      "cost": "HIGH",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "shrine:surface_cuts",
+          "mode": "crosscut",
+          "node_count": 5,
+          "range": 24,
+          "duration_ticks": 140,
+          "damage": 2
+        }
+      ]
+    },
+    {
+      "id": "shrine_world_cutting_line",
+      "family": "shrine",
+      "name": "Hunter World-Cutting Line",
+      "summary": "World-Cutting Line — Shrine",
+      "detail": "Trade area coverage for one forward cutting surface. The line is bounded to loaded visible space, spends its cut once and never slices blocks, inventories, identities or permanent world records.",
+      "color": "DARK_RED",
+      "cost": "HIGH",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "shrine:surface_cuts",
+          "mode": "line",
+          "node_count": 5,
+          "range": 24,
+          "duration_ticks": 60,
+          "damage": 6
+        }
+      ]
+    },
+    {
+      "id": "shrine_surgical_shrine",
+      "family": "shrine",
+      "name": "Hunter Surgical Shrine",
+      "summary": "Surgical Shrine — Shrine",
+      "detail": "Reallocate a single finite cutting budget between five crossing surfaces and one focused line. Hold sneak to focus; releasing returns to the anchored lattice. Native hunters focus single threats and split for groups. Changing patterns never refunds allocation.",
+      "color": "DARK_RED",
+      "cost": "APEX",
+      "cooldown_ticks": 380,
+      "tier": "mastery",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "shrine:surface_cuts",
+          "mode": "surgical",
+          "node_count": 5,
+          "range": 24,
+          "duration_ticks": 160,
+          "damage": 2.5
+        }
+      ]
     }
   ]
 }

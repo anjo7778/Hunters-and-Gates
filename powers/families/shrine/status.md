@@ -1,4 +1,4 @@
-# Shrine — implementation status
+# Shrine â€” implementation status
 
 Owner: `soul-conceptual`. Stable family ID: `shrine`.
 
@@ -8,7 +8,7 @@ fusion, balance or performance acceptance. Keep unverified content explicit.
 
 ## Preserved checkpoint row
 
-| Shrine | Dismantle; Malevolent Shrine; Shrine Authority | shrine_authority — signature | Passed locally | Passed locally | Pending |
+| Shrine | Dismantle; Malevolent Shrine; Shrine Authority | shrine_authority â€” signature | Passed locally | Passed locally | Pending |
 
 ## Lane evidence
 
@@ -23,3 +23,15 @@ Branched from verified READY `09715a8d83e702d53210b8a11a768352b99ec642` on `powe
 Validation: `python tools/family_content.py generate --write` and `python tools/verify_asset_library.py` pass (67 licensed records). With TEMP/TMP in the isolated lane directory, research regressions run 22 cases: 21 pass; the shared `test_current_74_family_scaffolds_are_honestly_pending_and_pure` fails because it requires every real family to stay pending with no candidates. This baseline fixture assumption needs lead correction; the lane does not edit shared tests.
 
 Complete moveset, individual mastery playthrough, mechanical Transcendence, signature rendering, NPC tactics/counters, native costs, save/rejoin and workloads remain pending implementation and actual acceptance. The six eligible families have no new Authority grant runtime; fragment/trial and fusion owners remain with the lead.
+
+## First native-verified implementation wave
+
+Five techniques: Cut Reading, Cleave, Crosscut Lanes, World-Cutting Line and Surgical Shrine. One leased controller owns finite exposed surface cuts; server-clipped endpoints drive the actual client geometry. A focused line trades lattice coverage, never edits terrain and spends the same 24-cut allocation. Reading can retain an eligible close hostile for Cleave. Native source leases, LOS, friendly protection and the shared exposure budget remain authoritative.
+
+The existing three ability IDs/names and all five saved mastery challenge IDs are preserved. Authored challenges also admit useful outcomes from appropriate earlier-stage new techniques; registration or a cast alone does not earn mastery. This is a partial moveset checkpoint, not full-family completion.
+
+Validation on the isolated combined source: 199 JVM tests pass; all 406 native Minecraft GameTests pass; production, native-test and client-test source sets compile. Commands: `gradlew.bat --no-daemon -PfullPackRuntime=true build compileGameTestJava compileClientTestJava runGameTestServer`. Java 21, lane-local Gradle cache, outputs and worlds were used. No real Prism instance or another lane's mutable output was used. All 67 existing asset records/notices verify; no new art/audio bytes are imported.
+
+The native cases exercise paid player and NPC casts through the canonical registry. Family tests additionally verify miss/counter behavior and cleanup. Cognitive tests found and fixed a real vanilla-mob target-restoration bug; all cases now pass, including preservation of a later control owned by a distinct source. Shared research fixture fix `516617f44f3dc761f81119239452f297c2bb5a1c` was merged from the lead; workers did not edit shared tests.
+
+Absent-Society, rendered client and complete repository regressions are still pending/running for this checkpoint. Severing Screen and Measured Reprisal require the lead SPAT-005 interception/reaction contract. Full natural six-stage playthrough, reading-to-Cleave target-retention interaction, balance, save/rejoin acceptance, actual rendered quality and family workloads remain pending.

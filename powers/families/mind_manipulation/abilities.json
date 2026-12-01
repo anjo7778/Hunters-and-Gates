@@ -6,7 +6,7 @@
       "id": "mind_manipulation_1",
       "family": "mind_manipulation",
       "name": "Hunter Discord Command",
-      "summary": "Discord Command \u2014 Mind Manipulation",
+      "summary": "Discord Command — Mind Manipulation",
       "detail": "Uses native hunter mana and cooldowns. control.",
       "color": "AQUA",
       "cost": "MEDIUM",
@@ -27,7 +27,7 @@
       "id": "mind_manipulation_2",
       "family": "mind_manipulation",
       "name": "Hunter Psychic Interdiction",
-      "summary": "Psychic Interdiction \u2014 Mind Manipulation",
+      "summary": "Psychic Interdiction — Mind Manipulation",
       "detail": "Uses native hunter mana and cooldowns. control.",
       "color": "LIGHT_PURPLE",
       "cost": "MEDIUM",
@@ -71,6 +71,116 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "mind_manipulation_mental_reading",
+      "family": "mind_manipulation",
+      "name": "Hunter Mental Reading",
+      "summary": "Mental Reading — Mind Manipulation",
+      "detail": "Observe one real hostile mob's public combat intent. The finite attention link disappears when that intent, sight, range or source is lost; no private text, memories, hidden potential or player decisions are read.",
+      "color": "LIGHT_PURPLE",
+      "cost": "LOW",
+      "cooldown_ticks": 100,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "mind_manipulation:attention_links",
+          "mode": "reading",
+          "node_count": 3,
+          "range": 16,
+          "duration_ticks": 80
+        }
+      ]
+    },
+    {
+      "id": "mind_manipulation_psychic_boundary",
+      "family": "mind_manipulation",
+      "name": "Hunter Psychic Boundary",
+      "summary": "Psychic Boundary — Mind Manipulation",
+      "detail": "Reserve one attention interruption for an actual hostile mob threatening a native ally within six blocks. One brief interruption consumes the allocation; it never grants passive immunity or rewrites a player's input.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 150,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "mind_manipulation:attention_links",
+          "mode": "boundary",
+          "node_count": 3,
+          "range": 16,
+          "duration_ticks": 120
+        }
+      ]
+    },
+    {
+      "id": "mind_manipulation_conflicting_command",
+      "family": "mind_manipulation",
+      "name": "Hunter Conflicting Command",
+      "summary": "Conflicting Command — Mind Manipulation",
+      "detail": "Briefly disrupt one eligible hostile mob's current attack intent, then release the source-owned state and restore its prior valid target. The same activation cannot repeatedly recapture that mind.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "mind_manipulation:attention_links",
+          "mode": "conflict",
+          "node_count": 3,
+          "range": 16,
+          "duration_ticks": 100
+        }
+      ]
+    },
+    {
+      "id": "mind_manipulation_mental_theatre",
+      "family": "mind_manipulation",
+      "name": "Hunter Mental Theatre",
+      "summary": "Mental Theatre — Mind Manipulation",
+      "detail": "Commit a finite attention budget to up to three actual hostile mob intents. Each link expires independently, has native resistance and can be broken by range, sight, suppression or source loss.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 260,
+      "tier": "mastery",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "mind_manipulation:attention_links",
+          "mode": "theatre",
+          "node_count": 3,
+          "range": 16,
+          "duration_ticks": 160
+        }
+      ]
+    },
+    {
+      "id": "mind_manipulation_bounded_cognition",
+      "family": "mind_manipulation",
+      "name": "Hunter Bounded Cognition",
+      "summary": "Bounded Cognition — Mind Manipulation",
+      "detail": "Reassign a bounded attention reserve to newly observed hostile intents as allies become threatened. Close threats receive interruption and distant intents receive distraction. Retired links do not refund allocation and no mind is recaptured within the activation. Players and native identities remain untouched.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 380,
+      "tier": "mastery",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "mind_manipulation:attention_links",
+          "mode": "cognition",
+          "node_count": 3,
+          "range": 16,
+          "duration_ticks": 180
+        }
+      ]
     }
   ]
 }

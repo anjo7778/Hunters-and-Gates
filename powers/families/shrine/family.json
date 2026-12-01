@@ -17,5 +17,9 @@
     "restricted": true,
     "default_availability": "player_exclusive",
     "rarity": "restricted"
-  }
+  },
+  "module_provider": "com.huntersandgates.families.shrine.ShrineModule",
+  "client_module_provider": "com.huntersandgates.families.shrine.client.ShrineClientModule",
+  "game_test_provider": "com.huntersandgates.families.shrine.gametest.ShrineNativeProbe",
+  "client_test_provider": "com.huntersandgates.families.shrine.clienttest.ShrineClientProbe"
 }

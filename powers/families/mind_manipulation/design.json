@@ -5,56 +5,65 @@
     "transcendence": {
       "name": "Bounded Cognition",
       "mechanics": "Assign short, explicitly authored distraction/interrupt states to eligible hostiles and a voluntary calming signal to allies. Maintain a bounded attention budget and restore the previous native AI state on expiry.",
-      "status": "planned"
+      "status": "implemented_pending_native_and_rendered_verification",
+      "registered_id": "mind_manipulation_bounded_cognition"
     },
     "additional_techniques": [
       {
         "name": "Mental Reading",
         "mastery": "intermediate",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "mind_manipulation_mental_reading"
       },
       {
         "name": "Psychic Boundary",
         "mastery": "intermediate",
         "role": "defense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "mind_manipulation_psychic_boundary"
       },
       {
         "name": "Conflicting Command",
         "mastery": "advanced",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "mind_manipulation_conflicting_command"
       },
       {
         "name": "Memory Echo",
         "mastery": "advanced",
         "role": "utility",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "design_pending_implementation_and_gameplay_verification",
+        "shared_dependency": "Reviewed server-observed memory/interrupt facts, voluntary allied calming and SPAT-005 reaction callbacks; no invented native state or player-agency bypass."
       },
       {
         "name": "Calming Signal",
         "mastery": "advanced",
         "role": "support",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "design_pending_implementation_and_gameplay_verification",
+        "shared_dependency": "Reviewed server-observed memory/interrupt facts, voluntary allied calming and SPAT-005 reaction callbacks; no invented native state or player-agency bypass."
       },
       {
         "name": "Command Reversal",
         "mastery": "expert",
         "role": "counter",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "design_pending_implementation_and_gameplay_verification",
+        "shared_dependency": "Reviewed server-observed memory/interrupt facts, voluntary allied calming and SPAT-005 reaction callbacks; no invented native state or player-agency bypass."
       },
       {
         "name": "Mental Theatre",
         "mastery": "master",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "mind_manipulation_mental_theatre"
       },
       {
         "name": "Bounded Cognition",
         "mastery": "transcendent",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "mind_manipulation_bounded_cognition"
       }
     ],
     "weaknesses_and_limits": "Resistance, contact, wards and suppression counter control; no permanent personality rewrite, forced player agency or guild/identity ownership changes.",

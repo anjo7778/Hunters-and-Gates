@@ -5,50 +5,58 @@
     "transcendence": {
       "name": "Surgical Shrine",
       "mechanics": "Assign cuts to a bounded set of exposed hostile surfaces within a controlled domain. A focused cutting line sacrifices area coverage; friendly and structural exclusions remain authoritative.",
-      "status": "planned"
+      "status": "implemented_pending_native_and_rendered_verification",
+      "registered_id": "shrine_surgical_shrine"
     },
     "additional_techniques": [
       {
         "name": "Cut Reading",
         "mastery": "intermediate",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "shrine_cut_reading"
       },
       {
         "name": "Cleave",
         "mastery": "intermediate",
         "role": "offense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "shrine_cleave"
       },
       {
         "name": "Crosscut Lanes",
         "mastery": "advanced",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "shrine_crosscut_lanes"
       },
       {
         "name": "Severing Screen",
         "mastery": "advanced",
         "role": "defense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "design_pending_implementation_and_gameplay_verification",
+        "shared_dependency": "SPAT-005: finite confirmed directional interception/reaction callback"
       },
       {
         "name": "Measured Reprisal",
         "mastery": "expert",
         "role": "counter",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "design_pending_implementation_and_gameplay_verification",
+        "shared_dependency": "SPAT-005: finite confirmed directional interception/reaction callback"
       },
       {
         "name": "World-Cutting Line",
         "mastery": "master",
         "role": "offense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "shrine_world_cutting_line"
       },
       {
         "name": "Surgical Shrine",
         "mastery": "transcendent",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "shrine_surgical_shrine"
       }
     ],
     "weaknesses_and_limits": "Occlusion, domain breaks, suppression and finite cut cadence permit escape; no arbitrary world slicing, infinite hits or automatic deletion of bosses.",

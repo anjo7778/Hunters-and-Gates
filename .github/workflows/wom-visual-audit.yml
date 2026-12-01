@@ -1,0 +1,27 @@
+name: Pinned Weapons of Miracles visual audit
+on:
+  push:
+    branches: [development/visual-wom]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s visuals -p 'test_wom_visual_audit.py' -v
+      - run: python tools/fetch_addon_dependencies.py --full-pack
+      - run: python visuals/audit_wom_visuals.py --output dist/wom-review/
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: hg-wom-visual-review
+          path: dist/wom-review/
+          if-no-files-found: error
+          retention-days: 7

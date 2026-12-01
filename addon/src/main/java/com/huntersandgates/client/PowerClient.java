@@ -11,7 +11,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class PowerClient {
     private PowerClient() {}
     @SubscribeEvent public static void reloaders(net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent event){
-        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)manager->{PowerMeshRenderer.clear();FamilyWingRenderer.clear();FamilyForms.clear();GreenSlimeRigRenderer.clear();});
+        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)manager->{PowerMeshRenderer.clear();FamilyWingRenderer.clear();FamilyForms.clear();GreenSlimeRigRenderer.clear();LargeMonsterRigRenderer.clear();});
     }
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(PowerEntities.CONSTRUCT.get(), PowerConstructRenderer::new);

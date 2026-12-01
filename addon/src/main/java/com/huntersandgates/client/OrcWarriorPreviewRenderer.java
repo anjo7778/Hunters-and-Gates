@@ -15,6 +15,13 @@ public final class OrcWarriorPreviewRenderer extends MobRenderer<OrcWarriorEntit
     public OrcWarriorPreviewRenderer(EntityRendererProvider.Context context){
         super(context,new PreviewModel(context.bakeLayer(ModelLayers.ZOMBIE)),.5F);
     }
+    @Override public void render(OrcWarriorEntity entity,float yaw,float partial,PoseStack pose,
+                                 net.minecraft.client.renderer.MultiBufferSource buffers,int light){
+        if(!LargeMonsterRigRenderer.draw(entity,com.huntersandgates.bestiary.LargeMonsterRig.ORC,
+                                        false,.75F,0,yaw,partial,pose,buffers,light)){
+            super.render(entity,yaw,partial,pose,buffers,light);
+        }
+    }
     @Override protected void scale(OrcWarriorEntity entity,PoseStack pose,float partial){
         pose.scale(1.25F,1.25F,1.25F);
     }

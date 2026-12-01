@@ -13,7 +13,7 @@ from compatibility import scrub
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/client-test-world"
 EVIDENCE = CLIENT / "client-evidence"
-REQUIRED = {"city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
+REQUIRED = {"dungeon_omega_vanilla", "dungeon_omega_active", "dungeon_demon_active", "city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
 
 
 def collect(client=CLIENT, evidence=EVIDENCE):
@@ -90,6 +90,9 @@ def verify(evidence=EVIDENCE, expected=None):
         "city fixture blocks synchronized", "city_vanilla screenshot saved",
         "office interior synchronized", "city_interior_vanilla screenshot saved",
         "active office viewpoint synchronized", "city_interior_active screenshot saved",
+        "Omega environment fixture synchronized", "dungeon_omega_vanilla screenshot saved",
+        "demon environment viewpoint synchronized", "dungeon_demon_active screenshot saved",
+        "Omega environment viewpoint synchronized", "dungeon_omega_active screenshot saved",
         "city resource reload completed", "verify loaded city textures and all sixteen road facings",
         "city_packs_active screenshot saved", "original resource reload completed",
         "verify all prior resources restored", "city_packs_restored screenshot saved",
@@ -105,16 +108,19 @@ def verify(evidence=EVIDENCE, expected=None):
             or abs(sum(v*v for v in direction)-1) > .001):
         raise ValueError("Missing bounded synchronized beam geometry.")
     city=result.get("city_resource_packs", {})
-    if (city.get("loaded_textures")!=26 or city.get("loaded_models")!=4
+    if (city.get("loaded_textures")!=50 or city.get("loaded_models")!=4
+            or city.get("baked_dungeon_faces")!=24
             or city.get("baked_interior_faces")!=11
             or city.get("baked_road_facings")!=16 or city.get("restored") is not True
             or city.get("restored_resources")!=city.get("loaded_textures",0)+4
-            or city.get("active_pack_ids")!=["file/HG-City-Architecture.zip","file/HG-City-Roads.zip"]):
+            or city.get("active_pack_ids")!=["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip"]):
         raise ValueError("Missing native city resource reload and road model evidence.")
     if screenshots["city_vanilla"]["sha256"]==screenshots["city_packs_active"]["sha256"]:
         raise ValueError("City resource capture did not change.")
     if screenshots["city_interior_vanilla"]["sha256"]==screenshots["city_interior_active"]["sha256"]:
         raise ValueError("City interior resource capture did not change.")
+    if screenshots["dungeon_omega_vanilla"]["sha256"]==screenshots["dungeon_omega_active"]["sha256"]:
+        raise ValueError("Omega environment resource capture did not change.")
     return result
 
 

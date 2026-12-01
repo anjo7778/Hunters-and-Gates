@@ -515,6 +515,32 @@ public final class RenderedClientSmoke {
                 var state=level.getBlockState(sign);
                 level.sendBlockUpdated(sign,state,state,3);
             }else throw new IllegalStateException("Missing vanilla sign fixture");
+            // Six theme alcoves, entirely in the disposable fixture. Existing
+            // native blocks keep their original geometry, light and behavior.
+            var palettes=List.of(
+                    List.of(Blocks.TUFF,Blocks.CALCITE,Blocks.DRIPSTONE_BLOCK,Blocks.DEEPSLATE_TILES),
+                    List.of(Blocks.STONE_BRICKS,Blocks.CRACKED_STONE_BRICKS,Blocks.MOSSY_STONE_BRICKS,Blocks.CHISELED_STONE_BRICKS),
+                    List.of(Blocks.PRISMARINE_BRICKS,Blocks.DARK_PRISMARINE,Blocks.CHISELED_SANDSTONE,Blocks.CUT_SANDSTONE),
+                    List.of(Blocks.PACKED_ICE,Blocks.BLUE_ICE,Blocks.SNOW_BLOCK,Blocks.LIGHT_BLUE_TERRACOTTA),
+                    List.of(Blocks.NETHER_BRICKS,Blocks.RED_NETHER_BRICKS,Blocks.POLISHED_BLACKSTONE_BRICKS,Blocks.GILDED_BLACKSTONE),
+                    List.of(Blocks.OBSIDIAN,Blocks.CRYING_OBSIDIAN,Blocks.AMETHYST_BLOCK,Blocks.PURPLE_TERRACOTTA));
+            for(int theme=0;theme<palettes.size();theme++){
+                var blocks=palettes.get(theme);
+                int cx=-15+theme*6;
+                for(int x=cx-2;x<=cx+2;x++){
+                    for(int z=26;z<=33;z++){
+                        level.setBlockAndUpdate(new BlockPos(x,80,z),blocks.get(3).defaultBlockState());
+                        level.setBlockAndUpdate(new BlockPos(x,85,z),blocks.get(0).defaultBlockState());
+                    }
+                    for(int y=81;y<=84;y++)
+                        level.setBlockAndUpdate(new BlockPos(x,y,33),blocks.get((x==cx?3:y==83?2:0)).defaultBlockState());
+                }
+                for(int z=26;z<=33;z++)for(int y=81;y<=84;y++){
+                    level.setBlockAndUpdate(new BlockPos(cx-2,y,z),blocks.get(y==82?1:0).defaultBlockState());
+                    level.setBlockAndUpdate(new BlockPos(cx+2,y,z),blocks.get(y==82?1:0).defaultBlockState());
+                }
+                level.setBlockAndUpdate(new BlockPos(cx,85,30),Blocks.SEA_LANTERN.defaultBlockState());
+            }
             p.connection.teleport(.5,81,.5,0,14);
             p.setDeltaMovement(Vec3.ZERO);
         });
@@ -531,6 +557,12 @@ public final class RenderedClientSmoke {
                 &&mc.level.getBlockEntity(new BlockPos(0,83,18)) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign
                 &&sign.getFrontText().getMessage(0,false).getString().equals("HUNTER HQ"));
         screenshot("city_interior_vanilla", -1);
+        serverAction("move to Omega environment baseline",p->p.connection.teleport(15.5,81,27.5,0,0));
+        waitFor("Omega environment fixture synchronized",()->Math.abs(mc.player.getZ()-27.5)<.2
+                &&Math.abs(mc.player.getX()-15.5)<.2
+                &&mc.level.getBlockState(new BlockPos(13,82,30)).is(Blocks.CRYING_OBSIDIAN)
+                &&mc.level.getBlockState(new BlockPos(15,83,33)).is(Blocks.PURPLE_TERRACOTTA));
+        screenshot("dungeon_omega_vanilla", -1);
         serverAction("return to street viewpoint",p->p.connection.teleport(.5,81,.5,0,14));
         waitFor("street viewpoint restored",()->Math.abs(mc.player.getZ()-.5)<.2);
         action("enable generated city ZIPs through native resource repository",cityPacks::enable);
@@ -540,6 +572,14 @@ public final class RenderedClientSmoke {
         serverAction("move to active office interior",p->p.connection.teleport(.5,81,12.5,0,0));
         waitFor("active office viewpoint synchronized",()->Math.abs(mc.player.getZ()-12.5)<.2);
         screenshot("city_interior_active", -1);
+        serverAction("move to active demon environment",p->p.connection.teleport(9.5,81,27.5,0,0));
+        waitFor("demon environment viewpoint synchronized",()->Math.abs(mc.player.getZ()-27.5)<.2
+                &&Math.abs(mc.player.getX()-9.5)<.2);
+        screenshot("dungeon_demon_active", -1);
+        serverAction("move to active Omega environment",p->p.connection.teleport(15.5,81,27.5,0,0));
+        waitFor("Omega environment viewpoint synchronized",()->Math.abs(mc.player.getZ()-27.5)<.2
+                &&Math.abs(mc.player.getX()-15.5)<.2);
+        screenshot("dungeon_omega_active", -1);
         serverAction("return to street before resource restore",p->p.connection.teleport(.5,81,.5,0,14));
         waitFor("street viewpoint ready for restore",()->Math.abs(mc.player.getZ()-.5)<.2);
         action("disable city packs and restore original selection",cityPacks::disable);

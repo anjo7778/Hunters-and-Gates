@@ -383,6 +383,26 @@ The expanded native checks and city-provider mapping remain pending. Current Stu
 cannot automatically deliver/enable ZIPs; the next compatible delivery
 schema must manage them transactionally without overwriting user options.
 
+## V8 Dungeon environment materials
+
+See [dungeon visual contract](../docs/DUNGEON_VISUALS.md). A third optional
+resource pack generates 24 original 64px textures across cavern, ruins,
+arcane temple, frost, demon castle and Omega palettes. It has no asset
+overlap with the city packs except pack metadata/icon. Existing blocks
+retain their native behavior; replacements are global while enabled.
+No new dungeons, puzzles, gate progression or world changes are introduced.
+
+```text
+python visuals/generate_dungeon_pack.py --check
+python visuals/generate_dungeon_pack.py --output dist/
+python -m unittest discover -s visuals -p test_dungeon_pack.py -v
+```
+
+The disposable client now tests all three generated ZIPs together, including
+24 additional baked dungeon sprites and actual demon/Omega material alcoves.
+Static and native tests for the expanded source are pending. No activation
+in the managed Prism profile.
+
 ## Milestone gates
 
 - V1 data, starter masks and offline editor: implemented in this branch.

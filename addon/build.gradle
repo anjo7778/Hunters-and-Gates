@@ -185,8 +185,18 @@ def generateClientCityPacks = tasks.register('generateClientCityPacks', Exec) {
             layout.buildDirectory.dir('city-pack-fixture').get().asFile.absolutePath
 }
 
+def generateClientDungeonPack = tasks.register('generateClientDungeonPack', Exec) {
+    group = 'verification'
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_dungeon_pack.py')
+    outputs.dir layout.buildDirectory.dir('dungeon-pack-fixture')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_dungeon_pack.py', '--output',
+            layout.buildDirectory.dir('dungeon-pack-fixture').get().asFile.absolutePath
+}
+
 def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironment') {
-    dependsOn generateClientCityPacks
+    dependsOn generateClientCityPacks, generateClientDungeonPack
     group = 'verification'
     description = 'Prepares the isolated rendered client test; never touches a launcher profile.'
     doLast {
@@ -196,6 +206,11 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
         copy {
             from layout.buildDirectory.dir('city-pack-fixture')
             include 'HG-City-Architecture.zip', 'HG-City-Roads.zip'
+            into new File(directory, 'resourcepacks')
+        }
+        copy {
+            from layout.buildDirectory.dir('dungeon-pack-fixture')
+            include 'HG-Dungeon-Environments.zip'
             into new File(directory, 'resourcepacks')
         }
         // Avoid first-launch accessibility prompts and retain the simulated input

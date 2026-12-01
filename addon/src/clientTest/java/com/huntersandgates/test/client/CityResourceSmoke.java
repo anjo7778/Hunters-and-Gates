@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /** Native resource-pack round trip in the disposable client only. */
 final class CityResourceSmoke {
-    private static final List<String> FILENAMES=List.of("HG-City-Architecture.zip","HG-City-Roads.zip");
+    private static final List<String> FILENAMES=List.of("HG-City-Architecture.zip","HG-City-Roads.zip","HG-Dungeon-Environments.zip");
     private final Minecraft mc;
     private List<String> previousSelection;
     private CompletableFuture<Void> reload;
@@ -62,7 +62,7 @@ final class CityResourceSmoke {
                 }
             }catch(IOException error){throw new IllegalStateException("Cannot read generated city ZIP",error);}
         }
-        check(expected.size()==30,"Expanded city pack fixture is incomplete");
+        check(expected.size()==54,"Combined city/dungeon pack fixture is incomplete");
         repo.setSelected(selected);
         reload=mc.reloadResourcePacks();
     }
@@ -102,6 +102,32 @@ final class CityResourceSmoke {
         interiors+=face(Blocks.LIGHT_GRAY_CARPET,Direction.UP,"light_gray_wool");
         interiors+=face(Blocks.SEA_LANTERN,Direction.DOWN,"sea_lantern");
         interiors+=face(Blocks.GRAY_STAINED_GLASS,Direction.NORTH,"gray_stained_glass");
+        int dungeons=0;
+        dungeons+=face(Blocks.TUFF,Direction.NORTH,"tuff");
+        dungeons+=face(Blocks.CALCITE,Direction.NORTH,"calcite");
+        dungeons+=face(Blocks.DRIPSTONE_BLOCK,Direction.NORTH,"dripstone_block");
+        dungeons+=face(Blocks.DEEPSLATE_TILES,Direction.NORTH,"deepslate_tiles");
+        dungeons+=face(Blocks.STONE_BRICKS,Direction.NORTH,"stone_bricks");
+        dungeons+=face(Blocks.CRACKED_STONE_BRICKS,Direction.NORTH,"cracked_stone_bricks");
+        dungeons+=face(Blocks.MOSSY_STONE_BRICKS,Direction.NORTH,"mossy_stone_bricks");
+        dungeons+=face(Blocks.CHISELED_STONE_BRICKS,Direction.NORTH,"chiseled_stone_bricks");
+        dungeons+=face(Blocks.PRISMARINE_BRICKS,Direction.NORTH,"prismarine_bricks");
+        dungeons+=face(Blocks.DARK_PRISMARINE,Direction.NORTH,"dark_prismarine");
+        dungeons+=face(Blocks.CHISELED_SANDSTONE,Direction.NORTH,"chiseled_sandstone");
+        dungeons+=face(Blocks.CUT_SANDSTONE,Direction.NORTH,"cut_sandstone");
+        dungeons+=face(Blocks.PACKED_ICE,Direction.NORTH,"packed_ice");
+        dungeons+=face(Blocks.BLUE_ICE,Direction.NORTH,"blue_ice");
+        dungeons+=face(Blocks.SNOW_BLOCK,Direction.UP,"snow");
+        dungeons+=face(Blocks.LIGHT_BLUE_TERRACOTTA,Direction.NORTH,"light_blue_terracotta");
+        dungeons+=face(Blocks.NETHER_BRICKS,Direction.NORTH,"nether_bricks");
+        dungeons+=face(Blocks.RED_NETHER_BRICKS,Direction.NORTH,"red_nether_bricks");
+        dungeons+=face(Blocks.POLISHED_BLACKSTONE_BRICKS,Direction.NORTH,"polished_blackstone_bricks");
+        dungeons+=face(Blocks.GILDED_BLACKSTONE,Direction.NORTH,"gilded_blackstone");
+        dungeons+=face(Blocks.OBSIDIAN,Direction.NORTH,"obsidian");
+        dungeons+=face(Blocks.CRYING_OBSIDIAN,Direction.NORTH,"crying_obsidian");
+        dungeons+=face(Blocks.AMETHYST_BLOCK,Direction.NORTH,"amethyst_block");
+        dungeons+=face(Blocks.PURPLE_TERRACOTTA,Direction.NORTH,"purple_terracotta");
+        evidence.put("baked_dungeon_faces",dungeons);
         evidence.put("baked_interior_faces",interiors);
         evidence.put("loaded_textures",textures);
         evidence.put("loaded_models",models);

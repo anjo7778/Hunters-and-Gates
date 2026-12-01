@@ -21,6 +21,7 @@ on:
       - 'tools/convert_spirit_mesh.py'
       - 'asset-library/**'
       - 'visuals/generate_city_packs.py'
+      - 'visuals/generate_dungeon_pack.py'
   workflow_dispatch:
 
 permissions:

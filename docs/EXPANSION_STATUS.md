@@ -49,17 +49,20 @@ Sans moveset require their own native and rendered acceptance. Counts through
 
 - Local combined baseline: 119 JVM and 268 native GameTests before progression
   runtime changes.
+- Integrated checkpoint `f7ea73c`: 138 JVM tests, 308 native GameTests and 100
+  repository checks (one platform skip). Its actual client passed 2,323 checks
+  and produced 309 screenshots; the independent verifier accepted native
+  outcomes and all required screenshot hashes. This includes the current 224
+  skills, native NPC beam/Kinetic/squad/loot, country UI, public rank presentation,
+  shared appearance and actual reconnect.
 - Current native checkpoint: 308 passing GameTests, including the newly integrated
   country, squad, presentation, encounter and population workload contracts; actual native
   projectile hits advancing the authored Sans milestone while misses and
   temporary victims grant nothing; actual save/load and death-clone retention;
   stale native resource writers cannot erase an initialized portfolio.
-- Current rendered development run: all 224 registered skills reached their
-  gallery checks, with a clear 24-skull wall overview. Native NPC beam and Kinetic
-  probes also passed. The full combined client is still under verification: a
-  cosmetic-gallery camera-basis failure prompted integration of the visual
-  branch's newer fix. Country, squad, presentation and shader evidence gates are
-  retained together and require another complete combined-source client run.
+- The 24-skull wall has a clear charge/firing overview, preserving its licensed
+  animated skulls and saved appearance. Larger formation counts and the other
+  unregistered layouts still require their own gameplay/performance acceptance.
 - Existing 0.4 release/Studio upgrade/rollback evidence remains historical and
   valid for that immutable release. No 0.5 candidate is released or activated.
 

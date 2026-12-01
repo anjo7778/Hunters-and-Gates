@@ -205,3 +205,57 @@ word in the missing-beam screenshot error; that contract is restored.
 Toggle code is included in the visual branch but remains explicitly opt-in
 via the documented Gradle and verifier flags. A normal push reruns the active
 matrix without toggling. No success claim until current runtime evidence.
+
+### Shader gallery comparison correction
+
+Run 46596483972 retained the failing actual framebuffer. The earlier camera
+orientation change did not solve it: the upper red beam is visibly pale pink
+against the bright sky, while the player's body occludes the lower beam.
+The next test uses a temporary neutral gray wall, fixed first-person camera,
+and hidden HUD. An effect-free reference frame and both active effect frames
+require actual shader pipeline receipts. In active shader modes the localized
+red/cyan test requires brightness increase, a minimum hue difference and a
+minimum chromatic change against the matching neutral scene, independently
+in the upper and lower bands. The original strict absolute tests remain for
+shader-free and toggle-disabled frames. Geometry budgets are unchanged.
+No production palettes, shaders, or attack parameters are modified. Native
+shader-active results remain pending.
+
+### First complete active shader regression
+
+Run 46656027681 at a1b12674 passed the entire Complementary Unbound
+original-settings client regression. This includes all previously required
+actual casts, localized gallery colors, reload/restoration and reconnect
+receipts. The isolated Iris-disabled row failed its warm animation pixel
+check after the new first-person neutral backdrop was introduced. The
+Photon SH Skylight-off row reached Omega stabilization but failed its
+absolute violet check. Both had successful previous actual blaster captures.
+
+The neutral backdrop is now restricted to shader-active tests, restoring
+the earlier native shader-free fixture. Failed animated and Omega frames
+are retained for diagnosis. The decorative stabilization pulse is moved to
+an outer band (radius 1.32–1.56 times the gate rim, peak opacity .64), so it
+does not directly blend over the mandatory violet rank rim. This is a
+production cosmetic change, not a change to gate state or a relaxed pixel
+gate. New tests retain the existing color and geometry requirements.
+The complete current matrix and the optional off/on round trip still need
+successful native results; no hardware FPS or combined Veil support is claimed.
+
+## Complete fixed shader matrix and dedicated off/on follow-up
+
+Run 46657639613 at be6e10df passed all three independent renderer rows:
+Iris/Sodium shader-off, Complementary Unbound original settings, and Photon
+with the audited SH Skylight-off test profile. Native cast captures, gallery
+checks including the corrected Omega pulse, and resource reload/restoration
+passed. The shader-disabled and shader-active successes refer to those exact
+isolated configurations, not arbitrary driver settings or RTX hardware.
+
+The old shader-toggle branch now follows that successful source. Its push
+workflow explicitly runs the full client in each active shader profile
+with the opt-in off/on round trip enabled. Additional server-side snapshots
+verify the immutable saved Crimson appearance, family, native class/rank,
+System access and all native equipped slots/learned addon powers before,
+during and after the native Iris transition. No transient mana/timing state
+is frozen or restored. All prior actual pipeline/frame/hash and local world,
+pack order, quality and expired cue gates remain mandatory. The dedicated
+round-trip result is pending; the already-passed ordinary matrix is retained.

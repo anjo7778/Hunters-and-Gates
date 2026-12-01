@@ -10,3 +10,5 @@ repo/
 !gradle/wrapper/gradle-wrapper.jar
 
 .shader-test-libs/
+
+.veil-test-libs/

@@ -1,30 +1,35 @@
-# Combined visual integration candidate
+# Unified visual integration candidate
 
-This branch assembles the independently reviewed optional visual delivery
-code (9dbeb677), local HD eye placement (361affb5), and the isolated
-Veil lighting implementation (80d27dce). It retains the ordinary native
-shader-free renderer and resource-pack fixtures that passed the full
-release-preparation run 46657294565.
+The initial combined shader-free candidate passed 350 native checks and 53
+screenshots (46659305951, 95eea7ea). The separately verified renderer and
+lighting branches now also passed:
 
-Included production changes: normalized local eye anchor/size, separate
-local preference storage, optional session-only Veil point lights and
-quality budgets, schema-3 resource-pack delivery validation, and existing
-nine-pack generator/release preparation. The optional Veil backend
-refuses a missing Veil or Iris/Sodium/Oculus. No Veil dependency, test
-lighting JAR, or shader is added to this integrated build. The managed pack
-lock, main gameplay branch and Studio settings are not modified.
+| Exact source | Evidence | Verified scope |
+| --- | --- | --- |
+| be6e10df | 46657639613 | Iris-off, Complementary original settings, Photon SH Skylight-off |
+| 44cad635 | 46659613424 | Both native shader off/on round trips, 375 checks and 57 screenshots each; saved hunter state unchanged |
+| 273498d6 | 46659844479 | Veil-only, 94 native checks, surface illumination, crowded budgets, clipped beam, validated Shortcut, moving bone, black non-emission, natural cleanup |
+| 9dbeb677 | 46657294565 | All nine optional ZIPs, native reload/restoration and verified release preparation |
+| 361affb5 | 46595029668 | HD eye normalized anchor compilation and unit tests |
+| Studio 8ca3aadc | 46595054520 | 209 regression tests, Windows UI and frozen executable health checks |
 
-The combined native test first proves missing-backend safe refusal,
-local anchor save/read/reset and default fallback placement; then runs the
-existing strict real-cast, eye-render, resource reload/restoration, UI,
-gate and equipment galleries. It uses the original validated palette
-geometry, not the still-pending shader-specific gallery corrections or
-the new moving beam/Shortcut lighting stress test. Those changes can be
-promoted separately after their own passing receipts.
+The unified candidate retains the verified source blobs for the updated
+shader environment, gate pulse, Veil runtime and probes, HD eye and
+schema-3 delivery. The shared client runner joins the previously separate
+test routes: ordinary and shader clients first test missing-Veil safe
+refusal and saved local eye placement; the opt-in Veil fixture takes its
+own early route and emits its distinct native-light receipt. Every
+configuration runs against the same source SHA in the integration workflow.
+No test-only renderer dependency is added to normal runtime or the
+managed pack lock.
 
-This is a source integration candidate. Compilation, unit tests and the
-combined ordinary native client are required before any claim of a
-combined passing build. Full HD custom-mesh alignment, actual in-game
-provider hooks, physical GPU performance and combined Veil/Iris remain
-outside the verified scope. The ordinary push does not publish assets
-or enable/install resource packs.
+The unified verification runs ordinary baseline, Iris-off, Complementary
+and Photon off/on, and isolated Veil. Publication and main integration
+are separate. Actual game-provider bindings, custom HD mesh alignment,
+combined Veil+Iris, and physical GPU performance are not established by
+these tests. The software-OpenGL Photon profile disables SH Skylight;
+that is not a change to the user's shader options.
+
+No public release, pack activation or main gameplay branch change is
+triggered by this branch. The new combined build must pass its own checks
+before a full integrated source receipt is claimed.

@@ -59,7 +59,19 @@ if (shaderTestRuntime && (shaderTestArtifacts.size() != shaderRoles.size()
 }
 def shaderTestMods = shaderTestArtifacts.findAll { it.role in ['iris','sodium'] }
 def selectedShader = activeShaderRole == null ? null : shaderTestArtifacts.find { it.role == activeShaderRole }
-def smokeDirectory = !shaderTestRuntime ? 'client-test-world' :
+def veilSmoke = providers.gradleProperty('veilLightingSmoke').map { it.toBoolean() }.getOrElse(false)
+if (veilSmoke && (shaderTestRuntime || !fullPackRuntime)) {
+    throw new GradleException('Veil smoke requires the isolated full pack without Iris or Sodium.')
+}
+def veilPin = veilSmoke ? new JsonSlurper().parse(file('veil-test.lock.json')) : null
+def veilFile = veilSmoke ? file('.veil-test-libs/veil-neoforge-1.21.1-4.5.2.jar') : null
+if (veilSmoke && (veilPin.schema != 1 || veilPin.minecraft != minecraft_version || veilPin.neoforge != neo_version
+        || veilPin.scope != 'disposable lighting client only; not managed delivery'
+        || veilPin.filename != veilFile.name || veilPin.size != 3402614
+        || veilPin.sha256 != 'e372d963f6b9162b68a5e4caeabde7e7ffbdf9ddaf03ebdf7ec47997e9718d66')) {
+    throw new GradleException('Unexpected reviewed Veil test pin.')
+}
+def smokeDirectory = veilSmoke ? 'client-veil-test-world' : !shaderTestRuntime ? 'client-test-world' :
         (shaderSmokeMode == 'iris-off' ? 'client-iris-test-world' :
             "client-${shaderSmokeMode}${shaderToggleSmoke ? '-toggle' : ''}-test-world")
 def requiredProjects = [1003429, 388172, 405076] as Set
@@ -134,6 +146,7 @@ neoForge {
             systemProperty 'huntersgates.clientSmoke', 'true'
             systemProperty 'huntersgates.shaderSmokeMode', shaderSmokeMode
             systemProperty 'huntersgates.shaderToggleSmoke', shaderToggleSmoke.toString()
+            systemProperty 'huntersgates.veilLightingSmoke', veilSmoke.toString()
             if (selectedShader != null) {
                 systemProperty 'huntersgates.shaderSmokeName', selectedShader.filename
                 systemProperty 'huntersgates.shaderSmokeSha256', selectedShader.sha256
@@ -153,6 +166,7 @@ dependencies {
     compileOnly files(".runtime-libs/${lockedPack.mods.find { it.projectID == 388172 }.filename}")
     runtimeMods.each { mod -> localRuntime files(".runtime-libs/${mod.filename}") }
     shaderTestMods.each { mod -> clientTestRuntimeOnly files(".shader-test-libs/${mod.filename}") }
+    if (veilSmoke) clientTestRuntimeOnly files(veilFile)
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'com.google.code.gson:gson:2.10.1'
@@ -186,6 +200,12 @@ def verifyShaderTestPins = tasks.register('verifyShaderTestPins') {
     group = 'verification'
     description = 'Checks reviewed test-only shader mod bytes without changing dependency metadata.'
     doLast {
+        if (veilSmoke) {
+            if (!veilFile.isFile() || java.nio.file.Files.isSymbolicLink(veilFile.toPath())
+                    || veilFile.length() != veilPin.size
+                    || MessageDigest.getInstance('SHA-256').digest(veilFile.bytes).encodeHex().toString() != veilPin.sha256)
+                throw new GradleException('Missing or changed reviewed Veil test JAR.')
+        }
         shaderTestArtifacts.each { mod ->
             def extension = mod.role in ['iris','sodium'] ? '.jar' : '.zip'
             if (!(mod.filename ==~ /[A-Za-z0-9_.+ -]+/) || mod.filename.startsWith('.')

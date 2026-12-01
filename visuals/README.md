@@ -633,3 +633,10 @@ Veil lighting implementation at their previously passing source revisions.
 The default native full-pack regression will verify safe operation without
 Veil installed. The main pack definition, shader compatibility experiment,
 lighting experiment and Studio remain separately coordinated.
+
+The initial combined build, both native shader toggle profiles and the
+expanded native Veil lighting branch now passed independently. The next
+integrated revision brings those exact sources together and verifies each
+renderer environment separately on the same revision. See
+[consolidation evidence](../docs/VISUAL_INTEGRATION.md). No managed profile
+or release is modified by the integration workflow.

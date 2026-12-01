@@ -115,6 +115,12 @@ public final class RenderedClientSmoke {
     private final Minecraft mc = Minecraft.getInstance();
     private final CityResourceSmoke cityPacks=new CityResourceSmoke(mc);
     private final ShaderSmokeEnvironment shaderEnvironment=new ShaderSmokeEnvironment();
+    private final VeilLightingProbe veilProbe=new VeilLightingProbe();
+    private UUID lightingSource;
+    private Vec3 lightingDeparture,lightingArrival;
+    private UUID lightingShortcutSource;
+    private Map<String,Object> nativeSlsIcons=Map.of();
+    private Map<String,Object> nativeSlsWindowEvidence=Map.of();
     private Map<String,Object> nativeSlsIcons=Map.of();
     private Map<String,Object> nativeSlsWindowEvidence=Map.of();
     private final NativeSlsWindowSmoke nativeSlsWindow=new NativeSlsWindowSmoke(mc);
@@ -135,7 +141,7 @@ public final class RenderedClientSmoke {
     private final Map<String,Object> beamGeometry=new LinkedHashMap<>();
     private int frameKinds;
     private int frameConstructAge;
-    private boolean frameCrimsonBlaster,frameCrimsonBone;
+    private boolean frameCrimsonBlaster,frameCrimsonBone,frameFiringBlaster;
     private boolean observedCrimsonEyeCue;
     private int captureAfterFrames;
     private String captureName;
@@ -152,6 +158,8 @@ public final class RenderedClientSmoke {
     private int animationGalleryQuads;
     private int soulEchoGalleryQuads;
     private WorldPowerEffects.Counts galleryCounts;
+    private final GalleryColorProbe galleryColorProbe=new GalleryColorProbe();
+    private final Map<String,Map<String,Integer>> galleryColorEvidence=new LinkedHashMap<>();
     private int captureKind = -1;
     private int captureMinimumAge;
     private boolean captureViewApplied;
@@ -181,7 +189,10 @@ public final class RenderedClientSmoke {
 
     private void plan() {
         waitFor("title screen ready", () -> mc.screen instanceof TitleScreen && mc.getOverlay() == null);
-        action("verify actual renderer environment at title",()->shaderEnvironment.sample("title"));
+        action("verify actual renderer environment at title",()->{
+            if(VeilLightingProbe.requested())veilProbe.verifyEnvironment();
+            else shaderEnvironment.sample("title");
+        });
         action("create isolated flat survival world", () -> {
             mc.options.pauseOnLostFocus = false;
             mc.options.renderDistance().set(4);
@@ -200,30 +211,35 @@ public final class RenderedClientSmoke {
                             .value().createWorldDimensions(), new TitleScreen());
         });
         waitFor("singleplayer joined", () -> mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null);
-        action("verify actual renderer environment after join",()->shaderEnvironment.sample("joined"));
+        action("verify actual renderer environment after join",()->{
+            if(VeilLightingProbe.requested())veilProbe.verifyEnvironment();
+            else shaderEnvironment.sample("joined");
+        });
         action("retain client identity", () -> playerId = mc.player.getUUID());
-        action("optional lighting is safely disabled without Veil",()->{
-            check(!net.neoforged.fml.ModList.get().isLoaded("veil"),
-                    "The ordinary integrated candidate must not install Veil");
-            check(!com.huntersandgates.client.appearance.ClientPowerLights.isEnabled(),"Optional lights enabled by default");
-            String status=com.huntersandgates.client.appearance.ClientPowerLights.set(true);
-            check(status.contains("not installed")
-                    &&!com.huntersandgates.client.appearance.ClientPowerLights.isEnabled()
-                    &&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==0,
-                    "Missing optional backend did not fail closed");
-        });
-        action("local eye anchor persists and resets without changing default placement",()->{
-            var anchor=new com.huntersandgates.appearance.EyeAnchor(.25,.56,.8);
-            check(com.huntersandgates.client.appearance.ClientEyePlacement.set(anchor),"Cannot save local eye anchor");
-            check(com.huntersandgates.client.appearance.ClientEyePlacement.forPlayer(mc.player).equals(anchor),
-                    "Local renderer does not receive the saved anchor");
-            var stored=mc.gameDirectory.toPath().resolve("config/huntersgates-eye-placement.txt");
-            check(com.huntersandgates.appearance.EyeAnchorStore.load(stored).equals(anchor)
-                    &&com.huntersandgates.client.appearance.ClientEyePlacement.forPlayer(null)
-                    .equals(com.huntersandgates.appearance.EyeAnchor.DEFAULT),"Eye placement did not retain default fallback");
-            check(com.huntersandgates.client.appearance.ClientEyePlacement.set(com.huntersandgates.appearance.EyeAnchor.DEFAULT),
-                    "Cannot restore standard eye anchor before actual blaster capture");
-        });
+        if(!VeilLightingProbe.requested()){
+            action("optional lighting is safely disabled without Veil",()->{
+                check(!net.neoforged.fml.ModList.get().isLoaded("veil"),
+                        "The ordinary integrated candidate must not install Veil");
+                check(!com.huntersandgates.client.appearance.ClientPowerLights.isEnabled(),"Optional lights enabled by default");
+                String status=com.huntersandgates.client.appearance.ClientPowerLights.set(true);
+                check(status.contains("not installed")
+                        &&!com.huntersandgates.client.appearance.ClientPowerLights.isEnabled()
+                        &&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==0,
+                        "Missing optional backend did not fail closed");
+            });
+            action("local eye anchor persists and resets without changing default placement",()->{
+                var anchor=new com.huntersandgates.appearance.EyeAnchor(.25,.56,.8);
+                check(com.huntersandgates.client.appearance.ClientEyePlacement.set(anchor),"Cannot save local eye anchor");
+                check(com.huntersandgates.client.appearance.ClientEyePlacement.forPlayer(mc.player).equals(anchor),
+                        "Local renderer does not receive the saved anchor");
+                var stored=mc.gameDirectory.toPath().resolve("config/huntersgates-eye-placement.txt");
+                check(com.huntersandgates.appearance.EyeAnchorStore.load(stored).equals(anchor)
+                        &&com.huntersandgates.client.appearance.ClientEyePlacement.forPlayer(null)
+                        .equals(com.huntersandgates.appearance.EyeAnchor.DEFAULT),"Eye placement did not retain default fallback");
+                check(com.huntersandgates.client.appearance.ClientEyePlacement.set(com.huntersandgates.appearance.EyeAnchor.DEFAULT),
+                        "Cannot restore standard eye anchor before actual blaster capture");
+            });
+        }
         serverAction("unawakened command rejects assignment", p -> {
             check(!NativeHunterAccess.isAwakened(p), "Fresh survival fixture must be unawakened");
             check(!NativeHunterAccess.isSystemPlayer(p), "Fresh survival fixture must not own the System");
@@ -245,6 +261,7 @@ public final class RenderedClientSmoke {
                 && !clientVars().Player && !clientVars().combatmode
                 && NativeHunterAccess.hasLearned(mc.player, ability("bone_barrage"))
                 && ability("bone_barrage").equals(NativeHunterAccess.equipped(mc.player, 1)));
+        if(VeilLightingProbe.requested()){planVeilLighting();return;}
         action("request actual appearance editor through client command",
                 () -> mc.player.connection.sendCommand("hunterappearance edit"));
         waitFor("appearance editor opens via owner payload", () -> mc.screen instanceof AppearanceScreen);
@@ -312,18 +329,27 @@ public final class RenderedClientSmoke {
         waitFor("page two slot synchronizes", () -> ability("gaster_blaster").equals(NativeHunterAccess.equipped(mc.player, 16)));
         pressMapping("native skill page toggle", () -> SololevelingModKeyMappings.USE_SKILL);
         waitFor("second skill page synchronized", () -> clientVars() != null && clientVars().PskillPage == 2);
+        // Software OpenGL can miss a seven-tick beam while reading a prior
+        // screenshot. Slow only the disposable shader fixture's simulation
+        // clock; do not change the ability's actual tick durations or cooldowns.
+        if(shaderEnvironment.usesActiveShaders())
+            serverAction("slow isolated shader fixture for transient captures",p->fixtureTickRate(p,5));
         castWithCapture("gaster_blaster", 8, PowerConstructEntity.BLASTER);
         action("actual blaster eye cue selected from synchronized owner",()->check(observedCrimsonEyeCue,
                 "The real client cast did not resolve the player's Crimson eye cue"));
         action("actual player head layer submits Crimson eye vertices",()->check(NativeEyeLayerSmoke.crimsonBlasterSubmitted(),
                 "No actual native player-head layer eye vertex submission was observed"));
-        action("arm blaster beam capture", () -> {
-            beginCapture("gaster_beam", PowerConstructEntity.BLASTER);
-            captureMinimumAge = 26;
+        // A second real native cast is armed before input, independently of
+        // the first screenshot's readback delay. Require a synchronized firing
+        // construct in the actual capture frame, not an estimated local age.
+        serverAwait("first blaster expires normally",p->constructs(p)==0);
+        waitFor("first blaster eye cue expires",()->ClientEyeCues.current(mc.player)==null);
+        serverAction("prepare independent blaster firing capture",p->{
+            AbilityCooldowns.clear(p,"huntersgates","gaster_blaster");
+            refill(p);
         });
-        waitFor("blaster firing frame captured", () -> screenshots.containsKey("gaster_beam"));
-        waitTicks("blaster charge and beam render interval", 32);
-        serverAction("blaster expires normally", p -> check(constructs(p) == 0, "Blaster outlived its bounded cast"));
+        castWithCapture("gaster_blaster",8,PowerConstructEntity.BLASTER,"gaster_beam");
+        serverAwait("blaster expires normally",p->constructs(p)==0);
         waitFor("expired cast removes player eye cue",()->ClientEyeCues.current(mc.player)==null);
         pressMapping("return to first skill page", () -> SololevelingModKeyMappings.USE_SKILL);
         waitFor("first skill page synchronized", () -> clientVars() != null && clientVars().PskillPage == 1);
@@ -344,6 +370,8 @@ public final class RenderedClientSmoke {
             return false;
         });
         screenshot("shortcut", -1);
+        if(shaderEnvironment.usesActiveShaders())
+            serverAction("restore normal isolated simulation rate",p->fixtureTickRate(p,20));
 
         prepareFamily(PowerFamily.LIGHTNING);
         castWithCapture("lightning_mantle", 1, -1);
@@ -429,6 +457,26 @@ public final class RenderedClientSmoke {
         waitFor("saved native skills synchronize again", () -> NativeHunterAccess.hasLearned(mc.player, ability("gaster_blaster")));
         action("verify actual renderer environment after reconnect",()->shaderEnvironment.sample("reconnected"));
         screenshot("reconnected", -1);
+        // Shader-free rendering already had a verified gallery viewpoint.
+        // Do not change its background/exposure to solve a shader-only issue.
+        if(shaderEnvironment.usesActiveShaders()){
+            // Isolated neutral backdrop; neither player body nor sky/HUD may
+            // substitute for the actual upper red and lower cyan effect pixels.
+            serverAction("prepare neutral gallery backdrop",p->{
+                resetPosition(p);
+                for(int x=-10;x<=10;x++)for(int y=81;y<=91;y++)
+                    p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,7),Blocks.GRAY_CONCRETE.defaultBlockState());
+            });
+            action("select fixed first person gallery viewpoint",()->{
+                mc.options.setCameraType(CameraType.FIRST_PERSON);
+                mc.options.hideGui=true;
+                mc.gui.getChat().clearMessages(false);
+            });
+            waitFor("neutral gallery backdrop synchronized",()->mc.level.getBlockState(new BlockPos(0,83,7)).is(Blocks.GRAY_CONCRETE)
+                    &&mc.player.position().distanceToSqr(new Vec3(.5,81,.5))<.04
+                    &&galleryBasis().forward().z>.99);
+        }
+        screenshot("fx_color_reference",-1);
         action("select local Low visual quality", () -> {
             check(ClientVisualSettings.set(VisualQuality.LOW), "Could not save Low quality");
             check(VisualQualityStore.load(mc.gameDirectory.toPath().resolve("config/huntersgates-visual-quality.txt")) == VisualQuality.LOW,
@@ -468,7 +516,7 @@ public final class RenderedClientSmoke {
         screenshot("gate_gallery_omega_stabilizing", -1);
         action("enable test-only gate labels", () -> gateGallery=5);
         screenshot("gate_gallery_labels", -1);
-        action("clear isolated gate gallery", () -> gateGallery=-1);
+        action("clear isolated gate gallery", () -> {gateGallery=-1;mc.options.hideGui=false;});
         action("open read-only gate inspection fixture", () -> mc.setScreen(new GateInspectionScreen(
                 GateInspection.reported(GateAppearance.of("OMEGA","RED","UNSTABLE"),2380))));
         waitFor("gate inspector exposes exact reported snapshot", () -> mc.screen instanceof GateInspectionScreen screen
@@ -518,6 +566,10 @@ public final class RenderedClientSmoke {
         serverAction("prepare actual city block fixture", p -> {
             clearTargets(p);
             var level=p.serverLevel();
+            // Remove the test-only gallery wall before provider/road fixtures.
+            if(shaderEnvironment.usesActiveShaders())
+                for(int x=-10;x<=10;x++)for(int y=81;y<=91;y++)
+                    level.setBlockAndUpdate(new BlockPos(x,y,7),Blocks.AIR.defaultBlockState());
             for(int x=-6;x<=6;x++)for(int z=2;z<=9;z++)
                 level.setBlockAndUpdate(new BlockPos(x,80,z),
                         (Math.abs(x)>=5?Blocks.LIGHT_GRAY_CONCRETE:Blocks.BLACK_CONCRETE).defaultBlockState());
@@ -776,6 +828,14 @@ public final class RenderedClientSmoke {
         final java.util.concurrent.atomic.AtomicReference<List<String>> originalPacks=
                 new java.util.concurrent.atomic.AtomicReference<>();
         final int[] startFrame={0};
+        final java.util.concurrent.atomic.AtomicReference<ToggleHunterState> originalHunter=
+                new java.util.concurrent.atomic.AtomicReference<>();
+        serverAction("snapshot authoritative hunter state before shader toggle",p->{
+            var state=toggleHunterState(p);
+            check(state.appearance().equals(SansAppearance.preset("crimson").encode())
+                    &&!state.system(),"Unexpected original hunter fixture state");
+            originalHunter.set(state);
+        });
         action("snapshot shader toggle fixture state",()->{
             check(mc.level!=null&&mc.player!=null&&mc.screen==null,"No active test world");
             check(galleryQuality==VisualQuality.CINEMATIC&&ClientVisualSettings.quality()==galleryQuality,
@@ -801,9 +861,344 @@ public final class RenderedClientSmoke {
         action("disable shaders through native Iris API",()->shaderEnvironment.applyToggle(false));
         screenshot("fx_gallery_shader_disabled",-1);
         action("verify disabled shader retains world pack order quality and expired effects",unchanged);
+        serverAction("disabled shader retains authoritative hunter state",p->
+                check(toggleHunterState(p).equals(originalHunter.get()),"Disabling shaders changed saved hunter state"));
         action("restore shaders through native Iris API",()->shaderEnvironment.applyToggle(true));
         screenshot("fx_gallery_shader_restored",-1);
         action("verify restored shader retains world pack order quality and expired effects",unchanged);
+        serverAction("restored shader retains authoritative hunter state",p->
+                check(toggleHunterState(p).equals(originalHunter.get()),"Restoring shaders changed saved hunter state"));
+    }
+
+    /** Exclude transient mana/timers, which can advance normally during a renderer reload. */
+    private record ToggleHunterState(String family,String hunterClass,String rank,
+                                     String appearance,boolean system,List<String> slots,
+                                     List<String> learned){}
+    private static ToggleHunterState toggleHunterState(ServerPlayer player){
+        var slots=new ArrayList<String>(16);
+        for(int i=1;i<=16;i++)slots.add(NativeHunterAccess.equipped(player,i));
+        var learned=PowerAbilities.all().stream().filter(a->NativeHunterAccess.hasLearned(player,a.name()))
+                .map(a->a.id()).sorted().toList();
+        return new ToggleHunterState(player.getData(PowerProfiles.FAMILY),
+                NativeHunterAccess.hunterClass(player).toString(),NativeHunterAccess.rank(player),
+                AppearanceProfiles.saved(player).encode(),NativeHunterAccess.isSystemPlayer(player),
+                List.copyOf(slots),learned);
+    }
+
+    /** Vanilla tick-rate command, restricted to this disposable integrated server. */
+    private static void fixtureTickRate(ServerPlayer p,int rate){
+        check(rate==5||rate==20,"Invalid disposable fixture tick rate");
+        try{
+            int result=p.server.getCommands().getDispatcher().execute("tick rate "+rate,
+                    p.createCommandSourceStack().withPermission(4).withSuppressedOutput());
+            check(result>0,"Native tick-rate command failed");
+        }catch(Exception error){throw new IllegalStateException("Cannot set disposable fixture tick rate",error);}
+    }
+
+    /** Independent Veil-only test, not a replacement for full native regression. */
+    private void planVeilLighting(){
+        action("prepare fixed lighting viewpoint",()->{
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+            mc.options.hideGui=true;
+            check(ClientVisualSettings.set(VisualQuality.BALANCED),"Cannot set isolated lighting budget");
+            com.huntersandgates.client.appearance.ClientPowerLights.set(false);
+        });
+        serverAction("build disposable unlit stone chamber",p->{
+            var world=p.serverLevel();
+            world.setDayTime(18000);
+            for(int x=-6;x<=6;x++)for(int y=80;y<=87;y++)for(int z=-3;z<=6;z++){
+                boolean wall=x==-6||x==6||y==80||y==87||z==-3||z==6;
+                world.setBlockAndUpdate(new BlockPos(x,y,z),(wall?Blocks.SMOOTH_STONE:Blocks.AIR).defaultBlockState());
+            }
+            resetPosition(p);
+            AppearanceProfiles.change(p,old->SansAppearance.preset("crimson"));
+        });
+        waitFor("unlit stone chamber synchronized",veilProbe::roomReady);
+        serverAction("freeze disposable world and create genuine synchronized light source",p->{
+            try{
+                int result=p.server.getCommands().getDispatcher().execute("tick freeze",
+                        p.createCommandSourceStack().withPermission(4).withSuppressedOutput());
+                check(result>0,"Could not freeze disposable lighting fixture");
+            }catch(Exception error){throw new IllegalStateException(error);}
+            var construct=PowerConstructEntity.create(p,PowerConstructEntity.BLASTER,
+                    new Vec3(2.6,82.2,4.8),new Vec3(0,0,1),0,0);
+            check(p.serverLevel().addFreshEntity(construct),"Could not add actual synchronized test construct");
+            lightingSource=construct.getUUID();
+        });
+        waitFor("actual Crimson charging construct synchronized",()->{
+            for(var entity:mc.level.entitiesForRendering())
+                if(entity instanceof PowerConstructEntity construct&&construct.getUUID().equals(lightingSource)
+                        &&construct.visualAppearance().equals(SansAppearance.preset("crimson"))
+                        &&construct.visualAge()<construct.visualChargeTicks())return true;
+            return false;
+        });
+        screenshot("veil_light_off",-1);
+        action("enable reviewed Veil backend",()->{
+            String message=com.huntersandgates.client.appearance.ClientPowerLights.set(true);
+            check(com.huntersandgates.client.appearance.ClientPowerLights.isEnabled(),message);
+        });
+        waitFor("actual native point light handle allocated",()->
+                com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==1);
+        screenshot("veil_light_on",-1);
+        action("disable and release native light",()->
+                com.huntersandgates.client.appearance.ClientPowerLights.set(false));
+        waitFor("native owned light handle released",()->
+                com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==0);
+        screenshot("veil_light_restored",-1);
+        action("verify colored stone surface and unchanged Minecraft block light",veilProbe::verifyComparison);
+        action("reenable native light for source removal test",()->{
+            check(com.huntersandgates.client.appearance.ClientPowerLights.set(true).startsWith("Experimental Veil"),"Cannot restore light backend");
+        });
+        waitFor("native light reallocated",()->com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==1);
+        serverAction("remove synchronized construct in disposable world",p->{
+            var source=p.serverLevel().getEntity(lightingSource);
+            check(source instanceof PowerConstructEntity,"Lighting construct missing before removal");
+            source.discard();
+        });
+        waitFor("source removal releases native handle",()->
+                com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==0);
+        // The first real stone-light comparison passed independently. Stress
+        // the actual native renderer using frozen cosmetic sources, not extra
+        // casts or changed gameplay capacity/cooldown rules.
+        planVeilBudget();
+        planVeilLivePaths();
+        action("finish lighting test without active handles",()->{
+            com.huntersandgates.client.appearance.ClientPowerLights.set(false);
+            mc.options.hideGui=false;
+        });
+        serverAction("unfreeze disposable lighting world",p->{
+            try{p.server.getCommands().getDispatcher().execute("tick unfreeze",
+                    p.createCommandSourceStack().withPermission(4).withSuppressedOutput());}
+            catch(Exception error){throw new IllegalStateException(error);}
+        });
+        action("clean singleplayer shutdown",this::disconnectTestWorld);
+    }
+
+    private void planVeilBudget(){
+        serverAction("spawn 26 independent frozen red and blue light sources",p->{
+            for(int i=0;i<26;i++){
+                var palette=i%2==0?SansAppearance.preset("crimson"):
+                        SansAppearance.CLASSIC.withColor(SansAppearance.Channel.CHARGE,0x355DFF);
+                AppearanceProfiles.change(p,old->palette);
+                var construct=PowerConstructEntity.create(p,PowerConstructEntity.BLASTER,
+                        VeilLightingProbe.budgetPosition(i),new Vec3(0,0,1),0,i);
+                check(p.serverLevel().addFreshEntity(construct),"Could not add disposable lighting source "+i);
+            }
+            AppearanceProfiles.change(p,old->SansAppearance.preset("crimson"));
+        });
+        waitFor("all 26 distinct palette snapshots synchronize",()->veilProbe.budgetSourcesReady(mc.level));
+        var qualities=new VisualQuality[]{VisualQuality.BALANCED,VisualQuality.HIGH,VisualQuality.CINEMATIC,
+                VisualQuality.BALANCED,VisualQuality.LOW,VisualQuality.HIGH};
+        for(int sequence=0;sequence<qualities.length;sequence++){
+            var quality=qualities[sequence];
+            String stage="budget-"+sequence+"-"+quality.id();
+            int expected=com.huntersandgates.appearance.PowerLightBudget.limit(quality);
+            action("select "+stage,()->check(ClientVisualSettings.set(quality),"Cannot save fixture quality"));
+            waitFor("allocate "+expected+" native handles for "+stage,()->
+                    com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==expected);
+            action("inspect actual renderer registry for "+stage,()->veilProbe.recordBudget(stage,expected));
+        }
+        serverAction("remove all 26 disposable sources",RenderedClientSmoke::clearConstructs);
+        waitFor("all budget handles released on source removal",()->
+                com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==0);
+        action("inspect native registry after all sources removed",()->veilProbe.recordBudget("removed",0));
+        action("restore disposable Balanced lighting preference",()->
+                check(ClientVisualSettings.set(VisualQuality.BALANCED),"Cannot restore local quality"));
+    }
+
+    /**
+     * Advance the disposable frozen world by an exact number of native ticks.
+     * No tracked render fields are assigned artificially; real construct ticks
+     * calculate the firing interval and collision-clipped beam endpoint.
+     */
+    private static void stepLightingWorld(ServerPlayer p,int ticks){
+        if(ticks<1||ticks>80)throw new IllegalArgumentException("Invalid isolated lighting tick step");
+        try{
+            int result=p.server.getCommands().getDispatcher().execute("tick step "+ticks,
+                    p.createCommandSourceStack().withPermission(4).withSuppressedOutput());
+            check(result>0,"Could not advance the disposable frozen lighting world");
+        }catch(Exception error){throw new IllegalStateException(error);}
+    }
+
+    private PowerConstructEntity currentLightConstruct(){
+        if(mc.level==null||lightingSource==null)return null;
+        for(var entity:mc.level.entitiesForRendering())
+            if(entity instanceof PowerConstructEntity construct&&entity.getUUID().equals(lightingSource))return construct;
+        return null;
+    }
+
+    private PowerEffectEntity currentLightShortcut(){
+        if(mc.level==null||lightingShortcutSource==null)return null;
+        for(var entity:mc.level.entitiesForRendering())
+            if(entity instanceof PowerEffectEntity effect&&effect.getUUID().equals(lightingShortcutSource))return effect;
+        return null;
+    }
+
+    private Map<String,Object> shortcutLightingDiagnostic(){
+        var info=new LinkedHashMap<String,Object>();
+        info.put("source",lightingShortcutSource==null?"unassigned":lightingShortcutSource.toString());
+        info.put("expected_departure",String.valueOf(lightingDeparture));
+        info.put("expected_arrival",String.valueOf(lightingArrival));
+        info.put("client_player",mc.player==null?"absent":mc.player.position().toString());
+        var observed=new ArrayList<Map<String,Object>>();
+        if(mc.level!=null)for(var entity:mc.level.entitiesForRendering()){
+            if(!(entity instanceof PowerEffectEntity fx))continue;
+            observed.add(Map.of("source",fx.getUUID().toString(),"style",fx.style(),
+                    "age",fx.age(),"lifetime",fx.lifetime(),"soul_argb",fx.soulArgb(),
+                    "position",fx.position().toString(),"endpoint",fx.position().add(fx.end()).toString(),
+                    "owner_matches",fx.visualOwner().filter(playerId::equals).isPresent()));
+            if(observed.size()>=16)break;
+        }
+        info.put("client_effects",observed);
+        return info;
+    }
+
+    private void planVeilLivePaths(){
+        serverAction("spawn frozen source for real collision-clipped beam",p->{
+            AppearanceProfiles.change(p,old->SansAppearance.preset("crimson"));
+            var construct=PowerConstructEntity.create(p,PowerConstructEntity.BLASTER,
+                    new Vec3(2.6,82.2,-1.5),new Vec3(0,0,1),0,0);
+            check(p.serverLevel().addFreshEntity(construct),"Cannot add beam fixture source");
+            lightingSource=construct.getUUID();
+            // A later owner palette edit must not change a previously
+            // synchronized construct's actual beam illumination.
+            AppearanceProfiles.change(p,old->SansAppearance.CLASSIC);
+        });
+        waitFor("beam fixture has immutable Crimson charge",()->{
+            var construct=currentLightConstruct();
+            return construct!=null&&construct.visualAppearance().equals(SansAppearance.preset("crimson"))
+                    &&construct.visualAge()==0
+                    &&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==1;
+        });
+        action("inspect native charge point before firing",()->veilProbe.recordPath("beam-charge",
+                List.of(new VeilLightingProbe.ExpectedPoint(new Vec3(2.6,82.2,-1.5),0xFF4555,4f,.585f))));
+        serverAction("advance real blaster into firing interval",p->stepLightingWorld(p,26));
+        serverAwait("native server beam stops at chamber wall",p->{
+            var source=p.serverLevel().getEntity(lightingSource);
+            return source instanceof PowerConstructEntity construct&&construct.visualAge()==26
+                    &&Math.abs(construct.beamLength()-7.5)<.02;
+        });
+        waitFor("two native firing lights replace charge",()->{
+            var construct=currentLightConstruct();
+            return construct!=null&&construct.visualAge()==26&&Math.abs(construct.beamLength()-7.5)<.02
+                    &&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==2;
+        });
+        action("inspect two actual clipped Crimson firing lights",()->{
+            var source=currentLightConstruct();
+            check(source!=null&&source.visualAppearance().equals(SansAppearance.preset("crimson")),
+                    "Immutable firing palette changed");
+            veilProbe.recordPath("beam-firing",List.of(
+                    new VeilLightingProbe.ExpectedPoint(new Vec3(2.6,82.2,.375),0xFF152E,5f,.99f),
+                    new VeilLightingProbe.ExpectedPoint(new Vec3(2.6,82.2,4.125),0xFF152E,5f,.99f)));
+        });
+        serverAction("advance past natural blaster expiry",p->stepLightingWorld(p,8));
+        waitFor("natural beam expiry releases all path lights",()->
+                currentLightConstruct()==null&&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==0);
+        action("inspect renderer after natural beam expiry",()->veilProbe.recordPath("beam-expired",List.of()));
+
+        // Separate the setup teleport from the actual ability. In a frozen
+        // integrated world, do not combine two position corrections in one
+        // server task or require the tracker to publish a new entity at age 0.
+        serverAction("reset Shortcut fixture position and palette",p->{
+            resetPosition(p);
+            AppearanceProfiles.change(p,old->SansAppearance.preset("crimson"));
+        });
+        waitFor("Shortcut departure position synchronized",()->mc.player!=null
+                &&mc.player.position().distanceToSqr(new Vec3(.5,81,.5))<.04);
+        serverAction("perform validated native Shortcut in the chamber",p->{
+            lightingDeparture=p.position().add(0,1,0);
+            var destination=PowerCombat.shortcutDestination(p);
+            check(destination!=null,"No supported native Shortcut destination");
+            check(PowerCombat.shortcut(p),"Native supported Shortcut fixture failed");
+            lightingArrival=destination.add(0,1,0);
+            double distance=lightingDeparture.distanceTo(lightingArrival);
+            check(distance>1&&distance<=6&&lightingArrival.z<6
+                    &&p.position().add(0,1,0).distanceToSqr(lightingArrival)<.001,
+                    "Shortcut did not stop at supported chamber destination");
+            var effects=p.serverLevel().getEntitiesOfClass(PowerEffectEntity.class,p.getBoundingBox().inflate(16),
+                    fx->fx.style()==PowerEffectEntity.SHORTCUT&&fx.ownedBy(p));
+            check(effects.size()==1,"Native Shortcut did not spawn exactly one authoritative endpoint effect");
+            var effect=effects.getFirst();
+            check(effect.position().distanceToSqr(lightingDeparture)<.001
+                    &&effect.position().add(effect.end()).distanceToSqr(lightingArrival)<.001
+                    &&effect.soulArgb()==SansAppearance.preset("crimson").glowArgb(SansAppearance.Channel.SOUL)
+                    &&effect.visualOwner().filter(p.getUUID()::equals).isPresent(),
+                    "Server Shortcut effect disagrees with validated geometry or original palette");
+            lightingShortcutSource=effect.getUUID();
+            AppearanceProfiles.change(p,old->SansAppearance.CLASSIC);
+        });
+        serverAction("advance native tracker by one actual Shortcut tick",p->stepLightingWorld(p,1));
+        serverAwait("authoritative Shortcut reaches first simulation tick",p->{
+            var fx=p.serverLevel().getEntity(lightingShortcutSource);
+            return fx instanceof PowerEffectEntity effect&&effect.age()==1;
+        });
+        waitFor("Shortcut arrival position synchronized",()->mc.player!=null
+                &&mc.player.position().add(0,1,0).distanceToSqr(lightingArrival)<.04);
+        waitFor("actual Shortcut entity reaches client",()->currentLightShortcut()!=null);
+        action("actual Shortcut endpoints and immutable soul color synchronize",()->{
+            var fx=currentLightShortcut();
+            check(fx!=null&&fx.age()==1&&fx.style()==PowerEffectEntity.SHORTCUT
+                    &&fx.visualOwner().filter(playerId::equals).isPresent()
+                    &&fx.position().distanceToSqr(lightingDeparture)<.001
+                    &&fx.position().add(fx.end()).distanceToSqr(lightingArrival)<.001
+                    &&fx.soulArgb()==SansAppearance.preset("crimson").glowArgb(SansAppearance.Channel.SOUL),
+                    "Native client Shortcut synchronization disagrees: "+shortcutLightingDiagnostic());
+        });
+        serverAction("advance real Shortcut to peak soul fade",p->stepLightingWorld(p,7));
+        waitFor("two actual native Shortcut light handles",()->{
+            var fx=currentLightShortcut();
+            return fx!=null&&fx.age()==8&&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==2;
+        });
+        action("inspect both native Shortcut endpoint lights",()->{
+            float intensity=((SansAppearance.preset("crimson").glowArgb(SansAppearance.Channel.SOUL)>>>24)&255)/255f;
+            veilProbe.recordPath("shortcut-active",List.of(
+                    new VeilLightingProbe.ExpectedPoint(lightingDeparture,0xFD284D,3.5f,intensity),
+                    new VeilLightingProbe.ExpectedPoint(lightingArrival,0xFD284D,3.5f,intensity)));
+        });
+        serverAction("advance past natural Shortcut expiry",p->stepLightingWorld(p,9));
+        waitFor("natural Shortcut expiry releases endpoint lights",()->
+                currentLightShortcut()==null&&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==0);
+        action("inspect renderer after natural Shortcut expiry",()->veilProbe.recordPath("shortcut-expired",List.of()));
+
+        serverAction("spawn genuine moving bone with Crimson glow",p->{
+            resetPosition(p);
+            AppearanceProfiles.change(p,old->SansAppearance.preset("crimson"));
+            var construct=PowerConstructEntity.create(p,PowerConstructEntity.BONE,
+                    new Vec3(-2.5,82.2,-1.5),new Vec3(0,0,1),0,0);
+            check(p.serverLevel().addFreshEntity(construct),"Cannot add moving bone fixture");
+            lightingSource=construct.getUUID();
+        });
+        waitFor("bone source synchronized before movement",()->currentLightConstruct()!=null
+                &&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==1);
+        action("inspect original native bone light",()->veilProbe.recordPath("bone-start",
+                List.of(new VeilLightingProbe.ExpectedPoint(new Vec3(-2.5,82.2,-1.5),0xFF354A,2.5f,.36f))));
+        serverAction("advance real bone flight",p->stepLightingWorld(p,2));
+        waitFor("moving bone reaches its second simulation tick",()->{
+            var bone=currentLightConstruct();
+            return bone!=null&&bone.visualAge()==2&&bone.getZ()>0
+                    &&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==1;
+        });
+        action("inspect native light follows moved bone",()->veilProbe.recordPath("bone-moved",
+                List.of(new VeilLightingProbe.ExpectedPoint(currentLightConstruct().position(),0xFF354A,2.5f,.36f))));
+        serverAction("advance bone into chamber wall",p->stepLightingWorld(p,12));
+        waitFor("natural bone collision releases light",()->currentLightConstruct()==null
+                &&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==0);
+        action("inspect renderer after natural bone removal",()->veilProbe.recordPath("bone-expired",List.of()));
+        serverAction("spawn black non-emissive bone snapshot",p->{
+            AppearanceProfiles.change(p,old->SansAppearance.preset("crimson").withColor(SansAppearance.Channel.BONE_GLOW,0));
+            var construct=PowerConstructEntity.create(p,PowerConstructEntity.BONE,
+                    new Vec3(-2.5,82.2,-1.5),new Vec3(0,0,1),0,0);
+            check(p.serverLevel().addFreshEntity(construct),"Cannot add black-glow fixture");
+            lightingSource=construct.getUUID();
+            AppearanceProfiles.change(p,old->SansAppearance.preset("crimson"));
+        });
+        waitFor("black bone snapshot is actually synchronized",()->{
+            var bone=currentLightConstruct();
+            return bone!=null&&bone.visualAppearance().rgb(SansAppearance.Channel.BONE_GLOW)==0;
+        });
+        waitTicks("allow native light reconciliation for black source",4);
+        action("black glow allocates no native point light",()->veilProbe.recordPath("black-bone",List.of()));
+        serverAction("remove final black fixture source",RenderedClientSmoke::clearConstructs);
     }
 
     private void prepareFamily(PowerFamily family) {
@@ -1073,14 +1468,17 @@ public final class RenderedClientSmoke {
             observedCrimsonEyeCue=true;
         frameKinds = 0;
         frameConstructAge = 0;
-        frameCrimsonBlaster=false;frameCrimsonBone=false;
+        frameCrimsonBlaster=false;frameCrimsonBone=false;frameFiringBlaster=false;
         for (var entity : mc.level.entitiesForRendering()) {
             if (entity instanceof PowerConstructEntity construct && event.getFrustum().isVisible(construct.getBoundingBox().inflate(1))) {
                 check(mc.getEntityRenderDispatcher().getRenderer(construct) instanceof PowerConstructRenderer,
                         "Synchronized construct is missing its production renderer");
                 renderKinds.add(construct.kind());
                 if(construct.visualAppearance().equals(SansAppearance.preset("crimson"))){
-                    if(construct.kind()==PowerConstructEntity.BLASTER)frameCrimsonBlaster=true;
+                    if(construct.kind()==PowerConstructEntity.BLASTER){
+                        frameCrimsonBlaster=true;
+                        if(construct.beamLength()>0)frameFiringBlaster=true;
+                    }
                     if(construct.kind()==PowerConstructEntity.BONE)frameCrimsonBone=true;
                 }
                 frameKinds |= 1 << construct.kind();
@@ -1093,12 +1491,28 @@ public final class RenderedClientSmoke {
         }
     }
 
+    /**
+     * Gallery vertices are camera-relative, not player-eye relative. Epic Fight
+     * and shader renderers can change the camera independently of player yaw.
+     * Use the actual camera basis for every fixture; do not rotate player aim.
+     */
+    private record GalleryBasis(Vec3 forward,Vec3 right,Vec3 up){}
+    private GalleryBasis galleryBasis(){
+        var camera=mc.gameRenderer.getMainCamera();
+        var look=camera.getLookVector();
+        var upVector=camera.getUpVector();
+        Vec3 forward=new Vec3(look.x(),look.y(),look.z()).normalize();
+        Vec3 up=new Vec3(upVector.x(),upVector.y(),upVector.z()).normalize();
+        Vec3 right=forward.cross(up).normalize();
+        check(forward.lengthSqr()>.9&&right.lengthSqr()>.9&&up.lengthSqr()>.9,
+                "Invalid actual camera basis");
+        return new GalleryBasis(forward,right,up);
+    }
+
     /** Test-only fixture: exercises production geometry in a real 3D framebuffer, never a cast. */
     private void renderEffectGallery(RenderLevelStageEvent event) {
-        Vec3 forward = mc.player.getLookAngle().normalize();
-        Vec3 right = forward.cross(new Vec3(0,1,0)).normalize();
-        if (right.lengthSqr() < .5) right = new Vec3(1,0,0);
-        Vec3 up = right.cross(forward).normalize();
+        var basis=galleryBasis();
+        Vec3 forward=basis.forward(),right=basis.right(),up=basis.up();
         Vec3 center = forward.scale(3.3);
         Vec3 startRed = center.add(right.scale(-1.1)).add(up.scale(.4));
         Vec3 endRed = center.add(right.scale(1.1)).add(up.scale(.4)).add(forward.scale(.2));
@@ -1150,10 +1564,8 @@ public final class RenderedClientSmoke {
 
     /** Test-only world-space gate fixture; no actual gates or gameplay state are created. */
     private void renderGateGallery(RenderLevelStageEvent event){
-        Vec3 forward=mc.player.getLookAngle().normalize();
-        Vec3 right=forward.cross(new Vec3(0,1,0)).normalize();
-        if(right.lengthSqr()<.5)right=new Vec3(1,0,0);
-        Vec3 up=right.cross(forward).normalize();
+        var basis=galleryBasis();
+        Vec3 forward=basis.forward(),right=basis.right(),up=basis.up();
         Vec3 center=forward.scale(4.0);
         var quality=gateGallery==0||gateGallery==4?VisualQuality.HIGH:
                 gateGallery==3?VisualQuality.CINEMATIC:VisualQuality.LOW;
@@ -1188,10 +1600,8 @@ public final class RenderedClientSmoke {
 
     /** Isolated display of explicit local ornament masks; not equipped item gameplay. */
     private void renderEquipmentGallery(RenderLevelStageEvent event){
-        Vec3 forward=mc.player.getLookAngle().normalize();
-        Vec3 right=forward.cross(new Vec3(0,1,0)).normalize();
-        if(right.lengthSqr()<.5)right=new Vec3(1,0,0);
-        Vec3 up=right.cross(forward).normalize();
+        var basis=galleryBasis();
+        Vec3 forward=basis.forward(),right=basis.right(),up=basis.up();
         Vec3 center=forward.scale(3.3);
         if(equipmentGallery==2){renderEquipmentUvSweep(event,forward,right,up,center);return;}
         var quality=equipmentGallery==0?VisualQuality.LOW:VisualQuality.CINEMATIC;
@@ -1270,6 +1680,7 @@ public final class RenderedClientSmoke {
         if (captureKind >= 0 && !captureViewApplied) return;
         if (captureMinimumAge > frameConstructAge) return;
         if (captureName.equals("gaster_blaster")&&(!observedCrimsonEyeCue||!NativeEyeLayerSmoke.crimsonBlasterSubmitted()))return;
+        if (captureName.equals("gaster_beam")&&!frameFiringBlaster)return;
         try {
             Files.createDirectories(output);
             String name = captureName;
@@ -1286,8 +1697,13 @@ public final class RenderedClientSmoke {
                     image.writeToFile(output.resolve("diagnostic-"+name+".png"));
                     LOG.info("Icon fixture dimensions {}x{} sampled colors {}",image.getWidth(),image.getHeight(),colors.size());
                 }
+                boolean lightingFrame=VeilLightingProbe.requested()&&name.startsWith("veil_light_");
+                if(lightingFrame){
+                    image.writeToFile(output.resolve("diagnostic-"+name+".png"));
+                    veilProbe.sample(name,image);
+                }
                 check(image.getWidth()>=640&&image.getHeight()>=360
-                        &&((iconFrame||societyFrame)?colors.size()>=3:colors.size()>32),"Framebuffer is too small or blank");
+                        &&(lightingFrame||((iconFrame||societyFrame)?colors.size()>=3:colors.size()>32)),"Framebuffer is too small or blank");
                 if(name.equals("bone_barrage")||name.equals("gaster_blaster")||name.equals("gaster_beam")){
                     check(name.equals("bone_barrage")?frameCrimsonBone:frameCrimsonBlaster,
                             "Actual cast did not synchronize the saved Crimson palette");
@@ -1305,24 +1721,46 @@ public final class RenderedClientSmoke {
                     }
                     passed.add("actual "+name+" synchronized Crimson palette");
                 }
+                if(name.equals("fx_color_reference"))galleryColorProbe.reference(image);
                 if (name.startsWith("fx_gallery_")) {
+                    // Keep the exact failed framebuffer, not only a stack trace.
+                    // This is especially important for shader tone mapping and
+                    // late-stage buffer compatibility investigations.
+                    image.writeToFile(output.resolve("diagnostic-"+name+".png"));
                     check(galleryCounts != null && galleryCounts.core()==4
                                     && galleryCounts.total()==2*galleryQuality.beamQuads(),
                             "Shared renderer did not submit the mandatory cores and expected quality layers");
                     int redPixels=0,cyanPixels=0;
+                    int[] redByBand=new int[3],cyanByBand=new int[3];
                     for(int y=image.getHeight()/5;y<image.getHeight()*4/5;y+=2)
                         for(int x=image.getWidth()/5;x<image.getWidth()*4/5;x+=2) {
                             int rgba=image.getPixelRGBA(x,y);
                             int r=rgba&255,g=rgba>>8&255,b=rgba>>16&255;
-                            if(r>160 && r>g+55 && r>b+55)redPixels++;
-                            if(b>140 && g>110 && r+45<b && r+45<g)cyanPixels++;
+                            int band=Math.min(2,3*y/image.getHeight());
+                            if(r>160 && r>g+55 && r>b+55){redPixels++;redByBand[band]++;}
+                            if(b>140 && g>110 && r+45<b && r+45<g){cyanPixels++;cyanByBand[band]++;}
                         }
-                    check(redPixels>20 && cyanPixels>20,
-                            "Effect gallery missing red/cyan pixels: red="+redPixels+" cyan="+cyanPixels);
-                    LOG.info("Effect gallery {}: {} quads, red pixels {}, cyan pixels {}",
-                            galleryQuality,galleryCounts.total(),redPixels,cyanPixels);
+                    LOG.info("Effect gallery {}: {} quads, red pixels {} bands {}, cyan pixels {} bands {}, camera {}",
+                            galleryQuality,galleryCounts.total(),redPixels,java.util.Arrays.toString(redByBand),
+                            cyanPixels,java.util.Arrays.toString(cyanByBand),galleryBasis());
+                    boolean nativeShaderGallery=shaderEnvironment.usesActiveShaders()
+                            &&!name.equals("fx_gallery_shader_disabled");
+                    if(nativeShaderGallery){
+                        // Require a new localized chromatic response relative to
+                        // the same neutral scene; tone mapping can turn a bright
+                        // crimson core pink. Never accept unrelated HUD or sky pixels.
+                        var measured=galleryColorProbe.measure(image);
+                        galleryColorEvidence.put(name,measured);
+                        check(measured.get("upper_red")>20&&measured.get("lower_cyan")>20,
+                                "Missing localized red/cyan shader effect pixels: "+measured);
+                    }else{
+                        check(redPixels>20&&cyanPixels>20,
+                                "Effect gallery missing red/cyan pixels: red="+redPixels+" cyan="+cyanPixels);
+                    }
+                    Files.deleteIfExists(output.resolve("diagnostic-"+name+".png"));
                 }
                 if(name.startsWith("fx_animation_")) {
+                    image.writeToFile(output.resolve("diagnostic-"+name+".png"));
                     check(animationGalleryProgress>=0 && animationGalleryQuads==17,
                             "Animated renderer did not submit expected charge, ring and trail geometry: "+animationGalleryQuads);
                     check(soulEchoGalleryQuads==4,"Expected two independent tinted soul echoes and optional aura layers: "+soulEchoGalleryQuads);
@@ -1336,6 +1774,7 @@ public final class RenderedClientSmoke {
                     check(goldPixels>8,"Missing warm impact/trail pixels in animated fixture: "+goldPixels);
                     LOG.info("Animated gallery progress {} submitted {} quads and {} warm pixels",
                             animationGalleryProgress,animationGalleryQuads,goldPixels);
+                    Files.deleteIfExists(output.resolve("diagnostic-"+name+".png"));
                 }
                 if(name.equals("gate_gallery_stable")||name.equals("gate_gallery_break")){
                     boolean breaking=name.equals("gate_gallery_break");
@@ -1360,6 +1799,7 @@ public final class RenderedClientSmoke {
                     passed.add(breaking?"Low quality retains dungeon break markers":"stable Red Gate has no break warning");
                 }
                 if(name.startsWith("gate_gallery_omega_")){
+                    image.writeToFile(output.resolve("diagnostic-"+name+".png"));
                     boolean breaking=name.equals("gate_gallery_omega_break");
                     boolean stabilizing=name.equals("gate_gallery_omega_stabilizing");
                     check(otherGateCounts!=null&&otherGateCounts.surface()==2&&otherGateCounts.rim()==1
@@ -1376,6 +1816,7 @@ public final class RenderedClientSmoke {
                         }
                     check(violet>12,"Omega renderer missing luminous violet pixels: "+violet);
                     LOG.info("Omega gate {}: {} / violet pixels {} / stabilization {}",name,otherGateCounts,violet,stabilizationQuads);
+                    Files.deleteIfExists(output.resolve("diagnostic-"+name+".png"));
                     passed.add(breaking?"Omega break retains warnings":stabilizing?"Explicit stabilization overlay renders":"Omega emblem retained at Low quality");
                 }
                 if(name.equals("gate_gallery_labels")){
@@ -1512,8 +1953,15 @@ public final class RenderedClientSmoke {
                 var samples=frameIntervals.stream().sorted().toList();
                 evidence.put("frame_intervals_ms",Map.of("samples",samples.size(),"mean",samples.stream().mapToDouble(Double::doubleValue).average().orElse(0),"p95",samples.get((int)((samples.size()-1)*.95)),"p99",samples.get((int)((samples.size()-1)*.99)),"max",samples.getLast(),"scope","30 FPS capped integrated-client smoke including setup/reconnect; diagnostic, not steady-state FPS"));
             }
-            evidence.put("shader_environment",shaderEnvironment.environment());
+            if(VeilLightingProbe.requested()){
+                evidence.put("veil_environment",veilProbe.environment());
+                evidence.put("veil_wall_samples",veilProbe.samples());
+                evidence.put("veil_budget_receipts",veilProbe.budgetReceipts());
+                evidence.put("veil_path_receipts",veilProbe.pathReceipts());
+                evidence.put("veil_shortcut_diagnostic",shortcutLightingDiagnostic());
+            }else evidence.put("shader_environment",shaderEnvironment.environment());
             evidence.put("shader_checkpoints",shaderEnvironment.checkpoints());
+            evidence.put("shader_gallery_color_evidence",galleryColorEvidence);
             evidence.put("shader_toggle_checkpoints",shaderEnvironment.toggleCheckpoints());
             evidence.put("compatibility_mods",Map.of("epicfight",net.neoforged.fml.ModList.get().isLoaded("epicfight"),"wom",net.neoforged.fml.ModList.get().isLoaded("wom")));
             // Keep the two independent eye-render gates in the failure receipt.

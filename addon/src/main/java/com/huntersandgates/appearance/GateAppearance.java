@@ -86,7 +86,10 @@ public record GateAppearance(Rank rank, Kind kind, State state) {
     public static Stabilization stabilization(double progress){
         if(!Double.isFinite(progress)||progress<=0||progress>=1)return new Stabilization(1,0);
         double remaining=1-progress;
-        return new Stabilization(1+.24*remaining*remaining,.78*Math.sin(Math.PI*progress));
+        // Stabilization is a decorative outer pulse, not a replacement for
+        // the rank rim. Keep its luminous cyan band away from the independent
+        // violet Omega rim so bloom/tonemapping cannot blend the two directly.
+        return new Stabilization(1.32+.24*remaining*remaining,.64*Math.sin(Math.PI*progress));
     }
     public record Stabilization(double radiusMultiplier,double opacity){}
 }

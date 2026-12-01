@@ -414,3 +414,15 @@ nine-pack delivery candidate passed full native preparation (46657294565).
 Complementary's independent active regression passed at a1b12674; subsequent
 shader-specific revisions and beam/Shortcut light stress tests are not
 included until verified.
+
+### Verified visual branch consolidation
+
+The initial integrated shader-free build passed 350 native checks (46659305951).
+All isolated shader matrix rows passed (46657639613); both active shader
+off/on round trips passed 375 checks each (46659613424). Veil-only passed
+94 native checks including real moving bone, clipped beam and Shortcut
+lifecycle (46659844479). The nine-pack release preparation passed
+(46657294565). The integrated branch now includes these verified revisions
+and runs all five independent client environments on a common source SHA.
+Combined Veil/Iris, provider integration, HD custom-mesh alignment, physical
+performance and durable managed release remain separate from these receipts.

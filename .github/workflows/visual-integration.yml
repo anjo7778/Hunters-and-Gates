@@ -32,3 +32,9 @@ jobs:
   client:
     needs: unit-and-contract
     uses: ./.github/workflows/client.yml
+  shaders:
+    needs: unit-and-contract
+    uses: ./.github/workflows/shader-toggle-preflight.yml
+  veil:
+    needs: unit-and-contract
+    uses: ./.github/workflows/power-lighting-candidate.yml

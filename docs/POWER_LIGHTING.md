@@ -72,3 +72,20 @@ and position, duplicate handles and occlusion flags. The framebuffer
 comparison remains mandatory. The crowded-source verification is pending
 until the new run completes; performance, beam/Shortcut lighting and
 shader coexistence remain separate.
+
+## Verified crowded-source budget and native path follow-up
+
+Run 46656988231 at 80d27dce passed 56 native checks, including all 26
+independently snapshotted charging sources, direct Veil registry inspection,
+4/12/24/4/0/12/0 native allocations and both red/blue colors. Wall and floor
+illumination and restoration were reverified. The next disposable test
+advances actual construct and effect ticks in the frozen stone fixture;
+it measures the charge-to-firing transition against the real seven-and-a-half
+block collision-clipped beam, verifies both validated Shortcut endpoints,
+tracks a moving bone and checks natural expiry/collision cleanup plus black
+non-emission. It never writes synchronized render fields to fake a firing
+state. Native light data must match exact positions, RGB, radius, brightness
+and occlusion. The renderer now skips re-uploading unchanged lights while
+continuing to update moving or fading sources and invalidated handles.
+These new path checks and optimization await native retest. Shader coexistence
+and physical GPU performance remain unverified.

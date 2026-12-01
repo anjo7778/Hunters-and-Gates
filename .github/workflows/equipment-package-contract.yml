@@ -1,0 +1,61 @@
+name: Equipment addon packaging contract
+on:
+  push:
+    branches: [development/visual-equipment-package-alpha3]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify existing release and exact new renderer archive rules
+        run: python -m unittest discover -s tests -p 'test_power_release.py' -v
+      - run: python tools/fetch_addon_dependencies.py --full-pack
+      - run: python tools/verify_asset_library.py
+      - working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true build
+      - name: Inspect actual compiled production archive; never publish or stage a JAR
+        run: |
+          python - <<'PY'
+          import io,json,os,sys,zipfile
+          from pathlib import Path
+          sys.path.insert(0,"tools")
+          import publish_power_release as release
+          import verify_asset_library
+          root=Path.cwd()
+          version=release.version_at(root)
+          data=(root/"addon/build/libs"/f"huntersgates-{version}.jar").read_bytes()
+          release.inspect_jar(data,version)
+          verify_asset_library.verify(root,io.BytesIO(data))
+          with zipfile.ZipFile(io.BytesIO(data)) as jar:
+              assert release.EQUIPMENT_CLASSES.issubset(jar.namelist())
+              assert release.EQUIPMENT_MIXIN_CONFIG in jar.namelist()
+          output=root/"dist/equipment-package-review"
+          output.mkdir(parents=True,exist_ok=False)
+          receipt={"schema":1,"source_sha":os.environ["GITHUB_SHA"],"version":version,
+                   "compiled_jar_sha256":release.digest(data),"compiled_jar_size":len(data),
+                   "equipment_mixin_config":release.EQUIPMENT_MIXIN_CONFIG,
+                   "equipment_classes":sorted(release.EQUIPMENT_CLASSES),
+                   "publication_performed":False,"install_allowed":False,
+                   "scope":"production archive contract only; not a release or native acceptance"}
+          (output/"archive-contract.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          print(json.dumps(receipt,indent=2))
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: hg-equipment-archive-contract
+          path: dist/equipment-package-review/
+          if-no-files-found: error
+          retention-days: 7

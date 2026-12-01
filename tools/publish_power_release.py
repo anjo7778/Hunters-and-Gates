@@ -21,6 +21,18 @@ MOD_ID = "huntersgates"
 CHECKSUMS = "SHA256SUMS"
 RECEIPT = "release.json"
 MAX_JAR = 20 * 1024 * 1024
+EQUIPMENT_MIXIN_CONFIG = "huntersgates.equipment_glow.mixins.json"
+EQUIPMENT_MIXINS = ("client.NativeArmorGlowMixin", "client.EpicFightArmorGlowMixin")
+EQUIPMENT_CLASSES = frozenset({
+    "com/huntersandgates/mixin/client/NativeArmorGlowMixin.class",
+    "com/huntersandgates/mixin/client/EpicFightArmorGlowMixin.class",
+    "com/huntersandgates/client/appearance/NativeArmorGlow.class",
+    "com/huntersandgates/client/appearance/ClientVisualSettings.class",
+    "com/huntersandgates/client/appearance/NativePortalRenderPass.class",
+    "com/huntersandgates/appearance/VisualQuality.class",
+    "com/huntersandgates/appearance/VisualQualityStore.class",
+})
+
 SHA = re.compile(r"[a-f0-9]{40}")
 DIGEST = re.compile(r"[a-f0-9]{64}")
 VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?")
@@ -58,6 +70,32 @@ def publish_context(version: str, source_sha: str, environment: dict[str, str]) 
     release_ref(version, environment.get("GITHUB_REF", ""))
 
 
+def inspect_equipment_bridge(jar, metadata, names):
+    """Exact optional client bridge contract; absent on older valid releases."""
+    names = set(names)
+    registrations = metadata.get("mixins", [])
+    if not isinstance(registrations, list) or any(not isinstance(row, dict) for row in registrations):
+        raise ReleaseError("Invalid addon mixin registrations.")
+    count = sum(row.get("config") == EQUIPMENT_MIXIN_CONFIG for row in registrations)
+    present = names & EQUIPMENT_CLASSES
+    if EQUIPMENT_MIXIN_CONFIG not in names and not present and not count:
+        return
+    if count != 1 or EQUIPMENT_MIXIN_CONFIG not in names or present != EQUIPMENT_CLASSES:
+        raise ReleaseError("Incomplete or unregistered equipment armor bridge.")
+    try:
+        raw = jar.read(EQUIPMENT_MIXIN_CONFIG)
+        if len(raw) > 4096:
+            raise ReleaseError("Equipment mixin configuration is oversized.")
+        config = json.loads(raw.decode("utf-8"))
+    except (UnicodeError, ValueError, KeyError) as error:
+        raise ReleaseError("Invalid equipment mixin configuration.") from error
+    expected = {"required": False, "minVersion": "0.8", "package": "com.huntersandgates.mixin",
+                "compatibilityLevel": "JAVA_21", "client": list(EQUIPMENT_MIXINS),
+                "injectors": {"defaultRequire": 0}}
+    if config != expected:
+        raise ReleaseError("Equipment mixin configuration differs from the reviewed client-only contract.")
+
+
 def inspect_jar(data: bytes, version: str) -> None:
     """Allow only our production classes, metadata and namespaced resources."""
     if not 0 < len(data) <= MAX_JAR:
@@ -85,13 +123,14 @@ def inspect_jar(data: bytes, version: str) -> None:
                     if len(header) != 8 or header[:4] != b"\xca\xfe\xba\xbe" or int.from_bytes(header[6:8], "big") != 65:
                         raise ReleaseError("Expected Java 21 addon bytecode.")
                 elif name not in {"META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta",
-                                 "huntersgates.mixins.json", "huntersgates.society.mixins.json", "huntersgates.client.mixins.json", "META-INF/licenses/FxUndertale-MIT.txt",
+                                 "huntersgates.mixins.json", "huntersgates.society.mixins.json", "huntersgates.client.mixins.json", EQUIPMENT_MIXIN_CONFIG, "META-INF/licenses/FxUndertale-MIT.txt",
                                  "META-INF/licenses/Kenney-CC0.txt", "META-INF/licenses/Quaternius-CC0.txt", "META-INF/licenses/Wings-MIT.txt", "META-INF/licenses/Civic-Original.txt"}:
                     if not name.startswith(("assets/huntersgates/", "data/huntersgates/")) or name.lower().endswith(".jar"):
                         raise ReleaseError("Production JAR contains an unexpected bundled file.")
             if "com/huntersandgates/huntersgates.class" not in seen:
                 raise ReleaseError("Production addon entrypoint is missing.")
             metadata = tomllib.loads(jar.read("META-INF/neoforge.mods.toml").decode("utf-8"))
+            inspect_equipment_bridge(jar, metadata, jar.namelist())
     except (zipfile.BadZipFile, KeyError, UnicodeError, tomllib.TOMLDecodeError) as error:
         raise ReleaseError("Invalid NeoForge addon archive or metadata.") from error
     mods = metadata.get("mods", [])

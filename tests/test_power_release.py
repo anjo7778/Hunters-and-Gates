@@ -188,6 +188,30 @@ class ReleaseTests(unittest.TestCase):
         config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
         release.inspect_jar(make_jar({name: config.read_bytes()}), VERSION)
 
+    def test_equipment_bridge_requires_exact_registered_client_only_config(self):
+        config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / release.EQUIPMENT_MIXIN_CONFIG
+        if not config.is_file():
+            self.skipTest("Equipment bridge not present in this source")
+        original = json.loads(config.read_bytes())
+        metadata = METADATA + '\n[[mixins]]\nconfig="' + release.EQUIPMENT_MIXIN_CONFIG + '"\n'
+        classes = {name: CLASS for name in release.EQUIPMENT_CLASSES}
+        extra = dict(classes, **{release.EQUIPMENT_MIXIN_CONFIG: config.read_bytes()})
+        release.inspect_jar(make_jar(extra, metadata), VERSION)
+        for bad in ({"required": True}, {"mixins": list(release.EQUIPMENT_MIXINS)},
+                    {"client": ["client.NativeArmorGlowMixin"]},
+                    {"package": "net.foreign"}):
+            wrong = dict(original, **bad)
+            with self.subTest(config=bad), self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar(dict(classes, **{release.EQUIPMENT_MIXIN_CONFIG: json.dumps(wrong)}), metadata), VERSION)
+        for missing in (release.EQUIPMENT_MIXIN_CONFIG, *sorted(classes)):
+            partial = dict(extra)
+            del partial[missing]
+            with self.subTest(missing=missing), self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar(partial, metadata), VERSION)
+        for bad_metadata in (METADATA, metadata + '\n[[mixins]]\nconfig="' + release.EQUIPMENT_MIXIN_CONFIG + '"\n'):
+            with self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar(extra, bad_metadata), VERSION)
+
     def test_archive_accepts_only_registered_original_civic_notice(self):
         release.inspect_jar(make_jar({"META-INF/licenses/Civic-Original.txt": b"Original civic artwork"}), VERSION)
         with self.assertRaises(release.ReleaseError):

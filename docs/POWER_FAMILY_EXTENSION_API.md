@@ -102,6 +102,67 @@ retain normal native eligibility; setting NoAI cannot force a cast window.
 adds the validated preparation budget automatically. Do not use a test wait to
 alter the world's clock or bypass another source's lifecycle/native deadlines.
 
+### Opt-in opposing-player GameTests
+
+`FamilyGameTestProbe.opposingPlayers(Ability)` defaults to `false`. A family with
+an opted-in player case is routed by the native matrix generator into the dedicated
+`huntersgates_opposing_players` batch; unrelated player/NPC matrix cases retain
+their ordinary batches. This is test metadata, not a runtime target-policy bypass.
+The flagged player kit receives two real, uniquely named, awakened players through
+the normal login lifecycle. The GameTest level itself defaults to Creative, so
+these fixtures explicitly enter Survival after login and wait 65 real server
+ticks. They never clear spawn immunity or fabricate retaliation/hostility.
+
+Only the test-only unpublished `GameTestServer` with the `huntersgates_test` mod
+profile and server-thread ownership can enter the PvP scope. Dedicated before/
+after-batch hooks snapshot the actual public `isPvpAllowed()` value, use the native
+setter for that batch only, close tracked test fixtures and restore/verify the
+exact snapshot. A separate `huntersgates_pvp_disabled` batch covers the negative
+native target/cost outcome. There is no production default, server-properties,
+UI, saved policy or installed-instance modification.
+
+The pinned Minecraft 1.21.1 / NeoForge 21.1.259 sources were inspected:
+`GameTestServer.startTests` constructs one runner; `GameTestRunner.runBatch`
+runs its before hook, parallel tests inside the one batch, its after hook when
+the tracker completes, then the next batch. `GameTestBatchFactory` partitions at
+50 tests and does not promise batch ordering. Stop/halt paths also call after
+hooks. The fixture therefore uses one snapshot per batch partition, never assumes
+ordering, rejects overlapping/incompatible scopes before a policy change, and
+rejects a tracked ordinary matrix test trying to enter a PvP scope. Cleanup occurs
+before restoration even when native batch completion precedes a test's own failure
+listener. Server stopping supplies a final restore path.
+
+**Supported concurrency is the pinned GameTestServer's single runner.** Public
+APIs provide no global enumeration/locking of arbitrary uninstrumented runners
+started by other mods. Such concurrent runners, or external policy edits during
+a scope, are unsupported; known incompatible scopes fail instead of toggling
+policy beneath them. A hard process exit cannot execute cleanup; this scope has
+no persisted policy mutation to recover. Do not claim broader runner isolation.
+
+An opposing scenario is initialized by its family probe through the existing
+`FamilyPrerequisiteRunner.castPaid`, using a separate `Context` whose actor,
+target and canonical ability belong to the opponent's real native cast. Native
+learned skills, mana, cooldown, target/party/PvP rules and outcomes remain checked.
+The shared PvP matrix does not use generic synthetic hurt/counter/retaliation or
+profile-only Copy/Kinetic preparation. Supply genuine required opponent actions
+and outcome assertions in the family probe; no fake source array or unmanaged
+NPC progression override is admitted.
+
+`FamilyGameTestProbe.cleanup(Context)` defaults to no-op. The matrix creates one
+idempotent cleanup scope per ability; it runs on completion/failure and on final
+test pass, failure, timeout, rerun or batch/server stop. It releases only that
+case's fixture state; native payments/deadlines are not reset or refunded. Final
+trial closure is idempotent and attempts all fixture cleanup even if a callback
+throws. Cleanup is synchronous and must not schedule new work. Existing delayed
+probe callbacks must honor their own closed state and declared observation budget;
+this hook is not a new callback scheduler or blanket cancellation API.
+
+`OpposingPlayerGameTests` adds unrun enabled/disabled real-login Soul Tether
+sources plus incompatible-scope/cleanup checks. They exercise ordinary native
+admission and opponent-specific payment, with no raw damage or target override.
+Lead compilation, full/absent-Society native execution and the Forms worker's real
+Sealing-array repro remain required before declaring this contract verified.
+
 ## Explicitly unfinished capabilities
 
 Authority and fusion content contracts may be documented/generated but do not imply Authority/fusion runtime readiness. Advanced transfer graphs, terrain edits, new control physics, novel native sustain preferences and additional engine operations require lead review. A family passing this SPI's contract fixture is not thereby functionally or visually complete. Gameplay, visuals, performance, cleanup, save/rejoin and cross-family interactions still need the family's own Minecraft acceptance evidence.

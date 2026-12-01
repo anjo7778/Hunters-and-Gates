@@ -591,6 +591,22 @@
         "Converted original visual model offsets, cubes and UV sheets into declarative geometry; no donor Java code or flight mechanics."
       ],
       "purpose": "Animated visual mantle wings only; no flight system, equipment, donor class or mod dependency."
+    },
+    {
+      "id": "huntersgates/gui/civic_theme.png",
+      "source": "Hunters & Gates original civic concept",
+      "source_path": "Original generated Countries, Hunter Society and Hunter Tablet concepts; SHA-256 recorded in docs/CIVIC_UI_REDESIGN.md",
+      "author": "Hunters & Gates project (generated concept artwork)",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original generated UI art. No third-party artwork copied and no additional license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/gui/civic_theme.png",
+      "sha256": "d1ec6a03b37136592b69918eb0a062019f31d4624e1c35198d75f4d89bf3b6dd",
+      "modifications": [
+        "Crop text-free skyline, crystal, crest, portal, metal bezel and ornamental corner",
+        "Resize and quantize into the original 128x64 texture atlas"
+      ],
+      "purpose": "Civic interface decoration only; data and controls are supplied by Minecraft and the authenticated server."
     }
   ]
 }

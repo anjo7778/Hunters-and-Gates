@@ -15,6 +15,18 @@ class AssetTests(unittest.TestCase):
     def test_real_library_permissions_hashes_and_notices(self):
         self.assertGreaterEqual(assets.verify(),23)
 
+    def test_original_art_cannot_authorize_an_unrelated_donor_asset(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            shutil.copytree(ROOT/"asset-library",root/"asset-library")
+            shutil.copytree(ROOT/"addon/src/main/resources",root/"addon/src/main/resources")
+            manifest=root/"asset-library/manifest.json"
+            data=json.loads(manifest.read_text())
+            data["assets"][0]["source"]=assets.ORIGINAL_SOURCE
+            data["assets"][0]["license"]="PROJECT-ORIGINAL"
+            manifest.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError,"Unverified"):assets.verify(root)
+
     def test_weapon_meshes_are_reproducible(self):
         for i,name in enumerate(("sword_golden","claymore","sword_2")):
             source=ROOT/"asset-library/sources/quaternius"

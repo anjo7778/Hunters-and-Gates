@@ -8,7 +8,9 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "addon/src/main/resources/"
-NOTICES = {"FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
+ORIGINAL_SOURCE = "Hunters & Gates original civic concept"
+ORIGINAL_PATH = PREFIX + "assets/huntersgates/textures/gui/civic_theme.png"
+NOTICES = {ORIGINAL_SOURCE: "Civic-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
 
 
 def verify(root=ROOT, jar=None):
@@ -26,7 +28,10 @@ def verify(root=ROOT, jar=None):
                 or parts.suffix.lower() not in {".json", ".png", ".ogg", ".obj", ".mtl"} or path.lower() in tracked):
             raise ValueError("Unsafe, duplicate or non-art library path")
         tracked.add(path.lower())
-        if item.get("license_verified") is not True or item.get("license") not in {"MIT", "CC0-1.0"} or item.get("source") not in NOTICES:
+        original = item.get("source") == ORIGINAL_SOURCE
+        if (item.get("license_verified") is not True or item.get("source") not in NOTICES
+                or (original and (path != ORIGINAL_PATH or item.get("license") != "PROJECT-ORIGINAL"))
+                or (not original and item.get("license") not in {"MIT", "CC0-1.0"})):
             raise ValueError("Unverified redistribution permission")
         for field in ("author", "source_path", "attribution", "purpose"):
             if not isinstance(item.get(field), str) or not item[field].strip():

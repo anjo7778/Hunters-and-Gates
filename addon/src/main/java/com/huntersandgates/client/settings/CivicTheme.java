@@ -36,13 +36,29 @@ final class CivicTheme {
         if(w<5||max<1)return;var lines=f.split(Component.literal(s),w);
         for(int i=0;i<Math.min(max,lines.size());i++)g.drawString(f,lines.get(i),x,y+i*(f.lineHeight+1),color,false);
     }
+    static void heading(GuiGraphics g,Font f,String title,int x,int y,int w,float scale,int color){
+        if(w<8||scale<=0)return;
+        g.pose().pushPose();
+        g.pose().translate(x,y,0);
+        g.pose().scale(scale,scale,1);
+        g.drawString(f,clip(f,title,(int)(w/scale)),0,0,color,false);
+        g.pose().popPose();
+    }
     static void header(GuiGraphics g,Font f,int x,int y,int w,String title,String subtitle){
         panel(g,x,y,w,32,false);
-        int artWidth=Math.min(170,w/3);
+        int artWidth=Math.min(232,w/3);
         art(g,x+w-artWidth-3,y+3,artWidth,26,0,0,128,24);
+        g.fillGradient(x+w-artWidth-3,y+3,x+w-artWidth+16,y+29,0xff11283c,0xff091521);
         art(g,x+6,y+4,18,24,0,24,24,32);
-        line(g,f,title,x+29,y+6,w-artWidth-37,TEXT);
-        line(g,f,subtitle,x+29,y+18,w-artWidth-37,MUTED);
+        heading(g,f,title,x+29,y+5,w-artWidth-37,w>=624?1.5f:1f,TEXT);
+        line(g,f,subtitle,x+29,y+20,w-artWidth-37,MUTED);
+    }
+    static void metric(GuiGraphics g,Font f,int x,int y,int w,int h,String label,String amount,int type,int color){
+        panel(g,x,y,w,h,false);
+        int inset=w>=100?25:7;
+        if(inset>7)icon(g,type,x+6,y+7,15);
+        line(g,f,label,x+inset,y+6,w-inset-6,MUTED);
+        heading(g,f,amount,x+7,y+20,w-14,w>=104?1.6f:1.2f,color);
     }
     static void icon(GuiGraphics g,int type,int x,int y,int size){
         if(size<6)return;
@@ -85,7 +101,15 @@ final class CivicTheme {
             if(!active&&!selected)g.fill(x+3,y+3,x+w-3,y+h-3,0x66000000);
             Font f=Minecraft.getInstance().font;
             int color=active||selected?TEXT:MUTED;
-            if(app&&h>=36&&icon>=0){int size=Math.min(28,h-23);icon(g,icon,x+(w-size)/2,y+5,size);line(g,f,getMessage().getString(),x+5,y+h-15,w-10,color);return;}
+            if(app&&h>=36&&icon>=0){
+                int size=Math.min(Math.min(40,w-16),h-25);
+                icon(g,icon,x+(w-size)/2,y+6,size);
+                var lines=f.split(getMessage(),Math.max(1,w-10));
+                int n=Math.min(2,lines.size());
+                int start=y+h-5-n*10;
+                for(int i=0;i<n;i++)g.drawString(f,lines.get(i),x+(w-f.width(lines.get(i)))/2,start+i*10,color,false);
+                return;
+            }
             int inset=icon>=0&&w>=55?19:0;
             if(inset>0)icon(g,icon,x+5,y+(h-12)/2,12);
             String label=clip(f,getMessage().getString(),w-8-inset);

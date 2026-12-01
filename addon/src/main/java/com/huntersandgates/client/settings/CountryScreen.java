@@ -58,6 +58,10 @@ public final class CountryScreen extends Screen {
     private final List<CivicTheme.CivicButton> directoryButtons = new ArrayList<>();
     private CivicTheme.CivicButton directoryPrev, directoryNext;
     public boolean hasDesktopDirectory() { return layout != null && layout.wide; }
+    public boolean hasNationalDashboard() {
+        return layout!=null&&layout.wide&&height>=420&&page==Page.OVERVIEW
+                &&snapshot!=null&&snapshot.healthy()&&selectedCountry()!=null;
+    }
     private Button apply;
     private Button reload;
 
@@ -97,6 +101,7 @@ public final class CountryScreen extends Screen {
         layout = new CivicLayout(width, height, !isCreationDraft(), 61);
         int content = layout.width, left = layout.left;
         int top;
+        if(hasNationalDashboard())pageIndex=0;
         directoryButtons.clear(); directoryPrev = directoryNext = null;
         if (isCreationDraft()) {
             top = 52;
@@ -114,9 +119,17 @@ public final class CountryScreen extends Screen {
             addCountrySelector(left, content);
             top = 96;
         }
-        list = addRenderableWidget(new CountryList(layout.bodyWidth - 6, Math.max(32, layout.bottom - top), top));
-        list.setX(layout.bodyX + 3);
-        populate();
+        list = null;
+        if(hasNationalDashboard()) {
+            int x=layout.bodyX+7,w=layout.bodyWidth-14;
+            int cell=(w-8)/3, y=layout.bottom-24;
+            addDashboardLink("View city sites",Page.CITIES,x,y,cell);
+            addDashboardLink("Full rankings",Page.RANKINGS,x+cell+4,y,cell);
+            addDashboardLink("View laws",Page.POLICY,x+2*(cell+4),y,w-2*(cell+4));
+        }else{
+            list=addRenderableWidget(new CountryList(layout.bodyWidth-6,Math.max(32,layout.bottom-top),top));
+            list.setX(layout.bodyX+3);populate();
+        }
         if (layout.wide) addDirectory();
         int footer = Math.min(510, width - 24), footerLeft = (width - footer) / 2, buttonWidth = (footer - 8) / 3;
         apply = addRenderableWidget(CivicTheme.button(Component.literal(isCreationDraft() ? "Use for this world" : "Apply country changes"),
@@ -131,6 +144,13 @@ public final class CountryScreen extends Screen {
                 .bounds(footerLeft + (buttonWidth + 4) * 2, height - 25, buttonWidth, 20).build());
         updateButtons();
         if (!isCreationDraft() && !requested) { requested = true; CountryClient.read(this); }
+    }
+
+    private void addDashboardLink(String label,Page target,int x,int y,int w){
+        var button=addRenderableWidget(CivicTheme.button(Component.literal(label),ignored->{
+            page=target;pageIndex=0;rebuildWidgets();
+        }).bounds(x,y,w,18).build());
+        button.active=!pending;
     }
 
     private List<CountryView> directoryMatches() {
@@ -326,7 +346,53 @@ public final class CountryScreen extends Screen {
             CivicTheme.panel(graphics, layout.left, top, layout.railWidth, layout.bottom-top, false);
             CivicTheme.line(graphics, font, "COUNTRY DIRECTORY", layout.left+6, top+7, layout.railWidth-12, CivicTheme.BLUE);
             renderCountryInspector(graphics, top);
+            if(hasNationalDashboard())renderNationalDashboard(graphics,top);
         }
+    }
+
+    private void renderNationalDashboard(GuiGraphics g,int top){
+        var c=selectedCountry();if(c==null)return;
+        int x=layout.bodyX+6,w=layout.bodyWidth-12,y=top+6;
+        CivicTheme.panel(g,x,y,w,65,false);
+        int landscape=Math.min(130,w/3);
+        CivicTheme.art(g,x+w-landscape-3,y+3,landscape,59,0,0,128,24);
+        CivicTheme.art(g,x+8,y+7,37,49,24,24,24,32);
+        CivicTheme.heading(g,font,c.name(),x+52,y+8,w-landscape-61,2f,CivicTheme.TEXT);
+        CivicTheme.line(g,font,c.government(),x+52,y+32,w-landscape-61,CivicTheme.GOLD);
+        CivicTheme.line(g,font,c.association(),x+52,y+45,w-landscape-61,CivicTheme.MUTED);
+        int statsY=y+70,span=w+4;
+        String[] labels={"Citizens","Residents","Guilds","Emergencies"};
+        int[] values={c.citizens(),c.residents(),c.guilds(),c.emergencies()};
+        int[] types={1,1,0,9};
+        for(int i=0;i<4;i++){
+            int sx=x+i*span/4,sw=x+(i+1)*span/4-4-sx;
+            CivicTheme.metric(g,font,sx,statsY,sw,39,labels[i],String.format(Locale.ROOT,"%,d",values[i]),types[i],
+                    i==3&&values[i]>0?0xffffaa75:CivicTheme.TEXT);
+        }
+        int midY=statsY+45, midH=layout.bottom-midY-30;
+        int leftW=(w-5)/2,rightX=x+leftW+5,rightW=w-leftW-5;
+        CivicTheme.panel(g,x,midY,leftW,midH,false);
+        CivicTheme.panel(g,rightX,midY,rightW,midH,false);
+        CivicTheme.line(g,font,"CAPITAL & SETTLEMENTS",x+7,midY+7,leftW-14,CivicTheme.BLUE);
+        CivicTheme.line(g,font,"NATIONAL RANKINGS",rightX+7,midY+7,rightW-14,CivicTheme.BLUE);
+        int yy=midY+21,end=midY+midH-7;
+        for(var city:c.cities().stream().sorted(java.util.Comparator.comparing(CityView::capital).reversed()).toList()){
+            if(yy+22>end)break;
+            CivicTheme.icon(g,2,x+7,yy,12);
+            CivicTheme.line(g,font,city.name(),x+23,yy+1,leftW-30,city.capital()?CivicTheme.GOLD:CivicTheme.TEXT);
+            CivicTheme.line(g,font,(city.capital()?"Capital • ":"Site • ")+"X "+city.x()+" / Z "+city.z(),x+23,yy+12,leftW-30,CivicTheme.MUTED);
+            g.fill(x+7,yy+23,x+leftW-7,yy+24,0xff29465b);yy+=27;
+        }
+        if(c.cities().isEmpty()&&yy+9<=end)CivicTheme.line(g,font,"No recorded city sites",x+7,yy,leftW-14,CivicTheme.MUTED);
+        yy=midY+21;int i=0;
+        for(var row:c.rankings()){
+            if(yy+22>end||i>=5)break;i++;
+            CivicTheme.line(g,font,"#"+i,rightX+7,yy+1,22,i<=3?CivicTheme.GOLD:CivicTheme.BLUE);
+            CivicTheme.line(g,font,row.name(),rightX+30,yy+1,rightW-37,CivicTheme.TEXT);
+            CivicTheme.line(g,font,row.rank()+" • Lv "+row.level()+" • "+(row.guild().isBlank()?"Independent":row.guild()),rightX+30,yy+12,rightW-37,CivicTheme.MUTED);
+            g.fill(rightX+7,yy+23,rightX+rightW-7,yy+24,0xff29465b);yy+=27;
+        }
+        if(c.rankings().isEmpty()&&yy+12<=end)CivicTheme.wrap(g,font,"No publicly registered hunters yet.",rightX+7,yy,rightW-14,Math.max(1,(end-yy)/11),CivicTheme.MUTED);
     }
 
     private void renderCountryInspector(GuiGraphics g, int top) {
@@ -346,6 +412,19 @@ public final class CountryScreen extends Screen {
         if(mapH>=28) {
             renderRegionMap(g,x+7,mapY,w-14,mapH,country);
             CivicTheme.line(g,font,"Recorded boundaries • planned sites",x+7,mapY+mapH+4,w-14,CivicTheme.MUTED);
+        }
+        int relationY=mapY+Math.max(0,mapH)+22;
+        if(relationY+34<layout.bottom-16){
+            CivicTheme.line(g,font,"DIPLOMATIC RELATIONS",x+7,relationY,w-14,CivicTheme.BLUE);
+            relationY+=15;
+            for(var other:otherCountries()){
+                if(relationY+12>=layout.bottom-18)break;
+                String state=words(relation(country.id(),other.id()));
+                int stateW=Math.min(w/2,font.width(state)+8);
+                CivicTheme.line(g,font,other.name(),x+7,relationY,w-stateW-17,CivicTheme.TEXT);
+                CivicTheme.line(g,font,state,x+w-stateW-6,relationY,stateW,CivicTheme.GOLD);
+                relationY+=15;
+            }
         }
         CivicTheme.line(g,font,"Borders: "+words(country.border())+" • "+(country.migrationAllowed()?"Migration on":"Migration off"),
                 x+7,layout.bottom-15,w-14,CivicTheme.TEXT);
@@ -468,7 +547,7 @@ public final class CountryScreen extends Screen {
         return snapshot == null ? List.of() : snapshot.countries().stream().filter(country -> country.id() != selected).toList();
     }
     private int pageCount() {
-        if (snapshot == null) return 1;
+        if (snapshot == null || hasNationalDashboard()) return 1;
         var country = selectedCountry();
         int size = switch (page) {
             case OVERVIEW -> snapshot.countries().size();

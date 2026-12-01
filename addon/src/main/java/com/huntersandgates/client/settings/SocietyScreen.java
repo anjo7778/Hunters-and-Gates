@@ -39,6 +39,8 @@ public final class SocietyScreen extends Screen {
     private String query = "";
     private Row inspected;
     public boolean hasDesktopSidebar() { return layout != null && layout.wide; }
+    private SocietyDashboard metrics;
+    public boolean hasDashboardMetrics(){return layout!=null&&layout.wide&&metrics!=null;}
 
     public SocietyScreen(Screen parent) { this(parent, Page.OVERVIEW); }
     public SocietyScreen(Screen parent, Page initialPage) {
@@ -66,7 +68,8 @@ public final class SocietyScreen extends Screen {
             button.active=choice!=page&&!pending;
         }
         int filterY=layout.wide?43:height-72;
-        int listTop=layout.wide?67:88;
+        metrics=layout.wide&&page==Page.OVERVIEW?SocietyDashboard.from(snapshot):null;
+        int listTop=layout.wide?67+(metrics==null?0:47):88;
         int bodyWidth=layout.bodyWidth-6,bodyX=layout.bodyX+3;
         int textWidth=Math.max(1,bodyWidth-18-14);
         int actionColumns=Math.max(1,Math.min(4,textWidth/88));
@@ -149,7 +152,18 @@ public final class SocietyScreen extends Screen {
             int navStep=Math.min(28,Math.max(22,(layout.bottom-56)/8));
             int free=layout.bottom-(53+8*navStep);
             if(free>38)CivicTheme.art(graphics,layout.left+(layout.railWidth-24)/2,layout.bottom-37,24,32,0,24,24,32);
+            if(metrics!=null)renderDashboardMetrics(graphics);
             renderInspector(graphics);
+        }
+    }
+    private void renderDashboardMetrics(GuiGraphics g){
+        int x=layout.bodyX+7,span=layout.bodyWidth-10;
+        String[] labels={"Hunters","Guilds","Academies","Cases"};
+        int[] values={metrics.hunters(),metrics.guilds(),metrics.academies(),metrics.cases()};
+        int[] types={1,0,2,5};
+        for(int i=0;i<4;i++){
+            int xx=x+i*span/4,ww=x+(i+1)*span/4-4-xx;
+            CivicTheme.metric(g,font,xx,66,ww,40,labels[i],String.format(java.util.Locale.ROOT,"%,d",values[i]),types[i],CivicTheme.TEXT);
         }
     }
     private void renderInspector(GuiGraphics g){
@@ -161,9 +175,14 @@ public final class SocietyScreen extends Screen {
         CivicTheme.line(g,font,page.label()+"  •  "+snapshot.total()+" records",x+7,y+65,w-14,CivicTheme.TEXT);
         CivicTheme.line(g,font,snapshot.canEdit()?"World-owner access":"Public access",x+7,y+78,w-14,CivicTheme.GOLD);
         CivicTheme.line(g,font,"Revision "+snapshot.revision(),x+7,y+91,w-14,CivicTheme.MUTED);
+        int yy=y+108;
+        if(metrics!=null&&yy+46<layout.bottom){
+            CivicTheme.line(g,font,"Registered: "+String.format(java.util.Locale.ROOT,"%,d",metrics.registrations()),x+7,yy,w-14,CivicTheme.TEXT);
+            CivicTheme.line(g,font,"Biographies: "+String.format(java.util.Locale.ROOT,"%,d",metrics.biographies()),x+7,yy+13,w-14,CivicTheme.MUTED);
+            yy+=31;
+        }
         Row row=inspected!=null?inspected:snapshot.rows().stream().findFirst().orElse(null);
         if(row==null)return;
-        int yy=y+108;
         if(yy+22>=layout.bottom)return;
         CivicTheme.line(g,font,"RECORD DETAILS",x+7,yy,w-14,CivicTheme.BLUE);yy+=13;
         var titleLines=font.split(Component.literal(row.title()),w-14);

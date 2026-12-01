@@ -31,7 +31,7 @@ public final class HunterTabletScreen extends Screen {
             new App("Policies","Public policies; only the world owner may edit",7,()->SocietyClient.open(this,Page.SETTINGS)),
             new App("Power settings","World awakening settings and controls",11,()->PowerSettingsClient.openWorld(this))
         );
-        int cols=layout.wide?3:4, rows=(apps.size()+cols-1)/cols;
+        int cols=4, rows=(apps.size()+cols-1)/cols;
         int top=44, x=layout.bodyX+7, span=layout.bodyWidth-14, vertical=layout.bottom-top-7;
         for(int i=0;i<apps.size();i++){
             var app=apps.get(i);int col=i%cols,row=i/cols;
@@ -57,22 +57,37 @@ public final class HunterTabletScreen extends Screen {
             CivicTheme.line(g,font,"HUNTER IDENTITY",x+7,y+7,w-14,CivicTheme.BLUE);
             if(minecraft.player!=null){
                 var p=minecraft.player;
-                CivicTheme.art(g,x+7,y+23,38,48,24,24,24,32);
-                CivicTheme.wrap(g,font,p.getGameProfile().getName(),x+51,y+28,w-58,3,CivicTheme.TEXT);
-                CivicTheme.line(g,font,"Connected",x+7,y+79,w-14,CivicTheme.GREEN);
+                CivicTheme.panel(g,x+7,y+22,46,46,true);
+                var skin=p.getSkin().texture();
+                g.blit(skin,x+10,y+25,40,40,8,8,8,8,64,64);
+                g.blit(skin,x+10,y+25,40,40,40,8,8,8,64,64);
+                CivicTheme.heading(g,font,p.getGameProfile().getName(),x+59,y+26,w-66,1.25f,CivicTheme.TEXT);
+                CivicTheme.line(g,font,"Connected",x+59,y+48,w-66,CivicTheme.GREEN);
+                CivicTheme.line(g,font,"LOCAL PLAYER",x+7,y+79,w-14,CivicTheme.BLUE);
                 CivicTheme.line(g,font,"Health  "+Math.round(p.getHealth())+" / "+Math.round(p.getMaxHealth()),x+7,y+100,w-14,CivicTheme.TEXT);
                 int barW=w-14;g.fill(x+7,y+112,x+7+barW,y+116,0xff303b4b);
                 int filled=Math.min(barW,Math.max(0,(int)(barW*p.getHealth()/Math.max(1f,p.getMaxHealth()))));
                 if(filled>0)g.fill(x+7,y+112,x+7+filled,y+116,0xffcb5c71);
                 CivicTheme.line(g,font,"Armor  "+p.getArmorValue(),x+7,y+127,w-14,CivicTheme.MUTED);
                 CivicTheme.line(g,font,"Food  "+p.getFoodData().getFoodLevel()+" / 20",x+7,y+140,w-14,CivicTheme.MUTED);
+                CivicTheme.line(g,font,"XP level  "+p.experienceLevel,x+7,y+153,w-14,CivicTheme.MUTED);
             }
             x=layout.detailX;w=layout.detailWidth;
             CivicTheme.panel(g,x,y,w,layout.bottom-y,false);
             CivicTheme.line(g,font,"HUNTER NETWORK",x+7,y+7,w-14,CivicTheme.BLUE);
             CivicTheme.art(g,x+7,y+24,w-14,54,0,0,128,24);
-            CivicTheme.wrap(g,font,"Open News for actual society reports. Guild, team, gate and raid records remain in the native Hunter Hub.",x+7,y+88,w-14,8,CivicTheme.MUTED);
-            if(layout.bottom-y>210)CivicTheme.art(g,x+(w-40)/2,layout.bottom-54,40,40,48,24,32,24);
+            String[] headings={"Society reports","Contracts & services","Guilds & gate operations"};
+            String[] descriptions={"View recorded news in the News app.","Open Services to see available contracts.","Open Native Hunter Hub for live operations."};
+            int[] icons={6,4,9};
+            int yy=y+84;
+            for(int i=0;i<headings.length&&yy+47<layout.bottom;i++){
+                CivicTheme.panel(g,x+6,yy,w-12,43,false);
+                CivicTheme.icon(g,icons[i],x+12,yy+8,16);
+                CivicTheme.line(g,font,headings[i],x+33,yy+6,w-40,CivicTheme.TEXT);
+                CivicTheme.wrap(g,font,descriptions[i],x+33,yy+18,w-40,2,CivicTheme.MUTED);
+                yy+=47;
+            }
+            if(yy+48<layout.bottom)CivicTheme.art(g,x+(w-40)/2,layout.bottom-49,40,40,48,24,32,24);
         }
         CivicTheme.line(g,font,"HOME  •  Connected to the running world",layout.left+7,height-21,
                 Math.max(1,layout.width-165),CivicTheme.MUTED);

@@ -14,7 +14,9 @@ final class SystemIconSmokeScreen extends Screen {
     record Sample(int x,int y,int size){}
     private final List<Sample> samples=new ArrayList<>();
     private int count;
-    SystemIconSmokeScreen(){super(Component.literal("System icon artwork fixture"));}
+    private final boolean standalone;
+    SystemIconSmokeScreen(){this(false);}
+    SystemIconSmokeScreen(boolean standalone){super(Component.literal("System icon artwork fixture"));this.standalone=standalone;}
     List<Sample> samples(){return List.copyOf(samples);}
     int count(){return count;}
     // These screens draw their own backdrop. Screen.render invokes the
@@ -29,7 +31,22 @@ final class SystemIconSmokeScreen extends Screen {
         if(size<12)return;
         int spacing=size+8;
         int left=(width-5*spacing)/2+4,top=(height-5*spacing)/2+6;
-        g.drawCenteredString(font,"SYSTEM ARTWORK / TEST FIXTURE",width/2,6,0xFFE1E9F6);
+        g.drawCenteredString(font,standalone?"STANDALONE SKILL ART / TEST FIXTURE":"SYSTEM ARTWORK / TEST FIXTURE",width/2,6,0xFFE1E9F6);
+        if(standalone){
+            for(var id:List.of("bone_barrage","shortcut","gaster_blaster","lightning_mantle","arc_lightning","spirit_arsenal","kinetic_release")){
+                var ability=PowerCatalog.get().abilities().get(id);
+                var location=SystemIcons.nativeSkillTexture(ability.name()).orElseThrow();
+                int x=left+count%5*spacing,y=top+count/5*spacing;
+                g.fill(x-2,y-2,x+size+2,y+size+2,0xFF152233);
+                g.renderOutline(x-2,y-2,size+4,size+4,0xFF40546B);
+                g.setColor(1,1,1,1);
+                g.blit(location,x,y,size,size,0f,0f,32,32,32,32);
+                samples.add(new Sample(x,y,size));count++;
+            }
+            super.render(g,mouseX,mouseY,partial);
+            g.flush();
+            return;
+        }
         for(var icon:PowerIconCatalog.Icon.values()){
             int x=left+icon.ordinal()%5*spacing,y=top+icon.ordinal()/5*spacing;
             g.fill(x-2,y-2,x+size+2,y+size+2,0xFF152233);

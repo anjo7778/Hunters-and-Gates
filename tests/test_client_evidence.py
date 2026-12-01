@@ -40,6 +40,7 @@ class ClientEvidenceTests(unittest.TestCase):
             "city_resource_packs": {"loaded_textures": 66, "loaded_models": 4, "baked_road_facings": 16, "baked_interior_faces": 12, "baked_dungeon_faces": 40, "restored": True, "restored_resources": 70, "active_pack_ids": ["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip"]},
             "observed_render_types": [0, 1, 2], "screenshots": {}, "checks": [
                 "all original System icon cells rendered", "system_icon_atlas screenshot saved", "all 25 icon cells contain visible artwork", "System icon fixture returns to gameplay",
+                "all standalone skill textures rendered", "system_skill_textures screenshot saved", "all seven standalone skill textures contain visible artwork",
                 "unawakened command rejects assignment", "native skills synchronize before System unlock",
                 "combat off cannot cast", "survival cast consumes native mana", "cooldown repeat does not spend twice",
                 "insufficient mana cannot create a cast", "second skill page synchronized", "shortcut moves to supported ground",
@@ -217,6 +218,17 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result["city_resource_packs"]["restored"]=False
         self.save()
         with self.assertRaisesRegex(ValueError, "native city resource"):
+            client.verify(self.evidence, "abc123")
+
+    def test_standalone_skill_texture_evidence_is_mandatory(self):
+        self.result["checks"].remove("all seven standalone skill textures contain visible artwork")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "behavior check"):
+            client.verify(self.evidence, "abc123")
+        self.result["checks"].append("all seven standalone skill textures contain visible artwork")
+        del self.result["screenshots"]["system_skill_textures"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "missing"):
             client.verify(self.evidence, "abc123")
 
     def test_system_icon_atlas_evidence_is_mandatory(self):

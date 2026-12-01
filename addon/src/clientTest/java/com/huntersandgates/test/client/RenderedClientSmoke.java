@@ -620,6 +620,9 @@ public final class RenderedClientSmoke {
         action("open isolated System icon atlas fixture", () -> mc.setScreen(new SystemIconSmokeScreen()));
         waitFor("all original System icon cells rendered",()->mc.screen instanceof SystemIconSmokeScreen screen&&screen.count()==25);
         screenshot("system_icon_atlas", -1);
+        action("open standalone skill texture fixture",()->mc.setScreen(new SystemIconSmokeScreen(true)));
+        waitFor("all standalone skill textures rendered",()->mc.screen instanceof SystemIconSmokeScreen screen&&screen.count()==7);
+        screenshot("system_skill_textures", -1);
         action("close isolated System icon atlas fixture",()->mc.screen.onClose());
         waitFor("System icon fixture returns to gameplay",()->mc.screen==null);
         action("render evidence complete", () -> {
@@ -1075,7 +1078,7 @@ public final class RenderedClientSmoke {
         if(appearanceCapture ? !(mc.screen instanceof AppearanceScreen) :
                 inspectionCapture ? !(mc.screen instanceof GateInspectionScreen) :
                 equipmentCapture ? !(mc.screen instanceof EquipmentPreviewScreen) :
-                captureName.equals("system_icon_atlas") ? !(mc.screen instanceof SystemIconSmokeScreen) : mc.screen!=null)return;
+                (captureName.equals("system_icon_atlas")||captureName.equals("system_skill_textures")) ? !(mc.screen instanceof SystemIconSmokeScreen) : mc.screen!=null)return;
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
         if (captureKind >= 0 && !captureViewApplied) return;
         if (captureMinimumAge > frameConstructAge) return;
@@ -1218,9 +1221,10 @@ public final class RenderedClientSmoke {
                             (name.endsWith("fire")?EquipmentAppearance.Element.FIRE:EquipmentAppearance.Element.SHADOW),
                             "Equipment preview sample mismatch");
                 }
-                if(name.equals("system_icon_atlas")){
+                if(name.equals("system_icon_atlas")||name.equals("system_skill_textures")){
                     var screen=(SystemIconSmokeScreen)mc.screen;
-                    check(screen.count()==25,"Not all original icon cells submitted");
+                    int expected=name.equals("system_icon_atlas")?25:7;
+                    check(screen.count()==expected,"Not all original icon cells submitted");
                     double sx=(double)image.getWidth()/screen.width,sy=(double)image.getHeight()/screen.height;
                     int cells=0;
                     for(var sample:screen.samples()){
@@ -1232,14 +1236,14 @@ public final class RenderedClientSmoke {
                             }
                         if(white>=8)cells++;
                     }
-                    if(cells!=25){
+                    if(cells!=expected){
                         // Preserve bounded diagnostic evidence without certifying the failed frame.
-                        image.writeToFile(output.resolve("diagnostic-system-icon-atlas.png"));
+                        image.writeToFile(output.resolve("diagnostic-"+name+".png"));
                         LOG.error("Icon fixture framebuffer {}x{}, GUI {}x{}, scale {}/{}; visible cells {}",
                                 image.getWidth(),image.getHeight(),screen.width,screen.height,sx,sy,cells);
                     }
-                    check(cells==25,"Original icon atlas framebuffer missing cells: "+cells);
-                    passed.add("all 25 icon cells contain visible artwork");
+                    check(cells==expected,"Original icon framebuffer missing cells: "+cells+"/"+expected);
+                    passed.add(expected==25?"all 25 icon cells contain visible artwork":"all seven standalone skill textures contain visible artwork");
                 }
                 image.writeToFile(output.resolve(name + ".png"));
                 screenshots.put(name, Map.of("filename", name + ".png", "width", image.getWidth(), "height", image.getHeight(),

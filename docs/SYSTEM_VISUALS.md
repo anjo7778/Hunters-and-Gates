@@ -64,3 +64,7 @@ optional resource location only for exact enabled contributed native names
 with standalone artwork. All other names leave the donor resolver unchanged.
 This is the resource/lookup boundary for a future native adapter, not a claim
 that SLS has already called it.
+
+The native GUI test fixture also blits the seven standalone images through
+whole-texture resource IDs and requires visible pixels in each. This verifies
+the texture and exact-name mapping independently from the future donor hook.

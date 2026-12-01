@@ -45,6 +45,10 @@ sourceSets {
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
+    clientTest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
 }
 
 configurations {
@@ -53,11 +57,15 @@ configurations {
     gameTestImplementation.extendsFrom implementation
     gameTestCompileOnly.extendsFrom compileOnly
     gameTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
+    clientTestImplementation.extendsFrom implementation
+    clientTestCompileOnly.extendsFrom compileOnly
+    clientTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
 }
 
 neoForge {
     version = neo_version
     addModdingDependenciesTo sourceSets.gameTest
+    addModdingDependenciesTo sourceSets.clientTest
 
     mods {
         huntersgates {
@@ -65,6 +73,9 @@ neoForge {
         }
         huntersgates_test {
             sourceSet sourceSets.gameTest
+        }
+        huntersgates_client_test {
+            sourceSet sourceSets.clientTest
         }
     }
 
@@ -84,6 +95,14 @@ neoForge {
             loadedMods = [mods.huntersgates, mods.huntersgates_test]
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
             gameDirectory = layout.buildDirectory.dir('gametest-world').get().asFile
+        }
+        clientSmoke {
+            client()
+            sourceSet = sourceSets.clientTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
+            gameDirectory = layout.buildDirectory.dir('client-test-world').get().asFile
+            systemProperty 'huntersgates.clientSmoke', 'true'
+            programArguments.addAll('--username', 'HG_Client_Test', '--width', '960', '--height', '540')
         }
         configureEach {
             logLevel = org.slf4j.event.Level.INFO
@@ -150,6 +169,34 @@ def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
 
 tasks.named('runGameTestServer').configure {
     dependsOn prepareGameTestEnvironment
+}
+
+def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironment') {
+    group = 'verification'
+    description = 'Prepares the isolated rendered client test; never touches a launcher profile.'
+    doLast {
+        def directory = layout.buildDirectory.dir('client-test-world').get().asFile
+        delete directory
+        directory.mkdirs()
+        // Avoid first-launch accessibility prompts and retain the simulated input
+        // when the CI virtual display has no window manager assigning focus.
+        new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:4\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
+        if (!fullPackRuntime) throw new GradleException('Client smoke requires -PfullPackRuntime=true.')
+        lockedPack.overrides.each { name, expectedHash ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+            def source = file('../' + name)
+            def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+            if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+            def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes client test directory.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+    }
+}
+
+tasks.named('runClientSmoke').configure {
+    dependsOn prepareClientSmokeEnvironment
 }
 
 tasks.withType(JavaCompile).configureEach {

@@ -24,6 +24,13 @@ FIRST_PARTY_HOSTS = {'github.com', 'release-assets.githubusercontent.com'}
 HOSTS = CURSEFORGE_HOSTS | FIRST_PARTY_HOSTS | {'maven.neoforged.net', 'codeload.github.com', 'api.github.com'}
 FIRST_PARTY_REPOSITORY = 'anjo7778/Hunters-and-Gates'
 FIRST_PARTY_MOD_ID = 'huntersgates'
+# NeoForge can rewrite these exact loader files on startup. Pack overrides
+# supply initial defaults only; do not mistake normal runtime writes for
+# tampering or overwrite a user's loader settings during an upgrade.
+RUNTIME_CONFIGS = frozenset({
+    'config/fml.toml', 'config/neoforge-client.toml',
+    'config/neoforge-common.toml', 'config/neoforge-server.toml',
+})
 SEMVER = re.compile(
     r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)'
     r'(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)'
@@ -281,22 +288,32 @@ def game_running(instance):
     k.CloseHandle(ctypes.c_void_p(handle)); return False
 
 
-def sync(root, definition, commit, fetch=download):
-    """One fixed, dedicated Prism profile. Existing unrelated instances are unreachable."""
+def managed_instance(root, instance=None):
+    """The caller may select an approved Prism parent, never a different profile."""
+    if instance is None:
+        return inside(root, Path(root)/'prism/instances/MTS-Hunters-and-Gates')
+    target = Path(instance).absolute()
+    if target.name != 'MTS-Hunters-and-Gates':
+        raise PackError('Invalid managed Hunters & Gates instance ID.')
+    return inside(target.parent, target)
+
+
+def sync(root, definition, commit, fetch=download, *, instance=None):
+    """One fixed profile; caches, transactions and backups remain in root."""
     root = Path(root).absolute()
     if not re.fullmatch(r'[a-f0-9]{40}', commit): raise PackError('A full pinned commit is required.')
     inside(root, root)
     with exclusive(root):
-        return _sync(root, Path(definition), commit, fetch)
+        return _sync(root, Path(definition), commit, fetch, instance=instance)
 
 
-def _sync(root, definition, commit, fetch):
+def _sync(root, definition, commit, fetch, *, instance=None):
     m, lock = validate(definition)
-    inst = inside(root, root/'prism/instances/MTS-Hunters-and-Gates')
+    inst = managed_instance(root, instance)
     if game_running(inst): raise PackError('Hunters & Gates is running; sync will retry after it closes.')
-    recover(root)
+    recover(root, instance=inst)
     game = inst/'.minecraft'
-    meta = inside(root, inst/'.mts-pack.json')
+    meta = inside(inst, inst/'.mts-pack.json')
     old = read_json(meta) if meta.is_file() else {'files': {}, 'commit': None}
     if old.get('schema', 1) != 1 or not isinstance(old.get('files'), dict): raise PackError('Invalid pack ownership record.')
     if (inst/'instance.cfg').exists() and not meta.exists(): raise PackError('Existing unmanaged instance will not be changed.')
@@ -304,8 +321,8 @@ def _sync(root, definition, commit, fetch):
     for name, sha in old['files'].items():
         p = relative(name)
         if p.parts[0] not in {'mods', 'config', 'defaultconfigs'}: raise PackError('Unsafe ownership record.')
-        f = inside(root, game.joinpath(*p.parts))
-        if f.exists() and file_hash(f) != sha: raise PackError('Local file changed; resolve it before sync: '+name)
+        f = inside(inst, game.joinpath(*p.parts))
+        if name not in RUNTIME_CONFIGS and f.exists() and file_hash(f) != sha: raise PackError('Local file changed; resolve it before sync: '+name)
     for f in (game/'mods').glob('*.jar'):
         if 'mods/'+f.name not in old['files']: raise PackError('Unmanaged mod in dedicated profile: '+f.name)
     desired = {}
@@ -314,8 +331,9 @@ def _sync(root, definition, commit, fetch):
     for name in lock['overrides']:
         desired[name.removeprefix('overrides/')] = (definition/name).read_bytes()
     for name in desired:
-        f = inside(root, game/name)
-        if f.exists() and name not in old['files']: raise PackError('Unmanaged configuration conflict: '+name)
+        f = inside(inst, game/name)
+        if name not in RUNTIME_CONFIGS and f.exists() and name not in old['files']: raise PackError('Unmanaged configuration conflict: '+name)
+    if game_running(inst): raise PackError('Hunters & Gates started during download; close it before synchronizing.')
     hashes = {name: digest(data) for name, data in desired.items()}
     if old.get('commit') == commit and old['files'] == hashes and all((game/n).is_file() for n in hashes):
         return old
@@ -324,7 +342,7 @@ def _sync(root, definition, commit, fetch):
     names = sorted(set(old['files']) | set(desired))
     before = {}
     for name in names:
-        f = inside(root, game/name)
+        f = inside(inst, game/name)
         before[name] = f.read_bytes() if f.is_file() else None
         if before[name] is not None: atomic(tx/name, before[name])
     previous_meta = meta.read_bytes() if meta.is_file() else None
@@ -340,17 +358,21 @@ def _sync(root, definition, commit, fetch):
     write_json(inside(root,root/'pending.json'),{'backup':tx.name})
     try:
         for name in names:
-            if name in desired: atomic(inside(root, game/name), desired[name])
-            else: inside(root, game/name).unlink(missing_ok=True)
+            path = inside(inst, game/name)
+            if name in RUNTIME_CONFIGS and (path.exists() or name not in desired):
+                continue  # Seed absent runtime configs; never replace or delete them.
+            if name in desired: atomic(path, desired[name])
+            else: path.unlink(missing_ok=True)
         if not (inst/'instance.cfg').exists():
-            atomic(inside(root, inst/'instance.cfg'), b'[General]\nConfigVersion=1.2\nInstanceType=OneSix\nname=Hunters & Gates\nOverrideMemory=true\nMinMemAlloc=1024\nMaxMemAlloc=6144\n')
+            atomic(inside(inst, inst/'instance.cfg'), b'[General]\nConfigVersion=1.2\nInstanceType=OneSix\nname=Hunters & Gates\nOverrideMemory=true\nMinMemAlloc=1024\nMaxMemAlloc=6144\n')
         # Loader changes are owned and backed up along with the files.
         loader = inst/'mmc-pack.json'
-        write_json(inside(root, loader), {'formatVersion': 1, 'components': [
+        write_json(inside(inst, loader), {'formatVersion': 1, 'components': [
             {'uid':'net.minecraft','version':'1.21.1','important':True},
             {'uid':'net.neoforged','version':lock['neoforge'],'important':True}]})
-        prism = inside(root, root/'prism/prismlauncher.cfg')
-        if not prism.exists(): atomic(prism, b'[General]\nConfigVersion=1.3\nInstanceDir=instances\n')
+        if instance is None:
+            prism = inside(root, root/'prism/prismlauncher.cfg')
+            if not prism.exists(): atomic(prism, b'[General]\nConfigVersion=1.3\nInstanceDir=instances\n')
         record = {'schema':1, 'repository':'anjo7778/Hunters-and-Gates', 'commit':commit,
                   'version':m['version'], 'minecraft':'1.21.1','neoforge':lock['neoforge'], 'files':hashes, 'backup':tx.name,
                   'first_party':[mod.copy() for mod in lock.get('first_party', []) if mod['side'] != 'server']}
@@ -360,7 +382,7 @@ def _sync(root, definition, commit, fetch):
         return record
     except BaseException:
         for name, data in before.items():
-            f = inside(root, game/name)
+            f = inside(inst, game/name)
             if data is None: f.unlink(missing_ok=True)
             else: atomic(f, data)
         if previous_meta is None: meta.unlink(missing_ok=True)
@@ -402,6 +424,10 @@ def _backup_contents(root, tx, journal):
         # still authenticate every backed-up managed mod and configuration file.
         for name, exists in flags.items():
             if exists:
+                # New journals independently hash the actual before-image of
+                # runtime settings, which may differ from the shipped default.
+                if name in RUNTIME_CONFIGS and hashes is not None:
+                    continue
                 expected = previous['files'].get(name)
                 if not isinstance(expected, str) or not HEX.fullmatch(expected) or digest(contents[name]) != expected:
                     raise PackError('Backup file hash mismatch: '+name)
@@ -418,7 +444,7 @@ def _backup_contents(root, tx, journal):
         raise PackError('Backup is missing, damaged, or invalid; no restore files were written.') from e
 
 
-def recover(root):
+def recover(root, *, instance=None):
     """Recover an interrupted transaction before permitting another synchronization."""
     pending=inside(root,root/'pending.json')
     if not pending.is_file():return
@@ -426,31 +452,31 @@ def recover(root):
     if not re.fullmatch(r'[a-f0-9]{32}',name):raise PackError('Invalid interrupted transaction.')
     tx=inside(root,root/'backups'/name);journal=read_json(tx/'transaction.json')
     if not (tx/'complete.json').is_file():
-        inst=inside(root,root/'prism/instances/MTS-Hunters-and-Gates')
+        inst=managed_instance(root, instance)
         files, metadata, loader = _backup_contents(root, tx, journal)
         for name,data in files.items():
-            f=inside(root,inst/'.minecraft'/name)
+            f=inside(inst,inst/'.minecraft'/name)
             if data is not None:atomic(f,data)
             else:f.unlink(missing_ok=True)
         for name,data in [('.mts-pack.json',metadata),('mmc-pack.json',loader)]:
-            f=inside(root,inst/name)
+            f=inside(inst,inst/name)
             if data is not None:atomic(f,data)
             else:f.unlink(missing_ok=True)
-        if not journal['had_config']:inside(root,inst/'instance.cfg').unlink(missing_ok=True)
+        if not journal['had_config']:inside(inst,inst/'instance.cfg').unlink(missing_ok=True)
     pending.unlink(missing_ok=True)
 
 
-def rollback(root):
+def rollback(root, *, instance=None):
     root = Path(root).absolute()
     with exclusive(root):
-        inst = inside(root, root/'prism/instances/MTS-Hunters-and-Gates')
+        inst = managed_instance(root, instance)
         if game_running(inst): raise PackError('Close Hunters & Gates before rollback.')
-        recover(root)
-        meta = inside(root, inst/'.mts-pack.json'); current = read_json(meta)
+        recover(root, instance=inst)
+        meta = inside(inst, inst/'.mts-pack.json'); current = read_json(meta)
         for name,sha in current['files'].items():
             relative(name)
-            f=inside(root,inst/'.minecraft'/name)
-            if f.is_file() and file_hash(f)!=sha:raise PackError('Local file changed; resolve it before rollback: '+name)
+            f=inside(inst,inst/'.minecraft'/name)
+            if name not in RUNTIME_CONFIGS and f.is_file() and file_hash(f)!=sha:raise PackError('Local file changed; resolve it before rollback: '+name)
         backup = current.get('backup', '')
         if not re.fullmatch(r'[a-f0-9]{32}', backup): raise PackError('No valid rollback backup.')
         tx = inside(root, root/'backups'/backup); journal = read_json(tx/'transaction.json')
@@ -464,8 +490,8 @@ def rollback(root):
         for name in journal['files']:
             relative(name)
             if name.split('/')[0] not in {'mods','config','defaultconfigs'}: raise PackError('Unsafe rollback path.')
-            f = inside(root, inst/'.minecraft'/name)
-            if f.exists() and name not in current['files']:
+            f = inside(inst, inst/'.minecraft'/name)
+            if name not in RUNTIME_CONFIGS and f.exists() and name not in current['files']:
                 raise PackError('Unmanaged file conflicts with rollback: '+name)
         for f in (inst/'.minecraft/mods').glob('*.jar'):
             if 'mods/'+f.name not in current['files']: raise PackError('Unmanaged mod in dedicated profile: '+f.name)
@@ -473,10 +499,10 @@ def rollback(root):
         # rather than leaving a mixture of old and new addons/dependencies.
         before = {}
         for name in target:
-            f = inside(root, inst/'.minecraft'/name)
+            f = inside(inst, inst/'.minecraft'/name)
             before[name] = f.read_bytes() if f.is_file() else None
         current_meta = meta.read_bytes()
-        loader_path = inside(root, inst/'mmc-pack.json')
+        loader_path = inside(inst, inst/'mmc-pack.json')
         current_loader = loader_path.read_bytes() if loader_path.is_file() else None
         undo = inside(root, root/'backups'/uuid.uuid4().hex)
         undo.mkdir(parents=True)
@@ -497,7 +523,9 @@ def rollback(root):
         write_json(inside(root, root/'pending.json'), {'backup':undo.name})
         try:
             for name, data in target.items():
-                f = inside(root, inst/'.minecraft'/name)
+                f = inside(inst, inst/'.minecraft'/name)
+                if name in RUNTIME_CONFIGS and (f.exists() or data is None):
+                    continue
                 if data is None: f.unlink(missing_ok=True)
                 else: atomic(f, data)
             if previous_loader is None: loader_path.unlink(missing_ok=True)
@@ -507,26 +535,26 @@ def rollback(root):
             inside(root, root/'pending.json').unlink(missing_ok=True)
             return journal['previous']
         except BaseException:
-            recover(root)
+            recover(root, instance=inst)
             raise
 
 
-def verify_installed(root):
+def verify_installed(root, *, instance=None):
     root=Path(root).absolute()
     with exclusive(root):
-        inst=inside(root,root/'prism/instances/MTS-Hunters-and-Gates')
+        inst=managed_instance(root, instance)
         if game_running(inst):raise PackError('Hunters & Gates is already running.')
-        recover(root)
-        record=read_json(inside(root,inst/'.mts-pack.json'))
+        recover(root, instance=inst)
+        record=read_json(inside(inst,inst/'.mts-pack.json'))
         for name,sha in record['files'].items():
             relative(name)
             if name.split('/')[0] not in {'mods','config','defaultconfigs'}:raise PackError('Unsafe install record.')
-            f=inside(root,inst/'.minecraft'/name)
-            if not f.is_file() or file_hash(f)!=sha:raise PackError('Managed pack file is missing or changed: '+name)
+            f=inside(inst,inst/'.minecraft'/name)
+            if name not in RUNTIME_CONFIGS and (not f.is_file() or file_hash(f)!=sha):raise PackError('Managed pack file is missing or changed: '+name)
         mods={f.name for f in (inst/'.minecraft/mods').glob('*.jar')}
         if mods!={Path(n).name for n in record['files'] if n.startswith('mods/')}:
             raise PackError('Unmanaged mod found; synchronize or resolve the conflict before launching.')
-        components=read_json(inside(root,inst/'mmc-pack.json'))['components']
+        components=read_json(inside(inst,inst/'mmc-pack.json'))['components']
         versions={c['uid']:c['version'] for c in components}
         if versions.get('net.minecraft')!=record['minecraft'] or versions.get('net.neoforged')!=record['neoforge']:
             raise PackError('Profile loader differs from the installed pack.')

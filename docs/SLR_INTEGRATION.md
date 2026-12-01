@@ -90,8 +90,9 @@ updates and synchronizes that list. SLS's equip message selects a native skill
 slot; normal SLR skill controls then reach `HunterAbilityRegistry.cast`.
 
 This provides the integration path for names, descriptions, equipping and
-casting without a separate skill tree, menu or keybinding. The client still
-needs an in-game visual check.
+casting without a separate skill tree, menu or keybinding. The rendered-client
+workflow separately verifies synchronized skills, native keybindings and actual
+world frames; its outcome is independent of the dedicated GameTests.
 
 SLS's `SystemHudManager.canUseSystem(LocalPlayer)` reads the native System bearer
 flag through `SLRPlayerData.isPlayer`. Ordinary awakened hunters cannot open that
@@ -150,3 +151,16 @@ These tests check server behavior and the native list consumed by SLS. They do
 not establish a rendered client UI, keyboard ergonomics, multiplayer network
 handshake compatibility, camera quality, or custom skin rendering. Those need
 the corresponding client acceptance checks.
+
+The separate `clientTest` source set starts a real singleplayer client in an
+isolated build directory. It uses synthetic `KeyMapping` transitions through the
+native SLR hotbar input and local network connection, checks server-owned outcomes
+and captures the framebuffer. Test-only native class setup is explicitly labeled;
+it is not a survival awakening bypass in the production addon. Its save/reconnect
+check uses an actual world save. Passing this job does not certify physical
+keyboard ergonomics, Epic Fight weapon-guard feel or custom body rendering.
+
+The command diagnostics read native combat mode/page, costs and cooldowns. Their
+preflight checks improve error messages without replacing the registry's final
+validation, mana spending or cooldown ownership. `/hunterpowers help` directs
+new players to the native evaluator and existing Controls categories.

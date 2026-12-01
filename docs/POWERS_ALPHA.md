@@ -1,4 +1,4 @@
-# Hunter powers — 0.2.0-alpha.1
+# Hunter powers — 0.2.0-alpha.2 source candidate
 
 This is the first playable **player-power implementation**, not the complete
 Hunters & Gates world overhaul. It uses Minecraft 1.21.1, NeoForge 21.1.259,
@@ -60,9 +60,35 @@ it grants no additional ability or System status.
 Use the native Controls menu to inspect the bindings in the selected pack. No new
 skill wheel, mastery tree or player-animation system is introduced by this addon.
 
+## First-use setup
+
+1. Complete the native **SLR Hunter Rank Evaluator** assessment. The extra family
+   is assigned automatically within a second of the native awakening. The addon
+   does not need or grant the later System unlock.
+2. Run `/hunterpowers status`. It reports whether native awakening is complete,
+   your extra family, native class/rank, System access, combat mode, skill page,
+   learned abilities, slot numbers, mana costs and cooldowns.
+3. In **Controls → Solo Leveling Keybinds**, check **Toggle Combat Mode** and
+   **Skill Page 1 / 2**. Enable SLR's combat mode to use the native skill hotbar.
+   Epic Fight's battle mode is a separate setting.
+4. New abilities fill free native slots. If all slots were occupied, choose one
+   explicitly with `/hunterpowers equip <1-16> <ability>`. Slots 1–8 are page one;
+   slots 9–16 are page two. Existing choices are preserved during automatic equip.
+
+Use `/hunterpowers` or `/hunterpowers help` for the same guidance in game. With
+cheats enabled, `/locate structure sololeveling:evaluator` locates an evaluator
+structure in the pinned SLR 1.3.3. Visit it and complete its assessment; the locate
+command itself does not awaken the hunter.
+
+The earlier message “Choose a valid family after completing native awakening”
+combined two failures. This version distinguishes an unknown family from an
+unawakened character and gives the next step. A full hotbar or an unrecognized
+saved family is also reported explicitly without replacing progress.
+
 Diagnostic controls for a disposable test world:
 
 ```text
+/hunterpowers help
 /hunterpowers status
 /hunterpowers cast bone_barrage
 /hunterpowers cast shortcut
@@ -81,6 +107,12 @@ learned-skill, mana and cooldown validation and enforces the assigned family and
 Epic Fight action locks. Failed target/destination checks spend no mana, but SLR's
 contributed-skill API still applies that skill's cooldown.
 
+The diagnostic `cast` command works without native combat mode; normal skill
+keys require that mode. It explains missing awakening, wrong family, unlearned
+skills, active combat actions, insufficient mana and cooldowns. Dispatching a
+valid cast is not reported as a guaranteed hit: targets or destinations can still
+be rejected by the actual skill.
+
 ## Build and test
 
 From the repository root with Java 21 and Python 3.11+:
@@ -93,7 +125,7 @@ cd addon
 ```
 
 On Windows use `gradlew.bat` instead of `./gradlew`. The output is
-`addon/build/libs/huntersgates-0.2.0-alpha.1.jar`. `runGameTestServer` uses a
+`addon/build/libs/huntersgates-0.2.0-alpha.2.jar`. `runGameTestServer` uses a
 disposable generated world under `addon/build/`; it never targets an existing
 Minecraft installation. `python tools/collect_addon_results.py` from the repository
 root gathers bounded, scrubbed evidence and reports native tests as `not_run` when
@@ -109,25 +141,33 @@ For a client development run, prepare the dependencies then run
 The managed Studio profile uses the separately published release described below;
 development builds do not replace its installed addon.
 
+The separate `./gradlew -PfullPackRuntime=true runClientSmoke` task creates only
+`addon/build/client-test-world/`. It drives a real rendered singleplayer client
+with synthetic native keybinding transitions and the normal client/server
+connection. `python tools/verify_client_smoke.py` requires successful evidence
+and actual framebuffer captures for the current source. On Linux CI this runs
+under Xvfb and Mesa software OpenGL. The client-test mod is excluded from the
+production JAR and normal client run.
+
 ## Managed Test Studio installation
 
-This pack definition requires **Studio 0.5.1 or newer**. Once that application
-update is published and this pack definition is promoted to `main`, choose
+This pack definition requires **Studio 0.5.1 or newer**, which is published. Choose
 **Hunters & Gates → Get latest build → Launch test instance**. The details show
 **Pack 0.2.0-alpha.1** and **Powers 0.2.0-alpha.1** after verified installation.
 
 The lock includes the six baseline mods, Epic Fight 21.17.3.1, and our published
-addon: eight installed JARs. The first-party pin uses the immutable
+addon: eight installed JARs. The first-party pin uses the versioned
 `huntersgates-v0.2.0-alpha.1` GitHub release. Studio verifies the file's size,
 SHA-256, mod id and version, including on cache hits. The addon and Epic Fight
 share the same update and rollback transaction. Worlds, launcher accounts,
 personal controls and tutorial progress stay outside the managed file set.
 
-Studio captures one `main` commit before fetching the pack definition. Its
-dedicated instance will be under the approved shared test Prism instances folder
-(for example `E:\\Minecraft\\MTS-Hunters-and-Gates`). Pack backups and caches stay
-under Studio data. An existing isolated instance is moved only after explicit
-user approval; duplicate destinations and cross-drive moves are rejected.
+Studio captures one `main` commit before fetching the pack definition. The
+instance is under the approved shared test Prism instances folder: with the
+configured `E:\Minecraft` folder, it is `E:\Minecraft\MTS-Hunters-and-Gates`.
+The project cache and backups stay under
+`<Studio data>/modpacks/hunters-and-gates/`. Studio migrates the older isolated
+profile on explicit synchronization after Minecraft and Prism are closed.
 The source checkout under `E:\GitHub` is separate. Use **Get latest build** to
 repair a missing managed addon; manual JAR copies can create unmanaged conflicts.
 
@@ -138,7 +178,7 @@ alongside the pinned dependencies. [The release procedure](RELEASING.md) records
 the application-version gate; passing source tests alone does not publish a
 Windows executable or certify client graphics.
 
-## Verification of the initial alpha
+## Verification history and completion gate
 
 The initial source passed a production build and the following automated checks
 with the six locked baseline mods plus Epic Fight 21.17.3.1:
@@ -155,9 +195,15 @@ the addon only, with no test mod or bundled third-party mod classes. CI produces
 fresh reports for subsequent commits; `test-results/powers/result.json` explicitly
 separates native test results from the untested client visuals.
 
-These checks do not certify keyboard-driven Epic Fight guard inputs, renderer
-appearance or Windows Test Studio installation. Those require client acceptance
-testing using the published application and managed pack.
+The 0.2.0-alpha.2 source adds command/guard/chunk-boundary regressions and a
+rendered-client job. Publication requires both the native build/tests and that
+client job. The release is then pinned in the pack and its distributed JAR is
+tested by the server compatibility workflow. Final counts and results belong to
+the corresponding CI run; a source change alone does not mean a release is live.
+
+Synthetic native keybinding checks and captured frames do not certify physical
+Epic Fight guard input, subjective appearance, or a particular Windows graphics
+driver. Those are separate client playtests.
 
 ## Visual and integration boundary
 

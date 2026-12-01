@@ -113,7 +113,7 @@ class ReleaseTests(unittest.TestCase):
         self.result_path = self.root / "test-results/powers/result.json"
         self.result_path.parent.mkdir(parents=True)
         self.result = {"commit": SOURCE, "unit_tests": {"status": "pass", "tests": 16, "failed": 0, "skipped": 0},
-                       "native_integration": {"status": "pass", "tests": 23, "failed": 0, "skipped": 0}}
+                       "native_integration": {"status": "pass", "tests": 33, "failed": 0, "skipped": 0}}
         self.result_path.write_text(json.dumps(self.result))
         self.output = self.root / "bundle"
 
@@ -142,14 +142,14 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(jar, self.jar)
         self.assertEqual(record["source_sha"], SOURCE)
         self.assertEqual(record["sha256"], hashlib.sha256(self.jar).hexdigest())
-        self.assertEqual(record["tests"], {"unit_tests": 16, "native_integration": 23})
+        self.assertEqual(record["tests"], {"unit_tests": 16, "native_integration": 33})
         self.assertEqual(checksums.decode(), record["sha256"] + "  " + self.filename + "\n")
         with self.assertRaises(release.ReleaseError):
             release.package(self.root, self.output, SOURCE)
 
     def test_test_failures_missing_checks_and_skips_prevent_packaging(self):
         for section, change in (("unit_tests", {"failed": 1}), ("native_integration", {"status": "not_run"}),
-                                ("native_integration", {"tests": 22}), ("unit_tests", {"skipped": 1})):
+                                ("native_integration", {"tests": 32}), ("unit_tests", {"skipped": 1})):
             result = deepcopy(self.result)
             result[section].update(change)
             self.result_path.write_text(json.dumps(result))

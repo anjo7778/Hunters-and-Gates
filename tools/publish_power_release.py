@@ -106,7 +106,7 @@ def verified_results(path: Path, source_sha: str) -> dict:
     result = json.loads(path.read_text())
     if result.get("commit") != source_sha:
         raise ReleaseError("Test evidence must belong to the exact source commit being packaged.")
-    for name, minimum in (("unit_tests", 16), ("native_integration", 23)):
+    for name, minimum in (("unit_tests", 16), ("native_integration", 33)):
         suite = result.get(name, {})
         if (suite.get("status") != "pass" or type(suite.get("tests")) is not int
                 or suite["tests"] < minimum or suite.get("failed") != 0 or suite.get("skipped") != 0):
@@ -199,7 +199,9 @@ def release_body(record: dict) -> str:
             f"Source commit: `{record['source_sha']}`\n\n"
             f"SHA-256: `{record['sha256']}`\n\nSize: {record['size']} bytes.\n\n"
             f"Passed {record['tests']['unit_tests']} unit tests and {record['tests']['native_integration']} native Minecraft GameTests. "
-            "Client visuals require separate acceptance testing.\n\n"
+            "Publication also requires the rendered singleplayer client job to pass on this source. "
+            "Its separate artifact records native keybinding/network checks and framebuffer captures. "
+            "Physical combat input and visual polish remain separate playtests.\n\n"
             "This download contains only the Hunters & Gates addon. Its third-party dependencies are separate downloads.")
 
 

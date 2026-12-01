@@ -15,7 +15,7 @@ The first implementation is the player-power alpha described in POWERS_ALPHA.md.
 - The approved shared appearance work is the standalone 8K skin/custom-body
   renderer. Its extraction and Epic Fight validation are still pending here.
 
-## 1. First playable power slice — implemented; client acceptance pending
+## 1. First playable power slice — completion candidate 0.2.0-alpha.2
 
 - Native skill registration, mana/cooldown ownership and saved player family.
 - Sans: bones, manual short teleport and one charged blaster.
@@ -24,7 +24,18 @@ The first implementation is the player-power alpha described in POWERS_ALPHA.md.
 - Kinetic: verified guard-energy storage and an aimed release.
 - Native GameTests, reproducible build and a verified permanent prerelease.
 - Managed Test Studio delivery code, hashed addon/dependency pins and journaled rollback.
-- Pack activation requires the Studio 0.5.1 Windows release; real client visual QA follows.
+- Studio 0.5.1 is published and the eight-mod alpha pack is active in the shared
+  `MTS-Hunters-and-Gates` Prism instance.
+- The completion candidate adds actionable awakening/help/status feedback and
+  regression coverage for first-use commands and shared-instance delivery.
+- A disposable, rendered Minecraft client check must pass alongside native
+  GameTests before the next powers release is published. The verified release
+  must then be pinned and pass the distributable-pack compatibility check.
+
+Phase 1's visuals are the existing item-model effects: bones, swords and one
+charged skeleton-skull blaster. A custom Gaster Blaster model and subjective
+combat/camera polish are later work. Automated rendered-client evidence is kept
+separate from physical-input playtesting and the user's Windows experience.
 
 ## 2. Combat, appearance and movement baseline — planned
 

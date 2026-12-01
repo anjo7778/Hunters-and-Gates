@@ -74,8 +74,25 @@ final class CivicTheme {
         g.pose().pushPose();
         g.pose().translate(x,y,0);
         g.pose().scale(scale,scale,1);
-        try{g.drawString(f,Component.literal(clip(f,title,w/scale)).withStyle(net.minecraft.ChatFormatting.BOLD),0,0,color,false);}
-        finally{g.pose().popPose();}
+        try{
+            // Bold glyphs are wider than their plain equivalents. Measure the
+            // styled component itself, including the ellipsis, before painting.
+            int limit=w/scale;
+            var full=Component.literal(title).withStyle(net.minecraft.ChatFormatting.BOLD);
+            if(f.width(full)<=limit)g.drawString(f,full,0,0,color,false);
+            else {
+                String prefix=f.plainSubstrByWidth(title,limit);
+                var ellipsis=Component.literal("…").withStyle(net.minecraft.ChatFormatting.BOLD);
+                if(f.width(ellipsis)<=limit){
+                    var label=Component.literal(prefix+"…").withStyle(net.minecraft.ChatFormatting.BOLD);
+                    while(f.width(label)>limit&&!prefix.isEmpty()){
+                        prefix=prefix.substring(0,prefix.offsetByCodePoints(prefix.length(),-1));
+                        label=Component.literal(prefix+"…").withStyle(net.minecraft.ChatFormatting.BOLD);
+                    }
+                    g.drawString(f,label,0,0,color,false);
+                }
+            }
+        }finally{g.pose().popPose();}
     }
     static void header(GuiGraphics g,Font f,int x,int y,int w,String title,String subtitle){
         surface(g,x,y,w,32,CivicStyle.HEADER,CivicStyle.EDGE);

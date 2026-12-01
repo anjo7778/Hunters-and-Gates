@@ -35,7 +35,9 @@ public final class PowerAbilities {
             if (family.isEmpty()) continue;
             add(new Definition(family.get(),spec.id(),spec.name(),spec.summary(),spec.detail(),
                     ChatFormatting.valueOf(spec.color()),AbilityCost.valueOf(spec.cost()),spec.cooldown(),context -> {
-                if (!com.huntersandgates.platform.PowerEngine.execute(context.player(),spec))
+                boolean useful=com.huntersandgates.platform.PowerEngine.execute(context.player(),spec);
+                NativeCastCommits.useful(context,spec,useful);
+                if (!useful)
                     noEffect(context,"No valid target, safe destination, stored energy or effect capacity.");
             }));
         }
@@ -45,7 +47,8 @@ public final class PowerAbilities {
     private static void add(Definition definition) {
         HunterAbility ability = HunterAbility.instant(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, definition.id()),
                 definition.name(), definition.summary(), definition.detail(), definition.color(), definition.cost(), definition.cooldown(), null);
-        HunterAbilityRegistry.register(ability, context -> {
+        HunterAbilityRegistry.register(ability, context -> NativeCastCommits.execute(context,
+                com.huntersandgates.platform.PowerCatalog.get().abilities().get(definition.id()), () -> {
             if (!PowerCombat.eligible(context.player(), definition.family())) {
                 noEffect(context, "This ability requires your assigned awakened power family.");
                 return;
@@ -63,7 +66,7 @@ public final class PowerAbilities {
             // Keep default stage/target cost modifiers. SLR checks this cost before executing
             // and spends it afterward, once. Never introduce an un-prechecked dynamic surcharge.
             definition.executor().execute(context);
-        });
+        }));
         DEFINITIONS.put(definition.id(), definition);
     }
 

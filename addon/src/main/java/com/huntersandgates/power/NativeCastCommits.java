@@ -1,0 +1,200 @@
+package com.huntersandgates.power;
+
+import com.huntersandgates.HuntersGates;
+import com.huntersandgates.platform.*;
+import com.huntersandgates.policy.*;
+import com.huntersandgates.society.SocietyPowerAccess;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import java.util.*;
+import java.util.function.*;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.solocraft.api.*;
+import net.solocraft.api.skill.*;
+import net.solocraft.entity.HunterEntity;
+
+/** Observation of committed native uses, never a resource, entitlement or recent-cast ledger. */
+@EventBusSubscriber(modid=HuntersGates.ID)
+public final class NativeCastCommits {
+    public enum PaymentKind { PLAYER_MANA, MANAGED_FATIGUE }
+    /** Server-local identity evidence. Retaining this object grants no borrowing or mutation permission. */
+    public static final class Receipt {
+        private final UUID eventId=UUID.randomUUID(),actorId,session;
+        private final PowerHolder holder;
+        private final ServerLevel level;
+        private final PowerCatalog.Ability ability;
+        private final String fingerprint;
+        private final long tick,policyRevision;
+        private final PaymentKind payment;
+        private final int paid;
+        private final boolean borrowed;
+        private Receipt(Frame frame){
+            actorId=frame.actor.getUUID();session=frame.session;holder=frame.holder;level=frame.level;
+            ability=frame.ability;fingerprint=frame.fingerprint;tick=level.getGameTime();
+            policyRevision=PowerPolicyServer.revision(level.getServer());payment=frame.payment;paid=frame.paid;
+            borrowed=ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.COPY&&s.text("mode","").equals("replay"));
+        }
+        public UUID eventId(){return eventId;} public UUID actorId(){return actorId;} public UUID castSession(){return session;}
+        public PowerHolder holder(){return holder;} public ResourceKey<Level> world(){return level.dimension();}
+        public ServerLevel level(){return level;} public PowerCatalog.Ability ability(){return ability;}
+        public String abilityId(){return ability.id();} public String catalogueFingerprint(){return fingerprint;}
+        public long tick(){return tick;} public long policyRevision(){return policyRevision;}
+        public PaymentKind paymentKind(){return payment;} public int paidAmount(){return paid;} public boolean borrowed(){return borrowed;}
+    }
+    public interface Subscription extends AutoCloseable { @Override void close(); }
+    private static final int MAX_DEPTH=16,MAX_WATCHES=256,MAX_SOURCE_WATCHES=8,MAX_DEFERRED=8;
+    private static final ThreadLocal<Deque<Frame>> CALLS=ThreadLocal.withInitial(ArrayDeque::new);
+    private static final ThreadLocal<Integer> DEPTH=ThreadLocal.withInitial(()->0);
+    private static final Map<MinecraftServer,List<Watch>> WATCHES=new IdentityHashMap<>();
+    private static final StackWalker WALKER=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
+    private static final System.Logger LOG=System.getLogger(NativeCastCommits.class.getName());
+    private static final class Frame {
+        final LivingEntity actor;final ServerLevel level;final PowerCatalog.Ability ability;
+        final UUID session;final PowerHolder holder;final Object nativeOwner;
+        final String fingerprint;final PaymentKind payment;
+        final List<Watch> audience;
+        final List<Deferred> deferred=new ArrayList<>();
+        AbilityExecutor.AbilityContext context;boolean executing,useful,executed,spent,cooldown,managedCommitted;int paid;
+        Frame(LivingEntity actor,PowerCatalog.Ability ability,PowerHolder holder,Object nativeOwner,PaymentKind payment){
+            this.actor=actor;this.level=(ServerLevel)actor.level();this.ability=ability;this.holder=holder;
+            this.nativeOwner=nativeOwner;this.payment=payment;session=PowerCombat.castSession(actor);fingerprint=PowerCatalog.fingerprint();
+            audience=WATCHES.getOrDefault(level.getServer(),List.of()).stream()
+                    .filter(w->w.live()&&w.source==actor&&w.session.equals(session)&&w.qualifies()).toList();
+        }
+    }
+    private record Deferred(PowerEngine.StepLease lease,Consumer<Receipt> action) {}
+    private static final class Watch implements Subscription {
+        final LivingEntity source;final ServerLevel level;final UUID session;final PowerHolder holder;
+        final long until;final BooleanSupplier qualification;final Consumer<Receipt> observer;boolean closed;
+        Watch(LivingEntity source,int ticks,BooleanSupplier qualification,Consumer<Receipt> observer){
+            this.source=source;level=(ServerLevel)source.level();session=PowerCombat.castSession(source);holder=holder(source);
+            until=level.getGameTime()+ticks;this.qualification=qualification;this.observer=observer;
+        }
+        boolean live(){return !closed&&source.level()==level&&!source.isRemoved()&&source.isAlive()
+                &&level.getGameTime()<until&&PowerCombat.isCurrentSession(source,session)&&Objects.equals(holder,holder(source));}
+        boolean qualifies(){try{return qualification.getAsBoolean();}catch(RuntimeException error){LOG.log(System.Logger.Level.ERROR,"Native cast observation qualification failed closed",error);return false;}}
+        public void close(){if(!level.getServer().isSameThread())throw new IllegalStateException("Server observation must close on its owning thread");closed=true;}
+    }
+    private NativeCastCommits(){}
+    private static boolean owningThread(LivingEntity actor){return actor!=null&&actor.level() instanceof ServerLevel level&&level.getServer().isSameThread()&&!actor.isRemoved()&&actor.isAlive();}
+    private static PowerHolder holder(LivingEntity actor){return actor instanceof ServerPlayer p?PowerHolder.player(p.getUUID()):actor instanceof HunterEntity h&&SocietyPowerAccess.isManaged(h)?SocietyPowerAccess.holder(h):null;}
+    private static boolean canonical(PowerCatalog.Ability ability){return ability!=null&&PowerCatalog.get().abilities().get(ability.id())==ability;}
+    private static Frame current(){return CALLS.get().peek();}
+    // Mixin hooks are merged into the native registry. No other Java caller can open/advance an issuer scope.
+    private static boolean boundary(String owner){return WALKER.walk(s->s.map(StackWalker.StackFrame::getDeclaringClass)
+            .dropWhile(c->c==NativeCastCommits.class).findFirst().map(c->c.getName().equals(owner)).orElse(false));}
+    private static boolean valid(Frame frame){return owningThread(frame.actor)&&frame.actor.level()==frame.level&&canonical(frame.ability)
+            &&Objects.equals(frame.fingerprint,PowerCatalog.fingerprint())&&PowerCombat.isCurrentSession(frame.actor,frame.session)
+            &&Objects.equals(frame.holder,holder(frame.actor))&&PowerCombat.canUseAbility(frame.actor,frame.ability.id())
+            &&PowerCombat.eligible(frame.actor,PowerFamily.fromId(frame.ability.family()).orElse(null))
+            &&(!(frame.actor instanceof ServerPlayer)||HunterSkills.hasLearned(frame.actor,frame.ability.name()))
+            &&!PowerOperations.suppressed(frame.actor)&&PowerEvolution.canUse(frame.actor,frame.ability);}
+
+    /** Diagnostic subscription only; does not establish a paid/qualified Copy observation. */
+    public static Optional<Subscription> observe(LivingEntity source,int ticks,Consumer<Receipt> observer){
+        return observe(source,ticks,()->true,observer);
+    }
+    /** The pure guard must verify the shared owner's paid watch, both identities, loaded range/LOS and target policy.
+     * It qualifies native entry and commit delivery; false at entry cannot be repaired by an execution callback. */
+    public static Optional<Subscription> observe(LivingEntity source,int ticks,BooleanSupplier qualification,Consumer<Receipt> observer){
+        if(!owningThread(source)||ticks<1||ticks>200||qualification==null||observer==null||holder(source)==null)return Optional.empty();
+        var watches=WATCHES.computeIfAbsent(source.getServer(),key->new ArrayList<>());watches.removeIf(w->!w.live());
+        if(watches.size()>=MAX_WATCHES||watches.stream().filter(w->w.source==source).count()>=MAX_SOURCE_WATCHES)return Optional.empty();
+        var watch=new Watch(source,ticks,qualification,observer);watches.add(watch);return Optional.of(watch);
+    }
+    /** Stage only during the same real native execution; no work runs until its original useful action is paid and committed. */
+    public static boolean afterCommit(LivingEntity actor,PowerEngine.StepLease lease,Consumer<Receipt> action){
+        var frame=current();
+        if(frame==null||frame.actor!=actor||lease==null||action==null||!valid(frame)||!lease.valid(actor)
+                ||!frame.ability.id().equals(PowerEngine.currentAbility(actor))
+                ||!frame.ability.id().equals(lease.abilityId())||frame.ability.steps().stream().noneMatch(s->s==lease.step())
+                ||frame.deferred.size()>=MAX_DEFERRED||frame.payment==PaymentKind.PLAYER_MANA&&!frame.executing)return false;
+        frame.deferred.add(new Deferred(lease,action));return true;
+    }
+    /** Internal pinned native wrapper, not a callable cast/mint API. */
+    public static boolean playerCast(Entity actor,String name,Operation<Boolean> original){
+        if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native cast boundary required");
+        int depth=DEPTH.get();DEPTH.set(depth+1);
+        try{
+        var nativeAbility=HunterAbilityRegistry.byName(name).orElse(null);
+        var ability=nativeAbility==null?null:PowerCatalog.get().abilities().get(nativeAbility.id().getPath());
+        Frame frame=actor instanceof ServerPlayer player&&owningThread(player)&&nativeAbility!=null
+                &&nativeAbility.id().getNamespace().equals(HuntersGates.ID)&&canonical(ability)&&holder(player)!=null
+                &&depth<MAX_DEPTH?new Frame(player,ability,holder(player),null,PaymentKind.PLAYER_MANA):null;
+        // Even an unsupported/refused nested cast must hide its parent's context.
+        if(frame==null){var hidden=CALLS.get();CALLS.set(new ArrayDeque<>());try{return original.call(actor,name);}finally{CALLS.set(hidden);}}
+        return invoke(frame,()->original.call(actor,name));
+        }finally{if(depth==0)DEPTH.remove();else DEPTH.set(depth);}
+    }
+    static void execute(AbilityExecutor.AbilityContext context,PowerCatalog.Ability ability,Runnable original){
+        var frame=current();
+        boolean matches=frame!=null&&frame.actor==context.player()&&frame.ability==ability&&frame.context==null
+                &&HunterAbilityRegistry.byName(ability.name()).orElse(null)==context.ability();
+        if(!matches){original.run();return;}
+        frame.context=context;frame.executing=true;
+        try{original.run();frame.executed=context.executionModifierUsed()>0;}finally{frame.executing=false;}
+    }
+    static void useful(AbilityExecutor.AbilityContext context,PowerCatalog.Ability ability,boolean useful){
+        var frame=current();if(frame!=null&&frame.context==context&&frame.ability==ability&&frame.executing)frame.useful=useful;
+    }
+    public static void playerSpent(AbilityExecutor.AbilityContext context,int amount,boolean success){
+        if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native spend boundary required");
+        var frame=current();if(frame!=null&&frame.context==context&&frame.executed&&amount>0&&!HunterMana.isFree(frame.actor)){
+            frame.spent=success;frame.paid=amount;
+        }
+    }
+    public static void playerCooldown(AbilityExecutor.AbilityContext context,String namespace,String path,int ticks){
+        if(!boundary("net.solocraft.api.skill.HunterAbilityRegistry"))throw new IllegalStateException("Native cooldown boundary required");
+        // Observe the actual native call's duration, not a catalogue/base-duration equality:
+        // the native source or another native modifier may legitimately change it.
+        var frame=current();if(frame!=null&&frame.context==context&&ticks>0
+                &&HunterAbilityRegistry.byName(frame.ability.name()).orElse(null)==context.ability()
+                &&namespace.equals(HuntersGates.ID)&&path.equals(frame.ability.id())
+                &&AbilityCooldowns.remainingTicks(frame.actor,namespace,path)>0)frame.cooldown=true;
+    }
+    /** Native society bridge only; its existing CASTING lock remains the sole reentrancy owner. */
+    public static boolean managedCast(HunterEntity actor,PowerCatalog.Ability ability,Object nativeOwner,BooleanSupplier original){
+        if(!boundary("com.huntersandgates.society.NativeSocietyPowerBridge"))throw new IllegalStateException("Native managed boundary required");
+        int depth=DEPTH.get();DEPTH.set(depth+1);
+        try{
+            if(!owningThread(actor)||!canonical(ability)||holder(actor)==null||nativeOwner==null||depth>=MAX_DEPTH){
+                var hidden=CALLS.get();CALLS.set(new ArrayDeque<>());try{return original.getAsBoolean();}finally{CALLS.set(hidden);}
+            }
+            return invoke(new Frame(actor,ability,holder(actor),nativeOwner,PaymentKind.MANAGED_FATIGUE),original);
+        }finally{if(depth==0)DEPTH.remove();else DEPTH.set(depth);}
+    }
+    public static void managedCommitted(HunterEntity actor,PowerCatalog.Ability ability,Object nativeOwner,int actualPaid){
+        if(!boundary("com.huntersandgates.society.NativeSocietyPowerBridge"))throw new IllegalStateException("Native managed commit boundary required");
+        var frame=current();if(frame!=null&&frame.actor==actor&&frame.ability==ability&&frame.nativeOwner==nativeOwner&&actualPaid>0){
+            frame.managedCommitted=true;frame.paid=actualPaid;
+        }
+    }
+    private static boolean invoke(Frame frame,BooleanSupplier original){
+        var stack=CALLS.get();stack.push(frame);boolean result;
+        try{result=original.getAsBoolean();}finally{if(stack.peek()!=frame){stack.clear();throw new IllegalStateException("Native cast scopes closed out of order");}stack.pop();if(stack.isEmpty())CALLS.remove();}
+        if(result&&valid(frame)&&(frame.payment==PaymentKind.PLAYER_MANA
+                ?frame.context!=null&&frame.executed&&frame.useful&&frame.context.executionModifierUsed()>0&&frame.spent&&frame.cooldown
+                :frame.managedCommitted))deliver(frame);
+        return result;
+    }
+    private static void deliver(Frame frame){
+        // Audience was fixed at native entry, before even the useful execution.
+        // Neither damage callbacks nor deferred work can arm a retroactive witness.
+        var receipt=new Receipt(frame);
+        // Fix qualifications at the commit boundary, before any observer or deferred
+        // callback can move a character or recursively enter another native cast.
+        var qualified=frame.audience.stream().filter(w->w.live()&&w.qualifies()).toList();
+        for(var watch:qualified)if(valid(frame)&&watch.live()&&watch.qualifies())notify(watch.observer,receipt);
+        for(var deferred:frame.deferred)if(valid(frame)&&deferred.lease().valid(frame.actor))notify(deferred.action(),receipt);
+    }
+    private static void notify(Consumer<Receipt> action,Receipt receipt){try{action.accept(receipt);}catch(RuntimeException error){LOG.log(System.Logger.Level.ERROR,"Native cast observer failed after commit",error);}}
+    @SubscribeEvent public static void tick(ServerTickEvent.Post event){var watches=WATCHES.get(event.getServer());if(watches!=null)watches.removeIf(w->!w.live());}
+    @SubscribeEvent public static void stopped(ServerStoppedEvent event){WATCHES.remove(event.getServer());CALLS.remove();DEPTH.remove();}
+}

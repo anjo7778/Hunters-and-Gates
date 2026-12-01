@@ -14,6 +14,7 @@ and acceptance files and submit changes to the integration branch.
 | `516617f44f3dc761f81119239452f297c2bb5a1c` | Live family research may progress; a separate factory fixture preserves honest initial scaffolds | 23 focused research tests passed |
 | `eb3bcc82dc226e1ca08dc924ee83a7847f151ec9` | `FamilyGameTestProbe.prerequisites` declares finite real native preparation; `PowerOperations.externalMotionBlocked` supplies read-only motion arbitration | 194 JVM, 407 full-pack native and 208 absent-Society native tests passed; 74/277 generation has no drift |
 | `beda457872f5172efd45f3ff0b3fde0ff287a98b` | Once-only `beforePreparation` and final-ready `beforeCast` fixture hooks; default-denied handler `nativeMovement` fixture metadata | 200 JVM, 419 full-pack native and 219 absent-Society native tests passed; five new native lifecycle/routing cases; 74/277 generation has no drift |
+| `dbf6e1c9dc45f8b7da6e7c64f02e26e927f88630` | Confirmed charged-hit outcomes (SC-006), decoy victim/accounting safety (SC-008), controller-scoped source revocation across native callbacks | 200 JVM, 435 full-pack and 235 absent-Society native tests passed; includes reviewed Earth PR #25 and 279 skills |
 
 The prerequisite runner invokes the existing native player registry or managed
 NPC adapter and observes the real payment/deadline. It waits for actual native
@@ -62,6 +63,20 @@ native routing regression rejects foreign/missing/non-extension metadata and
 proves the default NPC action/movement permissions remain denied.
 See the [source-specific receipt](verification/shared-api-beda457.json).
 
+## Verified opposing-player fixture follow-up
+
+`d1f310fce75fb7b3fd05280734c427ca1fca303a` delivers test-only
+`FamilyGameTestProbe.opposingPlayers(ability)` (default false) and
+`cleanup(Context)` (once per case). Opted-in player kits enter a serialized
+native PvP batch. Actual Survival login, 65 real startup ticks, enabled/disabled
+native targeting, real single-caster payment and exact policy restoration are
+covered. No production target override or server configuration file changes.
+All 438 full and 238 absent-Society native cases pass; all four source sets
+compile and the 200 existing JVM tests remain green. The Forms lane must still
+consume this source and verify its real two-caster Sealing scenarios.
+See [source-specific receipt](verification/shared-pvp-d1f310f.json) and the
+[fixture concurrency/lifecycle contract](POWER_FAMILY_EXTENSION_API.md).
+
 ## Shared requests awaiting implementation and acceptance
 
 These are reviewed requirements and dependencies, not delivered capabilities.
@@ -89,13 +104,30 @@ ELEM-004 and FORMS-005 are resolved by `516617f` above.
 
 ## Additional intake awaiting detailed contract review
 
-SC-006 (confirmed COUNTER hit attribution) and SC-008 (decoy allocation and
-temporary-victim exclusion) are source-audited requests awaiting native repros.
-SC-007's controlled NPC prerequisite race has a native report; the generic
-fixture hooks above are delivered, and worker acceptance remains pending.
-Shared controller execution revocation across synchronous native callbacks is
-also under review. Source-local cancellation guards remain required around
-direct movement and other callbacks.
+SC-006 and SC-008 were reproduced in actual native Minecraft by the Soul lane.
+The exact `dbf6e1c` checkpoint above passes both adopted reproductions plus
+cancellation, absorption, nested-damage, native body-capacity and admission
+regressions in both configurations. The existing mastery and construct owners
+retain control; no second progression or allocation store is introduced.
+See the [source-specific receipt](verification/shared-api-dbf6e1c.json).
+
+Each shared leased controller now receives a narrowed canonical lease. Source
+retirement closes that lease before cleanup, including synchronous damage and
+world-admission callbacks. Pending bodies reserve existing construct capacity
+before native admission. Direct family movement and other raw native operations
+still require their own source-local checks after synchronous callbacks.
+
+SC-007's family caller registered a burst of scheduled callbacks while GameTest
+was iterating its callback map. The lane replaced it with bounded native
+sequences and reports two complete 446-case passes at `8d6024b`, consuming the
+published hooks. Its source-specific family receipt remains separate from the
+generic fixture acceptance. Natural Cursed progression must now consume SC-006;
+the generic hit regression does not certify that family's full journey.
+
+Reviewed Earth PR #25 (`29921e2`) is integrated with its original history and
+stable authored node ordinals. Its two techniques append to the unchanged
+277-skill prefix; the assembled catalogue has 279 skills. No awakening pool,
+release pin, native save schema or installed instance is changed.
 
 Current delivery order is explicit owned EXTENSION status cleanup, authoritative
 native committed-use observation (developed in parallel), bounded recovery and

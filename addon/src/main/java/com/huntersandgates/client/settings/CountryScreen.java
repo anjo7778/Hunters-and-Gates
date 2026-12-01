@@ -174,7 +174,7 @@ public final class CountryScreen extends Screen {
                 int index = directoryOffset + slot;
                 if (pending || index < 0 || index >= matches.size()) return;
                 selected = matches.get(index).id(); pageIndex = 0; rebuildWidgets();
-            }).bounds(x, 133 + i * 22, w, 20).icon(0).build());
+            }).bounds(x, 133 + i * 22, w, 20).icon(8).build());
             directoryButtons.add(button);
         }
         directoryPrev = addRenderableWidget(CivicTheme.button(Component.literal("Prev"), ignored -> {
@@ -355,7 +355,7 @@ public final class CountryScreen extends Screen {
         int x=layout.bodyX+6,w=layout.bodyWidth-12,y=top+6;
         CivicTheme.panel(g,x,y,w,65,false);
         int landscape=Math.min(130,w/3);
-        CivicTheme.art(g,x+w-landscape-3,y+3,landscape,59,0,0,128,24);
+        CivicTheme.panorama(g,x+w-landscape-3,y+3,landscape,59);
         CivicTheme.art(g,x+8,y+7,37,49,24,24,24,32);
         CivicTheme.heading(g,font,c.name(),x+52,y+8,w-landscape-61,2f,CivicTheme.TEXT);
         CivicTheme.line(g,font,c.government(),x+52,y+32,w-landscape-61,CivicTheme.GOLD);

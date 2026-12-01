@@ -11,7 +11,42 @@ import net.minecraft.resources.ResourceLocation;
 final class CivicTheme {
     static final int TEXT=0xffe6f3ff, MUTED=0xffa0b9d0, BLUE=0xff86d8ff, GOLD=0xffe8c47a, GREEN=0xff91deb6;
     static final ResourceLocation ATLAS=ResourceLocation.fromNamespaceAndPath("huntersgates","textures/gui/civic_theme.png");
+    static final ResourceLocation DETAIL=ResourceLocation.fromNamespaceAndPath("huntersgates","textures/gui/civic_detail.png");
     private CivicTheme() {}
+    static void detail(GuiGraphics g,int x,int y,int w,int h,int u,int v,int sw,int sh){
+        if(w>0&&h>0)g.blit(DETAIL,x,y,w,h,u,v,sw,sh,192,96);
+    }
+    static void panorama(GuiGraphics g,int x,int y,int w,int h){detail(g,x,y,w,h,0,64,128,32);}
+    static void bezel(GuiGraphics g,int x,int y,int w,int h){
+        if(w<60||h<60)return;
+        g.fillGradient(x,y,x+w,y+h,0xffb1b7c7,0xff454a58);
+        g.fill(x+3,y+3,x+w-3,y+h-3,0xff172339);
+        g.fill(x+5,y+5,x+w-5,y+h-5,0xff5e7188);
+        g.fill(x+7,y+7,x+w-7,y+h-7,0xff0b1525);
+        g.fill(x+9,y+9,x+w-9,y+10,0xff5dc9ff);
+        g.fill(x+9,y+h-10,x+w-9,y+h-9,0xff246f9f);
+        for(int i=0;i<4;i++){
+            g.pose().pushPose();
+            g.pose().translate(i%2==0?x:x+w,i<2?y:y+h,0);
+            g.pose().scale(i%2==0?1:-1,i<2?1:-1,1);
+            detail(g,0,0,25,25,128,64,32,32);
+            g.pose().popPose();
+        }
+        int sensor=Math.min(58,w/6);
+        g.fillGradient(x+(w-sensor)/2,y+2,x+(w+sensor)/2,y+7,0xff526172,0xff07121f);
+        g.fill(x+w/2-2,y+3,x+w/2+2,y+5,0xff75caff);
+    }
+    static void appPanel(GuiGraphics g,int x,int y,int w,int h,boolean lit){
+        if(w<22||h<25){panel(g,x,y,w,h,lit);return;}
+        int edge=lit?0xffb5f1ff:0xff5ca8d1;
+        int glow=lit?0xff178ed4:0xff244b69;
+        g.fill(x+5,y,x+w-5,y+h,glow);g.fill(x,y+5,x+w,y+h-5,glow);
+        g.fill(x+3,y+2,x+w-3,y+h-2,edge);g.fill(x+2,y+3,x+w-2,y+h-3,edge);
+        g.fill(x+5,y+2,x+w-5,y+h-2,0xff122438);g.fill(x+2,y+5,x+w-2,y+h-5,0xff122438);
+        g.fillGradient(x+5,y+5,x+w-5,y+h-5,lit?0xff204f76:0xff16344e,0xff091725);
+        g.fill(x+8,y+3,x+w-8,y+4,lit?0xffdcfaff:0xff7bcce9);
+        g.fill(x+8,y+h-4,x+w-8,y+h-3,0xff318ac1);
+    }
     static void art(GuiGraphics g,int x,int y,int w,int h,int u,int v,int sw,int sh) {
         if(w>0&&h>0) g.blit(ATLAS,x,y,w,h,u,v,sw,sh,128,64);
     }
@@ -47,7 +82,7 @@ final class CivicTheme {
     static void header(GuiGraphics g,Font f,int x,int y,int w,String title,String subtitle){
         panel(g,x,y,w,32,false);
         int artWidth=Math.min(232,w/3);
-        art(g,x+w-artWidth-3,y+3,artWidth,26,0,0,128,24);
+        panorama(g,x+w-artWidth-3,y+3,artWidth,26);
         g.fillGradient(x+w-artWidth-3,y+3,x+w-artWidth+16,y+29,0xff11283c,0xff091521);
         art(g,x+6,y+4,18,24,0,24,24,32);
         heading(g,f,title,x+29,y+5,w-artWidth-37,w>=624?1.5f:1f,TEXT);
@@ -62,21 +97,8 @@ final class CivicTheme {
     }
     static void icon(GuiGraphics g,int type,int x,int y,int size){
         if(size<6)return;
-        if(type==0||type==8||type==10){art(g,x,y,size,size,24,24,24,32);return;}
-        if(type==9){art(g,x,y,size,size,48,24,32,24);return;}
-        int c=BLUE,d=0xff407ca1;
-        int s=Math.max(1,size/12);int u=x+(size-s*12)/2,v=y+(size-s*12)/2;
-        String[] rows=switch(type){
-            case 1->new String[]{"000111000000","001111100000","001111100000","000111000100","000000001110","011111001110","111111100100","111111100000","111111101110","111111101110","000000001110","000000000000"};
-            case 2->new String[]{"000001000000","000111110000","011111111110","111111111111","000000000000","001100001100","001100001100","001100001100","001100001100","001100001100","111111111111","000000000000"};
-            case 3->new String[]{"000000000000","110000000000","011111111110","011111111110","001111111100","001111111100","000111111000","001111111100","000000000000","001100011000","001100011000","000000000000"};
-            case 4->new String[]{"000111111000","000100001000","011111111110","010000000010","010111110010","010000000010","010111110010","010000000010","010111110010","010000000010","011111111110","000000000000"};
-            case 5->new String[]{"000011000000","000011000000","011111111110","000011000000","001111110000","011011011000","110011001100","111011011100","011011011000","000011000000","001111110000","000000000000"};
-            case 6->new String[]{"011111111110","010000000010","010111110010","010000000010","010101010010","010101010010","010101010010","010000000010","010111110010","010000000010","011111111110","000000000000"};
-            case 7->new String[]{"001111111100","001000000100","001011110100","001000000100","001011110100","001000000100","001011110100","001000000100","001011110100","001000000100","001111111100","000000000000"};
-            default->new String[]{"000011110000","001111111100","011000000110","110011110011","110110011011","110110011011","110110011011","110011110011","011000000110","001111111100","000011110000","000000000000"};
-        };
-        for(int a=0;a<12;a++)for(int b=0;b<12;b++)if(rows[a].charAt(b)=='1')g.fill(u+b*s,v+a*s,u+(b+1)*s,v+(a+1)*s,a<4?c:d);
+        int id=Math.max(0,Math.min(11,type));
+        detail(g,x,y,size,size,id%6*32,id/6*32,32,32);
     }
     static Builder button(Component label,Button.OnPress action){return new Builder(label,action);}
     static final class Builder {
@@ -97,17 +119,22 @@ final class CivicTheme {
         @Override public void renderWidget(GuiGraphics g,int mouseX,int mouseY,float delta){
             int x=getX(),y=getY(),w=getWidth(),h=getHeight();
             boolean lit=selected||active&&isHoveredOrFocused();
-            panel(g,x,y,w,h,lit);
+            if(app)appPanel(g,x,y,w,h,lit);else panel(g,x,y,w,h,lit);
             if(!active&&!selected)g.fill(x+3,y+3,x+w-3,y+h-3,0x66000000);
             Font f=Minecraft.getInstance().font;
             int color=active||selected?TEXT:MUTED;
             if(app&&h>=36&&icon>=0){
-                int size=Math.min(Math.min(40,w-16),h-25);
-                icon(g,icon,x+(w-size)/2,y+6,size);
-                var lines=f.split(getMessage(),Math.max(1,w-10));
-                int n=Math.min(2,lines.size());
-                int start=y+h-5-n*10;
-                for(int i=0;i<n;i++)g.drawString(f,lines.get(i),x+(w-f.width(lines.get(i)))/2,start+i*10,color,false);
+                float scale=h>=80?1.25f:1f;
+                var lines=f.split(getMessage(),Math.max(1,(int)((w-12)/scale)));
+                int n=Math.min(2,lines.size()), lineHeight=(int)Math.ceil((f.lineHeight+1)*scale);
+                int start=y+h-8-n*lineHeight;
+                int size=Math.max(6,Math.min(Math.min(60,w-20),start-y-11));
+                icon(g,icon,x+(w-size)/2,y+5+Math.max(0,(start-y-10-size)/2),size);
+                for(int i=0;i<n;i++){
+                    var line=lines.get(i);g.pose().pushPose();
+                    g.pose().translate(x+(w-f.width(line)*scale)/2f,start+i*lineHeight,0);
+                    g.pose().scale(scale,scale,1);g.drawString(f,line,0,0,color,false);g.pose().popPose();
+                }
                 return;
             }
             int inset=icon>=0&&w>=55?19:0;

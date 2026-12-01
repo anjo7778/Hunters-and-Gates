@@ -170,7 +170,7 @@ public final class SocietyScreen extends Screen {
         int x=layout.detailX,y=39,w=layout.detailWidth,h=layout.bottom-y;
         CivicTheme.panel(g,x,y,w,h,false);
         CivicTheme.line(g,font,"PUBLIC RECORDS",x+7,y+7,w-14,CivicTheme.BLUE);
-        CivicTheme.art(g,x+7,y+22,w-14,36,0,0,128,24);
+        CivicTheme.panorama(g,x+7,y+22,w-14,36);
         if(snapshot==null){CivicTheme.line(g,font,"Requesting records...",x+7,y+65,w-14,CivicTheme.MUTED);return;}
         CivicTheme.line(g,font,page.label()+"  •  "+snapshot.total()+" records",x+7,y+65,w-14,CivicTheme.TEXT);
         CivicTheme.line(g,font,snapshot.canEdit()?"World-owner access":"Public access",x+7,y+78,w-14,CivicTheme.GOLD);

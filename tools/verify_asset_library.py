@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "addon/src/main/resources/"
 ORIGINAL_SOURCE = "Hunters & Gates original civic concept"
 ORIGINAL_PATH = PREFIX + "assets/huntersgates/textures/gui/civic_theme.png"
+ORIGINAL_PATHS = {ORIGINAL_PATH, PREFIX + "assets/huntersgates/textures/gui/civic_detail.png"}
 NOTICES = {ORIGINAL_SOURCE: "Civic-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
 
 
@@ -30,7 +31,7 @@ def verify(root=ROOT, jar=None):
         tracked.add(path.lower())
         original = item.get("source") == ORIGINAL_SOURCE
         if (item.get("license_verified") is not True or item.get("source") not in NOTICES
-                or (original and (path != ORIGINAL_PATH or item.get("license") != "PROJECT-ORIGINAL"))
+                or (original and (path not in ORIGINAL_PATHS or item.get("license") != "PROJECT-ORIGINAL"))
                 or (not original and item.get("license") not in {"MIT", "CC0-1.0"})):
             raise ValueError("Unverified redistribution permission")
         for field in ("author", "source_path", "attribution", "purpose"):

@@ -607,6 +607,22 @@
         "Resize and quantize into the original 128x64 texture atlas"
       ],
       "purpose": "Civic interface decoration only; data and controls are supplied by Minecraft and the authenticated server."
+    },
+    {
+      "id": "huntersgates/gui/civic_detail.png",
+      "source": "Hunters & Gates original civic concept",
+      "source_path": "Approved Hunter Tablet generated concept; source hash in docs/CIVIC_UI_REDESIGN.md",
+      "author": "Hunters & Gates project (generated concept artwork)",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original generated UI art; no third-party donor art or separate license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/gui/civic_detail.png",
+      "sha256": "8b2216441553bfce7b213d5166685d80e153baa4b10ab5089193d8ffc373128d",
+      "modifications": [
+        "Crop the twelve icon cells, text-free skyline and metal frame corners from the tablet reference",
+        "Scale and quantize into a transparent 192x96 atlas"
+      ],
+      "purpose": "Shared full-color native app and navigation artwork, device bezel and decorative skyline; no baked statistics."
     }
   ]
 }

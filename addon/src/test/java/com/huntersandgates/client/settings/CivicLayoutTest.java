@@ -30,6 +30,21 @@ final class CivicLayoutTest {
             assertEquals(64,image.getHeight());
         }
     }
+    @Test void originalDetailedAtlasAndTwelveTileGridRemainValid() throws IOException {
+        try(var in=getClass().getResourceAsStream("/assets/huntersgates/textures/gui/civic_detail.png")){
+            assertNotNull(in);
+            var image=ImageIO.read(in);
+            assertNotNull(image);assertEquals(192,image.getWidth());assertEquals(96,image.getHeight());
+        }
+        for(int w=320;w<=1920;w+=8)for(int h=240;h<=1080;h+=8){
+            var l=new CivicLayout(w,h,true,37);
+            var grid=new TabletGrid(l.bodyX+8,49,l.bodyWidth-16,l.bottom-56,l.wide);
+            assertTrue(grid.fits(),"Tablet grid overflow at "+w+"x"+h);
+            for(int i=0;i<12;i++)for(int j=i+1;j<12;j++)
+                assertTrue(grid.x(i)+grid.tileWidth<=grid.x(j)||grid.x(j)+grid.tileWidth<=grid.x(i)
+                        ||grid.y(i)+grid.tileHeight<=grid.y(j)||grid.y(j)+grid.tileHeight<=grid.y(i));
+        }
+    }
     @Test void normalAutoScaleCanUseCompactAndScaleTwoCanUseDesktop() {
         assertFalse(new CivicLayout(480,270,true,79).wide);
         assertTrue(new CivicLayout(800,450,true,79).wide);

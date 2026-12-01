@@ -77,3 +77,26 @@ packaging retain independent checks. Require fresh screenshots and actual game
 regression tests for this revision. The full reference fidelity, real native Hub
 subpage redesign, custom high-resolution frames and dynamic NPC portraits remain
 open; do not claim these are delivered by the dashboard refinement.
+
+## Revision 3 — reference-derived app artwork and tablet frame
+
+Revision 2 (head `2b938b6a0520732760a97b65f19dd2c4ef6e6251`, PR integration
+`11acdbe2c92c2692bcd567e0f69ff5ba65f31d31`) passed the [native and rendered PR
+workflow](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46691884470)
+with 2,195 recorded checks and 280 screenshot records, and [compatibility](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46691884241).
+The separate branch push run [46691864903](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46691864903)
+failed at the existing Fire ability gallery render timeout, not at a civic screen;
+this is not counted as a pass. Both runs are retained.
+
+Reviewed actual wide captures of Countries, Society and Tablet. The original
+app tiles were mostly empty, the bezel was only a thin border and many icons
+were abstract pixel symbols. This revision uses a new original 192x96 atlas
+(`civic_detail.png`, SHA-256 `8b2216441553bfce7b213d5166685d80e153baa4b10ab5089193d8ffc373128d`)
+from the approved tablet artwork: twelve icon crops, skyline and metal corner
+pieces. It is registered with the same strict asset manifest and notice.
+A centered four-by-three native button grid, wrapped larger labels, chamfered
+blue-lit tiles, metallic bezel and direct native guild roster shortcut replace
+the earlier oversized grid. All other apps retain their prior authorized routes.
+The native roster is still the original implementation, not a rewritten roster.
+The shared icon artwork and panorama also improve Countries and Society.
+Exact-source testing and visual review remain required before publication.

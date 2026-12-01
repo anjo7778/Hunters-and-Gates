@@ -78,6 +78,44 @@
       "npc_partial": "extremely rare, policy/potential/mastery/resources required",
       "npc_complete": "disabled by default; never grants System or bypasses X"
     },
-    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks.",
+    "authority_content": {
+      "status": "content_authored_runtime_pending_shared_authority_owner",
+      "shared_dependencies": [
+        "lead fragment custody/attunement/consumption ledger",
+        "SPAT-006 server-observed trial facts and replay prevention"
+      ],
+      "prerequisites": [
+        "Existing world availability and typed ownership admission",
+        "Earned individual Transcendence",
+        "Eligible compatible fragment attunement recorded by the shared owner",
+        "Separate NPC Partial/Complete access policy; human X ceiling and unique player System remain independent"
+      ],
+      "partial_trial": {
+        "name": "The Cost of a Covenant",
+        "required_server_outcomes": [
+          "Choose one observed supported threat category and obtain eligible participants through native ally/consent rules.",
+          "Spend finite native allocation to protect a genuinely threatened ally while leaving the covenant's explicit weakness open.",
+          "Complete a meaningful rescue or raid segment without resurrection, free rank advancement or a new resource pool."
+        ]
+      },
+      "complete_trial": {
+        "name": "Providence Under Constraint",
+        "required_server_outcomes": [
+          "Maintain one authored covenant through distinct real hostile threats without universal immunity.",
+          "Change or retire the covenant lawfully when participants, consent, range or native reserves change.",
+          "Face the exposed counter-category and finish with all native character, System and rank ownership intact."
+        ]
+      },
+      "complete_interaction_rule": "Enforce one authored covenant on eligible participants with a finite interaction budget, explicit weakness and native costs. It grants no System, automatic rank, resurrection or universal damage multiplier.",
+      "visual_contract": "Each protected participant consumes a visible covenant panel; its unprotected category remains visibly open.",
+      "receipt_requirements": [
+        "Stable server-owned encounter and event IDs",
+        "Exact typed participants, source ability and native policy revision",
+        "Bounded evidence counts, finite windows, useful outcomes and anti-replay checks",
+        "No client, item-possession, idle-cast or test-fixture claim can grant Authority"
+      ],
+      "grant_api_implemented": false
+    }
   }
 }

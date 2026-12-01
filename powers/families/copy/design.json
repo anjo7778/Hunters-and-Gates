@@ -104,6 +104,44 @@
           "No persistent acquisition or uniqueness transfer from an echo"
         ]
       }
-    ]
+    ],
+    "authority_content": {
+      "status": "content_authored_runtime_pending_shared_authority_owner",
+      "shared_dependencies": [
+        "lead fragment custody/attunement/consumption ledger",
+        "SPAT-006 server-observed trial facts and replay prevention"
+      ],
+      "prerequisites": [
+        "Existing world availability and typed ownership admission",
+        "Earned individual Transcendence",
+        "Eligible compatible fragment attunement recorded by the shared owner",
+        "Separate NPC Partial/Complete access policy; human X ceiling and unique player System remain independent"
+      ],
+      "partial_trial": {
+        "name": "Faithful, Not Free",
+        "required_server_outcomes": [
+          "Observe two actual eligible native techniques from distinct server cast receipts.",
+          "Replay each original pattern faithfully, paying the real native owner and preserving wall, range and target weaknesses.",
+          "Reject a borrowed echo, Authority or forged observation without advancing source-family mastery."
+        ]
+      },
+      "complete_trial": {
+        "name": "The Unbroken Pattern",
+        "required_server_outcomes": [
+          "Reproduce a reviewed interaction rule through a bounded repertoire in separate hostile encounters.",
+          "Demonstrate an authentic counter to the replica and discard an observation invalidated by current source policy.",
+          "Finish with no duplicated ownership, fragments, mastery, resources or unresolved recursive descendants."
+        ]
+      },
+      "complete_interaction_rule": "Replicate one reviewed interaction rule rather than copying an Authority or an ownership record. One-use provenance, original weaknesses and conserved allocation persist.",
+      "visual_contract": "A mirrored pattern displays its source facet and breaks after its permitted replay; rejected facets remain visibly closed.",
+      "receipt_requirements": [
+        "Stable server-owned encounter and event IDs",
+        "Exact typed participants, source ability and native policy revision",
+        "Bounded evidence counts, finite windows, useful outcomes and anti-replay checks",
+        "No client, item-possession, idle-cast or test-fixture claim can grant Authority"
+      ],
+      "grant_api_implemented": false
+    }
   }
 }

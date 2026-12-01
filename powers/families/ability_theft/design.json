@@ -134,6 +134,44 @@
           "Player-exclusive/unique/Authority/source-cap restrictions apply continuously"
         ]
       }
-    ]
+    ],
+    "authority_content": {
+      "status": "content_authored_runtime_pending_shared_authority_owner",
+      "shared_dependencies": [
+        "lead fragment custody/attunement/consumption ledger",
+        "SPAT-006 server-observed trial facts and replay prevention"
+      ],
+      "prerequisites": [
+        "Existing world availability and typed ownership admission",
+        "Earned individual Transcendence",
+        "Eligible compatible fragment attunement recorded by the shared owner",
+        "Separate NPC Partial/Complete access policy; human X ceiling and unique player System remain independent"
+      ],
+      "partial_trial": {
+        "name": "A Single Lawful Seizure",
+        "required_server_outcomes": [
+          "Win one server-observed eligible hostile expression contest while preserving the original typed owner.",
+          "Use the one-use echo within its real native source and recipient restrictions.",
+          "Release an invalidated acquisition; the original owner recovers that expression and retains every learned skill."
+        ]
+      },
+      "complete_trial": {
+        "name": "The Empty Hand",
+        "required_server_outcomes": [
+          "Complete distinct contested encounters with two eligible sources and a real expression counter.",
+          "Reject an offered unique, exclusive or Authority expression when present policy forbids borrowing.",
+          "End with zero orphan denials or captured allocations; custody of a fragment is not a trial result."
+        ]
+      },
+      "complete_interaction_rule": "Change one explicitly authored acquisition permission only through the shared trial owner. Original identity, uniqueness, exclusivity and source mastery remain controlling.",
+      "visual_contract": "A seized expression aperture fractures on resistance, invalid provenance, expiry or lawful release.",
+      "receipt_requirements": [
+        "Stable server-owned encounter and event IDs",
+        "Exact typed participants, source ability and native policy revision",
+        "Bounded evidence counts, finite windows, useful outcomes and anti-replay checks",
+        "No client, item-possession, idle-cast or test-fixture claim can grant Authority"
+      ],
+      "grant_api_implemented": false
+    }
   }
 }

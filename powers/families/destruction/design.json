@@ -105,6 +105,44 @@
           "No cross-lane implementation edits"
         ]
       }
-    ]
+    ],
+    "authority_content": {
+      "status": "content_authored_runtime_pending_shared_authority_owner",
+      "shared_dependencies": [
+        "lead fragment custody/attunement/consumption ledger",
+        "SPAT-006 server-observed trial facts and replay prevention"
+      ],
+      "prerequisites": [
+        "Existing world availability and typed ownership admission",
+        "Earned individual Transcendence",
+        "Eligible compatible fragment attunement recorded by the shared owner",
+        "Separate NPC Partial/Complete access policy; human X ceiling and unique player System remain independent"
+      ],
+      "partial_trial": {
+        "name": "One Hostile Dependency",
+        "required_server_outcomes": [
+          "Identify and sever an explicitly counterable temporary hostile dependency through its native owner.",
+          "Preserve nearby protected participants, friendly constructs, permanent entities and all terrain.",
+          "Accept resistance, occlusion or an unsupported category as a failed sever rather than deleting the entity."
+        ]
+      },
+      "complete_trial": {
+        "name": "The Quiet Unmaking",
+        "required_server_outcomes": [
+          "Remove one authored hostile dependency while its parent hunter or boss remains alive and owned.",
+          "Confront mixed protected and hostile expressions and isolate only the eligible finite token.",
+          "Reject repeated sever receipts; the original owner cleans up once with no duplicate rewards or refunds."
+        ]
+      },
+      "complete_interaction_rule": "Sever one reviewed hostile dependency rather than erasing arbitrary entities, inventories, world ownership or save records. Resistant categories and visible counter windows remain effective.",
+      "visual_contract": "Only the eligible dependency develops a fracture; spared surfaces retain a readable uninterrupted outline.",
+      "receipt_requirements": [
+        "Stable server-owned encounter and event IDs",
+        "Exact typed participants, source ability and native policy revision",
+        "Bounded evidence counts, finite windows, useful outcomes and anti-replay checks",
+        "No client, item-possession, idle-cast or test-fixture claim can grant Authority"
+      ],
+      "grant_api_implemented": false
+    }
   }
 }

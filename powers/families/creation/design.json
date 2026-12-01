@@ -129,6 +129,44 @@
           "No cross-lane implementation edits"
         ]
       }
-    ]
+    ],
+    "authority_content": {
+      "status": "content_authored_runtime_pending_shared_authority_owner",
+      "shared_dependencies": [
+        "lead fragment custody/attunement/consumption ledger",
+        "SPAT-006 server-observed trial facts and replay prevention"
+      ],
+      "prerequisites": [
+        "Existing world availability and typed ownership admission",
+        "Earned individual Transcendence",
+        "Eligible compatible fragment attunement recorded by the shared owner",
+        "Separate NPC Partial/Complete access policy; human X ceiling and unique player System remain independent"
+      ],
+      "partial_trial": {
+        "name": "The Conserved Workshop",
+        "required_server_outcomes": [
+          "Allocate authored cover, utility and support functions within one finite shared construct budget.",
+          "Repurpose one active blueprint by retiring its previous function before admitting the replacement.",
+          "Repair genuinely damaged native gear without copying the item or creating a saleable material."
+        ]
+      },
+      "complete_trial": {
+        "name": "A Function Rewritten",
+        "required_server_outcomes": [
+          "Change a lawful construct function during a contested encounter while retaining explicit source ownership.",
+          "Lose or retire a construct and demonstrate that repeated retirement cannot duplicate allocation or refund paid work.",
+          "Finish with no persistent items, currency, crafting output, unpaid upkeep or surviving temporary constructs."
+        ]
+      },
+      "complete_interaction_rule": "Change an authored blueprint's lawful function with conserved allocation and ordinary native costs. The shared inventory, crafting, economy and permanent terrain owners remain authoritative.",
+      "visual_contract": "Visible blueprint slots collapse before replacement geometry assembles; retired functions have no collidable or usable duplicate.",
+      "receipt_requirements": [
+        "Stable server-owned encounter and event IDs",
+        "Exact typed participants, source ability and native policy revision",
+        "Bounded evidence counts, finite windows, useful outcomes and anti-replay checks",
+        "No client, item-possession, idle-cast or test-fixture claim can grant Authority"
+      ],
+      "grant_api_implemented": false
+    }
   }
 }

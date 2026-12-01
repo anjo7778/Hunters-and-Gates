@@ -117,6 +117,44 @@
           "No cross-lane implementation edits"
         ]
       }
-    ]
+    ],
+    "authority_content": {
+      "status": "content_authored_runtime_pending_shared_authority_owner",
+      "shared_dependencies": [
+        "lead fragment custody/attunement/consumption ledger",
+        "SPAT-006 server-observed trial facts and replay prevention"
+      ],
+      "prerequisites": [
+        "Existing world availability and typed ownership admission",
+        "Earned individual Transcendence",
+        "Eligible compatible fragment attunement recorded by the shared owner",
+        "Separate NPC Partial/Complete access policy; human X ceiling and unique player System remain independent"
+      ],
+      "partial_trial": {
+        "name": "A Boundary Kept",
+        "required_server_outcomes": [
+          "Stabilize an eligible willing ally after a real hostile wound while identity and native agency remain intact.",
+          "Maintain separately permitted hostile restraint and allied protection links within the shared finite allocation.",
+          "Sever one dangerous eligible hostile link without releasing or stealing another source's beneficial state."
+        ]
+      },
+      "complete_trial": {
+        "name": "The Sovereign Boundary",
+        "required_server_outcomes": [
+          "Protect a consenting participant from one reviewed interaction category in a real rescue encounter.",
+          "Face a resistant or cleansing opponent and retire a link when consent, sight, range or policy fails.",
+          "Return every participant to native ownership with no copied souls, permanent controls or resurrection claims."
+        ]
+      },
+      "complete_interaction_rule": "Redirect only explicitly eligible soul-boundary interactions under one authored finite rule. No personality, player choice, System, identity or permanent life state is rewritten.",
+      "visual_contract": "Hostile restraint and allied protection have different link silhouettes; a sever point goes dark as that allocation ends.",
+      "receipt_requirements": [
+        "Stable server-owned encounter and event IDs",
+        "Exact typed participants, source ability and native policy revision",
+        "Bounded evidence counts, finite windows, useful outcomes and anti-replay checks",
+        "No client, item-possession, idle-cast or test-fixture claim can grant Authority"
+      ],
+      "grant_api_implemented": false
+    }
   }
 }

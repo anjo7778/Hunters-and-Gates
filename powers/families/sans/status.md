@@ -125,3 +125,38 @@ beam source is downloaded/inspected but needs a bounded Minecraft adaptation.
 Parkurp/Pagodnik attribution-licensed skulls are preview/API candidates behind
 official authenticated archive access. Pipann's current FBX terms remain
 unverified. None is falsely marked imported, superior in Minecraft or complete.
+
+### Isolated HD visual acceptance and compatible update work
+
+The combined isolated visual source `f34c67f30dd005a9348ebc557c3a8d06b0dd264e`
+compiles all four source sets and passes 211 JVM, 450 full native and 248
+absent-Society native tests, with 78 asset records/notices. It includes the
+Pagodnik skull/jaw and source-preserving LODs, rounded KayKit bones and the
+bounded pend00 beam adaptation. These assets are not yet integrated into this
+branch's runtime or a released JAR.
+
+The first full-detail skull source passed its full rendered client, but 32/64
+full-detail skulls were too expensive. The later combined client correctly
+failed a new test assertion that wrongly required exactly one hero mesh even
+when every small formation fit the triangle budget; that failure is retained.
+The corrected assertion keeps all admitted-node, real-draw and budget checks.
+
+Actual classic-palette close previews then confirmed a separate quality issue:
+the thin beam core was overwhelmed by the legacy BLASTER particle stream.
+Cosmetic refinement is in progress: remove only redundant BLASTER particles and
+strengthen the Sans core within the existing native hit allowance, preserving
+other powers' beam rendering. Clear bone-cap/shaft frames, final rendered-client
+verification and formation performance remain pending. An emitted mesh or passed
+native cast is not final visual acceptance.
+
+A compatible alpha.3-based visual adapter is being prepared independently from
+the verified facing-hotfix source, with the old engine/entity/caps/save rules
+preserved. Its first candidate uses a documented classic presentation default;
+it does not import the newer saved appearance system or formation engine. Asset
+verification, compilation, native/client/reload and native-cap performance tests
+must pass before it is offered as a new visual update. The already delivered
+alpha.4 facing test JAR is separate and contains none of this new art.
+
+Osteoforge/native equipment, the conditional original Wukong port, true
+Authority/fusion and full-family acceptance remain unfinished. No installed
+instance, main branch or Test Studio/release pin is changed by these candidates.

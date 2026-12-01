@@ -5,11 +5,11 @@
   "ranks": [
     "S"
   ],
-  "structure": "huntersgates:gates/ore_gallery",
+  "structure": "huntersgates:gates/aetherium_vault",
   "size": [
-    15,
-    7,
-    13
+    29,
+    13,
+    27
   ],
   "origin": [
     0,
@@ -34,9 +34,9 @@
         1
       ],
       "max": [
-        13,
-        5,
-        11
+        27,
+        11,
+        25
       ]
     }
   ],
@@ -46,18 +46,18 @@
       "id": "arrival",
       "type": "player_start",
       "position": [
-        7,
+        14,
         1,
-        1
+        2
       ]
     },
     {
       "id": "return",
       "type": "return_portal",
       "position": [
-        7,
+        14,
         1,
-        11
+        25
       ]
     },
     {
@@ -65,9 +65,9 @@
       "type": "mob_spawn",
       "group": "guards",
       "position": [
-        5,
+        10,
         1,
-        5
+        13
       ]
     },
     {
@@ -75,9 +75,9 @@
       "type": "mob_spawn",
       "group": "guards",
       "position": [
-        9,
+        18,
         1,
-        5
+        13
       ]
     },
     {
@@ -85,9 +85,9 @@
       "type": "boss_spawn",
       "group": "guardian",
       "position": [
-        7,
+        14,
         1,
-        9
+        22
       ]
     }
   ],

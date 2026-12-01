@@ -5,11 +5,11 @@
   "ranks": [
     "C"
   ],
-  "structure": "huntersgates:gates/ore_gallery",
+  "structure": "huntersgates:gates/mithril_crypt",
   "size": [
-    15,
-    7,
-    13
+    19,
+    9,
+    19
   ],
   "origin": [
     0,
@@ -34,9 +34,9 @@
         1
       ],
       "max": [
-        13,
-        5,
-        11
+        17,
+        7,
+        17
       ]
     }
   ],
@@ -46,18 +46,18 @@
       "id": "arrival",
       "type": "player_start",
       "position": [
-        7,
+        9,
         1,
-        1
+        2
       ]
     },
     {
       "id": "return",
       "type": "return_portal",
       "position": [
-        7,
+        9,
         1,
-        11
+        17
       ]
     },
     {
@@ -65,9 +65,9 @@
       "type": "mob_spawn",
       "group": "guards",
       "position": [
-        5,
+        6,
         1,
-        5
+        9
       ]
     },
     {
@@ -75,9 +75,9 @@
       "type": "mob_spawn",
       "group": "guards",
       "position": [
-        9,
+        12,
         1,
-        5
+        9
       ]
     },
     {
@@ -85,9 +85,9 @@
       "type": "boss_spawn",
       "group": "guardian",
       "position": [
-        7,
+        9,
         1,
-        9
+        14
       ]
     }
   ],

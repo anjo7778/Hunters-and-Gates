@@ -5,11 +5,11 @@
   "ranks": [
     "B"
   ],
-  "structure": "huntersgates:gates/ore_gallery",
+  "structure": "huntersgates:gates/adamantite_vault",
   "size": [
-    15,
-    7,
-    13
+    23,
+    11,
+    21
   ],
   "origin": [
     0,
@@ -34,9 +34,9 @@
         1
       ],
       "max": [
-        13,
-        5,
-        11
+        21,
+        9,
+        19
       ]
     }
   ],
@@ -46,18 +46,18 @@
       "id": "arrival",
       "type": "player_start",
       "position": [
-        7,
+        11,
         1,
-        1
+        2
       ]
     },
     {
       "id": "return",
       "type": "return_portal",
       "position": [
-        7,
+        11,
         1,
-        11
+        19
       ]
     },
     {
@@ -65,9 +65,9 @@
       "type": "mob_spawn",
       "group": "guards",
       "position": [
-        5,
+        8,
         1,
-        5
+        10
       ]
     },
     {
@@ -75,9 +75,9 @@
       "type": "mob_spawn",
       "group": "guards",
       "position": [
-        9,
+        14,
         1,
-        5
+        10
       ]
     },
     {
@@ -85,9 +85,9 @@
       "type": "boss_spawn",
       "group": "guardian",
       "position": [
-        7,
+        11,
         1,
-        9
+        16
       ]
     }
   ],

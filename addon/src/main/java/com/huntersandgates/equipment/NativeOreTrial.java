@@ -21,14 +21,15 @@ public final class NativeOreTrial {
     public static final int THREAT=2;
     public record Trial(ResourceLocation dungeon,ResourceLocation dimension,ProceduralDungeonRank rank,
                         int threat,int level,ResourceLocation normalPool,ResourceLocation bossPool,
-                        ResourceLocation normalEntity,ResourceLocation bossEntity){}
+                        ResourceLocation normalEntity,ResourceLocation bossEntity,NativeMineGallery.Layout layout){}
     private static Trial trial(String id,ProceduralDungeonRank rank,int threat,int level,
                                String normalPool,String bossPool,String normalEntity,String bossEntity){
         return new Trial(ResourceLocation.fromNamespaceAndPath("huntersgates",id),
             ResourceLocation.fromNamespaceAndPath("sololeveling","dungeon_dimension_"+rank.name().toLowerCase(Locale.ROOT)),
             rank,threat,level,ResourceLocation.fromNamespaceAndPath("huntersgates",normalPool),
             ResourceLocation.fromNamespaceAndPath("huntersgates",bossPool),
-            ResourceLocation.parse(normalEntity),ResourceLocation.parse(bossEntity));
+            ResourceLocation.parse(normalEntity),ResourceLocation.parse(bossEntity),
+            NativeMineGallery.findLayout(ResourceLocation.fromNamespaceAndPath("huntersgates","gates/"+id.replace("_trial",""))).orElseThrow());
     }
     private static final List<Trial> TRIALS=List.of(
         trial("ore_gallery_trial",ProceduralDungeonRank.D,2,2,"ore_gallery/slimes","ore_gallery/orc_guard","huntersgates:green_slime","huntersgates:orc_warrior"),
@@ -49,8 +50,8 @@ public final class NativeOreTrial {
         if(definition==null||definition.formatVersion()!=3
             ||definition.kind()!=DungeonDataTypes.DungeonKind.PRESET
             ||!definition.allowedRanks().equals(Set.of(trial.rank()))
-            ||!definition.structure().filter(NativeMineGallery.TEMPLATE::equals).isPresent()
-            ||!definition.size().filter(s->s.x()==15&&s.y()==7&&s.z()==13).isPresent()
+            ||!definition.structure().filter(trial.layout().template()::equals).isPresent()
+            ||!definition.size().filter(s->s.x()==trial.layout().size().getX()&&s.y()==trial.layout().size().getY()&&s.z()==trial.layout().size().getZ()).isPresent()
             ||definition.encounters().size()!=1||definition.markers().size()!=5)return false;
         var encounter=definition.encounters().getFirst();
         if(!encounter.triggerRegion().filter("gallery"::equals).isPresent()||encounter.waves().size()!=2)return false;
@@ -75,7 +76,7 @@ public final class NativeOreTrial {
             var instance=DungeonInstanceSavedData.get(level).getInstance(result.instanceId()).orElse(null);
             if(instance==null||!trial.dungeon().equals(instance.dungeonId())
                 ||instance.participants().isEmpty()||result.roomCount()!=1)return;
-            var placement=NativeMineGallery.afterGeneration(level,result,trial.threat());
+            var placement=NativeMineGallery.afterGeneration(level,result,trial.threat(),trial.layout().template());
             if(placement.status()!=GateDepositService.Status.PLACED&&placement.status()!=GateDepositService.Status.REPLAY)
                 LogUtils.getLogger().warn("Hunters & Gates {} trial {} deposit skipped: {}",trial.rank(),result.instanceId(),placement.status());
             else LogUtils.getLogger().info("HG_PHASE6_NATIVE_TRIAL instance={} status={} placed={} rank={}",

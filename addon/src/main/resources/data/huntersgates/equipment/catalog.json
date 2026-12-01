@@ -1332,7 +1332,7 @@
       "native_threat": 3,
       "dimension": "sololeveling:dungeon_dimension_c",
       "effective_level": 12,
-      "structure": "huntersgates:gates/ore_gallery",
+      "structure": "huntersgates:gates/mithril_crypt",
       "normal_entity": "sololeveling:skeleton_warrior",
       "boss_entity": "sololeveling:skeleton_brute",
       "deposits": [
@@ -1345,7 +1345,13 @@
           "count": 6
         }
       ],
-      "status": "native_definition_and_automatic_generation_pending_verification"
+      "status": "native_definition_and_automatic_generation_pending_verification",
+      "structure_size": [
+        19,
+        9,
+        19
+      ],
+      "layout_status": "original_distinct_structure_pending_verification"
     },
     {
       "id": "huntersgates:adamantite_vault_trial",
@@ -1353,7 +1359,7 @@
       "native_threat": 4,
       "dimension": "sololeveling:dungeon_dimension_b",
       "effective_level": 25,
-      "structure": "huntersgates:gates/ore_gallery",
+      "structure": "huntersgates:gates/adamantite_vault",
       "normal_entity": "sololeveling:mini_gem_golem",
       "boss_entity": "sololeveling:gem_golem",
       "deposits": [
@@ -1366,7 +1372,13 @@
           "count": 8
         }
       ],
-      "status": "native_definition_and_automatic_generation_pending_verification"
+      "status": "native_definition_and_automatic_generation_pending_verification",
+      "structure_size": [
+        23,
+        11,
+        21
+      ],
+      "layout_status": "original_distinct_structure_pending_verification"
     },
     {
       "id": "huntersgates:orichalcum_den_trial",
@@ -1374,7 +1386,7 @@
       "native_threat": 5,
       "dimension": "sololeveling:dungeon_dimension_a",
       "effective_level": 45,
-      "structure": "huntersgates:gates/ore_gallery",
+      "structure": "huntersgates:gates/orichalcum_den",
       "normal_entity": "huntersgates:orc_warrior",
       "boss_entity": "huntersgates:young_dragon",
       "deposits": [
@@ -1387,7 +1399,13 @@
           "count": 10
         }
       ],
-      "status": "native_definition_and_automatic_generation_pending_verification"
+      "status": "native_definition_and_automatic_generation_pending_verification",
+      "structure_size": [
+        27,
+        15,
+        25
+      ],
+      "layout_status": "original_distinct_structure_pending_verification"
     },
     {
       "id": "huntersgates:aetherium_vault_trial",
@@ -1395,7 +1413,7 @@
       "native_threat": 6,
       "dimension": "sololeveling:dungeon_dimension_s",
       "effective_level": 70,
-      "structure": "huntersgates:gates/ore_gallery",
+      "structure": "huntersgates:gates/aetherium_vault",
       "normal_entity": "sololeveling:demon_knight",
       "boss_entity": "sololeveling:cerberus",
       "deposits": [
@@ -1408,7 +1426,13 @@
           "count": 10
         }
       ],
-      "status": "native_definition_and_automatic_generation_pending_verification"
+      "status": "native_definition_and_automatic_generation_pending_verification",
+      "structure_size": [
+        29,
+        13,
+        27
+      ],
+      "layout_status": "original_distinct_structure_pending_verification"
     }
   ]
 }

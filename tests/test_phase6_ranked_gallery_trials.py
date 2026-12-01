@@ -6,6 +6,8 @@ ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"addon/src/main/resources/data/huntersgates"
 sys.path.insert(0,str(ROOT/"tools"))
 import create_phase6_mine_gallery as gallery
+import create_phase6_ranked_galleries as ranked
+import gzip
 
 class RankedGalleryTrialsTests(unittest.TestCase):
     def test_ranked_trials_are_bounded_and_use_existing_native_owners(self):
@@ -21,20 +23,35 @@ class RankedGalleryTrialsTests(unittest.TestCase):
         self.assertEqual([t["rank"] for t in trials],list(expected))
         self.assertEqual(len({t["id"] for t in trials}),5)
         self.assertEqual([t["native_threat"] for t in trials],[2,3,4,5,6])
-        states=dict(gallery.blocks())
         for trial in trials:
             rank=trial["rank"]
+            if rank=="D":
+                states=dict(gallery.blocks()); size=gallery.SIZE; cells=gallery.CELLS
+            else:
+                states=dict(ranked.blocks(rank)); size=ranked.LAYOUTS[rank]["size"]; cells=ranked.cells(rank)
+                nbt=DATA/"structure/gates"/(ranked.LAYOUTS[rank]["name"]+".nbt")
+                self.assertEqual(gzip.decompress(nbt.read_bytes()),ranked.structure_bytes(rank))
+                self.assertEqual(len(states),size[0]*size[1]*size[2])
+                self.assertEqual(trial["structure_size"],list(size))
+                self.assertEqual(len(set(cells)),32)
+                for x,y,z in cells:
+                    self.assertIn(states[(x,y,z)],(1,2))
+                    self.assertEqual(states[(x+1 if x==2 else x-1,y,z)],0)
+                for x in range(size[0]):
+                    for z in range(size[2]):
+                        self.assertNotEqual(states[(x,0,z)],0)
+                        self.assertNotEqual(states[(x,size[1]-1,z)],0)
             d=json.loads((DATA/"slr/dungeons"/(trial["id"].split(":")[1]+".json")).read_text())
             self.assertEqual(d["ranks"],[rank])
             self.assertEqual(d["format_version"],3)
             self.assertEqual(d["generation"],"preset")
-            self.assertEqual(d["size"],list(gallery.SIZE))
+            self.assertEqual(d["size"],list(size))
             self.assertEqual(d["structure"],trial["structure"])
             self.assertEqual(d["level"],trial["effective_level"])
             self.assertEqual(trial["dimension"],"sololeveling:dungeon_dimension_"+rank.lower())
             self.assertEqual(trial["deposits"],[{"ore":"huntersgates:"+metal+"_ore","count":count}
                 for metal,count in expected[rank].items()])
-            self.assertLessEqual(sum(expected[rank].values()),len(gallery.CELLS))
+            self.assertLessEqual(sum(expected[rank].values()),len(cells))
             self.assertEqual(len(d["encounters"]),1)
             self.assertEqual(d["encounters"][0]["trigger_region"],"gallery")
             waves=d["encounters"][0]["waves"]
@@ -43,7 +60,7 @@ class RankedGalleryTrialsTests(unittest.TestCase):
             self.assertEqual(waves[1]["delay_ticks"],20)
             for marker in d["markers"]:
                 p=tuple(marker["position"])
-                self.assertNotIn(p,gallery.CELLS)
+                self.assertNotIn(p,cells)
                 self.assertEqual(states[p],0)
                 self.assertEqual(states[(p[0],p[1]+1,p[2])],0)
             for wave,entity in zip(waves,(trial["normal_entity"],trial["boss_entity"])):

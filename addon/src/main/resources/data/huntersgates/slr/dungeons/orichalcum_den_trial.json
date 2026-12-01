@@ -5,11 +5,11 @@
   "ranks": [
     "A"
   ],
-  "structure": "huntersgates:gates/ore_gallery",
+  "structure": "huntersgates:gates/orichalcum_den",
   "size": [
+    27,
     15,
-    7,
-    13
+    25
   ],
   "origin": [
     0,
@@ -34,9 +34,9 @@
         1
       ],
       "max": [
+        25,
         13,
-        5,
-        11
+        23
       ]
     }
   ],
@@ -46,18 +46,18 @@
       "id": "arrival",
       "type": "player_start",
       "position": [
-        7,
+        13,
         1,
-        1
+        2
       ]
     },
     {
       "id": "return",
       "type": "return_portal",
       "position": [
-        7,
+        13,
         1,
-        11
+        23
       ]
     },
     {
@@ -65,9 +65,9 @@
       "type": "mob_spawn",
       "group": "guards",
       "position": [
-        5,
+        9,
         1,
-        5
+        12
       ]
     },
     {
@@ -75,9 +75,9 @@
       "type": "mob_spawn",
       "group": "guards",
       "position": [
-        9,
+        17,
         1,
-        5
+        12
       ]
     },
     {
@@ -85,9 +85,9 @@
       "type": "boss_spawn",
       "group": "guardian",
       "position": [
-        7,
+        13,
         1,
-        9
+        20
       ]
     }
   ],

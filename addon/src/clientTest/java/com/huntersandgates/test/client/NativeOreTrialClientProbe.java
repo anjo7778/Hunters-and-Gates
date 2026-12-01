@@ -48,8 +48,10 @@ public final class NativeOreTrialClientProbe {
         try{
             int cx=site.getX()>>4,cz=site.getZ()>>4;
             // Test-only preparation. The production hook never loads chunks.
-            for(int x=-1;x<=2;x++)for(int z=-1;z<=2;z++)level.getChunk(cx+x,cz+z);
-            for(BlockPos mutable:BlockPos.betweenClosed(site.offset(-2,-2,-2),site.offset(16,8,14))){
+            var size=trial.layout().size();
+            int lastX=(site.getX()+size.getX()+1)>>4,lastZ=(site.getZ()+size.getZ()+1)>>4;
+            for(int x=cx-1;x<=lastX+1;x++)for(int z=cz-1;z<=lastZ+1;z++)level.getChunk(x,z);
+            for(BlockPos mutable:BlockPos.betweenClosed(site.offset(-2,-2,-2),site.offset(size.getX()+1,size.getY()+1,size.getZ()+1))){
                 var p=mutable.immutable();
                 check(level.getBlockEntity(p)==null,"Disposable site is clear");
                 prior.put(p,level.getBlockState(p));
@@ -70,7 +72,10 @@ public final class NativeOreTrialClientProbe {
                 &&first.sequenceOrder()==0&&last.sequenceOrder()==1&&last.delayTicks()==20
                 &&first.triggerBounds().isPresent()&&trial.normalPool().equals(first.poolId())
                 &&trial.bossPool().equals(last.poolId()),"Actual native saved wave sequence and intended pools");
-            var authored=NativeMineGallery.resolve(level,instance.rooms().getFirst()).orElseThrow();
+            var room=instance.rooms().getFirst();
+            check(room.structureId().equals(trial.layout().template()),"Exact rank-specific authored template");
+            var authored=NativeMineGallery.resolve(level,room).orElseThrow();
+            check(authored.cells().size()==32,"Exact authored ore faces");
             var expected=new EnumMap<GateDepositPlan.Metal,Integer>(GateDepositPlan.Metal.class);
             for(var quota:GateDepositPlan.quotas(trial.threat()))expected.put(quota.metal(),quota.count());
             var oreCounts=new LinkedHashMap<String,Integer>();
@@ -114,6 +119,7 @@ public final class NativeOreTrialClientProbe {
             return Map.ofEntries(
                 Map.entry("definition",trial.dungeon().toString()),Map.entry("dimension",trial.dimension().toString()),
                 Map.entry("native_generator",true),Map.entry("rank",trial.rank().name()),Map.entry("native_rank",trial.threat()),
+                Map.entry("template",trial.layout().template().toString()),Map.entry("structure_size",List.of(size.getX(),size.getY(),size.getZ())),
                 Map.entry("effective_level",result.effectiveLevel()),Map.entry("encounters",2),Map.entry("spawn_markers",3),
                 Map.entry("automatic_ore_blocks",total),Map.entry("ore_counts",Map.copyOf(oreCounts)),
                 Map.entry("native_loot_types_checked",extracted.size()),Map.entry("no_refill",true),Map.entry("actual_portal_entry",false));

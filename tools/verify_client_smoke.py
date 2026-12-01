@@ -15,6 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/client-test-world"
 EVIDENCE = CLIENT / "client-evidence"
 REQUIRED = {"bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected", "npc_gaster_blaster"}
+SETTINGS_PAGES = {"settings_creation": "MASTERY", "settings_availability": "AVAILABILITY",
+                  "settings_awakening": "AWAKENING", "settings_mastery": "MASTERY", "settings_conflict": "AWAKENING"}
+REQUIRED |= SETTINGS_PAGES.keys()
 
 
 def collect(client=CLIENT, evidence=EVIDENCE):
@@ -68,6 +71,11 @@ def verify(evidence=EVIDENCE, expected=None):
         "native NPC growth saved with native profile", "native NPC growth survives actual reconnect",
         "native NPC casts through existing combat AI", "native NPC beam damages target with native fatigue cost",
         "native NPC family and cooldown survive actual reconnect",
+        "creation power draft reaches the real server", "open world settings through pause entry",
+        "planned power settings remain locked", "unapplied settings never change the server",
+        "stale settings response preserves the unsaved draft", "stale payload cannot overwrite current world settings",
+        "explicit settings reload adopts current revision", "owner payload commits the displayed world settings",
+        "world power settings survive actual reconnect",
     }
     if not required_checks.issubset(result.get("checks", [])):
         raise ValueError("Rendered client evidence is missing a required behavior check.")
@@ -103,6 +111,28 @@ def verify(evidence=EVIDENCE, expected=None):
             or not 0 < beam_length <= 64
             or capture.get("construct_uuid") != construct_id):
         raise ValueError("Missing native NPC damage, resource cost, or matching rendered cast evidence.")
+    settings = result.get("world_settings", {})
+    flags = ("creation_handoff", "owner_authorized", "planned_locked", "stale_rejected",
+             "draft_preserved", "owner_packet_apply", "save_rejoin_verified",
+             "selected_start_applied", "unique_owner_claim", "unique_competitor_rejected")
+    revisions = [settings.get(name) for name in ("base_revision", "conflict_revision", "applied_revision", "saved_revision", "reconnected_revision")]
+    if (any(settings.get(flag) is not True for flag in flags)
+            or settings.get("pages") != ["AVAILABILITY", "AWAKENING", "MASTERY"]
+            or settings.get("creation_mastery_mode") != "RESTRICTED"
+            or settings.get("applied_mastery_mode") != "BALANCED"
+            or settings.get("creation_start_family") != "sans"
+            or any(type(value) is not int or value < 0 for value in revisions)
+            or not revisions[0] < revisions[1] < revisions[2] <= revisions[3] <= revisions[4]):
+        raise ValueError("Missing authoritative world settings, conflict, or save/rejoin evidence.")
+    for name, page in SETTINGS_PAGES.items():
+        capture = screenshots[name]
+        if (capture.get("screen") != "huntersgates_settings" or capture.get("page") != page
+                or capture.get("creation") is not (name == "settings_creation")
+                or capture.get("construct_kind") != -2):
+            raise ValueError("World settings evidence must capture each actual native screen page.")
+    if (screenshots["settings_creation"].get("result_status") != "draft_applied"
+            or screenshots["settings_conflict"].get("result_status") != "conflict"):
+        raise ValueError("World settings frames are missing the committed creation draft or rejected stale edit.")
     return result
 
 
@@ -113,7 +143,7 @@ def main():
     collect()
     if not args.collect_only:
         result = verify()
-        print(f"Rendered client passed {len(result['checks'])} steps; player powers, a native NPC cast, and reconnect have current frame evidence.")
+        print(f"Rendered client passed {len(result['checks'])} steps; world settings, player powers, a native NPC cast, and reconnect have current frame evidence.")
 
 
 if __name__ == "__main__":

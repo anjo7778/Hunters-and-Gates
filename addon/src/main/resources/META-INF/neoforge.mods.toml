@@ -12,6 +12,9 @@ description='''Hunter awakening families and native System abilities for the Hun
 [[mixins]]
 config="huntersgates.society.mixins.json"
 
+[[mixins]]
+config="huntersgates.client.mixins.json"
+
 [[dependencies.huntersgates]]
 modId="hunter_society"
 type="optional"

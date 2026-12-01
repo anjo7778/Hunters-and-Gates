@@ -1,5 +1,7 @@
 # Hunters & Gates
 
+World power settings and NPC mastery are implemented in the current source candidate: see the [policy/settings contract](docs/POWER_POLICY.md) for creation/ESC controls, ownership, awakening odds and preserved earned stages. The active pack remains `0.3.0-alpha.1` until release promotion.
+
 ## Managed hunter powers alpha
 
 The gameplay addon is in [`addon/`](addon/): **0.3.0-alpha.1**, for the exact

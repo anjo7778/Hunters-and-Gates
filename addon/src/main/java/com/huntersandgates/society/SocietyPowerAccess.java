@@ -2,6 +2,7 @@ package com.huntersandgates.society;
 
 import com.huntersandgates.platform.HumanPotential;
 import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.power.PowerFamily;
 import java.util.Optional;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,6 +26,12 @@ public final class SocietyPowerAccess {
     }
     public static boolean eligible(HunterEntity hunter) {
         return loaded() && NativeSocietyPowerBridge.eligible(hunter);
+    }
+    public static Optional<PowerMastery> mastery(HunterEntity hunter) {
+        return loaded() ? NativeSocietyPowerBridge.mastery(hunter) : Optional.empty();
+    }
+    public static boolean canUseAbility(HunterEntity hunter, PowerCatalog.Ability ability) {
+        return loaded() && NativeSocietyPowerBridge.canUseAbility(hunter, ability);
     }
     public static boolean validTarget(HunterEntity hunter, LivingEntity target) {
         return loaded() && NativeSocietyPowerBridge.validTarget(hunter, target);

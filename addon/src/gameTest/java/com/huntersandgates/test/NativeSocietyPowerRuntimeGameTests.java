@@ -34,6 +34,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -62,8 +63,7 @@ public final class NativeSocietyPowerRuntimeGameTests {
             try {
                 for (String id : List.of("bone_barrage", "gaster_blaster", "spirit_arsenal")) {
                     var ability = PowerCatalog.get().abilities().get(id);
-                    NativePowerStorage.setState(fixture.hunter, new NativePowerState(
-                            fixture.profile.hunterId, ability.family(), 0, Map.of()));
+                    setFixtureFamily(fixture, ability.family());
                     var before = NativePowerStorage.state(fixture.hunter).orElseThrow();
                     int attempted = rejected.size();
                     helper.assertTrue(!PowerEngine.castNpc(fixture.hunter, ability),
@@ -99,8 +99,16 @@ public final class NativeSocietyPowerRuntimeGameTests {
             parameters.put("jumps", new JsonPrimitive(1));
             var single = new PowerCatalog.Step(original.type(), Map.copyOf(parameters));
 
-            helper.assertTrue(PowerRuntime.chain(fixture.hunter, single), "Managed chain executes against its native target");
-            helper.assertTrue(target.getHealth() < targetHealth && closer.getHealth() == closerHealth,
+            helper.assertTrue(!PowerRuntime.chain(fixture.hunter, single), "Unregistered NPC helper specifications cannot bypass ability admission");
+            var hits = new ArrayList<LivingEntity>();
+            Consumer<LivingIncomingDamageEvent> observe = event -> {
+                if(event.getSource().getEntity()==fixture.hunter)hits.add(event.getEntity());
+            };
+            NeoForge.EVENT_BUS.addListener(LivingIncomingDamageEvent.class, observe);
+            try {
+                helper.assertTrue(PowerRuntime.chain(fixture.hunter, original), "Managed chain executes against its native target");
+            } finally { NeoForge.EVENT_BUS.unregister(observe); }
+            helper.assertTrue(!hits.isEmpty() && hits.getFirst()==target && target.getHealth()<targetHealth,
                     "The primary target stays the native selected enemy, not the nearest enemy");
             helper.assertTrue(neutral.getHealth() == neutralHealth,
                     "A nearby neutral civilian/animal is not selected as an incidental power target");
@@ -162,11 +170,10 @@ public final class NativeSocietyPowerRuntimeGameTests {
             var movement = fixture.hunter.getAttribute(Attributes.MOVEMENT_SPEED);
             double originalMovement = movement.getValue();
             var buff = PowerCatalog.get().abilities().get("lightning_mantle").steps().getFirst();
-            helper.assertTrue(PowerRuntime.buff(fixture.hunter, "fixture_mantle", buff)
+            helper.assertTrue(PowerRuntime.buff(fixture.hunter, "lightning_mantle", buff)
                             && movement.getValue() > originalMovement,
                     "Managed hunter receives the temporary native attribute modifier");
-            NativePowerStorage.setState(fixture.hunter, new NativePowerState(
-                    fixture.profile.hunterId, PowerFamily.SANS.id(), 0, Map.of()));
+            setFixtureFamily(fixture, PowerFamily.SANS.id());
             PowerRuntime.tick(new ServerTickEvent.Post(() -> true, helper.getLevel().getServer()));
             helper.assertTrue(PowerRuntime.activeCount(fixture.hunter) == 0
                             && Math.abs(movement.getValue() - originalMovement) < .000001,
@@ -174,7 +181,18 @@ public final class NativeSocietyPowerRuntimeGameTests {
 
             LivingEntity target = fixture.track(helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(6, 2, 2)));
             fixture.hunter.setTarget(target);
-            helper.assertTrue(PowerRuntime.buff(fixture.hunter, "fixture_second_mantle", buff), "Second fixture effect begins");
+            helper.assertTrue(!PowerRuntime.buff(fixture.hunter, "lightning_mantle", buff), "Another family's buff cannot bypass its assigned family");
+            setFixtureFamily(fixture, PowerFamily.LIGHTNING.id());
+            helper.assertTrue(PowerRuntime.buff(fixture.hunter, "lightning_mantle", buff), "Second permitted fixture effect begins");
+            UUID buffSession = PowerCombat.castSession(fixture.hunter);
+            fixture.profile.status = HunterLifeStatus.RETIRED;
+            PowerCombat.npcTick(new EntityTickEvent.Post(fixture.hunter));
+            helper.assertTrue(PowerRuntime.activeCount(fixture.hunter)==0
+                            && !PowerCombat.isCurrentSession(fixture.hunter,buffSession)
+                            && Math.abs(movement.getValue()-originalMovement)<.000001,
+                    "Retirement removes its own timed modifiers and invalidates the session");
+            fixture.profile.status = HunterLifeStatus.ACTIVE;
+            setFixtureFamily(fixture, PowerFamily.SANS.id());
             helper.assertTrue(PowerEngine.execute(fixture.hunter, PowerCatalog.get().abilities().get("bone_barrage")),
                     "Constructs begin while the native character is active");
             UUID session = PowerCombat.castSession(fixture.hunter);
@@ -202,11 +220,11 @@ public final class NativeSocietyPowerRuntimeGameTests {
         profile.powerCeiling = 200;
         profile.power = 100;
         profile.potential = 50;
-        profile.level = 1;
+        profile.level = 41;
         var carrier = (NativeGrowthCarrier) (Object) profile;
         carrier.hg$setGrowth(NativeGrowthState.enroll(profile.hunterId, NpcGrowthProfile.HumanRank.E,
                 100, 200, 50, 0, 0, 0, 0));
-        carrier.hg$setPowers(new NativePowerState(profile.hunterId, family.id(), 0, Map.of()));
+        carrier.hg$setPowers(new NativePowerState(profile.hunterId, family.id(), 0, Map.of()).observeMastery(profile.level));
         data.putHunterProfile(profile);
         var hunter = (HunterEntity) SololevelingModEntities.HUNTER.get().create(helper.getLevel());
         if (hunter == null) throw new AssertionError("Missing native hunter entity type");
@@ -224,6 +242,13 @@ public final class NativeSocietyPowerRuntimeGameTests {
         helper.getLevel().addFreshEntity(hunter);
         helper.assertTrue(PowerCombat.eligible(hunter, family), "Fixture is an eligible native managed hunter");
         return new Fixture(data, profile, hunter, new ArrayList<>());
+    }
+
+    /** Deliberate fixture fabrication; production mutation cannot replace an assigned family. */
+    private static void setFixtureFamily(Fixture fixture,String family) {
+        var carrier = (NativeGrowthCarrier) (Object) fixture.profile;
+        carrier.hg$setPowers(new NativePowerState(fixture.profile.hunterId,family,0,Map.of())
+                .observeMastery(fixture.profile.level));
     }
 
     private record Fixture(HunterSocietySavedData data, SocietyHunterProfile profile,

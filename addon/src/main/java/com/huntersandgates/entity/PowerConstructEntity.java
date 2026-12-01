@@ -43,6 +43,8 @@ public final class PowerConstructEntity extends Entity implements software.berni
     private int slot;
     private Vec3 aim = new Vec3(0, 0, 1);
     private String familyId;
+    private String abilityId;
+    private boolean npcOwner;
     private int lifetime=70,chargeTicks=24,durationTicks=7,intervalTicks=7;
     private double beamRange=24,projectileSpeed=1.25;
 
@@ -55,9 +57,24 @@ public final class PowerConstructEntity extends Entity implements software.berni
         return create(owner,kind==SWORD?PowerFamily.SPIRIT_ARSENAL:PowerFamily.SANS,kind,position,aim,damage,slot);
     }
     public static PowerConstructEntity create(LivingEntity owner,PowerFamily family,int kind,Vec3 position,Vec3 aim,float damage,int slot) {
+        return create(owner,family,null,kind,position,aim,damage,slot);
+    }
+    public static PowerConstructEntity create(LivingEntity owner,PowerFamily family,String abilityId,int kind,Vec3 position,Vec3 aim,float damage,int slot) {
         PowerConstructEntity entity = new PowerConstructEntity(PowerEntities.CONSTRUCT.get(), owner.level());
         entity.familyId=family.id();
+        entity.abilityId=abilityId;
+        entity.npcOwner=owner instanceof net.solocraft.entity.HunterEntity;
         entity.ownerId = owner.getUUID();
+        if(owner instanceof net.solocraft.entity.HunterEntity){
+            var ability=abilityId==null?null:com.huntersandgates.platform.PowerCatalog.get().abilities().get(abilityId);
+            var operator=kind==BONE?com.huntersandgates.platform.PowerCatalog.Operator.PROJECTILE
+                    :kind==SWORD?com.huntersandgates.platform.PowerCatalog.Operator.FORMATION
+                    :com.huntersandgates.platform.PowerCatalog.Operator.BEAM;
+            if(!PowerCombat.canUseAbility(owner,abilityId)||ability==null||!ability.family().equals(family.id())
+                    ||ability.steps().stream().noneMatch(step->step.type()==operator)){
+                entity.discard();return entity;
+            }
+        }
         entity.castSession = PowerCombat.castSession(owner);
         PowerCombat.trackConstruct(owner,entity);
         entity.entityData.set(KIND, kind);
@@ -74,6 +91,13 @@ public final class PowerConstructEntity extends Entity implements software.berni
         return entity;
     }
     public PowerConstructEntity configure(com.huntersandgates.platform.PowerCatalog.Step spec) {
+        if(isRemoved())return this;
+        if(npcOwner){
+            Entity source=level() instanceof ServerLevel level&&ownerId!=null?level.getEntity(ownerId):null;
+            if(!(source instanceof LivingEntity actor)||!PowerCombat.canUseStep(actor,abilityId,spec)){
+                discard();return this;
+            }
+        }
         lifetime=spec.integer("lifetime",70);chargeTicks=spec.integer("charge_ticks",kind()==SWORD?16:24);
         durationTicks=spec.integer("duration_ticks",7);intervalTicks=spec.integer("interval_ticks",7);
         beamRange=spec.number("range",24);projectileSpeed=spec.number("speed",kind()==BONE?1.1:1.25);
@@ -92,6 +116,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
     public int kind() { return entityData.get(KIND); }
     public boolean flying() { return entityData.get(FLYING); }
     public boolean ownedBy(LivingEntity player) { return player.getUUID().equals(ownerId); }
+    public String abilityId() { return abilityId; }
     public int visualAge(){return entityData.get(AGE);}
     public float beamLength(){return entityData.get(BEAM_LENGTH);}
     public Vec3 visualDirection(){if(kind()==BLASTER)return new Vec3(entityData.get(AIM_X),entityData.get(AIM_Y),entityData.get(AIM_Z)).normalize();double y=Math.toRadians(getYRot()),p=Math.toRadians(getXRot());return new Vec3(Math.sin(y)*Math.cos(p),-Math.sin(p),Math.cos(y)*Math.cos(p));}
@@ -114,6 +139,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
         entityData.set(AGE,age);
         Entity owner = ownerId == null ? null : level.getEntity(ownerId);
         if (!(owner instanceof LivingEntity player) || !PowerCombat.eligible(player,PowerFamily.fromId(familyId).orElse(null))
+                || !PowerCombat.canUseAbility(player,abilityId)
                 || !PowerCombat.isCurrentSession(player, castSession) || age > lifetime) {
             discard();
             return;

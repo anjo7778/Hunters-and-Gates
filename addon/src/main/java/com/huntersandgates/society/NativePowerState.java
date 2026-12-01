@@ -1,5 +1,6 @@
 package com.huntersandgates.society;
 
+import com.huntersandgates.policy.PowerMastery;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -8,12 +9,13 @@ import java.util.regex.Pattern;
 
 /** Immutable family and cast deadlines belonging to the character, not its current entity. */
 public record NativePowerState(UUID hunterId, String familyId, long globalReadyAt,
-                               Map<String, Long> readyAt) {
+                               Map<String, Long> readyAt, PowerMastery earnedMastery) {
     public static final int MAX_COOLDOWNS = 64;
     private static final Pattern ID = Pattern.compile("[a-z][a-z0-9_]{0,79}");
 
     public NativePowerState {
         Objects.requireNonNull(hunterId, "hunterId");
+        Objects.requireNonNull(earnedMastery, "earnedMastery");
         requireId(familyId);
         if (globalReadyAt < 0 || readyAt == null || readyAt.size() > MAX_COOLDOWNS) {
             throw new IllegalArgumentException("Invalid native power deadlines");
@@ -25,6 +27,17 @@ public record NativePowerState(UUID hunterId, String familyId, long globalReadyA
             copy.put(id, until);
         });
         readyAt = Map.copyOf(copy);
+    }
+
+    /** Old saved state has no addon stage; normal native observation adopts its existing level. */
+    public NativePowerState(UUID hunterId, String familyId, long globalReadyAt, Map<String, Long> readyAt) {
+        this(hunterId, familyId, globalReadyAt, readyAt, PowerMastery.BEGINNER);
+    }
+
+    public NativePowerState observeMastery(int nativeLevel) {
+        PowerMastery observed = PowerMastery.fromNativeLevel(nativeLevel);
+        return observed.ordinal() <= earnedMastery.ordinal() ? this
+                : new NativePowerState(hunterId, familyId, globalReadyAt, readyAt, observed);
     }
 
     public boolean ready(String abilityId, long now) {
@@ -42,7 +55,7 @@ public record NativePowerState(UUID hunterId, String familyId, long globalReadyA
         var deadlines = new LinkedHashMap<String, Long>();
         readyAt.forEach((id, until) -> { if (until > now) deadlines.put(id, until); });
         deadlines.put(abilityId, saturatedAdd(now, cooldown));
-        return new NativePowerState(hunterId, familyId, saturatedAdd(now, globalDelay), deadlines);
+        return new NativePowerState(hunterId, familyId, saturatedAdd(now, globalDelay), deadlines, earnedMastery);
     }
 
     private static long saturatedAdd(long time, int duration) {

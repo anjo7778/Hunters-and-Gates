@@ -1,5 +1,9 @@
 package com.huntersandgates.society;
 
+import com.huntersandgates.policy.PowerMastery;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -20,5 +24,40 @@ final class NativePowerMigrationTest {
         assertThrows(IllegalArgumentException.class, () -> NativePowerMigration.overworldDeadline(-1, 0, 0));
         assertThrows(IllegalArgumentException.class, () -> NativePowerMigration.overworldDeadline(5, -1, 0));
         assertThrows(IllegalArgumentException.class, () -> NativePowerMigration.overworldDeadline(5, 0, -1));
+    }
+
+    @Test
+    void anEmptyAcquisitionPoolStillPreservesPotentialAndAbsoluteDeadlines() {
+        var id = UUID.randomUUID();
+        var input = new HashMap<>(Map.of("gaster_blaster", 9300L));
+        var pending = NativePowerMigration.unassigned(id, input, NpcGrowthProfile.HumanRank.A);
+        input.clear();
+        assertFalse(pending.hasFamily());
+        assertNull(pending.powers());
+        assertEquals(id, pending.hunterId());
+        assertEquals(Map.of("gaster_blaster", 9300L), pending.unassigned().readyAt());
+
+        var consumedPotential = pending.withoutPreviousPotential();
+        assertNull(consumedPotential.previousPotential());
+        assertEquals(pending.unassigned(), consumedPotential.unassigned());
+        var assigned = consumedPotential.withFamily("lightning");
+        assertEquals(id, assigned.powers().hunterId());
+        assertEquals("lightning", assigned.powers().familyId());
+        assertEquals(9300L, assigned.powers().readyAt().get("gaster_blaster"));
+        assertEquals(PowerMastery.BEGINNER, assigned.powers().earnedMastery());
+        assertThrows(IllegalStateException.class, () -> assigned.withFamily("sans"));
+    }
+
+    @Test
+    void pendingFormsCannotMixAssignmentOrAcceptMalformedDeadlineEvidence() {
+        var id = UUID.randomUUID();
+        var assigned = new NativePowerState(id, "sans", 0, Map.of());
+        var unassigned = new NativePowerMigration.Unassigned(id, Map.of());
+        assertThrows(IllegalArgumentException.class, () -> new NativePowerMigration(null, null, null));
+        assertThrows(IllegalArgumentException.class, () -> new NativePowerMigration(assigned, null, unassigned));
+        assertThrows(IllegalArgumentException.class,
+                () -> NativePowerMigration.unassigned(id, Map.of("../invalid", 1L), null));
+        assertThrows(IllegalArgumentException.class,
+                () -> NativePowerMigration.unassigned(id, Map.of("gaster_blaster", -1L), null));
     }
 }

@@ -39,7 +39,18 @@ class ClientEvidenceTests(unittest.TestCase):
                 "family and native progress survive actual reconnect", "clean singleplayer shutdown",
                 "native NPC growth saved with native profile", "native NPC growth survives actual reconnect",
                 "native NPC casts through existing combat AI", "native NPC beam damages target with native fatigue cost",
-                "native NPC family and cooldown survive actual reconnect"],
+                "native NPC family and cooldown survive actual reconnect",
+                "creation power draft reaches the real server", "open world settings through pause entry",
+                "planned power settings remain locked", "unapplied settings never change the server",
+                "stale settings response preserves the unsaved draft", "stale payload cannot overwrite current world settings",
+                "explicit settings reload adopts current revision", "owner payload commits the displayed world settings",
+                "world power settings survive actual reconnect"],
+            "world_settings": {"creation_handoff": True, "owner_authorized": True, "planned_locked": True,
+                "stale_rejected": True, "draft_preserved": True, "owner_packet_apply": True, "save_rejoin_verified": True,
+                "selected_start_applied": True, "unique_owner_claim": True, "unique_competitor_rejected": True,
+                "pages": ["AVAILABILITY", "AWAKENING", "MASTERY"], "creation_mastery_mode": "RESTRICTED",
+                "applied_mastery_mode": "BALANCED", "creation_start_family": "sans", "base_revision": 1,
+                "conflict_revision": 2, "applied_revision": 3, "saved_revision": 8, "reconnected_revision": 8},
             "npc_combat": {"family": "sans", "ability": "gaster_blaster", "normal_native_tick": True,
                 "caster_entity_uuid": "11111111-1111-4111-8111-111111111111",
                 "construct_uuid": "22222222-2222-4222-8222-222222222222",
@@ -52,6 +63,10 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result["screenshots"]["npc_gaster_blaster"].update({"actor": "managed_native_npc",
             "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 24,
             "construct_uuid": self.result["npc_combat"]["construct_uuid"]})
+        for name, page in client.SETTINGS_PAGES.items():
+            self.result["screenshots"][name].update({"screen": "huntersgates_settings", "page": page,
+                "creation": name == "settings_creation", "construct_kind": -2,
+                "result_status": "draft_applied" if name == "settings_creation" else "conflict" if name == "settings_conflict" else "loaded"})
         self.save()
 
     def save(self):
@@ -136,6 +151,30 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result["screenshots"]["npc_gaster_blaster"][field] = value
             self.save()
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, "NPC"):
+                client.verify(self.evidence, "abc123")
+
+
+    def test_world_settings_require_authority_conflict_and_persistence(self):
+        original = deepcopy(self.result)
+        for field, value in (("creation_handoff", False), ("owner_packet_apply", False),
+                             ("draft_preserved", False), ("selected_start_applied", False),
+                             ("unique_owner_claim", False), ("unique_competitor_rejected", False),
+                             ("reconnected_revision", 1), ("pages", ["AVAILABILITY"])):
+            self.result = deepcopy(original)
+            self.result["world_settings"][field] = value
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "world settings"):
+                client.verify(self.evidence, "abc123")
+
+    def test_world_settings_frames_must_show_real_pages_and_conflict(self):
+        original = deepcopy(self.result)
+        for name, field, value in (("settings_creation", "creation", False),
+                                   ("settings_mastery", "page", "AVAILABILITY"),
+                                   ("settings_conflict", "result_status", "applied")):
+            self.result = deepcopy(original)
+            self.result["screenshots"][name][field] = value
+            self.save()
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "World settings"):
                 client.verify(self.evidence, "abc123")
 
 

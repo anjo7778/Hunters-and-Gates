@@ -1,6 +1,8 @@
 package com.huntersandgates.platform;
 
 import com.google.gson.*;
+import com.huntersandgates.policy.PowerMastery;
+import com.huntersandgates.policy.PowerPolicy;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
@@ -9,13 +11,25 @@ import java.util.regex.Pattern;
 /** Immutable bounded definitions. Family ids and effect compositions are data rather than enums. */
 public final class PowerCatalog {
     public enum Operator { PROJECTILE,BEAM,SUMMON,BARRIER,TRANSFORMATION,TELEPORT,DOMAIN,AURA,BUFF,DEBUFF,AUTOMATIC_DEFENSE,AREA_ATTACK,CHAIN,FORMATION,KINETIC_RELEASE }
-    public record Family(String id,String name,String category,int weight,boolean enabled,String authority) {}
+    public record Family(String id,String name,String category,int weight,boolean enabled,String authority,
+                         PowerPolicy.Rarity rarity,PowerPolicy.Availability defaultAvailability,
+                         boolean restricted,boolean playerUse,boolean npcUse) {
+        public Family(String id,String name,String category,int weight,boolean enabled,String authority) {
+            this(id,name,category,weight,enabled,authority,PowerPolicy.Rarity.COMMON,
+                    PowerPolicy.Availability.SHARED,false,true,true);
+        }
+    }
     public record Step(Operator type,Map<String,JsonElement> parameters) {
         public double number(String key,double fallback) {var v=parameters.get(key);return v==null?fallback:v.getAsDouble();}
         public int integer(String key,int fallback) {return (int)number(key,fallback);}
         public String text(String key,String fallback) {var v=parameters.get(key);return v==null?fallback:v.getAsString();}
     }
-    public record Ability(String id,String family,String name,String summary,String detail,String color,String cost,int cooldown,List<Step> steps) {}
+    public record Ability(String id,String family,String name,String summary,String detail,String color,String cost,int cooldown,List<Step> steps,
+                          PowerMastery requiredMastery) {
+        public Ability(String id,String family,String name,String summary,String detail,String color,String cost,int cooldown,List<Step> steps) {
+            this(id,family,name,summary,detail,color,cost,cooldown,steps,PowerMastery.BEGINNER);
+        }
+    }
     public record Snapshot(Map<String,Family> families,Map<String,Ability> abilities) {
         public List<Family> enabledFamilies() {return families.values().stream().filter(Family::enabled).toList();}
     }
@@ -38,7 +52,10 @@ public final class PowerCatalog {
         for(JsonElement e:fs){
             JsonObject f=e.getAsJsonObject();String id=id(f,"id");int weight=f.get("awakening_weight").getAsInt();
             if(weight<1||weight>100000||!f.get("authority_eligible").getAsBoolean()||f.get("maximum_strength_determined_by_rarity").getAsBoolean())throw new IllegalArgumentException("Rarity is frequency, never a strength ceiling");
-            Family def=new Family(id,text(f,"name",100),id(f,"category"),weight,f.get("enabled").getAsBoolean(),id(f,"authority"));
+            Family def=new Family(id,text(f,"name",100),id(f,"category"),weight,f.get("enabled").getAsBoolean(),id(f,"authority"),
+                    f.has("rarity")?PowerPolicy.Rarity.valueOf(text(f,"rarity",24).toUpperCase(Locale.ROOT)):PowerPolicy.Rarity.COMMON,
+                    f.has("default_availability")?PowerPolicy.Availability.valueOf(text(f,"default_availability",32).toUpperCase(Locale.ROOT)):PowerPolicy.Availability.SHARED,
+                    flag(f,"restricted",false),flag(f,"player_use",true),flag(f,"npc_use",true));
             if(families.putIfAbsent(id,def)!=null)throw new IllegalArgumentException("Duplicate family "+id);
         }
         for(JsonElement e:as){
@@ -70,7 +87,8 @@ public final class PowerCatalog {
                 }
                 steps.add(new Step(type,Collections.unmodifiableMap(params)));
             }
-            Ability def=new Ability(id,family,name,text(a,"summary",300),text(a,"detail",600),text(a,"color",24),cost,cooldown,List.copyOf(steps));
+            Ability def=new Ability(id,family,name,text(a,"summary",300),text(a,"detail",600),text(a,"color",24),cost,cooldown,List.copyOf(steps),
+                    a.has("npc_mastery")?PowerMastery.valueOf(text(a,"npc_mastery",24).toUpperCase(Locale.ROOT)):PowerMastery.BEGINNER);
             if(abilities.putIfAbsent(id,def)!=null)throw new IllegalArgumentException("Duplicate ability "+id);
         }
         if(families.values().stream().noneMatch(Family::enabled))throw new IllegalArgumentException("No enabled awakening families");
@@ -78,6 +96,11 @@ public final class PowerCatalog {
         return new Snapshot(Collections.unmodifiableMap(families),Collections.unmodifiableMap(abilities));
     }
     private static String id(JsonObject o,String key){String v=text(o,key,80);if(!ID.matcher(v).matches())throw new IllegalArgumentException("Invalid stable id");return v;}
+    private static boolean flag(JsonObject object,String key,boolean fallback) {
+        if(!object.has(key))return fallback;
+        if(!object.get(key).isJsonPrimitive()||!object.getAsJsonPrimitive(key).isBoolean())throw new IllegalArgumentException("Invalid boolean "+key);
+        return object.get(key).getAsBoolean();
+    }
     private static String text(JsonObject o,String key,int max){
         if(!o.has(key)||!o.get(key).isJsonPrimitive())throw new IllegalArgumentException("Missing field "+key);
         String value=o.get(key).getAsString();if(value.isBlank()||value.length()>max)throw new IllegalArgumentException("Invalid field "+key);return value;

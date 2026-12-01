@@ -16,6 +16,8 @@ import net.solocraft.api.HunterMana;
 public final class PowerEngine {
     private PowerEngine() {}
     public static boolean execute(LivingEntity caster,PowerCatalog.Ability ability) {
+        if(caster==null||ability==null||!PowerCombat.canUseAbility(caster,ability.id())
+                ||(caster instanceof net.solocraft.entity.HunterEntity&&PowerCatalog.get().abilities().get(ability.id())!=ability))return false;
         var family=PowerFamily.fromId(ability.family()).orElse(null);
         if(!(caster.level() instanceof ServerLevel level)||!PowerCombat.eligible(caster,family))return false;
         int requested=ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.PROJECTILE||s.type()==PowerCatalog.Operator.FORMATION||s.type()==PowerCatalog.Operator.BEAM)
@@ -28,8 +30,9 @@ public final class PowerEngine {
     }
     /** Managed hunters use native society resources; other NPCs still require their existing native mana. */
     public static boolean castNpc(net.solocraft.entity.HunterEntity caster,PowerCatalog.Ability ability) {
+        if(caster==null||ability==null)return false;
         if(SocietyPowerAccess.isManaged(caster))return SocietyPowerAccess.tryCast(caster,ability);
-        if(!PowerCombat.eligible(caster,PowerFamily.fromId(ability.family()).orElse(null)))return false;
+        if(!PowerCombat.canUseAbility(caster,ability.id()))return false;
         var nativeState=caster.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null);
         if(nativeState==null||nativeState.isEmpty())return false;
         int cost=HunterMana.cost(caster,AbilityCost.valueOf(ability.cost()));
@@ -47,7 +50,7 @@ public final class PowerEngine {
                 boolean spawned=false;
                 for(int i=0;i<count;i++){
                     Vec3 direction=aim.yRot((float)((i-(count-1)/2.0)*step.number("spread",0)));
-                    var construct=PowerConstructEntity.create(actor,family,kind,actor.getEyePosition(),direction,damage(actor,step.number("damage",3)),i).configure(step);
+                    var construct=PowerConstructEntity.create(actor,family,id,kind,actor.getEyePosition(),direction,damage(actor,step.number("damage",3)),i).configure(step);
                     if(level.addFreshEntity(construct))spawned=true;
                     else construct.discard();
                 }
@@ -58,17 +61,17 @@ public final class PowerEngine {
                 Vec3 side=new Vec3(-aim.z,0,aim.x).normalize().scale(.7);
                 Vec3 origin=actor.getEyePosition().add(side).add(0,.35,0);
                 if(PowerCombat.blockedEnd(level,actor,actor.getEyePosition(),origin).distanceToSqr(origin)>.001)origin=actor.getEyePosition();
-                var construct=PowerConstructEntity.create(actor,family,PowerConstructEntity.BLASTER,origin,aim,damage(actor,step.number("damage",12)),0).configure(step);
+                var construct=PowerConstructEntity.create(actor,family,id,PowerConstructEntity.BLASTER,origin,aim,damage(actor,step.number("damage",12)),0).configure(step);
                 boolean spawned=level.addFreshEntity(construct);
                 if(!spawned)construct.discard();
                 yield spawned;
             }
-            case TELEPORT -> PowerRuntime.teleport(actor,step.number("range",6));
+            case TELEPORT -> PowerRuntime.teleport(actor,id,step);
             case BUFF -> {
                 if(actor instanceof ServerPlayer player&&id.equals("lightning_mantle")){PowerCombat.lightningMantle(player,step);yield true;}
                 yield PowerRuntime.buff(actor,id,step);
             }
-            case CHAIN -> actor instanceof ServerPlayer player?PowerCombat.arcLightning(player,step):PowerRuntime.chain(actor,step);
+            case CHAIN -> actor instanceof ServerPlayer player?PowerCombat.arcLightning(player,step):PowerRuntime.chain(actor,id,step);
             case KINETIC_RELEASE -> actor instanceof ServerPlayer player&&PowerCombat.releaseKinetic(player,step);
             default -> PowerRuntime.activate(actor,id,step);
         };

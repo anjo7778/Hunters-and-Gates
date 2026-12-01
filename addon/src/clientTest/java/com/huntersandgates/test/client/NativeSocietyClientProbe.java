@@ -72,7 +72,7 @@ public final class NativeSocietyClientProbe {
         UUID id = UUID.randomUUID();
         SocietyHunterProfile profile = new SocietyHunterProfile(
                 id, null, "HG CLIENT TEST ONLY - persistence fixture", "E", "Fighter");
-        profile.level = 1;
+        profile.level = 41; // Existing native Advanced mastery permits the beam; Hunter rank remains E.
         profile.potential = 50;
         profile.awakeningPower = 100;
         profile.powerCeiling = 200;
@@ -112,6 +112,7 @@ public final class NativeSocietyClientProbe {
             hunter.setNoGravity(true);
             profile.presenceEntityId = hunter.getUUID();
             HunterPresenceManager.syncIdentity(profile, hunter, player.serverLevel().getGameTime());
+            hunter.getPersistentData().putString("huntersgates_family_v1", "sans");
             require(player.serverLevel().addFreshEntity(hunter), "Native hunter combat fixture could not join");
             originalPresenceId = hunter.getUUID();
 
@@ -120,7 +121,8 @@ public final class NativeSocietyClientProbe {
             // fixture deterministic without editing any production definition.
             long heldUntil = player.serverLevel().getGameTime() + 72_000;
             NativePowerStorage.setState(hunter, new NativePowerState(profile.hunterId, "sans", 0,
-                    Map.of("bone_barrage", heldUntil, "shortcut", heldUntil)));
+                    Map.of("bone_barrage", heldUntil, "shortcut", heldUntil),
+                    NativePowerStorage.state(hunter).orElseThrow().earnedMastery()));
             require(NpcPowerProfiles.family(hunter).orElseThrow().id().equals("sans"),
                     "Managed NPC family must resolve through its native character");
             fatigueBefore = profile.combatFatigue;

@@ -1,6 +1,8 @@
 package com.huntersandgates.platform;
 
 import com.huntersandgates.power.*;
+import com.huntersandgates.policy.PowerHolder;
+import com.huntersandgates.policy.PowerPolicyServer;
 import com.huntersandgates.society.SocietyPowerAccess;
 import java.util.Optional;
 import net.minecraft.server.level.ServerLevel;
@@ -13,13 +15,17 @@ public final class NpcPowerProfiles {
     private static final String FAMILY="huntersgates_family_v1",POTENTIAL="huntersgates_hidden_potential_v1";
     private NpcPowerProfiles() {}
     public static void ensure(HunterEntity hunter) {
-        if(!(hunter.level() instanceof ServerLevel level))return;
+        if(!(hunter.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;
         if(SocietyPowerAccess.isManaged(hunter)){
             SocietyPowerAccess.ensure(hunter);
             return;
         }
         var data=hunter.getPersistentData();
-        if(!data.contains(FAMILY))data.putString(FAMILY,AwakeningRules.assign(hunter.getUUID(),level.getServer().overworld().getSeed()).id());
+        var holder=PowerHolder.entityHunter(hunter.getUUID());
+        if(data.contains(FAMILY)) {
+            if(data.contains(FAMILY,net.minecraft.nbt.Tag.TAG_STRING))
+                PowerPolicyServer.observeExisting(level.getServer(),holder,data.getString(FAMILY));
+        } else PowerPolicyServer.acquireInitial(level.getServer(),holder).ifPresent(family->data.putString(FAMILY,family));
         if(!data.contains(POTENTIAL))data.putString(POTENTIAL,HumanPotential.predetermined(hunter.getUUID(),level.getServer().overworld().getSeed()).ceiling().name());
     }
     public static Optional<PowerFamily> family(HunterEntity hunter) {

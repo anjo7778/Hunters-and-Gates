@@ -1,6 +1,7 @@
 package com.huntersandgates.society;
 
-import com.huntersandgates.power.AwakeningRules;
+import com.huntersandgates.policy.PowerHolder;
+import com.huntersandgates.policy.PowerPolicyServer;
 import com.huntersandgates.society.NpcGrowthProfile.HumanRank;
 import com.mojang.logging.LogUtils;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
@@ -10,6 +11,7 @@ import java.util.LinkedHashMap;
 import java.util.Optional;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.solocraft.entity.HunterEntity;
@@ -45,6 +47,18 @@ public final class NativePowerStorage {
                 && data.hg$getPowers() != null && data.hg$getQuarantinedPowers() == null;
     }
 
+    /** Bootstrap import includes offscreen native characters, without enrolling or drawing powers. */
+    public static void observeExistingHoldings(MinecraftServer server) {
+        if (server == null || !server.isSameThread()) return;
+        for (var profile : HunterSocietySavedData.get(server.overworld()).allHunterProfiles()) {
+            var owner = carrier(profile);
+            var state = owner.hg$getPowers();
+            if (state == null && owner.hg$getPendingPowers() != null) state = owner.hg$getPendingPowers().powers();
+            if (state != null) PowerPolicyServer.observeExisting(server,
+                    PowerHolder.nativeHunter(profile.hunterId), state.familyId());
+        }
+    }
+
     /** Preserve old entity data before native reconciliation can discard it, without enrolling growth. */
     public static void captureLegacy(HunterEntity hunter) {
         var profile = profile(hunter);
@@ -61,12 +75,10 @@ public final class NativePowerStorage {
         }
         if (original.isEmpty()) return;
         try {
-            String family;
+            String family = null;
             if (original.contains(LEGACY_FAMILY)) {
                 if (!original.contains(LEGACY_FAMILY, Tag.TAG_STRING)) throw new IllegalArgumentException("Invalid legacy family type");
                 family = original.getString(LEGACY_FAMILY);
-            } else {
-                family = AwakeningRules.assign(profile.hunterId, hunter.getServer().overworld().getSeed()).id();
             }
             // Unknown-but-well-formed families remain saved and disabled; catalog changes do not reroll them.
             long now = hunter.getServer().overworld().getGameTime();
@@ -79,19 +91,29 @@ public final class NativePowerStorage {
                 long until = NativePowerMigration.overworldDeadline(original.getLong(key), nativeNow, now);
                 if (until > 0) ready.put(key.substring(LEGACY_COOLDOWN_PREFIX.length()), until);
             }
-            var state = new NativePowerState(profile.hunterId, family, 0, ready);
             HumanRank previous = null;
             if (original.contains(LEGACY_POTENTIAL)) {
                 if (!original.contains(LEGACY_POTENTIAL, Tag.TAG_STRING)) throw new IllegalArgumentException("Invalid legacy potential type");
                 previous = HumanRank.valueOf(original.getString(LEGACY_POTENTIAL));
             }
-            owner.hg$setPendingPowers(new NativePowerMigration(state, previous));
+            var pending = family == null
+                    ? NativePowerMigration.unassigned(profile.hunterId, ready, previous)
+                    : new NativePowerMigration(new NativePowerState(profile.hunterId, family, 0, ready), previous);
+            owner.hg$setPendingPowers(pending);
             dirty(hunter);
         } catch (RuntimeException invalid) {
             original.putInt("schema", -1);
             original.putString("reason", "invalid_legacy_power_profile");
             quarantine(profile, original, invalid);
             dirty(hunter);
+        }
+        var pending = owner.hg$getPendingPowers();
+        if (pending != null && pending.hasFamily()) {
+            // This physical entity is proven to belong to the native character by profile(hunter).
+            PowerPolicyServer.transferEntityToNative(hunter.getServer(), hunter.getUUID(),
+                    profile.hunterId, pending.powers().familyId());
+            PowerPolicyServer.observeExisting(hunter.getServer(), PowerHolder.nativeHunter(profile.hunterId),
+                    pending.powers().familyId());
         }
         bindPending(profile);
     }
@@ -103,12 +125,19 @@ public final class NativePowerStorage {
         captureLegacy(hunter);
         bindPending(profile);
         var owner = carrier(profile);
-        if (owner.hg$getPowers() != null || owner.hg$getQuarantinedPowers() != null
+        if (owner.hg$getPowers() != null) {
+            PowerPolicyServer.observeExisting(hunter.getServer(), PowerHolder.nativeHunter(profile.hunterId),
+                    owner.hg$getPowers().familyId());
+            NativeSocietyPowerBridge.observeMastery(profile);
+            return;
+        }
+        if (owner.hg$getQuarantinedPowers() != null
                 || owner.hg$getPendingPowers() != null
                 || owner.hg$getGrowth() == null || owner.hg$getQuarantinedGrowth() != null) return;
-        owner.hg$setPowers(new NativePowerState(profile.hunterId,
-                AwakeningRules.assign(profile.hunterId, hunter.getServer().overworld().getSeed()).id(),
-                0, java.util.Map.of()));
+        var acquired = PowerPolicyServer.acquireInitial(hunter.getServer(), PowerHolder.nativeHunter(profile.hunterId));
+        if (acquired.isEmpty()) return;
+        owner.hg$setPowers(new NativePowerState(profile.hunterId, acquired.get(), 0, java.util.Map.of()));
+        NativeSocietyPowerBridge.observeMastery(profile);
         dirty(hunter);
     }
 
@@ -122,18 +151,33 @@ public final class NativePowerStorage {
         var pending = owner.hg$getPendingPowers();
         if (pending == null || owner.hg$getPowers() != null || owner.hg$getQuarantinedPowers() != null
                 || owner.hg$getGrowth() == null || owner.hg$getQuarantinedGrowth() != null) return false;
+        boolean changed = false;
         try {
-            if (!pending.powers().hunterId().equals(profile.hunterId)) {
+            if (!pending.hunterId().equals(profile.hunterId)) {
                 throw new IllegalArgumentException("Pending native power identity mismatch");
             }
             var growth = owner.hg$getGrowth();
             if (pending.previousPotential() != null) {
                 // A previously earned character record remains authoritative.
                 growth = growth.inheritInitialPotential(pending.previousPotential());
+                owner.hg$setGrowth(growth);
+                // The initial ceiling must be consumed before earned growth, even with no eligible family.
+                pending = pending.withoutPreviousPotential();
+                owner.hg$setPendingPowers(pending);
+                changed = true;
             }
-            owner.hg$setGrowth(growth);
+            if (!pending.hasFamily()) {
+                var acquired = PowerPolicyServer.acquireInitial(server, PowerHolder.nativeHunter(profile.hunterId));
+                if (acquired.isEmpty()) {
+                    if (changed) savedData.setDirty();
+                    return changed;
+                }
+                pending = pending.withFamily(acquired.get());
+            }
+            PowerPolicyServer.observeExisting(server, PowerHolder.nativeHunter(profile.hunterId), pending.powers().familyId());
             owner.hg$setPowers(pending.powers());
             owner.hg$setPendingPowers(null);
+            NativeSocietyPowerBridge.observeMastery(profile);
         } catch (RuntimeException invalid) {
             quarantine(profile, NativePowerCodec.writeMigration(pending), invalid);
         }
@@ -150,6 +194,12 @@ public final class NativePowerStorage {
         var owner = carrier(profile);
         if (owner.hg$getQuarantinedPowers() != null) throw new IllegalStateException("Native powers are quarantined");
         if (owner.hg$getPendingPowers() != null) throw new IllegalStateException("Native legacy powers await binding");
+        if (owner.hg$getPowers() == null || !owner.hg$getPowers().familyId().equals(state.familyId())) {
+            throw new IllegalStateException("Resource updates cannot acquire or replace a native power family");
+        }
+        if (state.earnedMastery().ordinal() < owner.hg$getPowers().earnedMastery().ordinal()) {
+            throw new IllegalStateException("Resource updates cannot erase earned native mastery");
+        }
         owner.hg$setPowers(state);
         dirty(hunter);
     }
@@ -186,8 +236,9 @@ public final class NativePowerStorage {
         try {
             if (!(encoded instanceof CompoundTag tag)) throw new IllegalArgumentException("Native powers are not a compound");
             var pending = tag.contains("migration") ? NativePowerCodec.readMigration(tag) : null;
-            var state = pending == null ? NativePowerCodec.read(tag) : pending.powers();
-            if (!state.hunterId().equals(profile.hunterId)) throw new IllegalArgumentException("Native power identity mismatch");
+            var state = pending == null ? NativePowerCodec.read(tag) : null;
+            var identity = pending == null ? state.hunterId() : pending.hunterId();
+            if (!identity.equals(profile.hunterId)) throw new IllegalArgumentException("Native power identity mismatch");
             carrier(profile).hg$setPowers(pending == null ? state : null);
             carrier(profile).hg$setPendingPowers(pending);
             carrier(profile).hg$setQuarantinedPowers(null);

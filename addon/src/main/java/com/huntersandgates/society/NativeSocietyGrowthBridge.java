@@ -155,6 +155,7 @@ public final class NativeSocietyGrowthBridge {
 
     private static boolean observe(SocietyHunterProfile profile) {
         boolean boundPending = NativePowerStorage.bindPending(profile);
+        boundPending |= NativeSocietyPowerBridge.observeMastery(profile);
         var carrier = carrier(profile);
         var state = carrier.hg$getGrowth();
         if (state == null) return boundPending;

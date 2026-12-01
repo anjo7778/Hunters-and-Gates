@@ -16,9 +16,10 @@ The [growth contract](NPC_GROWTH_FOUNDATION.md) owns human potential and progres
 ## One character, one saved family
 
 `NativePowerState` belongs to `SocietyHunterProfile.hunterId`, independent of a
-presence entity's UUID. Schema 1 stores it under `huntersgates_powers` beside
+presence entity's UUID. Schema 2 stores it under `huntersgates_powers` beside
 `huntersgates_growth` in native character NBT. It contains the family ID, global
-ready time and at most 64 ability deadlines. IDs use the catalog's 80-character
+ready time, a monotonic earned power-mastery stage and at most 64 ability deadlines.
+Schema 1 remains readable and is upgraded without losing deadlines or family. IDs use the catalog's 80-character
 limit. Maps are immutable; expired entries are pruned on a successful cast and
 deadline arithmetic saturates instead of wrapping.
 
@@ -33,7 +34,8 @@ Retirement stops casting without erasing the saved identity or deadlines.
 The first binding supports the published platform's entity tags:
 
 - A valid `huntersgates_family_v1` is adopted once. Without it, assignment uses
-  stable hunter identity and world seed. A well-formed unknown family remains
+  stable hunter identity and world seed through the world
+  [availability/ownership policy](POWER_POLICY.md). A well-formed unknown family remains
   saved and inactive instead of receiving another draw.
 - Unexpired `cd_huntersgates:*` deadlines retain their remaining duration while
   moving from the presence's level clock to the overworld clock.
@@ -48,7 +50,9 @@ its old tags first. A temporary `legacy_entity_v1` form of the same private
 `huntersgates_powers` key holds the validated assignment and optional old ceiling.
 It survives save/load and same-character replacement. Normal growth enrollment
 consumes it before observing offscreen earned growth, and removes the temporary
-ceiling from the power extension. Later entity tags cannot replace pending data.
+ceiling from the power extension. If the eligible pool is empty, pending
+potential and deadlines survive without inventing a family. Later entity tags
+cannot replace pending data.
 Cooldowns move to the overworld clock at capture and are never restarted on bind.
 
 Only encountered legacy entity data can be imported. Migration does not force
@@ -81,7 +85,9 @@ Managed casts use the native **0–100 fatigue** pool. The adapter checks afford
 before executing and commits costs only if the shared operation succeeds. It
 updates both native entity fatigue and profile fatigue, the native global-action
 deadline, native skill-use counters and the saved family/ability deadlines, then
-retains the native equipment combat trigger. It creates no player capability or
+retains the native equipment combat trigger. A synchronous XP callback during
+execution is merged into the final cast commit, preserving the newly earned
+mastery and paying the successful cast once. It creates no player capability or
 NPC mana balance.
 
 The initial cost mapping is provisional:
@@ -99,7 +105,8 @@ least 50 ticks. These are balance rules, not measured combat parity across ranks
 Each family exposes at most 32 catalog abilities to the adapter. Ready choices
 are ordered by their last use represented in the saved deadlines, then stable
 ability ID. Each candidate must match the saved family, use supported operators,
-fit its bounded useful range and have a valid visible native target. Teleport
+fit its bounded useful range, meet its configured effective NPC mastery stage
+and have a valid visible native target. Teleport
 also rejects passengers and targets already close enough. Unsupported or
 unsuccessful choices leave the native skill path available.
 
@@ -117,6 +124,13 @@ invalid target prevents a later formation release. Damage reads the hunter's own
 intelligence, including when it has a player owner. Owning-player intelligence
 does not amplify the NPC's attack.
 
+Runtime state records its original family and originating ability. Mastery cap
+changes immediately cancel newly disallowed effects; surviving effects also
+recheck authority on subsequent ticks. Allowed lower-stage effects remain, and
+potion cleanup preserves contributions applied by other sources. Earned mastery
+is never reduced by a cap. The complete stages and ability mapping are documented
+in [POWER_POLICY.md](POWER_POLICY.md).
+
 Runtime state records its original family. Ineligibility, family changes,
 death/removal and level departure clear transient state and tracked constructs;
 timed effects independently reject an invalid actor or changed family. Existing
@@ -131,22 +145,25 @@ a safe population size or large-battle frame rate.
 | Sans | Bone barrage, target-directed loaded-ground Shortcut and charged Gaster Blaster |
 | Lightning | Native-stat reinforcement and protected target-led chain attack |
 | Spirit Arsenal | Bounded floating-weapon formation with validated target aim on release |
-| Kinetic | Assignment is preserved, but custom release is disabled until a real native blocked-hit/guard-energy contract is verified |
+| Kinetic | Legacy assignment is preserved; new NPC acquisition and release are disabled until a real native blocked-hit/guard-energy contract is verified |
 
 The adapter does not equip donor items. Other catalog families, Authority abilities
 and their distinct kits remain planned. Further Phase 3 work includes native NPC
-Kinetic guard integration, the Phase 2.5 availability/ownership and NPC mastery
-policies, broader squad tactics, extended public-rank presentation, encounter/loot
-mappings, balance and population workloads. Current family enablement and awakening
-weights remain the published alpha values until those policies are implemented.
-Human NPCs remain capped at X Hunter rank; power mastery and the player's beyond-X
-Authority path are distinct planned contracts.
+Kinetic guard integration, broader squad tactics, extended public-rank
+presentation, encounter/loot mappings, balance and population workloads.
+The candidate now applies Phase 2.5 availability/ownership and NPC mastery
+policies to new assignment and existing custom effects. Human NPCs remain capped
+at X Hunter rank. Earned Transcendent power mastery does not confer the player's
+System or beyond-X Authority path, and no Transcendent family kit is added here.
 
 ## Evidence and release gates
 
-The local integration checkpoint passed compilation, 57 JUnit tests, 67 full-pack
+The earlier combat checkpoint passed compilation, 57 JUnit tests, 67 full-pack
 native GameTests, 40 GameTests with Hunter Society absent and 54 Python tests.
-Production JAR checks and all 23 licensed asset records/notices also passed.
+The settings/mastery extension adds separate policy, persistence, acquisition,
+mastery, effect ownership and native-widget evidence; its final counts must be
+read from the matching source run. Production JAR checks retain all 23 licensed
+asset records and required notices.
 CI and rendered-client run references are recorded against their source revisions
 in [PR #5](https://github.com/anjo7778/Hunters-and-Gates/pull/5). Both native and
 rendered-client gates must pass for the release source before promotion.

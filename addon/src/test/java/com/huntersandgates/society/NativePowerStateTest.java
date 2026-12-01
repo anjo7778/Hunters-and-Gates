@@ -4,11 +4,30 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
+import com.huntersandgates.policy.PowerMastery;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 final class NativePowerStateTest {
     private static final UUID ID = UUID.fromString("ae3def6b-5139-47e7-baf8-4cf415351212");
+
+    @Test void nativeObservationKeepsEarnedMasteryWithoutChangingResourcesOrFamily() {
+        var original = new NativePowerState(ID, "sans", 100, Map.of("gaster_blaster", 200L));
+        assertEquals(PowerMastery.BEGINNER, original.earnedMastery());
+        var advanced = original.observeMastery(41);
+        assertEquals(PowerMastery.ADVANCED, advanced.earnedMastery());
+        assertSame(advanced, advanced.observeMastery(1));
+        assertEquals(original.readyAt(), advanced.readyAt());
+        assertEquals(original.globalReadyAt(), advanced.globalReadyAt());
+        assertEquals(original.familyId(), advanced.familyId());
+        assertEquals(PowerMastery.TRANSCENDENT, advanced.observeMastery(100).earnedMastery());
+    }
+
+    @Test void successfulCastingNeverErasesTheNativeMasteryCheckpoint() {
+        var mastered = new NativePowerState(ID, "sans", 0, Map.of()).observeMastery(81);
+        assertEquals(PowerMastery.MASTER, mastered.afterCast("gaster_blaster", 100, 160, 20).earnedMastery());
+        assertThrows(NullPointerException.class, () -> new NativePowerState(ID, "sans", 0, Map.of(), null));
+    }
 
     @Test void castCommitsIndependentAbilityAndSharedDeadlines() {
         var initial = new NativePowerState(ID, "sans", 0, Map.of());

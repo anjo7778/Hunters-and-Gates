@@ -1,7 +1,7 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.platform.NpcPowerProfiles;
-import com.huntersandgates.power.AwakeningRules;
+import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.society.*;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
@@ -29,6 +29,114 @@ import static com.huntersandgates.society.NpcGrowthProfile.HumanRank.A;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyPowerStorageGameTests {
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void anEmptyNpcPoolPreservesPendingMetadataAcrossNativeSaves(GameTestHelper helper) {
+        try (var policy = PowerAcquisitionGameTests.policyScope(helper); var fixture = fixture(helper)) {
+            policy.only(null);
+            carrier(fixture.profile()).hg$setGrowth(null);
+            fixture.profile().level = 85;
+            var oldPresence = hunter(helper, fixture.profile());
+            oldPresence.getPersistentData().putString("huntersgates_hidden_potential_v1", "A");
+            AbilityCooldowns.set(oldPresence, "huntersgates", "gaster_blaster", 160);
+            invokeNativePresence("discardManaged", new Class<?>[]{ServerLevel.class, HunterEntity.class},
+                    helper.getLevel(), oldPresence);
+            var pending = carrier(fixture.profile()).hg$getPendingPowers();
+            helper.assertTrue(pending != null && !pending.hasFamily() && pending.previousPotential() == A,
+                    "Native discard retains metadata when current NPC policy has no eligible family");
+            long deadline = pending.unassigned().readyAt().get("gaster_blaster");
+            var loaded = SocietyHunterProfile.load(fixture.profile().save());
+            fixture.data().putHunterProfile(loaded);
+            NativeSocietyGrowthBridge.enroll(loaded);
+            var awaitingFamily = carrier(loaded).hg$getPendingPowers();
+            helper.assertTrue(awaitingFamily != null && !awaitingFamily.hasFamily()
+                            && awaitingFamily.previousPotential() == null
+                            && carrier(loaded).hg$getGrowth().growth().potentialCeiling() == A
+                            && carrier(loaded).hg$getPowers() == null,
+                    "Enrollment consumes inherited potential before earned outcomes while family acquisition remains blocked");
+
+            var reloaded = SocietyHunterProfile.load(loaded.save());
+            fixture.data().putHunterProfile(reloaded);
+            helper.assertTrue(awaitingFamily.equals(carrier(reloaded).hg$getPendingPowers()),
+                    "Another native save preserves the unassigned form after inherited potential was consumed");
+            policy.only("lightning");
+            helper.assertTrue(NativePowerStorage.bindPending(reloaded),
+                    "Opening one eligible NPC family allows the pending acquisition to finish");
+            var bound = carrier(reloaded).hg$getPowers();
+            helper.assertTrue(bound.familyId().equals("lightning")
+                            && bound.readyAt().get("gaster_blaster") == deadline
+                            && bound.earnedMastery() == PowerMastery.MASTER
+                            && carrier(reloaded).hg$getPendingPowers() == null
+                            && carrier(reloaded).hg$getGrowth().growth().potentialCeiling() == A,
+                    "Binding retains the original deadline/potential and observes actual native mastery without a second draw");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void schemaOneLoadsWithoutRerollAndMasteryCheckpointUpgradesOnEnsure(GameTestHelper helper) {
+        try (var fixture = fixture(helper)) {
+            fixture.profile().level = 61;
+            var oldState = new NativePowerState(fixture.profile().hunterId, "sans", 500,
+                    Map.of("gaster_blaster", 900L));
+            var encoded = NativePowerCodec.write(oldState);
+            encoded.putInt("schema", 1);
+            encoded.remove("earned_mastery");
+            var saved = fixture.profile().save();
+            saved.put(NativePowerCodec.TAG_KEY, encoded);
+            var loaded = SocietyHunterProfile.load(saved);
+            helper.assertTrue(carrier(loaded).hg$getPowers().equals(oldState),
+                    "The published schema-one assignment and deadlines decode unchanged with an initial mastery checkpoint");
+            var oldPending = NativePowerCodec.writeMigration(new NativePowerMigration(oldState, A));
+            oldPending.putInt("schema", 1);
+            oldPending.put("powers", encoded.copy());
+            var pendingSave = saved.copy();
+            pendingSave.put(NativePowerCodec.TAG_KEY, oldPending);
+            var pendingProfile = SocietyHunterProfile.load(pendingSave);
+            helper.assertTrue(new NativePowerMigration(oldState, A).equals(carrier(pendingProfile).hg$getPendingPowers())
+                            && carrier(pendingProfile).hg$getPowers() == null,
+                    "Published schema-one pending migrations also retain identity, potential and deadlines before binding");
+            fixture.data().putHunterProfile(loaded);
+            NativePowerStorage.ensure(hunter(helper, loaded));
+            var upgraded = carrier(loaded).hg$getPowers();
+            helper.assertTrue(upgraded.familyId().equals("sans") && upgraded.globalReadyAt() == 500
+                            && upgraded.readyAt().equals(oldState.readyAt())
+                            && upgraded.earnedMastery() == PowerMastery.EXPERT,
+                    "Explicit ensure observes native earned level without replacing family or cooldowns");
+            var roundtrip = SocietyHunterProfile.load(loaded.save());
+            helper.assertTrue(upgraded.equals(carrier(roundtrip).hg$getPowers())
+                            && loaded.save().getCompound(NativePowerCodec.TAG_KEY).getInt("schema") == 2,
+                    "The earned checkpoint is saved in schema two by the real native serializer");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void resourceCommitsCannotReplaceFamilyOrEraseEarnedMastery(GameTestHelper helper) {
+        try (var fixture = fixture(helper)) {
+            fixture.profile().level = 81;
+            var hunter = hunter(helper, fixture.profile());
+            hunter.getPersistentData().putString("huntersgates_family_v1", "sans");
+            NativePowerStorage.ensure(hunter);
+            var initial = NativePowerStorage.state(hunter).orElseThrow();
+            for (var forbidden : new NativePowerState[]{
+                    new NativePowerState(initial.hunterId(), "lightning", 0, Map.of(), initial.earnedMastery()),
+                    new NativePowerState(initial.hunterId(), "sans", 0, Map.of(), PowerMastery.BEGINNER)}) {
+                boolean refused = false;
+                try { NativePowerStorage.setState(hunter, forbidden); }
+                catch (IllegalStateException expected) { refused = true; }
+                helper.assertTrue(refused && NativePowerStorage.state(hunter).orElseThrow().equals(initial),
+                        "A resource commit cannot bypass acquisition or erase earned progression");
+            }
+            long now = helper.getLevel().getServer().overworld().getGameTime();
+            var next = initial.afterCast("gaster_blaster", now, 160, 20);
+            NativePowerStorage.setState(hunter, next);
+            helper.assertTrue(next.equals(NativePowerStorage.state(hunter).orElseThrow())
+                            && next.earnedMastery() == PowerMastery.MASTER,
+                    "An ordinary same-family resource commit preserves mastery and its deadlines");
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void nativeSaveAndDiscardStageLegacyUntilOffscreenEnrollment(GameTestHelper helper) {
         try (var fixture = fixture(helper)) {
@@ -76,22 +184,20 @@ public final class NativeSocietyPowerStorageGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
-    public static void directDiscardFreezesMissingFamilyBeforeReplacementTags(GameTestHelper helper) {
+    public static void directDiscardPreservesMissingFamilyMetadataBeforeReplacementTags(GameTestHelper helper) {
         try (var fixture = fixture(helper)) {
             carrier(fixture.profile()).hg$setGrowth(null);
             var oldPresence = hunter(helper, fixture.profile());
             oldPresence.getPersistentData().putString("huntersgates_hidden_potential_v1", "A");
             AbilityCooldowns.set(oldPresence, "huntersgates", "gaster_blaster", 160);
-            String expected = AwakeningRules.assign(fixture.profile().hunterId,
-                    helper.getLevel().getServer().overworld().getSeed()).id();
             invokeNativePresence("discardManaged", new Class<?>[]{ServerLevel.class, HunterEntity.class},
                     helper.getLevel(), oldPresence);
             var pending = carrier(fixture.profile()).hg$getPendingPowers();
-            helper.assertTrue(pending != null && expected.equals(pending.powers().familyId()),
-                    "Direct native discard freezes a deterministic family when only old potential/cooldowns exist");
+            helper.assertTrue(pending != null && !pending.hasFamily()
+                            && pending.unassigned().readyAt().containsKey("gaster_blaster"),
+                    "Direct native discard preserves unassigned metadata without bypassing acquisition policy");
             var replacement = hunter(helper, fixture.profile());
-            replacement.getPersistentData().putString("huntersgates_family_v1",
-                    expected.equals("sans") ? "lightning" : "sans");
+            replacement.getPersistentData().putString("huntersgates_family_v1", "sans");
             replacement.getPersistentData().putString("huntersgates_hidden_potential_v1", "X");
             AbilityCooldowns.set(replacement, "huntersgates", "gaster_blaster", 9999);
             NativePowerStorage.ensure(replacement);
@@ -99,9 +205,11 @@ public final class NativeSocietyPowerStorageGameTests {
                             && carrier(fixture.profile()).hg$getGrowth() == null,
                     "Replacement tags cannot change or restart an already captured migration");
             NativeSocietyGrowthBridge.enroll(fixture.profile());
-            helper.assertTrue(pending.powers().equals(NativePowerStorage.state(replacement).orElseThrow())
+            var bound = NativePowerStorage.state(replacement).orElseThrow();
+            helper.assertTrue(!bound.familyId().equals("sans")
+                            && bound.readyAt().equals(pending.unassigned().readyAt())
                             && carrier(fixture.profile()).hg$getGrowth().growth().potentialCeiling() == A,
-                    "Binding uses the original family, ceiling and absolute deadline rather than replacement tags");
+                    "Binding follows NPC acquisition policy and retains the original ceiling and absolute deadline");
         }
         helper.succeed();
     }
@@ -159,6 +267,7 @@ public final class NativeSocietyPowerStorageGameTests {
     public static void nativeRoundtripAndReplacementKeepPowerStateWithFatigue(GameTestHelper helper) {
         try (var fixture = fixture(helper)) {
             var hunter = hunter(helper, fixture.profile());
+            hunter.getPersistentData().putString("huntersgates_family_v1", "sans");
             NativePowerStorage.ensure(hunter);
             var expected = new NativePowerState(fixture.profile().hunterId, "sans", 1000,
                     Map.of("gaster_blaster", 1200L));

@@ -3,7 +3,7 @@
 This records the accepted direction separately from implementation status.
 The first implementation is the player-power alpha described in POWERS_ALPHA.md.
 The published active pack is `0.3.0-alpha.1`; the combined native hunter growth
-and combat source candidate is `0.4.0-alpha.1` and has separate promotion gates.
+and combat/settings source candidate is `0.4.0-alpha.1` and has separate promotion gates.
 
 ## Project boundaries
 
@@ -54,7 +54,8 @@ enabled for awakening; entries alone are not implemented powers.
 | Lightning | Original attribute mantle and protected chain damage; emissive aura/arcs | Dedicated sound pass and human crowded-combat polish |
 | Spirit Arsenal | Original orbit/retract/release collision behavior; three CC0 3D blades | Weapon variety, family-specific formation upgrades, crowded-fight review |
 | Kinetic | Existing confirmed vanilla/Epic guard accumulation, deduplication, decay and discharge; expanding shockwave | Human Epic Fight/WoM weapon-and-guard playtest, broader NPC guard contract |
-| NPC integration candidate | Stable native profile family/cooldowns, including capture before native presence removal; one growth-owned hidden ceiling; earned progression to X; native fatigue/action hook for Sans, Lightning and Spirit Arsenal; native target/team protection | Native Kinetic guard contract, broader squad tactics, encounter balance and release promotion |
+| NPC integration candidate | Stable native profile family/cooldowns and earned mastery; capture before presence removal; growth-owned hidden ceiling and progression to X; native fatigue/action hook for Sans, Lightning and Spirit Arsenal; selective cap enforcement and target/team protection | Native Kinetic guard contract, broader squad tactics, encounter balance and release promotion |
+| World settings candidate | Creation/ESC editor; separate availability, eligible odds and NPC mastery; typed saved ownership and owner-only revisioned edits; legacy preservation | Full old-world ownership reconciliation, crash recovery, fusion controls, physical playtesting and release promotion |
 | Delivery | Existing immutable release, exact source gates, hashed pack pin and Studio rollback protocol retained; licensed notices verified in the JAR | Promote only after build, GameTests and rendered client pass for exact source, then test released pack/Studio sync |
 
 The suite includes JVM rule tests, native GameTests with and without optional
@@ -88,14 +89,18 @@ walking, running, turning, weapon transitions, spell use, narrow interiors and
 camera behavior. Integrate the standalone 8K skin and custom torso/chest geometry
 against the selected Epic Fight skeleton before adding unrelated graphics mods.
 
-## 2.5. Power catalogue, mastery and awakening policy — planned
+## 2.5. Power catalogue, mastery and awakening policy — partial implementation candidate
 
 This phase extends the existing data-driven [power platform](POWER_PLATFORM.md);
 it does not introduce a second System, mana/cooldown owner, XP economy or custom
 player combat-animation pipeline. The existing family IDs, native skills and
-saved progression must remain compatible. The alpha's current awakening weights
-and enabled families remain unchanged until the new policy is implemented and
-tested.
+saved progression must remain compatible. The source candidate now implements
+availability, eligible player/NPC draws, persistent typed ownership, six earned
+NPC mastery stages and world-creation/ESC settings. The four player kits remain
+the only enabled families; native NPC Kinetic acquisition is excluded pending a
+guard-energy contract. The active pack retains its published behavior until
+promotion. See [POWER_POLICY.md](POWER_POLICY.md) for implemented rules, validation
+boundaries and the older-world unique-ownership safeguard.
 
 | Subphase | Accepted scope |
 |---|---|
@@ -129,11 +134,12 @@ in the settings rather than requiring bespoke UI code.
   available to NPCs.
 - Configurable player/NPC awakening weights and rarity distributions are
   separate from starting rank, current strength and hidden potential. Restricted
-  powers have zero NPC awakening probability by default. As initial balancing
-  proposals (not current runtime values), use player rarity pools of 60% Common,
-  25% Uncommon, 10% Rare, 4% Epic and 1% Restricted/Anomalous; an opted-in NPC
-  restricted pool may start at 0.05%. Expose individual family weights within
-  each pool and the resulting eligible odds. Filter unavailable/claimed/reserved
+  powers have zero NPC awakening probability by default. The candidate uses raw
+  player rarity weights of 6000/2500/1000/400/100 and NPC weights of
+  7000/2400/500/95/5. These represent the full-pool proposals of player
+  60%/25%/10%/4%/1% and an opted-in NPC restricted pool of 0.05%; actual odds
+  renormalize over nonempty eligible groups. The editor exposes individual family
+  weights and the resulting eligible random odds. Filter unavailable/claimed/reserved
   entries before drawing; define deterministic fallback for empty pools.
 - For the singleplayer owner, support random awakening, random awakening in a
   chosen rarity, choosing an eligible starting family and reserving a unique
@@ -189,13 +195,15 @@ only where necessary. No unnecessary custom player casting/locomotion animations
 
 ### Settings and integration
 
-Provide the same persistent world policy through world creation and
-ESC > Hunters & Gates Settings, with separate Power Availability, Awakening
-Probabilities, NPC Mastery Restrictions and Power Fusion pages. Changing future
+The candidate provides the same persistent world policy through the fourth
+world-creation tab and ESC > Hunters & Gates Settings, with Power Availability,
+Awakening Odds and NPC Mastery pages. The Power Fusion page remains planned. Changing future
 availability or probabilities must not reroll existing hunters. Apply mastery
 restriction changes safely to existing NPCs without granting free progression.
-Use server-authoritative validation and world-owner permissions; these are
-planned interfaces, not currently available menus.
+The server validates edits by the integrated owner's UUID and revision; LAN
+operator permission does not grant world ownership. Stale edits preserve the
+draft until explicit Reload. Dedicated-server editing is outside this
+singleplayer-first scope. Planned catalog rows are visible but inactive.
 
 Keep the existing parallel work split: main gameplay development owns shared
 engine contracts, progression, policy/settings and NPC integration; Codex power
@@ -226,8 +234,9 @@ inside the native decision window, after canonical-vessel priority. It uses
 native fatigue and global-action pacing, protected native targets and shared
 effects with validated aim, own-stat damage and lifecycle cleanup. First binding
 adopts valid legacy family/cooldown data and reconciles initial potential into
-the native growth authority. Kinetic remains assigned but cannot release until
-a native blocked-hit/guard-energy contract is verified.
+the native growth authority. Legacy Kinetic assignments remain saved, but new
+NPC Kinetic acquisition and release are disabled until a native
+blocked-hit/guard-energy contract is verified.
 
 Human ranks are E, D, C, B, A, S, SS, SSS, EX and X. Starting strength, current
 strength, registered rank and fixed potential are different values. No NPC gains
@@ -250,12 +259,15 @@ Additional combat, visual, city, economy and gate mods are tracked separately in
 [MOD_INTEGRATION_PLAN.md](MOD_INTEGRATION_PLAN.md), with their Phase 2/4 placement,
 dependencies and candidate status. Their availability does not mark Phase 3 done.
 
-Phase 3 will also enforce Phase 2.5's availability, persistent worldwide ownership,
-eligible awakening draws and NPC mastery policies through the native bridge.
-Those policies and settings remain planned; this combat candidate retains the
-published alpha's enabled families and awakening weights. Power-mastery stages
-remain distinct from Hunter rank and do not introduce another progression or
-resource owner.
+The source candidate now enforces Phase 2.5 availability, typed worldwide
+ownership, eligible awakening draws and NPC mastery through the native bridge.
+Existing families and earned mastery are preserved. Older worlds without a
+complete ownership index block new unique grants; corrupt saves are preserved
+in quarantine. Normal save/rejoin is covered, not crash-atomic transactions
+across native/player/chunk files. Power-mastery stages remain distinct from
+Hunter rank and do not introduce another progression or resource owner.
+Family-specific Transcendence, fusion, the remaining power kits and broader
+society behavior remain planned.
 
 ## 4. Living world and gates — planned
 

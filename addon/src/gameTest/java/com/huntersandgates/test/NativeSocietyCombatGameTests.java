@@ -154,9 +154,12 @@ public final class NativeSocietyCombatGameTests {
         try (Fixture fixture = fixture(helper, PowerFamily.SANS)) {
             var hunter = fixture.hunter();
             long now = helper.getLevel().getServer().overworld().getGameTime();
+            fixture.profile().level = 41;
+            NativeSocietyPowerBridge.observeMastery(fixture.profile());
             // A previous, now-ready barrage has been used; the beam has not.
             NativePowerStorage.setState(hunter, new NativePowerState(
-                    fixture.profile().hunterId, "sans", 0, Map.of("bone_barrage", now)));
+                    fixture.profile().hunterId, "sans", 0, Map.of("bone_barrage", now),
+                    NativePowerStorage.state(hunter).orElseThrow().earnedMastery()));
             hunter.getPersistentData().putString(HunterCombatAIManager.TAG_LAST_SKILL, "native_skill");
             helper.assertTrue(NativeSocietyPowerBridge.tickCombat(hunter), "An available ranged family action is selected");
             helper.assertTrue(constructs(hunter).size() == 1
@@ -209,6 +212,7 @@ public final class NativeSocietyCombatGameTests {
         hunter.setNoGravity(true);
         hunter.setNoAi(false);
         HunterPresenceManager.syncIdentity(profile, hunter, helper.getLevel().getGameTime());
+        hunter.getPersistentData().putString("huntersgates_family_v1", family.id());
         helper.assertTrue(helper.getLevel().addFreshEntity(hunter), "Native hunter enters the real test level");
         target.setPos(origin.getX() + 2.5, origin.getY() + 2, origin.getZ() + 5.5);
         target.setNoGravity(true);
@@ -216,7 +220,6 @@ public final class NativeSocietyCombatGameTests {
         helper.assertTrue(helper.getLevel().addFreshEntity(target), "Hostile target enters the real test level");
         hunter.setTarget(target);
         NativePowerStorage.ensure(hunter);
-        NativePowerStorage.setState(hunter, new NativePowerState(profile.hunterId, family.id(), 0, Map.of()));
         return new Fixture(data, profile, hunter, target);
     }
 

@@ -119,7 +119,8 @@ public final class RenderedClientSmoke {
     private UUID lightingSource;
     private Vec3 lightingDeparture,lightingArrival;
     private UUID lightingShortcutSource;
-    private UUID nativeRedGateSource;
+    private UUID nativeRedGateSource,nativePortalVariantSource;
+    private final Map<String,Map<String,Object>> nativePortalReceipts=new LinkedHashMap<>();
     private Map<String,Object> nativeSlsIcons=Map.of();
     private Map<String,Object> nativeSlsWindowEvidence=Map.of();
     private final NativeSlsWindowSmoke nativeSlsWindow=new NativeSlsWindowSmoke(mc);
@@ -1310,6 +1311,35 @@ public final class RenderedClientSmoke {
             var high=(Map<?,?>)screenshots.get("native_red_gate_high");
             check(!low.get("sha256").equals(high.get("sha256")),"Native gate decoration frames are identical");
         });
+        serverAction("hide native gate through synchronized entity visibility",p->{
+            var gate=p.serverLevel().getEntity(nativeRedGateSource);
+            check(gate!=null,"Missing gate for visibility test");
+            gate.setInvisible(true);
+        });
+        waitFor("invisible native gate contributes no decoration",()->{
+            for(var entity:mc.level.entitiesForRendering()){
+                if(!entity.getUUID().equals(nativeRedGateSource))continue;
+                return entity.isInvisible()&&com.huntersandgates.client.appearance.NativeGateWorldDecorations
+                        .lastReceipt(nativeRedGateSource).quads()==0;
+            }
+            return false;
+        });
+        serverAction("restore native gate visibility and occlude its actual center",p->{
+            var gate=p.serverLevel().getEntity(nativeRedGateSource);
+            check(gate!=null,"Missing gate for occlusion test");
+            gate.setInvisible(false);
+            for(int x=-6;x<=6;x++)for(int y=81;y<=90;y++)
+                p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,7),Blocks.GRAY_CONCRETE.defaultBlockState());
+        });
+        waitFor("opaque wall prevents native portal decoration",()->mc.level.getBlockState(new BlockPos(0,82,7))
+                .is(Blocks.GRAY_CONCRETE)&&com.huntersandgates.client.appearance.NativeGateWorldDecorations
+                .lastReceipt(nativeRedGateSource).quads()==0);
+        serverAction("remove temporary portal occlusion wall",p->{
+            for(int x=-6;x<=6;x++)for(int y=81;y<=90;y++)
+                p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,7),Blocks.AIR.defaultBlockState());
+        });
+        waitFor("visible native portal decoration resumes after occlusion",()->
+                com.huntersandgates.client.appearance.NativeGateWorldDecorations.lastReceipt(nativeRedGateSource).quads()==5);
         serverAction("remove real native gate before unfreezing fixture",p->{
             var gate=p.serverLevel().getEntity(nativeRedGateSource);
             check(gate instanceof net.solocraft.entity.RedGateEntity,"Native gate fixture lost source");
@@ -1319,6 +1349,10 @@ public final class RenderedClientSmoke {
                 mc.level!=null&&java.util.stream.StreamSupport.stream(mc.level.entitiesForRendering().spliterator(),false)
                         .noneMatch(e->e.getUUID().equals(nativeRedGateSource))
                 &&com.huntersandgates.client.appearance.NativeGateWorldDecorations.lastReceipt(nativeRedGateSource).quads()==0);
+        planNativePortalVariant("native_portal1",com.huntersandgates.appearance.NativeGateWorldPolicy.ORDINARY,
+                List.of("portal_1","portal1"));
+        planNativePortalVariant("native_datapack_gate",com.huntersandgates.appearance.NativeGateWorldPolicy.DATAPACK,
+                List.of("datapack_gate","datapackgate"));
         serverAction("restore ordinary world after native gate fixture",p->{
             for(int x=-8;x<=8;x++)for(int y=81;y<=94;y++)
                 p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,20),Blocks.AIR.defaultBlockState());
@@ -1332,6 +1366,96 @@ public final class RenderedClientSmoke {
             mc.options.hideGui=false;
             mc.options.setCameraType(shaderEnvironment.usesActiveShaders()?CameraType.FIRST_PERSON:CameraType.THIRD_PERSON_BACK);
         });
+    }
+
+    /**
+     * Use the exact known native entity classes and the actual registered
+     * entity type, not a substitute model or fabricated provider rank.
+     */
+    private void planNativePortalVariant(String name,String entityClass,List<String> candidates){
+        action("set Low for "+name,()->check(ClientVisualSettings.set(VisualQuality.LOW),"Cannot set Low quality"));
+        serverAction("spawn actual "+name+" renderer fixture",p->{
+            var world=p.serverLevel();
+            net.minecraft.world.entity.Entity gate=null;
+            for(String id:candidates){
+                var key=ResourceLocation.fromNamespaceAndPath("sololeveling",id);
+                if(!net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(key))continue;
+                var type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(key);
+                var candidate=type.create(world);
+                if(candidate!=null&&candidate.getClass().getName().equals(entityClass)){gate=candidate;break;}
+            }
+            check(gate!=null,"No exact registered entity for "+entityClass+"; portal candidates "+candidates);
+            gate.setPos(.5,81,14.5);gate.setYRot(180);gate.setNoGravity(true);
+            check(world.addFreshEntity(gate),"Cannot synchronize "+name);
+            nativePortalVariantSource=gate.getUUID();
+        });
+        waitFor(name+" actual Low renderer",()->
+                com.huntersandgates.client.appearance.NativeGateWorldDecorations.lastReceipt(nativePortalVariantSource)
+                        .equals(new com.huntersandgates.client.appearance.NativeGateWorldDecorations.Receipt(1,0)));
+        screenshot(name+"_low",-1);
+        action("set High for "+name,()->check(ClientVisualSettings.set(VisualQuality.HIGH),"Cannot set High quality"));
+        waitFor(name+" actual High decoration",()->
+                com.huntersandgates.client.appearance.NativeGateWorldDecorations.lastReceipt(nativePortalVariantSource)
+                        .equals(new com.huntersandgates.client.appearance.NativeGateWorldDecorations.Receipt(1,5)));
+        screenshot(name+"_high",-1);
+        serverAction("discard actual "+name+" before simulation resumes",p->{
+            var gate=p.serverLevel().getEntity(nativePortalVariantSource);
+            check(gate!=null&&gate.getClass().getName().equals(entityClass),"Wrong native portal fixture");
+            gate.discard();
+        });
+        waitFor(name+" removed without lingering decoration",()->{
+            for(var entity:mc.level.entitiesForRendering())if(entity.getUUID().equals(nativePortalVariantSource))return false;
+            return com.huntersandgates.client.appearance.NativeGateWorldDecorations.lastReceipt(nativePortalVariantSource).quads()==0;
+        });
+    }
+
+    /** Compare actual pixels in a fixed outer region against the same gate at Low. */
+    private void recordNativePortalFrame(String name,NativeImage image,UUID source)throws java.io.IOException{
+        int expected=name.endsWith("_high")?5:0;
+        var receipt=com.huntersandgates.client.appearance.NativeGateWorldDecorations.lastReceipt(source);
+        check(receipt.observed()==1&&receipt.quads()==expected,"Native portal renderer budget differs: "+receipt);
+        if(expected==0)return;
+        var geometry=com.huntersandgates.client.appearance.NativeGateWorldDecorations.geometryReceipt(source).orElseThrow();
+        double scale=com.huntersandgates.appearance.NativePortalFit.HALO_SCALE;
+        check(geometry.vertices()>=4&&geometry.modelHalfWidth()>.3&&geometry.modelHalfHeight()>.4
+                &&Math.abs(geometry.halfWidth()/geometry.modelHalfWidth()-scale)<.001
+                &&Math.abs(geometry.halfHeight()/geometry.modelHalfHeight()-scale)<.001,
+                "Native portal rim did not follow the actual model: "+geometry);
+        check(com.huntersandgates.appearance.NativeGateWorldPolicy.reviewedPair(geometry.entityClass(),geometry.rendererClass()),
+                "Native portal receipt used an unreviewed renderer pair");
+        int color=geometry.tint();
+        int[] channels={color>>16&255,color>>8&255,color&255};
+        int strongest=0,weakest=0;
+        for(int i=1;i<3;i++){if(channels[i]>channels[strongest])strongest=i;if(channels[i]<channels[weakest])weakest=i;}
+        if(name.equals("native_red_gate_high")){
+            check(channels[2]>channels[0]+30&&channels[1]>channels[0]+15
+                    &&geometry.modelHalfWidth()>1.5&&geometry.modelHalfHeight()>1.5,
+                    "Known blue native portal received inconsistent tint or geometry: "+geometry);
+        }
+        String baseline=name.substring(0,name.length()-5)+"_low";
+        int changed=0;
+        try(var stream=Files.newInputStream(output.resolve(baseline+".png"));var low=NativeImage.read(stream)){
+            check(low.getWidth()==image.getWidth()&&low.getHeight()==image.getHeight(),"Portal view dimensions changed");
+            int width=image.getWidth(),height=image.getHeight();
+            for(int y=height/6;y<height*5/6;y+=2)for(int x=width/4;x<width*3/4;x+=2){
+                // Exclude center of the native swirl and bottom HUD.
+                double dx=(x-width*.5)/height,dy=(y-height*.51)/height;
+                if(dx*dx+dy*dy<.0144)continue;
+                int current=image.getPixelRGBA(x,y),old=low.getPixelRGBA(x,y);
+                int[] now={current&255,current>>8&255,current>>16&255};
+                int[] before={old&255,old>>8&255,old>>16&255};
+                int difference=Math.max(Math.abs(now[0]-before[0]),Math.max(Math.abs(now[1]-before[1]),Math.abs(now[2]-before[2])));
+                if(difference>=12&&(channels[strongest]-channels[weakest]<20||
+                        now[strongest]>=now[weakest]+12))changed++;
+            }
+        }
+        check(changed>50,"Native portal overlay lacks independently changed outer pixels: "+name+" "+changed);
+        nativePortalReceipts.put(name,Map.of("entity",geometry.entityClass(),"renderer",geometry.rendererClass(),
+                "vertices",geometry.vertices(),"model_half_width",geometry.modelHalfWidth(),
+                "model_half_height",geometry.modelHalfHeight(),"halo_scale",scale,
+                "texture",geometry.texture(),"tint",Integer.toUnsignedLong(color),
+                "changed_outer_pixels",changed,"alignment",geometry.alignment()));
+        LOG.info("Actual native portal model, texture and changed outer pixels: {} {}",geometry,changed);
     }
 
     private void prepareFamily(PowerFamily family) {
@@ -1959,32 +2083,13 @@ public final class RenderedClientSmoke {
                             "Gate labels missing or obscuring mandatory warning geometry");
                     passed.add("near gate labels render and far labels are culled");
                 }
-                if(name.equals("native_red_gate_low")||name.equals("native_red_gate_high")){
-                    int expected=name.endsWith("_high")?5:0;
-                    var actual=com.huntersandgates.client.appearance.NativeGateWorldDecorations.lastReceipt(nativeRedGateSource);
-                    check(actual.observed()==1&&actual.quads()==expected,
-                            "Actual native gate world-renderer receipt differs: "+actual);
-                    if(expected>0){
-                        image.writeToFile(output.resolve("diagnostic-"+name+".png"));
-                        var geometry=com.huntersandgates.client.appearance.NativeGateWorldDecorations
-                                .geometryReceipt(nativeRedGateSource).orElseThrow();
-                        check(geometry.vertices()>=4&&geometry.modelHalfWidth()>1.5&&geometry.modelHalfHeight()>1.5
-                                &&Math.abs(geometry.halfWidth()/geometry.modelHalfWidth()-1.06)<.001
-                                &&Math.abs(geometry.halfHeight()/geometry.modelHalfHeight()-1.06)<.001,
-                                "Native gate rim was not fitted to actual rendered model bounds: "+geometry);
-                        int tint=geometry.tint(),tr=tint>>16&255,tg=tint>>8&255,tb=tint&255;
-                        check(tb>tr+30&&tg>tr+15,"Blue native portal fixture received a conflicting tint: "+geometry);
-                        int cyan=0;
-                        for(int y=image.getHeight()/8;y<image.getHeight()*7/8;y+=2)
-                            for(int x=image.getWidth()/8;x<image.getWidth()*7/8;x+=2){
-                                int rgba=image.getPixelRGBA(x,y),r=rgba&255,g=rgba>>8&255,b=rgba>>16&255;
-                                if(b>120&&b>r+30&&g>r+15)cyan++;
-                            }
-                        check(cyan>50,"Actual native portal frame lacks matching cyan/blue color");
-                        LOG.info("Actual native portal geometry and selected texture: {}",geometry);
-                        Files.deleteIfExists(output.resolve("diagnostic-"+name+".png"));
-                    }
+                if(name.equals("native_red_gate_low")||name.equals("native_red_gate_high")
+                        ||name.startsWith("native_portal1_")||name.startsWith("native_datapack_gate_")){
+                    image.writeToFile(output.resolve("diagnostic-"+name+".png"));
+                    recordNativePortalFrame(name,image,name.startsWith("native_red_gate_")?
+                            nativeRedGateSource:nativePortalVariantSource);
                     passed.add("native "+name+" actual renderer and quality budget verified");
+                    Files.deleteIfExists(output.resolve("diagnostic-"+name+".png"));
                 }
                 if(nativeGateCapture){
                     image.writeToFile(output.resolve("diagnostic-"+name+".png"));
@@ -2147,6 +2252,7 @@ public final class RenderedClientSmoke {
                 evidence.put("veil_path_receipts",veilProbe.pathReceipts());
                 evidence.put("veil_shortcut_diagnostic",shortcutLightingDiagnostic());
             }else evidence.put("shader_environment",shaderEnvironment.environment());
+            evidence.put("native_portal_receipts",nativePortalReceipts);
             evidence.put("shader_checkpoints",shaderEnvironment.checkpoints());
             evidence.put("shader_gallery_color_evidence",galleryColorEvidence);
             evidence.put("shader_toggle_checkpoints",shaderEnvironment.toggleCheckpoints());

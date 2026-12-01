@@ -10,7 +10,7 @@ class NativePortalFitTest {
                 new Vec3(4,8,14),new Vec3(-4,8,14)),new Vec3(0,0,1),new Vec3(0,1,0)).orElseThrow();
         assertEquals(4,fit.modelHalfWidth(),1e-6);
         assertEquals(4,fit.modelHalfHeight(),1e-6);
-        assertEquals(4.24,fit.halfWidth(),1e-6);
+        assertEquals(4.88,fit.halfWidth(),1e-6);
         assertEquals(4,fit.center().y,1e-6);
         assertEquals("native-plane",fit.alignment());
     }

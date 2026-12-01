@@ -17,7 +17,9 @@ PROJECTS={1003429:"SLR",1679201:"Dungeon Expansion",1686831:"Hunter Society"}
 GECKOLIB_PROJECT=388172
 FOCUSED={
     1003429:("net.solocraft.entity.DatapackGateEntity","net.solocraft.entity.RedGateEntity",
-             "net.solocraft.client.renderer.RedGateRenderer","net.solocraft.guild.GuildGateHelper"),
+             "net.solocraft.client.renderer.RedGateRenderer","net.solocraft.guild.GuildGateHelper",
+             "net.solocraft.entity.Portal1Entity","net.solocraft.client.renderer.Portal1Renderer",
+             "net.solocraft.client.renderer.DatapackGateRenderer","net.solocraft.init.SololevelingModEntities"),
     1679201:("fr.saruki.slrdungeons.compat.solocraft.GateAppearance",),
     1686831:("com.nexshey.huntersociety.client.GateEntryScreen","com.nexshey.huntersociety.gate.GateEntryManager"),
     GECKOLIB_PROJECT:("software.bernie.geckolib.event.GeoRenderEvent$Entity$Post",

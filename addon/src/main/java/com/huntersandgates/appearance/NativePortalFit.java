@@ -8,6 +8,9 @@ import net.minecraft.world.phys.Vec3;
 public record NativePortalFit(Vec3 center,Vec3 right,Vec3 up,double halfWidth,double halfHeight,
                               double modelHalfWidth,double modelHalfHeight,int vertices,String alignment) {
     public static final int MAX_VERTICES=4096;
+    // The reviewed rim.png's brightest band is at about .82 of its extent.
+    // Place that band just outside the native portal's visible silhouette.
+    public static final double HALO_SCALE=1.22;
     private static boolean valid(Vec3 p){
         return p!=null&&Double.isFinite(p.x)&&Double.isFinite(p.y)&&Double.isFinite(p.z)
                 &&Math.abs(p.x)<=128&&Math.abs(p.y)<=128&&Math.abs(p.z)<=128;
@@ -48,12 +51,12 @@ public record NativePortalFit(Vec3 center,Vec3 right,Vec3 up,double halfWidth,do
         double w=(e[1]-e[0])*.5,h=(e[3]-e[2])*.5;
         // Do not silently squash a large model into a small hitbox-shaped halo.
         // All decorative quads remain within the existing mesh safety bounds.
-        if(w<.3||h<.4||w*1.06>7.9||h*1.06>7.9)return Optional.empty();
+        if(w<.3||h<.4||w*HALO_SCALE>7.9||h*HALO_SCALE>7.9)return Optional.empty();
         double depth=planar?e[5]+.025:(e[4]+e[5])*.5+.025;
         Vec3 center=right.scale((e[0]+e[1])*.5).add(fittedUp.scale((e[2]+e[3])*.5))
                 .add(facing.scale(depth));
         if(!valid(center))return Optional.empty();
-        return Optional.of(new NativePortalFit(center,right,fittedUp,w*1.06,h*1.06,
+        return Optional.of(new NativePortalFit(center,right,fittedUp,w*HALO_SCALE,h*HALO_SCALE,
                 w,h,points.size(),planar?"native-plane":"rendered-bounds"));
     }
     private static double[] extent(List<Vec3> points,Vec3 right,Vec3 up,Vec3 normal){

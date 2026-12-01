@@ -205,3 +205,28 @@ frames the full portal from farther away and requires actual model-sized
 bounds, texture-consistent tint, geometry budget and distinct frames.
 This correction awaits native retesting and screenshot review. No new
 third-party artwork, gameplay logic or managed pack settings are added.
+
+## Verified native model alignment and expanded portal styles
+
+Run 46670959904 at 4c5a2836 passed 382 native checks and 57 screenshots.
+The actual native blue portal measured 720 rendered vertices, half-width
+3.96875 and half-height 4.0, with a native-plane fit and selected
+sololeveling:textures/entities/portalgate2.png tint. Screenshot inspection
+confirmed the centered fit but a subtle rim. Inspection of the existing
+original 64px rim mask shows its brightest band at approximately 82% of
+its extent; the new 1.22 scale places that band near the model's outer
+edge. The rim core is lifted 18% toward white, sparks 36%, retaining native
+hue and the 0/1/5/9 quad budgets. The independent native framebuffer
+comparison now requires changed chromatic outer pixels, not a generic
+scene hash or blue count. The RedGateEntity class does not itself disclose
+a gate's actual type or rank.
+
+The next candidate includes exact ordinary Portal1Entity and DatapackGateEntity
+renderer pairs, verified through their actual registered entities in the
+isolated world. It requires independent Low and High screenshots, native
+geometry and texture receipts and removal for each; unknown renderers are
+excluded. The red-gate fixture also checks synchronized invisibility and
+actual opaque-wall occlusion, then restoration. No private names, hidden
+rank, entry or dungeon logic is consulted. Real Omega and stability still
+require a disclosed authoritative provider field, not a purple texture.
+The expanded candidate is not yet verified. No managed profile is changed.

@@ -13,7 +13,7 @@ from compatibility import scrub
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/client-test-world"
 EVIDENCE = CLIENT / "client-evidence"
-REQUIRED = {"society_art_original", "society_art_active", "epicfight_art_original", "epicfight_art_active", "wom_art_original", "wom_art_active", "forgeworks_art_original", "forgeworks_art_active", "slr_art_original", "slr_art_active", "native_sls_skills", "system_skill_textures", "system_icon_atlas", "dungeon_volcanic_active", "dungeon_forest_active", "dungeon_celestial_active", "dungeon_corrupted_active", "dungeon_omega_vanilla", "dungeon_omega_active", "dungeon_demon_active", "city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "native_gate_rank_badge", "native_red_gate_low", "native_red_gate_high", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_color_reference", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
+REQUIRED = {"society_art_original", "society_art_active", "epicfight_art_original", "epicfight_art_active", "wom_art_original", "wom_art_active", "forgeworks_art_original", "forgeworks_art_active", "slr_art_original", "slr_art_active", "native_sls_skills", "system_skill_textures", "system_icon_atlas", "dungeon_volcanic_active", "dungeon_forest_active", "dungeon_celestial_active", "dungeon_corrupted_active", "dungeon_omega_vanilla", "dungeon_omega_active", "dungeon_demon_active", "city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "native_gate_rank_badge", "native_red_gate_low", "native_red_gate_high", "native_portal1_low", "native_portal1_high", "native_datapack_gate_low", "native_datapack_gate_high", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_color_reference", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
 
 
 TOGGLE_FRAMES=("fx_gallery_shader_before_toggle","fx_gallery_shader_disabled","fx_gallery_shader_restored")
@@ -94,8 +94,29 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         min_colors=3 if name in {"system_icon_atlas","system_skill_textures","society_art_original","society_art_active"} else 33
         if (width, height) != (entry.get("width"), entry.get("height")) or width < 640 or height < 360 or entry.get("sampled_colors", 0) < min_colors:
             raise ValueError("Blank or inconsistent framebuffer capture.")
-    if screenshots["native_red_gate_low"]["sha256"]==screenshots["native_red_gate_high"]["sha256"]:
-        raise ValueError("Native gate quality frames are identical.")
+    native_portals={"native_red_gate":("net.solocraft.entity.RedGateEntity",{"net.solocraft.client.renderer.RedGateRenderer"}),
+                    "native_portal1":("net.solocraft.entity.Portal1Entity",{"net.solocraft.client.renderer.Portal1Renderer"}),
+                    "native_datapack_gate":("net.solocraft.entity.DatapackGateEntity",{"net.solocraft.client.renderer.Portal1Renderer","net.solocraft.client.renderer.DatapackGateRenderer"})}
+    receipts=result.get("native_portal_receipts",{})
+    if set(receipts)!={name+"_high" for name in native_portals}:
+        raise ValueError("Missing native portal model and pixel receipts.")
+    for name,(entity,renderers) in native_portals.items():
+        low,high=name+"_low",name+"_high"
+        row=receipts[high]
+        if screenshots[low]["sha256"]==screenshots[high]["sha256"]:
+            raise ValueError("Native gate quality frames are identical.")
+        if (row.get("entity")!=entity or row.get("renderer") not in renderers
+                or type(row.get("vertices")) is not int or not 4<=row["vertices"]<=4096
+                or row["vertices"]%4 or row.get("halo_scale")!=1.22
+                or row.get("alignment") not in ("native-plane","rendered-bounds")
+                or type(row.get("changed_outer_pixels")) is not int or row["changed_outer_pixels"]<=50
+                or type(row.get("tint")) is not int or not 0xff000000<=row["tint"]<=0xffffffff
+                or not isinstance(row.get("texture"),str) or not row["texture"].startswith("sololeveling:")):
+            raise ValueError("Wrong native portal model/texture evidence: "+high)
+        for k,minimum in (("model_half_width",.3),("model_half_height",.4)):
+            n=row.get(k)
+            if type(n) not in (int,float) or not math.isfinite(n) or not minimum<n<=7.9/1.22:
+                raise ValueError("Native portal model bounds invalid: "+high)
     if screenshots["fx_animation_early"]["sha256"] == screenshots["fx_animation_late"]["sha256"]:
         raise ValueError("Animated effect frames must differ.")
     required_checks = {
@@ -110,6 +131,14 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         "native native_red_gate_high actual renderer and quality budget verified",
         "native red gate quality frames differ",
         "removed native gate no longer submits decoration",
+        "invisible native gate contributes no decoration",
+        "opaque wall prevents native portal decoration",
+        "visible native portal decoration resumes after occlusion",
+        *(name+" actual Low renderer" for name in ("native_portal1","native_datapack_gate")),
+        *(name+" actual High decoration" for name in ("native_portal1","native_datapack_gate")),
+        *(name+" removed without lingering decoration" for name in ("native_portal1","native_datapack_gate")),
+        *("native "+name+"_"+quality+" actual renderer and quality budget verified"
+          for name in ("native_portal1","native_datapack_gate") for quality in ("low","high")),
         "optional lighting is safely disabled without Veil",
         "local eye anchor persists and resets without changing default placement",
         "six original computer textures drawn", "society_art_original screenshot saved", "original computer fixture closed", "six replacement computer textures drawn", "society_art_active screenshot saved", "replacement computer fixture closed",

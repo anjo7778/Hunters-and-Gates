@@ -117,19 +117,31 @@ public final class GateVisualRenderer {
         Vec3 r=right.normalize(),u=up.subtract(r.scale(up.dot(r))).normalize();
         if(r.lengthSqr()<.5||u.lengthSqr()<.5)return 0;
         double phase=((ticks%120)+120)%120/120.0*Math.PI*2;
-        double opacity=.72+.12*Math.sin(phase);
+        double opacity=.88+.09*Math.sin(phase);
+        // Keep the sampled native hue while lifting the narrow rim core
+        // toward white, so the decorative edge is distinguishable.
+        int bright=brightenPortalColor(color,.18);
         int count=mask(pose,buffers,RIM,center,r,u,halfWidth,halfHeight,
-                EffectMotion.opacity(color,opacity),true,light);
+                EffectMotion.opacity(bright,opacity),true,light);
         int sparks=budget-1;
         for(int i=0;i<sparks;i++){
             double angle=phase+Math.PI*2*i/sparks;
-            Vec3 point=center.add(r.scale(Math.cos(angle)*halfWidth*1.10))
-                    .add(u.scale(Math.sin(angle)*halfHeight*1.08));
-            double size=Math.max(.055,Math.min(.24,halfWidth*.065));
+            double radius=.86+.025*Math.sin(phase*2+i);
+            Vec3 point=center.add(r.scale(Math.cos(angle)*halfWidth*radius))
+                    .add(u.scale(Math.sin(angle)*halfHeight*radius));
+            double size=Math.max(.075,Math.min(.34,halfWidth*.075));
             count+=mask(pose,buffers,SansEffectTexture.SPARK.location(),point,r,u,size,size,
-                    EffectMotion.opacity(color,.86),true,light);
+                    brightenPortalColor(color,.36),true,light);
         }
         return count;
+    }
+
+    private static int brightenPortalColor(int color,double amount){
+        int r=(color>>16)&255,g=(color>>8)&255,b=color&255;
+        r=(int)Math.round(r+(255-r)*amount);
+        g=(int)Math.round(g+(255-g)*amount);
+        b=(int)Math.round(b+(255-b)*amount);
+        return 0xFF000000|r<<16|g<<8|b;
     }
 
     /** Explicit cosmetic transition. Does not certify a gate safe. */

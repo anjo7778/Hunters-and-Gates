@@ -25,14 +25,14 @@ import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import software.bernie.geckolib.event.GeoRenderEvent;
 
-/** Decorate only actual native-rendered, locally visible Red Gates in the reviewed runtime. */
+/** Decorate only actual native-rendered, locally visible portal models in the pinned runtime. */
 @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.GAME,value=Dist.CLIENT)
 public final class NativeGateWorldDecorations {
     private record Candidate(Entity entity,float partial,int light,double distance,
-                             java.util.List<Vec3> vertices,net.minecraft.resources.ResourceLocation texture){}
+                             java.util.List<Vec3> vertices,net.minecraft.resources.ResourceLocation texture,String rendererClass){}
     public record Receipt(int observed,int quads){}
     public record GeometryReceipt(double halfWidth,double halfHeight,double modelHalfWidth,double modelHalfHeight,
-                                  int vertices,int tint,String texture,String alignment){}
+                                  int vertices,int tint,String texture,String alignment,String entityClass,String rendererClass){}
     private static Map<UUID,GeometryReceipt> lastGeometry=Map.of();
     private static final Map<UUID,Candidate> observed=new HashMap<>();
     private static Map<UUID,Receipt> last=Map.of();
@@ -100,7 +100,7 @@ public final class NativeGateWorldDecorations {
             vertices=captured.get();
             texture=selectedTexture(event.getRenderer());
         }
-        observed.put(gate.getUUID(),new Candidate(gate,event.getPartialTick(),event.getPackedLight(),distance,vertices,texture));
+        observed.put(gate.getUUID(),new Candidate(gate,event.getPartialTick(),event.getPackedLight(),distance,vertices,texture,event.getRenderer().getClass().getName()));
     }
 
     @SubscribeEvent public static void worldStage(RenderLevelStageEvent event){
@@ -144,7 +144,7 @@ public final class NativeGateWorldDecorations {
                                 quality,candidate.light(),tint.getAsInt());
                         if(quads>0)geometry.put(entry.getKey(),new GeometryReceipt(frame.halfWidth(),frame.halfHeight(),
                                 frame.modelHalfWidth(),frame.modelHalfHeight(),frame.vertices(),tint.getAsInt(),
-                                candidate.texture().toString(),frame.alignment()));
+                                candidate.texture().toString(),frame.alignment(),gate.getClass().getName(),candidate.rendererClass()));
                     }
                     receipts.put(entry.getKey(),new Receipt(1,quads));
                 }

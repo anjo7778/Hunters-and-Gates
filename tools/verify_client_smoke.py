@@ -38,7 +38,8 @@ SOCIETY_PAGES = {"society_overview": "OVERVIEW", "society_hunters": "HUNTERS", "
 REQUIRED |= SOCIETY_PAGES.keys()
 REQUIRED |= {"hunter_tablet_home", "hunter_tablet_home_wide"}
 REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
-             "native_registered_nameplates", "native_registered_roster"}
+             "native_registered_nameplates", "native_registered_roster",
+             "native_registered_roster_wide", "native_registered_roster_full_size"}
 
 
 def collect(client=CLIENT, evidence=EVIDENCE):
@@ -136,6 +137,14 @@ def verify(evidence=EVIDENCE, expected=None):
         "open authorized native guild roster through tablet app", "native guild roster receives four registered ranks",
         "tablet receives authenticated home records", "refresh tablet home through native control",
         "tablet refresh receives authenticated home records",
+        "native tablet shell renders the actual roster",
+        "native tablet full-size control retains the original screen",
+        "restore framed native tablet using its keyboard shortcut",
+        "desktop framed roster keeps authenticated records",
+        "click native Home tab through transformed pointer coordinates",
+        "native tab click receives a different authorized view",
+        "return native page to tablet home through frame control",
+        "returned tablet still opens the authorized native roster",
         "national rankings observe registered native identities", "registered native rank and skin survive actual reconnect",
         "phase native movement crosses solid wall", "phase restores native collision and gravity", "phase client collision restores",
     }
@@ -431,6 +440,19 @@ def verify_presentation(presentation, screenshots):
             or roster.get("page") != "hunters" or roster.get("registered_ranks") != ranks
             or national.get("country_id") != country or national.get("displayed_registered_rank") != "X"):
         raise ValueError("Native presentation frames require four synchronized nameplates, real native roster and public national ranking.")
+    for name, framed, dimensions in (
+            ("native_registered_roster", True, (480, 270)),
+            ("native_registered_roster_wide", True, (960, 540)),
+            ("native_registered_roster_full_size", False, (480, 270))):
+        frame = screenshots[name]
+        scale = frame.get("native_frame_scale")
+        if (frame.get("screen") != "hunter_society_hub" or frame.get("page") != "hunters"
+                or frame.get("construct_kind") != -2 or frame.get("registered_ranks") != ranks
+                or frame.get("native_frame_drawn") is not framed
+                or (frame.get("gui_width"), frame.get("gui_height")) != dimensions
+                or type(scale) not in (int, float) or not math.isfinite(scale)
+                or (not 0.7 <= scale < 1 if framed else scale != 1)):
+            raise ValueError("Native tablet framing or full-size fallback evidence is missing: " + name)
 
 
 def main():

@@ -9,6 +9,8 @@ import com.huntersandgates.client.settings.CountryClient;
 import com.huntersandgates.client.settings.CountryScreen;
 import com.huntersandgates.client.settings.SocietyScreen;
 import com.huntersandgates.client.settings.HunterTabletScreen;
+import com.huntersandgates.client.settings.NativeTabletShell;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 import com.huntersandgates.society.network.SocietyView;
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryModel;
@@ -482,7 +484,45 @@ public final class RenderedClientSmoke {
             waitFor("actual native tablet viewer opens", this::isNativeHubScreen);
             waitFor("native guild roster receives four registered ranks", NativePresentationClientProbe::rosterReady);
             action("observe registered ranks in native roster", NativePresentationClientProbe::observeRoster);
+            waitFor("native tablet shell renders the actual roster", () -> NativeTabletShell.hasRenderedFrame(mc.screen));
             screenCapture("native_registered_roster");
+            action("native tablet full-size control retains the original screen", () -> {
+                var hub=mc.screen;
+                var v=NativeTabletShell.viewport(hub);
+                clickNativeFrame(v.fullX()+v.homeWidth()/2d,v.homeY()+8);
+                check(mc.screen==hub&&NativeTabletShell.attached(hub)&&!NativeTabletShell.framed(hub),
+                        "Full-size fallback replaced the original native Hub");
+            });
+            screenCapture("native_registered_roster_full_size");
+            action("restore framed native tablet using its keyboard shortcut", () -> {
+                var event=new ScreenEvent.KeyPressed.Pre(mc.screen,org.lwjgl.glfw.GLFW.GLFW_KEY_F,0,org.lwjgl.glfw.GLFW.GLFW_MOD_ALT);
+                NeoForge.EVENT_BUS.post(event);
+                check(event.isCanceled()&&NativeTabletShell.framed(mc.screen),"Native frame shortcut was not handled");
+            });
+            action("resize actual native roster to desktop tablet frame", () -> {
+                mc.options.guiScale().set(1);mc.resizeDisplay();
+                check(isNativeHubScreen()&&NativeTabletShell.framed(mc.screen),"Desktop native Hub lost its frame");
+            });
+            waitFor("desktop framed roster keeps authenticated records", NativePresentationClientProbe::rosterReady);
+            screenCapture("native_registered_roster_wide");
+            action("restore ordinary native roster GUI scale", () -> {mc.options.guiScale().set(2);mc.resizeDisplay();});
+            waitFor("compact framed roster keeps authenticated records", NativePresentationClientProbe::rosterReady);
+            action("click native Home tab through transformed pointer coordinates", () -> {
+                // Pinned SLHS 1.0.11's 480x270 fixture: Home label at native x28,y33.
+                var hub=mc.screen;var v=NativeTabletShell.viewport(hub);
+                check(v.width()==480&&v.height()==270,"Native fixture viewport changed; update the real Home target");
+                clickNativeFrame(v.actualX(28),v.actualY(33));
+                check(mc.screen==hub,"Native tab click unexpectedly replaced the screen");
+            });
+            waitFor("native tab click receives a different authorized view", NativePresentationClientProbe::otherTabReady);
+            action("return native page to tablet home through frame control", () -> {
+                var v=NativeTabletShell.viewport(mc.screen);
+                clickNativeFrame(v.homeX()+v.homeWidth()/2d,v.homeY()+8);
+                check(mc.screen instanceof HunterTabletScreen,"Native frame Home did not return to the tablet");
+            });
+            waitFor("tablet home reloads authenticated records after native view", () -> mc.screen instanceof HunterTabletScreen tablet&&tablet.hasLiveHomeRecords());
+            action("reopen native roster from returned tablet home", () -> clickWidget("Guild roster"));
+            waitFor("returned tablet still opens the authorized native roster", NativePresentationClientProbe::rosterReady);
             action("close actual native tablet viewer", () -> mc.screen.onClose());
             waitFor("native tablet closes to the world", () -> mc.screen == null);
             serverAction("restore fixture item after native tablet", NativePresentationClientProbe::closeTablet);
@@ -1149,6 +1189,18 @@ public final class RenderedClientSmoke {
                 .orElseThrow(() -> new IllegalStateException("Missing active native edit box: " + message));
     }
 
+    private void clickNativeFrame(double x,double y){
+        var screen=mc.screen;
+        var press=new ScreenEvent.MouseButtonPressed.Pre(screen,x,y,0);
+        NeoForge.EVENT_BUS.post(press);
+        check(press.isCanceled(),"Native tablet framed pointer event was not handled");
+        if(mc.screen==screen&&NativeTabletShell.framed(screen)){
+            var release=new ScreenEvent.MouseButtonReleased.Pre(screen,x,y,0);
+            NeoForge.EVENT_BUS.post(release);
+            check(release.isCanceled(),"Native tablet framed release event was not handled");
+        }
+    }
+
     private void screenCapture(String name) {
         action("capture " + name + " native settings screen", () -> beginCapture(name, -2));
         waitFor(name + " native screen captured", () -> screenshots.containsKey(name));
@@ -1701,8 +1753,12 @@ public final class RenderedClientSmoke {
                         capture.put("gui_height", tablet.height);
                     } else {
                         capture.put("screen", "hunter_society_hub");
-                        capture.put("page", "hunters");
+                        capture.put("page", NativePresentationClientProbe.currentNativeTab());
                         capture.put("registered_ranks", NativePresentationClientProbe.registeredRanks());
+                        capture.put("native_frame_drawn", NativeTabletShell.hasRenderedFrame(mc.screen));
+                        capture.put("native_frame_scale", NativeTabletShell.framed(mc.screen)?NativeTabletShell.viewport(mc.screen).scale():1d);
+                        capture.put("gui_width", mc.screen.width);
+                        capture.put("gui_height", mc.screen.height);
                     }
                 }
                 screenshots.put(name, Map.copyOf(capture));

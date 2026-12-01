@@ -66,6 +66,14 @@ class ClientEvidenceTests(unittest.TestCase):
                 "open authorized native guild roster through tablet app", "native guild roster receives four registered ranks",
                 "tablet receives authenticated home records", "refresh tablet home through native control",
                 "tablet refresh receives authenticated home records",
+                "native tablet shell renders the actual roster",
+                "native tablet full-size control retains the original screen",
+                "restore framed native tablet using its keyboard shortcut",
+                "desktop framed roster keeps authenticated records",
+                "click native Home tab through transformed pointer coordinates",
+                "native tab click receives a different authorized view",
+                "return native page to tablet home through frame control",
+                "returned tablet still opens the authorized native roster",
                 "national rankings observe registered native identities", "registered native rank and skin survive actual reconnect",
                 "phase native movement crosses solid wall", "phase restores native collision and gravity", "phase client collision restores"],
             "world_settings": {"creation_handoff": True, "owner_authorized": True, "planned_locked": True,
@@ -187,8 +195,13 @@ class ClientEvidenceTests(unittest.TestCase):
             "item_player_distance": 2.25, "item_center_dot": 1.0})
         self.result["screenshots"]["native_registered_nameplates"].update({"actor": "managed_native_npcs", "construct_kind": -1,
             "visible_actor_count": 4, "entity_ids": self.result["native_presentation"]["entity_ids"], "registered_ranks": ["SS", "SSS", "EX", "X"]})
-        self.result["screenshots"]["native_registered_roster"].update({"screen": "hunter_society_hub", "construct_kind": -2,
-            "page": "hunters", "registered_ranks": ["SS", "SSS", "EX", "X"]})
+        for name, framed, width, height, scale in (
+                ("native_registered_roster", True, 480, 270, 222/270),
+                ("native_registered_roster_wide", True, 960, 540, 492/540),
+                ("native_registered_roster_full_size", False, 480, 270, 1.0)):
+            self.result["screenshots"][name].update({"screen": "hunter_society_hub", "construct_kind": -2,
+                "page": "hunters", "registered_ranks": ["SS", "SSS", "EX", "X"],
+                "native_frame_drawn": framed, "native_frame_scale": scale, "gui_width": width, "gui_height": height})
         self.result["screenshots"]["countries_registered_rankings"].update({"country_id": 4, "displayed_registered_rank": "X"})
         self.save()
 

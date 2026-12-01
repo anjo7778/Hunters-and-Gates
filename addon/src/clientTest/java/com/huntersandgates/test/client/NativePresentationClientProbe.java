@@ -150,6 +150,17 @@ public final class NativePresentationClientProbe {
         HunterSocietyNetwork.request("hunters", 1, "");
     }
 
+    public static String currentNativeTab(){
+        return Minecraft.getInstance().screen instanceof HunterSocietyHubScreen screen ? screen.currentTab() : "";
+    }
+    public static boolean otherTabReady(){
+        if(!(Minecraft.getInstance().screen instanceof HunterSocietyHubScreen screen))return false;
+        String tab=screen.currentTab();
+        if(tab.isBlank()||tab.equals("hunters"))return false;
+        var snapshot=(CompoundTag)field(screen,"snapshot");
+        return snapshot!=null&&snapshot.getString("tab").equals(tab);
+    }
+
     public static boolean rosterReady() {
         if (!(Minecraft.getInstance().screen instanceof HunterSocietyHubScreen screen) || !screen.currentTab().equals("hunters")) return false;
         CompoundTag snapshot = (CompoundTag) field(screen, "snapshot");

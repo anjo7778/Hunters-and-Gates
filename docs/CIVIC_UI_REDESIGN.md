@@ -130,3 +130,38 @@ Fresh unit, native and rendered evidence remains required. The revised client
 fixture waits for both server responses, exercises Refresh home, and records
 the loaded home and bounded report count in both captured tablet layouts.
 The native Hub subpages remain the original UI.
+
+## Revision 5 — native pages inside the device frame
+
+Revision 4 (`d750f4d5b7d2b88ef12edf5c1dc29f9dcba0bf8e`, PR integration
+`942501c218be585bb42f8f07e7c35eb7443d564d`) passed [PR native/rendered
+verification](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46697452520),
+[branch verification](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46697433351)
+and [compatibility](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46697452468).
+The passing PR captured 2,197 checks and 280 screenshots. The home displayed
+actual nationality/residence/city; the test's current News page contained zero
+event reports, correctly showing its explicit empty state.
+
+The next candidate frames the original authorized native Hub Screen in the
+same metal tablet casing. One uniform, bounded viewport transform drives both
+rendering and click/release/drag/scroll coordinates. The original Screen
+instance, native tabs, native controls and network handlers remain intact.
+Tablet home and Full size are reserved outside the native viewport; Alt+Home
+returns to the tablet, and Alt+F toggles framing while the native Hub is open.
+Unsupported tiny viewports retain the original full-size screen. No global
+Minecraft GUI scale is modified by the production adapter. The adapter detaches
+when leaving its bound session or disconnecting. This is a shared frame, not
+a pixel-perfect redesign of the native interior's tables and submenus.
+
+The shared skyline is now a dedicated 256x64 texture cropped directly from the
+approved tablet concept, twice the linear resolution of the old atlas strip,
+with aspect-preserving source cropping. It is recorded and checked by the
+asset validator. SHA-256 `06aab89a689291f791e2751c2f0af1601c3a5d79d745ea23ae015d8a9dc96643`.
+
+New regression gates require actual native framed compact/desktop captures,
+a full-size fallback capture, a mapped click on the pinned native Home tab
+with a matching server snapshot, return to tablet home, and reopening the
+authorized native roster. Geometry tests verify round-trip transforms and
+nonoverlapping reserved controls over supported logical viewport sizes.
+These source changes need fresh build and rendered verification; no new
+release pin is set here.

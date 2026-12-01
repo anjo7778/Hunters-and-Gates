@@ -29,13 +29,14 @@ REQUIRED.add("npc_kinetic_release")
 COUNTRY_PAGES = {"countries_creation": "CREATION", "countries_overview": "OVERVIEW",
                  "countries_cities": "CITIES", "countries_rankings": "RANKINGS",
                  "countries_relations": "RELATIONS", "countries_policy": "POLICY", "countries_conflict": "POLICY",
-                 "countries_registered_rankings": "RANKINGS"}
+                 "countries_registered_rankings": "RANKINGS", "countries_overview_wide": "OVERVIEW"}
 REQUIRED |= COUNTRY_PAGES.keys()
 SOCIETY_PAGES = {"society_overview": "OVERVIEW", "society_hunters": "HUNTERS", "society_academy": "ACADEMY",
                  "society_association": "ASSOCIATION", "society_news": "NEWS", "society_market": "MARKET",
                  "society_services": "SERVICES", "society_quote": "SERVICES", "society_settings": "SETTINGS",
-                 "society_conflict": "SETTINGS", "society_rejoined_claim": "MARKET"}
+                 "society_conflict": "SETTINGS", "society_rejoined_claim": "MARKET", "society_overview_wide": "OVERVIEW"}
 REQUIRED |= SOCIETY_PAGES.keys()
+REQUIRED |= {"hunter_tablet_home", "hunter_tablet_home_wide"}
 REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
              "native_registered_nameplates", "native_registered_roster"}
 
@@ -239,6 +240,7 @@ def verify(evidence=EVIDENCE, expected=None):
             or screenshots["settings_conflict"].get("result_status") != "conflict"):
         raise ValueError("World settings frames are missing the committed creation draft or rejected stale edit.")
     verify_countries(result.get("countries", {}), screenshots)
+    verify_civic_layouts(screenshots)
     verify_squad(result.get("npc_squad", {}), screenshots)
     verify_presentation(result.get("native_presentation", {}), screenshots)
     verify_society_services(result.get("society_services", {}), screenshots, result.get("checks", []))
@@ -274,6 +276,23 @@ def verify_society_services(services, screenshots, checks):
             or screenshots["society_quote"].get("result_status") != "applied"
             or screenshots["society_rejoined_claim"].get("result_status") != "applied"):
         raise ValueError("Society frames are missing the price review, rejected stale edit or saved item claim.")
+
+
+def verify_civic_layouts(screenshots):
+    for name, flag in (("countries_overview_wide", "desktop_directory"),
+                       ("society_overview_wide", "desktop_sidebar"),
+                       ("hunter_tablet_home_wide", "desktop_apps")):
+        frame = screenshots[name]
+        if (frame.get(flag) is not True or type(frame.get("gui_width")) is not int
+                or type(frame.get("gui_height")) is not int
+                or frame["gui_width"] < 640 or frame["gui_height"] < 340
+                or frame.get("construct_kind") != -2):
+            raise ValueError("Missing wide civic layout evidence: " + name)
+    for name, desktop in (("hunter_tablet_home", False), ("hunter_tablet_home_wide", True)):
+        frame = screenshots[name]
+        if (frame.get("screen") != "huntersgates_tablet" or frame.get("page") != "HOME"
+                or frame.get("desktop_apps") is not desktop or frame.get("construct_kind") != -2):
+            raise ValueError("Missing authentic redesigned tablet home: " + name)
 
 
 def verify_countries(countries, screenshots):

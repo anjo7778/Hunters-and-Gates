@@ -1,0 +1,89 @@
+# Shared power API follow-ups
+
+The immutable worker baseline remains
+`09715a8d83e702d53210b8a11a768352b99ec642` on
+`checkpoint/power-parallel-ready`. Follow-ups advance
+`feature/complete-power-families`; they do not move the READY branch or tag.
+The lead owns this register. Family workers retain their own design, status
+and acceptance files and submit changes to the integration branch.
+
+## Implemented follow-ups
+
+| Source commit | Contract | Verification |
+|---|---|---|
+| `516617f44f3dc761f81119239452f297c2bb5a1c` | Live family research may progress; a separate factory fixture preserves honest initial scaffolds | 23 focused research tests passed |
+| `eb3bcc82dc226e1ca08dc924ee83a7847f151ec9` | `FamilyGameTestProbe.prerequisites` declares finite real native preparation; `PowerOperations.externalMotionBlocked` supplies read-only motion arbitration | 194 JVM, 407 full-pack native and 208 absent-Society native tests passed; 74/277 generation has no drift |
+
+The prerequisite runner invokes the existing native player registry or managed
+NPC adapter and observes the real payment/deadline. It waits for actual native
+cadence without refilling resources or resetting deadlines between casts.
+Plans use at most three canonical same-family, non-Authority prerequisites and
+1,200 declared wait ticks. Capture remains observation only. Player and native
+NPC regressions prove actual paid Arsenal preparation followed by Recall on
+the same allocation; missing allocation is denied without payment.
+
+The motion query blocks live shared motion/control ownership and residual
+source markers without changing them. Natural NoAI alone and lingering portal
+or return anchors grant no motion immunity. A false result grants no movement
+permission: callers still need the canonical lease, native target/resistance
+policy and loaded swept-body collision checks.
+
+The disposable Water example now exercises native prerequisites through a
+family-owned provider. Independent derived source
+`e5136221d39a5768f7e5868d8342f000b61a102c` passes all 410 full native tests,
+including real paid preparation in both player and NPC Water matrix cases;
+all 211 absent-Society tests also pass. Both fresh XML reports have zero failures
+and errors. Earlier rendered evidence remains evidence for the unchanged visual
+implementation, not evidence for this new native preparation path. The
+exact-source [hosted run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46686314862)
+has passed its complete build-and-test job, including repository regressions,
+generation, asset verification and both native configurations; the rendered
+job is still in progress. The redundant local full Python rerun was stopped
+without claiming a pass. See the [sanitized receipt](verification/shared-api-eb3bcc8.json).
+No production ability, asset, save schema or release pin is changed by this
+API checkpoint.
+
+## Shared requests awaiting implementation and acceptance
+
+These are reviewed requirements and dependencies, not delivered capabilities.
+Use the linked family contracts for detailed inputs and negative cases. Keep
+blocked techniques pending while implementing unrelated family-local work.
+
+| Requests | Shared boundary | Source |
+|---|---|---|
+| ELEM-002, FORMS-001 | Attributed bounded patient healing/cleanse, useful hostile-wound queries and source-owned marks | [Healing contract](https://github.com/anjo7778/Hunters-and-Gates/blob/7564e06c25bee6b7fae572521cefe9261886aaa6/powers/families/healing/status.md), elemental PR #20 |
+| ELEM-002, FORMS-002, SPAT-005 | Confirmed finite interception, conserved capacity, safe reflection chain and prepared one-shot rescue | [Reflection contract](https://github.com/anjo7778/Hunters-and-Gates/blob/7564e06c25bee6b7fae572521cefe9261886aaa6/powers/families/reflection/status.md) |
+| ELEM-003 | Owned-node routed damage with revalidated loaded/clipped edges, shared exposure and one conserved split budget | [Elemental PR #20](https://github.com/anjo7778/Hunters-and-Gates/pull/20) |
+| FORMS-003 | Mutually exclusive reversible family forms, native upkeep and precise source-owned cleanup | [Saiyan contract](https://github.com/anjo7778/Hunters-and-Gates/blob/7564e06c25bee6b7fae572521cefe9261886aaa6/powers/families/saiyan/status.md) |
+| FORMS-004, SPAT-003/004 | Finite aerial/full-body movement and scale admission/recovery; safe relocation and phase fallback | [Angel contract](https://github.com/anjo7778/Hunters-and-Gates/blob/7564e06c25bee6b7fae572521cefe9261886aaa6/powers/families/angel/status.md) |
+| SC-001 | Server-observed exact native technique provenance and bounded revalidated borrowing repertoire | [Copy contract](https://github.com/anjo7778/Hunters-and-Gates/blob/dc2ba0638b673c2a047b7a8d3fe2c0356d07561f/powers/families/copy/design.json) |
+| SC-002 | Expression/category-selective contested denial without deleting native ownership | [Ability Theft contract](https://github.com/anjo7778/Hunters-and-Gates/blob/dc2ba0638b673c2a047b7a8d3fe2c0356d07561f/powers/families/ability_theft/design.json) |
+| SC-003 | Typed owner-admitted temporary dependency counters/retirement/repurposing with conserved allocation | [Destruction contract](https://github.com/anjo7778/Hunters-and-Gates/blob/dc2ba0638b673c2a047b7a8d3fe2c0356d07561f/powers/families/destruction/design.json) |
+| SW-001, Gravity preferences | Family-scoped supported AutomationControls registration through the existing preferences/archive/command owner | [Gate contract](https://github.com/anjo7778/Hunters-and-Gates/blob/abd38a9098901afcf325e70985eee7614f77615c/powers/families/gate_of_babylon/status.md) |
+| SW-002 | Bounded leased LivingEntity summon role/model extension retaining native ownership, target/reward policy and cleanup | [Gate contract](https://github.com/anjo7778/Hunters-and-Gates/blob/abd38a9098901afcf325e70985eee7614f77615c/powers/families/gate_of_babylon/status.md) |
+| Weapon Projection memory | Bounded authored pattern memory through the existing stable character owner | Summons/weapons request; detailed contract still pending |
+| SPAT-006, all candidate trial content | Server-observed facts, fragments, attunement, Partial/Complete Authority and replay-safe trials | Lead-owned Authority framework; family content is not a grant API |
+
+ELEM-005 was withdrawn: the existing `FamilyModules.permitsControl` bridge
+already admits reviewed EXTENSION controls. Earth native proof confirms it.
+ELEM-004 and FORMS-005 are resolved by `516617f` above.
+
+## Additional intake awaiting detailed contract review
+
+[Physical/energy PR #22](https://github.com/anjo7778/Hunters-and-Gates/pull/22)
+requests PHY-001 through PHY-008: Kinetic charge withdrawal/provenance,
+native-character learned profiles, confirmed defensive reactions, source-scoped
+channel cleanup, native resource/recovery transfer, Authority trial facts,
+movement/rescue intent and useful sensing outcomes. Review their family-owned
+inputs/negative cases before delivery; the overlapping boundaries must share
+the owners above. PHY-009 is the already fixed research-scaffold assertion.
+
+Soul/conceptual source `d6babb745c93bf1dc5dd0a5ef69ce8a0cbd86599` adds SC-004
+(native squad-warning submission through the Society decision owner) and
+SC-005 (finite recipient/construct protection with actual guard/interception
+receipts, depending on SPAT-005). Their detailed family contracts still need
+review; neither is a new delivered scheduler or damage-cancellation owner.
+
+Shared fusion execution, final combined acceptance and Test Studio release
+promotion remain lead-owned. Per-family native/component success does not
+establish full mastery, visual, crowded performance or cross-family completion.

@@ -319,6 +319,17 @@ def generate(root,check=False,write=False,family=None):
     return {'status':'passed','families':len(load(root/'powers/baseline.json')['families']),'abilities':len(json.loads(generated[OUTPUTS['catalogue']])['abilities']),
             'selected_family':family,'outputs':list(generated),'changed':drift,'commit_policy':'Derived aggregates/provider indexes are lead-owned; workers do not stage them.'}
 
+def ownership_paths(root,base=None,head='HEAD',staged=False):
+    """Select source-branch changes, optionally independent of a CI merge checkout."""
+    if staged:
+        if base is not None or head!='HEAD':fail('Staged ownership cannot select base/head commits')
+        revisions=['--cached']
+    else:
+        if not base:fail('Ownership requires a base commit or staged changes')
+        revisions=[base+'...'+head]
+    command=['git','diff','--name-only','-z','--no-renames',*revisions,'--']
+    return [path for path in subprocess.check_output(command,cwd=root).decode('utf-8').split('\0')if path]
+
 def allowed_paths(root,lane,paths):
     manifest=load(root/'powers/lanes.json');baseline=load(root/'powers/baseline.json');owners=lane_inventory(baseline['families'],manifest)
     if lane not in manifest['lanes']:fail('Unknown contribution lane')
@@ -401,6 +412,7 @@ def main():
     migration=sub.add_parser('migrate');migration.add_argument('--source-sha',required=True)
     generation=sub.add_parser('generate');mode=generation.add_mutually_exclusive_group();mode.add_argument('--check',action='store_true');mode.add_argument('--write',action='store_true');generation.add_argument('--family')
     ownership=sub.add_parser('owners');ownership.add_argument('--lane',required=True);diff=ownership.add_mutually_exclusive_group(required=True);diff.add_argument('--staged',action='store_true');diff.add_argument('--base');diff.add_argument('--paths-file',type=Path)
+    ownership.add_argument('--head',default='HEAD',help='Source commit to compare with --base; defaults to the checkout HEAD')
     smoke=sub.add_parser('smoke');smoke.add_argument('--report',type=Path)
     args=parser.parse_args();root=args.root.resolve()
     if args.command=='migrate':result=migrate(root,args.source_sha)
@@ -409,10 +421,9 @@ def main():
         result=smoke_contributions(root)
         if args.report:args.report.parent.mkdir(parents=True,exist_ok=True);args.report.write_bytes(encode(result))
     else:
+        if args.head!='HEAD'and not args.base:parser.error('--head requires --base')
         if args.paths_file:paths=args.paths_file.read_text(encoding='utf-8').splitlines()
-        else:
-            command=['git','diff','--name-only','-z','--no-renames',*(['--cached']if args.staged else[args.base+'...HEAD'])]
-            paths=[path for path in subprocess.check_output(command,cwd=root).decode('utf-8').split('\0')if path]
+        else:paths=ownership_paths(root,base=args.base,head=args.head,staged=args.staged)
         result=allowed_paths(root,args.lane,paths)
     print(json.dumps(result,indent=2))
 

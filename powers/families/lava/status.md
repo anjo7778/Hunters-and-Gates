@@ -15,3 +15,24 @@ fusion, balance or performance acceptance. Keep unverified content explicit.
 Record source SHA, commands, native outcomes, rendered artifact links, counters,
 cleanup/save checks and remaining shared-interface requests here. Do not commit
 runtime worlds, private logs, credentials or third-party mod JARs.
+
+## Elemental lane — first acceptance wave
+
+Branch `power/elemental` starts at verified READY source
+`09715a8d83e702d53210b8a11a768352b99ec642`.
+
+The family research record now identifies matching files at an exact official
+mod source commit and preserves the prior permission exclusions. Supporting
+Kenney sprites are reused with verified canonical hashes. No donor art/audio,
+new runtime dependency or generated aggregate is committed. Research remains
+**in progress**: missing geometry, sound audition, permitted alternatives and
+actual family-specific rendered comparisons remain explicitly listed.
+
+The expanded moveset and unique Transcendence are still pending; this research
+record does not implement or certify them. Existing starter behavior is preserved.
+
+Shared requests ELEM-002 (source-owned marks, confirmed finite interceptions
+and wound-ledger healing) and ELEM-003 (validated owned-node routed damage with
+a conserved split budget) are accepted by the lead and pending implementation.
+Use their reviewed interfaces when supplied; do not bypass actor line of sight,
+native eligibility, resource admission or useful-outcome credit.

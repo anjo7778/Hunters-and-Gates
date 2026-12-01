@@ -13,7 +13,7 @@ from compatibility import scrub
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/client-test-world"
 EVIDENCE = CLIENT / "client-evidence"
-REQUIRED = {"society_art_original", "society_art_active", "epicfight_art_original", "epicfight_art_active", "wom_art_original", "wom_art_active", "forgeworks_art_original", "forgeworks_art_active", "slr_art_original", "slr_art_active", "native_sls_skills", "system_skill_textures", "system_icon_atlas", "dungeon_volcanic_active", "dungeon_forest_active", "dungeon_celestial_active", "dungeon_corrupted_active", "dungeon_omega_vanilla", "dungeon_omega_active", "dungeon_demon_active", "city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
+REQUIRED = {"society_art_original", "society_art_active", "epicfight_art_original", "epicfight_art_active", "wom_art_original", "wom_art_active", "forgeworks_art_original", "forgeworks_art_active", "slr_art_original", "slr_art_active", "native_sls_skills", "system_skill_textures", "system_icon_atlas", "dungeon_volcanic_active", "dungeon_forest_active", "dungeon_celestial_active", "dungeon_corrupted_active", "dungeon_omega_vanilla", "dungeon_omega_active", "dungeon_demon_active", "city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_color_reference", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
 
 
 TOGGLE_FRAMES=("fx_gallery_shader_before_toggle","fx_gallery_shader_disabled","fx_gallery_shader_restored")
@@ -128,7 +128,7 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         "family and native progress survive actual reconnect", "clean singleplayer shutdown",
         "appearance editor opens via owner payload", "appearance editor saves Crimson via owner payload",
         "appearance editor receives authoritative save acknowledgment", "appearance palette survives actual reconnect",
-        "fx_gallery_low screenshot saved", "fx_gallery_cinematic screenshot saved",
+        "fx_color_reference screenshot saved", "fx_gallery_low screenshot saved", "fx_gallery_cinematic screenshot saved",
         "restore local visual quality and clear gallery",
         "fx_animation_early screenshot saved", "fx_animation_late screenshot saved",
         "animated gallery has different frame samples",
@@ -181,7 +181,7 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
                           shader_pack_sha256=mods[shader_mode]["sha256"],fallback=False,
                           shader_test_profile="sh-skylight-off" if shader_mode=="photon" else "original-settings")
             stages.extend("frame/"+capture for capture in (
-                "gaster_blaster","gaster_beam","shortcut","reconnected","fx_gallery_cinematic",
+                "gaster_blaster","gaster_beam","shortcut","reconnected","fx_color_reference","fx_gallery_low","fx_gallery_cinematic",
                 "fx_animation_early","gate_gallery_omega_break","city_packs_active","city_packs_restored"))
         checkpoints=result.get("shader_checkpoints")
         valid=isinstance(checkpoints,dict) and set(checkpoints)==set(stages)
@@ -202,6 +202,18 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
                 "verify actual renderer environment after resource restoration","verify actual renderer environment at completion"}
         if not required_shader_checks.issubset(result.get("checks",[])):
             raise ValueError("Missing actual shader runtime behavior check.")
+        if active:
+            expected_galleries={"fx_gallery_low","fx_gallery_cinematic"}
+            if require_shader_toggle:
+                expected_galleries.update(("fx_gallery_shader_before_toggle","fx_gallery_shader_restored"))
+            colors=result.get("shader_gallery_color_evidence",{})
+            if set(colors)!=expected_galleries:
+                raise ValueError("Missing localized shader gallery color receipts")
+            for name,counts in colors.items():
+                if (set(counts)!={"upper_red","lower_cyan"}
+                        or any(type(n) is not int or n<=20 for n in counts.values())
+                        or screenshots[name]["sha256"]==screenshots["fx_color_reference"]["sha256"]):
+                    raise ValueError("Shader gallery did not show independent red and cyan effects: "+name)
         if require_shader_toggle:
             verify_toggle(result,shader)
     else:

@@ -205,3 +205,18 @@ word in the missing-beam screenshot error; that contract is restored.
 Toggle code is included in the visual branch but remains explicitly opt-in
 via the documented Gradle and verifier flags. A normal push reruns the active
 matrix without toggling. No success claim until current runtime evidence.
+
+### Shader gallery comparison correction
+
+Run 46596483972 retained the failing actual framebuffer. The earlier camera
+orientation change did not solve it: the upper red beam is visibly pale pink
+against the bright sky, while the player's body occludes the lower beam.
+The next test uses a temporary neutral gray wall, fixed first-person camera,
+and hidden HUD. An effect-free reference frame and both active effect frames
+require actual shader pipeline receipts. In active shader modes the localized
+red/cyan test requires brightness increase, a minimum hue difference and a
+minimum chromatic change against the matching neutral scene, independently
+in the upper and lower bands. The original strict absolute tests remain for
+shader-free and toggle-disabled frames. Geometry budgets are unchanged.
+No production palettes, shaders, or attack parameters are modified. Native
+shader-active results remain pending.

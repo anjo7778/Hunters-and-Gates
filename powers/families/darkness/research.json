@@ -1,12 +1,68 @@
 {
   "schema": 1,
   "family": "darkness",
-  "status": "pending",
+  "status": "in_progress",
   "gaps": [
-    "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-    "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+    "Linked shadows, scout nodes, route interruption by illumination and a bounded double need readable silhouettes while retaining visibility and accessibility.",
+    "No new art or audio imported. Additional permitted mod candidates and online comparisons may still be needed for the missing components.",
+    "Actual family-specific rendered comparisons, timings, sound audition, player/NPC parity, crowded workload and exact-source capture hashes remain pending."
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "wizardry",
+      "source_type": "minecraft_mod",
+      "source_url": "https://github.com/Electroblob77/Wizardry/tree/c0be7475b234223e5a3276e62e38e69ffa6de0ce",
+      "author": "Electroblob77",
+      "source_version": "c0be7475b234223e5a3276e62e38e69ffa6de0ce",
+      "source_files": [
+        "src/main/resources/assets/ebwizardry/sounds/dark_aura_loop.ogg",
+        "src/main/resources/assets/ebwizardry/textures/entity/darkness_orb.png",
+        "src/main/resources/assets/ebwizardry/textures/spells/darkness_orb.png"
+      ],
+      "license": "Custom redistribution restrictions",
+      "license_verified": false,
+      "license_evidence": [
+        "https://github.com/Electroblob77/Wizardry/blob/c0be7475b234223e5a3276e62e38e69ffa6de0ce/LICENSE.md"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Source license includes assets and restricts redistribution. Existing project exclusion retained; no import.",
+      "comparison": {
+        "online_vs_mod": "Official source tree and permission record inspected before considering online art. No donor texture/model/audio quality or audition claim is made from filenames.",
+        "visible_improvement": "",
+        "technical_suitability": "The listed components match parts of this family, but permission is not cleared for importing them. No donor runtime or gameplay dependency is proposed."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kenney_existing_components",
+      "source_type": "online_library",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "author": "Kenney",
+      "source_version": "Existing reviewed Particle Pack; canonical original and derived hashes retained in asset manifest",
+      "source_files": [
+        "PNG (Transparent)/magic_01.png",
+        "PNG (Transparent)/smoke_07.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://kenney.nl/assets/particle-pack"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:kenney/smoke_07",
+        "assets:kenney/particles/magic_01"
+      ],
+      "reason": "Reuse already approved supporting sprites only. This does not finish the family geometry, animations or sounds.",
+      "comparison": {
+        "online_vs_mod": "The matching donor above was excluded or unresolved. Preserve already reviewed library sprites while pursuing family-specific geometry. No claim of superior visual quality over a permission-cleared mod candidate.",
+        "visible_improvement": "No new online asset chosen over a suitable permitted mod; this is reuse of existing bytes.",
+        "technical_suitability": "Existing renderer-ready transparent sprites, verified against canonical SHA-256; use bounded emitters as accents, not as the complete family presentation."
+      },
+      "rendered_artifacts": []
+    }
+  ],
   "existing_asset_refs": [
     "assets:kenney/dirt_01",
     "assets:kenney/flame_01",

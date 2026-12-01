@@ -808,12 +808,67 @@
     {
       "schema": 1,
       "family": "crystal",
-      "status": "pending",
+      "status": "in_progress",
       "gaps": [
-        "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-        "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+        "Prism facets, breakable anchors, split-ray paths and sacrificial openings need distinct geometry with one visible divided exposure budget.",
+        "No new art or audio imported. Additional permitted mod candidates and online comparisons may still be needed for the missing components.",
+        "Actual family-specific rendered comparisons, timings, sound audition, player/NPC parity, crowded workload and exact-source capture hashes remain pending."
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "id": "wizardry",
+          "source_type": "minecraft_mod",
+          "source_url": "https://github.com/Electroblob77/Wizardry/tree/c0be7475b234223e5a3276e62e38e69ffa6de0ce",
+          "author": "Electroblob77",
+          "source_version": "c0be7475b234223e5a3276e62e38e69ffa6de0ce",
+          "source_files": [
+            "src/main/resources/assets/ebwizardry/textures/blocks/crystal_block.png",
+            "src/main/resources/assets/ebwizardry/textures/entity/light/ray.png"
+          ],
+          "license": "Custom redistribution restrictions",
+          "license_verified": false,
+          "license_evidence": [
+            "https://github.com/Electroblob77/Wizardry/blob/c0be7475b234223e5a3276e62e38e69ffa6de0ce/LICENSE.md"
+          ],
+          "decision": "rejected",
+          "asset_refs": [],
+          "reason": "Source license includes assets and restricts redistribution. Existing project exclusion retained; no import.",
+          "comparison": {
+            "online_vs_mod": "Official source tree and permission record inspected before considering online art. No donor texture/model/audio quality or audition claim is made from filenames.",
+            "visible_improvement": "",
+            "technical_suitability": "The listed components match parts of this family, but permission is not cleared for importing them. No donor runtime or gameplay dependency is proposed."
+          },
+          "rendered_artifacts": []
+        },
+        {
+          "id": "kenney_existing_components",
+          "source_type": "online_library",
+          "source_url": "https://kenney.nl/assets/particle-pack",
+          "author": "Kenney",
+          "source_version": "Existing reviewed Particle Pack; canonical original and derived hashes retained in asset manifest",
+          "source_files": [
+            "PNG (Transparent)/star_01.png",
+            "PNG (Transparent)/trace_01.png"
+          ],
+          "license": "CC0-1.0",
+          "license_verified": true,
+          "license_evidence": [
+            "https://kenney.nl/assets/particle-pack"
+          ],
+          "decision": "reused",
+          "asset_refs": [
+            "assets:kenney/particles/star_01",
+            "assets:kenney/trace_01"
+          ],
+          "reason": "Reuse already approved supporting sprites only. This does not finish the family geometry, animations or sounds.",
+          "comparison": {
+            "online_vs_mod": "The matching donor above was excluded or unresolved. Preserve already reviewed library sprites while pursuing family-specific geometry. No claim of superior visual quality over a permission-cleared mod candidate.",
+            "visible_improvement": "No new online asset chosen over a suitable permitted mod; this is reuse of existing bytes.",
+            "technical_suitability": "Existing renderer-ready transparent sprites, verified against canonical SHA-256; use bounded emitters as accents, not as the complete family presentation."
+          },
+          "rendered_artifacts": []
+        }
+      ],
       "existing_asset_refs": [
         "assets:kenney/dirt_01",
         "assets:kenney/flame_01",
@@ -942,12 +997,68 @@
     {
       "schema": 1,
       "family": "darkness",
-      "status": "pending",
+      "status": "in_progress",
       "gaps": [
-        "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-        "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+        "Linked shadows, scout nodes, route interruption by illumination and a bounded double need readable silhouettes while retaining visibility and accessibility.",
+        "No new art or audio imported. Additional permitted mod candidates and online comparisons may still be needed for the missing components.",
+        "Actual family-specific rendered comparisons, timings, sound audition, player/NPC parity, crowded workload and exact-source capture hashes remain pending."
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "id": "wizardry",
+          "source_type": "minecraft_mod",
+          "source_url": "https://github.com/Electroblob77/Wizardry/tree/c0be7475b234223e5a3276e62e38e69ffa6de0ce",
+          "author": "Electroblob77",
+          "source_version": "c0be7475b234223e5a3276e62e38e69ffa6de0ce",
+          "source_files": [
+            "src/main/resources/assets/ebwizardry/sounds/dark_aura_loop.ogg",
+            "src/main/resources/assets/ebwizardry/textures/entity/darkness_orb.png",
+            "src/main/resources/assets/ebwizardry/textures/spells/darkness_orb.png"
+          ],
+          "license": "Custom redistribution restrictions",
+          "license_verified": false,
+          "license_evidence": [
+            "https://github.com/Electroblob77/Wizardry/blob/c0be7475b234223e5a3276e62e38e69ffa6de0ce/LICENSE.md"
+          ],
+          "decision": "rejected",
+          "asset_refs": [],
+          "reason": "Source license includes assets and restricts redistribution. Existing project exclusion retained; no import.",
+          "comparison": {
+            "online_vs_mod": "Official source tree and permission record inspected before considering online art. No donor texture/model/audio quality or audition claim is made from filenames.",
+            "visible_improvement": "",
+            "technical_suitability": "The listed components match parts of this family, but permission is not cleared for importing them. No donor runtime or gameplay dependency is proposed."
+          },
+          "rendered_artifacts": []
+        },
+        {
+          "id": "kenney_existing_components",
+          "source_type": "online_library",
+          "source_url": "https://kenney.nl/assets/particle-pack",
+          "author": "Kenney",
+          "source_version": "Existing reviewed Particle Pack; canonical original and derived hashes retained in asset manifest",
+          "source_files": [
+            "PNG (Transparent)/magic_01.png",
+            "PNG (Transparent)/smoke_07.png"
+          ],
+          "license": "CC0-1.0",
+          "license_verified": true,
+          "license_evidence": [
+            "https://kenney.nl/assets/particle-pack"
+          ],
+          "decision": "reused",
+          "asset_refs": [
+            "assets:kenney/smoke_07",
+            "assets:kenney/particles/magic_01"
+          ],
+          "reason": "Reuse already approved supporting sprites only. This does not finish the family geometry, animations or sounds.",
+          "comparison": {
+            "online_vs_mod": "The matching donor above was excluded or unresolved. Preserve already reviewed library sprites while pursuing family-specific geometry. No claim of superior visual quality over a permission-cleared mod candidate.",
+            "visible_improvement": "No new online asset chosen over a suitable permitted mod; this is reuse of existing bytes.",
+            "technical_suitability": "Existing renderer-ready transparent sprites, verified against canonical SHA-256; use bounded emitters as accents, not as the complete family presentation."
+          },
+          "rendered_artifacts": []
+        }
+      ],
       "existing_asset_refs": [
         "assets:kenney/dirt_01",
         "assets:kenney/flame_01",
@@ -1344,12 +1455,67 @@
     {
       "schema": 1,
       "family": "earth",
-      "status": "pending",
+      "status": "in_progress",
       "gaps": [
-        "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-        "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+        "Stone ramparts, terraced ground eruptions and linked support sectors need solid readable silhouettes, not recolored flame cells. No terrain replacement.",
+        "No new art or audio imported. Additional permitted mod candidates and online comparisons may still be needed for the missing components.",
+        "Actual family-specific rendered comparisons, timings, sound audition, player/NPC parity, crowded workload and exact-source capture hashes remain pending."
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "id": "irons_spells",
+          "source_type": "minecraft_mod",
+          "source_url": "https://github.com/iron431/Irons-Spells-n-Spellbooks/tree/3d6165c75f374e2924016201699f4aa1f573baea",
+          "author": "iron431",
+          "source_version": "3d6165c75f374e2924016201699f4aa1f573baea",
+          "source_files": [
+            "src/main/resources/assets/irons_spellbooks/sounds/earthquake_cast.ogg",
+            "src/main/resources/assets/irons_spellbooks/sounds/earthquake_impact.ogg"
+          ],
+          "license": "All Rights Reserved",
+          "license_verified": false,
+          "license_evidence": [
+            "https://github.com/iron431/Irons-Spells-n-Spellbooks/blob/3d6165c75f374e2924016201699f4aa1f573baea/LICENSE.md"
+          ],
+          "decision": "rejected",
+          "asset_refs": [],
+          "reason": "The pinned root license prohibits reusing mod art; no art or audio imported.",
+          "comparison": {
+            "online_vs_mod": "Official source tree and permission record inspected before considering online art. No donor texture/model/audio quality or audition claim is made from filenames.",
+            "visible_improvement": "",
+            "technical_suitability": "The listed components match parts of this family, but permission is not cleared for importing them. No donor runtime or gameplay dependency is proposed."
+          },
+          "rendered_artifacts": []
+        },
+        {
+          "id": "kenney_existing_components",
+          "source_type": "online_library",
+          "source_url": "https://kenney.nl/assets/particle-pack",
+          "author": "Kenney",
+          "source_version": "Existing reviewed Particle Pack; canonical original and derived hashes retained in asset manifest",
+          "source_files": [
+            "PNG (Transparent)/circle_03.png",
+            "PNG (Transparent)/dirt_01.png"
+          ],
+          "license": "CC0-1.0",
+          "license_verified": true,
+          "license_evidence": [
+            "https://kenney.nl/assets/particle-pack"
+          ],
+          "decision": "reused",
+          "asset_refs": [
+            "assets:kenney/dirt_01",
+            "assets:kenney/particles/circle_03"
+          ],
+          "reason": "Reuse already approved supporting sprites only. This does not finish the family geometry, animations or sounds.",
+          "comparison": {
+            "online_vs_mod": "The matching donor above was excluded or unresolved. Preserve already reviewed library sprites while pursuing family-specific geometry. No claim of superior visual quality over a permission-cleared mod candidate.",
+            "visible_improvement": "No new online asset chosen over a suitable permitted mod; this is reuse of existing bytes.",
+            "technical_suitability": "Existing renderer-ready transparent sprites, verified against canonical SHA-256; use bounded emitters as accents, not as the complete family presentation."
+          },
+          "rendered_artifacts": []
+        }
+      ],
       "existing_asset_refs": [
         "assets:kenney/dirt_01",
         "assets:kenney/flame_01",
@@ -1478,12 +1644,89 @@
     {
       "schema": 1,
       "family": "fire",
-      "status": "pending",
+      "status": "in_progress",
       "gaps": [
-        "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-        "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+        "Preserve existing columns, ash, warm-up, safe corridor and finite ward visuals. Crowded Fire workload, all mastery transitions and full NPC tactics still need acceptance.",
+        "No new art or audio imported. Additional permitted mod candidates and online comparisons may still be needed for the missing components.",
+        "Actual family-specific rendered comparisons, timings, sound audition, player/NPC parity, crowded workload and exact-source capture hashes remain pending."
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "id": "irons_spells",
+          "source_type": "minecraft_mod",
+          "source_url": "https://github.com/iron431/Irons-Spells-n-Spellbooks/tree/3d6165c75f374e2924016201699f4aa1f573baea",
+          "author": "iron431",
+          "source_version": "3d6165c75f374e2924016201699f4aa1f573baea",
+          "source_files": [
+            "src/main/resources/assets/irons_spellbooks/sounds/fire_breath_loop.ogg",
+            "src/main/resources/assets/irons_spellbooks/sounds/fire_impact.ogg"
+          ],
+          "license": "All Rights Reserved",
+          "license_verified": false,
+          "license_evidence": [
+            "https://github.com/iron431/Irons-Spells-n-Spellbooks/blob/3d6165c75f374e2924016201699f4aa1f573baea/LICENSE.md"
+          ],
+          "decision": "rejected",
+          "asset_refs": [],
+          "reason": "The pinned root license prohibits reusing mod art; no art or audio imported.",
+          "comparison": {
+            "online_vs_mod": "Official source tree and permission record inspected before considering online art. No donor texture/model/audio quality or audition claim is made from filenames.",
+            "visible_improvement": "",
+            "technical_suitability": "The listed components match parts of this family, but permission is not cleared for importing them. No donor runtime or gameplay dependency is proposed."
+          },
+          "rendered_artifacts": []
+        },
+        {
+          "id": "kenney_existing_components",
+          "source_type": "online_library",
+          "source_url": "https://kenney.nl/assets/particle-pack",
+          "author": "Kenney",
+          "source_version": "Existing reviewed Particle Pack; canonical original and derived hashes retained in asset manifest",
+          "source_files": [
+            "PNG (Transparent)/flame_01.png",
+            "PNG (Transparent)/smoke_07.png"
+          ],
+          "license": "CC0-1.0",
+          "license_verified": true,
+          "license_evidence": [
+            "https://kenney.nl/assets/particle-pack"
+          ],
+          "decision": "reused",
+          "asset_refs": [
+            "assets:kenney/flame_01",
+            "assets:kenney/smoke_07"
+          ],
+          "reason": "Reuse already approved supporting sprites only. This does not finish the family geometry, animations or sounds.",
+          "comparison": {
+            "online_vs_mod": "The matching donor above was excluded or unresolved. Preserve already reviewed library sprites while pursuing family-specific geometry. No claim of superior visual quality over a permission-cleared mod candidate.",
+            "visible_improvement": "No new online asset chosen over a suitable permitted mod; this is reuse of existing bytes.",
+            "technical_suitability": "Existing renderer-ready transparent sprites, verified against canonical SHA-256; use bounded emitters as accents, not as the complete family presentation."
+          },
+          "rendered_artifacts": []
+        },
+        {
+          "id": "existing_fire_atlas",
+          "source_type": "native",
+          "source_url": "https://www.minecraft.net/en-us/about-minecraft",
+          "author": "Mojang",
+          "source_version": "Minecraft 1.21.1 runtime reference preserved from Fire checkpoint aab5133",
+          "source_files": [
+            "minecraft:block/fire_0"
+          ],
+          "license": null,
+          "license_verified": false,
+          "license_evidence": [],
+          "decision": "native_reference",
+          "asset_refs": [],
+          "reason": "Preserve the working animated Fire atlas lookup in the family renderer; no Minecraft art copied or redistributed.",
+          "comparison": {
+            "online_vs_mod": "Existing approved native runtime reference takes precedence over replacing completed Fire work.",
+            "visible_improvement": "",
+            "technical_suitability": "Atlas UV animation is already integrated in PowerFieldRenderer; rerun source-specific rendered acceptance."
+          },
+          "rendered_artifacts": []
+        }
+      ],
       "existing_asset_refs": [
         "assets:kenney/dirt_01",
         "assets:kenney/flame_01",
@@ -1746,12 +1989,68 @@
     {
       "schema": 1,
       "family": "ice",
-      "status": "pending",
+      "status": "in_progress",
       "gaps": [
-        "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-        "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+        "Brittle prisms, slick lanes and insulating layers require distinct cell silhouettes, shatter cues and an ally escape corridor; glacial spearfall needs phased height and impact.",
+        "No new art or audio imported. Additional permitted mod candidates and online comparisons may still be needed for the missing components.",
+        "Actual family-specific rendered comparisons, timings, sound audition, player/NPC parity, crowded workload and exact-source capture hashes remain pending."
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "id": "irons_spells",
+          "source_type": "minecraft_mod",
+          "source_url": "https://github.com/iron431/Irons-Spells-n-Spellbooks/tree/3d6165c75f374e2924016201699f4aa1f573baea",
+          "author": "iron431",
+          "source_version": "3d6165c75f374e2924016201699f4aa1f573baea",
+          "source_files": [
+            "src/main/resources/assets/irons_spellbooks/animations/ice_block_animations.json",
+            "src/main/resources/assets/irons_spellbooks/geo/ice_block_projectile.geo.json",
+            "src/main/resources/assets/irons_spellbooks/sounds/ice_impact.ogg"
+          ],
+          "license": "All Rights Reserved",
+          "license_verified": false,
+          "license_evidence": [
+            "https://github.com/iron431/Irons-Spells-n-Spellbooks/blob/3d6165c75f374e2924016201699f4aa1f573baea/LICENSE.md"
+          ],
+          "decision": "rejected",
+          "asset_refs": [],
+          "reason": "The pinned root license prohibits reusing mod art; no art or audio imported.",
+          "comparison": {
+            "online_vs_mod": "Official source tree and permission record inspected before considering online art. No donor texture/model/audio quality or audition claim is made from filenames.",
+            "visible_improvement": "",
+            "technical_suitability": "The listed components match parts of this family, but permission is not cleared for importing them. No donor runtime or gameplay dependency is proposed."
+          },
+          "rendered_artifacts": []
+        },
+        {
+          "id": "kenney_existing_components",
+          "source_type": "online_library",
+          "source_url": "https://kenney.nl/assets/particle-pack",
+          "author": "Kenney",
+          "source_version": "Existing reviewed Particle Pack; canonical original and derived hashes retained in asset manifest",
+          "source_files": [
+            "PNG (Transparent)/star_01.png",
+            "PNG (Transparent)/slash_01.png"
+          ],
+          "license": "CC0-1.0",
+          "license_verified": true,
+          "license_evidence": [
+            "https://kenney.nl/assets/particle-pack"
+          ],
+          "decision": "reused",
+          "asset_refs": [
+            "assets:kenney/particles/star_01",
+            "assets:kenney/slash_01"
+          ],
+          "reason": "Reuse already approved supporting sprites only. This does not finish the family geometry, animations or sounds.",
+          "comparison": {
+            "online_vs_mod": "The matching donor above was excluded or unresolved. Preserve already reviewed library sprites while pursuing family-specific geometry. No claim of superior visual quality over a permission-cleared mod candidate.",
+            "visible_improvement": "No new online asset chosen over a suitable permitted mod; this is reuse of existing bytes.",
+            "technical_suitability": "Existing renderer-ready transparent sprites, verified against canonical SHA-256; use bounded emitters as accents, not as the complete family presentation."
+          },
+          "rendered_artifacts": []
+        }
+      ],
       "existing_asset_refs": [
         "assets:kenney/dirt_01",
         "assets:kenney/flame_01",
@@ -2081,12 +2380,67 @@
     {
       "schema": 1,
       "family": "lava",
-      "status": "pending",
+      "status": "in_progress",
       "gaps": [
-        "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-        "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+        "Solid crust and molten vents need readable role transitions, cracks and finite heat allocation; caldera deployment cannot look like generic fire pillars.",
+        "No new art or audio imported. Additional permitted mod candidates and online comparisons may still be needed for the missing components.",
+        "Actual family-specific rendered comparisons, timings, sound audition, player/NPC parity, crowded workload and exact-source capture hashes remain pending."
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "id": "irons_spells",
+          "source_type": "minecraft_mod",
+          "source_url": "https://github.com/iron431/Irons-Spells-n-Spellbooks/tree/3d6165c75f374e2924016201699f4aa1f573baea",
+          "author": "iron431",
+          "source_version": "3d6165c75f374e2924016201699f4aa1f573baea",
+          "source_files": [
+            "src/main/resources/assets/irons_spellbooks/sounds/earthquake_loop.ogg",
+            "src/main/resources/assets/irons_spellbooks/textures/entity/fireball/magma.png"
+          ],
+          "license": "All Rights Reserved",
+          "license_verified": false,
+          "license_evidence": [
+            "https://github.com/iron431/Irons-Spells-n-Spellbooks/blob/3d6165c75f374e2924016201699f4aa1f573baea/LICENSE.md"
+          ],
+          "decision": "rejected",
+          "asset_refs": [],
+          "reason": "The pinned root license prohibits reusing mod art; no art or audio imported.",
+          "comparison": {
+            "online_vs_mod": "Official source tree and permission record inspected before considering online art. No donor texture/model/audio quality or audition claim is made from filenames.",
+            "visible_improvement": "",
+            "technical_suitability": "The listed components match parts of this family, but permission is not cleared for importing them. No donor runtime or gameplay dependency is proposed."
+          },
+          "rendered_artifacts": []
+        },
+        {
+          "id": "kenney_existing_components",
+          "source_type": "online_library",
+          "source_url": "https://kenney.nl/assets/particle-pack",
+          "author": "Kenney",
+          "source_version": "Existing reviewed Particle Pack; canonical original and derived hashes retained in asset manifest",
+          "source_files": [
+            "PNG (Transparent)/flame_01.png",
+            "PNG (Transparent)/dirt_01.png"
+          ],
+          "license": "CC0-1.0",
+          "license_verified": true,
+          "license_evidence": [
+            "https://kenney.nl/assets/particle-pack"
+          ],
+          "decision": "reused",
+          "asset_refs": [
+            "assets:kenney/flame_01",
+            "assets:kenney/dirt_01"
+          ],
+          "reason": "Reuse already approved supporting sprites only. This does not finish the family geometry, animations or sounds.",
+          "comparison": {
+            "online_vs_mod": "The matching donor above was excluded or unresolved. Preserve already reviewed library sprites while pursuing family-specific geometry. No claim of superior visual quality over a permission-cleared mod candidate.",
+            "visible_improvement": "No new online asset chosen over a suitable permitted mod; this is reuse of existing bytes.",
+            "technical_suitability": "Existing renderer-ready transparent sprites, verified against canonical SHA-256; use bounded emitters as accents, not as the complete family presentation."
+          },
+          "rendered_artifacts": []
+        }
+      ],
       "existing_asset_refs": [
         "assets:kenney/dirt_01",
         "assets:kenney/flame_01",
@@ -2148,12 +2502,67 @@
     {
       "schema": 1,
       "family": "light",
-      "status": "pending",
+      "status": "in_progress",
       "gaps": [
-        "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-        "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+        "Light facets, illumination/rescue/attack branch states and divided rays need separate shapes. Bounded blinding must respect comfort controls.",
+        "No new art or audio imported. Additional permitted mod candidates and online comparisons may still be needed for the missing components.",
+        "Actual family-specific rendered comparisons, timings, sound audition, player/NPC parity, crowded workload and exact-source capture hashes remain pending."
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "id": "wizardry",
+          "source_type": "minecraft_mod",
+          "source_url": "https://github.com/Electroblob77/Wizardry/tree/c0be7475b234223e5a3276e62e38e69ffa6de0ce",
+          "author": "Electroblob77",
+          "source_version": "c0be7475b234223e5a3276e62e38e69ffa6de0ce",
+          "source_files": [
+            "src/main/resources/assets/ebwizardry/textures/entity/light/flare.png",
+            "src/main/resources/assets/ebwizardry/textures/entity/light/ray.png"
+          ],
+          "license": "Custom redistribution restrictions",
+          "license_verified": false,
+          "license_evidence": [
+            "https://github.com/Electroblob77/Wizardry/blob/c0be7475b234223e5a3276e62e38e69ffa6de0ce/LICENSE.md"
+          ],
+          "decision": "rejected",
+          "asset_refs": [],
+          "reason": "Source license includes assets and restricts redistribution. Existing project exclusion retained; no import.",
+          "comparison": {
+            "online_vs_mod": "Official source tree and permission record inspected before considering online art. No donor texture/model/audio quality or audition claim is made from filenames.",
+            "visible_improvement": "",
+            "technical_suitability": "The listed components match parts of this family, but permission is not cleared for importing them. No donor runtime or gameplay dependency is proposed."
+          },
+          "rendered_artifacts": []
+        },
+        {
+          "id": "kenney_existing_components",
+          "source_type": "online_library",
+          "source_url": "https://kenney.nl/assets/particle-pack",
+          "author": "Kenney",
+          "source_version": "Existing reviewed Particle Pack; canonical original and derived hashes retained in asset manifest",
+          "source_files": [
+            "PNG (Transparent)/light_01.png",
+            "PNG (Transparent)/trace_01.png"
+          ],
+          "license": "CC0-1.0",
+          "license_verified": true,
+          "license_evidence": [
+            "https://kenney.nl/assets/particle-pack"
+          ],
+          "decision": "reused",
+          "asset_refs": [
+            "assets:kenney/light_01",
+            "assets:kenney/trace_01"
+          ],
+          "reason": "Reuse already approved supporting sprites only. This does not finish the family geometry, animations or sounds.",
+          "comparison": {
+            "online_vs_mod": "The matching donor above was excluded or unresolved. Preserve already reviewed library sprites while pursuing family-specific geometry. No claim of superior visual quality over a permission-cleared mod candidate.",
+            "visible_improvement": "No new online asset chosen over a suitable permitted mod; this is reuse of existing bytes.",
+            "technical_suitability": "Existing renderer-ready transparent sprites, verified against canonical SHA-256; use bounded emitters as accents, not as the complete family presentation."
+          },
+          "rendered_artifacts": []
+        }
+      ],
       "existing_asset_refs": [
         "assets:kenney/dirt_01",
         "assets:kenney/flame_01",
@@ -2215,12 +2624,67 @@
     {
       "schema": 1,
       "family": "lightning",
-      "status": "pending",
+      "status": "in_progress",
       "gaps": [
-        "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-        "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+        "Branching conductor paths, spent grounding branches, arc rerouting and travel endpoints need synchronized geometry. Large storms need visible charge and individual discharge timing.",
+        "No new art or audio imported. Additional permitted mod candidates and online comparisons may still be needed for the missing components.",
+        "Actual family-specific rendered comparisons, timings, sound audition, player/NPC parity, crowded workload and exact-source capture hashes remain pending."
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "id": "irons_spells",
+          "source_type": "minecraft_mod",
+          "source_url": "https://github.com/iron431/Irons-Spells-n-Spellbooks/tree/3d6165c75f374e2924016201699f4aa1f573baea",
+          "author": "iron431",
+          "source_version": "3d6165c75f374e2924016201699f4aa1f573baea",
+          "source_files": [
+            "src/main/resources/assets/irons_spellbooks/sounds/lightning_chain_1.ogg",
+            "src/main/resources/assets/irons_spellbooks/textures/entity/ball_lightning/ball_lightning_0.png"
+          ],
+          "license": "All Rights Reserved",
+          "license_verified": false,
+          "license_evidence": [
+            "https://github.com/iron431/Irons-Spells-n-Spellbooks/blob/3d6165c75f374e2924016201699f4aa1f573baea/LICENSE.md"
+          ],
+          "decision": "rejected",
+          "asset_refs": [],
+          "reason": "The pinned root license prohibits reusing mod art; no art or audio imported.",
+          "comparison": {
+            "online_vs_mod": "Official source tree and permission record inspected before considering online art. No donor texture/model/audio quality or audition claim is made from filenames.",
+            "visible_improvement": "",
+            "technical_suitability": "The listed components match parts of this family, but permission is not cleared for importing them. No donor runtime or gameplay dependency is proposed."
+          },
+          "rendered_artifacts": []
+        },
+        {
+          "id": "kenney_existing_components",
+          "source_type": "online_library",
+          "source_url": "https://kenney.nl/assets/particle-pack",
+          "author": "Kenney",
+          "source_version": "Existing reviewed Particle Pack; canonical original and derived hashes retained in asset manifest",
+          "source_files": [
+            "PNG (Transparent)/spark_01.png",
+            "PNG (Transparent)/trace_01.png"
+          ],
+          "license": "CC0-1.0",
+          "license_verified": true,
+          "license_evidence": [
+            "https://kenney.nl/assets/particle-pack"
+          ],
+          "decision": "reused",
+          "asset_refs": [
+            "assets:kenney/trace_01",
+            "assets:kenney/particles/spark_01"
+          ],
+          "reason": "Reuse already approved supporting sprites only. This does not finish the family geometry, animations or sounds.",
+          "comparison": {
+            "online_vs_mod": "The matching donor above was excluded or unresolved. Preserve already reviewed library sprites while pursuing family-specific geometry. No claim of superior visual quality over a permission-cleared mod candidate.",
+            "visible_improvement": "No new online asset chosen over a suitable permitted mod; this is reuse of existing bytes.",
+            "technical_suitability": "Existing renderer-ready transparent sprites, verified against canonical SHA-256; use bounded emitters as accents, not as the complete family presentation."
+          },
+          "rendered_artifacts": []
+        }
+      ],
       "existing_asset_refs": [
         "assets:kenney/dirt_01",
         "assets:kenney/flame_01",
@@ -2483,12 +2947,68 @@
     {
       "schema": 1,
       "family": "nature",
-      "status": "pending",
+      "status": "in_progress",
       "gaps": [
-        "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-        "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+        "Root links, briar cover, snare growth and routed recovery need bounded branching geometry and severed-state feedback. No crops or wood drops.",
+        "No new art or audio imported. Additional permitted mod candidates and online comparisons may still be needed for the missing components.",
+        "Actual family-specific rendered comparisons, timings, sound audition, player/NPC parity, crowded workload and exact-source capture hashes remain pending."
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "id": "irons_spells",
+          "source_type": "minecraft_mod",
+          "source_url": "https://github.com/iron431/Irons-Spells-n-Spellbooks/tree/3d6165c75f374e2924016201699f4aa1f573baea",
+          "author": "iron431",
+          "source_version": "3d6165c75f374e2924016201699f4aa1f573baea",
+          "source_files": [
+            "src/main/resources/assets/irons_spellbooks/animations/root_animations.json",
+            "src/main/resources/assets/irons_spellbooks/geo/root.geo.json",
+            "src/main/resources/assets/irons_spellbooks/sounds/root_emerge.ogg"
+          ],
+          "license": "All Rights Reserved",
+          "license_verified": false,
+          "license_evidence": [
+            "https://github.com/iron431/Irons-Spells-n-Spellbooks/blob/3d6165c75f374e2924016201699f4aa1f573baea/LICENSE.md"
+          ],
+          "decision": "rejected",
+          "asset_refs": [],
+          "reason": "The pinned root license prohibits reusing mod art; no art or audio imported.",
+          "comparison": {
+            "online_vs_mod": "Official source tree and permission record inspected before considering online art. No donor texture/model/audio quality or audition claim is made from filenames.",
+            "visible_improvement": "",
+            "technical_suitability": "The listed components match parts of this family, but permission is not cleared for importing them. No donor runtime or gameplay dependency is proposed."
+          },
+          "rendered_artifacts": []
+        },
+        {
+          "id": "kenney_existing_components",
+          "source_type": "online_library",
+          "source_url": "https://kenney.nl/assets/particle-pack",
+          "author": "Kenney",
+          "source_version": "Existing reviewed Particle Pack; canonical original and derived hashes retained in asset manifest",
+          "source_files": [
+            "PNG (Transparent)/magic_02.png",
+            "PNG (Transparent)/dirt_01.png"
+          ],
+          "license": "CC0-1.0",
+          "license_verified": true,
+          "license_evidence": [
+            "https://kenney.nl/assets/particle-pack"
+          ],
+          "decision": "reused",
+          "asset_refs": [
+            "assets:kenney/particles/magic_02",
+            "assets:kenney/dirt_01"
+          ],
+          "reason": "Reuse already approved supporting sprites only. This does not finish the family geometry, animations or sounds.",
+          "comparison": {
+            "online_vs_mod": "The matching donor above was excluded or unresolved. Preserve already reviewed library sprites while pursuing family-specific geometry. No claim of superior visual quality over a permission-cleared mod candidate.",
+            "visible_improvement": "No new online asset chosen over a suitable permitted mod; this is reuse of existing bytes.",
+            "technical_suitability": "Existing renderer-ready transparent sprites, verified against canonical SHA-256; use bounded emitters as accents, not as the complete family presentation."
+          },
+          "rendered_artifacts": []
+        }
+      ],
       "existing_asset_refs": [
         "assets:kenney/dirt_01",
         "assets:kenney/flame_01",
@@ -2818,12 +3338,68 @@
     {
       "schema": 1,
       "family": "plasma",
-      "status": "pending",
+      "status": "in_progress",
       "gaps": [
-        "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-        "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+        "Contained channels, shared heat, cutting-plane geometry and vented/overheated state need synchronized phase changes; no free damage or terrain conversion.",
+        "No new art or audio imported. Additional permitted mod candidates and online comparisons may still be needed for the missing components.",
+        "Actual family-specific rendered comparisons, timings, sound audition, player/NPC parity, crowded workload and exact-source capture hashes remain pending."
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "id": "academycraft",
+          "source_type": "minecraft_mod",
+          "source_url": "https://github.com/Paindar/AcademyCraft/tree/5c03855504adbab48997735a74a0ae6a7a66ce04",
+          "author": "Paindar",
+          "source_version": "5c03855504adbab48997735a74a0ae6a7a66ce04",
+          "source_files": [
+            "src/main/resources/assets/academy/shaders/plasma_body.frag",
+            "src/main/resources/assets/academy/shaders/plasma_body.vert",
+            "src/main/resources/assets/academy/sounds/vecmanip/plasma_cannon.ogg"
+          ],
+          "license": "Unresolved asset permission and origin",
+          "license_verified": false,
+          "license_evidence": [
+            "https://github.com/Paindar/AcademyCraft/blob/5c03855504adbab48997735a74a0ae6a7a66ce04/README.md"
+          ],
+          "decision": "unresolved",
+          "asset_refs": [],
+          "reason": "Relevant plasma shaders/audio were located, but no root art license or source-specific permission was established in this fork. Existing exclusion retained; no import.",
+          "comparison": {
+            "online_vs_mod": "Official source tree and permission record inspected before considering online art. No donor texture/model/audio quality or audition claim is made from filenames.",
+            "visible_improvement": "",
+            "technical_suitability": "The listed components match parts of this family, but permission is not cleared for importing them. No donor runtime or gameplay dependency is proposed."
+          },
+          "rendered_artifacts": []
+        },
+        {
+          "id": "kenney_existing_components",
+          "source_type": "online_library",
+          "source_url": "https://kenney.nl/assets/particle-pack",
+          "author": "Kenney",
+          "source_version": "Existing reviewed Particle Pack; canonical original and derived hashes retained in asset manifest",
+          "source_files": [
+            "PNG (Transparent)/spark_01.png",
+            "PNG (Transparent)/trace_01.png"
+          ],
+          "license": "CC0-1.0",
+          "license_verified": true,
+          "license_evidence": [
+            "https://kenney.nl/assets/particle-pack"
+          ],
+          "decision": "reused",
+          "asset_refs": [
+            "assets:kenney/trace_01",
+            "assets:kenney/particles/spark_01"
+          ],
+          "reason": "Reuse already approved supporting sprites only. This does not finish the family geometry, animations or sounds.",
+          "comparison": {
+            "online_vs_mod": "The matching donor above was excluded or unresolved. Preserve already reviewed library sprites while pursuing family-specific geometry. No claim of superior visual quality over a permission-cleared mod candidate.",
+            "visible_improvement": "No new online asset chosen over a suitable permitted mod; this is reuse of existing bytes.",
+            "technical_suitability": "Existing renderer-ready transparent sprites, verified against canonical SHA-256; use bounded emitters as accents, not as the complete family presentation."
+          },
+          "rendered_artifacts": []
+        }
+      ],
       "existing_asset_refs": [
         "assets:kenney/dirt_01",
         "assets:kenney/flame_01",
@@ -3622,12 +4198,90 @@
     {
       "schema": 1,
       "family": "sans",
-      "status": "pending",
+      "status": "in_progress",
       "gaps": [
-        "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-        "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+        "The user selected simple original caster gestures. Three original right-arm motions are implemented and awaiting actual client visual/temporal acceptance; no donor animation was imported.",
+        "Native Epic Fight and the existing unpatched hunter/vanilla render paths need source-matched actual draw/capture and cancellation/commitment checks.",
+        "Broader Sans visual/sound comparisons, complete mastery, Authority/fusion, balance and crowded workload acceptance remain pending."
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "id": "epicfight_native_cast_candidates",
+          "source_type": "native",
+          "source_url": "https://github.com/Antikythera-Studios/epicfight/tree/1.21.1/src/main/resources/assets/epicfight/animmodels/animations/biped",
+          "author": "Epic Fight contributors / Antikythera Studios",
+          "source_version": "Pinned installed Epic Fight 21.17.3.1; exact runtime JAR resource inventory inspected",
+          "source_files": [
+            "assets/epicfight/animmodels/animations/biped/emote/wave_hand.json",
+            "assets/epicfight/animmodels/animations/biped/emote/salute.json",
+            "assets/epicfight/animmodels/animations/biped/skill/everlasting_allegiance_call.json"
+          ],
+          "license": "Runtime reference candidate only; no donor file extraction or redistribution",
+          "license_verified": false,
+          "license_evidence": [],
+          "decision": "unresolved",
+          "asset_refs": [],
+          "reason": "Resource existence verified in the pinned installed JAR. A wave/salute/call is not yet selected or visually accepted as a Sans cast. No Epic Fight or Weapons of Miracles art is copied.",
+          "comparison": {
+            "online_vs_mod": "Mod-first inspection found native Epic Fight gestures. Spell Engine also documents spell-stage player animations, but its asset permission remains unresolved under preserved policy; Iron Spells and Weapons of Miracles exclusions remain intact.",
+            "visible_improvement": "No visual superiority claim; native gestures require actual motion inspection and an in-game comparison.",
+            "technical_suitability": "Existing native rig avoids a donor rig conversion, but action ownership, duration, upper-body masking and player/NPC behavior still require review. Never interrupt an active Epic Fight/WoM commitment."
+          },
+          "rendered_artifacts": []
+        },
+        {
+          "id": "kaykit_adventurers_casting",
+          "source_type": "online_library",
+          "source_url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b73ba276876a19e8816ecdc5241817ab47",
+          "author": "Kay Lousberg (KayKit)",
+          "source_version": "672074b73ba276876a19e8816ecdc5241817ab47",
+          "source_files": [
+            "LICENSE.txt",
+            "addons/kaykit_character_pack_adventures/LICENSE.txt",
+            "addons/kaykit_character_pack_adventures/Characters/gltf/Mage.glb"
+          ],
+          "license": "CC0-1.0",
+          "license_verified": true,
+          "license_evidence": [
+            "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/blob/672074b73ba276876a19e8816ecdc5241817ab47/LICENSE.txt",
+            "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/blob/672074b73ba276876a19e8816ecdc5241817ab47/addons/kaykit_character_pack_adventures/LICENSE.txt",
+            "https://kaylousberg.itch.io/kaykit-character-animations"
+          ],
+          "decision": "unresolved",
+          "asset_refs": [],
+          "reason": "Permission is verified, but technical/visual admission is pending. Original Mage.glb was downloaded to scratch and structurally inspected: 76 clips, including Spellcast_Shoot (0.933s), Spellcast_Raise (2.100s), Spellcast_Long (2.533s) and Spellcasting (0.667s). Source SHA-256 cf898585da33fab50c724d31605fb931eb2912e6d2280092141e98ca81ad507d; both CC0 notices hash ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629. Attribution is optional under the notice; retain Kay Lousberg credit if admitted. No donor mesh, atlas, animation or new dependency is in production source.",
+          "comparison": {
+            "online_vs_mod": "Inspected after the native Epic Fight gesture inventory and the existing unresolved/rejected spell-mod asset permissions. This pack offers explicit spell-cast clips under an asset-specific CC0 notice without requiring a third-party power mod.",
+            "visible_improvement": "Purpose-authored short cast, raised cast and longer cast are promising alternatives to general wave/salute emotes. Actual side-by-side Minecraft quality and timing comparison is still pending.",
+            "technical_suitability": "Original humanoid glTF animation channels are present. Convert only selected hand/arm motion to the native Epic Fight rig, preserve authored effect timing and natural locomotion/weapon commitments, and test normal/slim player and native hunter models. A full-body donor clip is not directly compatible simply because it is humanoid."
+          },
+          "rendered_artifacts": []
+        },
+        {
+          "id": "original_simple_caster_gestures",
+          "source_type": "original",
+          "source_url": null,
+          "author": "Hunters & Gates contributors; original hand-authored keyframes",
+          "source_version": "Original development pilot based on e887d40; exact tested source will be recorded after acceptance",
+          "source_files": [
+            "addon/src/main/java/com/huntersandgates/families/sans/SansCastGesture.java",
+            "addon/src/main/java/com/huntersandgates/families/sans/SansEpicFightAnimations.java",
+            "addon/src/main/java/com/huntersandgates/families/sans/client/SansCastClient.java"
+          ],
+          "license": "First-party project source; no third-party motion data",
+          "license_verified": true,
+          "license_evidence": [],
+          "decision": "original",
+          "asset_refs": [],
+          "reason": "User explicitly preferred creating simple Sans-like casting motions ourselves. Original FLICK/RAISE/SLAM animate only the right arm and wrist, with no donor keyframes or copied rig data. Framebuffer and temporal visual acceptance are pending.",
+          "comparison": {
+            "online_vs_mod": "Mod-first inspection and CC0 KayKit casting candidates are retained above. The user chose a small original gesture set rather than importing those clips.",
+            "visible_improvement": "A deliberately restrained wrist flick, palm raise and downward gesture fit the requested style; visual quality remains unaccepted until actual Minecraft inspection.",
+            "technical_suitability": "Bind-relative in-memory native Epic Fight clips have finite8/10/8tick lifetimes and an arm-only mask. Existing native humanoid rendering supplies the single-piece vanilla/hunter arm fallback. Cosmetic client-only playback does not change server animations, movement, equipment, native cost/cooldown, AI or progression."
+          },
+          "rendered_artifacts": []
+        }
+      ],
       "existing_asset_refs": [
         "assets:fx_undertale/animations/entity/bone.animation.json",
         "assets:fx_undertale/animations/entity/gaster_blaster.animation.json",
@@ -4717,12 +5371,67 @@
     {
       "schema": 1,
       "family": "water",
-      "status": "pending",
+      "status": "in_progress",
       "gaps": [
-        "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-        "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+        "Wave crests, water screen surfaces, pressure threads and finite shared-volume changes need geometry; a broad wave must have readable movement and impact.",
+        "No new art or audio imported. Additional permitted mod candidates and online comparisons may still be needed for the missing components.",
+        "Actual family-specific rendered comparisons, timings, sound audition, player/NPC parity, crowded workload and exact-source capture hashes remain pending."
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "id": "ars_nouveau",
+          "source_type": "minecraft_mod",
+          "source_url": "https://github.com/baileyholl/Ars-Nouveau/tree/a4070672b58183e0a59dd86f3e20ad45dda07d24",
+          "author": "baileyholl",
+          "source_version": "a4070672b58183e0a59dd86f3e20ad45dda07d24",
+          "source_files": [
+            "src/main/resources/assets/ars_nouveau/models/item/water_essence.json",
+            "src/main/resources/assets/ars_nouveau/textures/block/runes/rune_water.png"
+          ],
+          "license": "All Rights Reserved (art)",
+          "license_verified": false,
+          "license_evidence": [
+            "https://github.com/baileyholl/Ars-Nouveau/blob/a4070672b58183e0a59dd86f3e20ad45dda07d24/license.txt"
+          ],
+          "decision": "rejected",
+          "asset_refs": [],
+          "reason": "Pinned asset terms reserve textures and models; no explicit compatible permission was established. No import.",
+          "comparison": {
+            "online_vs_mod": "Official source tree and permission record inspected before considering online art. No donor texture/model/audio quality or audition claim is made from filenames.",
+            "visible_improvement": "",
+            "technical_suitability": "The listed components match parts of this family, but permission is not cleared for importing them. No donor runtime or gameplay dependency is proposed."
+          },
+          "rendered_artifacts": []
+        },
+        {
+          "id": "kenney_existing_components",
+          "source_type": "online_library",
+          "source_url": "https://kenney.nl/assets/particle-pack",
+          "author": "Kenney",
+          "source_version": "Existing reviewed Particle Pack; canonical original and derived hashes retained in asset manifest",
+          "source_files": [
+            "PNG (Transparent)/twirl_01.png",
+            "PNG (Transparent)/trace_01.png"
+          ],
+          "license": "CC0-1.0",
+          "license_verified": true,
+          "license_evidence": [
+            "https://kenney.nl/assets/particle-pack"
+          ],
+          "decision": "reused",
+          "asset_refs": [
+            "assets:kenney/twirl_01",
+            "assets:kenney/trace_01"
+          ],
+          "reason": "Reuse already approved supporting sprites only. This does not finish the family geometry, animations or sounds.",
+          "comparison": {
+            "online_vs_mod": "The matching donor above was excluded or unresolved. Preserve already reviewed library sprites while pursuing family-specific geometry. No claim of superior visual quality over a permission-cleared mod candidate.",
+            "visible_improvement": "No new online asset chosen over a suitable permitted mod; this is reuse of existing bytes.",
+            "technical_suitability": "Existing renderer-ready transparent sprites, verified against canonical SHA-256; use bounded emitters as accents, not as the complete family presentation."
+          },
+          "rendered_artifacts": []
+        }
+      ],
       "existing_asset_refs": [
         "assets:kenney/dirt_01",
         "assets:kenney/flame_01",
@@ -4918,12 +5627,68 @@
     {
       "schema": 1,
       "family": "weather",
-      "status": "pending",
+      "status": "in_progress",
       "gaps": [
-        "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-        "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+        "Warm/cold pressure fronts need local rain, hail and gust sectors plus a visibly calm refuge. Verify shelter occlusion; never modify global weather.",
+        "No new art or audio imported. Additional permitted mod candidates and online comparisons may still be needed for the missing components.",
+        "Actual family-specific rendered comparisons, timings, sound audition, player/NPC parity, crowded workload and exact-source capture hashes remain pending."
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "id": "weather2",
+          "source_type": "minecraft_mod",
+          "source_url": "https://github.com/Corosauce/weather2/tree/c023f4606218a3e49f66ba91fa4cd982f9aebff6",
+          "author": "Corosauce",
+          "source_version": "c023f4606218a3e49f66ba91fa4cd982f9aebff6",
+          "source_files": [
+            "src/main/resources/assets/coroutil/textures/particles/cloud256.png",
+            "src/main/resources/assets/coroutil/textures/particles/hail.png",
+            "src/main/resources/assets/coroutil/textures/particles/rain.png"
+          ],
+          "license": "Unresolved asset scope; Forge LGPL notice",
+          "license_verified": false,
+          "license_evidence": [
+            "https://github.com/Corosauce/weather2/blob/c023f4606218a3e49f66ba91fa4cd982f9aebff6/LICENSE.txt"
+          ],
+          "decision": "unresolved",
+          "asset_refs": [],
+          "reason": "Root file addresses Forge/FML material and does not establish MIT/CC0 permission or original authorship for the selected weather art/audio. No import.",
+          "comparison": {
+            "online_vs_mod": "Official source tree and permission record inspected before considering online art. No donor texture/model/audio quality or audition claim is made from filenames.",
+            "visible_improvement": "",
+            "technical_suitability": "The listed components match parts of this family, but permission is not cleared for importing them. No donor runtime or gameplay dependency is proposed."
+          },
+          "rendered_artifacts": []
+        },
+        {
+          "id": "kenney_existing_components",
+          "source_type": "online_library",
+          "source_url": "https://kenney.nl/assets/particle-pack",
+          "author": "Kenney",
+          "source_version": "Existing reviewed Particle Pack; canonical original and derived hashes retained in asset manifest",
+          "source_files": [
+            "PNG (Transparent)/star_01.png",
+            "PNG (Transparent)/smoke_07.png"
+          ],
+          "license": "CC0-1.0",
+          "license_verified": true,
+          "license_evidence": [
+            "https://kenney.nl/assets/particle-pack"
+          ],
+          "decision": "reused",
+          "asset_refs": [
+            "assets:kenney/smoke_07",
+            "assets:kenney/particles/star_01"
+          ],
+          "reason": "Reuse already approved supporting sprites only. This does not finish the family geometry, animations or sounds.",
+          "comparison": {
+            "online_vs_mod": "The matching donor above was excluded or unresolved. Preserve already reviewed library sprites while pursuing family-specific geometry. No claim of superior visual quality over a permission-cleared mod candidate.",
+            "visible_improvement": "No new online asset chosen over a suitable permitted mod; this is reuse of existing bytes.",
+            "technical_suitability": "Existing renderer-ready transparent sprites, verified against canonical SHA-256; use bounded emitters as accents, not as the complete family presentation."
+          },
+          "rendered_artifacts": []
+        }
+      ],
       "existing_asset_refs": [
         "assets:kenney/dirt_01",
         "assets:kenney/flame_01",
@@ -4985,12 +5750,67 @@
     {
       "schema": 1,
       "family": "wind",
-      "status": "pending",
+      "status": "in_progress",
       "gaps": [
-        "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-        "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+        "A continuous storm axis, calm spine, crosswind vectors and twisting funnel need synchronized geometry distinct from a particle ring. Verify friendly firing lanes.",
+        "No new art or audio imported. Additional permitted mod candidates and online comparisons may still be needed for the missing components.",
+        "Actual family-specific rendered comparisons, timings, sound audition, player/NPC parity, crowded workload and exact-source capture hashes remain pending."
       ],
-      "candidates": [],
+      "candidates": [
+        {
+          "id": "weather2",
+          "source_type": "minecraft_mod",
+          "source_url": "https://github.com/Corosauce/weather2/tree/c023f4606218a3e49f66ba91fa4cd982f9aebff6",
+          "author": "Corosauce",
+          "source_version": "c023f4606218a3e49f66ba91fa4cd982f9aebff6",
+          "source_files": [
+            "src/main/resources/assets/coroutil/textures/particles/cloud256.png",
+            "src/main/resources/assets/weather2/sounds/env/wind_calm.ogg"
+          ],
+          "license": "Unresolved asset scope; Forge LGPL notice",
+          "license_verified": false,
+          "license_evidence": [
+            "https://github.com/Corosauce/weather2/blob/c023f4606218a3e49f66ba91fa4cd982f9aebff6/LICENSE.txt"
+          ],
+          "decision": "unresolved",
+          "asset_refs": [],
+          "reason": "Root file addresses Forge/FML material and does not establish MIT/CC0 permission or original authorship for the selected weather art/audio. No import.",
+          "comparison": {
+            "online_vs_mod": "Official source tree and permission record inspected before considering online art. No donor texture/model/audio quality or audition claim is made from filenames.",
+            "visible_improvement": "",
+            "technical_suitability": "The listed components match parts of this family, but permission is not cleared for importing them. No donor runtime or gameplay dependency is proposed."
+          },
+          "rendered_artifacts": []
+        },
+        {
+          "id": "kenney_existing_components",
+          "source_type": "online_library",
+          "source_url": "https://kenney.nl/assets/particle-pack",
+          "author": "Kenney",
+          "source_version": "Existing reviewed Particle Pack; canonical original and derived hashes retained in asset manifest",
+          "source_files": [
+            "PNG (Transparent)/twirl_01.png",
+            "PNG (Transparent)/trace_01.png"
+          ],
+          "license": "CC0-1.0",
+          "license_verified": true,
+          "license_evidence": [
+            "https://kenney.nl/assets/particle-pack"
+          ],
+          "decision": "reused",
+          "asset_refs": [
+            "assets:kenney/twirl_01",
+            "assets:kenney/trace_01"
+          ],
+          "reason": "Reuse already approved supporting sprites only. This does not finish the family geometry, animations or sounds.",
+          "comparison": {
+            "online_vs_mod": "The matching donor above was excluded or unresolved. Preserve already reviewed library sprites while pursuing family-specific geometry. No claim of superior visual quality over a permission-cleared mod candidate.",
+            "visible_improvement": "No new online asset chosen over a suitable permitted mod; this is reuse of existing bytes.",
+            "technical_suitability": "Existing renderer-ready transparent sprites, verified against canonical SHA-256; use bounded emitters as accents, not as the complete family presentation."
+          },
+          "rendered_artifacts": []
+        }
+      ],
       "existing_asset_refs": [
         "assets:kenney/dirt_01",
         "assets:kenney/flame_01",

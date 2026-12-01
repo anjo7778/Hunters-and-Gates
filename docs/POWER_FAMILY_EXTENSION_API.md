@@ -44,9 +44,57 @@ Logical nodes belong to this controller as finite data, not one entity per visua
 
 NPC use defaults to denied. Implement `npcUseful(HunterEntity, Step)` using current useful native intent; no new scheduler, identity, AI loop, mana, cooldown or progression owner is added. Movement admission is separately rechecked by `npcMayMove`. Unsupported native intent must remain denied.
 
+A movement handler may declare `nativeMovement()` as `true` (default `false`).
+This describes the managed native test fixture's need to prepare a movement
+decision window; it grants no runtime movement permission. The fixture still
+invokes the real native movement manager and waits for a valid intent. Runtime
+`npcMayMove`, lease, target and collision checks remain mandatory. Family setup
+must provide bounded safe geometry for an EXTENSION portal/movement case; this
+flag does not make the shared harness build an arbitrary movement corridor.
+
 Implement `FamilyClientModule` in the family client package and register each actual renderer through its scoped registrar. Registered entity paths must belong to that family. Use synchronized server source/node state, real renderer geometry and licensed/first-party art. Do not rely on test-only proxy drawing or a full donor power mod merely for its assets.
 
 Implement family-owned `FamilyGameTestProbe` for real before/after outcome assertions; a new EXTENSION ability without a probe fails the shared native matrix. The matrix owns invocation, payment/progression assertions and observation scheduling. Dedicated family GameTests use the public `FamilyTestFixture` facade. Implement `FamilyClientProbe`: install observations/setup via `beforeCast` before native input, then use `plan` after cost/cooldown are observed. Host actions schedule work in the existing test runner; `observeFrames` observes the production renderer, `check` records bounded assertions and `capture` requires `probe_<own_ability_id>_<suffix>` plus that exact source. A client probe that supplies no assertions is rejected.
+
+For dependent actions, override the native probe's
+`prerequisites(Ability)` with up to three `Prerequisite(abilityId, waitTicks)`
+records. The harness invokes those canonical same-family, non-Authority skills
+through the actual native registry/managed NPC adapter and waits real ticks
+before `capture`. Total declared waits are bounded to 1,200 ticks; native
+cooldown/action/tactical windows have a separate finite retry budget. Plans do
+not recurse, grant skills, refill resources, reset cadence between casts or
+clear the prepared controller before the dependent action. The independent
+fixture may clear initial deadlines once before preparation. `capture` remains
+an observation hook and must not perform payment or manufacture prerequisite
+state. Keep no-prerequisite denial as a separate family-native regression.
+
+The generic declared plan has two synchronous fixture-only hooks, both default
+no-op. `beforePreparation(Context)` runs once after independent setup and before
+the first prerequisite/readiness work. It can hold a target outside a child's
+reaction range during real preparation and native cadence waits.
+`beforeCast(Context)` runs only after the matrix's final readiness checks succeed,
+immediately before final state snapshots, observational `capture` and the native
+action in the same server-thread callback. No AI tick can intervene after final
+placement. An empty plan also runs both hooks once, with readiness between them.
+
+Neither hook may cast, manufacture allocation/evidence, grant progression, refill
+resources or reset native deadlines. Readiness retries preserve preparation setup
+and the actual paid allocation; they do not run controlled `beforeCast` setup early
+or repeat either hook. Hook
+failure runs the existing cleanup path and refunds no paid preparation. This
+lifecycle surrounds the generic declared plan; the historical Fire warmth/Arsenal
+Recall special setup paths retain their existing behavior. A managed caster must
+retain normal native eligibility; setting NoAI cannot force a cast window.
+
+```java
+@Override public List<Prerequisite> prerequisites(PowerCatalog.Ability ability) {
+    return List.of(new Prerequisite("gravity_three_field_conjunction", 30));
+}
+```
+
+`maximumObservationTicks` covers the dependent action after capture; the harness
+adds the validated preparation budget automatically. Do not use a test wait to
+alter the world's clock or bypass another source's lifecycle/native deadlines.
 
 ## Explicitly unfinished capabilities
 

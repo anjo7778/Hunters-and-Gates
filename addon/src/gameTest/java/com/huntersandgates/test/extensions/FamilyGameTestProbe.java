@@ -1,6 +1,7 @@
 package com.huntersandgates.test.extensions;
 
 import com.huntersandgates.platform.PowerCatalog;
+import java.util.List;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -9,6 +10,21 @@ public interface FamilyGameTestProbe {
     record Context(GameTestHelper helper,LivingEntity actor,LivingEntity target,PowerCatalog.Ability ability,boolean npc) {}
     String familyId();
     boolean supports(PowerCatalog.Ability ability);
+    /** Synchronous independent fixture setup, once before prerequisite readiness/casts.
+     * No casts, synthetic allocation, resource refill or native deadline changes. */
+    default void beforePreparation(Context context) {}
+    /** Controlled fixture placement after final readiness, immediately before
+     * observational capture/native cast in the same server callback. No payment or manufactured state. */
+    default void beforeCast(Context context) {}
+    /** Native harness casts these canonical same-family skills once, in order,
+     * then waits real ticks. Capture must never perform preparation casts. */
+    default List<Prerequisite> prerequisites(PowerCatalog.Ability ability){return List.of();}
+    record Prerequisite(String abilityId,int waitTicks) {
+        public Prerequisite{
+            if(abilityId==null||!abilityId.matches("[a-z][a-z0-9_]{0,79}")||waitTicks<0||waitTicks>1200)
+                throw new IllegalArgumentException("Invalid bounded native prerequisite");
+        }
+    }
     /** Capture real state before the native cast; never pay or simulate the cast here. */
     Object capture(Context context);
     default void afterCast(Context context,Object before) {}

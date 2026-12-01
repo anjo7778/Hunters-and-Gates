@@ -29,7 +29,7 @@ Energy Circulation, Wave Clash, Ki Bastion, Perfect Circulation, full mastery pl
 
 ### Concrete shared-interface requests
 
-**PHY-004: Cancel only one controller-owned canonical effect/channel.** Leased controller removal ends its own entity, but a retained canonical StepLease is not a public handle for releasing only that controller's shared barrier/control/status effects.
+**PHY-004: Cancel only one controller-owned canonical effect/channel.** Existing exact-lease releaseControl/releaseControls already cover source-owned controls. Reviewed barrier/status cancellation and paid channel replacement remain pending with the lead.
 
 Input: Existing canonical source lease plus owned effect handle, reason, and any permitted paid channel replacement.
 
@@ -77,3 +77,27 @@ The lead integration/source-only ownership fix is consumed unchanged. Combined C
 Commands: root `python tools/family_content.py generate --write`, `generate --check`, `owners --lane physical-energy --base <integration-sha> --head HEAD`, `python tools/verify_asset_library.py`, `python tools/verify_asset_library.py --jar addon/build/libs/huntersgates-0.6.0-alpha.1.jar`, `python -m unittest discover -s tests -q`; `addon` Java 21 `gradlew.bat --no-daemon -PfullPackRuntime=true build compileGameTestJava compileClientTestJava`, `runGameTestServer`, `-PwithoutSociety=true build runGameTestServer`, `runClientSmoke`; actual-client evidence is required by `python tools/verify_client_smoke.py`. All runtime worlds are disposable and isolated.
 
 **Full Ki and 12-family acceptance remains pending.** Energy Circulation, Wave Clash, Ki Bastion, Perfect Circulation, all mastery playthroughs, dedicated crowded/balance/counter checks and final integration are unfinished. PHY-001 through PHY-008 remain lead-reviewed shared requests; PHY-009 was resolved by the consumed lead fix. The historical Authority ID remains a signature and does not grant true Authority.
+
+## Continued native progression verification
+
+The family-owned `KiMasteryGameTests` entry point now exercises all five
+existing stable milestone IDs from Beginner through Transcendent. The lane's
+test-only `families.ki.gametest.NativeMasteryJourney` invokes the native skill
+registry and actual attributed hostile damage, control, guard, recovery,
+movement or evasion as appropriate. Separate real encounter waits, distinct
+targets and useful outcome thresholds remain intact. Native skill projection
+learns only techniques admitted by mastery already earned in the journey.
+
+Fixture resource/deadline preparation and stabilization are explicit test setup.
+No production resource refill, injected evidence, seeded mastery, world-clock
+change, native System grant or rank/level mutation is used. Every earned stage
+must survive the existing save codec. Native player journey verification is in
+progress; it does not certify a complete expanded moveset, NPC mastery journey,
+unique Transcendence mechanic, true Authority or final combat balance.
+
+At the user's explicit request, the missing shared framework contracts were
+sent to the lead Codex. The lead acknowledged PHY-001 through PHY-008, confirmed
+reuse of existing source-specific control release, and prioritized attributed
+recovery/status cleanup followed by confirmed reactions/interception and
+reversible channel owners. Exact delivery commits remain pending; research or
+an acknowledgement is not executable shared support.

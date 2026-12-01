@@ -52,3 +52,44 @@ The lead published `516617f44f3dc761f81119239452f297c2bb5a1c` before this contri
 ## Preparation verification receipt
 
 The first contribution's repository rerun passes: 175 collected cases, zero failures and one Windows skip. Generation, inherited IDs/names, asset hashes and packaged notices pass. This validates the authored research/contracts and retained source; no new executable family techniques, complete mastery, Transcendence, Authority runtime or family visual acceptance are claimed here. Ki's separate native/rendered component receipt is in its own status file.
+
+## Continued implementation: Corrosive Spit
+
+Corrosive Spit is now authored independently of PHY-002's pending persistent
+toxin library. One canonical paid projectile follows a falling trajectory,
+checks swept loaded collision, stops on the first exposed hostile body or
+terrain, and confirms at most three actual hostile impact hits. Native party
+protection and shared exposure budgets remain authoritative. A finite impact
+presentation cannot deliver repeated hits, permanently reduce armor, alter
+terrain or create poison/refill loops. Native SLR/SLHS still owns cost, cooldown,
+progression and useful NPC selection. No custom player animation is added.
+
+The original droplet renderer follows the server entity and its synchronized
+impact state. Mod-first exclusions are retained; no donor art was imported.
+Player/NPC, wall, protected-party and finite-impact tests are authored. Results
+and real-client frame acceptance remain in progress. All other planned Poison
+techniques, the learned library/Transcendence and full acceptance remain pending.
+
+## Continued native progression verification
+
+The family-owned `PoisonMasteryGameTests` entry point now exercises all five
+existing stable milestone IDs from Beginner through Transcendent. The lane's
+test-only `families.ki.gametest.NativeMasteryJourney` invokes the native skill
+registry and actual attributed hostile damage, control, guard, recovery,
+movement or evasion as appropriate. Separate real encounter waits, distinct
+targets and useful outcome thresholds remain intact. Native skill projection
+learns only techniques admitted by mastery already earned in the journey.
+
+Fixture resource/deadline preparation and stabilization are explicit test setup.
+No production resource refill, injected evidence, seeded mastery, world-clock
+change, native System grant or rank/level mutation is used. Every earned stage
+must survive the existing save codec. Native player journey verification is in
+progress; it does not certify a complete expanded moveset, NPC mastery journey,
+unique Transcendence mechanic, true Authority or final combat balance.
+
+At the user's explicit request, the missing shared framework contracts were
+sent to the lead Codex. The lead acknowledged PHY-001 through PHY-008, confirmed
+reuse of existing source-specific control release, and prioritized attributed
+recovery/status cleanup followed by confirmed reactions/interception and
+reversible channel owners. Exact delivery commits remain pending; research or
+an acknowledgement is not executable shared support.

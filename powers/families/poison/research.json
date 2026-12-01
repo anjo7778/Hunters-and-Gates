@@ -84,6 +84,28 @@
         "technical_suitability": "Existing transparent sprites fit the native VFX material path and bounded batching. Distinct family geometry, timing, sound, readability and crowded workload still require implementation and Minecraft captures."
       },
       "rendered_artifacts": []
+    },
+    {
+      "id": "original_corrosive_glob",
+      "source_type": "original",
+      "source_url": null,
+      "author": "Hunters and Gates contributors",
+      "source_version": "Family-owned implementation in progress; rendered acceptance pending",
+      "source_files": [
+        "addon/src/main/java/com/huntersandgates/families/poison/client/CorrosiveGlobRenderer.java"
+      ],
+      "license": null,
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "original",
+      "asset_refs": [],
+      "reason": "Recorded Hexerei/Blood Magic candidates did not establish asset-specific permission admitted by current policy. Original droplet and impact geometry avoids donor extraction; existing approved sprites remain preserved.",
+      "comparison": {
+        "online_vs_mod": "No suitable permission-cleared matching mod asset was established by the recorded research.",
+        "visible_improvement": "Actual in-game rendering is pending; no unsupported superiority or complete visual acceptance claim.",
+        "technical_suitability": "One unsaved leased entity, one logical node, fixed 36-segment irregular cage and finite 12-tick impact presentation. No separate animation rig or donor dependency."
+      },
+      "rendered_artifacts": []
     }
   ],
   "existing_asset_refs": [

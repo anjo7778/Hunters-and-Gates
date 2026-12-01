@@ -117,11 +117,13 @@
           "bloodcraft",
           "nen"
         ],
-        "title": "Cancel only one controller-owned canonical effect/channel",
-        "boundary": "Leased controller removal ends its own entity, but a retained canonical StepLease is not a public handle for releasing only that controller's shared barrier/control/status effects.",
+        "title": "Source-specific barrier/status channel replacement",
+        "boundary": "Exact canonical control release already exists in PowerOperations.releaseControl/releaseControls. Reviewed barrier/status effect cancellation and paid channel replacement remain a shared-owner request.",
         "inputs": "Existing canonical source lease plus owned effect handle, reason, and any permitted paid channel replacement.",
         "outputs": "Immediate source-specific cleanup while unrelated status contributions, skills, mastery and native cooldowns remain intact.",
-        "acceptance": "Severed Chakra threads release their targets immediately; switching Ki attack/screen/movement removes the old channel and never duplicates paid allocation or refunds spent energy."
+        "acceptance": "Severable Chakra and Sanguine controls must reuse existing exact-lease release. Switching Ki attack/screen/movement retires only the superseded allocation without erasing unrelated state, duplicating payment or refunding spent energy.",
+        "status": "partially_satisfied_by_existing_control_release",
+        "resolution": "Family-local Chakra strands use existing releaseControl/releaseControls immediately; barrier/status channel replacement remains lead-owned and pending."
       },
       {
         "id": "PHY-009",

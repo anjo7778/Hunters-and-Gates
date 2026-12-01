@@ -3,9 +3,9 @@
   "family": "chakra",
   "status": "in_progress",
   "gaps": [
-    "Implement and render: Independently readable finite thread channels, spiral-palm helix and native-appearance utility clone; channel interruption visibly severs only that link.",
-    "Capture actual signature charge, active and impact phases for player and NPC; verify collision, ally safety, camera readability, native animations and crowded performance.",
-    "No new donor art selected. Additional donor files may only be admitted after exact-version asset-specific permission and original/derived hash verification."
+    "Native and rendered acceptance of Thread Net, Chakra Lattice, Spiral Palm, Chakra Sense and Chakra Guard is in progress.",
+    "Chakra Control, Surface Step, Targeted Chakra Care, Thread Reversal and Inner Path Harmony remain pending implementation/shared contracts.",
+    "Dedicated crowded balance, save/rejoin/suppression and six-stage useful-outcome mastery evidence must be recorded before full acceptance."
   ],
   "candidates": [
     {
@@ -84,6 +84,50 @@
         "online_vs_mod": "The inspected matching mod candidates have restrictive, unresolved or outside-policy asset permission. No suitable permission-cleared matching mod asset was established; no unsupported claim of visual superiority is made.",
         "visible_improvement": "Not claimed: actual side-by-side in-game comparison and family rendering are pending.",
         "technical_suitability": "Existing transparent sprites fit the native VFX material path and bounded batching. Distinct family geometry, timing, sound, readability and crowded workload still require implementation and Minecraft captures."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "original_chakra_weave",
+      "source_type": "original",
+      "source_url": null,
+      "author": "Hunters and Gates contributors",
+      "source_version": "Family-owned implementation in progress; rendered acceptance pending",
+      "source_files": [
+        "addon/src/main/java/com/huntersandgates/families/chakra/client/ChakraWeaveRenderer.java"
+      ],
+      "license": null,
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "original",
+      "asset_refs": [],
+      "reason": "Matching Sekwah/AHZNB Naruto art was not admitted by the recorded permission review. Use original paired target-aligned strands, lattice knots and rotating palm curves; retain existing approved sprites and native player animation paths. No donor files copied.",
+      "comparison": {
+        "online_vs_mod": "No suitable matching mod art with admitted asset-specific permissions was established in the recorded search.",
+        "visible_improvement": "Pending actual Minecraft captures; no visual superiority or complete-family acceptance claimed.",
+        "technical_suitability": "One leased entity, at most four target nodes, fixed segment loops, no custom player rig. Severed nodes stop drawing after server synchronization."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "existing_native_clone_reference",
+      "source_type": "native",
+      "source_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/09715a8d83e702d53210b8a11a768352b99ec642/addon/src/main/java/com/huntersandgates/client/PowerDecoyRenderer.java",
+      "author": "Native owner renderer and Hunters and Gates integration contributors",
+      "source_version": "Existing READY native-owner renderer delegation; pinned pack runtime",
+      "source_files": [
+        "addon/src/main/java/com/huntersandgates/client/PowerDecoyRenderer.java"
+      ],
+      "license": null,
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "native_reference",
+      "asset_refs": [],
+      "reason": "Reference the already integrated runtime renderer of the actual player or native hunter. No native skin, skeleton, animation or donor art files are copied or redistributed.",
+      "comparison": {
+        "online_vs_mod": "Recorded Naruto donor art was not admitted. The actual actor renderer preserves native appearance and rig integration without extraction.",
+        "visible_improvement": "Real clone capture and player/NPC rendering acceptance are pending.",
+        "technical_suitability": "One finite shared decoy entity delegates to the existing native owner renderer and source audit; no new skeleton or animation dependency."
       },
       "rendered_artifacts": []
     }

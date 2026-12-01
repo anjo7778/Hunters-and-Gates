@@ -30,7 +30,7 @@
         "name": "Corrosive Spit",
         "mastery": "advanced",
         "role": "offense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_verification_in_progress"
       },
       {
         "name": "Repellent Screen",

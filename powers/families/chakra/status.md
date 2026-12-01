@@ -27,7 +27,7 @@ No new executable techniques are claimed in this preparation wave. All three inh
 
 ### Concrete shared-interface requests
 
-**PHY-004: Cancel only one controller-owned canonical effect/channel.** Leased controller removal ends its own entity, but a retained canonical StepLease is not a public handle for releasing only that controller's shared barrier/control/status effects.
+**PHY-004: Cancel only one controller-owned canonical effect/channel.** Existing exact-lease releaseControl/releaseControls already cover source-owned controls. Reviewed barrier/status cancellation and paid channel replacement remain pending with the lead.
 
 Input: Existing canonical source lease plus owned effect handle, reason, and any permitted paid channel replacement.
 
@@ -60,3 +60,67 @@ The lead published `516617f44f3dc761f81119239452f297c2bb5a1c` before this contri
 ## Preparation verification receipt
 
 The first contribution's repository rerun passes: 175 collected cases, zero failures and one Windows skip. Generation, inherited IDs/names, asset hashes and packaged notices pass. This validates the authored research/contracts and retained source; no new executable family techniques, complete mastery, Transcendence, Authority runtime or family visual acceptance are claimed here. Ki's separate native/rendered component receipt is in its own status file.
+
+## Continued implementation after first-wave handoff
+
+The first handoff was incomplete; unrelated implementation continues while the
+lead reviews shared requests. Six new Chakra techniques are now authored:
+Chakra Sense, Chakra Guard, Thread Net, Spiral Palm Chakra Lattice and Chakra Clone.
+
+Thread Net selects at most three exposed forward threats. Lattice allocates at
+most four surrounding threats. Each node owns an exact canonical native tether;
+new walls, range separation, loss of eligibility, suppression or replacement by
+another source retire that strand. Cleansed/broken strands do not reacquire for
+free. An occupied weave rejects another controller without spending again.
+Spiral Palm has a six-tick contact window, one hostile target and a narrow
+three-and-a-half-block reach; retreat or turning away defeats the paid attempt.
+No independent NPC scheduler, resource pool or player animation is introduced.
+
+**PHY-004 correction:** `PowerOperations.releaseControl(owner,target,lease)` and
+`releaseControls(owner,lease)` already provide exact-source native control
+cleanup. Chakra uses these methods; severable thread controls are not waiting
+for a new shared cancellation API. Barrier/status replacement and other shared
+channel allocation still need lead review. The corrected scope was sent to the
+lead at the user's explicit request.
+
+Three later stable mastery milestones now reference Thread Net, Spiral Palm
+and Lattice respectively, retaining their IDs, six-stage order, useful-outcome
+thresholds, encounter/target spacing and already-earned native progress.
+Dedicated native journeys are authored for Chakra and Ki: actual native casts,
+real hostile outcomes and real encounter waits must earn all five transitions;
+they cannot seed mastery or inject receipts. Fixture mana/deadline preparation
+is explicit and never part of production code.
+
+Build and all source sets compile. Native, rendered, lifecycle and workload
+results remain in progress; no complete-family acceptance is claimed.
+
+## Continued native progression verification
+
+The family-owned `ChakraMasteryGameTests` entry point now exercises all five
+existing stable milestone IDs from Beginner through Transcendent. The lane's
+test-only `families.ki.gametest.NativeMasteryJourney` invokes the native skill
+registry and actual attributed hostile damage, control, guard, recovery,
+movement or evasion as appropriate. Separate real encounter waits, distinct
+targets and useful outcome thresholds remain intact. Native skill projection
+learns only techniques admitted by mastery already earned in the journey.
+
+Fixture resource/deadline preparation and stabilization are explicit test setup.
+No production resource refill, injected evidence, seeded mastery, world-clock
+change, native System grant or rank/level mutation is used. Every earned stage
+must survive the existing save codec. Native player journey verification is in
+progress; it does not certify a complete expanded moveset, NPC mastery journey,
+unique Transcendence mechanic, true Authority or final combat balance.
+
+At the user's explicit request, the missing shared framework contracts were
+sent to the lead Codex. The lead acknowledged PHY-001 through PHY-008, confirmed
+reuse of existing source-specific control release, and prioritized attributed
+recovery/status cleanup followed by confirmed reactions/interception and
+reversible channel owners. Exact delivery commits remain pending; research or
+an acknowledgement is not executable shared support.
+
+Chakra Clone reuses the existing attackable, unsaved native-owner image service:
+one finite utility clone, no damage/XP/loot, no power ownership or fragments.
+Its renderer delegates to the actual owner's existing native renderer. The new
+player/NPC probe requires real hostile target diversion; the client probe must
+observe the production owner-image callback and capture the actual clone.
+Clone-specific verification remains pending the current combined run.

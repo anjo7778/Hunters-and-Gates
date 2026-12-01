@@ -60,3 +60,7 @@ Expected result: Test scaffold initialization/purity on an explicit fresh fixtur
 Acceptance: Run python -m unittest discover -s tests -q after research is authored. Current run: 174 collected, one failure at this assertion, one Windows skip. No worker edit to shared tests is made.
 
 These requests are content contracts for lead review, not independently implemented shared engine replacements. Family code must not fabricate guard/trial receipts, mutate native resources directly, grant Authority, or introduce a second persistent character owner.
+
+### PHY-009 resolved by the lead
+
+The lead published `516617f44f3dc761f81119239452f297c2bb5a1c` before this contribution PR. This lane has now consumed that exact correction together with the READY attestation. It tests fresh scaffolds separately from valid real research progress. No worker-authored shared test or engine change was made. The earlier failing run remains historical evidence; a full repository rerun follows.

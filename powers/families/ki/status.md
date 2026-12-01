@@ -65,3 +65,7 @@ These requests are content contracts for lead review, not independently implemen
 - Absent-Society build/native gate and actual rendered client remain pending at this checkpoint. No crowded Ki performance or complete mastery/Transcendence acceptance is claimed.
 
 Commands from repository root: `python tools/family_content.py generate --write`, `python tools/family_content.py generate --check`, `python tools/verify_asset_library.py`, `python -m unittest discover -s tests -q`; from `addon`: `gradlew.bat --no-daemon -PfullPackRuntime=true build compileGameTestJava compileClientTestJava` and `gradlew.bat --no-daemon -PfullPackRuntime=true runGameTestServer`. All worlds and outputs are confined to this lane checkout.
+
+### PHY-009 resolved by the lead
+
+The lead published `516617f44f3dc761f81119239452f297c2bb5a1c` before this contribution PR. This lane has now consumed that exact correction together with the READY attestation. It tests fresh scaffolds separately from valid real research progress. No worker-authored shared test or engine change was made. The earlier failing run remains historical evidence; a full repository rerun follows.

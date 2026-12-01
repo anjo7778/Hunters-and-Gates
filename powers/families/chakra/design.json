@@ -143,7 +143,10 @@
         "boundary": "Repository test test_current_74_family_scaffolds_are_honestly_pending_and_pure in tests/test_family_research.py requires every real family record to be pending with zero candidates. Mandatory worker research necessarily breaks that assertion.",
         "inputs": "A valid family research.json with status in_progress, documented rejected mod candidates and reused hash-verified shared assets; no new art.",
         "outputs": "Test scaffold initialization/purity on an explicit fresh fixture, while real source checks validate legal statuses, canonical references and evidence without requiring untouched pending records.",
-        "acceptance": "Run python -m unittest discover -s tests -q after research is authored. Current run: 174 collected, one failure at this assertion, one Windows skip. No worker edit to shared tests is made."
+        "acceptance": "Run python -m unittest discover -s tests -q after research is authored. Current run: 174 collected, one failure at this assertion, one Windows skip. No worker edit to shared tests is made.",
+        "status": "resolved_by_lead",
+        "resolution_commit": "516617f44f3dc761f81119239452f297c2bb5a1c",
+        "resolution": "Consumed the lead-authored test correction unchanged; full repository rerun is recorded in lane verification."
       }
     ]
   }

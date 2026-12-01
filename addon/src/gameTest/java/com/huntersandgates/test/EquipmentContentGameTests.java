@@ -39,7 +39,10 @@ public final class EquipmentContentGameTests {
             helper.assertTrue(helper.getLevel().getRecipeManager().byKey(
                 ResourceLocation.fromNamespaceAndPath("huntersgates", id)).isPresent(), "Missing prototype recipe: " + id);
         }
-        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath("huntersgates", "corrupted_crystal")).isEmpty(), "Corrupted crystal is not a renewable crafting recipe");
+        var recipes=helper.getLevel().getRecipeManager();
+        helper.assertTrue(recipes.byKey(ResourceLocation.parse("huntersgates:corrupted_crystal")).isPresent()!=
+            recipes.byKey(ResourceLocation.parse("huntersgates:forgeworks/corrupted_crystal")).isPresent(),
+            "Exactly one finite-trophy corrupted crystal manufacturing route");
         helper.succeed();
     }
 }

@@ -340,7 +340,23 @@
       "rarity": "RARE",
       "status": "prototype_registered",
       "effects": [],
-      "acquisition": "creative_or_command_only"
+      "acquisition": "native_a_trial_trophy_catalyst_recipe_pending_verification",
+      "manufacturing": {
+        "status": "native_assembly_pending_verification",
+        "preferred": "huntersgates:forgeworks/corrupted_crystal",
+        "fallback": "huntersgates:corrupted_crystal",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "tier": 5,
+        "mana": 640,
+        "time_ticks": 640,
+        "ingredients": [
+          "huntersgates:young_dragon_scale",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_a"
+        ]
+      }
     },
     {
       "id": "huntersgates:runefrost_helmet",
@@ -1026,7 +1042,7 @@
       "grade": "A",
       "rarity": "RARE",
       "status": "prototype_registered",
-      "acquisition": "prototype_recipe",
+      "acquisition": "native_artifact_manufacturing_pending_verification",
       "effects": [
         {
           "type": "native_absorption",
@@ -1037,7 +1053,24 @@
           "activation": "use_in_hand",
           "reject_existing_absorption": true
         }
-      ]
+      ],
+      "manufacturing": {
+        "status": "native_assembly_pending_verification",
+        "preferred": "huntersgates:forgeworks/guardian_pendant",
+        "fallback": "huntersgates:guardian_pendant",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "tier": 5,
+        "mana": 640,
+        "time_ticks": 640,
+        "ingredients": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:resonance_crystal",
+          "huntersgates:orichalcum_ingot",
+          "sololeveling:mana_crystal_a"
+        ]
+      }
     },
     {
       "id": "huntersgates:mithril_helmet_blank",

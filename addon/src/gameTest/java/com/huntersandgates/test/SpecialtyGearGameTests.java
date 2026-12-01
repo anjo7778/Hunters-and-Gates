@@ -69,7 +69,9 @@ public final class SpecialtyGearGameTests {
             var second=new ItemStack(pendant);
             player.setItemInHand(InteractionHand.MAIN_HAND,first);
             player.setItemInHand(InteractionHand.OFF_HAND,second);
-            helper.assertTrue(helper.getLevel().getRecipeManager().byKey(BuiltInRegistries.ITEM.getKey(pendant)).isPresent(),"Artifact recipe loads");
+            helper.assertTrue(helper.getLevel().getRecipeManager().byKey(BuiltInRegistries.ITEM.getKey(pendant)).isPresent()!=
+                helper.getLevel().getRecipeManager().byKey(ResourceLocation.parse("huntersgates:forgeworks/guardian_pendant")).isPresent(),
+                "Exactly one artifact manufacturing route");
             helper.assertTrue(first.getMaxDamage()==GuardianPendantItem.CHARGES&&first.getMaxStackSize()==1,"Finite single-stack artifact");
             pendant.use(helper.getLevel(),player,InteractionHand.MAIN_HAND);
             helper.assertTrue(player.hasEffect(MobEffects.ABSORPTION)&&player.getAbsorptionAmount()>=4F,"Actual native protection");

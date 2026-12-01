@@ -68,6 +68,12 @@ NATIVE_DETAIL_PREFIXES = {
     ),
     1673957: (
         "net.slrforge.block.entity.ForgeTileEntity",
+        "net.slrforge.block.entity.ManaPylonTileEntity",
+        "net.slrforge.block.entity.ManaAnvilTileEntity",
+        "net.slrforge.world.inventory.ManaPylonMenu",
+        "net.slrforge.world.inventory.ManaAnvilMenu",
+        "net.slrforge.init.SlrForgeModBlocks",
+        "net.slrforge.init.SlrForgeModBlockEntities",
         "net.slrforge.block.entity.AbstractStationTileEntity",
         "net.slrforge.world.inventory.AbstractStationMenu",
         "net.slrforge.init.SlrForgeModItems",
@@ -79,6 +85,7 @@ NATIVE_DETAIL_PREFIXES = {
 def detailed_classes(members, project):
     """Include existing nested records and lifecycle enums; no arbitrary class execution."""
     classes = set()
+    discovered = set()
     for member in members:
         if not re.fullmatch(r"[a-zA-Z0-9_/$]+\.class", member):
             continue
@@ -88,11 +95,18 @@ def detailed_classes(members, project):
             continue
         if any(name == p or name.startswith(p + "$") for p in NATIVE_DETAIL_PREFIXES.get(project, ())):
             classes.add(name)
+        # Inspect actual class names matching workstation/network roles even when
+        # the locked donor uses a different suffix. Public signatures only.
+        if project == 1673957 and "$" not in name and re.search(
+                r"(ManaPylon|ManaAnvil|ManaNetwork|ManaStorage)",name.rsplit(".",1)[-1]):
+            discovered.add(name)
     prefixes = NATIVE_DETAIL_PREFIXES.get(project, ())
     # Prioritize all selected top-level classes, then the nested API records.
-    return sorted(classes, key=lambda name: (
+    ordered = sorted(classes, key=lambda name: (
         "$" in name, next(i for i,p in enumerate(prefixes) if name==p or name.startswith(p+"$")), name
-    ))[:MAX_EXTRA_SIGNATURE_CLASSES]
+    ))
+    ordered += sorted(discovered-classes)
+    return ordered[:MAX_EXTRA_SIGNATURE_CLASSES]
 
 def summarize_shape(value, depth=0):
     """Record codec shapes without reproducing native recipe content."""

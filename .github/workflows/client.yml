@@ -36,6 +36,19 @@ jobs:
         run: timeout --signal=TERM --kill-after=30s 15m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true runClientSmoke
       - name: Require current successful client evidence
         run: python tools/verify_client_smoke.py
+      - name: Assemble indexed optional visual ZIP collection
+        run: |
+          mkdir -p dist/full-visual-bundle
+          cp addon/build/client-test-world/resourcepacks/HG-*.zip dist/full-visual-bundle/
+          python visuals/build_pack.py --output dist/full-visual-bundle/HG-Visual-Starter.zip
+          python visuals/index_packs.py dist/full-visual-bundle/ --profile full
+      - name: Upload indexed optional visual ZIP collection
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: hg-optional-visual-bundle-${{ github.sha }}
+          path: dist/full-visual-bundle/
+          if-no-files-found: error
+          retention-days: 7
       - name: Upload verified optional SLR compatibility artwork
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:

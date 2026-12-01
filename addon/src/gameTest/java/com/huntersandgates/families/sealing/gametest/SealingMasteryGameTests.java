@@ -71,6 +71,7 @@ public final class SealingMasteryGameTests {
         PowerPortfolio portfolio() { return PowerProgression.get(fixture.player).orElseThrow(); }
         FamilyProgress progress() { return portfolio().families().get("sealing"); }
         void start() { guard(() -> {
+            helper.assertTrue(otherFamily != null, "The fixture retains a separate owned Sans progression record");
             helper.assertTrue(progress().earned() == initial && !progress().completed().contains(milestone), "Only the prior stage is seeded");
             if (initial == PowerMastery.BEGINNER) {
                 HunterAbilityRegistry.cast(fixture.player, PowerAbilities.byId(ability).name());
@@ -90,18 +91,27 @@ public final class SealingMasteryGameTests {
         void cast(String id) {
             var definition = PowerAbilities.byId(id); double before = HunterMana.current(fixture.player);
             int cost = HunterMana.cost(fixture.player, definition.cost());
+            helper.assertTrue(before >= cost, "Native reserves must cover the whole trial without refills: " + id
+                    + ", mana=" + before + ", cost=" + cost + ", group=" + group + ", outcome=" + outcome);
             helper.assertTrue(!AbilityCooldowns.isOnCooldown(fixture.player, "huntersgates", id), "The trial waits for actual native cadence: " + id);
             HunterAbilityRegistry.cast(fixture.player, definition.name());
             helper.assertTrue(AbilityCooldowns.isOnCooldown(fixture.player, "huntersgates", id) && HunterMana.current(fixture.player) == before - cost,
-                    "Each useful technique uses one native payment and its real cooldown: " + id);
+                    "Each useful technique uses one native payment and its real cooldown: " + id + ", mana=" + before
+                            + ", cost=" + cost + ", after=" + HunterMana.current(fixture.player)
+                            + ", learned=" + NativeHunterAccess.hasLearned(fixture.player, definition.name())
+                            + ", stage=" + progress().earned() + ", group=" + group + ", outcome=" + outcome);
         }
         void mainCast() { guard(() -> {
-            cast(ability);
+            // Twelve HIGH arrays exceed one native reserve. Use the authored lower-cost
+            // alternative after each encounter's array, keeping every real payment intact.
+            cast(destination == PowerMastery.TRANSCENDENT && outcome > 0 ? "sealing_1" : ability);
             helper.runAfterDelay(10, this::observe);
         }); }
         void observe() { guard(() -> {
             String mode = ability.equals("sealing_2") ? "suppress" : "root";
             helper.assertTrue(PowerOperations.controlled(target, mode), "Useful control actually reaches the distinct hostile");
+            helper.assertTrue(PowerPortfolioNbt.read(PowerPortfolioNbt.write(portfolio())).equals(portfolio()),
+                    "Actual partial Sealing evidence survives native NBT serialization before the next outcome");
             target.discard(); target = null;
             outcome++;
             boolean finalOutcome = group == groups.length - 1 && outcome == groups[group];

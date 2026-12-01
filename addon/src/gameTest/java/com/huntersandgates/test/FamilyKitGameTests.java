@@ -155,7 +155,7 @@ public final class FamilyKitGameTests {
         void close(){if(actor!=null){if(actor instanceof ServerPlayer p)PowerCombat.clear(p);else PowerRuntime.clear(actor);actor.discard();}if(target!=null)target.discard();if(enemy!=null)enemy.close();if(fixture!=null)fixture.close();}
     }
     private static void writeEvidence(){
-        try{var result=new LinkedHashMap<String,Object>();result.put("schema",1);result.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));result.put("players",PLAYERS);result.put("npcs",NPCS);result.put("npc_authority_denied",NPC_AUTHORITY_DENIED);Files.writeString(Path.of("family-evidence.json"),new GsonBuilder().setPrettyPrinting().create().toJson(result));}
+        try{var result=new LinkedHashMap<String,Object>();result.put("schema",1);result.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));result.put("catalog_sha256",PowerCatalog.fingerprint());result.put("players",PLAYERS);result.put("npcs",NPCS);result.put("npc_authority_denied",NPC_AUTHORITY_DENIED);Files.writeString(Path.of("family-evidence.json"),new GsonBuilder().setPrettyPrinting().create().toJson(result));}
         catch(java.io.IOException e){throw new IllegalStateException("Cannot write family gameplay evidence",e);}
     }
 }

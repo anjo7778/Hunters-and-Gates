@@ -80,7 +80,7 @@ public final class PowerRuntime {
             if(spec.text("mode","").equals("cone")&&target.position().subtract(actor.position()).normalize().dot(PowerTargets.aim(actor))<.2)continue;
             if(spec.number("damage",3)>0&&PowerTargets.hit(actor,target,PowerEngine.damage(actor,spec.number("damage",3)),spec))hits++;
             String mode=spec.text("mode","");
-            if(Set.of("root","pull","suppress","confuse").contains(mode))PowerOperations.applyControl(actor,target,mode,Math.max(25,spec.integer("pulse_ticks",20)+5));
+            if(Set.of("root","stasis","pull","suppress","confuse").contains(mode))PowerOperations.applyControl(actor,target,mode,Math.max(25,spec.integer("pulse_ticks",20)+5));
             if(mode.equals("poison")||mode.equals("weakness"))PowerTargets.effects(actor,target,spec);
         }
         PowerEffectEntity.spawn(actor,PowerEffectEntity.BURST,origin.add(0,.7,0),origin.add(PowerTargets.aim(actor)),(float)radius,18);

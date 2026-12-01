@@ -7,7 +7,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 from compatibility import scrub
-from family_evidence import catalog_at, verify_gameplay
+from family_evidence import catalog_at, catalog_hash_at, verify_gameplay
 
 
 def counts(files: list[Path]) -> dict:
@@ -49,7 +49,7 @@ def collect(root: Path) -> dict:
     family_path=build / "gametest-world/family-evidence.json"
     try:
         family=json.loads(family_path.read_text(encoding="utf-8"))
-        result["family_coverage"]=verify_gameplay(catalog_at(root),family,os.environ.get("GITHUB_SHA","local"))
+        result["family_coverage"]=verify_gameplay(catalog_at(root),family,os.environ.get("GITHUB_SHA","local"),catalog_hash_at(root))
         (output / "family-evidence.json").write_text(json.dumps(family,indent=2)+"\n",encoding="utf-8")
     except (OSError,ValueError,KeyError,TypeError) as error:
         result["family_coverage"]={"status":"fail","error":str(error)}

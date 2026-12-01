@@ -21,14 +21,17 @@ public final class PowerCatalog {
     }
     private static final Pattern ID=Pattern.compile("[a-z][a-z0-9_]{0,79}");
     private static final Set<String> NUMBERS=Set.of("count","damage","speed","spread","lifetime","range","charge_ticks","duration_ticks","movement_speed","attack_damage","jumps","jump_range","falloff","interval_ticks","target_limit","damage_per_energy","radius","amplifier","capacity","pulse_ticks","health","reflection","heal","knockback","chance","lifesteal","self_cost","execute_bonus","undead_bonus","armor","attack_speed","knockback_resistance","slow_falling","cleanse","resistance","scale","strength","drain","amount","pierce","fire_ticks","frost_ticks");
+    private static String fingerprint;
     private static final Snapshot BUNDLED=load();
     private PowerCatalog() {}
     public static Snapshot get() {return BUNDLED;}
+    public static String fingerprint(){return fingerprint;}
     private static Snapshot load() {
         try(var stream=PowerCatalog.class.getResourceAsStream("/data/huntersgates/powers/catalog.json")) {
             if(stream==null)throw new IllegalStateException("Missing power catalog");
-            return parse(JsonParser.parseReader(new InputStreamReader(stream,StandardCharsets.UTF_8)).getAsJsonObject());
-        }catch(java.io.IOException e){throw new IllegalStateException("Cannot load power catalog",e);}
+            byte[] bytes=stream.readAllBytes();fingerprint=HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes));
+            return parse(JsonParser.parseString(new String(bytes,StandardCharsets.UTF_8)).getAsJsonObject());
+        }catch(java.io.IOException|java.security.NoSuchAlgorithmException e){throw new IllegalStateException("Cannot load power catalog",e);}
     }
     public static Snapshot parse(JsonObject root) {
         if(root.get("schema").getAsInt()!=1)throw new IllegalArgumentException("Unknown power schema");

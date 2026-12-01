@@ -28,6 +28,7 @@ class ClientEvidenceTests(unittest.TestCase):
         self.evidence.mkdir()
         data = png_fixture()
         self.result = {"schema": 1, "status": "passed", "source_commit": "abc123", "world_frames": 300,
+            "catalog_sha256":client.CATALOG_SHA,
             "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
             "observed_render_types": [0, 1, 2, 3, 4], "family_native_casts":list(client.GALLERY),
             "family_gameplay":{key:{"mana_before":1000,"mana_after":900,"evolution_eligible":True} for key in client.GALLERY},

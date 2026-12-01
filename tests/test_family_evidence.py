@@ -25,3 +25,4 @@ class FamilyEvidenceTests(unittest.TestCase):
 
     def test_old_commit_evidence_is_rejected(self):
         with self.assertRaisesRegex(ValueError,"current source"):verify_gameplay(self.catalog,self.evidence,"other")
+        with self.assertRaisesRegex(ValueError,"different kit definitions"):verify_gameplay(self.catalog,self.evidence,"test","changed-catalog")

@@ -97,7 +97,7 @@ public final class PowerOperations {
         if(target instanceof Mob mob&&Set.of("stasis","confuse","interrupt").contains(mode)){
             mob.getPersistentData().putBoolean("huntersgates_controlled_no_ai",true);mob.getPersistentData().putBoolean("huntersgates_original_no_ai",control.noAi);mob.setNoAi(true);mob.setTarget(null);
         }
-        if(Set.of("root","tether").contains(mode)&&target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED)!=null){
+        if(Set.of("root","stasis","tether").contains(mode)&&target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED)!=null){
             var speed=target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);var key=ResourceLocation.fromNamespaceAndPath("huntersgates","binding_control");speed.removeModifier(key);speed.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(key,-1,net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         }
     }

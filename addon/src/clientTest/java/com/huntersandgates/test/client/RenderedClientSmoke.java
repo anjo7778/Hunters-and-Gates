@@ -710,6 +710,7 @@ public final class RenderedClientSmoke {
             evidence.put("schema", 1);
             evidence.put("status", status);
             evidence.put("source_commit", System.getenv().getOrDefault("GITHUB_SHA", "local"));
+            evidence.put("catalog_sha256",PowerCatalog.fingerprint());
             evidence.put("recorded_at", Instant.now().toString());
             evidence.put("input", "synthetic KeyMapping transitions through native SLR mixin and local network connection");
             evidence.put("fixture", "isolated flat survival world; native class setup is test-only; Authority gallery temporarily sets native System/level 100 on this disposable player and restores both before reconnect");

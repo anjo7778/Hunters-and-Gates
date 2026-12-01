@@ -15,6 +15,7 @@ CLIENT = ROOT / "addon/build/client-test-world"
 EVIDENCE = CLIENT / "client-evidence"
 LEGACY = {"bone_barrage", "shortcut", "gaster_blaster", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release"}
 CATALOG=json.loads((ROOT / "addon/src/main/resources/data/huntersgates/powers/catalog.json").read_text(encoding="utf-8"))
+CATALOG_SHA=hashlib.sha256((ROOT / "addon/src/main/resources/data/huntersgates/powers/catalog.json").read_bytes()).hexdigest()
 GALLERY={a["id"]:a for a in CATALOG["abilities"] if a["id"] not in LEGACY}
 BEAMS={key for key,a in GALLERY.items() if any(s["type"]=="beam" for s in a["operators"])}
 REQUIRED = LEGACY | {"gaster_beam","reconnected","phase_wall_passage"} | {"family_"+key for key in GALLERY} | {"firing_"+key for key in BEAMS}
@@ -42,6 +43,8 @@ def verify(evidence=EVIDENCE, expected=None):
     result = json.loads((evidence / "result.json").read_text(encoding="utf-8"))
     if result.get("schema") != 1 or result.get("status") != "passed" or result.get("source_commit") != expected:
         raise ValueError("Rendered client did not pass for the current source commit.")
+    if result.get("catalog_sha256")!=CATALOG_SHA:
+        raise ValueError("Rendered client tested different kit definitions.")
     if result.get("observed_render_types") != [0, 1, 2, 3, 4] or result.get("world_frames", 0) < 20:
         raise ValueError("Missing actual world-frame evidence for the native and family construct models.")
     screenshots = result.get("screenshots", {})

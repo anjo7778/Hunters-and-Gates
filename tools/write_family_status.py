@@ -1,13 +1,14 @@
 """Regenerate the human-readable roadmap from authored kits and actual test receipts."""
 from pathlib import Path
 import json
-from family_evidence import catalog_at, verify_gameplay
+from family_evidence import catalog_at, catalog_hash_at
 
 ROOT=Path(__file__).resolve().parents[1]
 
 
 def main():
     catalog=catalog_at(ROOT)
+    fingerprint=catalog_hash_at(ROOT)
     native={};client={}
     native_path=ROOT/'addon/build/gametest-world/family-evidence.json'
     client_path=ROOT/'addon/build/client-test-world/client-evidence/result.json'
@@ -31,8 +32,8 @@ def main():
         kit=[a for a in catalog['abilities'] if a['family']==f['id']]
         starters=[a for a in kit if a.get('tier','awakening')!='authority']
         authority=next(a for a in kit if a.get('tier')=='authority')
-        server=set(native.get('players',{}).get(f['id'],[]))=={a['id'] for a in kit} and set(native.get('npcs',{}).get(f['id'],[]))=={a['id'] for a in starters} and f['id'] in native.get('npc_authority_denied',[])
-        rendered=client.get('status')=='passed' and all(a['id'] in legacy or a['id'] in client.get('family_render_audit',{}) and 'family_'+a['id'] in client.get('screenshots',{}) for a in kit)
+        server=native.get('catalog_sha256')==fingerprint and set(native.get('players',{}).get(f['id'],[]))=={a['id'] for a in kit} and set(native.get('npcs',{}).get(f['id'],[]))=={a['id'] for a in starters} and f['id'] in native.get('npc_authority_denied',[])
+        rendered=client.get('catalog_sha256')==fingerprint and client.get('status')=='passed' and all(a['id'] in legacy or a['id'] in client.get('family_render_audit',{}) and 'family_'+a['id'] in client.get('screenshots',{}) for a in kit)
         lines.append('| '+f['name']+' | '+'; '.join(a['name'].removeprefix('Hunter ') for a in starters)+' | '+authority['name'].removeprefix('Hunter ')+' | '+('Passed locally' if server else 'Pending')+' | '+('Passed locally' if rendered else 'Pending')+' |')
     lines+=['','## Remaining development after starter-kit verification','',
         '1. Review rendered captures and fix readability, clipping and transformation alignment before release.',

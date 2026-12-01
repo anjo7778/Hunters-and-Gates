@@ -36,6 +36,12 @@ public final class FamilySafetyGameTests {
         var loaded=EntityType.HUSK.create(h.getLevel());loaded.load(target.saveWithoutId(new CompoundTag()));h.assertTrue(loaded.isNoAi(),"Fixture retains the actual saved NoAI state");
         PowerOperations.joined(new EntityJoinLevelEvent(loaded,h.getLevel(),true));h.assertTrue(!loaded.isNoAi(),"Disk load recovers original AI before joining");PowerRuntime.clear(owner);loaded.discard();h.succeed();
     }
+    @GameTest(template="empty",timeoutTicks=70) public static void temporalFieldBindsMultipleTargetsAndRestoresThem(GameTestHelper h){
+        var owner=actor(h);var a=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(3,2,4));var b=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(4,2,4));a.setNoAi(false);b.setNoAi(false);a.setNoGravity(true);b.setNoGravity(true);
+        PowerRuntime.activate(owner,"temporal_field",spec(PowerCatalog.Operator.DOMAIN,"mode","stasis","radius",6,"damage",0,"pulse_ticks",10,"duration_ticks",20,"target_limit",2));
+        h.runAfterDelay(12,()->h.assertTrue(a.isNoAi()&&b.isNoAi()&&a.getAttributeValue(Attributes.MOVEMENT_SPEED)==0&&b.getAttributeValue(Attributes.MOVEMENT_SPEED)==0,"The real field must freeze multiple native targets"));
+        h.runAfterDelay(45,()->{h.assertTrue(!a.isNoAi()&&!b.isNoAi()&&a.getAttributeValue(Attributes.MOVEMENT_SPEED)>0&&b.getAttributeValue(Attributes.MOVEMENT_SPEED)>0,"Expired field restores both native targets");PowerRuntime.clear(owner);owner.discard();h.succeed();});
+    }
     @GameTest(template="empty",timeoutTicks=30) public static void reversalReflectsAnActualHostileArrow(GameTestHelper h){
         var owner=actor(h);var enemy=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(3,2,6));enemy.setNoGravity(true);
         PowerOperations.reactive(owner,"arrow_reversal",spec(PowerCatalog.Operator.AUTOMATIC_DEFENSE,"mode","reflect_projectiles","duration_ticks",20));

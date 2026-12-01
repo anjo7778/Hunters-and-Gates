@@ -125,9 +125,9 @@ def package(root: Path, output: Path, source_sha: str) -> dict:
         from verify_asset_library import verify
         verify(root, io.BytesIO(data))
     if (root / "addon/src/main/resources/data/huntersgates/powers/catalog.json").is_file():
-        from family_evidence import catalog_at, verify_gameplay
+        from family_evidence import catalog_at, catalog_hash_at, verify_gameplay
         try:
-            verify_gameplay(catalog_at(root),json.loads((root / "test-results/powers/family-evidence.json").read_text()),source_sha)
+            verify_gameplay(catalog_at(root),json.loads((root / "test-results/powers/family-evidence.json").read_text()),source_sha,catalog_hash_at(root))
         except (OSError,ValueError,KeyError,TypeError) as error:
             raise ReleaseError("Every current family kit must pass native player/NPC coverage before packaging.") from error
     record = {"schema": 1, "repository": REPOSITORY, "source_sha": source_sha,

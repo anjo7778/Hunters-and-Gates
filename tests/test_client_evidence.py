@@ -59,6 +59,8 @@ class ClientEvidenceTests(unittest.TestCase):
                 "native squad heals ally before custom offense", "native squad healing synchronizes to client",
                 "native squad custom offense waits for native heal cooldown", "native squad blaster rendered screenshot",
                 "native squad defeats adopted hostile with attributed beam",
+                "native squad corpse clears naturally before loot capture",
+                "native squad corpse removal synchronizes before loot capture",
                 "view actual native enemy loot after squad defeat", "npc_squad_loot screenshot saved",
                 "extended registered nameplates and native skins synchronize", "observe synchronized public native nameplates",
                 "request authorized native guild roster payload", "native guild roster receives four registered ranks",
@@ -113,7 +115,9 @@ class ClientEvidenceTests(unittest.TestCase):
                 "defeat_game_tick": 157, "ability_ready_at": 250, "custom_global_ready_at": 200,
                 "damage_owner_uuid": "77777777-7777-4777-8777-777777777777",
                 "target_type": "sololeveling:goblin_king", "native_loot_drop": True, "no_manual_reward_action": True,
-                "loot_entity_uuid": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", "loot_item_id": "sololeveling:mana_crystal_a", "loot_count": 1},
+                "loot_entity_uuid": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", "loot_item_id": "sololeveling:mana_crystal_a", "loot_count": 1,
+                "corpse_cleared_naturally": True, "corpse_removal_reason": "KILLED", "corpse_clear_game_tick": 237,
+                "loot_same_entity_after_corpse": True},
             "native_presentation": {"registered_ranks": ["SS", "SSS", "EX", "X"],
                 "roster_registered_ranks": ["SS", "SSS", "EX", "X"], "native_functional_ranks": ["S"] * 4,
                 "profile_ids": [f"10000000-0000-4000-8000-{index:012d}" for index in range(4)],
@@ -150,7 +154,9 @@ class ClientEvidenceTests(unittest.TestCase):
                 **{key: self.result["npc_squad"][key] for key in ("caster_entity_uuid", "ally_entity_uuid", "target_entity_uuid")}})
         self.result["screenshots"]["npc_squad_heal"]["ally_health"] = 40
         self.result["screenshots"]["npc_squad_loot"].update({"actor": "native_enemy_loot", "construct_kind": -4,
-            "item_entity_uuid": self.result["npc_squad"]["loot_entity_uuid"], "item_id": "sololeveling:mana_crystal_a", "item_count": 1})
+            "item_entity_uuid": self.result["npc_squad"]["loot_entity_uuid"], "item_id": "sololeveling:mana_crystal_a", "item_count": 1,
+            "client_corpse_absent": True, "camera_type": "FIRST_PERSON", "item_camera_distance": 2.65,
+            "item_player_distance": 2.25, "item_center_dot": 1.0})
         self.result["screenshots"]["native_registered_nameplates"].update({"actor": "managed_native_npcs", "construct_kind": -1,
             "visible_actor_count": 4, "entity_ids": self.result["native_presentation"]["entity_ids"], "registered_ranks": ["SS", "SSS", "EX", "X"]})
         self.result["screenshots"]["native_registered_roster"].update({"screen": "hunter_society_hub", "construct_kind": -2,
@@ -379,6 +385,24 @@ class ClientEvidenceTests(unittest.TestCase):
         self.save()
         with self.assertRaisesRegex(ValueError, "Native squad loot"):
             client.verify(self.evidence, "abc123")
+
+    def test_squad_loot_rejects_corpse_occlusion_and_distant_or_pickup_views(self):
+        original = deepcopy(self.result)
+        for field, value in (("corpse_cleared_naturally", False), ("corpse_removal_reason", "DISCARDED"),
+                             ("loot_same_entity_after_corpse", False), ("corpse_clear_game_tick", 157)):
+            self.result = deepcopy(original)
+            self.result["npc_squad"][field] = value
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Native squad loot"):
+                client.verify(self.evidence, "abc123")
+        for field, value in (("client_corpse_absent", False), ("camera_type", "THIRD_PERSON_BACK"),
+                             ("item_camera_distance", 8), ("item_camera_distance", float("nan")),
+                             ("item_player_distance", 1), ("item_center_dot", .5)):
+            self.result = deepcopy(original)
+            self.result["screenshots"]["npc_squad_loot"][field] = value
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Native squad loot"):
+                client.verify(self.evidence, "abc123")
 
     def test_public_native_rank_evidence_requires_real_viewers_and_saved_identities(self):
         original = deepcopy(self.result)

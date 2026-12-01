@@ -136,6 +136,8 @@ public final class RenderedClientSmoke {
     private UUID frameLootId;
     private String frameLootItem;
     private int frameLootCount;
+    private double frameLootCameraDistance, frameLootPlayerDistance, frameLootCenterDot;
+    private CameraType cameraBeforeLootCapture;
     private Vec3 lootViewPosition;
     private int captureAfterFrames;
     private String captureName;
@@ -463,11 +465,19 @@ public final class RenderedClientSmoke {
             waitFor("native squad blaster rendered screenshot", () -> screenshots.containsKey("npc_squad_beam"));
             serverAwait("native squad defeats adopted hostile with attributed beam", NativeSquadClientProbe::observeDefeat);
             screenshot("npc_squad_defeat", -1);
+            // The pinned Goblin King keeps its corpse for 80 native ticks. The
+            // ordinary 120-second serverAwait budget covers that full animation.
+            serverAwait("native squad corpse clears naturally before loot capture", NativeSquadClientProbe::observeLootReady);
+            waitFor("native squad corpse removal synchronizes before loot capture", () ->
+                    clientEntity(NativeSquadClientProbe.targetEntityId()) == null
+                            && clientEntity(NativeSquadClientProbe.observedLootId()) instanceof net.minecraft.world.entity.item.ItemEntity);
             serverAction("view actual native enemy loot after squad defeat", p -> {
                 var loot = p.serverLevel().getEntity(NativeSquadClientProbe.observedLootId());
                 check(loot instanceof net.minecraft.world.entity.item.ItemEntity, "The native enemy drop must remain a real item entity");
-                lootViewPosition = new Vec3(loot.getX(), 81, loot.getZ() - 4);
-                p.connection.teleport(lootViewPosition.x, lootViewPosition.y, lootViewPosition.z, 0, 13);
+                // Move only the observer, keeping beyond the player's pickup box.
+                lootViewPosition = new Vec3(loot.getX(), 81, loot.getZ() - 2.25);
+                p.connection.teleport(lootViewPosition.x, lootViewPosition.y, lootViewPosition.z, 0, 0);
+                p.setDeltaMovement(Vec3.ZERO);
             });
             waitFor("native loot viewpoint synchronizes", () -> mc.player != null && lootViewPosition != null
                     && mc.player.position().distanceToSqr(lootViewPosition) < .01);
@@ -1052,7 +1062,10 @@ public final class RenderedClientSmoke {
         waitFor(name + " screenshot saved", () -> screenshots.containsKey(name));
     }
     private void beginCapture(String name, int kind) {
-        mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        if (kind == NATIVE_LOOT_CAPTURE) {
+            cameraBeforeLootCapture = mc.options.getCameraType();
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+        } else mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         captureSource=null;
         captureName = name;
         captureKind = kind;
@@ -1067,6 +1080,17 @@ public final class RenderedClientSmoke {
         if (finished || captureName == null
                 || captureKind < 0 && captureSource == null && captureKind != KINETIC_EFFECT_CAPTURE && captureKind != NATIVE_LOOT_CAPTURE
                 || mc.level == null || mc.player == null) return;
+        if (captureKind == NATIVE_LOOT_CAPTURE) {
+            var item = clientEntity(NativeSquadClientProbe.observedLootId());
+            if (!(item instanceof net.minecraft.world.entity.item.ItemEntity)
+                    || clientEntity(NativeSquadClientProbe.targetEntityId()) != null) return;
+            Vec3 direction = item.position().add(0, .2, 0).subtract(mc.player.getEyePosition());
+            event.setYaw((float) Math.toDegrees(Math.atan2(-direction.x, direction.z)));
+            event.setPitch((float) -Math.toDegrees(Math.atan2(direction.y, Math.hypot(direction.x, direction.z))));
+            event.setRoll(0);
+            captureViewApplied = true;
+            return;
+        }
         // NeoForge fires this event BEFORE Camera.setup applies its third-person
         // offset. Changing only the render angles naturally orbits that camera;
         // the real camera/input entity and player aim remain unchanged. Never
@@ -1276,6 +1300,7 @@ public final class RenderedClientSmoke {
         frameNpcWaveRadius = 0;
         framePresentationActors.clear();
         frameLootId = null; frameLootItem = null; frameLootCount = 0;
+        frameLootCameraDistance = frameLootPlayerDistance = frameLootCenterDot = 0;
         for (var entity : mc.level.entitiesForRendering()) {
             if ("native_registered_nameplates".equals(captureName)
                     && NativePresentationClientProbe.actorIds().contains(entity.getUUID())
@@ -1286,6 +1311,11 @@ public final class RenderedClientSmoke {
                 frameLootId = loot.getUUID();
                 frameLootItem = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(loot.getItem().getItem()).toString();
                 frameLootCount = loot.getItem().getCount();
+                Vec3 direction = loot.position().add(0, .2, 0).subtract(event.getCamera().getPosition());
+                var look = event.getCamera().getLookVector();
+                frameLootCameraDistance = direction.length();
+                frameLootPlayerDistance = mc.player.distanceTo(loot);
+                frameLootCenterDot = direction.normalize().dot(new Vec3(look.x(), look.y(), look.z()));
             }
             if(captureSource!=null&&event.getFrustum().isVisible(entity.getBoundingBox())){
                 var skill=PowerCatalog.get().abilities().get(captureSource);
@@ -1344,7 +1374,11 @@ public final class RenderedClientSmoke {
                 && (framePresentationActors.size() != 4 || !NativePresentationClientProbe.clientReady())) return;
         if (captureKind == NATIVE_LOOT_CAPTURE && (!captureViewApplied || frameLootId == null
                 || !frameLootItem.equals(NativeSquadClientProbe.observedLootItem())
-                || frameLootCount != NativeSquadClientProbe.observedLootCount())) return;
+                || frameLootCount != NativeSquadClientProbe.observedLootCount()
+                || clientEntity(NativeSquadClientProbe.targetEntityId()) != null
+                || mc.options.getCameraType() != CameraType.FIRST_PERSON
+                || frameLootPlayerDistance < 1.8 || frameLootPlayerDistance > 2.7
+                || frameLootCameraDistance > 3.5 || frameLootCenterDot < .995)) return;
         try {
             Files.createDirectories(output);
             String name = captureName;
@@ -1362,7 +1396,9 @@ public final class RenderedClientSmoke {
                 capture.put("world_frame", worldFrames);
                 capture.put("construct_kind", captureKind);
                 capture.put("construct_age", isNpcBeamCapture(name) ? frameNpcConstructAge : frameConstructAge);
-                capture.put("viewpoint", guiCapture ? "native game screen" : captureKind >= 0 || captureKind == KINETIC_EFFECT_CAPTURE || captureKind == NATIVE_LOOT_CAPTURE || captureSource != null
+                capture.put("viewpoint", guiCapture ? "native game screen" : captureKind == NATIVE_LOOT_CAPTURE
+                        ? "test-only close first-person item view; reward unchanged"
+                        : captureKind >= 0 || captureKind == KINETIC_EFFECT_CAPTURE || captureSource != null
                         ? "test-only oblique viewport; player aim unchanged" : "normal third-person");
                 capture.put("sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png")))));
                 if (isNpcBeamCapture(name)) {
@@ -1391,6 +1427,11 @@ public final class RenderedClientSmoke {
                     capture.put("actor", "native_enemy_loot");
                     capture.put("item_entity_uuid", frameLootId.toString());
                     capture.put("item_id", frameLootItem); capture.put("item_count", frameLootCount);
+                    capture.put("client_corpse_absent", true);
+                    capture.put("camera_type", mc.options.getCameraType().name());
+                    capture.put("item_camera_distance", frameLootCameraDistance);
+                    capture.put("item_player_distance", frameLootPlayerDistance);
+                    capture.put("item_center_dot", frameLootCenterDot);
                 }
                 if (name.equals("native_registered_nameplates")) {
                     capture.put("actor", "managed_native_npcs");
@@ -1423,7 +1464,15 @@ public final class RenderedClientSmoke {
                 screenshots.put(name, Map.copyOf(capture));
             }
             captureName = null;
+            restoreLootCamera();
         } catch (Throwable error) { fail(error); }
+    }
+
+    private void restoreLootCamera() {
+        if (cameraBeforeLootCapture != null) {
+            mc.options.setCameraType(cameraBeforeLootCapture);
+            cameraBeforeLootCapture = null;
+        }
     }
 
     private static int npcBeamChargeTicks() {
@@ -1446,6 +1495,7 @@ public final class RenderedClientSmoke {
     private void fail(Throwable error) {
         if (finished) return;
         finished = true;
+        restoreLootCamera();
         galleryInput=null;holdNativeUse=false;holdPhaseForward=false;mc.options.keyHotbarSlots[0].setDown(false);mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);
         LOG.error("HUNTERS_GATES_CLIENT_SMOKE_FAILED at {}", current == null ? "startup" : current.name(), error);
         report("failed", error.toString());

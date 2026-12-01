@@ -122,6 +122,8 @@ def verify(evidence=EVIDENCE, expected=None):
         "native squad heals ally before custom offense", "native squad healing synchronizes to client",
         "native squad custom offense waits for native heal cooldown", "native squad blaster rendered screenshot",
         "native squad defeats adopted hostile with attributed beam",
+        "native squad corpse clears naturally before loot capture",
+        "native squad corpse removal synchronizes before loot capture",
         "view actual native enemy loot after squad defeat", "npc_squad_loot screenshot saved",
         "extended registered nameplates and native skins synchronize", "observe synchronized public native nameplates",
         "request authorized native guild roster payload", "native guild roster receives four registered ranks",
@@ -316,6 +318,17 @@ def verify_squad(squad, screenshots):
             or loot.get("construct_kind") != -4 or loot.get("item_entity_uuid") != loot_id
             or loot.get("item_id") != squad["loot_item_id"] or loot.get("item_count") != squad["loot_count"]):
         raise ValueError("Native squad loot frame must match the real enemy's automatically produced native crystal.")
+    cleared = squad.get("corpse_clear_game_tick")
+    distances = [loot.get(key) for key in ("item_camera_distance", "item_player_distance", "item_center_dot")]
+    if (squad.get("corpse_cleared_naturally") is not True or squad.get("corpse_removal_reason") != "KILLED"
+            or squad.get("loot_same_entity_after_corpse") is not True
+            or type(cleared) is not int or cleared <= defeat_tick
+            or loot.get("client_corpse_absent") is not True or loot.get("camera_type") != "FIRST_PERSON"
+            or any(type(value) not in (int, float) or not math.isfinite(value) for value in distances)):
+        raise ValueError("Native squad loot needs natural corpse removal and a clear close view of the unchanged item.")
+    camera_distance, player_distance, center_dot = distances
+    if not (0 < camera_distance <= 3.5 and 1.8 <= player_distance <= 2.7 and .995 <= center_dot <= 1.000001):
+        raise ValueError("Native squad loot must be centered and visible while its observer stays outside pickup range.")
 
 
 def verify_presentation(presentation, screenshots):

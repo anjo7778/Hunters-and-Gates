@@ -236,6 +236,26 @@ public final class NativeSquadClientProbe {
         return true;
     }
 
+    /** Wait for the native 80-tick death animation; the reward is never moved or recreated. */
+    public static boolean observeLootReady(ServerPlayer player) {
+        require(player.server.isSameThread() && defeatObserved && enemy != null && loot != null,
+                "Loot inspection requires the already observed native defeat and drop");
+        if (!enemy.isRemoved() || player.serverLevel().getEntity(targetId) != null) return false;
+        require(enemy.getRemovalReason() == net.minecraft.world.entity.Entity.RemovalReason.KILLED,
+                "The native corpse must finish its own death animation before the loot frame");
+        require(!loot.isRemoved() && player.serverLevel().getEntity(lootId) == loot
+                        && BuiltInRegistries.ITEM.getKey(loot.getItem().getItem()).toString().equals(lootItem)
+                        && loot.getItem().getCount() == lootCount,
+                "The same automatically dropped crystal must remain after natural corpse removal");
+        var record = new LinkedHashMap<>(evidence);
+        record.put("corpse_cleared_naturally", true);
+        record.put("corpse_removal_reason", enemy.getRemovalReason().name());
+        record.put("corpse_clear_game_tick", player.server.overworld().getGameTime());
+        record.put("loot_same_entity_after_corpse", true);
+        evidence = Map.copyOf(record);
+        return true;
+    }
+
     /** Remove only the finished disposable scene after all framebuffer captures complete. */
     public static void finish(ServerPlayer player) {
         require(defeatObserved, "The native squad scene must finish before fixture cleanup");

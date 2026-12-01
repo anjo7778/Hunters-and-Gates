@@ -163,6 +163,46 @@
           "bind_ticks": 60
         }
       ]
+    },
+    {
+      "id": "sealing_seal_reading",
+      "family": "sealing",
+      "name": "Hunter Seal Reading",
+      "summary": "Seal Reading - Sealing",
+      "detail": "Study a visible hostile Sealing array and reveal its actual load-bearing root for five seconds. The reading belongs to that exact live array. At Expert mastery, Counter-Sigil can consume the reading to interrupt its caster; ended or replaced arrays invalidate the observation.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 120,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sealing:reading",
+          "range": 12,
+          "duration_ticks": 100
+        }
+      ]
+    },
+    {
+      "id": "sealing_counter_sigil",
+      "family": "sealing",
+      "name": "Hunter Counter-Sigil",
+      "summary": "Counter-Sigil - Sealing",
+      "detail": "Consume one live Seal Reading to apply one second of native suppression to the eligible caster of that exact hostile array. Its source lease ends the dependent seals through normal cleanup. Reading and sight must still be valid; no permanent ownership or progression is changed.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sealing:counter",
+          "range": 12,
+          "duration_ticks": 20
+        }
+      ]
     }
   ]
 }

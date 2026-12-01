@@ -1,6 +1,8 @@
 package com.huntersandgates.families.sealing;
 
 import com.huntersandgates.platform.PowerOperations;
+import com.huntersandgates.integration.NativeHunterAccess;
+import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.platform.extensions.*;
 import java.util.*;
 import net.minecraft.core.*;
@@ -23,6 +25,7 @@ public final class SealArrayController extends LeasedFamilyController {
     private final Set<UUID> claimed = new HashSet<>();
     private BlockPos[] supports;
     private SealScript script;
+    private FamilyExecution origin;
     private int confirmed;
     private long nextFocusTick;
 
@@ -31,6 +34,7 @@ public final class SealArrayController extends LeasedFamilyController {
         builder.define(NODES, new CompoundTag()); builder.define(ACTIVE, 0); builder.define(SPENT, 0); builder.define(MODE, "");
     }
     protected boolean initialize(FamilyExecution execution) {
+        origin = execution;
         String mode = execution.step().text("mode", "");
         int count = SealingModule.MODES.getOrDefault(mode, 0);
         if (count == 0) return false;
@@ -59,6 +63,28 @@ public final class SealArrayController extends LeasedFamilyController {
     public int activeMask() { return entityData.get(ACTIVE); }
     public int spentMask() { return entityData.get(SPENT); }
     public int confirmedBindings() { return confirmed; }
+    public LivingEntity sourceCaster() { return origin == null ? null : origin.actor(); }
+    /** A spent decorative graph is not a new threat for another paid reading. */
+    public boolean hasLiveExpression() {
+        if (origin == null || script == null || !script.active(0) || !leaseValid()) return false;
+        String control = mode().equals("living") ? "suppress" : "root";
+        for (var entry : bindings.entrySet()) if (script.active(entry.getKey())
+                && PowerOperations.controlledBy(origin.actor(), entry.getValue(), control, origin.lease())) return true;
+        int limit = mode().equals("living") || mode().equals("array") ? 3 : 1;
+        if (claimed.size() >= limit) return false;
+        for (int i = 0; i < script.size(); i++) if (script.expression(i) && script.available(i)) return true;
+        return false;
+    }
+    public boolean readableBy(LivingEntity observer) {
+        var caster = sourceCaster();
+        if (observer == null || caster == null || observer.level() != level() || !hasLiveExpression()
+                || !NativeHunterAccess.isValidTarget(observer, caster) || observer.distanceToSqr(caster) > 144
+                || !PowerCombat.hasLoadedLineOfSight(observer, caster)) return false;
+        Vec3 root = nodes().getFirst().add(0, .12, 0);
+        return observer.position().distanceToSqr(root) <= 144
+                && PowerCombat.isLoadedAndUnobstructed(origin.level(), observer, new AABB(root.subtract(.08, .04, .08), root.add(.08, .08, .08)))
+                && PowerCombat.blockedEnd(origin.level(), observer, observer.getEyePosition(), root).distanceToSqr(root) < .01;
+    }
     public List<Vec3> nodes() {
         var data = entityData.get(NODES); int count = Math.max(0, Math.min(8, data.getInt("count")));
         var result = new ArrayList<Vec3>(count);

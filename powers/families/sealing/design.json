@@ -12,7 +12,8 @@
         "name": "Seal Reading",
         "mastery": "intermediate",
         "role": "utility",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "registered_implementation_native_and_rendered_verification_pending",
+        "ability_id": "sealing_seal_reading"
       },
       {
         "name": "Prepared Script",
@@ -44,7 +45,8 @@
         "name": "Counter-Sigil",
         "mastery": "expert",
         "role": "counter",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "registered_implementation_native_and_rendered_verification_pending",
+        "ability_id": "sealing_counter_sigil"
       },
       {
         "name": "Interlocking Seal Array",
@@ -74,7 +76,9 @@
       "sealing_prepared_script",
       "sealing_layered_binding",
       "sealing_interlocking_seal_array",
-      "sealing_living_seal_script"
+      "sealing_living_seal_script",
+      "sealing_seal_reading",
+      "sealing_counter_sigil"
     ],
     "authority_eligible": false,
     "fusion_paths": [],

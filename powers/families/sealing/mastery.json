@@ -65,14 +65,15 @@
     {
       "id": "sealing_master",
       "name": "Bind and Suppress",
-      "objective": "Use Hunter Hex Lock for 8 confirmed useful outcomes across at least 4 distinct targets and 4 separate encounters. Alternate this technique with a different owned technique in the same family.",
+      "objective": "Use Hex Lock, Layered Binding or Counter-Sigil for 8 confirmed useful outcomes across at least 4 distinct targets and 4 separate encounters. Alternate this technique with a different owned technique in the same family.",
       "unlocks": "master",
       "kinds": [
         "control"
       ],
       "abilities": [
         "sealing_2",
-        "sealing_layered_binding"
+        "sealing_layered_binding",
+        "sealing_counter_sigil"
       ],
       "outcomes": 8,
       "targets": 4,

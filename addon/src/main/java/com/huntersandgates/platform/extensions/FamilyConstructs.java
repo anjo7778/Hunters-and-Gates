@@ -15,6 +15,23 @@ public final class FamilyConstructs {
     private static final Map<LivingEntity,Set<LeasedFamilyController>> OWNED=new WeakHashMap<>();
     private FamilyConstructs(){}
     public static int count(LivingEntity owner){var set=OWNED.get(owner);if(set==null)return 0;set.removeIf(Entity::isRemoved);return set.size();}
+    /** Server-thread query of existing reservations across this family's abilities.
+     * Includes pending bodies before world join; it creates no reservation or permission. */
+    public static int count(LivingEntity owner,String family){
+        if(owner==null||family==null)return 0;
+        if(!(owner.level() instanceof net.minecraft.server.level.ServerLevel level)||!level.getServer().isSameThread())
+            throw new IllegalStateException("Family controller counts require the owning server thread");
+        if(!com.huntersandgates.platform.PowerCatalog.get().families().containsKey(family))return 0;
+        var owned=OWNED.get(owner);if(owned==null)return 0;
+        String prefix="families/"+family+"/";int count=0;
+        for(var controller:owned)if(!controller.isRemoved()){
+            // Admission validates this type prefix before reserving the body.
+            // Synced FAMILY data need not exist yet at the reservation boundary.
+            var id=BuiltInRegistries.ENTITY_TYPE.getKey(controller.getType());
+            if(id!=null&&id.getNamespace().equals(HuntersGates.ID)&&id.getPath().startsWith(prefix))count++;
+        }
+        return count;
+    }
     static boolean spawn(FamilyExecution execution,LeasedFamilyController controller){
         // Root funded handlers cannot bypass the dormant path using ordinary or child spawn.
         if(FamilyModules.funded(execution.family(),execution.step()))return false;

@@ -277,3 +277,23 @@ establish initial scenario reserves before real paid preparation. It does not
 enable PvP itself: use the reviewed `PvpBatchFixture` batch/scope and once-only
 cleanup. Native enabled/disabled regressions exercise this public facade at
 `dc319f6`, in both full and absent-Society configurations.
+
+## Reserved controller counts across a family
+
+`FamilyConstructs.count(actor, execution.family())` is a read-only server-thread
+query over the existing controller reservations, including pending bodies before
+world join. It uses the registered entity-type family prefix, so it does not
+depend on the body's synchronized family data already being initialized. Counts
+span abilities in that canonical family; removed bodies are excluded. Unknown
+families and null inputs return zero; off-server-thread use throws.
+
+This counts only controllers admitted through `FamilyConstructs`, not their
+logical nodes, legacy constructs or leased living summons. It grants no effect
+permission, makes no reservation, and introduces no family cap or replacement
+transaction. Existing owner/regional budgets remain authoritative. A family that
+allows one live parent should use this query in pure planning and fresh plan
+validation rather than scan the world's already-added entities.
+
+The query compiles with all four source sets and the 222-test JVM suite. Its
+cross-ability reentrant native admission scenarios remain pending the actual
+family proof; compilation is not reported as that native acceptance.

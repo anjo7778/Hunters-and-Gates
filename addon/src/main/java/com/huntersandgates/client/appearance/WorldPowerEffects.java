@@ -98,6 +98,30 @@ public final class WorldPowerEffects {
         return segments.size();
     }
 
+    /** Draw a cosmetic blade sweep only from explicitly supplied sampled weapon poses. */
+    public static int weaponSweep(PoseStack pose,MultiBufferSource buffers,
+                                  java.util.List<com.huntersandgates.appearance.WeaponSweepMesh.Sample> samples,
+                                  double lifetime,com.huntersandgates.appearance.EquipmentAppearance appearance,
+                                  VisualQuality quality){
+        if(appearance==null||appearance.kind()!=com.huntersandgates.appearance.EquipmentAppearance.Kind.WEAPON
+                ||!appearance.hasElementalEffect())return 0;
+        var segments=com.huntersandgates.appearance.WeaponSweepMesh.build(samples,lifetime,quality);
+        if(segments.isEmpty())return 0;
+        VertexConsumer out=buffers.getBuffer(RenderType.entityTranslucentEmissive(SansEffectTexture.BEAM_PROFILE.location(),false));
+        var transform=pose.last();
+        int color=appearance.element().argb();
+        for(var segment:segments){
+            var q=segment.quad();
+            int oldColor=com.huntersandgates.appearance.EffectMotion.opacity(color,segment.opacityOld());
+            int newColor=com.huntersandgates.appearance.EffectMotion.opacity(color,segment.opacityNew());
+            vertex(out,transform,q.a(),q.normal(),segment.uOld(),0,oldColor,LightTexture.FULL_BRIGHT);
+            vertex(out,transform,q.b(),q.normal(),segment.uNew(),0,newColor,LightTexture.FULL_BRIGHT);
+            vertex(out,transform,q.c(),q.normal(),segment.uNew(),1,newColor,LightTexture.FULL_BRIGHT);
+            vertex(out,transform,q.d(),q.normal(),segment.uOld(),1,oldColor,LightTexture.FULL_BRIGHT);
+        }
+        return segments.size();
+    }
+
     /** Generic core contrast fallback, independent of optional bloom and intensity. */
     private static int readableCore(int argb) {
         int r=argb>>16&255,g=argb>>8&255,b=argb&255;

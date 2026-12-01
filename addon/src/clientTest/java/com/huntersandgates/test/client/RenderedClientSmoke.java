@@ -5,6 +5,10 @@ import com.huntersandgates.appearance.AppearanceProfiles;
 import com.huntersandgates.appearance.SansAppearance;
 import com.huntersandgates.appearance.GateAppearance;
 import com.huntersandgates.appearance.EquipmentAppearance;
+import com.huntersandgates.appearance.EquipmentUvMesh;
+import com.huntersandgates.appearance.WeaponSweepMesh;
+import com.huntersandgates.client.appearance.EquipmentMaterialLayers;
+import com.huntersandgates.client.appearance.EquipmentTooltips;
 import com.huntersandgates.client.appearance.EquipmentVisualRenderer;
 import com.huntersandgates.client.appearance.EquipmentPreviewScreen;
 import com.huntersandgates.appearance.GateInspection;
@@ -130,6 +134,8 @@ public final class RenderedClientSmoke {
     private int gateLabelLines;
     private int equipmentGallery=-1;
     private EquipmentVisualRenderer.Counts fireEquipment,shadowEquipment,socketEquipment;
+    private EquipmentMaterialLayers.Counts materialPlate,unenchantedPlate;
+    private int sweepQuads;
     private double animationGalleryProgress=-1;
     private int animationGalleryQuads;
     private WorldPowerEffects.Counts galleryCounts;
@@ -422,6 +428,8 @@ public final class RenderedClientSmoke {
         screenshot("equipment_gallery_low", -1);
         action("switch equipment effect gallery to Cinematic", () -> equipmentGallery=1);
         screenshot("equipment_gallery_cinematic", -1);
+        action("sample model UV layers and weapon sweep", () -> equipmentGallery=2);
+        screenshot("equipment_uv_sweep", -1);
         action("clear equipment effect gallery", () -> equipmentGallery=-1);
         action("open native equipment preview", () -> mc.setScreen(new EquipmentPreviewScreen()));
         waitFor("equipment gallery displays fire sample", () -> mc.screen instanceof EquipmentPreviewScreen s
@@ -436,6 +444,13 @@ public final class RenderedClientSmoke {
             check(s.sample().appearance().rarity()==EquipmentAppearance.Rarity.LEGENDARY
                     &&s.sample().appearance().element()==EquipmentAppearance.Element.SHADOW,
                     "Rarity and element are not independent in preview");
+            var lines=EquipmentTooltips.lines(s.sample().appearance());
+            check(lines.size()==3&&lines.getFirst().getString().equals("Rarity: Legendary")
+                    &&lines.getLast().getString().equals("Element: Shadow")
+                    &&lines.getFirst().getStyle().getColor().getValue()==0xFFD278,
+                    "Provider tooltip must preserve rarity and element text/color");
+            check(EquipmentTooltips.lines(EquipmentAppearance.of(null,null,null,null)).isEmpty(),
+                    "Unknown item must not receive invented rarity tooltip");
         });
         screenshot("equipment_preview_shadow", -1);
         action("close equipment preview", () -> mc.screen.onClose());
@@ -823,6 +838,7 @@ public final class RenderedClientSmoke {
         if(right.lengthSqr()<.5)right=new Vec3(1,0,0);
         Vec3 up=right.cross(forward).normalize();
         Vec3 center=forward.scale(3.3);
+        if(equipmentGallery==2){renderEquipmentUvSweep(event,forward,right,up,center);return;}
         var quality=equipmentGallery==0?VisualQuality.LOW:VisualQuality.CINEMATIC;
         var fire=EquipmentAppearance.of("weapon","legendary","steel","fire");
         var shadow=EquipmentAppearance.of("weapon","legendary","obsidian","shadow");
@@ -846,6 +862,40 @@ public final class RenderedClientSmoke {
             }
             socketEquipment=EquipmentVisualRenderer.render(pose,buffers,center.subtract(up.scale(.88)),right,up,
                     .20,.20,worldFrames,socket,quality,LightTexture.FULL_BRIGHT);
+            buffers.endBatch();
+        }
+    }
+
+    /** Original UV-bound sample armor panel plus explicit weapon pose history. */
+    private void renderEquipmentUvSweep(RenderLevelStageEvent event,Vec3 forward,Vec3 right,Vec3 up,Vec3 center){
+        var mesh=EquipmentUvMesh.plateSample();
+        var frost=EquipmentAppearance.of("armor","epic","obsidian","frost");
+        var steel=EquipmentAppearance.of("armor","common","steel","none");
+        try(var storage=new ByteBufferBuilder(8192)){
+            var buffers=MultiBufferSource.immediate(storage);
+            var pose=event.getPoseStack();
+            for(int i=0;i<2;i++){
+                Vec3 origin=center.add(right.scale(i==0?-.65:.65)).add(up.scale(.35));
+                pose.pushPose();
+                try{
+                    pose.translate(origin.x,origin.y,origin.z);
+                    pose.mulPose(new org.joml.Quaternionf().rotationTo(0,0,1,(float)forward.x,(float)forward.y,(float)forward.z));
+                    var count=EquipmentMaterialLayers.render(pose,buffers,mesh,
+                            EquipmentMaterialLayers.PLATE_MATERIAL,EquipmentMaterialLayers.PLATE_EMISSION,
+                            i==0?frost:steel,worldFrames,LightTexture.FULL_BRIGHT);
+                    if(i==0)materialPlate=count;else unenchantedPlate=count;
+                }finally{pose.popPose();}
+            }
+            var history=new ArrayList<WeaponSweepMesh.Sample>();
+            Vec3 grip=center.subtract(up.scale(.84));
+            for(int i=0;i<=10;i++){
+                double angle=-.28+i*.30;
+                Vec3 tip=grip.add(right.scale(.94*Math.cos(angle))).add(up.scale(.40*Math.sin(angle)));
+                history.add(new WeaponSweepMesh.Sample(new EffectMesh.Point(grip.x,grip.y,grip.z),
+                        new EffectMesh.Point(tip.x,tip.y,tip.z),10-i,i>0));
+            }
+            sweepQuads=WorldPowerEffects.weaponSweep(pose,buffers,history,20,
+                    EquipmentAppearance.of("weapon","legendary","steel","fire"),VisualQuality.CINEMATIC);
             buffers.endBatch();
         }
     }
@@ -986,6 +1036,13 @@ public final class RenderedClientSmoke {
                         }
                     check(warm>8&&violet>8,"Missing equipment fire/shadow effect pixels: "+warm+"/"+violet);
                     passed.add(optional==0?"Low equipment ornament cores retained":"Cinematic equipment budget verified");
+                }
+                if(name.equals("equipment_uv_sweep")){
+                    check(materialPlate!=null&&materialPlate.material()==3&&materialPlate.emission()==3
+                                    &&unenchantedPlate.material()==3&&unenchantedPlate.emission()==0&&sweepQuads==10,
+                            "UV layers or blade sweep fixture failed its geometry contract");
+                    passed.add("UV material and emission layers remain independent");
+                    passed.add("weapon sweep uses sampled base and tip");
                 }
                 if(equipmentCapture){
                     var a=((EquipmentPreviewScreen)mc.screen).sample().appearance();

@@ -53,8 +53,9 @@ public final class EquipmentPreviewScreen extends Screen {
             g.renderItem(s.item(),0,0);
         }finally{g.pose().popPose();}
         int row=y+43;
-        for(var line:a.lines()){
-            g.drawString(font,font.plainSubstrByWidth(line.text(),w-86),x+78,row,line.argb(),false);row+=14;
+        for(var line:EquipmentTooltips.lines(a)){
+            g.drawString(font,font.plainSubstrByWidth(line.getString(),w-86),x+78,row,
+                    line.getStyle().getColor()==null?0xFFE3EAF5:0xFF000000|line.getStyle().getColor().getValue(),false);row+=14;
         }
         g.fill(x+79,y+88,x+99,y+104,a.materialTintArgb());
         g.renderOutline(x+79,y+88,20,16,0xFF718197);
@@ -66,5 +67,7 @@ public final class EquipmentPreviewScreen extends Screen {
         finally{g.setColor(1,1,1,1);}
         g.drawString(font,"Sample icon; not assigned loot or stats.",x+8,y+117,0xFFA9B7CA,false);
         super.render(g,mouseX,mouseY,partial);
+        if(mouseX>=x+8&&mouseX<x+65&&mouseY>=y+41&&mouseY<y+108)
+            g.renderComponentTooltip(font,EquipmentTooltips.lines(a),mouseX,mouseY);
     }
 }

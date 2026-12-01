@@ -341,9 +341,12 @@ appearance snapshot records provider-reported equipment kind, rarity,
 material and element. Rarity text and colors never assign power or change
 elemental effects. Original rune and socket masks are shared between
 client-local attached ornaments and a native sample gallery. The actual
-equipment metadata provider, item/armor render hooks, UV maps, accessory
-integration and equipped Epic Fight/Weapons of Miracles playtests remain
-pending. No item properties, loot rules or gameplay stats are changed.
+equipment metadata provider, equipped item/armor hooks, per-model UV maps,
+accessory integration and equipped Epic Fight/Weapons of Miracles playtests
+remain pending. The original three-face armor sample demonstrates independent
+UV material and emission passes; the weapon sweep consumes bounded observed
+base/tip samples. Provider-only rarity tooltip formatting is reused by the
+preview and exposes no stats or automatic item classification. No item properties, loot rules or gameplay stats are changed.
 
 V5's base and Omega galleries, label culling and read-only gate inspector
 passed all automated checks at 4419ce6b51ca75f2e3794b504aa759aef99f96c4

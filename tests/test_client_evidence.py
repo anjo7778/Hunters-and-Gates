@@ -63,7 +63,8 @@ class ClientEvidenceTests(unittest.TestCase):
                 "Low equipment ornament cores retained", "Cinematic equipment budget verified",
                 "equipment_gallery_low screenshot saved", "equipment_gallery_cinematic screenshot saved",
                 "equipment gallery displays fire sample", "select same-rarity shadow sample",
-                "equipment_preview_fire screenshot saved", "equipment_preview_shadow screenshot saved", "equipment preview returns to gameplay"]}
+                "equipment_preview_fire screenshot saved", "equipment_preview_shadow screenshot saved", "equipment preview returns to gameplay",
+                "equipment_uv_sweep screenshot saved", "UV material and emission layers remain independent", "weapon sweep uses sampled base and tip"]}
         for name in client.REQUIRED:
             frame = data if name != "fx_animation_late" else png_fixture_variant()
             (self.evidence / (name + ".png")).write_bytes(frame)
@@ -167,6 +168,17 @@ class ClientEvidenceTests(unittest.TestCase):
             client.verify(self.evidence, "abc123")
         self.result["checks"].append("Low equipment ornament cores retained")
         del self.result["screenshots"]["equipment_preview_shadow"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            client.verify(self.evidence, "abc123")
+
+    def test_equipment_layer_and_sweep_evidence_is_mandatory(self):
+        self.result["checks"].remove("weapon sweep uses sampled base and tip")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "behavior check"):
+            client.verify(self.evidence, "abc123")
+        self.result["checks"].append("weapon sweep uses sampled base and tip")
+        del self.result["screenshots"]["equipment_uv_sweep"]
         self.save()
         with self.assertRaisesRegex(ValueError, "missing"):
             client.verify(self.evidence, "abc123")

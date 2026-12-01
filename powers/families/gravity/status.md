@@ -111,3 +111,7 @@ Gravity partial/complete trial content is authored, not executable Authority.
 Weight Relief needs explicitly declared player-extension status ownership from
 the shared cleanup owner. Scoped preference registration is pending; only the
 existing DEFAULT reserve is claimed. No release or Test Studio activation occurs.
+
+## Rendered component checkpoint 364220e
+
+The actual full-pack client run at `364220e1d1609a4be5c438efb009e13b3429f1a0` passes 3683 checks and 453 captures, exits 0, and passes the independent 307-ability frame verifier. All 67 licensed asset records and packaged notices verify. Actual assigned-family captures were inspected, including suspended Singularity, consumed Probability branches/admitted weakness, paired/relinked portals and pending/resolved/reordered Time clocks. This accepts the bounded components at that exact source, not the complete family, all mastery journeys, final art/balance, family-specific save/rejoin or crowded performance.

@@ -61,3 +61,7 @@ runtime worlds, private logs, credentials or third-party mod JARs.
 ## Native status presentation follow-up
 
 The first current client run at e51b5c6 failed on the legacy Unlucky Opening debuff visual after 3010 checks and 358 captures; Gradle exit 0 did not establish acceptance. A presentation-only observer now emits a bounded, canonical source cue only after observing the exact native weakness instance admitted under a current lease. It owns no status, payment or progression. Native veto denies status/payment/cue; shared cancellation clears effect and cue. The follow-up passes 426 full-pack native cases. Current rendered retry and absent-Society acceptance for this source remain pending.
+
+## Rendered component checkpoint 364220e
+
+The actual full-pack client run at `364220e1d1609a4be5c438efb009e13b3429f1a0` passes 3683 checks and 453 captures, exits 0, and passes the independent 307-ability frame verifier. All 67 licensed asset records and packaged notices verify. Actual assigned-family captures were inspected, including suspended Singularity, consumed Probability branches/admitted weakness, paired/relinked portals and pending/resolved/reordered Time clocks. This accepts the bounded components at that exact source, not the complete family, all mastery journeys, final art/balance, family-specific save/rejoin or crowded performance.

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MMM",
+    "M M",
+    " C "
+  ],
+  "key": {
+    "M": {
+      "item": "huntersgates:orichalcum_ingot"
+    },
+    "C": {
+      "item": "huntersgates:resonance_crystal"
+    }
+  },
+  "result": {
+    "id": "huntersgates:orichalcum_arcanist_helmet",
+    "count": 1
+  }
+}

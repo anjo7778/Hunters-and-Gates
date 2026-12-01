@@ -15,7 +15,7 @@ class Phase6ArmorTests(unittest.TestCase):
         catalog=json.loads((DATA/"equipment/catalog.json").read_text())
         entries={e["id"]:e for e in catalog["items"]}
         manifest=json.loads((ROOT/"asset-library/phase6-art.json").read_text())
-        donor=[x for x in manifest["assets"] if x["source"]=="Cleannrooster Assets"]
+        donor=[x for x in manifest["assets"] if x["source"]=="Cleannrooster Assets" and x["id"].startswith(("phase6/armor/runefrost_","phase6/armor/runeblaze_"))]
         self.assertEqual(len(donor),12)
         self.assertTrue(all(x["sha256"]==x["original_sha256"] for x in donor))
         for family,crystal in (("runefrost","frost_crystal"),("runeblaze","flame_crystal")):

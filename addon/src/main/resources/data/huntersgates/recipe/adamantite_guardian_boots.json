@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "M M",
+    "MCM"
+  ],
+  "key": {
+    "M": {
+      "item": "huntersgates:adamantite_ingot"
+    },
+    "C": {
+      "item": "huntersgates:resonance_crystal"
+    }
+  },
+  "result": {
+    "id": "huntersgates:adamantite_guardian_boots",
+    "count": 1
+  }
+}

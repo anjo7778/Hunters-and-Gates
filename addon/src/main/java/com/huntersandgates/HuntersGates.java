@@ -23,6 +23,9 @@ public final class HuntersGates {
         com.huntersandgates.equipment.EquipmentContent.register(modBus);
         com.huntersandgates.equipment.ArmorContent.register(modBus);
         com.huntersandgates.equipment.AdvancedMetalContent.register(modBus);
+        com.huntersandgates.equipment.SpecialtyArmorContent.register(modBus);
+        com.huntersandgates.equipment.EndgameMaterialContent.register(modBus);
+        com.huntersandgates.equipment.ArtifactContent.register(modBus);
         com.huntersandgates.bestiary.MonsterEntities.register(modBus);
         com.huntersandgates.entity.PowerSounds.SOUNDS.register(modBus);
         modBus.addListener(this::commonSetup);

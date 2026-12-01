@@ -1,0 +1,21 @@
+package com.huntersandgates.equipment;
+
+import com.huntersandgates.HuntersGates;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.*;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/** Ordinary finite-charge artifact prototypes; no unique ownership or borrowed awakening. */
+public final class ArtifactContent {
+    private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,HuntersGates.ID);
+    public static final DeferredHolder<Item,GuardianPendantItem> GUARDIAN_PENDANT=ITEMS.register("guardian_pendant",
+        ()->new GuardianPendantItem(new Item.Properties().durability(GuardianPendantItem.CHARGES).rarity(Rarity.RARE)));
+    public static void register(IEventBus bus){ITEMS.register(bus);bus.addListener(ArtifactContent::tabs);}
+    private static void tabs(BuildCreativeModeTabContentsEvent event){
+        if(event.getTabKey().equals(CreativeModeTabs.COMBAT))event.accept(GUARDIAN_PENDANT.get());
+    }
+    private ArtifactContent(){}
+}

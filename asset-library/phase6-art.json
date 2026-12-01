@@ -905,6 +905,398 @@
       "modifications": [
         "Recolor original palette in place while preserving dark grip hues and UV layout"
       ]
+    },
+    {
+      "id": "phase6/armor/adamantite_guardian_layer_1",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/armor/spellblade/runefrost_layer_1.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "063364dde1b6412335c2a22e5193191c9862b3f721d8bee32165f174eb0dbcf5",
+      "sha256": "e2703df03d85bc6506a6df2ddbc9ba4c2f19f0a964d40f55cf2a08838d1369d3",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/models/armor/adamantite_guardian_layer_1.png",
+      "width": 64,
+      "height": 32,
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Native armor layer",
+      "modifications": [
+        "Green palette adaptation",
+        "Quantize to compact RGBA-derived native PNG"
+      ]
+    },
+    {
+      "id": "phase6/armor/adamantite_guardian_layer_2",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/armor/spellblade/runefrost_layer_2.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "19b1d0b6856a391385beb8187f24d456d3095f20f69138d2a2e32ede764821bb",
+      "sha256": "d17f5412218320e8757806ca5a0a79ecd6ca49a11d7c28fccf5abe7d94faf5d2",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/models/armor/adamantite_guardian_layer_2.png",
+      "width": 64,
+      "height": 32,
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Native armor layer",
+      "modifications": [
+        "Green palette adaptation",
+        "Quantize to compact RGBA-derived native PNG"
+      ]
+    },
+    {
+      "id": "phase6/armor/adamantite_guardian_helmet",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/item/spellblade/bastion_guardian_helmet.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "122dfd3dd66c338f0255ab2bb42b9e3c15b63e1add08250ef35993d090d84349",
+      "sha256": "c4ffab73179182562036dbfca1e1a5520590b7b057950051f40cc2985777c737",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/adamantite_guardian_helmet.png",
+      "width": 16,
+      "height": 16,
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Armor inventory icon",
+      "modifications": [
+        "Green palette adaptation",
+        "Quantize to compact RGBA-derived native PNG"
+      ]
+    },
+    {
+      "id": "phase6/armor/adamantite_guardian_chestplate",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/item/spellblade/bastion_guardian_chestplate.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "deda4bcf5d5dbd0b53621395a40887d45c4a41858530eab9142633e7eaef7d93",
+      "sha256": "91355ccb4317b2f7a416dc29b31c96e610c3cff58bcd8bffbb84a49685c3db12",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/adamantite_guardian_chestplate.png",
+      "width": 16,
+      "height": 16,
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Armor inventory icon",
+      "modifications": [
+        "Green palette adaptation",
+        "Quantize to compact RGBA-derived native PNG"
+      ]
+    },
+    {
+      "id": "phase6/armor/adamantite_guardian_leggings",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/item/spellblade/bastion_guardian_leggings.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "3235200fc2e6f63035bd7d725cfb2bed213de06b29fd94c17662911793cc111e",
+      "sha256": "885ff47c00598c65ef69e1fddf96039f11b2cdbe58076156abad6925649714d6",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/adamantite_guardian_leggings.png",
+      "width": 16,
+      "height": 16,
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Armor inventory icon",
+      "modifications": [
+        "Green palette adaptation",
+        "Quantize to compact RGBA-derived native PNG"
+      ]
+    },
+    {
+      "id": "phase6/armor/adamantite_guardian_boots",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/item/spellblade/bastion_guardian_boots.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "75ed885dcbbabe84869a9c9628bc3ec7b5fd6114439407c9ef9248d8da3dc93c",
+      "sha256": "fff557692d943cd323251752a3574870d2f880a5ec0a45d6d0eb326c06e55dab",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/adamantite_guardian_boots.png",
+      "width": 16,
+      "height": 16,
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Armor inventory icon",
+      "modifications": [
+        "Green palette adaptation",
+        "Quantize to compact RGBA-derived native PNG"
+      ]
+    },
+    {
+      "id": "phase6/armor/orichalcum_arcanist_layer_1",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/armor/spellblade/runegleam_layer_1.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "ee1475b255aa520801e952bcea6cfcc64e9053077ab5d671e2942cecc9b6b4a5",
+      "sha256": "d50dfd4ba731cca024a1bfa109ef9d824c0f828bc368bcd6535c13fce634aa6d",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/models/armor/orichalcum_arcanist_layer_1.png",
+      "width": 64,
+      "height": 32,
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Native armor layer",
+      "modifications": [
+        "Preserve source Gleam layout",
+        "Quantize to compact RGBA-derived native PNG"
+      ]
+    },
+    {
+      "id": "phase6/armor/orichalcum_arcanist_layer_2",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/armor/spellblade/runegleam_layer_2.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "4062af0eee450fd6ce9bd38f6cb58fcb4f06ac35f1735efb8a5acf9d2a0c1776",
+      "sha256": "9e910fc990c6310b05eafe9f9fa9fe8a104e60986966faaaf7b862203f499be0",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/models/armor/orichalcum_arcanist_layer_2.png",
+      "width": 64,
+      "height": 32,
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Native armor layer",
+      "modifications": [
+        "Preserve source Gleam layout",
+        "Quantize to compact RGBA-derived native PNG"
+      ]
+    },
+    {
+      "id": "phase6/armor/orichalcum_arcanist_helmet",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/item/spellblade/runegleaming_helmet.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "4f9784334766cf9e64ac2bc0981695ede0f8af330deb45bec90a73812cae8095",
+      "sha256": "bca6d15ead1dde41dd3b2ac6f020b34141c63fdae497e6257372c91304ae3241",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/orichalcum_arcanist_helmet.png",
+      "width": 16,
+      "height": 16,
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Armor inventory icon",
+      "modifications": [
+        "Preserve source Gleam layout",
+        "Quantize to compact RGBA-derived native PNG"
+      ]
+    },
+    {
+      "id": "phase6/armor/orichalcum_arcanist_chestplate",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/item/spellblade/runegleaming_bodyarmor.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "321efa529f0077b78ea976234f57b122ea5b5ca6c3af864e499d2c1be04a7b25",
+      "sha256": "15930b5d3027d49816698742481320f8ee4e8aa25f5df6ca590c2629185af198",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/orichalcum_arcanist_chestplate.png",
+      "width": 16,
+      "height": 16,
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Armor inventory icon",
+      "modifications": [
+        "Preserve source Gleam layout",
+        "Quantize to compact RGBA-derived native PNG"
+      ]
+    },
+    {
+      "id": "phase6/armor/orichalcum_arcanist_leggings",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/item/spellblade/runegleaming_leggings.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "fa0e2cc95c0f00e55d542d1d9a6ab98c792ef034813e0169a5c884bf8b8af21b",
+      "sha256": "02ac247b4f36e15f8ecb598b439e7c6f582ef207649ff5e4a8d0a9be9ba3fda6",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/orichalcum_arcanist_leggings.png",
+      "width": 16,
+      "height": 16,
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Armor inventory icon",
+      "modifications": [
+        "Preserve source Gleam layout",
+        "Quantize to compact RGBA-derived native PNG"
+      ]
+    },
+    {
+      "id": "phase6/armor/orichalcum_arcanist_boots",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/item/spellblade/runegleaming_boots.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "a6bfc3be80d53e10e02b102a2478cf43cb846742120239c2e04306f22ef33650",
+      "sha256": "294e5a5dad15b75cdf3897950fe8e37a32eb59b7d8360c1b02b8300469bcbe93",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/orichalcum_arcanist_boots.png",
+      "width": 16,
+      "height": 16,
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Armor inventory icon",
+      "modifications": [
+        "Preserve source Gleam layout",
+        "Quantize to compact RGBA-derived native PNG"
+      ]
+    },
+    {
+      "id": "phase6/voidsteel_ingot",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Iron_Ingot_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "77f65ad642411301284e28d4808328579a42ffd9f2be378bbf9a51b26cd2a63e",
+      "sha256": "8befaeebd36077a8012e4fc74594beee4aca4960c8af31a36b39075831dd843e",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/voidsteel_ingot.png",
+      "width": 16,
+      "height": 16,
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain original bundled CC0 notice.",
+      "purpose": "Exceptional material prototype",
+      "modifications": [
+        "Crop sprite frame; resize and recolor"
+      ]
+    },
+    {
+      "id": "phase6/raw_voidsteel",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Obsidian_Shard_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "fd4fea699abb5e4eb2a6846164c5ca6c0c4fd2c6855eae3588e52af214d74268",
+      "sha256": "31129dbc9f841c683d80b69180276991ae1755650bd0053d00fc547d798feeb6",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/raw_voidsteel.png",
+      "width": 16,
+      "height": 16,
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain original bundled CC0 notice.",
+      "purpose": "Exceptional material prototype",
+      "modifications": [
+        "Crop sprite frame; resize and recolor"
+      ]
+    },
+    {
+      "id": "phase6/voidsteel_ore",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Obsidian_Shard_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "fd4fea699abb5e4eb2a6846164c5ca6c0c4fd2c6855eae3588e52af214d74268",
+      "sha256": "f2d5ff17dd58d3c483b808a04b0b55dff99ddaa778d99000454beaf96ba6a621",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/block/phase6/voidsteel_ore.png",
+      "width": 16,
+      "height": 16,
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain original bundled CC0 notice.",
+      "purpose": "Exceptional material prototype",
+      "modifications": [
+        "Composite recolored donor ore on seeded first-party stone pattern"
+      ]
+    },
+    {
+      "id": "phase6/primordium_ingot",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Gold_Ingot_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "b79b596eb68e1dd8faef66f358a371c7562528448c5bc48383e5444c298ae9af",
+      "sha256": "8362402d48ca4f8a89f8bf6649637b8187512af27cbd8b059ca311b4b5abf953",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/primordium_ingot.png",
+      "width": 16,
+      "height": 16,
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain original bundled CC0 notice.",
+      "purpose": "Exceptional material prototype",
+      "modifications": [
+        "Crop sprite frame; resize and recolor"
+      ]
+    },
+    {
+      "id": "phase6/raw_primordium",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Gold_Ore_Chunk_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "7420c72f8ddec80b4acc057c9af7b9829392ac4a302c20854f579b237320677c",
+      "sha256": "ca414db4a5c0613b98159a4e9bf490781e6e376d997bc2fd1cbb696d911eb0a5",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/raw_primordium.png",
+      "width": 16,
+      "height": 16,
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain original bundled CC0 notice.",
+      "purpose": "Exceptional material prototype",
+      "modifications": [
+        "Crop sprite frame; resize and recolor"
+      ]
+    },
+    {
+      "id": "phase6/primordium_ore",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Gold_Ore_Chunk_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "7420c72f8ddec80b4acc057c9af7b9829392ac4a302c20854f579b237320677c",
+      "sha256": "b67855f637471282a5a2376ffcf611a2f466ab7cb56548ae844fbfbb14ebdf24",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/block/phase6/primordium_ore.png",
+      "width": 16,
+      "height": 16,
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain original bundled CC0 notice.",
+      "purpose": "Exceptional material prototype",
+      "modifications": [
+        "Composite recolored donor ore on seeded first-party stone pattern"
+      ]
+    },
+    {
+      "id": "phase6/divine_alloy",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Mithril_Ingot_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "d1cd1e9c5ef0d91acb8f2a82403cf5e3d9031f4c0c55b148e9ab5652cd279b2f",
+      "sha256": "11e4fc9a0ab94d68059aca3eae45f4758d12e6c4b68522b085167b7834265266",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/divine_alloy.png",
+      "width": 16,
+      "height": 16,
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain original bundled CC0 notice.",
+      "purpose": "Exceptional material prototype",
+      "modifications": [
+        "Crop sprite frame; resize and recolor"
+      ]
+    },
+    {
+      "id": "phase6/guardian_pendant",
+      "source": "Medieval Items",
+      "author": "Daniel Gruginski",
+      "source_path": "MedievalItems/Items/Icons/pilgrims_pendant.png",
+      "source_archive_sha256": "464a5d12a03dce08827ac870dbd35e25777f2deb6505f61092322ff952ba8226",
+      "original_sha256": "b93945bfcefbbcf016cf9be199b908c9ae3dd0e231322a02ba2b5505eb80f634",
+      "sha256": "03316b0cac4b23f973b730c462af0d57212efc0b5edbca6182b6ca4244e34bd0",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/guardian_pendant.png",
+      "width": 32,
+      "height": 32,
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain original bundled CC0 notice.",
+      "purpose": "Guardian Pendant inventory model",
+      "modifications": [
+        "Trim alpha, resize to 32px canvas and quantize"
+      ]
     }
   ],
   "generated_definitions": [
@@ -946,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "cbd607b319b856aefdf08074ed274695051b0733d2de845e4f18db2e77d4f76a",
+      "sha256": "9c59711598d0185fa3793d5b32199280d337e32a805ba2c5ad058e56c9683f74",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -1219,6 +1611,126 @@
       "sha256": "aefbb21d00ff509c5687ac43a0ce7f52f1da994508849c4aefa3d75e2f51bc56",
       "provenance": "First-party Phase 6 Minecraft model definition",
       "purpose": "High-tier specialty material prototype mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_guardian_helmet.json",
+      "sha256": "ecb5c64dc5edcb53d181847fb05ef2db8a11fad186798e5b788359250bd4a892",
+      "provenance": "First-party Phase 6 Minecraft model or language mapping",
+      "purpose": "Specialty armor, endgame material or artifact resource definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_guardian_chestplate.json",
+      "sha256": "1ad7051780e597f8f486f5f245dbfb875f0383892d2851ae16989150411c1152",
+      "provenance": "First-party Phase 6 Minecraft model or language mapping",
+      "purpose": "Specialty armor, endgame material or artifact resource definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_guardian_leggings.json",
+      "sha256": "82821c4d8665c49e89640eabf991727d9490ae2f1bd5e951cda3aa88210cfec5",
+      "provenance": "First-party Phase 6 Minecraft model or language mapping",
+      "purpose": "Specialty armor, endgame material or artifact resource definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_guardian_boots.json",
+      "sha256": "1d2f670b594d9ccadd90784fee8efa500712a687214637f62116531a5aa99a54",
+      "provenance": "First-party Phase 6 Minecraft model or language mapping",
+      "purpose": "Specialty armor, endgame material or artifact resource definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_arcanist_helmet.json",
+      "sha256": "5cce4463275e52eda12390ffd9917e00907f245c6010e679c47c4405a521e344",
+      "provenance": "First-party Phase 6 Minecraft model or language mapping",
+      "purpose": "Specialty armor, endgame material or artifact resource definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_arcanist_chestplate.json",
+      "sha256": "cf5d84eeb6e13ad57e6aace8dca62df114574bcac4fa19d56d5993e01e58c23e",
+      "provenance": "First-party Phase 6 Minecraft model or language mapping",
+      "purpose": "Specialty armor, endgame material or artifact resource definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_arcanist_leggings.json",
+      "sha256": "6d385fcbef95ac2b722e67d9a7ac690bdc6d1c705b8370ef45f7e0951f1b594f",
+      "provenance": "First-party Phase 6 Minecraft model or language mapping",
+      "purpose": "Specialty armor, endgame material or artifact resource definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_arcanist_boots.json",
+      "sha256": "24fb952290446a6406b80d47ffb41de4bcb75c31362615f9473f9fd695cc919f",
+      "provenance": "First-party Phase 6 Minecraft model or language mapping",
+      "purpose": "Specialty armor, endgame material or artifact resource definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_ingot.json",
+      "sha256": "9dba99f62ba7530a6f918749b110d9feacee824814b18773ec2318d2f8c54cd5",
+      "provenance": "First-party Phase 6 Minecraft model or language mapping",
+      "purpose": "Specialty armor, endgame material or artifact resource definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/raw_voidsteel.json",
+      "sha256": "7fd040c65ae8a0fd925b33f3f672ef8f1c9f572e8f5853c043c5c9afc2fe71bf",
+      "provenance": "First-party Phase 6 Minecraft model or language mapping",
+      "purpose": "Specialty armor, endgame material or artifact resource definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_ingot.json",
+      "sha256": "757809dab2df5b53c1543a4090edcedbd54b5be15c1be091e8765c2515a24aeb",
+      "provenance": "First-party Phase 6 Minecraft model or language mapping",
+      "purpose": "Specialty armor, endgame material or artifact resource definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/raw_primordium.json",
+      "sha256": "194e244e5b54c74e1077e76ca42df7f8edd641009decc577b28509fb8af0e344",
+      "provenance": "First-party Phase 6 Minecraft model or language mapping",
+      "purpose": "Specialty armor, endgame material or artifact resource definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/divine_alloy.json",
+      "sha256": "da00c1d2393ec388a3ca21d591cce2016b2b694fe58353667d91ee6722662f10",
+      "provenance": "First-party Phase 6 Minecraft model or language mapping",
+      "purpose": "Specialty armor, endgame material or artifact resource definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/guardian_pendant.json",
+      "sha256": "b81b2998946337e9a529bf0fded45458c7a6ef6b749afcfc80c5b5cce1aa9332",
+      "provenance": "First-party Phase 6 Minecraft model or language mapping",
+      "purpose": "Specialty armor, endgame material or artifact resource definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/blockstates/voidsteel_ore.json",
+      "sha256": "6526c5d769cd92a2167b5ced8c4741b47bc38eb0f8c5525389cee432ffd6c56a",
+      "provenance": "First-party Phase 6 Minecraft model or language mapping",
+      "purpose": "Specialty armor, endgame material or artifact resource definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/block/voidsteel_ore.json",
+      "sha256": "585c2317bd3285ed8702bf95acb9fe8807ad1707c5691ff220e12cedac0f56fd",
+      "provenance": "First-party Phase 6 Minecraft model or language mapping",
+      "purpose": "Specialty armor, endgame material or artifact resource definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_ore.json",
+      "sha256": "36d9c06003f89c50dc62b39929505d26a0450bd8d7a356496c0b9b9a5829424a",
+      "provenance": "First-party Phase 6 Minecraft model or language mapping",
+      "purpose": "Specialty armor, endgame material or artifact resource definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/blockstates/primordium_ore.json",
+      "sha256": "fe6ccc6dba56fcdce518d4bf7839864e0a5b9e4d9a0df8b48a6a87fad4d5b9cf",
+      "provenance": "First-party Phase 6 Minecraft model or language mapping",
+      "purpose": "Specialty armor, endgame material or artifact resource definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/block/primordium_ore.json",
+      "sha256": "984746a19f7ca764462a5b1355c8af875ea869fbe22bd05c3ee93e9a7670b35a",
+      "provenance": "First-party Phase 6 Minecraft model or language mapping",
+      "purpose": "Specialty armor, endgame material or artifact resource definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_ore.json",
+      "sha256": "6994ee1105726d045e46074c6a61f85cd2c643d5eb848954f557b979d71301c4",
+      "provenance": "First-party Phase 6 Minecraft model or language mapping",
+      "purpose": "Specialty armor, endgame material or artifact resource definition"
     }
   ]
 }

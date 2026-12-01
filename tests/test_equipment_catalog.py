@@ -17,7 +17,10 @@ class EquipmentCatalogTests(unittest.TestCase):
         for item in catalog["items"]:
             self.assertIn(item["grade"], catalog["rank_order"])
             self.assertIn(item["rarity"], catalog["rarities"])
-            self.assertEqual(item["effects"], [])
+            if item["id"] == "huntersgates:guardian_pendant":
+                self.assertEqual(item["effects"][0]["type"], "native_absorption")
+            else:
+                self.assertEqual(item["effects"], [])
             name = item["id"].split(":")[1]
             self.assertTrue((RES / "assets" / "huntersgates" / "models" / "item" / (name + ".json")).is_file())
     def test_crystal_recipe_consumes_native_input(self):

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " M ",
+    "MCM",
+    " N "
+  ],
+  "key": {
+    "M": {
+      "item": "huntersgates:orichalcum_ingot"
+    },
+    "C": {
+      "item": "huntersgates:resonance_crystal"
+    },
+    "N": {
+      "item": "sololeveling:mana_crystal_a"
+    }
+  },
+  "result": {
+    "id": "huntersgates:guardian_pendant",
+    "count": 1
+  }
+}

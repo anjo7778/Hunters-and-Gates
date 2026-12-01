@@ -159,7 +159,10 @@ public final class FamilyKitGameTests {
                     h.assertTrue(PowerCombat.kineticEnergy(actor)>0,"Kinetic fixture must absorb an actual reduced hit");
                 }
                 var prerequisites=com.huntersandgates.test.extensions.FamilyGameTestProbes.prerequisites(ability);
-                if(prerequisites.isEmpty())castPrepared(index,ability,false);
+                if(prerequisites.isEmpty()){
+                    com.huntersandgates.test.extensions.FamilyGameTestProbes.beforePreparation(context(ability));
+                    castPrepared(index,ability,false);
+                }
                 else{
                     // Independent fixture admission occurs once before the first paid cast.
                     // Never refill mana/fatigue or clear cadence between prerequisites.
@@ -176,14 +179,19 @@ public final class FamilyKitGameTests {
         }
         void castPrepared(int index,PowerCatalog.Ability ability,boolean preservePrerequisites){
             try{
+                if((npc&&!managed.prepareForAbility(ability))||(preservePrerequisites&&!com.huntersandgates.test.extensions.FamilyPrerequisiteRunner.nativeReady(context(ability),ability))){
+                    h.assertTrue(++movementRetries<=(preservePrerequisites?20:10),"Native cast window must become available: "+ability.id()+(npc?managed.diagnostic(ability.id()):""));
+                    // Setup already ran. Retry the native window without resetting
+                    // geometry/resources or repeating a family preparation hook.
+                    h.runAfterDelay(6,()->castPrepared(index,ability,preservePrerequisites));return;
+                }
+                movementRetries=0;
+                com.huntersandgates.test.extensions.FamilyGameTestProbes.beforeCast(context(ability));
+                // Capture final controlled geometry/state after setup. No AI tick
+                // occurs between this hook, observation and the native action.
                 start=actor.position();targetStart=target.position();beforeHealth=actor.getHealth();beforeTarget=target.getHealth();beforeRepair=actor.getMainHandItem().getDamageValue();
                 beforeAttack=value(Attributes.ATTACK_DAMAGE);beforeSpeed=value(Attributes.MOVEMENT_SPEED);beforeArmor=value(Attributes.ARMOR);beforeScale=value(Attributes.SCALE);beforeAttackSpeed=value(Attributes.ATTACK_SPEED);
                 double mana=npc?0:HunterMana.current(actor);
-                if((npc&&!managed.prepareForAbility(ability))||(preservePrerequisites&&!com.huntersandgates.test.extensions.FamilyPrerequisiteRunner.nativeReady(context(ability),ability))){
-                    h.assertTrue(++movementRetries<=(preservePrerequisites?20:10),"Native cast window must become available: "+ability.id()+(npc?managed.diagnostic(ability.id()):""));
-                    h.runAfterDelay(6,()->{if(preservePrerequisites)castPrepared(index,ability,true);else run(index);});return;
-                }
-                movementRetries=0;
                 var extensionEvidence=com.huntersandgates.test.extensions.FamilyGameTestProbes.capture(
                         new com.huntersandgates.test.extensions.FamilyGameTestProbe.Context(h,actor,target,ability,npc));
                 boolean performed;

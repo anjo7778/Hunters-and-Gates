@@ -54,6 +54,8 @@ public final class FamilyModules {
     }
     public static int controllers(String family,PowerCatalog.Step step){return registry().find(family,step).map(e->e.handler().limits().controllers()).orElse(0);}
     public static boolean npcUseful(HunterEntity hunter,String family,PowerCatalog.Step step){return registry().find(family,step).map(e->e.handler().npcUseful(hunter,step)).orElse(false);}
+    /** Read-only fixture description; npcMayMove and native intent still admit every actual movement. */
+    public static boolean nativeMovement(String family,PowerCatalog.Step step){return registry().nativeMovement(family,step);}
     public static boolean supportsUpkeep(PowerCatalog.Ability ability){return ability!=null&&ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.EXTENSION
             &&registry().find(ability.family(),s).map(e->e.handler().nativeUpkeep()).orElse(false));}
     public static boolean permitsControl(PowerEngine.StepLease lease,String mode){

@@ -55,7 +55,8 @@ final class ManagedFamilyFixture implements AutoCloseable {
     boolean prepareForAbility(com.huntersandgates.platform.PowerCatalog.Ability ability){
         if(ability.steps().stream().noneMatch(s->s.type()==com.huntersandgates.platform.PowerCatalog.Operator.TELEPORT
                 ||s.type()==com.huntersandgates.platform.PowerCatalog.Operator.DASH||s.type()==com.huntersandgates.platform.PowerCatalog.Operator.PORTAL
-                ||s.type()==com.huntersandgates.platform.PowerCatalog.Operator.CONTROL&&s.text("mode","").equals("blink_strike")))return true;
+                ||s.type()==com.huntersandgates.platform.PowerCatalog.Operator.CONTROL&&s.text("mode","").equals("blink_strike")
+                ||com.huntersandgates.platform.extensions.FamilyModules.nativeMovement(ability.family(),s)))return true;
         try{
             boolean impact=ability.steps().stream().anyMatch(s->s.type()==com.huntersandgates.platform.PowerCatalog.Operator.DASH)
                     &&ability.steps().stream().anyMatch(s->s.type()==com.huntersandgates.platform.PowerCatalog.Operator.AREA_ATTACK);

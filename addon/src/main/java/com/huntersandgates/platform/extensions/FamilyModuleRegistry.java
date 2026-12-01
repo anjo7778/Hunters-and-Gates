@@ -53,6 +53,10 @@ public final class FamilyModuleRegistry {
     public Optional<Entry> find(String family,PowerCatalog.Step step){
         var entry=handlers.get(step.text("handler",""));return entry!=null&&entry.family().equals(family)?Optional.of(entry):Optional.empty();
     }
+    public boolean nativeMovement(String family,PowerCatalog.Step step){
+        return step!=null&&step.type()==PowerCatalog.Operator.EXTENSION
+                &&find(family,step).map(entry->entry.handler().nativeMovement()).orElse(false);
+    }
     public Entry validate(String family,PowerCatalog.Step step){
         var entry=find(family,step).orElseThrow(()->new IllegalArgumentException("Unregistered or foreign family extension: "+step.text("handler","")));
         var handler=entry.handler();var limits=handler.limits();var keys=new HashSet<>(step.parameters().keySet());keys.remove("handler");

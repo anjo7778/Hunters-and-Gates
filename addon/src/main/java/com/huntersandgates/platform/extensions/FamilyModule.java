@@ -41,6 +41,8 @@ public interface FamilyModule {
         default boolean npcUseful(HunterEntity hunter,PowerCatalog.Step step){return false;}
         /** Delayed movement needs a separate current native intent check. */
         default boolean npcMayMove(HunterEntity hunter,PowerCatalog.Step step){return false;}
+        /** Describes native movement fixture needs; grants no runtime movement permission. */
+        default boolean nativeMovement(){return false;}
         default boolean nativeUpkeep(){return false;}
         /** Classification of confirmed damage, never a second outcome award. */
         default com.huntersandgates.progression.MasteryEvidence.Kind damageKind(){return com.huntersandgates.progression.MasteryEvidence.Kind.HIT;}

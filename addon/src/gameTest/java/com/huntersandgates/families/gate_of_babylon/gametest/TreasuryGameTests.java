@@ -125,6 +125,8 @@ public final class TreasuryGameTests {
             target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,200,0));
             other.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,200,0));
             double before=HunterMana.current(fixture.player);var treasury=cast(helper,fixture,"weapon_gate_net");
+            var actorLease=PowerEngine.lease(fixture.player,PREFIX+"weapon_gate_net",PowerCatalog.get().abilities().get(PREFIX+"weapon_gate_net").steps().getFirst());
+            helper.assertTrue(actorLease!=null&&actorLease.valid(fixture.player),"The independent actor/session lease is genuinely valid before cancellation");
             double paid=HunterMana.current(fixture.player);float health=target.getHealth(),otherHealth=other.getHealth();
             var atCancellation=new ArrayList<TreasuryAllocation.Role>();int[] damageEvents={0};
             Consumer<LivingDamageEvent.Post> cancel=event->{
@@ -138,7 +140,7 @@ public final class TreasuryGameTests {
                 for(int i=0;i<70&&!treasury.isRemoved();i++)treasury.tick();
                 helper.assertTrue(damageEvents[0]==1&&((target.getHealth()<health&&other.getHealth()==otherHealth)||(target.getHealth()==health&&other.getHealth()<otherHealth)),
                         "The initial real hit completes, and cancellation prevents every later hostile hit; events="+damageEvents[0]+" health="+target.getHealth()+"/"+other.getHealth()+" hits="+treasury.hits());
-                helper.assertTrue(treasury.isRemoved()&&treasury.leaseValid()&&PowerCombat.activeConstructs(fixture.player)==0,"Source cancellation removes the treasury while the unrelated actor/session lease stays valid");
+                helper.assertTrue(treasury.isRemoved()&&actorLease.valid(fixture.player)&&PowerCombat.activeConstructs(fixture.player)==0,"Source cancellation removes the treasury while the unrelated actor/session lease stays valid");
                 helper.assertTrue(target.getAttributeValue(Attributes.MOVEMENT_SPEED)>0&&other.getAttributeValue(Attributes.MOVEMENT_SPEED)>0
                         &&target.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)&&other.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),"A canceled net creates no late root and preserves unrelated movement effects");
                 helper.assertTrue(allocationRoles(treasury).equals(atCancellation)&&!treasury.retask(),"Resumed native code cannot pin, retire, retask or otherwise mutate the canceled allocation");

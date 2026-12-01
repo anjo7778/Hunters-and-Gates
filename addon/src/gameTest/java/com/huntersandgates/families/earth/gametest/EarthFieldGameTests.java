@@ -78,9 +78,19 @@ public final class EarthFieldGameTests {
             h.assertTrue(PowerCombat.activeConstructs(actor)==0&&HunterMana.current(actor)==mana,
                     "A hovering target over a hole cannot count as grounded just because its height matches the field");
             h.setBlock(new BlockPos(8,1,14),Blocks.STONE);
+            h.setBlock(new BlockPos(9,2,13),Blocks.STONE);
+            HunterAbilityRegistry.cast(actor,PowerAbilities.byId("earth_fault_line").name());
+            h.assertTrue(PowerCombat.activeConstructs(actor)==0&&HunterMana.current(actor)==mana,
+                    "A side obstruction inside the complete stone silhouette prevents an overlapping extrusion");
+            h.setBlock(new BlockPos(9,2,13),Blocks.AIR);
             h.setBlock(new BlockPos(8,1,9),Blocks.AIR);
             HunterAbilityRegistry.cast(actor,PowerAbilities.byId("earth_fault_line").name());
-            h.assertTrue(PowerCombat.activeConstructs(actor)==0&&HunterMana.current(actor)==mana,"A severed ground path cannot tunnel beneath the gap or charge a failed allocation");target.discard();
+            h.assertTrue(PowerCombat.activeConstructs(actor)==0&&HunterMana.current(actor)==mana,"A severed ground path cannot tunnel beneath the gap or charge a failed allocation");
+            h.setBlock(new BlockPos(8,1,9),Blocks.STONE);
+            HunterAbilityRegistry.cast(actor,PowerAbilities.byId("earth_fault_line").name());
+            h.assertTrue(PowerCombat.activeConstructs(actor)==1&&HunterMana.current(actor)<mana,
+                    "Restoring supported, open ground admits a real paid cast: the earlier denials were the counters, not an unusable fixture");
+            PowerCombat.clear(actor);target.discard();
         }h.succeed();
     }
 }

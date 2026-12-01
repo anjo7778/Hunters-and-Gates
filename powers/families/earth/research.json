@@ -99,7 +99,7 @@
       "license_evidence": [],
       "decision": "original",
       "asset_refs": [],
-      "reason": "Original finite layered extrusion animation and warning fissures; no donor code or model conversion. Selected to make phase and terrain support readable instead of recoloring existing flame particles.",
+      "reason": "Original finite layered extrusion animation and warning rings; no donor code or model conversion. Selected to make phase and terrain support readable instead of recoloring existing flame particles.",
       "comparison": {
         "online_vs_mod": "Kenney accents remain optional reused supporting sprites. No suitable permission-cleared donor stone eruption model was selected from the inspected sources.",
         "visible_improvement": "Proposed solid stone silhouettes and phase-timed rise; actual rendered assessment remains pending.",

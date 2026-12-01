@@ -11,7 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Blocks;
 
 /** Server-positioned stone terraces rise in sequence. Native stone art is referenced,
- * not copied. Ordinary world lighting is retained; amber fissures show charge. */
+ * not copied. Ordinary world lighting is retained; amber warning rings show charge. */
 public final class FaultRenderer extends EntityRenderer<FaultField> {
     public FaultRenderer(EntityRendererProvider.Context context){super(context);}
     public void render(FaultField entity,float yaw,float partial,PoseStack poses,MultiBufferSource buffers,int light){

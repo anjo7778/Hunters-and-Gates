@@ -40,6 +40,8 @@ public final class FaultField extends LeasedFamilyController {
         publish(0);return true;
     }
     private boolean connected(FamilyExecution execution,Vec3 end){
+        // Validate the complete visible extrusion as well as the narrow route.
+        if(!execution.loaded(new AABB(end.add(-1.05,.04,-1.05),end.add(1.05,1.5,1.05))))return false;
         var delta=end.subtract(position()); int samples=(int)Math.ceil(delta.length()*2);
         for(int i=0;i<=samples;i++){
             var sample=position().add(delta.scale(i/(double)Math.max(1,samples)));

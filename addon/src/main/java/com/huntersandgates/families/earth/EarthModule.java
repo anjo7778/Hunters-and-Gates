@@ -26,7 +26,7 @@ public final class EarthModule implements FamilyModule {
             if(count<0||step.integer("node_count",0)!=count||step.number("damage",0)<=0||step.number("damage",0)>6
                     ||step.number("charge_ticks",0)!=step.integer("charge_ticks",0)
                     ||step.integer("charge_ticks",0)<12||step.integer("charge_ticks",0)>30
-                    ||step.integer("duration_ticks",0)<80||step.number("range",0)<10)
+                    ||step.integer("duration_ticks",0)<80||step.number("range",0)!=16)
                 throw new IllegalArgumentException("Earth supports only bounded ground-connected faults and terraces");
         }
         public boolean execute(FamilyExecution execution){return execution.spawn(new FaultField(FIELDS.get(),execution.level()));}

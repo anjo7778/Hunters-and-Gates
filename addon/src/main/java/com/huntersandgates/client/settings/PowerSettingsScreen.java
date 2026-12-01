@@ -180,6 +180,8 @@ public final class PowerSettingsScreen extends Screen {
     private boolean browsing() { return page != Page.AWAKENING || familyOdds; }
     public String selectedFamily() { return selectedFamily; }
     public int visibleFamilyCount() { return visibleFamilies; }
+    public boolean hasDesktopInspector() { return layout != null && layout.wide; }
+    public boolean usesDenseRows() { return layout != null && layout.dense; }
     private FamilyInfo selectedInfo() {
         return catalog.stream().filter(info -> info.id().equals(selectedFamily)).findFirst().orElse(null);
     }
@@ -533,7 +535,8 @@ public final class PowerSettingsScreen extends Screen {
         } else {
             if (info != null) choices.add(new Choice("World default", "", current == null, () -> setMastery(info, null)));
             for (MasteryMode mode : MasteryMode.values()) choices.add(new Choice(words(mode), "", current != null && current.mode() == mode,
-                    () -> setMastery(info, new MasteryRule(mode, current == null ? PowerMastery.MASTER : current.cap()))));
+                    () -> setMastery(info, new MasteryRule(mode, current == null || current.cap() == PowerMastery.TRANSCENDENT
+                            ? PowerMastery.MASTER : current.cap()))));
         }
         openChoices((info == null ? "World" : info.name()) + (cap ? " • Stage limit" : " • NPC mastery"), anchor, choices, false);
     }

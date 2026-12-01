@@ -18,10 +18,21 @@ public final class SocietyClient {
     private SocietyClient() {}
     public static void open(Screen parent) { open(parent, Page.OVERVIEW); }
     public static void open(Screen parent, Page page) {
-        SocietyNetwork.setClientReceiver(reply -> {
-            if (Minecraft.getInstance().screen instanceof SocietyScreen screen) screen.receive(reply);
-        });
+        bindReplies();
         Minecraft.getInstance().setScreen(new SocietyScreen(parent,page));
+    }
+    private static void bindReplies() {
+        SocietyNetwork.setClientReceiver(reply -> {
+            var current = Minecraft.getInstance().screen;
+            if (current instanceof SocietyScreen screen) screen.receive(reply);
+            else if (current instanceof HunterTabletScreen tablet) tablet.receiveNews(reply);
+        });
+    }
+    static void readTabletNews(HunterTabletScreen screen) {
+        bindReplies();
+        long id = REQUESTS.incrementAndGet();
+        screen.waitingNews(id);
+        PacketDistributor.sendToServer(new SocietyNetwork.Request(id, 0, Page.NEWS, 0, "read", "", ""));
     }
     static void request(SocietyScreen screen, String verb, String target, String value) {
         long id = REQUESTS.incrementAndGet();

@@ -31,3 +31,7 @@ Request status: pending lead review. This is a dependency specification, not an 
 ## Forms/support lane intake — 2026-12-01
 
 Branch `power/forms-support` starts at verified READY `09715a8d83e702d53210b8a11a768352b99ec642`. Family-local asset research now records primary project links, permission decisions and preserved reusable resources. Research remains `in_progress`: no new donor art was imported, no comparative rendering is claimed and the complete moveset/Transcendence is not yet accepted. Native costs, stable skill IDs/names and existing gameplay remain unchanged by this research checkpoint.
+
+## Shared dependency map
+
+Pending contracts: `FORMS-001, FORMS-002, FORMS-003, FORMS-004`. Guiding recovery, wing protection, reversible wing allocation and collision-safe ascent/landing. These are required reviewed capabilities, not delivered interfaces or family-completion evidence. See the [lead-owned shared API register](https://github.com/anjo7778/Hunters-and-Gates/blob/feature/complete-power-families/docs/POWER_SHARED_API_STATUS.md) and the detailed Healing, Reflection, Saiyan and Angel requests in this lane.

@@ -55,9 +55,10 @@ not download pins, checksums or claims of completed gameplay testing.
   Do not promote them to hard requirements solely for this mod.
 - **Photon:** [official Java/runtime documentation](https://low-drag-mc.github.io/LowDragMC-Doc/en/photon2/java-api/)
   says LDLib2 is installed separately and KilaGraph is nested in Photon's `all` JAR.
-  Its 2.2.9 example requires LDLib2 >=2.2.43 and KilaGraph >=21.1.0.15;
-  inspect the selected 2.2.11.a JAR for its own ranges and bundled libraries.
-  The project-level relations page alone is insufficient to pin this stack.
+  Inspection of the [selected 2.2.11.a JAR](https://mediafilez.forgecdn.net/files/9684/468/photon-neoforge-1.21.1-2.2.11.a-all.jar)
+  confirms required LDLib2 `[2.2.43,)` and KilaGraph `[21.1.0.15,)`;
+  its Jar-in-Jar metadata bundles KilaGraph 21.1.0.15. Resolve LDLib2 separately.
+  These declared requirements do not establish renderer compatibility with our pack.
 - **Cataclysm:** [Curios API and Lionfish API are required](https://www.curseforge.com/minecraft/mc-mods/lendercataclysm/relations/dependencies).
   If Curios is needed here, share a compatible version with any optional consumers.
 - **Legendary Monsters:** its [current relations page](https://www.curseforge.com/minecraft/mc-mods/legendary-monsters/relations/dependencies)
@@ -70,6 +71,8 @@ not download pins, checksums or claims of completed gameplay testing.
   native weapon-mapping patch before choosing a bridge.
 - **Iris:** the linked 1.8.12 release explicitly requires
   [Sodium 0.6.13 for NeoForge 1.21.1](https://modrinth.com/mod/sodium/version/mc1.21.1-0.6.13-neoforge).
+  The [Iris version API](https://api.modrinth.com/v2/version/t3ruzodq) resolves its
+  required dependency to [Sodium version Pb3OXVqC](https://api.modrinth.com/v2/version/Pb3OXVqC).
   Pin a tested pair; the newest Sodium for the same Minecraft version need not
   match an older Iris release.
 
@@ -79,6 +82,12 @@ not download pins, checksums or claims of completed gameplay testing.
 requires SLR, GeckoLib, Cataclysm, Legendary Monsters, Box of Structures: Legendary
 Monsters, Mutant Monsters, YUNG's API, YUNG's Better End Island and YUNG's Better
 Nether Fortresses. Hunter Society is optional and already present in this pack.
+The [selected JAR metadata](https://mediafilez.forgecdn.net/files/9876/909/SLR-More-Dungeons-1.0.1.jar)
+also directly requires Curios >=9.2.2+1.21.1, Lionfish API >=3.1 and
+Puzzles Lib >=21.1.10. Its filename says 1.0.1, but its internal identity is
+`slrgateadventures` version `0.11.3-alpha`; retain that distinction when pinning.
+Its NeoForge >=21.1.244, exact SLR 1.3.3 and GeckoLib `[4.9.2,5)` requirements
+are satisfied by our current pins; runtime compatibility remains untested.
 These are conditional additions if we accept More Dungeons, not independent requests
 to add all those mods to Phase 3. Their own transitive dependencies also need checking.
 

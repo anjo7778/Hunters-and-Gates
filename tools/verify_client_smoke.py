@@ -16,6 +16,37 @@ EVIDENCE = CLIENT / "client-evidence"
 REQUIRED = {"society_art_original", "society_art_active", "epicfight_art_original", "epicfight_art_active", "wom_art_original", "wom_art_active", "forgeworks_art_original", "forgeworks_art_active", "slr_art_original", "slr_art_active", "native_sls_skills", "system_skill_textures", "system_icon_atlas", "dungeon_volcanic_active", "dungeon_forest_active", "dungeon_celestial_active", "dungeon_corrupted_active", "dungeon_omega_vanilla", "dungeon_omega_active", "dungeon_demon_active", "city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
 
 
+TOGGLE_FRAMES=("fx_gallery_shader_before_toggle","fx_gallery_shader_disabled","fx_gallery_shader_restored")
+TOGGLE_CHECKS={"snapshot shader toggle fixture state","disable shaders through native Iris API",
+    "verify disabled shader retains world pack order quality and expired effects",
+    "restore shaders through native Iris API","verify restored shader retains world pack order quality and expired effects",
+    *(name+" screenshot saved" for name in TOGGLE_FRAMES)}
+
+
+def verify_toggle(result, shader):
+    """The ordinary shader-active receipt cannot substitute for the off/on round trip."""
+    screenshots=result.get("screenshots",{})
+    receipts=result.get("shader_toggle_checkpoints")
+    if not isinstance(receipts,dict) or set(receipts)!={"frame/"+name for name in TOGGLE_FRAMES}:
+        raise ValueError("Missing shader toggle frame receipts.")
+    if not TOGGLE_CHECKS.issubset(result.get("checks",[])):
+        raise ValueError("Missing shader toggle state-preservation checks.")
+    frames=[]
+    for index,name in enumerate(TOGGLE_FRAMES):
+        expected=dict(shader,selected_pack_name=shader["shader_pack_name"])
+        if index==1:
+            expected.update(shaders_enabled=False,shader_pack_in_use=False,shader_pack_name="(off)")
+        if receipts["frame/"+name]!=expected:
+            raise ValueError("Wrong shader toggle pipeline or selected pack: "+name)
+        frames.append(screenshots[name])
+    numbers=[entry.get("world_frame") for entry in frames]
+    if (any(type(number) is not int or number<=0 for number in numbers)
+            or not numbers[0]<numbers[1]<numbers[2]):
+        raise ValueError("Shader toggle captures are not three ordered world frames.")
+    if frames[1]["sha256"] in {frames[0]["sha256"],frames[2]["sha256"]}:
+        raise ValueError("Shader toggle disabled frame did not differ from enabled captures.")
+
+
 def collect(client=CLIENT, evidence=EVIDENCE):
     """Copy just recent log tails and crash text, never worlds/accounts/options."""
     evidence.mkdir(parents=True, exist_ok=True)
@@ -33,7 +64,9 @@ def collect(client=CLIENT, evidence=EVIDENCE):
         (evidence / ("diagnostic-" + source.name + ".txt")).write_text(text, encoding="utf-8", newline="\n")
 
 
-def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline"):
+def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_shader_toggle=False):
+    if require_shader_toggle and shader_mode not in ("complementary","photon"):
+        raise ValueError("Shader toggle requires an active pinned shader mode.")
     expected = expected if expected is not None else os.environ.get("GITHUB_SHA", "local")
     result = json.loads((evidence / "result.json").read_text(encoding="utf-8"))
     if result.get("schema") != 1 or result.get("status") != "passed" or result.get("source_commit") != expected:
@@ -41,9 +74,10 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline"):
     if result.get("observed_render_types") != [0, 1, 2] or result.get("world_frames", 0) < 20:
         raise ValueError("Missing actual world-frame evidence for all three construct models.")
     screenshots = result.get("screenshots", {})
-    if not REQUIRED.issubset(screenshots):
-        raise ValueError("Client evidence is missing an ability, beam, or reconnect screenshot.")
-    for name in REQUIRED:
+    required=REQUIRED|set(TOGGLE_FRAMES) if require_shader_toggle else REQUIRED
+    if not required.issubset(screenshots):
+        raise ValueError("Client evidence is missing a required ability, effect or shader toggle screenshot.")
+    for name in required:
         entry = screenshots[name]
         if entry.get("filename") != name + ".png":
             raise ValueError("Unexpected screenshot path in client evidence.")
@@ -165,6 +199,8 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline"):
                 "verify actual renderer environment after resource restoration","verify actual renderer environment at completion"}
         if not required_shader_checks.issubset(result.get("checks",[])):
             raise ValueError("Missing actual shader runtime behavior check.")
+        if require_shader_toggle:
+            verify_toggle(result,shader)
     else:
         raise ValueError("Unknown shader test mode.")
     if result.get("compatibility_mods") != {"epicfight": True, "wom": True}:
@@ -264,13 +300,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--collect-only", action="store_true")
     parser.add_argument("--shader-mode", choices=("baseline","iris-off","complementary","photon"), default="baseline")
+    parser.add_argument("--require-shader-toggle", action="store_true")
     args = parser.parse_args()
-    directory="client-iris-test-world" if args.shader_mode=="iris-off" else "client-"+args.shader_mode+"-test-world"
+    if args.require_shader_toggle and args.shader_mode not in ("complementary","photon"):
+        parser.error("--require-shader-toggle requires complementary or photon")
+    suffix="-toggle" if args.require_shader_toggle else ""
+    directory="client-iris-test-world" if args.shader_mode=="iris-off" else "client-"+args.shader_mode+suffix+"-test-world"
     client=CLIENT if args.shader_mode=="baseline" else ROOT/"addon/build"/directory
     evidence=client/"client-evidence"
     collect(client,evidence)
     if not args.collect_only:
-        result = verify(evidence,shader_mode=args.shader_mode)
+        result = verify(evidence,shader_mode=args.shader_mode,require_shader_toggle=args.require_shader_toggle)
         print(f"Rendered client passed {len(result['checks'])} steps; all 7 abilities, the beam, appearance editor, static/animated effect galleries and reconnect have current frame evidence.")
 
 

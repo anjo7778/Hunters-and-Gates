@@ -415,6 +415,7 @@ public final class RenderedClientSmoke {
             var late=(Map<?,?>)screenshots.get("fx_animation_late");
             check(!early.get("sha256").equals(late.get("sha256")), "Animation samples are identical");
         });
+        if(ShaderSmokeEnvironment.toggleRequested())planShaderToggle();
         action("restore local visual quality and clear gallery", () -> {
             galleryQuality = null;
             animationGalleryProgress=-1;
@@ -729,6 +730,45 @@ public final class RenderedClientSmoke {
             check(screenshots.size() >= 8, "Missing client frame evidence");
         });
         action("clean singleplayer shutdown", this::disconnectTestWorld);
+    }
+
+    /** Additional, explicitly opt-in round trip before the city fixtures are built. */
+    private void planShaderToggle(){
+        // A stable gallery already proven to submit the expected core/glow
+        // geometry. The exact same view/quality is retained across all three frames.
+        final net.minecraft.client.multiplayer.ClientLevel[] originalLevel={null};
+        final UUID[] originalPlayer={null};
+        final java.util.concurrent.atomic.AtomicReference<List<String>> originalPacks=
+                new java.util.concurrent.atomic.AtomicReference<>();
+        final int[] startFrame={0};
+        action("snapshot shader toggle fixture state",()->{
+            check(mc.level!=null&&mc.player!=null&&mc.screen==null,"No active test world");
+            check(galleryQuality==VisualQuality.CINEMATIC&&ClientVisualSettings.quality()==galleryQuality,
+                    "Unexpected toggle fixture quality");
+            check(ClientEyeCues.current(mc.player)==null,"Stale eye cue before toggle");
+            originalLevel[0]=mc.level;
+            originalPlayer[0]=mc.player.getUUID();
+            originalPacks.set(List.copyOf(mc.getResourcePackRepository().getSelectedIds()));
+            startFrame[0]=worldFrames;
+            animationGalleryProgress=-1;
+        });
+        Runnable unchanged=()->{
+            check(mc.level==originalLevel[0]&&mc.player!=null&&mc.player.getUUID().equals(originalPlayer[0]),
+                    "Shader toggle replaced the active world or player");
+            check(List.copyOf(mc.getResourcePackRepository().getSelectedIds()).equals(originalPacks.get()),
+                    "Shader toggle changed selected resource packs or order");
+            check(ClientVisualSettings.quality()==VisualQuality.CINEMATIC&&galleryQuality==VisualQuality.CINEMATIC,
+                    "Shader toggle changed local effect quality");
+            check(ClientEyeCues.current(mc.player)==null,"Shader toggle resurrected an expired eye cue");
+            check(worldFrames>startFrame[0],"No actual world frames rendered");
+        };
+        screenshot("fx_gallery_shader_before_toggle",-1);
+        action("disable shaders through native Iris API",()->shaderEnvironment.applyToggle(false));
+        screenshot("fx_gallery_shader_disabled",-1);
+        action("verify disabled shader retains world pack order quality and expired effects",unchanged);
+        action("restore shaders through native Iris API",()->shaderEnvironment.applyToggle(true));
+        screenshot("fx_gallery_shader_restored",-1);
+        action("verify restored shader retains world pack order quality and expired effects",unchanged);
     }
 
     private void prepareFamily(PowerFamily family) {
@@ -1439,6 +1479,7 @@ public final class RenderedClientSmoke {
             }
             evidence.put("shader_environment",shaderEnvironment.environment());
             evidence.put("shader_checkpoints",shaderEnvironment.checkpoints());
+            evidence.put("shader_toggle_checkpoints",shaderEnvironment.toggleCheckpoints());
             evidence.put("compatibility_mods",Map.of("epicfight",net.neoforged.fml.ModList.get().isLoaded("epicfight"),"wom",net.neoforged.fml.ModList.get().isLoaded("wom")));
             // Keep the two independent eye-render gates in the failure receipt.
             // A timed-out screenshot alone cannot distinguish absent cue data

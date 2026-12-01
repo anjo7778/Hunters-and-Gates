@@ -143,3 +143,38 @@ unchanged; Python fixtures explicitly reject wrong identity/hash, fallback,
 inactive world frames and missing receipts. Failed runs retain bounded diagnostic
 artifacts. Active-shader results are pending; runtime toggling, dynamic colored
 illumination and physical RTX 3070 visual/performance acceptance remain separate.
+
+## Opt-in runtime shader toggle round trip
+
+Prepared independently on the `development/visual-shader-toggle` candidate
+branch so the active shader matrix on `development/visuals` can finish
+without cancellation. Run this additional test only after the matching
+shader-active baseline succeeds. The ordinary smoke path remains unchanged
+unless `-PshaderToggleSmoke=true` is explicitly provided; the verifier must
+also be given `--require-shader-toggle`.
+
+```sh
+python tools/prepare_shader_test.py --mode complementary
+cd addon
+./gradlew -PfullPackRuntime=true -PshaderSmokeMode=complementary -PshaderToggleSmoke=true runClientSmoke
+# From the repository root:
+# python tools/verify_client_smoke.py --shader-mode complementary --require-shader-toggle
+```
+
+The opt-in run uses its own `client-complementary-toggle-test-world` directory
+(or `client-photon-toggle-test-world`). It calls the real Iris API on the
+client thread to disable and restore the same selected pack, without
+rewriting shader files. Three ordered comparison screenshots reuse the
+same Cinematic effect gallery and retain its existing geometry and red/cyan
+framebuffer gates. Separate runtime receipts require on/off/on pipeline
+state, the expected loaded/selected pack identity, no fallback, and the
+reviewed archive hash at every comparison frame. Assertions check the same
+world and player identity, selected resource-pack order, local visual
+quality and absence of stale eye cues after each transition. The full
+ordinary regression and subsequent resource restoration checks still run.
+Python fixtures reject absent receipts, failed restoration, wrong pack/hash,
+fallback, stale/unordered images and missing preservation checks.
+
+This is candidate test implementation, not a claim of a successful native
+shader toggle or real dynamic lighting. The first active-shader matrix is
+still pending; no managed profile or production shaders are touched.

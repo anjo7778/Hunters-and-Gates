@@ -39,6 +39,10 @@ if (!(shaderSmokeMode in ['baseline','iris-off','complementary','photon'])) {
 }
 def shaderTestRuntime = shaderSmokeMode != 'baseline'
 def activeShaderRole = shaderSmokeMode in ['complementary','photon'] ? shaderSmokeMode : null
+def shaderToggleSmoke = providers.gradleProperty('shaderToggleSmoke').map { it.toBoolean() }.getOrElse(false)
+if (shaderToggleSmoke && activeShaderRole == null) {
+    throw new GradleException('Shader toggle smoke requires an active pinned shader mode.')
+}
 if (shaderTestRuntime && !fullPackRuntime) {
     throw new GradleException('Shader experiment requires -PfullPackRuntime=true.')
 }
@@ -56,7 +60,8 @@ if (shaderTestRuntime && (shaderTestArtifacts.size() != shaderRoles.size()
 def shaderTestMods = shaderTestArtifacts.findAll { it.role in ['iris','sodium'] }
 def selectedShader = activeShaderRole == null ? null : shaderTestArtifacts.find { it.role == activeShaderRole }
 def smokeDirectory = !shaderTestRuntime ? 'client-test-world' :
-        (shaderSmokeMode == 'iris-off' ? 'client-iris-test-world' : "client-${shaderSmokeMode}-test-world")
+        (shaderSmokeMode == 'iris-off' ? 'client-iris-test-world' :
+            "client-${shaderSmokeMode}${shaderToggleSmoke ? '-toggle' : ''}-test-world")
 def requiredProjects = [1003429, 388172, 405076] as Set
 def runtimeMods = allMods.findAll { fullPackRuntime || requiredProjects.contains(it.projectID as Integer) }
 def slr = lockedPack.mods.find { it.projectID == 1003429 }
@@ -128,6 +133,7 @@ neoForge {
             gameDirectory = layout.buildDirectory.dir(smokeDirectory).get().asFile
             systemProperty 'huntersgates.clientSmoke', 'true'
             systemProperty 'huntersgates.shaderSmokeMode', shaderSmokeMode
+            systemProperty 'huntersgates.shaderToggleSmoke', shaderToggleSmoke.toString()
             if (selectedShader != null) {
                 systemProperty 'huntersgates.shaderSmokeName', selectedShader.filename
                 systemProperty 'huntersgates.shaderSmokeSha256', selectedShader.sha256

@@ -165,3 +165,31 @@ authorized native roster. Geometry tests verify round-trip transforms and
 nonoverlapping reserved controls over supported logical viewport sizes.
 These source changes need fresh build and rendered verification; no new
 release pin is set here.
+
+## Revision 6 — native interior palette and main-tab coverage
+
+Revision 5 (head `090f6076d8edd54ceb612c4127593e3cebc54e47`,
+PR integration `8b21dfd0b90762c301c3421b58205617a0d9fac9`) passed
+[PR native/rendered verification](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46702673607),
+[branch verification](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46702658236)
+and [compatibility](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46702673580).
+The actual PR client captured 2,214 checks and 282 screenshots, including
+native compact and wide roster frames and the unchanged full-size fallback.
+Inspection confirmed that the native interior retained its gray-blue palette.
+
+The new candidate themes neutral-blue surfaces and muted slate labels inside
+the native Hub's framed render only. It targets the 1.21.1 GuiGraphics leaf
+overloads, leaving coordinates, text content, original alpha, bright status
+accents and gameplay data untouched. The default full-size fallback and every
+unrelated Minecraft screen retain the original colors. The production adapter
+never rewrites the donor mod, never changes native actions, and requires no
+additional dependencies. This improves interior visual consistency rather
+than replacing every original native table with a bespoke layout.
+
+The expanded client fixture captures each native main-tab view (Home, Guild
+roster, Operations, Emergency, Market, Rankings) through real mapped pointer
+events, waits for matching authoritative native snapshots, and verifies that
+the surface palette actually applies inside the frame and not in full-size
+fallback. Pure palette tests cover alpha, status colors and unframed calls.
+Fresh exact-source verification and actual screenshot review remain required.
+The currently installable release is not changed by this candidate.

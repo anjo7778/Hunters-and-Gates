@@ -146,6 +146,7 @@ public final class RenderedClientSmoke {
     private Vec3 lootViewPosition;
     private int captureAfterFrames;
     private String captureName;
+    private String nativeTabBefore;
     private int captureKind = -1;
     private int captureMinimumAge;
     private boolean captureViewApplied;
@@ -515,6 +516,24 @@ public final class RenderedClientSmoke {
                 check(mc.screen==hub,"Native tab click unexpectedly replaced the screen");
             });
             waitFor("native tab click receives a different authorized view", NativePresentationClientProbe::otherTabReady);
+            screenCapture("native_tab_home");
+            // These are the visible main-tab centers of the pinned native
+            // 480x270 roster UI. Exercise the real pointer event path, not
+            // synthetic records or direct requests for guessed tab IDs.
+            record MainTab(String name,int x){}
+            for(var tab:List.of(new MainTab("operations",88),new MainTab("emergency",130),
+                    new MainTab("market",167),new MainTab("rankings",200))){
+                action("open native "+tab.name()+" through framed main tab", () -> {
+                    var hub=mc.screen;var v=NativeTabletShell.viewport(hub);
+                    check(v.width()==480&&v.height()==270,"Pinned native main-tab viewport changed");
+                    nativeTabBefore=NativePresentationClientProbe.currentNativeTab();
+                    clickNativeFrame(v.actualX(tab.x()),v.actualY(33));
+                    check(mc.screen==hub,"Native main tab replaced the authenticated screen");
+                });
+                waitFor("native "+tab.name()+" receives its authorized view",
+                        () -> NativePresentationClientProbe.differentTabReady(nativeTabBefore));
+                screenCapture("native_tab_"+tab.name());
+            }
             action("return native page to tablet home through frame control", () -> {
                 var v=NativeTabletShell.viewport(mc.screen);
                 clickNativeFrame(v.homeX()+v.homeWidth()/2d,v.homeY()+8);
@@ -1756,6 +1775,8 @@ public final class RenderedClientSmoke {
                         capture.put("page", NativePresentationClientProbe.currentNativeTab());
                         capture.put("registered_ranks", NativePresentationClientProbe.registeredRanks());
                         capture.put("native_frame_drawn", NativeTabletShell.hasRenderedFrame(mc.screen));
+                        capture.put("native_theme_surfaces", NativeTabletShell.themedSurfaceCount(mc.screen));
+                        capture.put("native_theme_labels", NativeTabletShell.themedLabelCount(mc.screen));
                         capture.put("native_frame_scale", NativeTabletShell.framed(mc.screen)?NativeTabletShell.viewport(mc.screen).scale():1d);
                         capture.put("gui_width", mc.screen.width);
                         capture.put("gui_height", mc.screen.height);

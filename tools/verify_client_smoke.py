@@ -39,7 +39,8 @@ REQUIRED |= SOCIETY_PAGES.keys()
 REQUIRED |= {"hunter_tablet_home", "hunter_tablet_home_wide"}
 REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
              "native_registered_nameplates", "native_registered_roster",
-             "native_registered_roster_wide", "native_registered_roster_full_size"}
+             "native_registered_roster_wide", "native_registered_roster_full_size",
+             "native_tab_home", "native_tab_operations", "native_tab_emergency", "native_tab_market", "native_tab_rankings"}
 
 
 def collect(client=CLIENT, evidence=EVIDENCE):
@@ -143,6 +144,10 @@ def verify(evidence=EVIDENCE, expected=None):
         "desktop framed roster keeps authenticated records",
         "click native Home tab through transformed pointer coordinates",
         "native tab click receives a different authorized view",
+        "open native operations through framed main tab", "native operations receives its authorized view",
+        "open native emergency through framed main tab", "native emergency receives its authorized view",
+        "open native market through framed main tab", "native market receives its authorized view",
+        "open native rankings through framed main tab", "native rankings receives its authorized view",
         "return native page to tablet home through frame control",
         "returned tablet still opens the authorized native roster",
         "national rankings observe registered native identities", "registered native rank and skin survive actual reconnect",
@@ -453,6 +458,28 @@ def verify_presentation(presentation, screenshots):
                 or type(scale) not in (int, float) or not math.isfinite(scale)
                 or (not 0.7 <= scale < 1 if framed else scale != 1)):
             raise ValueError("Native tablet framing or full-size fallback evidence is missing: " + name)
+        verify_native_palette(frame, framed)
+    # The actual native tab names are supplied by the matching server
+    # snapshots, not assumed from English labels. Each real main-tab click
+    # must reach a distinct authorized non-roster page.
+    pages = {"hunters"}
+    for name in ("home", "operations", "emergency", "market", "rankings"):
+        frame = screenshots["native_tab_" + name]
+        page = frame.get("page")
+        if (frame.get("screen") != "hunter_society_hub" or frame.get("construct_kind") != -2
+                or not isinstance(page, str) or not page.strip() or page in pages
+                or frame.get("native_frame_drawn") is not True
+                or (frame.get("gui_width"), frame.get("gui_height")) != (480, 270)):
+            raise ValueError("Missing distinct authorized native main-tab frame: " + name)
+        pages.add(page)
+        verify_native_palette(frame, True)
+
+
+def verify_native_palette(frame, framed):
+    surfaces, labels = frame.get("native_theme_surfaces"), frame.get("native_theme_labels")
+    if (type(surfaces) is not int or type(labels) is not int or surfaces < 0 or labels < 0
+            or (surfaces <= 0 if framed else surfaces != 0 or labels != 0)):
+        raise ValueError("Native tablet palette must render inside the frame only.")
 
 
 def main():

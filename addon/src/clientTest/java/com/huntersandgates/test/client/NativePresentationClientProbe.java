@@ -153,10 +153,11 @@ public final class NativePresentationClientProbe {
     public static String currentNativeTab(){
         return Minecraft.getInstance().screen instanceof HunterSocietyHubScreen screen ? screen.currentTab() : "";
     }
-    public static boolean otherTabReady(){
+    public static boolean otherTabReady(){return differentTabReady("hunters");}
+    public static boolean differentTabReady(String previous){
         if(!(Minecraft.getInstance().screen instanceof HunterSocietyHubScreen screen))return false;
         String tab=screen.currentTab();
-        if(tab.isBlank()||tab.equals("hunters"))return false;
+        if(tab.isBlank()||tab.equals(previous))return false;
         var snapshot=(CompoundTag)field(screen,"snapshot");
         return snapshot!=null&&snapshot.getString("tab").equals(tab);
     }

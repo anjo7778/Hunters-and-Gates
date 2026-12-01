@@ -72,6 +72,10 @@ class ClientEvidenceTests(unittest.TestCase):
                 "desktop framed roster keeps authenticated records",
                 "click native Home tab through transformed pointer coordinates",
                 "native tab click receives a different authorized view",
+                "open native operations through framed main tab", "native operations receives its authorized view",
+                "open native emergency through framed main tab", "native emergency receives its authorized view",
+                "open native market through framed main tab", "native market receives its authorized view",
+                "open native rankings through framed main tab", "native rankings receives its authorized view",
                 "return native page to tablet home through frame control",
                 "returned tablet still opens the authorized native roster",
                 "national rankings observe registered native identities", "registered native rank and skin survive actual reconnect",
@@ -201,7 +205,12 @@ class ClientEvidenceTests(unittest.TestCase):
                 ("native_registered_roster_full_size", False, 480, 270, 1.0)):
             self.result["screenshots"][name].update({"screen": "hunter_society_hub", "construct_kind": -2,
                 "page": "hunters", "registered_ranks": ["SS", "SSS", "EX", "X"],
-                "native_frame_drawn": framed, "native_frame_scale": scale, "gui_width": width, "gui_height": height})
+                "native_frame_drawn": framed, "native_frame_scale": scale, "gui_width": width, "gui_height": height,
+                "native_theme_surfaces": 20 if framed else 0, "native_theme_labels": 6 if framed else 0})
+        for name in ("home", "operations", "emergency", "market", "rankings"):
+            self.result["screenshots"]["native_tab_" + name].update({"screen": "hunter_society_hub",
+                "construct_kind": -2, "page": name, "native_frame_drawn": True, "native_frame_scale": 222/270,
+                "gui_width": 480, "gui_height": 270, "native_theme_surfaces": 12, "native_theme_labels": 4})
         self.result["screenshots"]["countries_registered_rankings"].update({"country_id": 4, "displayed_registered_rank": "X"})
         self.save()
 
@@ -212,6 +221,21 @@ class ClientEvidenceTests(unittest.TestCase):
         self.assertEqual(client.verify(self.evidence, "abc123")["status"], "passed")
         with self.assertRaisesRegex(ValueError, "current source"):
             client.verify(self.evidence, "different")
+
+    def test_native_tablet_palette_is_scoped_and_main_tabs_are_distinct(self):
+        good = deepcopy(self.result)
+        for name, field, value in (
+                ("native_registered_roster", "native_theme_surfaces", 0),
+                ("native_registered_roster_full_size", "native_theme_labels", 1),
+                ("native_tab_market", "native_theme_surfaces", -1),
+                ("native_tab_rankings", "page", "market")):
+            self.result = deepcopy(good)
+            self.result["screenshots"][name][field] = value
+            self.save()
+            with self.assertRaises(ValueError):
+                client.verify(self.evidence, "abc123")
+        self.result = good
+        self.save()
 
     def test_society_requires_actual_money_item_and_rejoin_evidence(self):
         good = deepcopy(self.result)

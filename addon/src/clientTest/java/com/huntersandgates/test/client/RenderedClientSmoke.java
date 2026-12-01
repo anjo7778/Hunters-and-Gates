@@ -689,6 +689,13 @@ public final class RenderedClientSmoke {
         serverAction("real survival-player ore break and native first-wave deaths", NativeOreTrialLiveProbe::mineAndDefeatSlimes);
         serverAwait("native delayed Orc wave and terminal completion", NativeOreTrialLiveProbe::awaitBoss);
         serverAwait("native return portal and finite mined deposit", NativeOreTrialLiveProbe::finishWhenPortalReady);
+        for(String rank:List.of("C","B","A","S")){
+            serverAction("ranked live "+rank+" begin", p -> NativeOreTrialLiveProbe.beginRank(p,rank));
+            serverAwait("ranked live "+rank+" native normal wave", NativeOreTrialLiveProbe::awaitNormals);
+            serverAction("ranked live "+rank+" survival mining and normal deaths", NativeOreTrialLiveProbe::mineAndDefeatNormals);
+            serverAwait("ranked live "+rank+" native terminal boss", NativeOreTrialLiveProbe::awaitBoss);
+            serverAwait("ranked live "+rank+" completion and return portal", NativeOreTrialLiveProbe::finishWhenPortalReady);
+        }
         action("render evidence complete", () -> {
             check(renderKinds.containsAll(Set.of(PowerConstructEntity.BONE, PowerConstructEntity.SWORD, PowerConstructEntity.BLASTER,
                             PowerConstructEntity.SPELL, PowerConstructEntity.SPELL_BEAM)),
@@ -1925,6 +1932,7 @@ public final class RenderedClientSmoke {
             evidence.put("phase6_gate_deposit", NativeGateDepositClientProbe.evidence());
             evidence.put("phase6_native_ore_trial", NativeOreTrialClientProbe.evidence());
             evidence.put("phase6_live_ore_trial", NativeOreTrialLiveProbe.evidence());
+            evidence.put("phase6_ranked_live_trials", NativeOreTrialLiveProbe.rankedEvidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) {
                 evidence.put("npc_combat", NativeSocietyClientProbe.combatEvidence());

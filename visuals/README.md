@@ -473,6 +473,35 @@ normal NeoForge startup determines whether the candidate works. Shader-active
 rendering and colored lighting remain pending; production pack and user
 settings remain unchanged.
 
+## V12 Indexed optional visual bundle
+
+`index_packs.py` records a deterministic SHA-256 inventory of each generated ZIP
+and every contained asset, the exact filenames, resource namespaces and counts,
+and opt-in status. The core profile contains the starter and three environment
+packs; the full profile contains those four plus the five reviewed compatibility
+packs. It rejects missing/stale HG ZIPs, unapproved namespaces, unsafe/duplicate
+archive members, conflicting asset ownership, unexpected pack format, resource
+filters/overlays and detached texture metadata. All entries default disabled.
+No donor JARs, shader ZIPs, user settings or installer are included.
+
+```text
+python visuals/index_packs.py dist/ --profile core
+python visuals/index_packs.py dist/full-visual-bundle/ --profile full
+python -m unittest discover -s visuals -p test_pack_index.py -v
+```
+
+The visual workflow builds and indexes the actual four core ZIPs twice.
+After the existing eight-pack native resource round-trip passes, the rendered
+client workflow assembles the eight exact fixture ZIPs with the validated
+starter into a single nine-pack artifact and writes the full index. The starter
+is independently validated; this is not evidence of a nine-pack simultaneous
+native reload. CI verification of the new assembly is pending. The index is
+an integrity/inventory receipt, not a publisher signature, compatibility claim
+or production delivery schema. A future Studio consumer must verify the
+trusted receipt and every downloaded ZIP before transactional installation,
+preserve unrelated pack selection/order and support explicit opt-in/rollback.
+No automatic enablement or managed Prism profile modification occurs here.
+
 ## Milestone gates
 
 - V1 data, starter masks and offline editor: implemented in this branch.

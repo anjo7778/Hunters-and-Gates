@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "assets": [
+    {
+      "id": "phase6/raw_argentite",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Silver_Ore_Chunk_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "7d01cd93bef150b855de95b4bbf23807e02808d4937183c91276a3c9e67c4653",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/raw_argentite.png",
+      "sha256": "b7639275263ea8320eca48656930ab44248a8ea14e5ef9f872da169abd8246e6",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain bundled source notice in addon; adapted from user-provided licensed archive.",
+      "purpose": "Phase 6 item icon prototype",
+      "modifications": [
+        "Crop 48px frame at (48,0,96,48)",
+        "Trim alpha, resize to fit 28px within 32px transparent canvas, quantize to 32 colors"
+      ]
+    },
+    {
+      "id": "phase6/argentite_ingot",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Iron_Ingot_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "77f65ad642411301284e28d4808328579a42ffd9f2be378bbf9a51b26cd2a63e",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/argentite_ingot.png",
+      "sha256": "aab2d18d36e45b4945aae83f50fb7690d25746965a664883c0f711fe17415ebc",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain bundled source notice in addon; adapted from user-provided licensed archive.",
+      "purpose": "Phase 6 item icon prototype",
+      "modifications": [
+        "Crop 48px frame at (48,0,96,48)",
+        "Trim alpha, resize to fit 28px within 32px transparent canvas, quantize to 32 colors"
+      ]
+    },
+    {
+      "id": "phase6/resonance_crystal",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Sapphire_Twins_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "c3ebc6504fab7c8d45d3006803f4b2885c90811ad2e3eea47016c3f75c3c921f",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/resonance_crystal.png",
+      "sha256": "b9580bcf100bbc02747c8ad527ff18108d5931f12cd0b18093efd9c28f7bf031",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain bundled source notice in addon; adapted from user-provided licensed archive.",
+      "purpose": "Phase 6 item icon prototype",
+      "modifications": [
+        "Crop 48px frame at (48,0,96,48)",
+        "Trim alpha, resize to fit 28px within 32px transparent canvas, quantize to 32 colors"
+      ]
+    },
+    {
+      "id": "phase6/argentite_sword",
+      "source": "Medieval Items",
+      "author": "Daniel Gruginski",
+      "source_path": "MedievalItems/Items/Icons/arming_sword.png",
+      "source_archive_sha256": "464a5d12a03dce08827ac870dbd35e25777f2deb6505f61092322ff952ba8226",
+      "original_sha256": "a270a065327f8fd1569a130674b899368c45a4b6b7f76188d0243a7c21c11073",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/argentite_sword.png",
+      "sha256": "2e43793a910c5cd648d5a0d259a02d8a0a3bbc02fcd092fad2a8b3672068eb67",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain bundled source notice in addon; adapted from user-provided licensed archive.",
+      "purpose": "Phase 6 item icon prototype",
+      "modifications": [
+        "Crop source alpha bounds (22,23,105,106)",
+        "Trim alpha, resize to fit 28px within 32px transparent canvas, quantize to 32 colors"
+      ]
+    }
+  ],
+  "generated_definitions": [
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/raw_argentite.json",
+      "sha256": "8b78f342301022c9da17175e7eeb47fe0b55f7d593a58f4585f8c4720f099347",
+      "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
+      "purpose": "Registered equipment prototype resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_ingot.json",
+      "sha256": "a40b2933a916f43f63c1e8c7b03f3d0e04483e1486bd7d30a4951cb41d2c55a6",
+      "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
+      "purpose": "Registered equipment prototype resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/resonance_crystal.json",
+      "sha256": "e47564c5dd0f0af7a731dea434fcdc1128630abbdc84de315b2c5dc9186e9242",
+      "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
+      "purpose": "Registered equipment prototype resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_sword.json",
+      "sha256": "f6a7fdd28de282999f92e6cd922a38f87ff656f05a4062d1eef6d0065d0fe596",
+      "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
+      "purpose": "Registered equipment prototype resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/blockstates/argentite_ore.json",
+      "sha256": "f80df46fc04aa4a0028e5482f7f9a17e541404c471627765445ab247a341d429",
+      "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
+      "purpose": "Registered equipment prototype resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/block/argentite_ore.json",
+      "sha256": "34b0b548bd6fd7cf0d69036a537321a19fa6276f0023153591773e850d5a8c58",
+      "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
+      "purpose": "Registered equipment prototype resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_ore.json",
+      "sha256": "31acffb8e473d85d8abc26841a938af0ed83ef9877d366832f5844e64f7dd256",
+      "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
+      "purpose": "Registered equipment prototype resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
+      "sha256": "a90a5ae51226938f9dc2e6c3610ca61c3dabcd3d71ae7da20eb581538b885db1",
+      "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
+      "purpose": "Registered equipment prototype resource mapping"
+    }
+  ]
+}

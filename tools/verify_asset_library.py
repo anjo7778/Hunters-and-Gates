@@ -8,7 +8,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "addon/src/main/resources/"
-NOTICES = {"FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
+NOTICES = {"Polyy Crystal and Ore Sprites": "Polyy-CC0.txt", "Medieval Items": "MedievalItems-CC0.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
 
 
 def verify(root=ROOT, jar=None):
@@ -16,9 +16,13 @@ def verify(root=ROOT, jar=None):
     manifest = json.loads((root / "asset-library/manifest.json").read_text(encoding="utf-8"))
     if manifest.get("schema") != 1 or not manifest.get("assets"):
         raise ValueError("Missing versioned asset manifest")
+    phase6_path = root / "asset-library/phase6-art.json"
+    phase6 = json.loads(phase6_path.read_text(encoding="utf-8")) if phase6_path.is_file() else {"schema": 1, "assets": [], "generated_definitions": []}
+    if phase6.get("schema") != 1 or not isinstance(phase6.get("assets"), list) or not isinstance(phase6.get("generated_definitions"), list):
+        raise ValueError("Invalid Phase 6 asset manifest")
     tracked = set()
     packaged = {}
-    for item in manifest["assets"]:
+    for item in manifest["assets"] + phase6["assets"]:
         path = item["path"]
         parts = PurePosixPath(path)
         if (parts.is_absolute() or "\\" in path or ":" in path or ".." in parts.parts
@@ -51,6 +55,23 @@ def verify(root=ROOT, jar=None):
         if not source_notice.is_file() or source_notice.read_bytes() != packed_notice.read_bytes():
             raise ValueError("License notice must be retained verbatim in the addon")
         packaged["META-INF/licenses/" + notice] = packed_notice.read_bytes()
+    # Phase 6 first-party JSON resource definitions are individually hash-pinned.
+    for item in phase6["generated_definitions"]:
+        path = item["path"]
+        relative = path.removeprefix(PREFIX + "assets/huntersgates/")
+        if not path.startswith(PREFIX + "assets/huntersgates/") or not re.fullmatch(r"(?:blockstates/argentite_ore|models/block/argentite_ore|models/item/(?:argentite_ore|raw_argentite|argentite_ingot|argentite_sword|resonance_crystal)|lang/en_us)\.json", relative) or path.lower() in tracked:
+            raise ValueError("Unsafe or duplicate Phase 6 definition")
+        if any(not isinstance(item.get(k), str) or not item[k].strip() for k in ("provenance", "purpose")):
+            raise ValueError("Incomplete Phase 6 definition provenance")
+        file = root / path
+        if file.is_symlink() or not file.is_file() or root not in file.resolve().parents or file.stat().st_size > 4_000_000:
+            raise ValueError("Missing or unsafe Phase 6 definition")
+        data = file.read_bytes()
+        if hashlib.sha256(data).hexdigest() != item.get("sha256"):
+            raise ValueError("Phase 6 definition integrity mismatch: " + path)
+        json.loads(data)
+        tracked.add(path.lower())
+        packaged[path.removeprefix(PREFIX)] = data
     for folder in (root / PREFIX / "assets/huntersgates", root / "asset-library/sources"):
         for file in folder.rglob("*"):
             if file.is_file() and file.name != "sounds.json" and file.relative_to(root).as_posix().lower() not in tracked:
@@ -60,7 +81,7 @@ def verify(root=ROOT, jar=None):
             for name, expected in packaged.items():
                 if archive.read(name) != expected:
                     raise ValueError("Packaged asset/notice differs from verified source: " + name)
-    return len(manifest["assets"])
+    return len(manifest["assets"]) + len(phase6["assets"]) + len(phase6["generated_definitions"])
 
 
 if __name__ == "__main__":

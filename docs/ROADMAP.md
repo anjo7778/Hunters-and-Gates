@@ -77,6 +77,46 @@ damage, health, mana, speed, defenses, equipment, summons and lingering effects,
 and cannot create healing/mana by toggling. Concealment is a separate information
 effect. Releasing the limiter during an eligible event disqualifies the entrant.
 
+## V. Resource packs and visual identity — parallel development track
+
+This track runs alongside gameplay and power development, not after the entire
+world is complete. The visuals branch is `development/visuals`. See
+[Visuals workspace and integration contract](../visuals/README.md).
+
+| Stage | Scope | Initial status |
+| --- | --- | --- |
+| V1 | Shared emissive/tintable material and effect profile contract | Data/asset starter; renderer pending |
+| V2 | Power Appearance Studio: presets, independent colors, per-player saved cosmetics | Sans standalone preview; game UI/network pending |
+| V3 | Power-specific beams, particles, trails and impact effects | Neutral Sans masks; runtime hookup pending |
+| V4 | Match ability effects to Codex's models, native animations and licensed sounds | Planned |
+| V5 | Gate visuals by rank and type, readable threat telegraphs | Planned |
+| V6 | Equipment materials, rarity effects and accessories | Planned |
+| V7 | Modern-world roads, architecture, shops and interiors | Planned |
+| V8 | Gate-world and dungeon environmental textures | Planned |
+| V9 | Visual polish and icons for the native SLR/SLS UI | Planned |
+| V10 | Verified third-party resource overrides | Planned |
+| V11 | Iris/shader/no-shader compatibility and optional lighting/bloom | Planned |
+| V12 | Low, Balanced, High and Cinematic presets; client/performance regression evidence | Planned |
+
+Sans is the reference implementation: classic, crimson/black, void, divine,
+frost and free custom colors. Independent skull material, eye, charge, beam
+core, beam glow, aura, bone material/glow, soul aura and shortcut trail colors.
+Changing colors is cosmetic only: native mana, cooldown, rank, skills, damage,
+awakening, and mechanical warning colors are unchanged. Dark materials use
+contrasting emissive accents, not an assumption that black emits light. No
+grinding or rank prerequisite for cosmetic colors. Preserve the existing
+SLR/SLS status and skill interfaces, and reuse the approved HD skin renderer.
+
+Core visual assets needed by abilities belong in the addon at integration time.
+Optional environment/compatibility packs remain separately installable.
+No third-party models, textures, sounds or binaries may be copied without an
+asset-level license/attribution check. Codex owns combat and animated assets;
+this track owns visual profile data, original effect textures, appearance UI,
+and client presentation. The main gameplay track owns simulation and progression.
+Use pull requests and a shared appearance adapter contract rather than
+concurrent edits to combat files. Compilation or a successful server boot does
+not prove effect rendering, shader compatibility or physical-input playability.
+
 ## Later power candidates — not part of the initial build
 
 Bloodcraft, spatial manipulation, marked teleportation, resonance, seals/wards and

@@ -360,7 +360,7 @@ world is complete. The visuals branch is `development/visuals`. See
 | V1 | Shared emissive/tintable material and effect profile contract | Data, cast snapshot API and shared renderer; native Sans integration verified |
 | V2 | Power Appearance Studio: presets, independent colors, per-player saved cosmetics | Standalone preview + native editor/save protocol verified in rendered client |
 | V3 | Power-specific beams, particles, trails and impact effects | Static/animated galleries and actual Sans beam/charge hookup verified |
-| V4 | Match ability effects to Codex's models, native animations and licensed sounds | FxUndertale model tint, Crimson beam, bone emission and Shortcut sync tests passed; Soul/eye pending |
+| V4 | Match ability effects to Codex's models, native animations and licensed sounds | FxUndertale model tint, Crimson beam, bone emission and Shortcut sync tests passed; soul echo implementation/testing added (V13); player-eye hook pending |
 | V5 | Gate visuals by rank and type, readable threat telegraphs | Base/Omega/stabilization galleries and read-only inspection verified; native gate hook pending |
 | V6 | Equipment materials, rarity effects and accessories | Catalog, UV material/emission, weapon sweep and preview automated tests passed; equipped hooks pending |
 | V7 | Modern-world roads, architecture, shops and interiors | Expanded city/interior pack native checks passed; managed delivery and city-provider integration pending |
@@ -368,7 +368,8 @@ world is complete. The visuals branch is `development/visuals`. See
 | V9 | Visual polish and icons for the native SLR/SLS UI | Original atlas, exact-JAR native resolver, packaging and actual equipped-window rendering tests passed; full skill-list navigation/human acceptance pending |
 | V10 | Verified third-party resource overrides | All eight optional packs passed native reload/restoration; Hunter Society mounting/protected resource checks verified; Dungeon Expansion entity atlases deliberately excluded |
 | V11 | Iris/shader/no-shader compatibility and optional lighting/bloom | Complementary/Photon immutable test pins audited; eight-pack shader-free baseline verified; isolated unmodified Iris/Sodium shader-off experiment added; shader-active tests pending |
-| V12 | Low, Balanced, High and Cinematic presets; client/performance regression evidence | Local shared-renderer quality preference implemented; performance tests pending |
+| V12 | Low, Balanced, High and Cinematic presets; client/performance regression evidence; indexed optional pack bundle | Local quality preference implemented; four-pack index validation passed; full bundle and performance tests pending |
+| V13 | Finish Sans cosmetic channels and owner-specific presentation | Short-lived, cast-snapshotted soul echo at successful Shortcut endpoints implemented with tests; native verification and player-eye layer pending |
 
 Sans is the reference implementation: classic, crimson/black, void, divine,
 frost and free custom colors. Independent skull material, eye, charge, beam

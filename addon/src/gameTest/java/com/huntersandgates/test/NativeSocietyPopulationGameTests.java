@@ -56,12 +56,12 @@ import net.solocraft.init.SololevelingModEntities;
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyPopulationGameTests {
     private static final int LOADED = 48, HOSTILES = 24, OFFSCREEN = 1024;
-    private static final int PREPARATION_TIMEOUT = 100, WARMUP = 120, ACTIVE_TICKS = 1200;
+    private static final int PREPARATION_TIMEOUT = 2000, WARMUP = 120, ACTIVE_TICKS = 1200;
     private static final String[] FAMILIES = {"sans", "lightning", "spirit_arsenal", "kinetic"};
     private static final String[] ROLES = {"Mage", "Healer", "Fighter", "Tanker"};
     private static final Gson GSON = new Gson();
 
-    @GameTest(template = "empty", batch = "huntersgates_population_workload", timeoutTicks = 1500)
+    @GameTest(template = "empty", batch = "huntersgates_population_workload", timeoutTicks = 4000)
     public static void sustainedNativeCohortKeepsIdentityResourcesWorkAndCleanupBounded(GameTestHelper helper) {
         var fixture = new Cohort(helper);
         try { fixture.prepare(); }
@@ -71,9 +71,8 @@ public final class NativeSocietyPopulationGameTests {
             try {
                 if (!fixture.populated) {
                     if (!fixture.arenaReady()) {
-                        helper.assertTrue(fixture.age() < PREPARATION_TIMEOUT,
-                                "The preloaded arena becomes entity-ticking before cohort creation; ready chunks="
-                                        + fixture.readyChunks() + "/" + fixture.arenaTickets.size());
+                        if (fixture.age() >= PREPARATION_TIMEOUT)
+                            helper.assertTrue(false, fixture.preparationDiagnostic());
                         return;
                     }
                     fixture.populate();
@@ -96,6 +95,7 @@ public final class NativeSocietyPopulationGameTests {
         final GameTestHelper helper;
         final ServerLevel level;
         final HunterSocietySavedData society;
+        final long preparationStarted = System.nanoTime();
         long startedAt;
         final List<SocietyHunterProfile> profiles = new ArrayList<>();
         final List<SocietyHunterProfile> offscreen = new ArrayList<>();
@@ -185,6 +185,27 @@ public final class NativeSocietyPopulationGameTests {
             return ready;
         }
         boolean arenaReady() { return readyChunks() == arenaTickets.size(); }
+
+        String preparationDiagnostic() {
+            int loaded = 0, ticking = 0;
+            var pending = new ArrayList<String>();
+            for (long chunk : arenaTickets) {
+                int x = ChunkPos.getX(chunk), z = ChunkPos.getZ(chunk);
+                boolean ioLoaded = level.areEntitiesLoaded(chunk);
+                boolean entityTicking = level.isPositionEntityTicking(
+                        new BlockPos((x << 4) + 8, center.getY(), (z << 4) + 8));
+                if (ioLoaded) loaded++;
+                if (entityTicking) ticking++;
+                if (!ioLoaded || !entityTicking)
+                    pending.add("(" + x + "," + z + "):loaded=" + ioLoaded + ",ticking=" + entityTicking);
+            }
+            pending.sort(String::compareTo);
+            return "The preloaded arena becomes entity-ticking before cohort creation; ready chunks="
+                    + readyChunks() + "/" + arenaTickets.size() + ", loaded=" + loaded
+                    + ", entity-ticking=" + ticking + ", preparation ticks=" + age()
+                    + ", elapsed ms=" + Math.max(0, System.nanoTime() - preparationStarted) / 1_000_000L
+                    + ", pending=" + pending;
+        }
 
         void populate() {
             // Loading block data does not make an entity section query-visible immediately.

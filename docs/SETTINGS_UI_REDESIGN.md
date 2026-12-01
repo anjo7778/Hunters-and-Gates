@@ -61,9 +61,33 @@ The updated native client fixture exercises dropdown selection, starting-power
 search and cancel, category selection, original permission/revision checks,
 and a GUI-scale-1 desktop capture named settings_mastery_wide. It restores
 GUI scale 2 and verifies that the draft stays intact. The evidence verifier
-requires the real desktop capture and its layout observations. The second
-revision still needs its own exact-source hosted build, native and rendered
-verification; first-revision results do not transfer automatically.
+requires the real desktop capture and its layout observations. The second revision was tested at head `1eb90541b9f8aea5a6019affbcb73c00b9c3941f`
+(PR integration `51a6f0fd37fde901df38aa3c0d6536d9e4e475a8`).
+[Workflow 46670791445](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46670791445)
+passed its build/unit/native GameTest job, but **failed the rendered-client gate**.
+The native EditBox notified its responder during cursor initialization, recursively
+re-entering ChoiceScreen.init and overflowing the stack. This prevented completion
+of the requested desktop capture; do not reuse a first-revision screenshot as proof.
+
+## Third revision: picker stability and original family icons
+
+- Keep the actual search EditBox, choice buttons and pagination controls alive
+  while filtering or paging. Initialize cursor/focus before binding the responder;
+  identical text notifications are ignored. Recalculate matches and update the
+  existing option slots, including active/visible state and tooltips, rather than
+  rebuilding the screen from its own search callback.
+- Render 74 original shaded 12x12 family glyphs from SettingsGlyphs, replacing
+  the previous category-level symbols. Preserve a safe fallback for an unknown
+  future family ID. The authored catalogue matches all 74 current IDs exactly;
+  no imported model, texture, new dependency or global resource override is used.
+- Regression coverage checks the glyph catalogue, unique artwork, alpha/size
+  validity and fallback, and exercises repeated native search edits, no-match
+  results, clearing, paging, selection and cancellation without replacing the
+  search field.
+- The third revision requires its own exact-source build and rendered-client
+  checks. The crash repair and artwork are source changes, not yet verified
+  in-game. Final visual fidelity and real desktop/compact captures remain
+  release acceptance requirements.
 
 Before merging, inspect the new desktop and compact screenshots, check
 readability, keyboard/mouse selection, scaling, overflow and reference fidelity,

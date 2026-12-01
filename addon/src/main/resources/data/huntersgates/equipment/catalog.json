@@ -67,7 +67,8 @@
           "blocks": 4
         }
       ],
-      "generation_evidence_run": 46761351325
+      "generation_evidence_run": 46761351325,
+      "live_acquisition_evidence_run": 46767780855
     },
     {
       "id": "mithril",
@@ -93,7 +94,8 @@
           "blocks": 6
         }
       ],
-      "generation_evidence_run": 46761351325
+      "generation_evidence_run": 46761351325,
+      "live_acquisition_evidence_run": 46767780855
     },
     {
       "id": "adamantite",
@@ -120,7 +122,8 @@
           "blocks": 6
         }
       ],
-      "generation_evidence_run": 46761351325
+      "generation_evidence_run": 46761351325,
+      "live_acquisition_evidence_run": 46767780855
     },
     {
       "id": "orichalcum",
@@ -147,7 +150,8 @@
           "blocks": 8
         }
       ],
-      "generation_evidence_run": 46761351325
+      "generation_evidence_run": 46761351325,
+      "live_acquisition_evidence_run": 46767780855
     },
     {
       "id": "aetherium",
@@ -169,7 +173,8 @@
           "blocks": 10
         }
       ],
-      "generation_evidence_run": 46761351325
+      "generation_evidence_run": 46761351325,
+      "live_acquisition_evidence_run": 46767780855
     },
     {
       "id": "abyssium",
@@ -1318,7 +1323,7 @@
       "rarity": "UNCOMMON",
       "status": "prototype_registered",
       "effects": [],
-      "acquisition": "native_d_trial_live_acquisition_verified",
+      "acquisition": "native_d_and_a_trials_live_acquisition_verified",
       "source_monster": "huntersgates:orc_warrior",
       "purpose": "resonance crystal catalyst"
     },
@@ -1329,7 +1334,7 @@
       "rarity": "RARE",
       "status": "prototype_registered",
       "effects": [],
-      "acquisition": "native_tracked_death_tested_a_trial_pending",
+      "acquisition": "native_a_trial_live_acquisition_verified",
       "source_monster": "huntersgates:young_dragon",
       "purpose": "flame crystal catalyst"
     }
@@ -1363,7 +1368,8 @@
         }
       ],
       "status": "native_generation_and_live_acquisition_verified",
-      "generation_evidence_run": 46761351325
+      "generation_evidence_run": 46761351325,
+      "live_acquisition_evidence_run": 46767780855
     },
     {
       "id": "huntersgates:mithril_crypt_trial",
@@ -1384,14 +1390,15 @@
           "count": 6
         }
       ],
-      "status": "native_generation_and_spawn_fit_verified_live_pending",
+      "status": "native_generation_and_live_acquisition_verified",
       "structure_size": [
         19,
         9,
         19
       ],
       "layout_status": "original_distinct_structure_native_generation_verified",
-      "generation_evidence_run": 46761351325
+      "generation_evidence_run": 46761351325,
+      "live_acquisition_evidence_run": 46767780855
     },
     {
       "id": "huntersgates:adamantite_vault_trial",
@@ -1412,14 +1419,15 @@
           "count": 8
         }
       ],
-      "status": "native_generation_and_spawn_fit_verified_live_pending",
+      "status": "native_generation_and_live_acquisition_verified",
       "structure_size": [
         23,
         11,
         21
       ],
       "layout_status": "original_distinct_structure_native_generation_verified",
-      "generation_evidence_run": 46761351325
+      "generation_evidence_run": 46761351325,
+      "live_acquisition_evidence_run": 46767780855
     },
     {
       "id": "huntersgates:orichalcum_den_trial",
@@ -1440,14 +1448,15 @@
           "count": 10
         }
       ],
-      "status": "native_generation_and_spawn_fit_verified_live_pending",
+      "status": "native_generation_and_live_acquisition_verified",
       "structure_size": [
         27,
         15,
         25
       ],
       "layout_status": "original_distinct_structure_native_generation_verified",
-      "generation_evidence_run": 46761351325
+      "generation_evidence_run": 46761351325,
+      "live_acquisition_evidence_run": 46767780855
     },
     {
       "id": "huntersgates:aetherium_vault_trial",
@@ -1468,14 +1477,15 @@
           "count": 10
         }
       ],
-      "status": "native_generation_and_spawn_fit_verified_live_pending",
+      "status": "native_generation_and_live_acquisition_verified",
       "structure_size": [
         29,
         13,
         27
       ],
       "layout_status": "original_distinct_structure_native_generation_verified",
-      "generation_evidence_run": 46761351325
+      "generation_evidence_run": 46761351325,
+      "live_acquisition_evidence_run": 46767780855
     }
   ]
 }

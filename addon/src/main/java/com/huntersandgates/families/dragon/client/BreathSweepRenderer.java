@@ -16,23 +16,28 @@ public final class BreathSweepRenderer extends EntityRenderer<BreathSweepControl
     @Override public void render(BreathSweepController breath, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
         double age = breath.phaseAge()+partial;
         if (age < 12) {
-            FamilyGeometry.sprite(pose,buffers,Vec3.ZERO,"flame_01",0xff8b36,.9f,.28f+(float)age*.035f,(float)age*7);
+            float charge=.24f+(float)age*.018f;
+            FamilyGeometry.animatedFlame(pose,buffers,new Vec3(0,-charge*.6,0),charge,charge*1.7f,0xffffff);
+            FamilyGeometry.sprite(pose,buffers,Vec3.ZERO,"flame_01",0xffb14d,1,.4f+(float)age*.025f,(float)age*7);
             FamilyRenderAudit.drawn(breath.sourceAbility(),breath.sourceFamily(),"dragon_breath_charge");
             return;
         }
         Vec3 end = breath.beam();
         plume(pose,buffers,end,age);
-        for (int i=0;i<6;i++) {
-            double t=(i+(age*.09)%1)/6;
-            FamilyGeometry.sprite(pose,buffers,end.scale(t),"flame_01",i%2==0?0xffb14d:0xff7141,.7f,.45f+(float)t*.55f,(float)age*5+i*60);
+        for (int i=0;i<14;i++) {
+            double t=(i+(age*.09)%1)/14;
+            float width=.3f+(float)Math.sin(Math.PI*t)*.18f;
+            Vec3 at=end.scale(t).add(0,-width*.65,0);
+            FamilyGeometry.animatedFlame(pose,buffers,at,width,width*1.8f,0xffffff);
+            if(i%3==0)FamilyGeometry.sprite(pose,buffers,end.scale(t),"flame_01",0xffb14d,.9f,width*1.6f,(float)age*5+i*60);
         }
         FamilyRenderAudit.drawn(breath.sourceAbility(),breath.sourceFamily(),"dragon_breath_firing");
     }
     private static void plume(PoseStack pose,MultiBufferSource buffers,Vec3 end,double age) {
         if(end.lengthSqr()<.04)return;
         Vec3 direction=end.normalize(),side=direction.cross(Math.abs(direction.y)>.9?new Vec3(1,0,0):new Vec3(0,1,0)).normalize();
-        Vec3 up=direction.cross(side).normalize();var vertices=buffers.getBuffer(RenderType.lightning());
-        int[] colors={0xe64c21,0xffa833,0xffda68};float[] alpha={.42f,.58f,.68f};
+        Vec3 up=direction.cross(side).normalize();var vertices=buffers.getBuffer(RenderType.debugQuads());
+        int[] colors={0xe64c21,0xffa833,0xffda68};float[] alpha={.65f,.8f,.85f};
         // Three narrow turbulent ribbons, tapering at the real clipped endpoint.
         // No shared beam helper's white core and no extra world entities.
         for(int band=0;band<3;band++)for(int segment=0;segment<12;segment++) {

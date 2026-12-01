@@ -15,17 +15,19 @@ import net.solocraft.entity.HunterEntity;
 public final class FamilyExecution {
     private final LivingEntity actor;private final PowerEngine.StepLease lease;private final FamilyModuleRegistry.Entry entry;
     FamilyExecution(LivingEntity actor,PowerEngine.StepLease lease,FamilyModuleRegistry.Entry entry){this.actor=actor;this.lease=lease;this.entry=entry;}
-    FamilyExecution forController(LeasedFamilyController controller){
-        var scoped=lease.narrow(actor,controller::liveSource);
+    FamilyExecution forController(LeasedFamilyController controller,com.huntersandgates.power.NativeCastCommits.Funding token){
+        var scoped=token==null?lease.narrow(actor,controller::liveSource):lease.narrowFunded(actor,controller::liveSource,token);
         return scoped==null?null:new FamilyExecution(actor,scoped,entry);
     }
     public LivingEntity actor(){return actor;}public ServerLevel level(){return (ServerLevel)actor.level();}
     public PowerEngine.StepLease lease(){return lease;}public PowerCatalog.Step step(){return lease.step();}
     public String abilityId(){return lease.abilityId();}public String family(){return entry.family();}public FamilyModule.Limits limits(){return entry.handler().limits();}
     public boolean valid(){return lease.valid(actor)&&!PowerOperations.suppressed(actor);}
-    public List<LivingEntity> hostiles(double range,int limit){return valid()&&Double.isFinite(range)&&range>0?PowerTargets.hostiles(actor,Math.min(limits().range(),range),Math.max(1,Math.min(16,limit))):List.of();}
-    public List<LivingEntity> allies(double range){return valid()&&Double.isFinite(range)&&range>=0?PowerTargets.allies(actor,Math.min(limits().range(),range)):List.of();}
-    public boolean loaded(AABB body){return body!=null&&valid()&&body.getXsize()<=limits().range()*2&&body.getYsize()<=limits().range()*2&&body.getZsize()<=limits().range()*2
+    /** Pure plan/geometry checks only. This does not grant an effect lease or native activation. */
+    public boolean planningValid(){return lease.planningValid(actor)&&!PowerOperations.suppressed(actor);}
+    public List<LivingEntity> hostiles(double range,int limit){return planningValid()&&Double.isFinite(range)&&range>0?PowerTargets.hostiles(actor,Math.min(limits().range(),range),Math.max(1,Math.min(16,limit))):List.of();}
+    public List<LivingEntity> allies(double range){return planningValid()&&Double.isFinite(range)&&range>=0?PowerTargets.allies(actor,Math.min(limits().range(),range)):List.of();}
+    public boolean loaded(AABB body){return body!=null&&planningValid()&&body.getXsize()<=limits().range()*2&&body.getYsize()<=limits().range()*2&&body.getZsize()<=limits().range()*2
             &&body.getCenter().distanceToSqr(actor.position())<=limits().range()*limits().range()
             &&PowerCombat.isLoadedAndUnobstructed(level(),actor,body);}
     public boolean hit(LivingEntity target,double baseDamage){
@@ -48,7 +50,13 @@ public final class FamilyExecution {
                 &&PowerTargets.safeTeleport(actor,destination,lease);
     }
     public boolean upkeep(AutomationControls controls){return valid()&&entry.handler().nativeUpkeep()&&PowerSustain.spend(actor,lease,controls);}
+    public boolean status(LivingEntity target,net.minecraft.world.effect.MobEffectInstance effect){
+        return valid()&&FamilyModules.permitsStatus(actor,target,effect,lease)&&PowerRuntime.applyStatus(actor,target,effect,lease);
+    }
+    /** Release this exact source even after revocation; never removes another lease's contribution. */
+    public PowerRuntime.StatusRelease releaseStatuses(){return PowerRuntime.releaseStatuses(actor,lease);}
     public boolean spawn(LeasedFamilyController controller){return FamilyConstructs.spawn(this,controller);}
+    public boolean spawnFunded(LeasedFamilyController controller){return FamilyConstructs.spawnFunded(this,controller);}
     public PowerEffectEntity effect(int style,Vec3 origin,Vec3 end,float radius,int ticks){
         if(!valid()||!Float.isFinite(radius)||radius<=0||radius>limits().range()||style<0||style>PowerEffectEntity.SOUL_STATE||ticks<1||ticks>limits().durationTicks()||origin.distanceToSqr(actor.position())>limits().range()*limits().range()
                 ||end.distanceToSqr(actor.position())>limits().range()*limits().range())return null;

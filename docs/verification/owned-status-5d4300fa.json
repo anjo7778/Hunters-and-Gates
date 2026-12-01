@@ -1,0 +1,103 @@
+{
+  "base_commit": "9c697ecf96946fcf3a509bb56fd549d3d60f6103",
+  "branch": "feature/family-owned-status",
+  "canonical_scope": "8 native-tested Java files plus acceptance documentation updated after proof",
+  "client_or_installation_changes": false,
+  "disposable_proof": {
+    "absent_native": {
+      "log_sha256": "18ad1fb69301d2f7ee507a40abab645b5f1e7cd2d7edc741419f9baa78a8e72a",
+      "tests": 258
+    },
+    "full_native": {
+      "log_sha256": "c8317ff837c0b60973b248940ddf2a8a1da675493278e62e7284f823abc57f07",
+      "tests": 460
+    },
+    "same_canonical_files": true,
+    "source_manifest_sha256": "9786a6463720f39f91850b1c4f91e01dfcb5c4aa2cd05cc7060961802b59e621"
+  },
+  "gates": {
+    "absent1": {
+      "canonical_ash_cases_passed": 3,
+      "log_sha256": "66e06a20304915c4095d414d17da366ebd7cf12e93a24334ddfb4fe610ab18a1",
+      "native_observation_cases_passed": 10,
+      "native_tests": 251,
+      "source_manifest_sha256": "0070fb2b6eaf34145b20b93aec67a9fdac0a29da1e50e9ffacedef5e329de368",
+      "tasks": [
+        "-PwithoutSociety=true",
+        "runGameTestServer"
+      ]
+    },
+    "build1": {
+      "log_sha256": "e7a851acb7ade3059dbd74ed395ec76c1d84115006228ea773563a123ed18e32",
+      "source_manifest_sha256": "0070fb2b6eaf34145b20b93aec67a9fdac0a29da1e50e9ffacedef5e329de368",
+      "tasks": [
+        "build"
+      ]
+    },
+    "compile1": {
+      "log_sha256": "a0c728675b4b62737535ae4dcb8853fd7213a3d33ca490699305e56eec2ffb8f",
+      "source_manifest_sha256": "0070fb2b6eaf34145b20b93aec67a9fdac0a29da1e50e9ffacedef5e329de368",
+      "tasks": [
+        "compileJava",
+        "compileTestJava",
+        "compileGameTestJava",
+        "compileClientTestJava",
+        "test"
+      ]
+    },
+    "full1": {
+      "canonical_ash_cases_passed": 3,
+      "log_sha256": "df051bc72df1bcaee2c2a7938c5f447cd41ed404961a42fea084557dcc0cae7e",
+      "native_observation_cases_passed": 12,
+      "native_tests": 453,
+      "source_manifest_sha256": "0070fb2b6eaf34145b20b93aec67a9fdac0a29da1e50e9ffacedef5e329de368",
+      "tasks": [
+        "runGameTestServer"
+      ]
+    }
+  },
+  "jar_sanity": {
+    "artifacts": [
+      {
+        "name": "huntersgates-0.6.0-alpha.1.jar",
+        "sha256": "45c497a33abfdbc410975d5e384c10e87faffdc74b1a6804b7e52b75552750e9",
+        "size": 2815631
+      }
+    ],
+    "catalogue": "exact279 baseline",
+    "fake_fixture_classes": 0,
+    "nested_mod_jars": 0,
+    "passed": true
+  },
+  "jvm": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 207
+  },
+  "production_abilities": 279,
+  "runtime_canonical_lf_sha256": {
+    "addon/src/gameTest/java/com/huntersandgates/test/OwnedStatusReentrancyGameTests.java": "614e6684aa2d16bca2ab03ea53b0fe46dc2e751733d955338acbb68da05d552a",
+    "addon/src/main/java/com/huntersandgates/platform/PowerRuntime.java": "6bf30b716d866019a4158e1e5e7af34b1ea3c490733a5ae766016b55f827ea7f",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/FamilyExecution.java": "c6f50cbdfba630af9299a526f7708c969ee730ad77002350bc52146840b56876",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/FamilyModule.java": "60374c9718fbb10b0ddaf7a9ef8b34681a2df8ffd47b0d1c0a56f2a7937e3f14",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/FamilyModuleRegistry.java": "c5954d408f418962358834406618aca8a4549e51ef025460b9776891c8c8439d",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/FamilyModules.java": "45fe5e59413f649652bcc33b25265348da3223a3b34de910014cab013b2b52d8",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/StatusRule.java": "97874a987732452491fb93e75450bad91144d2ea3a744436b105224d25dc29f1",
+    "addon/src/test/java/com/huntersandgates/platform/extensions/StatusRuleTest.java": "f5c2293bc6c087595d5ba152819325fc6b669e6811bdffdf5d30ef3477c39fec",
+    "docs/POWER_FAMILY_EXTENSION_API.md": "d6d6deb31fccfae83e69cbd41558daa833dbc10589e6c43e8595ed0cd16840ee"
+  },
+  "scope": [
+    "finite declared status capabilities",
+    "precise source lifecycle",
+    "foreign contribution and native veto handling"
+  ],
+  "separate_work": [
+    "paid admission and funding",
+    "recovery",
+    "Authority",
+    "permanent veto across logout/save",
+    "rendered acceptance"
+  ],
+  "source_commit": "5d4300fa1f27de1916a7777f8c5c53c283a5f355"
+}

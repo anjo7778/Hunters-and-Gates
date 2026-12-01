@@ -1,0 +1,80 @@
+[
+  {
+    "id": "water_ready_status_self",
+    "family": "water",
+    "name": "Hunter Water Status Contract Self",
+    "summary": "Disposable declared-status native contract proof.",
+    "detail": "Synthetic canonical family extension proving source-owned status admission; not Water release content or visual acceptance.",
+    "color": "AQUA",
+    "cost": "LOW",
+    "cooldown_ticks": 120,
+    "tier": "awakening",
+    "operators": [
+      {
+        "type": "extension",
+        "handler": "water:status_undeclared",
+        "recipient": "self",
+        "effect": "minecraft:speed",
+        "amplifier": 0,
+        "duration_ticks": 80,
+        "range": 8
+      },
+      {
+        "type": "extension",
+        "handler": "water:status_self",
+        "recipient": "self",
+        "effect": "minecraft:speed",
+        "amplifier": 0,
+        "duration_ticks": 80,
+        "range": 8
+      }
+    ],
+    "npc_mastery": "beginner"
+  },
+  {
+    "id": "water_ready_status_ally",
+    "family": "water",
+    "name": "Hunter Water Status Contract Ally",
+    "summary": "Disposable declared-status native contract proof.",
+    "detail": "Synthetic canonical family extension proving source-owned status admission; not Water release content or visual acceptance.",
+    "color": "AQUA",
+    "cost": "LOW",
+    "cooldown_ticks": 120,
+    "tier": "awakening",
+    "operators": [
+      {
+        "type": "extension",
+        "handler": "water:status_ally",
+        "recipient": "ally",
+        "effect": "minecraft:speed",
+        "amplifier": 0,
+        "duration_ticks": 80,
+        "range": 8
+      }
+    ],
+    "npc_mastery": "beginner"
+  },
+  {
+    "id": "water_ready_status_hostile",
+    "family": "water",
+    "name": "Hunter Water Status Contract Hostile",
+    "summary": "Disposable declared-status native contract proof.",
+    "detail": "Synthetic canonical family extension proving source-owned status admission; not Water release content or visual acceptance.",
+    "color": "AQUA",
+    "cost": "LOW",
+    "cooldown_ticks": 120,
+    "tier": "awakening",
+    "operators": [
+      {
+        "type": "extension",
+        "handler": "water:status_hostile",
+        "recipient": "hostile",
+        "effect": "minecraft:slowness",
+        "amplifier": 0,
+        "duration_ticks": 80,
+        "range": 8
+      }
+    ],
+    "npc_mastery": "beginner"
+  }
+]

@@ -289,23 +289,22 @@ public final class SocietyScreen extends Screen {
                     &&(font.width(card.title())>titleWidth||rankWidth>0&&font.width(card.rank())>rankWidth-8))
                 hoveredRowTitle=Component.literal(row.title());
             graphics.fill(x+7,y+30,x+rowWidth-7,y+31,CivicStyle.EDGE);
-            int lineY = y + DESCRIPTION_TOP;
-            for(int i=0;i<description.size();i++){
-                graphics.drawString(font,description.get(i),x+7,lineY,i<emphasizedLines?CivicTheme.TEXT:CivicTheme.MUTED,false);
-                lineY+=font.lineHeight+1;
-            }
             int cols=Math.min(actionColumns,Math.max(1,actions.size()));
             int buttonWidth=Math.min(142,(rowWidth-14-4*(cols-1))/cols);
             int buttonRows=(actions.size()+cols-1)/cols;
-            if(buttonRows>0){
-                int separator=y+rowHeight-8-buttonRows*(ACTION_HEIGHT+4);
-                graphics.fill(x+7,separator,x+rowWidth-7,separator+1,CivicStyle.EDGE);
-            }
+            // Actions must not depend on the longest description elsewhere
+            // in the page. Place them immediately under the record heading.
             for(int i=0;i<actions.size();i++){
                 var action=actions.get(i);
                 action.setX(x+7+(i%cols)*(buttonWidth+4));
-                action.setY(y+rowHeight-4-buttonRows*(ACTION_HEIGHT+4)+(i/cols)*(ACTION_HEIGHT+4));
+                action.setY(y+DESCRIPTION_TOP+(i/cols)*(ACTION_HEIGHT+4));
                 action.setWidth(buttonWidth);action.render(graphics,mouseX,mouseY,partialTick);
+            }
+            int lineY=y+DESCRIPTION_TOP+buttonRows*(ACTION_HEIGHT+4)+(buttonRows>0?4:0);
+            if(buttonRows>0)graphics.fill(x+7,lineY-3,x+rowWidth-7,lineY-2,CivicStyle.EDGE);
+            for(int i=0;i<description.size();i++){
+                graphics.drawString(font,description.get(i),x+7,lineY,i<emphasizedLines?CivicTheme.TEXT:CivicTheme.MUTED,false);
+                lineY+=font.lineHeight+1;
             }
         }
         @Override public List<? extends GuiEventListener> children() { return actions; }

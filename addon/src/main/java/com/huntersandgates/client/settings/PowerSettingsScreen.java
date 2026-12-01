@@ -66,6 +66,15 @@ public final class PowerSettingsScreen extends Screen {
     private Button apply;
     private Button reload;
     private Button countries;
+    private SettingsLayout layout;
+    private String category = "";
+    private String selectedFamily = "sans";
+    private int visibleFamilies;
+    private Button categoryButton, inspectorAccess, inspectorMastery, inspectorCap, inspectorNpc;
+    private PowerPolicy oddsPolicy;
+    private Map<String, Double> playerOdds = Map.of(), npcOdds = Map.of();
+    private static final int TEXT = 0xFFE8EFF8, MUTED = 0xFFA9B9CC, BLUE = 0xFF82CFFF;
+    private static final int GOLD = 0xFFFFC477, EDGE = 0xFF536980;
 
     private PowerSettingsScreen(Screen parent, PowerPolicy initial, Consumer<PowerPolicy> creationCommit) {
         super(Component.literal(PowerSettingsClient.ENTRY_LABEL));
@@ -96,60 +105,85 @@ public final class PowerSettingsScreen extends Screen {
 
     @Override
     protected void init() {
-        int contentWidth = Math.min(680, width - 24), left = (width - contentWidth) / 2;
-        int tabCount = isCreationDraft() ? 4 : 5;
-        int tabWidth = (contentWidth - 4 * (tabCount - 1)) / tabCount;
+        layout = new SettingsLayout(width, height, isCreationDraft(), legacyUniqueBlocked);
+        list = null;
+        apply = reload = countries = null;
+        categoryButton = inspectorAccess = inspectorMastery = inspectorCap = inspectorNpc = null;
         for (Page choice : Page.values()) {
-            var button = Button.builder(Component.literal(choice.title), ignored -> {
-                page = choice;
-                query = "";
-                rebuildWidgets();
-            }).bounds(left + choice.ordinal() * (tabWidth + 4), 40, tabWidth, 20).build();
+            ChromeButton button = navigation(choice.title, choice.ordinal(), () -> {
+                page = choice; query = ""; category = ""; rebuildWidgets();
+            });
+            button.selected = choice == page;
             button.active = choice != page;
-            addRenderableWidget(button);
         }
-        countries = addRenderableWidget(Button.builder(Component.literal(CountryClient.ENTRY_LABEL), ignored -> {
+        countries = navigation(CountryClient.ENTRY_LABEL, 3, () -> {
             if (isCreationDraft() && parent instanceof CreateWorldScreen world) CountryClient.openCreation(this, world);
             else CountryClient.openWorld(this);
-        }).bounds(left + 3 * (tabWidth + 4), 40, tabWidth, 20).build());
-        if (!isCreationDraft()) {
-            addRenderableWidget(Button.builder(Component.literal("Hunter society"), ignored -> SocietyClient.open(this))
-                    .bounds(left + 4 * (tabWidth + 4), 40, tabWidth, 20).build());
-        }
+        });
+        if (!isCreationDraft()) navigation("Hunter society", 4, () -> SocietyClient.open(this));
+        int x = layout.bodyX + 7, inner = layout.bodyWidth - 14;
+        int filterWidth = Math.min(116, Math.max(68, inner / 3));
         String viewLabel = page == Page.AWAKENING ? (familyOdds ? "Family weights" : "Rarity pools")
                 : showPlanned ? "All families" : "Implemented only";
-        addRenderableWidget(Button.builder(Component.literal(viewLabel), ignored -> {
-            if (page == Page.AWAKENING) familyOdds = !familyOdds;
-            else showPlanned = !showPlanned;
+        addRenderableWidget(new ChromeButton(viewLabel, () -> {
+            if (page == Page.AWAKENING) familyOdds = !familyOdds; else showPlanned = !showPlanned;
             rebuildWidgets();
-        }).bounds(left, 84, 132, 20).build());
-        var search = new EditBox(font, left + 138, 84, contentWidth - 138, 20, Component.literal("Find family or category"));
+        }, x, layout.filterY, filterWidth, 20));
+        categoryButton = addRenderableWidget(new ChromeButton(category.isEmpty() ? "All categories" : wordsCategory(category),
+                this::cycleCategory, x + inner - filterWidth, layout.filterY, filterWidth, 20));
+        categoryButton.active = browsing();
+        categoryButton.setTooltip(Tooltip.create(Component.literal("Click to cycle categories. Search also matches category names.")));
+        var search = new EditBox(font, x + filterWidth + 4, layout.filterY + 1,
+                Math.max(1, inner - 2 * filterWidth - 8), 18, Component.literal("Find family or category"));
         search.setMaxLength(80);
-        search.setHint(Component.literal("Find family or category"));
+        search.setHint(Component.literal("Search families"));
         search.setValue(query);
-        search.active = page != Page.AWAKENING || familyOdds;
-        search.setResponder(value -> { query = value; repopulate(); });
+        search.active = browsing();
+        search.setTooltip(Tooltip.create(Component.literal("Find family or category by name, ID or category")));
+        search.setResponder(value -> { query = value; if (list != null) list.setScrollAmount(0); repopulate(); });
         addRenderableWidget(search);
-
-        list = addRenderableWidget(new RuleList(contentWidth, Math.max(36, height - 170), 110));
-        list.setX(left);
-        repopulate();
-
-        int footerWidth = Math.min(510, width - 24), footerLeft = (width - footerWidth) / 2;
+        list = addRenderableWidget(new RuleList(layout.bodyWidth - 12, layout.listBottom - layout.listTop, layout.listTop));
+        list.setX(layout.bodyX + 6);
+        if (layout.wide) {
+            int ix = layout.detailX + 8, w = layout.detailWidth - 16, y = layout.bodyTop + 92;
+            inspectorAccess = addRenderableWidget(new ChromeButton("Access", this::editAccess, ix, y, w, 20));
+            inspectorMastery = addRenderableWidget(new ChromeButton("Mastery", () -> editMastery(false), ix, y + 24, w, 20));
+            inspectorCap = addRenderableWidget(new ChromeButton("Stage", () -> editMastery(true), ix, y + 48, w, 20));
+            inspectorNpc = addRenderableWidget(new ChromeButton("NPC opt-in", this::editNpc, ix, y + 72, w, 20));
+        }
+        int footerWidth = Math.min(530, width - 24), footerLeft = (width - footerWidth) / 2;
         int buttonWidth = (footerWidth - 8) / 3;
-        apply = addRenderableWidget(Button.builder(Component.literal(isCreationDraft() ? "Use for this world" : "Apply changes"),
-                ignored -> applyDraft()).bounds(footerLeft, height - 25, buttonWidth, 20).build());
-        reload = addRenderableWidget(Button.builder(Component.literal(isCreationDraft() ? "Revert changes" : "Reload current"), ignored -> {
+        apply = addRenderableWidget(new ChromeButton(isCreationDraft() ? "Use for this world" : "Apply changes",
+                this::applyDraft, footerLeft, layout.footerY, buttonWidth, 20));
+        reload = addRenderableWidget(new ChromeButton(isCreationDraft() ? "Revert changes" : "Reload current", () -> {
             if (isCreationDraft()) { draft = baseline; message = "Unapplied changes reverted."; rebuildWidgets(); }
             else PowerSettingsClient.read(this);
-        }).bounds(footerLeft + buttonWidth + 4, height - 25, buttonWidth, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Done"), ignored -> onClose())
-                .bounds(footerLeft + (buttonWidth + 4) * 2, height - 25, buttonWidth, 20).build());
-        updateButtons();
-        if (!isCreationDraft() && !requested) {
-            requested = true;
-            PowerSettingsClient.read(this);
-        }
+        }, footerLeft + buttonWidth + 4, layout.footerY, buttonWidth, 20));
+        addRenderableWidget(new ChromeButton("Done", this::onClose, footerLeft + (buttonWidth + 4) * 2, layout.footerY, buttonWidth, 20));
+        repopulate(); updateButtons();
+        if (!isCreationDraft() && !requested) { requested = true; PowerSettingsClient.read(this); }
+    }
+
+    private ChromeButton navigation(String label, int index, Runnable action) {
+        ChromeButton button = new ChromeButton(label, action, layout.navX(index), layout.navY(index),
+                layout.navButtonWidth(index), layout.navButtonHeight());
+        button.navigation = true;
+        return addRenderableWidget(button);
+    }
+
+    private boolean browsing() { return page != Page.AWAKENING || familyOdds; }
+    public String selectedFamily() { return selectedFamily; }
+    public int visibleFamilyCount() { return visibleFamilies; }
+    private FamilyInfo selectedInfo() {
+        return catalog.stream().filter(info -> info.id().equals(selectedFamily)).findFirst().orElse(null);
+    }
+    private void cycleCategory() {
+        var choices = new ArrayList<String>();
+        choices.add("");
+        catalog.stream().map(FamilyInfo::category).distinct().sorted().forEach(choices::add);
+        category = choices.get((choices.indexOf(category) + 1) % choices.size());
+        categoryButton.setMessage(Component.literal(category.isEmpty() ? "All categories" : wordsCategory(category)));
+        list.setScrollAmount(0); repopulate();
     }
 
     void waiting(long id, String text) {
@@ -167,6 +201,7 @@ public final class PowerSettingsScreen extends Screen {
         canEdit = reply.canEdit();
         legacyUniqueBlocked = reply.legacyUniqueBlocked();
         holders = reply.holders();
+        oddsPolicy = null;
         catalog = reply.catalog();
         notice = reply.notice();
         resultStatus = reply.status();
@@ -207,6 +242,7 @@ public final class PowerSettingsScreen extends Screen {
         if (apply != null) apply.active = editable() && !conflict && !draft.equals(baseline);
         if (reload != null) reload.active = !pending && (isCreationDraft() ? draft != null && !draft.equals(baseline) : true);
         if (countries != null) countries.active = !pending;
+        updateInspector();
     }
 
     @Override
@@ -226,47 +262,189 @@ public final class PowerSettingsScreen extends Screen {
     public void onClose() { minecraft.setScreen(parent); }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, title, width / 2, 10, 0xFFFFFF);
+    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        int titleWidth = Math.min(layout.width, Math.max(220, font.width(title) + 40));
+        frame(g, (width - titleWidth) / 2, 5, titleWidth, 20, 0xFF48566A, 0xFF1C2736, 0xFFB4C5D5, true);
+        g.drawCenteredString(font, title, width / 2, 11, TEXT);
         String state = isCreationDraft() ? "New world setup" : revision < 0 ? "Requesting server settings"
                 : (canEdit ? "World owner" : "Read-only: world-owner editing") + "  |  Revision " + revision;
         if (draft != null && !draft.equals(baseline)) state += "  |  Unapplied changes";
-        graphics.drawCenteredString(font, state, width / 2, 25, 0xB7C5D6);
-        graphics.drawCenteredString(font, font.plainSubstrByWidth(page.description, width - 20), width / 2, 67, 0xC9D0D8);
+        g.drawCenteredString(font, clipped(state, width - 16), width / 2, 28, MUTED);
+        if (layout.wide) {
+            frame(g, layout.left, layout.bodyTop, layout.navWidth, layout.bottom - layout.bodyTop, 0xF92C3849, 0xF9111926, EDGE, true);
+            line(g, "WORLD SETTINGS", layout.left + 8, layout.bodyTop + 10, layout.navWidth - 16, BLUE);
+            if (layout.bottom - layout.navY(4) > 78) {
+                int x = layout.left + layout.navWidth / 2, y = layout.bottom - 38;
+                g.fill(x - 20, y + 22, x + 20, y + 25, 0xFF26364D);
+                frame(g, x - 11, y - 5, 22, 28, 0xFF202443, 0xFF482C79, 0xFF8871C4, true);
+                g.fillGradient(x - 7, y, x + 7, y + 18, 0xFFB490FF, 0xFF55329B);
+            }
+        }
+        frame(g, layout.bodyX, layout.bodyTop, layout.bodyWidth, layout.bottom - layout.bodyTop, 0xFC243346, 0xFC111C2A, EDGE, true);
+        line(g, page.title, layout.bodyX + 9, layout.bodyTop + 6, layout.bodyWidth - 18, TEXT);
+        if (layout.description) line(g, page.description, layout.bodyX + 9, layout.bodyTop + 17, layout.bodyWidth - 18, MUTED);
+        if (layout.banner) {
+            frame(g, layout.bodyX + 7, layout.bannerY, layout.bodyWidth - 14, 27, 0xFF28455E, 0xFF172C40, 0xFF517FA5, false);
+            line(g, "Unique claims paused in this upgraded world", layout.bodyX + 12, layout.bannerY + 4, layout.bodyWidth - 24, BLUE);
+            line(g, "Old holders not fully indexed; existing powers kept.", layout.bodyX + 12, layout.bannerY + 15, layout.bodyWidth - 24, TEXT);
+        }
+        if (layout.summary && draft != null) renderSummary(g);
+        if (layout.wide) renderInspector(g);
+        super.render(g, mouseX, mouseY, partialTick);
         var lines = font.split(Component.literal(message == null ? "" : message), width - 24);
-        for (int i = 0; i < Math.min(2, lines.size()); i++) graphics.drawString(font, lines.get(i), 12, height - 52 + i * 10,
-                conflict || resultStatus.equals("invalid") ? 0xFFC477 : 0xB7C5D6, false);
+        for (int i = 0; i < Math.min(2, lines.size()); i++) g.drawString(font, lines.get(i), 12, height - 45 + i * 10,
+                conflict || resultStatus.equals("invalid") ? GOLD : MUTED, false);
+    }
+
+    private void renderSummary(GuiGraphics g) {
+        int enabled = 0, exclusive = 0, unique = 0, restricted = 0;
+        for (FamilyInfo info : catalog) {
+            FamilyRule rule = draft.family(info.id());
+            if (!info.implemented() || rule == null) continue;
+            if (rule.availability() != Availability.DISABLED) enabled++;
+            if (rule.availability() == Availability.PLAYER_EXCLUSIVE) exclusive++;
+            if (rule.availability() == Availability.UNIQUE) unique++;
+            if (draft.npcMasteryFor(info.id()).mode() == MasteryMode.RESTRICTED) restricted++;
+        }
+        String[] labels = { enabled + " enabled", exclusive + " player-only", unique + " unique", restricted + " capped" };
+        int[] colors = { 0xFF9BD9B5, GOLD, BLUE, 0xFFD5AEF5 };
+        int x = layout.bodyX + 7, span = layout.bodyWidth - 14;
+        for (int i = 0; i < labels.length; i++) {
+            int start = x + i * span / 4, end = x + (i + 1) * span / 4 - 3;
+            g.fill(start, layout.summaryY + 1, end, layout.summaryY + 12, 0xFF304154);
+            line(g, labels[i], start + 3, layout.summaryY + 2, end - start - 6, colors[i]);
+        }
+    }
+
+    private void renderInspector(GuiGraphics g) {
+        int x = layout.detailX, y = layout.bodyTop, w = layout.detailWidth;
+        frame(g, x, y, w, layout.bottom - y, 0xFC2B394B, 0xFC131D2B, EDGE, true);
+        FamilyInfo info = selectedInfo();
+        FamilyRule rule = draft == null || info == null ? null : draft.family(info.id());
+        if (!browsing() || rule == null) {
+            line(g, browsing() ? "Family details" : "Awakening policy", x + 9, y + 10, w - 18, BLUE);
+            wrapped(g, browsing() ? "Select a family to inspect its settings."
+                    : "Player and NPC rarity pools are independent. Select Family weights to configure individual powers.", x + 9, y + 29, w - 18, 6, MUTED);
+            return;
+        }
+        icon(g, info, x + 9, y + 9, 24);
+        line(g, info.name(), x + 40, y + 10, w - 49, TEXT);
+        line(g, wordsCategory(info.category()), x + 40, y + 23, w - 49, MUTED);
+        g.fill(x + 9, y + 39, x + w - 9, y + 40, EDGE);
+        line(g, availability(rule.availability()), x + 9, y + 45, w - 18, BLUE);
+        MasteryRule mastery = draft.npcMasteryFor(info.id());
+        line(g, words(mastery.mode()) + (rule.npcMastery() == null ? " (world)" : " (override)"), x + 9, y + 56, w - 18, TEXT);
+        line(g, "Known holders: " + holders.getOrDefault(info.id(), 0), x + 9, y + 67, w - 18, MUTED);
+        line(g, "Player " + percentage(probabilities(false).getOrDefault(info.id(), 0.0))
+                + " / NPC " + percentage(probabilities(true).getOrDefault(info.id(), 0.0)), x + 9, y + 78, w - 18, MUTED);
+        if (layout.bottom - y >= 214) wrapped(g, !info.implemented() ? "Planned: not editable."
+                : rule.availability() == Availability.PLAYER_EXCLUSIVE ? "NPC acquisition blocked."
+                : rule.availability() == Availability.DISABLED ? "New acquisition disabled."
+                : rule.reservePlayer() ? "Reserved for the owner."
+                : mastery.mode() == MasteryMode.RESTRICTED ? "Earned stages above the cap are suspended."
+                : "Rank and mastery remain separate.", x + 9, y + 188, w - 18, Math.max(1, (layout.bottom - y - 193) / 10), MUTED);
+    }
+
+    private void updateInspector() {
+        if (inspectorAccess == null) return;
+        FamilyInfo info = selectedInfo();
+        FamilyRule rule = draft == null || info == null ? null : draft.family(info.id());
+        boolean show = browsing() && rule != null;
+        for (Button b : List.of(inspectorAccess, inspectorMastery, inspectorCap, inspectorNpc)) { b.visible = show; b.active = false; }
+        if (!show) return;
+        boolean edit = editable() && info.implemented(), npc = edit && info.npcUse();
+        MasteryRule override = rule.npcMastery(), effective = draft.npcMasteryFor(info.id());
+        inspectorAccess.setMessage(Component.literal("Access: " + availability(rule.availability())));
+        inspectorAccess.active = edit;
+        inspectorAccess.setTooltip(Tooltip.create(Component.literal("Cycle access. Existing holders keep their powers.")));
+        inspectorMastery.setMessage(Component.literal("Mastery: " + (override == null ? "World default" : words(override.mode()))));
+        inspectorMastery.active = npc;
+        inspectorMastery.setTooltip(Tooltip.create(Component.literal("Cycle this family's NPC mastery override.")));
+        inspectorCap.setMessage(Component.literal(effective.mode() == MasteryMode.RESTRICTED ? "Stage: " + effective.cap().displayName()
+                : effective.mode() == MasteryMode.BALANCED ? "Native aptitude" : "All earned stages"));
+        inspectorCap.active = npc && override != null && override.mode() == MasteryMode.RESTRICTED;
+        inspectorCap.setTooltip(Tooltip.create(Component.literal("Set a stage cap for an explicit Restricted override.")));
+        boolean blocked = rule.availability() == Availability.DISABLED || rule.availability() == Availability.PLAYER_EXCLUSIVE || rule.reservePlayer() || !info.npcUse();
+        boolean restricted = info.restricted() || rule.rarity() == Rarity.RESTRICTED;
+        inspectorNpc.setMessage(Component.literal(blocked ? "NPC acquisition: Blocked" : !restricted ? "NPC eligibility: Standard"
+                : rule.npcOptIn() ? "NPC access: Opted in" : "NPC access: Opt-in off"));
+        inspectorNpc.active = npc && restricted && !blocked;
+        inspectorNpc.setTooltip(Tooltip.create(Component.literal("Restricted families require explicit opt-in and positive NPC weight. Other rules still apply.")));
+    }
+
+    private FamilyInfo editableSelected() {
+        FamilyInfo info = selectedInfo();
+        return editable() && browsing() && info != null && info.implemented() && draft.family(info.id()) != null ? info : null;
+    }
+
+    private void editAccess() {
+        FamilyInfo info = editableSelected(); if (info == null) return;
+        FamilyRule old = draft.family(info.id());
+        Availability value = next(old.availability(), Availability.values());
+        family(info.id(), new FamilyRule(value, old.rarity(), old.playerWeight(), old.npcWeight(), old.npcOptIn(),
+                value == Availability.UNIQUE && old.reservePlayer(), old.npcMastery()));
+        repopulate();
+    }
+
+    private void editMastery(boolean cap) {
+        FamilyInfo info = editableSelected(); if (info == null || !info.npcUse()) return;
+        FamilyRule old = draft.family(info.id());
+        MasteryRule rule = old.npcMastery(), value;
+        if (cap) {
+            if (rule == null || rule.mode() != MasteryMode.RESTRICTED) return;
+            var caps = Arrays.stream(PowerMastery.values()).filter(stage -> stage != PowerMastery.TRANSCENDENT).toArray(PowerMastery[]::new);
+            value = new MasteryRule(rule.mode(), next(rule.cap(), caps));
+        } else if (rule == null) value = new MasteryRule(MasteryMode.RESTRICTED, PowerMastery.MASTER);
+        else if (rule.mode() == MasteryMode.UNRESTRICTED) value = null;
+        else value = new MasteryRule(next(rule.mode(), MasteryMode.values()), PowerMastery.MASTER);
+        family(info.id(), new FamilyRule(old.availability(), old.rarity(), old.playerWeight(), old.npcWeight(),
+                old.npcOptIn(), old.reservePlayer(), value)); repopulate();
+    }
+
+    private void editNpc() {
+        FamilyInfo info = editableSelected(); if (info == null || !info.npcUse()) return;
+        FamilyRule old = draft.family(info.id());
+        if (old.availability() == Availability.DISABLED || old.availability() == Availability.PLAYER_EXCLUSIVE || old.reservePlayer()
+                || !(info.restricted() || old.rarity() == Rarity.RESTRICTED)) return;
+        family(info.id(), new FamilyRule(old.availability(), old.rarity(), old.playerWeight(), old.npcWeight(),
+                !old.npcOptIn(), old.reservePlayer(), old.npcMastery())); repopulate();
     }
 
     private void repopulate() {
         if (list == null) return;
         double scroll = list.getScrollAmount();
-        list.clearRows();
-        if (draft == null) { list.row(new InfoRow("Waiting for this world's settings", "The server supplies permissions and current values.")); return; }
-        if (legacyUniqueBlocked) list.row(new InfoRow("Unique claims are paused in this upgraded world",
+        list.clearRows(); visibleFamilies = 0;
+        if (draft == null) {
+            list.row(new InfoRow("Waiting for this world's settings", "The server supplies permissions and current values."));
+            updateButtons(); return;
+        }
+        if (legacyUniqueBlocked && !layout.banner) list.row(new InfoRow("Unique claims paused in this upgraded world",
                 "Older saved hunters have not all been indexed. Existing holders keep their powers."));
         if (!canEdit && !notice.isBlank()) list.row(new InfoRow("World status", notice));
-        if (page == Page.AWAKENING && !familyOdds) {
+        if (!browsing()) {
             list.row(new StartRow());
             list.row(new InfoRow("Random rarity pools", "Player and NPC pools are separate. Empty groups are skipped; rarity changes frequency, never strength."));
             for (Rarity rarity : Rarity.values()) list.row(new PoolRow(rarity));
         } else {
             if (page == Page.MASTERY) {
                 list.row(new MasteryRow(null));
-                list.row(new InfoRow("Keep earned mastery", "Restricted sets a cap; Balanced uses native aptitude; Unrestricted permits all earned stages. No mode grants XP."));
                 if (!ModList.get().isLoaded("hunter_society")) list.row(new InfoRow("Hunter Society is not installed",
-                        "These world rules are saved for its NPC integration. The optional mod is needed for managed hunters."));
+                        "These rules are saved for its NPC integration. The optional mod is needed for managed hunters."));
             }
             String filter = query.trim().toLowerCase(Locale.ROOT);
+            var matches = new ArrayList<FamilyInfo>();
             for (FamilyInfo family : catalog) {
                 if (!showPlanned && !family.implemented()) continue;
+                if (!category.isEmpty() && !category.equals(family.category())) continue;
                 if (!filter.isEmpty() && !(family.name() + " " + family.id() + " " + family.category()).toLowerCase(Locale.ROOT).contains(filter)) continue;
-                if (draft.family(family.id()) == null) continue;
-                list.row(page == Page.MASTERY ? new MasteryRow(family) : new FamilyRow(family));
+                if (draft.family(family.id()) != null) matches.add(family);
             }
+            visibleFamilies = matches.size();
+            if (matches.stream().noneMatch(info -> info.id().equals(selectedFamily))) selectedFamily = matches.isEmpty() ? "" : matches.getFirst().id();
+            for (FamilyInfo family : matches) list.row(page == Page.MASTERY ? new MasteryRow(family) : new FamilyRow(family));
+            if (matches.isEmpty()) list.row(new InfoRow("No matching families", "Try another search or category."));
         }
-        list.setScrollAmount(scroll);
+        list.setScrollAmount(scroll); updateButtons();
     }
 
     private void family(String id, FamilyRule rule) {
@@ -299,7 +477,12 @@ public final class PowerSettingsScreen extends Screen {
     }
 
     private Map<String, Double> probabilities(boolean npc) {
-        return PowerSelection.probabilities(draft, PowerCatalog.get(), npc, id -> availableForDraw(id, npc));
+        if (oddsPolicy != draft) {
+            playerOdds = PowerSelection.probabilities(draft, PowerCatalog.get(), false, id -> availableForDraw(id, false));
+            npcOdds = PowerSelection.probabilities(draft, PowerCatalog.get(), true, id -> availableForDraw(id, true));
+            oddsPolicy = draft;
+        }
+        return npc ? npcOdds : playerOdds;
     }
 
     private static String percentage(double value) { return String.format(Locale.ROOT, "%.2f%%", value * 100); }
@@ -317,8 +500,102 @@ public final class PowerSettingsScreen extends Screen {
     }
     private static <T> T next(T current, T[] values) { return values[(Arrays.asList(values).indexOf(current) + 1) % values.length]; }
 
+    /** Native input, focus and narration retained; only paint changes. */
+    private final class ChromeButton extends Button {
+        boolean selected, navigation, titleButton;
+        ChromeButton(String label, Runnable action, int x, int y, int w, int h) {
+            super(x, y, w, h, Component.literal(label), button -> action.run(), DEFAULT_NARRATION);
+        }
+        @Override public void renderWidget(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+            int x = getX(), y = getY(), w = getWidth(), h = getHeight();
+            boolean lit = selected || active && (isHoveredOrFocused() || this == apply);
+            int color = active || selected ? TEXT : MUTED;
+            if (!titleButton || lit) frame(g, x, y, w, h,
+                    lit ? 0xFF3B739D : active ? 0xFF3A4C60 : 0xFF27313D,
+                    lit ? 0xFF1B3F62 : 0xFF202C3A,
+                    lit ? 0xFF8AD9FF : active ? 0xFF677E95 : 0xFF414D5A, false);
+            if (titleButton) line(g, getMessage().getString(), x + 3, y + (h - 9) / 2, w - 6, color);
+            else if (navigation && h >= 22) {
+                var lines = font.split(getMessage(), Math.max(1, w - 10));
+                int n = Math.min(2, lines.size());
+                int y0 = y + (h - n * 10) / 2 + 1;
+                for (int i = 0; i < n; i++) g.drawString(font, lines.get(i), x + (w - font.width(lines.get(i))) / 2,
+                        y0 + 10 * i, color, false);
+            } else {
+                String label = clipped(getMessage().getString(), Math.max(1, w - 8));
+                g.drawString(font, label, x + (w - font.width(label)) / 2, y + (h - 8) / 2, color, false);
+            }
+        }
+    }
+
+    private String clipped(String value, int available) {
+        if (available < 5) return "";
+        return font.width(value) <= available ? value : font.plainSubstrByWidth(value, Math.max(0, available - font.width("…"))) + "…";
+    }
+    private void line(GuiGraphics g, String value, int x, int y, int available, int color) {
+        g.drawString(font, clipped(value, available), x, y, color, false);
+    }
+    private void wrapped(GuiGraphics g, String value, int x, int y, int available, int maxLines, int color) {
+        var lines = font.split(Component.literal(value), Math.max(1, available));
+        for (int i = 0; i < Math.min(maxLines, lines.size()); i++) g.drawString(font, lines.get(i), x, y + i * 10, color, false);
+    }
+    private static void frame(GuiGraphics g, int x, int y, int w, int h, int top, int bottom, int edge, boolean corners) {
+        if (w < 4 || h < 4) return;
+        g.fill(x, y, x + w, y + h, 0xFF101722);
+        g.fillGradient(x + 1, y + 1, x + w - 1, y + h - 1, top, bottom);
+        g.fill(x + 1, y, x + w - 1, y + 1, edge);
+        g.fill(x, y + 1, x + 1, y + h - 1, edge);
+        g.fill(x + 1, y + h - 1, x + w - 1, y + h, edge);
+        g.fill(x + w - 1, y + 1, x + w, y + h - 1, edge);
+        if (corners) for (int dx : new int[]{x, x + w - 4}) for (int dy : new int[]{y, y + h - 4})
+            g.fill(dx, dy, dx + 4, dy + 4, 0xFFB1C1D1);
+    }
+
+    /** Original pixel symbols; use category fallback for all other/new families. */
+    private void icon(GuiGraphics g, FamilyInfo info, int x, int y, int size) {
+        int color = switch (info.category()) {
+            case "elemental" -> 0xFFFFAC61;
+            case "physical" -> 0xFFFFD68A;
+            case "energy" -> 0xFF84DDFB;
+            case "spatial" -> 0xFFB9A1FF;
+            case "weapons_and_summons" -> 0xFFDFC6FF;
+            case "transformations" -> 0xFFEDAD78;
+            case "support" -> 0xFF9AE9BD;
+            default -> 0xFFE0E8F2;
+        };
+        String pixels = switch (info.id()) {
+            case "sans" -> "00111100/01111110/11111111/11011011/11011011/01111110/00100100/00111100";
+            case "fire", "lava" -> "00010000/00111000/00111010/01111110/11111111/11110111/01100110/00111100";
+            case "gravity", "dimensional_manipulation" -> "00111100/01000010/10011001/10100101/10100101/10011001/01000010/00111100";
+            case "limitless" -> "00000000/00000000/01100110/10011001/10011001/01100110/00000000/00000000";
+            case "ten_shadows" -> "01000010/01100110/01111110/11111111/10111101/11111111/01111110/00111100";
+            default -> switch (info.category()) {
+                case "elemental", "energy" -> "00011000/00111000/01110000/11111100/00111000/01110000/01100000/01000000";
+                case "weapons_and_summons" -> "00000011/00000111/00001110/00011100/01111000/00110000/01101000/10010000";
+                case "support" -> "00111100/01111110/11111111/11011011/11011011/01111110/00111100/00011000";
+                case "spatial" -> "00111100/01000010/10100101/10011001/10011001/10100101/01000010/00111100";
+                default -> "00011000/00111100/01111110/11011011/11011011/01111110/00111100/00011000";
+            };
+        };
+        frame(g, x, y, size, size, 0xFF34475D, 0xFF152030, EDGE, false);
+        int unit = Math.max(1, (size - 4) / 8), ox = x + (size - 8 * unit) / 2, oy = y + (size - 8 * unit) / 2;
+        String[] rows = pixels.split("/");
+        for (int r = 0; r < rows.length; r++) for (int col = 0; col < 8; col++)
+            if (rows[r].charAt(col) == '1') g.fill(ox + col * unit, oy + r * unit, ox + (col + 1) * unit, oy + (r + 1) * unit, color);
+    }
+
     private final class RuleList extends ContainerObjectSelectionList<RuleRow> {
-        RuleList(int width, int height, int top) { super(Minecraft.getInstance(), width, height, top, 58); }
+        RuleList(int width, int height, int top) {
+            super(Minecraft.getInstance(), width, height, top, 58);
+            centerListVertically = false;
+        }
+        @Override protected void renderListBackground(GuiGraphics g) {
+            g.fill(getX(), getY(), getX() + getWidth(), getY() + getHeight(), 0xFF121D2A);
+        }
+        @Override protected void renderListSeparators(GuiGraphics g) {
+            g.fill(getX(), getY(), getX() + getWidth(), getY() + 1, EDGE);
+            g.fill(getX(), getY() + getHeight() - 1, getX() + getWidth(), getY() + getHeight(), EDGE);
+        }
         @Override public int getRowWidth() { return getWidth() - 12; }
         @Override protected int getScrollbarPosition() { return getX() + getWidth() - 6; }
         void row(RuleRow row) { addEntry(row); }
@@ -328,18 +605,29 @@ public final class PowerSettingsScreen extends Screen {
     private abstract class RuleRow extends ContainerObjectSelectionList.Entry<RuleRow> {
         final List<AbstractWidget> widgets = new ArrayList<>();
         final String name;
-        RuleRow(String name) { this.name = name; }
+        final FamilyInfo familyInfo;
+        final ChromeButton select;
+        RuleRow(String name) { this(name, null); }
+        RuleRow(String name, FamilyInfo info) {
+            this.name = name; this.familyInfo = info;
+            select = info == null ? null : new ChromeButton(name, () -> { selectedFamily = info.id(); updateButtons(); }, 0, 0, 100, 16);
+            if (select != null) {
+                select.active = info.implemented(); select.titleButton = true;
+                select.setTooltip(Tooltip.create(Component.literal(info.name() + " — " + wordsCategory(info.category()))));
+            }
+        }
+        void choose() { if (familyInfo != null) selectedFamily = familyInfo.id(); }
         abstract String detail();
         boolean enabled() { return editable(); }
         void place(int x, int y, int width) {
             int column = (width - (widgets.size() - 1) * 6) / Math.max(1, widgets.size());
             for (int i = 0; i < widgets.size(); i++) {
                 var widget = widgets.get(i);
-                widget.setX(x + i * (column + 6)); widget.setY(y + 15); widget.setWidth(column);
+                widget.setX(x + i * (column + 6)); widget.setY(y + 22); widget.setWidth(column);
             }
         }
         Button button(String text, String hint, Runnable action, boolean active) {
-            var button = Button.builder(Component.literal(text), ignored -> action.run()).bounds(0, 0, 100, 20).build();
+            var button = new ChromeButton(text, () -> { choose(); action.run(); updateButtons(); }, 0, 0, 100, 20);
             button.active = active;
             button.setTooltip(Tooltip.create(Component.literal(name + ": " + hint)));
             widgets.add(button);
@@ -352,20 +640,34 @@ public final class PowerSettingsScreen extends Screen {
             field.setValue(Integer.toString(value));
             field.setTooltip(Tooltip.create(Component.literal(name + " " + label + " (0–100000)")));
             field.setHint(Component.literal("0"));
-            field.setResponder(text -> change.accept(text.isEmpty() ? 0 : Integer.parseInt(text)));
+            field.setResponder(text -> { choose(); change.accept(text.isEmpty() ? 0 : Integer.parseInt(text)); });
             field.active = active;
             widgets.add(field);
             return field;
         }
         @Override public void render(GuiGraphics graphics, int index, int top, int left, int rowWidth, int rowHeight,
                                      int mouseX, int mouseY, boolean hovered, float partialTick) {
-            graphics.drawString(font, font.plainSubstrByWidth(name, rowWidth), left, top + 2, 0xFFFFFF, false);
-            place(left, top, rowWidth);
+            boolean chosen = familyInfo != null && familyInfo.id().equals(selectedFamily);
+            frame(graphics, left, top, rowWidth, rowHeight, chosen ? 0xFF2D4D6B : 0xFF29394B,
+                    0xFF1A2635, chosen ? BLUE : hovered ? 0xFF7790A8 : EDGE, false);
+            if (select != null) {
+                icon(graphics, familyInfo, left + 4, top + 3, 16);
+                select.selected = chosen;
+                select.setX(left + 24); select.setY(top + 3); select.setWidth(rowWidth - 29);
+                select.render(graphics, mouseX, mouseY, partialTick);
+            } else line(graphics, name, left + 5, top + 6, rowWidth - 10, TEXT);
+            place(left + 5, top, rowWidth - 10);
             for (AbstractWidget widget : widgets) widget.render(graphics, mouseX, mouseY, partialTick);
-            graphics.drawString(font, font.plainSubstrByWidth(detail(), rowWidth), left, top + 40, 0xA8B6C5, false);
+            line(graphics, detail(), left + 5, top + 44, rowWidth - 10, MUTED);
         }
-        @Override public List<? extends GuiEventListener> children() { return widgets; }
-        @Override public List<? extends NarratableEntry> narratables() { return widgets; }
+        private List<AbstractWidget> controls() {
+            if (select == null) return widgets;
+            var controls = new ArrayList<AbstractWidget>();
+            controls.add(select); controls.addAll(widgets);
+            return controls;
+        }
+        @Override public List<? extends GuiEventListener> children() { return controls(); }
+        @Override public List<? extends NarratableEntry> narratables() { return controls(); }
     }
 
     private final class InfoRow extends RuleRow {
@@ -374,16 +676,16 @@ public final class PowerSettingsScreen extends Screen {
         @Override String detail() { return information; }
         @Override public void render(GuiGraphics graphics, int index, int top, int left, int rowWidth, int rowHeight,
                                      int mouseX, int mouseY, boolean hovered, float partialTick) {
-            graphics.drawString(font, font.plainSubstrByWidth(name, rowWidth), left, top + 2, 0xC5E3FF, false);
-            var lines = font.split(Component.literal(information), rowWidth);
-            for (int i = 0; i < Math.min(3, lines.size()); i++) graphics.drawString(font, lines.get(i), left, top + 17 + i * 10, 0xA8B6C5, false);
+            frame(graphics, left, top, rowWidth, rowHeight, 0xFF253B51, 0xFF192B3D, EDGE, false);
+            line(graphics, name, left + 5, top + 5, rowWidth - 10, BLUE);
+            wrapped(graphics, information, left + 5, top + 18, rowWidth - 10, 3, MUTED);
         }
     }
 
     private final class FamilyRow extends RuleRow {
         final FamilyInfo info;
         FamilyRow(FamilyInfo info) {
-            super(info.name() + (info.implemented() ? "" : " — Planned")); this.info = info;
+            super(info.name() + (info.implemented() ? "" : " — Planned"), info); this.info = info;
             FamilyRule rule = draft.family(info.id());
             boolean edit = editable() && info.implemented();
             if (page == Page.AVAILABILITY) {
@@ -477,7 +779,7 @@ public final class PowerSettingsScreen extends Screen {
     private final class MasteryRow extends RuleRow {
         final FamilyInfo info;
         MasteryRow(FamilyInfo info) {
-            super(info == null ? "World NPC mastery rule" : info.name() + (info.implemented() ? "" : " — Planned")); this.info = info;
+            super(info == null ? "World NPC mastery rule" : info.name() + (info.implemented() ? "" : " — Planned"), info); this.info = info;
             MasteryRule rule = current();
             boolean edit = editable() && (info == null || info.implemented() && info.npcUse());
             button(rule == null ? "World default" : words(rule.mode()), "Controls effective ability stage, not hunter rank", () -> {

@@ -1089,11 +1089,13 @@ public final class RenderedClientSmoke {
                 AbilityCooldowns.clear(p,"huntersgates",id);
                 var tool=new ItemStack(Items.IRON_SWORD);tool.setDamageValue(100);p.setItemInHand(InteractionHand.MAIN_HAND,tool);p.containerMenu.broadcastChanges();
                 if(skill.steps().stream().anyMatch(s->s.integer("cleanse",0)>0))p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON,200));
-                // A lone projectile needs a real flight window between spawn and
+                // A projectile needs a real flight window between spawn and
                 // impact. A five-block target can consume it during one native
-                // catch-up frame; keep the production speed/lifetime unchanged.
-                boolean projectileOnly=skill.steps().size()==1&&skill.steps().getFirst().type()==PowerCatalog.Operator.PROJECTILE;
-                spawnTarget(p,projectileOnly?Math.min(14,skill.steps().getFirst().number("range",14)):5);
+                // catch-up frame. A companion self-barrier does not extend that
+                // flight; preserve production speed/lifetime and required age.
+                var projectile=skill.steps().stream().filter(s->s.type()==PowerCatalog.Operator.PROJECTILE).findFirst().orElse(null);
+                boolean projectileWindow=projectile!=null&&skill.steps().stream().allMatch(s->s==projectile||s.type()==PowerCatalog.Operator.BARRIER);
+                spawnTarget(p,projectileWindow?Math.min(14,projectile.number("range",14)):5);
                 target(p).setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("armament")&&s.text("mode","").equals("parry")))target(p).setPos(.5,81,12);
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("arsenal_recall"))){

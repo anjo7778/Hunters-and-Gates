@@ -228,3 +228,13 @@ healer helping an injured ally without an enemy. An EXTENSION family must use
 the existing native decision owner rather than add a separate support loop.
 These are tracked requirements; no unimplemented fixture or support API is
 represented as delivered.
+
+ELEM-008 is now integrated separately from the fixture/support requests:
+`PowerMeshRenderer.render(ResourceLocation, ...)` and `renderSolid` use the
+existing cache/reload owner. Exact source `8d5e6b35cad7bea6fa7df20a78fcc8a35caf7965`
+passes all four source sets and 222 JVM tests, including the ten bounded parser
+cases. See the [schema/ownership contract](FAMILY_MESH_RENDERING.md) and
+[source-specific integration receipt](verification/family-mesh-integrated-8d5e6b3.json).
+No new art is imported; actual family rendering/reload/performance acceptance
+remains with the family callback. The prior native server receipt is preserved
+and is not represented as a new native test of this client API.

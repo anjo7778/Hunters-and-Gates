@@ -8,7 +8,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "addon/src/main/resources/"
-NOTICES = {"Voxel Weapons and Loot": "ZaddyVoxel-CC0.txt", "Polyy Crystal and Ore Sprites": "Polyy-CC0.txt", "Medieval Items": "MedievalItems-CC0.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
+NOTICES = {"Quaternius Ultimate Monsters": "QuaterniusMonsters-CC0.txt", "Voxel Weapons and Loot": "ZaddyVoxel-CC0.txt", "Polyy Crystal and Ore Sprites": "Polyy-CC0.txt", "Medieval Items": "MedievalItems-CC0.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
 
 
 def verify(root=ROOT, jar=None):

@@ -88,7 +88,7 @@ def inspect_jar(data: bytes, version: str) -> None:
                                  "huntersgates.mixins.json", "huntersgates.society.mixins.json", "huntersgates.client.mixins.json", "META-INF/licenses/FxUndertale-MIT.txt",
                                  "META-INF/licenses/Kenney-CC0.txt", "META-INF/licenses/Quaternius-CC0.txt", "META-INF/licenses/Wings-MIT.txt",
                                  "META-INF/licenses/Polyy-CC0.txt", "META-INF/licenses/MedievalItems-CC0.txt",
-                                 "META-INF/licenses/ZaddyVoxel-CC0.txt",
+                                 "META-INF/licenses/ZaddyVoxel-CC0.txt", "META-INF/licenses/QuaterniusMonsters-CC0.txt",
                                  "data/minecraft/tags/block/mineable/pickaxe.json",
                                  "data/minecraft/tags/block/needs_iron_tool.json"}:
                     if not name.startswith(("assets/huntersgates/", "data/huntersgates/")) or name.lower().endswith(".jar"):

@@ -201,6 +201,103 @@
         "Crop 48px frame at (48,0,96,48)",
         "Trim alpha, resize to fit 28px within 32px transparent canvas, quantize to 32 colors"
       ]
+    },
+    {
+      "id": "phase6/green_slime/rig_0",
+      "source": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "source_path": "Ultimate Monsters/Blob/glTF/GreenBlob.gltf",
+      "source_archive_sha256": "b661df3f6c24a10bafc9c613b2838e9c25eadc63992dac5127acc9c12c95be76",
+      "original_sha256": "e2d2049ebe8d243bd0f60a3f48a7e174444f641ebc40cbea2f6c23cb97a82519",
+      "path": "addon/src/main/resources/assets/huntersgates/meshes/bestiary/green_slime/part_0.json",
+      "sha256": "88c32cb1e63402d723588a3b7ba0806045e0778ddc00272a42ca3bab39f6a50c",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain the verbatim notice supplied in the user's Ultimate Monsters archive; its heading says Ultimate Platformer Pack.",
+      "purpose": "Source-derived quantized skinning and animation payload",
+      "modifications": [
+        "Deduplicate complete quantized skin vertices",
+        "Preserve all original triangle indices and winding",
+        "Bake five original joint-animation clips at 20 Hz",
+        "Quantize matrices and split compressed binary into four Base64 JSON resources"
+      ]
+    },
+    {
+      "id": "phase6/green_slime/rig_1",
+      "source": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "source_path": "Ultimate Monsters/Blob/glTF/GreenBlob.gltf",
+      "source_archive_sha256": "b661df3f6c24a10bafc9c613b2838e9c25eadc63992dac5127acc9c12c95be76",
+      "original_sha256": "e2d2049ebe8d243bd0f60a3f48a7e174444f641ebc40cbea2f6c23cb97a82519",
+      "path": "addon/src/main/resources/assets/huntersgates/meshes/bestiary/green_slime/part_1.json",
+      "sha256": "93304abf5a2d96ad0ea1086daac9a19b2ec0adca02626005bcfd7226a7cbe261",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain the verbatim notice supplied in the user's Ultimate Monsters archive; its heading says Ultimate Platformer Pack.",
+      "purpose": "Source-derived quantized skinning and animation payload",
+      "modifications": [
+        "Deduplicate complete quantized skin vertices",
+        "Preserve all original triangle indices and winding",
+        "Bake five original joint-animation clips at 20 Hz",
+        "Quantize matrices and split compressed binary into four Base64 JSON resources"
+      ]
+    },
+    {
+      "id": "phase6/green_slime/rig_2",
+      "source": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "source_path": "Ultimate Monsters/Blob/glTF/GreenBlob.gltf",
+      "source_archive_sha256": "b661df3f6c24a10bafc9c613b2838e9c25eadc63992dac5127acc9c12c95be76",
+      "original_sha256": "e2d2049ebe8d243bd0f60a3f48a7e174444f641ebc40cbea2f6c23cb97a82519",
+      "path": "addon/src/main/resources/assets/huntersgates/meshes/bestiary/green_slime/part_2.json",
+      "sha256": "73384df51936d5486d74d0790cccf56db7cd05b8ef62a1bf37526365e42994a5",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain the verbatim notice supplied in the user's Ultimate Monsters archive; its heading says Ultimate Platformer Pack.",
+      "purpose": "Source-derived quantized skinning and animation payload",
+      "modifications": [
+        "Deduplicate complete quantized skin vertices",
+        "Preserve all original triangle indices and winding",
+        "Bake five original joint-animation clips at 20 Hz",
+        "Quantize matrices and split compressed binary into four Base64 JSON resources"
+      ]
+    },
+    {
+      "id": "phase6/green_slime/rig_3",
+      "source": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "source_path": "Ultimate Monsters/Blob/glTF/GreenBlob.gltf",
+      "source_archive_sha256": "b661df3f6c24a10bafc9c613b2838e9c25eadc63992dac5127acc9c12c95be76",
+      "original_sha256": "e2d2049ebe8d243bd0f60a3f48a7e174444f641ebc40cbea2f6c23cb97a82519",
+      "path": "addon/src/main/resources/assets/huntersgates/meshes/bestiary/green_slime/part_3.json",
+      "sha256": "27a8494f8768e3bb6920cf1872c16283f42f7a16b622647ba8daebbc6ace8520",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain the verbatim notice supplied in the user's Ultimate Monsters archive; its heading says Ultimate Platformer Pack.",
+      "purpose": "Source-derived quantized skinning and animation payload",
+      "modifications": [
+        "Deduplicate complete quantized skin vertices",
+        "Preserve all original triangle indices and winding",
+        "Bake five original joint-animation clips at 20 Hz",
+        "Quantize matrices and split compressed binary into four Base64 JSON resources"
+      ]
+    },
+    {
+      "id": "phase6/green_slime/atlas",
+      "source": "Quaternius Ultimate Monsters",
+      "author": "Quaternius",
+      "source_path": "Ultimate Monsters/Blob/glTF/GreenBlob.gltf#embedded_image_0",
+      "source_archive_sha256": "b661df3f6c24a10bafc9c613b2838e9c25eadc63992dac5127acc9c12c95be76",
+      "original_sha256": "df160c995a7140049b259c8b9974130f498a577f1e50312b1e7bed17b2f44927",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/entity/bestiary/green_slime.png",
+      "sha256": "df160c995a7140049b259c8b9974130f498a577f1e50312b1e7bed17b2f44927",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain the verbatim notice supplied in the user's Ultimate Monsters archive; its heading says Ultimate Platformer Pack.",
+      "purpose": "Original embedded monster texture atlas",
+      "modifications": [
+        "Extract embedded PNG without modification"
+      ]
     }
   ],
   "generated_definitions": [

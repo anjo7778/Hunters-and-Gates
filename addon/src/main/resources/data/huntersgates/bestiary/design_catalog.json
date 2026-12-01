@@ -52,7 +52,8 @@
         "verification": "source_clip_names_checked_runtime_unverified"
       },
       "runtime_entity": "huntersgates:green_slime",
-      "renderer": "temporary_vanilla_texture_squash"
+      "renderer": "source_mesh_cpu_skinning_pilot",
+      "renderer_verification": "pending_actual_client"
     },
     {
       "id": "pink_slime",

@@ -166,6 +166,7 @@ public final class RenderedClientSmoke {
     private boolean creating;
     private UUID playerId;
     private UUID targetId;
+    private UUID phase6SlimeId;
     private double manaBefore;
     private double zBefore;
     private String savedFamily;
@@ -521,6 +522,30 @@ public final class RenderedClientSmoke {
             serverAction("save registered native presentation identities", NativePresentationClientProbe::beforeSave);
         }
         if (ModList.get().isLoaded("hunter_society")) societyPlan();
+        action("prepare actual Green Slime render camera", () -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
+        serverAction("spawn licensed Green Slime for rendered mesh proof", p -> {
+            clearTargets(p);
+            clearConstructs(p);
+            resetPosition(p);
+            var slime=com.huntersandgates.bestiary.MonsterEntities.GREEN_SLIME.get().create(p.serverLevel());
+            check(slime!=null,"Cannot create slime render fixture");
+            slime.setPos(.5,81,5);
+            slime.setYRot(180);
+            slime.setNoAi(true);
+            slime.setNoGravity(true);
+            slime.setPersistenceRequired();
+            check(p.serverLevel().addFreshEntity(slime),"Cannot spawn actual slime");
+            phase6SlimeId=slime.getUUID();
+        });
+        waitFor("original skinned slime renderer emits actual idle mesh", () ->
+            clientEntity(phase6SlimeId) instanceof com.huntersandgates.bestiary.GreenSlimeEntity
+            && com.huntersandgates.client.GreenSlimeRigRenderer.observed(phase6SlimeId,
+                com.huntersandgates.bestiary.SlimeRig.Clip.IDLE));
+        screenshot("phase6_green_slime_original_mesh",-1);
+        serverAction("remove isolated Green Slime render fixture", p -> {
+            var slime=p.serverLevel().getEntity(phase6SlimeId);
+            if(slime!=null)slime.discard();
+        });
         serverAction("save native progress before reconnect", p -> {
             clearTargets(p);
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);

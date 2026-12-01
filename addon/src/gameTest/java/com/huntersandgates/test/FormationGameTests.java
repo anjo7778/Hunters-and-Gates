@@ -28,7 +28,7 @@ public final class FormationGameTests {
         try(var fixture=prepare(h,PowerMastery.TRANSCENDENT)){
             var player=fixture.player;var target=enemy(h);var counts=new HashSet<Integer>();
             for(var skill:PowerCatalog.get().abilities().values()){
-                if(!skill.family().equals("sans")||skill.steps().stream().noneMatch(s->s.integer("node_count",0)>0))continue;
+                if(!skill.family().equals("sans")||skill.steps().stream().noneMatch(s->s.type()==PowerCatalog.Operator.BEAM&&s.integer("node_count",0)>0))continue;
                 PowerCombat.clear(player);fixture.state().MP=HunterMana.maximum(player);target.setHealth(target.getMaxHealth());target.invulnerableTime=0;
                 HunterAbilityRegistry.cast(player,PowerAbilities.byId(skill.id()).name());var controller=only(h,player);
                 int expected=skill.steps().getFirst().integer("node_count",0);counts.add(expected);
@@ -123,7 +123,7 @@ public final class FormationGameTests {
         }
         h.succeed();
     }
-    private static TestHunters prepare(GameTestHelper h,PowerMastery mastery){
+    static TestHunters prepare(GameTestHelper h,PowerMastery mastery){
         var fixture=TestHunters.awakened(h);var player=fixture.player;
         var pos=h.absolutePos(new BlockPos(8,2,8));player.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);player.setYRot(0);player.setXRot(0);player.setNoGravity(true);h.getLevel().addNewPlayer(player);
         for(int i=0;i<61;i++)player.tick();
@@ -134,10 +134,10 @@ public final class FormationGameTests {
         var p=PowerProgression.get(player).orElseThrow();var old=p.families().get("sans");var next=p.progress("sans",old.preserveLegacy(mastery,old.legacyAbilities()));
         if(!next.equals(p)&&!PowerProgression.updatePlayer(player,p.revision(),next))throw new AssertionError("Cannot seed fixture mastery");
     }
-    private static LivingEntity enemy(GameTestHelper h){
+    static LivingEntity enemy(GameTestHelper h){
         var target=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(8,2,14));target.setNoGravity(true);target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);target.setHealth(1000);return target;
     }
-    private static PowerFormationEntity only(GameTestHelper h,LivingEntity player){
+    static PowerFormationEntity only(GameTestHelper h,LivingEntity player){
         var list=h.getLevel().getEntitiesOfClass(PowerFormationEntity.class,player.getBoundingBox().inflate(24),e->e.ownedBy(player));
         h.assertTrue(list.size()==1,"Expected exactly one shared formation controller, got "+list.size()+"; admission="+PowerFormationEntity.lastRejection(player)
                 +"; learned="+NativeHunterAccess.hasLearned(player,PowerAbilities.byId(WALL).name())+"; mastery="+PowerProgression.earned(player,"sans")

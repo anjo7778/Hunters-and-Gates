@@ -179,6 +179,10 @@ public final class PowerConstructEntity extends Entity implements software.berni
         tickCount=localAge;setPos(origin);xo=origin.x;yo=origin.y;zo=origin.z;
         face(direction);yRotO=getYRot();xRotO=getXRot();
     }
+    public void presentBoneFieldNode(String family,String source,Vec3 origin,int age,int charge,SansAppearance appearance){
+        presentFormationNode(family,source,origin,new Vec3(0,0,1),0,age,charge,appearance,java.util.Optional.empty());
+        entityData.set(KIND,BONE);entityData.set(EYE_LIFE,0);
+    }
     /** Only present on an actual player-owned Sans construct. */
     public java.util.Optional<UUID> visualOwner(){return entityData.get(VISUAL_OWNER);}
     public int visualEyeLifetime(){return entityData.get(EYE_LIFE);}

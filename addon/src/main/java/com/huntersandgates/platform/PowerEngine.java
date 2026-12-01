@@ -117,8 +117,8 @@ public final class PowerEngine {
         }finally{if(previous==null)CURRENT.remove();else CURRENT.set(previous);}
     }
     private static boolean constructBudget(LivingEntity actor,PowerCatalog.Ability ability){
-        int requested=ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.PROJECTILE||s.type()==PowerCatalog.Operator.FORMATION||s.type()==PowerCatalog.Operator.BEAM)
-                .mapToInt(s->s.type()==PowerCatalog.Operator.BEAM?1:s.integer("count",1)).sum();
+        int requested=ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.PROJECTILE||s.type()==PowerCatalog.Operator.FORMATION||s.type()==PowerCatalog.Operator.BEAM||s.type()==PowerCatalog.Operator.BONE_FIELD)
+                .mapToInt(s->s.type()==PowerCatalog.Operator.BEAM||s.type()==PowerCatalog.Operator.BONE_FIELD?1:s.integer("count",1)).sum();
         return requested==0||(PowerCombat.activeConstructs(actor)+requested<=12
                 &&actor.level().getEntitiesOfClass(PowerConstructEntity.class,actor.getBoundingBox().inflate(128)).size()
                     +actor.level().getEntitiesOfClass(com.huntersandgates.entity.PowerFormationEntity.class,actor.getBoundingBox().inflate(128)).size()+requested<=256);
@@ -173,6 +173,7 @@ public final class PowerEngine {
                 if(spawned&&selfCost>0&&actor.isAlive())actor.setHealth((float)Math.max(1,actor.getHealth()-selfCost));
                 yield spawned;
             }
+            case BONE_FIELD -> com.huntersandgates.entity.PowerFormationEntity.spawn(actor,abilityId,step);
             case BEAM -> {
                 if(aim.lengthSqr()<.001)yield false;
                 if(step.integer("node_count",0)>0)yield com.huntersandgates.entity.PowerFormationEntity.spawn(actor,abilityId,step);

@@ -58,6 +58,34 @@ also demonstrates actual interceptions and all 64 firing Judgment Rain beams.
 Tactical autonomy, the remaining Sans moveset, crowded performance acceptance
 and eventual Complete-Authority 128 remain unfinished.
 
+## Bone fields
+
+The eight requested bone techniques are registered: Spikes, Wall, Prison, Wave,
+Armor, Blue Bones, Storm and finite Autonomous Bone Manipulation. Every field
+uses one server controller with render-only instances of the existing licensed
+FxUndertale bone mesh. Wall/Armor have finite real interception; Prison applies
+a native binding lease; Wave advances over loaded terrain; Blue Bones compares
+observed positions and spares stationary targets. Semantic blue glow preserves
+the owner's saved palette. Controls are released when their controller ends.
+
+The local bone checkpoint passes 141 JVM tests, 312 native GameTests and 103
+repository checks (one platform skip). The rendered client passes 2,531 checks
+with 343 screenshots, including all 245 current skills and real defensive
+interceptions. Native coverage is 245 player and 229 NPC techniques plus the 16
+legacy Authority denials. Sans soul/gravity/movement additions, Karmic Retribution,
+Judgment Domain and the complete configurable Absolute Judgment remain pending.
+
+The rendered test's squad resource observer now snapshots the existing native
+fatigue pools at the real decision return. This avoids comparing a delayed UI
+poll against a resource that may already have regenerated; it never mutates
+native resources or timing and is excluded from the production addon JAR.
+
+Five Quaternius CC0 creature candidates (animated wolf, stag, evolved dragon,
+evolved golem and frog) have been downloaded and structurally inspected. Their
+source URLs, hashes and license evidence are recorded in
+`asset-library/candidates/creature-models.json`. They are not packaged: conversion,
+animation quality and actual Minecraft rendering still require verification.
+
 ## Verification checkpoints
 
 - Local combined baseline: 119 JVM and 268 native GameTests before progression
@@ -68,7 +96,7 @@ and eventual Complete-Authority 128 remain unfinished.
   outcomes and all required screenshot hashes. This includes the current 224
   skills, native NPC beam/Kinetic/squad/loot, country UI, public rank presentation,
   shared appearance and actual reconnect.
-- Current local checkpoint: 140 JVM tests, 310 native GameTests and 102 repository
+- Blaster checkpoint: 140 JVM tests, 310 native GameTests and 102 repository
   checks (one platform skip). Native coverage verifies 237 player techniques,
   221 NPC techniques and 16 mastery-only Authority denials. The actual combined
   Windows client passed 2,461 checks with 335 screenshots and the independent

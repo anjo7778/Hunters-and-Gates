@@ -27,13 +27,15 @@
           "name": "Bone Spikes",
           "mastery": "intermediate",
           "role": "control",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_bone_spikes"
         },
         {
           "name": "Bone Armor",
           "mastery": "intermediate",
           "role": "defense",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_bone_armor"
         },
         {
           "name": "Crossfire",
@@ -74,25 +76,29 @@
           "name": "Bone Wall",
           "mastery": "advanced",
           "role": "control",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_bone_wall"
         },
         {
           "name": "Bone Prison",
           "mastery": "advanced",
           "role": "control",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_bone_prison"
         },
         {
           "name": "Bone Wave",
           "mastery": "advanced",
           "role": "offense",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_bone_wave"
         },
         {
           "name": "Blue Bones",
           "mastery": "advanced",
           "role": "control",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_blue_bones"
         },
         {
           "name": "Blue Soul",
@@ -188,13 +194,15 @@
           "name": "Bone Storm",
           "mastery": "master",
           "role": "offense",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_bone_storm"
         },
         {
           "name": "Autonomous Bone Manipulation",
           "mastery": "master",
           "role": "utility",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_autonomous_bone_manipulation"
         },
         {
           "name": "Judgment Domain",
@@ -240,7 +248,15 @@
         "sans_concentrated_judgment",
         "sans_blaster_dome",
         "sans_blaster_tunnel",
-        "sans_judgment_rain"
+        "sans_judgment_rain",
+        "sans_bone_spikes",
+        "sans_bone_wall",
+        "sans_bone_prison",
+        "sans_bone_wave",
+        "sans_bone_armor",
+        "sans_blue_bones",
+        "sans_bone_storm",
+        "sans_autonomous_bone_manipulation"
       ],
       "authority_eligible": true,
       "fusion_paths": [

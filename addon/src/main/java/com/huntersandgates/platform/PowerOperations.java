@@ -112,7 +112,8 @@ public final class PowerOperations {
     public static void applyControl(LivingEntity owner,LivingEntity target,String mode,int ticks,PowerEngine.StepLease lease){
         if(lease==null||!lease.valid(owner)||ticks<=0||CONTROLS.size()>=256||!NativeHunterAccess.isValidTarget(owner,target))return;
         var spec=lease.step();
-        boolean supported=(spec.type()==PowerCatalog.Operator.CONTROL||spec.type()==PowerCatalog.Operator.DOMAIN||spec.type()==PowerCatalog.Operator.AREA_ATTACK)&&spec.text("mode","").equals(mode)
+        boolean supported=(spec.type()==PowerCatalog.Operator.CONTROL||spec.type()==PowerCatalog.Operator.DOMAIN||spec.type()==PowerCatalog.Operator.AREA_ATTACK
+                ||spec.type()==PowerCatalog.Operator.BONE_FIELD&&Set.of("prison","wall").contains(spec.text("bone_pattern","")))&&spec.text("mode","").equals(mode)
                 ||spec.type()==PowerCatalog.Operator.COPY&&spec.text("mode","").equals("steal")&&mode.equals("suppress");
         double range=spec.type()==PowerCatalog.Operator.DOMAIN||spec.type()==PowerCatalog.Operator.AREA_ATTACK?spec.number("radius",5):spec.number("range",16);
         if(!supported||ticks>spec.integer("duration_ticks",100)||owner.distanceToSqr(target)>range*range||!PowerCombat.hasLoadedLineOfSight(owner,target))return;
@@ -345,6 +346,10 @@ public final class PowerOperations {
                 for(int y=0;y<=3&&!returned;y++)for(int x=-2;x<=2&&!returned;x++)for(int z=-2;z<=2&&!returned;z++)returned=PowerTargets.safeTeleport(actor,state.origin.add(x,y,z));
             }
         }
+    }
+    public static void releaseControls(LivingEntity owner,PowerEngine.StepLease lease){
+        if(owner==null||lease==null||owner.level().isClientSide)return;
+        CONTROLS.entrySet().removeIf(e->{var control=e.getValue();if(control.owner==owner&&control.lease==lease){restore(e.getKey(),control);return true;}return false;});
     }
     public static void clear(LivingEntity actor){
         var states=STATES.remove(actor);if(states!=null)states.forEach(s->cleanup(actor,s));ECHOES.remove(actor);

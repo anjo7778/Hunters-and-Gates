@@ -4,7 +4,9 @@ The `0.5.0-alpha.1` source branch is expanding the verified starter milestone in
 complete family systems. It reconciles the native society/policy and appearance
 branches, stores independent mastery for acquired families and defines the full
 74-family design catalogue. Fourteen shared blaster formation skills are in
-development, including finite interception and counter behavior. Full movesets,
+development, including finite interception and counter behavior. Eight bone
+techniques use the same bounded controller and licensed standalone models.
+Full movesets,
 unique Transcendence, fragment/trial Authority and fusions remain in progress.
 See the [accepted expansion](docs/COMPLETE_FAMILY_EXPANSION.md) and
 [shared contracts](docs/POWER_EXPANSION_CONTRACTS.md). The active pack pin below

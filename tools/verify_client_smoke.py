@@ -112,8 +112,8 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
             if type(gameplay.get('real_hostile_interceptions'))is not int or gameplay['real_hostile_interceptions']<1:
                 raise ValueError('Defensive formation lacks an actual hostile interception: '+key)
         for formation in formations:
-            expected=formation['node_count'];charge=screenshots['family_'+key];firing=screenshots['firing_'+key]
-            if charge.get('formation_nodes')!=expected or firing.get('formation_nodes')!=expected or firing.get('formation_firing_nodes')!=expected:
+            expected=formation['node_count'];charge=screenshots['family_'+key];firing=screenshots.get('firing_'+key,{})
+            if charge.get('formation_nodes')!=expected or key in BEAMS and (firing.get('formation_nodes')!=expected or firing.get('formation_firing_nodes')!=expected):
                 raise ValueError('Formation did not render every configured skull and aligned firing beam: '+key)
         if not audit.get(key) or any(not value.startswith(a["family"]+":") for value in audit[key]):
             raise ValueError("Missing the actual production renderer for "+key)
@@ -497,7 +497,7 @@ def verify_squad(squad, screenshots):
     except (ValueError, TypeError, AttributeError) as error:
         raise ValueError("Native squad evidence requires actual group, actors and beam identities.") from error
     flags = ("normal_native_tick", "native_team_target_adopted", "custom_cooldown_untouched_at_heal",
-             "enemy_defeated", "no_manual_cast_or_resource_action")
+             "enemy_defeated", "no_manual_cast_or_resource_action", "native_resource_commit_observed")
     hp = [squad.get(key) for key in ("ally_health_before", "ally_health_after_heal", "ally_max_health",
                                     "target_health_before", "target_health_after")]
     ticks = [squad.get(key) for key in ("heal_game_tick", "native_ready_after_heal", "cast_game_tick",

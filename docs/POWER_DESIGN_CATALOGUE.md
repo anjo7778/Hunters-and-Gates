@@ -16,23 +16,23 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Identity and unique Transcendence — Absolute Judgment.** Coordinate independent offensive and defensive skulls, bone hazards and eligible evasions while the actor moves or attacks. Allocate a small threat-appropriate persistent squad, track targets independently, intercept real threats, obey reserve/priority controls, and leave massive wall attacks manual by default.
 
-**Existing registered techniques (preserved):** Bone Barrage (`bone_barrage`, LOW, 60 ticks); Hunter Shortcut (`shortcut`, LOW, 100 ticks); Gaster Blaster (`gaster_blaster`, HIGH, 240 ticks); Hunter Sans Authority (`sans_authority`, APEX, 600 ticks); Blaster Wall (`sans_blaster_wall`, APEX, 280 ticks); Hunter Twin Blasters (`sans_twin_blasters`, LOW, 100 ticks); Hunter Quad Blasters (`sans_quad_blasters`, MEDIUM, 130 ticks); Hunter Crossfire (`sans_crossfire`, MEDIUM, 140 ticks); Hunter Blaster Barrage (`sans_blaster_barrage`, HIGH, 200 ticks); Hunter Tracking Blasters (`sans_tracking_blasters`, HIGH, 180 ticks); Hunter Blaster Shield (`sans_blaster_shield`, HIGH, 220 ticks); Hunter Counter Blaster (`sans_counter_blaster`, MEDIUM, 180 ticks); Hunter Orbital Blasters (`sans_orbital_blasters`, HIGH, 240 ticks); Hunter Blaster Formation (`sans_blaster_formation`, APEX, 280 ticks); Hunter Concentrated Judgment (`sans_concentrated_judgment`, APEX, 260 ticks); Hunter Blaster Dome (`sans_blaster_dome`, APEX, 320 ticks); Hunter Blaster Tunnel (`sans_blaster_tunnel`, APEX, 340 ticks); Hunter Judgment Rain (`sans_judgment_rain`, APEX, 440 ticks).
+**Existing registered techniques (preserved):** Bone Barrage (`bone_barrage`, LOW, 60 ticks); Hunter Shortcut (`shortcut`, LOW, 100 ticks); Gaster Blaster (`gaster_blaster`, HIGH, 240 ticks); Hunter Sans Authority (`sans_authority`, APEX, 600 ticks); Blaster Wall (`sans_blaster_wall`, APEX, 280 ticks); Hunter Twin Blasters (`sans_twin_blasters`, LOW, 100 ticks); Hunter Quad Blasters (`sans_quad_blasters`, MEDIUM, 130 ticks); Hunter Crossfire (`sans_crossfire`, MEDIUM, 140 ticks); Hunter Blaster Barrage (`sans_blaster_barrage`, HIGH, 200 ticks); Hunter Tracking Blasters (`sans_tracking_blasters`, HIGH, 180 ticks); Hunter Blaster Shield (`sans_blaster_shield`, HIGH, 220 ticks); Hunter Counter Blaster (`sans_counter_blaster`, MEDIUM, 180 ticks); Hunter Orbital Blasters (`sans_orbital_blasters`, HIGH, 240 ticks); Hunter Blaster Formation (`sans_blaster_formation`, APEX, 280 ticks); Hunter Concentrated Judgment (`sans_concentrated_judgment`, APEX, 260 ticks); Hunter Blaster Dome (`sans_blaster_dome`, APEX, 320 ticks); Hunter Blaster Tunnel (`sans_blaster_tunnel`, APEX, 340 ticks); Hunter Judgment Rain (`sans_judgment_rain`, APEX, 440 ticks); Hunter Bone Spikes (`sans_bone_spikes`, LOW, 110 ticks); Hunter Bone Wall (`sans_bone_wall`, HIGH, 200 ticks); Hunter Bone Prison (`sans_bone_prison`, HIGH, 220 ticks); Hunter Bone Wave (`sans_bone_wave`, MEDIUM, 160 ticks); Hunter Bone Armor (`sans_bone_armor`, MEDIUM, 200 ticks); Hunter Blue Bones (`sans_blue_bones`, HIGH, 220 ticks); Hunter Bone Storm (`sans_bone_storm`, APEX, 300 ticks); Hunter Autonomous Bone Manipulation (`sans_autonomous_bone_manipulation`, APEX, 280 ticks).
 
 | Stage | Intended additional technique | Role | Implementation |
 | --- | --- | --- | --- |
 | Intermediate | Twin Blasters | offense | Registered `sans_twin_blasters`; full family acceptance pending |
 | Intermediate | Quad Blasters | offense | Registered `sans_quad_blasters`; full family acceptance pending |
-| Intermediate | Bone Spikes | control | Planned |
-| Intermediate | Bone Armor | defense | Planned |
+| Intermediate | Bone Spikes | control | Registered `sans_bone_spikes`; full family acceptance pending |
+| Intermediate | Bone Armor | defense | Registered `sans_bone_armor`; full family acceptance pending |
 | Advanced | Crossfire | offense | Registered `sans_crossfire`; full family acceptance pending |
 | Advanced | Blaster Barrage | offense | Registered `sans_blaster_barrage`; full family acceptance pending |
 | Advanced | Tracking Blasters | offense | Registered `sans_tracking_blasters`; full family acceptance pending |
 | Advanced | Blaster Shield | defense | Registered `sans_blaster_shield`; full family acceptance pending |
 | Advanced | Counter Blaster | counter | Registered `sans_counter_blaster`; full family acceptance pending |
-| Advanced | Bone Wall | control | Planned |
-| Advanced | Bone Prison | control | Planned |
-| Advanced | Bone Wave | offense | Planned |
-| Advanced | Blue Bones | control | Planned |
+| Advanced | Bone Wall | control | Registered `sans_bone_wall`; full family acceptance pending |
+| Advanced | Bone Prison | control | Registered `sans_bone_prison`; full family acceptance pending |
+| Advanced | Bone Wave | offense | Registered `sans_bone_wave`; full family acceptance pending |
+| Advanced | Blue Bones | control | Registered `sans_blue_bones`; full family acceptance pending |
 | Advanced | Blue Soul | control | Planned |
 | Advanced | Soul Slam | control | Planned |
 | Expert | Orbital Blasters | offense | Registered `sans_orbital_blasters`; full family acceptance pending |
@@ -47,8 +47,8 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 | Master | Blaster Wall | offense | Registered `sans_blaster_wall`; full family acceptance pending |
 | Master | Blaster Dome | defense | Registered `sans_blaster_dome`; full family acceptance pending |
 | Master | Blaster Tunnel | control | Registered `sans_blaster_tunnel`; full family acceptance pending |
-| Master | Bone Storm | offense | Planned |
-| Master | Autonomous Bone Manipulation | utility | Planned |
+| Master | Bone Storm | offense | Registered `sans_bone_storm`; full family acceptance pending |
+| Master | Autonomous Bone Manipulation | utility | Registered `sans_autonomous_bone_manipulation`; full family acceptance pending |
 | Master | Judgment Domain | control | Planned |
 | Transcendent | Judgment Rain | offense | Registered `sans_judgment_rain`; full family acceptance pending |
 | Transcendent | Absolute Judgment | passive | Planned |

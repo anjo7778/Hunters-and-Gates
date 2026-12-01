@@ -11,7 +11,7 @@ import java.util.regex.Pattern;
 /** Immutable bounded definitions. Family ids and effect compositions are data rather than enums. */
 public final class PowerCatalog {
     public static final int MAX_ABILITIES_PER_FAMILY=64;
-    public enum Operator { PROJECTILE,BEAM,SUMMON,BARRIER,TRANSFORMATION,TELEPORT,DOMAIN,AURA,BUFF,DEBUFF,AUTOMATIC_DEFENSE,AREA_ATTACK,CHAIN,FORMATION,KINETIC_RELEASE,CONTROL,DASH,HEAL,REPAIR,ANCHOR,PORTAL,DECOY,COPY,COUNTER,REVIVE,PHASE }
+    public enum Operator { PROJECTILE,BEAM,SUMMON,BARRIER,TRANSFORMATION,TELEPORT,DOMAIN,AURA,BUFF,DEBUFF,AUTOMATIC_DEFENSE,AREA_ATTACK,CHAIN,FORMATION,KINETIC_RELEASE,CONTROL,DASH,HEAL,REPAIR,ANCHOR,PORTAL,DECOY,COPY,COUNTER,REVIVE,PHASE,BONE_FIELD }
     public record Family(String id,String name,String category,int weight,boolean enabled,boolean automaticAwakening,String authority,
                          PowerPolicy.Rarity rarity,PowerPolicy.Availability defaultAvailability,
                          boolean restricted,boolean playerUse,boolean npcUse,boolean authorityEligible) {
@@ -114,16 +114,23 @@ public final class PowerCatalog {
                         if(param.getKey().equals("firing_gap")&&(n<1||n>8||n!=Math.rint(n)))throw new IllegalArgumentException("Invalid sequential firing gap");
                         if(Set.of("strength","attack_speed").contains(param.getKey())&&n>2)throw new IllegalArgumentException("Invalid force/speed");
                         if(param.getKey().equals("armor")&&n>12||param.getKey().equals("amount")&&n>160||param.getKey().equals("self_cost")&&n>4||param.getKey().equals("drain")&&n>100)throw new IllegalArgumentException("Effect exceeds budget");
-                    }else if(!Set.of("visual","entity","effect","attribute","target","mode","formation","behavior").contains(param.getKey()))throw new IllegalArgumentException("Unknown parameter "+param.getKey());
+                    }else if(!Set.of("visual","entity","effect","attribute","target","mode","formation","behavior","bone_pattern").contains(param.getKey()))throw new IllegalArgumentException("Unknown parameter "+param.getKey());
                     params.put(param.getKey(),value.deepCopy());
                 }
                 if(params.containsKey("node_count")){
-                    if(type!=Operator.BEAM)throw new IllegalArgumentException("Blaster formations require the beam controller");
-                    com.huntersandgates.formation.FormationLayout.Shape.valueOf(params.getOrDefault("formation",new JsonPrimitive("wall")).getAsString().toUpperCase(Locale.ROOT));
-                    com.huntersandgates.formation.FormationLayout.Mode.valueOf(params.getOrDefault("mode",new JsonPrimitive("parallel")).getAsString().toUpperCase(Locale.ROOT));
+                    if(type!=Operator.BEAM&&type!=Operator.BONE_FIELD)throw new IllegalArgumentException("Formation requires a shared controller");
+                    if(type==Operator.BONE_FIELD){
+                        if(!family.equals("sans"))throw new IllegalArgumentException("Bone fields require the reviewed Sans model and rules");
+                        com.huntersandgates.formation.BoneLayout.Pattern.valueOf(params.getOrDefault("bone_pattern",new JsonPrimitive("spikes")).getAsString().toUpperCase(Locale.ROOT));
+                        if(!Set.of("none","root").contains(params.getOrDefault("mode",new JsonPrimitive("none")).getAsString()))throw new IllegalArgumentException("Unknown bone control mode");
+                    }else{
+                        com.huntersandgates.formation.FormationLayout.Shape.valueOf(params.getOrDefault("formation",new JsonPrimitive("wall")).getAsString().toUpperCase(Locale.ROOT));
+                        com.huntersandgates.formation.FormationLayout.Mode.valueOf(params.getOrDefault("mode",new JsonPrimitive("parallel")).getAsString().toUpperCase(Locale.ROOT));
+                    }
                     if(!Set.of("offense","shield","counter").contains(params.getOrDefault("behavior",new JsonPrimitive("offense")).getAsString()))throw new IllegalArgumentException("Unknown formation behavior");
                 }
                 if(params.containsKey("behavior")&&!params.containsKey("node_count"))throw new IllegalArgumentException("Formation behavior requires a shared controller");
+                if(type==Operator.BONE_FIELD&&!params.containsKey("node_count")||params.containsKey("bone_pattern")&&type!=Operator.BONE_FIELD)throw new IllegalArgumentException("Bone field requires a bounded node allocation");
                 steps.add(new Step(type,Collections.unmodifiableMap(params)));
             }
             String tier=a.has("tier")?text(a,"tier",20):"awakening";

@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.ResourceLocation;
 
-/** Render-only cached Gecko instances retain each skull's jaw, eyes, palette and beam. */
+/** Cached unticked Gecko instances retain licensed skull/bone art and independent animation. */
 public final class PowerFormationRenderer extends EntityRenderer<PowerFormationEntity> {
     private final PowerConstructRenderer skullRenderer;
     private final Map<PowerFormationEntity,List<PowerConstructEntity>> proxies=new WeakHashMap<>();
@@ -20,9 +20,11 @@ public final class PowerFormationRenderer extends EntityRenderer<PowerFormationE
         for(int i=0;i<nodes.size();i++){
             var node=nodes.get(i);if(!node.enabled())continue;
             var skull=instances.get(i);
-            skull.presentFormationNode(entity.family(),entity.sourceAbility(),node.position(),node.direction(),node.length(),
+            if(entity.visualKind()==PowerConstructEntity.BONE)skull.presentBoneFieldNode(entity.family(),entity.sourceAbility(),node.position(),node.age(),entity.chargeTicks(),appearance);
+            else skull.presentFormationNode(entity.family(),entity.sourceAbility(),node.position(),node.direction(),node.length(),
                     node.age(),entity.chargeTicks(),appearance,entity.visualOwner());
             pose.pushPose();var delta=node.position().subtract(entity.position());pose.translate(delta.x,delta.y,delta.z);
+            if(entity.visualKind()==PowerConstructEntity.BONE)pose.scale(1.8f,1.8f,1.8f);
             skullRenderer.render(skull,skull.getYRot(),partial,pose,buffers,light);pose.popPose();
             drawn++;if(node.length()>0)firing++;
         }

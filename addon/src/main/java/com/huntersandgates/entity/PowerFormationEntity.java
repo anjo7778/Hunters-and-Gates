@@ -4,6 +4,7 @@ import com.huntersandgates.appearance.AppearanceProfiles;
 import com.huntersandgates.appearance.SansAppearance;
 import com.huntersandgates.formation.FormationLayout;
 import com.huntersandgates.formation.FormationCombatBudget;
+import com.huntersandgates.formation.BoneLayout;
 import com.huntersandgates.formation.FormationLayout.*;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.platform.*;
@@ -23,7 +24,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
-/** One authoritative simulation for up to 64 independently presented blasters. No node entities tick. */
+/** One authoritative simulation for up to 64 independently presented skulls or bones. No node entities tick. */
 public final class PowerFormationEntity extends Entity {
     public static final int MAX_NODES=64,REGION_NODE_BUDGET=384,STRIDE=8;
     private static final EntityDataAccessor<CompoundTag> FRAME=SynchedEntityData.defineId(PowerFormationEntity.class,EntityDataSerializers.COMPOUND_TAG);
@@ -31,6 +32,7 @@ public final class PowerFormationEntity extends Entity {
     private static final EntityDataAccessor<String> FAMILY=SynchedEntityData.defineId(PowerFormationEntity.class,EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> APPEARANCE=SynchedEntityData.defineId(PowerFormationEntity.class,EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> CHARGE=SynchedEntityData.defineId(PowerFormationEntity.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> KIND=SynchedEntityData.defineId(PowerFormationEntity.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Optional<UUID>> VISUAL_OWNER=SynchedEntityData.defineId(PowerFormationEntity.class,EntityDataSerializers.OPTIONAL_UUID);
     public record Node(Vec3 position,Vec3 direction,float length,int age) {public boolean enabled(){return age>=0;}}
     private UUID ownerId,session;
@@ -40,6 +42,8 @@ public final class PowerFormationEntity extends Entity {
     private Shape shape;
     private Mode mode;
     private String behavior="offense";
+    private BoneLayout.Pattern bonePattern;
+    private final Map<UUID,Vec3> previousPositions=new HashMap<>();
     private int reactions,counterUntil;
     private UUID lastThreat;
     private Vec3 defenseAimPoint;
@@ -73,34 +77,51 @@ public final class PowerFormationEntity extends Entity {
         entity.ownerId=actor.getUUID();entity.session=PowerCombat.castSession(actor);entity.spec=step;
         entity.lease=PowerEngine.lease(actor,abilityId,step);if(entity.lease==null)return reject(actor,"no canonical step lease");
         entity.count=requested;entity.columns=step.integer("columns",6);entity.spacing=step.number("spacing",1.25);
+        boolean bone=step.type()==PowerCatalog.Operator.BONE_FIELD;
+        entity.bonePattern=bone?BoneLayout.Pattern.valueOf(step.text("bone_pattern","spikes").toUpperCase(Locale.ROOT)):null;
+        entity.entityData.set(KIND,bone?PowerConstructEntity.BONE:PowerConstructEntity.BLASTER);
         entity.shape=Shape.valueOf(step.text("formation","wall").toUpperCase(Locale.ROOT));
-        entity.mode=Mode.valueOf(step.text("mode","parallel").toUpperCase(Locale.ROOT));
+        entity.mode=bone?Mode.PARALLEL:Mode.valueOf(step.text("mode","parallel").toUpperCase(Locale.ROOT));
         entity.behavior=step.text("behavior","offense");
         entity.charge=step.integer("charge_ticks",30);entity.duration=step.integer("duration_ticks",20);entity.gap=step.integer("firing_gap",2);
         entity.range=step.number("range",32);entity.damage=PowerEngine.damage(actor,step.number("damage",12));
         entity.initialAim=aim;entity.anchor=actor.getEyePosition().add(0,.4,0);entity.aimPoint=entity.anchor.add(aim.scale(entity.range));
         var target=PowerTargets.aimed(actor,entity.range);if(target!=null)entity.aimPoint=target.getEyePosition();
+        if(bone){
+            var ground=actor.position().add(0,.1,0);var horizontal=aim.multiply(1,0,1).normalize();
+            entity.anchor=switch(entity.bonePattern){
+                case ARMOR,AUTONOMOUS -> ground;
+                case WALL -> ground.add(horizontal.scale(3));
+                case WAVE -> ground.add(horizontal.scale(1.5));
+                default -> target==null?ground.add(horizontal.scale(5)):target.position().add(0,.1,0);
+            };
+        }
         entity.setPos(entity.anchor);entity.entityData.set(SOURCE,ability.id());entity.entityData.set(FAMILY,ability.family());
         entity.entityData.set(CHARGE,entity.charge);entity.entityData.set(APPEARANCE,AppearanceProfiles.snapshotForCast(actor).encode());
+        if(entity.bonePattern==BoneLayout.Pattern.BLUE){
+            var palette=AppearanceProfiles.snapshotForCast(actor);var colors=new EnumMap<SansAppearance.Channel,Integer>(SansAppearance.Channel.class);colors.putAll(palette.colors());
+            colors.put(SansAppearance.Channel.BONE_GLOW,SansAppearance.SEMANTIC_BLUE);entity.entityData.set(APPEARANCE,new SansAppearance(palette.intensity(),colors).encode());
+        }
         if(actor instanceof net.minecraft.server.level.ServerPlayer)entity.entityData.set(VISUAL_OWNER,Optional.of(actor.getUUID()));
-        entity.simulate(level,actor,false);
+        if(bone){entity.targets=PowerTargets.hostiles(actor,entity.range,16);entity.simulateBones(level,actor,false);}else entity.simulate(level,actor,false);
         if(entity.visualNodes().stream().noneMatch(Node::enabled)){entity.discard();return reject(actor,"no loaded, unobstructed skull origin");}
         if(!level.addFreshEntity(entity)){entity.discard();return reject(actor,"world allocation canceled");}
         PowerCombat.trackFormation(actor,entity);
         if(!entity.behavior.equals("offense")){
             var defenders=DEFENSES.computeIfAbsent(actor,k->new ArrayList<>());defenders.removeIf(Entity::isRemoved);defenders.add(entity);
         }
-        level.playSound(null,entity.blockPosition(),PowerSounds.CHARGE.get(),SoundSource.PLAYERS,.55f,1);
+        level.playSound(null,entity.blockPosition(),bone?net.minecraft.sounds.SoundEvents.SKELETON_AMBIENT:PowerSounds.CHARGE.get(),SoundSource.PLAYERS,.55f,1);
         return true;
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){
-        b.define(FRAME,new CompoundTag());b.define(SOURCE,"");b.define(FAMILY,"sans");b.define(CHARGE,30);
+        b.define(FRAME,new CompoundTag());b.define(SOURCE,"");b.define(FAMILY,"sans");b.define(CHARGE,30);b.define(KIND,PowerConstructEntity.BLASTER);
         b.define(APPEARANCE,SansAppearance.CLASSIC.encode());b.define(VISUAL_OWNER,Optional.empty());
     }
     public boolean ownedBy(LivingEntity actor){return actor.getUUID().equals(ownerId);}
     public String sourceAbility(){return entityData.get(SOURCE);}
     public String family(){return entityData.get(FAMILY);}
     public int chargeTicks(){return entityData.get(CHARGE);}
+    public int visualKind(){return entityData.get(KIND);}
     public Optional<UUID> visualOwner(){return entityData.get(VISUAL_OWNER);}
     public SansAppearance appearance(){return SansAppearance.decode(entityData.get(APPEARANCE)).orElse(SansAppearance.CLASSIC);}
     public int nodeCount(){return level().isClientSide?visualNodes().size():count;}
@@ -135,7 +156,44 @@ public final class PowerFormationEntity extends Entity {
             var ordered=new ArrayList<LivingEntity>();ordered.add(threat);for(var target:targets)if(target!=threat)ordered.add(target);targets=List.copyOf(ordered);
         }
         if(age%2==0&&ready(actor)&&!behavior.equals("offense"))interceptProjectiles(level,actor);
-        if(age%2==0||age==1)simulate(level,actor,true);
+        if(age%2==0||age==1){if(bonePattern!=null)simulateBones(level,actor,true);else simulate(level,actor,true);}
+    }
+    private void simulateBones(ServerLevel level,LivingEntity actor,boolean damageEnabled){
+        int[] packed=new int[count*STRIDE];boolean active=age>=charge&&age<charge+duration;
+        Vec3 root=bonePattern==BoneLayout.Pattern.ARMOR||bonePattern==BoneLayout.Pattern.AUTONOMOUS?actor.position().add(0,.1,0):anchor;
+        var exposed=new HashSet<UUID>();var touching=new HashSet<UUID>();
+        var observed=targets.stream().filter(t->NativeHunterAccess.isValidTarget(actor,t)&&PowerCombat.hasLoadedLineOfSight(actor,t)).limit(16).toList();
+        for(int i=0;i<count;i++){
+            Vec3 origin=root.add(vector(BoneLayout.offset(bonePattern,i,count,point(initialAim),age,charge)));
+            if(bonePattern==BoneLayout.Pattern.AUTONOMOUS&&!targets.isEmpty())origin=targets.get(i%targets.size()).position().add(0,.1,0)
+                    .add(vector(BoneLayout.offset(bonePattern,i,count,point(initialAim),age,charge)));
+            var body=new AABB(origin.x-.35,origin.y,origin.z-.35,origin.x+.35,origin.y+1.8,origin.z+.35);
+            boolean clear=PowerCombat.isLoadedAndUnobstructed(level,actor,body)
+                    &&PowerCombat.blockedEnd(level,actor,actor.getEyePosition(),origin.add(0,.5,0)).distanceToSqr(origin.add(0,.5,0))<.001;
+            if(clear&&active)for(var victim:observed){
+                double horizontal=victim.position().multiply(1,0,1).distanceToSqr(root.multiply(1,0,1));
+                boolean inField=horizontal<10.24&&Math.abs(victim.getY()-root.y)<2.5;
+                boolean contact=body.inflate(.1).intersects(victim.getBoundingBox());
+                if(contact)touching.add(victim.getUUID());
+                boolean moved=previousPositions.containsKey(victim.getUUID())&&victim.position().distanceToSqr(previousPositions.get(victim.getUUID()))>.0025;
+                if((bonePattern==BoneLayout.Pattern.BLUE?inField&&moved:bonePattern==BoneLayout.Pattern.STORM?inField:contact))exposed.add(victim.getUUID());
+            }
+            int o=i*STRIDE;Vec3 relative=origin.subtract(position());
+            packed[o]=(int)Math.round(relative.x*4096);packed[o+1]=(int)Math.round(relative.y*4096);packed[o+2]=(int)Math.round(relative.z*4096);
+            packed[o+3]=0;packed[o+4]=0;packed[o+5]=32767;packed[o+6]=active?8192:0;packed[o+7]=clear?age:-1;
+        }
+        for(var victim:targets){
+            if(damageEnabled&&active&&lease.valid(actor)&&NativeHunterAccess.isValidTarget(actor,victim)){
+                double horizontal=victim.position().multiply(1,0,1).distanceToSqr(root.multiply(1,0,1));
+                if(spec.text("mode","").equals("root")&&(bonePattern==BoneLayout.Pattern.PRISON&&horizontal<2.7
+                        &&Math.abs(victim.getY()-root.y)<2.5||bonePattern==BoneLayout.Pattern.WALL&&touching.contains(victim.getUUID())))
+                    PowerOperations.applyControl(actor,victim,"root",10,lease);
+                if(!behavior.equals("shield")&&spec.number("damage",0)>0&&exposed.contains(victim.getUUID())&&FormationCombatBudget.mayHit(actor,victim.getUUID()))
+                    if(PowerTargets.hit(actor,victim,damage,spec,lease))FormationCombatBudget.hit(actor,victim.getUUID());
+            }
+        }
+        previousPositions.clear();for(var victim:targets)previousPositions.put(victim.getUUID(),victim.position());
+        var frame=new CompoundTag();frame.putIntArray("nodes",packed);entityData.set(FRAME,frame);
     }
     private void simulate(ServerLevel level,LivingEntity actor,boolean damageEnabled){
         int[] packed=new int[count*STRIDE];
@@ -219,6 +277,11 @@ public final class PowerFormationEntity extends Entity {
         if(defenders.isEmpty())DEFENSES.remove(actor);
     }
     public static void clearDefenses(LivingEntity actor){DEFENSES.remove(actor);FormationCombatBudget.clear(actor);}
+    @Override public void remove(RemovalReason reason){
+        if(level() instanceof ServerLevel level&&ownerId!=null&&lease!=null&&level.getEntity(ownerId) instanceof LivingEntity owner)
+            PowerOperations.releaseControls(owner,lease);
+        super.remove(reason);
+    }
     private static Point point(Vec3 v){return new Point(v.x,v.y,v.z);}
     private static Vec3 vector(Point p){return new Vec3(p.x(),p.y(),p.z());}
     @Override public AABB getBoundingBoxForCulling(){return getBoundingBox().inflate(80);}

@@ -162,6 +162,10 @@ public final class FamilyKitGameTests {
                 if(npc)h.assertTrue(managed.fatigue()>0,"Successful native NPC cast pays its existing fatigue: "+ability.id());
                 if(!npc)h.assertTrue(HunterMana.current(actor)<mana,"Native survival mana must be spent exactly through the existing registry: "+ability.id()+"; actionLocked="+com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(fixture.player)+"; targetRange="+actor.distanceTo(target)+"; targetValid="+NativeHunterAccess.isValidTarget(actor,target)+"; targetInvulnerability="+target.invulnerableTime+"; targetHealth="+target.getHealth());
                 trigger(ability);
+                if(ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BONE_FIELD&&s.text("bone_pattern","").equals("blue"))){
+                    int activation=ability.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+2).max().orElse(1);
+                    h.runAfterDelay(activation,()->target.move(MoverType.SELF,new Vec3(.65,0,0)));
+                }
                 if(ability.steps().stream().anyMatch(s->!s.text("behavior","offense").equals("offense"))){
                     int activation=ability.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+1).max().orElse(1);
                     h.runAfterDelay(activation,()->{
@@ -199,6 +203,9 @@ public final class FamilyKitGameTests {
                     case BEAM -> spec.text("behavior","offense").equals("shield")
                             ?!h.getLevel().getEntitiesOfClass(PowerFormationEntity.class,actor.getBoundingBox().inflate(24),f->f.ownedBy(actor)&&f.interceptions()>0).isEmpty()
                             :target.getHealth()<beforeTarget;
+                    case BONE_FIELD -> spec.text("behavior","offense").equals("shield")
+                            ?!h.getLevel().getEntitiesOfClass(PowerFormationEntity.class,actor.getBoundingBox().inflate(24),f->f.ownedBy(actor)&&f.interceptions()>0).isEmpty()
+                            :target.getHealth()<beforeTarget||target.getAttribute(Attributes.MOVEMENT_SPEED).getValue()<.001;
                     case DOMAIN -> target.getHealth()<beforeTarget||PowerOperations.suppressed(target)||target.getActiveEffects().size()>0||target instanceof Mob mob&&mob.isNoAi();
                     case BUFF,TRANSFORMATION -> value(Attributes.ATTACK_DAMAGE)!=beforeAttack||value(Attributes.MOVEMENT_SPEED)!=beforeSpeed||value(Attributes.ARMOR)!=beforeArmor||value(Attributes.SCALE)!=beforeScale||value(Attributes.ATTACK_SPEED)!=beforeAttackSpeed;
                     case AURA,HEAL -> actor.getHealth()>beforeHealth||!actor.hasEffect(MobEffects.POISON);

@@ -192,7 +192,7 @@ class ClientEvidenceTests(unittest.TestCase):
                 "family": "sans", "ability": "gaster_blaster", "normal_native_tick": True,
                 "native_team_target_adopted": True, "native_heal_skill": "Heal Beam",
                 "custom_cooldown_untouched_at_heal": True, "enemy_defeated": True,
-                "no_manual_cast_or_resource_action": True, "native_skill_uses_after_heal": 1,
+                "no_manual_cast_or_resource_action": True, "native_resource_commit_observed":True, "native_skill_uses_after_heal": 1,
                 "native_skill_uses_after_custom": 2, "native_fatigue_before": 0,
                 "native_fatigue_after_heal": 8, "native_fatigue_after_custom": 24,
                 "ally_health_before": 10, "ally_health_after_heal": 40, "ally_max_health": 100,
@@ -222,6 +222,7 @@ class ClientEvidenceTests(unittest.TestCase):
             for step in ability['operators']:
                 if step.get('node_count',0)>0:
                     for prefix in ('family_','firing_'):
+                        if prefix+key not in self.result['screenshots']:continue
                         self.result['screenshots'][prefix+key].update({'formation_nodes':step['node_count'],'formation_firing_nodes':step['node_count']if prefix=='firing_'else 0})
         self.result["screenshots"]["npc_gaster_blaster"].update({"actor": "managed_native_npc",
             "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 24,
@@ -651,6 +652,10 @@ class ClientEvidenceTests(unittest.TestCase):
         key=next(key for key,a in client.GALLERY.items()if any(s.get('behavior','offense')!='offense'for s in a['operators']))
         self.result['family_gameplay'][key]['real_hostile_interceptions']=0;self.save()
         with self.assertRaisesRegex(ValueError,'actual hostile interception'):client.verify(self.evidence,'abc123')
+
+    def test_squad_resources_require_native_action_boundary_observation(self):
+        self.result['npc_squad']['native_resource_commit_observed']=False;self.save()
+        with self.assertRaisesRegex(ValueError,'shared timing'):client.verify(self.evidence,'abc123')
 
     def test_partial_formation_render_is_not_full_capacity_evidence(self):
         self.result['screenshots']['firing_sans_judgment_rain']['formation_firing_nodes']=32;self.save()

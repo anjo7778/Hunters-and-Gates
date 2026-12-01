@@ -1041,7 +1041,8 @@ public final class RenderedClientSmoke {
             serverAwait("gallery native action ready "+id,p->!com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(p)&&PowerEvolution.canUse(p,skill));
             action("gallery arm "+id,()->{
                 mc.gui.clear();mc.gui.getChat().clearMessages(false);mc.gui.setOverlayMessage(Component.empty(),false);FamilyRenderAudit.reset(id);
-                int kind=skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.PROJECTILE)?(skill.family().equals("sans")?PowerConstructEntity.BONE:PowerConstructEntity.SPELL)
+                int kind=skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BONE_FIELD)?PowerConstructEntity.BONE
+                        :skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.PROJECTILE)?(skill.family().equals("sans")?PowerConstructEntity.BONE:PowerConstructEntity.SPELL)
                         :skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION)?PowerConstructEntity.SWORD
                         :skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BEAM)?(skill.family().equals("sans")?PowerConstructEntity.BLASTER:PowerConstructEntity.SPELL_BEAM):-1;
                 beginCapture("family_"+id,kind);captureSource=id;captureAfterFrames=worldFrames+(kind<0?3:0);
@@ -1892,7 +1893,7 @@ public final class RenderedClientSmoke {
                 check(mc.getEntityRenderDispatcher().getRenderer(formation) instanceof com.huntersandgates.client.PowerFormationRenderer,
                         "Synchronized formation is missing its production renderer");
                 frameFormationNodes=(int)formation.visualNodes().stream().filter(com.huntersandgates.entity.PowerFormationEntity.Node::enabled).count();
-                frameFormationFiring=formation.firingNodes();frameKinds|=1<<PowerConstructEntity.BLASTER;renderKinds.add(PowerConstructEntity.BLASTER);
+                frameFormationFiring=formation.firingNodes();frameKinds|=1<<formation.visualKind();renderKinds.add(formation.visualKind());
                 frameConstructAge=formation.visualNodes().stream().mapToInt(com.huntersandgates.entity.PowerFormationEntity.Node::age).max().orElse(0);
             }
             if (entity instanceof PowerConstructEntity construct && event.getFrustum().isVisible(construct.getBoundingBox().inflate(1))) {

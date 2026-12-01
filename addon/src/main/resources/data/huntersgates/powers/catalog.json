@@ -7021,6 +7021,208 @@
           "firing_gap": 2
         }
       ]
+    },
+    {
+      "id": "sans_bone_spikes",
+      "family": "sans",
+      "name": "Hunter Bone Spikes",
+      "summary": "Bone Spikes \u2014 Sans",
+      "detail": "Licensed bones rise around an aimed loaded ground position; collision, native hostility and bounded shared exposure determine actual damage.",
+      "color": "LIGHT_PURPLE",
+      "cost": "LOW",
+      "cooldown_ticks": 110,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "bone_field",
+          "node_count": 4,
+          "bone_pattern": "spikes",
+          "mode": "none",
+          "behavior": "offense",
+          "range": 16,
+          "charge_ticks": 12,
+          "duration_ticks": 24,
+          "damage": 6
+        }
+      ]
+    },
+    {
+      "id": "sans_bone_wall",
+      "family": "sans",
+      "name": "Hunter Bone Wall",
+      "summary": "Bone Wall \u2014 Sans",
+      "detail": "A temporary bone rampart binds hostile contact and intercepts finite supported attacks/projectiles. Allies are protected and no physical blocks or inventory items are created.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 200,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "bone_field",
+          "node_count": 8,
+          "bone_pattern": "wall",
+          "mode": "root",
+          "behavior": "shield",
+          "range": 16,
+          "charge_ticks": 12,
+          "duration_ticks": 100,
+          "damage": 0,
+          "capacity": 8
+        }
+      ]
+    },
+    {
+      "id": "sans_bone_prison",
+      "family": "sans",
+      "name": "Hunter Bone Prison",
+      "summary": "Bone Prison \u2014 Sans",
+      "detail": "A temporary ring binds valid hostile occupants through a canonical control lease. Boundaries punish contact; interruption, expiry and suppression release the control without permanent world blocks.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "bone_field",
+          "node_count": 8,
+          "bone_pattern": "prison",
+          "mode": "root",
+          "behavior": "offense",
+          "range": 16,
+          "charge_ticks": 16,
+          "duration_ticks": 80,
+          "damage": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_bone_wave",
+      "family": "sans",
+      "name": "Hunter Bone Wave",
+      "summary": "Bone Wave \u2014 Sans",
+      "detail": "A visible bounded wave advances over loaded terrain with collision-safe origins and a shared per-victim damage budget.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "bone_field",
+          "node_count": 8,
+          "bone_pattern": "wave",
+          "mode": "none",
+          "behavior": "offense",
+          "range": 16,
+          "charge_ticks": 10,
+          "duration_ticks": 50,
+          "damage": 6
+        }
+      ]
+    },
+    {
+      "id": "sans_bone_armor",
+      "family": "sans",
+      "name": "Hunter Bone Armor",
+      "summary": "Bone Armor \u2014 Sans",
+      "detail": "A moving mantle of licensed bone models intercepts finite supported hostile attacks/projectiles. It has a charge window, finite reactions and native mana/cooldown costs.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 200,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "bone_field",
+          "node_count": 4,
+          "bone_pattern": "armor",
+          "mode": "none",
+          "behavior": "shield",
+          "range": 16,
+          "charge_ticks": 10,
+          "duration_ticks": 100,
+          "damage": 0,
+          "capacity": 8
+        }
+      ]
+    },
+    {
+      "id": "sans_blue_bones",
+      "family": "sans",
+      "name": "Hunter Blue Bones",
+      "summary": "Blue Bones \u2014 Sans",
+      "detail": "Movement-sensitive bones punish actual movement inside a visible finite blue field. Standing still avoids damage. Semantic blue glow remains readable without changing saved appearance.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "bone_field",
+          "node_count": 8,
+          "bone_pattern": "blue",
+          "mode": "none",
+          "behavior": "offense",
+          "range": 16,
+          "charge_ticks": 14,
+          "duration_ticks": 100,
+          "damage": 7
+        }
+      ]
+    },
+    {
+      "id": "sans_bone_storm",
+      "family": "sans",
+      "name": "Hunter Bone Storm",
+      "summary": "Bone Storm \u2014 Sans",
+      "detail": "A finite rotating bone field controls a bounded region. All visible bones share one server controller and one per-character exposure budget.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 300,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "bone_field",
+          "node_count": 32,
+          "bone_pattern": "storm",
+          "mode": "none",
+          "behavior": "offense",
+          "range": 16,
+          "charge_ticks": 24,
+          "duration_ticks": 80,
+          "damage": 8
+        }
+      ]
+    },
+    {
+      "id": "sans_autonomous_bone_manipulation",
+      "family": "sans",
+      "name": "Hunter Autonomous Bone Manipulation",
+      "summary": "Autonomous Bone Manipulation \u2014 Sans",
+      "detail": "A manually activated finite field coordinates bones against bounded valid threats. It shares exposure/allocation budgets and uses the existing native decision owner; this is not the complete Absolute Judgment system.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 280,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "bone_field",
+          "node_count": 16,
+          "bone_pattern": "autonomous",
+          "mode": "none",
+          "behavior": "offense",
+          "range": 16,
+          "charge_ticks": 18,
+          "duration_ticks": 120,
+          "damage": 5
+        }
+      ]
     }
   ]
 }

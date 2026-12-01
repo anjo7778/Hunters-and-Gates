@@ -1,6 +1,6 @@
 # All-family implementation status — 0.5 development
 
-All 74 requested families retain their development kits (237 registered techniques). The complete expansion is specified in POWER_DESIGN_CATALOGUE.md; detailed remaining work is in EXPANSION_STATUS.md. Existing IDs and native learned/equipped skill names stay stable. A registered kit is not a fully expanded or balanced family.
+All 74 requested families retain their development kits (245 registered techniques). The complete expansion is specified in POWER_DESIGN_CATALOGUE.md; detailed remaining work is in EXPANSION_STATUS.md. Existing IDs and native learned/equipped skill names stay stable. A registered kit is not a fully expanded or balanced family.
 
 The installed pack follows its verified release pin. A development branch is not automatically installed in a Minecraft instance. Promotion requires all current source tests, licensed asset checks, rendered client evidence and Studio delivery verification.
 
@@ -20,7 +20,7 @@ Default random acquisition retains Sans, Lightning, Spirit Arsenal and Kinetic, 
 
 | Family | Registered ordinary techniques | Historical capstone classification | Server kit | Rendered kit | Full expansion |
 |---|---|---|---|---|---|
-| Sans | Bone Barrage; Shortcut; Gaster Blaster; Blaster Wall; Twin Blasters; Quad Blasters; Crossfire; Blaster Barrage; Tracking Blasters; Blaster Shield; Counter Blaster; Orbital Blasters; Blaster Formation; Concentrated Judgment; Blaster Dome; Blaster Tunnel; Judgment Rain | sans_authority — authority | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Sans | Bone Barrage; Shortcut; Gaster Blaster; Blaster Wall; Twin Blasters; Quad Blasters; Crossfire; Blaster Barrage; Tracking Blasters; Blaster Shield; Counter Blaster; Orbital Blasters; Blaster Formation; Concentrated Judgment; Blaster Dome; Blaster Tunnel; Judgment Rain; Bone Spikes; Bone Wall; Bone Prison; Bone Wave; Bone Armor; Blue Bones; Bone Storm; Autonomous Bone Manipulation | sans_authority — authority | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
 | Lightning | Lightning Mantle; Arc Lightning; Lightning Authority | lightning_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
 | Spirit Arsenal | Spirit Arsenal; Arsenal Guard; Spirit Arsenal Authority | spirit_arsenal_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
 | Kinetic | Kinetic Release; Impact Brace; Kinetic Authority | kinetic_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |

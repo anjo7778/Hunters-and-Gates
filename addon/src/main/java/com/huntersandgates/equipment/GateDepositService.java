@@ -32,6 +32,10 @@ public final class GateDepositService {
         if(!ledger.healthy())return new Result(Status.LEDGER_UNAVAILABLE,count,0);
         if(ledger.contains(nativeInstance))return new Result(Status.REPLAY,count,0);
 
+        // A UUID supplied by a caller is insufficient: require the actual native room record.
+        if(!NativeGateDepositContext.verify(level,nativeInstance,anchor,approvedCells))
+            return new Result(Status.INVALID_CONTEXT,count,0);
+
         // Fail before reserving if the generator has not finished preparing its cells.
         // Never use getChunk(), force-load chunks, scan a volume, or replace built structures.
         var origin=cell(anchor);

@@ -31,6 +31,10 @@ public final class PowerEffectRenderer extends EntityRenderer<PowerEffectEntity>
                         e.colorArgb(),e.auraArgb(),quality,light);
                 AnimatedPowerEffects.shortcutEndpoint(pose,buffers,e.end(),observer,e.radius(),progress,
                         e.colorArgb(),e.auraArgb(),quality,light);
+                AnimatedPowerEffects.soulEcho(pose,buffers,Vec3.ZERO,observer,e.radius(),progress,
+                        e.soulArgb(),e.auraArgb(),quality,light);
+                AnimatedPowerEffects.soulEcho(pose,buffers,e.end(),observer,e.radius(),progress,
+                        e.soulArgb(),e.auraArgb(),quality,light);
             }
             default -> {
                 for(int i=0;i<6;i++)PowerGeometry.ring(pose,buffers,e.radius()*Math.cos(i*Math.PI/12),e.radius()*Math.sin(i*Math.PI/12)-.7,0x9bdfff,alpha*.25f,0,Math.PI*2);

@@ -308,6 +308,71 @@ summarizes retained reports without granting city acceptance; CI uploads that
 summary alongside the original report and screenshots. Missing reverse worlds,
 partial scans and omitted diagnostic samples remain explicit.
 
+### Confirmed single-chunk footprint defect and feature replacements
+
+[Diagnostic run 46696943274](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46696943274)
+tested head `95eea0bc578173f9eb63873bc32236704379cb7a`. Build/native tests,
+ordinary rendered gameplay, seed-9 save/rejoin and the city-disabled diagnostic
+completed successfully. Both strict order audits failed again. Every generated
+target had a complete native call capture, and the write observers reported no
+errors. Seed 23 now retains the failing chunk's actual block snapshot.
+
+At seed 23's `(1,-167)`, the native generator received a city `BuildingInfo` with
+selected building `building8` and four floors. Its retained reference remained
+unchanged. Readback returned a different object, with `isCity=false`, selected
+building `building7` and five floors, after 18.705 seconds; the configured cache
+lifetime was 300 seconds. All 32 scanned multi-chunk building objects retained
+their identity, while all 36 scanned single-chunk objects were replaced. Only
+the failing single-chunk object's recorded metadata changed.
+
+The pinned source and the actual shipped 8.4.8 bytecode both define
+`MultiPos.SINGLE` as `(-1,-1,1,1)`. Native structure avoidance subtracts the two
+sentinel offsets before distinguishing single and multi footprints. For a
+single chunk this incorrectly moves the footprint one chunk east and south.
+The resulting adjacent-area query extends two chunks from its own generation
+center, outside the guaranteed reference area, and returns `UNKNOWN`. Native
+planning deliberately does not cache that provisional result.
+
+The correct 3x3 neighborhood of `(1,-167)` had no structure references. The
+shifted neighborhood includes village references at `(3,-166)` and `(3,-165)`,
+visible in the later capture centered on `(2,-166)`. A query from that later
+region can resolve the shifted footprint and cache a non-city classification.
+The exact subsequent planner caller is not recorded, so that call sequence is
+an inference; the sentinel arithmetic, available references, unchanged original
+object and single-only replacement pattern are directly observed.
+
+The compatibility correction normalizes only the two sentinel offsets used by
+that native method. It keeps the original `MultiPos` object and single/multi
+classification, the configured avoidance rules and all reference availability
+checks. It applies only to the reviewed native version in an active surveyed
+country-city overworld. Schema-1 worlds, disabled city worlds and unrelated
+native profiles retain their existing behavior. It requests no additional
+chunks, makes no native planning queries and adds no random draws. Correcting
+the footprint does not itself establish cross-order block equality.
+
+Native regressions call the transformed classifier with isolated, bounded
+structure-reference chunks. They require correct west/north adjacency, direct
+avoidance and empty-neighborhood results, preserve unknown results for missing
+references, and cover the unchanged legacy and shared multi-building paths.
+The local optional-runtime suite passed all 366 native tests with this correction;
+the same rendered seeds must still be rerun before claiming their failures fixed.
+
+Seed 3's two worlds completed all 196 requests and 196 scans with equal native
+snapshot metadata, but the full-height comparison still failed. The reverse
+world's successful-write trace records 154 light gray terracotta replacements
+by `minecraft:rooted_azalea_tree` inside `library10` at `(-166,-7)`, and five
+light blue glass pane replacements by red mushroom blocks during
+`minecraft:dark_forest_vegetation` inside `building8` at `(-172,-4)`. The
+forward world has neither transition. Seed 23 also records forest rocks
+replacing 18 cyan terracotta blocks at Y=75–108 in `shopping10` at `(-2,-167)`;
+its native ground is Y=71. All three building chunks had empty existing
+structure references throughout their captured 3x3 neighborhoods. These
+observations confirm actual biome-feature writes over construction materials
+inside native buildings. The observer also sees ordinary
+structure construction, so its complete write count is not a city-damage count.
+Protecting city materials from later decoration and the separate city-disabled
+ore/order differences remain unresolved; neither is waived by this correction.
+
 Nine sampled points can miss narrow rivers, ridges and caves. Raw-noise cut/fill
 estimates do not measure actual earthwork volumes. Complete foundation support,
 shorelines, slopes, native structure conflicts and adjacent terrain smoothing

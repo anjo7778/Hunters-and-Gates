@@ -23,8 +23,14 @@ public final class LostCitiesMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        return supported && "mcjty.lostcities.worldgen.lost.City".equals(targetClassName)
-                && "com.huntersandgates.worldgen.lostcities.mixin.CityFactorMixin".equals(mixinClassName);
+        if (!supported) return false;
+        return switch (targetClassName) {
+            case "mcjty.lostcities.worldgen.lost.City" ->
+                    "com.huntersandgates.worldgen.lostcities.mixin.CityFactorMixin".equals(mixinClassName);
+            case "mcjty.lostcities.worldgen.lost.StructureAvoidance" ->
+                    "com.huntersandgates.worldgen.lostcities.mixin.StructureAvoidanceMixin".equals(mixinClassName);
+            default -> false;
+        };
     }
 
     @Override public String getRefMapperConfig() { return null; }

@@ -5,7 +5,8 @@
   "plugin": "com.huntersandgates.worldgen.lostcities.mixin.LostCitiesMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "CityFactorMixin"
+    "CityFactorMixin",
+    "StructureAvoidanceMixin"
   ],
   "injectors": {
     "defaultRequire": 1

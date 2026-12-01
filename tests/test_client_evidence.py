@@ -66,6 +66,8 @@ class ClientEvidenceTests(unittest.TestCase):
                 "open authorized native guild roster through tablet app", "native guild roster receives four registered ranks",
                 "tablet receives authenticated home records", "refresh tablet home through native control",
                 "tablet refresh receives authenticated home records",
+                "compact tablet shows authenticated national identity",
+                "native tablet opens original dashboard without extra transform", "optional native frame remains accessible",
                 "native tablet shell renders the actual roster",
                 "native tablet full-size control retains the original screen",
                 "restore framed native tablet using its keyboard shortcut",
@@ -191,7 +193,7 @@ class ClientEvidenceTests(unittest.TestCase):
         for name, desktop in (("hunter_tablet_home", False), ("hunter_tablet_home_wide", True)):
             self.result["screenshots"][name].update({"screen": "huntersgates_tablet", "page": "HOME",
                 "construct_kind": -2, "desktop_apps": desktop, "framed_app_grid": True,
-                "home_records_loaded": True, "public_report_count": 0,
+                "home_records_loaded": True, "public_report_count": 0, "compact_identity_strip": not desktop,
                 "gui_width": 960 if desktop else 480, "gui_height": 540 if desktop else 270})
         self.result["screenshots"]["npc_squad_beam"].update({"actor": "managed_native_npc",
             "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 16,
@@ -209,7 +211,8 @@ class ClientEvidenceTests(unittest.TestCase):
         for name, framed, width, height, scale in (
                 ("native_registered_roster", True, 480, 270, 222/270),
                 ("native_registered_roster_wide", True, 960, 540, 492/540),
-                ("native_registered_roster_full_size", False, 480, 270, 1.0)):
+                ("native_registered_roster_full_size", False, 480, 270, 1.0),
+                ("native_registered_roster_original_default", False, 480, 270, 1.0)):
             self.result["screenshots"][name].update({"screen": "hunter_society_hub", "construct_kind": -2,
                 "page": "hunters", "registered_ranks": ["SS", "SSS", "EX", "X"],
                 "native_frame_drawn": framed, "native_frame_scale": scale, "gui_width": width, "gui_height": height,
@@ -234,6 +237,9 @@ class ClientEvidenceTests(unittest.TestCase):
         for name, field, value in (
                 ("native_registered_roster", "native_theme_surfaces", 0),
                 ("native_registered_roster_full_size", "native_theme_labels", 1),
+                ("native_registered_roster_original_default", "native_frame_drawn", True),
+                ("native_registered_roster_original_default", "native_frame_scale", .9),
+                ("hunter_tablet_home", "compact_identity_strip", False),
                 ("native_tab_market", "native_theme_surfaces", -1),
                 ("native_tab_rankings", "page", "market")):
             self.result = deepcopy(good)

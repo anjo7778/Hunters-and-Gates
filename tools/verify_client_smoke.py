@@ -39,7 +39,7 @@ REQUIRED |= SOCIETY_PAGES.keys()
 REQUIRED |= {"hunter_tablet_home", "hunter_tablet_home_wide"}
 REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
              "native_registered_nameplates", "native_registered_roster",
-             "native_registered_roster_wide", "native_registered_roster_full_size",
+             "native_registered_roster_wide", "native_registered_roster_full_size", "native_registered_roster_original_default",
              "native_tab_home", "native_tab_operations", "native_tab_emergency", "native_tab_market", "native_tab_rankings"}
 
 
@@ -149,6 +149,8 @@ def verify(evidence=EVIDENCE, expected=None):
         "open authorized native guild roster through tablet app", "native guild roster receives four registered ranks",
         "tablet receives authenticated home records", "refresh tablet home through native control",
         "tablet refresh receives authenticated home records",
+        "compact tablet shows authenticated national identity",
+        "native tablet opens original dashboard without extra transform", "optional native frame remains accessible",
         "native tablet shell renders the actual roster",
         "native tablet full-size control retains the original screen",
         "restore framed native tablet using its keyboard shortcut",
@@ -324,6 +326,7 @@ def verify_civic_layouts(screenshots):
         if (frame.get("screen") != "huntersgates_tablet" or frame.get("page") != "HOME"
                 or frame.get("desktop_apps") is not desktop or frame.get("framed_app_grid") is not True
                 or frame.get("home_records_loaded") is not True
+                or frame.get("compact_identity_strip") is not (not desktop)
                 or type(frame.get("public_report_count")) is not int or not 0 <= frame["public_report_count"] <= 3
                 or frame.get("construct_kind") != -2):
             raise ValueError("Missing authentic redesigned tablet home: " + name)
@@ -459,7 +462,8 @@ def verify_presentation(presentation, screenshots):
     for name, framed, dimensions in (
             ("native_registered_roster", True, (480, 270)),
             ("native_registered_roster_wide", True, (960, 540)),
-            ("native_registered_roster_full_size", False, (480, 270))):
+            ("native_registered_roster_full_size", False, (480, 270)),
+            ("native_registered_roster_original_default", False, (480, 270))):
         frame = screenshots[name]
         scale = frame.get("native_frame_scale")
         if (frame.get("screen") != "hunter_society_hub" or frame.get("page") != "hunters"

@@ -333,7 +333,7 @@ public final class CountryScreen extends Screen {
     @Override public void onClose() { minecraft.setScreen(parent); }
 
     @Override public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.renderBackground(graphics, mouseX, mouseY, partialTick);
+        CivicTheme.background(graphics,width,height);
         String subtitle;
         if (isCreationDraft()) subtitle = "New world setup • boundaries are fixed after generation";
         else if (snapshot == null) subtitle = "Requesting public country records";
@@ -354,12 +354,10 @@ public final class CountryScreen extends Screen {
         var c=selectedCountry();if(c==null)return;
         int x=layout.bodyX+6,w=layout.bodyWidth-12,y=top+6;
         CivicTheme.panel(g,x,y,w,65,false);
-        int landscape=Math.min(130,w/3);
-        CivicTheme.panorama(g,x+w-landscape-3,y+3,landscape,59);
-        CivicTheme.art(g,x+8,y+7,37,49,24,24,24,32);
-        CivicTheme.heading(g,font,c.name(),x+52,y+8,w-landscape-61,2f,CivicTheme.TEXT);
-        CivicTheme.line(g,font,c.government(),x+52,y+32,w-landscape-61,CivicTheme.GOLD);
-        CivicTheme.line(g,font,c.association(),x+52,y+45,w-landscape-61,CivicTheme.MUTED);
+        CivicTheme.section(g,font,"NATIONAL PROFILE",x,y,w);
+        CivicTheme.heading(g,font,c.name(),x+9,y+23,w-18,2f,CivicTheme.TEXT);
+        CivicTheme.line(g,font,c.government(),x+9,y+45,w-18,CivicTheme.MUTED);
+        CivicTheme.line(g,font,c.association(),x+9,y+55,w-18,CivicTheme.MUTED);
         int statsY=y+70,span=w+4;
         String[] labels={"Citizens","Residents","Guilds","Emergencies"};
         int[] values={c.citizens(),c.residents(),c.guilds(),c.emergencies()};
@@ -373,8 +371,8 @@ public final class CountryScreen extends Screen {
         int leftW=(w-5)/2,rightX=x+leftW+5,rightW=w-leftW-5;
         CivicTheme.panel(g,x,midY,leftW,midH,false);
         CivicTheme.panel(g,rightX,midY,rightW,midH,false);
-        CivicTheme.line(g,font,"CAPITAL & SETTLEMENTS",x+7,midY+7,leftW-14,CivicTheme.BLUE);
-        CivicTheme.line(g,font,"NATIONAL RANKINGS",rightX+7,midY+7,rightW-14,CivicTheme.BLUE);
+        CivicTheme.section(g,font,"CAPITAL & SETTLEMENTS",x,midY,leftW);
+        CivicTheme.section(g,font,"NATIONAL RANKINGS",rightX,midY,rightW);
         int yy=midY+21,end=midY+midH-7;
         for(var city:c.cities().stream().sorted(java.util.Comparator.comparing(CityView::capital).reversed()).toList()){
             if(yy+22>end)break;
@@ -399,12 +397,11 @@ public final class CountryScreen extends Screen {
         int x = layout.detailX, w = layout.detailWidth, h = layout.bottom-top;
         CivicTheme.panel(g,x,top,w,h,false);
         var country=selectedCountry();
-        CivicTheme.line(g,font,"NATIONAL RECORD",x+7,top+7,w-14,CivicTheme.BLUE);
+        CivicTheme.section(g,font,"NATIONAL RECORD",x,top,w);
         if(country==null){CivicTheme.wrap(g,font,"Select a country to inspect its public record.",x+7,top+24,w-14,4,CivicTheme.MUTED);return;}
-        CivicTheme.art(g,x+7,top+21,24,32,24,24,24,32);
-        CivicTheme.line(g,font,country.name(),x+37,top+22,w-44,CivicTheme.TEXT);
-        CivicTheme.line(g,font,country.cities().stream().filter(CityView::capital).map(CityView::name).findFirst().orElse("Capital not recorded"),x+37,top+34,w-44,CivicTheme.GOLD);
-        CivicTheme.line(g,font,country.government(),x+37,top+46,w-44,CivicTheme.MUTED);
+        CivicTheme.heading(g,font,country.name(),x+7,top+22,w-14,1f,CivicTheme.TEXT);
+        CivicTheme.line(g,font,country.cities().stream().filter(CityView::capital).map(CityView::name).findFirst().orElse("Capital not recorded"),x+7,top+34,w-14,CivicTheme.GOLD);
+        CivicTheme.line(g,font,country.government(),x+7,top+46,w-14,CivicTheme.MUTED);
         CivicTheme.line(g,font,country.citizens()+" citizens  •  "+country.residents()+" residents",x+7,top+61,w-14,CivicTheme.TEXT);
         CivicTheme.line(g,font,country.guilds()+" guilds  •  "+country.emergencies()+" emergencies",x+7,top+73,w-14,CivicTheme.MUTED);
         CivicTheme.line(g,font,"REGIONAL MAP",x+7,top+91,w-14,CivicTheme.BLUE);

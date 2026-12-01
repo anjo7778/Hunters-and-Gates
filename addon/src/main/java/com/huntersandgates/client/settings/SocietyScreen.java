@@ -64,7 +64,7 @@ public final class SocietyScreen extends Screen {
             int navW=layout.wide?layout.railWidth-10:tabWidth;
             var button=addRenderableWidget(CivicTheme.button(Component.literal(choice.label()), ignored -> {
                 page=choice;offset=0;snapshot=null;query="";inspected=null;rebuildWidgets();SocietyClient.request(this,"read","","");
-            }).bounds(navX,navY,navW,layout.wide?navStep-3:20).icon(choice.ordinal()).selected(choice==page).build());
+            }).bounds(navX,navY,navW,layout.wide?navStep-3:20).icon(choice.ordinal()).selected(choice==page).tab().build());
             button.active=choice!=page&&!pending;
         }
         int filterY=layout.wide?43:height-72;
@@ -140,7 +140,7 @@ public final class SocietyScreen extends Screen {
         }
     }
     @Override public void renderBackground(GuiGraphics graphics,int mouseX,int mouseY,float partialTick) {
-        super.renderBackground(graphics,mouseX,mouseY,partialTick);
+        CivicTheme.background(graphics,width,height);
         String subtitle=snapshot==null?"Loading authenticated records":page.label()+"  •  Society day "+snapshot.cycle()
                 +"  •  "+(snapshot.healthy()?"Connected":"Unavailable");
         CivicTheme.header(graphics,font,layout.left,4,layout.width,"HUNTER SOCIETY • HUNTERS & GATES",subtitle);
@@ -149,9 +149,6 @@ public final class SocietyScreen extends Screen {
         if(layout.wide){
             CivicTheme.panel(graphics,layout.left,39,layout.railWidth,layout.bottom-39,false);
             CivicTheme.line(graphics,font,"SOCIETY NETWORK",layout.left+6,43,layout.railWidth-12,CivicTheme.BLUE);
-            int navStep=Math.min(28,Math.max(22,(layout.bottom-56)/8));
-            int free=layout.bottom-(53+8*navStep);
-            if(free>38)CivicTheme.art(graphics,layout.left+(layout.railWidth-24)/2,layout.bottom-37,24,32,0,24,24,32);
             if(metrics!=null)renderDashboardMetrics(graphics);
             renderInspector(graphics);
         }
@@ -169,13 +166,12 @@ public final class SocietyScreen extends Screen {
     private void renderInspector(GuiGraphics g){
         int x=layout.detailX,y=39,w=layout.detailWidth,h=layout.bottom-y;
         CivicTheme.panel(g,x,y,w,h,false);
-        CivicTheme.line(g,font,"PUBLIC RECORDS",x+7,y+7,w-14,CivicTheme.BLUE);
-        CivicTheme.panorama(g,x+7,y+22,w-14,36);
-        if(snapshot==null){CivicTheme.line(g,font,"Requesting records...",x+7,y+65,w-14,CivicTheme.MUTED);return;}
-        CivicTheme.line(g,font,page.label()+"  •  "+snapshot.total()+" records",x+7,y+65,w-14,CivicTheme.TEXT);
-        CivicTheme.line(g,font,snapshot.canEdit()?"World-owner access":"Public access",x+7,y+78,w-14,CivicTheme.GOLD);
-        CivicTheme.line(g,font,"Revision "+snapshot.revision(),x+7,y+91,w-14,CivicTheme.MUTED);
-        int yy=y+108;
+        CivicTheme.section(g,font,"PUBLIC RECORDS",x,y,w);
+        if(snapshot==null){CivicTheme.line(g,font,"Requesting records...",x+7,y+25,w-14,CivicTheme.MUTED);return;}
+        CivicTheme.line(g,font,page.label()+"  •  "+snapshot.total()+" records",x+7,y+25,w-14,CivicTheme.TEXT);
+        CivicTheme.line(g,font,snapshot.canEdit()?"World-owner access":"Public access",x+7,y+38,w-14,CivicTheme.GOLD);
+        CivicTheme.line(g,font,"Revision "+snapshot.revision(),x+7,y+51,w-14,CivicTheme.MUTED);
+        int yy=y+68;
         if(metrics!=null&&yy+46<layout.bottom){
             CivicTheme.line(g,font,"Registered: "+String.format(java.util.Locale.ROOT,"%,d",metrics.registrations()),x+7,yy,w-14,CivicTheme.TEXT);
             CivicTheme.line(g,font,"Biographies: "+String.format(java.util.Locale.ROOT,"%,d",metrics.biographies()),x+7,yy+13,w-14,CivicTheme.MUTED);

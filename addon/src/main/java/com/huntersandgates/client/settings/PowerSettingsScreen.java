@@ -74,8 +74,8 @@ public final class PowerSettingsScreen extends Screen {
     private Button categoryButton, inspectorAccess, inspectorMastery, inspectorCap, inspectorNpc;
     private PowerPolicy oddsPolicy;
     private Map<String, Double> playerOdds = Map.of(), npcOdds = Map.of();
-    private static final int TEXT = 0xFFE8EFF8, MUTED = 0xFFA9B9CC, BLUE = 0xFF82CFFF;
-    private static final int GOLD = 0xFFFFC477, EDGE = 0xFF536980;
+    private static final int TEXT=CivicTheme.TEXT, MUTED=CivicTheme.MUTED, BLUE=CivicTheme.BLUE;
+    private static final int GOLD=CivicTheme.GOLD, EDGE=CivicStyle.EDGE;
 
     private PowerSettingsScreen(Screen parent, PowerPolicy initial, Consumer<PowerPolicy> creationCommit) {
         super(Component.literal(PowerSettingsClient.ENTRY_LABEL));
@@ -416,23 +416,15 @@ public final class PowerSettingsScreen extends Screen {
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         // Screen.render invokes renderBackground before its widgets. Paint AFTER
         // the vanilla blur/dim pass so the header and panel chrome stay sharp.
-        super.renderBackground(g, mouseX, mouseY, partialTick);
-        int titleWidth = Math.min(layout.width, Math.max(220, font.width(title) + 40));
-        frame(g, (width - titleWidth) / 2, 5, titleWidth, 20, 0xFF48566A, 0xFF1C2736, 0xFFB4C5D5, true);
-        g.drawCenteredString(font, title, width / 2, 11, TEXT);
+        CivicTheme.background(g,width,height);
         String state = isCreationDraft() ? "New world setup" : revision < 0 ? "Requesting server settings"
                 : (canEdit ? "World owner" : "Read-only: world-owner editing") + "  |  Revision " + revision;
         if (draft != null && !draft.equals(baseline)) state += "  |  Unapplied changes";
-        g.drawCenteredString(font, clipped(state, width - 16), width / 2, 28, MUTED);
+        CivicTheme.header(g,font,layout.left,3,layout.width,"HUNTERS & GATES SETTINGS",state);
         if (layout.wide) {
             frame(g, layout.left, layout.bodyTop, layout.navWidth, layout.bottom - layout.bodyTop, 0xF92C3849, 0xF9111926, EDGE, true);
             line(g, "WORLD SETTINGS", layout.left + 8, layout.bodyTop + 10, layout.navWidth - 16, BLUE);
-            if (layout.bottom - layout.navY(4) > 78) {
-                int x = layout.left + layout.navWidth / 2, y = layout.bottom - 38;
-                g.fill(x - 20, y + 22, x + 20, y + 25, 0xFF26364D);
-                frame(g, x - 11, y - 5, 22, 28, 0xFF202443, 0xFF482C79, 0xFF8871C4, true);
-                g.fillGradient(x - 7, y, x + 7, y + 18, 0xFFB490FF, 0xFF55329B);
-            }
+
         }
         frame(g, layout.bodyX, layout.bodyTop, layout.bodyWidth, layout.bottom - layout.bodyTop, 0xFC243346, 0xFC111C2A, EDGE, true);
         line(g, page.title, layout.bodyX + 9, layout.bodyTop + 6, layout.bodyWidth - 18, TEXT);
@@ -469,7 +461,7 @@ public final class PowerSettingsScreen extends Screen {
         int x = layout.bodyX + 7, span = layout.bodyWidth - 14;
         for (int i = 0; i < labels.length; i++) {
             int start = x + i * span / 4, end = x + (i + 1) * span / 4 - 3;
-            g.fill(start, layout.summaryY + 1, end, layout.summaryY + 12, 0xFF304154);
+            g.fill(start, layout.summaryY + 1, end, layout.summaryY + 12, CivicStyle.HEADER);
             line(g, labels[i], start + 3, layout.summaryY + 2, end - start - 6, colors[i]);
         }
     }
@@ -702,10 +694,7 @@ public final class PowerSettingsScreen extends Screen {
             int x = getX(), y = getY(), w = getWidth(), h = getHeight();
             boolean lit = selected || active && (isHoveredOrFocused() || this == apply);
             int color = active || selected ? TEXT : MUTED;
-            if (!titleButton || lit) frame(g, x, y, w, h,
-                    lit ? 0xFF3B739D : active ? 0xFF3A4C60 : 0xFF27313D,
-                    lit ? 0xFF1B3F62 : 0xFF202C3A,
-                    lit ? 0xFF8AD9FF : active ? 0xFF677E95 : 0xFF414D5A, false);
+            if (!titleButton || lit) CivicTheme.action(g,x,y,w,h,active,selected,isHoveredOrFocused()||this==apply,navigation);
             if (titleButton) line(g, getMessage().getString(), x + 3, y + (h - 9) / 2, w - 6, color);
             else if (navigation && h >= 22) {
                 int inset = layout.wide && navIcon >= 0 ? 24 : 0;
@@ -736,16 +725,9 @@ public final class PowerSettingsScreen extends Screen {
         var lines = font.split(Component.literal(value), Math.max(1, available));
         for (int i = 0; i < Math.min(maxLines, lines.size()); i++) g.drawString(font, lines.get(i), x, y + i * 10, color, false);
     }
-    private static void frame(GuiGraphics g, int x, int y, int w, int h, int top, int bottom, int edge, boolean corners) {
-        if (w < 4 || h < 4) return;
-        g.fill(x, y, x + w, y + h, 0xFF101722);
-        g.fillGradient(x + 1, y + 1, x + w - 1, y + h - 1, top, bottom);
-        g.fill(x + 1, y, x + w - 1, y + 1, edge);
-        g.fill(x, y + 1, x + 1, y + h - 1, edge);
-        g.fill(x + 1, y + h - 1, x + w - 1, y + h, edge);
-        g.fill(x + w - 1, y + 1, x + w, y + h - 1, edge);
-        if (corners) for (int dx : new int[]{x, x + w - 4}) for (int dy : new int[]{y, y + h - 4})
-            g.fill(dx, dy, dx + 4, dy + 4, 0xFFB1C1D1);
+    private static void frame(GuiGraphics g,int x,int y,int w,int h,int top,int bottom,int edge,boolean corners){
+        // Legacy caller geometry remains stable; all surfaces use the shared dashboard tokens.
+        CivicTheme.surface(g,x,y,w,h,edge==BLUE?CivicStyle.SELECTED:CivicStyle.PANEL,edge==BLUE?BLUE:CivicStyle.EDGE);
     }
 
     private static void navigationIcon(GuiGraphics g, int index, int x, int y, int color) {
@@ -791,7 +773,7 @@ public final class PowerSettingsScreen extends Screen {
             centerListVertically = false;
         }
         @Override protected void renderListBackground(GuiGraphics g) {
-            g.fill(getX(), getY(), getX() + getWidth(), getY() + getHeight(), 0xFF121D2A);
+            g.fill(getX(), getY(), getX() + getWidth(), getY() + getHeight(), CivicStyle.BACKGROUND);
         }
         @Override protected void renderListSeparators(GuiGraphics g) {
             g.fill(getX(), getY(), getX() + getWidth(), getY() + 1, EDGE);

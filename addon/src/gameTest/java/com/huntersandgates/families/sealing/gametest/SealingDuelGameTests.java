@@ -64,6 +64,22 @@ public final class SealingDuelGameTests {
                     "A stale observation cannot counter a newly paid source array");
         } helper.succeed();
     }
+    @GameTest(template="formation_arena", setupTicks=4, timeoutTicks=80, batch="sealing_duels")
+    public static void readingFollowsItsNativeObserverAndCannotSaveOrSurviveSourceRevocation(GameTestHelper helper) {
+        try (var duel = new Duel(helper)) {
+            duel.paid("sealing_seal_reading"); var read = duel.reading();
+            helper.assertTrue(!read.save(new net.minecraft.nbt.CompoundTag()), "A reading cannot serialize a new counter entitlement");
+            duel.reader.player.setPos(duel.reader.player.position().add(.75,0,0)); read.tick();
+            helper.assertTrue(read.position().distanceToSqr(duel.reader.player.getEyePosition().add(0,-.2,0)) < .000001
+                    && read.readyFor(duel.reader.player), "The actual revealed-root line follows its current observer within the valid territory");
+            PowerCombat.clear(duel.reader.player);
+            helper.assertTrue(read.isRemoved() && duel.source.array.leaseValid(), "Revoking the observer closes only its reading, preserving the opposing source");
+            double before = HunterMana.current(duel.reader.player);
+            HunterAbilityRegistry.cast(duel.reader.player,PowerAbilities.byId("sealing_counter_sigil").name());
+            helper.assertTrue(HunterMana.current(duel.reader.player) == before && !PowerOperations.suppressed(duel.source.source.player),
+                    "A revoked observation cannot replay a paid counter against the retained opposing source");
+        } helper.succeed();
+    }
     @GameTest(template="formation_arena", setupTicks=4, timeoutTicks=100, batch="sealing_duels")
     public static void realCounterEndsDependentBindingsAndEarnsItsNativeCombination(GameTestHelper helper) {
         var duel = new Duel(helper);

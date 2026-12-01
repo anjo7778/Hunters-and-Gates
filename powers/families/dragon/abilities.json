@@ -75,6 +75,28 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "dragon_breath_sweep",
+      "family": "dragon",
+      "name": "Hunter Breath Sweep",
+      "summary": "Breath Sweep - Dragon",
+      "detail": "Charge at the mouth for twelve ticks, then sweep a clipped twelve-block breath across seventy degrees while steering your aim. One source-owned channel lasts 64 ticks and has eight pulse contacts shared across at most four enemies, with two contacts per enemy; guard, immunity and native exposure can deny damage but cannot recharge that attention. Each admitted contact requests four base damage through native combat. NPCs use only their current native target. Interrupting the source ends the remaining channel; this technique does not create block fire or a new form.",
+      "color": "GOLD",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "dragon:breath_sweep",
+          "node_count": 1,
+          "range": 12,
+          "duration_ticks": 64,
+          "damage": 4
+        }
+      ]
     }
   ]
 }

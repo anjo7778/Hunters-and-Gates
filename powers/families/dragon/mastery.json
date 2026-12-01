@@ -43,13 +43,15 @@
     {
       "id": "dragon_expert",
       "name": "Distant Breath Control",
-      "objective": "Use Hunter Draconic Ascension for 6 confirmed useful outcomes across at least 3 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "objective": "Use Draconic Ascension or Breath Sweep for 6 confirmed useful outcomes across at least 3 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
       "unlocks": "expert",
       "kinds": [
-        "transformation"
+        "transformation",
+        "beam"
       ],
       "abilities": [
-        "dragon_1"
+        "dragon_1",
+        "dragon_breath_sweep"
       ],
       "outcomes": 6,
       "targets": 3,
@@ -64,13 +66,14 @@
     {
       "id": "dragon_master",
       "name": "Form and Breath",
-      "objective": "Use Hunter Dragon Breath for 8 confirmed useful outcomes across at least 4 distinct targets and 4 separate encounters. Alternate this technique with a different owned technique in the same family.",
+      "objective": "Use Dragon Breath or Breath Sweep for 8 confirmed useful outcomes across at least 4 distinct targets and 4 separate encounters. Alternate the technique with another owned Dragon technique.",
       "unlocks": "master",
       "kinds": [
         "beam"
       ],
       "abilities": [
-        "dragon_2"
+        "dragon_2",
+        "dragon_breath_sweep"
       ],
       "outcomes": 8,
       "targets": 4,

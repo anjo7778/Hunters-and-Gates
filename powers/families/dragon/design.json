@@ -24,7 +24,7 @@
         "name": "Breath Sweep",
         "mastery": "advanced",
         "role": "offense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "registered_implementation_native_and_rendered_verification_pending"
       },
       {
         "name": "Wing Burst",
@@ -78,7 +78,8 @@
     "registered_ids": [
       "dragon_1",
       "dragon_2",
-      "dragon_authority"
+      "dragon_authority",
+      "dragon_breath_sweep"
     ],
     "authority_eligible": false,
     "fusion_paths": [],

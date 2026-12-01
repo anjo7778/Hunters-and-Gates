@@ -47,6 +47,8 @@ public final class SealReadingController extends LeasedFamilyController {
         return true;
     }
     protected void serverTick(FamilyExecution execution, int age) {
+        setPos(execution.actor().getEyePosition().add(0, -.2, 0));
+        if (!leaseValid()) { discard(); return; }
         // Looking at another threat does not erase knowledge; admission still
         // requires the NPC's current native target to match the observed caster.
         if (age % 5 == 0 && !sourceVisibleTo(execution.actor())) discard();

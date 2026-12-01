@@ -77,8 +77,14 @@ immediately before final state snapshots, observational `capture` and the native
 action in the same server-thread callback. No AI tick can intervene after final
 placement. An empty plan also runs both hooks once, with readiness between them.
 
-Neither hook may cast, manufacture allocation/evidence, grant progression, refill
-resources or reset native deadlines. Readiness retries preserve preparation setup
+Neither hook may cast the tested actor, manufacture allocation/evidence, grant
+progression, refill resources or reset native deadlines. Independent opposing
+actors may establish a real scenario in `beforePreparation` through
+`FamilyPrerequisiteRunner.castPaid` with the opponent's own Context and canonical
+ability. Their native eligibility, actual payment and source allocation must be
+observed; retire the opposing fixture in normal cleanup. This is scenario setup,
+not an alternative prerequisite path for the actor under test. Family tests must
+prove the resulting two-caster interaction. Readiness retries preserve preparation setup
 and the actual paid allocation; they do not run controlled `beforeCast` setup early
 or repeat either hook. Hook
 failure runs the existing cleanup path and refunds no paid preparation. This

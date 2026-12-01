@@ -6,6 +6,8 @@ Following the verified Titan fixture diagnostic, these client-only peers now dri
 
 Source `ba0948dec7c38b7f0ea76a17eddc53f5a2bc9c93` actually runs the refined peers. Its Counter scene records four paid controllers/24 submitted nodes, 3,960 native preparation mana, 61 frames and 20 completed-tick observations over 43 game ticks; source controllers and registered peers both return to zero and client removal is observed. These are diagnostic samples (frame p95 47.34 ms at the gallery cap; native tick p95 8.57 ms), not final performance-budget acceptance. The later Reading scene stops at the sample-count assertion, so the complete gate fails and the separate crowd receipt is correctly partial. Evidence is retained under `test-results/forms-support/ba0948d-client-crowd-short-sample/`. The revised sampler reads every newly completed native timing-ring slot and waits within a 100-tick bound for the unchanged minimum 30 real frames/20 completed ticks; it never changes production lifetimes. Its next actual client receipt is pending.
 
+The `f6548cec0e659b06145989dd20686e617dd20478` retry fails earlier at the unchanged `gallery real render nature_authority` capture (120-second timeout, native input/payment stages completed, no screen open). It never reaches the revised crowd sampler and verifies none of its changes. The independent verifier rejects this run; evidence remains separate under `test-results/forms-support/f6548ce-client-nature-render-timeout/`. The failure is reported to the lead without modifying Nature or shared gates.
+
 Owner: `forms-support`. Stable family ID: `sealing`.
 
 Full-family acceptance: **pending**. Preserved registration, starter or component

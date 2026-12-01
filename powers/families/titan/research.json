@@ -100,6 +100,36 @@
         "technical_suitability": "Actual native combat, scale, collision and cleanup need family tests."
       },
       "rendered_artifacts": []
+    },
+    {
+      "id": "cleannrooster_humanoid_armor",
+      "source_type": "online_library",
+      "source_url": "https://github.com/cleannrooster/forg-cleannrooster-assets",
+      "author": "cleannrooster",
+      "source_version": "a1ca6f85e56ae4fbcca31aca3c1981b190dc31a8",
+      "source_files": [
+        "README.md",
+        "LICENSE",
+        "bb/README.humanoid_animations.txt",
+        "bb/README.humanoid_armor.txt",
+        "bb/kaomsheart.geo.bbmodel",
+        "bb/foxshade.geo.bbmodel"
+      ],
+      "license": "MIT",
+      "license_verified": true,
+      "license_evidence": [
+        "https://github.com/cleannrooster/forg-cleannrooster-assets/blob/a1ca6f85e56ae4fbcca31aca3c1981b190dc31a8/LICENSE",
+        "https://github.com/cleannrooster/forg-cleannrooster-assets/blob/a1ca6f85e56ae4fbcca31aca3c1981b190dc31a8/README.md"
+      ],
+      "decision": "unresolved",
+      "asset_refs": [],
+      "reason": "The immutable creator repository contains an explicit creator-only art reuse grant and MIT notice. Nine source/preview/document files were inspected outside the checkout and verified against Git blob hashes and SHA-256. Kaomsheart is a 16-group, 20-cube armor rig (SHA-256 3477d1e16091849a2cfff5912b56aeec7e04778ea18277fed42342bcf5e2bd05); Foxshade is a 16-group, 12-cube armor rig (SHA-256 6b12799cddd41247deda7c25a49d0ac5cfb974fb4cc8dfed1b8318d5f47ee78d). Both use embedded 128x128 texture maps and standard biped/armor attachment pivots. Source previews show armor, not full species bodies. No donor art/runtime/animation has been imported.",
+      "comparison": {
+        "online_vs_mod": "The preceding Minecraft mod candidates and existing approved art remain recorded. This creator's reusable Minecraft art library supplies explicit asset permission, unlike candidates with code-only or unresolved art scope.",
+        "visible_improvement": "Detailed jointed plates are visible in inspected source previews; native Minecraft rendering and comparison with the existing family appearance remain pending.",
+        "technical_suitability": "Blockbench 5 bedrock rigs, 16 named biped/armor groups and standard player pivots. The inspected armor files contain no embedded animations. The library describes humanoid interchangeability only within its own rigs, recommends Azurelib and notes GeckoLib incompatibilities. This does not establish Epic Fight/WoM pose compatibility. Native pose transfer, held-weapon clipping, reversible source ownership and collision/rendered tests remain required."
+      },
+      "rendered_artifacts": []
     }
   ],
   "existing_asset_refs": [

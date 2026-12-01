@@ -1,5 +1,11 @@
 # Healing — implementation status
 
+### FORMS-001 supplement — native recovery and ally support intent
+
+The inspected `NativeSocietyPowerBridge.recoveryAbility()` recognizes legacy HEAL, warmth transfer, healer summons and healing aura/transformation operators; it does not classify EXTENSION recovery. `tickRecovery()`/`performCast()` currently admit no-enemy recovery for a caster below 65% HP. That does not provide an entry for a healthy healer with an injured real ally and no hostile target. New recovery handlers therefore need reviewed default-denied recovery/support metadata and current intent through the existing native decision/support owner, alongside actual paid activation and bounded recovery allocation. No family AI scheduler or hostile-target bypass is proposed.
+
+Required acceptance: a genuine registered native healer identifies an actually injured native ally, respects raid/guild/party relationships and loaded range/LOS, enters the ordinary native support decision, pays actual fatigue/cadence once and produces an attributed accepted recovery delta. A healthy group, foreign/ineligible ally, canceled healing, stale identity, suppressed source and absent Society remain negative cases. Enemy-target matrix success is not proof of this natural support path. This supplement is a pending shared integration request; no production support API or passing NPC recovery trial is claimed.
+
 Owner: `forms-support`. Stable family ID: `healing`.
 
 Full-family acceptance: **pending**. Preserved registration, starter or component

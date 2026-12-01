@@ -725,7 +725,7 @@ public final class RenderedClientSmoke {
             societyPage(page); screenCapture("society_" + page.name().toLowerCase(java.util.Locale.ROOT));
         }
         societyPage(SocietyView.Page.ASSOCIATION);
-        action("register awakened Hunter through Association widget", () -> clickWidget("Register"));
+        action("register awakened Hunter through Association widget", () -> clickSocietyRowAction("license","Register"));
         societyApplied("registration");
         serverAction("Association packet registers actual native player", NativeSocietyServicesClientProbe::registered);
         screenCapture("society_association");
@@ -737,7 +737,7 @@ public final class RenderedClientSmoke {
         serverAction("auction packet preserves original item in escrow", NativeSocietyServicesClientProbe::auctionOpened);
         screenCapture("society_market");
         societyPage(SocietyView.Page.SERVICES);
-        action("review insurance before payment", () -> clickWidget("Review coverage"));
+        action("review insurance before payment", () -> clickSocietyRowAction("insurance","Review coverage"));
         societyApplied("insurance quote");
         serverAction("reviewing service quote leaves native gold untouched", NativeSocietyServicesClientProbe::quoteReviewed);
         screenCapture("society_quote");
@@ -814,9 +814,16 @@ public final class RenderedClientSmoke {
         societyList().setScrollAmount(societyRowIndex(id) * societyScreen().rowItemHeight());
     }
     private void clickSocietyRowAction(String id, String label) {
-        GuiEventListener entry = (GuiEventListener) ((List<?>) societyList().children()).get(societyRowIndex(id));
-        var widget = widgets(List.of(entry)).stream().filter(w -> w.active && w.getMessage().getString().equals(label)).findFirst().orElseThrow();
-        clickWidget(widget, label);
+        var list=societyList();
+        GuiEventListener entry=(GuiEventListener)((List<?>)list.children()).get(societyRowIndex(id));
+        var widget=widgets(List.of(entry)).stream().filter(w->w.active&&w.visible&&w.getMessage().getString().equals(label)).findFirst().orElseThrow();
+        check(widget.getX()>=list.getX()&&widget.getRight()<=list.getRight()
+                &&widget.getY()>=list.getY()&&widget.getBottom()<=list.getBottom(),
+                "Society action is clipped by its list: "+label+" widget="+widget.getX()+","+widget.getY()
+                        +".."+widget.getRight()+","+widget.getBottom()+" list="+list.getX()+","+list.getY()
+                        +".."+list.getRight()+","+list.getBottom());
+        clickWidget(widget,label);
+        check(societyScreen().pending(),"Visible Society action did not initiate a server request: "+label);
     }
 
     private void settingsPlan() {

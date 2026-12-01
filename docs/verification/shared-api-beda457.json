@@ -30,7 +30,13 @@
     "Shared native proof uses real existing Arsenal casts; Cursed NPC race and new portal fixture acceptance remain worker verification.",
     "Original Sans native-player gesture render proof exists at 173feddcbf884157eba3bf917cef8e39c3c7717b:3258 checks/404 captures.",
     "Closer-view client c3ad16236a8378c3883df64ada8ad7512647ffad timed out at unrelated fire_1 before Sans; retained failed evidence.",
-    "The new longer single-projectile fixture flight path and close caster captures await the next full rendered gate.",
     "No final family completion, gameplay release or Test Studio promotion is claimed."
-  ]
+  ],
+  "rendered_follow_up": {
+    "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+    "checks": 3258,
+    "captures": 404,
+    "independent_verifier": "passed",
+    "receipt": "sans-casting-8a99f26/receipt.json"
+  }
 }

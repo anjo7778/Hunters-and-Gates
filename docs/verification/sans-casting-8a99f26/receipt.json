@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "component": "original Sans caster gestures",
+  "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+  "runtime": "Minecraft 1.21.1 NeoForge; pinned Epic Fight and Weapons of Miracles full-pack profile",
+  "gestures": {
+    "flick_ticks": 8,
+    "raise_ticks": 10,
+    "slam_ticks": 8
+  },
+  "verification": {
+    "rendered_checks": 3258,
+    "captures": 404,
+    "independent_client_verifier": "passed",
+    "player_native_renderer": "all three gestures; actual hand/root/thigh matrices and temporal motion",
+    "vanilla_player": "raise; current frame and temporal motion",
+    "managed_native_hunter": "autonomous flick; real native cadence/fatigue",
+    "native_source": "beda457872f5172efd45f3ff0b3fde0ff287a98b",
+    "jvm": 200,
+    "native_full": 419,
+    "native_without_society": 219
+  },
+  "scope": [
+    "Original code keyframes; no donor motion, rig or new asset dependency imported.",
+    "Only the right arm/wrist is animated. Standing native root and leg matrices remain unchanged.",
+    "Real source cleanup/expiry/generation and existing swing commitment are tested.",
+    "Close frames inspected by the lead assistant; no user or human visual approval is asserted.",
+    "Full Sans-family, moving/slim-player combinations and release/Test Studio promotion remain pending."
+  ],
+  "retained_failed_attempt": {
+    "source_commit": "c3ad16236a8378c3883df64ada8ad7512647ffad",
+    "reason": "Fire projectile frame timeout before Sans; verifier correctly rejected it"
+  },
+  "frames": [
+    {
+      "reference": "docs/verification/sans-casting-8a99f26/probe_sans_twin_blasters_original_caster.png",
+      "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+      "sha256": "f385a1ac7b3a46b3023fa1e511e0cf224c45f49ea231f4decb3089122d1c2964"
+    },
+    {
+      "reference": "docs/verification/sans-casting-8a99f26/probe_sans_bone_spikes_original_caster.png",
+      "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+      "sha256": "723fba11ff4c6a1ad33018c0ebd5bdd150914faebe81fe2c44e54ed776ea6e90"
+    },
+    {
+      "reference": "docs/verification/sans-casting-8a99f26/probe_sans_soul_slam_original_caster.png",
+      "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+      "sha256": "5e19e698a69bd87eee636c47061537ae797c503eb54aa90efd0cd328f33481fb"
+    },
+    {
+      "reference": "docs/verification/sans-casting-8a99f26/probe_sans_blue_soul_original_caster.png",
+      "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+      "sha256": "8a4350539b8594852c715129fb7f11056f6b2fc9d607c30fc1db45f3011bd173"
+    },
+    {
+      "reference": "docs/verification/sans-casting-8a99f26/probe_gaster_blaster_native_hunter_cast.png",
+      "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+      "sha256": "5b1f4915d187e9202c25ce5a324df8972d22946488abef8bd732ed6fc6cafa77"
+    }
+  ]
+}

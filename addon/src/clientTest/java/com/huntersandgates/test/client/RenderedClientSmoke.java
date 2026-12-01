@@ -1198,6 +1198,7 @@ public final class RenderedClientSmoke {
         try {
             Files.createDirectories(output);
             String name = captureName;
+            shaderEnvironment.sampleFrame(name);
             try (NativeImage image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
                 Set<Integer> colors = new HashSet<>();
                 for (int y = 0; y < image.getHeight(); y += 11) for (int x = 0; x < image.getWidth(); x += 11) colors.add(image.getPixelRGBA(x, y));

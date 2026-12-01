@@ -495,7 +495,7 @@ After the existing eight-pack native resource round-trip passes, the rendered
 client workflow assembles the eight exact fixture ZIPs with the validated
 starter into a single nine-pack artifact and writes the full index. The starter
 is independently validated; this is not evidence of a nine-pack simultaneous
-native reload. CI verification of the new assembly is pending. The index is
+native reload. Indexed nine-pack assembly passed in run 46590024505 (artifact 15459052603). The index is
 an integrity/inventory receipt, not a publisher signature, compatibility claim
 or production delivery schema. A future Studio consumer must verify the
 trusted receipt and every downloaded ZIP before transactional installation,
@@ -560,7 +560,7 @@ The main branch, managed modpack and user's Prism settings are unchanged.
   combined native/client checks passed at 183f5cd462154c76f34348fb7add5c678957dfd9.
 - V4 optional bone emission and actual Shortcut endpoint effects: combined native/client
   checks passed at 6897bccb2c4d387d0611017bbc7e1fa69d7be496 (run 46567675536).
-  V13 adds the soul echo and standard/slim eye layer; current native verification remains pending.
+  V13 adds the soul echo and standard/slim eye layer; the corrected rendered client passed in run 46590024505. Custom HD alignment still requires visual acceptance.
 - Client testing: check idle/charge/fire, two owners with different palettes,
   NPC/default fallback, save/reload/death, resource reload, walls and
   telegraphs, shader on/off, low/high graphics and multi-blaster frame times.
@@ -568,3 +568,16 @@ The main branch, managed modpack and user's Prism settings are unchanged.
   boot as visual evidence.
 - Source assets and preview must validate via build_pack.py; an actual
   in-game check remains separate from this verification.
+
+### Verified shader-off and active-shader test matrix
+
+The unmodified isolated Iris/Sodium shader-off run 46589984067 passed all
+required runtime checkpoints. The corrected V13 native rendered run
+46590024505 also passed, including the actual Crimson eye-cue/layer submission
+checks and nine-pack assembly. Those results do not prove a custom HD skin's
+precise eye placement. The shader experiment now has distinct Complementary
+Unbound and Photon active modes with locked shader ZIPs, actual Iris pack
+identity and non-fallback world-pipeline receipts at nine captured frames.
+See [shader compatibility](../docs/SHADER_COMPATIBILITY.md) for the exact
+matrix and limitations. Shader-active runs remain pending; no automatic
+shader installation or colored world lighting is claimed.

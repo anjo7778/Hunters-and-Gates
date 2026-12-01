@@ -1,4 +1,4 @@
-name: Experimental Iris shader-off client
+name: Experimental Iris shader compatibility
 on:
   push:
     branches: [development/visuals]
@@ -6,9 +6,11 @@ on:
       - 'addon/shader-test.lock.json'
       - 'addon/build.gradle'
       - 'addon/src/clientTest/**'
+      - 'addon/src/main/java/com/huntersandgates/client/**'
       - 'tools/prepare_shader_test.py'
       - 'tools/verify_client_smoke.py'
       - 'tests/test_shader_test_lock.py'
+      - 'tests/test_client_evidence.py'
       - '.github/workflows/shader-client.yml'
   workflow_dispatch:
 
@@ -20,12 +22,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  iris-off:
+  shader-client:
+    name: Isolated client / ${{ matrix.mode }}
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - mode: iris-off
+            directory: client-iris-test-world
+          - mode: complementary
+            directory: client-complementary-test-world
+          - mode: photon
+            directory: client-photon-test-world
     env:
       LIBGL_ALWAYS_SOFTWARE: 'true'
       ALSOFT_DRIVERS: 'null'
+      SHADER_MODE: ${{ matrix.mode }}
+      SMOKE_DIRECTORY: ${{ matrix.directory }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -45,21 +61,21 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
       - name: Prepare unchanged locked full pack
         run: python tools/fetch_addon_dependencies.py --full-pack
-      - name: Prepare reviewed unmodified Iris and Sodium files
-        run: python tools/prepare_shader_test.py --mode iris-off
-      - name: Launch ordinary NeoForge with the pinned pair and shaders disabled
+      - name: Prepare reviewed unmodified shader experiment files
+        run: python tools/prepare_shader_test.py --mode "$SHADER_MODE"
+      - name: Launch ordinary NeoForge with the exact test-only shader mode
         working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 15m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PshaderSmokeMode=iris-off runClientSmoke
-      - name: Require actual shader-off runtime evidence and full regression suite
-        run: python tools/verify_client_smoke.py --shader-mode iris-off
+        run: timeout --signal=TERM --kill-after=30s 24m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true "-PshaderSmokeMode=$SHADER_MODE" runClientSmoke
+      - name: Require actual shader runtime and full regression evidence
+        run: python tools/verify_client_smoke.py --shader-mode "$SHADER_MODE"
       - name: Collect bounded experimental diagnostics
         if: always()
-        run: python tools/verify_client_smoke.py --shader-mode iris-off --collect-only
+        run: python tools/verify_client_smoke.py --shader-mode "$SHADER_MODE" --collect-only
       - name: Upload isolated runtime evidence only
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: hg-experimental-iris-off-${{ github.sha }}
-          path: addon/build/client-iris-test-world/client-evidence/
+          name: hg-experimental-${{ matrix.mode }}-${{ github.sha }}
+          path: addon/build/${{ matrix.directory }}/client-evidence/
           if-no-files-found: warn
           retention-days: 7

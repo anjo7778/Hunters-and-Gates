@@ -360,16 +360,16 @@ world is complete. The visuals branch is `development/visuals`. See
 | V1 | Shared emissive/tintable material and effect profile contract | Data, cast snapshot API and shared renderer; native Sans integration verified |
 | V2 | Power Appearance Studio: presets, independent colors, per-player saved cosmetics | Standalone preview + native editor/save protocol verified in rendered client |
 | V3 | Power-specific beams, particles, trails and impact effects | Static/animated galleries and actual Sans beam/charge hookup verified |
-| V4 | Match ability effects to Codex's models, native animations and licensed sounds | FxUndertale model tint, Crimson beam, bone emission and Shortcut sync tests passed; soul echo and player-eye hook implemented (V13); native verification pending |
+| V4 | Match ability effects to Codex's models, native animations and licensed sounds | FxUndertale model tint, Crimson beam, bone emission and Shortcut sync tests passed; soul echo and native player-eye rendering checks passed (V13) |
 | V5 | Gate visuals by rank and type, readable threat telegraphs | Base/Omega/stabilization galleries and read-only inspection verified; native gate hook pending |
 | V6 | Equipment materials, rarity effects and accessories | Catalog, UV material/emission, weapon sweep and preview automated tests passed; equipped hooks pending |
 | V7 | Modern-world roads, architecture, shops and interiors | Expanded city/interior pack native checks passed; managed delivery and city-provider integration pending |
 | V8 | Gate-world and dungeon environmental textures | Ten original material palettes (40 textures), combined native resource and fixture checks passed; actual gate-world mapping pending |
 | V9 | Visual polish and icons for the native SLR/SLS UI | Original atlas, exact-JAR native resolver, packaging and actual equipped-window rendering tests passed; full skill-list navigation/human acceptance pending |
 | V10 | Verified third-party resource overrides | All eight optional packs passed native reload/restoration; Hunter Society mounting/protected resource checks verified; Dungeon Expansion entity atlases deliberately excluded |
-| V11 | Iris/shader/no-shader compatibility and optional lighting/bloom | Complementary/Photon immutable test pins audited; eight-pack shader-free baseline verified; isolated unmodified Iris/Sodium shader-off experiment added; shader-active tests pending |
-| V12 | Low, Balanced, High and Cinematic presets; client/performance regression evidence; indexed optional pack bundle | Local quality preference implemented; four-pack index validation passed; full bundle and performance tests pending |
-| V13 | Finish Sans cosmetic channels and owner-specific presentation | Soul/eye build, unit and GameTests passed; rendered client timed out at Gaster Blaster eye capture (run 46588734669). Epic Fight Head-joint adapter and separate cue/vertex diagnostics added; rendered retest and custom HD eye alignment pending |
+| V11 | Iris/shader/no-shader compatibility and optional lighting/bloom | Shader-free and isolated pinned Iris/Sodium shader-off client tests passed; Complementary and Photon active-pipeline matrix added; active tests, toggling and colored lighting pending |
+| V12 | Low, Balanced, High and Cinematic presets; client/performance regression evidence; indexed optional pack bundle | Local quality preference and indexed nine-pack artifact generation verified; hardware performance and managed delivery pending |
+| V13 | Finish Sans cosmetic channels and owner-specific presentation | Soul/eye build, unit and GameTests passed; Epic Fight Head-joint adapter and rendered retest passed (46590024505); custom HD alignment and front-facing human acceptance pending |
 
 Sans is the reference implementation: classic, crimson/black, void, divine,
 frost and free custom colors. Independent skull material, eye, charge, beam

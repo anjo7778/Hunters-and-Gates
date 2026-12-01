@@ -319,6 +319,45 @@ class ClientEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"shader-off checkpoint"):
             client.verify(self.evidence,"abc123",shader_mode="iris-off")
 
+    def test_active_shader_modes_require_exact_pack_pipeline_and_rendered_frames(self):
+        lock=json.loads((client.ROOT/"addon/shader-test.lock.json").read_text())
+        mods={item["role"]:item for item in lock["artifacts"]}
+        stages=["title","joined","reconnected","packs-active","packs-restored","completed"]
+        frames=["frame/"+name for name in ("gaster_blaster","gaster_beam","shortcut","reconnected",
+                "fx_gallery_cinematic","fx_animation_early","gate_gallery_omega_break","city_packs_active","city_packs_restored")]
+        self.result["checks"]+=["verify actual renderer environment at title","verify actual renderer environment after join",
+                "verify actual renderer environment after reconnect","verify actual renderer environment after resource activation",
+                "verify actual renderer environment after resource restoration","verify actual renderer environment at completion"]
+        for mode in ("complementary","photon"):
+            with self.subTest(mode=mode):
+                shader={"mode":mode,"iris_loaded":True,"sodium_loaded":True,"oculus_loaded":False,
+                        "iris_version":mods["iris"]["declared_version"],"sodium_version":mods["sodium"]["declared_version"],
+                        "shaders_enabled":True,"shader_pack_in_use":True,"runtime_pins_verified":True,
+                        "shader_pack_name":mods[mode]["filename"],"shader_pack_sha256":mods[mode]["sha256"],"fallback":False}
+                self.result["shader_environment"]=dict(shader)
+                receipts={stage:dict(shader) for stage in stages+frames}
+                receipts["title"]["shader_pack_in_use"]=False
+                self.result["shader_checkpoints"]=receipts
+                self.save()
+                self.assertEqual(client.verify(self.evidence,"abc123",shader_mode=mode)["status"],"passed")
+                for stage,field,value in (
+                        ("title","fallback",True),("joined","shader_pack_in_use",False),
+                        ("reconnected","shader_pack_name","other.zip"),
+                        ("packs-restored","shader_pack_sha256","0"*64),
+                        ("frame/gaster_beam","shader_pack_in_use",False),
+                        ("frame/gate_gallery_omega_break","fallback",True)):
+                    original=receipts[stage][field]
+                    receipts[stage][field]=value
+                    self.save()
+                    with self.assertRaisesRegex(ValueError,"shader-active checkpoint"):
+                        client.verify(self.evidence,"abc123",shader_mode=mode)
+                    receipts[stage][field]=original
+                missing=receipts.pop("frame/shortcut")
+                self.save()
+                with self.assertRaisesRegex(ValueError,"shader-active checkpoint"):
+                    client.verify(self.evidence,"abc123",shader_mode=mode)
+                receipts["frame/shortcut"]=missing
+
     def test_society_material_and_shader_baseline_are_mandatory(self):
         self.result["city_resource_packs"]["protected_computer_images"]=2
         self.save()

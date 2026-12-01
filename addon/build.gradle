@@ -34,10 +34,11 @@ addonDependencies.mods.each { mod ->
 def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoolean() }.getOrElse(false)
 // Optional experimental shader jars are client-test-only, not localRuntime.
 def shaderSmokeMode = providers.gradleProperty('shaderSmokeMode').getOrElse('baseline')
-if (!(shaderSmokeMode in ['baseline','iris-off'])) {
-    throw new GradleException('Only the unmodified Iris shader-off experiment is currently supported.')
+if (!(shaderSmokeMode in ['baseline','iris-off','complementary','photon'])) {
+    throw new GradleException('Unknown isolated shader smoke mode.')
 }
-def shaderTestRuntime = shaderSmokeMode == 'iris-off'
+def shaderTestRuntime = shaderSmokeMode != 'baseline'
+def activeShaderRole = shaderSmokeMode in ['complementary','photon'] ? shaderSmokeMode : null
 if (shaderTestRuntime && !fullPackRuntime) {
     throw new GradleException('Shader experiment requires -PfullPackRuntime=true.')
 }
@@ -46,11 +47,16 @@ if (shaderLock.schema != 1 || shaderLock.minecraft != minecraft_version
         || shaderLock.neoforge != neo_version || shaderLock.scope != 'disposable client test only; not managed delivery') {
     throw new GradleException('Unsupported shader test lock.')
 }
-def shaderTestMods = shaderTestRuntime ? shaderLock.artifacts.findAll { it.role in ['iris','sodium'] } : []
-if (shaderTestRuntime && (shaderTestMods.collect { it.role } as Set) != (['iris','sodium'] as Set)) {
-    throw new GradleException('Incomplete shader test mod pair.')
+def shaderRoles = ['iris','sodium'] + (activeShaderRole == null ? [] : [activeShaderRole])
+def shaderTestArtifacts = shaderTestRuntime ? shaderLock.artifacts.findAll { it.role in shaderRoles } : []
+if (shaderTestRuntime && (shaderTestArtifacts.size() != shaderRoles.size()
+        || (shaderTestArtifacts.collect { it.role } as Set) != (shaderRoles as Set))) {
+    throw new GradleException('Incomplete or ambiguous shader test artifacts.')
 }
-def smokeDirectory = shaderTestRuntime ? 'client-iris-test-world' : 'client-test-world'
+def shaderTestMods = shaderTestArtifacts.findAll { it.role in ['iris','sodium'] }
+def selectedShader = activeShaderRole == null ? null : shaderTestArtifacts.find { it.role == activeShaderRole }
+def smokeDirectory = !shaderTestRuntime ? 'client-test-world' :
+        (shaderSmokeMode == 'iris-off' ? 'client-iris-test-world' : "client-${shaderSmokeMode}-test-world")
 def requiredProjects = [1003429, 388172, 405076] as Set
 def runtimeMods = allMods.findAll { fullPackRuntime || requiredProjects.contains(it.projectID as Integer) }
 def slr = lockedPack.mods.find { it.projectID == 1003429 }
@@ -122,6 +128,11 @@ neoForge {
             gameDirectory = layout.buildDirectory.dir(smokeDirectory).get().asFile
             systemProperty 'huntersgates.clientSmoke', 'true'
             systemProperty 'huntersgates.shaderSmokeMode', shaderSmokeMode
+            if (selectedShader != null) {
+                systemProperty 'huntersgates.shaderSmokeName', selectedShader.filename
+                systemProperty 'huntersgates.shaderSmokeSha256', selectedShader.sha256
+                systemProperty 'huntersgates.shaderSmokeSize', selectedShader.size.toString()
+            }
             programArguments.addAll('--username', 'HG_Client_Test', '--width', '960', '--height', '540')
         }
         configureEach {
@@ -169,8 +180,10 @@ def verifyShaderTestPins = tasks.register('verifyShaderTestPins') {
     group = 'verification'
     description = 'Checks reviewed test-only shader mod bytes without changing dependency metadata.'
     doLast {
-        shaderTestMods.each { mod ->
-            if (!(mod.filename ==~ /[A-Za-z0-9_.+ -]+\.jar/) || !(mod.sha256 ==~ /[a-f0-9]{64}/)) {
+        shaderTestArtifacts.each { mod ->
+            def extension = mod.role in ['iris','sodium'] ? '.jar' : '.zip'
+            if (!(mod.filename ==~ /[A-Za-z0-9_.+ -]+/) || mod.filename.startsWith('.')
+                    || !mod.filename.endsWith(extension) || !(mod.sha256 ==~ /[a-f0-9]{64}/)) {
                 throw new GradleException('Unsafe shader test mod lock.')
             }
             def artifact = file(".shader-test-libs/${mod.filename}")
@@ -325,13 +338,6 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
             include 'HG-HunterSociety-Office-Materials.zip'
             into new File(directory, 'resourcepacks')
         }
-        if (shaderTestRuntime) {
-            // Only the isolated test profile receives this explicit off setting.
-            // Do not modify a JAR descriptor or bypass NeoForge dependency checks.
-            def configDir = new File(directory, 'config')
-            configDir.mkdirs()
-            new File(configDir, 'iris.properties').text = 'enableShaders=false\n'
-        }
         // Avoid first-launch accessibility prompts and retain the simulated input
         // when the CI virtual display has no window manager assigning focus.
         new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
@@ -345,6 +351,25 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
             if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes client test directory.')
             target.parent.toFile().mkdirs()
             target.toFile().bytes = source.bytes
+        }
+        if (shaderTestRuntime) {
+            // These files exist only inside the disposable test directory.
+            // Use the original reviewed shader ZIP and its default settings;
+            // never add shader binaries to managed delivery or runtime JARs.
+            def configDir = new File(directory, 'config')
+            configDir.mkdirs()
+            def irisConfig = new File(configDir, 'iris.properties')
+            if (irisConfig.exists()) throw new GradleException('Locked override conflicts with isolated shader configuration.')
+            if (selectedShader == null) {
+                irisConfig.text = 'enableShaders=false\n'
+            } else {
+                def shaderDir = new File(directory, 'shaderpacks')
+                shaderDir.mkdirs()
+                def shaderFile = new File(shaderDir, selectedShader.filename)
+                if (shaderFile.exists()) throw new GradleException('Locked override conflicts with isolated shader artifact.')
+                shaderFile.bytes = file(".shader-test-libs/${selectedShader.filename}").bytes
+                irisConfig.text = "enableShaders=true\nshaderPack=${selectedShader.filename}\n"
+            }
         }
     }
 }

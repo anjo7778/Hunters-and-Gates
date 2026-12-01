@@ -16,7 +16,7 @@ and shader bloom is not guaranteed by a bright texture.
 | Optional pinned Iris, compatible shader enabled | Actual selected shader identity and active state; red/black Sans, beams, bone/eye materials, Shortcut, gate warnings, world labels and icons |
 | Shader toggled off/on, reload, reconnect | Restored resources, no missing textures, no stale effect or user-settings mutation |
 
-The first row passed the combined eight-pack baseline at 4ebc00d5a7d3670dc021f59f07140b0966e18164 (run 46585433584). The second row now has an isolated experimental test; the shader-enabled and toggle rows remain unverified. Do not install
+The first row passed the combined eight-pack baseline at 4ebc00d5a7d3670dc021f59f07140b0966e18164 (run 46585433584). The isolated shader-off experiment passed at 4cad3f9c80a5ac04557d55cdf4cb5e4e71d22f2f (run 46589984067). The shader-enabled experiments are implemented below; their results and toggle coverage remain unverified. Do not install
 Iris or shader dependencies into the managed profile without resolving exact
 NeoForge-compatible versions, artifact hashes and permissions. Shader packs
 are optional user-provided or independently verified test resources, not
@@ -100,3 +100,46 @@ pack checks remain mandatory. A loader error, wrong bytes, silent fallback
 without the expected mods, or missing API evidence fails the experimental job.
 The ordinary baseline workflow remains independent. Shader-enabled and
 colored-lighting functionality are not claimed by this test.
+
+## Isolated shader-active experiments
+
+The shader-off run passed its existing six checkpoints and complete native
+client regression without changing the recorded upstream metadata or the
+managed pack. V13's patched eye layer and nine-pack artifact also passed the
+regular rendered-client run 46590024505. These receipts are not shader-active
+proof.
+
+The experimental workflow now runs an independent matrix of `iris-off`,
+`complementary`, and `photon` with fail-fast disabled. Each active mode stages
+only its reviewed Iris/Sodium pair and selected original shader ZIP. Gradle
+checks all selected file hashes and copies the shader into a separate disposable
+client directory (`client-complementary-test-world` or
+`client-photon-test-world`), with explicit Iris pack selection. Neither active
+mode changes a managed manifest, launcher configuration, donor archive, shader
+source, or production classpath. The shader's original settings are retained
+in the first experiment; four-chunk distance and the existing 960x540 smoke
+viewport constrain CI load. Software OpenGL limitations may cause a real failure.
+
+Run locally in a disposable build profile (after the normal full-pack fetch):
+
+```sh
+python tools/prepare_shader_test.py --mode complementary
+cd addon
+./gradlew -PfullPackRuntime=true -PshaderSmokeMode=complementary runClientSmoke
+# From the repository root after the client exits:
+# python tools/verify_client_smoke.py --shader-mode complementary
+```
+
+Use `photon` in all three commands for the secondary candidate. Every active
+run must verify the actual loaded mod versions/JAR hashes and selected shader
+ZIP hash, Iris configuration enabled, loaded pack name and no fallback. A
+world pipeline is mandatory after joining, reconnecting, activating/restoring
+packs, and at completion. The title checkpoint may lack a world pipeline but
+must still select the reviewed pack without fallback. Nine key screenshot
+captures also require live active-pipeline checks in the same frame, including
+blaster, beam, Shortcut, reconnect, animated effects, Omega and resource
+reload/restoration. The existing visual and gameplay evidence gates remain
+unchanged; Python fixtures explicitly reject wrong identity/hash, fallback,
+inactive world frames and missing receipts. Failed runs retain bounded diagnostic
+artifacts. Active-shader results are pending; runtime toggling, dynamic colored
+illumination and physical RTX 3070 visual/performance acceptance remain separate.

@@ -132,20 +132,39 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline"):
     if shader_mode=="baseline":
         if result.get("shader_environment")!={"iris_loaded":False,"oculus_loaded":False,"mode":"baseline-no-shader"}:
             raise ValueError("Missing explicit no-shader baseline evidence.")
-    elif shader_mode=="iris-off":
+    elif shader_mode in ("iris-off","complementary","photon"):
         locked=json.loads((ROOT/"addon/shader-test.lock.json").read_text(encoding="utf-8"))
         mods={a["role"]:a for a in locked["artifacts"]}
-        shader={"mode":"iris-off","iris_loaded":True,"sodium_loaded":True,"oculus_loaded":False,
+        active=shader_mode!="iris-off"
+        shader={"mode":shader_mode,"iris_loaded":True,"sodium_loaded":True,"oculus_loaded":False,
                 "iris_version":mods["iris"]["declared_version"],"sodium_version":mods["sodium"]["declared_version"],
-                "shaders_enabled":False,"shader_pack_in_use":False,"runtime_pins_verified":True}
-        if (result.get("shader_environment")!=shader or
-                result.get("shader_checkpoints")!={stage:shader for stage in ["title","joined","reconnected","packs-active","packs-restored","completed"]}):
-            raise ValueError("Missing actual pinned Iris/Sodium shader-off checkpoint evidence.")
+                "shaders_enabled":active,"shader_pack_in_use":active,"runtime_pins_verified":True}
+        stages=["title","joined","reconnected","packs-active","packs-restored","completed"]
+        if active:
+            shader.update(shader_pack_name=mods[shader_mode]["filename"],
+                          shader_pack_sha256=mods[shader_mode]["sha256"],fallback=False)
+            stages.extend("frame/"+capture for capture in (
+                "gaster_blaster","gaster_beam","shortcut","reconnected","fx_gallery_cinematic",
+                "fx_animation_early","gate_gallery_omega_break","city_packs_active","city_packs_restored"))
+        checkpoints=result.get("shader_checkpoints")
+        valid=isinstance(checkpoints,dict) and set(checkpoints)==set(stages)
+        if valid:
+            for stage in stages:
+                expected_stage=dict(shader)
+                actual=checkpoints[stage]
+                if active and stage=="title" and isinstance(actual,dict) and type(actual.get("shader_pack_in_use")) is bool:
+                    expected_stage["shader_pack_in_use"]=actual["shader_pack_in_use"]
+                if actual!=expected_stage:
+                    valid=False
+                    break
+        if result.get("shader_environment")!=shader or not valid:
+            label="shader-active" if active else "shader-off"
+            raise ValueError("Missing actual pinned Iris/Sodium "+label+" checkpoint evidence.")
         required_shader_checks={"verify actual renderer environment at title","verify actual renderer environment after join",
                 "verify actual renderer environment after reconnect","verify actual renderer environment after resource activation",
                 "verify actual renderer environment after resource restoration","verify actual renderer environment at completion"}
         if not required_shader_checks.issubset(result.get("checks",[])):
-            raise ValueError("Missing actual shader-off runtime behavior check.")
+            raise ValueError("Missing actual shader runtime behavior check.")
     else:
         raise ValueError("Unknown shader test mode.")
     if result.get("compatibility_mods") != {"epicfight": True, "wom": True}:
@@ -244,9 +263,10 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline"):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--collect-only", action="store_true")
-    parser.add_argument("--shader-mode", choices=("baseline","iris-off"), default="baseline")
+    parser.add_argument("--shader-mode", choices=("baseline","iris-off","complementary","photon"), default="baseline")
     args = parser.parse_args()
-    client=CLIENT if args.shader_mode=="baseline" else ROOT/"addon/build/client-iris-test-world"
+    directory="client-iris-test-world" if args.shader_mode=="iris-off" else "client-"+args.shader_mode+"-test-world"
+    client=CLIENT if args.shader_mode=="baseline" else ROOT/"addon/build"/directory
     evidence=client/"client-evidence"
     collect(client,evidence)
     if not args.collect_only:

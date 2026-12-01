@@ -36,7 +36,9 @@ class ClientEvidenceTests(unittest.TestCase):
                 "real damage event credits guard energy", "kinetic release damages target and spends charge",
                 "family and native progress survive actual reconnect", "clean singleplayer shutdown",
                 "appearance editor opens via owner payload", "appearance editor saves Crimson via owner payload",
-                "appearance editor receives authoritative save acknowledgment", "appearance palette survives actual reconnect"]}
+                "appearance editor receives authoritative save acknowledgment", "appearance palette survives actual reconnect",
+                "fx_gallery_low screenshot saved", "fx_gallery_cinematic screenshot saved",
+                "restore local visual quality and clear gallery"]}
         for name in client.REQUIRED:
             (self.evidence / (name + ".png")).write_bytes(data)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
@@ -81,6 +83,12 @@ class ClientEvidenceTests(unittest.TestCase):
             client.verify(self.evidence, "abc123")
         self.result["checks"].append("appearance editor receives authoritative save acknowledgment")
         del self.result["screenshots"]["appearance_studio"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            client.verify(self.evidence, "abc123")
+
+    def test_effect_gallery_frames_are_required(self):
+        del self.result["screenshots"]["fx_gallery_low"]
         self.save()
         with self.assertRaisesRegex(ValueError, "missing"):
             client.verify(self.evidence, "abc123")

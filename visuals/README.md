@@ -173,17 +173,71 @@ integrated; optional high-resolution or environment overrides belong in
 separate packs. Do not activate the source pack through the managed lock until
 client testing and an explicit pack delivery/rollback integration.
 
+## Shared 3D effect renderer (V3)
+
+`client.appearance.WorldPowerEffects` now exposes generic neutral-texture
+beams and oriented billboards plus a Sans palette convenience wrapper.
+It uses the ordinary depth-tested entity translucent/emissive render types.
+Fullbright rendering is not the same as shader bloom or actual dynamic light.
+The client renderer accepts only the visual start and **already collision-clipped**
+end in the caller's local coordinates, and a local observer position. It never
+chooses targets, raycasts, changes timing, or infers damage from geometry.
+The caller owns the PoseStack coordinate frame, buffer lifetime and flush.
+This avoids a dependency on a particular model or Photon version.
+
+Example Codex-side integration, after synchronizing the immutable cast palette:
+
+```java
+WorldPowerEffects.sansBeam(pose, buffers, localMouth, localClippedEnd,
+    localCamera, visualRadius, snapshot, ClientVisualSettings.quality(), packedLight);
+```
+
+The reusable generic `beam` accepts a ResourceLocation mask and independent
+core/glow/aura colors for other families; `billboard` accepts caller-provided
+right/up axes for charge, eye, soul, aura or impact textures. Beams reject
+non-finite/zero geometry and inputs over 256 blocks or 3.5 blocks radius;
+longer effects must be split into already clipped segments. The renderer
+does not implement damage clipping by itself; keep the authoritative
+clip endpoint and warning marker. The core's longitudinal extent never
+exceeds the provided start and end. No global shader-color changes,
+unbounded effect entities, or per-frame network messages are introduced.
+
+| Local quality | Mandatory core quads | Optional glow quads | Optional dark aura quads |
+| --- | ---: | ---: | ---: |
+| Low | 2 | 0 | 0 |
+| Balanced (default) | 2 | 2 | 0 |
+| High | 2 | 3 | 1 |
+| Cinematic | 2 | 4 | 2 |
+
+Use `/huntervisuals` or `/huntervisuals quality cinematic` (client commands
+available before awakening), or cycle FX in the Sans appearance editor.
+Quality persists in the instance's separate local config, not the save's
+palette or SLR attributes. It affects **this shared renderer only** until
+other renderers use it. Even Low retains the core. Invalid config falls
+back to Balanced; no existing config is rewritten on read.
+
+The isolated rendered-client test adds an effect gallery with red and cyan
+beams, a charge mask and an aura at Low/Cinematic detail, rendered in the
+3D world using the same renderer helpers. It requires actual colored
+framebuffer pixels and exact submitted beam-quad counts. Gallery effects
+are test-only, not real casts or evidence of FxUndertale integration.
+No final model, synced cast snapshot, shader-pack verification or mass-battle
+FPS claim is implied.
+
 ## Milestone gates
 
 - V1 data, starter masks and offline editor: implemented in this branch.
-- V1 renderer, tint of real assets, shader/no-shader rendering: not implemented.
+- V1/V3 generic 3D mask beam and billboard renderer: source implementation;
+  gallery build/render verification pending. Actual ability-model tint pending.
 - V2 saved server palette, validated commands and immutable cast snapshot API:
-  implemented candidate; native build and GameTests required.
-- V2 in-game cosmetic editor and optional owner-only save/response protocol:\n  implemented candidate; native compilation and rendered-client evidence pending.
+  verified in build and native GameTests at 6269a9418f007171a7c7fd5975a16ed60e64784c.
+- V2 in-game cosmetic editor and optional owner-only save/response protocol:
+  verified in rendered-client CI at 6269a9418f007171a7c7fd5975a16ed60e64784c.
   The existing isolated client test now opens the editor through the real
   command, clicks Crimson/Apply, verifies the server acknowledgment, captures
   the rendered menu, closes it and verifies the palette after actual reconnect.
-  It uses synthetic input and does not certify Windows/physical input.\n- V2 synchronized construct appearance and actual model/beam renderer: pending.
+  It uses synthetic input and does not certify Windows/physical input.
+- V2 synchronized construct appearance and actual model/beam renderer: pending.
 - Client testing: check idle/charge/fire, two owners with different palettes,
   NPC/default fallback, save/reload/death, resource reload, walls and
   telegraphs, shader on/off, low/high graphics and multi-blaster frame times.

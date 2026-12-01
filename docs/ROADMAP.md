@@ -85,9 +85,9 @@ world is complete. The visuals branch is `development/visuals`. See
 
 | Stage | Scope | Initial status |
 | --- | --- | --- |
-| V1 | Shared emissive/tintable material and effect profile contract | Data/asset starter and cast snapshot API; renderer pending |
-| V2 | Power Appearance Studio: presets, independent colors, per-player saved cosmetics | Standalone preview + saved profile, editor and owner-only save protocol; client verification pending |
-| V3 | Power-specific beams, particles, trails and impact effects | Neutral Sans masks + live in-game mask preview; attack renderer pending |
+| V1 | Shared emissive/tintable material and effect profile contract | Data, cast snapshot API and reusable textured 3D renderer; ability hookup pending |
+| V2 | Power Appearance Studio: presets, independent colors, per-player saved cosmetics | Standalone preview + native editor/save protocol verified in rendered client |
+| V3 | Power-specific beams, particles, trails and impact effects | Shared 3D beam/billboard renderer and isolated world gallery candidate; ability hookup pending |
 | V4 | Match ability effects to Codex's models, native animations and licensed sounds | Planned |
 | V5 | Gate visuals by rank and type, readable threat telegraphs | Planned |
 | V6 | Equipment materials, rarity effects and accessories | Planned |
@@ -96,7 +96,7 @@ world is complete. The visuals branch is `development/visuals`. See
 | V9 | Visual polish and icons for the native SLR/SLS UI | Planned |
 | V10 | Verified third-party resource overrides | Planned |
 | V11 | Iris/shader/no-shader compatibility and optional lighting/bloom | Planned |
-| V12 | Low, Balanced, High and Cinematic presets; client/performance regression evidence | Planned |
+| V12 | Low, Balanced, High and Cinematic presets; client/performance regression evidence | Local shared-renderer quality preference implemented; performance tests pending |
 
 Sans is the reference implementation: classic, crimson/black, void, divine,
 frost and free custom colors. Independent skull material, eye, charge, beam

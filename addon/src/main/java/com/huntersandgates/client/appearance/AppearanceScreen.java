@@ -77,6 +77,13 @@ public final class AppearanceScreen extends Screen {
         button("Revert",right+half+4,top+176,half,20,() -> {
             draft=baseline; refresh(); status="Unsaved changes reverted.";
         });
+        addRenderableWidget(Button.builder(Component.literal("FX: "+ClientVisualSettings.quality().label()),b->{
+            var next=ClientVisualSettings.quality().next();
+            if(ClientVisualSettings.set(next)) {
+                b.setMessage(Component.literal("FX: "+next.label()));
+                status="Local FX quality saved. Core warnings unchanged.";
+            } else status="Unable to save local FX quality.";
+        }).bounds(left+8,top+154,previewWidth-12,18).build());
         addRenderableWidget(Button.builder(Component.literal("Close"),b->onClose())
                 .bounds(left+8,top+176,previewWidth-12,20).build());
         refresh();
@@ -193,8 +200,7 @@ public final class AppearanceScreen extends Screen {
         String state=draft.equals(baseline)?"Saved":"Draft";
         g.drawString(font,state,left+panelWidth-font.width(state)-9,top+9,0xFFB9C7DB,false);
         AppearancePreview.scene(g,draft,stage,left+8,top+69,previewWidth-12,83);
-        g.drawString(font,"Effect preview only",left+9,top+155,0xFFBAC9DD,false);
-        g.drawString(font,"Blue warnings",left+9,top+165,0xFF32ADFF,false);
+        g.drawString(font,"Mask preview",left+10,top+72,0xFFBAC9DD,false);
         String name=channel.id().replace('_',' ');
         name=name.substring(0,1).toUpperCase(Locale.ROOT)+name.substring(1);
         g.drawCenteredString(font,name,right+rightWidth/2,top+52,0xFFE7EFFD);

@@ -3,6 +3,14 @@ package com.huntersandgates.test.client;
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.appearance.AppearanceProfiles;
 import com.huntersandgates.appearance.SansAppearance;
+import com.huntersandgates.appearance.SansEffectTexture;
+import com.huntersandgates.appearance.VisualQuality;
+import com.huntersandgates.appearance.VisualQualityStore;
+import com.huntersandgates.client.appearance.ClientVisualSettings;
+import com.huntersandgates.client.appearance.WorldPowerEffects;
+import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
 import com.huntersandgates.client.appearance.AppearanceScreen;
 import com.huntersandgates.client.PowerConstructRenderer;
 import com.huntersandgates.entity.PowerConstructEntity;
@@ -98,6 +106,8 @@ public final class RenderedClientSmoke {
     private int frameConstructAge;
     private int captureAfterFrames;
     private String captureName;
+    private VisualQuality galleryQuality;
+    private WorldPowerEffects.Counts galleryCounts;
     private int captureKind = -1;
     private int captureMinimumAge;
     private boolean captureViewApplied;
@@ -320,6 +330,22 @@ public final class RenderedClientSmoke {
         });
         waitFor("saved native skills synchronize again", () -> NativeHunterAccess.hasLearned(mc.player, ability("gaster_blaster")));
         screenshot("reconnected", -1);
+        action("select local Low visual quality", () -> {
+            check(ClientVisualSettings.set(VisualQuality.LOW), "Could not save Low quality");
+            check(VisualQualityStore.load(mc.gameDirectory.toPath().resolve("config/huntersgates-visual-quality.txt")) == VisualQuality.LOW,
+                    "Local FX quality did not persist");
+            galleryQuality = ClientVisualSettings.quality();
+        });
+        screenshot("fx_gallery_low", -1);
+        action("select local Cinematic visual quality", () -> {
+            check(ClientVisualSettings.set(VisualQuality.CINEMATIC), "Could not save Cinematic quality");
+            galleryQuality = ClientVisualSettings.quality();
+        });
+        screenshot("fx_gallery_cinematic", -1);
+        action("restore local visual quality and clear gallery", () -> {
+            galleryQuality = null;
+            check(ClientVisualSettings.set(VisualQuality.BALANCED), "Could not restore Balanced quality");
+        });
         action("render evidence complete", () -> {
             check(renderKinds.containsAll(Set.of(PowerConstructEntity.BONE, PowerConstructEntity.SWORD, PowerConstructEntity.BLASTER)),
                     "Missing a synchronized construct renderer in actual world frames");
@@ -575,6 +601,10 @@ public final class RenderedClientSmoke {
     private void worldRendered(RenderLevelStageEvent event) {
         if (finished || event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || mc.level == null || mc.player == null) return;
         worldFrames++;
+        if (galleryQuality != null) {
+            try { renderEffectGallery(event); }
+            catch (Throwable error) { fail(error); return; }
+        }
         frameKinds = 0;
         frameConstructAge = 0;
         for (var entity : mc.level.entitiesForRendering()) {
@@ -585,6 +615,34 @@ public final class RenderedClientSmoke {
                 frameKinds |= 1 << construct.kind();
                 if (construct.kind() == captureKind) frameConstructAge = Math.max(frameConstructAge, construct.tickCount);
             }
+        }
+    }
+
+    /** Test-only fixture: exercises production geometry in a real 3D framebuffer, never a cast. */
+    private void renderEffectGallery(RenderLevelStageEvent event) {
+        Vec3 forward = mc.player.getLookAngle().normalize();
+        Vec3 right = forward.cross(new Vec3(0,1,0)).normalize();
+        if (right.lengthSqr() < .5) right = new Vec3(1,0,0);
+        Vec3 up = right.cross(forward).normalize();
+        Vec3 center = forward.scale(3.3);
+        Vec3 startRed = center.add(right.scale(-1.1)).add(up.scale(.4));
+        Vec3 endRed = center.add(right.scale(1.1)).add(up.scale(.4)).add(forward.scale(.2));
+        Vec3 startBlue = center.add(right.scale(-1.1)).subtract(up.scale(.35));
+        Vec3 endBlue = center.add(right.scale(1.1)).subtract(up.scale(.35)).add(forward.scale(.2));
+        var red = SansAppearance.preset("crimson").withColor(SansAppearance.Channel.BEAM_CORE,0xFF303D);
+        var blue = SansAppearance.CLASSIC.withColor(SansAppearance.Channel.BEAM_CORE,0x3BDAFF);
+        try (var storage = new ByteBufferBuilder(8192)) {
+            var buffers = MultiBufferSource.immediate(storage);
+            var pose = event.getPoseStack();
+            var first=WorldPowerEffects.sansBeam(pose,buffers,startRed,endRed,Vec3.ZERO,.23,red,galleryQuality,LightTexture.FULL_BRIGHT);
+            var second=WorldPowerEffects.sansBeam(pose,buffers,startBlue,endBlue,Vec3.ZERO,.23,blue,galleryQuality,LightTexture.FULL_BRIGHT);
+            galleryCounts=first.plus(second);
+            WorldPowerEffects.billboard(pose,buffers,SansEffectTexture.CHARGE.location(),startRed,right,up,
+                    .18,.18,red.glowArgb(SansAppearance.Channel.CHARGE),true,LightTexture.FULL_BRIGHT);
+            if(galleryQuality.auraPlanes()>0)
+                WorldPowerEffects.billboard(pose,buffers,SansEffectTexture.AURA.location(),startBlue,right,up,
+                        .45,.45,0xA0203559,false,LightTexture.FULL_BRIGHT);
+            buffers.endBatch();
         }
     }
 
@@ -602,6 +660,23 @@ public final class RenderedClientSmoke {
                 Set<Integer> colors = new HashSet<>();
                 for (int y = 0; y < image.getHeight(); y += 11) for (int x = 0; x < image.getWidth(); x += 11) colors.add(image.getPixelRGBA(x, y));
                 check(image.getWidth() >= 640 && image.getHeight() >= 360 && colors.size() > 32, "Framebuffer is too small or blank");
+                if (name.startsWith("fx_gallery_")) {
+                    check(galleryCounts != null && galleryCounts.core()==4
+                                    && galleryCounts.total()==2*galleryQuality.beamQuads(),
+                            "Shared renderer did not submit the mandatory cores and expected quality layers");
+                    int redPixels=0,cyanPixels=0;
+                    for(int y=image.getHeight()/5;y<image.getHeight()*4/5;y+=2)
+                        for(int x=image.getWidth()/5;x<image.getWidth()*4/5;x+=2) {
+                            int rgba=image.getPixelRGBA(x,y);
+                            int r=rgba&255,g=rgba>>8&255,b=rgba>>16&255;
+                            if(r>160 && r>g+55 && r>b+55)redPixels++;
+                            if(b>140 && g>110 && r+45<b && r+45<g)cyanPixels++;
+                        }
+                    check(redPixels>20 && cyanPixels>20,
+                            "Effect gallery missing red/cyan pixels: red="+redPixels+" cyan="+cyanPixels);
+                    LOG.info("Effect gallery {}: {} quads, red pixels {}, cyan pixels {}",
+                            galleryQuality,galleryCounts.total(),redPixels,cyanPixels);
+                }
                 image.writeToFile(output.resolve(name + ".png"));
                 screenshots.put(name, Map.of("filename", name + ".png", "width", image.getWidth(), "height", image.getHeight(),
                         "sampled_colors", colors.size(), "world_frame", worldFrames, "construct_kind", captureKind,

@@ -40,15 +40,15 @@ public final class PowerOperations {
     }
     public static boolean suppressed(LivingEntity actor){var c=CONTROLS.get(actor);return c!=null&&c.mode.equals("suppress")&&c.level==actor.level()&&actor.level().getGameTime()<c.until;}
     private static boolean add(LivingEntity actor,String id,PowerCatalog.Step spec){
-        if(!(actor.level() instanceof ServerLevel)||STATES.size()>=256)return false;
+        if(!(actor.level() instanceof ServerLevel)||!PowerCombat.canUseStep(actor,id,spec)||STATES.size()>=256)return false;
         var states=STATES.computeIfAbsent(actor,k->new ArrayList<>());if(states.size()+PowerRuntime.activeCount(actor)>=4||states.stream().anyMatch(s->s.id.equals(id)))return false;
         var state=new State(actor,id,spec);states.add(state);
         int style=spec.type()==PowerCatalog.Operator.PHASE?PowerEffectEntity.FORM:PowerEffectEntity.SIGIL;
-        state.effect=PowerEffectEntity.spawn(actor,style,actor.position(),actor.getEyePosition(),1,spec.integer("duration_ticks",100));if(state.effect!=null)state.effect.follow().mode(spec.type()==PowerCatalog.Operator.PHASE?"phase":spec.text("mode",""));
+        state.effect=PowerEffectEntity.spawn(actor,id,style,actor.position(),actor.getEyePosition(),1,spec.integer("duration_ticks",100));if(state.effect!=null)state.effect.follow().mode(spec.type()==PowerCatalog.Operator.PHASE?"phase":spec.text("mode",""));
         return true;
     }
     public static boolean execute(LivingEntity actor,String id,PowerCatalog.Step spec){
-        if(!(actor.level() instanceof ServerLevel))return false;
+        if(actor==null||spec==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread()||!PowerCombat.canUseStep(actor,id,spec))return false;
         return switch(spec.type()){
             case CONTROL -> control(actor,spec);
             case DASH -> add(actor,id,spec);

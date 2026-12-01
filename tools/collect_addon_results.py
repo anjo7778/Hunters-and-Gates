@@ -38,11 +38,13 @@ def collect(root: Path) -> dict:
     output.mkdir(parents=True, exist_ok=True)
     unit = sorted((build / "test-results" / "test").glob("TEST-*.xml"))
     native = [p for p in [build / "gametest-world" / "gametest-results.xml"] if p.is_file()]
+    without_society = [p for p in [build / "gametest-without-society" / "gametest-results.xml"] if p.is_file()]
     result = {
         "schema": 1,
         "commit": os.environ.get("GITHUB_SHA"),
         "unit_tests": counts(unit),
         "native_integration": counts(native),
+        "without_optional_society": counts(without_society),
         "client_visuals": "not_tested_in_this_job",
         "rendered_client_evidence": "Separate required rendered-client job and artifact; do not infer its outcome from this report.",
     }
@@ -53,9 +55,10 @@ def collect(root: Path) -> dict:
         (output / "family-evidence.json").write_text(json.dumps(family,indent=2)+"\n",encoding="utf-8")
     except (OSError,ValueError,KeyError,TypeError) as error:
         result["family_coverage"]={"status":"fail","error":str(error)}
-    files = unit + native
+    files = unit + native + without_society
     for directory, pattern in [("logs", "*.log"), ("crash-reports", "*.txt")]:
         files.extend((build / "gametest-world" / directory).glob(pattern))
+        files.extend((build / "gametest-without-society" / directory).glob(pattern))
     for source in files:
         if source.stat().st_size <= 16 * 1024 * 1024:
             relative = source.relative_to(build)

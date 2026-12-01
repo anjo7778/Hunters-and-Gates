@@ -35,14 +35,10 @@ public final class PowerCommandGameTests {
             var messages = new Messages();
             var source = player.createCommandSourceStack().withPermission(2).withSource(messages);
             double mana = NativeHunterAccess.mana(player);
-            helper.assertTrue(run(source, "hunterpowers assign @s sans") == 0,
-                    "Operator assignment must still require native awakening");
-            helper.assertTrue(messages.contains("Hunter Rank Evaluator"),
-                    "The failure must identify the next step instead of blaming a valid family");
-            messages.clear();
             helper.assertTrue(run(source, "hunterpowers cast bone_barrage") == 0,
                     "Diagnostic casts must also reject an unawakened player");
-            helper.assertTrue(messages.contains("native awakening"), "Cast feedback must explain awakening");
+            helper.assertTrue(messages.contains("native awakening") && messages.contains("Hunter Rank Evaluator"),
+                    "Cast feedback must explain the native awakening step");
             messages.clear();
             helper.assertTrue(run(source, "hunterpowers status") == 1, "Status must be available before awakening");
             helper.assertTrue(messages.contains("Awakened: No") && messages.contains("System unlocked: No"),
@@ -59,23 +55,21 @@ public final class PowerCommandGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
-    public static void invalidFamilyIsDistinctAndNonoperatorsCannotAssign(GameTestHelper helper) throws CommandSyntaxException {
+    public static void operatorPermissionCannotImpersonateTheWorldOwner(GameTestHelper helper) throws CommandSyntaxException {
         try (var fixture = TestHunters.awakened(helper)) {
             var player = fixture.player;
             var messages = new Messages();
             var source = player.createCommandSourceStack().withPermission(2).withSource(messages);
-            helper.assertTrue(run(source, "hunterpowers assign @s typo") == 0 && messages.contains("Unknown power family"),
-                    "An invalid family must list valid ids without claiming awakening is missing");
-            helper.assertTrue(!messages.contains("Complete your native awakening"),
-                    "Invalid family feedback must not misdiagnose a valid hunter");
-            boolean refused = false;
-            try {
-                run(source.withPermission(0), "hunterpowers assign @s sans");
-            } catch (CommandSyntaxException expected) {
-                refused = true;
+            for (int permission : new int[]{0, 2, 4}) {
+                boolean refused = false;
+                try {
+                    run(source.withPermission(permission), "hunterpowers assign @s sans");
+                } catch (CommandSyntaxException expected) {
+                    refused = true;
+                }
+                helper.assertTrue(refused && !player.hasData(PowerProfiles.FAMILY),
+                        "A dedicated-server player cannot reach owner assignment merely through operator permission");
             }
-            helper.assertTrue(refused && !player.hasData(PowerProfiles.FAMILY),
-                    "An ordinary player must not reach the operator family assignment path");
             messages.clear();
             helper.assertTrue(run(source.withPermission(0), "hunterpowers help") == 1,
                     "Ordinary players still have access to first-use help");
@@ -86,7 +80,7 @@ public final class PowerCommandGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
-    public static void operatorAssignmentUsesNativeSlotsAndPreservesNativeProgress(GameTestHelper helper) throws CommandSyntaxException {
+    public static void policyAssignmentUsesNativeSlotsAndPreservesNativeProgress(GameTestHelper helper) {
         try (var fixture = TestHunters.awakened(helper)) {
             var player = fixture.player;
             var nativeClass = NativeHunterAccess.hunterClass(player);
@@ -95,10 +89,7 @@ public final class PowerCommandGameTests {
             fixture.state().Level = 27;
             fixture.state().Xp = 61;
             SkillSlotHelper.setSlot(fixture.state(), 1, "Existing native skill");
-            var messages = new Messages();
-            var source = player.createCommandSourceStack().withPermission(2).withSource(messages);
-            helper.assertTrue(run(source, "hunterpowers assign @s sans") == 1,
-                    "The real operator command must assign a family after native awakening");
+            PowerProfiles.assignForTest(player, PowerFamily.SANS);
             helper.assertTrue(PowerProfiles.family(player).orElseThrow() == PowerFamily.SANS,
                     "Requested family must be saved");
             helper.assertTrue("Existing native skill".equals(NativeHunterAccess.equipped(player, 1))
@@ -108,7 +99,7 @@ public final class PowerCommandGameTests {
                             && NativeHunterAccess.rank(player).equals(rank) && !NativeHunterAccess.isSystemPlayer(player)
                             && fixture.state().Level == 27 && fixture.state().Xp == 61
                             && NativeHunterAccess.mana(player) == mana,
-                    "Operator family testing must not change native class, rank, System, XP, level or mana");
+                    "Policy-validated family testing must not change native class, rank, System, XP, level or mana");
         }
         helper.succeed();
     }

@@ -13,7 +13,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": true
+      "automatic_awakening": true,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "lightning",
@@ -27,7 +30,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": true
+      "automatic_awakening": true,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
     },
     {
       "id": "spirit_arsenal",
@@ -41,7 +47,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": true
+      "automatic_awakening": true,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "kinetic",
@@ -55,7 +64,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": true
+      "automatic_awakening": true,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
     },
     {
       "id": "crystal",
@@ -69,7 +81,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
     },
     {
       "id": "earth",
@@ -83,7 +98,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
     },
     {
       "id": "fire",
@@ -97,7 +115,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
     },
     {
       "id": "ice",
@@ -111,7 +132,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
     },
     {
       "id": "lava",
@@ -125,7 +149,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
     },
     {
       "id": "nature",
@@ -139,7 +166,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
     },
     {
       "id": "water",
@@ -153,7 +183,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
     },
     {
       "id": "weather",
@@ -167,7 +200,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
     },
     {
       "id": "wind",
@@ -181,7 +217,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "common"
     },
     {
       "id": "adaptation",
@@ -195,7 +234,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
     },
     {
       "id": "bloodcraft",
@@ -209,7 +251,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
     },
     {
       "id": "poison",
@@ -223,7 +268,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
     },
     {
       "id": "predator",
@@ -237,7 +285,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "regeneration",
@@ -251,7 +302,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
     },
     {
       "id": "super_speed",
@@ -265,7 +319,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
     },
     {
       "id": "super_strength",
@@ -279,7 +336,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
     },
     {
       "id": "ultra_instinct",
@@ -293,7 +353,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "vector_manipulation",
@@ -307,7 +370,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "uncommon"
     },
     {
       "id": "absorption",
@@ -321,7 +387,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "chakra",
@@ -335,7 +404,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "creation",
@@ -349,7 +421,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "darkness",
@@ -363,7 +438,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "destruction",
@@ -377,7 +455,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "divine_energy",
@@ -391,7 +472,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "ki",
@@ -405,7 +489,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "light",
@@ -419,7 +506,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "nen",
@@ -433,7 +523,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "plasma",
@@ -447,7 +540,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "dimensional_manipulation",
@@ -461,7 +557,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "gravity",
@@ -475,7 +574,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "limitless",
@@ -489,7 +591,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "magnetism",
@@ -503,7 +608,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "portals",
@@ -517,7 +625,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "probability",
@@ -531,7 +642,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "reality",
@@ -545,7 +659,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "telekinesis",
@@ -559,7 +676,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "teleportation",
@@ -573,7 +693,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "time",
@@ -587,7 +710,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "ability_theft",
@@ -601,7 +727,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "copy",
@@ -615,7 +744,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "cursed_energy",
@@ -629,7 +761,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "illusions",
@@ -643,7 +778,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "epic"
     },
     {
       "id": "mind_manipulation",
@@ -657,7 +795,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "epic"
     },
     {
       "id": "necromancy",
@@ -671,7 +812,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "epic"
     },
     {
       "id": "shrine",
@@ -685,7 +829,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "soul_manipulation",
@@ -699,7 +846,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "epic"
     },
     {
       "id": "telepathy",
@@ -713,7 +863,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "epic"
     },
     {
       "id": "beast_summoning",
@@ -727,7 +880,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "gate_of_babylon",
@@ -741,7 +897,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "puppet_master",
@@ -755,7 +914,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "spirit_contract",
@@ -769,7 +931,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "ten_shadows",
@@ -783,7 +948,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "weapon_morphing",
@@ -797,7 +965,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "weapon_projection",
@@ -811,7 +982,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "angel",
@@ -825,7 +999,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "beast_transformation",
@@ -839,7 +1016,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "devil",
@@ -853,7 +1033,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "dragon",
@@ -867,7 +1050,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "elemental_body",
@@ -881,7 +1067,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "phoenix",
@@ -895,7 +1084,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "saiyan",
@@ -909,7 +1101,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": true,
+      "default_availability": "player_exclusive",
+      "rarity": "restricted"
     },
     {
       "id": "titan",
@@ -923,7 +1118,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "barriers",
@@ -937,7 +1135,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "healing",
@@ -951,7 +1152,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "intangibility",
@@ -965,7 +1169,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "nullification",
@@ -979,7 +1186,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "purification",
@@ -993,7 +1203,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "reflection",
@@ -1007,7 +1220,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "reinforcement",
@@ -1021,7 +1237,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     },
     {
       "id": "sealing",
@@ -1035,7 +1254,10 @@
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
-      "automatic_awakening": false
+      "automatic_awakening": false,
+      "restricted": false,
+      "default_availability": "shared",
+      "rarity": "rare"
     }
   ],
   "abilities": [
@@ -1058,7 +1280,8 @@
           "visual": "sans_bone",
           "lifetime": 70
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "shortcut",
@@ -1075,7 +1298,8 @@
           "range": 6,
           "visual": "shortcut"
         }
-      ]
+      ],
+      "npc_mastery": "intermediate"
     },
     {
       "id": "gaster_blaster",
@@ -1095,7 +1319,8 @@
           "duration_ticks": 7,
           "visual": "gaster_blaster"
         }
-      ]
+      ],
+      "npc_mastery": "advanced"
     },
     {
       "id": "lightning_mantle",
@@ -1114,7 +1339,8 @@
           "attack_damage": 0.2,
           "visual": "lightning_aura"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "arc_lightning",
@@ -1135,7 +1361,8 @@
           "damage": 5,
           "visual": "lightning_arc"
         }
-      ]
+      ],
+      "npc_mastery": "intermediate"
     },
     {
       "id": "spirit_arsenal",
@@ -1157,7 +1384,8 @@
           "visual": "spirit_blade",
           "lifetime": 70
         }
-      ]
+      ],
+      "npc_mastery": "intermediate"
     },
     {
       "id": "kinetic_release",
@@ -1176,7 +1404,8 @@
           "damage_per_energy": 0.65,
           "visual": "kinetic_wave"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "fire_1",
@@ -1197,7 +1426,8 @@
           "lifetime": 70,
           "fire_ticks": 80
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "fire_2",
@@ -1220,7 +1450,8 @@
           "target_limit": 8,
           "fire_ticks": 40
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "water_1",
@@ -1241,7 +1472,8 @@
           "target_limit": 4,
           "strength": 0.3
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "water_2",
@@ -1264,7 +1496,8 @@
           "amplifier": 1,
           "duration_ticks": 60
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "earth_1",
@@ -1285,7 +1518,8 @@
           "lifetime": 70,
           "knockback": 0.5
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "earth_2",
@@ -1305,7 +1539,8 @@
           "movement_speed": 0,
           "mode": "earth"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "wind_1",
@@ -1326,7 +1561,8 @@
           "lifetime": 70,
           "knockback": 1
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "wind_2",
@@ -1351,7 +1587,8 @@
           "movement_speed": 0.25,
           "slow_falling": 1
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "ice_1",
@@ -1375,7 +1612,8 @@
           "duration_ticks": 80,
           "frost_ticks": 100
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "ice_2",
@@ -1399,7 +1637,8 @@
           "effect": "minecraft:slowness",
           "amplifier": 3
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "lava_1",
@@ -1420,7 +1659,8 @@
           "lifetime": 70,
           "fire_ticks": 100
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "lava_2",
@@ -1448,7 +1688,8 @@
           "capacity": 3,
           "duration_ticks": 160
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "crystal_1",
@@ -1469,7 +1710,8 @@
           "lifetime": 70,
           "pierce": 2
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "crystal_2",
@@ -1489,7 +1731,8 @@
           "reflection": 0.35,
           "mode": "crystal"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "nature_1",
@@ -1512,7 +1755,8 @@
           "amplifier": 2,
           "duration_ticks": 80
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "nature_2",
@@ -1533,7 +1777,8 @@
           "heal": 2,
           "cleanse": 1
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "weather_1",
@@ -1556,7 +1801,8 @@
           "target_limit": 8,
           "knockback": 0.35
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "weather_2",
@@ -1576,7 +1822,8 @@
           "target_limit": 8,
           "knockback": 1.2
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "super_strength_1",
@@ -1598,7 +1845,8 @@
           "range": 4,
           "mode": "cone"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "super_strength_2",
@@ -1617,7 +1865,8 @@
           "attack_damage": 0.5,
           "knockback_resistance": 0.5
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "super_speed_1",
@@ -1641,7 +1890,8 @@
           "duration_ticks": 160,
           "movement_speed": 0.45
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "super_speed_2",
@@ -1666,7 +1916,8 @@
           "duration_ticks": 6,
           "damage": 5
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "regeneration_1",
@@ -1687,7 +1938,8 @@
           "heal": 2,
           "cleanse": 1
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "regeneration_2",
@@ -1705,7 +1957,8 @@
           "heal": 8,
           "cleanse": 1
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "bloodcraft_1",
@@ -1727,7 +1980,8 @@
           "lifesteal": 0.3,
           "self_cost": 2
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "bloodcraft_2",
@@ -1749,7 +2003,8 @@
           "damage": 3,
           "lifesteal": 0.5
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "poison_1",
@@ -1772,7 +2027,8 @@
           "amplifier": 0,
           "duration_ticks": 100
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "poison_2",
@@ -1796,7 +2052,8 @@
           "effect": "minecraft:poison",
           "amplifier": 0
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "adaptation_1",
@@ -1816,7 +2073,8 @@
           "mode": "adaptation",
           "chance": 0.1
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "adaptation_2",
@@ -1839,7 +2097,8 @@
           "duration_ticks": 160,
           "armor": 4
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "ultra_instinct_1",
@@ -1859,7 +2118,8 @@
           "duration_ticks": 160,
           "capacity": 4
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "ultra_instinct_2",
@@ -1880,7 +2140,8 @@
           "target_limit": 4,
           "damage": 9
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "predator_1",
@@ -1902,7 +2163,8 @@
           "effect": "minecraft:glowing",
           "execute_bonus": 0.4
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "predator_2",
@@ -1923,7 +2185,8 @@
           "damage": 7,
           "execute_bonus": 0.5
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "vector_manipulation_1",
@@ -1942,7 +2205,8 @@
           "capacity": 5,
           "duration_ticks": 140
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "vector_manipulation_2",
@@ -1962,7 +2226,8 @@
           "target_limit": 8,
           "knockback": 1.5
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "ki_1",
@@ -1983,7 +2248,8 @@
           "speed": 1.25,
           "lifetime": 70
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "ki_2",
@@ -2003,7 +2269,8 @@
           "charge_ticks": 16,
           "duration_ticks": 10
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "chakra_1",
@@ -2024,7 +2291,8 @@
           "target_limit": 4,
           "strength": 0.15
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "chakra_2",
@@ -2045,7 +2313,8 @@
           "lifetime": 70,
           "knockback": 0.7
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "nen_1",
@@ -2068,7 +2337,8 @@
           "duration_ticks": 160,
           "attack_damage": 0.2
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "nen_2",
@@ -2094,7 +2364,8 @@
           "duration_ticks": 160,
           "attack_speed": 0.2
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "light_1",
@@ -2116,7 +2387,8 @@
           "effect": "minecraft:glowing",
           "duration_ticks": 100
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "light_2",
@@ -2137,7 +2409,8 @@
           "effect": "minecraft:blindness",
           "duration_ticks": 60
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "darkness_1",
@@ -2159,7 +2432,8 @@
           "effect": "minecraft:weakness",
           "amplifier": 1
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "darkness_2",
@@ -2181,7 +2455,8 @@
           "pulse_ticks": 20,
           "target_limit": 8
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "plasma_1",
@@ -2201,7 +2476,8 @@
           "charge_ticks": 16,
           "duration_ticks": 10
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "plasma_2",
@@ -2222,7 +2498,8 @@
           "fire_ticks": 40,
           "knockback": 0.5
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "absorption_1",
@@ -2241,7 +2518,8 @@
           "duration_ticks": 160,
           "mode": "mana_absorption"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "absorption_2",
@@ -2263,7 +2541,8 @@
           "damage": 4,
           "drain": 20
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "destruction_1",
@@ -2283,7 +2562,8 @@
           "charge_ticks": 16,
           "duration_ticks": 10
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "destruction_2",
@@ -2302,7 +2582,8 @@
           "radius": 6,
           "target_limit": 8
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "creation_1",
@@ -2322,7 +2603,8 @@
           "duration_ticks": 200,
           "damage": 5
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "creation_2",
@@ -2344,7 +2626,8 @@
           "capacity": 3,
           "duration_ticks": 160
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "divine_energy_1",
@@ -2365,7 +2648,8 @@
           "duration_ticks": 10,
           "undead_bonus": 0.5
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "divine_energy_2",
@@ -2391,7 +2675,8 @@
           "capacity": 3,
           "duration_ticks": 160
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "teleportation_1",
@@ -2412,7 +2697,8 @@
           "target_limit": 4,
           "damage": 7
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "teleportation_2",
@@ -2430,7 +2716,8 @@
           "duration_ticks": 300,
           "range": 16
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "portals_1",
@@ -2448,7 +2735,8 @@
           "range": 12,
           "duration_ticks": 140
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "portals_2",
@@ -2469,7 +2757,8 @@
           "duration_ticks": 10,
           "mode": "crosscut"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "gravity_1",
@@ -2492,7 +2781,8 @@
           "target_limit": 8,
           "strength": 0.2
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "gravity_2",
@@ -2512,7 +2802,8 @@
           "target_limit": 8,
           "knockback": 1.5
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "magnetism_1",
@@ -2533,7 +2824,8 @@
           "target_limit": 4,
           "strength": 0.35
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "magnetism_2",
@@ -2554,7 +2846,8 @@
           "lifetime": 70,
           "pierce": 2
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "telekinesis_1",
@@ -2575,7 +2868,8 @@
           "target_limit": 4,
           "strength": 0.12
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "telekinesis_2",
@@ -2597,7 +2891,8 @@
           "damage": 8,
           "strength": 1.2
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "limitless_1",
@@ -2616,7 +2911,8 @@
           "capacity": 5,
           "duration_ticks": 120
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "limitless_2",
@@ -2646,7 +2942,8 @@
           "charge_ticks": 16,
           "duration_ticks": 10
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "dimensional_manipulation_1",
@@ -2667,7 +2964,8 @@
           "duration_ticks": 10,
           "mode": "crosscut"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "dimensional_manipulation_2",
@@ -2689,7 +2987,8 @@
           "type": "teleport",
           "range": 10
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "time_1",
@@ -2711,7 +3010,8 @@
           "pulse_ticks": 20,
           "target_limit": 6
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "time_2",
@@ -2730,7 +3030,8 @@
           "movement_speed": 0.4,
           "attack_speed": 0.5
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "probability_1",
@@ -2750,7 +3051,8 @@
           "capacity": 8,
           "duration_ticks": 160
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "probability_2",
@@ -2774,7 +3076,8 @@
           "effect": "minecraft:weakness",
           "amplifier": 1
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "reality_1",
@@ -2797,7 +3100,8 @@
           "target_limit": 8,
           "strength": 0.1
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "reality_2",
@@ -2820,7 +3124,8 @@
           "capacity": 4,
           "duration_ticks": 160
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "necromancy_1",
@@ -2841,7 +3146,8 @@
           "damage": 3,
           "mode": "ranged"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "necromancy_2",
@@ -2862,7 +3168,8 @@
           "target_limit": 4,
           "damage": 5
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "soul_manipulation_1",
@@ -2884,7 +3191,8 @@
           "damage": 4,
           "lifesteal": 0.4
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "soul_manipulation_2",
@@ -2906,7 +3214,8 @@
           "type": "heal",
           "heal": 3
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "cursed_energy_1",
@@ -2925,7 +3234,8 @@
           "damage": 12,
           "duration_ticks": 120
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "cursed_energy_2",
@@ -2948,7 +3258,8 @@
           "capacity": 4,
           "duration_ticks": 160
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "shrine_1",
@@ -2969,7 +3280,8 @@
           "duration_ticks": 10,
           "mode": "slash"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "shrine_2",
@@ -2991,7 +3303,8 @@
           "pulse_ticks": 20,
           "target_limit": 8
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "illusions_1",
@@ -3009,7 +3322,8 @@
           "count": 3,
           "duration_ticks": 120
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "illusions_2",
@@ -3030,7 +3344,8 @@
           "target_limit": 4,
           "effect": "minecraft:blindness"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "telepathy_1",
@@ -3051,7 +3366,8 @@
           "target_limit": 4,
           "radius": 16
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "telepathy_2",
@@ -3072,7 +3388,8 @@
           "target_limit": 4,
           "damage": 7
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "mind_manipulation_1",
@@ -3092,7 +3409,8 @@
           "duration_ticks": 80,
           "target_limit": 4
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "mind_manipulation_2",
@@ -3113,7 +3431,8 @@
           "target_limit": 4,
           "damage": 3
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "copy_1",
@@ -3132,7 +3451,8 @@
           "range": 16,
           "duration_ticks": 300
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "copy_2",
@@ -3149,7 +3469,8 @@
           "type": "copy",
           "mode": "replay"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "ability_theft_1",
@@ -3168,7 +3489,8 @@
           "range": 14,
           "duration_ticks": 180
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "ability_theft_2",
@@ -3185,7 +3507,8 @@
           "type": "copy",
           "mode": "replay"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "gate_of_babylon_1",
@@ -3208,7 +3531,8 @@
           "interval_ticks": 4,
           "mode": "portal_volley"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "gate_of_babylon_2",
@@ -3227,7 +3551,8 @@
           "duration_ticks": 160,
           "reflection": 0.25
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "weapon_projection_1",
@@ -3249,7 +3574,8 @@
           "charge_ticks": 8,
           "interval_ticks": 1
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "weapon_projection_2",
@@ -3268,7 +3594,8 @@
           "duration_ticks": 160,
           "reflection": 0.35
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "ten_shadows_1",
@@ -3289,7 +3616,8 @@
           "damage": 3,
           "mode": "shadow_dogs"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "ten_shadows_2",
@@ -3310,7 +3638,8 @@
           "damage": 5,
           "mode": "ranged"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "beast_summoning_1",
@@ -3330,7 +3659,8 @@
           "duration_ticks": 200,
           "damage": 3
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "beast_summoning_2",
@@ -3355,7 +3685,8 @@
           "duration_ticks": 160,
           "attack_damage": 0.2
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "puppet_master_1",
@@ -3376,7 +3707,8 @@
           "damage": 3,
           "mode": "puppet"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "puppet_master_2",
@@ -3397,7 +3729,8 @@
           "target_limit": 4,
           "strength": 0.1
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "spirit_contract_1",
@@ -3418,7 +3751,8 @@
           "damage": 3,
           "mode": "healer"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "spirit_contract_2",
@@ -3448,7 +3782,8 @@
           "capacity": 3,
           "duration_ticks": 160
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "weapon_morphing_1",
@@ -3468,7 +3803,8 @@
           "attack_speed": 0.15,
           "mode": "weapon_form"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "weapon_morphing_2",
@@ -3489,7 +3825,8 @@
           "duration_ticks": 10,
           "mode": "slash"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "saiyan_1",
@@ -3509,7 +3846,8 @@
           "movement_speed": 0.3,
           "attack_damage": 0.5
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "saiyan_2",
@@ -3535,7 +3873,8 @@
           "radius": 5,
           "target_limit": 8
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "phoenix_1",
@@ -3557,7 +3896,8 @@
           "heal": 1,
           "slow_falling": 1
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "phoenix_2",
@@ -3575,7 +3915,8 @@
           "duration_ticks": 400,
           "heal": 8
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "dragon_1",
@@ -3597,7 +3938,8 @@
           "armor": 5,
           "slow_falling": 1
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "dragon_2",
@@ -3618,7 +3960,8 @@
           "duration_ticks": 10,
           "fire_ticks": 60
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "devil_1",
@@ -3638,7 +3981,8 @@
           "movement_speed": 0.15,
           "attack_damage": 0.4
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "devil_2",
@@ -3660,7 +4004,8 @@
           "lifesteal": 0.15,
           "mode": "cone"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "angel_1",
@@ -3682,7 +4027,8 @@
           "heal": 1,
           "slow_falling": 1
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "angel_2",
@@ -3703,7 +4049,8 @@
           "duration_ticks": 10,
           "undead_bonus": 0.5
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "titan_1",
@@ -3725,7 +4072,8 @@
           "scale": 2,
           "armor": 6
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "titan_2",
@@ -3745,7 +4093,8 @@
           "target_limit": 8,
           "knockback": 1.2
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "elemental_body_1",
@@ -3766,7 +4115,8 @@
           "attack_damage": 0.25,
           "resistance": 1
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "elemental_body_2",
@@ -3786,7 +4136,8 @@
           "target_limit": 8,
           "knockback": 0.5
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "beast_transformation_1",
@@ -3806,7 +4157,8 @@
           "movement_speed": 0.3,
           "attack_damage": 0.4
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "beast_transformation_2",
@@ -3827,7 +4179,8 @@
           "damage": 10,
           "execute_bonus": 0.25
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "healing_1",
@@ -3844,7 +4197,8 @@
           "type": "heal",
           "heal": 8
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "healing_2",
@@ -3865,7 +4219,8 @@
           "heal": 2,
           "cleanse": 1
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "barriers_1",
@@ -3883,7 +4238,8 @@
           "capacity": 8,
           "duration_ticks": 160
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "barriers_2",
@@ -3908,7 +4264,8 @@
           "capacity": 4,
           "duration_ticks": 160
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "reinforcement_1",
@@ -3927,7 +4284,8 @@
           "attack_damage": 0.25,
           "armor": 5
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "reinforcement_2",
@@ -3950,7 +4308,8 @@
           "duration_ticks": 160,
           "knockback_resistance": 0.7
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "sealing_1",
@@ -3970,7 +4329,8 @@
           "duration_ticks": 80,
           "target_limit": 4
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "sealing_2",
@@ -3991,7 +4351,8 @@
           "target_limit": 4,
           "damage": 3
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "reflection_1",
@@ -4010,7 +4371,8 @@
           "duration_ticks": 160,
           "reflection": 0.8
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "reflection_2",
@@ -4029,7 +4391,8 @@
           "capacity": 4,
           "duration_ticks": 140
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "intangibility_1",
@@ -4046,7 +4409,8 @@
           "type": "phase",
           "duration_ticks": 60
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "intangibility_2",
@@ -4068,7 +4432,8 @@
           "capacity": 4,
           "duration_ticks": 160
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "purification_1",
@@ -4086,7 +4451,8 @@
           "heal": 4,
           "cleanse": 1
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "purification_2",
@@ -4109,7 +4475,8 @@
           "target_limit": 8,
           "undead_bonus": 0.75
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "nullification_1",
@@ -4129,7 +4496,8 @@
           "duration_ticks": 80,
           "target_limit": 4
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "nullification_2",
@@ -4151,7 +4519,8 @@
           "pulse_ticks": 20,
           "target_limit": 8
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "kinetic_brace",
@@ -4170,7 +4539,8 @@
           "duration_ticks": 160,
           "mode": "kinetic_guard"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "arsenal_guard",
@@ -4190,7 +4560,8 @@
           "reflection": 0.25,
           "mode": "weapon_form"
         }
-      ]
+      ],
+      "npc_mastery": "beginner"
     },
     {
       "id": "sans_authority",
@@ -4218,7 +4589,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "lightning_authority",
@@ -4244,7 +4616,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "spirit_arsenal_authority",
@@ -4270,7 +4643,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "kinetic_authority",
@@ -4295,7 +4669,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "crystal_authority",
@@ -4322,7 +4697,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "earth_authority",
@@ -4349,7 +4725,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "fire_authority",
@@ -4376,7 +4753,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "ice_authority",
@@ -4406,7 +4784,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "lava_authority",
@@ -4433,7 +4812,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "nature_authority",
@@ -4462,7 +4842,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "water_authority",
@@ -4489,7 +4870,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "weather_authority",
@@ -4518,7 +4900,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "wind_authority",
@@ -4545,7 +4928,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "adaptation_authority",
@@ -4571,7 +4955,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "bloodcraft_authority",
@@ -4599,7 +4984,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "poison_authority",
@@ -4628,7 +5014,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "predator_authority",
@@ -4656,7 +5043,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "regeneration_authority",
@@ -4683,7 +5071,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "super_speed_authority",
@@ -4713,7 +5102,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "super_strength_authority",
@@ -4741,7 +5131,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "ultra_instinct_authority",
@@ -4767,7 +5158,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "vector_manipulation_authority",
@@ -4792,7 +5184,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "absorption_authority",
@@ -4817,7 +5210,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "chakra_authority",
@@ -4844,7 +5238,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "creation_authority",
@@ -4870,7 +5265,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "darkness_authority",
@@ -4898,7 +5294,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "destruction_authority",
@@ -4924,7 +5321,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "divine_energy_authority",
@@ -4951,7 +5349,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "ki_authority",
@@ -4978,7 +5377,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "light_authority",
@@ -5006,7 +5406,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "nen_authority",
@@ -5035,7 +5436,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "plasma_authority",
@@ -5061,7 +5463,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "dimensional_manipulation_authority",
@@ -5088,7 +5491,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "gravity_authority",
@@ -5117,7 +5521,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "limitless_authority",
@@ -5142,7 +5547,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "magnetism_authority",
@@ -5169,7 +5575,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "portals_authority",
@@ -5193,7 +5600,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "probability_authority",
@@ -5219,7 +5627,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "reality_authority",
@@ -5248,7 +5657,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "telekinesis_authority",
@@ -5275,7 +5685,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "teleportation_authority",
@@ -5302,7 +5713,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "time_authority",
@@ -5330,7 +5742,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "ability_theft_authority",
@@ -5355,7 +5768,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "copy_authority",
@@ -5380,7 +5794,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "cursed_energy_authority",
@@ -5405,7 +5820,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "illusions_authority",
@@ -5429,7 +5845,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "mind_manipulation_authority",
@@ -5455,7 +5872,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "necromancy_authority",
@@ -5482,7 +5900,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "shrine_authority",
@@ -5509,7 +5928,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "soul_manipulation_authority",
@@ -5537,7 +5957,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "telepathy_authority",
@@ -5564,7 +5985,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "beast_summoning_authority",
@@ -5590,7 +6012,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "gate_of_babylon_authority",
@@ -5619,7 +6042,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "puppet_master_authority",
@@ -5646,7 +6070,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "spirit_contract_authority",
@@ -5673,7 +6098,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "ten_shadows_authority",
@@ -5700,7 +6126,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "weapon_morphing_authority",
@@ -5726,7 +6153,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "weapon_projection_authority",
@@ -5754,7 +6182,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "angel_authority",
@@ -5782,7 +6211,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "beast_transformation_authority",
@@ -5808,7 +6238,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "devil_authority",
@@ -5834,7 +6265,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "dragon_authority",
@@ -5862,7 +6294,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "elemental_body_authority",
@@ -5889,7 +6322,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "phoenix_authority",
@@ -5917,7 +6351,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "saiyan_authority",
@@ -5943,7 +6378,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "titan_authority",
@@ -5971,7 +6407,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "barriers_authority",
@@ -5995,7 +6432,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "healing_authority",
@@ -6018,7 +6456,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "intangibility_authority",
@@ -6041,7 +6480,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "nullification_authority",
@@ -6067,7 +6507,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "purification_authority",
@@ -6091,7 +6532,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "reflection_authority",
@@ -6116,7 +6558,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "reinforcement_authority",
@@ -6141,7 +6584,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     },
     {
       "id": "sealing_authority",
@@ -6167,7 +6611,8 @@
           "duration_ticks": 160,
           "mode": "authority"
         }
-      ]
+      ],
+      "npc_mastery": "transcendent"
     }
   ]
 }

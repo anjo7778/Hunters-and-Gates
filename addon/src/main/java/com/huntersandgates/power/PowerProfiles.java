@@ -2,6 +2,8 @@ package com.huntersandgates.power;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.integration.NativeHunterAccess;
+import com.huntersandgates.policy.PowerHolder;
+import com.huntersandgates.policy.PowerPolicyServer;
 import com.mojang.serialization.Codec;
 import java.util.Optional;
 import java.util.function.Supplier;
@@ -32,16 +34,23 @@ public final class PowerProfiles {
     }
 
     public static boolean ensureAwakening(ServerPlayer player) {
-        if (!player.isAlive() || player.isSpectator() || !NativeHunterAccess.isAwakened(player)) {
+        if (!player.server.isSameThread()) return false;
+        var holder = PowerHolder.player(player.getUUID());
+        if (player.hasData(FAMILY)) {
+            String saved = player.getData(FAMILY);
+            if (saved.startsWith("1:")) PowerPolicyServer.observeExisting(player.server, holder, saved.substring(2));
+        }
+        if (!player.isAlive() || player.isRemoved() || player.isSpectator() || !NativeHunterAccess.isAwakened(player)) {
             return false;
         }
         boolean newlyAssigned = !player.hasData(FAMILY);
         if (newlyAssigned) {
-            PowerFamily family = AwakeningRules.assign(player.getUUID(), player.server.overworld().getSeed());
-            player.setData(FAMILY, "1:" + family.id());
-            player.displayClientMessage(Component.literal("Awakened power: " + family.displayName()
-                    + ". New abilities use your native hunter skill slots."
-                    + " Use /hunterpowers status for your abilities and /hunterpowers help for controls."), false);
+            var acquired = PowerPolicyServer.acquireInitial(player.server, holder);
+            if (acquired.isEmpty()) return false;
+            player.setData(FAMILY, "1:" + acquired.get());
+            family(player).ifPresent(family -> player.displayClientMessage(Component.literal(
+                    "Awakened power: " + family.displayName() + ". New abilities use your native hunter skill slots."
+                    + " Use /hunterpowers status for your abilities and /hunterpowers help for controls."), false));
         }
         family(player).ifPresent(family -> PowerAbilities.forFamily(family).forEach(ability -> {
             if(!com.huntersandgates.platform.PowerEvolution.canUse(player,com.huntersandgates.platform.PowerCatalog.get().abilities().get(ability.id())))return;
@@ -52,11 +61,20 @@ public final class PowerProfiles {
         return newlyAssigned;
     }
 
-    /** Operator-only testing command calls this; ordinary evaluation cannot reroll. */
+    /** The owner command validates its caller; every replacement still obeys world acquisition policy. */
     public static void assignForTest(ServerPlayer player, PowerFamily family) {
+        if (!player.server.isSameThread()) throw new IllegalStateException("Power assignment requires the server thread.");
         if (!NativeHunterAccess.isAwakened(player)) {
             throw new IllegalStateException("Complete the native hunter awakening first.");
         }
+        var holder = PowerHolder.player(player.getUUID());
+        if (player.hasData(FAMILY)) {
+            String saved = player.getData(FAMILY);
+            if (saved.startsWith("1:")) PowerPolicyServer.observeExisting(player.server, holder, saved.substring(2));
+        }
+        var denial = PowerPolicyServer.tryReplace(player.server, holder, family.id());
+        if (denial.isPresent()) throw new IllegalStateException(denial.get());
+        // A refusal above leaves both the saved family and all native skills/effects intact.
         PowerCombat.clear(player);
         for (var ability : PowerAbilities.all()) NativeHunterAccess.forget(player, ability.name());
         player.setData(FAMILY, "1:" + family.id());

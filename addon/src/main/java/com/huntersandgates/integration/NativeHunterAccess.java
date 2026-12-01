@@ -193,6 +193,10 @@ public final class NativeHunterAccess {
         if((imageOwner!=null||!summonedBy.isBlank())&&caster.level() instanceof net.minecraft.server.level.ServerLevel level&&caster instanceof net.minecraft.world.entity.LivingEntity living){
             try{var owner=level.getEntity(imageOwner!=null?imageOwner:java.util.UUID.fromString(summonedBy));if(owner instanceof net.minecraft.world.entity.LivingEntity ally&&com.huntersandgates.platform.PowerTargets.ally(living,ally))return false;}catch(IllegalArgumentException ignored){}
         }
+        if(caster instanceof net.solocraft.entity.HunterEntity hunter
+                && com.huntersandgates.society.SocietyPowerAccess.isManaged(hunter)
+                && (!(target instanceof net.minecraft.world.entity.LivingEntity livingTarget)
+                    || !com.huntersandgates.society.SocietyPowerAccess.validTarget(hunter,livingTarget)))return false;
         return caster instanceof net.minecraft.world.entity.LivingEntity living && living.isAlive()
                 && !living.isSpectator() && ((caster instanceof ServerPlayer&&isAwakened(caster))
                 ||(caster instanceof net.solocraft.entity.HunterEntity hunter&&com.huntersandgates.platform.NpcPowerProfiles.family(hunter).isPresent()))
@@ -201,6 +205,19 @@ public final class NativeHunterAccess {
 
     /** Uses SLR's attributed magic damage, preserving its damage event pipeline. */
     public static boolean hurt(Entity caster, Entity target, float amount) {
+        if(caster instanceof net.solocraft.entity.HunterEntity hunter
+                &&com.huntersandgates.society.SocietyPowerAccess.isManaged(hunter)){
+            if(!Float.isFinite(amount)||amount<=0||!isValidTarget(caster,target))return false;
+            // The native helper resolves owned animals to their player owner. Managed
+            // hunters are independent characters and must remain the credited attacker.
+            var damageType=net.minecraft.resources.ResourceKey.create(
+                    net.minecraft.core.registries.Registries.DAMAGE_TYPE,
+                    ResourceLocation.fromNamespaceAndPath("sololeveling","mage"));
+            var damage=new net.minecraft.world.damagesource.DamageSource(
+                    caster.level().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
+                            .getHolderOrThrow(damageType),hunter);
+            return target.hurt(damage,amount);
+        }
         return Float.isFinite(amount) && amount > 0.0f && isValidTarget(caster, target)
                 && MageCombatHelper.hurt(caster.level(), caster, target, amount);
     }

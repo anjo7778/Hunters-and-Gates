@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.society.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SocietyHunterProfileMixin",
+    "HunterSocietySavedDataMixin",
+    "HunterProgressionRulesMixin",
+    "HunterAIHelperMixin",
+    "HunterCombatAIManagerMixin",
+    "HunterPresenceManagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

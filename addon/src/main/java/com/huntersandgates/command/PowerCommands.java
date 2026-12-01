@@ -7,6 +7,7 @@ import com.huntersandgates.power.PowerAbilities;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.power.PowerProfiles;
+import com.huntersandgates.policy.PowerPolicyServer;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -59,7 +60,8 @@ public final class PowerCommands {
                                                     + " (page " + (slot <= 8 ? 1 : 2) + ").");
                                             return 1;
                                         }))))
-                .then(Commands.literal("assign").requires(source -> source.hasPermission(2))
+                .then(Commands.literal("assign").requires(source -> source.getEntity() instanceof ServerPlayer player
+                                && PowerPolicyServer.canEdit(player))
                         .then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("family", StringArgumentType.word())
                                         .suggests((context, builder) -> SharedSuggestionProvider.suggest(
@@ -73,7 +75,11 @@ public final class PowerCommands {
                                             }
                                             String blocker = hunterBlocker(player);
                                             if (blocker != null) return fail(context.getSource(), blocker);
-                                            PowerProfiles.assignForTest(player, family.get());
+                                            try {
+                                                PowerProfiles.assignForTest(player, family.get());
+                                            } catch (IllegalStateException denied) {
+                                                return fail(context.getSource(), denied.getMessage());
+                                            }
                                             success(context.getSource(), "Test family assigned to " + player.getGameProfile().getName()
                                                     + ": " + family.get().displayName()
                                                     + ". The target player can use /hunterpowers status to see their abilities and slots.");
@@ -90,7 +96,9 @@ public final class PowerCommands {
         success(source, "The System window unlock is separate; an awakened hunter can use their native skill slots before that unlock.");
         if (source.hasPermission(2)) {
             success(source, "With cheats: /locate structure sololeveling:evaluator finds an evaluator structure. Complete the assessment there.");
-            success(source, "After awakening, /hunterpowers assign @s <sans|lightning|spirit_arsenal|kinetic> changes the extra family for testing.");
+        }
+        if (source.getEntity() instanceof ServerPlayer player && PowerPolicyServer.canEdit(player)) {
+            success(source, "As world owner, /hunterpowers assign @s <family> changes the extra family after awakening, subject to world availability and ownership.");
         }
         return 1;
     }
@@ -127,7 +135,7 @@ public final class PowerCommands {
         if (blocker != null) success(source, "Next step: " + blocker);
         else if (family.isEmpty()) success(source, player.hasData(PowerProfiles.FAMILY)
                 ? "Your saved family is not recognized by this version and has been preserved. Check that the intended pack version is installed."
-                : "Assignment is pending; wait one second after awakening, then run /hunterpowers status again.");
+                : "No family is assigned yet. The world's availability, awakening weights and existing claims must leave an eligible power.");
         else if (!NativeHunterAccess.isCombatMode(player)) {
             success(source, "For native hotbar controls, enable Toggle Combat Mode under Solo Leveling Keybinds. The diagnostic cast command does not require that mode.");
         }

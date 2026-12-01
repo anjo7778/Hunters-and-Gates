@@ -18,7 +18,7 @@ import net.solocraft.network.SololevelingModVariables;
 public final class PowerTargets {
     private PowerTargets() {}
     public static Vec3 aim(LivingEntity actor){
-        return actor instanceof Mob mob&&mob.getTarget()!=null?mob.getTarget().getEyePosition().subtract(actor.getEyePosition()).normalize():actor.getLookAngle().normalize();
+        return PowerCombat.aim(actor);
     }
     public static List<LivingEntity> hostiles(LivingEntity actor,double range,int limit){
         return actor.level().getEntitiesOfClass(LivingEntity.class,actor.getBoundingBox().inflate(range),

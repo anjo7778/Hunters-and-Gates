@@ -83,7 +83,10 @@ public final class SocietyScreen extends Screen {
         int searchX=directory.searchInBody?bodyX+5:left;
         int searchW=directory.searchInBody?bodyWidth-filterWidth-14:Math.max(70,contentWidth/4);
         var search=new CivicEditBox(font,searchX,filterY,searchW,18,Component.literal("Search society records"));
-        search.setMaxLength(128);search.setHint(Component.literal("Search "+page.label().toLowerCase(java.util.Locale.ROOT)+" records"));
+        search.setMaxLength(128);
+        String searchHint="Search "+page.label().toLowerCase(java.util.Locale.ROOT)+" records";
+        search.setHint(Component.literal(CivicTheme.clip(font,directory.searchInBody?searchHint:"Search records",searchW-12)));
+        search.setTooltip(Tooltip.create(Component.literal(searchHint)));
         search.setValue(query);search.setResponder(text->query=text);addRenderableWidget(search);
         var filter=addRenderableWidget(CivicTheme.button(Component.literal("Filter"),ignored->{
             offset=0;SocietyClient.request(this,"filter","",query);
@@ -92,7 +95,11 @@ public final class SocietyScreen extends Screen {
         filter.active=!pending&&snapshot!=null&&snapshot.healthy();
         int inputX=directory.searchInBody?left:searchX+searchW+filterWidth+8;
         input=new CivicEditBox(font,inputX,height-72,left+contentWidth-utilityWidth-4-inputX,20,Component.literal("Amount or selection"));
-        input.setMaxLength(128);input.setHint(Component.literal(page==Page.MARKET?"Amount in gold / action choice":"Action amount or choice (see action tooltip)"));
+        input.setMaxLength(128);
+        String inputHint=page==Page.MARKET?"Amount in gold / action choice":"Action amount or choice (see action tooltip)";
+        String compactHint=page==Page.MARKET?"Gold / choice":"Amount / choice";
+        input.setHint(Component.literal(CivicTheme.clip(font,directory.searchInBody?inputHint:compactHint,input.getWidth()-12)));
+        input.setTooltip(Tooltip.create(Component.literal(inputHint)));
         input.setValue(value);input.setResponder(text->value=text);addRenderableWidget(input);
         if(page==Page.MARKET){
             var auction=addRenderableWidget(CivicTheme.button(Component.literal("Auction held item"),ignored->SocietyClient.request(this,"auction_open","",value))
@@ -100,7 +107,7 @@ public final class SocietyScreen extends Screen {
             auction.setTooltip(Tooltip.create(Component.literal("Enter a starting price. The item in your main hand goes into escrow.")));
             auction.active=!pending&&snapshot!=null&&snapshot.healthy();
         } else {
-            var help=addRenderableWidget(CivicTheme.button(Component.literal("Native Society Hub"),ignored->{
+            var help=addRenderableWidget(CivicTheme.button(Component.literal(directory.searchInBody?"Native Society Hub":"Native Hub"),ignored->{
                 if(minecraft!=null&&minecraft.player!=null&&net.neoforged.fml.ModList.get().isLoaded("hunter_society"))
                     com.nexshey.huntersociety.client.HunterSocietyClient.openHub();
             }).bounds(left+contentWidth-utilityWidth,height-72,utilityWidth,20).icon(0).build());

@@ -50,32 +50,47 @@ final class VeilLightingProbe {
         int count=ClientPowerLights.validHandleCount();
         boolean active=name.equals("veil_light_on");
         check(count==(active?1:0),"Unexpected number of actual valid owned light handles: "+count);
-        // The construct is displaced to one side; sample the upper center of
-        // the smooth-stone wall, not its skull, beam, or the HUD.
+        // Fixed regions of the known room, excluding the skull silhouette.
+        // Independently lit surfaces plus a distant negative control.
+        samples.put(name,Map.of("wall",measure(image,35,41,45,60),
+                "floor",measure(image,21,34,75,84),
+                "far_wall",measure(image,65,80,45,60),
+                "valid_handles",count,"block_light",0,"sky_light",0));
+    }
+
+    private static Map<String,Object> measure(NativeImage image,int left,int right,int top,int bottom){
         long r=0,g=0,b=0,n=0;
-        for(int y=image.getHeight()*24/100;y<image.getHeight()*38/100;y+=2)
-            for(int x=image.getWidth()*43/100;x<image.getWidth()*57/100;x+=2){
+        for(int y=image.getHeight()*top/100;y<image.getHeight()*bottom/100;y+=2)
+            for(int x=image.getWidth()*left/100;x<image.getWidth()*right/100;x+=2){
                 int pixel=image.getPixelRGBA(x,y);
                 r+=pixel&255;g+=(pixel>>8)&255;b+=(pixel>>16)&255;n++;
             }
-        check(n>100,"Lighting wall sample is too small");
-        samples.put(name,Map.of("red",r/(double)n,"green",g/(double)n,"blue",b/(double)n,
-                "sample_count",n,"valid_handles",count,"block_light",0,"sky_light",0));
+        check(n>100,"Lighting surface sample is too small");
+        return Map.of("red",r/(double)n,"green",g/(double)n,"blue",b/(double)n,"sample_count",n);
     }
 
     void verifyComparison(){
         var off=samples.get("veil_light_off");var on=samples.get("veil_light_on");
         var restored=samples.get("veil_light_restored");
         check(off!=null&&on!=null&&restored!=null,"Missing actual wall sample");
-        double dr=value(on,"red")-value(off,"red"),dg=value(on,"green")-value(off,"green"),
-                db=value(on,"blue")-value(off,"blue");
-        check(dr>=3&&dr>=dg+2&&dr>=db+2,"No independent red surface lighting response: "+samples);
-        for(String channel:new String[]{"red","green","blue"})
-            check(Math.abs(value(restored,channel)-value(off,channel))<=3,
-                    "Surface lighting did not return to baseline: "+samples);
+        for(String region:new String[]{"wall","floor","far_wall"}){
+            double dr=value(on,region,"red")-value(off,region,"red"),
+                    dg=value(on,region,"green")-value(off,region,"green"),
+                    db=value(on,region,"blue")-value(off,region,"blue");
+            if(region.equals("far_wall")){
+                check(Math.abs(dr)<=3&&Math.abs(dg)<=3&&Math.abs(db)<=3,
+                        "Distant negative control changed: "+samples);
+            }else check(dr>=3&&dr>=dg+2&&dr>=db+2,
+                    "No independent red "+region+" illumination: "+samples);
+            for(String channel:new String[]{"red","green","blue"})
+                check(Math.abs(value(restored,region,channel)-value(off,region,channel))<=3,
+                        "Surface lighting did not return to baseline: "+samples);
+        }
     }
 
-    private static double value(Map<String,Object> data,String key){return ((Number)data.get(key)).doubleValue();}
+    private static double value(Map<String,Object> data,String region,String key){
+        return ((Number)((Map<?,?>)data.get(region)).get(key)).doubleValue();
+    }
     Map<String,Object> environment(){return environment;}
     Map<String,Map<String,Object>> samples(){return Map.copyOf(samples);}
     private static void check(boolean ok,String message){if(!ok)throw new IllegalStateException(message);}

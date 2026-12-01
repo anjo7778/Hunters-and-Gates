@@ -130,18 +130,38 @@ final class CivicTheme {
             action(g,x,y,w,h,active,selected,isHoveredOrFocused(),tab);
             Font f=Minecraft.getInstance().font;
             int color=active||selected?TEXT:MUTED;
-            if(app&&h>=36&&icon>=0){
-                int scale=1;
-                var lines=f.split(getMessage(),Math.max(1,(int)((w-12)/scale)));
-                int n=Math.min(2,lines.size()), lineHeight=(int)Math.ceil((f.lineHeight+1)*scale);
-                int start=y+h-8-n*lineHeight;
-                int size=Math.max(6,Math.min(Math.min(60,w-20),start-y-11));
-                icon(g,icon,x+(w-size)/2,y+5+Math.max(0,(start-y-10-size)/2),size);
-                for(int i=0;i<n;i++){
-                    var line=lines.get(i);g.pose().pushPose();
-                    g.pose().translate(x+(w-f.width(line)*scale)/2,start+i*lineHeight,0);
-                    g.pose().scale(scale,scale,1);g.drawString(f,line,0,0,color,false);g.pose().popPose();
+            if(app&&icon>=0){
+                // Keep the original widget bounds and hit target. Choose a
+                // presentation that fits the available logical pixels.
+                int lineHeight=f.lineHeight+1;
+                int availableWidth=Math.max(1,w-10);
+                var lines=f.split(getMessage(),availableWidth);
+                int n=Math.min(2,lines.size());
+                int textHeight=n*lineHeight;
+                int iconSpace=h-textHeight-15;
+                if(iconSpace>=12&&w>=34&&lines.size()<=2){
+                    int size=Math.min(36,Math.min(w-18,iconSpace));
+                    int ix=x+(w-size)/2,iy=y+4+(iconSpace-size)/2;
+                    surface(g,ix-2,iy-2,size+4,size+4,CivicStyle.HEADER,CivicStyle.EDGE);
+                    icon(g,icon,ix,iy,size);
+                    int start=y+h-textHeight-5;
+                    for(int i=0;i<n;i++){
+                        var line=lines.get(i);
+                        g.drawString(f,line,x+(w-f.width(line))/2,start+i*lineHeight,color,false);
+                    }
+                    return;
                 }
+                // Compact cards prioritize the app name over decorative art.
+                if(lines.size()==2&&h>=2*lineHeight+4){
+                    int start=y+(h-2*lineHeight)/2;
+                    for(int i=0;i<2;i++){
+                        var line=lines.get(i);
+                        g.drawString(f,line,x+(w-f.width(line))/2,start+i*lineHeight,color,false);
+                    }
+                    return;
+                }
+                String label=clip(f,getMessage().getString(),availableWidth);
+                g.drawString(f,label,x+(w-f.width(label))/2,y+(h-f.lineHeight)/2,color,false);
                 return;
             }
             int inset=icon>=0&&w>=55?19:0;

@@ -54,7 +54,19 @@
       "raw": "huntersgates:raw_argentite",
       "refined": "huntersgates:argentite_ingot",
       "role": "light conductive metal",
-      "acquisition": "native_d_trial_pilot_pending_verification"
+      "acquisition": "native_d_trial_verified_c_trial_pending",
+      "native_gallery_sources": [
+        {
+          "dungeon": "huntersgates:ore_gallery_trial",
+          "rank": "D",
+          "blocks": 6
+        },
+        {
+          "dungeon": "huntersgates:mithril_crypt_trial",
+          "rank": "C",
+          "blocks": 4
+        }
+      ]
     },
     {
       "id": "mithril",
@@ -67,7 +79,19 @@
       "ore": "huntersgates:mithril_ore",
       "raw": "huntersgates:raw_mithril",
       "refined": "huntersgates:mithril_ingot",
-      "acquisition": "creative_or_command_only"
+      "acquisition": "native_ranked_gallery_pending_verification",
+      "native_gallery_sources": [
+        {
+          "dungeon": "huntersgates:mithril_crypt_trial",
+          "rank": "C",
+          "blocks": 6
+        },
+        {
+          "dungeon": "huntersgates:adamantite_vault_trial",
+          "rank": "B",
+          "blocks": 6
+        }
+      ]
     },
     {
       "id": "adamantite",
@@ -80,8 +104,20 @@
       "ore": "huntersgates:adamantite_ore",
       "raw": "huntersgates:raw_adamantite",
       "refined": "huntersgates:adamantite_ingot",
-      "acquisition": "creative_or_command_only",
-      "required_tool": "diamond"
+      "acquisition": "native_ranked_gallery_pending_verification",
+      "required_tool": "diamond",
+      "native_gallery_sources": [
+        {
+          "dungeon": "huntersgates:adamantite_vault_trial",
+          "rank": "B",
+          "blocks": 8
+        },
+        {
+          "dungeon": "huntersgates:orichalcum_den_trial",
+          "rank": "A",
+          "blocks": 6
+        }
+      ]
     },
     {
       "id": "orichalcum",
@@ -94,8 +130,20 @@
       "ore": "huntersgates:orichalcum_ore",
       "raw": "huntersgates:raw_orichalcum",
       "refined": "huntersgates:orichalcum_ingot",
-      "acquisition": "creative_or_command_only",
-      "required_tool": "diamond"
+      "acquisition": "native_ranked_gallery_pending_verification",
+      "required_tool": "diamond",
+      "native_gallery_sources": [
+        {
+          "dungeon": "huntersgates:orichalcum_den_trial",
+          "rank": "A",
+          "blocks": 10
+        },
+        {
+          "dungeon": "huntersgates:aetherium_vault_trial",
+          "rank": "S",
+          "blocks": 8
+        }
+      ]
     },
     {
       "id": "aetherium",
@@ -108,8 +156,15 @@
       "ore": "huntersgates:aetherium_ore",
       "raw": "huntersgates:raw_aetherium",
       "refined": "huntersgates:aetherium_ingot",
-      "acquisition": "creative_or_command_only",
-      "required_tool": "diamond"
+      "acquisition": "native_ranked_gallery_pending_verification",
+      "required_tool": "diamond",
+      "native_gallery_sources": [
+        {
+          "dungeon": "huntersgates:aetherium_vault_trial",
+          "rank": "S",
+          "blocks": 10
+        }
+      ]
     },
     {
       "id": "abyssium",
@@ -1214,7 +1269,7 @@
       "rarity": "COMMON",
       "status": "prototype_registered",
       "effects": [],
-      "acquisition": "native_tracked_encounter_tested_d_trial_pending",
+      "acquisition": "native_d_trial_live_acquisition_verified",
       "source_monster": "huntersgates:green_slime",
       "purpose": "reinforcement and stabilizers"
     },
@@ -1225,7 +1280,7 @@
       "rarity": "UNCOMMON",
       "status": "prototype_registered",
       "effects": [],
-      "acquisition": "native_tracked_encounter_tested_d_trial_pending",
+      "acquisition": "native_d_trial_live_acquisition_verified",
       "source_monster": "huntersgates:orc_warrior",
       "purpose": "resonance crystal catalyst"
     },
@@ -1236,7 +1291,7 @@
       "rarity": "RARE",
       "status": "prototype_registered",
       "effects": [],
-      "acquisition": "native_tracked_encounter_tested_no_authored_pool",
+      "acquisition": "native_tracked_death_tested_a_trial_pending",
       "source_monster": "huntersgates:young_dragon",
       "purpose": "flame crystal catalyst"
     }
@@ -1248,9 +1303,112 @@
   "native_gallery_trial": {
     "id": "huntersgates:ore_gallery_trial",
     "native_threat": 2,
-    "status": "native_generation_hook_pending_verification",
+    "status": "native_generation_and_live_acquisition_verified",
     "deposit": "huntersgates:argentite_ore",
     "blocks": 6,
     "nonvanilla_dimension": "sololeveling:dungeon_dimension_d"
-  }
+  },
+  "native_ranked_gallery_trials": [
+    {
+      "id": "huntersgates:ore_gallery_trial",
+      "rank": "D",
+      "native_threat": 2,
+      "dimension": "sololeveling:dungeon_dimension_d",
+      "effective_level": 2,
+      "structure": "huntersgates:gates/ore_gallery",
+      "normal_entity": "huntersgates:green_slime",
+      "boss_entity": "huntersgates:orc_warrior",
+      "deposits": [
+        {
+          "ore": "huntersgates:argentite_ore",
+          "count": 6
+        }
+      ],
+      "status": "native_generation_and_live_acquisition_verified"
+    },
+    {
+      "id": "huntersgates:mithril_crypt_trial",
+      "rank": "C",
+      "native_threat": 3,
+      "dimension": "sololeveling:dungeon_dimension_c",
+      "effective_level": 12,
+      "structure": "huntersgates:gates/ore_gallery",
+      "normal_entity": "sololeveling:skeleton_warrior",
+      "boss_entity": "sololeveling:skeleton_brute",
+      "deposits": [
+        {
+          "ore": "huntersgates:argentite_ore",
+          "count": 4
+        },
+        {
+          "ore": "huntersgates:mithril_ore",
+          "count": 6
+        }
+      ],
+      "status": "native_definition_and_automatic_generation_pending_verification"
+    },
+    {
+      "id": "huntersgates:adamantite_vault_trial",
+      "rank": "B",
+      "native_threat": 4,
+      "dimension": "sololeveling:dungeon_dimension_b",
+      "effective_level": 25,
+      "structure": "huntersgates:gates/ore_gallery",
+      "normal_entity": "sololeveling:mini_gem_golem",
+      "boss_entity": "sololeveling:gem_golem",
+      "deposits": [
+        {
+          "ore": "huntersgates:mithril_ore",
+          "count": 6
+        },
+        {
+          "ore": "huntersgates:adamantite_ore",
+          "count": 8
+        }
+      ],
+      "status": "native_definition_and_automatic_generation_pending_verification"
+    },
+    {
+      "id": "huntersgates:orichalcum_den_trial",
+      "rank": "A",
+      "native_threat": 5,
+      "dimension": "sololeveling:dungeon_dimension_a",
+      "effective_level": 45,
+      "structure": "huntersgates:gates/ore_gallery",
+      "normal_entity": "huntersgates:orc_warrior",
+      "boss_entity": "huntersgates:young_dragon",
+      "deposits": [
+        {
+          "ore": "huntersgates:adamantite_ore",
+          "count": 6
+        },
+        {
+          "ore": "huntersgates:orichalcum_ore",
+          "count": 10
+        }
+      ],
+      "status": "native_definition_and_automatic_generation_pending_verification"
+    },
+    {
+      "id": "huntersgates:aetherium_vault_trial",
+      "rank": "S",
+      "native_threat": 6,
+      "dimension": "sololeveling:dungeon_dimension_s",
+      "effective_level": 70,
+      "structure": "huntersgates:gates/ore_gallery",
+      "normal_entity": "sololeveling:demon_knight",
+      "boss_entity": "sololeveling:cerberus",
+      "deposits": [
+        {
+          "ore": "huntersgates:orichalcum_ore",
+          "count": 8
+        },
+        {
+          "ore": "huntersgates:aetherium_ore",
+          "count": 10
+        }
+      ],
+      "status": "native_definition_and_automatic_generation_pending_verification"
+    }
+  ]
 }

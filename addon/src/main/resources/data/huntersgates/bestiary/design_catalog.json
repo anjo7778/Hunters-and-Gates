@@ -53,7 +53,7 @@
       },
       "runtime_entity": "huntersgates:green_slime",
       "renderer": "source_mesh_cpu_skinning_pilot",
-      "renderer_verification": "pending_actual_client",
+      "renderer_verification": "actual_idle_mesh_client_verified",
       "material_drop": {
         "item": "huntersgates:slime_residue",
         "count": 1,
@@ -65,8 +65,17 @@
         "native_threat": 2,
         "role": "normal",
         "count": 2,
-        "status": "native_definition_pending_verification"
-      }
+        "status": "native_live_acquisition_verified"
+      },
+      "encounter_pilots": [
+        {
+          "dungeon": "huntersgates:ore_gallery_trial",
+          "native_threat": 2,
+          "role": "normal",
+          "count": 2,
+          "status": "native_live_acquisition_verified"
+        }
+      ]
     },
     {
       "id": "pink_slime",
@@ -416,8 +425,24 @@
         "native_threat": 2,
         "role": "boss",
         "count": 1,
-        "status": "native_definition_pending_verification"
-      }
+        "status": "native_live_acquisition_verified"
+      },
+      "encounter_pilots": [
+        {
+          "dungeon": "huntersgates:ore_gallery_trial",
+          "native_threat": 2,
+          "role": "boss",
+          "count": 1,
+          "status": "native_live_acquisition_verified"
+        },
+        {
+          "dungeon": "huntersgates:orichalcum_den_trial",
+          "native_threat": 5,
+          "role": "normal",
+          "count": 2,
+          "status": "native_definition_pending_verification"
+        }
+      ]
     },
     {
       "id": "orc_archer",
@@ -848,7 +873,7 @@
       "threat_class": "A",
       "status": "prototype_registered",
       "native_equivalent_review": true,
-      "encounter_enabled": false,
+      "encounter_enabled": true,
       "repeatable": true,
       "source_candidate": {
         "id": "young_dragon",
@@ -872,6 +897,22 @@
         "count": 1,
         "status": "native_tracked_encounter_death_tested",
         "requires_survival_participant": true
+      },
+      "encounter_pilots": [
+        {
+          "dungeon": "huntersgates:orichalcum_den_trial",
+          "native_threat": 5,
+          "role": "boss",
+          "count": 1,
+          "status": "native_definition_pending_verification"
+        }
+      ],
+      "encounter_pilot": {
+        "dungeon": "huntersgates:orichalcum_den_trial",
+        "native_threat": 5,
+        "role": "boss",
+        "count": 1,
+        "status": "native_definition_pending_verification"
       }
     },
     {

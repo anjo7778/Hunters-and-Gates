@@ -1,6 +1,8 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.equipment.NativeOreTrial;
+import com.huntersandgates.equipment.GateDepositPlan;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -45,6 +47,25 @@ public final class NativeOreTrialGameTests {
             helper.assertTrue(!DatapackDungeonGateHandler.bind(gate,NativeOreTrial.DUNGEON,ProceduralDungeonRank.D),
                 "An already bound native gate cannot be rebound");
         }finally{gate.discard();}
+        helper.succeed();
+    }
+    @GameTest(template="empty",batch="gate_deposit",timeoutTicks=40)
+    public static void rankedGalleryDefinitionsPoolsAndNativeGateOptionsAgree(GameTestHelper helper){
+        var trials=NativeOreTrial.trials();
+        helper.assertTrue(trials.size()==5,"Only five reviewed native ranks are enabled");
+        for(var trial:trials){
+            helper.assertTrue(NativeOreTrial.definitionMatches(trial),"Exact native loaded definition and pools: "+trial.dungeon());
+            helper.assertTrue(BuiltInRegistries.ENTITY_TYPE.containsKey(trial.normalEntity())
+                &&BuiltInRegistries.ENTITY_TYPE.containsKey(trial.bossEntity()),"Both real registered native mob types exist");
+            helper.assertTrue(GateDepositPlan.count(trial.threat())<=32,"Quota fits original authored faces");
+            for(var rank:ProceduralDungeonRank.values()){
+                boolean offered=DatapackDungeonGateHandler.optionsForRank(rank).stream()
+                    .anyMatch(option->trial.dungeon().equals(option.id()));
+                helper.assertTrue(offered==(rank==trial.rank()),"Exact singleton native gate option: "+trial.dungeon()+"/"+rank);
+            }
+        }
+        helper.assertTrue(NativeOreTrial.find(net.minecraft.resources.ResourceLocation.parse("huntersgates:unapproved")).isEmpty(),
+            "An unknown authored ID cannot obtain an automatic ore allocation");
         helper.succeed();
     }
 }

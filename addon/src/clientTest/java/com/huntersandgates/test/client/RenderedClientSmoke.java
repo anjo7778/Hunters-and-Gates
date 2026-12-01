@@ -44,6 +44,7 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -60,6 +61,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.solocraft.api.AbilityCooldowns;
 import net.solocraft.api.HunterMana;
@@ -91,11 +93,13 @@ public final class RenderedClientSmoke {
     private int tick;
     private int worldFrames;
     private int frameKinds;
-    private int frameBlasterAge;
+    private int frameConstructAge;
     private int captureAfterFrames;
     private String captureName;
     private int captureKind = -1;
     private int captureMinimumAge;
+    private ArmorStand evidenceCamera;
+    private boolean captureViewApplied;
     private boolean inTick;
     private boolean finished;
     private boolean reloading;
@@ -115,6 +119,7 @@ public final class RenderedClientSmoke {
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener(this::worldRendered);
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
+        NeoForge.EVENT_BUS.addListener(this::captureView);
         plan();
         report("running", null);
     }
@@ -205,7 +210,7 @@ public final class RenderedClientSmoke {
         castWithCapture("gaster_blaster", 8, PowerConstructEntity.BLASTER);
         action("arm blaster beam capture", () -> {
             beginCapture("gaster_beam", PowerConstructEntity.BLASTER);
-            captureMinimumAge = 23;
+            captureMinimumAge = 26;
         });
         waitFor("blaster firing frame captured", () -> screenshots.containsKey("gaster_beam"));
         waitTicks("blaster charge and beam render interval", 32);
@@ -278,7 +283,7 @@ public final class RenderedClientSmoke {
             savedRank = NativeHunterAccess.rank(p);
             check(!NativeHunterAccess.isSystemPlayer(p), "Power tests must not grant System eligibility");
         });
-        castWithCapture("gaster_blaster", 3, PowerConstructEntity.BLASTER);
+        castWithCapture("gaster_blaster", 3, PowerConstructEntity.BLASTER, "reconnect_gaster_fixture");
         action("save and disconnect actual singleplayer session", () -> {
             reloading = true;
             disconnectTestWorld();
@@ -322,17 +327,22 @@ public final class RenderedClientSmoke {
     }
 
     private void castWithCapture(String id, int visibleSlot, int kind) {
+        castWithCapture(id, visibleSlot, kind, id);
+    }
+
+    private void castWithCapture(String id, int visibleSlot, int kind, String captureId) {
         action("clear completed fixture announcements before " + id, () -> {
             // Keep the real HUD and anything emitted by the upcoming cast.
             // Prior fixture titles/chat are already retained in the client log.
             mc.gui.clear();
             mc.gui.getChat().clearMessages(false);
+            mc.gui.setOverlayMessage(Component.empty(), false);
         });
-        if (kind >= 0) action("arm " + id + " framebuffer capture", () -> beginCapture(id, kind));
+        if (kind >= 0) action("arm " + captureId + " framebuffer capture", () -> beginCapture(captureId, kind));
         pressSlot(visibleSlot, id + " hotbar input");
         serverAwait(id + " reaches native server cast", p -> cooldown(p, id));
-        if (kind < 0) action("arm " + id + " framebuffer capture", () -> beginCapture(id, kind));
-        waitFor(id + " rendered screenshot", () -> screenshots.containsKey(id));
+        if (kind < 0) action("arm " + captureId + " framebuffer capture", () -> beginCapture(captureId, kind));
+        waitFor(captureId + " rendered screenshot", () -> screenshots.containsKey(captureId));
     }
 
     private void pressSlot(int slot, String name) { pressMapping(name, () -> mc.options.keyHotbarSlots[slot - 1]); }
@@ -347,8 +357,29 @@ public final class RenderedClientSmoke {
     private void beginCapture(String name, int kind) {
         captureName = name;
         captureKind = kind;
-        captureMinimumAge = 0;
+        captureMinimumAge = kind == PowerConstructEntity.SWORD ? 6 : kind >= 0 ? 4 : 0;
         captureAfterFrames = worldFrames + (kind < 0 ? 4 : 0);
+        captureViewApplied = false;
+    }
+
+    private void captureView(ViewportEvent.ComputeCameraAngles event) {
+        if (finished || captureName == null || captureKind < 0 || mc.level == null || mc.player == null) return;
+        // Change only the render viewport, never the real camera/input entity or
+        // player aim. A side view exposes projectiles and the beam that a camera
+        // directly behind the player's head otherwise hides.
+        if (evidenceCamera == null || evidenceCamera.level() != mc.level) {
+            evidenceCamera = EntityType.ARMOR_STAND.create(mc.level);
+            check(evidenceCamera != null, "Cannot create the test-only render viewpoint");
+        }
+        Vec3 p = mc.player.position();
+        float yaw = -40.6f;
+        float pitch = 13.0f;
+        evidenceCamera.absMoveTo(p.x - 6, p.y + 2, p.z - 3, yaw, pitch);
+        event.getCamera().setup(mc.level, evidenceCamera, false, false, (float) event.getPartialTick());
+        event.setYaw(yaw);
+        event.setPitch(pitch);
+        event.setRoll(0);
+        captureViewApplied = true;
     }
 
     private void disconnectTestWorld() {
@@ -517,14 +548,14 @@ public final class RenderedClientSmoke {
         if (finished || event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || mc.level == null || mc.player == null) return;
         worldFrames++;
         frameKinds = 0;
-        frameBlasterAge = 0;
+        frameConstructAge = 0;
         for (var entity : mc.level.entitiesForRendering()) {
             if (entity instanceof PowerConstructEntity construct && event.getFrustum().isVisible(construct.getBoundingBox().inflate(1))) {
                 check(mc.getEntityRenderDispatcher().getRenderer(construct) instanceof PowerConstructRenderer,
                         "Synchronized construct is missing its production renderer");
                 renderKinds.add(construct.kind());
                 frameKinds |= 1 << construct.kind();
-                if (construct.kind() == PowerConstructEntity.BLASTER) frameBlasterAge = Math.max(frameBlasterAge, construct.tickCount);
+                if (construct.kind() == captureKind) frameConstructAge = Math.max(frameConstructAge, construct.tickCount);
             }
         }
     }
@@ -532,7 +563,8 @@ public final class RenderedClientSmoke {
     private void frameRendered(RenderFrameEvent.Post event) {
         if (finished || captureName == null || mc.level == null || mc.screen != null || worldFrames < captureAfterFrames) return;
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
-        if (captureMinimumAge > frameBlasterAge) return;
+        if (captureKind >= 0 && !captureViewApplied) return;
+        if (captureMinimumAge > frameConstructAge) return;
         try {
             Files.createDirectories(output);
             String name = captureName;
@@ -543,6 +575,7 @@ public final class RenderedClientSmoke {
                 image.writeToFile(output.resolve(name + ".png"));
                 screenshots.put(name, Map.of("filename", name + ".png", "width", image.getWidth(), "height", image.getHeight(),
                         "sampled_colors", colors.size(), "world_frame", worldFrames, "construct_kind", captureKind,
+                        "construct_age", frameConstructAge, "viewpoint", captureKind >= 0 ? "test-only oblique viewport; player aim unchanged" : "normal third-person",
                         "sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png"))))));
             }
             captureName = null;

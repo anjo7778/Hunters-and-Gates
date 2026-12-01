@@ -1274,6 +1274,12 @@ public final class RenderedClientSmoke {
         serverAction("prepare frozen native gate visual fixture",p->{
             resetPosition(p);
             var world=p.serverLevel();
+            // The active-shader color gallery placed a near backdrop at z=7.
+            // Temporarily remove it: the actual portal is at z=14.5, so
+            // retaining that wall would correctly fail the production LOS check.
+            if(shaderEnvironment.usesActiveShaders())
+                for(int x=-10;x<=10;x++)for(int y=81;y<=91;y++)
+                    world.setBlockAndUpdate(new BlockPos(x,y,7),Blocks.AIR.defaultBlockState());
             // Temporary neutral background, outside the native portal model.
             for(int x=-8;x<=8;x++)for(int y=81;y<=94;y++)
                 world.setBlockAndUpdate(new BlockPos(x,y,20),Blocks.GRAY_CONCRETE.defaultBlockState());
@@ -1302,6 +1308,13 @@ public final class RenderedClientSmoke {
             for(var entity:mc.level.entitiesForRendering())
                 if(entity.getUUID().equals(nativeRedGateSource)&&entity.getClass().getName().equals(
                         com.huntersandgates.appearance.NativeGateWorldPolicy.ENTITY))return true;
+            return false;
+        });
+        waitFor("native portal approach is clear on the client",()->{
+            if(mc.player==null||mc.level==null)return false;
+            if(!mc.level.getBlockState(new BlockPos(0,82,7)).isAir())return false;
+            for(var entity:mc.level.entitiesForRendering())
+                if(entity.getUUID().equals(nativeRedGateSource))return mc.player.hasLineOfSight(entity);
             return false;
         });
         waitFor("actual native red gate renderer observed at Low",()->
@@ -1364,6 +1377,11 @@ public final class RenderedClientSmoke {
         serverAction("restore ordinary world after native gate fixture",p->{
             for(int x=-8;x<=8;x++)for(int y=81;y<=94;y++)
                 p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,20),Blocks.AIR.defaultBlockState());
+            // Restore the original shader-gallery backdrop for subsequent
+            // equipment captures; the city fixture still removes it later.
+            if(shaderEnvironment.usesActiveShaders())
+                for(int x=-10;x<=10;x++)for(int y=81;y<=91;y++)
+                    p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,7),Blocks.GRAY_CONCRETE.defaultBlockState());
             resetPosition(p);
             try{p.server.getCommands().getDispatcher().execute("tick unfreeze",
                     p.createCommandSourceStack().withPermission(4).withSuppressedOutput());}

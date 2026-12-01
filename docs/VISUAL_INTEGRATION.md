@@ -75,3 +75,21 @@ The entire combined matrix is rerun, not presumed passed. Photon and
 Complementary portal compatibility on this combined revision remain
 pending until the native receipts pass. Main and the managed lock remain
 untouched.
+
+## Shader fixture occlusion isolation
+
+The combined run 46685620306 at c345b9d5 passed unit/contract, native
+shader-free, Iris-off and isolated Veil checks but failed both active
+shader jobs at the native Red Gate Low receipt. The downloaded
+Complementary failure receipt records one visible-world callback accepted,
+one shadow callback rejected, one entity stage and one occlusion rejection
+with collection complete. This demonstrates that the renderer is called;
+the active-shader gallery's concrete backdrop at z=7 obstructs the native
+portal fixture at z=14.5. The test now temporarily removes the near wall,
+requires the synchronized native gate's actual line of sight before
+checking the Low receipt, and restores the backdrop after the three
+native portal variants so later gallery captures retain their environment.
+The deliberate invisible, opaque-wall, restored-visibility and removal
+checks are unchanged. Production render/visibility code is unchanged.
+The complete new combined CI run is required before claiming active-shader
+portal compatibility or publishing the integrated candidate.

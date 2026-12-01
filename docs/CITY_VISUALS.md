@@ -30,10 +30,23 @@ The visual CI independently generates both ZIPs twice and compares them.
 | smooth_stone | Polished lobby tile |
 | glass | Clear window, restrained frame and corner highlights |
 | glass_pane_top | Compatible thin window edge texture |
+| polished_andesite | Graphite stone tile |
+| polished_diorite | Ivory terrazzo countertop |
+| iron_block | Brushed stainless steel |
+| quartz_block_side | White interior wall panel |
+| quartz_block_top and quartz_block_bottom | Acoustic ceiling tiles |
+| light_blue_concrete | Muted office blue |
+| green_concrete | Muted commercial facade green |
+| light_gray_wool (also carpet) | Woven office carpet |
+| sea_lantern | Recessed light-panel appearance |
+| gray_stained_glass | Smoke-tinted office window |
+| gray_stained_glass_pane_top | Smoke-tinted window edge |
 
-No stained glass textures, doors, stairs, machinery, furniture or vanilla
-model/animation changes. Smooth stone can also appear outside cities.
-Clear windows preserve binary transparency, not fake opaque reflections.
+No door, staircase, machinery, furniture or architectural model replacement.
+The pack also affects these vanilla blocks outside cities. Clear windows retain
+binary alpha; smoke-tinted windows retain a translucent center. Sea lanterns
+retain their native light level and behavior. The office uses ordinary vanilla
+wall signs (including glowing text), not hardcoded logos or new sign blocks.
 
 ## Roads pack — reserved vanilla mapping
 
@@ -47,9 +60,10 @@ Clear windows preserve binary transparency, not fake opaque reflections.
 
 The four road mark models use vanilla cube_bottom_top, an original
 namespaced top texture, and the same asphalt texture on sides/bottom.
-The original directional blockstates are not replaced. Road orientation
-depends on placement facing and must be verified in a real 1.21.1 client;
-the previews do not prove placement direction. These are visually reserved
+The original directional blockstates are not replaced. All sixteen baked road
+facings and resource restoration passed the initial native 1.21.1 client test
+at 9e259f4e2fd16a9a2b3ae3ed66155bcb4c3815ff (run 46573402315).
+The preview gallery alone does not prove placement direction. These are visually reserved
 vanilla blocks, not new road blocks: their original crafting, hardness,
 sounds and collision remain in effect. The resource-pack overrides affect
 every occurrence of the reserved blocks, including previously built
@@ -105,6 +119,11 @@ asset against its generated ZIP bytes and originating pack ID, checks the
 64px baked top sprite and asphalt side sprite on all 16 road facings, and
 requires a changed UV signature for each orientation. It captures the active
 frame, restores the initial pack selection, reloads and checks every prior
-resource hash. Three mandatory frame captures and structured evidence guard
-against claiming success from static ZIP validation. The new native checks
-are pending; no claim of city-provider integration or shader compatibility.
+resource hash. The original before/active/restored frames and native resource checks passed
+at 9e259f4e2fd16a9a2b3ae3ed66155bcb4c3815ff (run 46573402315).
+The expanded candidate adds twelve interior textures (26 city textures total),
+requires all Minecraft namespace replacements to correspond to an existing
+resource, checks eleven baked interior faces including quartz top/bottom,
+carpet and glass, and captures before/active views of an office containing
+vanilla signs, counters, lighting and windows. These new checks are pending.
+Neither run establishes Lost Cities/provider integration or shader support.

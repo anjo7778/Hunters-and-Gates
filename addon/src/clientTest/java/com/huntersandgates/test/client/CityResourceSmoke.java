@@ -56,11 +56,13 @@ final class CityResourceSmoke {
                         expected.put(path,hash(stream.readAllBytes()));
                     }
                     owners.put(path,packId);
-                    before.put(path,resourceHash(path));
+                    String original=resourceHash(path);
+                    if(path.startsWith("assets/minecraft/"))check(!original.equals("missing"),"Override does not target an existing resource: "+path);
+                    before.put(path,original);
                 }
             }catch(IOException error){throw new IllegalStateException("Cannot read generated city ZIP",error);}
         }
-        check(expected.size()>=18,"City pack fixture is incomplete");
+        check(expected.size()==30,"Expanded city pack fixture is incomplete");
         repo.setSelected(selected);
         reload=mc.reloadResourcePacks();
     }
@@ -88,10 +90,36 @@ final class CityResourceSmoke {
         facings+=road(Blocks.YELLOW_GLAZED_TERRACOTTA,"yellow_dash");
         facings+=road(Blocks.LIGHT_GRAY_GLAZED_TERRACOTTA,"crosswalk");
         facings+=road(Blocks.ORANGE_GLAZED_TERRACOTTA,"parking_corner");
+        int interiors=0;
+        interiors+=face(Blocks.POLISHED_ANDESITE,Direction.UP,"polished_andesite");
+        interiors+=face(Blocks.POLISHED_DIORITE,Direction.UP,"polished_diorite");
+        interiors+=face(Blocks.IRON_BLOCK,Direction.NORTH,"iron_block");
+        interiors+=face(Blocks.QUARTZ_BLOCK,Direction.NORTH,"quartz_block_side");
+        interiors+=face(Blocks.QUARTZ_BLOCK,Direction.UP,"quartz_block_top");
+        interiors+=face(Blocks.QUARTZ_BLOCK,Direction.DOWN,"quartz_block_bottom");
+        interiors+=face(Blocks.LIGHT_BLUE_CONCRETE,Direction.NORTH,"light_blue_concrete");
+        interiors+=face(Blocks.GREEN_CONCRETE,Direction.NORTH,"green_concrete");
+        interiors+=face(Blocks.LIGHT_GRAY_CARPET,Direction.UP,"light_gray_wool");
+        interiors+=face(Blocks.SEA_LANTERN,Direction.DOWN,"sea_lantern");
+        interiors+=face(Blocks.GRAY_STAINED_GLASS,Direction.NORTH,"gray_stained_glass");
+        evidence.put("baked_interior_faces",interiors);
         evidence.put("loaded_textures",textures);
         evidence.put("loaded_models",models);
         evidence.put("baked_road_facings",facings);
         evidence.put("active_pack_ids",FILENAMES.stream().map(n->"file/"+n).toList());
+    }
+
+    private int face(Block block,Direction direction,String name){
+        var state=block.defaultBlockState();
+        var model=mc.getBlockRenderer().getBlockModel(state);
+        var quads=new ArrayList<>(model.getQuads(state,direction,RandomSource.create(42)));
+        for(var quad:model.getQuads(state,null,RandomSource.create(42)))
+            if(quad.getDirection()==direction)quads.add(quad);
+        var expectedSprite=ResourceLocation.withDefaultNamespace("block/"+name);
+        check(quads.stream().anyMatch(q->q.getSprite().contents().name().equals(expectedSprite)
+                &&q.getSprite().contents().width()==64&&q.getSprite().contents().height()==64),
+                "Missing baked interior sprite: "+name+"/"+direction);
+        return 1;
     }
 
     private int road(Block block,String name){

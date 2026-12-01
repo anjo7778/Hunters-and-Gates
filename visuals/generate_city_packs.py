@@ -26,6 +26,18 @@ ARCH = {
     "smooth_stone": ("Polished lobby tile", (159, 161, 156), "tile"),
     "glass": ("Clear window glass", (134, 172, 187), "glass"),
     "glass_pane_top": ("Window edge", (134, 172, 187), "glass_edge"),
+    "polished_andesite": ("Graphite stone floor", (83, 88, 94), "stone"),
+    "polished_diorite": ("Ivory terrazzo counter", (198, 196, 188), "terrazzo"),
+    "iron_block": ("Brushed stainless steel", (161, 173, 181), "metal"),
+    "quartz_block_side": ("White interior wall panel", (220, 221, 215), "panel"),
+    "quartz_block_top": ("Acoustic ceiling tile", (215, 218, 214), "ceiling"),
+    "quartz_block_bottom": ("Acoustic ceiling underside", (215, 218, 214), "ceiling"),
+    "light_blue_concrete": ("Muted office blue", (116, 156, 179), "concrete"),
+    "green_concrete": ("Muted commercial green", (70, 105, 83), "panel"),
+    "light_gray_wool": ("Woven office carpet", (143, 149, 155), "carpet"),
+    "sea_lantern": ("Modern recessed light panel", (218, 232, 231), "light"),
+    "gray_stained_glass": ("Smoke-tinted office glass", (66, 83, 97), "tinted_glass"),
+    "gray_stained_glass_pane_top": ("Smoke-tinted window edge", (66, 83, 97), "tinted_edge"),
 }
 ROADS = {
     "white_glazed_terracotta": ("White solid line", "white_line"),
@@ -128,6 +140,19 @@ def architecture(x,y,base,kind):
         if abs(x-31.5)<5 or abs(y-31.5)<5:
             return (*base,255)
         return (0,0,0,0)
+    if kind=="tinted_glass":
+        # Actual translucent stained glass retains a sparse frame and a clear
+        # smoke-tinted center. No connected-texture dependency.
+        edge=min(x,y,SIZE-1-x,SIZE-1-y)
+        if edge<2:
+            return (*mix(base,(151,173,185),.36),220)
+        if edge==2:
+            return (*mix(base,(200,217,222),.62),148)
+        return (*base,66)
+    if kind=="tinted_edge":
+        if abs(x-31.5)<5 or abs(y-31.5)<5:
+            return (*base,180)
+        return (0,0,0,0)
     variation=(periodic_noise(x,y,101,16)-.5)*9+(noise(x,y,103)-.5)*5
     if kind=="concrete":
         return shade(base,variation)
@@ -151,6 +176,48 @@ def architecture(x,y,base,kind):
         if ry==31 or rx==63:
             return shade(base,8)
         return shade(base,variation)
+    if kind=="stone":
+        if edge==0:
+            return shade(base,-22)
+        if edge==1:
+            return shade(base,7)
+        # Low-contrast diagonal veining, with a periodic texture interior.
+        veins=2.8*math.sin(2*math.pi*(x+y)/32+periodic_noise(x,y,113,16)*1.8)
+        return shade(base,variation+veins)
+    if kind=="terrazzo":
+        if edge==0:
+            return shade(base,-15)
+        # Sparse multi-pixel mineral flecks with consistent tile boundaries.
+        coarse=noise(x//2,y//2,107)
+        grain=noise(x,y,109)
+        fleck=-27 if coarse<.10 else 16 if coarse>.90 else 0
+        return shade(base,variation+fleck+(grain-.5)*5)
+    if kind=="metal":
+        if edge<2:
+            return shade(base,-16 if edge==0 else 11)
+        brushing=(noise(0,y,151)-.5)*10+(noise(x,y,153)-.5)*3
+        reflection=5*math.cos(2*math.pi*x/SIZE)
+        return shade(base,brushing+reflection)
+    if kind=="ceiling":
+        grid=min(x%32,y%32,31-x%32,31-y%32)
+        if grid==0:
+            return shade(base,-27)
+        if grid==1:
+            return shade(base,8)
+        perforation=-16 if x%5==2 and y%5==2 else 0
+        return shade(base,variation*.5+perforation)
+    if kind=="carpet":
+        weave=(3 if (x+y)%2==0 else -3)+(3 if x%4==0 else 0)
+        return shade(base,variation+weave)
+    if kind=="light":
+        # Keep the existing sea lantern's actual lighting behavior. Only its
+        # image changes; this is not a new emissive or dynamic-light system.
+        if edge<3:
+            return shade((98,113,123),-3 if edge==0 else 3)
+        if edge<5:
+            return shade((183,194,199),0)
+        diffuser=4*math.cos(2*math.pi*x/16)+2*math.cos(2*math.pi*y/16)
+        return shade(base,variation*.45+diffuser)
     if kind=="tile":
         if edge==0:
             return shade(base,-24)
@@ -269,7 +336,7 @@ def preview(descriptions):
     for section,block,label,data in descriptions:
         url="data:image/png;base64,"+base64.b64encode(data).decode("ascii")
         cards.append('<article><div class="swatch" style="background-image:url('+url+')"></div>'
-                     +'<strong>'+html.escape(label)+'</strong><small>'+html.escape(section)+' · minecraft:'
+                     +'<strong>'+html.escape(label)+'</strong><small>'+html.escape(section)+' · material: '
                      +html.escape(block)+'</small></article>')
     return ("""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Hunters &amp; Gates — City materials</title><style>

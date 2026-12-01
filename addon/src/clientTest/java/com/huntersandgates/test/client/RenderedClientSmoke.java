@@ -480,6 +480,41 @@ public final class RenderedClientSmoke {
             }
             level.setBlockAndUpdate(new BlockPos(4,80,4),Blocks.ORANGE_GLAZED_TERRACOTTA.defaultBlockState()
                     .setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.WEST));
+            // Small office/showroom behind the facade. These are real vanilla
+            // blocks in the disposable world, never distributed structures.
+            for(int x=-5;x<=5;x++)for(int z=11;z<=19;z++){
+                level.setBlockAndUpdate(new BlockPos(x,80,z),
+                        (Math.abs(x)<=2?Blocks.POLISHED_ANDESITE:Blocks.POLISHED_DIORITE).defaultBlockState());
+                level.setBlockAndUpdate(new BlockPos(x,85,z),
+                        ((x==-2||x==2)&&(z==14||z==17)?Blocks.SEA_LANTERN:Blocks.QUARTZ_BLOCK).defaultBlockState());
+            }
+            for(int y=81;y<=84;y++)for(int z=11;z<=19;z++){
+                level.setBlockAndUpdate(new BlockPos(-5,y,z),
+                        (y==82||y==83?Blocks.GRAY_STAINED_GLASS:Blocks.QUARTZ_BLOCK).defaultBlockState());
+                level.setBlockAndUpdate(new BlockPos(5,y,z),
+                        (y==82||y==83?Blocks.GRAY_STAINED_GLASS:Blocks.QUARTZ_BLOCK).defaultBlockState());
+            }
+            for(int x=-4;x<=4;x++)for(int y=81;y<=84;y++)
+                level.setBlockAndUpdate(new BlockPos(x,y,19),
+                        (y==84?Blocks.GREEN_CONCRETE:Blocks.LIGHT_BLUE_CONCRETE).defaultBlockState());
+            for(int x=-3;x<=-1;x++){
+                level.setBlockAndUpdate(new BlockPos(x,81,17),Blocks.IRON_BLOCK.defaultBlockState());
+                level.setBlockAndUpdate(new BlockPos(x,82,17),Blocks.POLISHED_DIORITE_SLAB.defaultBlockState());
+            }
+            for(int x=1;x<=3;x++)for(int z=15;z<=17;z++)
+                level.setBlockAndUpdate(new BlockPos(x,81,z),Blocks.LIGHT_GRAY_CARPET.defaultBlockState());
+            // Sign lettering uses the standard vanilla sign entity and text.
+            BlockPos sign=new BlockPos(0,83,18);
+            level.setBlockAndUpdate(sign,Blocks.OAK_WALL_SIGN.defaultBlockState()
+                    .setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH));
+            if(level.getBlockEntity(sign) instanceof net.minecraft.world.level.block.entity.SignBlockEntity plaque){
+                var message=plaque.getFrontText().setMessage(0,Component.literal("HUNTER HQ"))
+                        .setMessage(1,Component.literal("RECEPTION")).setHasGlowingText(true);
+                plaque.setText(message,true);
+                plaque.setChanged();
+                var state=level.getBlockState(sign);
+                level.sendBlockUpdated(sign,state,state,3);
+            }else throw new IllegalStateException("Missing vanilla sign fixture");
             p.connection.teleport(.5,81,.5,0,14);
             p.setDeltaMovement(Vec3.ZERO);
         });
@@ -489,10 +524,24 @@ public final class RenderedClientSmoke {
                 &&mc.level.getBlockState(new BlockPos(1,82,10)).is(Blocks.GLASS)
                 &&Math.abs(mc.player.getZ()-.5)<.2);
         screenshot("city_vanilla", -1);
+        serverAction("move to office interior baseline",p->p.connection.teleport(.5,81,12.5,0,0));
+        waitFor("office interior synchronized",()->Math.abs(mc.player.getZ()-12.5)<.2
+                &&mc.level.getBlockState(new BlockPos(-2,81,17)).is(Blocks.IRON_BLOCK)
+                &&mc.level.getBlockState(new BlockPos(2,85,14)).is(Blocks.SEA_LANTERN)
+                &&mc.level.getBlockEntity(new BlockPos(0,83,18)) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign
+                &&sign.getFrontText().getMessage(0,false).getString().equals("HUNTER HQ"));
+        screenshot("city_interior_vanilla", -1);
+        serverAction("return to street viewpoint",p->p.connection.teleport(.5,81,.5,0,14));
+        waitFor("street viewpoint restored",()->Math.abs(mc.player.getZ()-.5)<.2);
         action("enable generated city ZIPs through native resource repository",cityPacks::enable);
         waitFor("city resource reload completed",cityPacks::reloadComplete);
         action("verify loaded city textures and all sixteen road facings",cityPacks::verifyEnabled);
         screenshot("city_packs_active", -1);
+        serverAction("move to active office interior",p->p.connection.teleport(.5,81,12.5,0,0));
+        waitFor("active office viewpoint synchronized",()->Math.abs(mc.player.getZ()-12.5)<.2);
+        screenshot("city_interior_active", -1);
+        serverAction("return to street before resource restore",p->p.connection.teleport(.5,81,.5,0,14));
+        waitFor("street viewpoint ready for restore",()->Math.abs(mc.player.getZ()-.5)<.2);
         action("disable city packs and restore original selection",cityPacks::disable);
         waitFor("original resource reload completed",cityPacks::reloadComplete);
         action("verify all prior resources restored",cityPacks::verifyRestored);

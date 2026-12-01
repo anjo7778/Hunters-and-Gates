@@ -375,8 +375,11 @@ HTML material gallery and their manifest. Static validation passed at
 344864e1ffaf32c1910d762943cef035fa90b426 (run 46572757811).
 The rendered-client task now generates and tests both ZIPs in its disposable
 instance, including native resource reload, all sixteen baked road facings,
-actual block fixture screenshots and prior-resource restoration. The new
-native checks and city-provider mapping remain pending. Current Studio 0.5.1
+actual block fixture screenshots and prior-resource restoration. Those checks
+passed at 9e259f4e2fd16a9a2b3ae3ed66155bcb4c3815ff (run 46573402315).
+The expansion adds twelve original interior textures, a vanilla office fixture
+with native signage, additional baked-sprite and before/active render checks.
+The expanded native checks and city-provider mapping remain pending. Current Studio 0.5.1
 cannot automatically deliver/enable ZIPs; the next compatible delivery
 schema must manage them transactionally without overwriting user options.
 

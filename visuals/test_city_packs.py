@@ -40,9 +40,9 @@ class CityPackTests(unittest.TestCase):
 
     def test_exact_scope_and_models(self):
         city.check_catalog(self.arch,self.road)
-        self.assertEqual(len(self.arch),11)
+        self.assertEqual(len(self.arch),23)
         self.assertEqual(len(self.road),11)
-        self.assertEqual(len(self.samples),14)
+        self.assertEqual(len(self.samples),26)
         self.assertEqual(set(self.arch)&set(self.road),{"pack.mcmeta","pack.png"})
         for path in self.road:
             if path.endswith(".json"):
@@ -64,11 +64,32 @@ class CityPackTests(unittest.TestCase):
                 if path.endswith(("/glass.png","/glass_pane_top.png")):
                     self.assertEqual(set(alpha),{0,255})
                     self.assertGreater(alpha.count(0),len(alpha)//2)
+                elif path.endswith("/gray_stained_glass.png"):
+                    self.assertEqual(set(alpha),{66,148,220})
+                    self.assertGreater(alpha.count(66),len(alpha)*.75)
+                elif path.endswith("/gray_stained_glass_pane_top.png"):
+                    self.assertEqual(set(alpha),{0,180})
+                    self.assertGreater(alpha.count(0),len(alpha)//2)
                 else:
                     self.assertEqual(set(alpha),{255})
         glass=pixels(self.arch["assets/minecraft/textures/block/glass.png"])
         self.assertEqual(glass[32][32][3],0)
         self.assertEqual(glass[0][0][3],255)
+
+    def test_interior_surfaces_and_tinted_glass(self):
+        def image(name):
+            return pixels(self.arch["assets/minecraft/textures/block/"+name+".png"])
+        metal=image("iron_block")
+        self.assertLess(metal[0][31][0],metal[32][31][0])
+        ceiling=image("quartz_block_top")
+        self.assertEqual(ceiling,image("quartz_block_bottom"))
+        self.assertLess(ceiling[32][15][0],ceiling[40][15][0])
+        light=image("sea_lantern")
+        self.assertGreater(light[32][32][0],light[0][32][0]+60)
+        smoke=image("gray_stained_glass")
+        self.assertEqual(smoke[32][32][3],66)
+        self.assertGreater(smoke[0][32][3],smoke[32][32][3])
+        self.assertNotEqual(image("polished_diorite"),image("polished_andesite"))
 
     def test_road_marking_layout_and_asphalt_match(self):
         base=pixels(self.road["assets/minecraft/textures/block/black_concrete.png"])
@@ -99,7 +120,7 @@ class CityPackTests(unittest.TestCase):
                     self.assertEqual(set(archive.namelist()),set(record["entries"]))
                     for path,digest in record["entries"].items():
                         self.assertEqual(hashlib.sha256(archive.read(path)).hexdigest(),digest)
-            self.assertEqual((a/"city-material-gallery.html").read_text().count("<article>"),14)
+            self.assertEqual((a/"city-material-gallery.html").read_text().count("<article>"),26)
 
 
 if __name__=="__main__":

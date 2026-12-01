@@ -37,7 +37,7 @@ class ClientEvidenceTests(unittest.TestCase):
         data = png_fixture()
         self.result = {"schema": 1, "status": "passed", "source_commit": "abc123", "world_frames": 300,
             "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
-            "city_resource_packs": {"loaded_textures": 14, "loaded_models": 4, "baked_road_facings": 16, "restored": True, "restored_resources": 18, "active_pack_ids": ["file/HG-City-Architecture.zip","file/HG-City-Roads.zip"]},
+            "city_resource_packs": {"loaded_textures": 26, "loaded_models": 4, "baked_road_facings": 16, "baked_interior_faces": 11, "restored": True, "restored_resources": 30, "active_pack_ids": ["file/HG-City-Architecture.zip","file/HG-City-Roads.zip"]},
             "observed_render_types": [0, 1, 2], "screenshots": {}, "checks": [
                 "unawakened command rejects assignment", "native skills synchronize before System unlock",
                 "combat off cannot cast", "survival cast consumes native mana", "cooldown repeat does not spend twice",
@@ -67,11 +67,13 @@ class ClientEvidenceTests(unittest.TestCase):
                 "equipment_preview_fire screenshot saved", "equipment_preview_shadow screenshot saved", "equipment preview returns to gameplay",
                 "equipment_uv_sweep screenshot saved", "UV material and emission layers remain independent", "weapon sweep uses sampled base and tip",
                 "city fixture blocks synchronized", "city_vanilla screenshot saved",
+                "office interior synchronized", "city_interior_vanilla screenshot saved",
+                "active office viewpoint synchronized", "city_interior_active screenshot saved",
                 "city resource reload completed", "verify loaded city textures and all sixteen road facings",
                 "city_packs_active screenshot saved", "original resource reload completed",
                 "verify all prior resources restored", "city_packs_restored screenshot saved"]}
         for name in client.REQUIRED:
-            frame = png_fixture_variant() if name in {"fx_animation_late","city_packs_active"} else data
+            frame = png_fixture_variant() if name in {"fx_animation_late","city_packs_active","city_interior_active"} else data
             (self.evidence / (name + ".png")).write_bytes(frame)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
                 "sampled_colors": 120, "sha256": hashlib.sha256(frame).hexdigest()}
@@ -194,6 +196,11 @@ class ClientEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "native city resource"):
             client.verify(self.evidence, "abc123")
         self.result["city_resource_packs"]["baked_road_facings"]=16
+        self.result["city_resource_packs"]["baked_interior_faces"]=10
+        self.save()
+        with self.assertRaisesRegex(ValueError, "native city resource"):
+            client.verify(self.evidence, "abc123")
+        self.result["city_resource_packs"]["baked_interior_faces"]=11
         self.result["city_resource_packs"]["restored"]=False
         self.save()
         with self.assertRaisesRegex(ValueError, "native city resource"):

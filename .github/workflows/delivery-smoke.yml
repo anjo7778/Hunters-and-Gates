@@ -1,0 +1,126 @@
+name: Published pack delivery smoke
+on:
+  pull_request:
+    paths:
+      - 'manifest.json'
+      - 'pack.lock.json'
+      - 'overrides/**'
+      - 'tools/packlib.py'
+      - '.github/workflows/delivery-smoke.yml'
+permissions:
+  contents: read
+concurrency:
+  group: delivery-smoke-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  upgrade:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: previous
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Exercise published JARs using the shared Studio delivery library
+        shell: bash
+        env:
+          OLD_SHA: ${{ github.event.pull_request.base.sha }}
+          NEW_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python - <<'PY'
+          import os
+          import sys
+          import tempfile
+          from pathlib import Path
+          from hashlib import sha256
+          old = Path('previous').resolve()
+          new = Path('candidate').resolve()
+          sys.path.insert(0, str(new / 'tools'))
+          import packlib
+          old_commit, new_commit = os.environ['OLD_SHA'], os.environ['NEW_SHA']
+          if old_commit == new_commit:
+              raise RuntimeError('Expected distinct base and candidate commits')
+          def require(condition, message):
+              if not condition:
+                  raise RuntimeError(message)
+          def checkpoint(name):
+              print('PASS: ' + name, flush=True)
+          def check(definition, commit, root, instance):
+              manifest, lock = packlib.validate(definition)
+              record = packlib.verify_installed(root, instance=instance)
+              mods = {m['filename']: m for m in packlib.all_mods(lock) if m['side'] != 'server'}
+              require(record['commit'] == commit, 'Wrong installed commit')
+              require(record['version'] == manifest['version'], 'Wrong installed pack version')
+              require(record.get('first_party', []) == [m for m in lock.get('first_party', []) if m['side'] != 'server'],
+                      'Wrong installed first-party pin')
+              folder = instance / '.minecraft' / 'mods'
+              require({p.name for p in folder.glob('*.jar')} == set(mods), 'Wrong installed JAR set')
+              for name, mod in mods.items():
+                  p = folder / name
+                  require(p.stat().st_size == mod['size'] and packlib.file_hash(p) == mod['sha256'],
+                          'Wrong installed JAR bytes: ' + name)
+              require(not (root / 'pending.json').exists(), 'Unfinished transaction')
+              return record
+          # A real Windows runner, fresh cache, and published artifacts; no mocks
+          # and no existing Minecraft installations or launcher accounts.
+          with tempfile.TemporaryDirectory(prefix='hg-delivery-') as temp:
+              work = Path(temp)
+              root = work / 'studio' / 'modpacks' / 'hunters-and-gates'
+              instance = work / 'prism' / 'instances' / 'MTS-Hunters-and-Gates'
+              packlib.sync(root, old, old_commit, instance=instance)
+              check(old, old_commit, root, instance)
+              checkpoint('Install exact previous published pack')
+              game = instance / '.minecraft'
+              preserved = {
+                  game / 'saves' / 'DeliverySmoke' / 'level.dat': b'disposable world marker',
+                  game / 'options.txt': b'key_key.attack:key.mouse.left\n',
+                  game / 'config' / 'neoforge-client.toml': b'# simulated runtime rewrite\n',
+                  instance.parent / 'MTS-SAO' / 'instance.cfg': b'other instance marker',
+              }
+              for path, data in preserved.items():
+                  path.parent.mkdir(parents=True, exist_ok=True)
+                  path.write_bytes(data)
+              def check_preserved():
+                  for path, data in preserved.items():
+                      require(path.read_bytes() == data, 'Unmanaged data changed: ' + path.name)
+              packlib.sync(root, new, new_commit, instance=instance)
+              record = check(new, new_commit, root, instance)
+              check_preserved()
+              checkpoint('Update to exact candidate; preserve world, controls, runtime settings and other instance')
+              packlib.rollback(root, instance=instance)
+              check(old, old_commit, root, instance)
+              check_preserved()
+              checkpoint('Rollback restores previous published JARs and ownership')
+              packlib.sync(root, new, new_commit, instance=instance)
+              record = check(new, new_commit, root, instance)
+              check_preserved()
+              checkpoint('Resync candidate after rollback')
+              pins = record.get('first_party', [])
+              require(len(pins) == 1, 'Expected exactly one installed Hunters & Gates addon')
+              addon = game / 'mods' / pins[0]['filename']
+              addon.unlink()
+              try:
+                  packlib.verify_installed(root, instance=instance)
+              except packlib.PackError as error:
+                  require('missing or changed' in str(error), 'Unexpected verification failure: ' + str(error))
+              else:
+                  raise RuntimeError('Missing addon did not block verification')
+              packlib.sync(root, new, new_commit, instance=instance)
+              check(new, new_commit, root, instance)
+              check_preserved()
+              checkpoint('Missing addon blocks launch verification and is repaired')
+          library = (new / 'tools' / 'packlib.py').read_bytes()
+          blob = b'blob ' + str(len(library)).encode() + b'\0' + library
+          from hashlib import sha1
+          print('Packlib git blob: ' + sha1(blob).hexdigest())
+          print('Packlib SHA-256: ' + sha256(library).hexdigest())
+          PY

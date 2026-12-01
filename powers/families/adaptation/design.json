@@ -78,8 +78,121 @@
       "trial": "Survive mixed meaningful threats with a limited adaptation set and real switching weaknesses.",
       "complete": "Rewrite one learned adaptation rule after a trial; never activate universal immunity or raise NPC rank ceilings.",
       "npc_partial": "extremely rare, policy/potential/mastery/resources required",
-      "npc_complete": "disabled by default; never grants System or bypasses X"
+      "npc_complete": "disabled by default; never grants System or bypasses X",
+      "content_v1": {
+        "status": "authored_pending_shared_authority_runtime_not_an_executable_grant",
+        "requires": [
+          "Legitimately acquired Adaptation",
+          "Earned Transcendent mastery",
+          "Shared compatible Evolution attunement and availability/policy approval"
+        ],
+        "partial_trial": {
+          "id": "adaptation_contrasting_wounds",
+          "name": "Trial of Contrasting Wounds",
+          "facts": [
+            "Survive meaningful actual hostile damage in three distinct reviewed threat categories",
+            "At least three eligible hostile sources across two separate encounters",
+            "Use at most two active adaptation slots and perform two real replacements",
+            "During a 30-tick replacement gap, survive one actual matching hostile hit without the replaced protection"
+          ],
+          "reject": [
+            "Self, allies, civilians, temporary summons and farm/replay receipts",
+            "Zero-damage exposure and immunity animations",
+            "Failure, interrupted attempt or fabricated client facts"
+          ],
+          "manifestation": "Counterexample Memory: retain one inactive learned fallback and replace one active slot deliberately. It grants neither a third active immunity nor extra native rank/potential."
+        },
+        "complete_trial": {
+          "id": "adaptation_unwritten_weakness",
+          "name": "Trial of Unwritten Weakness",
+          "requires": "Previously granted Partial Evolution and a separate shared Complete trial transaction",
+          "facts": [
+            "Survive mixed real threats from four eligible sources across two encounters with the same two-slot ceiling",
+            "Correct an observed mismatch without erasing the actual damage history",
+            "Survive the exposed switching interval and forfeit one protection before choosing its new rule"
+          ],
+          "rule_rewrite": "Replace one learned immediate-mitigation rule with delayed matching-wound repair: after an uninterrupted 60-tick interval, native recovery may restore only a bounded part of actual recent matching hostile damage. The rewritten slot no longer mitigates that damage immediately.",
+          "caps": "Provisional repair ceiling four health per paid recovery, never beyond actual unhealed matching wounds; native energy, source expiry and shared recovery admission remain required.",
+          "counterplay": [
+            "Interrupt the repair interval",
+            "Use an unseen or unselected threat category",
+            "Exploit the forfeited immediate protection",
+            "Suppress or exhaust the native reserve"
+          ]
+        },
+        "ownership_and_policy": "Only the shared Authority owner may evaluate, consume fragments or grant progress. No level, XP, rank, System or unique ownership fields are changed by this content.",
+        "npc": "Partial requires explicit family eligibility, native potential, effective mastery and resources. Complete defaults disabled; enabling it never grants the unique player System or permits rank beyond X.",
+        "visual_content": "Two active category glyphs and an empty switching slot; Partial adds an inactive fallback marker; Complete changes only the rewritten glyph into a delayed repair pulse. Native body and Epic Fight/WoM animations remain intact.",
+        "verification_pending": [
+          "Shared trial fact/provenance/replay API",
+          "Native resource and wound transaction",
+          "Saved learned-profile API",
+          "Native and rendered trial playthroughs"
+        ]
+      }
     },
-    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks.",
+    "shared_api_requests": [
+      {
+        "id": "PHY-002",
+        "families": [
+          "adaptation",
+          "poison"
+        ],
+        "title": "Bounded learned family data inside the existing native character owner",
+        "boundary": "PowerPortfolio has mastery and shared automation controls but no reviewed family codec/storage extension for learned categories or a selected trait/vow.",
+        "inputs": "Family namespace, versioned bounded codec, canonical stable holder, expected owner revision and meaningful hostile exposure receipt.",
+        "outputs": "CAS-updated learned profile in the existing player/NPC character extension, with finite slots, quarantine/migration and no new identity or progression ledger.",
+        "acceptance": "Stable NPC presence replacement and player rejoin retain learned categories; stale writes/replay/forged exposure are denied; active defenses and energy remain transient."
+      },
+      {
+        "id": "PHY-003",
+        "families": [
+          "adaptation",
+          "ultra_instinct",
+          "super_strength",
+          "nen",
+          "absorption"
+        ],
+        "title": "Source-owned confirmed reactions through native guard/damage admission",
+        "boundary": "The READY contract explicitly leaves general interception/redirection receipts pending (SPAT-005); family SPI currently exposes damage/control/movement but no reviewed defensive transaction.",
+        "inputs": "Real hostile incoming event with direct source, lineage, prevented/remaining amount, canonical lease, native intent and bounded reaction allowance.",
+        "outputs": "Finite native-admitted mitigation/evasion/counter and exactly-once native player/NPC payment/outcome attribution; native Epic Fight/WoM actions remain authoritative.",
+        "acceptance": "Overlapping attacks, exhaustion, narrow terrain, bypass damage, suppression and policy revocation defeat defenses; no immunity, reflection recursion, fake guard credit or duplicate spending."
+      },
+      {
+        "id": "PHY-006",
+        "families": [
+          "adaptation"
+        ],
+        "title": "Reviewed Authority family trial facts and grants",
+        "boundary": "READY supplies authored Authority content handoff only; fragment custody, attunement, trial execution and grants remain pending and lead-owned (SPAT-006).",
+        "inputs": "Existing attunement/holder/fragment transaction and server-observed mixed-damage/switching facts, scoped to the authored Evolution trials.",
+        "outputs": "Shared trial owner evaluates Partial/Complete eligibility and consumes/grants atomically; family content never writes Authority or native rank fields.",
+        "acceptance": "Fragment possession alone grants nothing; replay/temporary/friendly/self threats fail; Complete NPC remains off by default and does not grant System or bypass X."
+      },
+      {
+        "id": "PHY-009",
+        "families": [
+          "kinetic",
+          "adaptation",
+          "bloodcraft",
+          "poison",
+          "predator",
+          "super_speed",
+          "super_strength",
+          "ultra_instinct",
+          "absorption",
+          "chakra",
+          "ki",
+          "nen"
+        ],
+        "title": "Shared research fixture must accept honest worker research",
+        "boundary": "Repository test test_current_74_family_scaffolds_are_honestly_pending_and_pure in tests/test_family_research.py requires every real family record to be pending with zero candidates. Mandatory worker research necessarily breaks that assertion.",
+        "inputs": "A valid family research.json with status in_progress, documented rejected mod candidates and reused hash-verified shared assets; no new art.",
+        "outputs": "Test scaffold initialization/purity on an explicit fresh fixture, while real source checks validate legal statuses, canonical references and evidence without requiring untouched pending records.",
+        "acceptance": "Run python -m unittest discover -s tests -q after research is authored. Current run: 174 collected, one failure at this assertion, one Windows skip. No worker edit to shared tests is made."
+      }
+    ]
   }
 }

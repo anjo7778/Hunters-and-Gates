@@ -74,6 +74,55 @@
       "legacy_id": "predator_authority",
       "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
     },
-    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks.",
+    "shared_api_requests": [
+      {
+        "id": "PHY-007",
+        "families": [
+          "super_speed",
+          "predator",
+          "super_strength",
+          "ultra_instinct"
+        ],
+        "title": "Native movement intent, braking and eligible allied rescue",
+        "boundary": "Existing DASH/teleport primitives move the casting actor; there is no reviewed family hook for cancellable steered intervals, ballistic footing or willing-ally rescue.",
+        "inputs": "Canonical source lease, current native intent, bounded swept route/braking destination, collision/loaded policy and optional willing allied participant.",
+        "outputs": "Finite native movement preserving gravity, collision, action locks, target protections and explicit outcome attribution.",
+        "acceptance": "Corners/walls/unloaded cells/unsafe footing stop movement; a changed target cancels the chase; no packet bypass, unauthorized ally relocation or permanent velocity/flight."
+      },
+      {
+        "id": "PHY-008",
+        "families": [
+          "predator"
+        ],
+        "title": "Source-owned sensing/observation outcome extension",
+        "boundary": "A bounded family dossier can observe native motion, but meaningful route prediction/ally warning facts are not a reviewed mastery/trial outcome kind.",
+        "inputs": "Canonical family lease and bounded actual hostile motion/visibility observations with target and encounter identity.",
+        "outputs": "Useful native observation/route outcome through existing mastery ownership, with loss of sight/decoys/changed routes invalidating predictions.",
+        "acceptance": "Idle sensing, protected targets, stationary spam and replay grant nothing; no global tracking through walls or permanent damage bonus."
+      },
+      {
+        "id": "PHY-009",
+        "families": [
+          "kinetic",
+          "adaptation",
+          "bloodcraft",
+          "poison",
+          "predator",
+          "super_speed",
+          "super_strength",
+          "ultra_instinct",
+          "absorption",
+          "chakra",
+          "ki",
+          "nen"
+        ],
+        "title": "Shared research fixture must accept honest worker research",
+        "boundary": "Repository test test_current_74_family_scaffolds_are_honestly_pending_and_pure in tests/test_family_research.py requires every real family record to be pending with zero candidates. Mandatory worker research necessarily breaks that assertion.",
+        "inputs": "A valid family research.json with status in_progress, documented rejected mod candidates and reused hash-verified shared assets; no new art.",
+        "outputs": "Test scaffold initialization/purity on an explicit fresh fixture, while real source checks validate legal statuses, canonical references and evidence without requiring untouched pending records.",
+        "acceptance": "Run python -m unittest discover -s tests -q after research is authored. Current run: 174 collected, one failure at this assertion, one Windows skip. No worker edit to shared tests is made."
+      }
+    ]
   }
 }

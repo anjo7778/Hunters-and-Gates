@@ -1,12 +1,93 @@
 {
   "schema": 1,
   "family": "bloodcraft",
-  "status": "pending",
+  "status": "in_progress",
   "gaps": [
-    "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-    "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+    "Implement and render: Bounded crimson spline tethers with explicit hostile restraint/allied recovery direction, paid-health pulse and separation break; no copied gore textures.",
+    "Capture actual signature charge, active and impact phases for player and NPC; verify collision, ally safety, camera readability, native animations and crowded performance.",
+    "No new donor art selected. Additional donor files may only be admitted after exact-version asset-specific permission and original/derived hash verification."
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "blood_magic",
+      "source_type": "minecraft_mod",
+      "source_url": "https://github.com/WayofTime/BloodMagic",
+      "author": "WayofTime and contributors",
+      "source_version": "Repository README reviewed 2026-12-01; no archive acquired",
+      "source_files": [
+        "README.md",
+        "LICENSE.md"
+      ],
+      "license": "CC-BY-4.0",
+      "license_verified": false,
+      "license_evidence": [
+        "https://github.com/WayofTime/BloodMagic"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Blood ritual and sanguine effects are relevant, but this license requires a lead-reviewed policy change beyond current MIT/CC0 admission. No import and no claim that CC-BY itself prohibits reuse.",
+      "comparison": {
+        "online_vs_mod": "",
+        "visible_improvement": "",
+        "technical_suitability": ""
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "naruto_ahznb",
+      "source_type": "minecraft_mod",
+      "source_url": "https://github.com/AHZNB/naruto_mod/blob/main/README.md",
+      "author": "AHZNB",
+      "source_version": "main README reviewed 2026-12-01; no archive acquired",
+      "source_files": [
+        "README.md"
+      ],
+      "license": "All rights reserved / custom terms",
+      "license_verified": false,
+      "license_evidence": [
+        "https://github.com/AHZNB/naruto_mod/blob/main/README.md"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Chakra techniques are relevant, but the README explicitly reserves assets and compiled content and does not supply MIT/CC0 permission. No files imported.",
+      "comparison": {
+        "online_vs_mod": "",
+        "visible_improvement": "",
+        "technical_suitability": ""
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kenney_existing_selection",
+      "source_type": "online_library",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "author": "Kenney",
+      "source_version": "Particle Pack 1.0; existing repository hash-pinned selections",
+      "source_files": [
+        "PNG (Transparent)/magic_01.png",
+        "PNG (Transparent)/spark_01.png",
+        "PNG (Transparent)/trace_01.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://kenney.nl/assets/particle-pack"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:kenney/particles/magic_01",
+        "assets:kenney/particles/spark_01",
+        "assets:kenney/trace_01"
+      ],
+      "reason": "Reuse already admitted sprites; no new download, duplicate asset copy, or third-party runtime dependency. Bounded crimson spline tethers with explicit hostile restraint/allied recovery direction, paid-health pulse and separation break; no copied gore textures.",
+      "comparison": {
+        "online_vs_mod": "The inspected matching mod candidates have restrictive, unresolved or outside-policy asset permission. No suitable permission-cleared matching mod asset was established; no unsupported claim of visual superiority is made.",
+        "visible_improvement": "Not claimed: actual side-by-side in-game comparison and family rendering are pending.",
+        "technical_suitability": "Existing transparent sprites fit the native VFX material path and bounded batching. Distinct family geometry, timing, sound, readability and crowded workload still require implementation and Minecraft captures."
+      },
+      "rendered_artifacts": []
+    }
+  ],
   "existing_asset_refs": [
     "assets:kenney/dirt_01",
     "assets:kenney/flame_01",

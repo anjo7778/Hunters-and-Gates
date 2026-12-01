@@ -15,3 +15,32 @@ fusion, balance or performance acceptance. Keep unverified content explicit.
 Record source SHA, commands, native outcomes, rendered artifact links, counters,
 cleanup/save checks and remaining shared-interface requests here. Do not commit
 runtime worlds, private logs, credentials or third-party mod JARs.
+
+## Physical and energy lane — first contribution
+
+Branch point: `09715a8d83e702d53210b8a11a768352b99ec642` (verified READY).
+Branch: `power/physical-energy`; PR target: `feature/complete-power-families`.
+
+Family asset research is **in progress**, recorded in `research.json`. Matching mod candidates, permission exclusions, retained licensed sprites and missing visual components are explicit. No new donor assets or gameplay dependency were imported. In-game visual completion is not claimed.
+
+No new executable techniques are claimed in this preparation wave. All three inherited native skills, saved IDs/names and five mastery challenge IDs are preserved. Complete moveset, unique Transcendence and family-native/rendered acceptance remain pending.
+
+### Concrete shared-interface requests
+
+**PHY-007: Native movement intent, braking and eligible allied rescue.** Existing DASH/teleport primitives move the casting actor; there is no reviewed family hook for cancellable steered intervals, ballistic footing or willing-ally rescue.
+
+Input: Canonical source lease, current native intent, bounded swept route/braking destination, collision/loaded policy and optional willing allied participant.
+
+Expected result: Finite native movement preserving gravity, collision, action locks, target protections and explicit outcome attribution.
+
+Acceptance: Corners/walls/unloaded cells/unsafe footing stop movement; a changed target cancels the chase; no packet bypass, unauthorized ally relocation or permanent velocity/flight.
+
+**PHY-009: Shared research fixture must accept honest worker research.** Repository test test_current_74_family_scaffolds_are_honestly_pending_and_pure in tests/test_family_research.py requires every real family record to be pending with zero candidates. Mandatory worker research necessarily breaks that assertion.
+
+Input: A valid family research.json with status in_progress, documented rejected mod candidates and reused hash-verified shared assets; no new art.
+
+Expected result: Test scaffold initialization/purity on an explicit fresh fixture, while real source checks validate legal statuses, canonical references and evidence without requiring untouched pending records.
+
+Acceptance: Run python -m unittest discover -s tests -q after research is authored. Current run: 174 collected, one failure at this assertion, one Windows skip. No worker edit to shared tests is made.
+
+These requests are content contracts for lead review, not independently implemented shared engine replacements. Family code must not fabricate guard/trial receipts, mutate native resources directly, grant Authority, or introduce a second persistent character owner.

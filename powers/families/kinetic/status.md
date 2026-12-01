@@ -15,3 +15,40 @@ fusion, balance or performance acceptance. Keep unverified content explicit.
 Record source SHA, commands, native outcomes, rendered artifact links, counters,
 cleanup/save checks and remaining shared-interface requests here. Do not commit
 runtime worlds, private logs, credentials or third-party mod JARs.
+
+## Physical and energy lane — first contribution
+
+Branch point: `09715a8d83e702d53210b8a11a768352b99ec642` (verified READY).
+Branch: `power/physical-energy`; PR target: `feature/complete-power-families`.
+
+Family asset research is **in progress**, recorded in `research.json`. Matching mod candidates, permission exclusions, retained licensed sprites and missing visual components are explicit. No new donor assets or gameplay dependency were imported. In-game visual completion is not claimed.
+
+No new executable techniques are claimed in this preparation wave. All three inherited native skills, saved IDs/names and five mastery challenge IDs are preserved. Complete moveset, unique Transcendence and family-native/rendered acceptance remain pending.
+
+### Concrete shared-interface requests
+
+**PHY-001: Conserved native Kinetic withdrawal and guard provenance.** PowerCombat exposes confirmed total charge and full discharge, but no leased partial withdrawal or guard source/lineage receipt.
+
+Input: Canonical ability StepLease, positive finite requested impulse, confirmed hostile guard receipt and cast lineage.
+
+Expected result: Atomic bounded withdrawal from the existing transient KineticCharge; no parallel pool, no self-release reabsorption, one confirmed defense outcome.
+
+Acceptance: Reject fake/duplicate/ally guards and own-release lineage; preserve decay/cap; spend exactly once; failed loaded movement does not lose the reserved impulse.
+
+**PHY-005: Native attributed resource/recovery transfer transaction.** Current family SPI supports native upkeep, but has no canonical ally transfer or confirmed-wound conversion transaction across player mana and managed-NPC fatigue owners.
+
+Input: Hostile source receipt, finite actually-paid input, conversion loss/cap, eligible consenting ally, source lease and native reserve policy.
+
+Expected result: Native-owner-approved transfer or recent-wound recovery without directly writing MP/fatigue/HP ledgers or introducing another energy pool.
+
+Acceptance: Self/ally/own-reflected input cannot refill; transfers cannot form positive cycles; at-cap output wastes/declines rather than creates energy; NPCs need no fabricated player mana.
+
+**PHY-009: Shared research fixture must accept honest worker research.** Repository test test_current_74_family_scaffolds_are_honestly_pending_and_pure in tests/test_family_research.py requires every real family record to be pending with zero candidates. Mandatory worker research necessarily breaks that assertion.
+
+Input: A valid family research.json with status in_progress, documented rejected mod candidates and reused hash-verified shared assets; no new art.
+
+Expected result: Test scaffold initialization/purity on an explicit fresh fixture, while real source checks validate legal statuses, canonical references and evidence without requiring untouched pending records.
+
+Acceptance: Run python -m unittest discover -s tests -q after research is authored. Current run: 174 collected, one failure at this assertion, one Windows skip. No worker edit to shared tests is made.
+
+These requests are content contracts for lead review, not independently implemented shared engine replacements. Family code must not fabricate guard/trial receipts, mutate native resources directly, grant Authority, or introduce a second persistent character owner.

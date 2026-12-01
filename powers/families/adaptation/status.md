@@ -15,3 +15,48 @@ fusion, balance or performance acceptance. Keep unverified content explicit.
 Record source SHA, commands, native outcomes, rendered artifact links, counters,
 cleanup/save checks and remaining shared-interface requests here. Do not commit
 runtime worlds, private logs, credentials or third-party mod JARs.
+
+## Physical and energy lane — first contribution
+
+Branch point: `09715a8d83e702d53210b8a11a768352b99ec642` (verified READY).
+Branch: `power/physical-energy`; PR target: `feature/complete-power-families`.
+
+Family asset research is **in progress**, recorded in `research.json`. Matching mod candidates, permission exclusions, retained licensed sprites and missing visual components are explicit. No new donor assets or gameplay dependency were imported. In-game visual completion is not claimed.
+
+No new executable techniques are claimed in this preparation wave. All three inherited native skills, saved IDs/names and five mastery challenge IDs are preserved. Complete moveset, unique Transcendence and family-native/rendered acceptance remain pending.
+
+### Concrete shared-interface requests
+
+**PHY-002: Bounded learned family data inside the existing native character owner.** PowerPortfolio has mastery and shared automation controls but no reviewed family codec/storage extension for learned categories or a selected trait/vow.
+
+Input: Family namespace, versioned bounded codec, canonical stable holder, expected owner revision and meaningful hostile exposure receipt.
+
+Expected result: CAS-updated learned profile in the existing player/NPC character extension, with finite slots, quarantine/migration and no new identity or progression ledger.
+
+Acceptance: Stable NPC presence replacement and player rejoin retain learned categories; stale writes/replay/forged exposure are denied; active defenses and energy remain transient.
+
+**PHY-003: Source-owned confirmed reactions through native guard/damage admission.** The READY contract explicitly leaves general interception/redirection receipts pending (SPAT-005); family SPI currently exposes damage/control/movement but no reviewed defensive transaction.
+
+Input: Real hostile incoming event with direct source, lineage, prevented/remaining amount, canonical lease, native intent and bounded reaction allowance.
+
+Expected result: Finite native-admitted mitigation/evasion/counter and exactly-once native player/NPC payment/outcome attribution; native Epic Fight/WoM actions remain authoritative.
+
+Acceptance: Overlapping attacks, exhaustion, narrow terrain, bypass damage, suppression and policy revocation defeat defenses; no immunity, reflection recursion, fake guard credit or duplicate spending.
+
+**PHY-006: Reviewed Authority family trial facts and grants.** READY supplies authored Authority content handoff only; fragment custody, attunement, trial execution and grants remain pending and lead-owned (SPAT-006).
+
+Input: Existing attunement/holder/fragment transaction and server-observed mixed-damage/switching facts, scoped to the authored Evolution trials.
+
+Expected result: Shared trial owner evaluates Partial/Complete eligibility and consumes/grants atomically; family content never writes Authority or native rank fields.
+
+Acceptance: Fragment possession alone grants nothing; replay/temporary/friendly/self threats fail; Complete NPC remains off by default and does not grant System or bypass X.
+
+**PHY-009: Shared research fixture must accept honest worker research.** Repository test test_current_74_family_scaffolds_are_honestly_pending_and_pure in tests/test_family_research.py requires every real family record to be pending with zero candidates. Mandatory worker research necessarily breaks that assertion.
+
+Input: A valid family research.json with status in_progress, documented rejected mod candidates and reused hash-verified shared assets; no new art.
+
+Expected result: Test scaffold initialization/purity on an explicit fresh fixture, while real source checks validate legal statuses, canonical references and evidence without requiring untouched pending records.
+
+Acceptance: Run python -m unittest discover -s tests -q after research is authored. Current run: 174 collected, one failure at this assertion, one Windows skip. No worker edit to shared tests is made.
+
+These requests are content contracts for lead review, not independently implemented shared engine replacements. Family code must not fabricate guard/trial receipts, mutate native resources directly, grant Authority, or introduce a second persistent character owner.

@@ -72,7 +72,13 @@ public final class EarthFieldGameTests {
             var actor=fixture.player;var target=FamilyTestFixture.enemy(h);target.setPos(target.position().add(0,3,0));
             double mana=HunterMana.current(actor);HunterAbilityRegistry.cast(actor,PowerAbilities.byId("earth_fault_line").name());
             h.assertTrue(PowerCombat.activeConstructs(actor)==0&&HunterMana.current(actor)==mana&&!AbilityCooldowns.isOnCooldown(actor,"huntersgates","earth_fault_line"),"Airborne threats cannot make an unsupported ground strike appear useful");
-            target.setPos(target.position().add(0,-3,0));h.setBlock(new BlockPos(8,1,9),Blocks.AIR);
+            target.setPos(target.position().add(0,-3,0));
+            h.setBlock(new BlockPos(8,1,14),Blocks.AIR);
+            HunterAbilityRegistry.cast(actor,PowerAbilities.byId("earth_fault_line").name());
+            h.assertTrue(PowerCombat.activeConstructs(actor)==0&&HunterMana.current(actor)==mana,
+                    "A hovering target over a hole cannot count as grounded just because its height matches the field");
+            h.setBlock(new BlockPos(8,1,14),Blocks.STONE);
+            h.setBlock(new BlockPos(8,1,9),Blocks.AIR);
             HunterAbilityRegistry.cast(actor,PowerAbilities.byId("earth_fault_line").name());
             h.assertTrue(PowerCombat.activeConstructs(actor)==0&&HunterMana.current(actor)==mana,"A severed ground path cannot tunnel beneath the gap or charge a failed allocation");target.discard();
         }h.succeed();

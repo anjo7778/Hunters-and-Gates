@@ -50,8 +50,13 @@ public final class FaultField extends LeasedFamilyController {
         var eye=end.add(0,1,0);
         return PowerCombat.blockedEnd(execution.level(),execution.actor(),execution.actor().getEyePosition(),eye).distanceToSqr(eye)<.001;
     }
+    private boolean grounded(LivingEntity target){
+        var support=BlockPos.containing(target.position().add(0,-.08,0));
+        return target.level()==level()&&level().hasChunkAt(support)
+                &&level().getBlockState(support).isFaceSturdy(level(),support,Direction.UP);
+    }
     private boolean covered(LivingEntity target){
-        return Math.abs(target.getY()-getY())<.7&&nodes.stream().anyMatch(n->target.position().distanceToSqr(n)<=1.7*1.7);
+        return grounded(target)&&Math.abs(target.getY()-getY())<.7&&nodes.stream().anyMatch(n->target.position().distanceToSqr(n)<=1.7*1.7);
     }
     private boolean active(int index,int age){int phase=age-charge-(terraces?0:index*6);return phase>=0&&(terraces||phase<=16);}
     protected void serverTick(FamilyExecution execution,int age){
@@ -64,12 +69,12 @@ public final class FaultField extends LeasedFamilyController {
             boolean inside=false;
             for(int i=0;i<nodes.size();i++)if(active(i,age)&&Math.abs(target.getY()-getY())<.7
                     &&target.position().distanceToSqr(nodes.get(i))<=1.7*1.7){inside=true;break;}
-            if(target.isAlive()&&inside)return false;
+            if(target.isAlive()&&grounded(target)&&inside)return false;
             PowerOperations.releaseControl(execution.actor(),target,execution.lease());return true;
         });
         if(age>=charge&&age%10==0){
             for(var target:execution.hostiles(16,16)){
-                if(Math.abs(target.getY()-getY())>=.7)continue;
+                if(!grounded(target)||Math.abs(target.getY()-getY())>=.7)continue;
                 for(int i=0;i<nodes.size();i++)if(active(i,age)&&target.position().distanceToSqr(nodes.get(i))<=1.7*1.7){
                     if(execution.hit(target,execution.step().number("damage",0))){
                         hits++;

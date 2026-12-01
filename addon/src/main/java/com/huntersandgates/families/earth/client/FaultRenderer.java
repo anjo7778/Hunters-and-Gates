@@ -19,7 +19,7 @@ public final class FaultRenderer extends EntityRenderer<FaultField> {
         for(var cell:entity.cells()){
             var delta=cell.position().subtract(entity.position());double phase=cell.phase()+partial;
             poses.pushPose();poses.translate(delta.x,delta.y+.01,delta.z);
-            PowerGeometry.ring(poses,buffers,1.25,.02,0xdba34a,phase<0?.55f:.25f,0,Math.PI*2);
+            PowerGeometry.ring(poses,buffers,1.7,.02,0xdba34a,phase<0?.55f:.25f,0,Math.PI*2);
             if(phase>=0&&(entity.terraces()||phase<=20)){
                 double growth=Math.min(1,phase/5),decay=entity.terraces()?1:Math.max(0,1-(phase-10)/10);
                 for(int layer=0;layer<3;layer++){

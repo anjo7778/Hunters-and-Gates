@@ -43,5 +43,11 @@ public final class PowerEffectEntity extends Entity {
     @Override protected void readAdditionalSaveData(CompoundTag tag){owner=null;}
     @Override protected void addAdditionalSaveData(CompoundTag tag){}
     @Override public boolean isPickable(){return false;}
+    @Override public boolean shouldRenderAtSqrDistance(double distance){
+        // The network entity is deliberately tiny, while its art can surround a
+        // scaled hunter or cover a whole domain. Vanilla's .1-sized distance
+        // heuristic otherwise hides Titan's effects from its own third-person camera.
+        double range=Math.min(128,Math.max(32,radius()*4+end().length()));return distance<range*range;
+    }
     @Override public AABB getBoundingBoxForCulling(){return super.getBoundingBoxForCulling().expandTowards(end()).inflate(radius()+1);}
 }

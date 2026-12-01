@@ -4,17 +4,17 @@ The **0.4.0-alpha.1 development branch** implements starter kits for all **74 re
 
 ## Managed hunter powers alpha
 
-The gameplay addon is in [`addon/`](addon/): **0.3.0-alpha.1**, for the exact
-Minecraft / NeoForge / SLR versions below. It adds saved awakening families and
-seven contributed skills through SLR's existing skill, mana and cooldown APIs.
+The gameplay addon source is in [`addon/`](addon/): **0.4.0-alpha.1**, for the exact
+Minecraft / NeoForge / SLR versions below. It adds 74 saved awakening families and
+223 contributed skills through SLR's existing skill, mana and cooldown APIs.
 It includes an optional Epic Fight guard adapter and keeps native weapon movesets.
 
 The [power platform](docs/POWER_PLATFORM.md) moves the existing skills into a
-bounded JSON engine with 15 effect operators, 74 family definitions (four active),
+bounded JSON engine with 26 effect operators, 74 enabled family kits,
 and room for 256 families. The [licensed asset library](asset-library/) adds
 standalone animated FxUndertale Sans visuals and Quaternius Spirit Arsenal meshes.
 [Research decisions](docs/ASSET_RESEARCH.md) record licenses and rejected sources.
-Expanded NPC progression and 70 additional families remain planned; see the
+Expanded NPC society progression and broader family move sets remain planned; see the
 explicit implementation boundaries in the platform guide.
 
 See [the alpha guide](docs/POWERS_ALPHA.md) for abilities, building, controls and

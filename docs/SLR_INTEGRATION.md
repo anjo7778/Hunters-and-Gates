@@ -134,16 +134,20 @@ damage. Effects should still check line of sight and their own range. Target
 validity is not an NPC hostile-intent test, and the helper is not a complete
 guild/faction diplomacy API.
 
-Native player helpers do not establish NPC ability AI. NPC family assignment,
-casting decisions, fixed potential ceilings and broader guild relationships
-need separate implementation before being reported as supported.
+The 0.4 adapter assigns saved families and independent hidden potential to native
+HunterEntity actors. Inspected SLR NPC spell-manager paths use native cooldowns
+without player-capability mana. NpcPowerProfiles follows that contract, keeps
+native target/navigation and adds finite recovery decisions outside combat.
+It does not invent an NPC mana pool or replace guild/faction diplomacy. Authorities
+require a real native System player at level 100; NPCs remain excluded. Broader
+society growth and expanded-rank integration remain separately tracked.
 
 ## Test boundaries
 
 The test source set uses actual SLR registry, mana, class, slot and targeting
 APIs against NeoForge's dedicated GameTest server with the pinned runtime mods.
 Test-only players are real survival `ServerPlayer` objects with an in-memory
-transport advertising SLR's payload. The native capability provider explicitly
+transport using NeoForge's supported mock channel negotiation, including SLR and Epic Fight payloads. The native capability provider explicitly
 excludes `FakePlayer`, and Minecraft's convenience mock hardcodes creative mode,
 which would incorrectly make mana tests free.
 
@@ -156,7 +160,9 @@ The separate `clientTest` source set starts a real singleplayer client in an
 isolated build directory. It uses synthetic `KeyMapping` transitions through the
 native SLR hotbar input and local network connection, checks server-owned outcomes
 and captures the framebuffer. Test-only native class setup is explicitly labeled;
-it is not a survival awakening bypass in the production addon. Its save/reconnect
+the Authority gallery temporarily sets native System/level 100 on its disposable
+actor and restores both before reconnect. This is not a survival awakening bypass
+in the production addon. Its save/reconnect
 check uses an actual world save. Passing this job does not certify physical
 keyboard ergonomics, Epic Fight weapon-guard feel or custom body rendering.
 

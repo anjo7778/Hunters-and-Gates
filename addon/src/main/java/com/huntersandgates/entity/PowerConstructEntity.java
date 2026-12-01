@@ -126,6 +126,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
     @Override public AABB getBoundingBoxForCulling(){
         return beam()?getBoundingBox().inflate(2).minmax(new AABB(position(),position().add(visualDirection().scale(beamLength()))).inflate(.3)):super.getBoundingBoxForCulling().inflate(.6);
     }
+    @Override public boolean shouldRenderAtSqrDistance(double distance){return distance<96*96;}
 
     @Override public void tick() {
         super.tick();

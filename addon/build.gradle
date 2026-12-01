@@ -32,16 +32,23 @@ addonDependencies.mods.each { mod ->
     if (existing == null) allMods.add(mod)
 }
 def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoolean() }.getOrElse(false)
-def requiredProjects = [1003429, 388172, 405076] as Set
-def runtimeMods = allMods.findAll { fullPackRuntime || requiredProjects.contains(it.projectID as Integer) }
+def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
+def requiredProjects = [1003429, 388172, 405076, 1686831] as Set
+def runtimeMods = allMods.findAll {
+    (fullPackRuntime || requiredProjects.contains(it.projectID as Integer)) &&
+            !(withoutSociety && it.projectID == 1686831)
+}
 def slr = lockedPack.mods.find { it.projectID == 1003429 }
 def epicFight = allMods.find { it.projectID == 405076 }
-if (slr == null || epicFight == null || lockedPack.minecraft != minecraft_version || lockedPack.neoforge != neo_version) {
+def hunterSociety = allMods.find { it.projectID == 1686831 }
+if (slr == null || epicFight == null || hunterSociety == null || lockedPack.minecraft != minecraft_version || lockedPack.neoforge != neo_version) {
     throw new GradleException('The addon and pack.lock.json must target the same Minecraft, NeoForge and SLR versions.')
 }
 
 sourceSets {
     gameTest {
+        // This separate smoke exercises the real optional-dependency contract.
+        if (withoutSociety) java.exclude '**/NativeSocietyGrowthGameTests.java'
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
@@ -94,7 +101,7 @@ neoForge {
             sourceSet = sourceSets.gameTest
             loadedMods = [mods.huntersgates, mods.huntersgates_test]
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
-            gameDirectory = layout.buildDirectory.dir('gametest-world').get().asFile
+            gameDirectory = layout.buildDirectory.dir(withoutSociety ? 'gametest-without-society' : 'gametest-world').get().asFile
         }
         clientSmoke {
             client()
@@ -113,6 +120,7 @@ neoForge {
 dependencies {
     compileOnly files(".runtime-libs/${slr.filename}")
     compileOnly files(".runtime-libs/${epicFight.filename}")
+    compileOnly files(".runtime-libs/${hunterSociety.filename}")
     runtimeMods.each { mod -> localRuntime files(".runtime-libs/${mod.filename}") }
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
@@ -123,7 +131,7 @@ def verifyPinnedDependencies = tasks.register('verifyPinnedDependencies') {
     group = 'verification'
     description = 'Checks external runtime mod bytes against the committed pack lock.'
     doLast {
-        runtimeMods.each { mod ->
+        (runtimeMods + [hunterSociety]).unique { it.projectID }.each { mod ->
             def artifact = file(".runtime-libs/${mod.filename}")
             if (!artifact.isFile()) {
                 throw new GradleException("Missing ${mod.filename}. Run python tools/fetch_addon_dependencies.py" +
@@ -146,7 +154,7 @@ def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
     group = 'verification'
     description = 'Prepares only the disposable GameTest directory and its pinned configuration.'
     doLast {
-        def directory = layout.buildDirectory.dir('gametest-world').get().asFile
+        def directory = layout.buildDirectory.dir(withoutSociety ? 'gametest-without-society' : 'gametest-world').get().asFile
         directory.mkdirs()
         // A prior successful report must never be mistaken for a crashed rerun.
         new File(directory, 'gametest-results.xml').delete()

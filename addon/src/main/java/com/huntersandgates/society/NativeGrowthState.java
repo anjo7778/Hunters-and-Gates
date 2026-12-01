@@ -1,0 +1,223 @@
+package com.huntersandgates.society;
+
+import com.huntersandgates.society.NpcGrowthLedger.Curve;
+import com.huntersandgates.society.NpcGrowthProfile.HumanRank;
+import java.util.EnumMap;
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Private extension of an existing Hunter Society profile. Native cumulative
+ * outcomes are the only producer; this type owns neither native XP nor a timer.
+ * Persist this entire value alongside its native profile before exposing it.
+ */
+public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve curve,
+                                long baseAwakeningPower, long basePowerCeiling,
+                                int nativeMasteryPotential, long trainingSessions,
+                                long raids, long wins, long lastEvaluationCycle,
+                                long sequence) {
+    private static final int OUTCOME_BUDGET = 64;
+    private static final long EVALUATION_INTERVAL = 7;
+    private static final Curve INITIAL_CURVE = initialCurve();
+    private static final long POTENTIAL_SALT = 0x6c4f762d681d3e27L;
+    private static final long TRAINING_SALT = 0x119e0b2d50349e4fL;
+    private static final long RAID_SALT = 0x7a36d29b21489563L;
+
+    public NativeGrowthState {
+        Objects.requireNonNull(hunterId, "hunterId");
+        Objects.requireNonNull(growth, "growth");
+        Objects.requireNonNull(curve, "curve");
+        if (baseAwakeningPower <= 0 || basePowerCeiling < baseAwakeningPower
+                || nativeMasteryPotential < 1 || nativeMasteryPotential > 100
+                || lastEvaluationCycle < 0 || sequence < 0) {
+            throw new IllegalArgumentException("Invalid native hunter growth baseline");
+        }
+        validateCounters(trainingSessions, raids, wins);
+        // Reuse the ledger's saved-profile/curve invariant without creating a
+        // second ledger or copying any native XP, ownership or identity state.
+        new NpcGrowthLedger.Entry(hunterId, growth, curve, sequence);
+    }
+
+    /**
+     * Called once for a verified native identity. Existing native counters become
+     * checkpoints, so installing this extension awards no historical growth.
+     * The caller must restore an existing extension instead of enrolling again.
+     */
+    public static NativeGrowthState enroll(UUID id, HumanRank start, long innate, long cap,
+                                           int mastery, long sessions, long raids,
+                                           long wins, long cycle) {
+        Objects.requireNonNull(id, "id");
+        Objects.requireNonNull(start, "start");
+        HumanRank rolled = potential(id);
+        HumanRank absolute = start.ordinal() >= rolled.ordinal() ? start : rolled;
+        HumanRank unlocked = HumanRank.values()[Math.min(start.ordinal() + 1, absolute.ordinal())];
+        return new NativeGrowthState(id, NpcGrowthProfile.awaken(start, unlocked, absolute),
+                INITIAL_CURVE, innate, cap, mastery, sessions, raids, wins, cycle, 0);
+    }
+
+    /**
+     * Observe native totals on their owning server thread. A rollback is ignored;
+     * inconsistent totals fail before any state changes. Up to 64 outcomes earn
+     * growth per call. When several outcomes were missed, their historical order
+     * is unavailable: consume wins first, then losses, then training. Each win
+     * consumes one raid. The supplied gate rank describes only the latest native
+     * raid: earlier aggregate raids can earn training but cannot reawaken using
+     * that later raid's difficulty. The last raid remains identifiable when a
+     * backlog spans several calls.
+     *
+     * Disabled growth discards the complete backlog in constant time, so death
+     * or retirement cannot bank rewards for a later revival. Sequence exhaustion
+     * behaves the same way. No elapsed-world-time or wall-clock award is made.
+     * Gate ranks are native E=1 through S=6, extended gates 7..9, or 0 if unknown.
+     */
+    public NativeGrowthState observe(long sessions, long observedRaids, long observedWins,
+                                     int gateRank, boolean mayGrow) {
+        validateCounters(sessions, observedRaids, observedWins);
+        if (gateRank < 0 || gateRank > 9) throw new IllegalArgumentException("Invalid native gate rank");
+        if (sessions < trainingSessions || observedRaids < raids || observedWins < wins) return this;
+        long newTraining = sessions - trainingSessions;
+        long newRaids = observedRaids - raids;
+        long newWins = observedWins - wins;
+        if (newWins > newRaids) throw new IllegalArgumentException("Native wins exceed new raid outcomes");
+        if (newTraining == 0 && newRaids == 0) return this;
+        if (!mayGrow || sequence == Long.MAX_VALUE) {
+            return discard(sessions, observedRaids, observedWins);
+        }
+
+        long consumedTraining = trainingSessions;
+        long consumedRaids = raids;
+        long consumedWins = wins;
+        long nextSequence = sequence;
+        NpcGrowthProfile nextGrowth = growth;
+        for (int remaining = OUTCOME_BUDGET; remaining > 0; remaining--) {
+            if (nextSequence == Long.MAX_VALUE) {
+                return with(nextGrowth, consumedTraining, consumedRaids, consumedWins,
+                        lastEvaluationCycle, nextSequence).discard(sessions, observedRaids, observedWins);
+            }
+            boolean raid;
+            long units;
+            if (consumedWins < observedWins) {
+                consumedWins++;
+                consumedRaids++;
+                raid = true;
+                units = 24;
+            } else if (consumedRaids < observedRaids) {
+                consumedRaids++;
+                raid = true;
+                units = 16;
+            } else if (consumedTraining < sessions) {
+                consumedTraining++;
+                raid = false;
+                units = 4;
+            } else {
+                break;
+            }
+            nextSequence++;
+            if (units > curve.maxTrainingAward()) {
+                throw new IllegalArgumentException("Native growth award exceeds the frozen curve limit");
+            }
+            boolean locked = nextGrowth.currentRank() == nextGrowth.unlockedCeiling()
+                    && nextGrowth.unlockedCeiling() != nextGrowth.potentialCeiling();
+            boolean eligible = !raid || (consumedRaids == observedRaids
+                    && gateRank >= Math.min(nextGrowth.currentRank().ordinal() + 1, 6));
+            if (locked && eligible && awakens(nextSequence, raid)) {
+                // A reawakening event unlocks capacity only. Its training award
+                // is discarded; later native outcomes must earn the next rank.
+                nextGrowth = nextGrowth.unlockCapacity();
+            } else {
+                nextGrowth = nextGrowth.train(units, curve::threshold);
+            }
+        }
+        return with(nextGrowth, consumedTraining, consumedRaids, consumedWins,
+                lastEvaluationCycle, nextSequence);
+    }
+
+    /** Refresh public registration after seven native simulation cycles. */
+    public NativeGrowthState reassess(long cycle) {
+        if (cycle < 0) throw new IllegalArgumentException("Negative native evaluation cycle");
+        if (cycle < lastEvaluationCycle || cycle - lastEvaluationCycle < EVALUATION_INTERVAL) return this;
+        return with(growth.reassess(), trainingSessions, raids, wins, cycle, sequence);
+    }
+
+    public long projectedAwakeningPower() {
+        return scale(baseAwakeningPower);
+    }
+
+    public long projectedPowerCeiling() {
+        return scale(basePowerCeiling);
+    }
+
+    /** Native Hunter Society exposes E..S; our private extension retains higher ranks. */
+    public String nativeRegisteredRank() {
+        HumanRank registered = growth.registeredRank();
+        return registered.ordinal() > HumanRank.S.ordinal() ? "S" : registered.name();
+    }
+
+    private NativeGrowthState discard(long sessions, long observedRaids, long observedWins) {
+        long discarded = saturatedAdd(sessions - trainingSessions, observedRaids - raids);
+        return with(growth, sessions, observedRaids, observedWins, lastEvaluationCycle,
+                saturatedAdd(sequence, discarded));
+    }
+
+    private NativeGrowthState with(NpcGrowthProfile next, long sessions, long raids,
+                                    long wins, long cycle, long sequence) {
+        return new NativeGrowthState(hunterId, next, curve, baseAwakeningPower,
+                basePowerCeiling, nativeMasteryPotential, sessions, raids, wins, cycle, sequence);
+    }
+
+    private long scale(long original) {
+        int bands = growth.currentRank().ordinal() - growth.awakeningRank().ordinal();
+        return original > (Long.MAX_VALUE >> bands) ? Long.MAX_VALUE : original << bands;
+    }
+
+    private boolean awakens(long eventSequence, boolean raid) {
+        long mixed = mix(identityBits(hunterId) ^ mix(eventSequence) ^ (raid ? RAID_SALT : TRAINING_SALT));
+        return (mixed & (raid ? 127L : 511L)) == 0;
+    }
+
+    private static HumanRank potential(UUID id) {
+        // One million equal buckets: E25%, D25%, C20%, B15%, A10%, S4%,
+        // SS0.8%, SSS0.15%, EX0.04%, X0.01%. Raising to the starting rank
+        // preserves existing strong native hunters and does not reroll them.
+        long bucket = Long.remainderUnsigned(mix(identityBits(id) ^ POTENTIAL_SALT), 1_000_000);
+        int[] cumulative = {250_000, 500_000, 700_000, 850_000, 950_000,
+                990_000, 998_000, 999_500, 999_900, 1_000_000};
+        for (int i = 0; i < cumulative.length; i++) {
+            if (bucket < cumulative[i]) return HumanRank.values()[i];
+        }
+        throw new IllegalStateException("Potential bucket outside its distribution");
+    }
+
+    private static long identityBits(UUID id) {
+        return mix(id.getMostSignificantBits()) ^ Long.rotateLeft(mix(id.getLeastSignificantBits()), 29);
+    }
+
+    /** Stable SplitMix64 finalizer; wrapping multiplication is intentional hashing. */
+    private static long mix(long value) {
+        value = (value ^ (value >>> 30)) * 0xbf58476d1ce4e5b9L;
+        value = (value ^ (value >>> 27)) * 0x94d049bb133111ebL;
+        return value ^ (value >>> 31);
+    }
+
+    private static long saturatedAdd(long left, long right) {
+        return right > Long.MAX_VALUE - left ? Long.MAX_VALUE : left + right;
+    }
+
+    private static void validateCounters(long sessions, long raids, long wins) {
+        if (sessions < 0 || raids < 0 || wins < 0 || wins > raids) {
+            throw new IllegalArgumentException("Invalid native activity counters");
+        }
+    }
+
+    private static Curve initialCurve() {
+        var thresholds = new EnumMap<HumanRank, Long>(HumanRank.class);
+        long threshold = 80;
+        for (HumanRank rank : HumanRank.values()) {
+            if (rank != HumanRank.X) {
+                thresholds.put(rank, threshold);
+                threshold *= 2;
+            }
+        }
+        return new Curve("native-society-v1", thresholds, 100_000);
+    }
+}

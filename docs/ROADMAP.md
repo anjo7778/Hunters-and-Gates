@@ -44,18 +44,36 @@ walking, running, turning, weapon transitions, spell use, narrow interiors and
 camera behavior. Integrate the standalone 8K skin and custom torso/chest geometry
 against the selected Epic Fight skeleton before adding unrelated graphics mods.
 
-## 3. Hunter society — planned
+## 3. Hunter society — native growth integration in progress
 
-NPCs receive stable coherent power profiles and develop toward an individual
-hidden absolute ceiling. Starting strength, current demonstrated rank and
-potential are different values. Ordinary training and rare reawakening can unlock
-capacity within that original ceiling. Human NPCs cannot exceed X or gain a
-limitless System. Only the player has the path beyond the human ceiling to God.
+The branch now extends existing Hunter Society character records with stable
+hidden potential, earned training, rare capacity unlocks and delayed public rank
+evaluation. Identity follows the native hunter profile rather than a presence
+entity. Inline native persistence keeps growth and activity checkpoints together;
+duplicate observations do not award native XP or extension growth twice, and
+malformed extensions are preserved in quarantine without replacing the character.
 
-Proposed rank ladder: E, D, C, B, A, S, SS, SSS, EX, X, Omega/God. These expanded
-labels require encounter, loot and integration mappings; they are not currently
-implemented by the power alpha. No automatic world-wide scaling to the player's
-rank. NPC ability use needs actual AI for targeting, resources and teamwork.
+First enrollment waits for native bootstrap, population migrations, canonical
+initialization and initial world history to finish. Existing native outcomes are
+checkpointed. Native classes, mastery, equipment, injuries, scheduling and combat
+AI retain their ownership; the extension projects earned numeric power through
+native recalculation. These changes are not yet a new active pack release.
+
+Human ranks are E, D, C, B, A, S, SS, SSS, EX and X. Starting strength, current
+strength, registered rank and fixed potential are different values. No NPC gains
+a limitless System or scales automatically to the player. Native rank fields
+retain E..S, with higher extension ranks represented through numeric power.
+Only the player has the planned path beyond the human ceiling to God.
+
+See [NPC_GROWTH_FOUNDATION.md](NPC_GROWTH_FOUNDATION.md) for provisional balance,
+native integration and validation boundaries. NPC use of the new custom power
+families, shared ability targeting/resource/teamwork behavior, expanded encounter
+and loot mappings, and client play verification remain incomplete. Retaining
+native combat AI does not complete that custom-family integration.
+
+Additional combat, visual, city, economy and gate mods are tracked separately in
+[MOD_INTEGRATION_PLAN.md](MOD_INTEGRATION_PLAN.md), with their Phase 2/4 placement,
+dependencies and candidate status. Their availability does not mark Phase 3 done.
 
 ## 4. Living world and gates — planned
 

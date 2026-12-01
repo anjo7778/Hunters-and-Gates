@@ -56,6 +56,7 @@ import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
@@ -273,6 +274,10 @@ public final class RenderedClientSmoke {
         screenshot("kinetic_release", -1);
 
         prepareFamily(PowerFamily.SANS);
+        if (ModList.get().isLoaded("hunter_society")) {
+            serverAwait("native society initialization completes", NativeSocietyClientProbe::ready);
+            serverAction("native NPC growth saved with native profile", NativeSocietyClientProbe::beforeSave);
+        }
         serverAction("save native progress before reconnect", p -> {
             clearTargets(p);
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
@@ -298,6 +303,9 @@ public final class RenderedClientSmoke {
             check(constructs(p) == 0, "Transient constructs restored from save");
             check(PowerCombat.kineticEnergy(p) == 0, "Transient energy restored from save");
         });
+        if (ModList.get().isLoaded("hunter_society")) {
+            serverAction("native NPC growth survives actual reconnect", NativeSocietyClientProbe::afterReconnect);
+        }
         waitFor("saved native skills synchronize again", () -> NativeHunterAccess.hasLearned(mc.player, ability("gaster_blaster")));
         screenshot("reconnected", -1);
         action("render evidence complete", () -> {

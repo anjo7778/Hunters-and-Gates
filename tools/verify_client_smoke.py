@@ -62,6 +62,7 @@ def verify(evidence=EVIDENCE, expected=None):
         "family change clears mantle", "real damage event credits guard energy",
         "kinetic release damages target and spends charge",
         "family and native progress survive actual reconnect", "clean singleplayer shutdown",
+        "native NPC growth saved with native profile", "native NPC growth survives actual reconnect",
     }
     if not required_checks.issubset(result.get("checks", [])):
         raise ValueError("Rendered client evidence is missing a required behavior check.")

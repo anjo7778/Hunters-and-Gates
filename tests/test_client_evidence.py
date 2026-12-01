@@ -34,7 +34,8 @@ class ClientEvidenceTests(unittest.TestCase):
                 "insufficient mana cannot create a cast", "second skill page synchronized", "shortcut moves to supported ground",
                 "mantle buffs actual player attributes", "arc damages native-valid target", "family change clears mantle",
                 "real damage event credits guard energy", "kinetic release damages target and spends charge",
-                "family and native progress survive actual reconnect", "clean singleplayer shutdown"]}
+                "family and native progress survive actual reconnect", "clean singleplayer shutdown",
+                "native NPC growth saved with native profile", "native NPC growth survives actual reconnect"]}
         for name in client.REQUIRED:
             (self.evidence / (name + ".png")).write_bytes(data)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,

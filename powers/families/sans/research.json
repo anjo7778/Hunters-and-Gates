@@ -65,7 +65,7 @@
       "source_type": "original",
       "source_url": null,
       "author": "Hunters & Gates contributors; original hand-authored keyframes",
-      "source_version": "Original development pilot based on e887d40; exact tested source will be recorded after acceptance",
+      "source_version": "8a99f26be466469a971a1b008c3d837133213330",
       "source_files": [
         "addon/src/main/java/com/huntersandgates/families/sans/SansCastGesture.java",
         "addon/src/main/java/com/huntersandgates/families/sans/SansEpicFightAnimations.java",
@@ -76,13 +76,39 @@
       "license_evidence": [],
       "decision": "original",
       "asset_refs": [],
-      "reason": "User explicitly preferred creating simple Sans-like casting motions ourselves. Original FLICK/RAISE/SLAM animate only the right arm and wrist, with no donor keyframes or copied rig data. Framebuffer and temporal visual acceptance are pending.",
+      "reason": "User selected original simple Sans-like casting motions. Original FLICK/RAISE/SLAM contain no donor keyframes or copied rig data. Source-matched full rendered gate passed 3258 checks/404 captures; the independent verifier passed. Actual native player matrices, temporal motion, vanilla raise and autonomous native hunter flick were observed. Close screenshots were inspected by the lead assistant; broader family acceptance remains pending.",
       "comparison": {
         "online_vs_mod": "Mod-first inspection and CC0 KayKit casting candidates are retained above. The user chose a small original gesture set rather than importing those clips.",
-        "visible_improvement": "A deliberately restrained wrist flick, palm raise and downward gesture fit the requested style; visual quality remains unaccepted until actual Minecraft inspection.",
+        "visible_improvement": "Close actual Minecraft frames show the intended brief right-arm flick, raise and downward motion. Native hand transforms change across drawn frames while the standing root/legs remain unchanged. This selects the original requested style; unused donor clips were not rendered for a superiority comparison.",
         "technical_suitability": "Bind-relative in-memory native Epic Fight clips have finite8/10/8tick lifetimes and an arm-only mask. Existing native humanoid rendering supplies the single-piece vanilla/hunter arm fallback. Cosmetic client-only playback does not change server animations, movement, equipment, native cost/cooldown, AI or progression."
       },
-      "rendered_artifacts": []
+      "rendered_artifacts": [
+        {
+          "reference": "docs/verification/sans-casting-8a99f26/probe_sans_twin_blasters_original_caster.png",
+          "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+          "sha256": "f385a1ac7b3a46b3023fa1e511e0cf224c45f49ea231f4decb3089122d1c2964"
+        },
+        {
+          "reference": "docs/verification/sans-casting-8a99f26/probe_sans_bone_spikes_original_caster.png",
+          "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+          "sha256": "723fba11ff4c6a1ad33018c0ebd5bdd150914faebe81fe2c44e54ed776ea6e90"
+        },
+        {
+          "reference": "docs/verification/sans-casting-8a99f26/probe_sans_soul_slam_original_caster.png",
+          "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+          "sha256": "5e19e698a69bd87eee636c47061537ae797c503eb54aa90efd0cd328f33481fb"
+        },
+        {
+          "reference": "docs/verification/sans-casting-8a99f26/probe_sans_blue_soul_original_caster.png",
+          "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+          "sha256": "8a4350539b8594852c715129fb7f11056f6b2fc9d607c30fc1db45f3011bd173"
+        },
+        {
+          "reference": "docs/verification/sans-casting-8a99f26/probe_gaster_blaster_native_hunter_cast.png",
+          "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+          "sha256": "5b1f4915d187e9202c25ce5a324df8972d22946488abef8bd732ed6fc6cafa77"
+        }
+      ]
     }
   ],
   "existing_asset_refs": [

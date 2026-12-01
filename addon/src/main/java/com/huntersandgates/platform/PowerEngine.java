@@ -65,17 +65,28 @@ public final class PowerEngine {
         private final String abilityId,borrowedDefinition;
         private final PowerFamily family;
         private final PowerCatalog.Step step;
+        private final java.util.function.BooleanSupplier scope;
         private StepLease(LivingEntity actor,String abilityId,PowerFamily family,PowerCatalog.Step step){
             owner=actor.getUUID();level=(ServerLevel)actor.level();session=PowerCombat.castSession(actor);
             nativeHunterId=actor instanceof net.solocraft.entity.HunterEntity hunter?SocietyPowerAccess.identity(hunter).orElse(null):null;
             this.abilityId=abilityId;this.family=family;this.step=step;
             var invocation=CURRENT.get();borrowedDefinition=invocation!=null&&invocation.actor==actor&&invocation.definition!=invocation.authorization?invocation.definition.id():"";
+            scope=null;
+        }
+        private StepLease(StepLease source,java.util.function.BooleanSupplier guard){
+            owner=source.owner;session=source.session;nativeHunterId=source.nativeHunterId;level=source.level;
+            abilityId=source.abilityId;borrowedDefinition=source.borrowedDefinition;family=source.family;step=source.step;
+            var parent=source.scope;scope=()->(parent==null||parent.getAsBoolean())&&guard.getAsBoolean();
+        }
+        /** A private-copy source may only add a lifecycle restriction, never widen permission. */
+        public StepLease narrow(LivingEntity actor,java.util.function.BooleanSupplier guard){
+            return guard!=null&&valid(actor)?new StepLease(this,guard):null;
         }
         public String abilityId(){return abilityId;}
         public PowerCatalog.Step step(){return step;}
         private boolean identity(LivingEntity actor){
             return actor!=null&&actor.getUUID().equals(owner)&&actor.level()==level&&level.getServer().isSameThread()
-                    &&!actor.isRemoved()&&PowerCombat.isCurrentSession(actor,session)
+                    &&!actor.isRemoved()&&PowerCombat.isCurrentSession(actor,session)&&(scope==null||scope.getAsBoolean())
                     &&(!(actor instanceof net.solocraft.entity.HunterEntity hunter)||java.util.Objects.equals(nativeHunterId,SocietyPowerAccess.identity(hunter).orElse(null)));
         }
         public boolean valid(LivingEntity actor){

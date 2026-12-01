@@ -654,7 +654,8 @@
           "name": "Fault Line",
           "mastery": "advanced",
           "role": "control",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "locally_verified_native_and_rendered_pending_balance_and_full_family_acceptance",
+          "registered_id": "earth_fault_line"
         },
         {
           "name": "Stone Step",
@@ -684,7 +685,8 @@
           "name": "Terraced Battlefield",
           "mastery": "master",
           "role": "control",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "locally_verified_native_and_rendered_pending_balance_and_full_family_acceptance",
+          "registered_id": "earth_terraced_battlefield"
         },
         {
           "name": "Mountain Keep",
@@ -708,7 +710,9 @@
       "registered_ids": [
         "earth_1",
         "earth_2",
-        "earth_authority"
+        "earth_authority",
+        "earth_fault_line",
+        "earth_terraced_battlefield"
       ],
       "authority_eligible": false,
       "fusion_paths": [],

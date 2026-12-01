@@ -26,4 +26,21 @@ Four additional native skills are authored: Prepared Script (Intermediate), Laye
 
 The family renderer draws synchronized prerequisite edges, glyphs and spent/broken states. This is new original procedural geometry, not a donor model import or a claim of rendered acceptance. The registered native/client probes assert actual controllers, useful control and production drawing. Stable legacy skill definitions remain intact; milestone IDs/counts remain intact with new earned-technique alternatives.
 
-Local verification: `gradlew.bat --no-daemon --offline --max-workers=2 -PfullPackRuntime=true test compileGameTestJava compileClientTestJava` passes, including all eight SealScript JVM cases. Native GameTests, rendered captures, full mastery playthrough, save/rejoin, crowded balance/performance and the other four catalogue techniques remain pending. This wave does not complete Sealing or the other fourteen families.
+The initial compile checkpoint passed `gradlew.bat --no-daemon --offline --max-workers=2 -PfullPackRuntime=true test compileGameTestJava compileClientTestJava`, including all eight SealScript JVM cases. Current native/client component evidence and its limits are recorded below. Full mastery playthrough, crowded balance/performance and the other four catalogue techniques remain pending. This wave does not complete Sealing or the other fourteen families.
+
+## Verified Sealing component receipt
+
+Exact tested source: `7564e06c25bee6b7fae572521cefe9261886aaa6`. Runtime catalogue fingerprint: `0546c49216e70715fe46a6aed0c9e597d043523cb3a0641a4a41953fb6e05830`. The five family GameTests, full native matrix and absent-Society matrix verify real native payment, finite controls, actual broken support release, source-session cleanup, supported terrain admission, paid reweaving without charge/age reset and preservation of a newer control lease. Both player/NPC matrices exercise all seven Sealing skills.
+
+Observed results: 402/402 full native; 204/204 absent-Society; client internal checks `passed`, 3284 checks and 407 captures. The independent full rendered verifier rejected this local run because unassigned Ki `ki_2` was captured before its firing phase. That full local gate remains failed, and the receipt is preserved for a retry; no verifier or Ki source was weakened. The earlier JVM build passed all 202 cases, including eight graph cases; source changes since that build added native tests and adjusted anchor placement without changing the graph algorithm. All four new techniques have registered production render observations and hash-checked captured dependency graphs. Two representative frames were visually inspected for visible anchors/edges. This is component evidence, not human gameplay/visual approval or complete-family acceptance.
+
+Reproduce from the tested source: generate with `python tools/family_content.py generate --write`; use Java 21 and the hash-pinned full pack; set `GITHUB_SHA` to the tested commit; run `gradlew.bat --no-daemon -PfullPackRuntime=true runGameTestServer`, the same with `-PwithoutSociety=true`, then `runClientSmoke` and `python tools/verify_client_smoke.py`. Native reports are under `addon/build/gametest-world/` and `addon/build/gametest-without-society/`; actual client evidence is under `addon/build/client-test-world/client-evidence/`. Copied probe frames are under `test-results/forms-support/rendered/`; these ignored artifacts are not committed.
+
+Probe capture SHA-256 values:
+
+- `probe_sealing_interlocking_seal_array_dependency_graph.png`: `677b7026e7976033cb43d61b480f86924d22f4083f0aa191f6a946c59bb01391`
+- `probe_sealing_layered_binding_dependency_graph.png`: `f6af036f963b3bcb52d7f9e204d5b7e38eeb8fe317e6d53a64b1e6704b8830c6`
+- `probe_sealing_living_seal_script_dependency_graph.png`: `8703df61361bfbbfad947bc5965c87567fd56743656c52e8931977b7ab49f62e`
+- `probe_sealing_prepared_script_dependency_graph.png`: `06c5b746ee5b7dd7b52719d9e5e43b8d688dca5cc2f6147d5a979d8e58e4f272`
+
+Remaining: four catalogue techniques, complete six-stage playthrough, final Sealing balance/visual polish/crowded performance, applicable integration and the other fourteen expansions. True Authority remains ineligible and the three original native names/IDs remain preserved.

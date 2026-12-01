@@ -35,18 +35,20 @@
     {
       "id": "lycanthropes",
       "source_type": "minecraft_mod",
-      "source_url": "https://modrinth.com/mod/lycanthropes/versions",
-      "author": "Unknown; attribution pending original archive inspection",
-      "source_version": "1.7.5 / version 6rPThx1b",
-      "source_files": [],
+      "source_url": "https://modrinth.com/mod/lycanthropes/version/6rPThx1b",
+      "author": "areguz2525",
+      "source_version": "1.7.5 / Minecraft 1.21.8 / Modrinth 6rPThx1b",
+      "source_files": [
+        "assets/lycanthropes/textures/entities/werewolf_black.png"
+      ],
       "license": "MIT (listing only; art scope unresolved)",
       "license_verified": false,
       "license_evidence": [
-        "https://modrinth.com/mod/lycanthropes/versions"
+        "https://www.curseforge.com/minecraft/mc-mods/lycanthropes/license"
       ],
       "decision": "unresolved",
       "asset_refs": [],
-      "reason": "Promising transformation candidate, but a project listing alone does not establish original model authorship, texture rights or rig compatibility. Exact archive inspection remains pending.",
+      "reason": "The official archive was downloaded and its official SHA-512 verified; SHA-256 bb40547fe1b756c86a246ce9aedc7f8f1680fc273f6b8ffd440573ec8c13021b. It contains 606 relevant image files, no portable geo/animation JSON and no license/credit notice. One texture map was inspected outside Git. The project lists MIT, but asset-specific authorship/scope and a portable native-compatible rig remain unresolved. No art or donor classes imported.",
       "comparison": {
         "online_vs_mod": "No donor content imported.",
         "visible_improvement": "",

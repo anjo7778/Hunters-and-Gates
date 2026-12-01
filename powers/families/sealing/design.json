@@ -18,13 +18,15 @@
         "name": "Prepared Script",
         "mastery": "intermediate",
         "role": "passive",
-        "status": "runtime_implementation_pending_native_rendered_and_full_family_acceptance"
+        "status": "native_and_rendered_component_verified_full_family_acceptance_pending",
+        "ability_id": "sealing_prepared_script"
       },
       {
         "name": "Layered Binding",
         "mastery": "advanced",
         "role": "control",
-        "status": "runtime_implementation_pending_native_rendered_and_full_family_acceptance"
+        "status": "native_and_rendered_component_verified_full_family_acceptance_pending",
+        "ability_id": "sealing_layered_binding"
       },
       {
         "name": "Ward Seal",
@@ -48,13 +50,15 @@
         "name": "Interlocking Seal Array",
         "mastery": "master",
         "role": "control",
-        "status": "runtime_implementation_pending_native_rendered_and_full_family_acceptance"
+        "status": "native_and_rendered_component_verified_full_family_acceptance_pending",
+        "ability_id": "sealing_interlocking_seal_array"
       },
       {
         "name": "Living Seal Script",
         "mastery": "transcendent",
         "role": "passive",
-        "status": "runtime_implementation_pending_native_rendered_and_full_family_acceptance"
+        "status": "native_and_rendered_component_verified_full_family_acceptance_pending",
+        "ability_id": "sealing_living_seal_script"
       }
     ],
     "weaknesses_and_limits": "Preparation, visible break points, resistance, range and suppression permit escape; no permanent player imprisonment or editing ownership/progression records.",
@@ -66,7 +70,11 @@
     "registered_ids": [
       "sealing_1",
       "sealing_2",
-      "sealing_authority"
+      "sealing_authority",
+      "sealing_prepared_script",
+      "sealing_layered_binding",
+      "sealing_interlocking_seal_array",
+      "sealing_living_seal_script"
     ],
     "authority_eligible": false,
     "fusion_paths": [],

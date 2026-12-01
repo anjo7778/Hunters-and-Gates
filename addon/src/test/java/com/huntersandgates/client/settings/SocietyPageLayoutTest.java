@@ -19,11 +19,21 @@ final class SocietyPageLayoutTest {
         }
     }
 
+    @Test void ordinaryCompactViewportCanReachFirstRecordActions(){
+        var layout=new CivicLayout(480,270,true,79,16,false);
+        var tabs=new CivicTabs(layout.left,layout.width,8,72);
+        var d=new SocietyPageLayout(tabs.bodyTop(),layout.bottom,270,false);
+        assertFalse(d.searchInBody);
+        assertTrue(d.listHeight>=90);
+        // Four pixels of native list padding plus header and two action rows.
+        assertTrue(4+33+2*22<=d.listHeight);
+    }
+
     @Test void tightViewportsRetainFooterSearch(){
         var d=new SocietyPageLayout(88,161,240,false);
-        assertTrue(d.showHeading);
+        assertFalse(d.showHeading);
         assertFalse(d.searchInBody);
         assertEquals(168,d.filterY);
-        assertEquals(51,d.listHeight);
+        assertEquals(69,d.listHeight);
     }
 }

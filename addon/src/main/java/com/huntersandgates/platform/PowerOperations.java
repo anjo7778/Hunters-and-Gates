@@ -26,6 +26,11 @@ public final class PowerOperations {
     private static final Map<LivingEntity,Control> CONTROLS=new WeakHashMap<>();
     private static final Map<LivingEntity,Control> RETRIBUTIONS=new WeakHashMap<>();
     private static final Map<LivingEntity,Echo> ECHOES=new WeakHashMap<>();
+    private record ChargedHit(LivingEntity actor,LivingEntity target,PowerEngine.StepLease lease,float healthBefore,float added,long tick){}
+    // The native container identifies one damage sequence even when a callback
+    // reuses its DamageSource for a nested hit. Aborted sequences expire this tick.
+    private static final Map<net.neoforged.neoforge.common.damagesource.DamageContainer,ChargedHit> CHARGED_HITS=new IdentityHashMap<>();
+    private static final StackWalker NATIVE_DAMAGE_CALLER=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
     private static final Set<String> EXTERNAL_MOTION_CONTROLS=Set.of("root","stasis","soul_lock","suppress","tether","pull","metal_pull","lift","blue_soul","soul_slam","gravity_reverse");
     private static final ResourceLocation BINDING_CONTROL=ResourceLocation.fromNamespaceAndPath("huntersgates","binding_control");
     private record Echo(PowerCatalog.Ability ability,long until,PowerEngine.StepLease lease) {}
@@ -220,15 +225,21 @@ public final class PowerOperations {
     }
     private static boolean decoys(LivingEntity actor,PowerCatalog.Step spec,PowerEngine.StepLease lease){
         int count=Math.min(3,spec.integer("count",2));boolean created=false;
+        if(!PowerCombat.constructBudget(actor,count))return false;
         if(actor.level().getEntitiesOfClass(PowerDecoyEntity.class,actor.getBoundingBox().inflate(96),e->e.ownerId().equals(actor.getUUID())).size()+count>6)return false;
         for(int i=0;i<count;i++){
             Vec3 offset=new Vec3(Math.cos(i*Math.PI*2/count)*2,0,Math.sin(i*Math.PI*2/count)*2);
             Vec3 pos=actor.position().add(offset);
             if(!PowerCombat.isLoadedAndUnobstructed((ServerLevel)actor.level(),actor,actor.getBoundingBox().move(offset)))continue;
             PowerDecoyEntity decoy=PowerDecoyEntity.create(actor,pos,spec.integer("duration_ticks",100),lease);
-            if(actor.level().addFreshEntity(decoy)){
-                created=true;for(var target:PowerTargets.hostiles(actor,12,4))if(target instanceof Mob mob){mob.setTarget(decoy);com.huntersandgates.progression.PowerMasteryEvents.control(actor,target,lease.abilityId(),mob.getTarget()==decoy);}
-            }
+            if(!decoy.isRemoved()&&actor.level().addFreshEntity(decoy)&&!decoy.isRemoved()&&lease.valid(actor)){
+                created=true;for(var target:PowerTargets.hostiles(actor,12,4))if(target instanceof Mob mob){
+                    if(decoy.isRemoved()||!lease.valid(actor))break;
+                    mob.setTarget(decoy);
+                    if(decoy.isRemoved()||!lease.valid(actor))break;
+                    com.huntersandgates.progression.PowerMasteryEvents.control(actor,target,lease.abilityId(),mob.getTarget()==decoy);
+                }
+            }else decoy.discard();
         }
         return created;
     }
@@ -304,9 +315,23 @@ public final class PowerOperations {
         if(event.getSource().getEntity() instanceof LivingEntity attacker&&event.getSource().getDirectEntity()==attacker&&NativeHunterAccess.isValidTarget(attacker,actor)
                 &&(event.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)||event.getSource().is(net.minecraft.world.damagesource.DamageTypes.MOB_ATTACK))){
             for(State state:STATES.getOrDefault(attacker,List.of()))if(state.spec.type()==PowerCatalog.Operator.COUNTER&&!expired(attacker,state)&&!state.used){
-                event.setAmount(Math.min(1024,event.getAmount()+PowerEngine.damage(attacker,state.spec.number("damage",8))));state.used=true;show(attacker,state.lease.abilityId(),PowerEffectEntity.SLASH,actor.position().add(0,1,0),actor.getEyePosition(),1.5f,18);break;
+                float before=event.getAmount(),after=Math.max(before,Math.min(1024,before+PowerEngine.damage(attacker,state.spec.number("damage",8))));
+                if(after<=before)continue;
+                event.setAmount(after);state.used=true;
+                if(CHARGED_HITS.size()<512)CHARGED_HITS.put(event.getContainer(),new ChargedHit(attacker,actor,state.lease,actor.getHealth(),after-before,actor.level().getGameTime()));
+                show(attacker,state.lease.abilityId(),PowerEffectEntity.SLASH,actor.position().add(0,1,0),actor.getEyePosition(),1.5f,18);break;
             }
         }
+    }
+    /** Native post-health adapter only. A consumed charge is not yet an outcome. */
+    public static void confirmChargedHit(LivingEntity target,net.neoforged.neoforge.common.damagesource.DamageContainer damage){
+        if(NATIVE_DAMAGE_CALLER.getCallerClass()!=net.neoforged.neoforge.common.CommonHooks.class)return;
+        var hit=CHARGED_HITS.remove(damage);
+        if(hit==null||hit.target()!=target||!(target.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
+                ||level.getGameTime()!=hit.tick()||!hit.lease().valid(hit.actor())
+                ||damage.getSource().getEntity()!=hit.actor()||damage.getSource().getDirectEntity()!=hit.actor())return;
+        double actual=Math.min(hit.added(),Math.min(damage.getNewDamage(),Math.max(0,hit.healthBefore()-target.getHealth())));
+        if(Double.isFinite(actual)&&actual>0)com.huntersandgates.progression.PowerMasteryEvents.damage(hit.actor(),target,hit.lease().step(),hit.lease().abilityId(),actual,true);
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void death(LivingDeathEvent event){
         LivingEntity actor=event.getEntity();if(!(actor.level() instanceof ServerLevel))return;
@@ -383,6 +408,7 @@ public final class PowerOperations {
             if(states.isEmpty())STATES.remove(actor,states);
         }
         ECHOES.entrySet().removeIf(e->!e.getValue().lease.valid(e.getKey())||e.getKey().level().getGameTime()>=e.getValue().until);
+        CHARGED_HITS.clear();
     }
     private static boolean tickState(LivingEntity actor,State state){
                 if(expired(actor,state)){
@@ -460,8 +486,9 @@ public final class PowerOperations {
     }
     public static void clear(LivingEntity actor){
         var states=STATES.remove(actor);if(states!=null)states.forEach(s->cleanup(actor,s));ECHOES.remove(actor);
+        CHARGED_HITS.entrySet().removeIf(entry->entry.getValue().actor()==actor||entry.getValue().target()==actor);
         CONTROLS.entrySet().removeIf(e->{if(e.getValue().owner==actor||e.getKey()==actor){restore(e.getKey(),e.getValue());return true;}return false;});
         RETRIBUTIONS.entrySet().removeIf(e->{if(e.getValue().owner==actor||e.getKey()==actor){restore(e.getKey(),e.getValue());return true;}return false;});
     }
-    @SubscribeEvent public static void stopped(ServerStoppedEvent event){new ArrayList<>(STATES.keySet()).forEach(PowerOperations::clear);CONTROLS.forEach(PowerOperations::restore);CONTROLS.clear();RETRIBUTIONS.forEach(PowerOperations::restore);RETRIBUTIONS.clear();ECHOES.clear();}
+    @SubscribeEvent public static void stopped(ServerStoppedEvent event){new ArrayList<>(STATES.keySet()).forEach(PowerOperations::clear);CONTROLS.forEach(PowerOperations::restore);CONTROLS.clear();RETRIBUTIONS.forEach(PowerOperations::restore);RETRIBUTIONS.clear();ECHOES.clear();CHARGED_HITS.clear();}
 }

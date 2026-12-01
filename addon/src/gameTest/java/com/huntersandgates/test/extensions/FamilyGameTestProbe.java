@@ -11,7 +11,9 @@ public interface FamilyGameTestProbe {
     String familyId();
     boolean supports(PowerCatalog.Ability ability);
     /** Synchronous independent fixture setup, once before prerequisite readiness/casts.
-     * No casts, synthetic allocation, resource refill or native deadline changes. */
+     * No tested-actor casts, synthetic allocation, resource refill or deadline changes.
+     * An independent opponent scenario may use a real paid native cast through
+     * FamilyPrerequisiteRunner.castPaid with that opponent's own Context. */
     default void beforePreparation(Context context) {}
     /** Controlled fixture placement after final readiness, immediately before
      * observational capture/native cast in the same server callback. No payment or manufactured state. */

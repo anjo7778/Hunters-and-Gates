@@ -8043,6 +8043,54 @@
           "capacity": 8
         }
       ]
+    },
+    {
+      "id": "earth_fault_line",
+      "family": "earth",
+      "name": "Hunter Fault Line",
+      "summary": "Fault Line \u2014 Earth",
+      "detail": "Send four stone eruptions forward in sequence along solid ground. Struck enemies are briefly held. Gaps, walls and airborne targets break its reach. The raised stone fades and provides no physical cover.",
+      "color": "GOLD",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "earth:fault_field",
+          "mode": "fault_line",
+          "node_count": 4,
+          "range": 16,
+          "damage": 4,
+          "charge_ticks": 12,
+          "duration_ticks": 80
+        }
+      ]
+    },
+    {
+      "id": "earth_terraced_battlefield",
+      "family": "earth",
+      "name": "Hunter Terraced Battlefield",
+      "summary": "Terraced Battlefield \u2014 Earth",
+      "detail": "Raise a broad field of nine stone terraces that strike and briefly hold grounded enemies. Prepare a level, clear area; gaps and airborne enemies bypass the field. The terraces fade and provide no physical cover.",
+      "color": "GOLD",
+      "cost": "APEX",
+      "cooldown_ticks": 340,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "earth:fault_field",
+          "mode": "terraces",
+          "node_count": 9,
+          "range": 16,
+          "damage": 6,
+          "charge_ticks": 24,
+          "duration_ticks": 140
+        }
+      ]
     }
   ]
 }

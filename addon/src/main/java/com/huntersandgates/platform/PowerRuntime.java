@@ -57,6 +57,15 @@ public final class PowerRuntime {
         DebuffLease(LivingEntity target,MobEffectInstance owned){this.target=target;this.owned=owned;}
     }
     private PowerRuntime() {}
+    /** Mark only a new, unadmitted temporary body with this runtime's cleanup session. */
+    public static boolean markTemporarySummon(LivingEntity owner,LivingEntity body){
+        if(owner==null||body==null||owner==body||body.isAddedToLevel()||body.isRemoved()
+                ||body.level()!=owner.level()||!(owner.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return false;
+        body.getPersistentData().putBoolean("huntersgates_temporary_summon",true);
+        body.getPersistentData().putString("huntersgates_summon_session",SUMMON_SESSION);
+        body.getPersistentData().putString("huntersgates_summoner",owner.getUUID().toString());
+        return true;
+    }
     public static int activeCount(){return ACTIVE.values().stream().mapToInt(List::size).sum();}
     public static int activeCount(LivingEntity actor){return ACTIVE.getOrDefault(actor,List.of()).size();}
     /** NPC-applied statuses keep ownership so lowering a stage cannot leave an orphaned high-stage effect. */
@@ -246,9 +255,7 @@ public final class PowerRuntime {
             if(living instanceof Mob mob){mob.setNoAi(true);mob.setPersistenceRequired();}
             if(type.equals("minecraft:phantom")||type.equals("minecraft:allay"))living.setNoGravity(true);
             if(living instanceof net.minecraft.world.entity.decoration.ArmorStand puppet)puppet.setShowArms(true);
-            living.getPersistentData().putBoolean("huntersgates_temporary_summon",true);
-            living.getPersistentData().putString("huntersgates_summon_session",SUMMON_SESSION);
-            living.getPersistentData().putString("huntersgates_summoner",actor.getUUID().toString());
+            if(!markTemporarySummon(actor,living)){living.discard();continue;}
             living.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE,1200),actor);
             if(level.addFreshEntity(living))created.add(living);
         }

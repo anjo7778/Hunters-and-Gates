@@ -29,11 +29,19 @@ permission: callers still need the canonical lease, native target/resistance
 policy and loaded swept-body collision checks.
 
 The disposable Water example now exercises native prerequisites through a
-family-owned provider. Its new independent matrix receipt is pending; earlier
-rendered evidence remains evidence for the unchanged visual implementation,
-not evidence for this new native preparation path. Repository regressions are
-also being rerun. No production ability, asset, save schema or release pin is
-changed by this API checkpoint.
+family-owned provider. Independent derived source
+`e5136221d39a5768f7e5868d8342f000b61a102c` passes all 410 full native tests,
+including real paid preparation in both player and NPC Water matrix cases;
+all 211 absent-Society tests also pass. Both fresh XML reports have zero failures
+and errors. Earlier rendered evidence remains evidence for the unchanged visual
+implementation, not evidence for this new native preparation path. The
+exact-source [hosted run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46686314862)
+has passed its complete build-and-test job, including repository regressions,
+generation, asset verification and both native configurations; the rendered
+job is still in progress. The redundant local full Python rerun was stopped
+without claiming a pass. See the [sanitized receipt](verification/shared-api-eb3bcc8.json).
+No production ability, asset, save schema or release pin is changed by this
+API checkpoint.
 
 ## Shared requests awaiting implementation and acceptance
 
@@ -59,6 +67,22 @@ blocked techniques pending while implementing unrelated family-local work.
 ELEM-005 was withdrawn: the existing `FamilyModules.permitsControl` bridge
 already admits reviewed EXTENSION controls. Earth native proof confirms it.
 ELEM-004 and FORMS-005 are resolved by `516617f` above.
+
+## Additional intake awaiting detailed contract review
+
+[Physical/energy PR #22](https://github.com/anjo7778/Hunters-and-Gates/pull/22)
+requests PHY-001 through PHY-008: Kinetic charge withdrawal/provenance,
+native-character learned profiles, confirmed defensive reactions, source-scoped
+channel cleanup, native resource/recovery transfer, Authority trial facts,
+movement/rescue intent and useful sensing outcomes. Review their family-owned
+inputs/negative cases before delivery; the overlapping boundaries must share
+the owners above. PHY-009 is the already fixed research-scaffold assertion.
+
+Soul/conceptual source `d6babb745c93bf1dc5dd0a5ef69ce8a0cbd86599` adds SC-004
+(native squad-warning submission through the Society decision owner) and
+SC-005 (finite recipient/construct protection with actual guard/interception
+receipts, depending on SPAT-005). Their detailed family contracts still need
+review; neither is a new delivered scheduler or damage-cancellation owner.
 
 Shared fusion execution, final combined acceptance and Test Studio release
 promotion remain lead-owned. Per-family native/component success does not

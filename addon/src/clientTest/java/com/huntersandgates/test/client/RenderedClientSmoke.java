@@ -1095,12 +1095,28 @@ public final class RenderedClientSmoke {
         }
     }
 
+    /**
+     * Gallery vertices are camera-relative, not player-eye relative. Epic Fight
+     * and shader renderers can change the camera independently of player yaw.
+     * Use the actual camera basis for every fixture; do not rotate player aim.
+     */
+    private record GalleryBasis(Vec3 forward,Vec3 right,Vec3 up){}
+    private GalleryBasis galleryBasis(){
+        var camera=mc.gameRenderer.getMainCamera();
+        var look=camera.getLookVector();
+        var upVector=camera.getUpVector();
+        Vec3 forward=new Vec3(look.x(),look.y(),look.z()).normalize();
+        Vec3 up=new Vec3(upVector.x(),upVector.y(),upVector.z()).normalize();
+        Vec3 right=forward.cross(up).normalize();
+        check(forward.lengthSqr()>.9&&right.lengthSqr()>.9&&up.lengthSqr()>.9,
+                "Invalid actual camera basis");
+        return new GalleryBasis(forward,right,up);
+    }
+
     /** Test-only fixture: exercises production geometry in a real 3D framebuffer, never a cast. */
     private void renderEffectGallery(RenderLevelStageEvent event) {
-        Vec3 forward = mc.player.getLookAngle().normalize();
-        Vec3 right = forward.cross(new Vec3(0,1,0)).normalize();
-        if (right.lengthSqr() < .5) right = new Vec3(1,0,0);
-        Vec3 up = right.cross(forward).normalize();
+        var basis=galleryBasis();
+        Vec3 forward=basis.forward(),right=basis.right(),up=basis.up();
         Vec3 center = forward.scale(3.3);
         Vec3 startRed = center.add(right.scale(-1.1)).add(up.scale(.4));
         Vec3 endRed = center.add(right.scale(1.1)).add(up.scale(.4)).add(forward.scale(.2));
@@ -1152,10 +1168,8 @@ public final class RenderedClientSmoke {
 
     /** Test-only world-space gate fixture; no actual gates or gameplay state are created. */
     private void renderGateGallery(RenderLevelStageEvent event){
-        Vec3 forward=mc.player.getLookAngle().normalize();
-        Vec3 right=forward.cross(new Vec3(0,1,0)).normalize();
-        if(right.lengthSqr()<.5)right=new Vec3(1,0,0);
-        Vec3 up=right.cross(forward).normalize();
+        var basis=galleryBasis();
+        Vec3 forward=basis.forward(),right=basis.right(),up=basis.up();
         Vec3 center=forward.scale(4.0);
         var quality=gateGallery==0||gateGallery==4?VisualQuality.HIGH:
                 gateGallery==3?VisualQuality.CINEMATIC:VisualQuality.LOW;
@@ -1190,10 +1204,8 @@ public final class RenderedClientSmoke {
 
     /** Isolated display of explicit local ornament masks; not equipped item gameplay. */
     private void renderEquipmentGallery(RenderLevelStageEvent event){
-        Vec3 forward=mc.player.getLookAngle().normalize();
-        Vec3 right=forward.cross(new Vec3(0,1,0)).normalize();
-        if(right.lengthSqr()<.5)right=new Vec3(1,0,0);
-        Vec3 up=right.cross(forward).normalize();
+        var basis=galleryBasis();
+        Vec3 forward=basis.forward(),right=basis.right(),up=basis.up();
         Vec3 center=forward.scale(3.3);
         if(equipmentGallery==2){renderEquipmentUvSweep(event,forward,right,up,center);return;}
         var quality=equipmentGallery==0?VisualQuality.LOW:VisualQuality.CINEMATIC;
@@ -1309,21 +1321,29 @@ public final class RenderedClientSmoke {
                     passed.add("actual "+name+" synchronized Crimson palette");
                 }
                 if (name.startsWith("fx_gallery_")) {
+                    // Keep the exact failed framebuffer, not only a stack trace.
+                    // This is especially important for shader tone mapping and
+                    // late-stage buffer compatibility investigations.
+                    image.writeToFile(output.resolve("diagnostic-"+name+".png"));
                     check(galleryCounts != null && galleryCounts.core()==4
                                     && galleryCounts.total()==2*galleryQuality.beamQuads(),
                             "Shared renderer did not submit the mandatory cores and expected quality layers");
                     int redPixels=0,cyanPixels=0;
+                    int[] redByBand=new int[3],cyanByBand=new int[3];
                     for(int y=image.getHeight()/5;y<image.getHeight()*4/5;y+=2)
                         for(int x=image.getWidth()/5;x<image.getWidth()*4/5;x+=2) {
                             int rgba=image.getPixelRGBA(x,y);
                             int r=rgba&255,g=rgba>>8&255,b=rgba>>16&255;
-                            if(r>160 && r>g+55 && r>b+55)redPixels++;
-                            if(b>140 && g>110 && r+45<b && r+45<g)cyanPixels++;
+                            int band=Math.min(2,3*y/image.getHeight());
+                            if(r>160 && r>g+55 && r>b+55){redPixels++;redByBand[band]++;}
+                            if(b>140 && g>110 && r+45<b && r+45<g){cyanPixels++;cyanByBand[band]++;}
                         }
+                    LOG.info("Effect gallery {}: {} quads, red pixels {} bands {}, cyan pixels {} bands {}, camera {}",
+                            galleryQuality,galleryCounts.total(),redPixels,java.util.Arrays.toString(redByBand),
+                            cyanPixels,java.util.Arrays.toString(cyanByBand),galleryBasis());
                     check(redPixels>20 && cyanPixels>20,
                             "Effect gallery missing red/cyan pixels: red="+redPixels+" cyan="+cyanPixels);
-                    LOG.info("Effect gallery {}: {} quads, red pixels {}, cyan pixels {}",
-                            galleryQuality,galleryCounts.total(),redPixels,cyanPixels);
+                    Files.deleteIfExists(output.resolve("diagnostic-"+name+".png"));
                 }
                 if(name.startsWith("fx_animation_")) {
                     check(animationGalleryProgress>=0 && animationGalleryQuads==17,

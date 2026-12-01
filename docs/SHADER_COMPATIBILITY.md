@@ -65,3 +65,15 @@ separate shader-active evidence. Photon is a second matrix target. For
 human RTX 3070 testing, start at High, 12 chunks, medium volumetrics,
 2048 shadow resolution and motion blur/DOF off; these are proposed settings,
 not an FPS prediction. No production shader lock or active profile change.
+
+### Initial candidate audit finding
+
+All four original artifacts passed published size and digest verification in
+run 46585428562. The actual Iris 1.8.12 JAR declares an internal Minecraft
+range `[1.21,1.21.1)` even though the release page advertises 1.21.1.
+That range excludes the exact target, so file identity is not treated as
+proof of compatibility. The read-only alternate release audit now inspects
+Iris 1.8.8, 1.8.7 and 1.8.6, their exact required Sodium version IDs and
+actual JAR descriptors/API signatures. No modified mod descriptors or
+loader dependency bypasses are used. The final launch pin will require
+compatible metadata and an actual standard NeoForge startup result.

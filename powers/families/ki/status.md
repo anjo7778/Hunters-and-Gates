@@ -118,3 +118,22 @@ counts are component evidence; the 12 inherited formation cases are not a
 dedicated workload acceptance for this family. New Chakra/Poison probe frames
 were inspected and are linked through their research records. No complete
 family, physical keyboard/guard or release-promotion claim is made.
+
+## Consumed native fixture follow-up
+
+Merged the lead's tested `beda457872f5172efd45f3ff0b3fde0ff287a98b` and
+`8a99f26be466469a971a1b008c3d837133213330` contract clarification unchanged.
+Controlled contact placement now uses the approved preparation/final-cast
+hooks; capture remains observation only and cannot fabricate readiness, reset
+cadence or change payment. Short close-frame evidence uses the lead's native
+`armCasterFrameCapture` interface, without a separate camera or proxy renderer.
+Combined source verification is in progress. This delivery provides fixture
+support; it does not deliver the remaining advanced reaction/profile/recovery
+or Authority systems.
+
+The combined working source now passes 200 JVM and 443 full native tests after
+consuming the approved fixture update. All twelve player milestone journeys
+remain green. Ground Grapple's native NPC may make ordinary native weapon hits
+while holding contact; the probe validates its real restraint/lease separately
+from the player-only no-free-spell-damage assertion. Exact-source absent-Society
+and rendered checks for this follow-up remain pending its hosted run.

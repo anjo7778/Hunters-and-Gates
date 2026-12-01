@@ -7,11 +7,13 @@ import com.huntersandgates.test.extensions.FamilyGameTestProbe;
 public final class KiNativeProbe implements FamilyGameTestProbe {
     public String familyId() { return "ki"; }
     public boolean supports(PowerCatalog.Ability ability) { return ability.id().equals("ki_focused_lance") || ability.id().equals("ki_spiral_wave") || ability.id().equals("ki_pressure_ring"); }
-    public Object capture(Context context) {
+    private void placeContact(Context context) {
         if (context.ability().id().equals("ki_pressure_ring"))
             context.target().setPos(context.actor().position().add(0, 0, 3));
-        return context.target().getHealth();
     }
+    public void beforePreparation(Context context) { placeContact(context); }
+    public void beforeCast(Context context) { placeContact(context); }
+    public Object capture(Context context) { return context.target().getHealth(); }
     public int maximumObservationTicks(PowerCatalog.Ability ability) { return ability.id().equals("ki_focused_lance") ? 18 : 20; }
     public void verify(Context context, Object before) {
         if (context.ability().id().equals("ki_pressure_ring")) {

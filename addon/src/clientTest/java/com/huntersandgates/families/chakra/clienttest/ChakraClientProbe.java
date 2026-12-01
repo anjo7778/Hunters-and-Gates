@@ -12,21 +12,14 @@ public final class ChakraClientProbe implements FamilyClientProbe {
     private boolean drawn;
     private UUID victim;
     private float health;
-    private boolean closeCapture,cameraInstalled;
+    private boolean closeCaptured;
     public String familyId() { return "chakra"; }
     public boolean supports(PowerCatalog.Ability ability) {
         return ability.id().equals("chakra_thread_net") || ability.id().equals("chakra_lattice")
                 || ability.id().equals("chakra_spiral_palm") || ability.id().equals("chakra_clone");
     }
     public void beforeCast(Host host, PowerCatalog.Ability ability) {
-        host.action("install scoped native Chakra capture camera", () -> {
-            if(cameraInstalled)return;
-            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,false,
-                    net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent.class,
-                    event -> {if(closeCapture)event.setDistance(5.5f);});
-            cameraInstalled=true;
-        });
-        host.action("reset Chakra renderer observation", () -> drawn = false);
+        host.action("reset Chakra renderer observation", () -> {drawn = false;closeCaptured=false;});
         if (ability.id().equals("chakra_spiral_palm")) {
             host.serverAction("position an actual hostile within native palm contact", player -> {
                 var targets = PowerTargets.hostiles(player, 8, 1);
@@ -39,6 +32,12 @@ public final class ChakraClientProbe implements FamilyClientProbe {
         }
         host.observeFrames(event -> drawn |= FamilyRenderAudit.inFrame(ability.id(),
                 ability.id().equals("chakra_clone") ? "owner_image" : ability.id().equals("chakra_spiral_palm") ? "chakra_palm" : "chakra_threads"));
+        String geometry=ability.id().equals("chakra_clone")?"owner_image":ability.id().equals("chakra_spiral_palm")?"chakra_palm":"chakra_threads";
+        host.armCasterFrameCapture("probe_"+ability.id()+"_close",ability.id(),
+                ()->FamilyRenderAudit.inFrame(ability.id(),geometry),()->{
+                    closeCaptured=true;
+                    return java.util.Map.of("actor","player","source",ability.id(),"family","chakra","geometry",geometry);
+                });
     }
     public void plan(Host host, PowerCatalog.Ability ability) {
         host.await("observe actual Chakra geometry", () -> drawn);
@@ -69,8 +68,7 @@ public final class ChakraClientProbe implements FamilyClientProbe {
                         "The visible strands are backed by one paid native control lease");
             });
         }
-        if(!ability.id().equals("chakra_clone"))host.action("use native close Chakra view",()->closeCapture=true);
+        host.await("native close Chakra framebuffer saved",()->closeCaptured);
         host.capture("probe_" + ability.id() + "_active", ability.id(), -1, 0);
-        host.action("release scoped Chakra camera",()->closeCapture=false);
     }
 }

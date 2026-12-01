@@ -6,18 +6,11 @@ import com.huntersandgates.test.client.extensions.FamilyClientProbe;
 import net.minecraft.world.phys.Vec3;
 public final class SuperStrengthClientProbe implements FamilyClientProbe {
     private boolean drawn;
-    private boolean closeCapture,cameraInstalled;
+    private boolean closeCaptured;
     public String familyId(){return "super_strength";}
     public boolean supports(PowerCatalog.Ability ability){return ability.id().equals("super_strength_ground_grapple");}
     public void beforeCast(Host host,PowerCatalog.Ability ability){
-        host.action("install scoped native contact capture camera",()->{
-            if(cameraInstalled)return;
-            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST,false,
-                    net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent.class,
-                    event->{if(closeCapture)event.setDistance(5.5f);});
-            cameraInstalled=true;
-        });
-        host.action("reset grounded grip observations",()->drawn=false);
+        host.action("reset grounded grip observations",()->{drawn=false;closeCaptured=false;});
         host.serverAction("prepare actual close physical contact",player->{
             var targets=PowerTargets.hostiles(player,8,1);
             host.check(!targets.isEmpty(),"Ground Grapple has a real eligible hostile fixture");
@@ -26,6 +19,11 @@ public final class SuperStrengthClientProbe implements FamilyClientProbe {
             targets.getFirst().setDeltaMovement(Vec3.ZERO);
         });
         host.observeFrames(event->drawn|=FamilyRenderAudit.inFrame(ability.id(),"ground_grip"));
+        host.armCasterFrameCapture("probe_super_strength_ground_grapple_close",ability.id(),
+                ()->FamilyRenderAudit.inFrame(ability.id(),"ground_grip"),()->{
+                    closeCaptured=true;
+                    return java.util.Map.of("actor","player","source",ability.id(),"family","super_strength","geometry","ground_grip");
+                });
     }
     public void plan(Host host,PowerCatalog.Ability ability){
         host.await("observe actual physical brace geometry",()->drawn);
@@ -34,8 +32,7 @@ public final class SuperStrengthClientProbe implements FamilyClientProbe {
             var grips=player.serverLevel().getEntitiesOfClass(GroundGrip.class,player.getBoundingBox().inflate(8),g->g.ownedBy(player));
             host.check(grips.size()==1&&grips.getFirst().leaseValid()&&grips.getFirst().holding(),"The visible hold has one canonical native restraint owner");
         });
-        host.action("use native close contact view",()->closeCapture=true);
+        host.await("native close contact framebuffer saved",()->closeCaptured);
         host.capture("probe_super_strength_ground_grapple_contact",ability.id(),-1,0);
-        host.action("release scoped contact camera",()->closeCapture=false);
     }
 }

@@ -11,11 +11,13 @@ public final class ChakraNativeProbe implements FamilyGameTestProbe {
         return ability.id().equals("chakra_thread_net") || ability.id().equals("chakra_lattice")
                 || ability.id().equals("chakra_spiral_palm") || ability.id().equals("chakra_clone");
     }
-    public Object capture(Context context) {
+    private void placeContact(Context context) {
         if (context.ability().id().equals("chakra_spiral_palm"))
             context.target().setPos(context.actor().position().add(0, 0, 3));
-        return context.target().getHealth();
     }
+    public void beforePreparation(Context context) { placeContact(context); }
+    public void beforeCast(Context context) { placeContact(context); }
+    public Object capture(Context context) { return context.target().getHealth(); }
     public int maximumObservationTicks(PowerCatalog.Ability ability) { return 10; }
     public void verify(Context context, Object before) {
         if (context.ability().id().equals("chakra_clone")) {

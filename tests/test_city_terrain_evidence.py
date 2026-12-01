@@ -102,6 +102,24 @@ def synthetic_world(label, survey):
               for index, target in enumerate(manifest)}
     ordered = manifest if label == "forward" else list(reversed(manifest))
     events = [{**target, "sequence": index, "kind": "city"} for index, target in enumerate(ordered, 1)]
+    readbacks = {}
+    for index, target in enumerate(manifest, 1):
+        key = f"{target['chunk_x']},{target['chunk_z']}"
+        sample = chunks[key]
+        readback = {**target, "read_index": index, "stage": "complete",
+                    "previous_world_class": "net.minecraft.server.level.WorldGenRegion" if index == 1 else "net.minecraft.server.level.ServerLevel",
+                    "previous_world_matches_level": True, "reacquired_information_same": True, "reacquired_provider_same": True,
+                    "before_read_world_class": "net.minecraft.server.level.ServerLevel", "before_read_is_actual_level": True,
+                    "after_read_world_class": "net.minecraft.server.level.ServerLevel", "after_read_is_actual_level": True,
+                    "after_metadata_world_class": "net.minecraft.server.level.ServerLevel", "after_metadata_is_actual_level": True,
+                    "native_city": sample["native_city"], "native_building": sample["native_building"],
+                    "native_ground_y": sample["ground_y"], "native_floors": sample["floors"],
+                    "native_ruin_level": sample["ruin_level"], "native_explosions": sample["explosions"], "recorded_event_kind": "city"}
+        if index == 1:
+            # Context diagnostics may differ across worlds; only the actual
+            # target metadata and physical snapshots are equality evidence.
+            readback["previous_region_center"] = [ordered[-1]["chunk_x"], ordered[-1]["chunk_z"]]
+        readbacks[key] = readback
     keys = list(chunks)
     representatives = {f"regional_{ordinal}": {"country_id": 0, "city_id": ordinal,
                         "building": keys[(ordinal - 1) * 49], "street": keys[(ordinal - 1) * 49 + 1]}
@@ -122,7 +140,7 @@ def synthetic_world(label, survey):
                           "previous_world_plan_removed": label == "reverse", "own_plan_removed_after_close": True},
             "native_observations": {"unique_chunks": 98, "duplicates": 0,
                                     "first_site_order": [1, 2] if label == "forward" else [2, 1], "events": events},
-            "chunks": chunks, "representatives": representatives}
+            "chunks": chunks, "metadata_readback": readbacks, "representatives": representatives}
 
 
 def synthetic_report(png, colors):
@@ -343,6 +361,63 @@ class CityTerrainEvidenceTests(unittest.TestCase):
     def test_rejects_false_native_discovery_order(self):
         self.report["worlds"][1]["native_observations"]["first_site_order"] = [1, 2]
         self.reject("regional discovery order")
+
+    def test_rejects_missing_or_extra_metadata_readback(self):
+        original = deepcopy(self.report)
+        for extra in (False, True):
+            with self.subTest(extra=extra):
+                self.report = deepcopy(original)
+                reads = self.report["worlds"][0]["metadata_readback"]
+                if extra:
+                    reads["0,0"] = deepcopy(next(iter(reads.values())))
+                else:
+                    reads.pop(next(iter(reads)))
+                self.reject("exactly the 98 target coordinates")
+
+    def test_rejects_unrebound_or_replaced_metadata_context(self):
+        original = deepcopy(self.report)
+        guards = ("previous_world_matches_level", "reacquired_information_same", "reacquired_provider_same",
+                  "before_read_is_actual_level", "after_read_is_actual_level", "after_metadata_is_actual_level")
+        classes = ("before_read_world_class", "after_read_world_class", "after_metadata_world_class")
+        for field, value in [(field, False) for field in guards] + [(field, "net.minecraft.server.level.WorldGenRegion") for field in classes]:
+            with self.subTest(field=field):
+                self.report = deepcopy(original)
+                next(iter(self.report["worlds"][0]["metadata_readback"].values()))[field] = value
+                self.reject("Native metadata readback")
+
+    def test_rejects_partial_or_failed_metadata_extraction(self):
+        original = deepcopy(self.report)
+        for field, value in (("stage", "extract_metadata"), ("error", "synthetic extraction failure"),
+                             ("native_city", None), ("native_ground_y", None)):
+            with self.subTest(field=field):
+                self.report = deepcopy(original)
+                next(iter(self.report["worlds"][0]["metadata_readback"].values()))[field] = value
+                self.reject("Native metadata readback")
+
+    def test_rejects_missing_explicit_null_street_metadata(self):
+        street = next(read for read in self.report["worlds"][0]["metadata_readback"].values() if read["native_building"] is None)
+        del street["native_building"]
+        self.reject("Native metadata readback")
+
+    def test_rejects_forged_metadata_readback_identity_and_region(self):
+        original = deepcopy(self.report)
+        for field, value in (("read_index", 2), ("country_id", True), ("chunk_x", 125000),
+                             ("previous_world_class", "other.World"), ("previous_region_center", [0, 1875001]),
+                             ("previous_region_center", [False, 0])):
+            with self.subTest(field=field, value=value):
+                self.report = deepcopy(original)
+                next(iter(self.report["worlds"][0]["metadata_readback"].values()))[field] = value
+                self.reject("Native metadata readback")
+
+    def test_rejects_metadata_readback_disconnected_from_events_or_samples(self):
+        original = deepcopy(self.report)
+        for field, value in (("native_city", False), ("native_building", "forged_building"), ("native_floors", 3),
+                             ("native_ground_y", 77), ("native_ruin_level", 0), ("native_explosions", 1),
+                             ("recorded_event_kind", "outside")):
+            with self.subTest(field=field):
+                self.report = deepcopy(original)
+                next(iter(self.report["worlds"][0]["metadata_readback"].values()))[field] = value
+                self.reject("Native metadata readback")
 
     def test_rejects_partial_height_hash(self):
         self.first_chunk()["min_y"] = 0

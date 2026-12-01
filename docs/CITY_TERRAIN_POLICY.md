@@ -206,6 +206,45 @@ differences. Its successful exit means the diagnostic was captured and compared;
 it never grants city-audit acceptance. Hosted control evidence is collected
 separately from the unchanged strict rendered city gate.
 
+### Repeated hosted evidence and native metadata context
+
+[Run 46686454428](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46686454428)
+tested merge `71338bea43bfa19f9dc47cb76d978729184a58c2`, with the same source tree
+as head `4a5b0f506a9833772617f9b8271acd398ee63eca`. Source/native regression,
+seed-9 save/rejoin and ordinary rendered gameplay passed. The repaired projectile
+fixture preserved its real render gates and proved target damage for all 25
+projectile gallery cases; the complete client run recorded 2,204 checks and 276
+original screenshots. The separate active-pack compatibility run passed against
+the released alpha.2 artifact. These are distinct from the failed city-order gates.
+
+Seed 3 again completed both worlds and all 196 FULL requests/scans. City plans,
+native identities/grades/floors and all four initial/final public feature records
+matched, but every full-height hash/count map differed. Differences reached real
+building materials, including glass/vegetation and terracotta/rooted-dirt count
+changes. The separate hosted city-disabled control also differed in 97 of 98
+chunks, with 61 differing block IDs and matching raw height/feature inputs. This
+control remains diagnostic evidence.
+
+Seed 23 generated all 98 forward targets, then stopped at scan 68: its recorded
+city-generation event disagreed with later native metadata at `(1,-167)`.
+The failing snapshot was not stored, and no reverse world started. The native
+public information object retains a provider whose fallback world is updated by
+generation calls. Reusing that object directly after generation can therefore
+read against an old `WorldGenRegion`; native structure avoidance is sensitive to
+the supplied world and available references. The first report does not establish
+that this caused the mismatch.
+
+The subsequent fixture correction reacquires information through
+`getLostInfo(actualServerLevel)` for each post-FULL metadata query, verifies the
+same information/provider identity, and checks the actual ServerLevel before and
+after the complete metadata extraction. An immutable result prevents later lazy
+metadata access outside those checks. A bounded per-target readback record is
+published before the event assertion, including a failing target. These checks
+detect observed context changes; they do not make the native provider atomic or
+reconstruct unavailable structure decisions. The event, physical-block and exact
+cross-world comparisons remain unchanged. Reproduction on the same seed is
+required before treating the query correction as resolving its earlier failure.
+
 Nine sampled points can miss narrow rivers, ridges and caves. Raw-noise cut/fill
 estimates do not measure actual earthwork volumes. Complete foundation support,
 shorelines, slopes, native structure conflicts and adjacent terrain smoothing

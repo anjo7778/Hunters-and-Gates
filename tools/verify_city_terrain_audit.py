@@ -129,6 +129,40 @@ def _street(sample):
             and sample["clear_paved_columns"] >= 96 and sample["through_paved_lines"] >= 1)
 
 
+def _metadata_readback(value, target, index, sample, event_kind):
+    readback = mapping(value, "Native metadata readback")
+    require(all(type(readback.get(key)) is int and readback[key] == value for key, value in target.items())
+            and type(readback.get("read_index")) is int and readback["read_index"] == index,
+            "Native metadata readback changed its target identity or canonical scan index.")
+    require(readback.get("stage") == "complete" and "error" not in readback,
+            "Native metadata readback did not complete without an extraction error.")
+    server = "net.minecraft.server.level.ServerLevel"
+    region = "net.minecraft.server.level.WorldGenRegion"
+    previous = readback.get("previous_world_class")
+    require(type(previous) is str and previous in {server, region}, "Native metadata readback has an unknown previous world context.")
+    if previous == region:
+        center = readback.get("previous_region_center")
+        require(type(center) is list and len(center) == 2, "Native metadata readback lacks its previous generation-region center.")
+        for coordinate in center:
+            integer(coordinate, -1_875_000, 1_875_000, "Native metadata readback previous region coordinate")
+    else:
+        require("previous_region_center" not in readback, "Native metadata readback invents a region center for ServerLevel.")
+    for field in ("previous_world_matches_level", "reacquired_information_same", "reacquired_provider_same",
+                  "before_read_is_actual_level", "after_read_is_actual_level", "after_metadata_is_actual_level"):
+        require(readback.get(field) is True, "Native metadata readback did not preserve the actual level/information/provider identity: " + field)
+    for field in ("before_read_world_class", "after_read_world_class", "after_metadata_world_class"):
+        require(readback.get(field) == server, "Native metadata readback used a generation region instead of the actual ServerLevel: " + field)
+    require(type(readback.get("native_city")) is bool and readback["native_city"] == sample["native_city"]
+            and "native_building" in readback
+            and readback.get("native_building") == sample.get("native_building")
+            and readback.get("recorded_event_kind") == event_kind,
+            "Native metadata readback contradicts its recorded generation event or final chunk metadata.")
+    for recorded, actual in (("native_ground_y", "ground_y"), ("native_floors", "floors"),
+                             ("native_ruin_level", "ruin_level"), ("native_explosions", "explosions")):
+        require(type(readback.get(recorded)) is int and readback[recorded] == sample[actual],
+                "Native metadata readback differs from the complete extracted chunk metadata: " + recorded)
+
+
 def _world(value, label, seed):
     world = mapping(value, label + " world")
     require(world.get("label") == label and type(world.get("seed")) is int and world["seed"] == seed
@@ -221,9 +255,12 @@ def _world(value, label, seed):
             "Actual native regional discovery order was not reversed.")
     chunks = mapping(world.get("chunks"), "Actual generated chunks")
     require(set(chunks) == set(target_map), "Actual full-height chunk samples do not cover the exact manifest.")
-    for key, target in target_map.items():
+    readbacks = mapping(world.get("metadata_readback"), "Native metadata readback")
+    require(set(readbacks) == set(target_map), "Native metadata readback must cover exactly the 98 target coordinates.")
+    for index, (key, target) in enumerate(target_map.items(), 1):
         sample = _chunk(chunks[key], target)
         require(kinds[key] == ("city" if sample["native_city"] else "outside"), "Native event kind contradicts actual final chunk metadata.")
+        _metadata_readback(readbacks[key], target, index, sample, kinds[key])
     examples = mapping(world.get("representatives"), "Physical regional examples")
     require(set(examples) == {"regional_1", "regional_2"}, "Both selected regional sites need physical examples.")
     for ordinal, city_id in enumerate(selected, 1):

@@ -23,12 +23,14 @@ import mcjty.lostcities.LostCities;
 import mcjty.lostcities.LostCitiesImp;
 import mcjty.lostcities.api.ILostCityInformation;
 import mcjty.lostcities.api.LostCityEvent;
+import mcjty.lostcities.worldgen.IDimensionInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
+import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.biome.FeatureSorter;
@@ -68,10 +70,11 @@ final class CityGenerationOrderProbe {
     private final AtomicLong sequence = new AtomicLong();
     private final AtomicInteger duplicates = new AtomicInteger();
     private final Map<Long, Snapshot> snapshots = new LinkedHashMap<>();
+    private final Map<Long, Map<String, Object>> metadataReadback = new LinkedHashMap<>();
     private final Map<Integer, Representatives> representatives = new LinkedHashMap<>();
     private final Map<Block, Identity> blockIds = new IdentityHashMap<>();
     private ILostCityInformation nativeInformation;
-    private Object nativeProvider;
+    private IDimensionInfo nativeProvider;
     private int scanIndex;
     private int peakTickets;
     private boolean coldVerified;
@@ -242,18 +245,83 @@ final class CityGenerationOrderProbe {
         Target target = manifest.get(scanIndex++);
         ChunkAccess chunk = level.getChunkSource().getChunkNow(target.x(), target.z());
         check(chunk != null, "Retained target unloaded; the scan must not issue a hidden chunk request");
-        var info = nativeInformation.getChunkInfo(target.x(), target.z());
         var generation = observations.get(target.key());
-        check(generation != null && generation.kind().equals(info.isCity() ? "city" : "outside"),
+        NativeMetadata info = readNativeMetadata(target, generation);
+        check(generation != null && generation.kind().equals(info.nativeCity() ? "city" : "outside"),
                 "Native generated-event kind and final chunk metadata disagree at " + target.coordinateKey());
         check(WorldCityServer.cityFactor(level, target.x(), target.z()) == 1, "Scanned target escaped the admitted plan");
-        if (info.isCity()) check(info.getRuinLevel() == -1 && info.getExplosions().isEmpty(), "Modern city contains native ruin/explosion decay");
-        int ground = nativeInformation.getRealHeight(info.getCityLevel());
-        Snapshot sample = scan(chunk, target, info.isCity(), info.getBuildingType(), ground, info.getNumFloors(),
-                info.getRuinLevel(), info.getExplosions().size());
+        if (info.nativeCity()) check(info.ruin() == -1 && info.explosions() == 0, "Modern city contains native ruin/explosion decay");
+        Snapshot sample = scan(chunk, target, info.nativeCity(), info.buildingType(), info.ground(), info.floors(),
+                info.ruin(), info.explosions());
         snapshots.put(target.key(), sample);
         publish();
         return scanIndex == MANIFEST_SIZE;
+    }
+
+    private NativeMetadata readNativeMetadata(Target target, Observation generation) {
+        check(metadataReadback.size() < MANIFEST_SIZE && !metadataReadback.containsKey(target.key()),
+                "Native metadata readback repeated or exceeded the fixed target manifest");
+        Map<String, Object> diagnostic = new LinkedHashMap<>(target.evidence());
+        diagnostic.put("read_index", scanIndex);
+        diagnostic.put("recorded_event_kind", generation == null ? "missing" : generation.kind());
+        diagnostic.put("stage", "reacquire");
+        try {
+            var previousWorld = nativeProvider.getWorld();
+            diagnostic.put("previous_world_class", previousWorld == null ? "null" : previousWorld.getClass().getName());
+            diagnostic.put("previous_world_matches_level", previousWorld != null && previousWorld.getLevel() == level);
+            if (previousWorld instanceof WorldGenRegion region) {
+                diagnostic.put("previous_region_center", List.of(region.getCenter().x, region.getCenter().z));
+            }
+            // The public API rebinds its provider to this ServerLevel. Reusing the
+            // information object directly can otherwise retain a generation region.
+            var rebound = LostCities.lostCitiesImp.getLostInfo(level);
+            var provider = rebound instanceof LostCitiesImp.LostCityInformation implementation ? implementation.dimensionInfo() : null;
+            diagnostic.put("reacquired_information_same", rebound == nativeInformation);
+            diagnostic.put("reacquired_provider_same", provider == nativeProvider);
+            diagnostic.put("stage", "check_native_identity");
+            check(rebound == nativeInformation && provider == nativeProvider,
+                    "Post-generation metadata reacquisition changed the native information or provider identity");
+            check(previousWorld != null && previousWorld.getLevel() == level,
+                    "Previous native metadata context belongs to another world");
+
+            diagnostic.put("stage", "get_chunk_info");
+            var before = provider.getWorld();
+            diagnostic.put("before_read_world_class", before == null ? "null" : before.getClass().getName());
+            diagnostic.put("before_read_is_actual_level", before == level);
+            check(before == level, "Native metadata read did not bind the actual ServerLevel before getChunkInfo");
+            var info = rebound.getChunkInfo(target.x(), target.z());
+            var after = provider.getWorld();
+            diagnostic.put("after_read_world_class", after == null ? "null" : after.getClass().getName());
+            diagnostic.put("after_read_is_actual_level", after == level);
+            check(after == level, "Native metadata context changed during getChunkInfo");
+
+            diagnostic.put("stage", "extract_metadata");
+            boolean city = info.isCity();
+            String building = info.getBuildingType();
+            diagnostic.put("native_city", city);
+            diagnostic.put("native_building", building);
+            int ground = rebound.getRealHeight(info.getCityLevel());
+            int floors = info.getNumFloors(), ruin = info.getRuinLevel(), explosions = info.getExplosions().size();
+            diagnostic.put("native_ground_y", ground); diagnostic.put("native_floors", floors);
+            diagnostic.put("native_ruin_level", ruin); diagnostic.put("native_explosions", explosions);
+            // Lazy metadata such as the damage area can also consult the provider.
+            // These checks detect context changes; they do not claim atomicity.
+            var afterMetadata = provider.getWorld();
+            diagnostic.put("after_metadata_world_class", afterMetadata == null ? "null" : afterMetadata.getClass().getName());
+            diagnostic.put("after_metadata_is_actual_level", afterMetadata == level);
+            check(afterMetadata == level, "Native metadata context changed during complete metadata extraction");
+            diagnostic.put("stage", "complete");
+            return new NativeMetadata(city, building, ground, floors, ruin, explosions);
+        } catch (RuntimeException | Error error) {
+            String message = error.getClass().getName() + ": " + String.valueOf(error.getMessage());
+            diagnostic.put("error", message.substring(0, Math.min(512, message.length())));
+            throw error;
+        } finally {
+            // Publish even a failing target before the event-kind assertion or
+            // exception escapes. Keep context diagnostics outside block equality.
+            metadataReadback.put(target.key(), Collections.unmodifiableMap(new LinkedHashMap<>(diagnostic)));
+            publish();
+        }
     }
 
     void finish(ServerPlayer player) {
@@ -264,6 +332,7 @@ final class CityGenerationOrderProbe {
         publish();
         check(featurePipeline.equals(featurePipelineAtFinish), "Public biome/feature index inputs changed during the city audit");
         check(requested.size() == MANIFEST_SIZE && snapshots.size() == MANIFEST_SIZE, "Comparison manifest was not completely generated and scanned");
+        check(metadataReadback.keySet().equals(watched.keySet()), "Native metadata readback does not cover the exact target manifest");
         check(observations.keySet().equals(watched.keySet()) && duplicates.get() == 0, "Actual native generation set differs from the exact watched manifest");
         var expectedOrder = new ArrayList<>(selectedSiteIds);
         if (label.equals("reverse")) Collections.reverse(expectedOrder);
@@ -478,6 +547,12 @@ final class CityGenerationOrderProbe {
         Map<String, Object> chunks = new LinkedHashMap<>();
         snapshots.values().forEach(sample -> chunks.put(sample.target().coordinateKey(), sample.evidence()));
         data.put("chunks", Map.copyOf(chunks));
+        Map<String, Object> readback = new LinkedHashMap<>();
+        for (Target target : manifest) {
+            Map<String, Object> entry = metadataReadback.get(target.key());
+            if (entry != null) readback.put(target.coordinateKey(), entry);
+        }
+        data.put("metadata_readback", Map.copyOf(readback));
         Map<String, Object> examples = new LinkedHashMap<>();
         for (int ordinal = 0; ordinal < selectedSiteIds.size(); ordinal++) {
             int cityId = selectedSiteIds.get(ordinal);
@@ -516,6 +591,7 @@ final class CityGenerationOrderProbe {
         }
     }
     private record Representatives(Snapshot building, Snapshot street) {}
+    private record NativeMetadata(boolean nativeCity, String buildingType, int ground, int floors, int ruin, int explosions) {}
     private record Snapshot(Target target, int minY, int maxY, boolean nativeCity, String buildingType, int ground, int floors,
                             int ruin, int explosions, String hash, Map<String, Integer> counts, Map<String, Integer> aboveCounts,
                             int aboveManufactured, int aboveGlass, int aboveHeightSpan, int pavedColumns, int clearColumns,

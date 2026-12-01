@@ -230,3 +230,19 @@ actual opaque-wall occlusion, then restoration. No private names, hidden
 rank, entry or dungeon logic is consulted. Real Omega and stability still
 require a disclosed authoritative provider field, not a purple texture.
 The expanded candidate is not yet verified. No managed profile is changed.
+
+### Expanded portal preflight correction
+
+Run 46673040464 passed the focused donor audit but its plain JVM unit job
+failed to compile NativePortalFitTest, because the standalone geometry tests
+intentionally do not include Minecraft classes. The fit now uses the existing
+pure EffectMesh.Point kernel; only the native adapter converts Vec3 inputs
+and output coordinates at the renderer boundary. No fit thresholds, frame
+checks or provider state rules are relaxed. The exact audit confirms that
+DatapackGateEntity extends Portal1Entity and that a separate
+DatapackGateRenderer class is absent in the pinned SLR artifact. The
+allowlist and independent evidence verifier therefore no longer accept
+that nonexistent renderer. Focused GateOpener/registry call-site audit is
+expanded to identify the real registered datapack entity. Native tests
+still must execute the real registered portal variants; a passing audit or
+unit job cannot substitute for the full rendered-client result.

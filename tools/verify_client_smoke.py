@@ -96,7 +96,7 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
             raise ValueError("Blank or inconsistent framebuffer capture.")
     native_portals={"native_red_gate":("net.solocraft.entity.RedGateEntity",{"net.solocraft.client.renderer.RedGateRenderer"}),
                     "native_portal1":("net.solocraft.entity.Portal1Entity",{"net.solocraft.client.renderer.Portal1Renderer"}),
-                    "native_datapack_gate":("net.solocraft.entity.DatapackGateEntity",{"net.solocraft.client.renderer.Portal1Renderer","net.solocraft.client.renderer.DatapackGateRenderer"})}
+                    "native_datapack_gate":("net.solocraft.entity.DatapackGateEntity",{"net.solocraft.client.renderer.Portal1Renderer"})}
     receipts=result.get("native_portal_receipts",{})
     if set(receipts)!={name+"_high" for name in native_portals}:
         raise ValueError("Missing native portal model and pixel receipts.")

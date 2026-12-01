@@ -7,7 +7,8 @@ class NativeGateWorldPolicyTest {
         assertTrue(NativeGateWorldPolicy.reviewedPair(NativeGateWorldPolicy.ENTITY,NativeGateWorldPolicy.RENDERER));
         assertTrue(NativeGateWorldPolicy.reviewedPair(NativeGateWorldPolicy.ORDINARY,NativeGateWorldPolicy.PORTAL_RENDERER));
         assertTrue(NativeGateWorldPolicy.reviewedPair(NativeGateWorldPolicy.DATAPACK,NativeGateWorldPolicy.PORTAL_RENDERER));
-        assertTrue(NativeGateWorldPolicy.reviewedPair(NativeGateWorldPolicy.DATAPACK,NativeGateWorldPolicy.DATAPACK_RENDERER));
+        assertFalse(NativeGateWorldPolicy.reviewedPair(NativeGateWorldPolicy.DATAPACK,
+                "net.solocraft.client.renderer.DatapackGateRenderer"));
         assertFalse(NativeGateWorldPolicy.reviewedPair(NativeGateWorldPolicy.DATAPACK,NativeGateWorldPolicy.RENDERER));
         assertFalse(NativeGateWorldPolicy.reviewedPair(NativeGateWorldPolicy.ENTITY,"custom.Renderer"));
         assertFalse(NativeGateWorldPolicy.reviewedPair(null,null));

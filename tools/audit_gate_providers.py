@@ -20,7 +20,8 @@ FOCUSED={
              "net.solocraft.client.renderer.RedGateRenderer","net.solocraft.guild.GuildGateHelper",
              "net.solocraft.entity.Portal1Entity","net.solocraft.client.renderer.Portal1Renderer",
              "net.solocraft.client.renderer.DatapackGateRenderer","net.solocraft.init.SololevelingModEntities"),
-    1679201:("fr.saruki.slrdungeons.compat.solocraft.GateAppearance",),
+    1679201:("fr.saruki.slrdungeons.compat.solocraft.GateAppearance",
+             "fr.saruki.slrdungeons.compat.solocraft.GateOpener"),
     1686831:("com.nexshey.huntersociety.client.GateEntryScreen","com.nexshey.huntersociety.gate.GateEntryManager"),
     GECKOLIB_PROJECT:("software.bernie.geckolib.event.GeoRenderEvent$Entity$Post",
                       "software.bernie.geckolib.renderer.GeoEntityRenderer",
@@ -69,7 +70,7 @@ def focused(root):
             selected=[]
             lines=code.splitlines()
             for i,line in enumerate(lines):
-                if re.search(r"// String (?:gate[A-Za-z]+|rank[A-Za-z]*|redGate|isRed|break[A-Za-z]*|remaining[A-Za-z]*|[Ee]ntry[A-Za-z]*)\\b|// (?:Method|InterfaceMethod) .*?(?:getCustomName|setCustomName|getName|setCustomNameVisible|setTexture|setGate|setRank|isInvisible|setInvisible|getGuiGraphics|postRender|renderFinal|actuallyRender|firePostRenderEvent)",line):
+                if re.search(r"// String (?:gate[A-Za-z]+|rank[A-Za-z]*|redGate|isRed|break[A-Za-z]*|remaining[A-Za-z]*|[Ee]ntry[A-Za-z]*)\b|// (?:Method|InterfaceMethod) .*?(?:getCustomName|setCustomName|getName|setCustomNameVisible|setTexture|setGate|setRank|isInvisible|setInvisible|getGuiGraphics|postRender|renderFinal|actuallyRender|firePostRenderEvent)|// (?:Field|Method|InterfaceMethod) .*?(?:DatapackGateEntity|EntityType|DeferredHolder|DatapackDungeonEntities)",line):
                     selected.extend(lines[max(0,i-2):i+3])
             results.append({"class":cls,"present":True,"declarations":declarations[:18000],
                             "focused_callsites":list(dict.fromkeys(s.strip()[:500] for s in selected))[:180]})

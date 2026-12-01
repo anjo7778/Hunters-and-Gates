@@ -10,7 +10,6 @@ public final class NativeGateWorldPolicy {
     public static final String ORDINARY="net.solocraft.entity.Portal1Entity";
     public static final String DATAPACK="net.solocraft.entity.DatapackGateEntity";
     public static final String PORTAL_RENDERER="net.solocraft.client.renderer.Portal1Renderer";
-    public static final String DATAPACK_RENDERER="net.solocraft.client.renderer.DatapackGateRenderer";
     public static final int MAX_GATES=16;
     public static final double MAX_DISTANCE=24;
     private NativeGateWorldPolicy(){}
@@ -18,7 +17,7 @@ public final class NativeGateWorldPolicy {
     public static boolean reviewedPair(String entity,String renderer){
         return ENTITY.equals(entity)&&RENDERER.equals(renderer)
                 ||ORDINARY.equals(entity)&&PORTAL_RENDERER.equals(renderer)
-                ||DATAPACK.equals(entity)&&(PORTAL_RENDERER.equals(renderer)||DATAPACK_RENDERER.equals(renderer));
+                ||DATAPACK.equals(entity)&&PORTAL_RENDERER.equals(renderer);
     }
     public static boolean eligible(String entity,String renderer,boolean visible,double distanceSquared){
         return reviewedPair(entity,renderer)&&visible

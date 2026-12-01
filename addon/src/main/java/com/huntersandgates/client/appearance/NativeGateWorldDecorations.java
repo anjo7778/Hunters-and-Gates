@@ -71,6 +71,10 @@ public final class NativeGateWorldDecorations {
         return renderer.getTextureLocation(renderer.getAnimatable());
     }
 
+    private static Vec3 vec(com.huntersandgates.appearance.EffectMesh.Point point){
+        return new Vec3(point.x(),point.y(),point.z());
+    }
+
     @SubscribeEvent public static void frameStart(RenderFrameEvent.Pre event){
         collecting=false;observed.clear();last=Map.of();lastGeometry=Map.of();
     }
@@ -139,8 +143,8 @@ public final class NativeGateWorldDecorations {
                         var tint=NativePortalTint.tint(candidate.texture());
                         if(fit.isEmpty()||tint.isEmpty())continue;
                         var frame=fit.get();
-                        quads=GateVisualRenderer.nativePortalHalo(event.getPoseStack(),buffers,frame.center(),frame.right(),
-                                frame.up(),frame.halfWidth(),frame.halfHeight(),gate.tickCount+candidate.partial(),
+                        quads=GateVisualRenderer.nativePortalHalo(event.getPoseStack(),buffers,vec(frame.center()),vec(frame.right()),
+                                vec(frame.up()),frame.halfWidth(),frame.halfHeight(),gate.tickCount+candidate.partial(),
                                 quality,candidate.light(),tint.getAsInt());
                         if(quads>0)geometry.put(entry.getKey(),new GeometryReceipt(frame.halfWidth(),frame.halfHeight(),
                                 frame.modelHalfWidth(),frame.modelHalfHeight(),frame.vertices(),tint.getAsInt(),

@@ -188,7 +188,18 @@
       "rarity": "COMMON",
       "status": "prototype_registered",
       "moveset": "vanilla_sword_pending_epic_fight_validation",
-      "effects": []
+      "effects": [],
+      "manufacturing": {
+        "status": "native_recipe_pilot_pending_verification",
+        "preferred": "huntersgates:forgeworks/argentite_sword",
+        "fallback": "huntersgates:argentite_sword",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_d",
+        "tier": 2,
+        "mana": 20,
+        "time_ticks": 100,
+        "metal_count": 2
+      }
     },
     {
       "id": "huntersgates:resonance_crystal",
@@ -205,7 +216,18 @@
       "rarity": "COMMON",
       "status": "prototype_registered",
       "moveset": "vanilla_sword_pending_epic_fight_dagger_validation",
-      "effects": []
+      "effects": [],
+      "manufacturing": {
+        "status": "native_recipe_pilot_pending_verification",
+        "preferred": "huntersgates:forgeworks/argentite_dagger",
+        "fallback": "huntersgates:argentite_dagger",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_d",
+        "tier": 2,
+        "mana": 12,
+        "time_ticks": 70,
+        "metal_count": 1
+      }
     },
     {
       "id": "huntersgates:mithril_sword",

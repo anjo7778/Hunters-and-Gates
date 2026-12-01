@@ -281,7 +281,7 @@ public final class RenderedClientSmoke {
         castWithCapture("gaster_blaster", 3, PowerConstructEntity.BLASTER);
         action("save and disconnect actual singleplayer session", () -> {
             reloading = true;
-            mc.disconnect(new TitleScreen());
+            disconnectTestWorld();
         });
         waitFor("world fully disconnected", () -> mc.player == null && mc.level == null && mc.getSingleplayerServer() == null);
         action("reopen saved test world", () -> mc.createWorldOpenFlows().openWorld(WORLD, () -> fail(new IllegalStateException("Saved client test world did not reopen"))));
@@ -302,7 +302,7 @@ public final class RenderedClientSmoke {
                     "Missing a synchronized construct renderer in actual world frames");
             check(screenshots.size() >= 8, "Missing client frame evidence");
         });
-        action("clean singleplayer shutdown", () -> mc.disconnect(new TitleScreen()));
+        action("clean singleplayer shutdown", this::disconnectTestWorld);
     }
 
     private void prepareFamily(PowerFamily family) {
@@ -349,6 +349,13 @@ public final class RenderedClientSmoke {
         captureKind = kind;
         captureMinimumAge = 0;
         captureAfterFrames = worldFrames + (kind < 0 ? 4 : 0);
+    }
+
+    private void disconnectTestWorld() {
+        // Match vanilla PauseScreen: close the actual transport first.
+        // Minecraft.disconnect alone waits for a server that was never notified.
+        if (mc.level != null) mc.level.disconnect();
+        mc.disconnect(new TitleScreen());
     }
 
     private void prepareArena(ServerPlayer p) {
@@ -489,6 +496,8 @@ public final class RenderedClientSmoke {
                 }
                 LOG.info("Client verification: {}", current.name());
                 stepStart = System.nanoTime();
+                // Retain progress even if a synchronous upstream operation stalls.
+                report("running", null);
                 current.begin().run();
             }
             if (current.done().getAsBoolean()) {

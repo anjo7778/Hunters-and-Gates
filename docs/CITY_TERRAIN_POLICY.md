@@ -8,6 +8,13 @@ The terrain work does not activate the optional city runtime in the managed pack
 The separately released settings update and completed Hunter Society services are
 preserved when this development branch incorporates main.
 
+**Current verification:** the [Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md)
+documents successful strict seed-3/23 comparisons, seed-9 save/rejoin and complete
+original-anchor support on source `f850c51b658d1b273120e8f1888d1b00a6d98e7c`.
+The construction policy and physical evidence close the earlier city-order and
+foundation gaps. Historical results below retain their original failures and
+source-specific conclusions; they are not the current acceptance status.
+
 ## Placement policy
 
 The policy is `sampled_native_grade_v1`, checkpoint policy version 1. It processes
@@ -117,7 +124,8 @@ regional sites: 3, 19, 23, 32, 41 and 50. Seed 3 selects city IDs 5 and 7; seed 
 selects IDs 1 and 3 while also admitting ID 8; seed 23 selects IDs 4 and 5. The
 policy is deliberately conservative: these results do not
 support a claim that most planned sites become physical cities. A broader land
-search and terrain construction remain future Phase 4.1 work.
+search is outside the accepted bounded placement policy. Actual admitted terrain
+construction is now covered by the coordinated policy and its acceptance record.
 
 Normal CI retains eleven native calibration cases: the original seven plus
 seeds 9, 3, 19 and 23 in their rendered configurations. The complete fixed exploration is repeatable
@@ -144,7 +152,7 @@ possible internal scheduler order. Hashes include block registry IDs and exclude
 mutable block-state properties. Automated spectator captures are not human
 physical-input playtests or final visual approval.
 
-### First rendered results and unresolved acceptance
+### Historical first rendered results and unresolved acceptance
 
 The first run tested merge `79e5952ee65f46b978418dd3ccd30df3e40ec9c6`
 ([workflow 46678874392](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46678874392)).

@@ -4,6 +4,10 @@ This is the historical first-generation proof. The subsequent
 [terrain policy and independent-world audit](CITY_TERRAIN_POLICY.md) adds bounded
 placement decisions; the original wet-ground seed below is now a rejection case
 for fresh worlds. Earlier saved schema-1 worlds retain their original placement.
+The later [Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) closes the city
+foundation gates on source `f850c51b658d1b273120e8f1888d1b00a6d98e7c`, with
+original-terrain support, strict seed-3/23 comparisons and seed-9 save/rejoin.
+Nothing in that later result changes what the historical source below tested.
 
 The first optional Phase 4.1 integration has passed actual Minecraft generation
 and same-world save/rejoin. This is a bounded development result for one normal
@@ -124,7 +128,7 @@ CI supplies the exact source identity through `GITHUB_SHA` and uses Xvfb/softwar
 OpenGL. To validate a downloaded artifact, use the verifier from that artifact's
 source with `--evidence /absolute/path --expected-source FULL_COMMIT_SHA`.
 
-## Remaining Phase 4.1 acceptance
+## Remaining acceptance at this historical source
 
 The result proves one fixed-seed world plus reopening that world. It explicitly
 records `generation_order_comparison="not_run"`: the capital can generate during

@@ -56,7 +56,7 @@ With the pinned Lost Cities `1.21-8.4.8` development runtime present, the new-wo
 Countries editor exposes **Physical cities**, defaulting to **Off**. **Use for
 this world** applies both the country configuration and this choice; **Revert
 changes** restores their applied values. The in-game editor has no city-generation
-toggle. The active `0.5.0-alpha.1` pack is unchanged.
+toggle. The active `0.5.0-alpha.3` pack is unchanged.
 
 The creation handoff is scoped to the exact new world path and owner. Before
 initial generation, the server binds the native `huntersgates_modern_v1` profile
@@ -74,16 +74,14 @@ buildings with other mods, or give civilian/transport services physical faciliti
 See [LOST_CITIES_ADAPTER.md](LOST_CITIES_ADAPTER.md) for the reviewed dependency,
 native lifecycle, generation hook and profile limits.
 
-The first optional full-pack CI run and its separate
-[rendered city workflow](../.github/workflows/city-client.yml) passed. The rendered
-fixture exercised actual creation controls, capital and regional building/street
-blocks, outside-footprint denial, screenshots and same-world save/rejoin with
-unchanged sampled block hashes. [PHASE4_CITY_VERIFICATION.md](PHASE4_CITY_VERIFICATION.md)
-identifies the successful source and evidence, the preserved baseline gates and
-the follow-up rerun required after fixture-only accounting/presentation changes.
-This one fixed-seed result does not replace multiple-seed, independent
-generation-order or terrain-suitability acceptance. The implementation remains
-partial Phase 4.1, with the active society pack unchanged.
+The [Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) identifies the tested
+source and downloaded evidence for completed terrain admission, original-anchor
+foundations, native structure avoidance, strict seed-3/23 independent-world
+comparisons and seed-9 real save/rejoin. The saved survey does not run again on
+rejoin. Existing schema-1/2 city worlds retain their prior policies; new opt-in
+schema-3 worlds use coordinated native construction and refuse reuse of failed
+partial generation. The active pack remains unchanged, and later roads, furnishing
+and staffed services retain their own implementation and acceptance work.
 
 ## Autonomous simulation and native emergency integration
 

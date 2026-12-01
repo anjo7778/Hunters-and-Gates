@@ -216,6 +216,12 @@ does not claim to repair an interrupted multi-file save.
 
 ## Validation
 
+The [Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) records the completed
+native and rendered verification of source
+`f850c51b658d1b273120e8f1888d1b00a6d98e7c`, including both strict independent-world
+seeds and real save/rejoin. The mechanisms below describe how those results are
+established and bounded.
+
 Tests cover dependency closure, bounds, strict policy and legacy roundtrips,
 transformed native avoidance, real feature-write permissions, outside approaches,
 shared aprons, native future publication and lifecycle. The rendered audit retains

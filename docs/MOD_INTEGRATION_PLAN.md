@@ -3,13 +3,14 @@
 Research snapshot: 2026-11-30. Target: Minecraft 1.21.1, NeoForge 21.1.259, Java 21.
 This is a candidate register and integration order, not an installation manifest.
 The current eight-mod pack in `pack.lock.json` selects seven third-party mods
-plus the published Hunters & Gates `0.5.0-alpha.1` society release. Expanded
+plus the published Hunters & Gates `0.5.0-alpha.3` civic UI release, retaining
+the completed society implementation. Expanded
 Phase 3.1–3.15 is complete within its alpha acceptance boundaries; see
 [PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md) for the release, exact-source
 evidence and active-pack checks. The candidate research below retains its
 November 30 snapshot. None of these additions is activated by this document;
 version availability does not prove pack compatibility. Lost Cities now has the
-first optional Phase 4.1 development adapter described below; it remains outside
+verified optional Phase 4.1 development adapter described below; it remains outside
 the active pack.
 
 ## Workstream boundaries
@@ -35,7 +36,7 @@ SLR remains the owner of player progression and native skills. Human NPC growth
 ends at X; rarity, power family and hidden potential remain different concepts.
 See [ROADMAP.md](ROADMAP.md) and [NPC_GROWTH_FOUNDATION.md](NPC_GROWTH_FOUNDATION.md).
 
-## First country-linked city integration — development only
+## Verified country-linked city foundation — development only
 
 Lost Cities `1.21-8.4.8` is now hash-pinned for the optional city runtime, used with
 the full-pack development fixture. The adapter connects its native city generator
@@ -48,18 +49,17 @@ interiors and civilian services retain their separate acceptance requirements.
 
 The [adapter record](LOST_CITIES_ADAPTER.md) documents the precise JAR, license,
 profile, optional-class loading boundary and native generation lifecycle. The
-first CI source/native/absence/compatibility gates and baseline rendered client
-passed, along with the separate [rendered city workflow](../.github/workflows/city-client.yml).
-That city fixture verified one fixed-seed world, actual capital/regional building
-blocks and streets, outside-footprint denial and reopening the same save with
-unchanged sampled block hashes. [PHASE4_CITY_VERIFICATION.md](PHASE4_CITY_VERIFICATION.md)
-centralizes exact source and artifact identities, counts and the fresh rerun
-required for later fixture-only accounting/presentation changes. Multiple seeds,
-independent generation orders, terrain and foundation checks, and broader visual
-acceptance remain Phase 4.1 work.
+[Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) records the completed
+source/native/absence/compatibility gates, baseline rendered client, seed-9 real
+save/rejoin and strict seed-3/23 independent-world comparisons. Complete selected
+city footprints and their one-chunk rims passed original-terrain support scans,
+with actual water, native grades and structure exclusions recorded. The conservative
+terrain survey can reject unsuitable logical sites; this is not a guarantee of
+a physical city at every planned location. Historical first-generation evidence
+remains in [PHASE4_CITY_VERIFICATION.md](PHASE4_CITY_VERIFICATION.md).
 
 The existing Hunter Society and expanded Phase 3 contracts remain regression
-requirements. No release manifest, lock pin or active `0.5.0-alpha.1` pack is
+requirements. No release manifest, lock pin or active `0.5.0-alpha.3` pack is
 changed by this development integration.
 
 ## Requested mods
@@ -72,7 +72,7 @@ rows remain the original research register.
 
 | Mod | Verified candidate | Intended stage and integration decision |
 | --- | --- | --- |
-| The Lost Cities | [8.4.8, CurseForge file 9730707](https://www.curseforge.com/minecraft/mc-mods/the-lost-cities/files/9730707) | First optional Phase 4.1 country-linked adapter implemented; [exact development pin and profile](LOST_CITIES_ADAPTER.md). Default-off, new-world-only. First fixed-seed generated-block/rejoin proof passed; broader terrain/style acceptance remains pending. Active pack unchanged. |
+| The Lost Cities | [8.4.8, CurseForge file 9730707](https://www.curseforge.com/minecraft/mc-mods/the-lost-cities/files/9730707) | Optional Phase 4.1 country-city foundation verified; [exact pin/profile](LOST_CITIES_ADAPTER.md) and [native, terrain, order and rejoin acceptance](PHASE4_CITY_ACCEPTANCE.md). Default-off, new-world-only. Active pack unchanged. |
 | Refurbished Furniture | [1.0.22, file 7473565](https://www.curseforge.com/minecraft/mc-mods/refurbished-furniture/files/7473565) | Phase 4 interiors. Requires Framework. Furniture blocks need to be placed in our city templates; the mod does not furnish Lost Cities automatically. |
 | Automobility | [0.5.0.c alpha, Modrinth LFSvs1OB](https://modrinth.com/mod/automobility/version/LFSvs1OB) | Phase 4 transport trial after roads exist. Upstream NeoForge build provides vehicles and path-following autopilot; city traffic routes, collision behavior and population limits still need design/testing. |
 | Without Honor: NPCs | [1.0.2, file 9621002](https://www.curseforge.com/minecraft/mc-mods/without-honor-npcs/files/9621002) | Phase 4 civilians, authored dialogue, shops and routines. Keep its roles separate from SLR hunters; verify any chosen Epic Fight integration rather than assuming common NPC behavior. |
@@ -169,9 +169,8 @@ No frame-rate, memory-saving or supported-population figure is promised for this
    navigation additions. Keep shader-enabled results separate from the baseline.
 3. Complete the Phase 2 combat/renderer combination before expanding weapon packs
    or adopting Photon-dependent effects. Coordinate identifiers with the visual branch.
-4. Preserve the first optional Phase 4.1 city adapter's rendered generation/rejoin
-   gate and rerun it for changed source, then complete terrain, multiple-seed and
-   independent generation-order acceptance.
+4. Preserve the verified Phase 4.1 native, terrain, support, independent-order and
+   rendered save/rejoin gates when changing city implementation or dependencies.
    Add interiors, civilians and commerce around verified generation; trial vehicles
    after the required road graph and actual surfaces can be evaluated.
 5. Test gate content and spawn rules as a separate batch, including More Dungeons'

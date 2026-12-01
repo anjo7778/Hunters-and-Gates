@@ -2,17 +2,18 @@
 
 This records the accepted direction separately from implementation status.
 The first implementation is the player-power alpha described in POWERS_ALPHA.md.
-The repository manifest/lock pin the verified `0.5.0-alpha.2` settings update,
+The repository manifest/lock pin the verified `0.5.0-alpha.3` civic UI update,
 which retains the completed society release.
 Expanded Phase 3.1–3.15 is complete within the published alpha acceptance boundaries;
 [PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md) records the exact source, runtime
 evidence, artifact and active-pack compatibility. Further Phase 2.5 depth and Phase 4
 physical infrastructure retain their accepted scope.
-The first country-linked Phase 4.1 city adapter is implemented as an optional,
-default-off development integration. Its first fixed-seed rendered generation
-and save/rejoin run passed; the source-specific evidence and remaining
-terrain/infrastructure requirements are recorded below. It does not change the
-active pack's optional-mod selection.
+Phase 4.1's country-linked city foundation is implemented and verified as an
+optional, default-off development integration. Its exact-source acceptance covers
+native construction, original-terrain foundations, strict independent-world
+comparisons and real save/rejoin; later infrastructure retains the subphases below.
+The [acceptance record](PHASE4_CITY_ACCEPTANCE.md) binds that result to its tested
+source. It does not change the active pack's optional-mod selection.
 A published addon tag does not itself change the installed pack pin.
 
 ## Project boundaries
@@ -340,10 +341,11 @@ world-creation and ESC controls, record/policy contracts, bounded per-profile wo
 whole-population costs, persistence limits and the Folkhold source assessment.
 The implementation uses first-party code after evaluating its MIT algorithms;
 no Folkhold binary, medieval population or copied source/assets are installed.
-Planned city footprints are contained and non-overlapping. The first Phase 4.1
+Planned city footprints are contained and non-overlapping. The Phase 4.1
 adapter uses these saved footprints for optional new-world Lost Cities generation.
-Physical terrain surveys and connected infrastructure remain separate Phase 4
-requirements; the country tests do not certify generated terrain or cities.
+Physical terrain and city construction have their own
+[verified acceptance](PHASE4_CITY_ACCEPTANCE.md); connected infrastructure retains
+the later Phase 4 subphases. Country tests alone do not certify generated cities.
 
 ### Expanded Hunter careers, relationships and organizations — completed 0.5 scope
 
@@ -426,7 +428,7 @@ national emergencies. Use persistent event histories and bounded probabilities,
 not artificial constant crises or world-wide scaling to the player.
 
 
-## 4. Living world and gates — first city integration in development
+## 4. Living world and gates — city foundation verified; later subphases planned
 
 Modern cities, hunter registration, guilds, contracts, raids, rescue/extraction,
 gate breaks, emergency response and reconstruction. Use existing structures and
@@ -437,7 +439,7 @@ Keep native dungeon content and identify overlapping campaign/skill/guild system
 before integration. Death/injury, replacement hunters, recruitment and recovery
 must let society continue without making individual lives meaningless.
 
-### First Phase 4.1 implementation and current evidence
+### Phase 4.1 city foundation — verified development implementation
 
 The optional adapter for pinned Lost Cities `1.21-8.4.8` connects native city
 generation to the existing country, capital and regional-site records. Its
@@ -454,39 +456,43 @@ streets inside eligible city chunks. Those local streets do not establish a
 connected road graph or transport service. The implementation and exact dependency
 boundary are described in [LOST_CITIES_ADAPTER.md](LOST_CITIES_ADAPTER.md).
 
-The first full CI run passed source, native, absence and compatibility gates,
-alongside both the baseline rendered client and the separate
-[rendered city workflow](../.github/workflows/city-client.yml). The city run
-verified actual creation-UI selection, capital/regional building and street
-blocks, an outside-footprint sample, screenshots and real save/rejoin with
-unchanged sampled block hashes. [PHASE4_CITY_VERIFICATION.md](PHASE4_CITY_VERIFICATION.md)
-records the exact successful source, artifact identities, counts and subsequent
-verification status. The later fixture-only native-exclusion accounting and HUD
-presentation changes require a fresh CI run; the first result is not evidence
-for an untested revision. This fixture covers one fixed-seed world and its
-rejoin, not independent generation orders or multiple seeds.
+The completed implementation combines the [bounded initial terrain survey](CITY_TERRAIN_POLICY.md)
+with the [coordinated native construction policy](CITY_GENERATION_POLICY.md).
+New opt-in worlds save schema 3: complete native structure decisions and original
+terrain anchors precede canonically ordered native FEATURES operations. Foundations
+fill unsupported gaps below actual native floors; scoped construction protection
+prevents later natural features from damaging them. Failed partial generation is
+quarantined before reuse. Existing schema-1/2 worlds retain their saved policies,
+and rejoining a schema-3 world never repeats its terrain survey.
 
-That first proof left terrain suitability, foundations, coast/river and slope
-handling, representative native structure conflicts, broader city/style
-acceptance, multiple seeds and independent generation-order checks open.
-Connected roads, vehicle trials and rail/public transport retain the subphases
-and acceptance gates below. Hunter Society and completed Phase 3 remain in the
-active eight-mod `0.5.0-alpha.2` pack; this development integration changes no
-release or installed-pack pin.
+Source `f850c51b658d1b273120e8f1888d1b00a6d98e7c` passed the full
+[branch-head workflow](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46725561391)
+and its identical-tree
+[PR workflow](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46725573435).
+The evidence includes 227 Python tests, 203 Java unit tests, 392 city-enabled native
+tests, 366 native tests without Lost Cities, 242 tests without Hunter Society,
+the ordinary rendered client, and the active-pack compatibility check.
 
-The next development increment implements a [bounded initial terrain survey](CITY_TERRAIN_POLICY.md),
-saved per-site admission and nearby relocation. Existing city worlds retain
-their saved geometry and are never surveyed again. Its native calibration and
-separate independent-world audit cover selected seeds, and the save/rejoin
-fixture now checks that terrain decisions are not recomputed. Its first save/rejoin
-run passed, while the first independent-world comparison found differing final
-blocks despite equal city plans/native building metadata. That strict acceptance
-remains unresolved; the linked policy document retains the exact failed evidence.
-The historical
-first-generation proof above remains tied to its own source. Complete terrain
-construction, foundations, coast/river handling and broad city acceptance still
-remain Phase 4.1 requirements; the conservative survey does not guarantee a
-physical city at every logical country site.
+Seed 9 passes real creation, city generation and save/close/rejoin, including actual
+original-ground water, complete floor-to-anchor checks and the unchanged outside
+sample. Seeds 3 and 23 each pass all 98 full-height block-ID hash/count/native-metadata
+comparisons across two independently created worlds with reversed request/discovery
+orders and exactly 196 explicit FULL requests. Complete selected city footprints
+and their one-chunk rims are physically audited without extra fixture requests.
+The [Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) contains exact sources,
+artifact digests, measured support/grade/water/structure results, screenshot review
+and reproduction commands. Earlier failures remain in the terrain policy's
+historical evidence, and the [first-generation proof](PHASE4_CITY_VERIFICATION.md)
+retains its original source-specific meaning.
+
+The accepted coast/river policy rejects or relocates sampled wet candidates and
+supports admitted unsampled water from original terrain anchors. It does not
+guarantee a physical city at every logical site or an admitted waterfront city.
+Actual native slopes, neighboring grade changes and exclusions remain visible;
+this acceptance does not imply uniformly flat streets or vehicle driveability.
+Connected roads, vehicle trials, furnished services, civilian routines and public
+transport retain their later subphases and acceptance gates. The active eight-mod
+`0.5.0-alpha.3` pack remains unchanged by this optional development integration.
 
 ### Modern countries, cities and transportation — accepted scope
 

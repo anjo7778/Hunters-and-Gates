@@ -10,6 +10,7 @@ on:
         default: '0.1.0'
 permissions:
   contents: read
+  actions: read
 jobs:
   contract:
     runs-on: ubuntu-latest
@@ -24,11 +25,9 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_visual_delivery.py' -v
   client:
     needs: contract
-    if: github.event_name == 'workflow_dispatch'
     uses: ./.github/workflows/client.yml
   prepare:
     needs: client
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -47,7 +46,7 @@ jobs:
           gh run download "$GITHUB_RUN_ID" --name "huntersgates-rendered-client-$GITHUB_SHA" --dir dist/client-evidence
       - name: Prepare exact durable-release pins (no publication)
         env:
-          VISUAL_VERSION: ${{ inputs.version }}
+          VISUAL_VERSION: ${{ inputs.version || '0.1.0' }}
         run: python tools/prepare_visual_release.py --bundle dist/visual-release --evidence dist/client-evidence --version "$VISUAL_VERSION" --source "$GITHUB_SHA"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:

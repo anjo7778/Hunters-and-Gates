@@ -41,6 +41,20 @@ REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_
              "native_registered_nameplates", "native_registered_roster",
              "native_registered_roster_wide", "native_registered_roster_full_size",
              "native_tab_home", "native_tab_operations", "native_tab_emergency", "native_tab_market", "native_tab_rankings"}
+RANKED_GALLERY_TRIALS = {
+    "D": ("ore_gallery_trial", 2, 2, [15, 7, 13], {"argentite": 6}),
+    "C": ("mithril_crypt_trial", 3, 12, [19, 9, 19], {"argentite": 4, "mithril": 6}),
+    "B": ("adamantite_vault_trial", 4, 25, [23, 11, 21], {"mithril": 6, "adamantite": 8}),
+    "A": ("orichalcum_den_trial", 5, 45, [27, 15, 25], {"adamantite": 6, "orichalcum": 10}),
+    "S": ("aetherium_vault_trial", 6, 70, [29, 13, 27], {"orichalcum": 8, "aetherium": 10}),
+}
+RANKED_GALLERY_ENTITIES = {
+    "D": ("huntersgates:green_slime", "huntersgates:orc_warrior"),
+    "C": ("sololeveling:skeleton_warrior", "sololeveling:skeleton_brute"),
+    "B": ("sololeveling:mini_gem_golem", "sololeveling:gem_golem"),
+    "A": ("huntersgates:orc_warrior", "huntersgates:young_dragon"),
+    "S": ("sololeveling:demon_knight", "sololeveling:cerberus"),
+}
 
 
 def collect(client=CLIENT, evidence=EVIDENCE):
@@ -60,6 +74,94 @@ def collect(client=CLIENT, evidence=EVIDENCE):
         (evidence / ("diagnostic-" + source.name + ".txt")).write_text(text, encoding="utf-8", newline="\n")
 
 
+def verify_ranked_spawn_fit(proof, rank, level):
+    """Verify adapter spawn geometry at saved markers without claiming natural waves."""
+    flags = ("native_adapter_spawn_fit", "encounters_unchanged", "spawned_entities_removed")
+    counts = {"spawned_markers": 3, "normal_spawned": 2, "boss_spawned": 1}
+    if (not isinstance(proof, dict) or any(proof.get(key) is not True for key in flags)
+            or proof.get("natural_waves") is not False
+            or any(type(proof.get(key)) is not int or proof[key] != value for key, value in counts.items())):
+        raise ValueError("Missing or inconsistent ranked gallery spawn-fit evidence: " + rank)
+    markers = proof.get("markers")
+    if not isinstance(markers, list) or len(markers) != 3:
+        raise ValueError("Ranked gallery spawn-fit requires three actual markers: " + rank)
+    seen = set()
+    roles = {"normal": 0, "boss": 0}
+    normal, boss = RANKED_GALLERY_ENTITIES[rank]
+    for marker in markers:
+        if not isinstance(marker, dict):
+            raise ValueError("Malformed ranked gallery spawn-fit marker: " + rank)
+        identity = (marker.get("encounter"), marker.get("marker"))
+        role = marker.get("role")
+        dimensions = [marker.get(key) for key in ("width", "height", "depth")]
+        if (any(not isinstance(value, str) or not value.strip() for value in identity)
+                or identity in seen or not isinstance(role, str) or role not in roles
+                or marker.get("entity") != (boss if role == "boss" else normal)
+                or type(marker.get("applied_level")) is not int or marker["applied_level"] != level
+                or marker.get("collision_free") is not True
+                or any(type(value) not in (int, float) or not math.isfinite(value) or value <= 0
+                       for value in dimensions)):
+            raise ValueError("Invalid ranked gallery spawn-fit marker identity, level or geometry: " + rank)
+        seen.add(identity)
+        roles[role] += 1
+        # These pinned entity overrides are larger than their registry dimensions.
+        expected_body = {"B": (1.5, 4.5, 1.5), "S": (9.0, 10.5, 9.0)}.get(rank)
+        if role == "boss" and expected_body is not None and any(
+                not math.isclose(actual, expected, rel_tol=0, abs_tol=.01)
+                for actual, expected in zip(dimensions, expected_body)):
+            raise ValueError("Ranked gallery spawn-fit did not measure the initialized boss body: " + rank)
+    if roles != {"normal": 2, "boss": 1}:
+        raise ValueError("Ranked gallery spawn-fit requires two normal mobs and one boss: " + rank)
+
+
+def verify_ranked_gallery_trials(result):
+    """Require every generated rank; this probe does not exercise portal entry or live combat."""
+    proof = result.get("phase6_native_ore_trial")
+    if not isinstance(proof, dict) or proof.get("all_five_ranked_trials_generated") is not True:
+        raise ValueError("Missing complete ranked gallery generation evidence.")
+    trials = proof.get("ranked_trials")
+    if not isinstance(trials, list) or len(trials) != len(RANKED_GALLERY_TRIALS):
+        raise ValueError("Ranked gallery evidence must contain exactly five trials.")
+    seen = set()
+    for trial in trials:
+        rank = trial.get("rank") if isinstance(trial, dict) else None
+        if not isinstance(rank, str) or rank not in RANKED_GALLERY_TRIALS or rank in seen:
+            raise ValueError("Ranked gallery evidence has a missing, duplicate, or unsupported rank.")
+        seen.add(rank)
+        dungeon, threat, level, size, metals = RANKED_GALLERY_TRIALS[rank]
+        expected_ores = {"huntersgates:" + metal + "_ore": count for metal, count in metals.items()}
+        counts = {"native_rank": threat, "effective_level": level, "encounters": 2, "spawn_markers": 3,
+                  "automatic_ore_blocks": sum(metals.values()), "native_loot_types_checked": len(metals)}
+        ores = trial.get("ore_counts")
+        actual_size = trial.get("structure_size")
+        if (trial.get("definition") != "huntersgates:" + dungeon
+                or trial.get("dimension") != "sololeveling:dungeon_dimension_" + rank.lower()
+                or trial.get("template") != "huntersgates:gates/" + dungeon.removesuffix("_trial")
+                or not isinstance(actual_size, list) or actual_size != size
+                or any(type(value) is not int for value in actual_size)
+                or trial.get("native_generator") is not True or trial.get("no_refill") is not True
+                or trial.get("cold_site_before_generation") is not True
+                or trial.get("explicit_level_override") is not False
+                or trial.get("actual_portal_entry") is not False
+                or any(type(trial.get(key)) is not int or trial[key] != value for key, value in counts.items())
+                or not isinstance(ores, dict) or ores != expected_ores
+                or any(type(value) is not int for value in ores.values())):
+            raise ValueError("Incomplete or inconsistent ranked gallery evidence: " + rank)
+        verify_ranked_spawn_fit(trial.get("native_spawn_fit"), rank, level)
+
+
+def verify_live_ore_trial(result):
+    """Require the existing D trial's real mining, deaths, completion and return-portal proof."""
+    proof = result.get("phase6_live_ore_trial")
+    counts = {"live_native_waves": 2, "normal_deaths": 2, "boss_deaths": 1,
+              "slime_materials": 2, "orc_materials": 1}
+    flags = ("native_generator", "actual_player_block_break", "native_completed", "native_return_portal")
+    if (not isinstance(proof, dict) or any(proof.get(key) is not True for key in flags)
+            or proof.get("actual_portal_entry") is not False
+            or any(type(proof.get(key)) is not int or proof[key] != value for key, value in counts.items())):
+        raise ValueError("Missing or inconsistent live D ore-trial acquisition evidence.")
+
+
 def verify(evidence=EVIDENCE, expected=None):
     expected = expected if expected is not None else os.environ.get("GITHUB_SHA", "local")
     result = json.loads((evidence / "result.json").read_text(encoding="utf-8"))
@@ -67,6 +169,8 @@ def verify(evidence=EVIDENCE, expected=None):
         raise ValueError("Rendered client did not pass for the current source commit.")
     if result.get("catalog_sha256")!=CATALOG_SHA:
         raise ValueError("Rendered client tested different kit definitions.")
+    verify_ranked_gallery_trials(result)
+    verify_live_ore_trial(result)
     if result.get("observed_render_types") != [0, 1, 2, 3, 4] or result.get("world_frames", 0) < 20:
         raise ValueError("Missing actual world-frame evidence for the native and family construct models.")
     screenshots = result.get("screenshots", {})
@@ -163,6 +267,12 @@ def verify(evidence=EVIDENCE, expected=None):
         "returned tablet still opens the authorized native roster",
         "national rankings observe registered native identities", "registered native rank and skin survive actual reconnect",
         "phase native movement crosses solid wall", "phase restores native collision and gravity", "phase client collision restores",
+        "actual SLR generators allocate exact D-S ore budgets without refill",
+        "enter generated native ore-trial fixture in survival",
+        "native trigger independently spawns two slimes before boss",
+        "real survival-player ore break and native first-wave deaths",
+        "native delayed Orc wave and terminal completion",
+        "native return portal and finite mined deposit",
     }
     if not required_checks.issubset(result.get("checks", [])):
         raise ValueError("Rendered client evidence is missing a required behavior check.")

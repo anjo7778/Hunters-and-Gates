@@ -149,6 +149,51 @@ class ClientEvidenceTests(unittest.TestCase):
             "reviewing service quote leaves native gold untouched", "accepted service pays exactly one native premium",
             "society owner packet changes actual policy", "stale society packet preserves current policy",
             "society services survive actual reconnect", "claim after reconnect returns only original item"]
+        spawn_entities = {
+            "D": ("huntersgates:green_slime", "huntersgates:orc_warrior"),
+            "C": ("sololeveling:skeleton_warrior", "sololeveling:skeleton_brute"),
+            "B": ("sololeveling:mini_gem_golem", "sololeveling:gem_golem"),
+            "A": ("huntersgates:orc_warrior", "huntersgates:young_dragon"),
+            "S": ("sololeveling:demon_knight", "sololeveling:cerberus"),
+        }
+        trials = []
+        for rank, dungeon, threat, level, size, ores in (
+                ("D", "ore_gallery_trial", 2, 2, [15, 7, 13], {"argentite": 6}),
+                ("C", "mithril_crypt_trial", 3, 12, [19, 9, 19], {"argentite": 4, "mithril": 6}),
+                ("B", "adamantite_vault_trial", 4, 25, [23, 11, 21], {"mithril": 6, "adamantite": 8}),
+                ("A", "orichalcum_den_trial", 5, 45, [27, 15, 25], {"adamantite": 6, "orichalcum": 10}),
+                ("S", "aetherium_vault_trial", 6, 70, [29, 13, 27], {"orichalcum": 8, "aetherium": 10})):
+            trials.append({"rank": rank, "definition": "huntersgates:" + dungeon,
+                "dimension": "sololeveling:dungeon_dimension_" + rank.lower(), "native_rank": threat,
+                "template": "huntersgates:gates/" + dungeon.removesuffix("_trial"), "structure_size": size,
+                "effective_level": level, "native_generator": True, "encounters": 2, "spawn_markers": 3,
+                "cold_site_before_generation": True, "explicit_level_override": False,
+                "automatic_ore_blocks": sum(ores.values()), "native_loot_types_checked": len(ores),
+                "ore_counts": {"huntersgates:" + metal + "_ore": count for metal, count in ores.items()},
+                "no_refill": True, "actual_portal_entry": False})
+            markers = []
+            for index, role in enumerate(("normal", "normal", "boss")):
+                width, height, depth = (1, 2, 1)
+                if role == "boss":
+                    width, height, depth = {"B": (1.5, 4.5, 1.5), "S": (9.0, 10.5, 9.0)}.get(rank, (1, 2, 1))
+                markers.append({"encounter": "test/" + role, "marker": "marker_" + str(index),
+                    "entity": spawn_entities[rank][1 if role == "boss" else 0], "role": role,
+                    "applied_level": level, "width": width, "height": height, "depth": depth,
+                    "collision_free": True})
+            trials[-1]["native_spawn_fit"] = {"native_adapter_spawn_fit": True, "spawned_markers": 3,
+                "normal_spawned": 2, "boss_spawned": 1, "markers": markers,
+                "encounters_unchanged": True, "spawned_entities_removed": True, "natural_waves": False}
+        self.result["phase6_native_ore_trial"] = {**trials[0], "ranked_trials": trials,
+            "all_five_ranked_trials_generated": True}
+        self.result["checks"].append("actual SLR generators allocate exact D-S ore budgets without refill")
+        self.result["phase6_live_ore_trial"] = {"native_generator": True, "live_native_waves": 2,
+            "normal_deaths": 2, "boss_deaths": 1, "slime_materials": 2, "orc_materials": 1,
+            "actual_player_block_break": True, "native_completed": True, "native_return_portal": True,
+            "actual_portal_entry": False}
+        self.result["checks"] += ["enter generated native ore-trial fixture in survival",
+            "native trigger independently spawns two slimes before boss",
+            "real survival-player ore break and native first-wave deaths",
+            "native delayed Orc wave and terminal completion", "native return portal and finite mined deposit"]
         for name in client.REQUIRED:
             (self.evidence / (name + ".png")).write_bytes(data)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
@@ -228,6 +273,159 @@ class ClientEvidenceTests(unittest.TestCase):
         self.assertEqual(client.verify(self.evidence, "abc123")["status"], "passed")
         with self.assertRaisesRegex(ValueError, "current source"):
             client.verify(self.evidence, "different")
+
+    def test_ranked_gallery_rejects_missing_partial_and_duplicate_evidence(self):
+        original = deepcopy(self.result)
+        proof = original["phase6_native_ore_trial"]
+        rows = proof["ranked_trials"]
+        bad_proofs = [None, {}, rows[0], {**proof, "all_five_ranked_trials_generated": 1},
+            {**proof, "ranked_trials": None}, {**proof, "ranked_trials": rows[:1]},
+            {**proof, "ranked_trials": rows[:-1]}, {**proof, "ranked_trials": rows + rows[:1]},
+            {**proof, "ranked_trials": rows[:-1] + rows[:1]},
+            {**proof, "ranked_trials": rows[:-1] + [None]},
+            {**proof, "ranked_trials": rows[:-1] + [{**rows[-1], "rank": "SS"}]}]
+        for bad in bad_proofs:
+            self.result = deepcopy(original)
+            self.result["phase6_native_ore_trial"] = bad
+            self.save()
+            with self.subTest(proof=bad), self.assertRaisesRegex(ValueError, "[Rr]anked gallery"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(original)
+        del self.result["phase6_native_ore_trial"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "ranked gallery"):
+            client.verify(self.evidence, "abc123")
+
+    def test_ranked_gallery_requires_each_native_identity_budget_and_no_refill(self):
+        original = deepcopy(self.result)
+        for index in range(5):
+            row = original["phase6_native_ore_trial"]["ranked_trials"][index]
+            mutations = [("definition", "huntersgates:unapproved"), ("dimension", "minecraft:overworld"),
+                ("template", "huntersgates:gates/unapproved"), ("structure_size", [1, 1, 1]),
+                ("structure_size", None), ("structure_size", [float(value) for value in row["structure_size"]]),
+                ("native_rank", row["native_rank"] + 1), ("effective_level", row["effective_level"] + 1),
+                ("native_generator", False), ("native_generator", 1), ("no_refill", False),
+                ("cold_site_before_generation", False), ("cold_site_before_generation", 1),
+                ("cold_site_before_generation", None), ("explicit_level_override", True),
+                ("explicit_level_override", 0), ("explicit_level_override", None),
+                ("actual_portal_entry", True), ("actual_portal_entry", 0), ("encounters", 1),
+                ("spawn_markers", 2), ("automatic_ore_blocks", row["automatic_ore_blocks"] + 1),
+                ("native_loot_types_checked", 0), ("native_loot_types_checked", True),
+                ("ore_counts", {}), ("ore_counts", None),
+                ("ore_counts", {**row["ore_counts"], "huntersgates:primordium_ore": 1})]
+            for field, bad in mutations:
+                self.result = deepcopy(original)
+                self.result["phase6_native_ore_trial"]["ranked_trials"][index][field] = bad
+                self.save()
+                with self.subTest(rank=row["rank"], field=field, value=bad), self.assertRaisesRegex(ValueError, "ranked gallery"):
+                    client.verify(self.evidence, "abc123")
+
+    def test_ranked_gallery_rejects_equal_total_wrong_metals_and_missing_execution_step(self):
+        original = deepcopy(self.result)
+        # The C trial still totals ten blocks, but its metal allocation is wrong.
+        row = self.result["phase6_native_ore_trial"]["ranked_trials"][1]
+        row["ore_counts"] = {"huntersgates:argentite_ore": 6, "huntersgates:mithril_ore": 4}
+        self.save()
+        with self.assertRaisesRegex(ValueError, "ranked gallery"):
+            client.verify(self.evidence, "abc123")
+        self.result = deepcopy(original)
+        self.result["checks"].remove("actual SLR generators allocate exact D-S ore budgets without refill")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "behavior check"):
+            client.verify(self.evidence, "abc123")
+
+    def test_live_d_trial_requires_actual_acquisition_completion_and_limited_portal_claim(self):
+        original = deepcopy(self.result)
+        for bad in (None, {}, []):
+            self.result = deepcopy(original)
+            self.result["phase6_live_ore_trial"] = bad
+            self.save()
+            with self.subTest(proof=bad), self.assertRaisesRegex(ValueError, "live D ore-trial"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(original)
+        del self.result["phase6_live_ore_trial"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "live D ore-trial"):
+            client.verify(self.evidence, "abc123")
+        for field, value in original["phase6_live_ore_trial"].items():
+            self.result = deepcopy(original)
+            del self.result["phase6_live_ore_trial"][field]
+            self.save()
+            with self.subTest(missing=field), self.assertRaisesRegex(ValueError, "live D ore-trial"):
+                client.verify(self.evidence, "abc123")
+            mutations = (not value, int(value)) if type(value) is bool else (0, True, float(value))
+            for bad in mutations:
+                self.result = deepcopy(original)
+                self.result["phase6_live_ore_trial"][field] = bad
+                self.save()
+                with self.subTest(field=field, value=bad), self.assertRaisesRegex(ValueError, "live D ore-trial"):
+                    client.verify(self.evidence, "abc123")
+
+    def test_ranked_spawn_fit_requires_each_rank_and_its_actual_entities(self):
+        original = deepcopy(self.result)
+        for index in range(5):
+            self.result = deepcopy(original)
+            del self.result["phase6_native_ore_trial"]["ranked_trials"][index]["native_spawn_fit"]
+            self.save()
+            with self.subTest(rank=index, missing=True), self.assertRaisesRegex(ValueError, "spawn-fit"):
+                client.verify(self.evidence, "abc123")
+            for marker_index in (0, 2):
+                self.result = deepcopy(original)
+                marker = self.result["phase6_native_ore_trial"]["ranked_trials"][index]["native_spawn_fit"]["markers"][marker_index]
+                marker["entity"] = "minecraft:pig"
+                self.save()
+                with self.subTest(rank=index, marker=marker_index), self.assertRaisesRegex(ValueError, "spawn-fit"):
+                    client.verify(self.evidence, "abc123")
+
+    def test_ranked_spawn_fit_rejects_partial_marker_proof_and_changed_native_state(self):
+        original = deepcopy(self.result)
+        proof = original["phase6_native_ore_trial"]["ranked_trials"][1]["native_spawn_fit"]
+        for field, bad in (("native_adapter_spawn_fit", 1), ("encounters_unchanged", False),
+                ("spawned_entities_removed", False), ("natural_waves", True), ("natural_waves", 0),
+                ("spawned_markers", 2), ("normal_spawned", 2.0), ("boss_spawned", True),
+                ("markers", None), ("markers", proof["markers"][:2]),
+                ("markers", [proof["markers"][0], proof["markers"][0], proof["markers"][2]])):
+            self.result = deepcopy(original)
+            self.result["phase6_native_ore_trial"]["ranked_trials"][1]["native_spawn_fit"][field] = bad
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "spawn-fit"):
+                client.verify(self.evidence, "abc123")
+
+    def test_ranked_spawn_fit_requires_measured_bodies_levels_and_clearance(self):
+        original = deepcopy(self.result)
+        for field, bad in (("encounter", " "), ("marker", ""), ("role", "unknown"),
+                ("applied_level", 2), ("collision_free", False), ("width", 0),
+                ("height", float("nan")), ("depth", True)):
+            self.result = deepcopy(original)
+            self.result["phase6_native_ore_trial"]["ranked_trials"][1]["native_spawn_fit"]["markers"][0][field] = bad
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "spawn-fit"):
+                client.verify(self.evidence, "abc123")
+        for index, registry_body in ((2, (1, 3, 1)), (4, (3, 3.5, 3))):
+            self.result = deepcopy(original)
+            boss = self.result["phase6_native_ore_trial"]["ranked_trials"][index]["native_spawn_fit"]["markers"][2]
+            boss.update(dict(zip(("width", "height", "depth"), registry_body)))
+            self.save()
+            with self.subTest(rank=index), self.assertRaisesRegex(ValueError, "initialized boss body"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(original)
+        proof = self.result["phase6_native_ore_trial"]["ranked_trials"][1]["native_spawn_fit"]
+        proof["markers"][0].update({"role": "boss", "entity": "sololeveling:skeleton_brute"})
+        self.save()
+        with self.assertRaisesRegex(ValueError, "two normal mobs and one boss"):
+            client.verify(self.evidence, "abc123")
+
+    def test_live_d_trial_requires_all_five_execution_steps(self):
+        original = deepcopy(self.result)
+        for step in ("enter generated native ore-trial fixture in survival",
+                "native trigger independently spawns two slimes before boss",
+                "real survival-player ore break and native first-wave deaths",
+                "native delayed Orc wave and terminal completion", "native return portal and finite mined deposit"):
+            self.result = deepcopy(original)
+            self.result["checks"].remove(step)
+            self.save()
+            with self.subTest(step=step), self.assertRaisesRegex(ValueError, "behavior check"):
+                client.verify(self.evidence, "abc123")
 
     def test_native_tablet_palette_is_scoped_and_main_tabs_are_distinct(self):
         good = deepcopy(self.result)

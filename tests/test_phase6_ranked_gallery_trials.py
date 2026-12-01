@@ -1,4 +1,5 @@
 import json
+import math
 from pathlib import Path
 import sys
 import unittest
@@ -10,6 +11,35 @@ import create_phase6_ranked_galleries as ranked
 import gzip
 
 class RankedGalleryTrialsTests(unittest.TestCase):
+    def test_native_spawn_bodies_fit_the_authored_markers(self):
+        # Exact SLR 1.3.3 entity dimension overrides matter, not just registered
+        # EntityType sizes: Cerberus scales 3 x 3.5 by 3, Gem Golem by 1.5.
+        # Demon Knight's multiplier can reach 1.25; reserve that full body.
+        sizes = {
+            "D": ((.9, .8), (.95, 2.3)),
+            "C": ((.6, 1.8), (.8, 2.6)),
+            "B": ((1, 1.8), (1.5, 4.5)),
+            "A": ((.95, 2.3), (1.8, 1.5)),
+            "S": ((.875, 3.25), (9, 10.5)),
+        }
+        catalog = json.loads((DATA / "equipment/catalog.json").read_text())
+        for trial in catalog["native_ranked_gallery_trials"]:
+            rank = trial["rank"]
+            states = dict(gallery.blocks() if rank == "D" else ranked.blocks(rank))
+            definition = json.loads((DATA / "slr/dungeons" / (trial["id"].split(":")[1] + ".json")).read_text())
+            markers = [m for m in definition["markers"] if m["type"] in ("mob_spawn", "boss_spawn")]
+            self.assertEqual(len(markers), 3)
+            for marker in markers:
+                width, height = sizes[rank][marker["type"] == "boss_spawn"]
+                x, y, z = marker["position"]
+                occupied = [(px, py, pz)
+                    for px in range(math.floor(x + .5 - width / 2), math.ceil(x + .5 + width / 2))
+                    for py in range(y, math.ceil(y + height))
+                    for pz in range(math.floor(z + .5 - width / 2), math.ceil(z + .5 + width / 2))
+                    if states.get((px, py, pz), -1) != 0]
+                with self.subTest(rank=rank, marker=marker["id"]):
+                    self.assertEqual(occupied, [], "Native spawn body intersects authored blocks")
+
     def test_ranked_trials_are_bounded_and_use_existing_native_owners(self):
         catalog=json.loads((DATA/"equipment/catalog.json").read_text())
         trials=catalog["native_ranked_gallery_trials"]

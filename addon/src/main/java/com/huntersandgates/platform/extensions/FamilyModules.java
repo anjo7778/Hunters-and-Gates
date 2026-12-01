@@ -31,6 +31,8 @@ public final class FamilyModules {
         // reviewed Java handlers at real mod bootstrap, before world admission.
         for(var ability:PowerCatalog.get().abilities().values())for(var step:ability.steps())
             if(step.type()==PowerCatalog.Operator.EXTENSION)registry.validate(ability.family(),step);
+        for(var ability:PowerCatalog.get().abilities().values())if(requiresFunding(ability)&&!fundedShape(ability))
+            throw new IllegalArgumentException("Funded admission requires exactly one reviewed EXTENSION/controller: "+ability.id());
         TYPES.register(bus);for(var module:registry.modules())module.bootstrap(bus);bootstrapped=true;
     }
     public static FamilyModuleRegistry registry(){return Holder.REGISTRY;}
@@ -47,12 +49,17 @@ public final class FamilyModules {
     public static void validate(String family,PowerCatalog.Step step){registry().validate(family,step);}
     public static boolean execute(LivingEntity actor,String id,PowerCatalog.Step step){
         var lease=PowerEngine.lease(actor,id,step);var ability=PowerCombat.operationAbility(lease==null?id:lease.abilityId());
-        if(lease==null||!lease.valid(actor)||ability==null||PowerOperations.suppressed(actor))return false;
+        if(lease==null||!lease.planningValid(actor)||ability==null||PowerOperations.suppressed(actor))return false;
         var entry=registry().find(ability.family(),step).orElse(null);
         return entry!=null&&(!(actor instanceof HunterEntity hunter)||entry.handler().npcUseful(hunter,step))
                 &&entry.handler().execute(new FamilyExecution(actor,lease,entry));
     }
     public static int controllers(String family,PowerCatalog.Step step){return registry().find(family,step).map(e->e.handler().limits().controllers()).orElse(0);}
+    public static boolean funded(String family,PowerCatalog.Step step){return step!=null&&step.type()==PowerCatalog.Operator.EXTENSION
+            &&registry().find(family,step).map(e->e.handler().fundedControllerAdmission()).orElse(false);}
+    public static boolean requiresFunding(PowerCatalog.Ability ability){return ability!=null&&ability.steps().stream().anyMatch(s->funded(ability.family(),s));}
+    public static boolean fundedShape(PowerCatalog.Ability ability){return ability!=null&&ability.cooldown()>0&&ability.steps().size()==1
+            &&funded(ability.family(),ability.steps().getFirst())&&controllers(ability.family(),ability.steps().getFirst())==1;}
     public static boolean npcUseful(HunterEntity hunter,String family,PowerCatalog.Step step){return registry().find(family,step).map(e->e.handler().npcUseful(hunter,step)).orElse(false);}
     /** Read-only fixture description; npcMayMove and native intent still admit every actual movement. */
     public static boolean nativeMovement(String family,PowerCatalog.Step step){return registry().nativeMovement(family,step);}

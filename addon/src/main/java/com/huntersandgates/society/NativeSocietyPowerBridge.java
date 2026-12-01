@@ -331,14 +331,36 @@ public final class NativeSocietyPowerBridge {
         // with the snapshot taken before the outgoing world operation.
         next = new NativePowerState(next.hunterId(), next.familyId(), next.globalReadyAt(), next.readyAt(),
                 latest.portfolio().families().isEmpty()?PowerMastery.max(next.earnedMastery(),latest.earnedMastery()):latest.earnedMastery(),latest.portfolio()).observeMastery(currentProfile.level);
-        int beforeCommitFatigue=nativeFatigue(tag,fatigue);
+        boolean funded=com.huntersandgates.power.NativeCastCommits.funded(ability);
+        int beforeCommitFatigue=nativeFatigue(tag,funded?-1:fatigue);
+        if(funded){
+            // Only this opt-in path changes admission: re-read the same real owner,
+            // native resource/cadence and cost after all synchronous join callbacks.
+            if(currentProfile!=profile||!eligible(hunter)||!canUseAbility(hunter,ability)||!supported(hunter,ability)
+                    ||!tag.getBoolean(HunterCombatAIManager.TAG_AI_INITIALIZED)
+                    ||!latest.ready(ability.id(),now)||nativeNow<nativeReadyAt(tag,Long.MAX_VALUE)
+                    ||!recovery&&(!validTarget(hunter,hunter.getTarget())
+                        ||!PowerCombat.hasLoadedLineOfSight(hunter,hunter.getTarget())||!useful(hunter,ability)))return false;
+            cost=fatigueCost(currentProfile,ability.cost());
+            if(beforeCommitFatigue<0||cost<=0||cost>100-beforeCommitFatigue
+                    ||!com.huntersandgates.power.NativeCastCommits.managedBeforePayment(hunter,ability,currentProfile))return false;
+            delay=globalDelay(currentProfile);
+            next=latest.afterCast(ability.id(),now,cooldown(ability),delay).observeMastery(currentProfile.level);
+        }
         int committedFatigue = Math.min(100, beforeCommitFatigue + cost);
         long committedReadyAt = Math.max(nativeReadyAt(tag, 0), saturatingAdd(nativeNow, delay));
 
         tag.putInt(HunterCombatAIManager.TAG_FATIGUE, committedFatigue);
+        if(funded)currentProfile.combatFatigue = committedFatigue;
+        if(funded&&!com.huntersandgates.power.NativeCastCommits.managedFundedPaid(hunter,ability,currentProfile,
+                committedFatigue-beforeCommitFatigue)){
+            // A late invalidation retains the native debit, never a refund or a
+            // fabricated cadence/counter commit. Only the pending source is retired.
+            HunterSocietySavedData.get(level.getServer().overworld()).setDirty();return false;
+        }
         tag.putLong(HunterCombatAIManager.TAG_GLOBAL_READY, committedReadyAt);
         tag.putString(HunterCombatAIManager.TAG_LAST_SKILL, CUSTOM_SKILL_PREFIX + ability.id());
-        currentProfile.combatFatigue = committedFatigue;
+        if(!funded)currentProfile.combatFatigue = committedFatigue;
         currentProfile.combatSkillsUsed = saturatingAdd(currentProfile.combatSkillsUsed, 1);
         if (ability.cost().equals("HIGH") || ability.cost().equals("APEX")) {
             currentProfile.combatMajorSkillsUsed = saturatingAdd(currentProfile.combatMajorSkillsUsed, 1);

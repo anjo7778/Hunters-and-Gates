@@ -1,0 +1,1931 @@
+{
+  "schema": 1,
+  "status": "design_only_no_runtime_registration",
+  "native_gate_labels": [
+    "E",
+    "D",
+    "C",
+    "B",
+    "A",
+    "S",
+    "SS",
+    "NATIONAL",
+    "GOD"
+  ],
+  "target_combined_roster_by_class": {
+    "E": 40,
+    "D": 45,
+    "C": 50,
+    "B": 55,
+    "A": 60,
+    "S": 60,
+    "SS": 40,
+    "SSS": 35,
+    "EX": 25,
+    "X": 20,
+    "OMEGA": 15,
+    "GOD": 10
+  },
+  "target_combined_total": 455,
+  "entries": [
+    {
+      "id": "green_slime",
+      "name": "Green Slime",
+      "threat_class": "E",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "green_slime",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Blob/glTF/GreenBlob.gltf",
+        "clips": {
+          "idle": "Idle",
+          "movement": "Walk",
+          "attack": "Bite_Front",
+          "hit": "HitRecieve",
+          "death": "Death"
+        },
+        "combat_design": "contact melee",
+        "loot_candidate": "slime_residue",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "pink_slime",
+      "name": "Pink Slime",
+      "threat_class": "E",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "pink_slime",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Blob/glTF/PinkBlob.gltf",
+        "clips": {
+          "idle": "Idle",
+          "movement": "Walk",
+          "attack": "Bite_Front",
+          "hit": "HitRecieve",
+          "death": "Death"
+        },
+        "combat_design": "hopping melee",
+        "loot_candidate": "slime_residue",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "goblin",
+      "name": "Goblin",
+      "threat_class": "E",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "goblin_scout",
+      "name": "Goblin Scout",
+      "threat_class": "E",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "cave_rat",
+      "name": "Cave Rat",
+      "threat_class": "E",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "cave_spider",
+      "name": "Cave Spider",
+      "threat_class": "E",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "wild_wolf",
+      "name": "Wild Wolf",
+      "threat_class": "E",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "mushroom_creature",
+      "name": "Mushroom Creature",
+      "threat_class": "E",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "mushroom_creature",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Blob/glTF/Mushnub.gltf",
+        "clips": {
+          "idle": "Idle",
+          "movement": "Walk",
+          "attack": "Bite_Front",
+          "hit": "HitRecieve",
+          "death": "Death"
+        },
+        "combat_design": "short-range bite",
+        "loot_candidate": "fungal_tissue",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "threat_class": "E",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "lesser_bat",
+      "name": "Lesser Bat",
+      "threat_class": "E",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "living_cactus",
+      "name": "Living Cactus",
+      "threat_class": "E",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "living_cactus",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Blob/glTF/Cactoro.gltf",
+        "clips": {
+          "idle": "Idle",
+          "movement": "Walk",
+          "attack": "Bite_Front",
+          "hit": "HitRecieve",
+          "death": "Death"
+        },
+        "combat_design": "spined contact",
+        "loot_candidate": "plant_fiber",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "giant_insect",
+      "name": "Giant Insect",
+      "threat_class": "E",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "armored_slime",
+      "name": "Armored Slime",
+      "threat_class": "D",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "armored_slime",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Blob/glTF/GreenSpikyBlob.gltf",
+        "clips": {
+          "idle": "Idle",
+          "movement": "Walk",
+          "attack": "Bite_Front",
+          "hit": "HitRecieve",
+          "death": "Death"
+        },
+        "combat_design": "armored contact",
+        "loot_candidate": "reinforcement_component",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "acid_slime",
+      "name": "Acid Slime",
+      "threat_class": "D",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "hobgoblin",
+      "name": "Hobgoblin",
+      "threat_class": "D",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "goblin_shaman",
+      "name": "Goblin Shaman",
+      "threat_class": "D",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "dire_rat",
+      "name": "Dire Rat",
+      "threat_class": "D",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "venom_spider",
+      "name": "Venom Spider",
+      "threat_class": "D",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "steel_fanged_wolf",
+      "name": "Steel-Fanged Wolf",
+      "threat_class": "D",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "fungal_warrior",
+      "name": "Fungal Warrior",
+      "threat_class": "D",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "fungal_warrior",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Blob/glTF/Mushnub_Evolved.gltf",
+        "clips": {
+          "idle": "Idle",
+          "movement": "Walk",
+          "attack": "Bite_Front",
+          "hit": "HitRecieve",
+          "death": "Death"
+        },
+        "combat_design": "spore bruiser",
+        "loot_candidate": "fungal_tissue",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "skeleton_archer",
+      "name": "Skeleton Archer",
+      "threat_class": "D",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "blood_bat",
+      "name": "Blood Bat",
+      "threat_class": "D",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "lesser_stone_golem",
+      "name": "Lesser Stone Golem",
+      "threat_class": "D",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "lesser_stone_golem",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Flying/glTF/Goleling.gltf",
+        "clips": {
+          "idle": "Flying_Idle",
+          "movement": "Fast_Flying",
+          "attack": "Headbutt",
+          "hit": "HitReact",
+          "death": "Death"
+        },
+        "combat_design": "floating guardian",
+        "loot_candidate": "runic_core",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "armored_bee",
+      "name": "Armored Bee",
+      "threat_class": "D",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "armored_bee",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Flying/glTF/Armabee.gltf",
+        "clips": {
+          "idle": "Flying_Idle",
+          "movement": "Fast_Flying",
+          "attack": "Headbutt",
+          "hit": "HitReact",
+          "death": "Death"
+        },
+        "combat_design": "flying dive",
+        "loot_candidate": "insect_carapace",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "orc_warrior",
+      "name": "Orc Warrior",
+      "threat_class": "C",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "orc_warrior",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Big/glTF/Orc.gltf",
+        "clips": {
+          "idle": "Idle",
+          "movement": "Walk",
+          "attack": "Weapon",
+          "hit": "HitReact",
+          "death": "Death"
+        },
+        "combat_design": "melee weapon",
+        "loot_candidate": "monster_fang",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "orc_archer",
+      "name": "Orc Archer",
+      "threat_class": "C",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "orc_shaman",
+      "name": "Orc Shaman",
+      "threat_class": "C",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "stone_golem",
+      "name": "Stone Golem",
+      "threat_class": "C",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "ghost",
+      "name": "Ghost",
+      "threat_class": "C",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "ghost",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Flying/glTF/Ghost.gltf",
+        "clips": {
+          "idle": "Flying_Idle",
+          "movement": "Fast_Flying",
+          "attack": "Headbutt",
+          "hit": "HitReact",
+          "death": "Death"
+        },
+        "combat_design": "spectral flyer",
+        "loot_candidate": "spectral_essence",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "werewolf",
+      "name": "Werewolf",
+      "threat_class": "C",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "giant_scorpion",
+      "name": "Giant Scorpion",
+      "threat_class": "C",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "undead_soldier",
+      "name": "Undead Soldier",
+      "threat_class": "C",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "undead_soldier",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Big/glTF/Orc_Skull.gltf",
+        "clips": {
+          "idle": "Idle",
+          "movement": "Walk",
+          "attack": "Weapon",
+          "hit": "HitReact",
+          "death": "Death"
+        },
+        "combat_design": "undead melee",
+        "loot_candidate": "enchanted_bone",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "harpy",
+      "name": "Harpy",
+      "threat_class": "C",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "lesser_gargoyle",
+      "name": "Lesser Gargoyle",
+      "threat_class": "C",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "yeti",
+      "name": "Yeti",
+      "threat_class": "C",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "yeti",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Big/glTF/Yeti.gltf",
+        "clips": {
+          "idle": "Idle",
+          "movement": "Walk",
+          "attack": "Punch",
+          "hit": "HitReact",
+          "death": "Death"
+        },
+        "combat_design": "heavy melee",
+        "loot_candidate": "frost_hide",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "lesser_elemental",
+      "name": "Lesser Elemental",
+      "threat_class": "C",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "giant_hornet",
+      "name": "Giant Hornet",
+      "threat_class": "C",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "mimic",
+      "name": "Mimic",
+      "threat_class": "C",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "high_orc",
+      "name": "High Orc",
+      "threat_class": "B",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "high_orc",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Big/glTF/Orc.gltf",
+        "clips": {
+          "idle": "Idle",
+          "movement": "Run",
+          "attack": "Punch",
+          "hit": "HitReact",
+          "death": "Death"
+        },
+        "combat_design": "heavy melee",
+        "loot_candidate": "monster_fang",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "orc_berserker",
+      "name": "Orc Berserker",
+      "threat_class": "B",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "orc_warlord",
+      "name": "Orc Warlord",
+      "threat_class": "B",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "crystal_golem",
+      "name": "Crystal Golem",
+      "threat_class": "B",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "crystal_golem",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Flying/glTF/Goleling_Evolved.gltf",
+        "clips": {
+          "idle": "Flying_Idle",
+          "movement": "Fast_Flying",
+          "attack": "Headbutt",
+          "hit": "HitReact",
+          "death": "Death"
+        },
+        "combat_design": "floating elite guardian",
+        "loot_candidate": "runic_core",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "greater_wraith",
+      "name": "Greater Wraith",
+      "threat_class": "B",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "greater_wraith",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Flying/glTF/Ghost_Skull.gltf",
+        "clips": {
+          "idle": "Flying_Idle",
+          "movement": "Fast_Flying",
+          "attack": "Headbutt",
+          "hit": "HitReact",
+          "death": "Death"
+        },
+        "combat_design": "spectral elite",
+        "loot_candidate": "spectral_essence",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "alpha_werewolf",
+      "name": "Alpha Werewolf",
+      "threat_class": "B",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "venom_hydra",
+      "name": "Venom Hydra",
+      "threat_class": "B",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "undead_knight",
+      "name": "Undead Knight",
+      "threat_class": "B",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "harpy_queen",
+      "name": "Harpy Queen",
+      "threat_class": "B",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "greater_gargoyle",
+      "name": "Greater Gargoyle",
+      "threat_class": "B",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "frost_yeti",
+      "name": "Frost Yeti",
+      "threat_class": "B",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "frost_yeti",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Big/glTF/Yeti.gltf",
+        "clips": {
+          "idle": "Idle",
+          "movement": "Run",
+          "attack": "Punch",
+          "hit": "HitReact",
+          "death": "Death"
+        },
+        "combat_design": "frost elite",
+        "loot_candidate": "frost_hide",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "greater_elemental",
+      "name": "Greater Elemental",
+      "threat_class": "B",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "evolved_armabee",
+      "name": "Evolved Armabee",
+      "threat_class": "B",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "evolved_armabee",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Flying/glTF/Armabee_Evolved.gltf",
+        "clips": {
+          "idle": "Flying_Idle",
+          "movement": "Fast_Flying",
+          "attack": "Headbutt",
+          "hit": "HitReact",
+          "death": "Death"
+        },
+        "combat_design": "elite flying dive",
+        "loot_candidate": "insect_carapace",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "greater_mimic",
+      "name": "Greater Mimic",
+      "threat_class": "B",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "demon_warrior",
+      "name": "Demon Warrior",
+      "threat_class": "A",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "demon_warrior",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Big/glTF/Demon.gltf",
+        "clips": {
+          "idle": "Idle",
+          "movement": "Walk",
+          "attack": "Weapon",
+          "hit": "HitReact",
+          "death": "Death"
+        },
+        "combat_design": "melee demon",
+        "loot_candidate": "infernal_horn",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "demon_knight",
+      "name": "Demon Knight",
+      "threat_class": "A",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "lich",
+      "name": "Lich",
+      "threat_class": "A",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "death_knight",
+      "name": "Death Knight",
+      "threat_class": "A",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "wyvern",
+      "name": "Wyvern",
+      "threat_class": "A",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "young_dragon",
+      "name": "Young Dragon",
+      "threat_class": "A",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "young_dragon",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Flying/glTF/Dragon.gltf",
+        "clips": {
+          "idle": "Flying_Idle",
+          "movement": "Fast_Flying",
+          "attack": "Headbutt",
+          "hit": "HitReact",
+          "death": "Death"
+        },
+        "combat_design": "flying dragon",
+        "loot_candidate": "dragon_scale",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "frost_giant",
+      "name": "Frost Giant",
+      "threat_class": "A",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "fire_elemental",
+      "name": "Fire Elemental",
+      "threat_class": "A",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "dark_elf_assassin",
+      "name": "Dark Elf Assassin",
+      "threat_class": "A",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "vampire_knight",
+      "name": "Vampire Knight",
+      "threat_class": "A",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "ancient_golem",
+      "name": "Ancient Golem",
+      "threat_class": "A",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "infernal_beast",
+      "name": "Infernal Beast",
+      "threat_class": "A",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "lesser_behemoth",
+      "name": "Lesser Behemoth",
+      "threat_class": "A",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "fallen_angel",
+      "name": "Fallen Angel",
+      "threat_class": "A",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "ant_royal_guard",
+      "name": "Ant Royal Guard",
+      "threat_class": "A",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "archdemon",
+      "name": "Archdemon",
+      "threat_class": "S",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "archdemon",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Big/glTF/BlueDemon.gltf",
+        "clips": {
+          "idle": "Idle",
+          "movement": "Run",
+          "attack": "Weapon",
+          "hit": "HitReact",
+          "death": "Death"
+        },
+        "combat_design": "elite demon",
+        "loot_candidate": "infernal_horn",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "demon_general",
+      "name": "Demon General",
+      "threat_class": "S",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "archlich",
+      "name": "Archlich",
+      "threat_class": "S",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "death_commander",
+      "name": "Death Commander",
+      "threat_class": "S",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "ancient_dragon",
+      "name": "Ancient Dragon",
+      "threat_class": "S",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true,
+      "source_candidate": {
+        "id": "ancient_dragon",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Flying/glTF/Dragon_Evolved.gltf",
+        "clips": {
+          "idle": "Flying_Idle",
+          "movement": "Fast_Flying",
+          "attack": "Headbutt",
+          "hit": "HitReact",
+          "death": "Death"
+        },
+        "combat_design": "flying boss",
+        "loot_candidate": "dragon_heart",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "elder_wyvern",
+      "name": "Elder Wyvern",
+      "threat_class": "S",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "titan",
+      "name": "Titan",
+      "threat_class": "S",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "primordial_elemental",
+      "name": "Primordial Elemental",
+      "threat_class": "S",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "dark_elf_champion",
+      "name": "Dark Elf Champion",
+      "threat_class": "S",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "vampire_lord",
+      "name": "Vampire Lord",
+      "threat_class": "S",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "colossal_runic_golem",
+      "name": "Colossal Runic Golem",
+      "threat_class": "S",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "cerberus",
+      "name": "Cerberus",
+      "threat_class": "S",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "greater_behemoth",
+      "name": "Greater Behemoth",
+      "threat_class": "S",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "fallen_seraph",
+      "name": "Fallen Seraph",
+      "threat_class": "S",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "ant_sovereign",
+      "name": "Ant Sovereign",
+      "threat_class": "S",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "abyssal_knight",
+      "name": "Abyssal Knight",
+      "threat_class": "SS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "ancient_vampire",
+      "name": "Ancient Vampire",
+      "threat_class": "SS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "elder_dragon",
+      "name": "Elder Dragon",
+      "threat_class": "SS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "infernal_titan",
+      "name": "Infernal Titan",
+      "threat_class": "SS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "celestial_guardian",
+      "name": "Celestial Guardian",
+      "threat_class": "SS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "void_stalker",
+      "name": "Void Stalker",
+      "threat_class": "SS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "leviathan",
+      "name": "Leviathan",
+      "threat_class": "SS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "storm_colossus",
+      "name": "Storm Colossus",
+      "threat_class": "SS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "greater_phoenix",
+      "name": "Greater Phoenix",
+      "threat_class": "SS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "dimensional_reaper",
+      "name": "Dimensional Reaper",
+      "threat_class": "SS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "chaos_demon",
+      "name": "Chaos Demon",
+      "threat_class": "SS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "ancient_construct",
+      "name": "Ancient Construct",
+      "threat_class": "SS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "abyssal_warlord",
+      "name": "Abyssal Warlord",
+      "threat_class": "SSS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "blood_sovereign",
+      "name": "Blood Sovereign",
+      "threat_class": "SSS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "calamity_dragon",
+      "name": "Calamity Dragon",
+      "threat_class": "SSS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "worldbreaker_titan",
+      "name": "Worldbreaker Titan",
+      "threat_class": "SSS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "fallen_archangel",
+      "name": "Fallen Archangel",
+      "threat_class": "SSS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "void_devourer",
+      "name": "Void Devourer",
+      "threat_class": "SSS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "abyssal_leviathan",
+      "name": "Abyssal Leviathan",
+      "threat_class": "SSS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "cataclysm_colossus",
+      "name": "Cataclysm Colossus",
+      "threat_class": "SSS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "eternal_phoenix",
+      "name": "Eternal Phoenix",
+      "threat_class": "SSS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "soul_harvester",
+      "name": "Soul Harvester",
+      "threat_class": "SSS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "chaos_overlord",
+      "name": "Chaos Overlord",
+      "threat_class": "SSS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "celestial_construct",
+      "name": "Celestial Construct",
+      "threat_class": "SSS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "astral_dragon",
+      "name": "Astral Dragon",
+      "threat_class": "EX",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "void_archangel",
+      "name": "Void Archangel",
+      "threat_class": "EX",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "ancient_world_eater",
+      "name": "Ancient World Eater",
+      "threat_class": "EX",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "dimensional_sovereign",
+      "name": "Dimensional Sovereign",
+      "threat_class": "EX",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "primordial_titan",
+      "name": "Primordial Titan",
+      "threat_class": "EX",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "soul_emperor",
+      "name": "Soul Emperor",
+      "threat_class": "EX",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "temporal_guardian",
+      "name": "Temporal Guardian",
+      "threat_class": "EX",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "abyssal_emperor",
+      "name": "Abyssal Emperor",
+      "threat_class": "EX",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "chaos_incarnation",
+      "name": "Chaos Incarnation",
+      "threat_class": "EX",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "celestial_executioner",
+      "name": "Celestial Executioner",
+      "threat_class": "EX",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "cosmic_dragon",
+      "name": "Cosmic Dragon",
+      "threat_class": "X",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "angel_of_oblivion",
+      "name": "Angel of Oblivion",
+      "threat_class": "X",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "planet_devourer",
+      "name": "Planet Devourer",
+      "threat_class": "X",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "spatial_overlord",
+      "name": "Spatial Overlord",
+      "threat_class": "X",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "primordial_colossus",
+      "name": "Primordial Colossus",
+      "threat_class": "X",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "death_incarnate",
+      "name": "Death Incarnate",
+      "threat_class": "X",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "chronos_guardian",
+      "name": "Chronos Guardian",
+      "threat_class": "X",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "infinite_abyss_beast",
+      "name": "Infinite Abyss Beast",
+      "threat_class": "X",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "avatar_of_chaos",
+      "name": "Avatar of Chaos",
+      "threat_class": "X",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "divine_executioner",
+      "name": "Divine Executioner",
+      "threat_class": "X",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": true
+    },
+    {
+      "id": "reality_devourer",
+      "name": "Reality Devourer",
+      "threat_class": "OMEGA",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": false
+    },
+    {
+      "id": "world_end_dragon",
+      "name": "World-End Dragon",
+      "threat_class": "OMEGA",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": false
+    },
+    {
+      "id": "eternal_reaper",
+      "name": "Eternal Reaper",
+      "threat_class": "OMEGA",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": false
+    },
+    {
+      "id": "primordial_chaos_beast",
+      "name": "Primordial Chaos Beast",
+      "threat_class": "OMEGA",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": false
+    },
+    {
+      "id": "dimension_destroyer",
+      "name": "Dimension Destroyer",
+      "threat_class": "OMEGA",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": false
+    },
+    {
+      "id": "time_devourer",
+      "name": "Time Devourer",
+      "threat_class": "OMEGA",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": false
+    },
+    {
+      "id": "oblivion_titan",
+      "name": "Oblivion Titan",
+      "threat_class": "OMEGA",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": false
+    },
+    {
+      "id": "fallen_deity",
+      "name": "Fallen Deity",
+      "threat_class": "OMEGA",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": false
+    },
+    {
+      "id": "cosmic_leviathan",
+      "name": "Cosmic Leviathan",
+      "threat_class": "OMEGA",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": false
+    },
+    {
+      "id": "celestial_sovereign",
+      "name": "Celestial Sovereign",
+      "threat_class": "OMEGA",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": false
+    },
+    {
+      "id": "god_of_destruction",
+      "name": "God of Destruction",
+      "threat_class": "GOD",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": false
+    },
+    {
+      "id": "dragon_of_creation",
+      "name": "Dragon of Creation",
+      "threat_class": "GOD",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": false
+    },
+    {
+      "id": "incarnation_of_death",
+      "name": "Incarnation of Death",
+      "threat_class": "GOD",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": false
+    },
+    {
+      "id": "origin_of_chaos",
+      "name": "Origin of Chaos",
+      "threat_class": "GOD",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": false
+    },
+    {
+      "id": "god_of_space",
+      "name": "God of Space",
+      "threat_class": "GOD",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": false
+    },
+    {
+      "id": "god_of_time",
+      "name": "God of Time",
+      "threat_class": "GOD",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": false
+    },
+    {
+      "id": "avatar_of_nothingness",
+      "name": "Avatar of Nothingness",
+      "threat_class": "GOD",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": false
+    },
+    {
+      "id": "the_forgotten_creator",
+      "name": "The Forgotten Creator",
+      "threat_class": "GOD",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": false
+    },
+    {
+      "id": "the_eternal_void",
+      "name": "The Eternal Void",
+      "threat_class": "GOD",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": false
+    },
+    {
+      "id": "the_absolute",
+      "name": "The Absolute",
+      "threat_class": "GOD",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "repeatable": false
+    },
+    {
+      "id": "slime_king",
+      "name": "Slime King",
+      "threat_class": "E",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": true
+    },
+    {
+      "id": "goblin_chieftain",
+      "name": "Goblin Chieftain",
+      "threat_class": "D",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": true
+    },
+    {
+      "id": "brood_mother",
+      "name": "Brood Mother",
+      "threat_class": "D",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": true
+    },
+    {
+      "id": "alpha_wolf",
+      "name": "Alpha Wolf",
+      "threat_class": "D",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": true
+    },
+    {
+      "id": "mushroom_guardian",
+      "name": "Mushroom Guardian",
+      "threat_class": "D",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": true
+    },
+    {
+      "id": "mushroom_king",
+      "name": "Mushroom King",
+      "threat_class": "B",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": true,
+      "source_candidate": {
+        "id": "mushroom_king",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Big/glTF/MushroomKing.gltf",
+        "clips": {
+          "idle": "Idle",
+          "movement": "Walk",
+          "attack": "Punch",
+          "hit": "HitReact",
+          "death": "Death"
+        },
+        "combat_design": "fungal boss",
+        "loot_candidate": "boss_core",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "orc_warchief",
+      "name": "Orc Warchief",
+      "threat_class": "B",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": true,
+      "source_candidate": {
+        "id": "orc_warchief",
+        "source": "quaternius_monsters",
+        "path": "Ultimate Monsters/Big/glTF/Orc.gltf",
+        "clips": {
+          "idle": "Idle",
+          "movement": "Walk",
+          "attack": "Weapon",
+          "hit": "HitReact",
+          "death": "Death"
+        },
+        "combat_design": "boss commander",
+        "loot_candidate": "boss_core",
+        "verification": "source_clip_names_checked_runtime_unverified"
+      }
+    },
+    {
+      "id": "ancient_spider",
+      "name": "Ancient Spider",
+      "threat_class": "B",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": true
+    },
+    {
+      "id": "crystal_guardian",
+      "name": "Crystal Guardian",
+      "threat_class": "A",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": true
+    },
+    {
+      "id": "dragon_emperor",
+      "name": "Dragon Emperor",
+      "threat_class": "S",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": true
+    },
+    {
+      "id": "demon_overlord",
+      "name": "Demon Overlord",
+      "threat_class": "S",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": true
+    },
+    {
+      "id": "frost_monarch_s_guardian",
+      "name": "Frost Monarch's Guardian",
+      "threat_class": "S",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": true
+    },
+    {
+      "id": "abyssal_hydra",
+      "name": "Abyssal Hydra",
+      "threat_class": "S",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": true
+    },
+    {
+      "id": "undead_king",
+      "name": "Undead King",
+      "threat_class": "S",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": true
+    },
+    {
+      "id": "world_serpent",
+      "name": "World Serpent",
+      "threat_class": "SSS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": true
+    },
+    {
+      "id": "crimson_dragon_emperor",
+      "name": "Crimson Dragon Emperor",
+      "threat_class": "SSS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": true
+    },
+    {
+      "id": "lord_of_the_abyss",
+      "name": "Lord of the Abyss",
+      "threat_class": "SSS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": true
+    },
+    {
+      "id": "calamity_titan",
+      "name": "Calamity Titan",
+      "threat_class": "SSS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": true
+    },
+    {
+      "id": "storm_sovereign",
+      "name": "Storm Sovereign",
+      "threat_class": "SSS",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": true
+    },
+    {
+      "id": "the_nameless_king",
+      "name": "The Nameless King",
+      "threat_class": "X",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": false
+    },
+    {
+      "id": "the_eternal_watcher",
+      "name": "The Eternal Watcher",
+      "threat_class": "X",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": false
+    },
+    {
+      "id": "the_void_emperor",
+      "name": "The Void Emperor",
+      "threat_class": "X",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": false
+    },
+    {
+      "id": "the_first_dragon",
+      "name": "The First Dragon",
+      "threat_class": "X",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": false
+    },
+    {
+      "id": "the_endbringer",
+      "name": "The Endbringer",
+      "threat_class": "X",
+      "status": "design_candidate",
+      "native_equivalent_review": true,
+      "encounter_enabled": false,
+      "role": "boss",
+      "repeatable": false
+    }
+  ]
+}

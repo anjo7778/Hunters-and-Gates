@@ -193,3 +193,26 @@ the surface palette actually applies inside the frame and not in full-size
 fallback. Pure palette tests cover alpha, status colors and unframed calls.
 Fresh exact-source verification and actual screenshot review remain required.
 The currently installable release is not changed by this candidate.
+
+### Revision 6 test isolation correction
+
+The initial revision 6 PR and branch builds each compiled, but the ordinary
+unit-test classpath rejected `NativeHubPaletteTest.otherGuiCallsRemainUnthemedOutsideBoundRender`
+with NoClassDefFoundError. The test directly loaded the Minecraft-client-bound
+`NativeTabletShell` rather than the pure color policy. Compatibility passed,
+but these initial builds are not passing release candidates.
+
+The production shell now delegates to the same pure-Java palette Scope that
+the unit test exercises. Begin/end/reset explicitly control the active render,
+changed-surface and changed-label counts, with cleanup in the render finally
+block. The test checks unchanged colors outside the scope, in-scope mappings,
+status color preservation, nested activation rejection, and reset semantics.
+
+A standalone Java 21 assertion harness in the development environment compiled
+the exact revised NativeHubPalette source (Git blob
+`6cdf1ca7a195f22cd7eaf09ab64e9103c428d0fe`) and passed 67,108,864 RGB/alpha
+combinations across alpha 0, 128, 176 and 255, including unchanged output outside
+the scope, alpha preservation and low-opacity surface preservation. Lifecycle
+and representative semantic-color assertions passed too. This is supplementary
+pure-Java evidence, not a substitute for the repository's full unit, native
+and rendered-client gates. No gameplay or release pin changes are included.

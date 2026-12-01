@@ -12,5 +12,13 @@
   "item.huntersgates.flame_crystal": "Flame Crystal",
   "item.huntersgates.frost_crystal": "Frost Crystal",
   "item.huntersgates.corrupted_crystal": "Corrupted Crystal",
-  "entity.huntersgates.green_slime": "Green Slime"
+  "entity.huntersgates.green_slime": "Green Slime",
+  "item.huntersgates.runefrost_helmet": "Runefrost Helmet",
+  "item.huntersgates.runefrost_chestplate": "Runefrost Chestplate",
+  "item.huntersgates.runefrost_leggings": "Runefrost Leggings",
+  "item.huntersgates.runefrost_boots": "Runefrost Boots",
+  "item.huntersgates.runeblaze_helmet": "Runeblaze Helmet",
+  "item.huntersgates.runeblaze_chestplate": "Runeblaze Chestplate",
+  "item.huntersgates.runeblaze_leggings": "Runeblaze Leggings",
+  "item.huntersgates.runeblaze_boots": "Runeblaze Boots"
 }

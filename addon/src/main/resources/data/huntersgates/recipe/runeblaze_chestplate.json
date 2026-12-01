@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MCM",
+    "MMM",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "item": "huntersgates:mithril_ingot"
+    },
+    "C": {
+      "item": "huntersgates:flame_crystal"
+    }
+  },
+  "result": {
+    "id": "huntersgates:runeblaze_chestplate",
+    "count": 1
+  }
+}

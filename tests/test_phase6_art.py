@@ -12,18 +12,18 @@ spec.loader.exec_module(voxel)
 class Phase6ArtTests(unittest.TestCase):
     def test_actual_imports_and_resource_models(self):
         manifest=json.loads((ROOT/"asset-library/phase6-art.json").read_text())
-        self.assertEqual(len(manifest["assets"]),16)
+        self.assertEqual(len(manifest["assets"]),28)
         for item in manifest["assets"]:
             p=ROOT/item["path"]
             raw=p.read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(),item["sha256"])
             self.assertTrue(item["license_verified"])
-            self.assertEqual(item["license"],"CC0-1.0")
+            self.assertEqual(item["license"],"MIT" if item["source"]=="Cleannrooster Assets" else "CC0-1.0")
             if p.suffix==".png":
                 self.assertEqual(raw[:8],b"\x89PNG\r\n\x1a\n")
                 size=128 if p.stem=="voxel_palette" else 32
-                self.assertEqual(int.from_bytes(raw[16:20],"big"),size)
-                self.assertEqual(int.from_bytes(raw[20:24],"big"),size)
+                self.assertEqual(int.from_bytes(raw[16:20],"big"),item.get("width",size))
+                self.assertEqual(int.from_bytes(raw[20:24],"big"),item.get("height",size))
         for item in manifest["generated_definitions"]:
             self.assertEqual(hashlib.sha256((ROOT/item["path"]).read_bytes()).hexdigest(),item["sha256"])
 

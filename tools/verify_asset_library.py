@@ -8,7 +8,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "addon/src/main/resources/"
-NOTICES = {"Quaternius Ultimate Monsters": "QuaterniusMonsters-CC0.txt", "Voxel Weapons and Loot": "ZaddyVoxel-CC0.txt", "Polyy Crystal and Ore Sprites": "Polyy-CC0.txt", "Medieval Items": "MedievalItems-CC0.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
+NOTICES = {"Cleannrooster Assets": "Cleannrooster-MIT.txt", "Quaternius Ultimate Monsters": "QuaterniusMonsters-CC0.txt", "Voxel Weapons and Loot": "ZaddyVoxel-CC0.txt", "Polyy Crystal and Ore Sprites": "Polyy-CC0.txt", "Medieval Items": "MedievalItems-CC0.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
 
 
 def verify(root=ROOT, jar=None):
@@ -59,7 +59,7 @@ def verify(root=ROOT, jar=None):
     for item in phase6["generated_definitions"]:
         path = item["path"]
         relative = path.removeprefix(PREFIX + "assets/huntersgates/")
-        if not path.startswith(PREFIX + "assets/huntersgates/") or not re.fullmatch(r"(?:blockstates/(?:argentite_ore|mithril_ore)|models/block/(?:argentite_ore|mithril_ore)|models/item/(?:argentite_ore|raw_argentite|argentite_ingot|argentite_sword|resonance_crystal|mithril_ore|raw_mithril|mithril_ingot|mithril_sword|flame_crystal|frost_crystal|corrupted_crystal)|lang/en_us)\.json", relative) or path.lower() in tracked:
+        if not path.startswith(PREFIX + "assets/huntersgates/") or not re.fullmatch(r"(?:blockstates/(?:argentite_ore|mithril_ore)|models/block/(?:argentite_ore|mithril_ore)|models/item/(?:argentite_ore|raw_argentite|argentite_ingot|argentite_sword|resonance_crystal|mithril_ore|raw_mithril|mithril_ingot|mithril_sword|flame_crystal|frost_crystal|corrupted_crystal|(?:runefrost|runeblaze)_(?:helmet|chestplate|leggings|boots))|lang/en_us)\.json", relative) or path.lower() in tracked:
             raise ValueError("Unsafe or duplicate Phase 6 definition")
         if any(not isinstance(item.get(k), str) or not item[k].strip() for k in ("provenance", "purpose")):
             raise ValueError("Incomplete Phase 6 definition provenance")

@@ -298,6 +298,234 @@
       "modifications": [
         "Extract embedded PNG without modification"
       ]
+    },
+    {
+      "id": "phase6/armor/runefrost_layer_1",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/armor/spellblade/runefrost_layer_1.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "063364dde1b6412335c2a22e5193191c9862b3f721d8bee32165f174eb0dbcf5",
+      "sha256": "063364dde1b6412335c2a22e5193191c9862b3f721d8bee32165f174eb0dbcf5",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/models/armor/runefrost_layer_1.png",
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Native wearable armor layer or inventory icon",
+      "width": 64,
+      "height": 32,
+      "modifications": [
+        "Rename resource path; original PNG bytes unchanged"
+      ]
+    },
+    {
+      "id": "phase6/armor/runefrost_layer_2",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/armor/spellblade/runefrost_layer_2.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "19b1d0b6856a391385beb8187f24d456d3095f20f69138d2a2e32ede764821bb",
+      "sha256": "19b1d0b6856a391385beb8187f24d456d3095f20f69138d2a2e32ede764821bb",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/models/armor/runefrost_layer_2.png",
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Native wearable armor layer or inventory icon",
+      "width": 64,
+      "height": 32,
+      "modifications": [
+        "Rename resource path; original PNG bytes unchanged"
+      ]
+    },
+    {
+      "id": "phase6/armor/runefrost_helmet",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/item/spellblade/runefrosted_helmet.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "bdeecfaf009af79dd8f2ef748998bad5d6c3fc72e2d1637a2487ce34efad60f1",
+      "sha256": "bdeecfaf009af79dd8f2ef748998bad5d6c3fc72e2d1637a2487ce34efad60f1",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/runefrost_helmet.png",
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Native wearable armor layer or inventory icon",
+      "width": 16,
+      "height": 16,
+      "modifications": [
+        "Rename resource path; original PNG bytes unchanged"
+      ]
+    },
+    {
+      "id": "phase6/armor/runefrost_chestplate",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/item/spellblade/runefrosted_bodyarmor.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "51f1e76666259c28b6e7e22011c28beec4c1c8181872438260ef4c1886702fbe",
+      "sha256": "51f1e76666259c28b6e7e22011c28beec4c1c8181872438260ef4c1886702fbe",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/runefrost_chestplate.png",
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Native wearable armor layer or inventory icon",
+      "width": 16,
+      "height": 16,
+      "modifications": [
+        "Rename resource path; original PNG bytes unchanged"
+      ]
+    },
+    {
+      "id": "phase6/armor/runefrost_leggings",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/item/spellblade/runefrosted_leggings.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "36ca5b2c370f1992c39b8e6d93f82f1ce2c7b1c6247928adb644747ff806e9b6",
+      "sha256": "36ca5b2c370f1992c39b8e6d93f82f1ce2c7b1c6247928adb644747ff806e9b6",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/runefrost_leggings.png",
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Native wearable armor layer or inventory icon",
+      "width": 16,
+      "height": 16,
+      "modifications": [
+        "Rename resource path; original PNG bytes unchanged"
+      ]
+    },
+    {
+      "id": "phase6/armor/runefrost_boots",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/item/spellblade/runefrosted_boots.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "07a964fff7081885a21e6a899043ebdfbb6a1fd34a80f6454e5af5ef4dfb4ff1",
+      "sha256": "07a964fff7081885a21e6a899043ebdfbb6a1fd34a80f6454e5af5ef4dfb4ff1",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/runefrost_boots.png",
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Native wearable armor layer or inventory icon",
+      "width": 16,
+      "height": 16,
+      "modifications": [
+        "Rename resource path; original PNG bytes unchanged"
+      ]
+    },
+    {
+      "id": "phase6/armor/runeblaze_layer_1",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/armor/spellblade/runeblaze_layer_1.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "eebe5c23ea98adb8661da24868001f4ff935f4da976bfdc4a137e84178ec140e",
+      "sha256": "eebe5c23ea98adb8661da24868001f4ff935f4da976bfdc4a137e84178ec140e",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/models/armor/runeblaze_layer_1.png",
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Native wearable armor layer or inventory icon",
+      "width": 64,
+      "height": 32,
+      "modifications": [
+        "Rename resource path; original PNG bytes unchanged"
+      ]
+    },
+    {
+      "id": "phase6/armor/runeblaze_layer_2",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/armor/spellblade/runeblaze_layer_2.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "d7dad1b350c0189fcef1d11bf7bfd0370667fea5fe79073bec0ca678830dec7d",
+      "sha256": "d7dad1b350c0189fcef1d11bf7bfd0370667fea5fe79073bec0ca678830dec7d",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/models/armor/runeblaze_layer_2.png",
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Native wearable armor layer or inventory icon",
+      "width": 64,
+      "height": 32,
+      "modifications": [
+        "Rename resource path; original PNG bytes unchanged"
+      ]
+    },
+    {
+      "id": "phase6/armor/runeblaze_helmet",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/item/spellblade/runeblazing_helmet.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "0fc6d10818811bc2b1378ccc3be22826b921c4c637116396ed47c9a91f9344c5",
+      "sha256": "0fc6d10818811bc2b1378ccc3be22826b921c4c637116396ed47c9a91f9344c5",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/runeblaze_helmet.png",
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Native wearable armor layer or inventory icon",
+      "width": 16,
+      "height": 16,
+      "modifications": [
+        "Rename resource path; original PNG bytes unchanged"
+      ]
+    },
+    {
+      "id": "phase6/armor/runeblaze_chestplate",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/item/spellblade/runeblazing_bodyarmor.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "4a157ede8c04587f8baa5d62d68f3cb0ec54c441ae1948e0f81374cdf33723fd",
+      "sha256": "4a157ede8c04587f8baa5d62d68f3cb0ec54c441ae1948e0f81374cdf33723fd",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/runeblaze_chestplate.png",
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Native wearable armor layer or inventory icon",
+      "width": 16,
+      "height": 16,
+      "modifications": [
+        "Rename resource path; original PNG bytes unchanged"
+      ]
+    },
+    {
+      "id": "phase6/armor/runeblaze_leggings",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/item/spellblade/runeblazing_leggings.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "84a2e7d777e71273a9c08c5e0cf629010c1bd20d552b6ac859de789914db811a",
+      "sha256": "84a2e7d777e71273a9c08c5e0cf629010c1bd20d552b6ac859de789914db811a",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/runeblaze_leggings.png",
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Native wearable armor layer or inventory icon",
+      "width": 16,
+      "height": 16,
+      "modifications": [
+        "Rename resource path; original PNG bytes unchanged"
+      ]
+    },
+    {
+      "id": "phase6/armor/runeblaze_boots",
+      "source": "Cleannrooster Assets",
+      "author": "cleannrooster",
+      "source_path": "forg-cleannrooster-assets-main/item/spellblade/runeblazing_boots.png",
+      "source_archive_sha256": "1c4da6c7c6abc0e57892078e42a42dc8d7926ba57f14967e79a799fb29f54236",
+      "original_sha256": "ab69ddea24d6b4547bd4ae977b644ccc50f7ea3ccfe89cea87467052078e853f",
+      "sha256": "ab69ddea24d6b4547bd4ae977b644ccc50f7ea3ccfe89cea87467052078e853f",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/runeblaze_boots.png",
+      "license": "MIT",
+      "license_verified": true,
+      "attribution": "Copyright (c) 2026 cleannrooster; retain verbatim MIT license.",
+      "purpose": "Native wearable armor layer or inventory icon",
+      "width": 16,
+      "height": 16,
+      "modifications": [
+        "Rename resource path; original PNG bytes unchanged"
+      ]
     }
   ],
   "generated_definitions": [
@@ -339,7 +567,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "f675a8e544ca85fc5f795ee1946d7ad38b0da58f2400cc0efde04891be35fe0c",
+      "sha256": "b9b887d466af8b2bcd2288bbcca9f62d21348c34fd9460bb84a394eb07d0acd9",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -396,6 +624,54 @@
       "sha256": "6157566fa016e41b59acde4535311bd5bdb87fa43bd7c12f2fd95ec5029f5f19",
       "provenance": "First-party Phase 6 Minecraft resource definition",
       "purpose": "Registered prototype resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/runefrost_helmet.json",
+      "sha256": "916de21b29059317caaf1cbab89615e9ec98fe7e74d75128a12de91087b77df9",
+      "provenance": "First-party Phase 6 Minecraft armor item model",
+      "purpose": "Registered armor resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/runefrost_chestplate.json",
+      "sha256": "f65a2ba994a05ef84a45c5a091d3de29eadae885230cc5e406d5a95142793a38",
+      "provenance": "First-party Phase 6 Minecraft armor item model",
+      "purpose": "Registered armor resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/runefrost_leggings.json",
+      "sha256": "a4b3e3cd7e6edc743fb57e244fada0ad828095a91828c1a0afca065d4ebf5a10",
+      "provenance": "First-party Phase 6 Minecraft armor item model",
+      "purpose": "Registered armor resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/runefrost_boots.json",
+      "sha256": "3a1db55bc6365d337d4d60ee6d9259e6c7b24ce745a63d9a7ce0b4e60b5a1aca",
+      "provenance": "First-party Phase 6 Minecraft armor item model",
+      "purpose": "Registered armor resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/runeblaze_helmet.json",
+      "sha256": "aaed4856357b947f8066089ff818785fb89f9bbffbf7705309df3bd98212be53",
+      "provenance": "First-party Phase 6 Minecraft armor item model",
+      "purpose": "Registered armor resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/runeblaze_chestplate.json",
+      "sha256": "8d808b94ebd6d7e0105b18ec99249f9f8638331fed2b94135cf601124a902c78",
+      "provenance": "First-party Phase 6 Minecraft armor item model",
+      "purpose": "Registered armor resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/runeblaze_leggings.json",
+      "sha256": "0b53225dc6b04e91aec3488c2e3541b7da562e3c6f772749948b957c16573811",
+      "provenance": "First-party Phase 6 Minecraft armor item model",
+      "purpose": "Registered armor resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/runeblaze_boots.json",
+      "sha256": "67afea7b1e15d36304221976ec84a3bcf0099d540a9918d9a50e17e79bb5554f",
+      "provenance": "First-party Phase 6 Minecraft armor item model",
+      "purpose": "Registered armor resource mapping"
     }
   ]
 }

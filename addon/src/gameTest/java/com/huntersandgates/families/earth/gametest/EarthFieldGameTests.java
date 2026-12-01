@@ -14,6 +14,38 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class EarthFieldGameTests {
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    public static void removingTheEarlySilhouetteCannotAdvanceSurvivingFaultCells(GameTestHelper h){
+        removedSilhouetteRetainsAuthoredTiming(h,11);
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    public static void removingTheMiddleSilhouetteCannotAdvanceSurvivingFaultCells(GameTestHelper h){
+        removedSilhouetteRetainsAuthoredTiming(h,13);
+    }
+    private static void removedSilhouetteRetainsAuthoredTiming(GameTestHelper h,int removedZ){
+        try(var fixture=prepare(h)){
+            var actor=fixture.player;var target=FamilyTestFixture.enemy(h);
+            var third=actor.position().add(0,0,7);target.setPos(third);target.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            HunterAbilityRegistry.cast(actor,PowerAbilities.byId("earth_fault_line").name());
+            var fields=h.getLevel().getEntitiesOfClass(FaultField.class,actor.getBoundingBox().inflate(20),f->f.ownedBy(actor));
+            h.assertTrue(fields.size()==1&&fields.getFirst().cells().size()==4,"All four authored sectors are initially admitted");
+            var field=fields.getFirst();float before=target.getHealth();
+            // Only the selected cell's wide silhouette is blocked. The narrow
+            // center route and every later sector remain loaded and connected.
+            h.setBlock(new BlockPos(9,3,removedZ),Blocks.STONE);
+            for(int age=0;age<20;age++)field.tick();
+            var survivor=field.cells().stream().filter(c->c.position().distanceToSqr(third)<.001).findFirst().orElseThrow();
+            h.assertTrue(field.cells().size()==3&&survivor.phase()==-4,
+                    "Pruning an earlier silhouette keeps the third sector's original age-24 activation offset");
+            h.assertTrue(target.getHealth()==before,"The surviving third sector cannot hit at age 20 after list compaction");
+            for(int age=20;age<24;age++)field.tick();
+            survivor=field.cells().stream().filter(c->c.position().distanceToSqr(third)<.001).findFirst().orElseThrow();
+            h.assertTrue(survivor.phase()==0,"The surviving sector becomes active at its authored age 24");
+            for(int age=24;age<30;age++)field.tick();
+            h.assertTrue(target.getHealth()<before,"The first admitted exposure after the original activation still causes real damage");
+            h.setBlock(new BlockPos(9,3,removedZ),Blocks.AIR);target.discard();PowerCombat.clear(actor);
+        }h.succeed();
+    }
     private static FamilyTestFixture prepare(GameTestHelper h){
         var f=FamilyTestFixture.formationArena(h,PowerMastery.TRANSCENDENT);
         PowerProfiles.assignForTest(f.player,PowerFamily.fromId("earth").orElseThrow());

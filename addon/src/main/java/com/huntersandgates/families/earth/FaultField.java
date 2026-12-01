@@ -16,7 +16,8 @@ import net.minecraft.world.phys.*;
 public final class FaultField extends LeasedFamilyController {
     private static final EntityDataAccessor<CompoundTag> FRAME=SynchedEntityData.defineId(FaultField.class,EntityDataSerializers.COMPOUND_TAG);
     public record Cell(Vec3 position,int phase){}
-    private final List<Vec3> nodes=new ArrayList<>();
+    private record Node(Vec3 position,int ordinal){}
+    private final List<Node> nodes=new ArrayList<>();
     private final Set<LivingEntity> held=new HashSet<>();
     private boolean terraces; private int charge,hits;
     public FaultField(EntityType<? extends FaultField> type,Level level){super(type,level);}
@@ -33,7 +34,7 @@ public final class FaultField extends LeasedFamilyController {
             double ahead=terraces?3+(i/3)*2:3+i*2;
             double side=terraces?(i%3-1)*2:0;
             var node=position().add(forward.scale(ahead)).add(right.scale(side));
-            if(connected(execution,node))nodes.add(node);
+            if(connected(execution,node))nodes.add(new Node(node,i));
             else if(!terraces)break; // A pit or wall severs the advancing fault.
         }
         if(nodes.isEmpty()||execution.hostiles(16,16).stream().noneMatch(t->covered(t)))return false;
@@ -58,26 +59,27 @@ public final class FaultField extends LeasedFamilyController {
                 &&level().getBlockState(support).isFaceSturdy(level(),support,Direction.UP);
     }
     private boolean covered(LivingEntity target){
-        return grounded(target)&&Math.abs(target.getY()-getY())<.7&&nodes.stream().anyMatch(n->target.position().distanceToSqr(n)<=1.7*1.7);
+        return grounded(target)&&Math.abs(target.getY()-getY())<.7&&nodes.stream().anyMatch(n->target.position().distanceToSqr(n.position())<=1.7*1.7);
     }
-    private boolean active(int index,int age){int phase=age-charge-(terraces?0:index*6);return phase>=0&&(terraces||phase<=16);}
+    private int phase(Node node,int age){return age-charge-(terraces?0:node.ordinal()*6);}
+    private boolean active(Node node,int age){int phase=phase(node,age);return phase>=0&&(terraces||phase<=16);}
     protected void serverTick(FamilyExecution execution,int age){
         if(age%2!=0)return;
         // Recheck each meaningful boundary. Opening a pit or closing a passage ends
         // that branch rather than permitting the field to tunnel through it.
-        for(int i=nodes.size()-1;i>=0;i--)if(!connected(execution,nodes.get(i)))nodes.remove(i);
+        for(int i=nodes.size()-1;i>=0;i--)if(!connected(execution,nodes.get(i).position()))nodes.remove(i);
         if(nodes.isEmpty()){discard();return;}
         held.removeIf(target->{
             boolean inside=false;
-            for(int i=0;i<nodes.size();i++)if(active(i,age)&&Math.abs(target.getY()-getY())<.7
-                    &&target.position().distanceToSqr(nodes.get(i))<=1.7*1.7){inside=true;break;}
+            for(var node:nodes)if(active(node,age)&&Math.abs(target.getY()-getY())<.7
+                    &&target.position().distanceToSqr(node.position())<=1.7*1.7){inside=true;break;}
             if(target.isAlive()&&grounded(target)&&inside)return false;
             PowerOperations.releaseControl(execution.actor(),target,execution.lease());return true;
         });
         if(age>=charge&&age%10==0){
             for(var target:execution.hostiles(16,16)){
                 if(!grounded(target)||Math.abs(target.getY()-getY())>=.7)continue;
-                for(int i=0;i<nodes.size();i++)if(active(i,age)&&target.position().distanceToSqr(nodes.get(i))<=1.7*1.7){
+                for(var node:nodes)if(active(node,age)&&target.position().distanceToSqr(node.position())<=1.7*1.7){
                     if(execution.hit(target,execution.step().number("damage",0))){
                         hits++;
                         if(execution.control(target,"root",25))held.add(target);
@@ -91,9 +93,9 @@ public final class FaultField extends LeasedFamilyController {
     private void publish(int age){
         int[] data=new int[nodes.size()*4];
         for(int i=0;i<nodes.size();i++){
-            var relative=nodes.get(i).subtract(position());
+            var node=nodes.get(i);var relative=node.position().subtract(position());
             data[i*4]=(int)Math.round(relative.x*4096);data[i*4+1]=(int)Math.round(relative.y*4096);
-            data[i*4+2]=(int)Math.round(relative.z*4096);data[i*4+3]=age-charge-(terraces?0:i*6);
+            data[i*4+2]=(int)Math.round(relative.z*4096);data[i*4+3]=phase(node,age);
         }
         var frame=new CompoundTag();frame.putIntArray("cells",data);frame.putBoolean("terraces",terraces);entityData.set(FRAME,frame);
     }

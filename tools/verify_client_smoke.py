@@ -110,7 +110,7 @@ def verify(evidence=EVIDENCE, expected=None):
     city=result.get("city_resource_packs", {})
     if (city.get("loaded_textures")!=50 or city.get("loaded_models")!=4
             or city.get("baked_dungeon_faces")!=24
-            or city.get("baked_interior_faces")!=11
+            or city.get("baked_interior_faces")!=12
             or city.get("baked_road_facings")!=16 or city.get("restored") is not True
             or city.get("restored_resources")!=city.get("loaded_textures",0)+4
             or city.get("active_pack_ids")!=["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip"]):

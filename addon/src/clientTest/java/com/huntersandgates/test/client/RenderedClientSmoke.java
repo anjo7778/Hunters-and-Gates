@@ -486,7 +486,8 @@ public final class RenderedClientSmoke {
                 level.setBlockAndUpdate(new BlockPos(x,80,z),
                         (Math.abs(x)<=2?Blocks.POLISHED_ANDESITE:Blocks.POLISHED_DIORITE).defaultBlockState());
                 level.setBlockAndUpdate(new BlockPos(x,85,z),
-                        ((x==-2||x==2)&&(z==14||z==17)?Blocks.SEA_LANTERN:Blocks.QUARTZ_BLOCK).defaultBlockState());
+                        ((x==-2||x==2)&&(z==14||z==17)?Blocks.SEA_LANTERN:
+                                (x+z)%2==0?Blocks.QUARTZ_BLOCK:Blocks.SMOOTH_QUARTZ).defaultBlockState());
             }
             for(int y=81;y<=84;y++)for(int z=11;z<=19;z++){
                 level.setBlockAndUpdate(new BlockPos(-5,y,z),

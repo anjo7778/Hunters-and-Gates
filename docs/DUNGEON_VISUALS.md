@@ -40,7 +40,7 @@ Unit tests require exact scope, distinct texture data, opaque block masks,
 no city conflicts, and reproducible artifacts. The disposable client
 installs and enables the generated city and dungeon ZIPs together,
 checks every loaded texture against its originating ZIP, validates 24
-baked dungeon faces in addition to city faces and road orientations,
+baked dungeon faces in addition to twelve city interior faces and sixteen road orientations,
 and captures demon and Omega alcoves. The Omega baseline/active frame
 must change and all resource hashes must restore on disabling the packs.
 These tests are pending for the expanded source; a fixture does not prove

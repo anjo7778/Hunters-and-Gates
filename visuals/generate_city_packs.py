@@ -31,7 +31,7 @@ ARCH = {
     "iron_block": ("Brushed stainless steel", (161, 173, 181), "metal"),
     "quartz_block_side": ("White interior wall panel", (220, 221, 215), "panel"),
     "quartz_block_top": ("Acoustic ceiling tile", (215, 218, 214), "ceiling"),
-    "quartz_block_bottom": ("Acoustic ceiling underside", (215, 218, 214), "ceiling"),
+    "quartz_block_bottom": ("Smooth quartz ceiling tile", (215, 218, 214), "ceiling"),
     "light_blue_concrete": ("Muted office blue", (116, 156, 179), "concrete"),
     "green_concrete": ("Muted commercial green", (70, 105, 83), "panel"),
     "light_gray_wool": ("Woven office carpet", (143, 149, 155), "carpet"),

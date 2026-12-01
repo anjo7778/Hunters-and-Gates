@@ -96,7 +96,10 @@ final class CityResourceSmoke {
         interiors+=face(Blocks.IRON_BLOCK,Direction.NORTH,"iron_block");
         interiors+=face(Blocks.QUARTZ_BLOCK,Direction.NORTH,"quartz_block_side");
         interiors+=face(Blocks.QUARTZ_BLOCK,Direction.UP,"quartz_block_top");
-        interiors+=face(Blocks.QUARTZ_BLOCK,Direction.DOWN,"quartz_block_bottom");
+        // Vanilla 1.21.1 uses cube_column for quartz_block; both ends use top.
+        // Smooth quartz is the actual consumer of quartz_block_bottom.
+        interiors+=face(Blocks.QUARTZ_BLOCK,Direction.DOWN,"quartz_block_top");
+        interiors+=face(Blocks.SMOOTH_QUARTZ,Direction.DOWN,"quartz_block_bottom");
         interiors+=face(Blocks.LIGHT_BLUE_CONCRETE,Direction.NORTH,"light_blue_concrete");
         interiors+=face(Blocks.GREEN_CONCRETE,Direction.NORTH,"green_concrete");
         interiors+=face(Blocks.LIGHT_GRAY_CARPET,Direction.UP,"light_gray_wool");

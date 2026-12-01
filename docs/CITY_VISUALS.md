@@ -34,7 +34,7 @@ The visual CI independently generates both ZIPs twice and compares them.
 | polished_diorite | Ivory terrazzo countertop |
 | iron_block | Brushed stainless steel |
 | quartz_block_side | White interior wall panel |
-| quartz_block_top and quartz_block_bottom | Acoustic ceiling tiles |
+| quartz_block_top (both quartz block ends) and quartz_block_bottom (smooth quartz) | Acoustic ceiling tiles |
 | light_blue_concrete | Muted office blue |
 | green_concrete | Muted commercial facade green |
 | light_gray_wool (also carpet) | Woven office carpet |
@@ -123,7 +123,11 @@ resource hash. The original before/active/restored frames and native resource ch
 at 9e259f4e2fd16a9a2b3ae3ed66155bcb4c3815ff (run 46573402315).
 The expanded candidate adds twelve interior textures (26 city textures total),
 requires all Minecraft namespace replacements to correspond to an existing
-resource, checks eleven baked interior faces including quartz top/bottom,
-carpet and glass, and captures before/active views of an office containing
-vanilla signs, counters, lighting and windows. These new checks are pending.
+resource, checks twelve baked interior faces including both ordinary quartz end faces,
+smooth quartz, carpet and glass, and captures before/active views of an office containing
+vanilla signs, counters, lighting and windows. The first expanded native run (46574569162) passed compilation/GameTests but
+failed because its quartz underside assertion incorrectly expected quartz_block_bottom.
+The vanilla 1.21.1 quartz model uses quartz_block_top for both ends;
+smooth quartz uses quartz_block_bottom. The fixture now tests both actual
+models without removing either texture or relaxing the assertion. Retest pending.
 Neither run establishes Lost Cities/provider integration or shader support.

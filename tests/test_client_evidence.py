@@ -37,7 +37,7 @@ class ClientEvidenceTests(unittest.TestCase):
         data = png_fixture()
         self.result = {"schema": 1, "status": "passed", "source_commit": "abc123", "world_frames": 300,
             "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
-            "city_resource_packs": {"loaded_textures": 50, "loaded_models": 4, "baked_road_facings": 16, "baked_interior_faces": 11, "baked_dungeon_faces": 24, "restored": True, "restored_resources": 54, "active_pack_ids": ["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip"]},
+            "city_resource_packs": {"loaded_textures": 50, "loaded_models": 4, "baked_road_facings": 16, "baked_interior_faces": 12, "baked_dungeon_faces": 24, "restored": True, "restored_resources": 54, "active_pack_ids": ["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip"]},
             "observed_render_types": [0, 1, 2], "screenshots": {}, "checks": [
                 "unawakened command rejects assignment", "native skills synchronize before System unlock",
                 "combat off cannot cast", "survival cast consumes native mana", "cooldown repeat does not spend twice",
@@ -199,11 +199,11 @@ class ClientEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "native city resource"):
             client.verify(self.evidence, "abc123")
         self.result["city_resource_packs"]["baked_road_facings"]=16
-        self.result["city_resource_packs"]["baked_interior_faces"]=10
+        self.result["city_resource_packs"]["baked_interior_faces"]=11
         self.save()
         with self.assertRaisesRegex(ValueError, "native city resource"):
             client.verify(self.evidence, "abc123")
-        self.result["city_resource_packs"]["baked_interior_faces"]=11
+        self.result["city_resource_packs"]["baked_interior_faces"]=12
         self.result["city_resource_packs"]["baked_dungeon_faces"]=23
         self.save()
         with self.assertRaisesRegex(ValueError, "native city resource"):

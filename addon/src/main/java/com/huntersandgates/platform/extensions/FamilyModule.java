@@ -50,5 +50,7 @@ public interface FamilyModule {
         default com.huntersandgates.progression.MasteryEvidence.Kind damageKind(){return com.huntersandgates.progression.MasteryEvidence.Kind.HIT;}
         /** Existing reviewed control modes only; the shared control owner retains cleanup and limits. */
         default Set<String> controls(){return Set.of();}
+        /** Exact finite owned effects; declarations are snapshotted during registration. */
+        default Set<StatusRule> statusRules(){return Set.of();}
     }
 }

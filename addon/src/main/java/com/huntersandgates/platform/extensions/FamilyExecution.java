@@ -50,6 +50,11 @@ public final class FamilyExecution {
                 &&PowerTargets.safeTeleport(actor,destination,lease);
     }
     public boolean upkeep(AutomationControls controls){return valid()&&entry.handler().nativeUpkeep()&&PowerSustain.spend(actor,lease,controls);}
+    public boolean status(LivingEntity target,net.minecraft.world.effect.MobEffectInstance effect){
+        return valid()&&FamilyModules.permitsStatus(actor,target,effect,lease)&&PowerRuntime.applyStatus(actor,target,effect,lease);
+    }
+    /** Release this exact source even after revocation; never removes another lease's contribution. */
+    public PowerRuntime.StatusRelease releaseStatuses(){return PowerRuntime.releaseStatuses(actor,lease);}
     public boolean spawn(LeasedFamilyController controller){return FamilyConstructs.spawn(this,controller);}
     public boolean spawnFunded(LeasedFamilyController controller){return FamilyConstructs.spawnFunded(this,controller);}
     public PowerEffectEntity effect(int style,Vec3 origin,Vec3 end,float radius,int ticks){

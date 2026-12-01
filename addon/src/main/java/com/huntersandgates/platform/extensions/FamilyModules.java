@@ -69,6 +69,31 @@ public final class FamilyModules {
         var ability=lease==null?null:PowerCatalog.get().abilities().get(lease.abilityId());return ability!=null&&lease.step().type()==PowerCatalog.Operator.EXTENSION
                 &&registry().find(ability.family(),lease.step()).map(e->e.handler().controls().contains(mode)).orElse(false);
     }
+    /** Full admission is shared even when applyStatus is called without a FamilyExecution wrapper. */
+    public static boolean permitsStatus(LivingEntity actor,LivingEntity target,net.minecraft.world.effect.MobEffectInstance effect,PowerEngine.StepLease lease){
+        if(actor==null||target==null||effect==null||lease==null||!lease.valid(actor)||PowerOperations.suppressed(actor)
+                ||!(actor.level() instanceof net.minecraft.server.level.ServerLevel level)||!level.getServer().isSameThread()
+                ||!actor.isAlive()||!target.isAlive()||target.isRemoved()||target.level()!=level||lease.step().type()!=PowerCatalog.Operator.EXTENSION)return false;
+        var ability=PowerCatalog.get().abilities().get(lease.abilityId());var step=lease.step();
+        if(ability==null||ability.steps().stream().noneMatch(candidate->candidate==step))return false;
+        var entry=registry().find(ability.family(),step).orElse(null);
+        if(entry==null||!step.parameters().keySet().containsAll(Set.of("effect","amplifier","duration_ticks"))
+                ||((net.minecraft.nbt.CompoundTag)effect.save()).contains("hidden_effect"))return false;
+        var registered=net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect().value());
+        if(registered==null)return false;
+        var canonical=net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.getHolder(registered);
+        if(canonical.isEmpty()||canonical.get()!=effect.getEffect())return false;
+        String effectId=registered.toString();
+        double amplifier=step.number("amplifier",-1),duration=step.number("duration_ticks",-1),range=step.number("range",entry.handler().limits().range());
+        if(!effectId.equals(step.text("effect",""))||!Double.isFinite(amplifier)||amplifier!=Math.rint(amplifier)||amplifier<0||amplifier>4
+                ||!Double.isFinite(duration)||duration!=Math.rint(duration)||duration<1||duration>entry.handler().limits().durationTicks()
+                ||effect.getAmplifier()>amplifier||effect.getDuration()>duration||!Double.isFinite(range)||range<0||range>entry.handler().limits().range()
+                ||actor.distanceToSqr(target)>range*range||!level.hasChunkAt(actor.blockPosition())||!level.hasChunkAt(target.blockPosition())
+                ||!PowerCombat.hasLoadedLineOfSight(actor,target))return false;
+        var relation=actor==target?StatusRule.Target.SELF:PowerTargets.ally(actor,target)?StatusRule.Target.ALLY
+                :com.huntersandgates.integration.NativeHunterAccess.isValidTarget(actor,target)?StatusRule.Target.HOSTILE:StatusRule.Target.OTHER;
+        return entry.statusRules().stream().anyMatch(rule->rule.permits(effectId,relation,effect.getAmplifier(),effect.getDuration()));
+    }
     public static com.huntersandgates.progression.MasteryEvidence.Kind damageKind(String source,PowerCatalog.Step step){
         var ability=PowerCatalog.get().abilities().get(source);return ability==null?com.huntersandgates.progression.MasteryEvidence.Kind.HIT
                 :registry().find(ability.family(),step).map(e->e.handler().damageKind()).orElse(com.huntersandgates.progression.MasteryEvidence.Kind.HIT);

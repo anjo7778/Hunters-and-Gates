@@ -27,6 +27,7 @@ public final class HuntersGates {
         com.huntersandgates.equipment.ArmorBlankContent.register(modBus);
         com.huntersandgates.equipment.EndgameMaterialContent.register(modBus);
         com.huntersandgates.equipment.ArtifactContent.register(modBus);
+        com.huntersandgates.equipment.MonsterMaterialContent.register(modBus);
         com.huntersandgates.bestiary.MonsterEntities.register(modBus);
         com.huntersandgates.entity.PowerSounds.SOUNDS.register(modBus);
         modBus.addListener(this::commonSetup);
@@ -35,6 +36,7 @@ public final class HuntersGates {
         modBus.addListener(com.huntersandgates.society.network.SocietyNetwork::register);
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event)->event.put(PowerEntities.DECOY.get(),com.huntersandgates.entity.PowerDecoyEntity.attributes().build()));
         NeoForge.EVENT_BUS.register(PowerProfiles.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.bestiary.NativeMonsterMaterialDrops.class);
         NeoForge.EVENT_BUS.register(PowerCombat.class);
         NeoForge.EVENT_BUS.register(PowerCommands.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.platform.PowerRuntime.class);

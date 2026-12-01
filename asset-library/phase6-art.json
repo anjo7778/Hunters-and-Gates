@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "2853400e7215b95ed772ee97758f26f78c50779354c75b2a144e761361d9472b",
+      "sha256": "2edce1914d9d3bdc77ecaf6c35868ee8a69fee94c6010df98562ef66670f3afa",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -1803,6 +1803,24 @@
       "sha256": "86b8e715db103f902c10f12cb0e2169329d5b92cb6aff3c0c7c276098a60de02",
       "provenance": "First-party Minecraft armor manufacturing component model",
       "purpose": "Temporary native armor blank visualization"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/slime_residue.json",
+      "sha256": "15d80014a29c07efec69ba02ba948a576fa077f7ae22be8d30629743c33c54dd",
+      "provenance": "First-party Minecraft model using built-in vanilla item texture",
+      "purpose": "Temporary monster-specific material icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orc_war_sigil.json",
+      "sha256": "a959f3352fb696317f1a1776c9ff7f151ea9f80e5880bae7a0f5d835648473e4",
+      "provenance": "First-party Minecraft model using built-in vanilla item texture",
+      "purpose": "Temporary monster-specific material icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/young_dragon_scale.json",
+      "sha256": "be7605995cd9d0aa85ebf0952dad43e50aa0122f0ff5a57a848026dd4dcb54a2",
+      "provenance": "First-party Minecraft model using built-in vanilla item texture",
+      "purpose": "Temporary monster-specific material icon"
     }
   ]
 }

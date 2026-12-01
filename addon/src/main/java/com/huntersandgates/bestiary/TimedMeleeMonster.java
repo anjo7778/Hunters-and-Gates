@@ -20,6 +20,8 @@ public abstract class TimedMeleeMonster extends Monster {
         SynchedEntityData.defineId(TimedMeleeMonster.class, EntityDataSerializers.LONG);
     private final MonsterAttackCycle attack;
     private UUID activeVictim;
+    private UUID materialKiller;
+    private long materialTick=-1;
     private final double reachSquared;
 
     protected TimedMeleeMonster(EntityType<? extends Monster> type, Level level, String pilotId, double reach) {
@@ -104,7 +106,18 @@ public abstract class TimedMeleeMonster extends Monster {
         }
     }
 
-    // The pilot has no gate assignment, new drop table or custom progression payout.
-    @Override protected boolean shouldDropLoot() { return false; }
+    // Only a same-tick native tracked death may enable the species drop pipeline.
+    // No in-flight claim is serialized; no ordinary command-spawned loot.
+    final void prepareMaterialClaim(UUID killer,long tick){materialKiller=killer;materialTick=tick;}
+    final void clearMaterialClaim(){materialKiller=null;materialTick=-1;}
+    final boolean consumeMaterialClaim(UUID killer,long tick){
+        boolean valid=materialKiller!=null&&materialKiller.equals(killer)&&materialTick==tick;
+        clearMaterialClaim();
+        return valid;
+    }
+    @Override protected boolean shouldDropLoot() {
+        return materialKiller!=null&&materialTick==level().getGameTime()
+            &&!getPersistentData().getBoolean(NativeMonsterMaterialDrops.CLAIMED);
+    }
     @Override public boolean shouldDropExperience() { return false; }
 }

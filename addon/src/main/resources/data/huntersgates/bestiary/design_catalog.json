@@ -53,7 +53,13 @@
       },
       "runtime_entity": "huntersgates:green_slime",
       "renderer": "source_mesh_cpu_skinning_pilot",
-      "renderer_verification": "pending_actual_client"
+      "renderer_verification": "pending_actual_client",
+      "material_drop": {
+        "item": "huntersgates:slime_residue",
+        "count": 1,
+        "status": "native_tracked_encounter_only_pending_verification",
+        "requires_survival_participant": true
+      }
     },
     {
       "id": "pink_slime",
@@ -391,7 +397,13 @@
         "verification": "source_clip_names_checked_runtime_unverified"
       },
       "runtime_entity": "huntersgates:orc_warrior",
-      "renderer": "optional_verified_original_rig_or_preview"
+      "renderer": "optional_verified_original_rig_or_preview",
+      "material_drop": {
+        "item": "huntersgates:orc_war_sigil",
+        "count": 1,
+        "status": "native_tracked_encounter_only_pending_verification",
+        "requires_survival_participant": true
+      }
     },
     {
       "id": "orc_archer",
@@ -840,7 +852,13 @@
         "verification": "source_clip_names_checked_runtime_unverified"
       },
       "runtime_entity": "huntersgates:young_dragon",
-      "renderer": "optional_verified_original_rig_or_preview"
+      "renderer": "optional_verified_original_rig_or_preview",
+      "material_drop": {
+        "item": "huntersgates:young_dragon_scale",
+        "count": 1,
+        "status": "native_tracked_encounter_only_pending_verification",
+        "requires_survival_participant": true
+      }
     },
     {
       "id": "frost_giant",

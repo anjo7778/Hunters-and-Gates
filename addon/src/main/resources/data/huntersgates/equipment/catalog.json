@@ -1206,6 +1206,39 @@
         "mana": 640,
         "time_ticks": 640
       }
+    },
+    {
+      "id": "huntersgates:slime_residue",
+      "kind": "component",
+      "grade": "E",
+      "rarity": "COMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "native_tracked_encounter_player_drop_pending_verification",
+      "source_monster": "huntersgates:green_slime",
+      "purpose": "reinforcement and stabilizers"
+    },
+    {
+      "id": "huntersgates:orc_war_sigil",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "native_tracked_encounter_player_drop_pending_verification",
+      "source_monster": "huntersgates:orc_warrior",
+      "purpose": "resonance crystal catalyst"
+    },
+    {
+      "id": "huntersgates:young_dragon_scale",
+      "kind": "component",
+      "grade": "A",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "native_tracked_encounter_player_drop_pending_verification",
+      "source_monster": "huntersgates:young_dragon",
+      "purpose": "flame crystal catalyst"
     }
   ],
   "worldgen_enabled": false,

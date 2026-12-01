@@ -17,5 +17,9 @@
     "restricted": false,
     "default_availability": "shared",
     "rarity": "rare"
-  }
+  },
+  "module_provider": "com.huntersandgates.families.ki.KiModule",
+  "client_module_provider": "com.huntersandgates.families.ki.client.KiClientModule",
+  "game_test_provider": "com.huntersandgates.families.ki.gametest.KiNativeProbe",
+  "client_test_provider": "com.huntersandgates.families.ki.clienttest.KiClientProbe"
 }

@@ -72,6 +72,137 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "ki_sense",
+      "family": "ki",
+      "name": "Hunter Ki Sense",
+      "summary": "Read visible hostile energy within twelve blocks; walls and native concealment remain effective.",
+      "detail": "Read visible hostile energy within twelve blocks; walls and native concealment remain effective. Native SLR costs, cooldowns, mastery and protected-target rules apply.",
+      "color": "GOLD",
+      "cost": "LOW",
+      "cooldown_ticks": 120,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "sense",
+          "range": 12,
+          "radius": 12,
+          "duration_ticks": 60,
+          "target_limit": 8
+        }
+      ]
+    },
+    {
+      "id": "ki_screen",
+      "family": "ki",
+      "name": "Hunter Ki Screen",
+      "summary": "Spend energy on a short finite defensive screen rather than another charged attack.",
+      "detail": "Spend energy on a short finite defensive screen rather than another charged attack. Native SLR costs, cooldowns, mastery and protected-target rules apply.",
+      "color": "GOLD",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 3,
+          "duration_ticks": 80
+        }
+      ]
+    },
+    {
+      "id": "ki_dash",
+      "family": "ki",
+      "name": "Hunter Ki Dash",
+      "summary": "Release a short collision-checked forward movement burst, retaining native combat and gravity.",
+      "detail": "Release a short collision-checked forward movement burst, retaining native combat and gravity. Native SLR costs, cooldowns, mastery and protected-target rules apply.",
+      "color": "GOLD",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 120,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "dash",
+          "range": 5,
+          "speed": 1,
+          "duration_ticks": 6
+        }
+      ]
+    },
+    {
+      "id": "ki_focused_lance",
+      "family": "ki",
+      "name": "Hunter Focused Lance",
+      "summary": "Aim during an interruptible charge, then pierce at most three exposed hostile targets along a narrow clipped ray.",
+      "detail": "Aim during an interruptible charge, then pierce at most three exposed hostile targets along a narrow clipped ray. Native SLR costs, cooldowns, mastery and protected-target rules apply.",
+      "color": "GOLD",
+      "cost": "HIGH",
+      "cooldown_ticks": 160,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "ki:wave",
+          "mode": "lance",
+          "node_count": 1,
+          "range": 24,
+          "damage": 12,
+          "charge_ticks": 16,
+          "duration_ticks": 80
+        }
+      ]
+    },
+    {
+      "id": "ki_pressure_ring",
+      "family": "ki",
+      "name": "Hunter Ki Pressure Ring",
+      "summary": "Break close hostile pressure with one bounded radial impulse; allies are excluded by native targeting.",
+      "detail": "Break close hostile pressure with one bounded radial impulse; allies are excluded by native targeting. Native SLR costs, cooldowns, mastery and protected-target rules apply.",
+      "color": "GOLD",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 3,
+          "radius": 4,
+          "range": 4,
+          "target_limit": 6,
+          "knockback": 0.65
+        }
+      ]
+    },
+    {
+      "id": "ki_spiral_wave",
+      "family": "ki",
+      "name": "Hunter Spiral Wave",
+      "summary": "Release a travelling double helix after a vulnerable charge; its swept volume hits each hostile once and stops at terrain.",
+      "detail": "Release a travelling double helix after a vulnerable charge; its swept volume hits each hostile once and stops at terrain. Native SLR costs, cooldowns, mastery and protected-target rules apply.",
+      "color": "GOLD",
+      "cost": "HIGH",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "ki:wave",
+          "mode": "spiral",
+          "node_count": 24,
+          "range": 20,
+          "damage": 10,
+          "charge_ticks": 12,
+          "duration_ticks": 80
+        }
+      ]
     }
   ]
 }

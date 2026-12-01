@@ -41,6 +41,8 @@ class ClientEvidenceTests(unittest.TestCase):
             "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
             "observed_render_types": [0, 1, 2, 3, 4], "family_native_casts":list(client.GALLERY),
             "family_gameplay":{key:{"mana_before":1000,"mana_after":900,"evolution_eligible":True,"base_scale":1,"real_hostile_interceptions":1} for key in client.GALLERY},
+            "family_probe_checks":{key:["Synthetic unit-test fixture for the family probe contract"]
+                for key,ability in client.GALLERY.items() if any(step['type']=='extension' for step in ability['operators'])},
             "family_native_models":{key:[s["entity"] for s in a["operators"] if s["type"]=="summon"] for key,a in client.GALLERY.items()},
             "family_render_audit":{key:[a["family"]+":effect_4",a["family"]+":beam_firing",a['family']+':mechanical_soul_state'] for key,a in client.GALLERY.items()},
             "society_visible_textures":{"society_art_original":6,"society_art_active":6},

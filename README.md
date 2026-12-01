@@ -1,12 +1,12 @@
 # Hunters & Gates
 
-The **0.5.0-alpha.1 source candidate** implements the expanded **Phase 3.1–3.15 Hunter society** around the native Hunter Society population: careers and academies, relationships and families, licensing and investigations, guild succession and regional offices, markets and specialist services, public news and recorded achievements. It retains all **74 requested power families** (149 starters and 74 player-only Authorities). See the [society guide](docs/SOCIETY_GUIDE.md), [acceptance matrix](docs/PHASE3_ACCEPTANCE.md), [family table](docs/FAMILY_STATUS.md), and [native combat contract](docs/NPC_COMBAT_INTEGRATION.md).
+The **0.5.0-alpha.1 release** implements the expanded **Phase 3.1–3.15 Hunter society** around the native Hunter Society population: careers and academies, relationships and families, licensing and investigations, guild succession and regional offices, markets and specialist services, public news and recorded achievements. It retains all **74 requested power families** (149 starters and 74 player-only Authorities). See the [society guide](docs/SOCIETY_GUIDE.md), [acceptance matrix](docs/PHASE3_ACCEPTANCE.md), [verification record](docs/PHASE3_VERIFICATION.md), [family table](docs/FAMILY_STATUS.md), and [native combat contract](docs/NPC_COMBAT_INTEGRATION.md).
 
-The repository's [manifest](manifest.json) and [lock](pack.lock.json) now pin the verified **0.4.0-alpha.1 starter-kit release** for managed installation. The 0.5 society candidate has a distinct version and must pass its exact-source native and rendered-client gates before release promotion. The source version does not change the managed pack pin.
+The repository's [manifest](manifest.json) and [lock](pack.lock.json) pin the verified **0.5.0-alpha.1 society release** for managed installation. Its exact-source native and rendered-client evidence, immutable artifact identity and active-pack compatibility are recorded in the [Phase 3 verification](docs/PHASE3_VERIFICATION.md). Studio installs this version after **Get latest build** synchronizes the current pin.
 
 ## Managed hunter powers alpha
 
-The gameplay addon source is in [`addon/`](addon/), on the combined **0.5 development** line for the exact
+The gameplay addon source is in [`addon/`](addon/), in the verified **0.5.0-alpha.1 release** for the exact
 Minecraft / NeoForge / SLR versions below. It adds 74 saved awakening families and
 223 contributed skills through SLR's existing skill, mana and cooldown APIs.
 It includes an optional Epic Fight guard adapter and keeps native weapon movesets.
@@ -28,8 +28,9 @@ the current testing boundary, [native integration notes](docs/SLR_INTEGRATION.md
 for the exact upstream APIs, and [the project roadmap](docs/ROADMAP.md) for the
 accepted systems that are still planned. The [powers workflow](.github/workflows/powers.yml)
 builds the addon, runs real Minecraft GameTests, and requires a separate rendered
-singleplayer client job with the pinned pack before publication. This branch's
-additional source changes are distinct from the currently published artifact.
+singleplayer client job before publication. The full development/rendered fixture
+has nine pack mods, including WoM; the active eight-mod pack excludes WoM and
+passes its own compatibility check with the exact published addon.
 
 This pack definition adds **Epic Fight 21.17.3.1 and the hunter powers addon** to
 the six-mod baseline. It requires **Minecraft Test Studio 0.5.1 or newer**. The
@@ -37,8 +38,8 @@ addon is pinned to a permanent GitHub prerelease, including its size and SHA-256
 Studio also verifies the JAR's mod identity and version before installation.
 
 Use Studio's **Hunters & Gates → Get latest build**, then **Launch test instance**.
-The details should show **Pack 0.4.0-alpha.1** and **Powers 0.4.0-alpha.1**.
-The [published addon](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.4.0-alpha.1)
+The details should show **Pack 0.5.0-alpha.1** and **Powers 0.5.0-alpha.1**.
+The [published addon](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.5.0-alpha.1)
 passed hosted build, native GameTests and rendered-client gates before activation.
 Studio installs the addon and its dependencies together in `MTS-Hunters-and-Gates`
 under the approved shared test Prism instances folder; updates and rollback cover

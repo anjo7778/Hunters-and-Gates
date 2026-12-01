@@ -2,9 +2,11 @@
 
 This records the accepted direction separately from implementation status.
 The first implementation is the player-power alpha described in POWERS_ALPHA.md.
-The repository manifest/lock now pin the verified starter-kit pack to `0.4.0-alpha.1`.
-The combined 0.5 development candidate adds the expanded society to all-family
-kits and world policy; exact-source verification and pack promotion remain separate.
+The repository manifest/lock pin the verified `0.5.0-alpha.1` society release.
+Expanded Phase 3.1–3.15 is complete within the published alpha acceptance boundaries;
+[PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md) records the exact source, runtime
+evidence, artifact and active-pack compatibility. Further Phase 2.5 depth and Phase 4
+physical infrastructure retain their accepted scope.
 A published addon tag does not itself change the installed pack pin.
 
 ## Project boundaries
@@ -42,7 +44,7 @@ weapon meshes. Its source, tests and promotion gates are described below.
 Automated rendered-client evidence is kept separate from human physical-input
 playtesting and acceptance of camera/combat feel.
 
-## All-family platform — current 0.4 development
+## All-family platform — retained 0.4 starter-kit baseline
 
 All 74 requested families now have authored development kits: 149 starters and
 74 player-only Authorities, registered through native SLR skills. All 74 kits
@@ -78,10 +80,10 @@ cooldown change or server boot alone. The original 0.3 verification remains in
 
 Power-specific Transcendent mastery is distinct from player-only progression
 beyond the NPC X Hunter-rank ceiling. The six-stage NPC policy is implemented in
-the merged candidate; further family-specific Transcendent mechanics and fusion
-remain Phase 2.5 work. The historical family-kit report and the original society
-baseline report retain their source identities; the combined tree needs new
-verification before promotion.
+the 0.5 release; further family-specific Transcendent mechanics and fusion
+remain Phase 2.5 work. The historical family-kit report and original society
+baseline report retain their source identities; [Phase 3 verification](PHASE3_VERIFICATION.md)
+records the combined release gates.
 
 ## 2. Combat, appearance and movement baseline — planned
 
@@ -92,18 +94,18 @@ walking, running, turning, weapon transitions, spell use, narrow interiors and
 camera behavior. Integrate the standalone 8K skin and custom torso/chest geometry
 against the selected Epic Fight skeleton before adding unrelated graphics mods.
 
-## 2.5. Power catalogue, mastery and awakening policy — partial implementation candidate
+## 2.5. Power catalogue, mastery and awakening policy — partially implemented
 
 This phase extends the existing data-driven [power platform](POWER_PLATFORM.md);
 it does not introduce a second System, mana/cooldown owner, XP economy or custom
 player combat-animation pipeline. The existing family IDs, native skills and
-saved progression must remain compatible. The source candidate now implements
+saved progression must remain compatible. The 0.5.0-alpha.1 release implements
 availability, eligible player/NPC draws, persistent typed ownership, six earned
 NPC mastery stages and world-creation/ESC settings. The four existing kits remain
-the original default random pool; all 74 authored kits are implemented and can
+the original default random pool; all 74 authored starter kits are implemented and can
 be selected explicitly subject to policy. Managed NPC Kinetic has confirmed
-native guards and AI release, with new assignments limited to blocking classes. The active pack retains its published behavior until
-promotion. See [POWER_POLICY.md](POWER_POLICY.md) for implemented rules, validation
+native guards and AI release, with new assignments limited to blocking classes.
+These implemented rules are active in 0.5.0-alpha.1. See [POWER_POLICY.md](POWER_POLICY.md) for implemented rules, validation
 boundaries and the older-world unique-ownership safeguard.
 
 | Subphase | Accepted scope |
@@ -138,7 +140,7 @@ in the settings rather than requiring bespoke UI code.
   available to NPCs.
 - Configurable player/NPC awakening weights and rarity distributions are
   separate from starting rank, current strength and hidden potential. Restricted
-  powers have zero NPC awakening probability by default. The candidate uses raw
+  powers have zero NPC awakening probability by default. The implemented policy uses raw
   player rarity weights of 6000/2500/1000/400/100 and NPC weights of
   7000/2400/500/95/5. These represent the full-pool proposals of player
   60%/25%/10%/4%/1% and an opted-in NPC restricted pool of 0.05%; actual odds
@@ -199,7 +201,7 @@ only where necessary. No unnecessary custom player casting/locomotion animations
 
 ### Settings and integration
 
-The candidate provides the same persistent world policy through the fourth
+The release provides the same persistent world policy through the fourth
 world-creation tab and ESC > Hunters & Gates Settings, with Power Availability,
 Awakening Odds and NPC Mastery pages. The Power Fusion page remains planned. Changing future
 availability or probabilities must not reroll existing hunters. Apply mastery
@@ -218,18 +220,18 @@ contracts to every enabled family. Keep the existing asset-license, native
 GameTest, rendered-client and release promotion gates. No catalogue-only entry
 counts as a finished power.
 
-## 3. Hunter society — expanded 0.5 implementation candidate
+## 3. Hunter society — completed in 0.5.0-alpha.1
 
 The original baseline requested for completion covers native identity/growth,
 power integration, mixed squad behavior, public assessment, existing encounter
 and loot contracts, abstract countries and the measured population workload.
-The later accepted Phase 3.1–3.15 additions below are now implemented in the
-0.5 society candidate. [The society guide](SOCIETY_GUIDE.md) maps the actual controls
-and [the acceptance matrix](PHASE3_ACCEPTANCE.md) maps each subphase to its native
-contracts and regression evidence. The earlier baseline results do not substitute
-for the required full-suite and rendered checks of the expanded source.
+The accepted Phase 3.1–3.15 additions below are implemented and verified in the
+0.5.0-alpha.1 society release. [The society guide](SOCIETY_GUIDE.md) maps the actual
+controls, [the acceptance matrix](PHASE3_ACCEPTANCE.md) maps each subphase to its
+native contracts, and [the verification record](PHASE3_VERIFICATION.md) identifies
+the combined source, passing native/rendered gates and exact activated artifact.
 
-The branch now extends existing Hunter Society character records with stable
+The release extends existing Hunter Society character records with stable
 hidden potential, earned training, rare capacity unlocks and delayed public rank
 evaluation. Identity follows the native hunter profile rather than a presence
 entity. Inline native persistence keeps growth, family, cooldowns and activity
@@ -240,7 +242,7 @@ First enrollment waits for native bootstrap, population migrations, canonical
 initialization and initial world history to finish. Existing native outcomes are
 checkpointed. Native classes, mastery, equipment, injuries, scheduling and combat
 AI retain their ownership; the extension projects earned numeric power through
-native recalculation. These changes are not yet a new active pack release.
+native recalculation. This integration is included in the active 0.5.0-alpha.1 pack.
 
 The optional combat adapter now offers Sans, Lightning, Spirit Arsenal and Kinetic powers
 inside the native decision window, after canonical-vessel and native emergency
@@ -263,26 +265,26 @@ Only the player has the planned path beyond the human ceiling to God.
 See [NPC_GROWTH_FOUNDATION.md](NPC_GROWTH_FOUNDATION.md) for provisional balance,
 native growth and validation boundaries, and
 [NPC_COMBAT_INTEGRATION.md](NPC_COMBAT_INTEGRATION.md) for the implemented combat
-contract. The pre-merge society checkpoint passed local compilation/rule/native
-and optional-dependency gates. The all-family lane has separate historical
-verification. The merged tree must repeat the combined gates, including native
-NPC casts, damage and save/rejoin; CI evidence is recorded per source revision in
-[PR #5](https://github.com/anjo7778/Hunters-and-Gates/pull/5).
-The candidate now includes native mixed-squad priority/target coordination,
+contract. The original society checkpoint and its source-specific evidence remain
+in [PR #5](https://github.com/anjo7778/Hunters-and-Gates/pull/5); the all-family lane
+also retains its historical verification. [PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md)
+records the final combined release gates, including native NPC casts, damage,
+expanded services and actual save/rejoin.
+The release includes native mixed-squad priority/target coordination,
 registered SS–X nameplates and authorized Society Hub displays, existing threat
 1–9 team/reward contracts, native boss drops, persistent countries and regional
 simulation, and a sustained 48-loaded/1,024-offscreen population workload.
-[PHASE3_ACCEPTANCE.md](PHASE3_ACCEPTANCE.md) maps this scope to its required unit,
-native, optional-dependency and rendered-client gates. Verification of this
-baseline requires successful evidence on the PR's exact merged source tree.
-The 74 authored starter kits from the parallel power lane are retained; further
-kit depth remains Phase 2.5 work. New Phase 3.1–3.15 acceptance is separate.
+[PHASE3_ACCEPTANCE.md](PHASE3_ACCEPTANCE.md) preserves the required unit, native,
+optional-dependency and rendered-client contracts for future changes. The final
+release evidence covers both this baseline and the expanded Phase 3.1–3.15 services.
+All 74 authored starter kits from the parallel power lane are retained; further
+kit depth remains Phase 2.5 work.
 
 Additional combat, visual, city, economy and gate mods are tracked separately in
 [MOD_INTEGRATION_PLAN.md](MOD_INTEGRATION_PLAN.md), with their Phase 2/4 placement,
 dependencies and candidate status. Their availability does not mark Phase 3 done.
 
-The source candidate now enforces Phase 2.5 availability, typed worldwide
+The released native bridge enforces implemented Phase 2.5 availability, typed worldwide
 ownership, eligible awakening draws and NPC mastery through the native bridge.
 Existing families and earned mastery are preserved. Older worlds without a
 complete ownership index block new unique grants; corrupt saves are preserved
@@ -293,9 +295,9 @@ Further family-specific Transcendence, fusion and starter-kit expansion retain t
 accepted parallel Phase 2.5 work. Physical world/infrastructure and transport
 remain Phase 4.
 
-### Countries and regional simulation — baseline implementation candidate
+### Countries and regional simulation — verified 0.5 baseline
 
-The candidate generates persistent fictional country records with configurable
+The implementation generates persistent fictional country records with configurable
 count, bounded territorial extent, names, capital and regional city sites.
 Governments, national Hunter Associations, native guild affiliations, public
 national rankings, laws and diplomatic relations are separate from native hunter
@@ -320,12 +322,12 @@ Planned city footprints are contained and non-overlapping. Physical terrain
 survey, Lost Cities placements and connected infrastructure use these records in
 Phase 4; country tests do not certify those future generation integrations.
 
-### Expanded Hunter careers, relationships and organizations — implemented candidate
+### Expanded Hunter careers, relationships and organizations — completed 0.5 scope
 
-The 0.5 source extends the retained native systems with persistent life, civic,
-commerce and organization records. These subphases remain subject to exact-source
-verification and immutable release promotion; they are not physical city, building
-or transportation generation. Their accepted scope is unchanged below.
+The 0.5 release extends the retained native systems with persistent life, civic,
+commerce and organization records. Its exact-source verification and immutable
+release are recorded above. Physical city, building and transportation generation
+remain Phase 4. The accepted requirements below remain the regression contract.
 
 | Subphase | Accepted scope |
 |---|---|

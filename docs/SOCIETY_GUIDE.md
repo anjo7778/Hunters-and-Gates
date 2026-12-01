@@ -12,8 +12,8 @@ to the stable Hunter UUID. It does not create another System or population engin
 
 ## Finding people and services
 
-The eight pages are Society, Hunters, Academy, Market, Services, Association,
-News and Settings. Use Previous/Next for records beyond the first twenty. The
+The eight pages are Society, Hunters, Academies, Market, Services, Association,
+News and Policies. Use Previous/Next for records beyond the first twenty. The
 input box accepts an amount, item/country/Hunter name or policy choice as requested
 by an action's tooltip. **Filter** searches the current public page; clear the
 input and press Filter to show everything again. Hover over a truncated response
@@ -24,12 +24,12 @@ mod's existing guild, raid, recruitment and ordinary market controls.
 | --- | --- |
 | Society | Population/service status, native guild leadership, votes and regional offices. A native guild owner can fund or close its offices; eligible economic guilds can sponsor recorded work. |
 | Hunters | Public registered rank, affiliation, career and routine. Talk requires an actual nearby Hunter outside combat. The world owner can choose compatible careers/mentors and view private family details. Local brokers can compile disclosed records for 25 gold; same-day repeats are free. |
-| Academy | National academy organizations, disclosed instructors, actual students and completed lessons. No physical campus is generated in this phase. |
+| Academies | National academy organizations, disclosed instructors, actual students and completed lessons. No physical campus is generated in this phase. |
 | Market | Auction the actual held item, submit funded bids, collect settlements and claim owned lots. Original components, enchantments and wear stay with the item. |
 | Services | Specialist commissions, loaded local escorts, managers, sponsorships and insurance. Material/purchased services show a quote before payment. Eligible unfinished work/contracts can be cancelled. |
 | Association | Your actual Hunter license, national departments, public warrants/councils, authorized private investigations and funded case work. |
 | News | Disclosed world events, memorials, actual national/international achievement standings and voluntary raid challenges. Enter a country name to change national standings. |
-| Settings | World-owner career/relationship/family options, optional challenges/crime, national laws and directed license recognition. Stale edits reload the current records and require a fresh choice. |
+| Policies | World-owner career/relationship/family options, optional challenges/crime, national laws and directed license recognition. Stale edits reload the current records and require a fresh choice. |
 
 ## Careers, learning and family continuity
 
@@ -137,6 +137,8 @@ preserved and affected services stop instead of replacing it with new defaults.
 The domain designs and exact limits are in [SOCIETY_LIFE.md](SOCIETY_LIFE.md),
 [SOCIETY_CIVIC.md](SOCIETY_CIVIC.md) and [SOCIETY_COMMERCE.md](SOCIETY_COMMERCE.md).
 The [acceptance matrix](PHASE3_ACCEPTANCE.md) names the native, optional-dependency,
-rendered-client, packaging and persistence evidence required for promotion.
+rendered-client, packaging and persistence evidence required for promotion. The
+[verification record](PHASE3_VERIFICATION.md) identifies the completed 0.5 release,
+its exact artifact and its active-pack compatibility.
 The [release procedure](RELEASING.md) publishes immutable artifact bytes, verifies
 the installed pack, and only then changes the managed pack pin.

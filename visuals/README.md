@@ -462,9 +462,12 @@ See [shader compatibility contract](../docs/SHADER_COMPATIBILITY.md).
 The existing renderer uses ordinary depth-tested emissive geometry and
 packed light; this is not dynamic lighting or a bloom implementation.
 The disposable baseline now records that neither Iris nor Oculus is loaded.
-Future optional shader runs require pinned, compatible artifacts and explicit
-shader state evidence; the production pack and user shader settings remain
-unchanged.
+Complementary Unbound is the primary shader and Photon the alternative.
+Exact Iris/Sodium/shader version candidates and a metadata-only audit workflow
+are added. The audit verifies publisher digests and reports SHA-256/metadata
+for a reviewed isolated test lock. Nothing is installed or executed by that
+workflow. Actual optional shader startup and selected-shader rendering are
+still pending; production pack and user settings remain unchanged.
 
 ## Milestone gates
 

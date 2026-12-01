@@ -36,7 +36,32 @@ for RTX 3070 human playtesting.
 - Record whether shader loading actually occurred. Do not call the shader-free
   screenshots shader compatibility evidence.
 
-The next implementation should verify optional Iris and shader-off startup in
-a separate disposable profile before selecting any shader-enabled matrix.
-No new shader binaries, active profile changes or compatibility claims in
-this commit.
+## Approved test candidates
+
+Complementary Unbound is the primary visual target; Photon is the secondary.
+Both remain optional. Use known compatible release versions, not the latest
+release at build time. The initial test candidates are:
+
+| Role | Exact public release | Modrinth version ID |
+| --- | --- | --- |
+| Iris | 1.8.12+1.21.1-neoforge | t3ruzodq |
+| Sodium | mc1.21.1-0.6.13-neoforge | Pb3OXVqC |
+| Complementary Unbound | r5.6.1 | LXrX6oqm |
+| Photon | v1.2a | rz2vlXVm |
+
+The version pages and primary download references are recorded in
+`addon/shader-test-candidates.json`. These are audit candidates, not installed
+or tested binaries. The metadata-only shader audit workflow validates exact
+Modrinth project/version identity, loader, Minecraft version, dependency
+references, file URL, publisher SHA-512/SHA-1 and size. It inspects archive
+metadata without executing or redistributing binaries and records SHA-256
+for a separately reviewed test lock. The launch integration must use
+reviewed immutable file hashes; do not execute a dynamically resolved
+unreviewed mod.
+
+The first actual shader run should use Iris + Sodium with shaders disabled.
+Then test the approved primary shader at a low-cost CI profile and retain
+separate shader-active evidence. Photon is a second matrix target. For
+human RTX 3070 testing, start at High, 12 chunks, medium volumetrics,
+2048 shadow resolution and motion blur/DOF off; these are proposed settings,
+not an FPS prediction. No production shader lock or active profile change.

@@ -71,6 +71,33 @@ public final class AnimatedPowerEffects {
         return count;
     }
 
+    /**
+     * Cosmetic soul echo at an already-authoritative endpoint. Never represents
+     * the mechanical blue-soul state, spawns a light or joins the teleport path.
+     * Uses the same local camera space and depth-tested mask as other effects.
+     */
+    public static int soulEcho(PoseStack pose,MultiBufferSource buffers,Vec3 center,Vec3 observer,
+                               double radius,double progress,int soul,int aura,VisualQuality quality,int packedLight) {
+        if(!Double.isFinite(radius)||radius<=0||radius>4||quality==null
+                ||observer==null||center==null||(soul>>>24)==0)return 0;
+        var frame=EffectMotion.soulEcho(progress);
+        if(frame.scale()==0||frame.opacity()==0)return 0;
+        Vec3 facing=observer.subtract(center).normalize();
+        if(facing.lengthSqr()<.5)facing=new Vec3(0,0,1);
+        Vec3 right=facing.cross(new Vec3(0,1,0)).normalize();
+        if(right.lengthSqr()<.5)right=new Vec3(1,0,0);
+        Vec3 up=right.cross(facing).normalize();
+        double size=radius*frame.scale();
+        int count=0;
+        if(quality.auraPlanes()>0)
+            count+=WorldPowerEffects.billboard(pose,buffers,SansEffectTexture.AURA.location(),center,right,up,
+                    size*.95,size*1.15,EffectMotion.opacity(aura,frame.opacity()*.38),false,packedLight);
+        // The core is a short-lived echo, not a persistent target or warning icon.
+        count+=WorldPowerEffects.billboard(pose,buffers,SansEffectTexture.SOUL.location(),center,right,up,
+                size*.42,size*.42,EffectMotion.opacity(soul,frame.opacity()*.82),true,LightTexture.FULL_BRIGHT);
+        return count;
+    }
+
     private static boolean valid(double radius,double intensity,PowerEffectStyle style,VisualQuality quality) {
         return Double.isFinite(radius)&&radius>0&&radius<=4&&Double.isFinite(intensity)
                 &&intensity>=0&&intensity<=1&&style!=null&&quality!=null;

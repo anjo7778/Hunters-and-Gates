@@ -25,17 +25,21 @@ public final class BreathSweepController extends LeasedFamilyController {
     public int confirmedHits() { return entityData.get(HITS); }
     public Vec3 beam() { return new Vec3(entityData.get(X),entityData.get(Y),entityData.get(Z)); }
     private boolean aim(FamilyExecution execution, int age) {
-        var actor = execution.actor(); setPos(actor.getEyePosition());
+        var actor = execution.actor(); Vec3 eye=actor.getEyePosition();
         Vec3 direction = actor.getLookAngle();
         if (actor instanceof HunterEntity hunter) {
             var target = hunter.getTarget();
             if (target == null || !NativeHunterAccess.isValidTarget(hunter,target)) return false;
-            direction = target.getEyePosition().subtract(position()).normalize();
+            direction = target.getEyePosition().subtract(eye).normalize();
         }
+        if(direction.lengthSqr()<.9)return false;
+        // Clear the native head while keeping the complete endpoint within
+        // the declared actor-relative range.
+        setPos(eye.add(direction.scale(.35)));
         double progress = Math.clamp((age - 12) / 52.0, 0, 1);
         direction = direction.yRot((float)Math.toRadians(-35 + 70 * progress)).normalize();
         if (direction.lengthSqr() < .9) return false;
-        Vec3 end = PowerCombat.blockedEnd(execution.level(), actor, position(), position().add(direction.scale(12)));
+        Vec3 end = PowerCombat.blockedEnd(execution.level(), actor, position(), position().add(direction.scale(11.65)));
         Vec3 delta = end.subtract(position());
         entityData.set(X,(float)delta.x); entityData.set(Y,(float)delta.y); entityData.set(Z,(float)delta.z);
         return delta.lengthSqr() >= .04;

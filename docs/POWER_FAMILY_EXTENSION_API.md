@@ -48,6 +48,28 @@ Implement `FamilyClientModule` in the family client package and register each ac
 
 Implement family-owned `FamilyGameTestProbe` for real before/after outcome assertions; a new EXTENSION ability without a probe fails the shared native matrix. The matrix owns invocation, payment/progression assertions and observation scheduling. Dedicated family GameTests use the public `FamilyTestFixture` facade. Implement `FamilyClientProbe`: install observations/setup via `beforeCast` before native input, then use `plan` after cost/cooldown are observed. Host actions schedule work in the existing test runner; `observeFrames` observes the production renderer, `check` records bounded assertions and `capture` requires `probe_<own_ability_id>_<suffix>` plus that exact source. A client probe that supplies no assertions is rejected.
 
+For dependent actions, override the native probe's
+`prerequisites(Ability)` with up to three `Prerequisite(abilityId, waitTicks)`
+records. The harness invokes those canonical same-family, non-Authority skills
+through the actual native registry/managed NPC adapter and waits real ticks
+before `capture`. Total declared waits are bounded to 1,200 ticks; native
+cooldown/action/tactical windows have a separate finite retry budget. Plans do
+not recurse, grant skills, refill resources, reset cadence between casts or
+clear the prepared controller before the dependent action. The independent
+fixture may clear initial deadlines once before preparation. `capture` remains
+an observation hook and must not perform payment or manufacture prerequisite
+state. Keep no-prerequisite denial as a separate family-native regression.
+
+```java
+@Override public List<Prerequisite> prerequisites(PowerCatalog.Ability ability) {
+    return List.of(new Prerequisite("gravity_three_field_conjunction", 30));
+}
+```
+
+`maximumObservationTicks` covers the dependent action after capture; the harness
+adds the validated preparation budget automatically. Do not use a test wait to
+alter the world's clock or bypass another source's lifecycle/native deadlines.
+
 ## Explicitly unfinished capabilities
 
 Authority and fusion content contracts may be documented/generated but do not imply Authority/fusion runtime readiness. Advanced transfer graphs, terrain edits, new control physics, novel native sustain preferences and additional engine operations require lead review. A family passing this SPI's contract fixture is not thereby functionally or visually complete. Gameplay, visuals, performance, cleanup, save/rejoin and cross-family interactions still need the family's own Minecraft acceptance evidence.

@@ -43,7 +43,13 @@ final class SealDuelFixture implements AutoCloseable {
         if (LIVE.size() >= 32) throw new IllegalStateException("Bounded Sealing test fixture capacity exceeded");
         source = FamilyTestFixture.awakened(context.helper());
         try {
-            source.observeNativePresences(); source.player.setNoGravity(true);
+            source.observeNativePresences();
+            // Login adopts the GameTest server's default mode. This independent
+            // combatant must remain a survival player with real native costs.
+            source.player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+            source.player.getAbilities().instabuild = false;
+            source.player.getAbilities().invulnerable = false;
+            source.player.setNoGravity(true);
             place();
             for (int i = 0; i < 61; i++) source.player.tick();
             source.state().Intelligence = 100;
@@ -59,7 +65,13 @@ final class SealDuelFixture implements AutoCloseable {
                         "A genuine hostile hit establishes native retaliation against the independent source");
                 hunter.setTarget(source.player);
             }
-            context.helper().assertTrue(NativeHunterAccess.isValidTarget(actor, source.player), "An opposing caster must be a real native hostile");
+            context.helper().assertTrue(NativeHunterAccess.isValidTarget(actor, source.player), "An opposing caster must be a real native hostile: actor_alive="
+                    + actor.isAlive() + " source_alive=" + source.player.isAlive() + " source_removed=" + source.player.isRemoved()
+                    + " source_spectator=" + source.player.isSpectator() + " source_creative=" + source.player.isCreative()
+                    + " raw_target=" + net.solocraft.util.MageCombatHelper.isValidTarget(actor, source.player)
+                    + " allied=" + actor.isAlliedTo(source.player) + "/" + source.player.isAlliedTo(actor)
+                    + " team=" + actor.getTeam() + "/" + source.player.getTeam()
+                    + " source_party=" + source.state().party + " source_position=" + source.player.position());
             prepare(); LIVE.add(this);
         } catch (RuntimeException | Error error) { close(); throw error; }
     }

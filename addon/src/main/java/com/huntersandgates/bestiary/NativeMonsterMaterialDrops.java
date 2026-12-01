@@ -52,7 +52,8 @@ public final class NativeMonsterMaterialDrops {
         if(encounter.markers().stream().noneMatch(marker->marker.id().equals(markerId)))return false;
         // Keep the material tied to the actual occupied native room, not to a mob
         // moved out of its instance into an ordinary world.
-        return instance.rooms().stream().anyMatch(room->room.bounds().contains(mob.blockPosition()));
+        return instance.rooms().stream().anyMatch(room->room.bounds().contains(mob.blockPosition()))
+            &&instance.rooms().stream().anyMatch(room->room.bounds().contains(killer.blockPosition()));
     }
 
     /** Snapshot before SLR's death handler can untrack or complete the native encounter. */

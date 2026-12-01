@@ -10,6 +10,9 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.Blocks;
@@ -23,6 +26,17 @@ import net.solocraft.dungeon.runtime.DungeonMobLevelAdapter;
 public final class NativeMonsterMaterialGameTests {
     @GameTest(template="empty",batch="gate_deposit",timeoutTicks=60)
     public static void trackedNativeSlimePaysOneMaterialButCommandSlimeDoesNot(GameTestHelper helper){
+        verifySpecies(helper,MonsterEntities.GREEN_SLIME.get(),MonsterMaterialContent.SLIME_RESIDUE.get());
+    }
+    @GameTest(template="empty",batch="gate_deposit",timeoutTicks=60)
+    public static void trackedNativeOrcPaysOneMaterialButCommandOrcDoesNot(GameTestHelper helper){
+        verifySpecies(helper,MonsterEntities.ORC_WARRIOR.get(),MonsterMaterialContent.ORC_WAR_SIGIL.get());
+    }
+    @GameTest(template="empty",batch="gate_deposit",timeoutTicks=60)
+    public static void trackedNativeDragonPaysOneMaterialButCommandDragonDoesNot(GameTestHelper helper){
+        verifySpecies(helper,MonsterEntities.YOUNG_DRAGON.get(),MonsterMaterialContent.YOUNG_DRAGON_SCALE.get());
+    }
+    private static void verifySpecies(GameTestHelper helper,EntityType<? extends TimedMeleeMonster> species,Item reward){
         var level=helper.getLevel();
         var registry=DungeonInstanceSavedData.get(level);
         UUID id=UUID.randomUUID();
@@ -34,7 +48,7 @@ public final class NativeMonsterMaterialGameTests {
         helper.assertTrue(created.success()&&created.value()!=null,"Actual native instance");
         var instance=created.value();
         TimedMeleeMonster mob=null,untracked=null;
-        var area=new net.minecraft.world.phys.AABB(base.offset(-1,-1,-1),base.offset(8,6,8));
+        var area=new AABB(Vec3.atLowerCornerOf(base.offset(-1,-1,-1)),Vec3.atLowerCornerOf(base.offset(8,6,8)));
         var originals=level.getEntitiesOfClass(ItemEntity.class,area).stream().map(ItemEntity::getUUID).toList();
         try(var fixture=TestHunters.awakened(helper);var stranger=TestHunters.awakened(helper)){
             var player=fixture.player;player.setPos(base.getX()+1.5,base.getY(),base.getZ()+1.5);
@@ -47,20 +61,25 @@ public final class NativeMonsterMaterialGameTests {
             var encounter=added.value();
             helper.assertTrue(encounter.addMarker("slime_1","normal",spawn)&&encounter.activate(),"Native marker and activation");
             var spec=new DungeonMobLevelAdapter.SpawnSpec(id.toString(),"slimes","slime_1",DungeonMobLevelAdapter.MobRole.NORMAL,1);
-            var spawned=DungeonMobLevelAdapter.spawnExact(level,MonsterEntities.GREEN_SLIME.get(),spawn,0F,spec);
-            helper.assertTrue(spawned.succeeded()&&spawned.mob() instanceof GreenSlimeEntity,"Actual native spawn path");
+            var spawned=DungeonMobLevelAdapter.spawnExact(level,species,spawn,0F,spec);
+            helper.assertTrue(spawned.succeeded()&&spawned.mob() instanceof TimedMeleeMonster&&spawned.mob().getType()==species,"Actual native spawn path: "+spawned.failure()+" "+spawned.message());
             mob=(TimedMeleeMonster)spawned.mob();
             mob.setNoAi(true);mob.setNoGravity(true);
             if(!encounter.trackedMobs().contains(mob.getUUID()))encounter.trackMob(mob.getUUID());
             registry.setDirty();
             helper.assertTrue(NativeMonsterMaterialDrops.eligible(mob,player),"Tracked mob is eligible for enrolled survival hunter");
             helper.assertTrue(!NativeMonsterMaterialDrops.eligible(mob,stranger.player),"Outsider denied");
-            untracked=MonsterEntities.GREEN_SLIME.get().create(level);
+            player.setPos(base.getX()+20.5,base.getY(),base.getZ()+20.5);
+            helper.assertTrue(!NativeMonsterMaterialDrops.eligible(mob,player),"Enrolled player outside the native room denied");
+            player.setPos(base.getX()+1.5,base.getY(),base.getZ()+1.5);
+            untracked=species.create(level);
             helper.assertTrue(untracked!=null,"Command-style test mob");
             untracked.setPos(base.getX()+1.5,base.getY(),base.getZ()+4.5);untracked.setNoAi(true);untracked.setNoGravity(true);
             helper.assertTrue(level.addFreshEntity(untracked),"Untracked test mob spawned");
             helper.assertTrue(!NativeMonsterMaterialDrops.eligible(untracked,player),"Ordinary mob has no native provenance");
-            Item reward=MonsterMaterialContent.SLIME_RESIDUE.get();
+            // Native registration, rather than type alone or any copied entity tags, authorizes drops.
+            untracked.getPersistentData().merge(mob.getPersistentData().copy());
+            helper.assertTrue(!NativeMonsterMaterialDrops.eligible(untracked,player),"Copied native tags cannot forge the tracked UUID");
             untracked.setHealth(.25F);
             untracked.hurt(level.damageSources().playerAttack(player),1000F);
             helper.assertTrue(count(level,area,originals,reward)==0,"Untracked death has no species material");
@@ -74,7 +93,7 @@ public final class NativeMonsterMaterialGameTests {
             }
         }finally{
             if(mob!=null)mob.discard();if(untracked!=null)untracked.discard();
-            registry.remove(id);
+            registry.remove(id);registry.setDirty();
             for(var item:level.getEntitiesOfClass(ItemEntity.class,area))if(!originals.contains(item.getUUID()))item.discard();
         }
         helper.succeed();

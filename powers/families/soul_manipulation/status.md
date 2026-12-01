@@ -33,3 +33,7 @@ Four additions are authored: Soul Reading, Soul Pin, Echo Trace and Soul Constel
 All 424 full native GameTests pass on the combined Cursed Energy/Soul runtime checkpoint, including paid player/managed-NPC matrix casts, preparation escape, bounded movement restoration, preservation of a later control and a real wall ending a positional trace. Production/native/client code compiles; the preceding JVM build passes 199 tests. No-Society and rendered gates for this wave are pending. Existing three IDs/names and five saved mastery challenge IDs are preserved.
 
 This is four of nine planned additions. Allied wards/stabilization, reversal, hostile dependency severing and Sovereign Soul Boundary await tested shared SC-003/SC-005 capabilities. Six-stage natural progression, full signature/Transcendence acceptance, balance, native save/rejoin, workload and final visuals remain pending. Authored Authority of Souls trial content remains pending the lead-owned tested fragment/trial/Authority runtime; no grant or eligibility bypass is introduced.
+
+## Society-absent follow-up
+
+All 225 native tests pass with optional Society absent for the 300-skill runtime checkpoint above. Both full424 and absent225 reports/hashes are preserved in lane scratch evidence. Exact-source hosted new-wave checks, final rendered input/quality, natural mastery, save/rejoin and workloads remain pending.

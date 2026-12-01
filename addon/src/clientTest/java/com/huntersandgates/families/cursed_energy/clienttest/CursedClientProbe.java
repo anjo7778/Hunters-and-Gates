@@ -21,6 +21,9 @@ public final class CursedClientProbe implements FamilyClientProbe {
             for(var target:PowerTargets.hostiles(player,16,1)) target.teleportTo(player.getX(),player.getY(),player.getZ()+2.2);
         });
         if(CursedEnergyModule.flowCost(mode)>0) {
+            host.serverAwait("Wait for the existing native preparation cooldown",player->
+                    !net.solocraft.api.AbilityCooldowns.isOnCooldown(player,"huntersgates","cursed_energy_cursed_flow")
+                            &&!com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(player));
             host.serverAction("Cast paid canonical Cursed Flow preparation",player->HunterAbilityRegistry.cast(player,PowerAbilities.byId("cursed_energy_cursed_flow").name()));
             host.serverAwait("Observe admitted paid flow nodes and a free native action window",player->
                     CursedExpression.flow(player,CursedEnergyModule.flowCost(mode))!=null
@@ -29,7 +32,10 @@ public final class CursedClientProbe implements FamilyClientProbe {
         if(!mode.equals("flow")&&!mode.equals("sense")) host.observeFrames(event->{
             var mc=Minecraft.getInstance(); if(mc.level==null)return;
             for(var entity:mc.level.entitiesForRendering()) if(entity instanceof CursedExpression expression&&expression.sourceAbility().equals(ability.id())) {
-                if(!attacked&&expression.visibleAge()>=8&&expression.visibleAge()<=11) { attacked=true; mc.options.keyAttack.setDown(true); }
+                if(!attacked&&expression.visibleAge()>=8&&expression.visibleAge()<=11) {
+                    attacked=true; mc.options.keyAttack.setDown(true);
+                    net.minecraft.client.KeyMapping.click(mc.options.keyAttack.getKey());
+                }
                 if(expression.visibleAge()>14)mc.options.keyAttack.setDown(false);
             }
         });

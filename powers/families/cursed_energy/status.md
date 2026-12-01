@@ -31,3 +31,7 @@ All nine catalogue additions are authored: Cursed Flow, Residual Sense, Divergen
 The existing three IDs/names and five saved mastery challenge IDs are preserved. No true Authority route exists for this family. Natural six-stage playthrough, autonomous NPC timing calibration, final balance, save/rejoin, workload and rendered client acceptance remain pending.
 
 On this runtime checkpoint, all 424 full native GameTests pass, including real paid player/managed-NPC matrix casts, missing-preparation denial, canceled admission conserving nodes/payment, early contact failing the timing window, and escaping a delayed release. All production/native/client code compiles; the preceding JVM build passes 199 tests. Shared prerequisite API `eb3bcc82dc226e1ca08dc924ee83a7847f151ec9` is consumed unchanged. The no-Society and rendered gates for this wave are pending. No new art/audio bytes, donor JAR, resource pool, native identity or progression owner is added.
+
+## Society-absent follow-up
+
+All 225 native tests pass with optional Society absent for the 300-skill runtime checkpoint above. Both full424 and absent225 reports/hashes are preserved in lane scratch evidence. Exact-source hosted new-wave checks, final rendered input/quality, natural mastery, save/rejoin and workloads remain pending.

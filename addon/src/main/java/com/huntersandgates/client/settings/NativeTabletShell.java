@@ -27,39 +27,28 @@ public final class NativeTabletShell {
     private static Screen nativeScreen;
     private static HunterTabletScreen home;
     private static boolean fullSize,rendering,drewFrame;
-    private static int themedSurfaces,themedLabels;
+    private static final NativeHubPalette.Scope PALETTE=new NativeHubPalette.Scope();
     private static final Set<Integer> FORWARDED=new HashSet<>();
 
     private NativeTabletShell(){}
     static boolean open(HunterTabletScreen parent,Screen hub){
         var mc=Minecraft.getInstance();
         if(mc.screen!=parent||mc.level==null||mc.player==null||hub==null||!hub.getClass().getName().equals(HUB))return false;
-        nativeScreen=hub;home=parent;fullSize=false;drewFrame=false;FORWARDED.clear();
+        nativeScreen=hub;home=parent;fullSize=false;drewFrame=false;PALETTE.reset();FORWARDED.clear();
         mc.setScreen(hub);
         if(mc.screen!=hub){detach();return false;}
         return true;
     }
-    private static void detach(){nativeScreen=null;home=null;fullSize=false;drewFrame=false;themedSurfaces=themedLabels=0;FORWARDED.clear();}
+    private static void detach(){nativeScreen=null;home=null;fullSize=false;drewFrame=false;PALETTE.reset();FORWARDED.clear();}
     public static boolean attached(Screen screen){return screen!=null&&screen==nativeScreen&&home!=null;}
     public static NativeHubViewport viewport(Screen screen){return NativeHubViewport.fit(screen.width,screen.height);}
     public static boolean framed(Screen screen){return attached(screen)&&!fullSize&&viewport(screen).framed();}
     public static boolean hasRenderedFrame(Screen screen){return framed(screen)&&drewFrame;}
-    public static int themedSurfaceCount(Screen screen){return hasRenderedFrame(screen)?themedSurfaces:0;}
-    public static int themedLabelCount(Screen screen){return hasRenderedFrame(screen)?themedLabels:0;}
-    // Called only from the final GUI drawing overloads. Outside the framed
-    // native draw, pass every color through without examining or changing it.
-    public static int surfaceColor(int color){
-        if(!rendering)return color;
-        int themed=NativeHubPalette.surface(color);
-        if(themed!=color)themedSurfaces++;
-        return themed;
-    }
-    public static int labelColor(int color){
-        if(!rendering)return color;
-        int themed=NativeHubPalette.label(color);
-        if(themed!=color)themedLabels++;
-        return themed;
-    }
+    public static int themedSurfaceCount(Screen screen){return hasRenderedFrame(screen)?PALETTE.surfaces():0;}
+    public static int themedLabelCount(Screen screen){return hasRenderedFrame(screen)?PALETTE.labels():0;}
+    // All production draws and the headless isolation tests use this same gate.
+    public static int surfaceColor(int color){return PALETTE.surface(color);}
+    public static int labelColor(int color){return PALETTE.label(color);}
     private static void sound(){Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK,1f));}
     private static void goHome(){
         var parent=home;
@@ -67,7 +56,7 @@ public final class NativeTabletShell {
         detach();
         Minecraft.getInstance().setScreen(parent);
     }
-    private static void toggleFull(){fullSize=!fullSize;drewFrame=false;themedSurfaces=themedLabels=0;FORWARDED.clear();}
+    private static void toggleFull(){fullSize=!fullSize;drewFrame=false;PALETTE.reset();FORWARDED.clear();}
     @SubscribeEvent
     public static void closing(ScreenEvent.Opening event){
         if(attached(Minecraft.getInstance().screen)&&event.getNewScreen()!=nativeScreen)detach();
@@ -82,8 +71,8 @@ public final class NativeTabletShell {
         event.setCanceled(true);
         CivicTheme.bezel(g,1,1,screen.width-2,screen.height-2);
         g.flush();
-        themedSurfaces=themedLabels=0;
         rendering=true;
+        PALETTE.begin();
         g.pose().pushPose();
         try {
             g.pose().translate(v.x(),v.y(),0);
@@ -93,8 +82,9 @@ public final class NativeTabletShell {
             screen.renderWithTooltip(g,mx,my,event.getPartialTick());
             g.flush();
         }finally{
-            g.pose().popPose();
+            PALETTE.end();
             rendering=false;
+            g.pose().popPose();
         }
         // Reserve header and footer outside the native viewport. Do not cover
         // any native table cells, hover targets, modal controls or tooltips.

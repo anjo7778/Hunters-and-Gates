@@ -29,7 +29,28 @@ final class NativeHubPaletteTest {
             assertEquals(c,NativeHubPalette.surface(c));
     }
     @Test void otherGuiCallsRemainUnthemedOutsideBoundRender(){
-        assertEquals(0xff0e1520,NativeTabletShell.surfaceColor(0xff0e1520));
-        assertEquals(0xff98a8bb,NativeTabletShell.labelColor(0xff98a8bb));
+        var scope=new NativeHubPalette.Scope();
+        assertFalse(scope.active());
+        assertEquals(0xff0e1520,scope.surface(0xff0e1520));
+        assertEquals(0xff98a8bb,scope.label(0xff98a8bb));
+        assertEquals(0,scope.surfaces());assertEquals(0,scope.labels());
+        scope.begin();
+        try{
+            assertTrue(scope.active());
+            assertNotEquals(0xff0e1520,scope.surface(0xff0e1520));
+            assertNotEquals(0xff98a8bb,scope.label(0xff98a8bb));
+            assertEquals(0xffff5555,scope.label(0xffff5555));
+            assertEquals(1,scope.surfaces());assertEquals(1,scope.labels());
+            assertThrows(IllegalStateException.class,scope::begin);
+        }finally{scope.end();}
+        assertFalse(scope.active());
+        assertEquals(0xff0e1520,scope.surface(0xff0e1520));
+        assertEquals(0xff98a8bb,scope.label(0xff98a8bb));
+        assertEquals(1,scope.surfaces());assertEquals(1,scope.labels());
+        scope.begin();
+        assertEquals(0,scope.surfaces());assertEquals(0,scope.labels());
+        scope.reset();
+        assertFalse(scope.active());
+        assertEquals(0xff0e1520,scope.surface(0xff0e1520));
     }
 }

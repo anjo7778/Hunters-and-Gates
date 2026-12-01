@@ -8,6 +8,36 @@ package com.huntersandgates.client.settings;
  */
 final class NativeHubPalette {
     private NativeHubPalette(){}
+
+    /**
+     * Client-render-owned scope. Pure Java so isolation, counters and exception
+     * cleanup can be tested without loading Minecraft client classes.
+     */
+    static final class Scope {
+        private boolean active;
+        private int surfaces,labels;
+        void begin(){
+            if(active)throw new IllegalStateException("Native palette scope is already active");
+            surfaces=labels=0;active=true;
+        }
+        void end(){active=false;}
+        void reset(){active=false;surfaces=labels=0;}
+        boolean active(){return active;}
+        int surfaces(){return surfaces;}
+        int labels(){return labels;}
+        int surface(int color){
+            if(!active)return color;
+            int result=NativeHubPalette.surface(color);
+            if(result!=color)surfaces++;
+            return result;
+        }
+        int label(int color){
+            if(!active)return color;
+            int result=NativeHubPalette.label(color);
+            if(result!=color)labels++;
+            return result;
+        }
+    }
     private static int r(int c){return (c>>>16)&255;}
     private static int g(int c){return (c>>>8)&255;}
     private static int b(int c){return c&255;}

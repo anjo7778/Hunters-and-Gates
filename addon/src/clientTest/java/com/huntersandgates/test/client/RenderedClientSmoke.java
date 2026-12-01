@@ -280,6 +280,8 @@ public final class RenderedClientSmoke {
         castWithCapture("gaster_blaster", 8, PowerConstructEntity.BLASTER);
         action("actual blaster eye cue selected from synchronized owner",()->check(observedCrimsonEyeCue,
                 "The real client cast did not resolve the player's Crimson eye cue"));
+        action("actual player head layer submits Crimson eye vertices",()->check(NativeEyeLayerSmoke.crimsonBlasterSubmitted(),
+                "No actual native player-head layer eye vertex submission was observed"));
         action("arm blaster beam capture", () -> {
             beginCapture("gaster_beam", PowerConstructEntity.BLASTER);
             captureMinimumAge = 26;
@@ -1192,7 +1194,7 @@ public final class RenderedClientSmoke {
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
         if (captureKind >= 0 && !captureViewApplied) return;
         if (captureMinimumAge > frameConstructAge) return;
-        if (captureName.equals("gaster_blaster")&&!observedCrimsonEyeCue)return;
+        if (captureName.equals("gaster_blaster")&&(!observedCrimsonEyeCue||!NativeEyeLayerSmoke.crimsonBlasterSubmitted()))return;
         try {
             Files.createDirectories(output);
             String name = captureName;

@@ -1846,7 +1846,8 @@ public final class RenderedClientSmoke {
                 check(skull!=null,"Actual source skull is still rendered "+name);
                 var observed=com.huntersandgates.client.SansAimAudit.last(skull.getUUID());
                 check(observed.get("muzzle_dot") instanceof Number d&&d.doubleValue()>.9999
-                        &&FamilyRenderAudit.inFrame("gaster_blaster","sans_muzzle_aligned"),"Actual production pose points along its synchronized beam "+name);
+                        &&FamilyRenderAudit.snapshot().getOrDefault("gaster_blaster",Set.of()).contains("sans:sans_muzzle_aligned"),
+                        "Actual production pose points along its synchronized beam "+name+" "+observed);
                 var expected=Vec3.directionFromRotation(pitch,yaw);
                 check(skull.visualDirection().dot(expected)>.9999,"The real no-target native cast retains view aim "+name);
                 var capture=new LinkedHashMap<String,Object>();

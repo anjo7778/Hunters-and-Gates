@@ -1,0 +1,78 @@
+name: Experimental native equipment pilot
+on:
+  push:
+    branches: [development/visual-equipment]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s visuals -p 'test_equipment_pilot.py' -v
+      - run: python visuals/generate_equipment_pilot.py --output dist/pilot/
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: hg-equipment-pilot-static
+          path: dist/pilot/
+          if-no-files-found: error
+          retention-days: 7
+  native:
+    needs: static
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - run: python tools/fetch_addon_dependencies.py --full-pack
+      - run: python tools/inspect_sls_icons.py
+      - working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 15m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true runClientSmoke
+      - run: python tools/verify_client_smoke.py
+      - name: Require actual equipment pilot evidence
+        run: |
+          python - <<'PY'
+          import json,os,hashlib
+          from pathlib import Path
+          root=Path("addon/build/client-test-world/client-evidence")
+          r=json.loads((root/"result.json").read_text())
+          assert r["status"]=="passed" and r["source_commit"]==os.environ["GITHUB_SHA"]
+          p=r["equipment_pilot"]
+          assert p["loaded_resources"]==21 and p["restored_resources"]==21
+          assert p["baked_item_sprites"]==15 and p["worn_layer_resources"]==6
+          assert all(p[k]==3 for k in ("baseline_renderers","active_renderers","restored_renderers"))
+          assert p["selection_restored"] is True and p["fixture_removed"] is True
+          assert p["changed_world_pixels"]>=120 and p["restored_world_pixels"]>=p["changed_world_pixels"]*.5
+          for n in ("equipment_pilot_before","equipment_pilot_active","equipment_pilot_restored"):
+              assert r["screenshots"][n]["sha256"]==hashlib.sha256((root/(n+".png")).read_bytes()).hexdigest()
+          PY
+      - name: Collect bounded client diagnostics
+        if: always()
+        run: python tools/verify_client_smoke.py --collect-only
+      - name: Upload native equipment evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: hg-equipment-pilot-native
+          path: addon/build/client-test-world/client-evidence/
+          if-no-files-found: warn
+          retention-days: 7

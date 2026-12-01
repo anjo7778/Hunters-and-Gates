@@ -22,7 +22,7 @@ class EquipmentPilotTest(unittest.TestCase):
 
     def test_uv_coverage_and_clear_face(self):
         for palette in gear.MATERIALS.values():
-            for x,y in [(24,25),(24,30),(125,63),(70,4),(60,16)]:
+            for x,y in [(24,25),(24,30),(125,63),(70,4),(60,4)]:
                 self.assertEqual(gear.armor_pixel(palette,1,x,y),gear.TRANSPARENT)
             # Helmet crown, chest front, shoulder front, boot front, leggings.
             for layer,x,y in [(1,20,5),(1,48,48),(1,92,43),(1,12,59),(2,48,42),(2,12,49)]:

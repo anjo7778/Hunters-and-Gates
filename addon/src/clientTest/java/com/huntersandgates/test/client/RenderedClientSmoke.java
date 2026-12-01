@@ -114,6 +114,7 @@ public final class RenderedClientSmoke {
     private static final ResourceLocation MANTLE = ResourceLocation.fromNamespaceAndPath("huntersgates", "lightning_mantle");
     private final Minecraft mc = Minecraft.getInstance();
     private final CityResourceSmoke cityPacks=new CityResourceSmoke(mc);
+    private final EquipmentResourceSmoke equipmentPilot=new EquipmentResourceSmoke(mc);
     private final ShaderSmokeEnvironment shaderEnvironment=new ShaderSmokeEnvironment();
     private final VeilLightingProbe veilProbe=new VeilLightingProbe();
     private UUID lightingSource;
@@ -183,6 +184,7 @@ public final class RenderedClientSmoke {
         NeoForge.EVENT_BUS.addListener(this::worldRendered);
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
         NeoForge.EVENT_BUS.addListener(this::captureView);
+        NeoForge.EVENT_BUS.addListener(equipmentPilot::observed);
         plan();
         report("running", null);
     }
@@ -839,6 +841,7 @@ public final class RenderedClientSmoke {
         action("verify all prior resources restored",cityPacks::verifyRestored);
         action("verify actual renderer environment after resource restoration",()->shaderEnvironment.sample("packs-restored"));
         screenshot("city_packs_restored", -1);
+        if(!shaderEnvironment.usesActiveShaders()&&!VeilLightingProbe.requested())planEquipmentPilot();
         action("verify actual SLS resolver and native fallback",()->nativeSlsIcons=NativeSlsIconSmoke.verify());
         action("open isolated System icon atlas fixture", () -> mc.setScreen(new SystemIconSmokeScreen()));
         waitFor("all original System icon cells rendered",()->mc.screen instanceof SystemIconSmokeScreen screen&&screen.count()==25);
@@ -1263,6 +1266,36 @@ public final class RenderedClientSmoke {
     }
 
     /** Real native entity/renderer fixture; never activates a gate or finalizes a natural spawn. */
+    private void planEquipmentPilot(){
+        action("select fixed native equipment pilot viewpoint",()->{
+            mc.options.setCameraType(CameraType.FIRST_PERSON);mc.options.hideGui=true;
+        });
+        serverAction("spawn three actually equipped native armor stands",equipmentPilot::spawn);
+        waitFor("all native equipment fixtures synchronized",equipmentPilot::visible);
+        action("clear initial armor stand render observation",equipmentPilot::resetRenderObservation);
+        waitFor("all equipped stands rendered before pilot",equipmentPilot::renderedAll);
+        action("record native baseline armor renderers",()->equipmentPilot.recordRendered("baseline_renderers"));
+        screenshot("equipment_pilot_before",-1);
+        action("enable independent equipment pilot ZIP",equipmentPilot::enable);
+        waitFor("equipment pilot native resource reload",equipmentPilot::reloadComplete);
+        action("verify all equipment resources and baked sprites",equipmentPilot::verifyActive);
+        waitFor("all equipped stands rendered with pilot",equipmentPilot::renderedAll);
+        action("record actual pilot armor renderers",()->equipmentPilot.recordRendered("active_renderers"));
+        screenshot("equipment_pilot_active",-1);
+        action("restore exact prior equipment pack selection",equipmentPilot::disable);
+        waitFor("native equipment resource restoration",equipmentPilot::reloadComplete);
+        action("verify original equipment textures restored",equipmentPilot::verifyRestored);
+        waitFor("all equipped stands rendered after restoration",equipmentPilot::renderedAll);
+        action("record restored native armor renderers",()->equipmentPilot.recordRendered("restored_renderers"));
+        screenshot("equipment_pilot_restored",-1);
+        action("require localized equipped artwork difference and restoration",()->equipmentPilot.compareFrames(output));
+        serverAction("discard only equipment fixture stands",equipmentPilot::discard);
+        waitFor("equipment fixture entities removed",equipmentPilot::removed);
+        action("restore ordinary fixture camera and HUD",()->{
+            mc.options.hideGui=false;mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        });
+    }
+
     private void planNativeRedGateWorld(){
         action("prepare native red gate world viewpoint",()->{
             check(com.huntersandgates.client.appearance.NativeGateWorldDecorations.isSupported(),
@@ -2308,6 +2341,7 @@ public final class RenderedClientSmoke {
             evidence.put("screenshots", screenshots);
             evidence.put("observed_beam_geometry",beamGeometry);
             evidence.put("city_resource_packs",cityPacks.evidence());
+            evidence.put("equipment_pilot",equipmentPilot.evidence());
             evidence.put("native_sls_icons",nativeSlsIcons);
             evidence.put("native_sls_window",nativeSlsWindowEvidence);
             evidence.put("icon_visible_cells",iconCellEvidence);

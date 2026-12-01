@@ -100,3 +100,32 @@ ItemTooltipEvent, verifies the custom native rarity component is respected,
 normal/null-player/non-equipment exclusion, and no item mutation.
 The candidate's real runtime test is pending. Actual held-item UV/animation
 hooks and custom SLR material or elemental metadata remain separate.
+
+## Experimental actual-equipment texture pilot
+
+The separate visual-equipment branch adds 21 original Minecraft 1.21.1
+texture overrides: 15 inventory/held item sprites (sword and four armor
+pieces for iron, diamond and netherite) and six worn humanoid armor UV
+sheets. Iron uses cool steel, diamond turquoise, and netherite dark
+graphite with crimson engraved accents. Etching is ordinary-lit art,
+not actual elemental emission. No assets are copied from the donor.
+The source uses the native armor layer addresses and the standard item
+sprite addresses; UV art and cutout silhouettes are independently authored.
+
+The pilot is deliberately outside the existing reviewed nine-pack
+delivery index. It is optional, disabled by default, and globally
+retextures those exact vanilla resources only while selected. It
+does not change a model, animation, gear stats, enchantment, item
+identity, rarity, progression, skin, managed lock or user settings.
+
+The dedicated candidate workflow runs deterministic generation,
+unit checks and the real disposable client. Three actual armor stands
+wear and hold the corresponding native pieces. The harness requires
+all 21 original-resource addresses, 15 actual baked item sprites,
+all six armor layers, native ArmorStandRenderer callbacks before,
+during and after selection, exact selection/hash restoration, and
+localized world pixel differences that substantially revert. These
+are candidate gates, not yet verified results. Player-specific Epic
+Fight armor and held renderers, native SLR/WoM custom-model gear,
+provider-reported materials/elements, actual emissive UV layers and
+animation-driven weapon sweeps are still separate acceptance steps.

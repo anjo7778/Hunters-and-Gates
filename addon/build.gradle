@@ -326,8 +326,18 @@ def generateClientSocietyPack = tasks.register('generateClientSocietyPack', Exec
             layout.buildDirectory.dir('society-art-fixture').get().asFile.absolutePath
 }
 
+def generateClientEquipmentPilot = tasks.register('generateClientEquipmentPilot', Exec) {
+    group = 'verification'
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_equipment_pilot.py')
+    outputs.dir layout.buildDirectory.dir('equipment-pilot-fixture')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_equipment_pilot.py', '--output',
+            layout.buildDirectory.dir('equipment-pilot-fixture').get().asFile.absolutePath
+}
+
 def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironment') {
-    dependsOn generateClientCityPacks, generateClientDungeonPack, generateClientSlrArtPack, generateClientForgeworksPack, generateClientCombatArtPacks, generateClientSocietyPack, verifyShaderTestPins
+    dependsOn generateClientCityPacks, generateClientDungeonPack, generateClientSlrArtPack, generateClientForgeworksPack, generateClientCombatArtPacks, generateClientSocietyPack, generateClientEquipmentPilot, verifyShaderTestPins
     group = 'verification'
     description = 'Prepares the isolated rendered client test; never touches a launcher profile.'
     doLast {
@@ -362,6 +372,11 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
         copy {
             from layout.buildDirectory.dir('society-art-fixture')
             include 'HG-HunterSociety-Office-Materials.zip'
+            into new File(directory, 'resourcepacks')
+        }
+        copy {
+            from layout.buildDirectory.dir('equipment-pilot-fixture')
+            include 'HG-Equipment-Pilot.zip'
             into new File(directory, 'resourcepacks')
         }
         // Avoid first-launch accessibility prompts and retain the simulated input

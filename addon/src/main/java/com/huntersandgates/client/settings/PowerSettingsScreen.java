@@ -213,6 +213,9 @@ public final class PowerSettingsScreen extends Screen {
         private String filter = "";
         private int offset, x, y, panelWidth, panelHeight, perPage, count;
         private final boolean searchable;
+        private final List<ChromeButton> optionButtons = new ArrayList<>();
+        private List<Choice> matches = List.of();
+        private ChromeButton previousPage, nextPage;
 
         ChoiceScreen(String heading, AbstractWidget anchor, List<Choice> choices) {
             super(Component.literal(heading));
@@ -235,40 +238,77 @@ public final class PowerSettingsScreen extends Screen {
             if (y + panelHeight > height - 8) y = Math.max(8, height - panelHeight - 8);
             if (width != originWidth || height != originHeight) { x = (width - panelWidth) / 2; y = (height - panelHeight) / 2; }
 
+            optionButtons.clear();
+            EditBox search = null;
             if (searchable) {
-                EditBox search = new EditBox(font, x + 8, y + 24, panelWidth - 16, 18, Component.literal("Search choices"));
-                search.setMaxLength(80); search.setHint(Component.literal("Search choices")); search.setValue(filter);
-                search.setResponder(value -> { filter = value; offset = 0; rebuildWidgets(); });
-                addRenderableWidget(search);
-                setInitialFocus(search);
+                search = new EditBox(font, x + 8, y + 24, panelWidth - 16, 18, Component.literal("Search choices"));
+                search.setMaxLength(80);
+                search.setHint(Component.literal("Search choices"));
+                // Vanilla EditBox can notify its responder during cursor/focus
+                // changes as well as text changes. Initialize before binding it.
+                search.setValue(filter);
                 search.moveCursorToEnd(false);
+                addRenderableWidget(search);
             }
-            String query = filter.trim().toLowerCase(Locale.ROOT);
-            List<Choice> matches = choices.stream().filter(choice -> query.isEmpty()
-                    || (choice.label() + " " + choice.keywords()).toLowerCase(Locale.ROOT).contains(query)).toList();
-            count = matches.size();
-            offset = Math.max(0, Math.min(offset, Math.max(0, (count - 1) / perPage) * perPage));
             int top = y + (searchable ? 48 : 24);
-            for (int i = offset; i < Math.min(count, offset + perPage); i++) {
-                Choice choice = matches.get(i);
-                ChromeButton option = new ChromeButton(choice.label(), () -> {
-                    // No other settings screen action can mutate the draft while this modal is active.
-                    choice.action().run();
-                    onClose();
-                }, x + 8, top + (i - offset) * 21, panelWidth - 16, 19);
-                option.selected = choice.selected();
-                option.setTooltip(Tooltip.create(Component.literal(choice.label())));
-                addRenderableWidget(option);
+            for (int i = 0; i < rows; i++) {
+                final int slot = i;
+                ChromeButton option = new ChromeButton("", () -> chooseSlot(slot),
+                        x + 8, top + slot * 21, panelWidth - 16, 19);
+                optionButtons.add(addRenderableWidget(option));
             }
             int footer = y + panelHeight - 27;
             int small = 29;
-            var previous = addRenderableWidget(new ChromeButton("<", () -> { offset -= perPage; rebuildWidgets(); },
+            previousPage = addRenderableWidget(new ChromeButton("<", () -> turnPage(-1),
                     x + 8, footer, small, 19));
-            previous.active = offset > 0;
-            var nextPage = addRenderableWidget(new ChromeButton(">", () -> { offset += perPage; rebuildWidgets(); },
+            nextPage = addRenderableWidget(new ChromeButton(">", () -> turnPage(1),
                     x + 8 + small + 4, footer, small, 19));
-            nextPage.active = offset + perPage < count;
             addRenderableWidget(new ChromeButton("Cancel", this::onClose, x + panelWidth - 65, footer, 57, 19));
+            refreshChoices();
+            if (search != null) {
+                setInitialFocus(search);
+                search.setResponder(value -> {
+                    if (filter.equals(value)) return;
+                    filter = value;
+                    offset = 0;
+                    refreshChoices();
+                });
+            }
+        }
+
+        // Keep the same native input and option widgets while searching.
+        // Reinitializing from an EditBox responder can recurse and loses the
+        // caret/selection, IME state, focus and normal keyboard interaction.
+        private void refreshChoices() {
+            String query = filter.trim().toLowerCase(Locale.ROOT);
+            matches = choices.stream().filter(choice -> query.isEmpty()
+                    || (choice.label() + " " + choice.keywords()).toLowerCase(Locale.ROOT).contains(query)).toList();
+            count = matches.size();
+            offset = Math.max(0, Math.min(offset, Math.max(0, (count - 1) / perPage) * perPage));
+            for (int i = 0; i < optionButtons.size(); i++) {
+                ChromeButton option = optionButtons.get(i);
+                int index = offset + i;
+                boolean show = index < count;
+                option.active = option.visible = show;
+                option.selected = show && matches.get(index).selected();
+                option.setMessage(Component.literal(show ? matches.get(index).label() : ""));
+                option.setTooltip(show ? Tooltip.create(Component.literal(matches.get(index).label())) : null);
+            }
+            previousPage.active = offset > 0;
+            nextPage.active = offset + perPage < count;
+        }
+
+        private void turnPage(int direction) {
+            offset += direction * perPage;
+            refreshChoices();
+        }
+
+        private void chooseSlot(int slot) {
+            int index = offset + slot;
+            if (index < 0 || index >= matches.size()) return;
+            // The active modal owns only a local draft selection.
+            matches.get(index).action().run();
+            onClose();
         }
 
         @Override public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
@@ -290,7 +330,7 @@ public final class PowerSettingsScreen extends Screen {
             return super.mouseClicked(mouseX, mouseY, button);
         }
         @Override public boolean mouseScrolled(double mouseX, double mouseY, double deltaX, double deltaY) {
-            if (deltaY != 0) { offset += deltaY > 0 ? -perPage : perPage; rebuildWidgets(); return true; }
+            if (deltaY != 0) { turnPage(deltaY > 0 ? -1 : 1); return true; }
             return false;
         }
         @Override public void onClose() { minecraft.setScreen(PowerSettingsScreen.this); }
@@ -721,37 +761,28 @@ public final class PowerSettingsScreen extends Screen {
             if (rows[r].charAt(col) == '1') g.fill(x + 2 * col, y + 2 * r, x + 2 * col + 2, y + 2 * r + 2, color);
     }
 
-    /** Original pixel symbols; use category fallback for all other/new families. */
+    /** Cached, original shaded pixel glyphs; future IDs use a stable fallback. */
     private void icon(GuiGraphics g, FamilyInfo info, int x, int y, int size) {
-        int color = switch (info.category()) {
-            case "elemental" -> 0xFFFFAC61;
-            case "physical" -> 0xFFFFD68A;
-            case "energy" -> 0xFF84DDFB;
-            case "spatial" -> 0xFFB9A1FF;
-            case "weapons_and_summons" -> 0xFFDFC6FF;
-            case "transformations" -> 0xFFEDAD78;
-            case "support" -> 0xFF9AE9BD;
-            default -> 0xFFE0E8F2;
-        };
-        String pixels = switch (info.id()) {
-            case "sans" -> "00111100/01111110/11111111/11011011/11011011/01111110/00100100/00111100";
-            case "fire", "lava" -> "00010000/00111000/00111010/01111110/11111111/11110111/01100110/00111100";
-            case "gravity", "dimensional_manipulation" -> "00111100/01000010/10011001/10100101/10100101/10011001/01000010/00111100";
-            case "limitless" -> "00000000/00000000/01100110/10011001/10011001/01100110/00000000/00000000";
-            case "ten_shadows" -> "01000010/01100110/01111110/11111111/10111101/11111111/01111110/00111100";
-            default -> switch (info.category()) {
-                case "elemental", "energy" -> "00011000/00111000/01110000/11111100/00111000/01110000/01100000/01000000";
-                case "weapons_and_summons" -> "00000011/00000111/00001110/00011100/01111000/00110000/01101000/10010000";
-                case "support" -> "00111100/01111110/11111111/11011011/11011011/01111110/00111100/00011000";
-                case "spatial" -> "00111100/01000010/10100101/10011001/10011001/10100101/01000010/00111100";
-                default -> "00011000/00111100/01111110/11011011/11011011/01111110/00111100/00011000";
-            };
-        };
-        frame(g, x, y, size, size, 0xFF34475D, 0xFF152030, EDGE, false);
-        int unit = Math.max(1, (size - 4) / 8), ox = x + (size - 8 * unit) / 2, oy = y + (size - 8 * unit) / 2;
-        String[] rows = pixels.split("/");
-        for (int r = 0; r < rows.length; r++) for (int col = 0; col < 8; col++)
-            if (rows[r].charAt(col) == '1') g.fill(ox + col * unit, oy + r * unit, ox + (col + 1) * unit, oy + (r + 1) * unit, color);
+        frame(g, x, y, size, size, 0xFF162134, 0xFF0A101B, EDGE, false);
+        SettingsGlyphs.Glyph glyph = SettingsGlyphs.get(info.id());
+        int inner = size - 4, ox = x + 2, oy = y + 2, grid = SettingsGlyphs.SIZE;
+        if (inner <= 0) return;
+        // Horizontal color runs minimize draw calls, preserving crisp pixel art
+        // at native list size and in the larger detail panel.
+        for (int r = 0; r < grid; r++) {
+            int from = 0;
+            while (from < grid) {
+                int color = glyph.colorAt(from, r);
+                int end = from + 1;
+                while (end < grid && glyph.colorAt(end, r) == color) end++;
+                if (color != 0) {
+                    int x0 = ox + from * inner / grid, x1 = ox + end * inner / grid;
+                    int y0 = oy + r * inner / grid, y1 = oy + (r + 1) * inner / grid;
+                    if (x0 < x1 && y0 < y1) g.fill(x0, y0, x1, y1, color);
+                }
+                from = end;
+            }
+        }
     }
 
     private final class RuleList extends ContainerObjectSelectionList<RuleRow> {

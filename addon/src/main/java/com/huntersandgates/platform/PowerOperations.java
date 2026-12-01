@@ -26,6 +26,8 @@ public final class PowerOperations {
     private static final Map<LivingEntity,Control> CONTROLS=new WeakHashMap<>();
     private static final Map<LivingEntity,Control> RETRIBUTIONS=new WeakHashMap<>();
     private static final Map<LivingEntity,Echo> ECHOES=new WeakHashMap<>();
+    private static final Set<String> EXTERNAL_MOTION_CONTROLS=Set.of("root","stasis","soul_lock","suppress","tether","pull","metal_pull","lift","blue_soul","soul_slam","gravity_reverse");
+    private static final ResourceLocation BINDING_CONTROL=ResourceLocation.fromNamespaceAndPath("huntersgates","binding_control");
     private record Echo(PowerCatalog.Ability ability,long until,PowerEngine.StepLease lease) {}
     private static final class Control {
         final LivingEntity owner;final String mode;final long until;final ServerLevel level;final Vec3 anchor;final boolean noAi;final PowerEngine.StepLease lease;
@@ -49,6 +51,22 @@ public final class PowerOperations {
         return !actor.level().getEntitiesOfClass(PowerEffectEntity.class,actor.getBoundingBox().inflate(4),e->e.actor()==actor&&e.mode().equals("phase")).isEmpty();
     }
     public static boolean suppressed(LivingEntity actor){var c=CONTROLS.get(actor);return c!=null&&c.mode.equals("suppress")&&valid(actor,c);}
+    /** Read-only arbitration query, never permission to move a target or bypass its source lease. */
+    public static boolean externalMotionBlocked(LivingEntity target){
+        if(target==null||!(target.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
+                ||target.isRemoved()||!target.isAlive())return true;
+        // Source-owned remnants stay blocked until their owner repairs them. Natural NoAI alone is irrelevant.
+        var data=target.getPersistentData();
+        if(data.contains("huntersgates_controlled_no_ai")||data.contains("huntersgates_original_no_ai"))return true;
+        var speed=target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+        if(speed!=null&&speed.getModifier(BINDING_CONTROL)!=null)return true;
+        var control=CONTROLS.get(target);
+        if(control!=null&&EXTERNAL_MOTION_CONTROLS.contains(control.mode)&&valid(target,control))return true;
+        // A lingering portal or return anchor does not own ordinary movement and grants no force immunity.
+        return STATES.getOrDefault(target,List.of()).stream().anyMatch(state->
+                (state.spec.type()==PowerCatalog.Operator.DASH||state.spec.type()==PowerCatalog.Operator.PHASE)
+                        &&!expired(target,state));
+    }
     private static boolean add(LivingEntity actor,String id,PowerCatalog.Step spec){
         var lease=PowerEngine.lease(actor,id,spec);if(lease==null||STATES.size()>=256)return false;
         if((spec.type()==PowerCatalog.Operator.DASH||spec.type()==PowerCatalog.Operator.PORTAL)&&!mayAdvance(actor))return false;

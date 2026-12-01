@@ -13,7 +13,7 @@ from compatibility import scrub
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/client-test-world"
 EVIDENCE = CLIENT / "client-evidence"
-REQUIRED = {"system_skill_textures", "system_icon_atlas", "dungeon_volcanic_active", "dungeon_forest_active", "dungeon_celestial_active", "dungeon_corrupted_active", "dungeon_omega_vanilla", "dungeon_omega_active", "dungeon_demon_active", "city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
+REQUIRED = {"native_sls_skills", "system_skill_textures", "system_icon_atlas", "dungeon_volcanic_active", "dungeon_forest_active", "dungeon_celestial_active", "dungeon_corrupted_active", "dungeon_omega_vanilla", "dungeon_omega_active", "dungeon_demon_active", "city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
 
 
 def collect(client=CLIENT, evidence=EVIDENCE):
@@ -60,6 +60,9 @@ def verify(evidence=EVIDENCE, expected=None):
         raise ValueError("Animated effect frames must differ.")
     required_checks = {
         "verify actual SLS resolver and native fallback",
+        "native System remains locked before fixture grant", "temporary native System access and slots synchronized",
+        "open actual native equipped skills window", "native equipped skills window draws three original icons",
+        "native_sls_skills screenshot saved", "native equipped skills window closed", "original native System access restored",
         "all original System icon cells rendered", "system_icon_atlas screenshot saved", "all 25 icon cells contain visible artwork", "System icon fixture returns to gameplay",
         "all standalone skill textures rendered", "system_skill_textures screenshot saved", "all seven standalone skill textures contain visible artwork",
         "unawakened command rejects assignment", "native skills synchronize before System unlock",
@@ -120,10 +123,18 @@ def verify(evidence=EVIDENCE, expected=None):
     native=result.get("native_sls_icons",{})
     expected_icons={"huntersgates:textures/appearance/skills/"+name+".png" for name in
                     ("bone_barrage","shortcut","gaster_blaster","lightning_mantle","arc_lightning","spirit_arsenal","kinetic_release")}
-    if (native.get("version")!="1.2.2" or native.get("resolved_skills")!=7
+    if (native.get("version")!="1.2.0" or native.get("release")!="1.2.2"
+            or native.get("jar_sha256")!="04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b"
+            or native.get("resolved_skills")!=7
             or native.get("donor_preserved") is not True or native.get("unknown_fallback_preserved") is not True
             or set(native.get("textures",[]))!=expected_icons):
         raise ValueError("Missing actual native SLS resolver or fallback evidence.")
+    window=result.get("native_sls_window",{})
+    if (window.get("window")!="com.nexs.sls.client.hud.SkillsWindow"
+            or window.get("native_access") is not True
+            or set(window.get("renderer_textures",[]))!={"huntersgates:textures/appearance/skills/"+name+".png"
+                                                        for name in ("bone_barrage","shortcut","gaster_blaster")}):
+        raise ValueError("Missing actual native equipped-window artwork evidence.")
     city=result.get("city_resource_packs", {})
     if (city.get("loaded_textures")!=66 or city.get("loaded_models")!=4
             or city.get("baked_dungeon_faces")!=40

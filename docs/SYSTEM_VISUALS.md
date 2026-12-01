@@ -31,8 +31,10 @@ textured-quad renderer. The fallback is supplied by SLR resources, not an
 SLS-local icon PNG. A new optional client-only mixin targets that exact
 descriptor. Only the seven exact enabled contributed names return an
 existing original texture; all others continue through the unmodified
-donor method. The bridge checks the SLS version at runtime; missing SLS,
-other versions and unavailable textures leave native behavior alone.
+donor method. The released file is named sls-1.2.2.jar but declares internal mod version
+1.2.0. The bridge verifies both that internal version and the exact byte
+size/SHA-256 of the installed JAR once per client. Missing SLS, changed JAR
+bytes and unavailable textures leave native behavior alone.
 No donor artwork is copied, no new skill access, costs or controls are
 introduced. See SLR_INTEGRATION.md.
 
@@ -78,8 +80,9 @@ strict dimension/hash checks and require both bright foreground and dark
 background in every icon cell, plus a recorded exact count (25 and 7).
 All other captures retain the original 33-color minimum. The test records
 seven actual SLS resolver returns, a real donor skill and unchanged unknown
-fallback, then renders the returned standalone textures. Full interactive
-SLS window/HUD opening and human visual acceptance remain separate tests.
+fallback, then renders the returned standalone textures. The new native equipped-skills window fixture described below exercises actual
+window rendering. Full native skill-list navigation and human acceptance
+remain separate tests.
 
 ### Packaging boundary
 
@@ -90,3 +93,20 @@ exact reviewed filename, structure and optional client Mixin class together
 with its sole matching NeoForge declaration. Additional mixins, plugins,
 server hooks, duplicate keys, unexpected root files, and incomplete declarations
 remain rejected. Legacy published JARs without the adapter remain valid.
+
+### Actual native window and dependency identity
+
+Run 46578720894 exposed the mismatch between the pinned file release (1.2.2)
+and the internal SLS metadata (1.2.0). The corrected adapter reads the actual
+installed JAR path from NeoForge, bounds the hash read to 349626+1 bytes, and
+fails closed on an unknown version, missing file or mismatched SHA-256.
+The original pin and native resolver signature have not changed.
+
+The test client checks ordinary power gameplay did not unlock the System,
+then temporarily sets the native flag only in the disposable world, equips
+three already learned Sans skills through the native API, and opens the real
+SystemHudManager.openSkillsFromSlrPanel window. A test-source-only Mixin
+observes the inspected HologramStyle.fillTexturedQuad call and requires all
+three original texture IDs to come from SkillsWindow.render. A real frame is
+captured, the window is closed, and the original locked access is restored.
+This test never ships in the production JAR. New combined verification pending.

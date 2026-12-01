@@ -8,6 +8,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.fml.ModList;
 import com.huntersandgates.client.appearance.SystemIcons;
+import com.huntersandgates.client.appearance.SlsSkillIconBridge;
+import com.huntersandgates.appearance.SlsIconPin;
 import com.huntersandgates.platform.PowerCatalog;
 
 /** Calls the real loaded SLS resolver, not a mocked or parallel lookup. */
@@ -24,7 +26,8 @@ final class NativeSlsIconSmoke {
     }
     static Map<String,Object> verify(){
         String version=ModList.get().getModContainerById("sls").orElseThrow().getModInfo().getVersion().toString();
-        check(version.equals("1.2.2"),"Wrong pinned SLS version");
+        check(version.equals(SlsIconPin.METADATA_VERSION),"Wrong pinned SLS metadata version: "+version);
+        check(SlsSkillIconBridge.isSupported(),"Runtime SLS JAR does not match its verified byte pin");
         var resolved=new LinkedHashSet<String>();
         var manager=Minecraft.getInstance().getResourceManager();
         for(String id:IDS){
@@ -43,7 +46,8 @@ final class NativeSlsIconSmoke {
         check(donor.getNamespace().equals("sololeveling")&&manager.getResource(donor).isPresent(),"Native donor artwork changed");
         check(unknown.getNamespace().equals("sololeveling")&&manager.getResource(unknown).isPresent()
                 &&unknown.equals(another)&&!unknown.equals(donor),"Native fallback behavior changed");
-        return Map.of("version",version,"resolved_skills",resolved.size(),"donor_preserved",true,
+        return Map.of("version",version,"release",SlsIconPin.RELEASE,"jar_sha256",SlsIconPin.SHA256,
+                "resolved_skills",resolved.size(),"donor_preserved",true,
                 "unknown_fallback_preserved",true,"textures",List.copyOf(resolved));
     }
     private static void check(boolean ok,String message){if(!ok)throw new IllegalStateException(message);}

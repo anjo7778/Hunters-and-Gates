@@ -14,3 +14,6 @@ type="required"
 versionRange="[0.2.0-alpha.1,)"
 ordering="AFTER"
 side="CLIENT"
+
+[[mixins]]
+config="huntersgates.client_test.sls.mixins.json"

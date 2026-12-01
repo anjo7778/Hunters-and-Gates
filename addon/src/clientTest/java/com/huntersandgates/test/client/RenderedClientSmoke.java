@@ -113,6 +113,8 @@ public final class RenderedClientSmoke {
     private final Minecraft mc = Minecraft.getInstance();
     private final CityResourceSmoke cityPacks=new CityResourceSmoke(mc);
     private Map<String,Object> nativeSlsIcons=Map.of();
+    private Map<String,Object> nativeSlsWindowEvidence=Map.of();
+    private final NativeSlsWindowSmoke nativeSlsWindow=new NativeSlsWindowSmoke(mc);
     private final Map<String,Integer> iconCellEvidence=new LinkedHashMap<>();
     private final Queue<Step> steps = new ArrayDeque<>();
     private final List<String> passed = new ArrayList<>();
@@ -628,6 +630,29 @@ public final class RenderedClientSmoke {
         screenshot("system_skill_textures", -1);
         action("close isolated System icon atlas fixture",()->mc.screen.onClose());
         waitFor("System icon fixture returns to gameplay",()->mc.screen==null);
+        action("native System remains locked before fixture grant",()->check(!nativeSlsWindow.allowed(),"Power work changed native System access"));
+        serverAction("prepare temporary native System window fixture",p->{
+            check(!NativeHunterAccess.isSystemPlayer(p),"Fixture unexpectedly already has native System access");
+            check(NativeHunterAccess.hasLearned(p,ability("bone_barrage")),"Sans skills missing before window test");
+            check(NativeHunterAccess.equip(p,ability("bone_barrage"),1),"Cannot equip fixture Bone Barrage");
+            check(NativeHunterAccess.equip(p,ability("shortcut"),2),"Cannot equip fixture Shortcut");
+            check(NativeHunterAccess.equip(p,ability("gaster_blaster"),3),"Cannot equip fixture Gaster Blaster");
+            vars(p).PskillPage=1;
+            vars(p).Player=true; // Disposable window fixture ONLY; restored before shutdown.
+            vars(p).syncPlayerVariables(p);
+        });
+        waitFor("temporary native System access and slots synchronized",()->clientVars()!=null&&clientVars().Player
+                &&ability("bone_barrage").equals(NativeHunterAccess.equipped(mc.player,1))
+                &&ability("shortcut").equals(NativeHunterAccess.equipped(mc.player,2))
+                &&ability("gaster_blaster").equals(NativeHunterAccess.equipped(mc.player,3))
+                &&nativeSlsWindow.allowed());
+        action("open actual native equipped skills window",nativeSlsWindow::open);
+        waitFor("native equipped skills window draws three original icons",nativeSlsWindow::ready);
+        screenshot("native_sls_skills", -1);
+        action("close actual native equipped skills window",nativeSlsWindow::close);
+        waitFor("native equipped skills window closed",nativeSlsWindow::closed);
+        serverAction("restore original native System access",p->{vars(p).Player=false;vars(p).syncPlayerVariables(p);});
+        waitFor("original native System access restored",()->clientVars()!=null&&!clientVars().Player&&!nativeSlsWindow.allowed());
         action("render evidence complete", () -> {
             check(renderKinds.containsAll(Set.of(PowerConstructEntity.BONE, PowerConstructEntity.SWORD, PowerConstructEntity.BLASTER)),
                     "Missing a synchronized construct renderer in actual world frames");
@@ -1081,7 +1106,8 @@ public final class RenderedClientSmoke {
         if(appearanceCapture ? !(mc.screen instanceof AppearanceScreen) :
                 inspectionCapture ? !(mc.screen instanceof GateInspectionScreen) :
                 equipmentCapture ? !(mc.screen instanceof EquipmentPreviewScreen) :
-                (captureName.equals("system_icon_atlas")||captureName.equals("system_skill_textures")) ? !(mc.screen instanceof SystemIconSmokeScreen) : mc.screen!=null)return;
+                (captureName.equals("system_icon_atlas")||captureName.equals("system_skill_textures")) ? !(mc.screen instanceof SystemIconSmokeScreen) :
+                captureName.equals("native_sls_skills") ? !nativeSlsWindow.ready() : mc.screen!=null)return;
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
         if (captureKind >= 0 && !captureViewApplied) return;
         if (captureMinimumAge > frameConstructAge) return;
@@ -1263,6 +1289,7 @@ public final class RenderedClientSmoke {
                     Files.deleteIfExists(output.resolve("diagnostic-"+name+".png"));
                     passed.add(expected==25?"all 25 icon cells contain visible artwork":"all seven standalone skill textures contain visible artwork");
                 }
+                if(name.equals("native_sls_skills"))nativeSlsWindowEvidence=nativeSlsWindow.captureEvidence();
                 image.writeToFile(output.resolve(name + ".png"));
                 screenshots.put(name, Map.of("filename", name + ".png", "width", image.getWidth(), "height", image.getHeight(),
                         "sampled_colors", colors.size(), "world_frame", worldFrames, "construct_kind", captureKind,
@@ -1290,7 +1317,7 @@ public final class RenderedClientSmoke {
             evidence.put("source_commit", System.getenv().getOrDefault("GITHUB_SHA", "local"));
             evidence.put("recorded_at", Instant.now().toString());
             evidence.put("input", "synthetic KeyMapping transitions through native SLR mixin and local network connection");
-            evidence.put("fixture", "isolated flat survival world; native class setup is test-only; no System flag granted");
+            evidence.put("fixture", "isolated flat survival world; native class setup is test-only; power tests never grant System access; final native window fixture temporarily grants/restores its test-only flag");
             evidence.put("human_visual_acceptance", "not_claimed");
             evidence.put("physical_keyboard_and_epic_fight_guard", "not_claimed");
             evidence.put("world_frames", worldFrames);
@@ -1305,6 +1332,7 @@ public final class RenderedClientSmoke {
             evidence.put("observed_beam_geometry",beamGeometry);
             evidence.put("city_resource_packs",cityPacks.evidence());
             evidence.put("native_sls_icons",nativeSlsIcons);
+            evidence.put("native_sls_window",nativeSlsWindowEvidence);
             evidence.put("icon_visible_cells",iconCellEvidence);
             if (current != null) evidence.put("current_step", current.name());
             if (error != null) evidence.put("error", error);

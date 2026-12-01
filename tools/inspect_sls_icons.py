@@ -9,6 +9,7 @@ import json
 import re
 import struct
 import subprocess
+import tomllib
 import zipfile
 from pathlib import Path
 
@@ -25,6 +26,11 @@ def inspect(root=ROOT):
         raise ValueError("SLS dependency failed exact pin verification")
     print(f"Inspecting exact {mod['filename']} {mod['sha256']}",flush=True)
     with zipfile.ZipFile(jar) as z:
+        metadata=tomllib.loads(z.read("META-INF/neoforge.mods.toml").decode("utf-8"))
+        declared=next(m for m in metadata["mods"] if m["modId"]=="sls")["version"]
+        if declared!="1.2.0":
+            raise ValueError("Pinned SLS internal metadata changed")
+        print("Verified SLS internal version",declared,"for release file",mod["filename"])
         print("Jar namespaces:", sorted({n.split("/")[1] for n in z.namelist() if n.startswith("assets/") and len(n.split("/"))>2}))
         icons=[n for n in z.namelist() if n.lower().endswith(".png") and ("icon" in n.lower() or "skill" in n.lower())]
         print("Native icon paths:", icons[:100])

@@ -1,6 +1,7 @@
 package com.huntersandgates.client.appearance;
 
 import java.util.Optional;
+import com.huntersandgates.appearance.SlsIconPin;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.fml.ModList;
@@ -12,10 +13,17 @@ import net.neoforged.fml.ModList;
 public final class SlsSkillIconBridge {
     private SlsSkillIconBridge(){}
     private static final class PinnedVersion {
-        static final boolean SUPPORTED=ModList.get().getModContainerById("sls")
-                .map(container->"1.2.2".equals(container.getModInfo().getVersion().toString()))
-                .orElse(false);
+        static final boolean SUPPORTED=verifyPin();
+        private static boolean verifyPin(){
+            var container=ModList.get().getModContainerById("sls");
+            if(container.isEmpty())return false;
+            var mod=ModList.get().getModFileById("sls");
+            if(mod==null)return false;
+            return SlsIconPin.matches(container.get().getModInfo().getVersion().toString(),
+                    mod.getFile().getFilePath());
+        }
     }
+    public static boolean isSupported(){return PinnedVersion.SUPPORTED;}
     public static Optional<ResourceLocation> replacement(String nativeName){
         if(!PinnedVersion.SUPPORTED)return Optional.empty();
         var location=SystemIcons.nativeSkillTexture(nativeName);

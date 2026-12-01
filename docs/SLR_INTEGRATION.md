@@ -118,9 +118,11 @@ SLS 1.2.2's icon resolver is a fixed switch. Unknown addon skills use its native
 SLS display that icon. The V9 exact-JAR inspection confirmed com.nexs.sls.slr.SLRSkillIcons.texture
 (String): ResourceLocation in both native skill windows. An optional client-only
 mixin now targets that descriptor and returns a bundled original texture only
-for one of the seven exact contributed names on SLS 1.2.2. Other names and
-missing resources retain the original resolver. Actual resolver and rendered
-fixture checks are required; native interactive window verification remains
+for one of the seven exact contributed names on the pinned SLS release 1.2.2.
+The actual internal metadata version is 1.2.0; the runtime bridge verifies
+that version plus exact installed JAR size/SHA-256. Other names and missing
+resources retain the original resolver. Actual resolver and equipped-window
+render evidence are required; full interactive skill-list navigation remains
 pending.
 
 The normal native hotbar casting path also requires native `combatmode`.

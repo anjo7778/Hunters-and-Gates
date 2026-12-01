@@ -39,10 +39,15 @@ class ClientEvidenceTests(unittest.TestCase):
             "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
             "city_resource_packs": {"loaded_textures": 66, "loaded_models": 4, "baked_road_facings": 16, "baked_interior_faces": 12, "baked_dungeon_faces": 40, "restored": True, "restored_resources": 70, "active_pack_ids": ["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip"]},
             "icon_visible_cells": {"system_icon_atlas":25,"system_skill_textures":7},
-            "native_sls_icons":{"version":"1.2.2","resolved_skills":7,"donor_preserved":True,"unknown_fallback_preserved":True,
+            "native_sls_icons":{"version":"1.2.0","release":"1.2.2","jar_sha256":"04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b","resolved_skills":7,"donor_preserved":True,"unknown_fallback_preserved":True,
                 "textures":["huntersgates:textures/appearance/skills/"+name+".png" for name in ("bone_barrage","shortcut","gaster_blaster","lightning_mantle","arc_lightning","spirit_arsenal","kinetic_release")]},
+            "native_sls_window":{"window":"com.nexs.sls.client.hud.SkillsWindow","native_access":True,
+                "renderer_textures":["huntersgates:textures/appearance/skills/"+name+".png" for name in ("bone_barrage","shortcut","gaster_blaster")]},
             "observed_render_types": [0, 1, 2], "screenshots": {}, "checks": [
                 "verify actual SLS resolver and native fallback",
+                "native System remains locked before fixture grant", "temporary native System access and slots synchronized",
+                "open actual native equipped skills window", "native equipped skills window draws three original icons",
+                "native_sls_skills screenshot saved", "native equipped skills window closed", "original native System access restored",
                 "all original System icon cells rendered", "system_icon_atlas screenshot saved", "all 25 icon cells contain visible artwork", "System icon fixture returns to gameplay",
                 "all standalone skill textures rendered", "system_skill_textures screenshot saved", "all seven standalone skill textures contain visible artwork",
                 "unawakened command rejects assignment", "native skills synchronize before System unlock",
@@ -241,6 +246,17 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result["screenshots"]["city_vanilla"]["sampled_colors"]=8
         self.save()
         with self.assertRaisesRegex(ValueError,"Blank"):
+            client.verify(self.evidence,"abc123")
+
+    def test_native_window_and_exact_sls_file_pin_are_mandatory(self):
+        self.result["native_sls_icons"]["jar_sha256"]="0"*64
+        self.save()
+        with self.assertRaisesRegex(ValueError,"native SLS resolver"):
+            client.verify(self.evidence,"abc123")
+        self.result["native_sls_icons"]["jar_sha256"]="04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b"
+        self.result["native_sls_window"]["renderer_textures"].pop()
+        self.save()
+        with self.assertRaisesRegex(ValueError,"native equipped-window"):
             client.verify(self.evidence,"abc123")
 
     def test_standalone_skill_texture_evidence_is_mandatory(self):

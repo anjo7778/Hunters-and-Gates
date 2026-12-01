@@ -106,8 +106,37 @@ addon and test reports; generated worlds are not uploaded.
 
 For a client development run, prepare the dependencies then run
 `./gradlew -PfullPackRuntime=true runClient` in `addon/`. Use a fresh test world.
-The root Test Studio profile is managed separately and does not automatically
-receive this source-built addon yet.
+The managed Studio profile uses the separately published release described below;
+development builds do not replace its installed addon.
+
+## Managed Test Studio installation
+
+This pack definition requires **Studio 0.5.1 or newer**. Once that application
+update is published and this pack definition is promoted to `main`, choose
+**Hunters & Gates → Get latest build → Launch test instance**. The details show
+**Pack 0.2.0-alpha.1** and **Powers 0.2.0-alpha.1** after verified installation.
+
+The lock includes the six baseline mods, Epic Fight 21.17.3.1, and our published
+addon: eight installed JARs. The first-party pin uses the immutable
+`huntersgates-v0.2.0-alpha.1` GitHub release. Studio verifies the file's size,
+SHA-256, mod id and version, including on cache hits. The addon and Epic Fight
+share the same update and rollback transaction. Worlds, launcher accounts,
+personal controls and tutorial progress stay outside the managed file set.
+
+Studio captures one `main` commit before fetching the pack definition. Its
+dedicated instance will be under the approved shared test Prism instances folder
+(for example `E:\\Minecraft\\MTS-Hunters-and-Gates`). Pack backups and caches stay
+under Studio data. An existing isolated instance is moved only after explicit
+user approval; duplicate destinations and cross-drive moves are rejected.
+The source checkout under `E:\GitHub` is separate. Use **Get latest build** to
+repair a missing managed addon; manual JAR copies can create unmanaged conflicts.
+
+The earlier isolated-profile delivery implementation passed 36 pack/release
+tests and 202 Studio non-GUI regression tests. The shared Prism follow-up has
+additional migration, rollback and GUI tests awaiting the Windows build. Its dedicated-server CI also boots the actual released JAR
+alongside the pinned dependencies. [The release procedure](RELEASING.md) records
+the application-version gate; passing source tests alone does not publish a
+Windows executable or certify client graphics.
 
 ## Verification of the initial alpha
 
@@ -128,7 +157,7 @@ separates native test results from the untested client visuals.
 
 These checks do not certify keyboard-driven Epic Fight guard inputs, renderer
 appearance or Windows Test Studio installation. Those require client acceptance
-testing after first-party artifact delivery is integrated.
+testing using the published application and managed pack.
 
 ## Visual and integration boundary
 

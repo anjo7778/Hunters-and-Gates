@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "minecraft": "1.21.1",
   "neoforge": "21.1.259",
   "mods": [
@@ -68,6 +68,17 @@
       "size": 2664252,
       "side": "both",
       "source": "https://www.curseforge.com/minecraft/mc-mods/slr-solo-leveling-hunter-society"
+    },
+    {
+      "name": "Epic Fight",
+      "projectID": 405076,
+      "fileID": 8175609,
+      "filename": "epic-fight-21.17.3.1-mc1.21.1-neoforge.jar",
+      "url": "https://edge.forgecdn.net/files/8175/609/epic-fight-21.17.3.1-mc1.21.1-neoforge.jar",
+      "sha256": "8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526",
+      "size": 8578288,
+      "side": "both",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/epic-fight-mod"
     }
   ],
   "overrides": {
@@ -77,5 +88,19 @@
     "overrides/config/neoforge-server.toml": "b1e3b38d612295f8d9dfa0fbdb538a992b7a1a3b7a766c491b4e9fdf3823396f",
     "overrides/config/slrdungeons-common.toml": "edf5098dffe4dc9a16c0af7d64790a430d8f781f41a8b9de637513caf8ed48a1",
     "overrides/config/hunter_society/skin_library.json": "e0a92f291fc3d3bb7b8905154f0ce5f05fbd44abc5cf67146b46225388172573"
-  }
+  },
+  "first_party": [
+    {
+      "name": "Hunters & Gates powers",
+      "repository": "anjo7778/Hunters-and-Gates",
+      "modId": "huntersgates",
+      "version": "0.2.0-alpha.1",
+      "tag": "huntersgates-v0.2.0-alpha.1",
+      "filename": "huntersgates-0.2.0-alpha.1.jar",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/releases/download/huntersgates-v0.2.0-alpha.1/huntersgates-0.2.0-alpha.1.jar",
+      "size": 47620,
+      "sha256": "99a12a22df2dbac08a4d5d7f3614b5bae669cca4d906648743d8f587c6d0ceee",
+      "side": "both"
+    }
+  ]
 }

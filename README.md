@@ -1,6 +1,6 @@
 # Hunters & Gates
 
-## Hunter powers development
+## Managed hunter powers alpha
 
 The first gameplay addon is in [`addon/`](addon/): **0.2.0-alpha.1**, for the exact
 Minecraft / NeoForge / SLR versions below. It adds saved awakening families and
@@ -13,20 +13,27 @@ for the exact upstream APIs, and [the project roadmap](docs/ROADMAP.md) for the
 accepted systems that are still planned. The [powers workflow](.github/workflows/powers.yml)
 builds the addon and runs real Minecraft GameTests with the pinned pack.
 
-The root manifest remains the **six-mod baseline followed by Test Studio**.
-The development dependency lock additionally pins Epic Fight for isolated addon
-runs. A source checkout or a passing build does not install the addon into the
-Windows Test Studio profile. Do not drop an unmanaged JAR into that managed profile;
-the current updater correctly rejects unmanaged files. First-party artifact
-delivery through Studio is the next integration step.
+This pack definition adds **Epic Fight 21.17.3.1 and the hunter powers addon** to
+the six-mod baseline. It requires **Minecraft Test Studio 0.5.1 or newer**. The
+addon is pinned to a permanent GitHub prerelease, including its size and SHA-256;
+Studio also verifies the JAR's mod identity and version before installation.
+
+Use Studio's **Hunters & Gates → Get latest build**, then **Launch test instance**.
+The details should show both **Pack 0.2.0-alpha.1** and **Powers 0.2.0-alpha.1**.
+Studio installs the addon and its dependencies together in `MTS-Hunters-and-Gates`
+under the approved shared test Prism instances folder; updates and rollback cover
+the same managed files. Open test Prism shows the same instance list as SAO.
+The original isolated profile is moved only on explicit synchronization after
+closing Minecraft and Prism. Direct Prism launches use the last synchronized build. See [the release procedure](docs/RELEASING.md)
+for the Studio-version gate before this definition is promoted to `main`.
 
 ## Core pack and Test Studio
 
-Minecraft **1.21.1**, NeoForge **21.1.259**, Java **21**. This repository contains the existing Core Test pack's manifest, six pinned mod references, and configuration overrides. Mod JARs, launcher accounts, world saves, usernames and personal tutorial progress are excluded.
+Minecraft **1.21.1**, NeoForge **21.1.259**, Java **21**. This repository contains the pack manifest, seven pinned third-party mod references, one first-party addon release pin, and configuration overrides. Mod JARs, launcher accounts, world saves, usernames and personal tutorial progress are excluded.
 
-Import `manifest.json` and `overrides/` as a CurseForge modpack ZIP, or select **Hunters & Gates** in Minecraft Test Studio and choose **Get latest build**. Studio downloads the exact locked files from the official CurseForge CDN and verifies their SHA-256 hashes. Third-party code is downloaded only to runtime caches / the dedicated test profile. It is never committed here.
+Select **Hunters & Gates** in Minecraft Test Studio 0.5.1 or newer and choose **Get latest build** for the complete managed pack. Studio downloads third-party mods from the official CurseForge CDN and our addon from its pinned GitHub release, then verifies every size and SHA-256 hash. Third-party code is downloaded only to runtime caches / the dedicated test profile. It is never committed here. A CurseForge import of `manifest.json` and `overrides/` contains only the third-party selection; the manifest cannot encode our GitHub addon release.
 
-`pack.lock.json` records the exact download, size, hash and CurseForge project/file IDs. All six baseline mods are included in the dedicated-server compatibility run. A side field represents the tested install target, not a claim that a mod is compatible. Do not exclude a failing mod silently; report compatibility failures and deliberately review any pack change.
+`pack.lock.json` records the exact downloads, sizes, hashes and CurseForge project/file IDs, plus the separate `first_party` addon pin. All eight installed mods are included in the dedicated-server compatibility run, including the actual published addon JAR. A side field represents the tested install target, not a claim that a mod is compatible. Do not exclude a failing mod silently; report compatibility failures and deliberately review any pack change.
 
 The [compatibility workflow](https://github.com/anjo7778/Hunters-and-Gates/actions/workflows/compatibility.yml) runs on pushes, pull requests, manual dispatch and weekly using a standard GitHub-hosted Ubuntu runner. It installs Java 21 and the pinned NeoForge loader, downloads the locked mods, creates a fresh disposable world, waits for startup, ticks for 15 seconds, saves and shuts down. It has a 20 minute job limit and a four minute server timeout. No paid runner is configured. GitHub provides standard hosted compute free for public repositories; artifact retention is limited to seven days.
 

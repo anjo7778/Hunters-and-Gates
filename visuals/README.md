@@ -414,7 +414,11 @@ to artwork without changing enabled status. The source generator produces
 the bundled and optional-pack atlas byte-identically. Existing addon
 appearance, gate inspection and equipment preview screens use the shared
 blitter; the native SLS resolver is still a separate integration boundary.
-No new player skill menu or progression system is introduced.
+No new player skill menu or progression system is introduced. The initial
+atlas test failed its visible-cell assertion; client captures revealed
+background blur over custom art. The custom screens now explicitly own
+their backgrounds; the strict visible-cell check and failure diagnostics
+remain. The pinned SLS resolver inspection is a separate read-only CI step.
 
 The combined V7/V8 environment tests passed at
 15e38a84dd4f7a5f76ab619f3d5493ea4cc2098d (run 46575465999):

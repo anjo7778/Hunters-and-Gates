@@ -38,5 +38,12 @@ The source generator checks byte equality and Java enum cell order.
 JVM tests cover seven distinct skills, catalog fallback and gate warning
 priority. The test-only native GUI fixture blits all 25 cells and requires
 visible white artwork in each cell of a real Minecraft framebuffer. The
-test is not a new production skill menu. Latest source-specific build and
-client evidence are required; actual native SLS artwork remains pending.
+test is not a new production skill menu. The first icon framebuffer run at b57d024b51d1bbc804d5cea61888096067cf2d49
+passed compilation and GameTests but failed the visible-cell assertion.
+Retrieved client captures showed vanilla Screen background blur affecting
+custom content drawn before superclass widgets. The custom screens now
+own their backdrop explicitly and bypass that second blur. The strict
+25-cell test remains unchanged, with a diagnostic frame on failure.
+The pinned SLS dependency inspection runs before the disposable client;
+no donor code is executed or copied by that inspection. Latest build and
+client evidence are still required; actual native SLS artwork remains pending.

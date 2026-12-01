@@ -17,6 +17,10 @@ final class SystemIconSmokeScreen extends Screen {
     SystemIconSmokeScreen(){super(Component.literal("System icon artwork fixture"));}
     List<Sample> samples(){return List.copyOf(samples);}
     int count(){return count;}
+    // These screens draw their own backdrop. Screen.render invokes the
+    // vanilla background/blur before its widgets; do not blur our own art.
+    @Override public void renderBackground(GuiGraphics graphics,int mouseX,int mouseY,float partialTick) {}
+
     @Override public boolean isPauseScreen(){return false;}
     @Override public void render(GuiGraphics g,int mouseX,int mouseY,float partial){
         g.fill(0,0,width,height,0xFF090F18);
@@ -34,5 +38,6 @@ final class SystemIconSmokeScreen extends Screen {
             samples.add(new Sample(x,y,size));count++;
         }
         super.render(g,mouseX,mouseY,partial);
+        g.flush();
     }
 }

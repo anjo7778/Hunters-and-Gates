@@ -33,6 +33,10 @@ public final class GateInspectionScreen extends Screen {
                 .bounds((width-buttonWidth)/2,Math.min(height-23,panelTop+120),buttonWidth,20).build());
     }
 
+    // These screens draw their own backdrop. Screen.render invokes the
+    // vanilla background/blur before its widgets; do not blur our own art.
+    @Override public void renderBackground(GuiGraphics graphics,int mouseX,int mouseY,float partialTick) {}
+
     @Override public boolean isPauseScreen(){return false;}
 
     @Override public void render(GuiGraphics g,int mouseX,int mouseY,float partialTick){

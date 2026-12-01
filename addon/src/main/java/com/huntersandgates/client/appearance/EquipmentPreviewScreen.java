@@ -32,6 +32,10 @@ public final class EquipmentPreviewScreen extends Screen {
                 .bounds(width/2-35,Math.max(0,Math.min(height-22,py+136)),70,20).build());
     }
     private void cycle(int delta){index=Math.floorMod(index+delta,SAMPLES.size());}
+    // These screens draw their own backdrop. Screen.render invokes the
+    // vanilla background/blur before its widgets; do not blur our own art.
+    @Override public void renderBackground(GuiGraphics graphics,int mouseX,int mouseY,float partialTick) {}
+
     @Override public boolean isPauseScreen(){return false;}
     @Override public void render(GuiGraphics g,int mouseX,int mouseY,float partial){
         g.fill(0,0,width,height,0xD9080B12);

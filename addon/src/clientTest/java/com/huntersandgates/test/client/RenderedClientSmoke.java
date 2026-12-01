@@ -1232,6 +1232,12 @@ public final class RenderedClientSmoke {
                             }
                         if(white>=8)cells++;
                     }
+                    if(cells!=25){
+                        // Preserve bounded diagnostic evidence without certifying the failed frame.
+                        image.writeToFile(output.resolve("diagnostic-system-icon-atlas.png"));
+                        LOG.error("Icon fixture framebuffer {}x{}, GUI {}x{}, scale {}/{}; visible cells {}",
+                                image.getWidth(),image.getHeight(),screen.width,screen.height,sx,sy,cells);
+                    }
                     check(cells==25,"Original icon atlas framebuffer missing cells: "+cells);
                     passed.add("all 25 icon cells contain visible artwork");
                 }

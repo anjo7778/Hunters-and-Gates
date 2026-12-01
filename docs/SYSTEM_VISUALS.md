@@ -24,13 +24,17 @@ otherwise stay intact. No second skill menu, hotbar or System window.
 
 ## Native SLS integration boundary
 
-The pinned SLS 1.2.2 has a fixed skill icon resolver. Registering this artwork
-does not automatically change its native skill list. The exact class,
-method signature and resource-ID conventions must be inspected against the
-hash-pinned dependency before any client-only adapter is installed. Preserve
-the original resolver for unknown/non-addon names and use optional,
-version-checked integration. Do not copy donor artwork or bypass native
-System access. See SLR_INTEGRATION.md.
+The exact hash-pinned SLS 1.2.2 JAR inspection (run 46577882990) confirmed
+`com.nexs.sls.slr.SLRSkillIcons.texture(String): ResourceLocation`, invoked
+by both native SkillListWindow and SkillsWindow through their ordinary
+textured-quad renderer. The fallback is supplied by SLR resources, not an
+SLS-local icon PNG. A new optional client-only mixin targets that exact
+descriptor. Only the seven exact enabled contributed names return an
+existing original texture; all others continue through the unmodified
+donor method. The bridge checks the SLS version at runtime; missing SLS,
+other versions and unavailable textures leave native behavior alone.
+No donor artwork is copied, no new skill access, costs or controls are
+introduced. See SLR_INTEGRATION.md.
 
 ## Verification
 
@@ -46,7 +50,7 @@ own their backdrop explicitly and bypass that second blur. The strict
 25-cell test remains unchanged, with a diagnostic frame on failure.
 The pinned SLS dependency inspection runs before the disposable client;
 no donor code is executed or copied by that inspection. Latest build and
-client evidence are still required; actual native SLS artwork remains pending.
+client evidence are still required; the new native SLS adapter is a candidate.
 
 The first exact-JAR inspection reached the verified pinned dependency but its
 initial filename filter matched no fallback. The read-only diagnostic now
@@ -62,9 +66,17 @@ is the same editable line-art catalog, and the generator checks each image
 against its exact atlas cell. `SystemIcons.nativeSkillTexture` returns an
 optional resource location only for exact enabled contributed native names
 with standalone artwork. All other names leave the donor resolver unchanged.
-This is the resource/lookup boundary for a future native adapter, not a claim
-that SLS has already called it.
+The native adapter uses this resource/lookup boundary.
 
 The native GUI test fixture also blits the seven standalone images through
 whole-texture resource IDs and requires visible pixels in each. This verifies
-the texture and exact-name mapping independently from the future donor hook.
+the actual transformed SLS resolver and exact-name resource lookup.
+
+The blur-corrected run reached the icon screen but failed the generic
+world-scene color-diversity threshold. Flat-color icon screens now retain
+strict dimension/hash checks and require both bright foreground and dark
+background in every icon cell, plus a recorded exact count (25 and 7).
+All other captures retain the original 33-color minimum. The test records
+seven actual SLS resolver returns, a real donor skill and unchanged unknown
+fallback, then renders the returned standalone textures. Full interactive
+SLS window/HUD opening and human visual acceptance remain separate tests.

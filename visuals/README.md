@@ -413,12 +413,12 @@ fallbacks and gate/equipment status icons. All 74 catalog families resolve
 to artwork without changing enabled status. The source generator produces
 the bundled and optional-pack atlas byte-identically. Existing addon
 appearance, gate inspection and equipment preview screens use the shared
-blitter; the native SLS resolver is still a separate integration boundary.
+blitter; the exact pinned SLS resolver now has an optional client-only adapter candidate.
 No new player skill menu or progression system is introduced. The initial
 atlas test failed its visible-cell assertion; client captures revealed
 background blur over custom art. The custom screens now explicitly own
 their backgrounds; the strict visible-cell check and failure diagnostics
-remain. The pinned SLS resolver inspection is a separate read-only CI step.
+remain. The pinned SLS inspection confirmed both native skill windows use the same texture(String) method. A narrow optional mixin and actual resolver/whole-texture checks are now implemented; latest verification remains pending.
 
 The combined V7/V8 environment tests passed at
 15e38a84dd4f7a5f76ab619f3d5493ea4cc2098d (run 46575465999):

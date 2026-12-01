@@ -112,6 +112,8 @@ public final class RenderedClientSmoke {
     private static final ResourceLocation MANTLE = ResourceLocation.fromNamespaceAndPath("huntersgates", "lightning_mantle");
     private final Minecraft mc = Minecraft.getInstance();
     private final CityResourceSmoke cityPacks=new CityResourceSmoke(mc);
+    private Map<String,Object> nativeSlsIcons=Map.of();
+    private final Map<String,Integer> iconCellEvidence=new LinkedHashMap<>();
     private final Queue<Step> steps = new ArrayDeque<>();
     private final List<String> passed = new ArrayList<>();
     private final Map<String, Object> screenshots = new LinkedHashMap<>();
@@ -617,6 +619,7 @@ public final class RenderedClientSmoke {
         waitFor("original resource reload completed",cityPacks::reloadComplete);
         action("verify all prior resources restored",cityPacks::verifyRestored);
         screenshot("city_packs_restored", -1);
+        action("verify actual SLS resolver and native fallback",()->nativeSlsIcons=NativeSlsIconSmoke.verify());
         action("open isolated System icon atlas fixture", () -> mc.setScreen(new SystemIconSmokeScreen()));
         waitFor("all original System icon cells rendered",()->mc.screen instanceof SystemIconSmokeScreen screen&&screen.count()==25);
         screenshot("system_icon_atlas", -1);
@@ -1088,7 +1091,16 @@ public final class RenderedClientSmoke {
             try (NativeImage image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
                 Set<Integer> colors = new HashSet<>();
                 for (int y = 0; y < image.getHeight(); y += 11) for (int x = 0; x < image.getWidth(); x += 11) colors.add(image.getPixelRGBA(x, y));
-                check(image.getWidth() >= 640 && image.getHeight() >= 360 && colors.size() > 32, "Framebuffer is too small or blank");
+                boolean iconFrame=name.equals("system_icon_atlas")||name.equals("system_skill_textures");
+                if(iconFrame){
+                    // Flat-color art deliberately has a small palette. Its own
+                    // spatial foreground/background checks below are stricter
+                    // than unrelated scene-wide color diversity.
+                    image.writeToFile(output.resolve("diagnostic-"+name+".png"));
+                    LOG.info("Icon fixture dimensions {}x{} sampled colors {}",image.getWidth(),image.getHeight(),colors.size());
+                }
+                check(image.getWidth()>=640&&image.getHeight()>=360
+                        &&(iconFrame?colors.size()>=3:colors.size()>32),"Framebuffer is too small or blank");
                 if(name.equals("bone_barrage")||name.equals("gaster_blaster")||name.equals("gaster_beam")){
                     check(name.equals("bone_barrage")?frameCrimsonBone:frameCrimsonBlaster,
                             "Actual cast did not synchronize the saved Crimson palette");
@@ -1228,13 +1240,17 @@ public final class RenderedClientSmoke {
                     double sx=(double)image.getWidth()/screen.width,sy=(double)image.getHeight()/screen.height;
                     int cells=0;
                     for(var sample:screen.samples()){
-                        int white=0;
+                        int white=0,dark=0,total=0;
                         for(int y=(int)(sample.y()*sy);y<(int)((sample.y()+sample.size())*sy);y+=2)
                             for(int x=(int)(sample.x()*sx);x<(int)((sample.x()+sample.size())*sx);x+=2){
                                 int rgba=image.getPixelRGBA(x,y);
-                                if((rgba&255)>210&&(rgba>>8&255)>210&&(rgba>>16&255)>210)white++;
+                                int r=rgba&255,g=rgba>>8&255,b=rgba>>16&255;
+                                if(r>210&&g>210&&b>210)white++;
+                                if(r<90&&g<90&&b<90)dark++;
+                                total++;
                             }
-                        if(white>=8)cells++;
+                        if(white>=8&&dark>=8&&white<total*.8&&dark<total)cells++;
+                        LOG.info("Icon fixture cell {}/{}: bright {}, dark {}, samples {}",cells,expected,white,dark,total);
                     }
                     if(cells!=expected){
                         // Preserve bounded diagnostic evidence without certifying the failed frame.
@@ -1243,6 +1259,8 @@ public final class RenderedClientSmoke {
                                 image.getWidth(),image.getHeight(),screen.width,screen.height,sx,sy,cells);
                     }
                     check(cells==expected,"Original icon framebuffer missing cells: "+cells+"/"+expected);
+                    iconCellEvidence.put(name,cells);
+                    Files.deleteIfExists(output.resolve("diagnostic-"+name+".png"));
                     passed.add(expected==25?"all 25 icon cells contain visible artwork":"all seven standalone skill textures contain visible artwork");
                 }
                 image.writeToFile(output.resolve(name + ".png"));
@@ -1286,6 +1304,8 @@ public final class RenderedClientSmoke {
             evidence.put("screenshots", screenshots);
             evidence.put("observed_beam_geometry",beamGeometry);
             evidence.put("city_resource_packs",cityPacks.evidence());
+            evidence.put("native_sls_icons",nativeSlsIcons);
+            evidence.put("icon_visible_cells",iconCellEvidence);
             if (current != null) evidence.put("current_step", current.name());
             if (error != null) evidence.put("error", error);
             Files.writeString(output.resolve("result.json"), new GsonBuilder().setPrettyPrinting().create().toJson(evidence));

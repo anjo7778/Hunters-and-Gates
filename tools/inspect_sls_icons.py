@@ -37,19 +37,26 @@ def inspect(root=ROOT):
                 raise ValueError("Invalid native fallback texture")
             print("Native fallback:", n, struct.unpack(">II",image[16:24]))
         classes=[n for n in z.namelist() if n.endswith(".class") and (
-            b"icon_template" in z.read(n).lower() or "skilllistwindow" in n.lower() or "skilllisthelper" in n.lower()
+            b"icon_template" in z.read(n).lower() or "skilllistwindow" in n.lower() or "skilllisthelper" in n.lower() or "systemhudmanager" in n.lower()
             or ("skill" in n.lower() and (b"icon" in z.read(n).lower() or b"ResourceLocation" in z.read(n))))]
     print("Selected resolver inspection classes:", classes[:32])
     if not classes:
         print("No matching SLS resolver class yet; native integration remains unresolved.")
         return 0
     classes=classes[:32]
+    found_resolver=False
+    callers=set()
     for entry in sorted(classes):
         name=entry[:-6].replace("/",".")
         signature=subprocess.run(["javap","-classpath",str(jar),"-p","-s",name],
                                  check=True,capture_output=True,text=True,timeout=20).stdout
         code=subprocess.run(["javap","-classpath",str(jar),"-p","-c",name],
                             check=True,capture_output=True,text=True,timeout=20).stdout
+        if name=="com.nexs.sls.slr.SLRSkillIcons":
+            found_resolver=("public static net.minecraft.resources.ResourceLocation texture(java.lang.String);" in signature
+                            and "(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;" in signature)
+        if "com/nexs/sls/slr/SLRSkillIcons.texture:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;" in code:
+            callers.add(name)
         print("\nCLASS",name,"\n",signature[:6500])
         lines=code.splitlines()
         selected=set()
@@ -59,6 +66,9 @@ def inspect(root=ROOT):
         print("Relevant icon call-site instructions:")
         for i in sorted(selected)[:180]:
             print(lines[i])
+    if not found_resolver or not {"com.nexs.sls.client.hud.SkillListWindow","com.nexs.sls.client.hud.SkillsWindow"}.issubset(callers):
+        raise ValueError("Pinned SLS icon adapter signature or window call sites changed")
+    print("Verified exact SLS resolver and both native skill window call sites.")
     return 0
 
 

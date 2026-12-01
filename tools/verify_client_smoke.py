@@ -53,11 +53,13 @@ def verify(evidence=EVIDENCE, expected=None):
         if hashlib.sha256(data).hexdigest() != entry.get("sha256"):
             raise ValueError("Client screenshot does not match its recorded hash.")
         width, height = struct.unpack(">II", data[16:24])
-        if (width, height) != (entry.get("width"), entry.get("height")) or width < 640 or height < 360 or entry.get("sampled_colors", 0) <= 32:
+        min_colors=3 if name in {"system_icon_atlas","system_skill_textures"} else 33
+        if (width, height) != (entry.get("width"), entry.get("height")) or width < 640 or height < 360 or entry.get("sampled_colors", 0) < min_colors:
             raise ValueError("Blank or inconsistent framebuffer capture.")
     if screenshots["fx_animation_early"]["sha256"] == screenshots["fx_animation_late"]["sha256"]:
         raise ValueError("Animated effect frames must differ.")
     required_checks = {
+        "verify actual SLS resolver and native fallback",
         "all original System icon cells rendered", "system_icon_atlas screenshot saved", "all 25 icon cells contain visible artwork", "System icon fixture returns to gameplay",
         "all standalone skill textures rendered", "system_skill_textures screenshot saved", "all seven standalone skill textures contain visible artwork",
         "unawakened command rejects assignment", "native skills synchronize before System unlock",
@@ -113,6 +115,15 @@ def verify(evidence=EVIDENCE, expected=None):
             or any(type(v) not in (int, float) or not math.isfinite(v) for v in direction)
             or abs(sum(v*v for v in direction)-1) > .001):
         raise ValueError("Missing bounded synchronized beam geometry.")
+    if result.get("icon_visible_cells")!={"system_icon_atlas":25,"system_skill_textures":7}:
+        raise ValueError("Missing per-cell visible System artwork evidence.")
+    native=result.get("native_sls_icons",{})
+    expected_icons={"huntersgates:textures/appearance/skills/"+name+".png" for name in
+                    ("bone_barrage","shortcut","gaster_blaster","lightning_mantle","arc_lightning","spirit_arsenal","kinetic_release")}
+    if (native.get("version")!="1.2.2" or native.get("resolved_skills")!=7
+            or native.get("donor_preserved") is not True or native.get("unknown_fallback_preserved") is not True
+            or set(native.get("textures",[]))!=expected_icons):
+        raise ValueError("Missing actual native SLS resolver or fallback evidence.")
     city=result.get("city_resource_packs", {})
     if (city.get("loaded_textures")!=66 or city.get("loaded_models")!=4
             or city.get("baked_dungeon_faces")!=40

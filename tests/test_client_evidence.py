@@ -38,7 +38,11 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result = {"schema": 1, "status": "passed", "source_commit": "abc123", "world_frames": 300,
             "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
             "city_resource_packs": {"loaded_textures": 66, "loaded_models": 4, "baked_road_facings": 16, "baked_interior_faces": 12, "baked_dungeon_faces": 40, "restored": True, "restored_resources": 70, "active_pack_ids": ["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip"]},
+            "icon_visible_cells": {"system_icon_atlas":25,"system_skill_textures":7},
+            "native_sls_icons":{"version":"1.2.2","resolved_skills":7,"donor_preserved":True,"unknown_fallback_preserved":True,
+                "textures":["huntersgates:textures/appearance/skills/"+name+".png" for name in ("bone_barrage","shortcut","gaster_blaster","lightning_mantle","arc_lightning","spirit_arsenal","kinetic_release")]},
             "observed_render_types": [0, 1, 2], "screenshots": {}, "checks": [
+                "verify actual SLS resolver and native fallback",
                 "all original System icon cells rendered", "system_icon_atlas screenshot saved", "all 25 icon cells contain visible artwork", "System icon fixture returns to gameplay",
                 "all standalone skill textures rendered", "system_skill_textures screenshot saved", "all seven standalone skill textures contain visible artwork",
                 "unawakened command rejects assignment", "native skills synchronize before System unlock",
@@ -219,6 +223,25 @@ class ClientEvidenceTests(unittest.TestCase):
         self.save()
         with self.assertRaisesRegex(ValueError, "native city resource"):
             client.verify(self.evidence, "abc123")
+
+    def test_flat_palette_requires_spatial_artwork_and_actual_resolver_evidence(self):
+        self.result["screenshots"]["system_icon_atlas"]["sampled_colors"]=8
+        self.save()
+        self.assertEqual(client.verify(self.evidence,"abc123")["status"],"passed")
+        self.result["icon_visible_cells"]["system_icon_atlas"]=24
+        self.save()
+        with self.assertRaisesRegex(ValueError,"per-cell"):
+            client.verify(self.evidence,"abc123")
+        self.result["icon_visible_cells"]["system_icon_atlas"]=25
+        self.result["native_sls_icons"]["donor_preserved"]=False
+        self.save()
+        with self.assertRaisesRegex(ValueError,"native SLS resolver"):
+            client.verify(self.evidence,"abc123")
+        self.result["native_sls_icons"]["donor_preserved"]=True
+        self.result["screenshots"]["city_vanilla"]["sampled_colors"]=8
+        self.save()
+        with self.assertRaisesRegex(ValueError,"Blank"):
+            client.verify(self.evidence,"abc123")
 
     def test_standalone_skill_texture_evidence_is_mandatory(self):
         self.result["checks"].remove("all seven standalone skill textures contain visible artwork")

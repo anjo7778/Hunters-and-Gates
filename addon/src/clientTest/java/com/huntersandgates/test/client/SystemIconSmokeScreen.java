@@ -33,9 +33,11 @@ final class SystemIconSmokeScreen extends Screen {
         int left=(width-5*spacing)/2+4,top=(height-5*spacing)/2+6;
         g.drawCenteredString(font,standalone?"STANDALONE SKILL ART / TEST FIXTURE":"SYSTEM ARTWORK / TEST FIXTURE",width/2,6,0xFFE1E9F6);
         if(standalone){
-            for(var id:List.of("bone_barrage","shortcut","gaster_blaster","lightning_mantle","arc_lightning","spirit_arsenal","kinetic_release")){
+            for(var id:NativeSlsIconSmoke.IDS){
                 var ability=PowerCatalog.get().abilities().get(id);
-                var location=SystemIcons.nativeSkillTexture(ability.name()).orElseThrow();
+                var location=NativeSlsIconSmoke.resolve(ability.name());
+                if(!location.equals(SystemIcons.nativeSkillTexture(ability.name()).orElseThrow()))
+                    throw new IllegalStateException("Native resolver did not return the contributed artwork");
                 int x=left+count%5*spacing,y=top+count/5*spacing;
                 g.fill(x-2,y-2,x+size+2,y+size+2,0xFF152233);
                 g.renderOutline(x-2,y-2,size+4,size+4,0xFF40546B);

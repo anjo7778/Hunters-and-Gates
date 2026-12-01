@@ -69,13 +69,23 @@ class FamilyResearchTests(unittest.TestCase):
         self.documents["fire"]["candidates"] = [self.candidate(**changes)]
         self.documents["fire"]["status"] = "reviewed"
 
-    def test_current_74_family_scaffolds_are_honestly_pending_and_pure(self):
+    def test_current_74_family_records_are_schema_valid_and_read_without_mutation(self):
         paths = list((ROOT / "powers/families").glob("*/research.json"))
         before = {path: path.read_bytes() for path in paths}
         value = research.assemble(ROOT)
         self.assertEqual(len(value["families"]), 74)
-        self.assertTrue(all(item["status"] == "pending" and not item["candidates"] and item["gaps"] for item in value["families"]))
+        self.assertEqual({item['family'] for item in value['families']},set(research.load(ROOT/'powers/baseline.json')['families']))
         self.assertEqual(before, {path: path.read_bytes() for path in paths})
+
+    def test_initial_scaffold_factory_is_honestly_pending_without_freezing_lane_progress(self):
+        families=research.load(ROOT/'powers/baseline.json')['families']
+        records=[research.initial_record(family,[]) for family in families]
+        self.assertEqual(len(records),74)
+        self.assertTrue(all(item['status']=='pending' and not item['candidates'] and item['gaps'] for item in records))
+        # A worker may legitimately progress its record; assembled fixture data
+        # is validated by permission/schema rules, not by its initial status.
+        self.select()
+        self.assertEqual(next(item for item in self.assemble()['families'] if item['family']=='fire')['status'],'reviewed')
 
     def test_aggregate_is_deterministic_and_accepts_generated_manifest_in_memory(self):
         first = research.encode(self.assemble())

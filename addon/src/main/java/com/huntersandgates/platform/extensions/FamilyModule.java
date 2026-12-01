@@ -44,9 +44,13 @@ public interface FamilyModule {
         /** Describes native movement fixture needs; grants no runtime movement permission. */
         default boolean nativeMovement(){return false;}
         default boolean nativeUpkeep(){return false;}
+        /** Explicit opt-in: one canonical EXTENSION/controller, dormant until its real native payment. */
+        default boolean fundedControllerAdmission(){return false;}
         /** Classification of confirmed damage, never a second outcome award. */
         default com.huntersandgates.progression.MasteryEvidence.Kind damageKind(){return com.huntersandgates.progression.MasteryEvidence.Kind.HIT;}
         /** Existing reviewed control modes only; the shared control owner retains cleanup and limits. */
         default Set<String> controls(){return Set.of();}
+        /** Exact finite owned effects; declarations are snapshotted during registration. */
+        default Set<StatusRule> statusRules(){return Set.of();}
     }
 }

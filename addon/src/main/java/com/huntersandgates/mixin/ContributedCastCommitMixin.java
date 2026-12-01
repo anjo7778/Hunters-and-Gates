@@ -25,11 +25,13 @@ public abstract class ContributedCastCommitMixin {
     }
     @WrapOperation(method="cast",at=@At(value="INVOKE",target="Lnet/solocraft/api/AbilityCooldowns;set(Lnet/minecraft/world/entity/Entity;Ljava/lang/String;Ljava/lang/String;I)V"))
     private static void hg$observeCooldown(Entity actor,String namespace,String path,int ticks,Operation<Void> original,@Local AbilityExecutor.AbilityContext context){
+        if(!NativeCastCommits.playerMayCooldown(context))return;
         original.call(actor,namespace,path,ticks);NativeCastCommits.playerCooldown(context,namespace,path,ticks);
     }
     @Inject(method="cast",at=@At(value="INVOKE",target="Lnet/solocraft/api/HunterMana;cost(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/api/AbilityCost;IID)I"),cancellable=true)
     private static void hg$skipRejectedCommit(Entity actor,String name,CallbackInfoReturnable<Boolean> callback,
                                               @Local AbilityExecutor.AbilityContext context){
-        if(HuntersGates.ID.equals(context.ability().id().getNamespace())&&context.executionModifierUsed()==0)callback.setReturnValue(true);
+        if(HuntersGates.ID.equals(context.ability().id().getNamespace())
+                &&(context.executionModifierUsed()==0||!NativeCastCommits.playerBeforePayment(context)))callback.setReturnValue(true);
     }
 }

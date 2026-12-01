@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "tested_source_commit": "3880899101b546f9c5b897fe3d8c1bbabe44ca88",
+  "scope": "Shared API component integration, not complete-family, client, performance or release acceptance",
+  "components": [
+    {
+      "pr": 31,
+      "delivery_head": "bf0624e36c68dd8a87d6076911dfcc0cce29645a",
+      "standalone_tested_source": "e40ab8386d8a556919ac3e5595021e95e0b412a6",
+      "scope": "Opt-in counted dormant NEW controller; actual native payment activates it. Separate tools-only canonical proof460full/254absent."
+    },
+    {
+      "pr": 33,
+      "delivery_head": "5d4300fa1f27de1916a7777f8c5c53c283a5f355",
+      "scope": "Immutable declared owned status; precise native cleanup/restoration and bounded veto retry. Separate tools-only canonical proof460full/258absent."
+    }
+  ],
+  "gates": {
+    "all_four_source_sets": "passed",
+    "jvm": {
+      "tests": 212,
+      "failures": 0,
+      "errors": 0
+    },
+    "native_full": {
+      "tests": 478,
+      "failures": 0,
+      "errors": 0,
+      "report_sha256": "f267bc6a24dbc58789135eb1cc541eccdfb61212fd97c1faa2ef0d69c5af94ba"
+    },
+    "native_without_society": {
+      "tests": 276,
+      "failures": 0,
+      "errors": 0,
+      "report_sha256": "0b163f2ffcdb377b7720e0d6b4c55cd7ec42df9448678314e20beb0f1a3f9467"
+    },
+    "generation": "passed74families289abilities",
+    "licensed_assets": "passed67records_and_packaged_notices"
+  },
+  "canonical_lf_source_sha256": {
+    "addon/src/gameTest/java/com/huntersandgates/test/OwnedStatusReentrancyGameTests.java": "614e6684aa2d16bca2ab03ea53b0fe46dc2e751733d955338acbb68da05d552a",
+    "addon/src/main/java/com/huntersandgates/mixin/ContributedCastCommitMixin.java": "01d42ef32afb693aba6b76b7d2639ab70c8286695a86928977aba286249daf56",
+    "addon/src/main/java/com/huntersandgates/platform/PowerEngine.java": "cddc74413b4ba85b3b8f0901c205599d0bf41874c5c8c096c5e8f7e11b0832c6",
+    "addon/src/main/java/com/huntersandgates/platform/PowerRuntime.java": "6bf30b716d866019a4158e1e5e7af34b1ea3c490733a5ae766016b55f827ea7f",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/FamilyConstructs.java": "895df6dff1818c29ee672908ad5b19112d67d23b83881d79cac6f3479f7f4502",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/FamilyExecution.java": "bfe11ac6a2d3cfd45114d7c24aa056d5028bbb334038569e994abe0f9c59fdef",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/FamilyModule.java": "f1038d826fa024028c658dafd05be8f2830ed9522a6c63344bf095972100961d",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/FamilyModuleRegistry.java": "c5954d408f418962358834406618aca8a4549e51ef025460b9776891c8c8439d",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/FamilyModules.java": "89112767a334c65a3c225e5733f3bbba39143d04c58fc9e3ad0af93e3dbb0687",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/LeasedFamilyController.java": "6f44f7b3d08659a16c8dc6a04dd348a4cf7266b7c694fde5154c7d30cd9897ad",
+    "addon/src/main/java/com/huntersandgates/platform/extensions/StatusRule.java": "97874a987732452491fb93e75450bad91144d2ea3a744436b105224d25dc29f1",
+    "addon/src/main/java/com/huntersandgates/power/NativeCastCommits.java": "56eedd1155402e786b41e931b7fd9c1893592f80673d3d2e1405d0f548e94c1d",
+    "addon/src/main/java/com/huntersandgates/society/NativeSocietyPowerBridge.java": "c1423c438f91947bf8853b208b0da15bba762c11c79ee9ae3201fe4243affb8a",
+    "addon/src/test/java/com/huntersandgates/platform/extensions/StatusRuleTest.java": "f5c2293bc6c087595d5ba152819325fc6b669e6811bdffdf5d30ef3477c39fec"
+  },
+  "private_diagnostic_log_sha256": {
+    "java": "235cd4719fa27b795fbcdd769758e17365c8142f2698110335fde12d39dcfa58",
+    "native": "b113c5f6e54c35d2d9cf69756e08cf3b674f423b75997d3ebce3da8f07a5a0e9",
+    "native-absent": "ea491c8620da999946c8f4b43325b0c89df58c198e11f0fbb5d402adee7f111e"
+  },
+  "preserved": [
+    "Original Gate and elemental component histories",
+    "Original native receipt cases and source-scoped controller guards",
+    "Native SLR and Society progression/resource owners",
+    "Production catalogue289 and all67asset records",
+    "Main, released pins, installed instances and immutable09715a8READY"
+  ],
+  "limits": [
+    "Only explicit single-EXTENSION NEW-controller handlers gain funded admission; legacy/default handlers are unchanged.",
+    "Old-generation custody, replacement, sacrifice, repair and nonspawn dependent action funding are not implemented.",
+    "A paid late safety veto retains its real native debit; there is no refund or atomic rollback.",
+    "Owned status rules default empty; permanent native removal veto across logout is unsupported.",
+    "Recovery, precise cleanse, interception, forms/equipment, borrowing, Authority and fusion remain separate pending contracts.",
+    "No fake Water providers/abilities or fixture classes are installed in production; fixture sources remain tools-only.",
+    "No new combined actual client/performance or full-family acceptance is inferred from these server gates.",
+    "HD Sans skull/LOD/bones/beam and Osteoforge are separate visual/native equipment work."
+  ]
+}

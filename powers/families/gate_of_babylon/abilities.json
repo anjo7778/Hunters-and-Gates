@@ -6,22 +6,27 @@
       "id": "gate_of_babylon_1",
       "family": "gate_of_babylon",
       "name": "Hunter Royal Treasury",
-      "summary": "Royal Treasury \u2014 Gate of Babylon",
-      "detail": "Uses native hunter mana and cooldowns. formation.",
+      "summary": "Royal Treasury — Gate of Babylon",
+      "detail": "Six golden apertures release owned projected weapons along loaded, wall-clipped paths. Each released weapon occupies its portal channel; the shared exposure budget limits overlap. Native costs, skill names and cooldowns are preserved.",
       "color": "AQUA",
       "cost": "MEDIUM",
       "cooldown_ticks": 100,
       "tier": "awakening",
       "operators": [
         {
-          "type": "formation",
-          "count": 6,
+          "type": "extension",
+          "handler": "gate_of_babylon:treasury",
+          "mode": "volley",
+          "node_count": 6,
+          "formation": "wall",
+          "columns": 8,
+          "spacing": 1.1,
           "damage": 5,
-          "speed": 1.4,
-          "lifetime": 80,
+          "capacity": 7,
           "charge_ticks": 16,
-          "interval_ticks": 4,
-          "mode": "portal_volley"
+          "duration_ticks": 80,
+          "range": 24,
+          "speed": 1.2
         }
       ],
       "npc_mastery": "beginner"
@@ -30,7 +35,7 @@
       "id": "gate_of_babylon_2",
       "family": "gate_of_babylon",
       "name": "Hunter Golden Bulwark",
-      "summary": "Golden Bulwark \u2014 Gate of Babylon",
+      "summary": "Golden Bulwark — Gate of Babylon",
       "detail": "Uses native hunter mana and cooldowns. barrier.",
       "color": "LIGHT_PURPLE",
       "cost": "MEDIUM",
@@ -58,14 +63,19 @@
       "tier": "signature",
       "operators": [
         {
-          "type": "formation",
-          "count": 6,
+          "type": "extension",
+          "handler": "gate_of_babylon:treasury",
+          "mode": "crossfire",
+          "node_count": 16,
+          "formation": "crossfire",
+          "columns": 8,
+          "spacing": 1.1,
           "damage": 10,
-          "speed": 1.4,
-          "lifetime": 80,
+          "capacity": 7,
           "charge_ticks": 16,
-          "interval_ticks": 4,
-          "mode": "portal_volley"
+          "duration_ticks": 120,
+          "range": 24,
+          "speed": 1.2
         },
         {
           "type": "barrier",
@@ -75,6 +85,296 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "gate_of_babylon_treasury_catalogue",
+      "family": "gate_of_babylon",
+      "name": "Hunter Treasury Catalogue",
+      "summary": "Treasury Catalogue — Gate of Babylon",
+      "detail": "Cycle the three reviewed armament patterns of ready owned portal channels: blade, lance and shutter. Channels in flight cannot be duplicated or retasked. Without an existing ready allocation, open a small four-channel treasury. This changes no inventory or equipment identity.",
+      "color": "GOLD",
+      "cost": "LOW",
+      "cooldown_ticks": 100,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "gate_of_babylon:treasury",
+          "mode": "catalogue",
+          "node_count": 4,
+          "formation": "wall",
+          "columns": 8,
+          "spacing": 1.1,
+          "damage": 4,
+          "capacity": 7,
+          "charge_ticks": 16,
+          "duration_ticks": 180,
+          "range": 24,
+          "speed": 1.2
+        }
+      ]
+    },
+    {
+      "id": "gate_of_babylon_golden_shutter",
+      "family": "gate_of_babylon",
+      "name": "Hunter Golden Shutter",
+      "summary": "Golden Shutter — Gate of Babylon",
+      "detail": "Four finite golden shutters interpose against supported hostile projectiles and nearby direct attacks. Each interception consumes its portal channel. Allies, terrain occlusion and native reaction pacing remain authoritative.",
+      "color": "GOLD",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "gate_of_babylon:treasury",
+          "mode": "shutter",
+          "node_count": 4,
+          "formation": "wall",
+          "columns": 8,
+          "spacing": 1.1,
+          "damage": 0,
+          "capacity": 7,
+          "charge_ticks": 16,
+          "duration_ticks": 180,
+          "range": 24,
+          "speed": 1.2
+        }
+      ]
+    },
+    {
+      "id": "gate_of_babylon_crossfire_treasury",
+      "family": "gate_of_babylon",
+      "name": "Hunter Crossfire Treasury",
+      "summary": "Crossfire Treasury — Gate of Babylon",
+      "detail": "Eight independently oriented apertures send real projected weapons through crossing lanes. Each weapon closes its supporting portal for the flight; terrain and the shared victim exposure budget prevent stacked hits.",
+      "color": "GOLD",
+      "cost": "HIGH",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "gate_of_babylon:treasury",
+          "mode": "crossfire",
+          "node_count": 8,
+          "formation": "crossfire",
+          "columns": 8,
+          "spacing": 1.1,
+          "damage": 6,
+          "capacity": 7,
+          "charge_ticks": 16,
+          "duration_ticks": 180,
+          "range": 24,
+          "speed": 1.2
+        }
+      ]
+    },
+    {
+      "id": "gate_of_babylon_weapon_gate_net",
+      "family": "gate_of_babylon",
+      "name": "Hunter Weapon Gate Net",
+      "summary": "Weapon Gate Net — Gate of Babylon",
+      "detail": "Projected lances must land before their own short native root lease can bind a hostile. A pin occupies its channel until expiry, then retires it. Cleanup releases only roots owned by this treasury.",
+      "color": "GOLD",
+      "cost": "HIGH",
+      "cooldown_ticks": 240,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "gate_of_babylon:treasury",
+          "mode": "net",
+          "node_count": 8,
+          "formation": "crossfire",
+          "columns": 8,
+          "spacing": 1.1,
+          "damage": 4,
+          "capacity": 7,
+          "charge_ticks": 16,
+          "duration_ticks": 180,
+          "range": 24,
+          "speed": 1.2
+        }
+      ]
+    },
+    {
+      "id": "gate_of_babylon_royal_cover",
+      "family": "gate_of_babylon",
+      "name": "Hunter Royal Cover",
+      "summary": "Royal Cover — Gate of Babylon",
+      "detail": "Escort the most wounded nearby native ally with four finite shutters. Interception still requires a real hostile threat and loaded clear space; an unavailable ally returns protection to the caster. No eligible ally means no manifestation.",
+      "color": "GOLD",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "gate_of_babylon:treasury",
+          "mode": "cover",
+          "node_count": 4,
+          "formation": "orbit",
+          "columns": 8,
+          "spacing": 1.1,
+          "damage": 0,
+          "capacity": 7,
+          "charge_ticks": 16,
+          "duration_ticks": 180,
+          "range": 24,
+          "speed": 1.2
+        }
+      ]
+    },
+    {
+      "id": "gate_of_babylon_returned_armament",
+      "family": "gate_of_babylon",
+      "name": "Hunter Returned Armament",
+      "summary": "Returned Armament — Gate of Babylon",
+      "detail": "Reserve four channels as shutters. An actual supported hostile interception closes one portal and releases that same channel as a counterweapon. No attack means no counter, and one channel cannot remain a guard while firing.",
+      "color": "GOLD",
+      "cost": "HIGH",
+      "cooldown_ticks": 260,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "gate_of_babylon:treasury",
+          "mode": "return",
+          "node_count": 4,
+          "formation": "orbit",
+          "columns": 8,
+          "spacing": 1.1,
+          "damage": 7,
+          "capacity": 7,
+          "charge_ticks": 16,
+          "duration_ticks": 200,
+          "range": 24,
+          "speed": 1.2
+        }
+      ]
+    },
+    {
+      "id": "gate_of_babylon_kings_procession",
+      "family": "gate_of_babylon",
+      "name": "Hunter King's Procession",
+      "summary": "King's Procession — Gate of Babylon",
+      "detail": "Manually open thirty-two golden portals in a four-row wall. Release successive ranks of eight on a deliberate cadence while retaining ordinary movement. The formation is one controller with shared exposure and finite loaded-space admission.",
+      "color": "GOLD",
+      "cost": "APEX",
+      "cooldown_ticks": 440,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "gate_of_babylon:treasury",
+          "mode": "procession",
+          "node_count": 32,
+          "formation": "wall",
+          "columns": 8,
+          "spacing": 1.1,
+          "damage": 8,
+          "capacity": 7,
+          "charge_ticks": 24,
+          "duration_ticks": 220,
+          "range": 24,
+          "speed": 1.2
+        }
+      ]
+    },
+    {
+      "id": "gate_of_babylon_vault_rampart",
+      "family": "gate_of_babylon",
+      "name": "Hunter Vault Rampart",
+      "summary": "Vault Rampart — Gate of Babylon",
+      "detail": "Allocate thirty-two apertures to a finite protective vault. Real supported attacks spend a shutter; neither time nor repeated commands restore retired channels. The broad silhouette does not grant terrain-penetrating interception or permanent immunity.",
+      "color": "GOLD",
+      "cost": "APEX",
+      "cooldown_ticks": 420,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "gate_of_babylon:treasury",
+          "mode": "rampart",
+          "node_count": 32,
+          "formation": "dome",
+          "columns": 8,
+          "spacing": 1.1,
+          "damage": 0,
+          "capacity": 7,
+          "charge_ticks": 24,
+          "duration_ticks": 220,
+          "range": 24,
+          "speed": 1.2
+        }
+      ]
+    },
+    {
+      "id": "gate_of_babylon_royal_treasury_dominion",
+      "family": "gate_of_babylon",
+      "name": "Hunter Royal Treasury Dominion",
+      "summary": "Royal Treasury Dominion — Gate of Babylon",
+      "detail": "Conserve one treasury allocation between defensive shutters and independently targeted flights. A weapon in flight vacates its portal; survivors must return before reuse. Useful new volleys and defenses pay native upkeep and respect the portfolio reserve. Retired shutters never regenerate for free.",
+      "color": "GOLD",
+      "cost": "APEX",
+      "cooldown_ticks": 650,
+      "tier": "transcendence",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "gate_of_babylon:treasury",
+          "mode": "dominion",
+          "node_count": 16,
+          "formation": "orbit",
+          "columns": 8,
+          "spacing": 1.1,
+          "damage": 7,
+          "capacity": 7,
+          "charge_ticks": 20,
+          "duration_ticks": 500,
+          "range": 24,
+          "speed": 1.2
+        }
+      ]
+    },
+    {
+      "id": "gate_of_babylon_treasury_rain",
+      "family": "gate_of_babylon",
+      "name": "Hunter Treasury Rain",
+      "summary": "Treasury Rain — Gate of Babylon",
+      "detail": "Manually arrange sixty-four golden weapon apertures overhead and release one bounded rain of projected armaments. Visible nodes share one controller and one exposure budget. No weapon or portal becomes loot, permanent equipment or a terrain-editing tool.",
+      "color": "GOLD",
+      "cost": "APEX",
+      "cooldown_ticks": 720,
+      "tier": "signature",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "gate_of_babylon:treasury",
+          "mode": "volley",
+          "node_count": 64,
+          "formation": "rain",
+          "columns": 8,
+          "spacing": 1.1,
+          "damage": 9,
+          "capacity": 7,
+          "charge_ticks": 30,
+          "duration_ticks": 220,
+          "range": 24,
+          "speed": 1.2
+        }
+      ]
     }
   ]
 }

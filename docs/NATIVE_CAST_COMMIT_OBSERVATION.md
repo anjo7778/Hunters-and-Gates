@@ -90,5 +90,18 @@ eligibility without session revocation. Two optional managed
 cases cover real fatigue/cadence/counter/storage commit plus deferred work, and
 native-owner replacement during an actual world allocation.
 
-These source tests have not yet been executed. They are not Copy/Theft gameplay,
-rendered, campaign, performance or release acceptance.
+The exact integrated `dc319f69e308323183e1562c0f0c0cdbdc7f48f1` source passes
+all four source-set compilations,202 JVM tests,450 full native and248
+Society-absent native tests. All12 observation cases pass in the full profile;
+the10 nonoptional cases pass without Society. The earlier isolated candidate
+also passed200 JVM/431 full/229 absent cases before integration.
+See `docs/verification/native-commit-dc319f6.json` for exact report hashes.
+
+This remains observation, not a funded-admission transaction. The required
+Summons and Forms negatives show that a controller admitted before native spend
+can survive a failed payment and that an old allocation can be sacrificed before
+the failure is known. Withholding a receipt does not repair those effects.
+Opt-in dormant new-source admission, failed-commit retirement, exact paid source
+identity and old-allocation reservation/claim remain separate pending work.
+Do not fund healing or transfer allocation from an MP snapshot or a cooldown.
+No Copy/Theft, rendered, campaign, performance or release acceptance is implied.

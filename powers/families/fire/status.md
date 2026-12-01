@@ -77,3 +77,30 @@ preserved. The hosted client artifacts retain the source-specific captures.
 Full Fire acceptance remains pending: final balance, crowded Fire workload,
 human-paced resource playthrough, broader NPC tactical acceptance and fusion
 integration are not established by these tests. No release pin is changed.
+
+## Native six-stage mastery acceptance
+
+Local source `d55e9cb85cd1ddf629f725bf8be05d002166081c` verifies all five
+authored transitions from Beginner through Transcendent using the preserved Cinder and Flame Front projectile/domain outcomes.
+Each stage checks its stable challenge ID, next-stage order and native save
+codec. The journey uses real quiet encounter windows (including 650-tick gaps),
+without mastery seeds, receipt injection, world-clock changes or level/rank/
+System grants. Master combinations require both techniques' actual outcomes.
+
+Both isolated native commands passed on that source:
+`gradlew.bat --no-daemon -PfullPackRuntime=true runGameTestServer` (419 tests)
+and `gradlew.bat --no-daemon -PfullPackRuntime=true -PwithoutSociety=true runGameTestServer`
+(221 tests). Every one of the 13 assigned families reached all five milestones
+in both configurations. Exact-source logs/XML and a compact receipt are retained
+outside source control. The production runtime is unchanged by this test wave.
+
+Fixtures explicitly refill mana/health, clear cast cooldowns and restore target
+positions. Lightning's real native attack uses fixture base strength 6 so it
+exceeds the authored useful-damage floor; no shared threshold was lowered.
+Independent negative guard tests seed Intermediate only to isolate rejection
+of idle, environmental, temporary and repeated-tick guard outcomes. These are
+not natural resource, physical-input or human-paced combat playthroughs.
+
+This establishes authored mastery reachability, not completion of the expanded
+moveset, unique Transcendence, full NPC tactics, balance, crowded workload or
+fusion. Those remaining acceptance items and shared API dependencies stay open.

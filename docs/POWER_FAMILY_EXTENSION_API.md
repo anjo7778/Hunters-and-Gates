@@ -34,6 +34,102 @@ Use `execution.hit(target, damage)` for real attributed damage. It checks declar
 
 Never subtract mana, set native cooldowns, grant native XP or call mastery observers from a handler. Return true only after a useful admitted effect. The existing native player registry or SLHS NPC adapter performs the original payment once. A canceled world allocation returns false and leaves native payment to that owner.
 
+### Explicitly owned EXTENSION statuses
+
+`Handler.statusRules()` defaults to an empty set. Declare immutable pure
+`StatusRule(effectId, relation, maxAmplifier, maxDurationTicks)` values for exact
+registry IDs, with `SELF`, `ALLY_OR_SELF` or `HOSTILE` relations. Amplifiers are
+0–4; durations are 1–1200 and cannot exceed handler limits. Registration snapshots
+at most eight distinct effect rules; duplicate IDs and excessive bounds fail.
+These declarations grant no skill, native resource, progression or AI ownership.
+Finite source/parameter checks do not establish paid native admission: a live
+canonical lease can exist outside a paid native invocation. Diagnostic committed-use
+observations can attest an actual test cast's payment; they do not fund a new
+grant, qualify a borrowing witness, or create recovery/Authority permission.
+
+An operator must explicitly declare its `effect`, integer `amplifier` and
+`duration_ticks`, and the handler parameter allowlist must accept them. Use
+`execution.status(patient, new MobEffectInstance(...))`. The shared router checks
+exact canonical step identity, current lease/suppression, native relation,
+live same-level participants, loaded bounded range/LOS, explicit parameters and
+the registered rule. Hidden status chains cannot be smuggled into a new request.
+An undeclared/unknown EXTENSION request fails rather than falling through the
+legacy untracked player path. Ordinary legacy player buffs retain their behavior.
+
+Both player and NPC EXTENSION effects use the existing `PowerRuntime` status
+owner. Preexisting same-type effects and recast refreshes are declined. A pending
+grant reserves that target/effect before native callbacks, so nested applications
+cannot claim the same slot. A cancellation during native add retires the pending
+grant; the outer return cannot revive it. Later foreign contributions are tracked
+through native add/remove callbacks and restored with their elapsed visible and
+hidden durations, without reinstating the canceled owned effect or overwriting
+an unrelated replacement object.
+
+The owned request object and its native carrier are distinct. In the pinned
+native ordering, `Applicable` runs before carrier lookup and `Added` runs before
+the actual put/update. A foreign insertion during `Applicable` can therefore
+become the carrier into which the owned request is merged. The owner records
+that exact carrier from the owned `Added` event. A hidden merge can be real even
+when native `addEffect` returns false; settlement uses the observed carrier and
+foreign-only snapshot rather than that return value alone. A request completely
+dominated by the foreign snapshot does not establish a useful owned grant.
+
+`execution.releaseStatuses()` (or `PowerRuntime.releaseStatuses(actor, exactLease)`)
+releases only that lease object's contributions, including after revocation.
+Results are `NONE` (no matching owner record), `RELEASED` (all matching records
+settled) or `PENDING` (a native add is still settling, removal was vetoed, or a
+native restoration remains blocked). Stop the source immediately on retirement;
+pending work never refreshes the grant, changes cooldowns, refunds or regrants.
+If retirement occurs during native add and removal is vetoed, `status` reports
+the still-present actual owned effect so the native cast is not falsely made
+free; the contribution remains retired and pending, not active permission.
+The existing owner retains pending records and retries at most once per ten ticks,
+with at most 512 records overall and 32 per actor. Repeated release calls cannot
+force repeated native attempts between retry windows. Expiry, suppression,
+world/session/target changes and source cleanup use the same precise retirement.
+
+A foreign effect arriving while restoration is vetoed does not settle or erase
+the older retained contribution. Pending restoration merges only foreign state
+through the normal native add path, preserving the replacement carrier and
+respecting `Applicable` vetoes. Native updates ignore incoming hidden chains, so
+an occupied slot is restored weak-to-strong through at most eight native add
+attempts per retry. Longer native chains continue on later retry windows. The
+settlement check considers every retained layer using native update semantics;
+it cannot declare success merely because another same-type effect exists. It
+does not remove an unrelated carrier or directly mutate its native effect map.
+
+Pending state is transient. An enduring native veto during logout/save/server
+shutdown cannot be truthfully guaranteed cleaned in a later save/rejoin. This
+implementation does not bypass the veto or create a saved-character status store;
+do not publish a stronger persistence guarantee. Native restoration veto and
+the tested reentrant foreign merges are covered by the isolated candidate below;
+this is not a general save/rejoin or arbitrary third-party-effect guarantee.
+
+The pure `StatusRuleTest` cases exercise IDs, relations, bounds and immutable
+registration snapshots without loading Minecraft entity factories. The native
+`OwnedStatusReentrancyGameTests` source uses the existing real paid Fire Ash Veil
+to test cancellation during add, synchronous `Applicable` foreign preemption
+with a hidden owned contribution, and vetoed restoration followed by a new
+foreign carrier. These shared regressions do not establish positive player
+EXTENSION admission by themselves. The separate disposable Water provider
+adds self/ally/hostile declared-status abilities solely for native acceptance;
+it must stay out of production family content. Its real player and managed-NPC
+matrix plus dedicated cases cover observed native payment, default-empty rule
+denial, forged source/effect/bounds, recast, cancellation, exact other-source
+preservation, natural TTL, native add/removal veto and foreign visible/hidden
+contributions. Embedded test players drive only the missing native `doTick` once
+per real scheduled world tick, skipping it when the public connection list already
+owns that player's listener; world-owned `tick` is never duplicated.
+
+On the exact integration base `9c697ecf96946fcf3a509bb56fd549d3d60f6103`, the
+candidate's four source sets compiled, all 207 JVM tests passed, and the corrected
+frozen source passed 460 full-pack and 258 absent-Society native tests. The native
+source-manifest SHA-256 is
+`9786a6463720f39f91850b1c4f91e01dfcb5c4aa2cd05cc7060961802b59e621`.
+The earlier failed fixture assertions and exact receipts are retained for lead
+review. No rendered client, permanent-veto persistence, production Weight Relief,
+funding, recovery or Authority acceptance follows from these finite API proofs.
+
 ## Controllers and accounting
 
 Extend `LeasedFamilyController`: `defineFamilyData`, `initialize(FamilyExecution)`, `serverTick(FamilyExecution, age)` and optional `cleanup`. Initialization is before world admission. Spawn through `execution.spawn(controller)`. Per-source declared counts, common per-owner cap and regional cap are enforced through the shared accounting owner. Rechecking the current body prevents moving a controller into unavailable/blocked terrain after admission. Owner session changes, revoke/suppression, invalid current policy and expiry terminate it. Cleanup must release only this controller's own state.
@@ -170,3 +266,14 @@ Sealing-array scenario still requires its own source-specific native acceptance.
 Authority and fusion content contracts may be documented/generated but do not imply Authority/fusion runtime readiness. Advanced transfer graphs, terrain edits, new control physics, novel native sustain preferences and additional engine operations require lead review. A family passing this SPI's contract fixture is not thereby functionally or visually complete. Gameplay, visuals, performance, cleanup, save/rejoin and cross-family interactions still need the family's own Minecraft acceptance evidence.
 
 The disposable example in `tools/fixtures/family_extension` demonstrates a nine-node non-Fire controller, four providers and probes using only family-owned paths. It must stay out of the production READY baseline after the independent-contribution smoke finishes.
+
+
+### Public opposing-player facade
+
+`FamilyTestFixture.opposing(helper)` delegates to the tested unique-name
+Survival fixture without exposing or copying its private transport. Call
+`observeNativePresences()` for actual login, wait65 real startup ticks and
+establish initial scenario reserves before real paid preparation. It does not
+enable PvP itself: use the reviewed `PvpBatchFixture` batch/scope and once-only
+cleanup. Native enabled/disabled regressions exercise this public facade at
+`dc319f6`, in both full and absent-Society configurations.

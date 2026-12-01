@@ -134,7 +134,8 @@ public final class NativePowerStorage {
         if (owner.hg$getQuarantinedPowers() != null
                 || owner.hg$getPendingPowers() != null
                 || owner.hg$getGrowth() == null || owner.hg$getQuarantinedGrowth() != null) return;
-        var acquired = PowerPolicyServer.acquireInitial(hunter.getServer(), PowerHolder.nativeHunter(profile.hunterId));
+        var acquired = PowerPolicyServer.acquireInitial(hunter.getServer(), PowerHolder.nativeHunter(profile.hunterId),
+                family -> NativeSocietyGuardBridge.canAcquireFamily(profile, family));
         if (acquired.isEmpty()) return;
         owner.hg$setPowers(new NativePowerState(profile.hunterId, acquired.get(), 0, java.util.Map.of()));
         NativeSocietyPowerBridge.observeMastery(profile);
@@ -167,7 +168,8 @@ public final class NativePowerStorage {
                 changed = true;
             }
             if (!pending.hasFamily()) {
-                var acquired = PowerPolicyServer.acquireInitial(server, PowerHolder.nativeHunter(profile.hunterId));
+                var acquired = PowerPolicyServer.acquireInitial(server, PowerHolder.nativeHunter(profile.hunterId),
+                        family -> NativeSocietyGuardBridge.canAcquireFamily(profile, family));
                 if (acquired.isEmpty()) {
                     if (changed) savedData.setDirty();
                     return changed;

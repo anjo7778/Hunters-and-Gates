@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.WeakHashMap;
+import java.util.function.Predicate;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -141,14 +142,21 @@ public final class PowerPolicyServer {
     }
 
     public static Optional<String> acquireInitial(MinecraftServer server, PowerHolder holder) {
+        return acquireInitial(server, holder, id -> true);
+    }
+
+    /** Actor capability filters new draws before claiming; existing ownership still wins. */
+    public static Optional<String> acquireInitial(MinecraftServer server, PowerHolder holder,
+                                                  Predicate<String> capability) {
         requireThread(server);
+        java.util.Objects.requireNonNull(capability, "Missing acquisition capability filter");
         var data = data(server);
         if (!data.healthy() || data.revision() == Long.MAX_VALUE) return Optional.empty();
         // Recover a committed acquisition even if a separate character save had not caught up.
         if (data.ownership().hasHolder(holder)) return data.ownership().soleFamily(holder);
         var selection = isOwner(server, holder) ? data.policy().playerStart() : RANDOM;
         var family = PowerSelection.choose(data.policy(), PowerCatalog.get(), holder,
-                server.overworld().getSeed(), selection, id -> allowed(server, data, holder, id));
+                server.overworld().getSeed(), selection, id -> capability.test(id) && allowed(server, data, holder, id));
         if (family.isEmpty()) return Optional.empty();
         try { data.observe(holder, family.get()); return family; }
         catch (IllegalArgumentException | IllegalStateException full) { return Optional.empty(); }

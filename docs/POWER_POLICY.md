@@ -98,10 +98,20 @@ Default raw rarity weights are:
 
 The corresponding full-pool proposals are player 60/25/10/4/1 percent and an
 NPC restricted pool of 0.05 percent. **Actual odds renormalize over eligible,
-nonempty pools.** With today's four player kits and three possible NPC kits,
-those proposals are not exact observed percentages. The editor displays the
-eligible distribution, including claimed/reserved unique families. Zero is a
-valid weight, and zero across the eligible pools means no random assignment.
+nonempty pools.** With today's four implemented kits and each actor's capability
+limits, those proposals are not exact observed percentages. The editor displays
+base eligible odds, including claimed/reserved unique families, and states that
+native class eligibility further filters NPC draws. Zero is a valid weight, and
+zero across the eligible pools means no random assignment.
+
+For the pinned runtime, new managed Kinetic assignments require native Tanker,
+Fighter or Assassin: only these classes have a verified block producer. Native
+Mage/Healer wards and Ranger dodges cannot charge it. Unmanaged NPCs have no
+verified Kinetic guard integration and are excluded from new Kinetic draws. These
+capability checks happen before selection and ownership claims, including pending
+migrations with no family. Existing and legacy families, plus previously committed
+ledger holdings recovered after a missing character save, are preserved. This
+capability restriction can expand when another real guard source is implemented.
 
 The owner can choose Random, a selected Rarity, or a selected implemented Family
 for their first assignment. A chosen rarity still uses positive family weights;

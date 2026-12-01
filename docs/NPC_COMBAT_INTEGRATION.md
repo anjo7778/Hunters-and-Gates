@@ -114,8 +114,16 @@ unsuccessful choices leave the native skill path available.
 
 ## Confirmed NPC Kinetic guards
 
-Kinetic NPC acquisition is enabled in this source candidate. The exact pinned SLR
-`1.3.3` integration observes `HunterAIHelper.block` as called by
+New Kinetic acquisition is enabled for managed native Tanker, Fighter and Assassin
+classes in this source candidate. Those are the exact pinned SLR classes with a
+real block branch; Ranger dodges, Mage/Healer use wards, and unmanaged hunters have
+no verified guard producer. This is a current runtime capability check, not a
+permanent lore restriction. The filter runs before rarity/family selection and
+before an ownership claim, including unassigned pending migrations. Existing,
+assigned legacy and ledger-recovered families remain preserved even when the
+current class cannot block. Other families retain their existing rules.
+
+The exact pinned SLR `1.3.3` integration observes `HunterAIHelper.block` as called by
 `HunterHurtProcedure.onEntityAttacked(LivingIncomingDamageEvent)`. Native SLR
 still decides whether to block and performs the defense. The observer calls the
 original method once and credits charge only when an initially uncanceled,

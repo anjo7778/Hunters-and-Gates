@@ -3,6 +3,7 @@ package com.huntersandgates.society;
 import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.power.PowerCombat;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.server.level.ServerLevel;
@@ -18,6 +19,22 @@ public final class NativeSocietyGuardBridge {
     private static final Map<HunterEntity, Integer> DEFENSE_TICKS = new WeakHashMap<>();
 
     private NativeSocietyGuardBridge() {}
+
+    /**
+     * Fresh-draw capability only: SLR 1.3.3 gives these classes an actual block branch.
+     * Match native syncIdentity's null/blank Fighter fallback and otherwise exact names.
+     * Existing/legacy holdings are preserved even if their current class cannot charge them.
+     */
+    public static boolean canAcquireFamily(SocietyHunterProfile profile, String familyId) {
+        if (!"kinetic".equals(familyId)) return true;
+        if (profile == null) return false;
+        String hunterClass = profile.hunterClass;
+        if (hunterClass == null || hunterClass.isBlank()) hunterClass = "Fighter";
+        return switch (hunterClass) {
+            case "Tanker", "Fighter", "Assassin" -> true;
+            default -> false;
+        };
+    }
 
     /**
      * A block cancels this incoming hit before armor or potion reductions. The captured

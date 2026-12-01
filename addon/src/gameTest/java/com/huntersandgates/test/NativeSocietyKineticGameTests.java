@@ -415,6 +415,7 @@ public final class NativeSocietyKineticGameTests {
 
     private static void forceClass(NativeSocietyCombatGameTests.Fixture fixture, String nativeClass) {
         fixture.profile().hunterClass = nativeClass;
+        fixture.hunter().getPersistentData().putString(HunterPresenceManager.TAG_CLASS, nativeClass);
         fixture.hunter().getEntityData().set(HunterEntity.DATA_HunterClass, nativeClass);
         fixture.hunter().getEntityData().set(HunterEntity.DATA_Rank, "E");
     }

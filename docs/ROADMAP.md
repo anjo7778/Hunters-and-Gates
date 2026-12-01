@@ -98,7 +98,7 @@ saved progression must remain compatible. The source candidate now implements
 availability, eligible player/NPC draws, persistent typed ownership, six earned
 NPC mastery stages and world-creation/ESC settings. The four existing kits remain
 the only enabled families; managed NPC Kinetic now has confirmed native guards
-and native AI release. The active pack retains its published behavior until
+and native AI release, with new assignments limited to native classes that can block. The active pack retains its published behavior until
 promotion. See [POWER_POLICY.md](POWER_POLICY.md) for implemented rules, validation
 boundaries and the older-world unique-ownership safeguard.
 

@@ -34,7 +34,7 @@ import net.neoforged.fml.ModList;
 public final class PowerSettingsScreen extends Screen {
     public enum Page {
         AVAILABILITY("Power availability", "Saved holdings stay. Unique limits apply to new claims."),
-        AWAKENING("Awakening odds", "Two-stage odds. Empty pools leave new hunters unassigned."),
+        AWAKENING("Awakening odds", "NPC class filters base odds. Empty pools grant no power."),
         MASTERY("NPC mastery", "Ability mastery is separate from hunter rank and potential.");
         final String title, description;
         Page(String title, String description) { this.title = title; this.description = description; }
@@ -413,7 +413,7 @@ public final class PowerSettingsScreen extends Screen {
             if (!info.implemented()) return "Planned catalog entry — its gameplay kit is not available.";
             if (page == Page.AVAILABILITY) return wordsCategory(info.category()) + "  |  Known holders: " + holders.getOrDefault(info.id(), 0)
                     + (info.npcUse() ? "" : "  |  NPC use unavailable");
-            return "Random odds: player " + percentage(probabilities(false).getOrDefault(info.id(), 0.0))
+            return "Base random odds: player " + percentage(probabilities(false).getOrDefault(info.id(), 0.0))
                     + "  |  NPC " + percentage(probabilities(true).getOrDefault(info.id(), 0.0));
         }
     }
@@ -428,7 +428,7 @@ public final class PowerSettingsScreen extends Screen {
         @Override String detail() {
             double player = probabilities(false).entrySet().stream().filter(entry -> draft.family(entry.getKey()).rarity() == rarity).mapToDouble(Map.Entry::getValue).sum();
             double npc = probabilities(true).entrySet().stream().filter(entry -> draft.family(entry.getKey()).rarity() == rarity).mapToDouble(Map.Entry::getValue).sum();
-            return "Eligible random pool: player " + percentage(player) + "  |  NPC " + percentage(npc);
+            return "Base eligible pool: player " + percentage(player) + "  |  NPC " + percentage(npc);
         }
     }
 

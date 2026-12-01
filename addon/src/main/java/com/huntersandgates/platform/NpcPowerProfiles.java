@@ -25,7 +25,9 @@ public final class NpcPowerProfiles {
         if(data.contains(FAMILY)) {
             if(data.contains(FAMILY,net.minecraft.nbt.Tag.TAG_STRING))
                 PowerPolicyServer.observeExisting(level.getServer(),holder,data.getString(FAMILY));
-        } else PowerPolicyServer.acquireInitial(level.getServer(),holder).ifPresent(family->data.putString(FAMILY,family));
+        } else PowerPolicyServer.acquireInitial(level.getServer(),holder,
+                // Only managed hunters have a verified native Kinetic guard producer.
+                family->!family.equals(PowerFamily.KINETIC.id())).ifPresent(family->data.putString(FAMILY,family));
         if(!data.contains(POTENTIAL))data.putString(POTENTIAL,HumanPotential.predetermined(hunter.getUUID(),level.getServer().overworld().getSeed()).ceiling().name());
     }
     public static Optional<PowerFamily> family(HunterEntity hunter) {

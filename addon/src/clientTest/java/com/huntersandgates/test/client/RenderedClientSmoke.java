@@ -686,7 +686,9 @@ public final class RenderedClientSmoke {
         for (int i = 0; i < rows.size(); i++) if (rows.get(i).id().equals(id)) return i;
         throw new IllegalStateException("Society row is absent from the current page: " + id);
     }
-    private void scrollSocietyRow(String id) { societyList().setScrollAmount(societyRowIndex(id) * 88); }
+    private void scrollSocietyRow(String id) {
+        societyList().setScrollAmount(societyRowIndex(id) * societyScreen().rowItemHeight());
+    }
     private void clickSocietyRowAction(String id, String label) {
         GuiEventListener entry = (GuiEventListener) ((List<?>) societyList().children()).get(societyRowIndex(id));
         var widget = widgets(List.of(entry)).stream().filter(w -> w.active && w.getMessage().getString().equals(label)).findFirst().orElseThrow();

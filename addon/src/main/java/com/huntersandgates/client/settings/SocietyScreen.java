@@ -14,9 +14,13 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 
 /** A public Hunter network. Every operation returns an authoritative fresh view. */
 public final class SocietyScreen extends Screen {
+    private static final int MIN_ROW_HEIGHT = 88;
+    private static final int DESCRIPTION_TOP = 18;
+    private static final int ACTION_HEIGHT = 18;
     private final Screen parent;
     private Page page = Page.OVERVIEW;
     private int offset;
@@ -30,6 +34,7 @@ public final class SocietyScreen extends Screen {
     private String value = "";
     private Rows rows;
     private EditBox input;
+    private Component hoveredRowTitle;
 
     public SocietyScreen(Screen parent) { super(Component.literal("Hunter society")); this.parent = parent; }
     public Page page() { return page; }
@@ -37,6 +42,7 @@ public final class SocietyScreen extends Screen {
     public long revision() { return revision; }
     public boolean pending() { return pending; }
     public Snapshot snapshot() { return snapshot; }
+    public int rowItemHeight() { return rows == null ? MIN_ROW_HEIGHT : rows.rowItemHeight(); }
 
     @Override protected void init() {
         int contentWidth = Math.min(720, width - 24), left = (width - contentWidth) / 2;
@@ -47,9 +53,15 @@ public final class SocietyScreen extends Screen {
             }).bounds(left + (choice.ordinal() % 4) * (tabWidth + 4), 32 + (choice.ordinal() / 4) * 23, tabWidth, 20).build());
             button.active = choice != page && !pending;
         }
-        rows = addRenderableWidget(new Rows(contentWidth, Math.max(28, height - 164), 84));
+        int textWidth = Math.max(1, contentWidth - 18 - 14);
+        var entries = new ArrayList<SocietyEntry>();
+        if (snapshot != null) for (Row row : snapshot.rows()) entries.add(new SocietyEntry(row, textWidth));
+        int descriptionLines = entries.stream().mapToInt(entry -> entry.description.size()).max().orElse(0);
+        int itemHeight = Math.max(MIN_ROW_HEIGHT,
+                DESCRIPTION_TOP + Math.max(5, descriptionLines) * (font.lineHeight + 1) + 4 + ACTION_HEIGHT + 4);
+        rows = addRenderableWidget(new Rows(contentWidth, Math.max(28, height - 164), 84, itemHeight));
         rows.setX(left);
-        if (snapshot != null) for (Row row : snapshot.rows()) rows.add(row);
+        entries.forEach(rows::add);
         input = new EditBox(font, left, height - 72, Math.max(100, contentWidth - 194), 20, Component.literal("Amount or selection"));
         input.setMaxLength(128); input.setHint(Component.literal("Amount / choice for the selected action"));
         input.setValue(value); input.setResponder(text -> value = text); addRenderableWidget(input);
@@ -104,6 +116,7 @@ public final class SocietyScreen extends Screen {
         }
     }
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        hoveredRowTitle = null;
         super.render(graphics, mouseX, mouseY, partialTick);
         graphics.drawCenteredString(font, title, width / 2, 12, 0xffe4efff);
         graphics.drawString(font, font.plainSubstrByWidth(message, width - 24), 12, height - 45,
@@ -113,44 +126,56 @@ public final class SocietyScreen extends Screen {
                 + " · society day " + snapshot.cycle(), 12, height - 35, 0xff849bb4, false);
         if (mouseY >= height - 46 && mouseY <= height - 35 && font.width(message) > width - 24)
             graphics.renderTooltip(font, font.split(Component.literal(message), Math.max(120, width - 40)), mouseX, mouseY);
+        if (hoveredRowTitle != null)
+            graphics.renderTooltip(font, font.split(hoveredRowTitle, Math.max(120, width - 40)), mouseX, mouseY);
     }
     @Override public boolean isPauseScreen() { return false; }
     @Override public void onClose() { if (minecraft != null) minecraft.setScreen(parent); }
 
     private final class Rows extends ContainerObjectSelectionList<SocietyEntry> {
         private final int contentWidth;
-        Rows(int contentWidth, int height, int top) {
-            super(SocietyScreen.this.minecraft, contentWidth, height, top, 88);
+        Rows(int contentWidth, int height, int top, int itemHeight) {
+            super(SocietyScreen.this.minecraft, contentWidth, height, top, itemHeight);
             this.contentWidth = contentWidth;
         }
-        void add(Row row) { addEntry(new SocietyEntry(row)); }
+        void add(SocietyEntry entry) { addEntry(entry); }
+        int rowItemHeight() { return itemHeight; }
         @Override public int getRowWidth() { return contentWidth - 18; }
         @Override protected int getScrollbarPosition() { return getX() + contentWidth - 6; }
     }
     private final class SocietyEntry extends ContainerObjectSelectionList.Entry<SocietyEntry> {
         private final Row row;
+        private final List<FormattedCharSequence> description;
         private final List<Button> actions = new ArrayList<>();
-        SocietyEntry(Row row) {
+        SocietyEntry(Row row, int textWidth) {
             this.row = row;
+            var wrapped = new ArrayList<FormattedCharSequence>();
+            for (String line : row.lines()) wrapped.addAll(font.split(Component.literal(line), textWidth));
+            description = List.copyOf(wrapped);
             for (Action action : row.actions()) {
                 Button button = Button.builder(Component.literal(action.label()), ignored -> SocietyClient.request(SocietyScreen.this, action.verb(), row.id(), value))
-                        .bounds(0, 0, 104, 18).build();
+                        .bounds(0, 0, 104, ACTION_HEIGHT).build();
                 if (!action.valueHint().isBlank()) button.setTooltip(Tooltip.create(Component.literal(action.valueHint())));
                 button.active = !pending; actions.add(button);
             }
         }
         @Override public void render(GuiGraphics graphics, int index, int y, int x, int rowWidth, int rowHeight,
                                      int mouseX, int mouseY, boolean hovered, float partialTick) {
-            graphics.fill(x, y, x + rowWidth, y + rowHeight - 3, hovered ? 0xb5243549 : 0x9d132235);
+            graphics.fill(x, y, x + rowWidth, y + rowHeight, hovered ? 0xb5243549 : 0x9d132235);
             graphics.drawString(font, font.plainSubstrByWidth(row.title(), rowWidth - 14), x + 7, y + 5, 0xffe3efff, false);
-            int lineY = y + 18;
-            for (String line : row.lines()) {
-                if (lineY >= y + 66) break;
-                graphics.drawString(font, font.plainSubstrByWidth(line, rowWidth - 14), x + 7, lineY, 0xffa9c1da, false); lineY += 10;
+            if (hovered && mouseY >= y + 5 && mouseY < y + 5 + font.lineHeight && font.width(row.title()) > rowWidth - 14)
+                hoveredRowTitle = Component.literal(row.title());
+            int lineY = y + DESCRIPTION_TOP;
+            for (FormattedCharSequence line : description) {
+                graphics.drawString(font, line, x + 7, lineY, 0xffa9c1da, false);
+                lineY += font.lineHeight + 1;
             }
             int buttonWidth = Math.min(120, (rowWidth - 12 - 4 * Math.max(0, actions.size() - 1)) / Math.max(1, actions.size()));
             for (int i = 0; i < actions.size(); i++) {
-                var action = actions.get(i); action.setX(x + 6 + i * (buttonWidth + 4)); action.setY(y + 66); action.setWidth(buttonWidth);
+                // AbstractSelectionList passes itemHeight - 4 as rowHeight; keep its
+                // inter-row gap and anchor every action below the complete description.
+                var action = actions.get(i); action.setX(x + 6 + i * (buttonWidth + 4));
+                action.setY(y + rowHeight - ACTION_HEIGHT); action.setWidth(buttonWidth);
                 action.render(graphics, mouseX, mouseY, partialTick);
             }
         }

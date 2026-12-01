@@ -32,6 +32,9 @@ addonDependencies.mods.each { mod ->
     if (existing == null) allMods.add(mod)
 }
 def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoolean() }.getOrElse(false)
+def equipmentPortSmoke = providers.gradleProperty('equipmentPortSmoke').map { it.toBoolean() }.getOrElse(false)
+if (equipmentPortSmoke && !fullPackRuntime) throw new GradleException('Equipment port smoke requires full pinned runtime.')
+def equipmentSmokeDirectory = equipmentPortSmoke ? 'client-equipment-port-world' : 'client-test-world'
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
 def requiredProjects = [1003429, 388172, 405076, 1686831] as Set
 def runtimeMods = allMods.findAll {
@@ -107,8 +110,9 @@ neoForge {
             client()
             sourceSet = sourceSets.clientTest
             loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
-            gameDirectory = layout.buildDirectory.dir('client-test-world').get().asFile
+            gameDirectory = layout.buildDirectory.dir(equipmentSmokeDirectory).get().asFile
             systemProperty 'huntersgates.clientSmoke', 'true'
+            systemProperty 'huntersgates.equipmentPortSmoke', equipmentPortSmoke.toString()
             programArguments.addAll('--username', 'HG_Client_Test', '--width', '960', '--height', '540')
         }
         configureEach {
@@ -182,13 +186,126 @@ tasks.named('runGameTestServer').configure {
     dependsOn prepareGameTestEnvironment
 }
 
+def generateClientEquipmentPilot = tasks.register('generateClientEquipmentPilot', Exec) {
+    group = 'verification'
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_equipment_pilot.py')
+    outputs.dir layout.buildDirectory.dir('equipment-pilot-fixture')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_equipment_pilot.py', '--output',
+            layout.buildDirectory.dir('equipment-pilot-fixture').get().asFile.absolutePath
+}
+
+def generateClientWeaponGlow = tasks.register('generateClientWeaponGlow', Exec) {
+    group = 'verification'
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_equipment_pilot.py'),
+            file('../visuals/generate_weapon_glow.py')
+    outputs.dir layout.buildDirectory.dir('weapon-glow-fixture')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_weapon_glow.py', '--output',
+            layout.buildDirectory.dir('weapon-glow-fixture').get().asFile.absolutePath
+}
+
+def generateClientEpicTrails = tasks.register('generateClientEpicTrails', Exec) {
+    group = 'verification'
+    dependsOn verifyPinnedDependencies
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
+            file('../visuals/generate_combat_compat_packs.py'), file('../visuals/generate_epic_trails.py'),
+            file('../pack.lock.json'), file('dependencies.lock.json')
+    inputs.files fileTree('.runtime-libs')
+    outputs.dir layout.buildDirectory.dir('epic-trails-fixture')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_epic_trails.py', '--output',
+            layout.buildDirectory.dir('epic-trails-fixture').get().asFile.absolutePath
+}
+
+def generateClientEquipmentGlow = tasks.register('generateClientEquipmentGlow', Exec) {
+    group = 'verification'
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_equipment_pilot.py'),
+            file('../visuals/generate_equipment_glow.py')
+    outputs.dir layout.buildDirectory.dir('equipment-glow-fixture')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_equipment_glow.py', '--output',
+            layout.buildDirectory.dir('equipment-glow-fixture').get().asFile.absolutePath
+}
+
+// Gradle 9 removed the old Project.exec method. Keep each generator in a
+// typed Exec task; give them distinct outputs so parallel/up-to-date checks
+// cannot retain or overwrite stale artifacts from the other generator.
+def generateClientWomGenericTrails = tasks.register('generateClientWomGenericTrails', Exec) {
+    group = 'verification'
+    dependsOn verifyPinnedDependencies
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
+            file('../visuals/generate_combat_compat_packs.py'), file('../visuals/audit_wom_visuals.py'),
+            file('../pack.lock.json'), file('dependencies.lock.json')
+    inputs.files fileTree('.runtime-libs')
+    outputs.dir layout.buildDirectory.dir('wom-generic-trails-fixture')
+    doFirst { delete layout.buildDirectory.dir('wom-generic-trails-fixture').get().asFile }
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/audit_wom_visuals.py', '--output',
+            layout.buildDirectory.dir('wom-generic-trails-fixture').get().asFile.absolutePath
+}
+def generateClientWomSignatureTrails = tasks.register('generateClientWomSignatureTrails', Exec) {
+    group = 'verification'
+    dependsOn verifyPinnedDependencies
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
+            file('../visuals/generate_combat_compat_packs.py'), file('../visuals/audit_wom_visuals.py'),
+            file('../visuals/generate_wom_signature_trails.py'), file('../pack.lock.json'), file('dependencies.lock.json')
+    inputs.files fileTree('.runtime-libs')
+    outputs.dir layout.buildDirectory.dir('wom-signature-trails-fixture')
+    doFirst { delete layout.buildDirectory.dir('wom-signature-trails-fixture').get().asFile }
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_wom_signature_trails.py', '--output',
+            layout.buildDirectory.dir('wom-signature-trails-fixture').get().asFile.absolutePath
+}
+
 def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironment') {
+    if (equipmentPortSmoke) dependsOn generateClientEquipmentPilot, generateClientEquipmentGlow,
+            generateClientWeaponGlow, generateClientEpicTrails, generateClientWomGenericTrails,
+            generateClientWomSignatureTrails
     group = 'verification'
     description = 'Prepares the isolated rendered client test; never touches a launcher profile.'
     doLast {
-        def directory = layout.buildDirectory.dir('client-test-world').get().asFile
+        def directory = layout.buildDirectory.dir(equipmentSmokeDirectory).get().asFile
         delete directory
         directory.mkdirs()
+        if (equipmentPortSmoke) {
+            copy {
+                from layout.buildDirectory.dir('equipment-pilot-fixture')
+                include 'HG-Equipment-Pilot.zip'
+                into new File(directory, 'resourcepacks')
+            }
+            copy {
+                from layout.buildDirectory.dir('weapon-glow-fixture')
+                include 'HG-Weapon-Glow-Pilot.zip'
+                into new File(directory, 'resourcepacks')
+            }
+            copy {
+                from layout.buildDirectory.dir('epic-trails-fixture')
+                include 'HG-EpicFight-Weapon-Trails.zip'
+                into new File(directory, 'resourcepacks')
+            }
+            copy {
+                from layout.buildDirectory.dir('equipment-glow-fixture')
+                include 'HG-Equipment-Glow-Pilot.zip'
+                into new File(directory, 'resourcepacks')
+            }
+            copy {
+                from layout.buildDirectory.dir('wom-generic-trails-fixture')
+                include 'HG-WoM-Weapon-Trails-Pilot.zip'
+                into new File(directory, 'resourcepacks')
+            }
+            copy {
+                from layout.buildDirectory.dir('wom-signature-trails-fixture')
+                include 'HG-WoM-Signature-Trails-Pilot.zip'
+                into new File(directory, 'resourcepacks')
+            }
+        }
         // Avoid first-launch accessibility prompts and retain the simulated input
         // when the CI virtual display has no window manager assigning focus.
         new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'

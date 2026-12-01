@@ -4,7 +4,8 @@
   "package": "com.huntersandgates.test.client.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "SlsQuadObservationMixin"
+    "SlsQuadObservationMixin",
+    "EyeLayerObservationMixin"
   ],
   "injectors": {
     "defaultRequire": 0

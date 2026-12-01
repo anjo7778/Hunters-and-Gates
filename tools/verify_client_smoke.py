@@ -53,7 +53,7 @@ def verify(evidence=EVIDENCE, expected=None):
         if hashlib.sha256(data).hexdigest() != entry.get("sha256"):
             raise ValueError("Client screenshot does not match its recorded hash.")
         width, height = struct.unpack(">II", data[16:24])
-        min_colors=3 if name in {"system_icon_atlas","system_skill_textures"} else 33
+        min_colors=3 if name in {"system_icon_atlas","system_skill_textures","society_art_original","society_art_active"} else 33
         if (width, height) != (entry.get("width"), entry.get("height")) or width < 640 or height < 360 or entry.get("sampled_colors", 0) < min_colors:
             raise ValueError("Blank or inconsistent framebuffer capture.")
     if screenshots["fx_animation_early"]["sha256"] == screenshots["fx_animation_late"]["sha256"]:
@@ -179,6 +179,8 @@ def verify(evidence=EVIDENCE, expected=None):
             or any(not isinstance(v,str) or not re.fullmatch(r"[0-9]{2,3}x[0-9]{2,3}",v)
                    or any(not 16<=int(n)<=512 for n in v.split("x")) for v in forge_dimensions.values())):
         raise ValueError("Missing native Forgeworks material bindings or restoration evidence.")
+    if result.get("society_visible_textures")!={"society_art_original":6,"society_art_active":6}:
+        raise ValueError("Missing actual computer texture pixels in both Hunter Society galleries.")
     society_dims=city.get("society_dimensions",{})
     society_bindings=city.get("society_baked_bindings",{})
     expected_society={"assets/hunter_society/textures/block/computer/"+stem+".png" for stem in ("bras","supp","connect")}

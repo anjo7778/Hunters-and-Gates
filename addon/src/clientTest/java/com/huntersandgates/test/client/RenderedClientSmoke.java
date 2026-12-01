@@ -116,6 +116,7 @@ public final class RenderedClientSmoke {
     private Map<String,Object> nativeSlsWindowEvidence=Map.of();
     private final NativeSlsWindowSmoke nativeSlsWindow=new NativeSlsWindowSmoke(mc);
     private final Map<String,Integer> iconCellEvidence=new LinkedHashMap<>();
+    private final Map<String,Integer> societyFrameEvidence=new LinkedHashMap<>();
     private final Queue<Step> steps = new ArrayDeque<>();
     private final List<String> passed = new ArrayList<>();
     private final Map<String, Object> screenshots = new LinkedHashMap<>();
@@ -1169,7 +1170,8 @@ public final class RenderedClientSmoke {
                 Set<Integer> colors = new HashSet<>();
                 for (int y = 0; y < image.getHeight(); y += 11) for (int x = 0; x < image.getWidth(); x += 11) colors.add(image.getPixelRGBA(x, y));
                 boolean iconFrame=name.equals("system_icon_atlas")||name.equals("system_skill_textures");
-                if(iconFrame){
+                boolean societyFrame=name.startsWith("society_art_");
+                if(iconFrame||societyFrame){
                     // Flat-color art deliberately has a small palette. Its own
                     // spatial foreground/background checks below are stricter
                     // than unrelated scene-wide color diversity.
@@ -1177,7 +1179,7 @@ public final class RenderedClientSmoke {
                     LOG.info("Icon fixture dimensions {}x{} sampled colors {}",image.getWidth(),image.getHeight(),colors.size());
                 }
                 check(image.getWidth()>=640&&image.getHeight()>=360
-                        &&(iconFrame?colors.size()>=3:colors.size()>32),"Framebuffer is too small or blank");
+                        &&((iconFrame||societyFrame)?colors.size()>=3:colors.size()>32),"Framebuffer is too small or blank");
                 if(name.equals("bone_barrage")||name.equals("gaster_blaster")||name.equals("gaster_beam")){
                     check(name.equals("bone_barrage")?frameCrimsonBone:frameCrimsonBlaster,
                             "Actual cast did not synchronize the saved Crimson palette");
@@ -1340,6 +1342,31 @@ public final class RenderedClientSmoke {
                     Files.deleteIfExists(output.resolve("diagnostic-"+name+".png"));
                     passed.add(expected==25?"all 25 icon cells contain visible artwork":"all seven standalone skill textures contain visible artwork");
                 }
+                if(societyFrame){
+                    var gallery=(SlrArtSmokeScreen)mc.screen;
+                    double sx=(double)image.getWidth()/gallery.width,sy=(double)image.getHeight()/gallery.height;
+                    int matched=0;
+                    for(var region:gallery.drawnRegions()){
+                        int hits=0;
+                        for(var probe:region.probes()){
+                            int px=(int)((region.x()+probe.u()*region.w())*sx);
+                            int py=(int)((region.y()+probe.v()*region.h())*sy);
+                            if(px<0||py<0||px>=image.getWidth()||py>=image.getHeight())continue;
+                            int actual=image.getPixelRGBA(px,py),expected=probe.rgb();
+                            int delta=Math.max(Math.abs((actual&255)-(expected&255)),
+                                    Math.max(Math.abs((actual>>8&255)-(expected>>8&255)),
+                                            Math.abs((actual>>16&255)-(expected>>16&255))));
+                            int background=Math.max(Math.abs((actual&255)-160),
+                                    Math.max(Math.abs((actual>>8&255)-170),Math.abs((actual>>16&255)-184)));
+                            if(delta<=24&&background>=20)hits++;
+                        }
+                        if(hits>=3)matched++;
+                        LOG.info("Computer texture fixture: {} matched opaque texel probes out of {}",hits,region.probes().size());
+                    }
+                    check(gallery.drawnRegions().size()==6&&matched==6,"Missing actual computer texture pixels: "+matched+"/6");
+                    societyFrameEvidence.put(name,matched);
+                    Files.deleteIfExists(output.resolve("diagnostic-"+name+".png"));
+                }
                 if(name.equals("native_sls_skills"))nativeSlsWindowEvidence=nativeSlsWindow.captureEvidence();
                 image.writeToFile(output.resolve(name + ".png"));
                 screenshots.put(name, Map.of("filename", name + ".png", "width", image.getWidth(), "height", image.getHeight(),
@@ -1387,6 +1414,7 @@ public final class RenderedClientSmoke {
             evidence.put("native_sls_icons",nativeSlsIcons);
             evidence.put("native_sls_window",nativeSlsWindowEvidence);
             evidence.put("icon_visible_cells",iconCellEvidence);
+            evidence.put("society_visible_textures",societyFrameEvidence);
             if (current != null) evidence.put("current_step", current.name());
             if (error != null) evidence.put("error", error);
             Files.writeString(output.resolve("result.json"), new GsonBuilder().setPrettyPrinting().create().toJson(evidence));

@@ -140,3 +140,11 @@ models, and restoration of all 93 prior resources. New checks pending.
 Dungeon Expansion has no conventional environmental block targets; its
 entity/item art is intentionally left original until an explicit UV/model
 asset integration is justified. Candidate city mods remain unpinned.
+
+The first combined Hunter Society run (46584299621) passed build/GameTests,
+resource generation and source checks but the original computer gallery failed
+the generic 33-color screenshot threshold. The replacement test uses bounded
+opaque texel probes against the actual six displayed source textures on a
+contrasting backing, requires all six matches before and after, and keeps the
+original byte/hash/dimension/model and protected-texture checks. Other world
+screenshot color thresholds remain unchanged. Retest required.

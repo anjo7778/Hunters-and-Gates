@@ -218,6 +218,28 @@ Phase 3 implements the persistent ownership, eligible awakening draws and NPC
 mastery-policy enforcement specified in Phase 2.5 through the native NPC bridge;
 no parallel progression or resource owner.
 
+### Countries and regional simulation — planned
+
+Generate persistent fictional countries with configurable numbers, territorial
+extent, names, capitals and regional cities. Countries maintain independent
+governments, national Hunter Associations, guilds, rankings, laws, emergency
+response and diplomatic relationships. Nationality, migration, international
+cooperation and optional border controls must not require guild membership or
+make the player the center of the simulation. Keep political borders separate
+from guild-controlled gate rights and local settlement ownership.
+
+Evaluate selective reuse/adaptation of MIT-licensed Folkhold Core algorithms
+(seed-based faction generation, coordinate ownership and time-budgeted abstract
+simulation), retaining license notices and provenance. Do not install the full
+medieval Folkhold World module or introduce duplicate settlement/NPC progression
+owners. Adapt territory logic to real city footprints, terrain and bounded
+national geography; do not inherit default player-hostile faction attitudes.
+Persist simulation checkpoints and reconcile loaded NPCs with offscreen records
+without duplicate progress or lost outcomes after interruption. Treat the prior
+standalone algorithm investigation as preliminary only: real Minecraft, SLR and
+Lost Cities integration and performance remain unverified. Phase 4 consumes
+the authoritative country and city records for physical infrastructure.
+
 ## 4. Living world and gates — planned
 
 Modern cities, hunter registration, guilds, contracts, raids, rescue/extraction,
@@ -228,6 +250,95 @@ and NPC identity. Singleplayer world time stops while the game is closed.
 Keep native dungeon content and identify overlapping campaign/skill/guild systems
 before integration. Death/injury, replacement hunters, recruitment and recovery
 must let society continue without making individual lives meaningless.
+
+### Modern countries, cities and transportation — planned
+
+| Subphase | Accepted scope |
+|---|---|
+| 4.1 | Country territories, capital and regional city placement; Lost Cities profile/style integration |
+| 4.2 | Gate ownership, raid rights, Association permits and independent solo access |
+| 4.3 | Connected city street, regional, national and international road graph |
+| 4.4 | Vehicle-friendly road construction, bridges, tunnels, intersections and border crossings |
+| 4.5 | Automobility compatibility, dealerships, garages, parking and transport facilities |
+| 4.6 | Road navigation, route planning and optional JourneyMap integration |
+| 4.7 | Autonomous civilian/Hunter traffic, emergency transport and offscreen travel |
+| 4.8 | World-generation, route connectivity, driveability, persistence and performance acceptance |
+
+Use The Lost Cities as the primary modern physical city generator, subject to
+verified Minecraft 1.21.1 / NeoForge 21.1.259 integration. Discover its actual
+city and road placement capabilities for the pinned version before relying on
+them; do not assume that existing highways form a connected network. Reuse its
+roads, styles and templates wherever feasible, and add a bounded custom planner
+and missing-link generator where needed. Keep cities and national borders
+consistent with Phase 3's country records. Avoid medieval structures, damaged
+or obstructed roads by default, and unintended duplicate structures.
+
+### Connected road network and Automobility
+
+**Every generated mainland city must have a continuous driveable road route to
+its capital and to other mainland cities through the national/international
+network.** This is network reachability, not a direct highway between every
+pair. Connect separate landmasses where appropriate using driveable bridges,
+tunnels or vehicle-compatible ferry transport; clearly distinguish any
+intentional isolated locations or restricted/temporarily closed routes.
+
+- Plan an authoritative, seed-stable road graph before affected chunks generate:
+  international highways between countries/capitals, national highways,
+  regional connectors, local city streets, and access routes to major gates,
+  Hunter Association offices, guild headquarters, hospitals and emergency
+  facilities. Add junctions, exits and sensible alternate routes; place
+  checkpoints where roads cross national boundaries.
+- Validate road-to-road joins at chunk boundaries, city entrances and
+  intersections. Use physically traversable road surfaces, gradients, turning
+  radii, clearances, bridge/tunnel entrances and parking access suited to
+  Automobility vehicle collision and handling. Choose dimensions from actual
+  representative vehicle tests, not arbitrary assumptions about the mod.
+  Avoid sudden cliffs, missing segments, blocked lanes, excessive slopes,
+  impassable water crossings and roads ending in buildings. Use terrain-aware
+  routing and bounded generation; never destroy existing player builds to
+  repair a route. Persist generated routes and safe migration policy.
+- Pin and test Automobility on the exact loader/pack before activating it.
+  Reuse compatible slope/road blocks if appropriate; support ordinary player
+  driving throughout the network. Plan dealerships, garages, parking lots,
+  roadside service areas/rest stops and other vehicle infrastructure; integrate
+  actual fuel/maintenance mechanics only if supported or intentionally added.
+- Use the same graph for optional JourneyMap road/navigation integration
+  (verify the API before selecting the implementation), travel distances,
+  gate dispatch, route planning, border rules and emergency detours.
+  Border controls must be configurable; countries' political access policies
+  do not invalidate physical connectivity.
+- NPC driving and civilian traffic require separate verified AI/vehicle
+  integration; Automobility alone is not evidence of autonomous drivers.
+  Hunters and guilds travel to gates, civilians commute, and police,
+  ambulances and evacuation vehicles respond to incidents. Simulate distant
+  trips as lightweight records on the shared Phase 3 scheduler and materialize
+  vehicles only near loaded areas. Prevent duplicate travelers, stuck traffic
+  and unbounded entity/chunk-loading costs. Close the game to pause simulation.
+
+### Gate access and independent Hunters
+
+Guild membership is optional throughout progression. Public, Association,
+unclaimed and other eligible gates may support independent parties or authorized
+solo raids. Guild-owned and government-restricted gates use permits or owner
+authorization rather than a blanket guild-membership requirement. Exceptional
+solo clearance is based on demonstrated capability, not party size alone.
+Preserve native SLR dungeon and access contracts where possible; test the
+integration rather than introduce competing gate owners.
+
+### Transportation acceptance gates
+
+Before enabling the new pack features, verify exact mod versions and pinned
+dependencies in disposable test worlds. Test multiple seeds and both chunk
+generation orders; prove graph reachability for every planned mainland city,
+verify real generated road segments and road joins, and drive representative
+Automobility vehicles between cities and across a national border. Include
+mountain slopes, bridges/tunnels, urban junctions, off/on ramps, parking and
+water crossings where present. Verify save/reload, safe handling of existing
+chunks, gate access, SLR/SLHS compatibility, rendered client gameplay and
+bounded road generation/offscreen traffic costs. Report actual evidence
+separately for topology, world generation, vehicle playtesting and performance.
+Do not change the live pack or claim in-game compatibility solely from a source
+review or standalone algorithm test.
 
 ## 5. Tournaments and suppression — planned
 

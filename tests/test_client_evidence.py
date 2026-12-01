@@ -36,6 +36,7 @@ class ClientEvidenceTests(unittest.TestCase):
         self.evidence.mkdir()
         data = png_fixture()
         self.result = {"schema": 1, "status": "passed", "source_commit": "abc123", "world_frames": 300,
+            "society_visible_textures":{"society_art_original":6,"society_art_active":6},
             "shader_environment":{"iris_loaded":False,"oculus_loaded":False,"mode":"baseline-no-shader"},
             "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
             "city_resource_packs": {"loaded_textures": 89, "loaded_models": 4, "baked_road_facings": 16, "baked_interior_faces": 12, "baked_dungeon_faces": 40, "restored": True, "restored_resources": 93, "protected_computer_images":3, "restored_society_art":3,
@@ -281,6 +282,15 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result["native_sls_window"]["renderer_textures"].pop()
         self.save()
         with self.assertRaisesRegex(ValueError,"native equipped-window"):
+            client.verify(self.evidence,"abc123")
+
+    def test_society_flat_color_gallery_requires_six_actual_texture_matches(self):
+        self.result["screenshots"]["society_art_original"]["sampled_colors"]=8
+        self.save()
+        self.assertEqual(client.verify(self.evidence,"abc123")["status"],"passed")
+        self.result["society_visible_textures"]["society_art_active"]=5
+        self.save()
+        with self.assertRaisesRegex(ValueError,"computer texture pixels"):
             client.verify(self.evidence,"abc123")
 
     def test_society_material_and_shader_baseline_are_mandatory(self):

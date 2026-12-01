@@ -11,7 +11,11 @@ import com.mojang.blaze3d.platform.NativeImage;
 
 /** Test-only view of the six actual SLR resource IDs before/after optional overrides. */
 final class SlrArtSmokeScreen extends Screen {
-    record Sample(ResourceLocation id,String label,int w,int h){}
+    record Probe(float u,float v,int rgb){}
+    record Sample(ResourceLocation id,String label,int w,int h,List<Probe> probes){}
+    record Drawn(int x,int y,int w,int h,List<Probe> probes){}
+    private final List<Drawn> drawnRegions=new ArrayList<>();
+    List<Drawn> drawnRegions(){return List.copyOf(drawnRegions);}
     private static final List<String> STEMS=List.of("icon_magicmissiles","icon_shadowstep","icon_telekinesis","icon_swordbeam","icon_slashfury","icon_groundslam");
     private static final List<String> LABELS=List.of("Magic missiles","Shadow step","Telekinesis","Sword beam","Slash fury","Ground slam");
     private static final List<String> FORGE_STEMS=List.of("forge_side","gem_cutting_station_side","mana_anvil_side","mana_pylon_base_side");
@@ -40,7 +44,23 @@ final class SlrArtSmokeScreen extends Screen {
             var id=ResourceLocation.fromNamespaceAndPath(namespace,prefix+stems.get(i)+".png");
             var resource=minecraft.getResourceManager().getResource(id).orElseThrow();
             try(var stream=resource.open();var image=NativeImage.read(stream)){
-                samples.add(new Sample(id,labels.get(i),image.getWidth(),image.getHeight()));
+                List<Probe> probes=new ArrayList<>();
+                if(gallery==Gallery.SOCIETY){
+                    for(int y=0;y<image.getHeight();y++)for(int x=0;x<image.getWidth();x++){
+                        int rgba=image.getPixelRGBA(x,y);
+                        int r=rgba&255,g=rgba>>8&255,b=rgba>>16&255;
+                        int contrast=Math.max(Math.abs(r-160),Math.max(Math.abs(g-170),Math.abs(b-184)));
+                        if((rgba>>>24)>=250&&contrast>=35)
+                            probes.add(new Probe((x+.5f)/image.getWidth(),(y+.5f)/image.getHeight(),rgba&0xFFFFFF));
+                    }
+                    if(probes.size()<3)throw new IllegalStateException("Computer texture has no distinguishable opaque probes: "+id);
+                    if(probes.size()>64){
+                        List<Probe> bounded=new ArrayList<>();
+                        for(int j=0;j<64;j++)bounded.add(probes.get(j*probes.size()/64));
+                        probes=bounded;
+                    }
+                }
+                samples.add(new Sample(id,labels.get(i),image.getWidth(),image.getHeight(),List.copyOf(probes)));
             }catch(IOException error){throw new IllegalStateException("Cannot load native SLR icon "+id,error);}
         }
     }
@@ -49,6 +69,7 @@ final class SlrArtSmokeScreen extends Screen {
     @Override public void render(GuiGraphics g,int mouseX,int mouseY,float partial){
         g.fill(0,0,width,height,0xFF101826);
         drawn=0;
+        drawnRegions.clear();
         int cell=Math.min(104,(width-20)/3),heightCell=Math.min(90,(height-40)/2);
         if(cell<64||heightCell<55)return;
         int left=(width-3*cell)/2,top=(height-2*heightCell)/2+6;
@@ -61,7 +82,12 @@ final class SlrArtSmokeScreen extends Screen {
             int w=Math.max(1,(int)Math.round(size*(double)s.w()/Math.max(s.w(),s.h())));
             int h=Math.max(1,(int)Math.round(size*(double)s.h()/Math.max(s.w(),s.h())));
             g.setColor(1,1,1,1);
-            g.blit(s.id(),x+(cell-w)/2,y+4,w,h,0f,0f,s.w(),s.h(),s.w(),s.h());
+            int tx=x+(cell-w)/2,ty=y+4;
+            if(gallery==Gallery.SOCIETY){
+                g.fill(tx-1,ty-1,tx+w+1,ty+h+1,0xFFA0AAB8);
+                drawnRegions.add(new Drawn(tx,ty,w,h,s.probes()));
+            }
+            g.blit(s.id(),tx,ty,w,h,0f,0f,s.w(),s.h(),s.w(),s.h());
             g.drawCenteredString(font,font.plainSubstrByWidth(s.label(),cell-8),x+cell/2,y+heightCell-13,0xFFE1E9F6);
             drawn++;
         }

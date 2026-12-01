@@ -122,6 +122,11 @@ def collect(client=CLIENT, evidence=EVIDENCE):
         (evidence / ("diagnostic-" + source.name + ".txt")).write_text(text, encoding="utf-8", newline="\n")
 
 
+def formation_steps(ability):
+    return [step for step in ability['operators'] if step['type'] in {'beam','bone_field','formation'}
+            and step.get('node_count',0)>0 and step.get('behavior')!='armament']
+
+
 def verify_family_probes(catalog, result):
     for ability in catalog['abilities']:
         if any(step['type']=='extension' for step in ability['operators']):
@@ -157,7 +162,7 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         gameplay=result.get("family_gameplay",{}).get(key,{})
         if not gameplay.get("mana_after",0)<gameplay.get("mana_before",0) or gameplay.get("evolution_eligible") is not True:
             raise ValueError("Native gallery ability had no accepted gameplay effect: "+key)
-        formations=[s for s in a['operators']if s.get('node_count',0)>0 and s['type']!='field'and s.get('behavior')!='armament']
+        formations=formation_steps(a)
         fields=[s for s in a['operators']if s['type']=='field']
         armaments=[s for s in a['operators']if s['type']=='formation'and s.get('behavior')=='armament']
         if any(s.get('behavior','offense')!='offense'for s in formations)or any(s.get('mode')=='firebreak'for s in fields)or any(s.get('mode')in {'guard','parry','escort','citadel','dominion'}for s in armaments):

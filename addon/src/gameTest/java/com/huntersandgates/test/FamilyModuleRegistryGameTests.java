@@ -6,9 +6,11 @@ import com.huntersandgates.platform.extensions.*;
 import java.util.*;
 import net.minecraft.gametest.framework.*;
 import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Registry behavior runs with actual Minecraft types, not fabricated JVM stubs. */
 @GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
 public final class FamilyModuleRegistryGameTests {
     private static FamilyModule module(String family){return new FamilyModule(){
         public String familyId(){return family;}

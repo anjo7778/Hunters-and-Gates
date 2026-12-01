@@ -3,7 +3,7 @@ import sys
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from verify_client_smoke import verify_family_probes
+from verify_client_smoke import verify_family_probes,formation_steps
 
 
 class FamilyClientProbeTests(unittest.TestCase):
@@ -17,3 +17,9 @@ class FamilyClientProbeTests(unittest.TestCase):
 
     def test_existing_native_operators_do_not_require_synthetic_provider_assertions(self):
         verify_family_probes({'abilities':[{'id':'old','operators':[{'type':'beam'}]}]}, {})
+
+    def test_custom_node_data_does_not_require_an_unrelated_legacy_formation_renderer(self):
+        beam={'type':'beam','node_count':9}
+        ability={'operators':[beam,{'type':'extension','node_count':9},
+                              {'type':'field','node_count':9},{'type':'formation','behavior':'armament','node_count':9}]}
+        self.assertEqual(formation_steps(ability),[beam])

@@ -2383,7 +2383,7 @@ public final class RenderedClientSmoke {
                 .anyMatch(s->s.type()==PowerCatalog.Operator.CONTROL&&Set.of("blue_soul","soul_slam","gravity_reverse","soul_lock","karma").contains(s.text("mode","")))
                 &&!FamilyRenderAudit.inFrame(captureSource,"mechanical_soul_state"))return;
         if(captureSource!=null){
-            var formation=PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()!=PowerCatalog.Operator.FIELD&&!s.text("behavior","").equals("armament")&&s.integer("node_count",0)>0).findFirst();
+            var formation=PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->Set.of(PowerCatalog.Operator.BEAM,PowerCatalog.Operator.BONE_FIELD,PowerCatalog.Operator.FORMATION).contains(s.type())&&!s.text("behavior","").equals("armament")&&s.integer("node_count",0)>0).findFirst();
             if(formation.isPresent()){
                 if(formation.get().text("behavior","").equals("absolute_judgment")){
                     var receipt=galleryGameplay.get(captureSource);

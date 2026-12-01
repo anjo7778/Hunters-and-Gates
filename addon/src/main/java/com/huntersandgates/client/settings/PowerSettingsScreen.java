@@ -490,6 +490,14 @@ public final class PowerSettingsScreen extends Screen {
                 line(g,MasteryPresentation.limit(mastery),x+9,y+67,w-18,MasteryPresentation.color(mastery));
                 line(g,rule.npcMastery()==null?"Inherited from world":"Family override",x+9,y+78,w-18,MUTED);
             }
+        }else if(page==Page.AVAILABILITY){
+            int count=holders.getOrDefault(info.id(),0);
+            var player=AvailabilityPresentation.claim(info,rule,false,count,legacyUniqueBlocked);
+            var npc=AvailabilityPresentation.claim(info,rule,true,count,legacyUniqueBlocked);
+            line(g,availability(rule.availability()),x+9,y+45,w-18,AvailabilityPresentation.color(rule.availability()));
+            line(g,"Known holders: "+count,x+9,y+56,w-18,MUTED);
+            line(g,"Player: "+player.label(),x+9,y+67,w-18,player.color());
+            line(g,"NPC: "+npc.label(),x+9,y+78,w-18,npc.color());
         }else{
             line(g, availability(rule.availability()), x + 9, y + 45, w - 18, BLUE);
             line(g, words(mastery.mode()) + (rule.npcMastery() == null ? " (world)" : " (override)"), x + 9, y + 56, w - 18, TEXT);
@@ -501,6 +509,7 @@ public final class PowerSettingsScreen extends Screen {
                 : rule.availability() == Availability.PLAYER_EXCLUSIVE ? "NPC acquisition blocked."
                 : rule.availability() == Availability.DISABLED ? "New acquisition disabled."
                 : rule.reservePlayer() ? "Reserved for the owner."
+                : page==Page.AVAILABILITY ? "Claim policy only. Random weights, individual eligibility and server validation still apply. Existing holdings are preserved."
                 : mastery.mode() == MasteryMode.RESTRICTED ? "Earned stages above the cap are suspended."
                 : "Rank and mastery remain separate.", x + 9, y + 188, w - 18, Math.max(1, (layout.bottom - y - 193) / 10), MUTED);
     }
@@ -781,7 +790,7 @@ public final class PowerSettingsScreen extends Screen {
         RuleList(int width, int height, int top) {
             super(Minecraft.getInstance(), width, height, top,
                     page==Page.AWAKENING?AwakeningPresentation.itemHeight(layout.dense)
-                            :page==Page.MASTERY?MasteryPresentation.itemHeight(layout.dense):(layout.dense?42:58));
+                            :page==Page.MASTERY?MasteryPresentation.itemHeight(layout.dense):AvailabilityPresentation.itemHeight(layout.dense));
             centerListVertically = false;
         }
         @Override protected void renderListBackground(GuiGraphics g) {
@@ -945,6 +954,21 @@ public final class PowerSettingsScreen extends Screen {
             }
         }
         @Override void renderDetails(GuiGraphics g,int left,int top,int rowWidth){
+            if(page==Page.AVAILABILITY&&info.implemented()){
+                var rule=draft.family(info.id());
+                int count=holders.getOrDefault(info.id(),0);
+                int x=left+5,w=rowWidth-10,y=top+AvailabilityPresentation.captionY(layout.dense);
+                line(g,availability(rule.availability())+" • "+count+" known holders",x,y,w,
+                        AvailabilityPresentation.color(rule.availability()));
+                int statusY=top+AvailabilityPresentation.statusY(layout.dense),first=(w-6)/2;
+                for(int i=0;i<2;i++){
+                    int sx=i==0?x:x+first+6,sw=i==0?first:w-first-6;
+                    var state=AvailabilityPresentation.claim(info,rule,i==1,count,legacyUniqueBlocked);
+                    CivicTheme.surface(g,sx,statusY,sw,15,CivicStyle.HEADER,CivicStyle.EDGE);
+                    line(g,(i==0?"Player: ":"NPC: ")+state.label(),sx+4,statusY+4,sw-8,state.color());
+                }
+                return;
+            }
             if(page!=Page.AWAKENING||!info.implemented()){
                 super.renderDetails(g,left,top,rowWidth);
                 return;

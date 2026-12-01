@@ -256,7 +256,24 @@ public final class RenderedClientSmoke {
         action("open first awakening choices again", () -> clickWidget("Choose rarity"));
         action("choose owner initial family mode", () -> clickWidget("Choose family"));
         action("open searchable starting-power picker", () -> clickWidget("Sans"));
-        action("search starting-power choices", () -> editWidget("Search choices").setValue("Saiyan"));
+        action("picker search preserves its native field and handles empty results", () -> {
+            var search = editWidget("Search choices");
+            var picker = mc.screen;
+            search.setValue("NoSuchPowerFamily123");
+            check(mc.screen == picker && editWidget("Search choices") == search,
+                    "Search rebuilt or replaced the native field");
+            check(widgets(mc.screen.children()).stream().noneMatch(widget -> widget.active && widget.visible
+                    && widget.getMessage().getString().equals("Saiyan")), "Unmatched choice remains active");
+            search.setValue("");
+            check(editWidget("Search choices") == search, "Clearing search replaced the input field");
+            clickWidget(">");
+            clickWidget("<");
+            check(mc.screen == picker && editWidget("Search choices") == search, "Paging rebuilt the picker");
+            for (String query : List.of("S", "Sa", "Sai", "Saiy", "Saiya", "Saiyan")) {
+                search.setValue(query);
+                check(editWidget("Search choices") == search, "Typing lost the native input field");
+            }
+        });
         action("select different starting power directly", () -> clickWidget("Saiyan"));
         action("confirm direct starting-power selection", () -> check(settingsScreen().draft().playerStart().familyId().equals("saiyan"),
                 "Searchable chooser did not bind the selected family"));

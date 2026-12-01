@@ -191,7 +191,7 @@ public final class SocietyScreen extends Screen {
         var card=SocietyCardStyle.from(page,row);
         CivicTheme.line(g,font,card.category(),x+7,yy,w-14,card.accent());yy+=13;
         if(!card.rank().isEmpty()&&yy+23<layout.bottom){
-            CivicTheme.line(g,font,"Registered rank: "+card.rank(),x+7,yy,w-14,CivicTheme.BLUE);yy+=13;
+            CivicTheme.line(g,font,"Public rank: "+card.rank(),x+7,yy,w-14,CivicTheme.BLUE);yy+=13;
         }
         var titleLines=font.split(Component.literal(card.title()),w-14);
         for(var line:titleLines){if(yy+12>=layout.bottom)return;g.drawString(font,line,x+7,yy,CivicTheme.TEXT,false);yy+=11;}

@@ -161,6 +161,14 @@ class ClientEvidenceTests(unittest.TestCase):
                 "creation": name == "countries_creation", "construct_kind": -2,
                 "result_status": "draft_applied" if name == "countries_creation" else "conflict" if name == "countries_conflict"
                     else "applied" if name == "countries_policy" else "loaded"})
+        for name, flag in (("countries_overview_wide", "desktop_directory"),
+                           ("society_overview_wide", "desktop_sidebar"),
+                           ("hunter_tablet_home_wide", "desktop_apps")):
+            self.result["screenshots"][name].update({flag: True, "gui_width": 960, "gui_height": 540})
+        for name, desktop in (("hunter_tablet_home", False), ("hunter_tablet_home_wide", True)):
+            self.result["screenshots"][name].update({"screen": "huntersgates_tablet", "page": "HOME",
+                "construct_kind": -2, "desktop_apps": desktop,
+                "gui_width": 960 if desktop else 480, "gui_height": 540 if desktop else 270})
         self.result["screenshots"]["npc_squad_beam"].update({"actor": "managed_native_npc",
             "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 16,
             "construct_uuid": self.result["npc_squad"]["construct_uuid"]})

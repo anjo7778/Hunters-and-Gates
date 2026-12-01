@@ -11,6 +11,7 @@ import net.minecraft.world.effect.*;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.*;
 import net.solocraft.api.HunterMana;
+import net.solocraft.api.AbilityCooldowns;
 import net.solocraft.api.skill.HunterAbilityRegistry;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
@@ -61,7 +62,10 @@ public final class SealArrayGameTests {
     @GameTest(template="formation_arena", setupTicks=4, timeoutTicks=80)
     public static void unsupportedTerrainRefusesControllerAdmission(GameTestHelper helper) {
         try (var fixture = prepare(helper)) {
-            var block = fixture.player.blockPosition().offset(0, -1, 2); var prior = helper.getLevel().getBlockState(block);
+            var initial = cast(helper, fixture, "sealing_prepared_script");
+            var block = initial.support(0); var prior = helper.getLevel().getBlockState(block);
+            PowerCombat.clear(fixture.player); fixture.state().MP = HunterMana.maximum(fixture.player);
+            AbilityCooldowns.clear(fixture.player, "huntersgates", "sealing_prepared_script");
             helper.getLevel().setBlockAndUpdate(block, Blocks.AIR.defaultBlockState());
             try {
                 HunterAbilityRegistry.cast(fixture.player, PowerAbilities.byId("sealing_prepared_script").name());

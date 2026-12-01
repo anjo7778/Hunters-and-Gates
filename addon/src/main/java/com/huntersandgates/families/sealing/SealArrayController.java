@@ -37,12 +37,12 @@ public final class SealArrayController extends LeasedFamilyController {
         for (int i = 1; i < count; i++) parents[i] = (i - 1) / 2;
         script = new SealScript(parents, mode.equals("living") ? 2 : 0);
         supports = new BlockPos[count];
-        setPos(execution.actor().position().add(0, .04, 0));
-        var data = new CompoundTag(); data.putInt("count", count);
         double heading = Math.atan2(-execution.actor().getLookAngle().x, execution.actor().getLookAngle().z);
+        setPos(execution.actor().position().add(-Math.sin(heading) * 2.4, .04, Math.cos(heading) * 2.4));
+        var data = new CompoundTag(); data.putInt("count", count);
         for (int i = 0; i < count; i++) {
             double angle = heading + Math.PI * 2 * i / count;
-            Vec3 point = position().add(-Math.sin(angle) * 2.6, 0, Math.cos(angle) * 2.6);
+            Vec3 point = position().add(-Math.sin(angle) * 2, 0, Math.cos(angle) * 2);
             BlockPos support = BlockPos.containing(point).below();
             if (!execution.level().hasChunkAt(support) || !execution.level().getBlockState(support).isFaceSturdy(execution.level(), support, Direction.UP)) return false;
             Vec3 center = new Vec3(point.x, support.getY() + 1.04, point.z);

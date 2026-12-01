@@ -94,3 +94,29 @@ readability, keyboard/mouse selection, scaling, overflow and reference fidelity,
 and coordinate with the visual and power lead branches. Keep normal release
 and managed delivery gates. Never claim Test Studio availability from a draft
 PR or an uploaded CI artifact.
+
+## 0.5.0-alpha.2 release and managed delivery
+
+The third UI revision was merged in [PR #15](https://github.com/anjo7778/Hunters-and-Gates/pull/15)
+after its [native/rendered verification](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46672348943)
+and [compatibility checks](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46672348961)
+passed. The release source is `457797d3eaadd78a5c1e00954a347c17dbb87580`.
+The exact-source [release workflow](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46676967964)
+passed 141 unit tests, 346 native Minecraft GameTests, the optional-dependency
+suite and 2,179 rendered-client checks with 276 screenshots. The publication job
+succeeded. The built JAR's bytes, mod metadata and receipt were independently
+checked against the published asset's SHA-256 and size.
+
+| Release field | Value |
+|---|---|
+| Published tag | [huntersgates-v0.5.0-alpha.2](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.5.0-alpha.2) |
+| Addon | `huntersgates-0.5.0-alpha.2.jar` |
+| Size | 1924255 bytes |
+| SHA-256 | `d620705df7ea9d3e179a7930a50b006e5f80ffe3bda9ba0f48c9ea2c98bd55b5` |
+
+The activation change advances only the existing managed addon pin and pack
+version; third-party dependencies and overrides are preserved. The activation PR
+must pass distributable-pack compatibility before merge. After activation, use
+Test Studio's **Get latest build** and launch the existing instance. The expected
+versions are Pack 0.5.0-alpha.2 and Powers 0.5.0-alpha.2. Automated evidence is not
+proof of synchronization on the user's machine or pixel-identical visual polish.

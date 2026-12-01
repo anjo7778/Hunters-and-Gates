@@ -1,9 +1,6 @@
 package com.huntersandgates.platform.extensions;
 
 import com.huntersandgates.platform.PowerCatalog;
-import com.google.gson.JsonPrimitive;
-import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -25,21 +22,6 @@ class FamilyModuleRegistryTest {
         var ordinary=handler(false);var movement=handler(true);
         assertFalse(ordinary.nativeMovement());assertTrue(movement.nativeMovement());
     }
-    @Test void nativeMovementDescriptionIsScopedAndRequiresTheExtensionDiscriminator(){
-        var module=new FamilyModule(){
-            @Override public String familyId(){return "gravity";}
-            @Override public void register(Registrar registrar){registrar.handler("movement",handler(true));registrar.handler("stationary",handler(false));}
-        };
-        var registry=FamilyModuleRegistry.create(List.of(module));
-        assertTrue(registry.nativeMovement("gravity",extension("gravity:movement")));
-        assertFalse(registry.nativeMovement("gravity",extension("gravity:stationary")));
-        assertFalse(registry.nativeMovement("fire",extension("gravity:movement")));
-        assertFalse(registry.nativeMovement("gravity",extension("gravity:missing")));
-        assertFalse(registry.nativeMovement("gravity",null));
-        assertFalse(registry.nativeMovement("gravity",new PowerCatalog.Step(PowerCatalog.Operator.BUFF,
-                Map.of("handler",new JsonPrimitive("gravity:movement")))));
-    }
-    private static PowerCatalog.Step extension(String key){return new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of("handler",new JsonPrimitive(key)));}
     private static FamilyModule.Handler handler(boolean movement){return movement?new MetadataHandler(){
         @Override public boolean nativeMovement(){return true;}
     }:new MetadataHandler();}

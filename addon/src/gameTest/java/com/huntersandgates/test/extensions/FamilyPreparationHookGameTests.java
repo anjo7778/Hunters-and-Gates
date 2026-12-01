@@ -2,6 +2,7 @@ package com.huntersandgates.test.extensions;
 
 import com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity;
 import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.extensions.*;
 import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.power.*;
 import com.huntersandgates.progression.PowerProgression;
@@ -16,6 +17,35 @@ import net.solocraft.util.CooldownManager;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class FamilyPreparationHookGameTests {
     private static final String PREPARE="arsenal_citadel",ACTION="arsenal_recall";
+
+    @GameTest(template="empty",setupTicks=4,timeoutTicks=20)
+    public static void reviewedMovementMetadataIsScopedWithoutGrantingRuntimeNpcIntent(GameTestHelper h){
+        var movement=new FamilyModule.Handler(){
+            public Set<String> parameters(){return Set.of();}
+            public boolean nativeMovement(){return true;}
+            public void validate(PowerCatalog.Step step){}
+            public boolean execute(FamilyExecution execution){throw new AssertionError("Metadata query must never execute a power");}
+        };
+        var stationary=new FamilyModule.Handler(){
+            public Set<String> parameters(){return Set.of();}
+            public void validate(PowerCatalog.Step step){}
+            public boolean execute(FamilyExecution execution){throw new AssertionError("Metadata query must never execute a power");}
+        };
+        var module=new FamilyModule(){
+            public String familyId(){return "gravity";}
+            public void register(Registrar registrar){registrar.handler("movement",movement);registrar.handler("stationary",stationary);}
+        };
+        var registry=FamilyModuleRegistry.create(List.of(module));
+        var step=new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of("handler",new com.google.gson.JsonPrimitive("gravity:movement")));
+        h.assertTrue(registry.nativeMovement("gravity",step),"The reviewed family handler advertises its fixture movement need");
+        h.assertTrue(!registry.nativeMovement("gravity",new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of("handler",new com.google.gson.JsonPrimitive("gravity:stationary"))))
+                &&!registry.nativeMovement("fire",step)&&!registry.nativeMovement("gravity",null)
+                &&!registry.nativeMovement("gravity",new PowerCatalog.Step(PowerCatalog.Operator.EXTENSION,Map.of("handler",new com.google.gson.JsonPrimitive("gravity:missing"))))
+                &&!registry.nativeMovement("gravity",new PowerCatalog.Step(PowerCatalog.Operator.BUFF,step.parameters())),
+                "Default, foreign, missing, null and non-extension metadata remain denied");
+        h.assertTrue(!movement.npcMayMove(null,step)&&!movement.npcUseful(null,step),"Fixture metadata does not grant native intent or action admission");
+        h.succeed();
+    }
 
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=260)
     public static void setupRunsOnceBeforePaidPrerequisiteAndSurvivesReadinessRetries(GameTestHelper h){

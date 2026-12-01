@@ -618,6 +618,7 @@ public final class RenderedClientSmoke {
             var slime=p.serverLevel().getEntity(phase6SlimeId);
             if(slime!=null)slime.discard();
         });
+        serverAction("native authored ore gallery placement and finite extraction", NativeGateDepositClientProbe::run);
         serverAction("save native progress before reconnect", p -> {
             clearTargets(p);
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
@@ -1915,6 +1916,7 @@ public final class RenderedClientSmoke {
             evidence.put("observed_beam_geometry",beamGeometry);
             evidence.put("world_settings", settingsEvidence);
             evidence.put("countries", countryEvidence);
+            evidence.put("phase6_gate_deposit", NativeGateDepositClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) {
                 evidence.put("npc_combat", NativeSocietyClientProbe.combatEvidence());

@@ -12,12 +12,17 @@ import net.solocraft.entity.HunterEntity;
 public final class PowerPreferences {
     private PowerPreferences(){}
     /** Only controls read by the family's reviewed mechanic are exposed to System adapters. */
-    public static Set<String> features(String family){
-        var modes=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family))
-                .flatMap(a->a.steps().stream()).map(s->s.text("behavior",s.text("mode",""))).collect(java.util.stream.Collectors.toSet());
-        if(modes.contains("absolute_judgment"))return Set.of("offense","defense","allies","counters","bones","emergency","reposition","range","constructs","reserve","priority","targets","dismiss");
-        if(modes.contains("primordial"))return Set.of("offense","defense","reposition","reserve","dismiss");
-        return Set.of();
+    private static final java.util.Map<String,Set<String>> FEATURES=buildFeatures();
+    public static Set<String> features(String family){return FEATURES.getOrDefault(family,Set.of());}
+    private static java.util.Map<String,Set<String>> buildFeatures(){
+        var result=new java.util.LinkedHashMap<String,Set<String>>();
+        for(String family:PowerCatalog.get().families().keySet()){
+            var modes=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family)).flatMap(a->a.steps().stream())
+                    .flatMap(s->java.util.stream.Stream.of(s.text("behavior",""),s.text("mode",""))).collect(java.util.stream.Collectors.toSet());
+            if(family.equals("sans")&&modes.contains("absolute_judgment"))result.put(family,Set.of("offense","defense","allies","counters","bones","emergency","reposition","range","constructs","reserve","priority","targets","dismiss"));
+            if(family.equals("fire")&&modes.contains("primordial"))result.put(family,Set.of("offense","defense","reposition","reserve","dismiss"));
+            if(family.equals("spirit_arsenal")&&modes.contains("dominion"))result.put(family,Set.of("offense","defense","counters","reposition","range","constructs","reserve","dismiss"));
+        }return java.util.Map.copyOf(result);
     }
     public static Optional<AutomationControls> controls(LivingEntity actor,String family){
         return PowerProgression.get(actor).filter(p->p.owns(family)&&!features(family).isEmpty()).map(p->p.controlsFor(family));

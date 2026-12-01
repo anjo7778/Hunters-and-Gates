@@ -111,8 +111,10 @@ public final class FamilyKitGameTests {
             try{
                 if(preparedField!=index)reset();else{actor.setHealth(Math.max(1,actor.getMaxHealth()*.5f));target.setHealth(target.getMaxHealth());}
                 var ability=kit.get(index);
-                if(ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FIELD_ACTION&&s.text("mode","").equals("warmth_transfer"))&&preparedField!=index){
-                    var preparation=PowerCatalog.get().abilities().get("fire_crown_of_embers");
+                boolean warmTransfer=ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FIELD_ACTION&&s.text("mode","").equals("warmth_transfer"));
+                boolean arsenalRecall=ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("arsenal_recall"));
+                if((warmTransfer||arsenalRecall)&&preparedField!=index){
+                    var preparation=PowerCatalog.get().abilities().get(warmTransfer?"fire_crown_of_embers":"arsenal_citadel");
                     if(npc)h.assertTrue(PowerEngine.castNpc((HunterEntity)actor,preparation),"A real paid native cast prepares an owned warm zone");
                     else{fixture.state().MP=HunterMana.maximum(actor);HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(preparation.id()).name());}
                     preparedField=index;h.runAfterDelay(110,()->run(index));return;
@@ -171,7 +173,9 @@ public final class FamilyKitGameTests {
                     int activation=ability.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+2).max().orElse(1);
                     h.runAfterDelay(activation,()->target.move(MoverType.SELF,new Vec3(.65,0,0)));
                 }
-                if(ability.steps().stream().anyMatch(s->!s.text("behavior","offense").equals("offense")||s.type()==PowerCatalog.Operator.FIELD&&s.text("mode","").equals("firebreak"))){
+                if(ability.steps().stream().anyMatch(s->java.util.Set.of("shield","counter","absolute_judgment").contains(s.text("behavior",""))
+                        ||s.type()==PowerCatalog.Operator.FIELD&&s.text("mode","").equals("firebreak")
+                        ||s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("armament")&&java.util.Set.of("guard","parry","escort","citadel","dominion").contains(s.text("mode","")))){
                     int activation=ability.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+1).max().orElse(1);
                     h.runAfterDelay(activation,()->{
                         if(npc)actor.getPersistentData().putInt("slr_hunter_defense_cd",72000);
@@ -205,7 +209,12 @@ public final class FamilyKitGameTests {
             boolean evidence=false;
             for(var spec:ability.steps()){
                 evidence|=switch(spec.type()){
-                    case PROJECTILE,FORMATION,CHAIN,KINETIC_RELEASE,AREA_ATTACK -> target.getHealth()<beforeTarget;
+                    case PROJECTILE,CHAIN,KINETIC_RELEASE,AREA_ATTACK -> target.getHealth()<beforeTarget;
+                    case FORMATION -> spec.text("behavior","").equals("arsenal_recall")
+                            ?!h.getLevel().getEntitiesOfClass(PowerArmamentEntity.class,actor.getBoundingBox().inflate(64),f->f.ownedBy(actor)&&f.recalls()>0).isEmpty()
+                            :spec.text("behavior","").equals("armament")&&java.util.Set.of("guard","parry","escort","citadel").contains(spec.text("mode",""))
+                                ?!h.getLevel().getEntitiesOfClass(PowerArmamentEntity.class,actor.getBoundingBox().inflate(64),f->f.ownedBy(actor)&&f.interceptions()>0).isEmpty()
+                                :target.getHealth()<beforeTarget;
                     case BEAM -> spec.text("behavior","offense").equals("shield")
                             ?!h.getLevel().getEntitiesOfClass(PowerFormationEntity.class,actor.getBoundingBox().inflate(24),f->f.ownedBy(actor)&&f.interceptions()>0).isEmpty()
                             :target.getHealth()<beforeTarget;

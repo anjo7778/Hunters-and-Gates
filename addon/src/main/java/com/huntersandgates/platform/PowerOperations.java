@@ -142,7 +142,9 @@ public final class PowerOperations {
         boolean supported=(spec.type()==PowerCatalog.Operator.CONTROL||spec.type()==PowerCatalog.Operator.DOMAIN||spec.type()==PowerCatalog.Operator.AREA_ATTACK
                 ||spec.type()==PowerCatalog.Operator.BONE_FIELD&&Set.of("prison","wall").contains(spec.text("bone_pattern","")))&&spec.text("mode","").equals(mode)
                 ||spec.type()==PowerCatalog.Operator.COPY&&spec.text("mode","").equals("steal")&&mode.equals("suppress")
-                ||spec.type()==PowerCatalog.Operator.DOMAIN&&spec.text("mode","").equals("judgment")&&mode.equals("blue_soul");
+                ||spec.type()==PowerCatalog.Operator.DOMAIN&&spec.text("mode","").equals("judgment")&&mode.equals("blue_soul")
+                ||spec.type()==PowerCatalog.Operator.FORMATION&&spec.text("behavior","").equals("armament")
+                    &&spec.text("mode","").equals("pinning")&&mode.equals("root");
         double range=spec.type()==PowerCatalog.Operator.DOMAIN||spec.type()==PowerCatalog.Operator.AREA_ATTACK?spec.number("radius",5):spec.number("range",16);
         if(!supported||ticks>spec.integer("duration_ticks",100)||owner.distanceToSqr(target)>range*range||!PowerCombat.hasLoadedLineOfSight(owner,target))return;
         var storage=mode.equals("karma")?RETRIBUTIONS:CONTROLS;
@@ -422,6 +424,12 @@ public final class PowerOperations {
                 for(int y=0;y<=3&&!returned;y++)for(int x=-2;x<=2&&!returned;x++)for(int z=-2;z<=2&&!returned;z++)returned=PowerTargets.safeTeleport(actor,state.origin.add(x,y,z));
             }
         }
+    }
+    /** Release one blade's pin without clearing another target's binding or another source. */
+    public static void releaseControl(LivingEntity owner,LivingEntity target,PowerEngine.StepLease lease){
+        if(owner==null||target==null||lease==null||owner.level().isClientSide)return;
+        var control=CONTROLS.get(target);
+        if(control!=null&&control.owner==owner&&control.lease==lease&&CONTROLS.remove(target,control))restore(target,control);
     }
     public static void releaseControls(LivingEntity owner,PowerEngine.StepLease lease){
         if(owner==null||lease==null||owner.level().isClientSide)return;

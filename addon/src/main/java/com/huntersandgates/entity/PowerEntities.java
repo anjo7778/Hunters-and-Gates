@@ -14,6 +14,9 @@ public final class PowerEntities {
                     .sized(.4f, .4f).clientTrackingRange(8).updateInterval(1).noSave().noSummon()
                     .build(HuntersGates.ID + ":power_construct"));
     private PowerEntities() {}
+    public static final DeferredHolder<EntityType<?>,EntityType<PowerArmamentEntity>> ARMAMENT=TYPES.register(
+            "armament_controller",()->EntityType.Builder.<PowerArmamentEntity>of(PowerArmamentEntity::new,MobCategory.MISC)
+            .sized(.1f,.1f).clientTrackingRange(10).updateInterval(2).noSave().noSummon().build(HuntersGates.ID+":armament_controller"));
     public static final DeferredHolder<EntityType<?>,EntityType<PowerFieldEntity>> FIELD=TYPES.register(
             "power_field",()->EntityType.Builder.<PowerFieldEntity>of(PowerFieldEntity::new,MobCategory.MISC)
             .sized(.1f,.1f).clientTrackingRange(10).updateInterval(2).noSave().noSummon().build(HuntersGates.ID+":power_field"));

@@ -239,6 +239,23 @@ the existing bounded country/growth reconciliation before measuring its full
 1,200 active ticks. Packaging admits the exact reviewed animated-animal CC0
 notice while retaining the strict production archive allowlist.
 
+## Arsenal checkpoint before parallel authoring
+
+Eleven additional Arsenal techniques register a conserved weapon allocation,
+finite guards and counters, paid Dominion, exact pin release and Recall,
+escorts and manual formations through 64. Original IDs/native names remain.
+The checkpoint passes 148 JVM, 343 native Minecraft and 112 repository checks
+(one existing platform skip), including seven dedicated Arsenal cases and the
+full 277-skill player/NPC matrix. A client run was interrupted before it reached
+the Arsenal additions. Its partial frames are not rendered/performance
+acceptance; those gates remain pending for the reconciled READY baseline.
+
+The Summons and weapons lane inherits this checkpoint, Divine Dogs/Round Deer,
+their licensed assets and outstanding tests. The Elemental lane inherits the
+verified Fire expansion. Gravity and Authority research drafts remain outside
+the runtime baseline until individually reviewed; no incomplete mechanic is
+silently promoted as ready content.
+
 ## Unfinished acceptance
 
 The expanded movesets, unique mechanical

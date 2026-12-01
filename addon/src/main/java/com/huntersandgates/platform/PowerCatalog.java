@@ -125,7 +125,20 @@ public final class PowerCatalog {
                     double radius=params.getOrDefault("radius",new JsonPrimitive(1.6)).getAsDouble();if(radius<.5||radius>4)throw new IllegalArgumentException("Field cell radius exceeds its collision budget");
                 }
                 if(type==Operator.FIELD_ACTION&&(!family.equals("fire")||!Set.of("kindle","warmth_transfer").contains(params.getOrDefault("mode",new JsonPrimitive("")).getAsString())))throw new IllegalArgumentException("Unreviewed field action");
-                if(params.containsKey("node_count")&&type!=Operator.FIELD){
+                boolean armament=type==Operator.FORMATION&&params.getOrDefault("behavior",new JsonPrimitive("")).getAsString().equals("armament");
+                boolean recall=type==Operator.FORMATION&&params.getOrDefault("behavior",new JsonPrimitive("")).getAsString().equals("arsenal_recall");
+                if(armament||recall){
+                    if(!family.equals("spirit_arsenal"))throw new IllegalArgumentException("Projected arsenal mechanics require their acquired family");
+                    if(recall&&params.size()!=1)throw new IllegalArgumentException("Recall cannot allocate or refund projections");
+                    if(armament){
+                        if(!params.containsKey("node_count"))throw new IllegalArgumentException("Armament requires a conserved bounded allocation");
+                        com.huntersandgates.formation.FormationLayout.Shape.valueOf(params.getOrDefault("formation",new JsonPrimitive("orbit")).getAsString().toUpperCase(Locale.ROOT));
+                        String mode=params.getOrDefault("mode",new JsonPrimitive("volley")).getAsString();
+                        if(!Set.of("guard","volley","pinning","parry","escort","citadel","dominion").contains(mode))throw new IllegalArgumentException("Unknown armament role");
+                        if(mode.equals("dominion")&&params.get("node_count").getAsInt()>16)throw new IllegalArgumentException("Persistent weapons have a separate sixteen-blade budget");
+                    }
+                }
+                if(params.containsKey("node_count")&&type!=Operator.FIELD&&!armament){
                     if(type!=Operator.BEAM&&type!=Operator.BONE_FIELD)throw new IllegalArgumentException("Formation requires a shared controller");
                     if(type==Operator.BONE_FIELD){
                         if(!family.equals("sans"))throw new IllegalArgumentException("Bone fields require the reviewed Sans model and rules");
@@ -140,7 +153,7 @@ public final class PowerCatalog {
                     if(behavior.equals("absolute_judgment")&&(!family.equals("sans")||type!=Operator.BEAM||params.get("node_count").getAsInt()>16))
                         throw new IllegalArgumentException("Coordinated autonomy requires reviewed Sans mechanics and a separate sixteen-node limit");
                 }
-                if(params.containsKey("behavior")&&!params.containsKey("node_count"))throw new IllegalArgumentException("Formation behavior requires a shared controller");
+                if(params.containsKey("behavior")&&!params.containsKey("node_count")&&!recall)throw new IllegalArgumentException("Formation behavior requires a shared controller");
                 if(type==Operator.BONE_FIELD&&!params.containsKey("node_count")||params.containsKey("bone_pattern")&&type!=Operator.BONE_FIELD)throw new IllegalArgumentException("Bone field requires a bounded node allocation");
                 if(params.containsKey("model")&&(type!=Operator.SUMMON||!Set.of("wolf","stag").contains(params.get("model").getAsString())
                         ||!params.getOrDefault("entity",new JsonPrimitive("")).getAsString().equals("huntersgates:power_summon")))throw new IllegalArgumentException("Creature model requires a reviewed leased summon");

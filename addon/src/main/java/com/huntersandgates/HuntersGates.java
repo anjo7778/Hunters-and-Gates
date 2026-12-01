@@ -35,6 +35,7 @@ public final class HuntersGates {
         NeoForge.EVENT_BUS.register(PowerCombat.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.entity.PowerFormationEntity.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.entity.PowerFieldEntity.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.entity.PowerArmamentEntity.class);
         NeoForge.EVENT_BUS.register(PowerCommands.class);
         NeoForge.EVENT_BUS.register(AppearanceCommands.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.platform.PowerRuntime.class);

@@ -17,6 +17,7 @@ public final class PowerClient {
         event.registerEntityRenderer(PowerEntities.CONSTRUCT.get(), PowerConstructRenderer::new);
         event.registerEntityRenderer(PowerEntities.FORMATION.get(),PowerFormationRenderer::new);
         event.registerEntityRenderer(PowerEntities.FIELD.get(),PowerFieldRenderer::new);
+        event.registerEntityRenderer(PowerEntities.ARMAMENT.get(),PowerArmamentRenderer::new);
         event.registerEntityRenderer(PowerEntities.SUMMON.get(),CreatureRenderer::new);
         event.registerEntityRenderer(PowerEntities.EFFECT.get(),PowerEffectRenderer::new);
         event.registerEntityRenderer(PowerEntities.DECOY.get(),PowerDecoyRenderer::new);

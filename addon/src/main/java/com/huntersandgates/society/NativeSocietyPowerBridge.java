@@ -367,12 +367,22 @@ public final class NativeSocietyPowerBridge {
     private static boolean useful(HunterEntity hunter, PowerCatalog.Ability ability) {
         if(ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.SUMMON&&s.text("mode","").equals("healer"))
                 &&com.huntersandgates.platform.PowerTargets.allies(hunter,6).stream().noneMatch(a->a.getHealth()<a.getMaxHealth()*.9))return false;
+        for(var step:ability.steps())if(step.type()==PowerCatalog.Operator.FORMATION){
+            if(step.text("behavior","").equals("arsenal_recall")&&hunter.level().getEntitiesOfClass(
+                    com.huntersandgates.entity.PowerArmamentEntity.class,hunter.getBoundingBox().inflate(64),
+                    f->f.ownedBy(hunter)&&f.recalls()==0).isEmpty())return false;
+            if(step.text("behavior","").equals("armament")&&java.util.Set.of("guard","parry","citadel").contains(step.text("mode",""))
+                    &&hunter.distanceToSqr(hunter.getTarget())>64
+                    &&hunter.level().getEntitiesOfClass(net.minecraft.world.entity.projectile.Projectile.class,hunter.getBoundingBox().inflate(8),
+                        p->p.getOwner()instanceof LivingEntity owner&&validTarget(hunter,owner)).isEmpty())return false;
+        }
         double distance = hunter.distanceTo(hunter.getTarget());
         double dashReach=0;
         for (PowerCatalog.Step step : ability.steps()) {
             double range = switch (step.type()) {
-                case PROJECTILE, FORMATION -> Math.min(32,
-                        step.number("speed", 1) * step.number("lifetime", 60));
+                case PROJECTILE -> Math.min(32,step.number("speed",1)*step.number("lifetime",60));
+                case FORMATION -> step.text("behavior","").equals("armament")?step.number("range",24)
+                        :Math.min(32,step.number("speed",1)*step.number("lifetime",60));
                 case BEAM -> step.number("range", 24);
                 case CHAIN -> step.number("range", 18);
                 case KINETIC_RELEASE -> step.number("range", 5.5);

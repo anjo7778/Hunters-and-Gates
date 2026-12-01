@@ -36,6 +36,7 @@ import com.huntersandgates.platform.*;
 import com.huntersandgates.entity.PowerEffectEntity;
 import com.huntersandgates.entity.PowerFormationEntity;
 import com.huntersandgates.entity.PowerFieldEntity;
+import com.huntersandgates.entity.PowerArmamentEntity;
 import com.huntersandgates.entity.PowerDecoyEntity;
 import com.huntersandgates.client.PowerEffectRenderer;
 import com.huntersandgates.client.settings.PowerSettingsClient;
@@ -168,6 +169,7 @@ public final class RenderedClientSmoke {
     private int frameConstructAge;
     private int frameFormationNodes,frameFormationFiring,frameFormationBones;
     private int frameFieldCells,frameFieldActive;private float frameFieldHeight;
+    private int frameArmamentBlades,frameArmamentFlying,frameArmamentGuards;private UUID frameArmamentId;
     private int frameNpcConstructAge;
     private float frameNpcBeamLength;
     private UUID frameNpcWaveId;
@@ -1036,6 +1038,11 @@ public final class RenderedClientSmoke {
                 var tool=new ItemStack(Items.IRON_SWORD);tool.setDamageValue(100);p.setItemInHand(InteractionHand.MAIN_HAND,tool);p.containerMenu.broadcastChanges();
                 if(skill.steps().stream().anyMatch(s->s.integer("cleanse",0)>0))p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON,200));
                 spawnTarget(p,5);target(p).setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));
+                if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("armament")&&s.text("mode","").equals("parry")))target(p).setPos(.5,81,12);
+                if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("arsenal_recall"))){
+                    refill(p);AbilityCooldowns.clear(p,"huntersgates","arsenal_citadel");
+                    net.solocraft.api.skill.HunterAbilityRegistry.cast(p,ability("arsenal_citadel"));
+                }
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FIELD_ACTION&&s.text("mode","").equals("warmth_transfer"))){
                     refill(p);AbilityCooldowns.clear(p,"huntersgates","fire_crown_of_embers");
                     net.solocraft.api.skill.HunterAbilityRegistry.cast(p,ability("fire_crown_of_embers"));
@@ -1058,11 +1065,13 @@ public final class RenderedClientSmoke {
             serverAwait("gallery native action ready "+id,p->!com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(p)&&PowerEvolution.canUse(p,skill));
             if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FIELD_ACTION&&s.text("mode","").equals("warmth_transfer")))
                 serverAwait("gallery actual owned warm zone charged "+id,p->p.serverLevel().getEntitiesOfClass(PowerFieldEntity.class,p.getBoundingBox().inflate(32),f->f.ownedBy(p)).stream().anyMatch(f->f.cells().stream().anyMatch(c->c.age()>=0&&c.role()==PowerFieldEntity.EMBER)));
+            if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("arsenal_recall")))
+                serverAwait("gallery actual owned blades ready for recall "+id,p->p.serverLevel().getEntitiesOfClass(PowerArmamentEntity.class,p.getBoundingBox().inflate(64),f->f.ownedBy(p)).stream().anyMatch(f->f.visualAge()>=f.chargeTicks()));
             action("gallery arm "+id,()->{
                 mc.gui.clear();mc.gui.getChat().clearMessages(false);mc.gui.setOverlayMessage(Component.empty(),false);FamilyRenderAudit.reset(id);
                 int kind=skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BONE_FIELD)?PowerConstructEntity.BONE
                         :skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.PROJECTILE)?(skill.family().equals("sans")?PowerConstructEntity.BONE:PowerConstructEntity.SPELL)
-                        :skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION)?PowerConstructEntity.SWORD
+                        :skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&!Set.of("armament","arsenal_recall").contains(s.text("behavior","")))?PowerConstructEntity.SWORD
                         :skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BEAM)?(skill.family().equals("sans")?PowerConstructEntity.BLASTER:PowerConstructEntity.SPELL_BEAM):-1;
                 beginCapture("family_"+id,kind);captureSource=id;captureAfterFrames=worldFrames+(kind<0?3:0);
                 if(kind==PowerConstructEntity.SPELL||kind==PowerConstructEntity.BONE)captureMinimumAge=2;
@@ -1080,6 +1089,17 @@ public final class RenderedClientSmoke {
                             "reserve_percent",controls.reservePercent(),"expected_nodes",plan.size(),"expected_firing",plan.stream().filter(r->r==com.huntersandgates.formation.JudgmentAllocation.Role.BLASTER).count(),
                             "expected_bones",plan.stream().filter(r->r==com.huntersandgates.formation.JudgmentAllocation.Role.BONE).count()));
                 }
+                var armament=skill.steps().stream().filter(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("armament")).findFirst();
+                if(armament.isPresent()){
+                    int expected=armament.get().integer("node_count",1);
+                    if(armament.get().text("mode","").equals("dominion"))expected=Math.min(expected,com.huntersandgates.progression.PowerPreferences.controls(p,skill.family()).orElseThrow().maximumConstructs());
+                    evidence.put("expected_armament_blades",expected);
+                }
+                if(skill.steps().stream().anyMatch(s->s.text("behavior","").equals("arsenal_recall"))){
+                    var recalled=p.serverLevel().getEntitiesOfClass(PowerArmamentEntity.class,p.getBoundingBox().inflate(64),f->f.ownedBy(p)&&f.recalls()==1);
+                    check(recalled.size()==1,"Recall must rearrange one actual owned allocation");evidence.put("recalled_controller_uuid",recalled.getFirst().getUUID().toString());
+                    evidence.put("recalled_blades",recalled.getFirst().nodeCount());
+                }
                 galleryGameplay.put(id,evidence);
                 check(HunterMana.current(p)<galleryMana,"Native gallery cast had no gameplay effect: "+id+" "+evidence);
                 galleryCasts.add(id);return true;
@@ -1090,9 +1110,18 @@ public final class RenderedClientSmoke {
                 action("gallery active field arm "+id,()->{beginCapture("active_"+id,-1);captureSource=id;});
                 waitFor("gallery actual active field "+id,()->screenshots.containsKey("active_"+id));
             }
-            if(skill.steps().stream().anyMatch(s->!s.text("behavior","offense").equals("offense")||s.type()==PowerCatalog.Operator.FIELD&&s.text("mode","").equals("firebreak"))){
+            if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("armament")&&!Set.of("guard","parry","escort","citadel").contains(s.text("mode","")))){
+                action("gallery weapon flight arm "+id,()->{beginCapture("flight_"+id,-1);captureSource=id;});
+                waitFor("gallery actual weapon flight "+id,()->screenshots.containsKey("flight_"+id));
+            }
+            if(skill.steps().stream().anyMatch(s->Set.of("shield","counter","absolute_judgment").contains(s.text("behavior",""))
+                    ||s.type()==PowerCatalog.Operator.FIELD&&s.text("mode","").equals("firebreak")
+                    ||s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("armament")&&Set.of("guard","parry","escort","citadel","dominion").contains(s.text("mode","")))){
                 serverAwait("gallery defensive charge ready "+id,p->p.serverLevel().getEntitiesOfClass(PowerFormationEntity.class,p.getBoundingBox().inflate(32),f->f.ownedBy(p)&&f.sourceAbility().equals(id))
-                        .stream().anyMatch(f->f.visualAge()>=f.chargeTicks())||p.serverLevel().getEntitiesOfClass(PowerFieldEntity.class,p.getBoundingBox().inflate(32),f->f.ownedBy(p)&&f.sourceAbility().equals(id)).stream().anyMatch(f->f.cells().stream().anyMatch(c->c.age()>=0)));
+                        .stream().anyMatch(f->f.visualAge()>=f.chargeTicks())||p.serverLevel().getEntitiesOfClass(PowerFieldEntity.class,p.getBoundingBox().inflate(32),f->f.ownedBy(p)&&f.sourceAbility().equals(id)).stream().anyMatch(f->f.cells().stream().anyMatch(c->c.age()>=0))
+                        ||p.serverLevel().getEntitiesOfClass(PowerArmamentEntity.class,p.getBoundingBox().inflate(64),f->f.ownedBy(p)&&f.sourceAbility().equals(id)).stream().anyMatch(f->f.visualAge()>=f.chargeTicks()));
+                if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("armament")&&s.text("mode","").equals("parry")))
+                    action("gallery counter flight arm "+id,()->{beginCapture("flight_"+id,-1);captureSource=id;captureAfterFrames=worldFrames;});
                 serverAction("gallery real hostile defensive projectile "+id,p->{
                     var incoming=new net.minecraft.world.entity.projectile.Arrow(EntityType.ARROW,p.serverLevel());incoming.setOwner(target(p));incoming.setNoGravity(true);
                     var direction=target(p).getEyePosition().subtract(p.getEyePosition()).normalize();incoming.setPos(p.getEyePosition().add(direction.scale(3)));incoming.setDeltaMovement(direction.scale(-1));
@@ -1101,12 +1130,15 @@ public final class RenderedClientSmoke {
                 serverAwait("gallery actual defensive interception "+id,p->{
                     var formation=p.serverLevel().getEntitiesOfClass(PowerFormationEntity.class,p.getBoundingBox().inflate(32),f->f.ownedBy(p)&&f.sourceAbility().equals(id)).stream().findFirst().orElse(null);
                     var field=p.serverLevel().getEntitiesOfClass(PowerFieldEntity.class,p.getBoundingBox().inflate(32),f->f.ownedBy(p)&&f.sourceAbility().equals(id)).stream().findFirst().orElse(null);
-                    int interceptions=formation!=null?formation.interceptions():field!=null?field.interceptions():0;
+                    var armament=p.serverLevel().getEntitiesOfClass(PowerArmamentEntity.class,p.getBoundingBox().inflate(64),f->f.ownedBy(p)&&f.sourceAbility().equals(id)).stream().findFirst().orElse(null);
+                    int interceptions=formation!=null?formation.interceptions():field!=null?field.interceptions():armament!=null?armament.interceptions():0;
                     if(interceptions<1)return false;
                     var prior=galleryGameplay.get(id);check(prior instanceof Map<?,?>,"Missing native defensive cast receipt");
                     var receipt=new LinkedHashMap<String,Object>();((Map<?,?>)prior).forEach((key,value)->receipt.put(key.toString(),value));
                     receipt.put("real_hostile_interceptions",interceptions);galleryGameplay.put(id,receipt);return true;
                 });
+                if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("armament")&&s.text("mode","").equals("parry")))
+                    waitFor("gallery real counter blade flight "+id,()->screenshots.containsKey("flight_"+id));
             }
             if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BEAM)){
                 action("gallery beam arm "+id,()->{beginCapture("firing_"+id,skill.family().equals("sans")?PowerConstructEntity.BLASTER:PowerConstructEntity.SPELL_BEAM);captureSource=id;captureMinimumAge=skill.steps().stream().filter(s->s.type()==PowerCatalog.Operator.BEAM).findFirst().orElseThrow().integer("charge_ticks",16);});
@@ -1897,6 +1929,7 @@ public final class RenderedClientSmoke {
         frameConstructAge = 0;
         frameFormationNodes=frameFormationFiring=frameFormationBones=0;
         frameFieldCells=frameFieldActive=0;frameFieldHeight=0;
+        frameArmamentBlades=frameArmamentFlying=frameArmamentGuards=0;frameArmamentId=null;
         frameNpcConstructAge = 0;
         frameNpcBeamLength = 0;
         frameNpcWaveId = null;
@@ -1926,6 +1959,14 @@ public final class RenderedClientSmoke {
                 var skill=PowerCatalog.get().abilities().get(captureSource);
                 String type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString();
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.SUMMON&&s.text("entity","").equals(type)))galleryNativeModels.computeIfAbsent(captureSource,k->new HashSet<>()).add(type);
+            }
+            if(entity instanceof PowerArmamentEntity armament&&captureSource!=null
+                    &&(armament.sourceAbility().equals(captureSource)||captureSource.equals("arsenal_recall")&&armament.visualOwner().orElse(new UUID(0,0)).equals(mc.player.getUUID()))
+                    &&event.getFrustum().isVisible(armament.getBoundingBoxForCulling())){
+                check(mc.getEntityRenderDispatcher().getRenderer(armament)instanceof com.huntersandgates.client.PowerArmamentRenderer,"Armament is missing its production renderer");
+                frameArmamentId=armament.getUUID();frameArmamentBlades=(int)armament.blades().stream().filter(b->b.role()!=PowerArmamentEntity.SPENT).count();
+                frameArmamentFlying=(int)armament.blades().stream().filter(b->b.role()==PowerArmamentEntity.FLYING).count();
+                frameArmamentGuards=(int)armament.blades().stream().filter(b->b.role()==PowerArmamentEntity.GUARD).count();
             }
             if(entity instanceof PowerFieldEntity field&&field.sourceAbility().equals(captureSource)&&event.getFrustum().isVisible(field.getBoundingBoxForCulling())){
                 check(mc.getEntityRenderDispatcher().getRenderer(field)instanceof com.huntersandgates.client.PowerFieldRenderer,"Field is missing its production renderer");
@@ -2173,7 +2214,7 @@ public final class RenderedClientSmoke {
                 .anyMatch(s->s.type()==PowerCatalog.Operator.CONTROL&&Set.of("blue_soul","soul_slam","gravity_reverse","soul_lock","karma").contains(s.text("mode","")))
                 &&!FamilyRenderAudit.inFrame(captureSource,"mechanical_soul_state"))return;
         if(captureSource!=null){
-            var formation=PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()!=PowerCatalog.Operator.FIELD&&s.integer("node_count",0)>0).findFirst();
+            var formation=PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()!=PowerCatalog.Operator.FIELD&&!s.text("behavior","").equals("armament")&&s.integer("node_count",0)>0).findFirst();
             if(formation.isPresent()){
                 if(formation.get().text("behavior","").equals("absolute_judgment")){
                     var receipt=galleryGameplay.get(captureSource);
@@ -2189,6 +2230,16 @@ public final class RenderedClientSmoke {
             var field=PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.FIELD).findFirst();
             if(field.isPresent()&&(frameFieldCells!=field.get().integer("node_count",0)||Math.abs(frameFieldHeight-field.get().number("height",3))>.001
                     ||captureName.startsWith("active_")&&(frameFieldActive<1||!FamilyRenderAudit.inFrame(captureSource,"active_field_cells_"+frameFieldActive))))return;
+        }
+        if(captureSource!=null){
+            var armament=PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("armament")).findFirst();
+            if(armament.isPresent()){
+                var receipt=galleryGameplay.get(captureSource);
+                if(!(receipt instanceof Map<?,?> details)||!(details.get("expected_armament_blades")instanceof Number expected))return;
+                if(captureName.startsWith("family_")&&frameArmamentBlades!=expected.intValue())return;
+                if(captureName.startsWith("flight_")&&(frameArmamentFlying<1||!FamilyRenderAudit.inFrame(captureSource,"armament_flying_"+frameArmamentFlying)))return;
+            }
+            if(captureSource.equals("arsenal_recall")&&(frameArmamentId==null||frameArmamentBlades<1))return;
         }
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.parameters().containsKey("scale")).anyMatch(s->Math.abs(mc.player.getAttributeValue(Attributes.SCALE)-galleryBaseScale*s.number("scale",1))>.01))return;
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity",""))))return;
@@ -2442,6 +2493,7 @@ public final class RenderedClientSmoke {
                 capture.put("client_actor_scale",mc.player==null?1:mc.player.getAttributeValue(Attributes.SCALE));
                 if(frameFormationNodes>0){capture.put("formation_nodes",frameFormationNodes);capture.put("formation_firing_nodes",frameFormationFiring);capture.put("formation_bone_nodes",frameFormationBones);}
                 if(frameFieldCells>0){capture.put("field_cells",frameFieldCells);capture.put("active_field_cells",frameFieldActive);capture.put("field_height",frameFieldHeight);}
+                if(frameArmamentId!=null){capture.put("armament_controller_uuid",frameArmamentId.toString());capture.put("armament_blades",frameArmamentBlades);capture.put("armament_flying",frameArmamentFlying);capture.put("armament_guards",frameArmamentGuards);}
                 capture.put("viewpoint", captureKind==NATIVE_LOOT_CAPTURE?"test-only close first-person item view; reward unchanged":guiCapture ? "native world settings screen" : appearanceCapture ? "native appearance screen" : inspectionCapture ? "read-only gate inspection fixture" : equipmentCapture ? "equipment sample gallery" : captureKind >= 0 || captureSource!=null || captureKind == KINETIC_EFFECT_CAPTURE
                         ? "test-only oblique viewport; player aim unchanged" : "normal third-person");
                 capture.put("sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png")))));

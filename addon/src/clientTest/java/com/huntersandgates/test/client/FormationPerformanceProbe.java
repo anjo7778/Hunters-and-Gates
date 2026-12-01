@@ -20,7 +20,9 @@ public final class FormationPerformanceProbe {
     static{
         var cases=new LinkedHashMap<String,Integer>();cases.put("gaster_blaster",1);cases.put("sans_quad_blasters",4);
         cases.put("sans_blaster_barrage",8);cases.put("sans_blaster_formation",16);cases.put("sans_blaster_wall",24);
-        cases.put("sans_blaster_tunnel",32);cases.put("sans_judgment_rain",64);CASES=Collections.unmodifiableMap(cases);
+        cases.put("sans_blaster_tunnel",32);cases.put("sans_judgment_rain",64);
+        cases.put("arsenal_blade_guard",4);cases.put("arsenal_guided_volley",8);cases.put("arsenal_infinite_blade_dominion",16);
+        cases.put("arsenal_thousandfold_phalanx",32);cases.put("arsenal_skyfall",64);CASES=Collections.unmodifiableMap(cases);
     }
     private static final Map<String,Object> RESULTS=new LinkedHashMap<>();
     private static volatile Sample active;
@@ -34,11 +36,15 @@ public final class FormationPerformanceProbe {
     public static void begin(ServerPlayer actor,String id){
         if(active!=null||!CASES.containsKey(id))throw new AssertionError("A bounded benchmark must finish before the next case");
         PowerCombat.clear(actor);actor.serverLevel().getEntitiesOfClass(Husk.class,actor.getBoundingBox().inflate(96)).forEach(Husk::discard);
-        PowerProfiles.assignForTest(actor,PowerFamily.SANS);var p=PowerProgression.get(actor).orElseThrow();var old=p.families().get("sans");
-        var next=p.progress("sans",old.preserveLegacy(com.huntersandgates.policy.PowerMastery.TRANSCENDENT,old.legacyAbilities()));
+        var definition=PowerCatalog.get().abilities().get(id);String family=definition.family();
+        PowerProfiles.assignForTest(actor,PowerFamily.fromId(family).orElseThrow());var p=PowerProgression.get(actor).orElseThrow();var old=p.families().get(family);
+        var next=p.progress(family,old.preserveLegacy(com.huntersandgates.policy.PowerMastery.TRANSCENDENT,old.legacyAbilities()));
         if(!next.equals(p)&&!PowerProgression.updatePlayer(actor,p.revision(),next))throw new AssertionError("Cannot prepare existing family mastery");
+        if(family.equals("spirit_arsenal")){
+            p=PowerProgression.get(actor).orElseThrow();if(!PowerPreferences.configure(actor,p.revision(),family,AutomationControls.DEFAULT.limits(24,16,25)))throw new AssertionError("Cannot prepare explicit benchmark allocation");
+        }
         PowerProfiles.ensureAwakening(actor);actor.setNoGravity(true);actor.connection.teleport(.5,81,.5,0,0);
-        var enemy=EntityType.HUSK.create(actor.serverLevel());enemy.setPos(.5,81,7);enemy.setNoAi(true);enemy.setNoGravity(true);enemy.setPersistenceRequired();
+        var enemy=EntityType.HUSK.create(actor.serverLevel());enemy.setPos(.5,81,family.equals("spirit_arsenal")?20:7);enemy.setNoAi(true);enemy.setNoGravity(true);enemy.setPersistenceRequired();
         enemy.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);enemy.setHealth(1000);actor.serverLevel().addFreshEntity(enemy);targetId=enemy.getUUID();
         net.solocraft.util.CooldownManager.set(actor,"mana_refresh",12000);active=new Sample(id,CASES.get(id),actor);cast(actor,active);
     }
@@ -60,7 +66,9 @@ public final class FormationPerformanceProbe {
             if(sample.frames.size()<15||sample.firingFrames.size()<5||sample.maxVisible!=sample.expected||sample.maxFiring!=sample.expected)
                 throw new AssertionError("Insufficient real visible/firing performance samples: "+sample.id+" frames="+sample.frames.size()+" firing="+sample.firingFrames.size()+" max="+sample.maxVisible+"/"+sample.maxFiring);
             var result=new LinkedHashMap<String,Object>();result.put("visible_capacity",sample.expected);result.put("production_casts",sample.casts);result.put("native_mana_spent",sample.spent);
-            result.put("max_visible",sample.maxVisible);result.put("max_firing",sample.maxFiring);result.put("frame_ms",stats(sample.frames));result.put("firing_frame_ms",stats(sample.firingFrames));result.put("server_tick_ms",stats(sample.ticks));
+            boolean weapons=PowerCatalog.get().abilities().get(sample.id).family().equals("spirit_arsenal");
+            result.put("max_visible",sample.maxVisible);result.put(weapons?"max_active":"max_firing",sample.maxFiring);result.put("frame_ms",stats(sample.frames));result.put(weapons?"active_frame_ms":"firing_frame_ms",stats(sample.firingFrames));result.put("server_tick_ms",stats(sample.ticks));
+            if(weapons){result.put("presentation","licensed_projected_weapons");result.put("activity_mode",sample.id.equals("arsenal_blade_guard")?"guard":sample.id.equals("arsenal_infinite_blade_dominion")?"mixed":"flight");}
             result.put("heap_before_bytes",sample.heapBefore);result.put("heap_after_bytes",usedMemory());result.put("heap_max_bytes",Runtime.getRuntime().maxMemory());
             result.put("duration_ticks",actor.level().getGameTime()-sample.start);result.put("controller_leaks",PowerCombat.activeConstructs(actor));
             result.put("frame_cap",120);result.put("scope","Warm-cache repeated native production casts; real frames include integrated server contention. Heap values include normal GC variation; no forced collection.");
@@ -74,6 +82,10 @@ public final class FormationPerformanceProbe {
         for(var entity:mc.level.entitiesForRendering()){
             if(entity instanceof PowerFormationEntity f&&f.sourceAbility().equals(sample.id)&&f.visualOwner().orElse(new UUID(0,0)).equals(sample.owner)&&event.getFrustum().isVisible(f.getBoundingBoxForCulling())){
                 visible+=(int)f.visualNodes().stream().filter(PowerFormationEntity.Node::enabled).count();firing+=f.firingNodes();
+            }else if(entity instanceof PowerArmamentEntity a&&a.sourceAbility().equals(sample.id)&&a.visualOwner().orElse(new UUID(0,0)).equals(sample.owner)
+                    &&event.getFrustum().isVisible(a.getBoundingBoxForCulling())&&com.huntersandgates.client.FamilyRenderAudit.inFrame(sample.id)){
+                visible+=(int)a.blades().stream().filter(b->b.role()!=PowerArmamentEntity.SPENT).count();
+                if(a.visualAge()>=a.chargeTicks())firing+=(int)a.blades().stream().filter(b->b.role()==PowerArmamentEntity.FLYING||b.role()==PowerArmamentEntity.GUARD||b.role()==PowerArmamentEntity.PINNED||b.role()==PowerArmamentEntity.RETURNING).count();
             }else if(entity instanceof PowerConstructEntity c&&c.sourceAbility().equals(sample.id)&&c.visualOwner().orElse(new UUID(0,0)).equals(sample.owner)&&event.getFrustum().isVisible(c.getBoundingBoxForCulling())){
                 visible++;if(c.beamLength()>0)firing++;
             }

@@ -2,6 +2,7 @@ package com.huntersandgates.command;
 
 import com.huntersandgates.entity.PowerFormationEntity;
 import com.huntersandgates.entity.PowerFieldEntity;
+import com.huntersandgates.entity.PowerArmamentEntity;
 import com.huntersandgates.progression.*;
 import com.mojang.brigadier.arguments.*;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -38,7 +39,9 @@ final class PowerControlCommands {
                     e->e.ownedBy(actor)&&e.family().equals(id)&&e.isAutonomous());controllers.forEach(PowerFormationEntity::discard);
             var fields=actor.serverLevel().getEntitiesOfClass(PowerFieldEntity.class,actor.getBoundingBox().inflate(128),
                     e->e.ownedBy(actor)&&e.family().equals(id)&&e.mode().equals("primordial"));fields.forEach(PowerFieldEntity::discard);
-            int count=controllers.size()+fields.size();
+            var armaments=actor.serverLevel().getEntitiesOfClass(PowerArmamentEntity.class,actor.getBoundingBox().inflate(128),
+                    e->e.ownedBy(actor)&&e.family().equals(id)&&e.autonomous());armaments.forEach(PowerArmamentEntity::discard);
+            int count=controllers.size()+fields.size()+armaments.size();
             c.getSource().sendSuccess(()->Component.literal("Dismissed "+count+" autonomous controller(s)."),false);return count;
         });
         option.then(Commands.argument("value",StringArgumentType.word()).suggests((c,b)->{

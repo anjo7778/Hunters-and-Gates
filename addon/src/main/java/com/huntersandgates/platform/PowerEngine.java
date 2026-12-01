@@ -120,11 +120,14 @@ public final class PowerEngine {
     }
     private static boolean constructBudget(LivingEntity actor,PowerCatalog.Ability ability){
         int requested=ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.PROJECTILE||s.type()==PowerCatalog.Operator.FORMATION||s.type()==PowerCatalog.Operator.BEAM||s.type()==PowerCatalog.Operator.BONE_FIELD||s.type()==PowerCatalog.Operator.FIELD)
-                .mapToInt(s->s.type()==PowerCatalog.Operator.BEAM||s.type()==PowerCatalog.Operator.BONE_FIELD||s.type()==PowerCatalog.Operator.FIELD?1:s.integer("count",1)).sum();
+                .mapToInt(s->s.text("behavior","").equals("arsenal_recall")?0:
+                        s.type()==PowerCatalog.Operator.BEAM||s.type()==PowerCatalog.Operator.BONE_FIELD||s.type()==PowerCatalog.Operator.FIELD
+                        ||s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("armament")?1:s.integer("count",1)).sum();
         return requested==0||(PowerCombat.activeConstructs(actor)+requested<=12
                 &&actor.level().getEntitiesOfClass(PowerConstructEntity.class,actor.getBoundingBox().inflate(128)).size()
                     +actor.level().getEntitiesOfClass(com.huntersandgates.entity.PowerFormationEntity.class,actor.getBoundingBox().inflate(128)).size()
-                    +actor.level().getEntitiesOfClass(com.huntersandgates.entity.PowerFieldEntity.class,actor.getBoundingBox().inflate(128)).size()+requested<=256);
+                    +actor.level().getEntitiesOfClass(com.huntersandgates.entity.PowerFieldEntity.class,actor.getBoundingBox().inflate(128)).size()
+                    +actor.level().getEntitiesOfClass(com.huntersandgates.entity.PowerArmamentEntity.class,actor.getBoundingBox().inflate(128)).size()+requested<=256);
     }
     /** A captured starter technique runs only inside its admitted COPY action, under that action's lease. */
     public static boolean replay(LivingEntity caster,PowerCatalog.Ability source){
@@ -162,6 +165,8 @@ public final class PowerEngine {
         String abilityId=authorizationId(actor,id,step);
         return switch(step.type()) {
             case PROJECTILE,FORMATION -> {
+                if(step.type()==PowerCatalog.Operator.FORMATION&&Set.of("armament","arsenal_recall").contains(step.text("behavior","")))
+                    yield com.huntersandgates.entity.PowerArmamentEntity.activate(actor,abilityId,step);
                 if(aim.lengthSqr()<.001)yield false;
                 int count=step.integer("count",1);
                 int kind=step.type()==PowerCatalog.Operator.PROJECTILE?(family==PowerFamily.SANS||step.text("visual","").equals("sans_bone")?PowerConstructEntity.BONE:PowerConstructEntity.SPELL):PowerConstructEntity.SWORD;

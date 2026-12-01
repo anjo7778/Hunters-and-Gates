@@ -224,6 +224,18 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result['screenshots']['family_'+key]['licensed_creatures']=licensed
             self.result['family_render_audit'][key].extend(ability['family']+':licensed_creature_'+model for model in licensed)
             for step in ability['operators']:
+                if step['type']=='formation'and step.get('behavior')=='armament':
+                    expected=min(8,step['node_count'])if step.get('mode')=='dominion'else step['node_count']
+                    self.result['family_gameplay'][key]['expected_armament_blades']=expected
+                    for prefix in ('family_','flight_'):
+                        if prefix+key not in self.result['screenshots']:continue
+                        self.result['screenshots'][prefix+key].update({'armament_controller_uuid':'cccccccc-cccc-4ccc-8ccc-cccccccccccc',
+                            'armament_blades':expected,'armament_flying':expected if prefix=='flight_'else 0})
+                    self.result['family_render_audit'][key].extend([ability['family']+':armament_blades_'+str(expected),ability['family']+':armament_flying_'+str(expected)])
+                    if step.get('mode')in {'guard','parry','escort','citadel','dominion'}:self.result['family_gameplay'][key]['real_hostile_interceptions']=1
+                if step.get('behavior')=='arsenal_recall':
+                    self.result['family_gameplay'][key].update({'recalled_controller_uuid':'cccccccc-cccc-4ccc-8ccc-cccccccccccc','recalled_blades':32})
+                    self.result['screenshots']['family_'+key].update({'armament_controller_uuid':'cccccccc-cccc-4ccc-8ccc-cccccccccccc','armament_blades':32})
                 if step['type']=='domain'and step.get('mode')=='ash':
                     self.result['family_render_audit'][key].append(ability['family']+':ash_veil')
                 if step['type']=='field':
@@ -242,6 +254,8 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result['formation_performance']={key:{'visible_capacity':capacity,'max_visible':capacity,'max_firing':capacity,
             'production_casts':3,'controller_leaks':0,'native_mana_spent':100,'frame_ms':dict(metric),'firing_frame_ms':dict(metric),'server_tick_ms':dict(metric),
             'heap_max_bytes':4000000,'heap_before_bytes':1000000,'heap_after_bytes':1100000}for key,capacity in client.PERFORMANCE_CAPACITIES.items()}
+        for key,(capacity,mode)in client.ARMAMENT_PERFORMANCE.items():
+            self.result['formation_performance'][key].update({'max_active':capacity,'active_frame_ms':dict(metric),'presentation':'licensed_projected_weapons','activity_mode':mode})
         self.result["screenshots"]["npc_gaster_blaster"].update({"actor": "managed_native_npc",
             "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 24,
             "construct_uuid": self.result["npc_combat"]["construct_uuid"]})
@@ -678,6 +692,26 @@ class ClientEvidenceTests(unittest.TestCase):
     def test_partial_formation_render_is_not_full_capacity_evidence(self):
         self.result['screenshots']['firing_sans_judgment_rain']['formation_firing_nodes']=32;self.save()
         with self.assertRaisesRegex(ValueError,'every configured skull'):client.verify(self.evidence,'abc123')
+
+    def test_weapon_frames_require_full_geometry_and_the_same_controller_in_flight(self):
+        original=deepcopy(self.result)
+        for name,field,value in (('family_arsenal_skyfall','armament_blades',32),
+                                 ('flight_arsenal_guided_volley','armament_flying',0),
+                                 ('flight_arsenal_guided_volley','armament_controller_uuid','dddddddd-dddd-4ddd-8ddd-dddddddddddd')):
+            self.result=deepcopy(original);self.result['screenshots'][name][field]=value;self.save()
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,'Weapon'):client.verify(self.evidence,'abc123')
+
+    def test_weapon_performance_cannot_label_a_guard_as_firing_or_omit_an_allocation(self):
+        original=deepcopy(self.result)
+        for mutate in (lambda d:d['formation_performance']['arsenal_blade_guard'].update(activity_mode='flight'),
+                       lambda d:d['formation_performance']['arsenal_skyfall'].update(max_active=32),
+                       lambda d:d['formation_performance']['arsenal_infinite_blade_dominion'].pop('active_frame_ms')):
+            self.result=deepcopy(original);mutate(self.result);self.save()
+            with self.assertRaisesRegex(ValueError,'performance|Performance'):client.verify(self.evidence,'abc123')
+
+    def test_recall_requires_a_matching_rearranged_owned_allocation(self):
+        self.result['family_gameplay']['arsenal_recall']['recalled_controller_uuid']='dddddddd-dddd-4ddd-8ddd-dddddddddddd';self.save()
+        with self.assertRaisesRegex(ValueError,'Recall frame'):client.verify(self.evidence,'abc123')
 
     def test_field_height_accepts_network_quantization_but_rejects_a_wrong_column(self):
         key='fire_firebreak'

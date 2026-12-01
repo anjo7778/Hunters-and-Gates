@@ -73,13 +73,15 @@ public final class PowerCombat {
     public static void trackEffect(LivingEntity owner,com.huntersandgates.entity.PowerEffectEntity effect){state(owner).effects.add(effect);}
     public static void trackFormation(LivingEntity owner,com.huntersandgates.entity.PowerFormationEntity formation){state(owner).formations.add(formation);}
     public static void trackField(LivingEntity owner,com.huntersandgates.entity.PowerFieldEntity field){state(owner).fields.add(field);}
+    public static void trackArmament(LivingEntity owner,com.huntersandgates.entity.PowerArmamentEntity formation){state(owner).armaments.add(formation);}
     public static void trackDecoy(LivingEntity owner,com.huntersandgates.entity.PowerDecoyEntity decoy){state(owner).decoys.add(decoy);}
     public static int activeConstructs(LivingEntity owner){
         var constructs=state(owner).constructs;
         constructs.removeIf(Entity::isRemoved);
         var formations=state(owner).formations;formations.removeIf(Entity::isRemoved);
         var fields=state(owner).fields;fields.removeIf(Entity::isRemoved);
-        return (int)constructs.stream().filter(Entity::isAddedToLevel).count()+(int)formations.stream().filter(Entity::isAddedToLevel).count()+(int)fields.stream().filter(Entity::isAddedToLevel).count();
+        var armaments=state(owner).armaments;armaments.removeIf(Entity::isRemoved);
+        return (int)constructs.stream().filter(Entity::isAddedToLevel).count()+(int)formations.stream().filter(Entity::isAddedToLevel).count()+(int)fields.stream().filter(Entity::isAddedToLevel).count()+(int)armaments.stream().filter(Entity::isAddedToLevel).count();
     }
 
     public static boolean isCurrentSession(LivingEntity player, UUID session) {
@@ -421,7 +423,7 @@ public final class PowerCombat {
         com.huntersandgates.platform.PowerRuntime.clear(actor);
         if(actor instanceof ServerPlayer player)clearMantle(player);
         State state=STATES.remove(actor);
-        if(state!=null){List.copyOf(state.constructs).forEach(Entity::discard);List.copyOf(state.effects).forEach(Entity::discard);List.copyOf(state.formations).forEach(Entity::discard);List.copyOf(state.fields).forEach(Entity::discard);List.copyOf(state.decoys).forEach(Entity::discard);}
+        if(state!=null){List.copyOf(state.constructs).forEach(Entity::discard);List.copyOf(state.effects).forEach(Entity::discard);List.copyOf(state.formations).forEach(Entity::discard);List.copyOf(state.fields).forEach(Entity::discard);List.copyOf(state.armaments).forEach(Entity::discard);List.copyOf(state.decoys).forEach(Entity::discard);}
     }
 
     /** Called after a committed world-policy update; retain lower-stage effects from the same family. */
@@ -451,6 +453,7 @@ public final class PowerCombat {
         state.effects.removeIf(Entity::isRemoved);
         state.formations.removeIf(Entity::isRemoved);
         List.copyOf(state.fields).stream().filter(field->!canUseAbility(hunter,field.sourceAbility())).forEach(Entity::discard);state.fields.removeIf(Entity::isRemoved);
+        List.copyOf(state.armaments).stream().filter(formation->!canUseAbility(hunter,formation.sourceAbility())).forEach(Entity::discard);state.armaments.removeIf(Entity::isRemoved);
         List.copyOf(state.decoys).stream().filter(decoy -> !canUseAbility(hunter, decoy.sourceAbility()))
                 .forEach(Entity::discard);
         state.decoys.removeIf(Entity::isRemoved);
@@ -582,6 +585,7 @@ public final class PowerCombat {
         final java.util.Set<com.huntersandgates.entity.PowerEffectEntity> effects=java.util.Collections.newSetFromMap(new WeakHashMap<>());
         final java.util.Set<com.huntersandgates.entity.PowerFormationEntity> formations=java.util.Collections.newSetFromMap(new WeakHashMap<>());
         final java.util.Set<com.huntersandgates.entity.PowerFieldEntity> fields=java.util.Collections.newSetFromMap(new WeakHashMap<>());
+        final java.util.Set<com.huntersandgates.entity.PowerArmamentEntity> armaments=java.util.Collections.newSetFromMap(new WeakHashMap<>());
         final java.util.Set<com.huntersandgates.entity.PowerDecoyEntity> decoys=java.util.Collections.newSetFromMap(new WeakHashMap<>());
         final KineticCharge charge;
         final String npcFamily;

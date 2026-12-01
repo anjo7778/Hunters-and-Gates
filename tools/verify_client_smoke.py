@@ -20,8 +20,11 @@ CATALOG_SHA=hashlib.sha256((ROOT / "addon/src/main/resources/data/huntersgates/p
 GALLERY={a["id"]:a for a in CATALOG["abilities"] if a["id"] not in LEGACY}
 BEAMS={key for key,a in GALLERY.items() if any(s["type"]=="beam" for s in a["operators"])}
 FIELDS={key for key,a in GALLERY.items()if any(s['type']=='field'for s in a['operators'])}
+ARMAMENTS={key for key,a in GALLERY.items()if any(s['type']=='formation'and s.get('behavior')=='armament'for s in a['operators'])}
+ARMAMENT_FLIGHTS={key for key in ARMAMENTS if any(s.get('mode')in {'volley','pinning','dominion','parry'}for s in GALLERY[key]['operators'])}
 REQUIRED = LEGACY | {"gaster_beam","reconnected","phase_wall_passage"} | {"family_"+key for key in GALLERY} | {"firing_"+key for key in BEAMS}
 REQUIRED|={'active_'+key for key in FIELDS}
+REQUIRED|={'flight_'+key for key in ARMAMENT_FLIGHTS}
 SETTINGS_PAGES = {"settings_creation": "MASTERY", "settings_availability": "AVAILABILITY",
                   "settings_awakening": "AWAKENING", "settings_mastery": "MASTERY", "settings_conflict": "AWAKENING"}
 REQUIRED |= SETTINGS_PAGES.keys() | {"npc_gaster_blaster"}
@@ -70,6 +73,9 @@ REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_
 
 PERFORMANCE_CAPACITIES={'gaster_blaster':1,'sans_quad_blasters':4,'sans_blaster_barrage':8,'sans_blaster_formation':16,
                         'sans_blaster_wall':24,'sans_blaster_tunnel':32,'sans_judgment_rain':64}
+ARMAMENT_PERFORMANCE={'arsenal_blade_guard':(4,'guard'),'arsenal_guided_volley':(8,'flight'),
+                     'arsenal_infinite_blade_dominion':(16,'mixed'),'arsenal_thousandfold_phalanx':(32,'flight'),'arsenal_skyfall':(64,'flight')}
+PERFORMANCE_CAPACITIES.update({key:value[0]for key,value in ARMAMENT_PERFORMANCE.items()})
 
 
 def verify_performance(result):
@@ -77,9 +83,12 @@ def verify_performance(result):
     if set(records)!=set(PERFORMANCE_CAPACITIES):raise ValueError('Missing actual progressive formation performance measurements')
     for key,capacity in PERFORMANCE_CAPACITIES.items():
         entry=records[key]
-        if any(entry.get(field)!=capacity for field in ('visible_capacity','max_visible','max_firing'))or entry.get('production_casts')!=3 or entry.get('controller_leaks')!=0 or entry.get('native_mana_spent',0)<=0:
+        weapons=key in ARMAMENT_PERFORMANCE
+        if weapons and (entry.get('presentation')!='licensed_projected_weapons' or entry.get('activity_mode')!=ARMAMENT_PERFORMANCE[key][1]):
+            raise ValueError('Weapon performance must identify its actual guarded, flying or mixed presentation: '+key)
+        if any(entry.get(field)!=capacity for field in ('visible_capacity','max_visible','max_active'if weapons else'max_firing'))or entry.get('production_casts')!=3 or entry.get('controller_leaks')!=0 or entry.get('native_mana_spent',0)<=0:
             raise ValueError('Performance workload lacks its full visible/firing capacity, native payment or cleanup: '+key)
-        for field,minimum in (('frame_ms',15),('firing_frame_ms',5),('server_tick_ms',10)):
+        for field,minimum in (('frame_ms',15),('active_frame_ms'if weapons else'firing_frame_ms',5),('server_tick_ms',10)):
             metric=entry.get(field,{})
             if type(metric.get('samples'))is not int or metric['samples']<minimum or any(type(metric.get(n))not in (int,float)or not math.isfinite(metric[n])or metric[n]<=0 for n in ('mean','p50','p95','p99','max')):
                 raise ValueError('Performance receipt lacks real finite frame/tick samples: '+key)
@@ -132,9 +141,10 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         gameplay=result.get("family_gameplay",{}).get(key,{})
         if not gameplay.get("mana_after",0)<gameplay.get("mana_before",0) or gameplay.get("evolution_eligible") is not True:
             raise ValueError("Native gallery ability had no accepted gameplay effect: "+key)
-        formations=[s for s in a['operators']if s.get('node_count',0)>0 and s['type']!='field']
+        formations=[s for s in a['operators']if s.get('node_count',0)>0 and s['type']!='field'and s.get('behavior')!='armament']
         fields=[s for s in a['operators']if s['type']=='field']
-        if any(s.get('behavior','offense')!='offense'for s in formations)or any(s.get('mode')=='firebreak'for s in fields):
+        armaments=[s for s in a['operators']if s['type']=='formation'and s.get('behavior')=='armament']
+        if any(s.get('behavior','offense')!='offense'for s in formations)or any(s.get('mode')=='firebreak'for s in fields)or any(s.get('mode')in {'guard','parry','escort','citadel','dominion'}for s in armaments):
             if type(gameplay.get('real_hostile_interceptions'))is not int or gameplay['real_hostile_interceptions']<1:
                 raise ValueError('Defensive formation lacks an actual hostile interception: '+key)
         for formation in formations:
@@ -163,6 +173,25 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
                 raise ValueError('Field lacks actual production flame rendering: '+key)
             if a['family']+':animated_native_flame'not in audit.get(key,[]):
                 raise ValueError('Field lacks its actual animated fire-atlas rendering: '+key)
+        for armament in armaments:
+            expected=gameplay.get('expected_armament_blades');maximum=armament['node_count']
+            if type(expected)is not int or not 1<=expected<=maximum or armament.get('mode')!='dominion'and expected!=maximum:
+                raise ValueError('Weapon allocation lacks its bounded native cast receipt: '+key)
+            capture=screenshots['family_'+key]
+            try:str(UUID(capture.get('armament_controller_uuid','')))
+            except (ValueError,TypeError,AttributeError)as error:raise ValueError('Weapon frame lacks its actual controller identity: '+key)from error
+            if capture.get('armament_blades')!=expected or a['family']+':armament_blades_'+str(expected)not in audit.get(key,[]):
+                raise ValueError('Weapon frame lacks every licensed projected blade: '+key)
+            if key in ARMAMENT_FLIGHTS:
+                flight=screenshots['flight_'+key];flying=flight.get('armament_flying')
+                if (flight.get('armament_controller_uuid')!=capture['armament_controller_uuid']or type(flying)is not int or not 1<=flying<=expected
+                        or a['family']+':armament_flying_'+str(flying)not in audit.get(key,[])):
+                    raise ValueError('Weapon flight must show the same real allocation traveling: '+key)
+        if key=='arsenal_recall':
+            capture=screenshots['family_'+key]
+            if (capture.get('armament_controller_uuid')!=gameplay.get('recalled_controller_uuid')or type(gameplay.get('recalled_blades'))is not int
+                    or not 1<=capture.get('armament_blades',0)<=gameplay['recalled_blades']):
+                raise ValueError('Recall frame must show the actual rearranged owned allocation: '+key)
         if not audit.get(key) or any(not value.startswith(a["family"]+":") for value in audit[key]):
             raise ValueError("Missing the actual production renderer for "+key)
         if any(s['type']=='domain'and s.get('mode')=='ash'for s in a['operators'])and a['family']+':ash_veil'not in audit[key]:

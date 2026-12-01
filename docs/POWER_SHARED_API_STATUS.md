@@ -195,8 +195,12 @@ canonical fixture separately exercises the public family extension contract.
 Permanent native removal veto across logout remains unsupported; see the
 [status contract and limitations](POWER_FAMILY_EXTENSION_API.md).
 
-Both histories are merged locally with the reviewed Gate and elemental mastery
-components. Exact combined compilation/native gates and publication are pending.
+Both histories are merged with the reviewed Gate and elemental mastery
+components. Exact combined source `3880899101b546f9c5b897fe3d8c1bbabe44ca88`
+passes all four source sets, 212 JVM, 478 full native and 276 absent-Society
+native cases, generation 74/289 and all 67 licensed asset records/notices.
+See the [combined source-specific receipt](verification/funding-status-3880899.json).
+The attestation commit changes documentation only after that tested source.
 Do not infer a delivered replacement transaction, recovery budget, cleanse,
 interception, form, equipment, borrowing or Authority capability from this work.
 

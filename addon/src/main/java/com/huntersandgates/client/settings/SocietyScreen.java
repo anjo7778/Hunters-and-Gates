@@ -65,8 +65,8 @@ public final class SocietyScreen extends Screen {
             }).bounds(navX,navY,navW,layout.wide?navStep-3:20).icon(choice.ordinal()).selected(choice==page).build());
             button.active=choice!=page&&!pending;
         }
-        int filterY=layout.wide?43:88;
-        int listTop=filterY+24;
+        int filterY=layout.wide?43:height-72;
+        int listTop=layout.wide?67:88;
         int bodyWidth=layout.bodyWidth-6,bodyX=layout.bodyX+3;
         int textWidth=Math.max(1,bodyWidth-18-14);
         int actionColumns=Math.max(1,Math.min(4,textWidth/88));
@@ -75,17 +75,20 @@ public final class SocietyScreen extends Screen {
         int itemHeight=Math.max(MIN_ROW_HEIGHT,entries.stream().mapToInt(SocietyEntry::requiredHeight).max().orElse(MIN_ROW_HEIGHT));
         rows=addRenderableWidget(new Rows(bodyWidth,Math.max(28,layout.bottom-listTop),listTop,itemHeight));
         rows.setX(bodyX);entries.forEach(rows::add);
-        int filterWidth=Math.max(44,Math.min(62,bodyWidth/4));
-        var search=new EditBox(font,bodyX+5,filterY,bodyWidth-filterWidth-14,18,Component.literal("Search society records"));
+        int utilityWidth=Math.min(148,Math.max(94,contentWidth/4));
+        int filterWidth=layout.wide?Math.max(44,Math.min(62,bodyWidth/4)):44;
+        int searchX=layout.wide?bodyX+5:left;
+        int searchW=layout.wide?bodyWidth-filterWidth-14:Math.max(70,contentWidth/4);
+        var search=new EditBox(font,searchX,filterY,searchW,18,Component.literal("Search society records"));
         search.setMaxLength(128);search.setHint(Component.literal("Search "+page.label().toLowerCase(java.util.Locale.ROOT)+" records"));
         search.setValue(query);search.setResponder(text->query=text);addRenderableWidget(search);
         var filter=addRenderableWidget(CivicTheme.button(Component.literal("Filter"),ignored->{
             offset=0;SocietyClient.request(this,"filter","",query);
-        }).bounds(bodyX+bodyWidth-filterWidth-5,filterY,filterWidth,18).build());
+        }).bounds(searchX+searchW+4,filterY,filterWidth,18).build());
         filter.setTooltip(Tooltip.create(Component.literal("Search this page by name or public record. Clear the search field to show all records.")));
         filter.active=!pending&&snapshot!=null&&snapshot.healthy();
-        int utilityWidth=Math.min(160,Math.max(108,contentWidth/3));
-        input=new EditBox(font,left,height-72,contentWidth-utilityWidth-4,20,Component.literal("Amount or selection"));
+        int inputX=layout.wide?left:searchX+searchW+filterWidth+8;
+        input=new EditBox(font,inputX,height-72,left+contentWidth-utilityWidth-4-inputX,20,Component.literal("Amount or selection"));
         input.setMaxLength(128);input.setHint(Component.literal(page==Page.MARKET?"Amount in gold / action choice":"Action amount or choice (see action tooltip)"));
         input.setValue(value);input.setResponder(text->value=text);addRenderableWidget(input);
         if(page==Page.MARKET){

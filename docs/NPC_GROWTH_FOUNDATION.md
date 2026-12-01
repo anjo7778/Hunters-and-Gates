@@ -4,11 +4,13 @@
 
 This branch is a parallel Phase 3 workstream; the power engine, ability
 definitions, visuals and external asset acquisition remain independent. It adds
-only an immutable domain model and rule tests. There is no new player level
-system, native NPC mutation, client UI, awakening distribution or save format.
+an immutable domain model, identity-keyed server ledger, native SavedData
+serialization, and unit/GameTests. There is no new player level system,
+native NPC mutation, client UI or awakening distribution.
 
-The model is not connected to Minecraft entities yet. Do not advertise
-autonomous progression as playable on the basis of these rule tests.
+The ledger is not connected to native NPC entities or event producers yet.
+Do not advertise autonomous progression as playable on the basis of storage
+and domain tests.
 
 ## Rank and potential
 
@@ -30,10 +32,47 @@ Training awards must be verified by the eventual authoritative society adapter.
 They advance current rank within unlocked capacity; points cannot overflow or
 bank at a locked ceiling. A reawakening can unlock one more band within the
 original potential but does not grant rank or reroll the ceiling. The one-band
-step is a provisional balancing choice, not a final distribution. The curve
-is injected, not a fixed global XP table. It must be stable/versioned for a
-stored profile; award values, curve, starting rank and potential distributions
-are deliberately not yet chosen.
+step is a provisional balancing choice, not a final distribution. The curve is injected, not a fixed global XP table. A hunter's exact nine
+nonterminal rank thresholds, curve ID and positive maximum award per event are
+frozen and stored with the identity. Award values, curve, starting rank and
+potential distributions are deliberately not yet chosen.
+
+## Persistent identity and reward contract
+
+The ledger is indexed by an authoritative UUID, not by display name, entity
+position, dimension or power family. Repeated registration returns false and
+leaves the original entry unchanged. The server adapter must prove that this
+is a new, eligible native hunter identity before registration; a missing
+record for an existing hunter is an error to reconcile, not permission to
+reroll. There is deliberately no automatic entity-join listener.
+
+Each verified training, reawakening or reassessment event must carry the next
+positive contiguous sequence for that hunter, starting at 1. A stale sequence
+is ignored, a gap is rejected for ordered retry and an oversized training
+award is rejected without consuming its sequence. An accepted event consumes
+its sequence even at a growth ceiling. The server event producer must allocate
+and persist sequences exactly once for authoritative outcomes, and reuse the
+same sequence for retries. This high-water mark is not an authentication
+mechanism or a substitute for a transactional event producer. No client
+packets or public commands can award training or unlock capacity.
+
+The native storage adapter uses the overworld's SavedData under
+`data/huntersgates_npc_growth.dat`, shared by all dimensions. It saves schema
+1, canonical UUIDs, explicit rank names, partial training, exact curve and
+last accepted sequence. Successful registration or event application marks
+the data dirty. Invalid ranks, missing/wrong-typed fields, duplicate IDs,
+invalid thresholds, impossible progression, and unsupported schemas fail
+closed. An existing unreadable save is not silently overwritten by an empty
+ledger. Save timing is Minecraft's normal world-save lifecycle; the future
+event producer must coordinate its durable event journal with those saves.
+Deleting or externally restoring an old world file is not handled by the
+sequence check alone. No real-world crash/restart or upstream identity
+migration is certified by the initial roundtrip test.
+
+The registry is lazy and does not change existing worlds simply by loading the
+addon. Private entries and curves are server-only; only the registered-rank
+projection is intended for later public UI. No power family or native stats
+are changed by the ledger.
 
 ## Integration prerequisites
 
@@ -65,7 +104,13 @@ are deliberately not yet chosen.
 
 ## Evidence
 
-The unit-test suite covers progression, evaluation lag, locked ceilings,
-reawakening, X cap, invalid state, large awards and public data separation.
-Native integration and in-game behavior remain untested until the adapter
-exists. The pack pin remains unchanged. No new release is implied.
+The original seven domain tests passed the Phase 3 branch's addon CI and the
+pack compatibility workflow. The new six ledger unit tests cover stable
+identity, replay and gaps across snapshot restore, caps, rejected awards,
+immutable curves and sequence exhaustion. Two native GameTests exercise actual
+Minecraft SavedData disk serialization with a fresh storage instance and
+malformed records. These new tests must pass the current branch CI before they
+are reported as verified. A disk roundtrip is not an actual NPC save/rejoin
+or crash-recovery test. Native identity, gameplay event authorization, rank
+mapping and AI integration remain pending. The pack pin remains unchanged.
+No new release is implied.

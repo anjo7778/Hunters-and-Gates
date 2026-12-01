@@ -1,4 +1,4 @@
-# Gate of Babylon — implementation status
+# Gate of Babylon â€” implementation status
 
 Owner: `summons-weapons`. Stable family ID: `gate_of_babylon`.
 
@@ -8,7 +8,7 @@ fusion, balance or performance acceptance. Keep unverified content explicit.
 
 ## Preserved checkpoint row
 
-| Gate of Babylon | Royal Treasury; Golden Bulwark; Gate of Babylon Authority | gate_of_babylon_authority — signature | Passed locally | Passed locally | Pending |
+| Gate of Babylon | Royal Treasury; Golden Bulwark; Gate of Babylon Authority | gate_of_babylon_authority â€” signature | Passed locally | Passed locally | Pending |
 
 ## Lane evidence
 
@@ -32,7 +32,7 @@ Crossfire Treasury, Weapon Gate Net, Royal Cover, Returned Armament, King's
 Procession, Vault Rampart, Royal Treasury Dominion and manual Treasury Rain.
 The authored five transition IDs are retained; higher challenges now require
 actual interceptions or coordinated formation outcomes rather than idle casts.
-This is not a completed six-stage playthrough receipt.
+The later useful-outcome mastery acceptance below supersedes that initial pending state.
 
 Local candidate checks on 2026-12-01:
 
@@ -51,12 +51,13 @@ Local candidate checks on 2026-12-01:
 - `python tools/verify_asset_library.py`: all 67 inherited records/notices
   passed. Matching FateUBW and Mahou donor art is excluded for lack of reuse
   permission. Existing approved CC0 weapon meshes/notices are reused.
-- READY-based repository suite: 174 cases, one skip and one failure in the
-  shared `test_current_74_family_scaffolds_are_honestly_pending_and_pure`, which
-  freezes all research records at their initial empty scaffold. The lead has
-  corrected that test at integration commit `516617f44f3dc761f81119239452f297c2bb5a1c`;
-  no shared test is changed by this contribution. PR #21's hosted Minecraft
-  compatibility workflow passed against that integration fix.
+- Repository suite after the lead's approved shared research-fixture fix:
+  175 tests passed / one skip / zero failures at `d2bfac1` (917.5 seconds).
+  The former READY scaffold-only assertion is fixed by lead commit `516617f`.
+  The lead's subsequent immutable-source ownership fix `e887d40` is merged;
+  its three real-Git regressions also pass locally. Hosted exact-source
+  `ac35538` build job `142802512704` passed ownership, generation, assets,
+  build/unit checks and both native configurations.
 - First actual full-pack rendered run on the first contribution passed 3,440
   checks and 430 captures, with all 287 skills and the independent evidence
   verifier passing. Human inspection of the real treasury frames found rear
@@ -73,29 +74,58 @@ All local runtime dependencies, test worlds, logs and screenshots are isolated
 ignored outputs of this worktree. Generated global JSON/provider indexes are
 locally regenerated for tests and excluded from the contribution commit.
 
+## Useful-outcome mastery acceptance
+
+The new family-scoped `TreasuryMasteryPlaythrough` starts with a genuinely
+Beginner Gate record and earns all five stable challenge IDs through 33 real
+useful combat outcomes. It uses native paid casts, independent eligible hostile
+witnesses, actual 700-tick encounter spacing, real Bulwark guards and a Royal
+Treasury / Golden Shutter interception combination. No challenge receipt,
+earned stage, world clock, native cooldown or Authority field is injected.
+
+Between-encounter fixture reserve setup is explicit, as in the existing native
+matrix. No refill occurs between the combination's two paid casts or during
+the Transcendent observation. The embedded test transport calls the same
+native-learning synchronization used by PlayerTick after an earned stage;
+that service only reads the actual earned record. The journey then casts
+earned Royal Treasury Dominion and verifies surviving channels return, later
+volleys cause actual hits and useful automation spends native upkeep. Native
+level, rank and System ownership remain unchanged; portfolio codec round-trip
+retains all earned transitions.
+
+With reviewed shared API `eb3bcc8`, CI fix `e887d40`, the integrated Fire
+acceptance tests and this journey, all **415 full-pack / 216 without-Society**
+native tests pass in fresh isolated worlds. Prior local implementation JVM
+count was 199; the current combined hosted build/unit job also passed before
+this test-only journey addition. Production and client renderer inputs remain
+unchanged by the journey.
+
+The four source-matched visual research references under logical receipt prefix
+`test-results/gate-abd38a9/` map to the retained local
+`work/receipts/gate-abd38a9/client-evidence/` archive and exported evidence
+images; they are not committed screenshots or new asset bytes. Each reference
+records the actual implementation SHA and image SHA-256.
+
 ## Shared requests and unfinished acceptance
 
 SW-001: expose existing persisted `AutomationControls` through a family-scoped
 capability provider, consumed by `PowerPreferences.features/configure` and the
-existing archive/commands. Gate currently reads its existing portfolio default
-controls; its configuration UI/command admission is not implemented by this
-lane. Expected test: changing the owned Gate offense/defense/reserve settings
-through that shared owner changes the next useful operation without altering
-manual formations, mana ownership, earned mastery or another family. No new
-settings/progression owner is proposed.
+existing archive/commands. Gate reads its existing portfolio defaults; UI and
+command admission remain lead-owned pending work. Required check: editing
+Gate offense/defense/reserves changes its next useful autonomous operation
+while preserving manual formations, native mana, mastery and other families.
 
-SW-002 (remaining summon families): the scoped registrar admits leased Entity
-controllers, while `PowerSummonEntity.bind` only accepts the reviewed wolf/stag.
-Provide a reviewed family summon/model/role adapter for a small number of
-attackable LivingEntity leaders, sharing native owner/session/target/reward
-cleanup with the existing summon service. Large hosts remain render-only nodes
-of a controller. Expected tests: distinct guarded/ranged/restraint roles,
-leader death disabling its host, no loot/XP/fragment ownership, cancellation,
-live cap/suppression and owner/session cleanup. Do not relax native limits or
-give every visible host member an independent entity tick.
+SW-002: the remaining summon families need the reviewed leased attackable
+LivingEntity role/model seam, including family-owned renderer/resource dispatch
+for original atlases and useful authored clips. Retain native owner/session,
+target/reward policy, finite leaders and cleanup; larger hosts stay controller
+nodes. Wolf/stag and the existing Divine Dogs / Round Deer are preserved.
 
-Necromancy Authority trial execution remains the lead-owned pending framework;
-this wave neither grants Authority nor creates a replacement fragment/trial
-system. Full mastery playthrough, automation UI admission, repeated/crowded
-portal workloads, final balance and combined integration acceptance remain
-pending. Do not mark the family fully complete from this component checkpoint.
+Weapon Projection SW-003 bounded pattern memory and Necromancy Authority trial
+content remain explicit shared dependencies. This Gate contribution creates
+no substitute storage, progression, trial, fragment or summon owner.
+
+Full-family acceptance remains pending configurable automation admission,
+Gate-specific repeated/crowded workload measurements, final sound/balance and
+combined integration/fusion acceptance. The native player six-stage journey
+is now verified; it does not establish every remaining acceptance requirement.

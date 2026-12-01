@@ -3,8 +3,8 @@
   "family": "gate_of_babylon",
   "status": "in_progress",
   "gaps": [
-    "Source-matched Minecraft portal/weapon animation, scale, visibility and sound acceptance are pending.",
-    "Crowded multi-caster workload, full useful-outcome mastery playthrough and shared configurable automation UI admission remain pending."
+    "Final sound/balance review, Gate-specific repeated/crowded multi-caster workload and shared configurable automation admission remain pending.",
+    "The native player mastery journey passed all six stages with explicit between-encounter fixture reserves. This is not a final combined release or NPC autonomous-campaign receipt."
   ],
   "candidates": [
     {
@@ -82,9 +82,30 @@
       "comparison": {
         "online_vs_mod": "Matching Fate/Mahou donor art cannot be reused without permission. Existing approved meshes already have a standalone renderer.",
         "visible_improvement": "Preserved selection, not a claim of new visual superiority.",
-        "technical_suitability": "Cached three-mesh solid renderer; 942–1,033 triangles per weapon and at most 64 logical nodes, with no item passives or separate entity ticks."
+        "technical_suitability": "Cached three-mesh solid renderer; 942\u00e2\u20ac\u201c1,033 triangles per weapon and at most 64 logical nodes, with no item passives or separate entity ticks."
       },
-      "rendered_artifacts": []
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/gate-abd38a9/probe_gate_of_babylon_kings_procession_apertures.png",
+          "source_commit": "abd38a9098901afcf325e70985eee7614f77615c",
+          "sha256": "f986bb99bd080aa31aaa9d43a3ca0e54e5c6b42ab469c1ddc4b7b94eb7f2371a"
+        },
+        {
+          "reference": "test-results/gate-abd38a9/probe_gate_of_babylon_vault_rampart_apertures.png",
+          "source_commit": "abd38a9098901afcf325e70985eee7614f77615c",
+          "sha256": "ce2ef79e3c176248899ff7db09dd869b81ee629dac5b68e3cd1a1d30f82fe5b9"
+        },
+        {
+          "reference": "test-results/gate-abd38a9/probe_gate_of_babylon_treasury_rain_apertures.png",
+          "source_commit": "abd38a9098901afcf325e70985eee7614f77615c",
+          "sha256": "254c17cde0a25f63b229e13abdc0da0a70183a9ceb9f019b256276da291b97d9"
+        },
+        {
+          "reference": "test-results/gate-abd38a9/probe_gate_of_babylon_treasury_rain_flight.png",
+          "source_commit": "abd38a9098901afcf325e70985eee7614f77615c",
+          "sha256": "2906ae5a9ba97b24888ecbe1964a4e3a51510f5b735d1cb53d39e0ceacdb80c2"
+        }
+      ]
     },
     {
       "id": "treasury_apertures",
@@ -103,10 +124,31 @@
       "reason": "Procedural layered apertures and finite shutter bars fill the remaining portal presentation gap after mod-first permission review.",
       "comparison": {
         "online_vs_mod": "No matching reusable mod portal asset was cleared. Procedural apertures avoid copying restricted treasury symbols or shaders.",
-        "visible_improvement": "Readability, scale and animation remain pending real-client review.",
-        "technical_suitability": "Existing bounded ring/beam renderer; server-synchronized positions and retired states; no extra texture, shader dependency or ticking visual entities."
+        "visible_improvement": "Actual final implementation abd38a9 passed 3,440 checks / 430 captures. Manual inspection of corrected 32-portal wall/vault and 64-portal rain frames confirmed rear-facing opaque gold apertures and readable finite shutters; final sound/balance/crowded acceptance is still pending.",
+        "technical_suitability": "Cached unit-circle, two-sided opaque bronze/gold annuli/discs and shutter bars; cached shared licensed weapon meshes follow server-synchronized channels. One entity manages at most64 channels; no donor texture, shader, portal entity or per-face Vec3 array is introduced."
       },
-      "rendered_artifacts": []
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/gate-abd38a9/probe_gate_of_babylon_kings_procession_apertures.png",
+          "source_commit": "abd38a9098901afcf325e70985eee7614f77615c",
+          "sha256": "f986bb99bd080aa31aaa9d43a3ca0e54e5c6b42ab469c1ddc4b7b94eb7f2371a"
+        },
+        {
+          "reference": "test-results/gate-abd38a9/probe_gate_of_babylon_vault_rampart_apertures.png",
+          "source_commit": "abd38a9098901afcf325e70985eee7614f77615c",
+          "sha256": "ce2ef79e3c176248899ff7db09dd869b81ee629dac5b68e3cd1a1d30f82fe5b9"
+        },
+        {
+          "reference": "test-results/gate-abd38a9/probe_gate_of_babylon_treasury_rain_apertures.png",
+          "source_commit": "abd38a9098901afcf325e70985eee7614f77615c",
+          "sha256": "254c17cde0a25f63b229e13abdc0da0a70183a9ceb9f019b256276da291b97d9"
+        },
+        {
+          "reference": "test-results/gate-abd38a9/probe_gate_of_babylon_treasury_rain_flight.png",
+          "source_commit": "abd38a9098901afcf325e70985eee7614f77615c",
+          "sha256": "2906ae5a9ba97b24888ecbe1964a4e3a51510f5b735d1cb53d39e0ceacdb80c2"
+        }
+      ]
     }
   ],
   "existing_asset_refs": [

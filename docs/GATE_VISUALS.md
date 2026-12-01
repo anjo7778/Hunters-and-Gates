@@ -1,0 +1,71 @@
+# V5 — Gate visual contract (first implementation)
+
+This is presentation only. The main gameplay track and native SLR gate/dungeon
+providers own actual gate identity, location, rank, type, state, countdown,
+entry/exit, collision, rewards and break events. No new gate entities,
+dimensions, teleport abilities, rank assignments, or countdowns are added.
+
+## Design decisions — provisional visual palette
+
+Standard gates keep blue dimensional energy. Red Gates retain red energy
+even while stable. A potential persistent world gate has a teal core, but
+WORLD is only a descriptive adapter input and not an implemented gate type.
+
+| Rank | Rim color | Rank pips |
+| --- | --- | ---: |
+| E | Silver-blue | 1 |
+| D | Pale teal | 2 |
+| C | Green | 3 |
+| B | Bright blue | 4 |
+| A | Violet | 5 |
+| S | Gold | 6 |
+| SS | Amber | 7 |
+| SSS | Pink-magenta | 8 |
+| EX | Pale purple | 9 |
+| X | White | 10 |
+| Unknown | Neutral grey | 0 |
+
+These accents are not the official balance ladder or native SLR colors.
+Omega/God is a player-progression concept, not an inferred gate rank.
+Unknown rank labels are preserved in gameplay; the visual adapter shows '?'.
+
+| Authoritative state | Mandatory visual |
+| --- | --- |
+| STABLE | Portal surface and rank rim; no warning glyph |
+| UNSTABLE | One amber warning triangle |
+| BREAK | Two red warning triangles |
+| CLOSED | Muted rim and rank pips, no active surface |
+| UNKNOWN | Question marker and dimmed surface; not marked safe |
+
+Warning geometry is independent of the portal's type/color and local detail.
+Use `GateAppearance.caption()` for accessible text in the real gate UI and map
+adapter. The initial gallery has no native label renderer or interaction.
+Never translate a missing countdown into BREAK, or treat any RED type as BREAK.
+
+## API
+
+```java
+var appearance = GateAppearance.of(rankId, gateTypeId, authoritativeStateId);
+GateVisualRenderer.render(pose, buffers, localCenter, localRight, localUp,
+    visualHalfWidth, visualHalfHeight, renderTicks, appearance,
+    ClientVisualSettings.quality(), packedLight);
+```
+
+The supplied plane remains aligned to the gate. The helper draws a slow
+internal swirl and soft optional halo, plus independent surface/rim/rank/warning
+masks. Caller owns the local transform, resource availability, culling, buffer
+flush and gameplay/network lifecycle. Gate geometry is depth-tested and does
+not require a shader pack; actual bloom/dynamic illumination require further
+integration. Half-width is bounded to 0.2–3 blocks and half-height to 0.3–5.
+Rank pips and warning glyphs remain visible on every preset, including Low.
+No packets, world queries, chunk loads, saved data or autonomous effects.
+
+## Testing
+
+Pure JVM tests check independence, unknown/closed states and bounded periodic
+motion. The rendered-client fixture draws a stable B standard gate and stable
+S Red Gate, then switches only the Red Gate to a break-warning state at Low
+quality. It checks expected surface/rim/pip/warning counts and blue/red pixels
+and captures both frames. The fixture is not a live dungeon; native gate mapping,
+visual alignment, human readability, shader compatibility and many-gate frame
+times must still be tested when gameplay integration is ready.

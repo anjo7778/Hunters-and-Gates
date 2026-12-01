@@ -312,6 +312,18 @@ Crimson palette on actual bone/blaster entities and red pixels during an actual
 blaster firing capture. Neither a gallery render nor the editor alone can
 satisfy that check. Actual shader and human Windows playtesting remain pending.
 
+## V5 Gate appearance foundation
+
+See [the gate visual contract](../docs/GATE_VISUALS.md). Original neutral
+surface, rim, warning triangle and unknown-state question masks, layered
+world-space animation, independent rank/type/state inputs, and a Low-quality
+mandatory warning path. Stable Red Gates and actual dungeon breaks are
+visually distinguished. The renderer is stateless, not a new portal entity,
+gate spawn system, dungeon or teleport operator. The actual gate-state adapter,
+in-world labels and full shader/performance testing remain unimplemented.
+The isolated rendered client now requires stable and break gallery frames;
+these are test fixtures, not functional gates.
+
 ## Milestone gates
 
 - V1 data, starter masks and offline editor: implemented in this branch.
@@ -330,8 +342,9 @@ satisfy that check. Actual shader and human Windows playtesting remain pending.
   It uses synthetic input and does not certify Windows/physical input.
 - V4 actual construct palette sync, skull/bone/eye tint and beam/charge rendering:
   combined native/client checks passed at 183f5cd462154c76f34348fb7add5c678957dfd9.
-- V4 optional bone emission and actual Shortcut endpoint effects: source candidate;
-  new native/client verification pending. Soul aura awaits the gameplay ability.
+- V4 optional bone emission and actual Shortcut endpoint effects: combined native/client
+  checks passed at 6897bccb2c4d387d0611017bbc7e1fa69d7be496 (run 46567675536).
+  Soul aura and player-eye rendering remain pending.
 - Client testing: check idle/charge/fire, two owners with different palettes,
   NPC/default fallback, save/reload/death, resource reload, walls and
   telegraphs, shader on/off, low/high graphics and multi-blaster frame times.

@@ -48,7 +48,7 @@ enabled for awakening; entries alone are not implemented powers.
 | Milestone | Implemented | Remaining gate |
 |---|---|---|
 | Shared engine | Immutable validated JSON catalog; 15 reusable operations; native player resources; lifecycle/allocation limits | Live definition sync/reload, wider operator-specific visual presets and large-battle profiling |
-| Sans | Existing bones/loaded-ground Shortcut/charged wall-clipped beam; extracted animated skull, bone, eyes and charge/fire audio; no donor mod/items | Rendered alignment regression, human camera/audio/combat acceptance; no claim that every Undertale ability exists |
+| Sans | Existing bones/loaded-ground Shortcut/charged wall-clipped beam; extracted animated skull, bone, eyes and charge/fire audio; no donor mod/items; alignment reviewed in actual Minecraft captures | Human camera/audio/combat acceptance; no claim that every Undertale ability exists |
 | Lightning | Original attribute mantle and protected chain damage; emissive aura/arcs | Dedicated sound pass and human crowded-combat polish |
 | Spirit Arsenal | Original orbit/retract/release collision behavior; three CC0 3D blades | Weapon variety, family-specific formation upgrades, crowded-fight review |
 | Kinetic | Existing confirmed vanilla/Epic guard accumulation, deduplication, decay and discharge; expanding shockwave | Human Epic Fight/WoM weapon-and-guard playtest, broader NPC guard contract |
@@ -125,11 +125,11 @@ world is complete. The visuals branch is `development/visuals`. See
 
 | Stage | Scope | Initial status |
 | --- | --- | --- |
-| V1 | Shared emissive/tintable material and effect profile contract | Data, cast snapshot API and shared textured 3D renderer; native Sans integration candidate |
+| V1 | Shared emissive/tintable material and effect profile contract | Data, cast snapshot API and shared renderer; native Sans integration verified |
 | V2 | Power Appearance Studio: presets, independent colors, per-player saved cosmetics | Standalone preview + native editor/save protocol verified in rendered client |
-| V3 | Power-specific beams, particles, trails and impact effects | Static and animated 3D galleries verified; actual Sans beam/charge hookup candidate |
-| V4 | Match ability effects to Codex's models, native animations and licensed sounds | FxUndertale model tint and Crimson beam verified; bone emission and Shortcut endpoints candidate |
-| V5 | Gate visuals by rank and type, readable threat telegraphs | Planned |
+| V3 | Power-specific beams, particles, trails and impact effects | Static/animated galleries and actual Sans beam/charge hookup verified |
+| V4 | Match ability effects to Codex's models, native animations and licensed sounds | FxUndertale model tint, Crimson beam, bone emission and Shortcut sync tests passed; Soul/eye pending |
+| V5 | Gate visuals by rank and type, readable threat telegraphs | Original animated portal masks, rank/type/state renderer and isolated gallery candidate; native gate hook pending |
 | V6 | Equipment materials, rarity effects and accessories | Planned |
 | V7 | Modern-world roads, architecture, shops and interiors | Planned |
 | V8 | Gate-world and dungeon environmental textures | Planned |

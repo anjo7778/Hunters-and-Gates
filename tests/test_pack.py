@@ -19,7 +19,9 @@ from compatibility import scrub
 def fixture(root,version='0.1.0',text=b'initial'):
     root.mkdir(parents=True,exist_ok=True)
     buf=io.BytesIO()
-    with zipfile.ZipFile(buf,'w') as z:z.writestr('META-INF/neoforge.mods.toml','[[mods]]\nmodId="fixture"\nversion="1.0"')
+    # Repeated fixtures describe the same dependency bytes even across a ZIP's
+    # two-second timestamp boundary. Configuration changes are the test subject.
+    with zipfile.ZipFile(buf,'w') as z:z.writestr(zipfile.ZipInfo('META-INF/neoforge.mods.toml'),'[[mods]]\nmodId="fixture"\nversion="1.0"')
     data=buf.getvalue();cfg='overrides/config/example.toml'
     m={'manifestType':'minecraftModpack','manifestVersion':1,'minecraft':{'version':'1.21.1','modLoaders':[{'id':'neoforge-21.1.259','primary':True}]},
        'overrides':'overrides','version':version,'files':[{'projectID':1,'fileID':2,'required':True}]}

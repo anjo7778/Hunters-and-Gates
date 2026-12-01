@@ -13,7 +13,7 @@ from compatibility import scrub
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/client-test-world"
 EVIDENCE = CLIENT / "client-evidence"
-REQUIRED = {"fx_animation_early", "fx_animation_late", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
+REQUIRED = {"gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
 
 
 def collect(client=CLIENT, evidence=EVIDENCE):
@@ -75,6 +75,8 @@ def verify(evidence=EVIDENCE, expected=None):
         "actual bone_barrage synchronized Crimson palette", "actual gaster_blaster synchronized Crimson palette",
         "actual gaster_beam synchronized Crimson palette", "actual Crimson beam framebuffer contains red pixels",
         "actual Shortcut receives Crimson endpoint appearance",
+        "gate_gallery_stable screenshot saved", "gate_gallery_break screenshot saved",
+        "Low quality retains dungeon break markers", "stable Red Gate has no break warning", "clear isolated gate gallery",
     }
     if not required_checks.issubset(result.get("checks", [])):
         raise ValueError("Rendered client evidence is missing a required behavior check.")

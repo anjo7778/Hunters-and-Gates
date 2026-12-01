@@ -3,6 +3,8 @@ package com.huntersandgates.test.client;
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.appearance.AppearanceProfiles;
 import com.huntersandgates.appearance.SansAppearance;
+import com.huntersandgates.appearance.GateAppearance;
+import com.huntersandgates.client.appearance.GateVisualRenderer;
 import com.huntersandgates.appearance.EffectMesh;
 import com.huntersandgates.appearance.TrailMesh;
 import com.huntersandgates.appearance.PowerEffectStyle;
@@ -116,6 +118,8 @@ public final class RenderedClientSmoke {
     private int captureAfterFrames;
     private String captureName;
     private VisualQuality galleryQuality;
+    private int gateGallery=-1;
+    private GateVisualRenderer.Counts stableGateCounts,otherGateCounts;
     private double animationGalleryProgress=-1;
     private int animationGalleryQuads;
     private WorldPowerEffects.Counts galleryCounts;
@@ -376,6 +380,11 @@ public final class RenderedClientSmoke {
             animationGalleryProgress=-1;
             check(ClientVisualSettings.set(VisualQuality.BALANCED), "Could not restore Balanced quality");
         });
+        action("start stable gate gallery", () -> gateGallery=0);
+        screenshot("gate_gallery_stable", -1);
+        action("switch to break warning at Low quality", () -> gateGallery=1);
+        screenshot("gate_gallery_break", -1);
+        action("clear isolated gate gallery", () -> gateGallery=-1);
         action("render evidence complete", () -> {
             check(renderKinds.containsAll(Set.of(PowerConstructEntity.BONE, PowerConstructEntity.SWORD, PowerConstructEntity.BLASTER)),
                     "Missing a synchronized construct renderer in actual world frames");
@@ -638,6 +647,10 @@ public final class RenderedClientSmoke {
             try { renderEffectGallery(event); }
             catch (Throwable error) { fail(error); return; }
         }
+        if(gateGallery>=0){
+            try {renderGateGallery(event);}
+            catch(Throwable error){fail(error);return;}
+        }
         frameKinds = 0;
         frameConstructAge = 0;
         frameCrimsonBlaster=false;frameCrimsonBone=false;
@@ -707,6 +720,26 @@ public final class RenderedClientSmoke {
         }
     }
 
+    /** Test-only world-space gate fixture; no actual gates or gameplay state are created. */
+    private void renderGateGallery(RenderLevelStageEvent event){
+        Vec3 forward=mc.player.getLookAngle().normalize();
+        Vec3 right=forward.cross(new Vec3(0,1,0)).normalize();
+        if(right.lengthSqr()<.5)right=new Vec3(1,0,0);
+        Vec3 up=right.cross(forward).normalize();
+        Vec3 center=forward.scale(4.0);
+        var quality=gateGallery==0?VisualQuality.HIGH:VisualQuality.LOW;
+        var normal=GateAppearance.of("B","STANDARD","STABLE");
+        var other=GateAppearance.of("S","RED",gateGallery==0?"STABLE":"BREAK");
+        try(var storage=new ByteBufferBuilder(8192)){
+            var buffers=MultiBufferSource.immediate(storage);
+            stableGateCounts=GateVisualRenderer.render(event.getPoseStack(),buffers,
+                    center.subtract(right.scale(.83)),right,up,.68,1.03,worldFrames,normal,quality,LightTexture.FULL_BRIGHT);
+            otherGateCounts=GateVisualRenderer.render(event.getPoseStack(),buffers,
+                    center.add(right.scale(.83)),right,up,.68,1.03,worldFrames,other,quality,LightTexture.FULL_BRIGHT);
+            buffers.endBatch();
+        }
+    }
+
     private void frameRendered(RenderFrameEvent.Post event) {
         if (finished || captureName == null || mc.level == null || worldFrames < captureAfterFrames) return;
         boolean appearanceCapture = captureName.equals("appearance_studio");
@@ -768,6 +801,28 @@ public final class RenderedClientSmoke {
                     check(goldPixels>8,"Missing warm impact/trail pixels in animated fixture: "+goldPixels);
                     LOG.info("Animated gallery progress {} submitted {} quads and {} warm pixels",
                             animationGalleryProgress,animationGalleryQuads,goldPixels);
+                }
+                if(name.startsWith("gate_gallery_")){
+                    boolean breaking=name.equals("gate_gallery_break");
+                    check(stableGateCounts!=null&&otherGateCounts!=null
+                                    &&stableGateCounts.surface()==1&&otherGateCounts.surface()==1
+                                    &&stableGateCounts.rim()==1&&otherGateCounts.rim()==1
+                                    &&stableGateCounts.rank()==4&&otherGateCounts.rank()==6
+                                    &&stableGateCounts.warnings()==0&&otherGateCounts.warnings()==(breaking?2:0)
+                                    &&otherGateCounts.extra()==(breaking?0:2),
+                            "Gate renderer lost mandatory rank or warning geometry");
+                    int red=0,blue=0;
+                    for(int y=image.getHeight()/8;y<image.getHeight()*7/8;y+=2)
+                        for(int x=image.getWidth()/8;x<image.getWidth()*7/8;x+=2){
+                            int rgba=image.getPixelRGBA(x,y);
+                            int r=rgba&255,g=rgba>>8&255,b=rgba>>16&255;
+                            if(r>100&&r>g+35&&r>b+20)red++;
+                            if(b>100&&b>r+40&&b>g+15)blue++;
+                        }
+                    check(red>25&&blue>25,"Gate gallery missing visible red/blue surfaces: "+red+"/"+blue);
+                    LOG.info("Gate gallery {}: standard {}, red {}, red pixels {}, blue pixels {}",
+                            breaking?"break":"stable",stableGateCounts,otherGateCounts,red,blue);
+                    passed.add(breaking?"Low quality retains dungeon break markers":"stable Red Gate has no break warning");
                 }
                 image.writeToFile(output.resolve(name + ".png"));
                 screenshots.put(name, Map.of("filename", name + ".png", "width", image.getWidth(), "height", image.getHeight(),

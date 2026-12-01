@@ -25,7 +25,15 @@ public final class FamilyPrerequisiteRunner {
     }
     public static void run(FamilyGameTestProbe.Context context,List<FamilyGameTestProbe.Prerequisite> plan,
             Predicate<PowerCatalog.Ability> tacticalReady,Runnable complete,Runnable cleanup){
-        new FamilyPrerequisiteRunner(context,plan,tacticalReady,complete,cleanup).step(0,0);
+        run(context,plan,tacticalReady,complete,cleanup,()->FamilyGameTestProbes.beforePreparation(context));
+    }
+    /** Package-local lifecycle seam for native regressions; never changes global probe discovery. */
+    static void run(FamilyGameTestProbe.Context context,List<FamilyGameTestProbe.Prerequisite> plan,
+            Predicate<PowerCatalog.Ability> tacticalReady,Runnable complete,Runnable cleanup,Runnable beforePreparation){
+        var runner=new FamilyPrerequisiteRunner(context,plan,tacticalReady,complete,cleanup);
+        try{Objects.requireNonNull(beforePreparation).run();}
+        catch(RuntimeException|Error error){cleanup.run();throw error;}
+        runner.step(0,0);
     }
     public static boolean nativeReady(FamilyGameTestProbe.Context context,PowerCatalog.Ability ability){
         var actor=context.actor();

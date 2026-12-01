@@ -10,6 +10,12 @@ public interface FamilyGameTestProbe {
     record Context(GameTestHelper helper,LivingEntity actor,LivingEntity target,PowerCatalog.Ability ability,boolean npc) {}
     String familyId();
     boolean supports(PowerCatalog.Ability ability);
+    /** Synchronous independent fixture setup, once before prerequisite readiness/casts.
+     * No casts, synthetic allocation, resource refill or native deadline changes. */
+    default void beforePreparation(Context context) {}
+    /** Controlled fixture placement after final readiness, immediately before
+     * observational capture/native cast in the same server callback. No payment or manufactured state. */
+    default void beforeCast(Context context) {}
     /** Native harness casts these canonical same-family skills once, in order,
      * then waits real ticks. Capture must never perform preparation casts. */
     default List<Prerequisite> prerequisites(PowerCatalog.Ability ability){return List.of();}

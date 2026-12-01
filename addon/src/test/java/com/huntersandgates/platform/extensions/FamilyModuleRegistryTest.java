@@ -1,6 +1,7 @@
 package com.huntersandgates.platform.extensions;
 
 import com.huntersandgates.platform.PowerCatalog;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -16,5 +17,17 @@ class FamilyModuleRegistryTest {
         assertThrows(IllegalArgumentException.class,()->new FamilyModule.Limits(1,65,200,24));
         assertThrows(IllegalArgumentException.class,()->new FamilyModule.Limits(1,9,1201,24));
         assertThrows(IllegalArgumentException.class,()->new FamilyModule.Limits(1,9,200,Double.NaN));
+    }
+    @Test void nativeMovementMetadataIsDefaultDeniedAndExplicit(){
+        var ordinary=handler(false);var movement=handler(true);
+        assertFalse(ordinary.nativeMovement());assertTrue(movement.nativeMovement());
+    }
+    private static FamilyModule.Handler handler(boolean movement){return movement?new MetadataHandler(){
+        @Override public boolean nativeMovement(){return true;}
+    }:new MetadataHandler();}
+    private static class MetadataHandler implements FamilyModule.Handler{
+        @Override public Set<String> parameters(){return Set.of();}
+        @Override public void validate(PowerCatalog.Step step){}
+        @Override public boolean execute(FamilyExecution execution){throw new AssertionError("Metadata routing must not execute a handler");}
     }
 }

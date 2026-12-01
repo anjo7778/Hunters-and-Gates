@@ -56,6 +56,8 @@ final class ShaderSmokeEnvironment {
                 System.getProperty("huntersgates.shaderSmokeSha256",""),name);
     }
 
+    boolean usesActiveShaders(){return ACTIVE;}
+
     static boolean toggleRequested(){
         check(!TOGGLE||ACTIVE,"Shader toggle smoke requires an active shader mode");
         return TOGGLE;

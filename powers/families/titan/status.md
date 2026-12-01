@@ -1,5 +1,9 @@
 # Titan — implementation status
 
+At native source `d5639a32066435f4c7d62fec320810986c7b512e`, the active-form entity save/load case passes: Titan ownership, learned skill and a foreign permanent scale modifier survive while transient form scale remains unsaved. The low-ceiling admission negative fails; the current legacy cast accepts expansion where the required full standing body does not fit. This is an actual FORMS-004 reproduction, not collision acceptance.
+
+The companion real-body/held-melee/cleanup case fails at its first body-dimension assertion before reaching melee. Pinned native source inspection distinguishes `ServerPlayer.tick()` (game mode/spawn grace) from `ServerGamePacketListenerImpl.tick()` -> `player.doTick()` (ordinary living-body/pose/scale updates). Mock login does not register its transport in the native connection listener. The revised family test drives that exact ordinary connection tick once per real server tick only when the native connection list does not own it; it forces no bounding box, clock or expiry. Diagnostic output and a new native run are required before deciding whether any production body-refresh gap exists. No shared fixture or transformation owner is changed. The original four-failure full report is retained under `test-results/forms-support/d5639a3-native-persistence-and-titan-gaps/`.
+
 Owner: `forms-support`. Stable family ID: `titan`.
 
 Full-family acceptance: **pending**. Preserved registration, starter or component

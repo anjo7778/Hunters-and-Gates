@@ -49,14 +49,14 @@ public final class SealingClientProbe implements FamilyClientProbe {
                     .forEach(target -> { target.setPos(target.position().add(0, 8, 0)); target.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO); });
             scene = new SealClientFixture(player);
             if (counter) SealClientFixture.paid(player, "sealing_seal_reading");
-            scene.mainManaBefore = HunterMana.current(player);
-            scene.mainCost = HunterMana.cost(player, com.huntersandgates.power.PowerAbilities.byId(ability.id()).cost());
             crowd = new SealCrowdSample(scene,ability.id());
         });
         host.observeFrames(event -> { var sample=crowd;if(sample!=null)sample.rendered(event); });
         host.serverAwait("sample actual four-source Sealing frames and native ticks",player -> crowd.poll(player));
         host.serverAction("verify bounded Sealing crowd sample",player -> {
             crowd.finish();host.check(true,"Four paid six-node sources supply actual crowded render frames and completed native tick samples");
+            scene.mainManaBefore = HunterMana.current(player);
+            scene.mainCost = HunterMana.cost(player, com.huntersandgates.power.PowerAbilities.byId(ability.id()).cost());
         });
         host.action("reset actual seal reveal observation", () -> rendered = false);
         host.observeFrames(event -> {

@@ -2,6 +2,8 @@
 
 Family-local native compatibility cases now freeze the forty-five historical native skill names across all fifteen assigned forms/support families. Each models an old family/learned-skill save before shared migration, retains both native slot pages and selection, and exercises actual entity NBT load plus the NeoForge death-clone event. Assertions distinguish preserved legacy signatures from new mastery or true Authority. These cases still require compilation and native execution; they do not establish completed transformations or full progression journeys.
 
+Those fifteen cases all pass at exact native source `d5639a32066435f4c7d62fec320810986c7b512e`. The full run is 489/493, with two retained funded-admission failures and two Titan clearance/body-diagnostic failures; no green full native gate is claimed. Native clone selection behavior was checked against the pinned SLR clone handler, not inferred from a synthetic attachment copy. All 221 JVM tests and four source sets compiled at preceding test source `a81d5d35d75b6b36bb9628704c46202ebf3d2e73`; the native run also compiled the subsequent Titan cases. The source/XML/matrix/log receipt is retained in `test-results/forms-support/d5639a3-native-persistence-and-titan-gaps/`.
+
 Owner: `forms-support`. Stable family ID: `angel`.
 
 Full-family acceptance: **pending**. Preserved registration, starter or component

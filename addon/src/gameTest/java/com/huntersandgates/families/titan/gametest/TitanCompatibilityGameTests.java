@@ -4,6 +4,7 @@ import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.platform.PowerRuntime;
 import com.huntersandgates.power.*;
 import com.huntersandgates.test.FamilyTestFixture;
+import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.nbt.CompoundTag;
@@ -13,6 +14,9 @@ import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.*;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.solocraft.api.*;
 import net.solocraft.api.skill.HunterAbilityRegistry;
 
@@ -22,11 +26,31 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class TitanCompatibilityGameTests {
     private static final ResourceLocation FOREIGN=ResourceLocation.parse("forms_fixture:foreign_scale");
+    private static final List<Trial> LIVE=new ArrayList<>();
+    static {
+        NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post.class,event->{
+            for(var trial:List.copyOf(LIVE)) {
+                var player=trial.fixture.player;
+                if(trial.closed||trial.tickFailure!=null||player.server!=event.getServer())continue;
+                long tick=player.server.getTickCount();if(trial.lastConnectionTick==tick)continue;trial.lastConnectionTick=tick;
+                // Mock login has no ServerConnectionListener registration. Drive
+                // its ordinary connection/body tick once per REAL server tick;
+                // never double-tick a transport the native listener already owns.
+                if(!player.server.getConnection().getConnections().contains(player.connection.getConnection()))
+                    try{player.connection.tick();}catch(RuntimeException|Error error){trial.tickFailure=error;}
+            }
+        });
+        NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class,event->{
+            for(var trial:List.copyOf(LIVE))if(trial.fixture.player.server==event.getServer())trial.close();
+        });
+    }
 
     private static final class Trial implements AutoCloseable {
         final GameTestHelper helper;final FamilyTestFixture fixture;
         boolean closed;
+        long lastConnectionTick=-1;Throwable tickFailure;
         Trial(GameTestHelper helper,boolean ceiling) {
+            if(LIVE.size()>=4)throw new IllegalStateException("Too many native Titan fixtures");
             this.helper=helper;fixture=FamilyTestFixture.opposing(helper);fixture.observeNativePresences();
             fixture.player.setNoGravity(true);
             var at=helper.absolutePos(new BlockPos(8,2,8));fixture.player.setPos(at.getX()+.5,at.getY(),at.getZ()+.5);
@@ -41,6 +65,7 @@ public final class TitanCompatibilityGameTests {
                 public void testFailed(GameTestInfo test,GameTestRunner runner) { close(); }
                 public void testAddedForRerun(GameTestInfo oldTest,GameTestInfo newTest,GameTestRunner runner) { close(); }
             });
+            LIVE.add(this);
         }
         GameTestSequence start(Runnable action) {
             return helper.startSequence().thenIdle(65).thenExecute(()->guard(()->{
@@ -49,11 +74,12 @@ public final class TitanCompatibilityGameTests {
         }
         void guard(Runnable action) {
             if(closed)return;
-            try{action.run();}catch(RuntimeException|Error error){close();throw error;}
+            try{if(tickFailure!=null)throw new IllegalStateException("Native mock connection/body tick failed",tickFailure);action.run();}
+            catch(RuntimeException|Error error){close();throw error;}
         }
         void cast() { HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId("titan_1").name()); }
         @Override public void close() {
-            if(closed)return;closed=true;
+            if(closed)return;closed=true;LIVE.remove(this);
             try{PowerCombat.clear(fixture.player);}finally{fixture.close();}
         }
     }
@@ -66,7 +92,8 @@ public final class TitanCompatibilityGameTests {
             trial.cast();
             helper.assertTrue(player.getScale()==scale&&HunterMana.current(player)==mana
                 &&!AbilityCooldowns.isOnCooldown(player,"huntersgates","titan_1")&&PowerRuntime.activeCount(player)==0,
-                "A full Titan body that intersects solid ceiling must be denied without scale, effect, native debit or cooldown");
+                "A full Titan body that intersects solid ceiling must be denied without scale, effect, native debit or cooldown; scale="+player.getScale()
+                +" prior="+scale+" mana_debit="+(mana-HunterMana.current(player))+" cooldown="+AbilityCooldowns.isOnCooldown(player,"huntersgates","titan_1"));
             trial.close();helper.succeed();
         });
     }
@@ -89,7 +116,9 @@ public final class TitanCompatibilityGameTests {
         })).thenIdle(2).thenExecute(()->trial.guard(()->{
             var player=trial.fixture.player;
             helper.assertTrue(player.getBoundingBox().getXsize()>body[1]&&player.getBoundingBox().getYsize()>body[2],
-                "Real native ticks update the transformed collision body");
+                "Real native ticks update the transformed collision body; scale="+player.getScale()+" body="+player.getBoundingBox()
+                +" prior_width="+body[1]+" prior_height="+body[2]+" native_tick_count="+player.tickCount
+                +" expected_dimensions="+player.getDimensions(player.getPose()));
             var target=helper.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(8,2,10));target.setNoGravity(true);
             try {
                 float health=target.getHealth();player.attack(target);

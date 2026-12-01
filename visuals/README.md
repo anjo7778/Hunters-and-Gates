@@ -352,6 +352,28 @@ V5's base and Omega galleries, label culling and read-only gate inspector
 passed all automated checks at 4419ce6b51ca75f2e3794b504aa759aef99f96c4
 (run 46570236071). Native gate provider integration is still outstanding.
 
+## V7 Modern city materials
+
+See [the city resource-pack contract](../docs/CITY_VISUALS.md). Two optional
+packs are generated deterministically with original 64x64 material art
+and an offline swatch gallery. Architecture overrides a small list of
+vanilla concrete, tile and glass textures; Roads overrides black concrete
+and four selected glazed-terracotta models. The packs affect those block
+types wherever used, not just in cities. They do not change collision,
+blockstates, terrain, recipes, city generation or the managed pack.
+The city assets are generated outside the addon's runtime asset directory,
+with a separate per-file provenance/hash manifest.
+
+```text
+python visuals/generate_city_packs.py --check
+python visuals/generate_city_packs.py --output dist/
+python -m unittest discover -s visuals -p test_city_packs.py -v
+```
+
+The visual workflow uploads the two independently installable ZIPs, the
+HTML material gallery and their manifest. Actual vanilla-client model
+loading and city-provider integration remain unverified until tested.
+
 ## Milestone gates
 
 - V1 data, starter masks and offline editor: implemented in this branch.

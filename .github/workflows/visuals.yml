@@ -26,12 +26,19 @@ jobs:
         run: |
           python visuals/build_pack.py --check
           node visuals/test_preview.cjs
+          python visuals/generate_city_packs.py --check
+          python -m unittest discover -s visuals -p 'test_city_packs.py' -v
       - name: Verify deterministic resource pack
         run: |
           python visuals/build_pack.py --output dist/HG-Visual-Starter.zip
           python visuals/build_pack.py --output /tmp/HG-Visual-Starter.zip
           cmp dist/HG-Visual-Starter.zip /tmp/HG-Visual-Starter.zip
           cp visuals/appearance-studio.html dist/
+          python visuals/generate_city_packs.py --output dist/
+          python visuals/generate_city_packs.py --output /tmp/hg-city-packs/
+          cmp dist/HG-City-Architecture.zip /tmp/hg-city-packs/HG-City-Architecture.zip
+          cmp dist/HG-City-Roads.zip /tmp/hg-city-packs/HG-City-Roads.zip
+          cmp dist/city-pack-manifest.json /tmp/hg-city-packs/city-pack-manifest.json
       - name: Upload testable starter
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:

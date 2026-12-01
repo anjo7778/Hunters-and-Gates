@@ -251,13 +251,46 @@ public final class RenderedClientSmoke {
         action("open new world settings editor", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
         waitFor("new world settings use a local draft", () -> mc.screen instanceof PowerSettingsScreen screen && screen.isCreationDraft());
         action("choose owner initial family page", () -> clickWidget("Awakening odds"));
-        action("choose owner initial rarity mode", () -> clickWidget("Random family"));
-        action("choose owner initial family mode", () -> clickWidget("Choose rarity"));
+        action("open first awakening choices", () -> clickWidget("Random family"));
+        action("choose owner initial rarity mode", () -> clickWidget("Choose rarity"));
+        action("open first awakening choices again", () -> clickWidget("Choose rarity"));
+        action("choose owner initial family mode", () -> clickWidget("Choose family"));
+        action("open searchable starting-power picker", () -> clickWidget("Sans"));
+        action("picker search preserves its native field and handles empty results", () -> {
+            var search = editWidget("Search choices");
+            var picker = mc.screen;
+            search.setValue("NoSuchPowerFamily123");
+            check(mc.screen == picker && editWidget("Search choices") == search,
+                    "Search rebuilt or replaced the native field");
+            check(widgets(mc.screen.children()).stream().noneMatch(widget -> widget.active && widget.visible
+                    && widget.getMessage().getString().equals("Saiyan")), "Unmatched choice remains active");
+            search.setValue("");
+            check(editWidget("Search choices") == search, "Clearing search replaced the input field");
+            clickWidget(">");
+            clickWidget("<");
+            check(mc.screen == picker && editWidget("Search choices") == search, "Paging rebuilt the picker");
+            for (String query : List.of("S", "Sa", "Sai", "Saiy", "Saiya", "Saiyan")) {
+                search.setValue(query);
+                check(editWidget("Search choices") == search, "Typing lost the native input field");
+            }
+        });
+        action("select different starting power directly", () -> clickWidget("Saiyan"));
+        action("confirm direct starting-power selection", () -> check(settingsScreen().draft().playerStart().familyId().equals("saiyan"),
+                "Searchable chooser did not bind the selected family"));
+        action("open starting-power picker to test cancel", () -> clickWidget("Saiyan"));
+        action("cancel starting-power picker", () -> clickWidget("Cancel"));
+        action("cancel preserves selected starting power", () -> check(settingsScreen().draft().playerStart().familyId().equals("saiyan"),
+                "Cancel changed the owner's first awakening"));
+        action("reopen starting-power picker for Sans", () -> clickWidget("Saiyan"));
+        action("filter starting-power choices to Sans", () -> editWidget("Search choices").setValue("Sans"));
+        action("select Sans directly", () -> clickWidget("Sans"));
         action("verify owner initial Sans choice", () -> check(settingsScreen().draft().playerStart().mode() == PowerPolicy.StartMode.FAMILY
                 && settingsScreen().draft().playerStart().familyId().equals("sans"), "Creation editor did not retain the selected initial family"));
         action("open creation NPC mastery page", () -> clickWidget("NPC mastery"));
-        action("select unrestricted draft mode", () -> clickWidget("Balanced"));
-        action("select restricted draft mode", () -> clickWidget("Unrestricted"));
+        action("open world mastery choices", () -> clickWidget("Balanced"));
+        action("select unrestricted draft mode", () -> clickWidget("Unrestricted"));
+        action("open world mastery choices again", () -> clickWidget("Unrestricted"));
+        action("select restricted draft mode", () -> clickWidget("Restricted"));
         action("apply new world power draft", () -> {
             clickWidget("Use for this world");
             createdPolicy = settingsScreen().draft();
@@ -710,6 +743,31 @@ public final class RenderedClientSmoke {
         waitFor("world settings receive server snapshot", () -> mc.screen instanceof PowerSettingsScreen screen
                 && !screen.pending() && screen.resultStatus().equals("loaded") && screen.revision() >= 0);
         screenCapture("settings_availability");
+        action("family search filters live settings without changing the policy", () -> {
+            var screen = settingsScreen();
+            var original = screen.draft();
+            int all = screen.visibleFamilyCount();
+            check(all > 0, "The redesigned catalogue has no visible family rows");
+            var search = editWidget("Find family or category");
+            search.setValue("no_such_power_family_abcdef");
+            check(screen.visibleFamilyCount() == 0 && screen.selectedFamily().isEmpty(), "Empty search retained a stale inspector selection");
+            search.setValue("Sans");
+            check(screen.visibleFamilyCount() == 1 && screen.selectedFamily().equals("sans"), "Search did not bind the Sans inspector");
+            search.setValue("");
+            check(screen.visibleFamilyCount() == all && screen.draft().equals(original), "Search altered the draft or failed to restore the catalogue");
+        });
+        action("family category filter narrows the catalogue and preserves the draft", () -> {
+            var screen = settingsScreen();
+            var original = screen.draft();
+            int all = screen.visibleFamilyCount();
+            clickWidget("All categories");
+            clickWidget("Elemental");
+            check(mc.screen == screen && screen.visibleFamilyCount() > 0 && screen.visibleFamilyCount() < all,
+                    "Direct category selection failed to narrow the catalogue");
+            clickWidget("NPC mastery");
+            clickWidget("Power availability");
+            check(screen.visibleFamilyCount() == all && screen.draft().equals(original), "Changing categories or pages mutated the settings draft");
+        });
         action("planned power settings remain locked", () -> {
             var catalog = PowerCatalog.get();
             var planned = catalog.families().values().stream().filter(family -> !family.enabled()).toList();
@@ -732,6 +790,7 @@ public final class RenderedClientSmoke {
         });
         action("edit availability only in the local draft", () -> {
             clickWidget("Player exclusive");
+            clickWidget("Disabled");
             check(settingsScreen().draft().family("sans").availability() == PowerPolicy.Availability.DISABLED,
                     "Availability control did not change the local draft");
         });
@@ -785,8 +844,28 @@ public final class RenderedClientSmoke {
                 && settingsScreen().resultStatus().equals("loaded") && settingsScreen().revision() == settingsConflictRevision
                 && settingsScreen().draft().family("lightning").playerWeight() == 4);
         action("open in-game NPC mastery settings", () -> clickWidget("NPC mastery"));
-        action("choose balanced NPC mastery through native control", () -> clickWidget("Restricted"));
+        action("open live world mastery choices", () -> clickWidget("Restricted"));
+        action("choose balanced NPC mastery through native control", () -> clickWidget("Balanced"));
         screenCapture("settings_mastery");
+        action("switch settings to desktop GUI scale without changing the draft", () -> {
+            var before = settingsScreen().draft();
+            mc.options.guiScale().set(1);
+            mc.resizeDisplay();
+            check(settingsScreen().hasDesktopInspector() && settingsScreen().usesDenseRows()
+                    && settingsScreen().draft().equals(before), "Desktop layout lost its inspector, compact rows or draft");
+        });
+        action("select Sans in the desktop inspector", () -> {
+            editWidget("Find family or category").setValue("Sans");
+            check(settingsScreen().selectedFamily().equals("sans"), "Desktop inspector is not bound to Sans");
+            editWidget("Find family or category").setValue("");
+        });
+        screenCapture("settings_mastery_wide");
+        action("restore ordinary GUI scale and preserve pending settings", () -> {
+            var before = settingsScreen().draft();
+            mc.options.guiScale().set(2);
+            mc.resizeDisplay();
+            check(settingsScreen().draft().equals(before), "GUI scaling changed the settings draft");
+        });
         action("owner applies world settings through actual payload", () -> clickWidget("Apply changes"));
         waitFor("owner settings apply is acknowledged", () -> !settingsScreen().pending()
                 && settingsScreen().resultStatus().equals("applied")
@@ -1553,6 +1632,10 @@ public final class RenderedClientSmoke {
                         capture.put("page", screen.page().name());
                         capture.put("creation", screen.isCreationDraft());
                         capture.put("result_status", screen.resultStatus());
+                        capture.put("gui_width", screen.width);
+                        capture.put("gui_height", screen.height);
+                        capture.put("desktop_inspector", screen.hasDesktopInspector());
+                        capture.put("dense_rows", screen.usesDenseRows());
                     } else if (mc.screen instanceof CountryScreen screen) {
                         capture.put("screen", "huntersgates_countries");
                         capture.put("page", screen.isCreationDraft() ? "CREATION" : screen.page().name());

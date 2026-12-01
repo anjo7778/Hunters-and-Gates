@@ -91,6 +91,7 @@ public final class NativeSocietyCountryBridge {
                 positioned = state.countryAt(x, z) >= 0;
             }
         }
+        com.huntersandgates.society.life.LifeFamilyService.ensureCountryRegistration(server, state, profile, cycle);
         state.enroll(profile.hunterId, false, bounded(profile.country, 128), x, z, positioned, profile.slrGuildId, cycle);
         boolean active = profile.status != HunterLifeStatus.DEAD && profile.status != HunterLifeStatus.RETIRED
                 && !profile.retirementRequested;

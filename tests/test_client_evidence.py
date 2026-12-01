@@ -213,6 +213,15 @@ class ClientEvidenceTests(unittest.TestCase):
                 "hidden_state_not_published": True, "native_tablet_authorized": True, "native_roster_payload_received": True,
                 "national_rankings_observed": True, "save_rejoin_verified": True, "restored_public_projection_verified": True,
                 "native_roster_tab": "hunters", "country_id": 4, "national_registered_ranks": ["SS", "SSS", "EX", "X"]}}
+        self.result["society_services"] = {"registration_packet": True, "auction_packet": True, "quote_before_payment": True,
+            "service_packet": True, "owner_packet": True, "stale_rejected": True, "save_rejoin_verified": True,
+            "claim_after_rejoin": True, "wallet_before": 10000, "wallet_after": 9650, "premium": 350,
+            "saved_policy_revision": 2, "reconnected_policy_revision": 2, "returned_item_count": 1,
+            "auction_uuid": "31111111-1111-4111-8111-111111111111", "contract_uuid": "32222222-2222-4222-8222-222222222222"}
+        self.result["checks"] += ["Association packet registers actual native player", "auction packet preserves original item in escrow",
+            "reviewing service quote leaves native gold untouched", "accepted service pays exactly one native premium",
+            "society owner packet changes actual policy", "stale society packet preserves current policy",
+            "society services survive actual reconnect", "claim after reconnect returns only original item"]
         for name in client.REQUIRED:
             frame = png_fixture_variant() if name in {"fx_animation_late","city_packs_active","city_interior_active","dungeon_omega_active","slr_art_active","forgeworks_art_active","epicfight_art_active","wom_art_active","society_art_active"} else data
             (self.evidence / (name + ".png")).write_bytes(frame)
@@ -256,6 +265,10 @@ class ClientEvidenceTests(unittest.TestCase):
             'heap_max_bytes':4000000,'heap_before_bytes':1000000,'heap_after_bytes':1100000}for key,capacity in client.PERFORMANCE_CAPACITIES.items()}
         for key,(capacity,mode)in client.ARMAMENT_PERFORMANCE.items():
             self.result['formation_performance'][key].update({'max_active':capacity,'active_frame_ms':dict(metric),'presentation':'licensed_projected_weapons','activity_mode':mode})
+        for name, page in client.SOCIETY_PAGES.items():
+            self.result["screenshots"][name].update({"screen": "huntersgates_society", "page": page,
+                "construct_kind": -2, "owner_authorized": True, "rows": 4,
+                "result_status": "conflict" if name == "society_conflict" else "applied"})
         self.result["screenshots"]["npc_gaster_blaster"].update({"actor": "managed_native_npc",
             "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 24,
             "construct_uuid": self.result["npc_combat"]["construct_uuid"]})
@@ -296,6 +309,17 @@ class ClientEvidenceTests(unittest.TestCase):
         self.assertEqual(client.verify(self.evidence, "abc123")["status"], "passed")
         with self.assertRaisesRegex(ValueError, "current source"):
             client.verify(self.evidence, "different")
+
+    def test_society_requires_actual_money_item_and_rejoin_evidence(self):
+        good = deepcopy(self.result)
+        for field, bad in (("wallet_after", 10000), ("returned_item_count", 2), ("reconnected_policy_revision", 0),
+                           ("quote_before_payment", False), ("save_rejoin_verified", False)):
+            self.result = deepcopy(good); self.result["society_services"][field] = bad; self.save()
+            with self.assertRaisesRegex(ValueError, "society"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(good); self.result["screenshots"]["society_conflict"]["result_status"] = "loaded"; self.save()
+        with self.assertRaisesRegex(ValueError, "Society"):
+            client.verify(self.evidence, "abc123")
 
     def test_failed_or_incomplete_run_cannot_pass(self):
         for status in ("running", "failed", "not_run"):

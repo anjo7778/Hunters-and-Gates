@@ -1,66 +1,73 @@
 # Hunters & Gates
 
-The `0.5.0-alpha.1` source branch is expanding the verified starter milestone into
-complete family systems. It reconciles the native society/policy and appearance
-branches, stores independent mastery for acquired families and defines the full
-74-family design catalogue. Fourteen shared blaster formation skills are in
-development, including finite interception and counter behavior. Eight bone
-techniques use the same bounded controller and licensed standalone models.
-Full movesets,
-unique Transcendence, fragment/trial Authority and fusions remain in progress.
-See the [accepted expansion](docs/COMPLETE_FAMILY_EXPANSION.md) and
-[shared contracts](docs/POWER_EXPANSION_CONTRACTS.md). The active pack pin below
-remains the verified 0.4 release until the new source passes all promotion gates.
+The published **0.5.0-alpha.1 society release** implements Phase 3.1–3.15
+around the native Hunter Society population: careers and academies, relationships
+and families, licensing and investigations, guild succession and regional
+offices, markets and specialist services, public news and recorded achievements.
+Its [society guide](docs/SOCIETY_GUIDE.md), [acceptance matrix](docs/PHASE3_ACCEPTANCE.md)
+and [verification record](docs/PHASE3_VERIFICATION.md) describe the delivered scope.
 
-The released **0.4.0-alpha.1 starter alpha** contains 223 native skills for all
-74 families. The 0.5 source preserves those IDs and native saved skill names,
-reclassifies 58 historical Authorities as Master signatures and initially keeps
-16 families eligible for true Authority. See the [family evidence table](docs/FAMILY_STATUS.md),
-[complete design catalogue](docs/POWER_DESIGN_CATALOGUE.md),
-[current expansion status](docs/EXPANSION_STATUS.md),
-[native combat contract](docs/NPC_COMBAT_INTEGRATION.md) and
-[society acceptance matrix](docs/PHASE3_ACCEPTANCE.md).
-Natural awakenings temporarily retain the original four, subject to the existing
-saved world availability/odds policies. Completing the earlier society baseline
-does not complete the later Phase 3 career, relationship and service expansions.
+The **0.6 development** source integrates that published baseline with the
+complete-family expansion. It preserves all 223 historical skills and native
+saved names while adding the verified power components and current Arsenal
+work, for 277 registered techniques. Independent acquired-family mastery,
+14 shared blaster formations, eight bone techniques, coordinated Sans
+Transcendence, Fire fields and licensed Ten Shadows summons are retained.
+The development catalogue reclassifies 58 historical Authorities as Master
+signatures and initially keeps 16 families eligible for true Authority.
+Full movesets for all 74 families, new fragment/trial Authority and fusions
+remain in progress; registration alone is not completion.
 
-The repository's [manifest](manifest.json) and [lock](pack.lock.json) now pin the verified **0.4.0-alpha.1 starter-kit release** for managed installation. The Phase 3 society/settings/country integration in this draft candidate is additional development and requires its own exact-source tests and a later release promotion.
+See the [accepted expansion](docs/COMPLETE_FAMILY_EXPANSION.md),
+[shared contracts](docs/POWER_EXPANSION_CONTRACTS.md),
+[family evidence table](docs/FAMILY_STATUS.md),
+[design catalogue](docs/POWER_DESIGN_CATALOGUE.md),
+[expansion status](docs/EXPANSION_STATUS.md) and
+[native combat contract](docs/NPC_COMBAT_INTEGRATION.md).
+The [parallel handoff](docs/POWER_PARALLEL_HANDOFF.md) defines the lead's
+readiness gate; workers must wait for its verified READY commit.
+Natural awakenings temporarily retain the original four, subject to saved
+world availability and odds policies. Source development does not activate a
+different managed release.
+
+The repository's [manifest](manifest.json) and [lock](pack.lock.json) pin the verified **0.5.0-alpha.1 society release** for managed installation. Its exact-source native and rendered-client evidence, immutable artifact identity and active-pack compatibility are recorded in the [Phase 3 verification](docs/PHASE3_VERIFICATION.md). Studio installs this version after **Get latest build** synchronizes the current pin.
 
 ## Managed hunter powers alpha
 
-The gameplay addon source is in [`addon/`](addon/), on the combined **0.5 development** line for the exact
-Minecraft / NeoForge / SLR versions below. Its contributed skills use SLR's
-existing skill, mana and cooldown APIs and the existing native character owners.
+The gameplay addon source is in [`addon/`](addon/), on the combined **0.6 development**
+line for the exact Minecraft / NeoForge / SLR versions below. Contributed skills
+use SLR's existing skill, mana and cooldown APIs and native character owners.
 It includes an optional Epic Fight guard adapter and keeps native weapon movesets.
 
 The [power platform](docs/POWER_PLATFORM.md) moves the existing skills into a
-bounded JSON engine with 26 effect operators, 74 enabled family kits,
+bounded JSON engine with 29 effect operators, 74 enabled family kits,
 and room for 256 families. The [licensed asset library](asset-library/) adds
 standalone animated FxUndertale Sans visuals, Quaternius Spirit Arsenal meshes,
 Kenney effects and licensed Wings art.
 [Research decisions](docs/ASSET_RESEARCH.md) record licenses and rejected sources.
 Native profile growth, mixed-squad power integration, registered-rank presentation
-and abstract country policies are implemented in the baseline candidate. The
-expanded careers, relationships, organizations and services in the later roadmap,
-plus broader family move sets, remain planned. Existing native Society behavior
-keeps its original owners.
+and abstract country policies are retained. The expanded society now adds functional
+careers, relationships, bounded family continuity, organizations and finite services.
+Existing native Society identities, AI, wallets and progression keep their original
+owners. Broader family move sets remain in the separate Phase 2.5 work.
 
 See [the alpha guide](docs/POWERS_ALPHA.md) for abilities, building, controls and
 the current testing boundary, [native integration notes](docs/SLR_INTEGRATION.md)
 for the exact upstream APIs, and [the project roadmap](docs/ROADMAP.md) for the
 accepted systems that are still planned. The [powers workflow](.github/workflows/powers.yml)
 builds the addon, runs real Minecraft GameTests, and requires a separate rendered
-singleplayer client job with the pinned pack before publication. This branch's
-additional source changes are distinct from the currently published artifact.
+singleplayer client job before publication. The full development/rendered fixture
+has nine pack mods, including WoM; the active eight-mod pack excludes WoM and
+passes its own compatibility check with the exact published addon.
 
 This pack definition adds **Epic Fight 21.17.3.1 and the hunter powers addon** to
 the six-mod baseline. It requires **Minecraft Test Studio 0.5.1 or newer**. The
 addon is pinned to a permanent GitHub prerelease, including its size and SHA-256;
 Studio also verifies the JAR's mod identity and version before installation.
 
-Use Studio's **Hunters & Gates â†’ Get latest build**, then **Launch test instance**.
-The details should show **Pack 0.4.0-alpha.1** and **Powers 0.4.0-alpha.1**.
-The [published addon](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.4.0-alpha.1)
+Use Studio's **Hunters & Gates → Get latest build**, then **Launch test instance**.
+The details should show **Pack 0.5.0-alpha.1** and **Powers 0.5.0-alpha.1**.
+The [published addon](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.5.0-alpha.1)
 passed hosted build, native GameTests and rendered-client gates before activation.
 Studio installs the addon and its dependencies together in `MTS-Hunters-and-Gates`
 under the approved shared test Prism instances folder; updates and rollback cover

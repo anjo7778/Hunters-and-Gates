@@ -1,6 +1,7 @@
 package com.huntersandgates.society.mixin;
 
 import com.huntersandgates.society.NativePowerStorage;
+import com.huntersandgates.society.commerce.CommerceService;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import net.minecraft.server.level.ServerLevel;
 import net.solocraft.entity.HunterEntity;
@@ -20,6 +21,7 @@ public abstract class HunterPresenceManagerMixin {
                                                             HunterEntity hunter, long now,
                                                             CallbackInfo callback) {
         NativePowerStorage.captureLegacy(hunter);
+        CommerceService.captureOwnedEquipment(hunter, false);
     }
 
     @Inject(method = "discardManaged(Lnet/minecraft/server/level/ServerLevel;"
@@ -28,5 +30,6 @@ public abstract class HunterPresenceManagerMixin {
                                                                HunterEntity hunter,
                                                                CallbackInfo callback) {
         NativePowerStorage.captureLegacy(hunter);
+        CommerceService.captureOwnedEquipment(hunter, false);
     }
 }

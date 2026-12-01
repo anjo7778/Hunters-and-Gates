@@ -1,0 +1,111 @@
+package com.huntersandgates.society.network;
+
+import com.huntersandgates.HuntersGates;
+import com.huntersandgates.society.SocietyPortal;
+import com.huntersandgates.society.network.SocietyView.*;
+import io.netty.handler.codec.DecoderException;
+import java.util.ArrayList;
+import java.util.Map;
+import java.util.WeakHashMap;
+import java.util.function.Consumer;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+
+/** The authenticated connection supplies the actor; requests cannot impersonate a hunter. */
+public final class SocietyNetwork {
+    private static volatile Consumer<Reply> clientReceiver = ignored -> {};
+    private static final Map<ServerPlayer, Budget> BUDGETS = new WeakHashMap<>();
+    private SocietyNetwork() {}
+    public static void setClientReceiver(Consumer<Reply> receiver) { clientReceiver = receiver == null ? ignored -> {} : receiver; }
+
+    public static void register(RegisterPayloadHandlersEvent event) {
+        var registrar = event.registrar("1");
+        registrar.playToServer(Request.TYPE, Request.CODEC, (payload, context) -> {
+            if (!(context.player() instanceof ServerPlayer player)) return;
+            var budget = BUDGETS.computeIfAbsent(player, ignored -> new Budget());
+            if (!budget.take(payload.requestId())) return;
+            context.reply(new Reply(payload.requestId(), SocietyPortal.handle(player, payload)));
+        });
+        registrar.playToClient(Reply.TYPE, Reply.CODEC, (payload, context) -> clientReceiver.accept(payload));
+    }
+
+    private static final class Budget {
+        private long lastRequest = -1;
+        private long updated = System.nanoTime();
+        private double tokens = 12;
+        boolean take(long request) {
+            long now = System.nanoTime();
+            tokens = Math.min(12, tokens + Math.max(0, now - updated) / 250_000_000.0);
+            updated = now;
+            if (request <= lastRequest || tokens < 1) return false;
+            lastRequest = request;
+            tokens--;
+            return true;
+        }
+    }
+
+    public record Request(long requestId, long revision, Page page, int offset,
+                          String verb, String target, String value) implements CustomPacketPayload {
+        public static final Type<Request> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "society_request"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Request> CODEC = new StreamCodec<>() {
+            public Request decode(RegistryFriendlyByteBuf b) {
+                return new Request(nonnegative(b.readVarLong()), nonnegative(b.readVarLong()), SocietyNetwork.page(b),
+                        bounded(b.readVarInt(), 0, 1_000_000), b.readUtf(40), b.readUtf(80), b.readUtf(128));
+            }
+            public void encode(RegistryFriendlyByteBuf b, Request r) {
+                b.writeVarLong(r.requestId()); b.writeVarLong(r.revision()); b.writeByte(r.page().ordinal());
+                b.writeVarInt(r.offset()); b.writeUtf(r.verb(), 40); b.writeUtf(r.target(), 80); b.writeUtf(r.value(), 128);
+            }
+        };
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public record Reply(long requestId, Snapshot snapshot) implements CustomPacketPayload {
+        public static final Type<Reply> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "society_reply"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Reply> CODEC = new StreamCodec<>() {
+            public Reply decode(RegistryFriendlyByteBuf b) {
+                long request = nonnegative(b.readVarLong()); Page page = SocietyNetwork.page(b);
+                int offset = bounded(b.readVarInt(), 0, 1_000_000), total = bounded(b.readVarInt(), 0, 1_000_000);
+                long revision = nonnegative(b.readVarLong()), cycle = nonnegative(b.readVarLong());
+                boolean healthy = b.readBoolean(), edit = b.readBoolean();
+                String status = b.readUtf(40), message = b.readUtf(512);
+                int count = bounded(b.readVarInt(), 0, SocietyView.PAGE_SIZE);
+                var rows = new ArrayList<Row>(count);
+                for (int i = 0; i < count; i++) {
+                    String id = b.readUtf(80), title = b.readUtf(192);
+                    int lineCount = bounded(b.readVarInt(), 0, 5); var lines = new ArrayList<String>(lineCount);
+                    for (int j = 0; j < lineCount; j++) lines.add(b.readUtf(256));
+                    int actionCount = bounded(b.readVarInt(), 0, 4); var actions = new ArrayList<Action>(actionCount);
+                    for (int j = 0; j < actionCount; j++) actions.add(new Action(b.readUtf(40), b.readUtf(40), b.readUtf(256)));
+                    rows.add(new Row(id, title, lines, actions));
+                }
+                return new Reply(request, new Snapshot(page, offset, total, revision, cycle, healthy, edit, status, message, rows));
+            }
+            public void encode(RegistryFriendlyByteBuf b, Reply r) {
+                Snapshot s = r.snapshot(); b.writeVarLong(r.requestId()); b.writeByte(s.page().ordinal());
+                b.writeVarInt(s.offset()); b.writeVarInt(s.total()); b.writeVarLong(s.revision()); b.writeVarLong(s.cycle());
+                b.writeBoolean(s.healthy()); b.writeBoolean(s.canEdit()); b.writeUtf(s.status(), 40); b.writeUtf(s.message(), 512);
+                b.writeVarInt(s.rows().size());
+                for (Row row : s.rows()) {
+                    b.writeUtf(row.id(), 80); b.writeUtf(row.title(), 192); b.writeVarInt(row.lines().size());
+                    for (String line : row.lines()) b.writeUtf(line, 256);
+                    b.writeVarInt(row.actions().size());
+                    for (Action action : row.actions()) {
+                        b.writeUtf(action.verb(), 40); b.writeUtf(action.label(), 40); b.writeUtf(action.valueHint(), 256);
+                    }
+                }
+            }
+        };
+        public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    private static long nonnegative(long value) { if (value < 0) throw new DecoderException("Negative society value"); return value; }
+    private static int bounded(int value, int min, int max) {
+        if (value < min || value > max) throw new DecoderException("Society value out of range"); return value;
+    }
+    private static Page page(RegistryFriendlyByteBuf b) { return Page.values()[bounded(b.readUnsignedByte(), 0, Page.values().length - 1)]; }
+}

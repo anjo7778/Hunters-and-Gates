@@ -1,0 +1,10 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.test.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["HunterCombatResourceObservationMixin"],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

@@ -8,6 +8,9 @@ version="${version}"
 displayName="Hunters and Gates Rendered Client Tests"
 description='''Development-only client verification. Excluded from the production addon JAR.'''
 
+[[mixins]]
+config="huntersgates.client_test.society.mixins.json"
+
 [[dependencies.huntersgates_client_test]]
 modId="huntersgates"
 type="required"

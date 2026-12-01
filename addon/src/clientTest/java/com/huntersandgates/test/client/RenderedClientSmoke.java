@@ -43,6 +43,8 @@ import com.huntersandgates.client.settings.PowerSettingsClient;
 import com.huntersandgates.client.settings.PowerSettingsScreen;
 import com.huntersandgates.client.settings.CountryClient;
 import com.huntersandgates.client.settings.CountryScreen;
+import com.huntersandgates.client.settings.SocietyScreen;
+import com.huntersandgates.society.network.SocietyView;
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryModel;
 import com.huntersandgates.country.CountryServer;
@@ -603,6 +605,7 @@ public final class RenderedClientSmoke {
             serverAction("finish mixed native squad encounter", NativeSquadClientProbe::finish);
             serverAction("save registered native presentation identities", NativePresentationClientProbe::beforeSave);
         }
+        if (ModList.get().isLoaded("hunter_society")) societyPlan();
         serverAction("save native progress before reconnect", p -> {
             clearTargets(p);
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
@@ -619,6 +622,7 @@ public final class RenderedClientSmoke {
             savedCitizenship = countries.player();
             savedCountryGeometry = countryGeometry(countries);
             countryEvidence.put("saved_revision", savedCountryRevision);
+            if (ModList.get().isLoaded("hunter_society")) NativeSocietyServicesClientProbe.beforeSave(p);
         });
         castWithCapture("gaster_blaster", 3, PowerConstructEntity.BLASTER, "reconnect_gaster_fixture");
         action("save and disconnect actual singleplayer session", () -> {
@@ -643,6 +647,7 @@ public final class RenderedClientSmoke {
             serverAction("native NPC family and cooldown survive actual reconnect", NativeSocietyClientProbe::afterPowerReconnect);
             serverAction("native Kinetic family and cooldown survive actual reconnect", NativeKineticClientProbe::afterReconnect);
             serverAction("registered native rank and skin survive actual reconnect", NativePresentationClientProbe::afterReconnect);
+            serverAction("society services survive actual reconnect", NativeSocietyServicesClientProbe::afterReconnect);
         }
         serverAction("world power settings survive actual reconnect", p -> {
             var snapshot = PowerPolicyServer.snapshot(p);
@@ -666,6 +671,7 @@ public final class RenderedClientSmoke {
             countryEvidence.put("reconnected_revision", snapshot.revision());
             countryEvidence.put("save_rejoin_verified", true);
         });
+        if (ModList.get().isLoaded("hunter_society")) societyReconnectPlan();
         waitFor("saved native skills synchronize again", () -> NativeHunterAccess.hasLearned(mc.player, ability("gaster_blaster")));
         action("verify actual renderer environment after reconnect",()->shaderEnvironment.sample("reconnected"));
         screenshot("reconnected", -1);
@@ -1193,6 +1199,108 @@ public final class RenderedClientSmoke {
         check(PowerPolicyServer.update(player.server, PowerPolicyServer.revision(player.server), savedPolicy).status().equals("applied")
                 && PowerPolicyServer.snapshot(player).policy().equals(savedPolicy),
                 "Unique acquisition fixture did not restore the exact saved UI policy");
+    }
+
+    private void societyPlan() {
+        serverAction("prepare funded society UI fixture", NativeSocietyServicesClientProbe::prepare);
+        openSocietyPlan("initial");
+        screenCapture("society_overview");
+        for (var page : List.of(SocietyView.Page.HUNTERS, SocietyView.Page.ACADEMY)) {
+            societyPage(page); screenCapture("society_" + page.name().toLowerCase(java.util.Locale.ROOT));
+        }
+        societyPage(SocietyView.Page.ASSOCIATION);
+        action("register awakened Hunter through Association widget", () -> clickWidget("Register"));
+        societyApplied("registration");
+        serverAction("Association packet registers actual native player", NativeSocietyServicesClientProbe::registered);
+        screenCapture("society_association");
+        societyPage(SocietyView.Page.NEWS); screenCapture("society_news");
+        societyPage(SocietyView.Page.MARKET);
+        action("enter auction reserve through native edit box", () -> editWidget("Amount or selection").setValue("1000000000"));
+        action("auction held item through real client packet", () -> clickWidget("Auction held item"));
+        societyApplied("auction");
+        serverAction("auction packet preserves original item in escrow", NativeSocietyServicesClientProbe::auctionOpened);
+        screenCapture("society_market");
+        societyPage(SocietyView.Page.SERVICES);
+        action("review insurance before payment", () -> clickWidget("Review coverage"));
+        societyApplied("insurance quote");
+        serverAction("reviewing service quote leaves native gold untouched", NativeSocietyServicesClientProbe::quoteReviewed);
+        screenCapture("society_quote");
+        action("accept displayed insurance fee through client widget", () -> clickWidget("Accept service"));
+        societyApplied("insurance purchase");
+        serverAction("accepted service pays exactly one native premium", NativeSocietyServicesClientProbe::insurancePaid);
+        action("scroll to purchased native service contract", () -> scrollSocietyRow(NativeSocietyServicesClientProbe.contractId().toString()));
+        waitTicks("render purchased service row", 3);
+        screenCapture("society_services");
+        societyPage(SocietyView.Page.SETTINGS);
+        action("owner changes career policy through native widget", () -> clickWidget("Toggle careers"));
+        societyApplied("owner policy");
+        serverAction("society owner packet changes actual policy", NativeSocietyServicesClientProbe::careersChanged);
+        screenCapture("society_settings");
+        serverAction("concurrent society policy edit advances server revision", NativeSocietyServicesClientProbe::concurrentPolicyChange);
+        action("send stale society policy choice", () -> clickWidget("Toggle careers"));
+        waitFor("stale society choice receives conflict", () -> societyReady(SocietyView.Page.SETTINGS)
+                && societyScreen().snapshot().status().equals("conflict"));
+        serverAction("stale society packet preserves current policy", NativeSocietyServicesClientProbe::staleRejected);
+        screenCapture("society_conflict");
+        action("close society UI after verification", () -> mc.setScreen(null));
+    }
+
+    private void societyReconnectPlan() {
+        openSocietyPlan("reconnected");
+        societyPage(SocietyView.Page.MARKET);
+        action("scroll to saved auction after reconnect", () -> scrollSocietyRow(NativeSocietyServicesClientProbe.auctionId().toString()));
+        waitTicks("render saved auction action row", 3);
+        action("cancel saved unbid auction through client widget", () -> clickSocietyRowAction(NativeSocietyServicesClientProbe.auctionId().toString(), "Cancel auction"));
+        societyApplied("saved auction cancellation");
+        action("scroll to returned warehouse lot", () -> scrollSocietyRow(NativeSocietyServicesClientProbe.auctionId().toString()));
+        waitTicks("render claim action row", 3);
+        action("claim original saved item through client widget", () -> clickSocietyRowAction(NativeSocietyServicesClientProbe.auctionId().toString(), "Collect item"));
+        societyApplied("saved item claim");
+        serverAction("claim after reconnect returns only original item", NativeSocietyServicesClientProbe::auctionReturned);
+        screenCapture("society_rejoined_claim");
+        action("return to world after society rejoin check", () -> mc.setScreen(null));
+    }
+
+    private void openSocietyPlan(String label) {
+        action("open pause settings for " + label + " society", () -> mc.setScreen(new PauseScreen(true)));
+        action("open shared settings for " + label + " society", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
+        waitFor(label + " shared settings loaded", () -> mc.screen instanceof PowerSettingsScreen screen && !screen.pending());
+        action("open society through shared native settings", () -> clickWidget("Hunter society"));
+        waitFor(label + " society receives public server snapshot", () -> societyReady(SocietyView.Page.OVERVIEW)
+                && societyScreen().snapshot().canEdit());
+    }
+    private void societyPage(SocietyView.Page page) {
+        action("open society " + page.label() + " page", () -> clickWidget(page.label()));
+        waitFor("society " + page.label() + " snapshot arrives", () -> societyReady(page));
+    }
+    private void societyApplied(String action) {
+        waitFor("society " + action + " accepted", () -> mc.screen instanceof SocietyScreen screen && !screen.pending()
+                && screen.snapshot() != null && screen.snapshot().status().equals("applied"));
+    }
+    private boolean societyReady(SocietyView.Page page) {
+        return mc.screen instanceof SocietyScreen screen && screen.page() == page && !screen.pending()
+                && screen.snapshot() != null && screen.snapshot().healthy();
+    }
+    private SocietyScreen societyScreen() {
+        check(mc.screen instanceof SocietyScreen, "The native Hunter society screen is not open");
+        return (SocietyScreen) mc.screen;
+    }
+    private AbstractSelectionList<?> societyList() {
+        return widgets(societyScreen().children()).stream().filter(AbstractSelectionList.class::isInstance)
+                .map(widget -> (AbstractSelectionList<?>) widget).findFirst().orElseThrow();
+    }
+    private int societyRowIndex(String id) {
+        var rows = societyScreen().snapshot().rows();
+        for (int i = 0; i < rows.size(); i++) if (rows.get(i).id().equals(id)) return i;
+        throw new IllegalStateException("Society row is absent from the current page: " + id);
+    }
+    private void scrollSocietyRow(String id) {
+        societyList().setScrollAmount(societyRowIndex(id) * societyScreen().rowItemHeight());
+    }
+    private void clickSocietyRowAction(String id, String label) {
+        GuiEventListener entry = (GuiEventListener) ((List<?>) societyList().children()).get(societyRowIndex(id));
+        var widget = widgets(List.of(entry)).stream().filter(w -> w.active && w.getMessage().getString().equals(label)).findFirst().orElseThrow();
+        clickWidget(widget, label);
     }
 
     private void settingsPlan() {
@@ -2201,7 +2309,7 @@ public final class RenderedClientSmoke {
         boolean appearanceCapture = captureName.equals("appearance_studio");
         boolean inspectionCapture=captureName.equals("gate_inspection")||captureName.equals("gate_inspection_break");
         boolean equipmentCapture=captureName.startsWith("equipment_preview_");
-        if(guiCapture ? !(mc.screen instanceof PowerSettingsScreen||mc.screen instanceof CountryScreen||isNativeHubScreen()) : appearanceCapture ? !(mc.screen instanceof AppearanceScreen) :
+        if(guiCapture ? !(mc.screen instanceof PowerSettingsScreen||mc.screen instanceof CountryScreen||mc.screen instanceof SocietyScreen||isNativeHubScreen()) : appearanceCapture ? !(mc.screen instanceof AppearanceScreen) :
                 inspectionCapture ? !(mc.screen instanceof GateInspectionScreen) :
                 equipmentCapture ? !(mc.screen instanceof EquipmentPreviewScreen) :
                 (captureName.equals("system_icon_atlas")||captureName.equals("system_skill_textures")) ? !(mc.screen instanceof SystemIconSmokeScreen) :
@@ -2551,6 +2659,12 @@ public final class RenderedClientSmoke {
                             capture.put("country_id", screen.selectedCountryId());
                             capture.put("displayed_registered_rank", "X");
                         }
+                    } else if (mc.screen instanceof SocietyScreen screen) {
+                        capture.put("screen", "huntersgates_society");
+                        capture.put("page", screen.page().name());
+                        capture.put("result_status", screen.snapshot().status());
+                        capture.put("owner_authorized", screen.snapshot().canEdit());
+                        capture.put("rows", screen.snapshot().rows().size());
                     } else {
                         capture.put("screen", "hunter_society_hub");
                         capture.put("page", "hunters");
@@ -2647,6 +2761,7 @@ public final class RenderedClientSmoke {
             evidence.put("observed_beam_geometry",beamGeometry);
             evidence.put("world_settings", settingsEvidence);
             evidence.put("countries", countryEvidence);
+            if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) {
                 evidence.put("npc_combat", NativeSocietyClientProbe.combatEvidence());
                 evidence.put("npc_kinetic", NativeKineticClientProbe.evidence());

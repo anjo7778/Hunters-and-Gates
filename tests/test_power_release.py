@@ -168,6 +168,14 @@ class ReleaseTests(unittest.TestCase):
                 release.package(self.root, self.output, SOURCE)
             self.assertFalse(self.output.exists())
 
+    def test_expanded_society_source_requires_its_exact_native_evidence(self):
+        production = self.root / "addon/src/main/java/com/huntersandgates/society/SocietyServices.java"
+        production.parent.mkdir(parents=True)
+        production.write_text("class SocietyServices {}", encoding="utf-8")
+        with self.assertRaisesRegex(release.ReleaseError, "expanded society"):
+            release.package(self.root, self.output, SOURCE)
+        self.assertFalse(self.output.exists())
+
     def test_archive_rejects_vendor_code_test_mod_and_embedded_dependency(self):
         for name in ("net/solocraft/Foreign.class", "com/huntersandgates/test/Fixture.class",
                      "META-INF/jarjar/dependency.jar", "assets/huntersgates/dependency.jar",

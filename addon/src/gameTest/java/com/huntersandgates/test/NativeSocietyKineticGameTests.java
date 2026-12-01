@@ -13,11 +13,13 @@ import com.nexshey.huntersociety.combat.HunterCombatAIManager;
 import com.nexshey.huntersociety.combat.HunterSkillLibrary;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
+import java.util.UUID;
 import java.util.function.Consumer;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
@@ -193,14 +195,16 @@ public final class NativeSocietyKineticGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 80)
+    @GameTest(template = "empty", batch = "huntersgates_kinetic_presence", timeoutTicks = 80)
     public static void nativeDefenseRecursOncePerTickAndChargeDecaysWithoutPersistence(GameTestHelper helper) {
-        var fixture = fixture(helper, PowerFamily.KINETIC);
+        var presence = new AnchoredPresence(helper);
+        var fixture = presence.fixture;
         try {
             forceClass(fixture, "Tanker");
             freezeDecisions(fixture.hunter());
             hit(fixture.hunter(), fixture.target(), 200, BLOCK_SEED, false);
             near(helper, PowerCombat.kineticEnergy(fixture.hunter()), 40, "A real large block respects the forty-energy cap");
+            presence.reconcile(helper);
             long creditedAt = helper.getLevel().getGameTime();
             var tag = fixture.hunter().getPersistentData();
             tag.putInt(SKILL, 77);
@@ -221,13 +225,16 @@ public final class NativeSocietyKineticGameTests {
                             "The next server tick advances exactly the original defensive countdown");
                     SocietyPowerAccess.tickNativeDefense(fixture.hunter());
                     helper.assertTrue(current == tag.getInt(DEFENSE), "A second observation cannot shorten that tick again");
-                } catch (Throwable failure) { fixture.close(); throw failure; }
+                } catch (Throwable failure) { presence.close(); throw failure; }
             });
             helper.runAfterDelay(27, () -> {
-                try (fixture) {
+                try (presence) {
                     helper.assertTrue(tag.getInt(DEFENSE) == 0 && tag.getInt(SKILL) == 77
                                     && tag.getInt(BACKLINE) == 91,
-                            "Normal native ticks restore recurring defense while unrelated SLR timers remain untouched");
+                            "Normal native ticks restore recurring defense while unrelated SLR timers remain untouched: defense="
+                                    + tag.getInt(DEFENSE) + ", skill=" + tag.getInt(SKILL) + ", backline=" + tag.getInt(BACKLINE)
+                                    + ", removed=" + fixture.hunter().isRemoved() + ", alive=" + fixture.hunter().isAlive()
+                                    + ", entityTicks=" + fixture.hunter().tickCount);
                     double expected = Math.max(0, 40 - (helper.getLevel().getGameTime() - creditedAt) * .05);
                     near(helper, PowerCombat.kineticEnergy(fixture.hunter()), expected,
                             "Stored charge decays by elapsed game ticks while the hunter remains active");
@@ -240,7 +247,7 @@ public final class NativeSocietyKineticGameTests {
                     helper.succeed();
                 }
             });
-        } catch (Throwable failure) { fixture.close(); throw failure; }
+        } catch (Throwable failure) { presence.close(); throw failure; }
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
@@ -318,21 +325,25 @@ public final class NativeSocietyKineticGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 80)
+    @GameTest(template = "empty", batch = "huntersgates_kinetic_presence", timeoutTicks = 80)
     public static void reentrantCounterGuardKeepsNewEnergyAndCurrentNativeCosts(GameTestHelper helper) {
-        var fixture = fixture(helper, PowerFamily.KINETIC);
+        var presence = new AnchoredPresence(helper);
+        var fixture = presence.fixture;
         try {
             forceClass(fixture, "Tanker");
             freezeDecisions(fixture.hunter());
             hit(fixture.hunter(), fixture.target(), 12, BLOCK_SEED, false);
+            presence.reconcile(helper);
             helper.runAfterDelay(27, () -> {
-                try (fixture) {
+                try (presence) {
                     var hunter = fixture.hunter();
                     restorePositions(fixture);
                     readyDecision(hunter);
                     helper.assertTrue(hunter.getPersistentData().getInt(DEFENSE) == 0
                                     && PowerCombat.kineticEnergy(hunter) >= 1,
-                            "The native defense cooldown naturally expires while enough earlier charge remains to release");
+                            "The native defense cooldown naturally expires while enough earlier charge remains to release: defense="
+                                    + hunter.getPersistentData().getInt(DEFENSE) + ", energy=" + PowerCombat.kineticEnergy(hunter)
+                                    + ", removed=" + hunter.isRemoved() + ", alive=" + hunter.isAlive() + ", entityTicks=" + hunter.tickCount);
                     long laterDeadline = helper.getLevel().getGameTime() + 500;
                     boolean[] observed = {false};
                     boolean[] nested = {true};
@@ -374,7 +385,7 @@ public final class NativeSocietyKineticGameTests {
                     helper.succeed();
                 }
             });
-        } catch (Throwable failure) { fixture.close(); throw failure; }
+        } catch (Throwable failure) { presence.close(); throw failure; }
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
@@ -410,6 +421,62 @@ public final class NativeSocietyKineticGameTests {
             }
         }
         helper.succeed();
+    }
+
+    /** Timed combat uses a real native anchor; unrelated player fixtures cannot cause orphan cleanup. */
+    private static final class AnchoredPresence implements AutoCloseable {
+        private final NativeSocietyCombatGameTests.Fixture fixture;
+        private final TestHunters observer;
+        private boolean closed;
+
+        private AnchoredPresence(GameTestHelper helper) {
+            fixture = fixture(helper, PowerFamily.KINETIC);
+            TestHunters created = null;
+            try {
+                created = TestHunters.unawakened(helper);
+                created.player.setNoGravity(true);
+                created.player.setPos(fixture.hunter().position().add(4, 0, 0));
+                helper.getLevel().addNewPlayer(created.player);
+                var profile = fixture.profile();
+                profile.presenceAnchored = true;
+                profile.presenceAmbient = false;
+                profile.presenceGroupId = UUID.randomUUID();
+                profile.presenceEntityId = fixture.hunter().getUUID();
+                profile.presenceExpiresTick = 0;
+                profile.presenceX = fixture.hunter().getX();
+                profile.presenceY = fixture.hunter().getY();
+                profile.presenceZ = fixture.hunter().getZ();
+                profile.presenceLastSeenTick = helper.getLevel().getGameTime();
+            } catch (Throwable failure) {
+                fixture.close();
+                if (created != null) {
+                    helper.getLevel().removePlayerImmediately(created.player, Entity.RemovalReason.DISCARDED);
+                    created.close();
+                }
+                throw failure;
+            }
+            observer = created;
+        }
+
+        private void reconcile(GameTestHelper helper) {
+            // This batch contains only anchored fixtures: exercise the real global cleanup
+            // without using another test's unanchored combat actors as incidental input.
+            HunterPresenceManager.reconcile(helper.getLevel().getServer(), false);
+            helper.assertTrue(fixture.hunter().isAlive() && !fixture.hunter().isRemoved()
+                            && helper.getLevel().getEntity(fixture.hunter().getUUID()) == fixture.hunter()
+                            && fixture.hunter().getUUID().equals(fixture.profile().presenceEntityId),
+                    "Native reconciliation retains the same anchored hunter for the entire timed combat test");
+        }
+
+        @Override public void close() {
+            if (closed) return;
+            closed = true;
+            try { fixture.close(); }
+            finally {
+                observer.player.serverLevel().removePlayerImmediately(observer.player, Entity.RemovalReason.DISCARDED);
+                observer.close();
+            }
+        }
     }
 
     private static PowerCatalog.Ability release() { return PowerCatalog.get().abilities().get("kinetic_release"); }

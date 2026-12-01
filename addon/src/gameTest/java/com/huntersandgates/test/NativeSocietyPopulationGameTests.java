@@ -56,7 +56,7 @@ import net.solocraft.init.SololevelingModEntities;
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyPopulationGameTests {
     private static final int LOADED = 48, HOSTILES = 24, OFFSCREEN = 1024;
-    private static final int WARMUP = 120, ACTIVE_TICKS = 1200;
+    private static final int PREPARATION_TIMEOUT = 2000, WARMUP = 120, ACTIVE_TICKS = 1200;
     private static final String[] FAMILIES = {"sans", "lightning", "spirit_arsenal", "kinetic"};
     private static final String[] ROLES = {"Mage", "Healer", "Fighter", "Tanker"};
     private static final Gson GSON = new Gson();
@@ -69,6 +69,14 @@ public final class NativeSocietyPopulationGameTests {
         helper.onEachTick(() -> {
             if (fixture.closed) return;
             try {
+                if (!fixture.populated) {
+                    if (!fixture.arenaReady()) {
+                        if (fixture.age() >= PREPARATION_TIMEOUT)
+                            helper.assertTrue(false, fixture.preparationDiagnostic());
+                        return;
+                    }
+                    fixture.populate();
+                }
                 fixture.tick();
                 if (fixture.active && fixture.age() >= fixture.activeSince + ACTIVE_TICKS) {
                     fixture.finish();
@@ -87,7 +95,8 @@ public final class NativeSocietyPopulationGameTests {
         final GameTestHelper helper;
         final ServerLevel level;
         final HunterSocietySavedData society;
-        final long startedAt;
+        final long preparationStarted = System.nanoTime();
+        long startedAt;
         final List<SocietyHunterProfile> profiles = new ArrayList<>();
         final List<SocietyHunterProfile> offscreen = new ArrayList<>();
         final List<HunterEntity> hunters = new ArrayList<>();
@@ -115,7 +124,7 @@ public final class NativeSocietyPopulationGameTests {
         int countryCitizensBefore, maxCountryRegistrationsPerTick;
         long activeSince=-1;
         long tickStarted, nativeDailyNanos;
-        boolean closed, listeners, active;
+        boolean closed, listeners, active, populated;
 
         Cohort(GameTestHelper helper) {
             this.helper = helper; this.level = helper.getLevel();
@@ -165,16 +174,44 @@ public final class NativeSocietyPopulationGameTests {
                 if (Math.abs(x) == 30 || Math.abs(z) == 30)
                     for (int y = 0; y < 7; y++) level.setBlock(center.offset(x, y, z), Blocks.STONE.defaultBlockState(), 2);
             }
-            observer = TestHunters.unawakened(helper);
-            observer.player.setGameMode(GameType.CREATIVE);
-            observer.player.setNoGravity(true);
-            observer.player.setPos(center.getX() + .5, center.getY() + 14, center.getZ() + .5);
-            level.addNewPlayer(observer.player);
-            // Player registration is outside the measured NPC reconciliation budget.
-            // Establish it now so the ordinary 20-tick player observer cannot add
-            // a seventeenth citizen to a native 16-profile sample.
-            CountryServer.snapshot(observer.player);
-            countries = CountryServer.data(level.getServer()).state();
+        }
+
+        int readyChunks() {
+            int ready = 0;
+            for (long chunk : arenaTickets) {
+                BlockPos position = new BlockPos((ChunkPos.getX(chunk) << 4) + 8, center.getY(),
+                        (ChunkPos.getZ(chunk) << 4) + 8);
+                if (level.areEntitiesLoaded(chunk) && level.isPositionEntityTicking(position)) ready++;
+            }
+            return ready;
+        }
+        boolean arenaReady() { return readyChunks() == arenaTickets.size(); }
+
+        String preparationDiagnostic() {
+            int loaded = 0, ticking = 0;
+            var pending = new ArrayList<String>();
+            for (long chunk : arenaTickets) {
+                int x = ChunkPos.getX(chunk), z = ChunkPos.getZ(chunk);
+                boolean ioLoaded = level.areEntitiesLoaded(chunk);
+                boolean entityTicking = level.isPositionEntityTicking(
+                        new BlockPos((x << 4) + 8, center.getY(), (z << 4) + 8));
+                if (ioLoaded) loaded++;
+                if (entityTicking) ticking++;
+                if (!ioLoaded || !entityTicking)
+                    pending.add("(" + x + "," + z + "):loaded=" + ioLoaded + ",ticking=" + entityTicking);
+            }
+            pending.sort(String::compareTo);
+            return "The preloaded arena becomes entity-ticking before cohort creation; ready chunks="
+                    + readyChunks() + "/" + arenaTickets.size() + ", loaded=" + loaded
+                    + ", entity-ticking=" + ticking + ", preparation ticks=" + age()
+                    + ", elapsed ms=" + Math.max(0, System.nanoTime() - preparationStarted) / 1_000_000L
+                    + ", pending=" + pending;
+        }
+
+        void populate() {
+            // Loading block data does not make an entity section query-visible immediately.
+            // Native reconciliation counts only visible hunters near players; create the
+            // complete query-visible cohort before exposing its observer in this same tick.
             UUID[] groups = new UUID[12];
             for (int i = 0; i < groups.length; i++) groups[i] = UUID.randomUUID();
             for (int i = 0; i < LOADED; i++) {
@@ -202,6 +239,21 @@ public final class NativeSocietyPopulationGameTests {
                         "Cohort starts with stable existing families, real fresh native fatigue and no fabricated guard energy");
                 previousCooldowns.put(hunter.getUUID(), state.readyAt());
             }
+            int visible = level.getEntitiesOfClass(HunterEntity.class, arena,
+                    entity -> presenceIds.contains(entity.getUUID()) && entity.isAlive()).size();
+            helper.assertTrue(visible == LOADED
+                            && hunters.stream().allMatch(hunter -> level.getEntity(hunter.getUUID()) == hunter),
+                    "All 48 cohort presences are query-visible before registering their observer: visible=" + visible);
+            observer = TestHunters.unawakened(helper);
+            observer.player.setGameMode(GameType.CREATIVE);
+            observer.player.setNoGravity(true);
+            observer.player.setPos(center.getX() + .5, center.getY() + 14, center.getZ() + .5);
+            level.addNewPlayer(observer.player);
+            // Player registration stays outside the measured NPC reconciliation budget.
+            CountryServer.snapshot(observer.player);
+            countries = CountryServer.data(level.getServer()).state();
+            HunterPresenceManager.reconcile(level.getServer(), false);
+            assertManagedCap();
             for (int i = 0; i < OFFSCREEN; i++)
                 offscreen.add(profile("E", "Fighter", 100, 1, "HG offscreen " + i));
             for (int i = 0; i < HOSTILES; i++) hostiles.add(spawnHostile(i));
@@ -212,6 +264,8 @@ public final class NativeSocietyPopulationGameTests {
             NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, false, LivingIncomingDamageEvent.class, beforeDamage);
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, LivingIncomingDamageEvent.class, afterDamage);
             listeners = true;
+            startedAt = helper.getTick();
+            populated = true;
         }
 
         SocietyHunterProfile profile(String rank, String role, long innate, int mastery, String name) {
@@ -286,9 +340,7 @@ public final class NativeSocietyPopulationGameTests {
             minLoaded = Math.min(minLoaded, live.size()); maxLoaded = Math.max(maxLoaded, live.size());
             helper.assertTrue(live.size() == LOADED,
                     "All 48 native Hunters remain materialized and alive for the sustained workload");
-            helper.assertTrue(level.getEntitiesOfClass(HunterEntity.class, arena,
-                            HunterPresenceManager::isManagedPresence).size() <= LOADED,
-                    "Native presence reconciliation does not exceed its global cap inside the controlled cohort");
+            assertManagedCap();
             Set<UUID> seen = new HashSet<>();
             for (var hunter : live) {
                 var profile = HunterPresenceManager.profileFor(society, hunter);
@@ -320,6 +372,23 @@ public final class NativeSocietyPopulationGameTests {
             // Vanilla drops are irrelevant to the AI workload; collect them as an
             // ordinary nearby player would, rather than benchmark unbounded item litter.
             for (var drop : level.getEntitiesOfClass(ItemEntity.class, arena)) drop.discard();
+        }
+
+        void assertManagedCap() {
+            var managed = level.getEntitiesOfClass(HunterEntity.class, arena, HunterPresenceManager::isManagedPresence);
+            if (managed.size() <= LOADED) return;
+            var extras = managed.stream().filter(hunter -> !presenceIds.contains(hunter.getUUID())).limit(16).map(hunter -> {
+                var profile = HunterPresenceManager.profileFor(society, hunter);
+                return "entity=" + hunter.getUUID() + ", ticks=" + hunter.tickCount + ", position=" + hunter.blockPosition()
+                        + (profile == null ? ", missing profile" : ", profile=" + profile.hunterId + ", name=" + profile.name
+                        + ", origin=" + (identities.contains(profile.hunterId) ? "fixture" : "native")
+                        + ", ambient=" + profile.presenceAmbient + ", anchored=" + profile.presenceAnchored
+                        + ", linkedEntity=" + profile.presenceEntityId + ", state=" + profile.operationalState);
+            }).toList();
+            helper.assertTrue(managed.size() <= LOADED,
+                    "Native presence reconciliation does not exceed its global cap inside the controlled cohort: age="
+                            + age() + ", populated=" + populated + ", managed=" + managed.size()
+                            + ", expected=" + LOADED + ", extras=" + extras);
         }
         void finish() {
             inspect();

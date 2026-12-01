@@ -52,12 +52,12 @@ public final class GravityRenderer extends EntityRenderer<GravityField> {
                 PowerGeometry.beam(pose, buffers, tip, tip.subtract(direction.scale(.3)).subtract(wing), .012, color, .6f);
             }
             if (field.mode().equals("singularity")) {
-                FamilyGeometry.crystal(pose, buffers, Vec3.ZERO, .6, 0x080715, 1);
-                FamilyGeometry.sprite(pose, buffers, Vec3.ZERO, "twirl_01", 0xe2c5ff, .7f, 1.15f, (float) age * 2);
+                FamilyGeometry.crystal(pose, buffers, Vec3.ZERO, .85, 0x080715, 1);
+                FamilyGeometry.sprite(pose, buffers, Vec3.ZERO, "twirl_01", 0xe2c5ff, .9f, 2.2f, (float) age * 2);
                 for (int ring = 0; ring < 3; ring++) {
                     pose.pushPose(); pose.mulPose(Axis.YP.rotationDegrees((float) age * 2 + ring * 60));
                     pose.mulPose(Axis.XP.rotationDegrees(30 + ring * 45));
-                    PowerGeometry.ring(pose, buffers, 1.05 + ring * .25, 0, ring == 0 ? 0xe2c5ff : color, .85f, 0, Math.PI * 2);
+                    PowerGeometry.ring(pose, buffers, 1.5 + ring * .3, 0, ring == 0 ? 0xe2c5ff : color, .95f, 0, Math.PI * 2);
                     pose.popPose();
                 }
                 FamilyRenderAudit.drawn(field.sourceAbility(), field.sourceFamily(), "gravity_accretion_lens");
@@ -66,6 +66,13 @@ public final class GravityRenderer extends EntityRenderer<GravityField> {
         }
         if (drawn > 0) FamilyRenderAudit.drawn(field.sourceAbility(), field.sourceFamily(), "gravity_anchors_" + drawn);
         if (active > 0) FamilyRenderAudit.drawn(field.sourceAbility(), field.sourceFamily(), "gravity_active_" + active);
+        if (field.exchangeActive() && !field.exchangeSource().isEmpty() && field.anchors().size() == 3) {
+            var anchors = field.anchors();
+            for (int i = 0; i < 3; i++) PowerGeometry.beam(pose, buffers,
+                    anchors.get(i).position().subtract(field.position()), anchors.get((i + 1) % 3).position().subtract(field.position()),
+                    .05, AXIS_COLORS[anchors.get(i).axis().ordinal()], .85f);
+            FamilyRenderAudit.drawn(field.exchangeSource(), field.sourceFamily(), "gravity_axis_exchange");
+        }
     }
     @Override public ResourceLocation getTextureLocation(GravityField entity) { return TextureAtlas.LOCATION_BLOCKS; }
 }

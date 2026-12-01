@@ -1,65 +1,91 @@
 # Gravity — implementation status
 
-Owner: `spatial-field`. Stable family ID: `gravity`.
+Owner: spatial-field. Full-family acceptance: **pending**.
 
-Full-family acceptance: **pending**. This is a bounded prototype port, with seven
-new registered techniques. Gravity Screen, Orbit Capture, Weight Relief, paid
-Axis Exchange, complete Sovereign Gravity, Authority/fusion execution, the full
-mastery playthrough and final visual/balance/performance acceptance remain pending.
+Nine additions are registered: Mass Reading, Gravity Screen, Lift Field,
+Gravitic Step, Falling Star, Three-Field Conjunction, Controlled Singularity,
+Sovereign Gravity and paid Axis Exchange. Orbit Capture, Weight Relief, complete
+Sovereign defense/settings/motion credit, Authority/fusion execution, actual
+save/rejoin, final balance and crowded performance remain open.
 
 ## Source and preservation
 
-The worktree was created from verified READY
-`09715a8d83e702d53210b8a11a768352b99ec642`, then received the lead's research-test
-fix `516617f`. Original `gravity_1`, `gravity_2`, `gravity_authority`, exact native
-skill names and saved challenges remain. Awakening defaults and Authority gates
-are unchanged.
+Isolated worktree started at READY 09715a8d83e702d53210b8a11a768352b99ec642.
+Lead research fix 516617f and verified shared API eb3bcc82dc226e1ca08dc924ee83a7847f151ec9
+are merged. Original gravity_1/gravity_2/gravity_authority IDs and native names,
+all five milestone IDs and earned records, awakening defaults and Authority gates
+remain preserved. The Expert and Transcendent challenges now require actual
+Falling Star landings and Singularity core exposure respectively.
 
-The lead approved bounded family-local force physics and the NoAI external-motion
-path through the version-1 SPI. Preserved draft transfer receipt SHA256:
+The historical draft transfer is identified by SHA256
 `affe94e991ff93a873e249800231d800bcefc61735012a9cad0c61f228c253fa`.
-That old draft's 150 JVM passes and 344 native cases with three failures are
-historical, not acceptance of this port. No old shared integration scripts,
-runtime worlds, test output or native event listeners are incorporated.
+Its 150 JVM/344 native (3 failures) receipts are historical, not current acceptance.
+No obsolete integration scripts, donor gameplay engine, libraries or worlds were
+copied into this lane.
 
-## Implemented prototype
+## Implemented mechanics
 
-Mass Reading and Gravitic Step retain the draft's native operator compositions.
-Lift Field, Falling Star, Three-Field Conjunction, Controlled Singularity and the
-partial Sovereign stance use one scoped leased controller with at most three
-anchors, 16 acquired targets, finite force and existing native resource/exposure
-owners. Normal actors use native velocity integration. Native NoAI mobs retain
-their flags and receive at most one checked external displacement per tick.
-No motion mastery is fabricated; damage uses the canonical confirmed-hit seam.
+One unsaved leased controller owns at most three anchors and sixteen target
+histories. Targets use one nearest anchor, a shared per-tick .25 acceleration
+budget, 1.1 speed ceiling and original three-block lift baseline across role and
+anchor changes. Natural NoAI mobs receive at most one collision-checked external
+move per server tick; ordinary actors retain native travel. Full body loaded
+sweeps, resistance, native hostility, current shared motion ownership and protected
+participants are checked before force. Normal travel additionally reserves the
+remaining lift corridor before adding momentum near allies. No native AI, gravity
+or collision flag is changed. No direct motion mastery is awarded.
 
-The scoped renderer draws synchronized axis arrows, boundary/charge state and an
-accretion core with the existing approved CC0 vortex mask. This describes source,
-not an accepted client result. Research/source comparisons are in `research.json`.
+Falling Star needs observed rise and exactly one actual grounded impact.
+Singularity hits only real core exposure through the common damage budget.
+Axis Exchange separately pays through the native registry and rotates the same
+charged allocation once. Missing/canceled preparation and native cooldown deny it.
+Sovereign uses native upkeep with the existing DEFAULT 25% reserve and steers only
+logical nodes by at most .1/tick through loaded unobstructed corridors.
 
-## Evidence and commands
+## Verification
 
-- The enabled source passes the full build and **200 JVM tests**, including six
-  scoped force/configuration tests.
-- **403 full-pack native GameTests passed**, including real player/NPC casts of
-  all seven additions and six dedicated movement/resistance/collision/slam/cleanup
-  cases. **205 native tests passed without optional Hunter Society**.
-- The first native attempt failed three cases (normal lift ceiling and two
-  end-position-only movement assertions). The rerun caps residual upward velocity
-  and verifies maximum actually observed body displacement; it does not substitute
-  a velocity change or fabricate a mastery receipt.
-- Command: Java 21, `addon/gradlew.bat --no-daemon -PfullPackRuntime=true test
-  --tests 'com.huntersandgates.families.gravity.*'` from the isolated addon directory.
-- `python tools/family_content.py generate --family gravity --write` and drift
-  checking passed. `python tools/verify_asset_library.py --jar
-  addon/build/libs/huntersgates-0.6.0-alpha.1.jar` verified all 67 records/notices.
-- The repository Python suite and actual rendered client run are in progress.
-  New family-specific save/rejoin, full mastery journey, crowded workloads and
-  final balance are not yet accepted. Do not infer them from starter coverage.
+Wave-two runtime-source SHA256: 75eba143a5f0d4f643bfbd4366cf126116f41228ef439c67e87e817c759fcad1.
+This hashes sorted family Java/test/probe paths and authored runtime JSON bytes;
+status/design/research prose and derived global files are excluded.
+
+- Full build passed. There are 202 baseline+Gravity JVM cases; the current local
+  run also includes 3 unregistered portal-topology JVM cases (205 total, no failures).
+- **417/417 full-pack native cases passed**, including actual player/NPC Axis
+  preparation, nine dedicated movement/resistance/roof/ground-impact/cleanup/
+  missing-preparation/protected-body/native-binding cases and the real mastery journey.
+- The unseeded native journey earns all five transitions: 3 Well outcomes,
+  4 Repulsion hits, 6 real Falling Star landings, 8 Well-to-Repulsion combinations
+  and 12 Singularity core hits. It uses real encounter time, distinct eligible
+  victims, native casts and normal resource/cooldown fixture setup. No receipt
+  injection or world-clock changes. Each transition survives the native portfolio
+  codec; final native level/rank/non-System status remains unchanged. This is a
+  codec round trip, not an actual save/rejoin acceptance claim.
+- Wave-two absent-Society and rendered-client verification are pending. Earlier
+  dad5b54 passed 200 JVM, 403 full native, 205 absent native, the full repository
+  suite (175 cases, one environment symlink skip), 67 asset records/notices and
+  actual client 3,324 checks/411 screenshots; its independent verifier passed.
+  All five Gravity field PNGs were inspected. They show separated anchors/axes
+  and actual lift; the weak singularity core was enlarged in wave two and requires
+  a fresh client review. Those old client images do not certify the new source.
+- 23 scoped research tests pass, using a workspace-local temporary directory.
+  The default sandbox temporary directory caused permission errors on the first
+  attempt; no content/schema failure was masked.
+- Failed native attempts are retained outside the repository. They exposed an
+  impulse-coasting admission issue, missing explicit NoAI fixture setup and an
+  observation window before the first Singularity pulse. The passing run fixes
+  admission and observes actual native outcomes; assertions were not replaced
+  by fabricated receipts or velocity-only evidence.
+
+Commands use Java 21 and the isolated addon directory:
+`gradlew.bat --no-daemon -PfullPackRuntime=true build runGameTestServer`;
+`python tools/family_content.py generate --family gravity --write` from root.
+Only authored family paths are staged; derived aggregates/indexes remain excluded.
 
 ## Shared dependencies
 
-SPAT-005: general confirmed interception/orbit. SPAT-006: custom Authority facts
-and replay-safe shared trials. Scoped preference registration is pending: only
-the existing DEFAULT 25% reserve is claimed. The native family matrix needs a
-reviewed prerequisite-cast seam before paid Axis Exchange can join its moveset.
-Complete Authority, fragment custody/economy and fusion stay lead-owned.
+SPAT-005 owns general confirmed interception/redirection; Orbit Capture remains
+pending. SPAT-006 owns replay-safe Authority trial facts and grants. Individual
+Gravity partial/complete trial content is authored, not executable Authority.
+Weight Relief needs explicitly declared player-extension status ownership from
+the shared cleanup owner. Scoped preference registration is pending; only the
+existing DEFAULT reserve is claimed. No release or Test Studio activation occurs.

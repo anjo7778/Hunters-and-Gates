@@ -41,6 +41,33 @@ public final class GravityFieldGameTests {
         return fields.getFirst();
     }
 
+    @GameTest(template="formation_arena", setupTicks=4, timeoutTicks=90)
+    public static void axisExchangeRequiresPaidPreparationRotatesOnceAndRetainsTheOriginalAllocation(GameTestHelper helper) {
+        var fixture=prepare(helper); var target=FamilyTestFixture.enemy(helper);
+        String exchange="gravity_axis_exchange"; double emptyMana=HunterMana.current(fixture.player);
+        HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(exchange).name());
+        helper.assertTrue(HunterMana.current(fixture.player)==emptyMana && !AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",exchange)
+                && PowerCombat.activeConstructs(fixture.player)==0,"Missing preparation denies the native dependent cast without payment or allocation");
+        var field=cast(helper,fixture,"gravity_three_field_conjunction"); var allocation=field.getUUID();
+        helper.runAfterDelay(30, () -> { try(fixture) {
+            var anchors=field.anchors(); double mana=HunterMana.current(fixture.player);
+            HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(exchange).name());
+            helper.assertTrue(field.exchanges()==1 && field.getUUID().equals(allocation) && field.leaseValid()
+                    && HunterMana.current(fixture.player)<mana && AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",exchange)
+                    && PowerCombat.activeConstructs(fixture.player)==1,"A separately paid native action rotates one retained allocation exactly once");
+            for(int i=0;i<3;i++) helper.assertTrue(field.anchors().get(i).axis()!=anchors.get(i).axis()
+                    && field.anchors().get(i).position().equals(anchors.get(i).position()),"Existing anchor position survives a genuine role change");
+            mana=HunterMana.current(fixture.player);
+            HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(exchange).name());
+            helper.assertTrue(field.exchanges()==1 && HunterMana.current(fixture.player)==mana,"Native cooldown prevents duplicate role changes or payment");
+            PowerCombat.clear(fixture.player); AbilityCooldowns.clear(fixture.player,"huntersgates",exchange);
+            HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(exchange).name());
+            helper.assertTrue(field.isRemoved() && HunterMana.current(fixture.player)==mana
+                    && !AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",exchange),"Canceled preparation cannot authorize a later role change");
+            target.discard(); helper.succeed();
+        }});
+    }
+
     @GameTest(template="formation_arena", setupTicks=4, timeoutTicks=95)
     public static void noAiVictimActuallyMovesWithoutChangingNativeFlags(GameTestHelper helper) {
         var fixture = prepare(helper); var target = FamilyTestFixture.enemy(helper); ((Mob) target).setNoAi(true);
@@ -125,6 +152,54 @@ public final class GravityFieldGameTests {
                         "Revoking the canonical owner cancels every logical node and every future external displacement");
                 target.discard(); helper.succeed();
             }});
+        });
+    }
+
+    @GameTest(template="formation_arena", setupTicks=4, timeoutTicks=95)
+    public static void protectedAlliedBodyBlocksTheActualSweptLiftCorridor(GameTestHelper helper) {
+        var fixture=prepare(helper); var ally=FamilyTestFixture.unawakened(helper); var target=FamilyTestFixture.enemy(helper);
+        fixture.state().party="gravity_body_safety"; ally.state().party=fixture.state().party;
+        ally.player.setPos(target.position().add(0,2.3,0)); ally.player.setNoGravity(true); helper.getLevel().addNewPlayer(ally.player);
+        Vec3 before=ally.player.position(); float health=ally.player.getHealth();
+        helper.assertTrue(!com.huntersandgates.integration.NativeHunterAccess.isValidTarget(fixture.player,ally.player),
+                "Native party rules identify the protected allied body");
+        var field=cast(helper,fixture,"gravity_lift_field");
+        helper.runAfterDelay(32, () -> { try(fixture; ally) {
+            helper.assertTrue(target.getBoundingBox().maxY<=ally.player.getBoundingBox().minY+.001,
+                    "An actual swept hostile body cannot be driven into a protected participant above it: target="
+                            +target.getBoundingBox()+", ally="+ally.player.getBoundingBox()+" "+field.diagnostic());
+            helper.assertTrue(ally.player.position().equals(before) && ally.player.getHealth()==health && !ally.player.noPhysics,
+                    "Gravity leaves the protected participant's position, health and native collision untouched");
+            PowerCombat.clear(fixture.player); target.discard(); helper.succeed();
+        }});
+    }
+
+    @GameTest(template="formation_arena", setupTicks=4, timeoutTicks=95)
+    public static void aLiveNativeBindingOwnsMotionUntilItsSourceReleasesIt(GameTestHelper helper) {
+        var fixture=prepare(helper); var binding=FamilyTestFixture.awakened(helper); var target=FamilyTestFixture.enemy(helper);
+        ((Mob)target).setNoAi(true);
+        binding.player.setPos(fixture.player.position().add(1,0,0)); binding.player.setNoGravity(true);
+        helper.getLevel().addNewPlayer(binding.player); binding.state().Intelligence=100;
+        PowerProfiles.assignForTest(binding.player,PowerFamily.fromId("sealing").orElseThrow());
+        binding.state().MP=HunterMana.maximum(binding.player);
+        var field=cast(helper,fixture,"gravity_lift_field");
+        helper.runAfterDelay(12, () -> {
+            binding.player.setPos(target.position().add(3,0,0)); binding.player.setYRot(90); binding.player.setXRot(0);
+            HunterAbilityRegistry.cast(binding.player,PowerAbilities.byId("sealing_1").name());
+            helper.assertTrue(com.huntersandgates.platform.PowerOperations.controlled(target,"root"),
+                    "The second source pays for a real native root");
+            int changes=field.forceChanges(); Vec3 stopped=target.position();
+            helper.runAfterDelay(8, () -> {
+                helper.assertTrue(target.position().equals(stopped) && field.forceChanges()==changes,
+                        "Gravity does not bypass or overwrite a live canonical motion owner");
+                PowerCombat.clear(binding.player);
+                helper.runAfterDelay(8, () -> { try(fixture; binding) {
+                    helper.assertTrue(field.forceChanges()>changes && target.position().distanceToSqr(stopped)>.001
+                            && ((Mob)target).isNoAi() && !target.noPhysics,
+                            "Normal source cleanup releases external motion while preserving the victim's original NoAI and collision state");
+                    PowerCombat.clear(fixture.player); target.discard(); helper.succeed();
+                }});
+            });
         });
     }
 }

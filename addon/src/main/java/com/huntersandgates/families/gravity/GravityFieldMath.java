@@ -29,6 +29,11 @@ public final class GravityFieldMath {
 
     private GravityFieldMath() {}
 
+    /** A malformed native resistance attribute denies force instead of poisoning the simulation. */
+    public static double nativeResistance(double value) {
+        return Double.isFinite(value) ? Math.max(0, Math.min(1, value)) : 1;
+    }
+
     /** Relative position is target minus anchor; full native resistance prevents every axis. */
     public static Point force(Point relative, Axis axis, double strength, double resistance,
                               double rise, double maximumRise) {
@@ -47,9 +52,10 @@ public final class GravityFieldMath {
         double distance = relative.length();
         if (distance < .15) return Point.ZERO;
         double sign = axis == Axis.REPEL ? 1 : -1;
-        return new Point(relative.x * sign / distance,
+        var result = new Point(relative.x * sign / distance,
                          Math.max(-.6, Math.min(.6, relative.y * sign / distance)),
                          relative.z * sign / distance).scale(power).clamp(MAX_ACCELERATION);
+        return result.y() > 0 ? new Point(result.x(), Math.min(result.y(), Math.max(0, maximumRise - rise)), result.z()) : result;
     }
 
     /** Every admitted field shares a final speed ceiling even after repeated role changes. */

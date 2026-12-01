@@ -6,7 +6,7 @@
       "id": "gravity_1",
       "family": "gravity",
       "name": "Hunter Gravitic Well",
-      "summary": "Gravitic Well — Gravity",
+      "summary": "Gravitic Well â€” Gravity",
       "detail": "Uses native hunter mana and cooldowns. domain.",
       "color": "AQUA",
       "cost": "MEDIUM",
@@ -30,7 +30,7 @@
       "id": "gravity_2",
       "family": "gravity",
       "name": "Hunter Repulsion",
-      "summary": "Repulsion — Gravity",
+      "summary": "Repulsion â€” Gravity",
       "detail": "Uses native hunter mana and cooldowns. area attack.",
       "color": "LIGHT_PURPLE",
       "cost": "MEDIUM",
@@ -81,8 +81,8 @@
       "id": "gravity_mass_reading",
       "family": "gravity",
       "name": "Hunter Mass Reading",
-      "summary": "Mass Reading — Gravity",
-      "detail": "Observe nearby visible hostile masses through a finite native sensing marker. It neither grants hidden NPC potential data nor bypasses walls or acquires another power.",
+      "summary": "Mass Reading â€” Gravity",
+      "detail": "Read the positions of nearby visible enemies for a short time.",
       "color": "LIGHT_PURPLE",
       "cost": "LOW",
       "cooldown_ticks": 160,
@@ -99,11 +99,31 @@
       ]
     },
     {
+      "id": "gravity_gravity_screen",
+      "family": "gravity",
+      "name": "Hunter Gravity Screen",
+      "summary": "Gravity Screen — Gravity",
+      "detail": "Brace behind a short-lived gravity screen that absorbs a limited amount of incoming force.",
+      "color": "LIGHT_PURPLE",
+      "cost": "LOW",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 4,
+          "duration_ticks": 120,
+          "mode": "gravity_screen"
+        }
+      ]
+    },
+    {
       "id": "gravity_lift_field",
       "family": "gravity",
       "name": "Hunter Lift Field",
-      "summary": "Lift Field — Gravity",
-      "detail": "Anchor a finite upward field at a visible hostile. Native knockback resistance, loaded collision and a three-block lift ceiling limit its actual acceleration. Allied hunters remain excluded.",
+      "summary": "Lift Field â€” Gravity",
+      "detail": "Raise enemies in a focused field. Heavy targets resist the pull; ceilings limit their rise.",
       "color": "LIGHT_PURPLE",
       "cost": "MEDIUM",
       "cooldown_ticks": 200,
@@ -128,8 +148,8 @@
       "id": "gravity_gravitic_step",
       "family": "gravity",
       "name": "Hunter Gravitic Step",
-      "summary": "Gravitic Step — Gravity",
-      "detail": "A collision-safe native combat dash briefly reduces the weight of the caster’s descent. It does not grant flight, bypass a native NPC retreat priority or leave permanent no-gravity flags.",
+      "summary": "Gravitic Step â€” Gravity",
+      "detail": "Dash along a clear path and slow your descent briefly.",
       "color": "LIGHT_PURPLE",
       "cost": "LOW",
       "cooldown_ticks": 180,
@@ -153,8 +173,8 @@
       "id": "gravity_falling_star",
       "family": "gravity",
       "name": "Hunter Falling Star",
-      "summary": "Falling Star — Gravity",
-      "detail": "Lift an eligible target in a finite anchor and reverse the axis into a controlled slam. An impact requires observed lift and a real return to the ground; fully force-resistant targets cannot be manufactured into free slam outcomes.",
+      "summary": "Falling Star â€” Gravity",
+      "detail": "Lift enemies, then reverse the field to slam them into the ground. Damage requires a real landing.",
       "color": "LIGHT_PURPLE",
       "cost": "HIGH",
       "cooldown_ticks": 240,
@@ -179,8 +199,8 @@
       "id": "gravity_three_field_conjunction",
       "family": "gravity",
       "name": "Hunter Three-Field Conjunction",
-      "summary": "Three-Field Conjunction — Gravity",
-      "detail": "Three separately positioned anchors hold attractive, repulsive and lifting axes. Each target uses one nearest field and every controller shares a bounded acceleration budget, rather than stacking uncontrolled forces.",
+      "summary": "Three-Field Conjunction â€” Gravity",
+      "detail": "Place three overlapping fields: attraction, repulsion and lift. Each enemy follows the nearest field.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 360,
@@ -205,8 +225,8 @@
       "id": "gravity_controlled_singularity",
       "family": "gravity",
       "name": "Hunter Controlled Singularity",
-      "summary": "Controlled Singularity — Gravity",
-      "detail": "A visible accretion lens attracts eligible targets and damages only actual core exposure through the shared per-victim budget. Native resistance, cover, range and suppression remain counters; no blocks, inventories or chunks are consumed.",
+      "summary": "Controlled Singularity â€” Gravity",
+      "detail": "Draw enemies toward a visible singularity. Enemies reaching its core take damage; cover and force resistance counter it.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 400,
@@ -231,8 +251,8 @@
       "id": "gravity_sovereign_gravity",
       "family": "gravity",
       "name": "Hunter Sovereign Gravity",
-      "summary": "Sovereign Gravity — Gravity",
-      "detail": "Maintain three finite spatial field axes through the shared canonical lease and native upkeep with a 25% default resource reserve. The prototype preserves native AI, gravity and collision state. Scoped settings, live steering, defensive interception, deliberate Axis Exchange and confirmed motion mastery remain pending; no Authority is granted.",
+      "summary": "Sovereign Gravity â€” Gravity",
+      "detail": "Sustain three gravity fields by spending mana while enemies are in range. The stance keeps a quarter of your mana in reserve.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
@@ -250,6 +270,25 @@
           "duration_ticks": 400,
           "charge_ticks": 16,
           "handler": "gravity:sovereign"
+        }
+      ]
+    },
+    {
+      "id": "gravity_axis_exchange",
+      "family": "gravity",
+      "name": "Hunter Axis Exchange",
+      "summary": "Axis Exchange — Gravity",
+      "detail": "Rotate attraction, repulsion and lift among your existing three fields. Requires a charged Conjunction or Sovereign Gravity field.",
+      "color": "LIGHT_PURPLE",
+      "cost": "LOW",
+      "cooldown_ticks": 120,
+      "tier": "mastery",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "gravity:exchange",
+          "range": 24
         }
       ]
     }

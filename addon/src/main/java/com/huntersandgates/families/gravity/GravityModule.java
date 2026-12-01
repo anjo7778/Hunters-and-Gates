@@ -65,13 +65,15 @@ public final class GravityModule implements FamilyModule {
             return fields.stream().filter(field -> PowerCombat.blockedEnd(execution.level(), execution.actor(),
                             execution.actor().getEyePosition(), field.position()).distanceToSqr(field.position()) < .001)
                     .min(Comparator.comparingDouble(field -> field.position().distanceToSqr(point)))
-                    .map(GravityField::exchange).orElse(false);
+                    .map(field -> field.exchange(execution)).orElse(false);
         }
         @Override public boolean npcUseful(HunterEntity hunter, PowerCatalog.Step step) {
-            if (!threat(hunter, 4)) return false;
+            if (!threat(hunter, step.number("range", 24))) return false;
             return !hunter.level().getEntitiesOfClass(GravityField.class, hunter.getBoundingBox().inflate(24),
                     field -> field.ownedBy(hunter) && field.exchangeReady()
-                            && field.axisFor(hunter.getTarget().position()) == GravityFieldMath.Axis.ATTRACT).isEmpty();
+                            && field.observedMovement(hunter.getTarget().getUUID()) > .1
+                            && field.anchors().stream().anyMatch(anchor -> anchor.position().distanceToSqr(hunter.getTarget().position())
+                                <= anchor.radius() * anchor.radius())).isEmpty();
         }
     }
 

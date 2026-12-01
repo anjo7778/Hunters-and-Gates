@@ -5,38 +5,38 @@
     "transcendence": {
       "name": "Sovereign Gravity",
       "mechanics": "Set a few finite field anchors with independent attractive/repulsive axes and safe allied exclusions. Transfer a target between fields deliberately; a singularity controls trajectories and exposure without consuming world blocks.",
-      "status": "partial_prototype_missing_role_exchange_steering_defense_and_confirmed_motion_credit"
+      "status": "partial_native_prototype_with_role_exchange_and_steering_defense_and_motion_credit_pending"
     },
     "additional_techniques": [
       {
         "name": "Mass Reading",
         "mastery": "intermediate",
         "role": "passive",
-        "status": "prototype_implemented_native_and_rendered_verification_pending"
+        "status": "prototype_native_verified_current_client_and_final_balance_pending"
       },
       {
         "name": "Gravity Screen",
         "mastery": "intermediate",
         "role": "defense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_native_verified_current_client_and_final_balance_pending"
       },
       {
         "name": "Lift Field",
         "mastery": "advanced",
         "role": "control",
-        "status": "prototype_implemented_native_and_rendered_verification_pending"
+        "status": "prototype_native_verified_current_client_and_final_balance_pending"
       },
       {
         "name": "Gravitic Step",
         "mastery": "advanced",
         "role": "movement",
-        "status": "prototype_implemented_native_and_rendered_verification_pending"
+        "status": "prototype_native_verified_current_client_and_final_balance_pending"
       },
       {
         "name": "Falling Star",
         "mastery": "advanced",
         "role": "offense",
-        "status": "prototype_implemented_native_and_rendered_verification_pending"
+        "status": "prototype_native_verified_current_client_and_final_balance_pending"
       },
       {
         "name": "Orbit Capture",
@@ -54,19 +54,25 @@
         "name": "Three-Field Conjunction",
         "mastery": "master",
         "role": "control",
-        "status": "prototype_implemented_native_and_rendered_verification_pending"
+        "status": "prototype_native_verified_current_client_and_final_balance_pending"
       },
       {
         "name": "Controlled Singularity",
         "mastery": "master",
         "role": "offense",
-        "status": "prototype_implemented_native_and_rendered_verification_pending"
+        "status": "prototype_native_verified_current_client_and_final_balance_pending"
       },
       {
         "name": "Sovereign Gravity",
         "mastery": "transcendent",
         "role": "passive",
-        "status": "prototype_implemented_native_and_rendered_verification_pending"
+        "status": "prototype_native_verified_current_client_and_final_balance_pending"
+      },
+      {
+        "name": "Axis Exchange",
+        "mastery": "master",
+        "role": "utility",
+        "status": "prototype_native_verified_current_client_and_final_balance_pending"
       }
     ],
     "weaknesses_and_limits": "Anchors, range, force ceilings, suppression and native boss resistance constrain control; fields cannot cause unbounded velocity, chunk loading or instant terrain collapse.",
@@ -80,12 +86,14 @@
       "gravity_2",
       "gravity_authority",
       "gravity_mass_reading",
+      "gravity_gravity_screen",
       "gravity_lift_field",
       "gravity_gravitic_step",
       "gravity_falling_star",
       "gravity_three_field_conjunction",
       "gravity_controlled_singularity",
-      "gravity_sovereign_gravity"
+      "gravity_sovereign_gravity",
+      "gravity_axis_exchange"
     ],
     "authority_eligible": true,
     "fusion_paths": [

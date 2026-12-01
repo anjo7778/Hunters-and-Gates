@@ -23,6 +23,8 @@ import com.huntersandgates.appearance.SansEffectTexture;
 import com.huntersandgates.appearance.VisualQuality;
 import com.huntersandgates.appearance.VisualQualityStore;
 import com.huntersandgates.client.appearance.ClientVisualSettings;
+import com.huntersandgates.client.appearance.ClientEyeCues;
+import com.huntersandgates.appearance.SansEyePulse;
 import com.huntersandgates.client.appearance.WorldPowerEffects;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import net.minecraft.client.renderer.LightTexture;
@@ -134,6 +136,7 @@ public final class RenderedClientSmoke {
     private int frameKinds;
     private int frameConstructAge;
     private boolean frameCrimsonBlaster,frameCrimsonBone;
+    private boolean observedCrimsonEyeCue;
     private int captureAfterFrames;
     private String captureName;
     private VisualQuality galleryQuality;
@@ -275,6 +278,8 @@ public final class RenderedClientSmoke {
         pressMapping("native skill page toggle", () -> SololevelingModKeyMappings.USE_SKILL);
         waitFor("second skill page synchronized", () -> clientVars() != null && clientVars().PskillPage == 2);
         castWithCapture("gaster_blaster", 8, PowerConstructEntity.BLASTER);
+        action("actual blaster eye cue selected from synchronized owner",()->check(observedCrimsonEyeCue,
+                "The real client cast did not resolve the player's Crimson eye cue"));
         action("arm blaster beam capture", () -> {
             beginCapture("gaster_beam", PowerConstructEntity.BLASTER);
             captureMinimumAge = 26;
@@ -282,6 +287,7 @@ public final class RenderedClientSmoke {
         waitFor("blaster firing frame captured", () -> screenshots.containsKey("gaster_beam"));
         waitTicks("blaster charge and beam render interval", 32);
         serverAction("blaster expires normally", p -> check(constructs(p) == 0, "Blaster outlived its bounded cast"));
+        waitFor("expired cast removes player eye cue",()->ClientEyeCues.current(mc.player)==null);
         pressMapping("return to first skill page", () -> SololevelingModKeyMappings.USE_SKILL);
         waitFor("first skill page synchronized", () -> clientVars() != null && clientVars().PskillPage == 1);
         serverAction("prepare shortcut", p -> { resetPosition(p); refill(p); zBefore = p.getZ(); });
@@ -294,6 +300,8 @@ public final class RenderedClientSmoke {
                         &&fx.colorArgb()==SansAppearance.preset("crimson").glowArgb(SansAppearance.Channel.SHORTCUT)
                         &&fx.auraArgb()==SansAppearance.preset("crimson").opaqueArgb(SansAppearance.Channel.AURA)
                         &&fx.soulArgb()==SansAppearance.preset("crimson").glowArgb(SansAppearance.Channel.SOUL)
+                        &&fx.eyeArgb()==SansAppearance.preset("crimson").glowArgb(SansAppearance.Channel.EYE)
+                        &&fx.visualOwner().filter(mc.player.getUUID()::equals).isPresent()
                         &&fx.end().length()>1&&fx.end().length()<=6.01)return true;
             }
             return false;
@@ -982,6 +990,10 @@ public final class RenderedClientSmoke {
         if(equipmentGallery>=0){
             try{renderEquipmentGallery(event);}catch(Throwable error){fail(error);return;}
         }
+        var eyeCue=ClientEyeCues.current(mc.player);
+        if(eyeCue!=null&&eyeCue.kind()==SansEyePulse.Kind.BLASTER
+                &&eyeCue.argb()==SansAppearance.preset("crimson").glowArgb(SansAppearance.Channel.EYE))
+            observedCrimsonEyeCue=true;
         frameKinds = 0;
         frameConstructAge = 0;
         frameCrimsonBlaster=false;frameCrimsonBone=false;
@@ -1180,6 +1192,7 @@ public final class RenderedClientSmoke {
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
         if (captureKind >= 0 && !captureViewApplied) return;
         if (captureMinimumAge > frameConstructAge) return;
+        if (captureName.equals("gaster_blaster")&&!observedCrimsonEyeCue)return;
         try {
             Files.createDirectories(output);
             String name = captureName;

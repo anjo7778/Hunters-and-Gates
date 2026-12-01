@@ -202,6 +202,8 @@ public final class RenderedClientSmoke {
     private int animationGalleryQuads;
     private int soulEchoGalleryQuads;
     private WorldPowerEffects.Counts galleryCounts;
+    private final GalleryColorProbe galleryColorProbe=new GalleryColorProbe();
+    private final Map<String,Map<String,Integer>> galleryColorEvidence=new LinkedHashMap<>();
     private int captureKind = -1;
     private int captureMinimumAge;
     private boolean captureViewApplied;
@@ -675,6 +677,26 @@ public final class RenderedClientSmoke {
         waitFor("saved native skills synchronize again", () -> NativeHunterAccess.hasLearned(mc.player, ability("gaster_blaster")));
         action("verify actual renderer environment after reconnect",()->shaderEnvironment.sample("reconnected"));
         screenshot("reconnected", -1);
+        // Shader-free rendering already had a verified gallery viewpoint.
+        // Do not change its background/exposure to solve a shader-only issue.
+        if(shaderEnvironment.usesActiveShaders()){
+            // Isolated neutral backdrop; neither player body nor sky/HUD may
+            // substitute for the actual upper red and lower cyan effect pixels.
+            serverAction("prepare neutral gallery backdrop",p->{
+                resetPosition(p);
+                for(int x=-10;x<=10;x++)for(int y=81;y<=91;y++)
+                    p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,7),Blocks.GRAY_CONCRETE.defaultBlockState());
+            });
+            action("select fixed first person gallery viewpoint",()->{
+                mc.options.setCameraType(CameraType.FIRST_PERSON);
+                mc.options.hideGui=true;
+                mc.gui.getChat().clearMessages(false);
+            });
+            waitFor("neutral gallery backdrop synchronized",()->mc.level.getBlockState(new BlockPos(0,83,7)).is(Blocks.GRAY_CONCRETE)
+                    &&mc.player.position().distanceToSqr(new Vec3(.5,81,.5))<.04
+                    &&galleryBasis().forward().z>.99);
+        }
+        screenshot("fx_color_reference",-1);
         action("select local Low visual quality", () -> {
             check(ClientVisualSettings.set(VisualQuality.LOW), "Could not save Low quality");
             check(VisualQualityStore.load(mc.gameDirectory.toPath().resolve("config/huntersgates-visual-quality.txt")) == VisualQuality.LOW,
@@ -714,7 +736,7 @@ public final class RenderedClientSmoke {
         screenshot("gate_gallery_omega_stabilizing", -1);
         action("enable test-only gate labels", () -> gateGallery=5);
         screenshot("gate_gallery_labels", -1);
-        action("clear isolated gate gallery", () -> gateGallery=-1);
+        action("clear isolated gate gallery", () -> {gateGallery=-1;mc.options.hideGui=false;});
         action("open read-only gate inspection fixture", () -> mc.setScreen(new GateInspectionScreen(
                 GateInspection.reported(GateAppearance.of("OMEGA","RED","UNSTABLE"),2380))));
         waitFor("gate inspector exposes exact reported snapshot", () -> mc.screen instanceof GateInspectionScreen screen
@@ -764,6 +786,10 @@ public final class RenderedClientSmoke {
         serverAction("prepare actual city block fixture", p -> {
             clearTargets(p);
             var level=p.serverLevel();
+            // Remove the test-only gallery wall before provider/road fixtures.
+            if(shaderEnvironment.usesActiveShaders())
+                for(int x=-10;x<=10;x++)for(int y=81;y<=91;y++)
+                    level.setBlockAndUpdate(new BlockPos(x,y,7),Blocks.AIR.defaultBlockState());
             for(int x=-6;x<=6;x++)for(int z=2;z<=9;z++)
                 level.setBlockAndUpdate(new BlockPos(x,80,z),
                         (Math.abs(x)>=5?Blocks.LIGHT_GRAY_CONCRETE:Blocks.BLACK_CONCRETE).defaultBlockState());
@@ -2404,6 +2430,7 @@ public final class RenderedClientSmoke {
                     }
                     passed.add("actual "+name+" synchronized Crimson palette");
                 }
+                if(name.equals("fx_color_reference"))galleryColorProbe.reference(image);
                 if (name.startsWith("fx_gallery_")) {
                     // Keep the exact failed framebuffer, not only a stack trace.
                     // This is especially important for shader tone mapping and
@@ -2425,11 +2452,24 @@ public final class RenderedClientSmoke {
                     LOG.info("Effect gallery {}: {} quads, red pixels {} bands {}, cyan pixels {} bands {}, camera {}",
                             galleryQuality,galleryCounts.total(),redPixels,java.util.Arrays.toString(redByBand),
                             cyanPixels,java.util.Arrays.toString(cyanByBand),galleryBasis());
-                    check(redPixels>20 && cyanPixels>20,
-                            "Effect gallery missing red/cyan pixels: red="+redPixels+" cyan="+cyanPixels);
+                    boolean nativeShaderGallery=shaderEnvironment.usesActiveShaders()
+                            &&!name.equals("fx_gallery_shader_disabled");
+                    if(nativeShaderGallery){
+                        // Require a new localized chromatic response relative to
+                        // the same neutral scene; tone mapping can turn a bright
+                        // crimson core pink. Never accept unrelated HUD or sky pixels.
+                        var measured=galleryColorProbe.measure(image);
+                        galleryColorEvidence.put(name,measured);
+                        check(measured.get("upper_red")>20&&measured.get("lower_cyan")>20,
+                                "Missing localized red/cyan shader effect pixels: "+measured);
+                    }else{
+                        check(redPixels>20&&cyanPixels>20,
+                                "Effect gallery missing red/cyan pixels: red="+redPixels+" cyan="+cyanPixels);
+                    }
                     Files.deleteIfExists(output.resolve("diagnostic-"+name+".png"));
                 }
                 if(name.startsWith("fx_animation_")) {
+                    image.writeToFile(output.resolve("diagnostic-"+name+".png"));
                     check(animationGalleryProgress>=0 && animationGalleryQuads==17,
                             "Animated renderer did not submit expected charge, ring and trail geometry: "+animationGalleryQuads);
                     check(soulEchoGalleryQuads==4,"Expected two independent tinted soul echoes and optional aura layers: "+soulEchoGalleryQuads);
@@ -2443,6 +2483,7 @@ public final class RenderedClientSmoke {
                     check(goldPixels>8,"Missing warm impact/trail pixels in animated fixture: "+goldPixels);
                     LOG.info("Animated gallery progress {} submitted {} quads and {} warm pixels",
                             animationGalleryProgress,animationGalleryQuads,goldPixels);
+                    Files.deleteIfExists(output.resolve("diagnostic-"+name+".png"));
                 }
                 if(name.equals("gate_gallery_stable")||name.equals("gate_gallery_break")){
                     boolean breaking=name.equals("gate_gallery_break");
@@ -2467,6 +2508,7 @@ public final class RenderedClientSmoke {
                     passed.add(breaking?"Low quality retains dungeon break markers":"stable Red Gate has no break warning");
                 }
                 if(name.startsWith("gate_gallery_omega_")){
+                    image.writeToFile(output.resolve("diagnostic-"+name+".png"));
                     boolean breaking=name.equals("gate_gallery_omega_break");
                     boolean stabilizing=name.equals("gate_gallery_omega_stabilizing");
                     check(otherGateCounts!=null&&otherGateCounts.surface()==2&&otherGateCounts.rim()==1
@@ -2483,6 +2525,7 @@ public final class RenderedClientSmoke {
                         }
                     check(violet>12,"Omega renderer missing luminous violet pixels: "+violet);
                     LOG.info("Omega gate {}: {} / violet pixels {} / stabilization {}",name,otherGateCounts,violet,stabilizationQuads);
+                    Files.deleteIfExists(output.resolve("diagnostic-"+name+".png"));
                     passed.add(breaking?"Omega break retains warnings":stabilizing?"Explicit stabilization overlay renders":"Omega emblem retained at Low quality");
                 }
                 if(name.equals("gate_gallery_labels")){
@@ -2734,6 +2777,7 @@ public final class RenderedClientSmoke {
             }
             evidence.put("shader_environment",shaderEnvironment.environment());
             evidence.put("shader_checkpoints",shaderEnvironment.checkpoints());
+            evidence.put("shader_gallery_color_evidence",galleryColorEvidence);
             evidence.put("shader_toggle_checkpoints",shaderEnvironment.toggleCheckpoints());
             evidence.put("compatibility_mods",Map.of("epicfight",net.neoforged.fml.ModList.get().isLoaded("epicfight"),"wom",net.neoforged.fml.ModList.get().isLoaded("wom")));
             // Keep the two independent eye-render gates in the failure receipt.

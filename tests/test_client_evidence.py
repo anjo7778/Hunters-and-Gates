@@ -45,6 +45,8 @@ class ClientEvidenceTests(unittest.TestCase):
             "family_render_audit":{key:[a["family"]+":effect_4",a["family"]+":beam_firing",a['family']+':mechanical_soul_state'] for key,a in client.GALLERY.items()},
             "society_visible_textures":{"society_art_original":6,"society_art_active":6},
             "shader_environment":{"iris_loaded":False,"oculus_loaded":False,"mode":"baseline-no-shader"},
+            "shader_gallery_color_evidence":{name:{"upper_red":40,"lower_cyan":40}
+                for name in ("fx_gallery_low","fx_gallery_cinematic")},
             "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
             "city_resource_packs": {"loaded_textures": 89, "loaded_models": 4, "baked_road_facings": 16, "baked_interior_faces": 12, "baked_dungeon_faces": 40, "restored": True, "restored_resources": 93, "protected_computer_images":3, "restored_society_art":3,
                 "society_dimensions":{"assets/hunter_society/textures/block/computer/"+stem+".png":"16x16" for stem in ("bras","supp","connect")},
@@ -103,7 +105,7 @@ class ClientEvidenceTests(unittest.TestCase):
                 "native Kinetic family and cooldown survive actual reconnect",
                 "appearance editor opens via owner payload", "appearance editor saves Crimson via owner payload",
                 "appearance editor receives authoritative save acknowledgment", "appearance palette survives actual reconnect",
-                "fx_gallery_low screenshot saved", "fx_gallery_cinematic screenshot saved",
+                "fx_color_reference screenshot saved", "fx_gallery_low screenshot saved", "fx_gallery_cinematic screenshot saved",
                 "restore local visual quality and clear gallery",
                 "fx_animation_early screenshot saved", "fx_animation_late screenshot saved",
                 "animated gallery has different frame samples",
@@ -223,7 +225,7 @@ class ClientEvidenceTests(unittest.TestCase):
             "society owner packet changes actual policy", "stale society packet preserves current policy",
             "society services survive actual reconnect", "claim after reconnect returns only original item"]
         for name in client.REQUIRED:
-            frame = png_fixture_variant() if name in {"fx_animation_late","city_packs_active","city_interior_active","dungeon_omega_active","slr_art_active","forgeworks_art_active","epicfight_art_active","wom_art_active","society_art_active"} else data
+            frame = png_fixture_variant() if name in {"fx_animation_late","fx_color_reference","city_packs_active","city_interior_active","dungeon_omega_active","slr_art_active","forgeworks_art_active","epicfight_art_active","wom_art_active","society_art_active"} else data
             (self.evidence / (name + ".png")).write_bytes(frame)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
                 "client_actor_scale":2 if name in {"family_titan_1","family_titan_authority"} else 1,
@@ -513,7 +515,7 @@ class ClientEvidenceTests(unittest.TestCase):
         mods={item["role"]:item for item in lock["artifacts"]}
         stages=["title","joined","reconnected","packs-active","packs-restored","completed"]
         frames=["frame/"+name for name in ("gaster_blaster","gaster_beam","shortcut","reconnected",
-                "fx_gallery_cinematic","fx_animation_early","gate_gallery_omega_break","city_packs_active","city_packs_restored")]
+                "fx_color_reference","fx_gallery_low","fx_gallery_cinematic","fx_animation_early","gate_gallery_omega_break","city_packs_active","city_packs_restored")]
         self.result["checks"]+=["verify actual renderer environment at title","verify actual renderer environment after join",
                 "verify actual renderer environment after reconnect","verify actual renderer environment after resource activation",
                 "verify actual renderer environment after resource restoration","verify actual renderer environment at completion"]
@@ -561,7 +563,7 @@ class ClientEvidenceTests(unittest.TestCase):
                         "shader_test_profile":"sh-skylight-off" if mode=="photon" else "original-settings"}
         stages=["title","joined","reconnected","packs-active","packs-restored","completed"]
         stages.extend("frame/"+name for name in ("gaster_blaster","gaster_beam","shortcut","reconnected",
-            "fx_gallery_cinematic","fx_animation_early","gate_gallery_omega_break","city_packs_active","city_packs_restored"))
+            "fx_color_reference","fx_gallery_low","fx_gallery_cinematic","fx_animation_early","gate_gallery_omega_break","city_packs_active","city_packs_restored"))
         self.result["shader_environment"]=dict(shader)
         self.result["shader_checkpoints"]={stage:dict(shader) for stage in stages}
         self.result["checks"]+=["verify actual renderer environment at title","verify actual renderer environment after join",
@@ -582,6 +584,8 @@ class ClientEvidenceTests(unittest.TestCase):
             if index==1:receipt.update(shaders_enabled=False,shader_pack_in_use=False,shader_pack_name="(off)")
             receipts["frame/"+name]=receipt
         self.result["shader_toggle_checkpoints"]=receipts
+        for name in ("fx_gallery_shader_before_toggle","fx_gallery_shader_restored"):
+            self.result["shader_gallery_color_evidence"][name]={"upper_red":40,"lower_cyan":40}
         self.save()
         self.assertEqual(client.verify(self.evidence,"abc123",shader_mode=mode,require_shader_toggle=True)["status"],"passed")
         off="frame/"+client.TOGGLE_FRAMES[1]

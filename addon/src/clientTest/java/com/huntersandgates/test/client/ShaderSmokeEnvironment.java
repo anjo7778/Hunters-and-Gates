@@ -15,7 +15,7 @@ final class ShaderSmokeEnvironment {
     private static final String MODE=System.getProperty("huntersgates.shaderSmokeMode","baseline");
     private static final boolean ACTIVE=MODE.equals("complementary")||MODE.equals("photon");
     private static final Set<String> WORLD_CAPTURES=Set.of(
-            "gaster_blaster","gaster_beam","shortcut","reconnected","fx_gallery_cinematic",
+            "gaster_blaster","gaster_beam","shortcut","reconnected","fx_color_reference","fx_gallery_low","fx_gallery_cinematic",
             "fx_animation_early","gate_gallery_omega_break","city_packs_active","city_packs_restored");
     private static final boolean TOGGLE=Boolean.getBoolean("huntersgates.shaderToggleSmoke");
     private static final Set<String> TOGGLE_CAPTURES=Set.of("fx_gallery_shader_before_toggle",

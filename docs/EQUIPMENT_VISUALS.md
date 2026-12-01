@@ -320,3 +320,18 @@ and Iris-off are exercised on an isolated client. The original matrix
 continues independently. This is an exact-source candidate, not a claim
 that the combined shader run has passed or a release approval. WoM
 weapon-specific effects remain outside this matrix.
+
+### Dedicated shader receipt label correction
+
+The original equipment matrix produced successful Minecraft receipts
+for Iris-off and Complementary, but its external verifier expected the
+ordinary screenshot helper's completion label for the native Epic Fight
+attack capture. The actual attack loop uses the more specific moving
+vertex submission completion label. The Iris-off artifact (run
+46707594061, artifact 15519486914) recorded passed status, all 117
+checks and 12 screenshots; the only missing generic label was
+`epic_trail_crimson screenshot saved`. Require the actual named
+native attack completion check instead, while retaining every screenshot
+hash, frame, motion, resource, pixel and restoration assertion.
+Report exact missing check names on failure. Rerun the exact corrected
+source; do not relabel the old failed workflow as green.

@@ -57,9 +57,13 @@ def verify(root,mode):
     required={"prepare isolated equipment shader arena","equipment shader arena synchronized",
               "verify equipment test starts with explicit pinned renderer state",
               "complete dedicated equipment shader regression","clean singleplayer shutdown"}
-    required.update(f+" screenshot saved" for f in FRAMES)
-    if not required.issubset(r.get("checks",[])):
-        raise ValueError("Missing dedicated equipment checks")
+    # The actual animation capture loop uses its specific moving-vertex
+    # completion label, rather than screenshot()'s generic wait label.
+    required.update(f+" screenshot saved" for f in FRAMES-{"epic_trail_crimson"})
+    required.add("capture actual Epic Fight animated trail vertex submission")
+    missing=required-set(r.get("checks",[]))
+    if missing:
+        raise ValueError("Missing dedicated equipment checks: "+", ".join(sorted(missing)))
     p=r["equipment_pilot"]
     assert p["loaded_resources"]==21 and p["restored_resources"]==21
     assert p["baked_item_sprites"]==15 and p["worn_layer_resources"]==6

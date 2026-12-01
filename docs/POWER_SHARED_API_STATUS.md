@@ -175,3 +175,52 @@ review; neither is a new delivered scheduler or damage-cancellation owner.
 Shared fusion execution, final combined acceptance and Test Studio release
 promotion remain lead-owned. Per-family native/component success does not
 establish full mastery, visual, crowded performance or cross-family completion.
+
+## New controller funding and owned status integration candidate
+
+Reviewed PR #31 (`bf0624e`, tested production source `e40ab838`) supplies the
+opt-in single-EXTENSION NEW-controller protocol described in
+[the admission contract](FUNDED_CONTROLLER_ADMISSION_CANDIDATE.md). Its nine
+production files passed the separate canonical native admission proof and clean
+production gates. Existing handlers retain their default behavior until migrated.
+The counted pending controller has no effect lease, ticks or admitted rendering;
+only the exact original successful native payment can activate it. This does not
+fund replacement, repair, sacrifice, old-source mutation or arbitrary actions.
+
+Reviewed PR #33 (`5d4300fa`) supplies immutable explicit `StatusRule`
+declarations, `FamilyExecution.status`/`releaseStatuses`, and source-owned native
+effect restoration through the existing runtime owner. Standalone production
+207 JVM, 453 full and 251 absent-Society native cases pass. The disposable
+canonical fixture separately exercises the public family extension contract.
+Permanent native removal veto across logout remains unsupported; see the
+[status contract and limitations](POWER_FAMILY_EXTENSION_API.md).
+
+Both histories are merged locally with the reviewed Gate and elemental mastery
+components. Exact combined compilation/native gates and publication are pending.
+Do not infer a delivered replacement transaction, recovery budget, cleanse,
+interception, form, equipment, borrowing or Authority capability from this work.
+
+## Consolidated fixture and rendering intake
+
+- ELEM-006: allowlisted native family/ability visual preview with isolated output
+  explicitly marked PREVIEW; the default full client verifier remains unchanged.
+- ELEM-007 and SW-004: a public thin managed-NPC fixture beginning with genuinely
+  empty Beginner progress, using the existing native profile/presence owner.
+  Resource-only scenario recovery must be explicit and preserve earned state,
+  native clocks and deadlines. Directed paid journeys and autonomous campaigns
+  remain distinct acceptance claims.
+- SC-009 and equivalent physical/elemental requests: actual same-profile native
+  save/logout/new-instance/login through the existing test transport owner.
+  Portfolio codec round trips are not logout/rejoin proof.
+- SC-010: one source-scoped independent native Hunter fixture in an actual family
+  client scene. The shared background cleanup must exempt that registration and
+  retire it on success/failure/transition without exempting unrelated actors.
+- ELEM-008: bounded family-resource mesh overloads through the existing shared
+  cache/reload owner. The legacy Spirit API and acquisition availability rules
+  remain unchanged; family art/converters/provenance remain family-owned.
+
+Recovery acceptance also includes native support admission for an uninjured
+healer helping an injured ally without an enemy. An EXTENSION family must use
+the existing native decision owner rather than add a separate support loop.
+These are tracked requirements; no unimplemented fixture or support API is
+represented as delivered.

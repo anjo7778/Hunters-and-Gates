@@ -194,6 +194,23 @@ class ClientEvidenceTests(unittest.TestCase):
             "native trigger independently spawns two slimes before boss",
             "real survival-player ore break and native first-wave deaths",
             "native delayed Orc wave and terminal completion", "native return portal and finite mined deposit"]
+        self.result["phase6_ranked_live_trials"] = []
+        for trial in trials:
+            rank=trial["rank"]
+            normal,boss=spawn_entities[rank]
+            metals=trial["ore_counts"]
+            materials={"D":{"huntersgates:slime_residue":2,"huntersgates:orc_war_sigil":1},
+                       "A":{"huntersgates:orc_war_sigil":2,"huntersgates:young_dragon_scale":1}}.get(rank,{})
+            self.result["phase6_ranked_live_trials"].append({
+                "rank":rank,"definition":trial["definition"],"dimension":trial["dimension"],
+                "effective_level":trial["effective_level"],"normal_entity":normal,"boss_entity":boss,
+                "native_generator":True,"live_native_waves":2,"normal_deaths":2,"boss_deaths":1,
+                "actual_player_block_break":True,"native_completed":True,"native_return_portal":True,
+                "actual_portal_entry":False,"controlled_combat_damage":True,
+                "raw_mined":{"huntersgates:raw_"+ore.split(":")[1].removesuffix("_ore"):1 for ore in metals},
+                "remaining_ores":{ore:count-1 for ore,count in metals.items()},"species_materials":materials})
+        self.result["checks"] += ["ranked live "+rank+" "+stage for rank in ("C","B","A","S")
+                                  for stage in client.RANKED_LIVE_STAGES]
         for name in client.REQUIRED:
             (self.evidence / (name + ".png")).write_bytes(data)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
@@ -273,6 +290,31 @@ class ClientEvidenceTests(unittest.TestCase):
         self.assertEqual(client.verify(self.evidence, "abc123")["status"], "passed")
         with self.assertRaisesRegex(ValueError, "current source"):
             client.verify(self.evidence, "different")
+
+    def test_ranked_live_requires_exact_rows_and_materials(self):
+        original=deepcopy(self.result)
+        rows=original["phase6_ranked_live_trials"]
+        for bad in (None, [], rows[:-1], rows[:-1]+rows[:1], rows+[rows[0]], rows[:-1]+[None]):
+            self.result=deepcopy(original);self.result["phase6_ranked_live_trials"]=bad;self.save()
+            with self.subTest(rows=bad),self.assertRaisesRegex(ValueError,"Ranked live acquisition"):
+                client.verify(self.evidence,"abc123")
+        for index in range(5):
+            row=rows[index]
+            for field,bad in (("native_completed",False),("native_return_portal",1),
+                    ("actual_player_block_break",False),("actual_portal_entry",True),("controlled_combat_damage",False),
+                    ("normal_deaths",True),("boss_deaths",1.0),("effective_level",row["effective_level"]+1),
+                    ("normal_entity","minecraft:pig"),("boss_entity","minecraft:pig"),
+                    ("raw_mined",{key:True for key in row["raw_mined"]}),
+                    ("remaining_ores",{}),("species_materials",{"huntersgates:young_dragon_scale":99})):
+                self.result=deepcopy(original);self.result["phase6_ranked_live_trials"][index][field]=bad;self.save()
+                with self.subTest(rank=row["rank"],field=field),self.assertRaisesRegex(ValueError,"Ranked live acquisition"):
+                    client.verify(self.evidence,"abc123")
+        for rank in ("C","B","A","S"):
+            for stage in client.RANKED_LIVE_STAGES:
+                self.result=deepcopy(original);self.result["checks"].remove("ranked live "+rank+" "+stage);self.save()
+                with self.subTest(rank=rank,stage=stage),self.assertRaisesRegex(ValueError,"behavior check"):
+                    client.verify(self.evidence,"abc123")
+        self.result=original;self.save()
 
     def test_ranked_gallery_rejects_missing_partial_and_duplicate_evidence(self):
         original = deepcopy(self.result)

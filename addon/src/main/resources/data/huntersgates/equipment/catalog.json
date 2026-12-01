@@ -54,7 +54,7 @@
       "raw": "huntersgates:raw_argentite",
       "refined": "huntersgates:argentite_ingot",
       "role": "light conductive metal",
-      "acquisition": "native_d_trial_verified_c_trial_pending",
+      "acquisition": "native_ranked_gallery_generation_verified",
       "native_gallery_sources": [
         {
           "dungeon": "huntersgates:ore_gallery_trial",
@@ -66,7 +66,8 @@
           "rank": "C",
           "blocks": 4
         }
-      ]
+      ],
+      "generation_evidence_run": 46761351325
     },
     {
       "id": "mithril",
@@ -79,7 +80,7 @@
       "ore": "huntersgates:mithril_ore",
       "raw": "huntersgates:raw_mithril",
       "refined": "huntersgates:mithril_ingot",
-      "acquisition": "native_ranked_gallery_pending_verification",
+      "acquisition": "native_ranked_gallery_generation_verified",
       "native_gallery_sources": [
         {
           "dungeon": "huntersgates:mithril_crypt_trial",
@@ -91,7 +92,8 @@
           "rank": "B",
           "blocks": 6
         }
-      ]
+      ],
+      "generation_evidence_run": 46761351325
     },
     {
       "id": "adamantite",
@@ -104,7 +106,7 @@
       "ore": "huntersgates:adamantite_ore",
       "raw": "huntersgates:raw_adamantite",
       "refined": "huntersgates:adamantite_ingot",
-      "acquisition": "native_ranked_gallery_pending_verification",
+      "acquisition": "native_ranked_gallery_generation_verified",
       "required_tool": "diamond",
       "native_gallery_sources": [
         {
@@ -117,7 +119,8 @@
           "rank": "A",
           "blocks": 6
         }
-      ]
+      ],
+      "generation_evidence_run": 46761351325
     },
     {
       "id": "orichalcum",
@@ -130,7 +133,7 @@
       "ore": "huntersgates:orichalcum_ore",
       "raw": "huntersgates:raw_orichalcum",
       "refined": "huntersgates:orichalcum_ingot",
-      "acquisition": "native_ranked_gallery_pending_verification",
+      "acquisition": "native_ranked_gallery_generation_verified",
       "required_tool": "diamond",
       "native_gallery_sources": [
         {
@@ -143,7 +146,8 @@
           "rank": "S",
           "blocks": 8
         }
-      ]
+      ],
+      "generation_evidence_run": 46761351325
     },
     {
       "id": "aetherium",
@@ -156,7 +160,7 @@
       "ore": "huntersgates:aetherium_ore",
       "raw": "huntersgates:raw_aetherium",
       "refined": "huntersgates:aetherium_ingot",
-      "acquisition": "native_ranked_gallery_pending_verification",
+      "acquisition": "native_ranked_gallery_generation_verified",
       "required_tool": "diamond",
       "native_gallery_sources": [
         {
@@ -164,7 +168,8 @@
           "rank": "S",
           "blocks": 10
         }
-      ]
+      ],
+      "generation_evidence_run": 46761351325
     },
     {
       "id": "abyssium",
@@ -1324,7 +1329,8 @@
           "count": 6
         }
       ],
-      "status": "native_generation_and_live_acquisition_verified"
+      "status": "native_generation_and_live_acquisition_verified",
+      "generation_evidence_run": 46761351325
     },
     {
       "id": "huntersgates:mithril_crypt_trial",
@@ -1345,13 +1351,14 @@
           "count": 6
         }
       ],
-      "status": "native_definition_and_automatic_generation_pending_verification",
+      "status": "native_generation_and_spawn_fit_verified_live_pending",
       "structure_size": [
         19,
         9,
         19
       ],
-      "layout_status": "original_distinct_structure_pending_verification"
+      "layout_status": "original_distinct_structure_native_generation_verified",
+      "generation_evidence_run": 46761351325
     },
     {
       "id": "huntersgates:adamantite_vault_trial",
@@ -1372,13 +1379,14 @@
           "count": 8
         }
       ],
-      "status": "native_definition_and_automatic_generation_pending_verification",
+      "status": "native_generation_and_spawn_fit_verified_live_pending",
       "structure_size": [
         23,
         11,
         21
       ],
-      "layout_status": "original_distinct_structure_pending_verification"
+      "layout_status": "original_distinct_structure_native_generation_verified",
+      "generation_evidence_run": 46761351325
     },
     {
       "id": "huntersgates:orichalcum_den_trial",
@@ -1399,13 +1407,14 @@
           "count": 10
         }
       ],
-      "status": "native_definition_and_automatic_generation_pending_verification",
+      "status": "native_generation_and_spawn_fit_verified_live_pending",
       "structure_size": [
         27,
         15,
         25
       ],
-      "layout_status": "original_distinct_structure_pending_verification"
+      "layout_status": "original_distinct_structure_native_generation_verified",
+      "generation_evidence_run": 46761351325
     },
     {
       "id": "huntersgates:aetherium_vault_trial",
@@ -1426,13 +1435,14 @@
           "count": 10
         }
       ],
-      "status": "native_definition_and_automatic_generation_pending_verification",
+      "status": "native_generation_and_spawn_fit_verified_live_pending",
       "structure_size": [
         29,
         13,
         27
       ],
-      "layout_status": "original_distinct_structure_pending_verification"
+      "layout_status": "original_distinct_structure_native_generation_verified",
+      "generation_evidence_run": 46761351325
     }
   ]
 }

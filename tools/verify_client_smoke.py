@@ -162,6 +162,48 @@ def verify_live_ore_trial(result):
         raise ValueError("Missing or inconsistent live D ore-trial acquisition evidence.")
 
 
+RANKED_LIVE_STAGES = ("begin", "native normal wave", "survival mining and normal deaths",
+                      "native terminal boss", "completion and return portal")
+RANKED_LIVE_MATERIALS = {
+    "D": {"huntersgates:slime_residue": 2, "huntersgates:orc_war_sigil": 1},
+    "C": {}, "B": {},
+    "A": {"huntersgates:orc_war_sigil": 2, "huntersgates:young_dragon_scale": 1},
+    "S": {},
+}
+
+def verify_ranked_live_trials(result):
+    """Require native wave progression and actual mining; never infer portal admission."""
+    rows = result.get("phase6_ranked_live_trials")
+    if not isinstance(rows, list) or len(rows) != len(RANKED_GALLERY_TRIALS):
+        raise ValueError("Ranked live acquisition must include all five trials.")
+    seen = set()
+    for row in rows:
+        rank = row.get("rank") if isinstance(row, dict) else None
+        if not isinstance(rank,str) or rank not in RANKED_GALLERY_TRIALS or rank in seen:
+            raise ValueError("Ranked live acquisition contains an unsupported or duplicate rank.")
+        seen.add(rank)
+        dungeon, threat, level, size, metals = RANKED_GALLERY_TRIALS[rank]
+        normal,boss = RANKED_GALLERY_ENTITIES[rank]
+        expected_maps = {
+            "raw_mined": {"huntersgates:raw_"+metal:1 for metal in metals},
+            "remaining_ores": {"huntersgates:"+metal+"_ore":count-1 for metal,count in metals.items()},
+            "species_materials": RANKED_LIVE_MATERIALS[rank],
+        }
+        if (row.get("definition") != "huntersgates:"+dungeon
+                or row.get("dimension") != "sololeveling:dungeon_dimension_"+rank.lower()
+                or row.get("normal_entity") != normal or row.get("boss_entity") != boss
+                or row.get("actual_portal_entry") is not False
+                or any(row.get(flag) is not True for flag in ("native_generator","actual_player_block_break",
+                      "native_completed","native_return_portal","controlled_combat_damage"))
+                or any(type(row.get(key)) is not int or row[key] != value for key,value in
+                      {"effective_level":level,"live_native_waves":2,"normal_deaths":2,"boss_deaths":1}.items())):
+            raise ValueError("Ranked live acquisition has incomplete or altered native behavior: "+rank)
+        for key,expected in expected_maps.items():
+            actual=row.get(key)
+            if (not isinstance(actual,dict) or actual!=expected
+                    or any(type(count) is not int for count in actual.values())):
+                raise ValueError("Ranked live acquisition has incorrect finite material evidence: "+rank+"/"+key)
+
 def verify(evidence=EVIDENCE, expected=None):
     expected = expected if expected is not None else os.environ.get("GITHUB_SHA", "local")
     result = json.loads((evidence / "result.json").read_text(encoding="utf-8"))
@@ -171,6 +213,7 @@ def verify(evidence=EVIDENCE, expected=None):
         raise ValueError("Rendered client tested different kit definitions.")
     verify_ranked_gallery_trials(result)
     verify_live_ore_trial(result)
+    verify_ranked_live_trials(result)
     if result.get("observed_render_types") != [0, 1, 2, 3, 4] or result.get("world_frames", 0) < 20:
         raise ValueError("Missing actual world-frame evidence for the native and family construct models.")
     screenshots = result.get("screenshots", {})
@@ -274,6 +317,7 @@ def verify(evidence=EVIDENCE, expected=None):
         "native delayed Orc wave and terminal completion",
         "native return portal and finite mined deposit",
     }
+    required_checks.update("ranked live "+rank+" "+stage for rank in ("C","B","A","S") for stage in RANKED_LIVE_STAGES)
     if not required_checks.issubset(result.get("checks", [])):
         raise ValueError("Rendered client evidence is missing a required behavior check.")
     if result.get("compatibility_mods") != {"epicfight": True, "wom": True}:

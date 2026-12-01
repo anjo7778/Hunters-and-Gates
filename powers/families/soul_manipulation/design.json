@@ -116,6 +116,43 @@
           "No double cleanup/reward/refund from repeated sever requests",
           "No cross-lane implementation edits"
         ]
+      },
+      {
+        "id": "SC-005",
+        "families": [
+          "soul_manipulation",
+          "divine_energy",
+          "creation",
+          "illusions"
+        ],
+        "status": "requested_from_shared_owner",
+        "depends_on": [
+          "SPAT-005"
+        ],
+        "capability": "Source-owned finite protection allocations on eligible native participants and constructs",
+        "baseline": "The existing family SPI has hit/control/teleport/upkeep but no reviewed recipient guard allocation or confirmed interception receipt. Family-specific global damage cancellation would duplicate the shared/native defense owner.",
+        "inputs": [
+          "Canonical source lease",
+          "Explicit eligible current ally/construct and reviewed observed threat category",
+          "Finite interaction/allocation budget, range, boundary and expiry",
+          "Authored weakness and allowed counter categories"
+        ],
+        "outputs": [
+          "The existing guard owner admits finite protection and returns confirmed actually prevented hostile damage/interception outcomes",
+          "Exactly one native resource/guard/progression owner handles payment, prevention and credit",
+          "Source-only cleanup preserves another ward, covenant, native effect and original identity"
+        ],
+        "repro": [
+          "A Soul ward and a Divine covenant on the same eligible participant each retain their own allocation; retiring one preserves the other.",
+          "A covenant protects one category and remains vulnerable to its explicit counter; changing category retires the prior choice.",
+          "A manifested illusion consumes its allocation on real eligible contact without multiplying a reflected chain; a Creation blueprint retires before replacement.",
+          "Suppression, cap reduction, logout, broken boundary or insufficient native reserves end the appropriate source without permanent invulnerability."
+        ],
+        "invariants": [
+          "No blanket damage-event cancellation, free immunity, resurrection or resource creation",
+          "No duplicate defense credit or recursive reflection",
+          "No overwrite of native resource, consent/friendship, ownership or progression policy"
+        ]
       }
     ],
     "authority_content": {

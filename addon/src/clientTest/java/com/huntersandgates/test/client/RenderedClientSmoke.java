@@ -202,6 +202,28 @@ public final class RenderedClientSmoke {
         waitFor("singleplayer joined", () -> mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null);
         action("verify actual renderer environment after join",()->shaderEnvironment.sample("joined"));
         action("retain client identity", () -> playerId = mc.player.getUUID());
+        action("optional lighting is safely disabled without Veil",()->{
+            check(!net.neoforged.fml.ModList.get().isLoaded("veil"),
+                    "The ordinary integrated candidate must not install Veil");
+            check(!com.huntersandgates.client.appearance.ClientPowerLights.isEnabled(),"Optional lights enabled by default");
+            String status=com.huntersandgates.client.appearance.ClientPowerLights.set(true);
+            check(status.contains("not installed")
+                    &&!com.huntersandgates.client.appearance.ClientPowerLights.isEnabled()
+                    &&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==0,
+                    "Missing optional backend did not fail closed");
+        });
+        action("local eye anchor persists and resets without changing default placement",()->{
+            var anchor=new com.huntersandgates.appearance.EyeAnchor(.25,.56,.8);
+            check(com.huntersandgates.client.appearance.ClientEyePlacement.set(anchor),"Cannot save local eye anchor");
+            check(com.huntersandgates.client.appearance.ClientEyePlacement.forPlayer(mc.player).equals(anchor),
+                    "Local renderer does not receive the saved anchor");
+            var stored=mc.gameDirectory.toPath().resolve("config/huntersgates-eye-placement.txt");
+            check(com.huntersandgates.appearance.EyeAnchorStore.load(stored).equals(anchor)
+                    &&com.huntersandgates.client.appearance.ClientEyePlacement.forPlayer(null)
+                    .equals(com.huntersandgates.appearance.EyeAnchor.DEFAULT),"Eye placement did not retain default fallback");
+            check(com.huntersandgates.client.appearance.ClientEyePlacement.set(com.huntersandgates.appearance.EyeAnchor.DEFAULT),
+                    "Cannot restore standard eye anchor before actual blaster capture");
+        });
         serverAction("unawakened command rejects assignment", p -> {
             check(!NativeHunterAccess.isAwakened(p), "Fresh survival fixture must be unawakened");
             check(!NativeHunterAccess.isSystemPlayer(p), "Fresh survival fixture must not own the System");

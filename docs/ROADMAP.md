@@ -403,3 +403,14 @@ Compilation, rule tests, native GameTests, pack startup and client playtesting a
 different checks. Report each honestly. Never replace missing visual/gameplay
 evidence with a successful server boot. Keep test worlds and third-party binaries
 out of source control, and preserve existing player progress in Studio updates.
+
+### Visual integration candidate
+
+The separate development/visual-integration branch combines the reviewed
+V13 HD eye placement, V14 delivery contract and V15 optional lighting code.
+Its new shader-free full-pack regression is pending. The independently
+verified Veil-only lighting test passed 56 checks (46656988231) and the
+nine-pack delivery candidate passed full native preparation (46657294565).
+Complementary's independent active regression passed at a1b12674; subsequent
+shader-specific revisions and beam/Shortcut light stress tests are not
+included until verified.

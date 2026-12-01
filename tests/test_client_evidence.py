@@ -52,6 +52,8 @@ class ClientEvidenceTests(unittest.TestCase):
             "native_sls_window":{"window":"com.nexs.sls.client.hud.SkillsWindow","native_access":True,
                 "renderer_textures":["huntersgates:textures/appearance/skills/"+name+".png" for name in ("bone_barrage","shortcut","gaster_blaster")]},
             "observed_render_types": [0, 1, 2], "screenshots": {}, "checks": [
+                "optional lighting is safely disabled without Veil",
+                "local eye anchor persists and resets without changing default placement",
                 "six original computer textures drawn", "society_art_original screenshot saved", "original computer fixture closed", "six replacement computer textures drawn", "society_art_active screenshot saved", "replacement computer fixture closed",
                 "verify actual SLS resolver and native fallback",
                 "five original Epic Fight textures drawn",

@@ -624,3 +624,12 @@ upload or mismatched digest fails closed; no asset or tag is overwritten.
 The original compatibility artwork contains no donor binaries or textures.
 The main pack definition and Studio installation remain unchanged until
 separately coordinated. No publication is triggered by this source change.
+
+## Combined integration candidate
+
+See [combined visual integration](../docs/VISUAL_INTEGRATION.md). The
+candidate combines delivery, normalized local eye placement and isolated
+Veil lighting implementation at their previously passing source revisions.
+The default native full-pack regression will verify safe operation without
+Veil installed. The main pack definition, shader compatibility experiment,
+lighting experiment and Studio remain separately coordinated.

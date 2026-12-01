@@ -95,6 +95,8 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
     if screenshots["fx_animation_early"]["sha256"] == screenshots["fx_animation_late"]["sha256"]:
         raise ValueError("Animated effect frames must differ.")
     required_checks = {
+        "optional lighting is safely disabled without Veil",
+        "local eye anchor persists and resets without changing default placement",
         "six original computer textures drawn", "society_art_original screenshot saved", "original computer fixture closed", "six replacement computer textures drawn", "society_art_active screenshot saved", "replacement computer fixture closed",
         "five original Epic Fight textures drawn",
         "epicfight_art_original screenshot saved",

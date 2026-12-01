@@ -64,13 +64,14 @@
     {
       "id": "gate_of_babylon_master",
       "name": "Treasury and Bulwark",
-      "objective": "Use Hunter Golden Bulwark for 8 confirmed useful outcomes across at least 4 distinct targets and 4 separate encounters. Alternate this technique with a different owned technique in the same family.",
+      "objective": "Intercept 8 actual supported hostile threats across 4 targets and 4 encounters, combining another owned technique. Retired shutters are not replenished by a command.",
       "unlocks": "master",
       "kinds": [
-        "guard"
+        "intercept"
       ],
       "abilities": [
-        "gate_of_babylon_2"
+        "gate_of_babylon_golden_shutter",
+        "gate_of_babylon_returned_armament"
       ],
       "outcomes": 8,
       "targets": 4,
@@ -85,13 +86,15 @@
     {
       "id": "gate_of_babylon_transcendent",
       "name": "Royal Treasury Coordination",
-      "objective": "Use Hunter Royal Treasury for 12 confirmed useful outcomes across at least 5 distinct targets and 5 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "objective": "Coordinate 12 confirmed weapon impacts or source-owned bindings across 5 targets and 5 separate encounters using an actual portal formation. Idle apertures, allies and temporary summons do not count.",
       "unlocks": "transcendent",
       "kinds": [
-        "hit"
+        "hit",
+        "control"
       ],
       "abilities": [
-        "gate_of_babylon_1"
+        "gate_of_babylon_kings_procession",
+        "gate_of_babylon_weapon_gate_net"
       ],
       "outcomes": 12,
       "targets": 5,
@@ -100,7 +103,7 @@
       "minimum_magnitude": 0.5,
       "allows_training": false,
       "tactics": [
-        "under_pressure"
+        "formation"
       ]
     }
   ]

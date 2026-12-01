@@ -5,62 +5,71 @@
     "transcendence": {
       "name": "Royal Treasury Dominion",
       "mechanics": "Coordinate a large shared portal/weapon formation and choose authored armament roles. Portal and weapon slots share finite allocation; releasing a special weapon retires its support portal instead of creating permanent gear.",
-      "status": "planned"
+      "status": "implemented_pending_native_rendered_mastery_and_balance_acceptance"
     },
     "additional_techniques": [
       {
         "name": "Treasury Catalogue",
         "mastery": "intermediate",
         "role": "utility",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_rendered_and_mastery_acceptance",
+        "ability_id": "gate_of_babylon_treasury_catalogue"
       },
       {
         "name": "Golden Shutter",
         "mastery": "intermediate",
         "role": "defense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_rendered_and_mastery_acceptance",
+        "ability_id": "gate_of_babylon_golden_shutter"
       },
       {
         "name": "Crossfire Treasury",
         "mastery": "advanced",
         "role": "offense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_rendered_and_mastery_acceptance",
+        "ability_id": "gate_of_babylon_crossfire_treasury"
       },
       {
         "name": "Weapon Gate Net",
         "mastery": "advanced",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_rendered_and_mastery_acceptance",
+        "ability_id": "gate_of_babylon_weapon_gate_net"
       },
       {
         "name": "Royal Cover",
         "mastery": "advanced",
         "role": "support",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_rendered_and_mastery_acceptance",
+        "ability_id": "gate_of_babylon_royal_cover"
       },
       {
         "name": "Returned Armament",
         "mastery": "expert",
         "role": "counter",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_rendered_and_mastery_acceptance",
+        "ability_id": "gate_of_babylon_returned_armament"
       },
       {
         "name": "King's Procession",
         "mastery": "master",
         "role": "offense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_rendered_and_mastery_acceptance",
+        "ability_id": "gate_of_babylon_kings_procession"
       },
       {
         "name": "Vault Rampart",
         "mastery": "master",
         "role": "defense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_rendered_and_mastery_acceptance",
+        "ability_id": "gate_of_babylon_vault_rampart"
       },
       {
         "name": "Royal Treasury Dominion",
         "mastery": "transcendent",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_rendered_and_mastery_acceptance",
+        "ability_id": "gate_of_babylon_royal_treasury_dominion"
       }
     ],
     "weaknesses_and_limits": "Warm-up, native reserves, occlusion and per-victim exposure budgets matter; projected weapons cannot be collected or sold.",

@@ -12,6 +12,75 @@ fusion, balance or performance acceptance. Keep unverified content explicit.
 
 ## Lane evidence
 
-Record source SHA, commands, native outcomes, rendered artifact links, counters,
-cleanup/save checks and remaining shared-interface requests here. Do not commit
-runtime worlds, private logs, credentials or third-party mod JARs.
+Branch point: verified READY `09715a8d83e702d53210b8a11a768352b99ec642`.
+This is the first summons/weapons contribution wave; the other eight assigned
+families remain separate work. No release or installed-instance changes.
+
+The treasury now uses one leased family controller with up to 64 independently
+posed portal/weapon channels. A channel cannot stay an open portal or shutter
+while its weapon flies. Catalogue commands cycle only ready channels; retired
+shutters cannot be restored. Actual hits can occupy short source-owned net
+bindings. Returned Armament requires a real hostile interception before firing
+that same channel as its counterweapon. Dominion reserves defensive channels,
+retains survivors through a real return flight, and pays native upkeep only for
+useful new volleys/interceptions. The three legacy IDs, names, native costs and
+cooldowns remain; Golden Bulwark's native barrier is retained unchanged. The
+historical Authority skill remains a signature and grants no true Authority.
+
+Ten additional registered techniques: Treasury Catalogue, Golden Shutter,
+Crossfire Treasury, Weapon Gate Net, Royal Cover, Returned Armament, King's
+Procession, Vault Rampart, Royal Treasury Dominion and manual Treasury Rain.
+The authored five transition IDs are retained; higher challenges now require
+actual interceptions or coordinated formation outcomes rather than idle casts.
+This is not a completed six-stage playthrough receipt.
+
+Local candidate checks on 2026-12-01:
+
+- Deterministic `python tools/family_content.py generate --write` and
+  `generate --check`: passed, 74 families / 287 aggregate skills.
+- Java 21 `gradlew.bat --no-daemon -PfullPackRuntime=true compileJava
+  compileTestJava compileGameTestJava compileClientTestJava test`: passed,
+  199 JVM tests including five conserved-allocation tests.
+- `gradlew.bat --no-daemon -PfullPackRuntime=true runGameTestServer`: all
+  402 required native GameTests passed. Includes all treasury player/NPC casts
+  plus dedicated real 64-channel damage/exposure, native ally protection,
+  single native payment, occlusion/binding safety, finite interception,
+  reserve denial, invalid mode, unearned access, no-save and session cleanup.
+- The same native command with `-PwithoutSociety=true`: all 204 required
+  GameTests passed in a separate generated world.
+- `python tools/verify_asset_library.py`: all 67 inherited records/notices
+  passed. Matching FateUBW and Mahou donor art is excluded for lack of reuse
+  permission. Existing approved CC0 weapon meshes/notices are reused.
+- Repository Python suite and source-matched rendered client: running at this
+  checkpoint; do not treat native success as rendered acceptance.
+
+All local runtime dependencies, test worlds, logs and screenshots are isolated
+ignored outputs of this worktree. Generated global JSON/provider indexes are
+locally regenerated for tests and excluded from the contribution commit.
+
+## Shared requests and unfinished acceptance
+
+SW-001: expose existing persisted `AutomationControls` through a family-scoped
+capability provider, consumed by `PowerPreferences.features/configure` and the
+existing archive/commands. Gate currently reads its existing portfolio default
+controls; its configuration UI/command admission is not implemented by this
+lane. Expected test: changing the owned Gate offense/defense/reserve settings
+through that shared owner changes the next useful operation without altering
+manual formations, mana ownership, earned mastery or another family. No new
+settings/progression owner is proposed.
+
+SW-002 (remaining summon families): the scoped registrar admits leased Entity
+controllers, while `PowerSummonEntity.bind` only accepts the reviewed wolf/stag.
+Provide a reviewed family summon/model/role adapter for a small number of
+attackable LivingEntity leaders, sharing native owner/session/target/reward
+cleanup with the existing summon service. Large hosts remain render-only nodes
+of a controller. Expected tests: distinct guarded/ranged/restraint roles,
+leader death disabling its host, no loot/XP/fragment ownership, cancellation,
+live cap/suppression and owner/session cleanup. Do not relax native limits or
+give every visible host member an independent entity tick.
+
+Necromancy Authority trial execution remains the lead-owned pending framework;
+this wave neither grants Authority nor creates a replacement fragment/trial
+system. Full mastery playthrough, automation UI admission, repeated/crowded
+portal workloads, final balance and combined integration acceptance remain
+pending. Do not mark the family fully complete from this component checkpoint.

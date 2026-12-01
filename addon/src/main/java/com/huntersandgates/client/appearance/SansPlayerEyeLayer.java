@@ -34,10 +34,15 @@ public final class SansPlayerEyeLayer extends RenderLayer<AbstractClientPlayer,P
         }
     }
 
+    /** Shared visibility policy for vanilla and alternate head renderers. */
+    public static boolean canRender(AbstractClientPlayer player){
+        return player!=null&&!player.isSpectator()&&!player.isInvisible()&&!player.isSleeping()
+                &&player.isAlive()&&player.getItemBySlot(EquipmentSlot.HEAD).isEmpty();
+    }
+
     @Override public void render(PoseStack pose,MultiBufferSource buffers,int packedLight,AbstractClientPlayer player,
                                  float limbSwing,float limbAmount,float partialTick,float age,float yaw,float pitch){
-        if(player.isSpectator()||player.isInvisible()||player.isSleeping()||!player.isAlive()
-                ||!player.getItemBySlot(EquipmentSlot.HEAD).isEmpty()||!getParentModel().head.visible)return;
+        if(!canRender(player)||!getParentModel().head.visible)return;
         var cue=ClientEyeCues.current(player);
         if(SansEyePulse.opacity(cue,partialTick)<=0)return;
         pose.pushPose();

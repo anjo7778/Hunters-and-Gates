@@ -159,7 +159,9 @@ public final class RenderedClientSmoke {
     private final Map<String, Object> screenshots = new LinkedHashMap<>();
     private final List<Consumer<RenderLevelStageEvent>> familyFrameObservers=new ArrayList<>();
     private final Map<String,Set<String>> familyProbeChecks=new LinkedHashMap<>();
-    private record ArmedFamilyFrame(String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details){}
+    private record ArmedFamilyFrame(String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details,boolean casterView){
+        ArmedFamilyFrame(String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details){this(source,ready,details,false);}
+    }
     private final Map<String,ArmedFamilyFrame> armedFamilyFrames=new LinkedHashMap<>();
     private final Set<Integer> renderKinds = new HashSet<>();
     private final Path output;
@@ -273,6 +275,7 @@ public final class RenderedClientSmoke {
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
         NeoForge.EVENT_BUS.addListener(this::captureView);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent event)->{
+            if(armedFamilyFrames.values().stream().anyMatch(ArmedFamilyFrame::casterView)){event.setDistance(4);return;}
             if(FormationPerformanceProbe.active()){event.setDistance(14);return;}
             if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().anyMatch(s->s.integer("node_count",0)>0))
                 event.setDistance(PowerSustain.autonomous(PowerCatalog.get().abilities().get(captureSource))?6:14);
@@ -1230,8 +1233,14 @@ public final class RenderedClientSmoke {
             }
             @Override public void observeFrames(Consumer<RenderLevelStageEvent> observer){action("install family frame observation",()->familyFrameObservers.add(observer));}
             @Override public void armFrameCapture(String name,String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details){
+                arm(name,source,ready,details,false);
+            }
+            @Override public void armCasterFrameCapture(String name,String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details){
+                arm(name,source,ready,details,true);
+            }
+            private void arm(String name,String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details,boolean casterView){
                 if(!source.equals(skill.id())||!name.startsWith("probe_"+skill.id()+"_"))throw new IllegalArgumentException("Short frame capture must belong to its family ability");
-                action("arm actual short family phase "+name,()->{check(armedFamilyFrames.size()<4,"Too many simultaneous family frame captures");armedFamilyFrames.put(name,new ArmedFamilyFrame(source,ready,details));});
+                action("arm actual short family phase "+name,()->{check(armedFamilyFrames.size()<4,"Too many simultaneous family frame captures");armedFamilyFrames.put(name,new ArmedFamilyFrame(source,ready,details,casterView));});
             }
             @Override public void check(boolean condition,String message){
                 RenderedClientSmoke.this.check(condition,message);
@@ -1872,6 +1881,9 @@ public final class RenderedClientSmoke {
     }
 
     private void captureView(ViewportEvent.ComputeCameraAngles event) {
+        if(!finished&&mc.level!=null&&mc.player!=null&&armedFamilyFrames.values().stream().anyMatch(ArmedFamilyFrame::casterView)){
+            event.setYaw(mc.player.getYRot()-40.6f);event.setPitch(13);event.setRoll(0);return;
+        }
         if(!finished&&FormationPerformanceProbe.active()&&mc.level!=null&&mc.player!=null){
             event.setYaw(mc.player.getYRot()-40.6f);event.setPitch(13);event.setRoll(0);return;
         }
@@ -2791,6 +2803,7 @@ public final class RenderedClientSmoke {
                 capture.put("filename",name+".png");capture.put("width",image.getWidth());capture.put("height",image.getHeight());capture.put("sampled_colors",colors.size());
                 capture.put("world_frame",worldFrames);capture.put("source_ability",request.source());capture.put("construct_kind",-1);capture.put("construct_age",0);
                 capture.put("viewpoint","test-only native third-person viewport; actual production caster model");
+                capture.put("close_caster_view",request.casterView());
                 capture.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name+".png")))));
                 var details=request.details().get();check(details!=null&&details.size()<=16,"Unbounded short-phase metadata");capture.put("family_phase",Map.copyOf(details));
                 screenshots.put(name,Map.copyOf(capture));armedFamilyFrames.remove(name);

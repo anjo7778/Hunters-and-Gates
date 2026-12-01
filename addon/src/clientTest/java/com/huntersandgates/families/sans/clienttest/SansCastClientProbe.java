@@ -28,11 +28,11 @@ public final class SansCastClientProbe implements FamilyClientProbe {
             return patch!=null&&patch.isVanillaMode()!=nativeRig;
         });
         host.action("retain prior caster receipt "+ability.id(),()->sample.previous=SansCastClient.lastDraw(Minecraft.getInstance().player.getUUID()).map(SansCastClient.Draw::generation).orElse(0L));
-        host.armFrameCapture("probe_"+ability.id()+"_original_caster",ability.id(),()->{
+        host.armCasterFrameCapture("probe_"+ability.id()+"_original_caster",ability.id(),()->{
             var player=Minecraft.getInstance().player;if(player==null)return false;
             var draw=SansCastClient.lastDraw(player.getUUID()).orElse(null);
             return draw!=null&&draw.generation()>sample.previous&&draw.source().equals(ability.id())&&draw.frame()==SansCastClient.frame()
-                    &&draw.elapsed()>=1&&Math.abs(draw.armX())>.1&&draw.otherPartsUntouched()
+                    &&draw.elapsed()>=draw.gesture().durationTicks()*.4&&Math.abs(draw.armX())>.1&&draw.otherPartsUntouched()
                     &&draw.renderer().equals(nativeRig?"epicfight_native":"native_humanoid");
         },()->{
             sample.draw=SansCastClient.lastDraw(Minecraft.getInstance().player.getUUID()).orElseThrow();sample.captured=true;

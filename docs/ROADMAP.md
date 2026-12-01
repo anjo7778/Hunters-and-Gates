@@ -85,8 +85,8 @@ world is complete. The visuals branch is `development/visuals`. See
 
 | Stage | Scope | Initial status |
 | --- | --- | --- |
-| V1 | Shared emissive/tintable material and effect profile contract | Data/asset starter; renderer pending |
-| V2 | Power Appearance Studio: presets, independent colors, per-player saved cosmetics | Sans standalone preview; game UI/network pending |
+| V1 | Shared emissive/tintable material and effect profile contract | Data/asset starter and cast snapshot API; renderer pending |
+| V2 | Power Appearance Studio: presets, independent colors, per-player saved cosmetics | Standalone preview + saved server profile/commands; game UI/network pending |
 | V3 | Power-specific beams, particles, trails and impact effects | Neutral Sans masks; runtime hookup pending |
 | V4 | Match ability effects to Codex's models, native animations and licensed sounds | Planned |
 | V5 | Gate visuals by rank and type, readable threat telegraphs | Planned |

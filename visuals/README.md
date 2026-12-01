@@ -1,9 +1,10 @@
 # Hunters & Gates — Visual Development
 
 Target: Minecraft 1.21.1, NeoForge 21.1.259, Java 21. This workspace is
-deliberately separate from the addon, pack lock, Test Studio and Codex's
-combat/model changes. It contains original, optional resource-pack assets and
-a working offline palette preview, not an installed renderer or a new power.
+keeps appearance code under the addon's dedicated appearance package, separate
+from combat/model files, pack locks and Test Studio. It contains original
+resource assets, a standalone palette preview and server-side appearance
+settings. It does not yet include the final renderer or a new power.
 
 ## Try the starter
 
@@ -37,7 +38,7 @@ skill wheel or replacement System window. Coordinate names and asset licenses
 before merging an adapter. No third-party assets are included in this starter.
 The official power IDs stay under native gameplay ownership.
 
-## Proposed integration contract v1 (not wired yet)
+## Integration contract v1 — server-side foundation
 
 Data definition: `resourcepack/assets/huntersgates/appearance/sans.json`
 (resource ID `huntersgates:appearance/sans.json`). The root definition includes
@@ -75,8 +76,8 @@ is dark. Never change collision, targeting, damage, mana, cooldown, rank,
 power ownership, attack duration or line-of-sight based on appearance.
 
 **Integration handshake for Codex:** use the existing cast owner's UUID and
-actual ability ID; look up the selected palette through a future shared
-appearance adapter. Capture immutable cosmetic colors at construct/cast spawn
+actual ability ID; look up the selected palette with
+`AppearanceProfiles.snapshotForCast(owner)` on the server. Capture immutable cosmetic colors at construct/cast spawn
 or activation (including all synchronized charge and beam stages). Use an
 ordinary classic fallback when the adapter or client resources are unavailable.
 Existing model/animation/beam timing/position/damage stay owned by powers.
@@ -84,14 +85,17 @@ Map the skull to a tintable material, eye to an emissive mask, mouth charge to
 a neutral charge effect, core/glow to separate beam layers, aura to a
 translucent dark effect. No per-tick packets or per-color model/texture copies.
 A later native bridge can supply a validated snapshot for NPC casts, too.
-Coordinate final resource and class names before adding Minecraft-dependent
-code. This document defines a proposal, not a Java API that exists already.
+The Java snapshot API exists in `com.huntersandgates.appearance`. The actual
+construct synchronization and model/beam renderer must still be wired by
+agreement with Codex; never read an unsynchronized player attachment on a
+remote client.
 
-**Persistence/network (next step):** store a versioned per-player, per-power
-cosmetic selection separately from the native progression attachment; retain
-on death and across dimension changes. Validate known family/permission, bounded
-payload length, allowed fields, finite intensity and exact hex colors server-side.
-Reject unknown or malformed input without resetting an existing valid profile.
+**Persistence (implemented candidate):** a separate versioned NeoForge
+attachment stores the immutable Sans palette, copying on death. Commands
+validate living/awakened Sans ownership, exact hex RGB, bounded encoded length,
+finite intensity and known version. Malformed edits preserve the prior selection;
+unknown stored versions fall back to Classic without overwriting original data.
+**Network (next step):**
 Use existing server-authoritative cast behavior and replicate cosmetics to
 tracking clients only when needed. Reuse the native SLR UI or a separate
 cosmetic-only screen; no change to skill activation. NPCs use deterministic
@@ -105,6 +109,35 @@ Do not use cosmetic colors as the only way to distinguish dangerous effects.
 Keep mandatory damage telegraphs visible at every quality setting. Optional
 shader support enhances glow; fullbright and alpha effects must still be
 readable with no shaders. Intensity affects presentation only.
+
+## Native addon testing commands
+
+These commands are implemented in the source branch; the managed installed
+release is unchanged until integration and release testing. They use the
+existing native family assignment; no cheats or System unlock are required
+for cosmetics after an actual Sans awakening.
+
+```text
+/hunterappearance status
+/hunterappearance preset crimson
+/hunterappearance color skull 101015
+/hunterappearance color eye FF303D
+/hunterappearance color beam_core FF3333
+/hunterappearance color beam_glow FF152E
+/hunterappearance intensity 90
+/hunterappearance reset
+```
+
+The palette offers all ten independent channels via completion. Preset or
+color changes do not cast an ability, change damage or consume mana. They
+persist but do not visibly recolor an attack until the client renderer uses
+the snapshot. An explicit reset restores Classic only for recognized saved
+data. Unknown versions are preserved. `SansAppearance.readableBeamCoreArgb()`
+keeps a bright core even for a very dark chosen color; `glowArgb()` scales
+optional layers only. Keep semantic warning colors and telegraphs independent.
+All eight neutral textures and profile data are also bundled under the
+addon's assets; the source resource pack and bundled assets are checked for
+byte-identical content. No pack-lock changes are needed for these assets.
 
 ## Asset handoff
 
@@ -134,8 +167,9 @@ client testing and an explicit pack delivery/rollback integration.
 
 - V1 data, starter masks and offline editor: implemented in this branch.
 - V1 renderer, tint of real assets, shader/no-shader rendering: not implemented.
-- V2 actual in-game cosmetic screen, saved server data and network tracking:
-  not implemented.
+- V2 saved server palette, validated commands and immutable cast snapshot API:
+  implemented candidate; native build and GameTests required.
+- V2 actual cosmetic screen and synchronized construct appearance: pending.
 - Client testing: check idle/charge/fire, two owners with different palettes,
   NPC/default fallback, save/reload/death, resource reload, walls and
   telegraphs, shader on/off, low/high graphics and multi-blaster frame times.

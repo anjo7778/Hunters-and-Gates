@@ -1,5 +1,7 @@
 package com.huntersandgates;
 
+import com.huntersandgates.appearance.AppearanceCommands;
+import com.huntersandgates.appearance.AppearanceProfiles;
 import com.huntersandgates.command.PowerCommands;
 import com.huntersandgates.entity.PowerEntities;
 import com.huntersandgates.integration.EpicFightGuardBridge;
@@ -19,11 +21,13 @@ public final class HuntersGates {
 
     public HuntersGates(IEventBus modBus) {
         PowerProfiles.ATTACHMENTS.register(modBus);
+        AppearanceProfiles.ATTACHMENTS.register(modBus);
         PowerEntities.TYPES.register(modBus);
         modBus.addListener(this::commonSetup);
         NeoForge.EVENT_BUS.register(PowerProfiles.class);
         NeoForge.EVENT_BUS.register(PowerCombat.class);
         NeoForge.EVENT_BUS.register(PowerCommands.class);
+        NeoForge.EVENT_BUS.register(AppearanceCommands.class);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

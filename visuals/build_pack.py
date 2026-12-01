@@ -96,6 +96,13 @@ def validate():
     require(marker in studio, "Missing preview profile definition")
     embedded = studio.split(marker, 1)[1].split("</script>", 1)[0]
     require(json.loads(embedded) == definition, "Preview/resource definition drift")
+    # Core runtime copies must remain byte-identical to the starter source.
+    bundled = ROOT.parent / "addon" / "src" / "main" / "resources"
+    for source in (PACK / "assets").rglob("*"):
+        if source.is_file():
+            target = bundled / source.relative_to(PACK)
+            require(target.is_file() and source.read_bytes() == target.read_bytes(),
+                    f"Runtime asset differs from starter: {source.relative_to(PACK)}")
     expected_files = {"pack.mcmeta", "pack.png",
                       "assets/huntersgates/appearance/sans.json"}
     expected_files.update(f"assets/huntersgates/textures/appearance/sans/{n}.png"

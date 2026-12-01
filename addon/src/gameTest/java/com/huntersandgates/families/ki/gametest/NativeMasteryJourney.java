@@ -57,7 +57,11 @@ public final class NativeMasteryJourney {
     private MasteryChallenge challenge() {
         return PowerMasteryCatalog.challenges(family).stream().filter(c->c.unlocks()==PowerMastery.values()[stage]).findFirst().orElseThrow();
     }
-    private String source() { return challenge().abilities().iterator().next(); }
+    private String source() {
+        if(family.equals("poison")&&challenge().id().equals("poison_expert"))return "poison_adhesive_venom";
+        if(family.equals("poison")&&challenge().id().equals("poison_master"))return "poison_corrosive_spit";
+        return challenge().abilities().iterator().next();
+    }
     private Effect effect(String id) {
         var steps=PowerCatalog.get().abilities().get(id).steps();
         if(steps.stream().anyMatch(s->s.type()==PowerCatalog.Operator.AUTOMATIC_DEFENSE))return Effect.DODGE;
@@ -66,11 +70,12 @@ public final class NativeMasteryJourney {
         if(steps.stream().anyMatch(s->s.type()==PowerCatalog.Operator.DECOY))return Effect.CONTROL;
         if(steps.stream().anyMatch(s->s.type()==PowerCatalog.Operator.DASH))return Effect.MOVEMENT;
         if(steps.stream().anyMatch(s->s.type()==PowerCatalog.Operator.CONTROL)||id.equals("chakra_thread_net")
-                ||id.equals("chakra_lattice")||id.equals("super_strength_ground_grapple"))return Effect.CONTROL;
+                ||id.equals("chakra_lattice")||id.equals("super_strength_ground_grapple")||id.equals("poison_adhesive_venom"))return Effect.CONTROL;
         return Effect.DAMAGE;
     }
     private String opener() {
         if(family.equals("chakra"))return "chakra_2";
+        if(family.equals("poison")&&source().equals("poison_corrosive_spit"))return "poison_2";
         return PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family)
                 &&a.tier().equals("awakening")&&!a.id().equals(source())).map(PowerCatalog.Ability::id).findFirst().orElseThrow();
     }
@@ -121,6 +126,7 @@ public final class NativeMasteryJourney {
             h.assertTrue(beforeHealing<fixture.player.getMaxHealth(),"Recovery needs an actual recent hostile wound");
         }
         if(id.equals("super_strength_ground_grapple"))target.setPos(fixture.player.position().add(0,0,2));
+        if(id.equals("poison_adhesive_venom"))target.setPos(fixture.player.position().add(0,0,7));
         nativeCast(id);
         if(family.equals("super_speed")&&effect(id)==Effect.CONTROL)
             decoySelected=target instanceof Mob mob&&mob.getTarget() instanceof com.huntersandgates.entity.PowerDecoyEntity;
@@ -141,6 +147,10 @@ public final class NativeMasteryJourney {
         switch(effect(id)) {
             case DAMAGE -> h.assertTrue(target.getHealth()<500,"A native damage action must actually wound its hostile target: "+id);
             case CONTROL -> {
+                if(id.equals("poison_adhesive_venom")) {
+                    h.assertTrue(PowerOperations.controlled(target,"root"),"An actual adhesive contact establishes native restraint");
+                    break;
+                }
                 if(Set.of("chakra_1","chakra_thread_net","chakra_lattice","super_strength_ground_grapple").contains(id))
                     h.assertTrue(PowerOperations.controlled(target,"tether"),"Contact/thread control needs a real native restraint");
                 else if(family.equals("nen")||family.equals("predator"))

@@ -240,3 +240,21 @@ remains the preserved failing PHY004 acceptance case above. This source still
 uses the original Poison milestone paths; additional technique paths are a
 separate follow-up. No full-family, NPC visual, crowded workload, funded pending
 activation or true Authority acceptance is claimed by this cohort.
+
+## Additional earned Poison paths — local native proof
+
+The Expert milestone now also accepts an actual Adhesive Venom restraint;
+Master also accepts an actual Corrosive Spit hit combined with another owned
+Poison technique. Existing accepted paths, IDs, outcome/target/encounter counts,
+intervals, magnitudes, training restrictions and tactics are retained.
+
+All 485 local full-native tests pass on the source whose exact authored files
+and XML are preserved in the local `poison-npc-development-proof` receipt.
+The player journey explicitly uses the new adhesive/corrosive paths. The actual
+E-rank, level-1 Poison NPC earns all five milestones with natural native fatigue
+and cadence. A late real Toxic Miasma pulse combines with paid Corrosive Spit;
+actual adhesive contact supplies control. No synthetic event, seeded earned
+stage, resource/deadline reset or reduced mastery threshold is used. Native
+codec and identity/rank/level invariants pass. Initial aptitude100 is explicit
+fixture setup. Optional absence and hosted combined verification of this
+follow-up remain pending; the earlier immutable d03fc0b cohort is separate.

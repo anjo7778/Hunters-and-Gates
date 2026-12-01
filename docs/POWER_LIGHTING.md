@@ -33,3 +33,23 @@ comparison (light on stone, occlusion, simultaneous colors, expiry,
 resource reload/reconnect) are required before claiming lighting works.
 No GPU performance, shader-active lighting, or other power family lighting
 is certified by this implementation.
+
+## Dedicated native lighting verification
+
+The exact Veil 4.5.2 JAR and API audit passed in run 46595598010.
+The reviewed bytes are recorded in addon/veil-test.lock.json. An opt-in
+`-PveilLightingSmoke=true` client test (with `-PfullPackRuntime=true`)
+uses client-veil-test-world and only the original pinned Veil JAR. It
+does not mix the Veil receipt with the shader-free regression receipt.
+
+The first real lighting experiment constructs an unlit smooth-stone room,
+freezes only the disposable simulation, and spawns one genuine synchronized
+Crimson charging construct. It captures the same wall patch before,
+during, and after enabling the real Veil backend, away from the construct's
+geometry. Required evidence includes a red-channel surface increase,
+restoration, unchanged vanilla block/sky light, valid native handle
+allocation and cleanup on actual source removal. The original JAR hash,
+frame hashes, ordering and complete lifecycle are checked separately.
+This is a new experiment; native success is pending. Beam/Shortcut multi-
+light tests, occlusion stress, quality transitions and actual hardware
+testing remain separate milestones.

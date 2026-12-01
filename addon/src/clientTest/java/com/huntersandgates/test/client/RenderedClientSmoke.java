@@ -115,6 +115,8 @@ public final class RenderedClientSmoke {
     private final Minecraft mc = Minecraft.getInstance();
     private final CityResourceSmoke cityPacks=new CityResourceSmoke(mc);
     private final ShaderSmokeEnvironment shaderEnvironment=new ShaderSmokeEnvironment();
+    private final VeilLightingProbe veilProbe=new VeilLightingProbe();
+    private UUID lightingSource;
     private Map<String,Object> nativeSlsIcons=Map.of();
     private Map<String,Object> nativeSlsWindowEvidence=Map.of();
     private final NativeSlsWindowSmoke nativeSlsWindow=new NativeSlsWindowSmoke(mc);
@@ -181,7 +183,10 @@ public final class RenderedClientSmoke {
 
     private void plan() {
         waitFor("title screen ready", () -> mc.screen instanceof TitleScreen && mc.getOverlay() == null);
-        action("verify actual renderer environment at title",()->shaderEnvironment.sample("title"));
+        action("verify actual renderer environment at title",()->{
+            if(VeilLightingProbe.requested())veilProbe.verifyEnvironment();
+            else shaderEnvironment.sample("title");
+        });
         action("create isolated flat survival world", () -> {
             mc.options.pauseOnLostFocus = false;
             mc.options.renderDistance().set(4);
@@ -200,7 +205,10 @@ public final class RenderedClientSmoke {
                             .value().createWorldDimensions(), new TitleScreen());
         });
         waitFor("singleplayer joined", () -> mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null);
-        action("verify actual renderer environment after join",()->shaderEnvironment.sample("joined"));
+        action("verify actual renderer environment after join",()->{
+            if(VeilLightingProbe.requested())veilProbe.verifyEnvironment();
+            else shaderEnvironment.sample("joined");
+        });
         action("retain client identity", () -> playerId = mc.player.getUUID());
         serverAction("unawakened command rejects assignment", p -> {
             check(!NativeHunterAccess.isAwakened(p), "Fresh survival fixture must be unawakened");
@@ -223,6 +231,7 @@ public final class RenderedClientSmoke {
                 && !clientVars().Player && !clientVars().combatmode
                 && NativeHunterAccess.hasLearned(mc.player, ability("bone_barrage"))
                 && ability("bone_barrage").equals(NativeHunterAccess.equipped(mc.player, 1)));
+        if(VeilLightingProbe.requested()){planVeilLighting();return;}
         action("request actual appearance editor through client command",
                 () -> mc.player.connection.sendCommand("hunterappearance edit"));
         waitFor("appearance editor opens via owner payload", () -> mc.screen instanceof AppearanceScreen);
@@ -805,6 +814,80 @@ public final class RenderedClientSmoke {
         }catch(Exception error){throw new IllegalStateException("Cannot set disposable fixture tick rate",error);}
     }
 
+    /** Independent Veil-only test, not a replacement for full native regression. */
+    private void planVeilLighting(){
+        action("prepare fixed lighting viewpoint",()->{
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+            mc.options.hideGui=true;
+            check(ClientVisualSettings.set(VisualQuality.BALANCED),"Cannot set isolated lighting budget");
+            com.huntersandgates.client.appearance.ClientPowerLights.set(false);
+        });
+        serverAction("build disposable unlit stone chamber",p->{
+            var world=p.serverLevel();
+            world.setDayTime(18000);
+            for(int x=-6;x<=6;x++)for(int y=80;y<=87;y++)for(int z=-3;z<=6;z++){
+                boolean wall=x==-6||x==6||y==80||y==87||z==-3||z==6;
+                world.setBlockAndUpdate(new BlockPos(x,y,z),(wall?Blocks.SMOOTH_STONE:Blocks.AIR).defaultBlockState());
+            }
+            resetPosition(p);
+            AppearanceProfiles.change(p,old->SansAppearance.preset("crimson"));
+        });
+        waitFor("unlit stone chamber synchronized",veilProbe::roomReady);
+        serverAction("freeze disposable world and create genuine synchronized light source",p->{
+            try{
+                int result=p.server.getCommands().getDispatcher().execute("tick freeze",
+                        p.createCommandSourceStack().withPermission(4).withSuppressedOutput());
+                check(result>0,"Could not freeze disposable lighting fixture");
+            }catch(Exception error){throw new IllegalStateException(error);}
+            var construct=PowerConstructEntity.create(p,PowerConstructEntity.BLASTER,
+                    new Vec3(2.6,82.2,4.8),new Vec3(0,0,1),0,0);
+            check(p.serverLevel().addFreshEntity(construct),"Could not add actual synchronized test construct");
+            lightingSource=construct.getUUID();
+        });
+        waitFor("actual Crimson charging construct synchronized",()->{
+            for(var entity:mc.level.entitiesForRendering())
+                if(entity instanceof PowerConstructEntity construct&&construct.getUUID().equals(lightingSource)
+                        &&construct.visualAppearance().equals(SansAppearance.preset("crimson"))
+                        &&construct.visualAge()<construct.visualChargeTicks())return true;
+            return false;
+        });
+        screenshot("veil_light_off",-1);
+        action("enable reviewed Veil backend",()->{
+            String message=com.huntersandgates.client.appearance.ClientPowerLights.set(true);
+            check(com.huntersandgates.client.appearance.ClientPowerLights.isEnabled(),message);
+        });
+        waitFor("actual native point light handle allocated",()->
+                com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==1);
+        screenshot("veil_light_on",-1);
+        action("disable and release native light",()->
+                com.huntersandgates.client.appearance.ClientPowerLights.set(false));
+        waitFor("native owned light handle released",()->
+                com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==0);
+        screenshot("veil_light_restored",-1);
+        action("verify colored stone surface and unchanged Minecraft block light",veilProbe::verifyComparison);
+        action("reenable native light for source removal test",()->{
+            check(com.huntersandgates.client.appearance.ClientPowerLights.set(true).startsWith("Experimental Veil"),"Cannot restore light backend");
+        });
+        waitFor("native light reallocated",()->com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==1);
+        serverAction("remove synchronized construct in disposable world",p->{
+            var source=p.serverLevel().getEntity(lightingSource);
+            check(source instanceof PowerConstructEntity,"Lighting construct missing before removal");
+            source.discard();
+        });
+        waitFor("source removal releases native handle",()->
+                com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==0);
+        action("finish lighting test without active handles",()->{
+            com.huntersandgates.client.appearance.ClientPowerLights.set(false);
+            mc.options.hideGui=false;
+        });
+        serverAction("unfreeze disposable lighting world",p->{
+            try{p.server.getCommands().getDispatcher().execute("tick unfreeze",
+                    p.createCommandSourceStack().withPermission(4).withSuppressedOutput());}
+            catch(Exception error){throw new IllegalStateException(error);}
+        });
+        action("clean singleplayer shutdown",this::disconnectTestWorld);
+    }
+
     private void prepareFamily(PowerFamily family) {
         serverAction("prepare " + family.id() + " fixture", p -> {
             clearConstructs(p);
@@ -1289,8 +1372,13 @@ public final class RenderedClientSmoke {
                     image.writeToFile(output.resolve("diagnostic-"+name+".png"));
                     LOG.info("Icon fixture dimensions {}x{} sampled colors {}",image.getWidth(),image.getHeight(),colors.size());
                 }
+                boolean lightingFrame=VeilLightingProbe.requested()&&name.startsWith("veil_light_");
+                if(lightingFrame){
+                    image.writeToFile(output.resolve("diagnostic-"+name+".png"));
+                    veilProbe.sample(name,image);
+                }
                 check(image.getWidth()>=640&&image.getHeight()>=360
-                        &&((iconFrame||societyFrame)?colors.size()>=3:colors.size()>32),"Framebuffer is too small or blank");
+                        &&(lightingFrame||((iconFrame||societyFrame)?colors.size()>=3:colors.size()>32)),"Framebuffer is too small or blank");
                 if(name.equals("bone_barrage")||name.equals("gaster_blaster")||name.equals("gaster_beam")){
                     check(name.equals("bone_barrage")?frameCrimsonBone:frameCrimsonBlaster,
                             "Actual cast did not synchronize the saved Crimson palette");
@@ -1515,7 +1603,10 @@ public final class RenderedClientSmoke {
                 var samples=frameIntervals.stream().sorted().toList();
                 evidence.put("frame_intervals_ms",Map.of("samples",samples.size(),"mean",samples.stream().mapToDouble(Double::doubleValue).average().orElse(0),"p95",samples.get((int)((samples.size()-1)*.95)),"p99",samples.get((int)((samples.size()-1)*.99)),"max",samples.getLast(),"scope","30 FPS capped integrated-client smoke including setup/reconnect; diagnostic, not steady-state FPS"));
             }
-            evidence.put("shader_environment",shaderEnvironment.environment());
+            if(VeilLightingProbe.requested()){
+                evidence.put("veil_environment",veilProbe.environment());
+                evidence.put("veil_wall_samples",veilProbe.samples());
+            }else evidence.put("shader_environment",shaderEnvironment.environment());
             evidence.put("shader_checkpoints",shaderEnvironment.checkpoints());
             evidence.put("shader_toggle_checkpoints",shaderEnvironment.toggleCheckpoints());
             evidence.put("compatibility_mods",Map.of("epicfight",net.neoforged.fml.ModList.get().isLoaded("epicfight"),"wom",net.neoforged.fml.ModList.get().isLoaded("wom")));

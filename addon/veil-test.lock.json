@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "scope": "disposable lighting client only; not managed delivery",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.259",
+  "audit_run": 46595598010,
+  "project_id": "3KUWeVhG",
+  "version_id": "IpGnlNgK",
+  "version": "4.5.2",
+  "filename": "veil-neoforge-1.21.1-4.5.2.jar",
+  "url": "https://cdn.modrinth.com/data/3KUWeVhG/versions/IpGnlNgK/veil-neoforge-1.21.1-4.5.2.jar",
+  "size": 3402614,
+  "sha512": "046de1b45b94431c4faba4dd16b559491a433644a1ea1aa7e1edf2a5c37bde85d192bbf362297d4a4a04b8ab24ba9b6f9ec72a84f8de3affdb87bc72d52aa8c1",
+  "sha1": "b9994fd16bac1f78633e17b69ea04b76c0f2654f",
+  "sha256": "e372d963f6b9162b68a5e4caeabde7e7ffbdf9ddaf03ebdf7ec47997e9718d66"
+}

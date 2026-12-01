@@ -34,6 +34,17 @@ public final class ClientPowerLights {
     private static final Map<Key,VeilPowerLightBackend.Owned> handles=new HashMap<>();
     private ClientPowerLights(){}
 
+    /** Read-only diagnostic for the currently bound native backend. */
+    public static boolean isEnabled(){return enabled;}
+    public static int validHandleCount(){
+        if(backend==null)return handles.isEmpty()?0:-1;
+        try{
+            int count=0;
+            for(var handle:handles.values())if(backend.isValid(handle))count++;
+            return count;
+        }catch(ReflectiveOperationException|LinkageError|RuntimeException error){return -1;}
+    }
+
     public static String status(){
         return enabled?"Experimental Veil power lights on ("+handles.size()+" allocated).":
                 "Power lights off. "+VeilPowerLightBackend.incompatibility();

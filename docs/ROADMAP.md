@@ -4,6 +4,7 @@ This records the accepted direction separately from implementation status.
 The first implementation is the player-power alpha described in POWERS_ALPHA.md.
 The repository manifest/lock pin the verified `0.5.0-alpha.1` society release.
 Expanded Phase 3.1–3.15 is complete within the published alpha acceptance boundaries;
+Phase 3.16 (Advanced Hunter Society Simulation) is accepted future work, not implemented;
 [PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md) records the exact source, runtime
 evidence, artifact and active-pack compatibility. Further Phase 2.5 depth and Phase 4
 physical infrastructure retain their accepted scope.
@@ -236,7 +237,7 @@ contracts to every enabled family. Keep the existing asset-license, native
 GameTest, rendered-client and release promotion gates. No catalogue-only entry
 counts as a finished power.
 
-## 3. Hunter society — completed in 0.5.0-alpha.1
+## 3. Hunter society — 3.1–3.15 completed in 0.5.0-alpha.1; 3.16 planned
 
 The original baseline requested for completion covers native identity/growth,
 power integration, mixed squad behavior, public assessment, existing encounter
@@ -417,6 +418,199 @@ awakenings, re-evaluations, guild recruitment competition, leadership losses,
 failed raids, rescue missions, public discoveries, rivalries, migration and
 national emergencies. Use persistent event histories and bounded probabilities,
 not artificial constant crises or world-wide scaling to the player.
+
+
+### Phase 3.16 — Advanced Hunter Society Simulation — planned
+
+**Accepted expansion, not implemented or verified.** The verified Phase 3.1–3.15
+baseline remains complete within its published alpha boundaries. Build on its
+native identity, population, power, progression, commerce, civic, life and
+country authorities instead of introducing a competing simulation. The default
+direction for new Hunters & Gates worlds is an original, living Hunter Society
+inspired by the setting, not a replay of the manhwa storyline.
+
+| Workstream | Accepted scope |
+|---|---|
+| 3.16.1 | Seeded original hunters, civilians, guilds, institutions, national-level hunters and world history; no canon characters by default |
+| 3.16.2 | Ordinary human growth distinct from the unique player System; internal compatibility counters, experience, mastery, ambition and natural potential |
+| 3.16.3 | Autonomous guild competition, politics, recruitment, leadership, mergers, bankruptcy, monopolies, rivalries and configurable conflict |
+| 3.16.4 | Regional supply and demand, finite inventories, prices, trade, procurement, transport dependencies and specialist careers |
+| 3.16.5 | Academies, advanced curricula, examinations, certifications, graduation, mentorship and career placement |
+| 3.16.6 | Specialist craftsmanship, famous artisans, exceptional commissions and original equipment design discoveries; agents negotiating contracts and salaries |
+| 3.16.7 | Autonomous Association/government decisions, international cooperation, summits and national/international tournaments |
+| 3.16.8 | Dynamic public news, interviews, breaking reports, archives, rankings, legendary achievements and historical/generational change |
+| 3.16.9 | World-creation controls, migration, privacy, stable persistence, bounded offscreen simulation and exact-source acceptance |
+
+#### Original world generation and persistent identity
+
+- Default new-world mode generates original identities, names, appearances
+  (using compatible, licensed appearance assets), personality traits, backgrounds,
+  ambitions, careers, classes, awakening ranks and powers. Generate original guild
+  names, leaders, members, reputation, alliances, rivalries and political
+  relationships. Include rare S/SS/SSS/EX/X and national-level Hunters,
+  independent Hunters and optional rogue organizations. National-level status
+  is a distinction, not an automatic new rank or player-only System grant.
+- Audit the native SLR/SLHS bootstrap, canonical roster, initial history,
+  special vessels, replacement factories and hard-coded character references
+  before changing them. Prevent canon identities and storyline events from
+  entering an opted-in original world through initial creation or subsequent
+  replacement/spawn paths, while preserving native role, combat, quest and
+  service contracts. Keep generic mechanics and existing powers; do not require
+  named manhwa characters to fill functional roles. Retain existing worlds'
+  identities and progress; any legacy/canon option must be explicit and
+  separately verified, not the original-world default.
+- Persist a world-specific society seed and generation version, stable native
+  UUIDs, ownership and organization references; use the saved seed for
+  deterministic initialization and persist resulting records. Same seed and
+  configuration/version should reproduce initial society; different seeds
+  should produce meaningfully different rosters, rank/class distributions and
+  histories. Never regenerate saved people, guilds, relationships or initial
+  history on launch, reconnect or configuration edits.
+- Generate plausible age-appropriate founding histories, rivalries, historical
+  gate disasters, awakenings and legendary achievements, clearly identified
+  as pre-world history. Do not use fictional historical events to manufacture
+  actual post-start raid completions, spendable rewards, items or evidence.
+  Initial and later rankings derive from the actual saved population and
+  disclosed records; no hard-coded canon or sample leaderboard rows. Distinguish
+  registered rank, publicly estimated strength, reputation and private power.
+- NPCs must be real persistent simulated people, not names on a leaderboard:
+  train, awaken/reawaken, form parties, raid and earn rewards, buy/commission/
+  upgrade equipment, join/leave/create/manage guilds, develop relationships,
+  trade, recruit, compete, gain reputation, get injured, retire, die and be
+  succeeded. Apply ordinary eligibility, resources and native outcome checks.
+  Do not force progression, victory or recruitment around the player.
+
+#### Ordinary Hunters versus the unique System
+
+- Only the player has the unique System and the planned path beyond the
+  human X Hunter-rank ceiling toward God. Ordinary Hunters have no in-world
+  RPG level, XP meter, System quests, stat allocation or limitless progression.
+  They can improve through earned physical training, combat experience,
+  technique/ability mastery, equipment and rare authorized reawakening,
+  limited by fixed natural potential and unlocked capacity. Reawakening unlocks
+  capacity, not free strength. Power mastery stages, Hunter rank and national
+  distinction are separate; follow Phase 2.5 power ownership/rarity rules.
+- Preserve native XP/level fields internally if required for SLHS compatibility,
+  rewards, AI or persisted profiles. Treat them as implementation counters,
+  not evidence of System access; audit their consumers and replace or adapt
+  their public/admin presentation with experience, mastery, registered rank and
+  permitted power measures. Any ordinary-Hunter admin controls must remain
+  owner-authorized and not expose private values through public packets.
+  Keep earned progression, native balances, save migration and idempotent awards
+  intact; do not introduce a second XP award loop or delete existing progress.
+- Registration/reassessment controls the public registered rank. Hidden potential
+  and the unique System remain private, and powerful NPCs can rival the player
+  without secretly receiving the player's System or auto-scaling to player power.
+
+#### Functional expansion across the eight Society pages
+
+The left column describes the verified Phase 3 baseline (see
+[SOCIETY_GUIDE.md](SOCIETY_GUIDE.md) and
+[PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md)); the right column is planned
+functional depth, not a visual redesign or a claim of implementation.
+
+| Page | Existing foundation | Planned expansion |
+|---|---|---|
+| Society | Native guilds, recruitment, succession, regional offices and country relations | Original society generation, deeper guild politics, competition, wars, mergers, insolvency, monopolies and autonomous decisions |
+| Hunters | Persistent personalities, memories, relationships, careers, training, rare reawakening, retirement and bounded adoptive families | Ordinary human progression presentation, individual goals/ambitions, career planning, recruitment and generational changes among elite Hunters |
+| Academies | Paid training, instructors, mentors, students and specialties | Advanced programs, enrollment prerequisites, exams, certifications, graduation and career placement; physical campuses in Phase 4 |
+| Market | Actual item auctions, NPC bids, settlement, claims and refunds | New equipment, ores/crystals from Phase 6, regional stocks, supply/demand and pricing, international trade and supply chains |
+| Services | Commissions, blacksmithing, enchanting, alchemy, escorts, managers, sponsorships and insurance | Specialist craftsmanship/reputation, unique inventions and commissions, agents negotiating contracts/salaries and physical service businesses |
+| Association | Nine departments, licensing, evaluation, investigations, warrants and international recognition | Autonomous governance, departmental decisions, diplomacy and summits, emergency cooperation and physical headquarters |
+| News | Recorded events, memorials, public achievements, standings and raid challenges | Detailed articles, interviews, breaking news, historical archives, famous Hunters and historical changes in rankings |
+| Policies | National laws, licensing, crime, family options and international recognition | Original-world controls, configurable economic/political behavior, simulation intensity and owner-authorized policy choices |
+
+Guild conflicts and economic competition must arise from actual goals, gate
+rights, treasury, contracts, diplomacy and configurable legal consequences.
+Support peaceful competition, legitimate consolidation and failure/succession;
+do not force perpetual hostility or scripted wars. Bankruptcy/monopoly handling
+must preserve item ownership, outstanding claims and contractual obligations.
+Markets use finite items, resources, money and conserved settlements rather
+than conjured supply or inflationary rewards. Tie production to available
+materials, recipes, expertise, time and demand; master specialists can discover
+exceptional designs and accept finite commissions, not mint unlimited unique
+gear. Managers/agents negotiate within authorized budgets and honor contracts.
+Use the Phase 6 material/equipment registry rather than duplicate item owners.
+
+Academy examinations, licenses, graduation and specializations require actual
+earned training and approved assessments. Political decisions, summits and
+international tournaments use existing policy, eligibility, treasury and
+recorded-outcome authorities (tournament gameplay remains Phase 5). News
+can describe verified events and declared interviews/rumors with appropriate
+provenance and uncertainty; never expose hidden stats, confidential family
+records, the player's System or fabricated post-start achievements.
+
+#### Emergent stories and world-creation controls
+
+Allow autonomous events to produce consequences instead of imposing a fixed
+campaign. Example: a guild leader dies in a failed high-threat/Omega Gate raid,
+triggering actual succession, possible dissolution, recruitment competition
+and new opportunities for independent Hunters or the player. An unknown Hunter
+may experience an eligible rare reawakening and later become a rival. A
+world's strongest Hunter may retire, die or be surpassed. These are examples
+of conditional outcomes, not mandatory scripts or pre-awarded victories.
+NPCs and organizations continue evolving during ordinary in-world time even
+when the player focuses solely on gates; singleplayer time stops when closed.
+
+Add owner-authorized world-creation options, with safe validation and
+persisted defaults:
+
+| Setting | Proposed initial choices |
+|---|---|
+| Society generation | Original procedural society (default); explicit legacy compatibility mode only if supported |
+| Society seed | Separate optional seed; otherwise derive deterministically from world seed |
+| Starting Hunter population | Small 1,000; Normal 3,000; Large 10,000; Massive 50,000 (targets subject to workload validation; not a promise of supported sizes) |
+| Starting history | First Awakening (new gates); Developing (early guilds); Established (mature society); Veteran (decades of history) |
+| Dynamic progression | Enable/disable earned NPC growth |
+| Permanent NPC deaths | Configurable with coherent retirement/replacement/contract behavior |
+| Dynamic guild formation | Enable/disable creation; preserve existing ownership |
+| Procedural world events | Configurable frequency/intensity, including optional conflict and crime |
+| Exceptional NPC awakenings | Enable/disable eligible rare outcomes within human limits and Phase 2.5 policy |
+
+These options are design targets; defaults, bounds and interactions must be
+validated against native population and save rules before release. Preserve
+existing safe crime/challenge defaults. History presets affect initial social
+maturity, not actual elapsed player progression. Never reroll existing
+characters, ownership or saved history when settings change.
+
+#### Dependencies and acceptance
+
+Phase 4 owns physical academies, guild headquarters/offices, Association
+and rank-evaluation centers, blacksmith/enchantment/alchemy workshops,
+equipment/crystal shops, auction houses, insurance/agent offices, hospitals,
+research laboratories, public/private training facilities, arenas, news
+offices and gate containment facilities. Coordinate with the city-generation
+lane: attach buildings and NPC staff to these same stable organization IDs,
+support real visits, work, training and purchases, and retain remote tablet
+access without a duplicate transaction engine. Use verified licensed assets
+and the shared placement pipeline; do not count an abstract organization or
+generic Lost Cities building as a working specialized facility. Phase 6 owns
+new material/equipment content; Phase 5 owns tournament gameplay; Phase 8
+owns large-scale performance integration. These dependencies may be delivered
+incrementally without blocking the original-roster and core progression work.
+
+Offscreen people use lightweight persistent native records and bounded,
+resumable world-cycle work; only appropriate nearby participants materialize
+as entities. No forced chunks, duplicate presences, fabricated offscreen
+outcomes, unearned rewards or wall-clock simulation while singleplayer is
+closed. Preserve interrupted work, schema versions, owner permissions and
+quarantine/recovery of invalid data. Benchmark configured sizes and loaded
+populations; cap or disable presets that cannot meet measured tick, memory
+and persistence budgets. The prior 48-loaded/1,024-offscreen test does not
+certify 50,000 Hunters.
+
+Require deterministic seed/configuration tests, different-seed variation,
+absence of canon identities through bootstrap and replacement in original
+mode, valid guild/role references, actual earned human growth and System
+isolation, conserved inventory/finances, real academy/civic outcomes,
+deferred public rank reassessment, privacy and no invented live news,
+save/rejoin without rerolls or lost claims, migration of existing saves,
+bounded multi-generation/long-run simulation, optional-dependency and
+performance tests. Exercise all eight pages and new-world options in actual
+rendered clients against their authoritative server state. Physical facilities
+and transport retain their separate Phase 4 acceptance gates. Promote
+through the existing exact-source, native, rendered-client, compatibility
+and release gates; no roadmap entry alone counts as implementation.
 
 
 ## 4. Living world and gates — planned

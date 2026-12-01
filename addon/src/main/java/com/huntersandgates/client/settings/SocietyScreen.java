@@ -18,8 +18,8 @@ import net.minecraft.util.FormattedCharSequence;
 
 /** A public Hunter network. Every operation returns an authoritative fresh view. */
 public final class SocietyScreen extends Screen {
-    private static final int MIN_ROW_HEIGHT = 48;
-    private static final int DESCRIPTION_TOP = 18;
+    private static final int MIN_ROW_HEIGHT = 54;
+    private static final int DESCRIPTION_TOP = 33;
     private static final int ACTION_HEIGHT = 18;
     private final Screen parent;
     private Page page = Page.OVERVIEW;
@@ -188,8 +188,12 @@ public final class SocietyScreen extends Screen {
         Row row=inspected!=null?inspected:snapshot.rows().stream().findFirst().orElse(null);
         if(row==null)return;
         if(yy+22>=layout.bottom)return;
-        CivicTheme.line(g,font,"RECORD DETAILS",x+7,yy,w-14,CivicTheme.BLUE);yy+=13;
-        var titleLines=font.split(Component.literal(row.title()),w-14);
+        var card=SocietyCardStyle.from(page,row);
+        CivicTheme.line(g,font,card.category(),x+7,yy,w-14,card.accent());yy+=13;
+        if(!card.rank().isEmpty()&&yy+23<layout.bottom){
+            CivicTheme.line(g,font,"Registered rank: "+card.rank(),x+7,yy,w-14,CivicTheme.BLUE);yy+=13;
+        }
+        var titleLines=font.split(Component.literal(card.title()),w-14);
         for(var line:titleLines){if(yy+12>=layout.bottom)return;g.drawString(font,line,x+7,yy,CivicTheme.TEXT,false);yy+=11;}
         yy+=4;
         for(String value:row.lines()){
@@ -239,12 +243,21 @@ public final class SocietyScreen extends Screen {
     private final class SocietyEntry extends ContainerObjectSelectionList.Entry<SocietyEntry> {
         private final Row row;
         private final List<FormattedCharSequence> description;
+        private final SocietyCardStyle card;
+        private final int emphasizedLines;
         private final List<Button> actions = new ArrayList<>();
         private final int actionColumns;
         SocietyEntry(Row row, int textWidth,int actionColumns) {
             this.row = row;this.actionColumns=actionColumns;
+            card=SocietyCardStyle.from(page,row);
             var wrapped = new ArrayList<FormattedCharSequence>();
-            for (String line : row.lines()) wrapped.addAll(font.split(Component.literal(line), textWidth));
+            int emphasized=0;
+            for (int i=0;i<row.lines().size();i++){
+                var lines=font.split(Component.literal(row.lines().get(i)),textWidth);
+                wrapped.addAll(lines);
+                if(i==0&&card.emphasizeFirstLine())emphasized=lines.size();
+            }
+            emphasizedLines=emphasized;
             description = List.copyOf(wrapped);
             for (Action action : row.actions()) {
                 Button button = CivicTheme.button(Component.literal(action.label()), ignored -> SocietyClient.request(SocietyScreen.this, action.verb(), row.id(), value))
@@ -261,18 +274,33 @@ public final class SocietyScreen extends Screen {
                                      int mouseX, int mouseY, boolean hovered, float partialTick) {
             CivicTheme.panel(graphics,x,y,rowWidth,rowHeight,hovered);
             if(hovered)inspected=row;
-            CivicTheme.icon(graphics,page.ordinal(),x+6,y+3,12);
-            CivicTheme.line(graphics,font,row.title(),x+22,y+5,rowWidth-29,CivicTheme.TEXT);
-            if (hovered && mouseY >= y + 5 && mouseY < y + 5 + font.lineHeight && font.width(row.title()) > rowWidth - 29)
-                hoveredRowTitle = Component.literal(row.title());
+            graphics.fill(x+1,y+1,x+3,y+rowHeight-1,card.accent());
+            CivicTheme.icon(graphics,card.icon(),x+7,y+5,18);
+            CivicTheme.line(graphics,font,card.category(),x+30,y+4,rowWidth-38,card.accent());
+            int rankWidth=card.rank().isEmpty()?0:Math.min(rowWidth/3,font.width(card.rank())+12);
+            if(rankWidth>0){
+                int rankX=x+rowWidth-rankWidth-6;
+                CivicTheme.surface(graphics,rankX,y+15,rankWidth,14,CivicStyle.HEADER,CivicStyle.EDGE);
+                CivicTheme.line(graphics,font,card.rank(),rankX+4,y+18,rankWidth-8,CivicTheme.TEXT);
+            }
+            int titleWidth=rowWidth-37-(rankWidth>0?rankWidth+4:0);
+            CivicTheme.heading(graphics,font,card.title(),x+30,y+17,titleWidth,1f,CivicTheme.TEXT);
+            if(hovered&&mouseY>=y+4&&mouseY<y+30
+                    &&(font.width(card.title())>titleWidth||rankWidth>0&&font.width(card.rank())>rankWidth-8))
+                hoveredRowTitle=Component.literal(row.title());
+            graphics.fill(x+7,y+30,x+rowWidth-7,y+31,CivicStyle.EDGE);
             int lineY = y + DESCRIPTION_TOP;
-            for (FormattedCharSequence line : description) {
-                graphics.drawString(font, line, x + 7, lineY, CivicTheme.MUTED, false);
-                lineY += font.lineHeight + 1;
+            for(int i=0;i<description.size();i++){
+                graphics.drawString(font,description.get(i),x+7,lineY,i<emphasizedLines?CivicTheme.TEXT:CivicTheme.MUTED,false);
+                lineY+=font.lineHeight+1;
             }
             int cols=Math.min(actionColumns,Math.max(1,actions.size()));
             int buttonWidth=Math.min(142,(rowWidth-14-4*(cols-1))/cols);
             int buttonRows=(actions.size()+cols-1)/cols;
+            if(buttonRows>0){
+                int separator=y+rowHeight-8-buttonRows*(ACTION_HEIGHT+4);
+                graphics.fill(x+7,separator,x+rowWidth-7,separator+1,CivicStyle.EDGE);
+            }
             for(int i=0;i<actions.size();i++){
                 var action=actions.get(i);
                 action.setX(x+7+(i%cols)*(buttonWidth+4));

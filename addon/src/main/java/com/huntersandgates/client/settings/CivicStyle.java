@@ -20,6 +20,12 @@ final class CivicStyle {
         int edge=selected||active&&hovered?ACCENT:EDGE;
         return new Paint(fill,edge,selected?ACCENT:0,active||selected?TEXT:MUTED);
     }
+    static int inputEdge(boolean active,boolean focused,boolean hovered){
+        if(!active)return EDGE;
+        if(focused)return ACCENT;
+        return hovered?0xff557b91:EDGE;
+    }
+    static int inputText(boolean active){return active?TEXT:MUTED;}
     /** Native bitmap glyphs remain on integer logical-pixel boundaries. */
     static int fontScale(float requested){return requested>=2f?2:1;}
 }

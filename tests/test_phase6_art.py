@@ -12,7 +12,7 @@ spec.loader.exec_module(voxel)
 class Phase6ArtTests(unittest.TestCase):
     def test_actual_imports_and_resource_models(self):
         manifest=json.loads((ROOT/"asset-library/phase6-art.json").read_text())
-        self.assertEqual(len(manifest["assets"]),28)
+        self.assertEqual(len(manifest["assets"]),36)
         for item in manifest["assets"]:
             p=ROOT/item["path"]
             raw=p.read_bytes()
@@ -30,7 +30,7 @@ class Phase6ArtTests(unittest.TestCase):
     def test_baked_weapon_geometry_reproduces_source_face_records(self):
         catalog=json.loads((ROOT/"asset-library/phase6-weapon-faces.json").read_text())
         self.assertEqual({e["id"]:e["face_count"] for e in catalog["entries"]},
-                         {"argentite_sword":127,"argentite_dagger":84})
+                         {"argentite_sword":127,"argentite_dagger":84,"adamantite_greatsword":174,"orichalcum_runeblade":157})
         for e in catalog["entries"]:
             path=ROOT/"addon/src/main/resources/assets/huntersgates/models/item"/(e["id"]+".json")
             model=json.loads(path.read_text())

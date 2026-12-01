@@ -90,7 +90,8 @@ def inspect_jar(data: bytes, version: str) -> None:
                                  "META-INF/licenses/Polyy-CC0.txt", "META-INF/licenses/MedievalItems-CC0.txt",
                                  "META-INF/licenses/ZaddyVoxel-CC0.txt", "META-INF/licenses/QuaterniusMonsters-CC0.txt", "META-INF/licenses/Cleannrooster-MIT.txt",
                                  "data/minecraft/tags/block/mineable/pickaxe.json",
-                                 "data/minecraft/tags/block/needs_iron_tool.json"}:
+                                 "data/minecraft/tags/block/needs_iron_tool.json",
+                                 "data/minecraft/tags/block/needs_diamond_tool.json"}:
                     if not name.startswith(("assets/huntersgates/", "data/huntersgates/")) or name.lower().endswith(".jar"):
                         raise ReleaseError("Production JAR contains an unexpected bundled file.")
             if "com/huntersandgates/huntersgates.class" not in seen:

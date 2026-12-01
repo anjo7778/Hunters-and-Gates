@@ -188,7 +188,7 @@ class ReleaseTests(unittest.TestCase):
         allowed = ("META-INF/licenses/Polyy-CC0.txt", "META-INF/licenses/MedievalItems-CC0.txt",
                    "META-INF/licenses/ZaddyVoxel-CC0.txt", "META-INF/licenses/QuaterniusMonsters-CC0.txt", "META-INF/licenses/Cleannrooster-MIT.txt",
                    "data/minecraft/tags/block/mineable/pickaxe.json",
-                   "data/minecraft/tags/block/needs_iron_tool.json")
+                   "data/minecraft/tags/block/needs_iron_tool.json", "data/minecraft/tags/block/needs_diamond_tool.json")
         release.inspect_jar(make_jar({name: (root/name).read_bytes() for name in allowed}), VERSION)
         for name in ("META-INF/licenses/Unverified.txt", "data/minecraft/recipe/foreign.json",
                      "data/minecraft/tags/block/other.json"):

@@ -75,8 +75,13 @@
         "B",
         "A"
       ],
-      "status": "planned",
-      "role": "heavy defense"
+      "status": "prototype_registered",
+      "role": "heavy defense",
+      "ore": "huntersgates:adamantite_ore",
+      "raw": "huntersgates:raw_adamantite",
+      "refined": "huntersgates:adamantite_ingot",
+      "acquisition": "creative_or_command_only",
+      "required_tool": "diamond"
     },
     {
       "id": "orichalcum",
@@ -84,8 +89,13 @@
         "A",
         "S"
       ],
-      "status": "planned",
-      "role": "magical conductivity"
+      "status": "prototype_registered",
+      "role": "magical conductivity",
+      "ore": "huntersgates:orichalcum_ore",
+      "raw": "huntersgates:raw_orichalcum",
+      "refined": "huntersgates:orichalcum_ingot",
+      "acquisition": "creative_or_command_only",
+      "required_tool": "diamond"
     },
     {
       "id": "aetherium",
@@ -323,6 +333,34 @@
       "effects": [],
       "acquisition": "prototype_recipe",
       "repair": "huntersgates:mithril_ingot"
+    },
+    {
+      "id": "huntersgates:adamantite_greatsword",
+      "kind": "weapon",
+      "grade": "B",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "moveset": "vanilla_sword_pending_epic_fight_greatsword_validation",
+      "effects": [],
+      "damage": 10,
+      "attack_speed": 1,
+      "durability": 1100,
+      "role": "heavy",
+      "repair": "huntersgates:adamantite_ingot"
+    },
+    {
+      "id": "huntersgates:orichalcum_runeblade",
+      "kind": "weapon",
+      "grade": "A",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "moveset": "vanilla_sword_pending_epic_fight_sword_validation",
+      "effects": [],
+      "damage": 8,
+      "attack_speed": 1.7,
+      "durability": 950,
+      "role": "conductive",
+      "repair": "huntersgates:orichalcum_ingot"
     }
   ],
   "worldgen_enabled": false,

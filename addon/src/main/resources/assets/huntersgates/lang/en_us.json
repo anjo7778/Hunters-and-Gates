@@ -20,5 +20,13 @@
   "item.huntersgates.runeblaze_helmet": "Runeblaze Helmet",
   "item.huntersgates.runeblaze_chestplate": "Runeblaze Chestplate",
   "item.huntersgates.runeblaze_leggings": "Runeblaze Leggings",
-  "item.huntersgates.runeblaze_boots": "Runeblaze Boots"
+  "item.huntersgates.runeblaze_boots": "Runeblaze Boots",
+  "block.huntersgates.adamantite_ore": "Adamantite Ore",
+  "item.huntersgates.raw_adamantite": "Raw Adamantite",
+  "item.huntersgates.adamantite_ingot": "Adamantite Ingot",
+  "item.huntersgates.adamantite_greatsword": "Adamantite Greatsword",
+  "block.huntersgates.orichalcum_ore": "Orichalcum Ore",
+  "item.huntersgates.raw_orichalcum": "Raw Orichalcum",
+  "item.huntersgates.orichalcum_ingot": "Orichalcum Ingot",
+  "item.huntersgates.orichalcum_runeblade": "Orichalcum Runeblade"
 }

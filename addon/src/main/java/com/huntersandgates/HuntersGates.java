@@ -22,6 +22,7 @@ public final class HuntersGates {
         PowerEntities.TYPES.register(modBus);
         com.huntersandgates.equipment.EquipmentContent.register(modBus);
         com.huntersandgates.equipment.ArmorContent.register(modBus);
+        com.huntersandgates.equipment.AdvancedMetalContent.register(modBus);
         com.huntersandgates.bestiary.MonsterEntities.register(modBus);
         com.huntersandgates.entity.PowerSounds.SOUNDS.register(modBus);
         modBus.addListener(this::commonSetup);

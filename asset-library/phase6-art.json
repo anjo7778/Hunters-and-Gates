@@ -526,6 +526,148 @@
       "modifications": [
         "Rename resource path; original PNG bytes unchanged"
       ]
+    },
+    {
+      "id": "phase6/adamantite_ingot",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Mithril_Ingot_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "d1cd1e9c5ef0d91acb8f2a82403cf5e3d9031f4c0c55b148e9ab5652cd279b2f",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/adamantite_ingot.png",
+      "sha256": "5934ab377a4a41005850345e7d6e84677f323180431137aadd6fd52b7badb3df",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain bundled CC0 source notice.",
+      "purpose": "Distinct metal resource inventory icon",
+      "modifications": [
+        "Crop and center 48px sprite frame; hue remap for metal identity",
+        "Resize to 32px transparent canvas and quantize"
+      ]
+    },
+    {
+      "id": "phase6/raw_adamantite",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Iron_Ore_Chunk_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "e353ce375b53324280d238f5e421e2a5042509dacf778181aa0c22a868243c3c",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/raw_adamantite.png",
+      "sha256": "9512ac7f092ccd8093c7bcedb31b098debc2754c59d5930e0e25051b58509a85",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain bundled CC0 source notice.",
+      "purpose": "Distinct metal resource inventory icon",
+      "modifications": [
+        "Crop and center 48px sprite frame; hue remap for metal identity",
+        "Resize to 32px transparent canvas and quantize"
+      ]
+    },
+    {
+      "id": "phase6/adamantite_ore",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Iron_Ore_Chunk_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "e353ce375b53324280d238f5e421e2a5042509dacf778181aa0c22a868243c3c",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/block/phase6/adamantite_ore.png",
+      "sha256": "01f8d9a31dc862bccb97259539b00afd7342dce554e426d00ddf09ee2ce3ca02",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain bundled CC0 source notice.",
+      "purpose": "Distinct metal ore block texture",
+      "modifications": [
+        "Crop and center 48px sprite frame; hue remap for metal identity",
+        "Composite resized ore clusters onto a seeded first-party stone pattern"
+      ]
+    },
+    {
+      "id": "phase6/orichalcum_ingot",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Gold_Ingot_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "b79b596eb68e1dd8faef66f358a371c7562528448c5bc48383e5444c298ae9af",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/orichalcum_ingot.png",
+      "sha256": "bee4064bbe989362a82cfd94ee7c32cf817880fa7b5b4474ecca264fd11cda99",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain bundled CC0 source notice.",
+      "purpose": "Distinct metal resource inventory icon",
+      "modifications": [
+        "Crop and center 48px sprite frame; hue remap for metal identity",
+        "Resize to 32px transparent canvas and quantize"
+      ]
+    },
+    {
+      "id": "phase6/raw_orichalcum",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Copper_Ore_Chunk_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "d0725a10ca85df23c817afe8ea186df300490c40b26f985625e2feb72095ed0c",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/raw_orichalcum.png",
+      "sha256": "d9b65fa2d188c6292ab178b248a5f4704892d9204a2a89881ae2f93249e728dc",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain bundled CC0 source notice.",
+      "purpose": "Distinct metal resource inventory icon",
+      "modifications": [
+        "Crop and center 48px sprite frame; hue remap for metal identity",
+        "Resize to 32px transparent canvas and quantize"
+      ]
+    },
+    {
+      "id": "phase6/orichalcum_ore",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Copper_Ore_Chunk_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "d0725a10ca85df23c817afe8ea186df300490c40b26f985625e2feb72095ed0c",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/block/phase6/orichalcum_ore.png",
+      "sha256": "73ecf25b17d2a8ed6901039d6bd7029ac7f7146665c6ef17de41aee126e769b1",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain bundled CC0 source notice.",
+      "purpose": "Distinct metal ore block texture",
+      "modifications": [
+        "Crop and center 48px sprite frame; hue remap for metal identity",
+        "Composite resized ore clusters onto a seeded first-party stone pattern"
+      ]
+    },
+    {
+      "id": "phase6/voxel/adamantite_greatsword_model",
+      "source": "Voxel Weapons and Loot",
+      "author": "zaddy99999",
+      "source_path": "Voxel_Weapons_Loot_171_RPG_Items_Icon_Renders/GLB/sword_great.glb",
+      "source_archive_sha256": "0a778e544fb5b777f4a0bd1942508f25a7e2c2194f2cee78790adea257c5ef49",
+      "original_sha256": "59204e9518b3b218cd8eaba5f5815c8e6713a63992bfc9910f516be60c6453a5",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_greatsword.json",
+      "sha256": "98fe962aafe0f9cdcf8a00a3036278ffdcb876ecd926e23716b9e1b4e0a437c5",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain verbatim source license in addon.",
+      "purpose": "Baked source-derived weapon geometry",
+      "modifications": [
+        "Convert original axis-aligned faces and palette UVs to native single-face Minecraft model elements; provisional display transforms"
+      ]
+    },
+    {
+      "id": "phase6/voxel/orichalcum_runeblade_model",
+      "source": "Voxel Weapons and Loot",
+      "author": "zaddy99999",
+      "source_path": "Voxel_Weapons_Loot_171_RPG_Items_Icon_Renders/GLB/sword_runeblade.glb",
+      "source_archive_sha256": "0a778e544fb5b777f4a0bd1942508f25a7e2c2194f2cee78790adea257c5ef49",
+      "original_sha256": "e2467263299194d86429f8ca92a1a78642cc3fa442dea5a5a3d2c08029de5fc7",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_runeblade.json",
+      "sha256": "cf6d7d105d0a36cd4ed8c726cdf690e4919a1f0d69991331771b7bbd6eaabe44",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain verbatim source license in addon.",
+      "purpose": "Baked source-derived weapon geometry",
+      "modifications": [
+        "Convert original axis-aligned faces and palette UVs to native single-face Minecraft model elements; provisional display transforms"
+      ]
     }
   ],
   "generated_definitions": [
@@ -567,7 +709,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "b9b887d466af8b2bcd2288bbcca9f62d21348c34fd9460bb84a394eb07d0acd9",
+      "sha256": "20c507b97f552645ced002daff08f6e76de21fb363051366ee08d5e4cad40020",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -672,6 +814,66 @@
       "sha256": "67afea7b1e15d36304221976ec84a3bcf0099d540a9918d9a50e17e79bb5554f",
       "provenance": "First-party Phase 6 Minecraft armor item model",
       "purpose": "Registered armor resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_ingot.json",
+      "sha256": "bbdc3e798ab1fab7dae7c8240b22232bb660b48be8f8433abb182b00df0395a9",
+      "provenance": "First-party Phase 6 native resource definition",
+      "purpose": "Registered advanced material resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/raw_adamantite.json",
+      "sha256": "6daa2b8cd5c6f767dee8035532d69e3bf7b3018df0a8eff13b362518bc8c8b25",
+      "provenance": "First-party Phase 6 native resource definition",
+      "purpose": "Registered advanced material resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_ingot.json",
+      "sha256": "a9f4f537f4e1fad641571635ba008988e045c3e9ae409080c8c7e1796bf7a903",
+      "provenance": "First-party Phase 6 native resource definition",
+      "purpose": "Registered advanced material resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/raw_orichalcum.json",
+      "sha256": "094dc97a92bb57c2d9c6c41af36fb096d364bb0c0431d2981d4aebf9ca2aa88b",
+      "provenance": "First-party Phase 6 native resource definition",
+      "purpose": "Registered advanced material resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/blockstates/adamantite_ore.json",
+      "sha256": "224b6153b0936d38b5eb1bd95502b707fa868dfd7631bd2adfd4635bf911ca18",
+      "provenance": "First-party Phase 6 native resource definition",
+      "purpose": "Registered advanced material resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/block/adamantite_ore.json",
+      "sha256": "e69aae8deb95282847a08389d082e278767ee1489d4066889c644a395db41160",
+      "provenance": "First-party Phase 6 native resource definition",
+      "purpose": "Registered advanced material resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_ore.json",
+      "sha256": "5e5defd0da9c430265bd9fb623691395ecfc41bc199ed37576d29fc33e6c4927",
+      "provenance": "First-party Phase 6 native resource definition",
+      "purpose": "Registered advanced material resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/blockstates/orichalcum_ore.json",
+      "sha256": "3b879838a0337dd27aa7eeeb80919080ff17e3a71942699b691d2086e4104214",
+      "provenance": "First-party Phase 6 native resource definition",
+      "purpose": "Registered advanced material resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/block/orichalcum_ore.json",
+      "sha256": "f900893d41f3c350a58b1b2ae51811a1b0535d8a17e6c60a49346aa5f093ba7d",
+      "provenance": "First-party Phase 6 native resource definition",
+      "purpose": "Registered advanced material resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_ore.json",
+      "sha256": "50a206795dde829a5fd4ce68c682fbf8b48ba73bbbf36df3f47587cc259a64fd",
+      "provenance": "First-party Phase 6 native resource definition",
+      "purpose": "Registered advanced material resource mapping"
     }
   ]
 }

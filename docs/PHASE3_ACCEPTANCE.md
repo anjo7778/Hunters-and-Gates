@@ -1,10 +1,12 @@
 # Phase 3 Hunter society — expanded acceptance
 
 This matrix covers the original native integration baseline and the expanded
-Phase 3.1–3.15 implementation in the **0.5.0-alpha.1 source candidate**. Historical
+Phase 3.1–3.15 implementation in the verified **0.5.0-alpha.1 release**. Historical
 [PR #5](https://github.com/anjo7778/Hunters-and-Gates/pull/5) remains the baseline
-checkpoint; its successful tests are not new-feature evidence. The required native,
-optional-dependency, packaging and rendered-client gates run on the combined tree.
+checkpoint; its successful tests are not new-feature evidence. The
+[verification record](PHASE3_VERIFICATION.md) identifies the final combined source,
+passing native/rendered gates and activated artifact. These contracts remain
+required for future changes.
 
 The [society guide](SOCIETY_GUIDE.md) describes the actual controls. The repository
 manifest/lock remains the source of truth for the installable pack; a source version,
@@ -47,17 +49,26 @@ NPC stays within the human E–X scale regardless of power mastery mode.
 
 ## Evidence locations
 
+[PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md) records the exact release source,
+CI runs, measured workload, artifact hash and active-pack compatibility. The full
+development/rendered fixture has nine pack mods including WoM; the activated
+eight-mod pack excludes WoM and is checked with the exact published addon.
+
 The addon workflow collects scrubbed JUnit/native reports and native logs into
 `test-results/powers`. `population-benchmark.json` records the actual workload and
 runner measurements with its commit. The benchmark is emitted after its workload
 assertions pass; final fixture cleanup is checked by the enclosing native test. The build must separately pass the full native suite; a passing
-benchmark alone does not hide another failing test.
+benchmark alone does not hide another failing test. Expanded society evidence is
+derived from all annotated cases in the eight current GameTest source classes.
+Each must pass exactly once, and the common wire tests must also pass without
+Hunter Society; packaging independently rechecks the actual native XML.
 
 The required rendered-client job runs the actual singleplayer client and native
 widgets under a software-rendered display. The separate evidence artifact
 contains checkpoints, entity/item identities, source commit, screenshot hashes
 and source-specific summary. The verifier rejects missing, mismatched or tampered
-country, squad, native-loot, registered-rank and reconnect evidence. Review the
+country, squad, native-loot, registered-rank, society transaction and reconnect
+evidence. Review the
 actual relevant screenshots in addition to the structured report.
 
 These measurements are evidence for the pinned pack and fixture, not a universal

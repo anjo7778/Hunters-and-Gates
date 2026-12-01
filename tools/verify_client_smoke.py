@@ -66,6 +66,28 @@ REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_
              "native_registered_nameplates", "native_registered_roster"}
 
 
+PERFORMANCE_CAPACITIES={'gaster_blaster':1,'sans_quad_blasters':4,'sans_blaster_barrage':8,'sans_blaster_formation':16,
+                        'sans_blaster_wall':24,'sans_blaster_tunnel':32,'sans_judgment_rain':64}
+
+
+def verify_performance(result):
+    records=result.get('formation_performance',{})
+    if set(records)!=set(PERFORMANCE_CAPACITIES):raise ValueError('Missing actual progressive formation performance measurements')
+    for key,capacity in PERFORMANCE_CAPACITIES.items():
+        entry=records[key]
+        if any(entry.get(field)!=capacity for field in ('visible_capacity','max_visible','max_firing'))or entry.get('production_casts')!=3 or entry.get('controller_leaks')!=0 or entry.get('native_mana_spent',0)<=0:
+            raise ValueError('Performance workload lacks its full visible/firing capacity, native payment or cleanup: '+key)
+        for field,minimum in (('frame_ms',15),('firing_frame_ms',5),('server_tick_ms',10)):
+            metric=entry.get(field,{})
+            if type(metric.get('samples'))is not int or metric['samples']<minimum or any(type(metric.get(n))not in (int,float)or not math.isfinite(metric[n])or metric[n]<=0 for n in ('mean','p50','p95','p99','max')):
+                raise ValueError('Performance receipt lacks real finite frame/tick samples: '+key)
+            if not metric['p50']<=metric['p95']<=metric['p99']<=metric['max']:raise ValueError('Invalid performance percentiles: '+key)
+        maximum=entry.get('heap_max_bytes',0)
+        if type(maximum)is not int or maximum<=0 or any(type(entry.get(n))is not int or not 0<entry[n]<=maximum for n in ('heap_before_bytes','heap_after_bytes')):
+            raise ValueError('Missing bounded actual heap measurements: '+key)
+    # This validates measurement provenance/coverage, not crowded balance or a universal FPS promise.
+
+
 def collect(client=CLIENT, evidence=EVIDENCE):
     """Copy just recent log tails and crash text, never worlds/accounts/options."""
     evidence.mkdir(parents=True, exist_ok=True)
@@ -92,6 +114,7 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         raise ValueError("Rendered client did not pass for the current source commit.")
     if result.get("catalog_sha256")!=CATALOG_SHA:
         raise ValueError("Rendered client tested different kit definitions.")
+    verify_performance(result)
     if result.get("observed_render_types") != [0, 1, 2, 3, 4] or result.get("world_frames", 0) < 20:
         raise ValueError("Missing actual world-frame evidence for the native and family construct models.")
     screenshots = result.get("screenshots", {})
@@ -137,6 +160,9 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         expected_models={s["entity"] for s in a["operators"] if s["type"]=="summon"}
         if not expected_models.issubset(result.get("family_native_models",{}).get(key,[])):
             raise ValueError("Missing rendered native summon model: "+key)
+        licensed={s['model']for s in a['operators']if s['type']=='summon'and s.get('model')}
+        if not licensed.issubset(screenshots['family_'+key].get('licensed_creatures',[]))or any(a['family']+':licensed_creature_'+model not in audit[key]for model in licensed):
+            raise ValueError('Missing actual licensed creature geometry in its capture frame: '+key)
         scales=[s["scale"] for s in a["operators"] if s["type"]=="transformation" and "scale" in s]
         if scales:
             actual=screenshots["family_"+key].get("client_actor_scale",0)

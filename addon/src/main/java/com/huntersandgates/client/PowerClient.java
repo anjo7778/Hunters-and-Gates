@@ -11,11 +11,12 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class PowerClient {
     private PowerClient() {}
     @SubscribeEvent public static void reloaders(net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent event){
-        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)manager->{PowerMeshRenderer.clear();FamilyWingRenderer.clear();FamilyForms.clear();});
+        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)manager->{PowerMeshRenderer.clear();CreatureRenderer.clear();FamilyWingRenderer.clear();FamilyForms.clear();});
     }
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(PowerEntities.CONSTRUCT.get(), PowerConstructRenderer::new);
         event.registerEntityRenderer(PowerEntities.FORMATION.get(),PowerFormationRenderer::new);
+        event.registerEntityRenderer(PowerEntities.SUMMON.get(),CreatureRenderer::new);
         event.registerEntityRenderer(PowerEntities.EFFECT.get(),PowerEffectRenderer::new);
         event.registerEntityRenderer(PowerEntities.DECOY.get(),PowerDecoyRenderer::new);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(FamilyClientState::tick);

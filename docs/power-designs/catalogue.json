@@ -6,7 +6,8 @@
       "transcendence": {
         "name": "Absolute Judgment",
         "mechanics": "Coordinate independent offensive and defensive skulls, bone hazards and eligible evasions while the actor moves or attacks. Allocate a small threat-appropriate persistent squad, track targets independently, intercept real threats, obey reserve/priority controls, and leave massive wall attacks manual by default.",
-        "status": "planned"
+        "status": "registered_pending_full_family_acceptance",
+        "registered_id": "sans_absolute_judgment"
       },
       "additional_techniques": [
         {
@@ -230,7 +231,8 @@
           "name": "Absolute Judgment",
           "mastery": "transcendent",
           "role": "passive",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_absolute_judgment"
         }
       ],
       "weaknesses_and_limits": "Warm-up, occlusion, mana reserves and simultaneous node budgets matter; stationary victims evade blue-bone damage; dodges require a loaded collision-safe destination.",
@@ -274,7 +276,8 @@
         "sans_emergency_shortcut",
         "sans_instinctive_dodge",
         "sans_karmic_retribution",
-        "sans_judgment_domain"
+        "sans_judgment_domain",
+        "sans_absolute_judgment"
       ],
       "authority_eligible": true,
       "fusion_paths": [
@@ -4747,7 +4750,8 @@
           "name": "Round Deer",
           "mastery": "advanced",
           "role": "support",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "ten_shadows_round_deer"
         },
         {
           "name": "Shadow Storage Step",
@@ -4801,7 +4805,8 @@
       "registered_ids": [
         "ten_shadows_1",
         "ten_shadows_2",
-        "ten_shadows_authority"
+        "ten_shadows_authority",
+        "ten_shadows_round_deer"
       ],
       "authority_eligible": false,
       "fusion_paths": [

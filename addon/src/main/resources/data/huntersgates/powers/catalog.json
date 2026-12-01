@@ -3610,11 +3610,12 @@
       "operators": [
         {
           "type": "summon",
-          "entity": "minecraft:wolf",
+          "entity": "huntersgates:power_summon",
           "count": 2,
           "duration_ticks": 200,
           "damage": 3,
-          "mode": "shadow_dogs"
+          "mode": "shadow_dogs",
+          "model": "wolf"
         }
       ],
       "npc_mastery": "beginner"
@@ -6114,11 +6115,12 @@
       "operators": [
         {
           "type": "summon",
-          "entity": "minecraft:wolf",
+          "entity": "huntersgates:power_summon",
           "count": 2,
           "duration_ticks": 400,
           "damage": 6,
-          "mode": "shadow_dogs"
+          "mode": "shadow_dogs",
+          "model": "wolf"
         },
         {
           "type": "barrier",
@@ -7449,6 +7451,31 @@
           "charge_ticks": 12,
           "duration_ticks": 600,
           "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "ten_shadows_round_deer",
+      "family": "ten_shadows",
+      "name": "Hunter Round Deer",
+      "summary": "Round Deer \u2014 Ten Shadows",
+      "detail": "An attackable licensed animated stag supports the most wounded eligible nearby ally. A finite native-cost activation and bounded recovery pulses prevent a permanent healing pet. Its antlers retain their original animated head attachment. It neither owns powers nor replaces the native SLR shadow army.",
+      "color": "DARK_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 300,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "huntersgates:power_summon",
+          "model": "stag",
+          "mode": "healer",
+          "count": 1,
+          "duration_ticks": 160,
+          "heal": 1.5,
+          "damage": 0,
+          "health": 32
         }
       ]
     }

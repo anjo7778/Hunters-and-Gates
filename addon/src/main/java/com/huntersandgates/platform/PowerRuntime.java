@@ -231,7 +231,7 @@ public final class PowerRuntime {
     }
     private static boolean summon(LivingEntity actor,String id,PowerCatalog.Step spec){
         // A reviewed bounded summon allowlist prevents data packs spawning destructive bosses.
-        String type=spec.text("entity","minecraft:wolf");if(!Set.of("minecraft:wolf","minecraft:iron_golem","minecraft:skeleton","minecraft:phantom","minecraft:allay","minecraft:armor_stand").contains(type))return false;
+        String type=spec.text("entity","minecraft:wolf");if(!Set.of("minecraft:wolf","minecraft:iron_golem","minecraft:skeleton","minecraft:phantom","minecraft:allay","minecraft:armor_stand","huntersgates:power_summon").contains(type))return false;
         if(ACTIVE.getOrDefault(actor,List.of()).size()+PowerOperations.activeCount(actor)>=4||activeCount()>=512||ACTIVE.getOrDefault(actor,List.of()).stream().anyMatch(s->s.id.equals(id)))return false;
         ServerLevel level=(ServerLevel)actor.level();List<LivingEntity> created=new ArrayList<>();
         for(int i=0;i<Math.min(4,spec.integer("count",1));i++){
@@ -239,6 +239,8 @@ public final class PowerRuntime {
             if(!PowerCombat.isLoadedAndUnobstructed(level,actor,new AABB(pos.subtract(.7,0,.7),pos.add(.7,2.8,.7))))continue;
             EntityType<?> entityType=BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(type));Entity entity=entityType.create(level);
             if(!(entity instanceof LivingEntity living))continue;
+            if(living instanceof com.huntersandgates.entity.PowerSummonEntity creature&&!creature.bind(actor,id,spec)){creature.discard();continue;}
+            if(living instanceof com.huntersandgates.entity.PowerSummonEntity creature)creature.variant(i);
             living.setPos(pos);if(living instanceof TamableAnimal pet){pet.setOwnerUUID(actor.getUUID());pet.setTame(true,false);}
             if(living instanceof Mob mob){mob.setNoAi(true);mob.setPersistenceRequired();}
             if(type.equals("minecraft:phantom")||type.equals("minecraft:allay"))living.setNoGravity(true);
@@ -312,13 +314,20 @@ public final class PowerRuntime {
             boolean healer=state.spec.text("mode","").equals("healer");
             Vec3 goal=target!=null&&!healer?target.position():actor.position().add(1,0,1);
             Vec3 delta=goal.subtract(pet.position());
+            if(pet instanceof com.huntersandgates.entity.PowerSummonEntity creature){
+                creature.commanded(delta.lengthSqr()>3,false);
+                Vec3 facing=goal.subtract(pet.position());float yaw=(float)Math.toDegrees(Math.atan2(-facing.x,facing.z));pet.setYRot(yaw);creature.yBodyRot=yaw;creature.yHeadRot=yaw;
+            }
             if(delta.lengthSqr()>3){Vec3 move=delta.normalize().scale(.18);if(!pet.isNoGravity())move=move.multiply(1,0,1);if(PowerCombat.isLoadedAndUnobstructed(state.level,pet,pet.getBoundingBox().move(move)))pet.move(MoverType.SELF,move);}
             if(pet instanceof Mob mob){mob.setAggressive(target!=null);mob.getLookControl().setLookAt(target!=null?target:actor,30,30);}
             if(actor.level().getGameTime()%20!=0)continue;
-            if(healer){float before=actor.getHealth();actor.heal(1);com.huntersandgates.progression.PowerMasteryEvents.healed(actor,actor,state.lease.abilityId(),actor.getHealth()-before);PowerEffectEntity.spawn(actor,state.lease.abilityId(),PowerEffectEntity.TETHER,pet.getEyePosition(),actor.getEyePosition(),.08f,15);}
+            if(healer){
+                var patient=PowerTargets.allies(actor,6).stream().filter(a->a.getHealth()<a.getMaxHealth()).min(Comparator.comparingDouble(a->a.getHealth()/Math.max(1,a.getMaxHealth()))).orElse(null);
+                if(patient!=null){float before=patient.getHealth();patient.heal((float)Math.min(2,state.spec.number("heal",1)));com.huntersandgates.progression.PowerMasteryEvents.healed(actor,patient,state.lease.abilityId(),patient.getHealth()-before);PowerEffectEntity.spawn(actor,state.lease.abilityId(),PowerEffectEntity.TETHER,pet.getEyePosition(),patient.getEyePosition(),.08f,15);if(pet instanceof com.huntersandgates.entity.PowerSummonEntity creature)creature.commanded(false,true);}
+            }
             else if(target!=null){
                 boolean ranged=state.spec.text("mode","").equals("ranged");
-                if(ranged||pet.distanceToSqr(target)<6){pet.swing(net.minecraft.world.InteractionHand.MAIN_HAND);PowerTargets.hit(actor,target,PowerEngine.damage(actor,state.spec.number("damage",3)),state.spec,state.lease);PowerEffectEntity.spawn(actor,state.lease.abilityId(),ranged?PowerEffectEntity.ARC:PowerEffectEntity.SLASH,pet.getEyePosition(),target.getEyePosition(),.1f,12);}
+                if(ranged||pet.distanceToSqr(target)<6){pet.swing(net.minecraft.world.InteractionHand.MAIN_HAND);PowerTargets.hit(actor,target,PowerEngine.damage(actor,state.spec.number("damage",3)),state.spec,state.lease);if(pet instanceof com.huntersandgates.entity.PowerSummonEntity creature)creature.commanded(false,true);PowerEffectEntity.spawn(actor,state.lease.abilityId(),ranged?PowerEffectEntity.ARC:PowerEffectEntity.SLASH,pet.getEyePosition(),target.getEyePosition(),.1f,12);}
             }
             if(state.spec.text("mode","").equals("puppet"))PowerEffectEntity.spawn(actor,state.lease.abilityId(),PowerEffectEntity.TETHER,actor.getEyePosition(),pet.getEyePosition(),.04f,25);
         }

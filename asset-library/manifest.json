@@ -642,6 +642,48 @@
       "sha256": "6c046e2acef8a3b23cf38db3e7316fb45c1f7e85e837d9788e152cbdae5d73f7",
       "modifications": [],
       "purpose": "Standalone Sans mechanical soul-state marker; no donor classes, equipment or runtime mod dependency."
+    },
+    {
+      "id": "quaternius/animated_animals/wolf",
+      "source": "Quaternius Animated Animals",
+      "source_url": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+      "download_file_url": "https://drive.google.com/file/d/1lFQoQ9ln2Z2wGuFFWObj9i5jHqUl_ftG/view",
+      "source_path": "wolf.gltf",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": "https://drive.google.com/file/d/1F2uy8T2fRpdc6gZ4mnS02_C2E63WvKtn/view",
+      "attribution": "CC0 requires no attribution. Voluntary credit: animated animal model and original animations by Quaternius.",
+      "source_archive_sha256": "cc02e9d128b5715f352ee8bea086f97a35f1d875d240de99b0f9f2775c37d415",
+      "original_sha256": "cc02e9d128b5715f352ee8bea086f97a35f1d875d240de99b0f9f2775c37d415",
+      "path": "addon/src/main/resources/assets/huntersgates/meshes/creatures/wolf.json",
+      "sha256": "c6ef867ed1d6004ab81d156d63d929dde096c7fee75467122e3b5f3e2606328e",
+      "modifications": [
+        "Extracted original triangle geometry, skin weights and material colors; converted selected authored idle/walk/attack animation transforms into bounded 20 Hz joint frames.",
+        "Retained the stag antlers as a rigid head attachment. No source scripts, donor code or additional animations packaged."
+      ],
+      "purpose": "Animated power summon presentation; no equippable item or donor mod dependency. Minecraft acceptance tracked separately."
+    },
+    {
+      "id": "quaternius/animated_animals/stag",
+      "source": "Quaternius Animated Animals",
+      "source_url": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+      "download_file_url": "https://drive.google.com/file/d/1URNoFeIFblJXPFOV6qwPrxZr5dLZ3YGx/view",
+      "source_path": "stag.gltf",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": "https://drive.google.com/file/d/1F2uy8T2fRpdc6gZ4mnS02_C2E63WvKtn/view",
+      "attribution": "CC0 requires no attribution. Voluntary credit: animated animal model and original animations by Quaternius.",
+      "source_archive_sha256": "170b964909d16d1ab4d428b1d714f25016913d32481acd9c3d62923192583be6",
+      "original_sha256": "170b964909d16d1ab4d428b1d714f25016913d32481acd9c3d62923192583be6",
+      "path": "addon/src/main/resources/assets/huntersgates/meshes/creatures/stag.json",
+      "sha256": "8007f0e2e9b943b18f5250c4e4b727c476e8f0eb6e8b7c0459bccc238dbc2e9a",
+      "modifications": [
+        "Extracted original triangle geometry, skin weights and material colors; converted selected authored idle/walk/attack animation transforms into bounded 20 Hz joint frames.",
+        "Retained the stag antlers as a rigid head attachment. No source scripts, donor code or additional animations packaged."
+      ],
+      "purpose": "Animated power summon presentation; no equippable item or donor mod dependency. Minecraft acceptance tracked separately."
     }
   ],
   "first_party_assets": [

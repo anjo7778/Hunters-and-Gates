@@ -14,6 +14,9 @@ public final class PowerEntities {
                     .sized(.4f, .4f).clientTrackingRange(8).updateInterval(1).noSave().noSummon()
                     .build(HuntersGates.ID + ":power_construct"));
     private PowerEntities() {}
+    public static final DeferredHolder<EntityType<?>,EntityType<PowerSummonEntity>> SUMMON=TYPES.register(
+            "power_summon",()->EntityType.Builder.<PowerSummonEntity>of(PowerSummonEntity::new,MobCategory.MISC)
+            .sized(.9f,1.1f).clientTrackingRange(8).updateInterval(2).noSave().noSummon().build(HuntersGates.ID+":power_summon"));
     public static final DeferredHolder<EntityType<?>,EntityType<PowerFormationEntity>> FORMATION=TYPES.register(
             "formation_controller",()->EntityType.Builder.<PowerFormationEntity>of(PowerFormationEntity::new,MobCategory.MISC)
             .sized(.1f,.1f).clientTrackingRange(10).updateInterval(2).noSave().noSummon().build(HuntersGates.ID+":formation_controller"));

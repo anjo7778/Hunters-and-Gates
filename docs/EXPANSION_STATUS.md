@@ -130,10 +130,39 @@ poll against a resource that may already have regenerated; it never mutates
 native resources or timing and is excluded from the production addon JAR.
 
 Five Quaternius CC0 creature candidates (animated wolf, stag, evolved dragon,
-evolved golem and frog) have been downloaded and structurally inspected. Their
+evolved golem and frog) were downloaded and structurally inspected. Their
 source URLs, hashes and license evidence are recorded in
-`asset-library/candidates/creature-models.json`. They are not packaged: conversion,
-animation quality and actual Minecraft rendering still require verification.
+`asset-library/candidates/creature-models.json`. The cartoon dragon, golem and
+frog were rejected for the intended reference powers and remain unshipped.
+The reviewed wolf/stag conversion retains only original geometry, materials,
+skin weights and authored idle/walk/attack clips. The stag's antlers remain a
+head attachment. A bounded cached renderer reuses pose arrays and uses opaque
+materials, including distinct black/white Divine Dog variants. The existing
+`ten_shadows_1` and signature IDs/names/costs/timing remain intact; their hounds
+use the new leased bodies. Round Deer adds finite recovery for the most wounded
+eligible nearby ally. The existing native summon owner handles targeting,
+movement, attributed damage, expiry, suppressed-policy cleanup and reward
+protection. No new NPC decision loop or permanent pet inventory is introduced.
+
+This local checkpoint passes 328 native GameTests and 106 repository checks
+(one platform skip). The actual full-pack client passes 2,640 checks with 355
+screenshots, including all 256 skills, actual licensed creature geometry in the
+corresponding capture frame and the seven repeated formation workloads. The
+independent verifier accepts the source catalogue and image hashes. Native
+creature tests verify actual hound damage, party recovery, distinct variants,
+no serialization/reward payout and immediate lease cleanup. Full Ten Shadows
+and other shikigami still require their remaining models, mechanics and trials.
+
+The repeatable formation workload uses three real native casts at each
+1/4/8/16/24/32/64 capacity. It records actual visible and firing node maxima,
+frame intervals, native server tick samples, native mana paid, live heap values
+and controller cleanup. The fixture resets cooldowns and refills mana between
+casts to measure rendering/simulation load; it does not prove a production cast
+rate or resource balance. The 120 FPS-capped local development run measured a
+17.5 ms p95 firing-frame interval and 20.9 ms p95 server tick for 64 skulls,
+with zero surviving controllers. These are machine-specific measurements, not
+crowded-battle acceptance or a universal FPS guarantee. Complete Authority 128
+remains disabled pending the additional tests and Authority runtime.
 
 ## Verification checkpoints
 
@@ -161,8 +190,10 @@ animation quality and actual Minecraft rendering still require verification.
 - Existing 0.4 release/Studio upgrade/rollback evidence remains historical and
   valid for that immutable release. No 0.5 candidate is released or activated.
 
-These are local development checkpoints. Exact-source hosted evidence is
-required again after the next society/visual merge and before any release.
+Hosted native and rendered checks also pass for the soul/preferences checkpoint
+`8284cb8` (run `46637382557`) and coordinated Sans checkpoint `3748983`
+(run `46640381245`). Later local changes require new exact-source hosted
+evidence before promotion.
 
 ## Unfinished acceptance
 

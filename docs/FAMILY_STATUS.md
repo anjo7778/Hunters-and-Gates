@@ -1,6 +1,6 @@
 # All-family implementation status — 0.5 development
 
-All 74 requested families retain their development kits (255 registered techniques). The complete expansion is specified in POWER_DESIGN_CATALOGUE.md; detailed remaining work is in EXPANSION_STATUS.md. Existing IDs and native learned/equipped skill names stay stable. A registered kit is not a fully expanded or balanced family.
+All 74 requested families retain their development kits (256 registered techniques). The complete expansion is specified in POWER_DESIGN_CATALOGUE.md; detailed remaining work is in EXPANSION_STATUS.md. Existing IDs and native learned/equipped skill names stay stable. A registered kit is not a fully expanded or balanced family.
 
 The installed pack follows its verified release pin. A development branch is not automatically installed in a Minecraft instance. Promotion requires all current source tests, licensed asset checks, rendered client evidence and Studio delivery verification.
 
@@ -75,7 +75,7 @@ Default random acquisition retains Sans, Lightning, Spirit Arsenal and Kinetic, 
 | Gate of Babylon | Royal Treasury; Golden Bulwark; Gate of Babylon Authority | gate_of_babylon_authority — signature | Passed locally | Passed locally | Pending |
 | Puppet Master | Marionette; Binding Strings; Puppet Master Authority | puppet_master_authority — signature | Passed locally | Passed locally | Pending |
 | Spirit Contract | Bound Guardian; Pact Blessing; Spirit Contract Authority | spirit_contract_authority — signature | Passed locally | Passed locally | Pending |
-| Ten Shadows | Divine Dogs; Nue; Ten Shadows Authority | ten_shadows_authority — signature | Passed locally | Passed locally | Pending |
+| Ten Shadows | Divine Dogs; Nue; Ten Shadows Authority; Round Deer | ten_shadows_authority — signature | Passed locally | Passed locally | Pending |
 | Weapon Morphing | Morphing Edge; Elastic Slash; Weapon Morphing Authority | weapon_morphing_authority — signature | Passed locally | Passed locally | Pending |
 | Weapon Projection | Traced Blade; Traced Guard; Weapon Projection Authority | weapon_projection_authority — signature | Passed locally | Passed locally | Pending |
 | Angel | Seraphic Mantle; Judgment Lance; Angel Authority | angel_authority — signature | Passed locally | Passed locally | Pending |

@@ -258,6 +258,7 @@ public final class NativeSocietyPowerBridge {
 
     private static boolean recoveryAbility(PowerCatalog.Ability ability){
         return ability.steps().stream().anyMatch(step->step.type()==PowerCatalog.Operator.HEAL
+                ||step.type()==PowerCatalog.Operator.SUMMON&&step.text("mode","").equals("healer")
                 ||(step.type()==PowerCatalog.Operator.AURA||step.type()==PowerCatalog.Operator.TRANSFORMATION)
                     &&step.number("heal",0)>0);
     }
@@ -363,6 +364,8 @@ public final class NativeSocietyPowerBridge {
     }
 
     private static boolean useful(HunterEntity hunter, PowerCatalog.Ability ability) {
+        if(ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.SUMMON&&s.text("mode","").equals("healer"))
+                &&com.huntersandgates.platform.PowerTargets.allies(hunter,6).stream().noneMatch(a->a.getHealth()<a.getMaxHealth()*.9))return false;
         double distance = hunter.distanceTo(hunter.getTarget());
         double dashReach=0;
         for (PowerCatalog.Step step : ability.steps()) {

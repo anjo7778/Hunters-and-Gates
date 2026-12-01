@@ -259,7 +259,9 @@ public final class RenderedClientSmoke {
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
         NeoForge.EVENT_BUS.addListener(this::captureView);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent event)->{
-            if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().anyMatch(s->s.integer("node_count",0)>0))event.setDistance(14);
+            if(FormationPerformanceProbe.active()){event.setDistance(14);return;}
+            if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().anyMatch(s->s.integer("node_count",0)>0))
+                event.setDistance(PowerSustain.autonomous(PowerCatalog.get().abilities().get(captureSource))?6:14);
         });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Pre event)->{
             // This mod exists only in the disposable test world. Society's normal
@@ -534,6 +536,7 @@ public final class RenderedClientSmoke {
         screenshot("kinetic_release", -1);
 
         planFamilyGallery();
+        planFormationPerformance();
         prepareFamily(PowerFamily.SANS);
         if (ModList.get().isLoaded("hunter_society")) {
             serverAwait("native society initialization completes", NativeSocietyClientProbe::ready);
@@ -1001,6 +1004,14 @@ public final class RenderedClientSmoke {
         action("clean singleplayer shutdown", this::disconnectTestWorld);
     }
 
+    private void planFormationPerformance(){
+        action("begin warm-cache formation performance",()->mc.options.framerateLimit().set(120));
+        for(String id:FormationPerformanceProbe.CASES.keySet()){
+            serverAction("performance native begin "+id,p->FormationPerformanceProbe.begin(p,id));
+            serverAwait("performance real frames and ticks "+id,FormationPerformanceProbe::poll);
+        }
+        action("restore smoke frame cap after performance",()->mc.options.framerateLimit().set(30));
+    }
     private void planFamilyGallery(){
         Set<String> legacy=Set.of("bone_barrage","shortcut","gaster_blaster","lightning_mantle","arc_lightning","spirit_arsenal","kinetic_release");
         for(var skill:PowerCatalog.get().abilities().values()){
@@ -1635,6 +1646,9 @@ public final class RenderedClientSmoke {
     }
 
     private void captureView(ViewportEvent.ComputeCameraAngles event) {
+        if(!finished&&FormationPerformanceProbe.active()&&mc.level!=null&&mc.player!=null){
+            event.setYaw(mc.player.getYRot()-40.6f);event.setPitch(13);event.setRoll(0);return;
+        }
         if (finished || captureName == null
                 || captureKind < 0 && captureSource == null && captureKind != KINETIC_EFFECT_CAPTURE && captureKind != NATIVE_LOOT_CAPTURE
                 || mc.level == null || mc.player == null) return;
@@ -1846,6 +1860,7 @@ public final class RenderedClientSmoke {
     private void worldRendered(RenderLevelStageEvent event) {
         if (finished || event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || mc.level == null || mc.player == null) return;
         worldFrames++;
+        FormationPerformanceProbe.rendered(event);
         long now=System.nanoTime();
         if(previousFrame!=0&&frameIntervals.size()<20000)frameIntervals.add((now-previousFrame)/1e6);
         previousFrame=now;
@@ -2151,6 +2166,8 @@ public final class RenderedClientSmoke {
         }
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.parameters().containsKey("scale")).anyMatch(s->Math.abs(mc.player.getAttributeValue(Attributes.SCALE)-galleryBaseScale*s.number("scale",1))>.01))return;
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity",""))))return;
+        if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON&&!s.text("model","").isBlank())
+                .anyMatch(s->!FamilyRenderAudit.inFrame(captureSource,"licensed_creature_"+s.text("model",""))))return;
         if (captureMinimumAge > frameConstructAge) return;
         if (isNpcBeamCapture(captureName)
                 && (frameNpcConstructAge < npcBeamChargeTicks() || frameNpcBeamLength <= 0)) return;
@@ -2386,6 +2403,9 @@ public final class RenderedClientSmoke {
                 Map<String, Object> capture = new LinkedHashMap<>();
                 capture.put("filename", name + ".png");
                 capture.put("soul_state_marker",captureSource!=null&&FamilyRenderAudit.inFrame(captureSource,"mechanical_soul_state"));
+                if(captureSource!=null)capture.put("licensed_creatures",PowerCatalog.get().abilities().get(captureSource).steps().stream()
+                        .filter(s->s.type()==PowerCatalog.Operator.SUMMON&&!s.text("model","").isBlank()&&FamilyRenderAudit.inFrame(captureSource,"licensed_creature_"+s.text("model","")))
+                        .map(s->s.text("model","")).distinct().toList());
                 capture.put("width", image.getWidth());
                 capture.put("height", image.getHeight());
                 capture.put("sampled_colors", colors.size());
@@ -2540,6 +2560,7 @@ public final class RenderedClientSmoke {
             evidence.put("family_native_casts",galleryCasts.stream().sorted().toList());
             evidence.put("family_gameplay",galleryGameplay);
             evidence.put("family_native_models",galleryNativeModels);
+            evidence.put("formation_performance",FormationPerformanceProbe.evidence());
             evidence.put("checks", passed);
             evidence.put("screenshots", screenshots);
             evidence.put("observed_beam_geometry",beamGeometry);

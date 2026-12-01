@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "research_only_not_packaged",
+  "status": "reviewed_packaged_animals_and_unshipped_research_candidates",
   "assets": [
     {
       "name": "dragon",
@@ -26,13 +26,14 @@
         "Yes"
       ],
       "external_images": [],
-      "status": "candidate_downloaded_not_converted_or_gameplay_verified",
+      "status": "inspected_rejected_for_reference_power_visuals",
       "license_evidence": [
         "https://quaternius.com/packs/ultimatemonsters.html",
         "https://drive.google.com/file/d/16GqsDGESyEOfRbc4dS7EqAwkIUSIW4_y/view"
       ],
       "attribution": "CC0 does not require attribution; credit Quaternius voluntarily.",
-      "redistribution": "not_packaged_pending_conversion_and_Minecraft_visual_acceptance"
+      "redistribution": "not_packaged",
+      "decision": "The cartoon silhouette does not fit the intended reference shikigami/dragon/golem; retain only research provenance."
     },
     {
       "name": "frog",
@@ -64,13 +65,14 @@
         "Yes"
       ],
       "external_images": [],
-      "status": "candidate_downloaded_not_converted_or_gameplay_verified",
+      "status": "inspected_rejected_for_reference_power_visuals",
       "license_evidence": [
         "https://quaternius.com/packs/ultimatemonsters.html",
         "https://drive.google.com/file/d/16GqsDGESyEOfRbc4dS7EqAwkIUSIW4_y/view"
       ],
       "attribution": "CC0 does not require attribution; credit Quaternius voluntarily.",
-      "redistribution": "not_packaged_pending_conversion_and_Minecraft_visual_acceptance"
+      "redistribution": "not_packaged",
+      "decision": "The cartoon silhouette does not fit the intended reference shikigami/dragon/golem; retain only research provenance."
     },
     {
       "name": "goleling",
@@ -96,13 +98,14 @@
         "Yes"
       ],
       "external_images": [],
-      "status": "candidate_downloaded_not_converted_or_gameplay_verified",
+      "status": "inspected_rejected_for_reference_power_visuals",
       "license_evidence": [
         "https://quaternius.com/packs/ultimatemonsters.html",
         "https://drive.google.com/file/d/16GqsDGESyEOfRbc4dS7EqAwkIUSIW4_y/view"
       ],
       "attribution": "CC0 does not require attribution; credit Quaternius voluntarily.",
-      "redistribution": "not_packaged_pending_conversion_and_Minecraft_visual_acceptance"
+      "redistribution": "not_packaged",
+      "decision": "The cartoon silhouette does not fit the intended reference shikigami/dragon/golem; retain only research provenance."
     },
     {
       "name": "stag",
@@ -133,13 +136,13 @@
         "Walk"
       ],
       "external_images": [],
-      "status": "candidate_downloaded_not_converted_or_gameplay_verified",
+      "status": "converted_visual_candidate_pending_minecraft_acceptance",
       "license_evidence": [
         "https://quaternius.com/packs/ultimateanimatedanimals.html",
         "https://drive.google.com/file/d/1F2uy8T2fRpdc6gZ4mnS02_C2E63WvKtn/view"
       ],
       "attribution": "CC0 does not require attribution; credit Quaternius voluntarily.",
-      "redistribution": "not_packaged_pending_conversion_and_Minecraft_visual_acceptance"
+      "redistribution": "reviewed_CC0_geometry_and_three_useful_animations_only"
     },
     {
       "name": "wolf",
@@ -169,13 +172,13 @@
         "Walk"
       ],
       "external_images": [],
-      "status": "candidate_downloaded_not_converted_or_gameplay_verified",
+      "status": "converted_visual_candidate_pending_minecraft_acceptance",
       "license_evidence": [
         "https://quaternius.com/packs/ultimateanimatedanimals.html",
         "https://drive.google.com/file/d/1F2uy8T2fRpdc6gZ4mnS02_C2E63WvKtn/view"
       ],
       "attribution": "CC0 does not require attribution; credit Quaternius voluntarily.",
-      "redistribution": "not_packaged_pending_conversion_and_Minecraft_visual_acceptance"
+      "redistribution": "reviewed_CC0_geometry_and_three_useful_animations_only"
     }
   ]
 }

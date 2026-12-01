@@ -219,6 +219,9 @@ class ClientEvidenceTests(unittest.TestCase):
                 "client_actor_scale":2 if name in {"family_titan_1","family_titan_authority"} else 1,
                 "sampled_colors": 120, "sha256": hashlib.sha256(frame).hexdigest(),"soul_state_marker":True}
         for key,ability in client.GALLERY.items():
+            licensed=[s['model']for s in ability['operators']if s.get('model')]
+            self.result['screenshots']['family_'+key]['licensed_creatures']=licensed
+            self.result['family_render_audit'][key].extend(ability['family']+':licensed_creature_'+model for model in licensed)
             for step in ability['operators']:
                 if step.get('node_count',0)>0:
                     for prefix in ('family_','firing_'):
@@ -227,6 +230,10 @@ class ClientEvidenceTests(unittest.TestCase):
                         if step.get('behavior')=='absolute_judgment':
                             self.result['family_gameplay'][key]['autonomy']={'threats':1,'strongest_health':200,'maximum_constructs':8,'reserve_percent':25,'expected_nodes':6,'expected_bones':1,'expected_firing':3}
                             self.result['screenshots'][prefix+key].update({'formation_nodes':6,'formation_bone_nodes':1,'formation_firing_nodes':3 if prefix=='firing_'else 0})
+        metric={'samples':30,'mean':20,'p50':20,'p95':25,'p99':30,'max':35}
+        self.result['formation_performance']={key:{'visible_capacity':capacity,'max_visible':capacity,'max_firing':capacity,
+            'production_casts':3,'controller_leaks':0,'native_mana_spent':100,'frame_ms':dict(metric),'firing_frame_ms':dict(metric),'server_tick_ms':dict(metric),
+            'heap_max_bytes':4000000,'heap_before_bytes':1000000,'heap_after_bytes':1100000}for key,capacity in client.PERFORMANCE_CAPACITIES.items()}
         self.result["screenshots"]["npc_gaster_blaster"].update({"actor": "managed_native_npc",
             "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 24,
             "construct_uuid": self.result["npc_combat"]["construct_uuid"]})
@@ -663,6 +670,22 @@ class ClientEvidenceTests(unittest.TestCase):
     def test_partial_formation_render_is_not_full_capacity_evidence(self):
         self.result['screenshots']['firing_sans_judgment_rain']['formation_firing_nodes']=32;self.save()
         with self.assertRaisesRegex(ValueError,'every configured skull'):client.verify(self.evidence,'abc123')
+
+    def test_performance_requires_the_actual_full_capacity_and_finite_measurements(self):
+        original=deepcopy(self.result)
+        for mutate in (
+            lambda d:d['formation_performance'].pop('sans_judgment_rain'),
+            lambda d:d['formation_performance']['sans_judgment_rain'].update(max_firing=32),
+            lambda d:d['formation_performance']['sans_blaster_wall'].update(controller_leaks=1),
+            lambda d:d['formation_performance']['gaster_blaster']['frame_ms'].update(p95=float('nan')),
+            lambda d:d['formation_performance']['sans_blaster_tunnel']['server_tick_ms'].update(samples=0),
+        ):
+            self.result=deepcopy(original);mutate(self.result);self.save()
+            with self.assertRaisesRegex(ValueError,'[Pp]erformance'):client.verify(self.evidence,expected='abc123')
+
+    def test_summon_type_and_generic_sigil_do_not_prove_licensed_creature_rendering(self):
+        key='ten_shadows_round_deer';self.result['screenshots']['family_'+key]['licensed_creatures']=[];self.save()
+        with self.assertRaisesRegex(ValueError,'licensed creature geometry'):client.verify(self.evidence,expected='abc123')
 
     def test_control_state_and_generic_tether_are_not_licensed_soul_marker_evidence(self):
         self.result['screenshots']['family_sans_blue_soul']['soul_state_marker']=False;self.save()

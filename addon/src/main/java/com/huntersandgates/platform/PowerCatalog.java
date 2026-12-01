@@ -114,7 +114,7 @@ public final class PowerCatalog {
                         if(param.getKey().equals("firing_gap")&&(n<1||n>8||n!=Math.rint(n)))throw new IllegalArgumentException("Invalid sequential firing gap");
                         if(Set.of("strength","attack_speed").contains(param.getKey())&&n>2)throw new IllegalArgumentException("Invalid force/speed");
                         if(param.getKey().equals("armor")&&n>12||param.getKey().equals("amount")&&n>160||param.getKey().equals("self_cost")&&n>4||param.getKey().equals("drain")&&n>100)throw new IllegalArgumentException("Effect exceeds budget");
-                    }else if(!Set.of("visual","entity","effect","attribute","target","mode","formation","behavior","bone_pattern").contains(param.getKey()))throw new IllegalArgumentException("Unknown parameter "+param.getKey());
+                    }else if(!Set.of("visual","entity","effect","attribute","target","mode","formation","behavior","bone_pattern","model").contains(param.getKey()))throw new IllegalArgumentException("Unknown parameter "+param.getKey());
                     params.put(param.getKey(),value.deepCopy());
                 }
                 if(params.containsKey("node_count")){
@@ -134,6 +134,9 @@ public final class PowerCatalog {
                 }
                 if(params.containsKey("behavior")&&!params.containsKey("node_count"))throw new IllegalArgumentException("Formation behavior requires a shared controller");
                 if(type==Operator.BONE_FIELD&&!params.containsKey("node_count")||params.containsKey("bone_pattern")&&type!=Operator.BONE_FIELD)throw new IllegalArgumentException("Bone field requires a bounded node allocation");
+                if(params.containsKey("model")&&(type!=Operator.SUMMON||!Set.of("wolf","stag").contains(params.get("model").getAsString())
+                        ||!params.getOrDefault("entity",new JsonPrimitive("")).getAsString().equals("huntersgates:power_summon")))throw new IllegalArgumentException("Creature model requires a reviewed leased summon");
+                if(type==Operator.SUMMON&&params.getOrDefault("entity",new JsonPrimitive("")).getAsString().equals("huntersgates:power_summon")&&!params.containsKey("model"))throw new IllegalArgumentException("Custom summon needs a reviewed model");
                 steps.add(new Step(type,Collections.unmodifiableMap(params)));
             }
             String tier=a.has("tier")?text(a,"tier",20):"awakening";

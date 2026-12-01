@@ -1,0 +1,911 @@
+package com.huntersandgates.society.commerce;
+
+import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.commerce.CommerceState.*;
+import com.nexshey.huntersociety.data.HunterLifeStatus;
+import com.nexshey.huntersociety.data.HunterOperationalState;
+import com.nexshey.huntersociety.combat.HunterCombatRelationManager;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import com.nexshey.huntersociety.market.HunterMarketManager;
+import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.nexshey.huntersociety.economy.GuildTreasuryManager;
+import com.nexshey.huntersociety.presence.HunterPresenceManager;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.UUID;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.DiggerItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ShieldItem;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.solocraft.entity.HunterEntity;
+import net.solocraft.guild.GuildSavedData;
+
+/**
+ * Real item escrow and native-wallet transactions. Native Society still owns
+ * salaries, guild transactions, ordinary markets, progression and population.
+ */
+public final class CommerceService {
+    public record Result(boolean ok, String message, UUID id) {}
+    public record AuctionView(UUID id, String title, String status, long currentBid, long reserve,
+                              long endsCycle, boolean ownSeller, boolean mayBid) {}
+    public record LotView(UUID id, String title, String status, boolean mayClaim, boolean equipped) {}
+    public record OrderView(UUID id, String title, String status, int completedWork, int requiredWork, boolean mayClaim) {}
+    public record ContractView(UUID id,String title,String status,long endsCycle,long unusedRetainer,boolean mayCancel) {}
+    public record Quote(boolean available,String message,long fee,int days) {}
+    public record SpecialistView(UUID id, String name, String profession, boolean canRepair, boolean canCraft,
+                                 boolean canManage, boolean canSponsor, boolean canGuard) {}
+    public record Snapshot(List<AuctionView> auctions, List<LotView> lots, List<OrderView> orders,
+                           List<SpecialistView> specialists, List<String> contracts, long pendingProceeds, int backlog,
+                           List<ContractView> contractRows) {}
+    private record PreparedCraft(Quote quote,String title,List<CompoundTag> inputs,List<CompoundTag> outputs,int[] used) {}
+    private record PreparedHands(Quote quote,String title,List<CompoundTag> inputs,List<CompoundTag> outputs,int fuelSlot) {}
+    private static final long MAX_WALLET = 1_000_000_000_000_000L;
+    private static final String OWNED_VIEW = "huntersgates:commerce_owned_view";
+    private CommerceService() {}
+
+    public static Result openAuction(ServerPlayer player, HunterSocietySavedData data, CommerceState state,
+                                     long reserve, int days) {
+        thread(player.server); prune(state);
+        if (reserve < 1 || reserve > CommerceState.MAX_PRICE || days < 1 || days > 7) return fail("Choose a reserve of at least 1 gold and a duration of 1–7 society days.");
+        if (state.lots.size() >= CommerceState.MAX_LOTS) return fail("The auction warehouse is full. Claim completed lots first.");
+        if (state.lots.values().stream().filter(l -> l.owner.equals(Owner.player(player.getUUID())) && l.status == LotStatus.AUCTION).count() >= 8)
+            return fail("You already have eight open auctions.");
+        ItemStack held = player.getMainHandItem();
+        if (held.isEmpty() || !HunterMarketManager.isPersonalMarketSellable(held)) return fail("Hold an item eligible for the native Hunter market.");
+        ItemStack stack = held.copy();
+        CompoundTag encoded = encode(stack, player.server);
+        if (encoded.toString().length() > 65_536) return fail("This item's data is too large for the auction warehouse.");
+        long cycle = data.getSimulationCycle();
+        if (cycle > Long.MAX_VALUE - days) return fail("The society clock cannot schedule this auction.");
+        Lot lot = new Lot(UUID.randomUUID(), Owner.player(player.getUUID()), encoded, name(stack), cycle);
+        startAuction(lot, reserve, days, cycle);
+        state.lots.put(lot.id, lot); held.shrink(stack.getCount()); state.changed(); data.setDirty();
+        return ok("Auction opened. The exact held item is in escrow; your native gold wallet is unchanged.", lot.id);
+    }
+
+    /** Player bids are prepaid. Being outbid produces a refundable payment, even when offline. */
+    public static Result bid(ServerPlayer player, HunterSocietySavedData data, CommerceState state, UUID id, long amount) {
+        thread(player.server); Lot lot = state.lots.get(id);
+        if (lot == null) return fail("Auction not found.");
+        return placeBid(player.server, data, state, lot, Owner.player(player.getUUID()), amount, data.getSimulationCycle(),player);
+    }
+
+    public static Result bidHunter(MinecraftServer server,HunterSocietySavedData data,CommerceState state,UUID hunterId,UUID auctionId,long amount) {
+        thread(server);var hunter=data.getHunterProfile(hunterId);Lot lot=state.lots.get(auctionId);
+        if(lot==null||!canWork(server,hunter))return fail("The hunter or auction is not available.");
+        return placeBid(server,data,state,lot,Owner.hunter(hunterId),amount,data.getSimulationCycle());
+    }
+
+    public static Result cancelAuction(ServerPlayer player, HunterSocietySavedData data, CommerceState state, UUID id) {
+        thread(player.server); Lot lot = state.lots.get(id);
+        if (lot == null || !lot.owner.equals(Owner.player(player.getUUID()))) return fail("Only the seller can cancel this auction.");
+        if (lot.status != LotStatus.AUCTION) return fail("This auction is already closed.");
+        if (lot.bidder != null) return fail("An auction with a funded bid must finish normally.");
+        lot.status = LotStatus.STORED; lot.endsCycle = data.getSimulationCycle(); state.changed(); data.setDirty();
+        return ok("Auction cancelled. Claim your item from the warehouse.", lot.id);
+    }
+
+    public static Result claimLot(ServerPlayer player, HunterSocietySavedData data, CommerceState state, UUID id) {
+        thread(player.server); Lot lot = state.lots.get(id);
+        if (lot == null || !lot.owner.equals(Owner.player(player.getUUID()))) return fail("That lot does not belong to you.");
+        if (lot.status != LotStatus.STORED) return fail("This lot is still auctioned or has already been claimed.");
+        ItemStack stack = decode(lot.stack, player.server);
+        if (stack.isEmpty()) return fail("The original item's registry is unavailable. Its saved data has been preserved.");
+        int empty = emptySlot(player);
+        if (empty < 0) return fail("Keep one inventory slot empty to claim the complete item safely.");
+        player.getInventory().setItem(empty, stack);
+        lot.stack = new CompoundTag(); lot.status = LotStatus.CLAIMED; state.changed(); data.setDirty();
+        return ok("Item claimed with its original components and condition.", id);
+    }
+
+    public static Result claimOrder(ServerPlayer player, HunterSocietySavedData data, CommerceState state, UUID id) {
+        thread(player.server); Order order = state.orders.get(id);
+        if (order == null || !order.player.equals(player.getUUID())) return fail("That commission does not belong to you.");
+        if (order.status != OrderStatus.READY && order.status != OrderStatus.CANCELLED) return fail("This commission is not ready to claim.");
+        List<CompoundTag> source = order.status == OrderStatus.READY ? order.outputs : order.inputs;
+        List<ItemStack> stacks = new ArrayList<>();
+        for (CompoundTag tag : source) {
+            ItemStack item = decode(tag, player.server); if (item.isEmpty()) return fail("A required item registry is unavailable; the saved commission remains preserved.");
+            stacks.add(item);
+        }
+        List<Integer> slots = emptySlots(player);
+        if (slots.size() < stacks.size()) return fail("Keep " + stacks.size() + " inventory slots empty to collect the commission.");
+        for (int i = 0; i < stacks.size(); i++) player.getInventory().setItem(slots.get(i), stacks.get(i));
+        order.inputs.clear(); order.outputs.clear(); order.status = OrderStatus.CLAIMED;
+        state.changed(); data.setDirty(); return ok("Commission collected.", id);
+    }
+
+    public static Result cancelOrder(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID id) {
+        thread(player.server);Order order=state.orders.get(id);
+        if(order==null||!order.player.equals(player.getUUID())||order.status!=OrderStatus.WORKING)return fail("That working commission does not belong to you.");
+        if(state.payments.size()>=CommerceState.MAX_PAYMENTS-3)return fail("Collect existing payments first.");
+        long earned=order.fee*order.completedWork/order.requiredWork;
+        payment(state,Owner.hunter(order.specialist),earned,"Completed commission work before cancellation");
+        payment(state,Owner.player(order.player),order.fee-earned,"Unused commission labor refund");
+        order.outputs.clear();order.status=OrderStatus.CANCELLED;state.changed();data.setDirty();
+        return ok("Commission cancelled. Original materials and unused labor are ready to collect; completed work has been paid.",id);
+    }
+
+    public static Result claimProceeds(ServerPlayer player, HunterSocietySavedData data, CommerceState state) {
+        thread(player.server); long amount = 0; int count = 0;
+        for (Payment payment : List.copyOf(state.payments.values())) {
+            if (payment.owner.equals(Owner.player(player.getUUID())) && deliverPlayer(player,payment)) {
+                amount = Math.addExact(amount, payment.amount); state.payments.remove(payment.id); count++;
+            }
+        }
+        if (count > 0) { state.changed(); data.setDirty(); }
+        return count > 0 ? ok("Received " + amount + " gold in your native wallet.", null) : fail("No payable proceeds, or your native wallet cannot receive them yet.");
+    }
+
+    /** Uses the actual native recipe, ingredients, result components and container remainders. */
+    public static Result commissionRecipe(ServerPlayer player, HunterSocietySavedData data, CommerceState state,
+                                          UUID specialistId, ResourceLocation recipeId) {
+        thread(player.server);prune(state);PreparedCraft prepared=prepareCraft(player,data,state,specialistId,recipeId);
+        if(!prepared.quote.available())return fail(prepared.quote.message());
+        long fee=prepared.quote.fee();int days=prepared.quote.days();
+        Order order=new Order(UUID.randomUUID(),player.getUUID(),specialistId,prepared.title,prepared.inputs,prepared.outputs,fee,days,data.getSimulationCycle());
+        order.profession=profession(player.server,data.getHunterProfile(specialistId));
+        if(!PlayerGuildFunds.spend(player,fee))return fail("This commission costs "+fee+" gold in labor, plus its ingredients.");
+        for(int slot=0;slot<prepared.used.length;slot++)if(prepared.used[slot]>0)player.getInventory().getItem(slot).shrink(prepared.used[slot]);
+        state.orders.put(order.id,order);state.changed();data.setDirty();
+        return ok("Commission accepted: "+fee+" gold, "+days+" completed work days. Materials and fee are in escrow.",order.id);
+    }
+
+    public static Quote quoteRecipe(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId,ResourceLocation recipeId) {
+        thread(player.server);return prepareCraft(player,data,state,specialistId,recipeId).quote;
+    }
+    private static PreparedCraft prepareCraft(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId,ResourceLocation recipeId) {
+        SocietyHunterProfile specialist=data.getHunterProfile(specialistId);
+        if (!canWork(player.server, specialist) || !specialist(player.server, specialist)) return craftFailure("Choose an available specialist.");
+        if (state.orders.size() >= CommerceState.MAX_ORDERS || activeOrders(state, specialistId) >= 3) return craftFailure("This workshop's commission queue is full.");
+        var holder = player.server.getRecipeManager().byKey(recipeId);
+        if (holder.isEmpty() || !(holder.get().value() instanceof CraftingRecipe recipe) || recipe.isSpecial())
+            return craftFailure("Choose an ordinary registered crafting recipe; special and unsupported recipe types stay with their native workstations.");
+        var ingredients = recipe.getIngredients();
+        if (ingredients.isEmpty() || ingredients.size() > 9) return craftFailure("This recipe does not fit a standard workbench.");
+        int width = recipe instanceof ShapedRecipe shaped ? shaped.getWidth() : 3;
+        int height = recipe instanceof ShapedRecipe shaped ? shaped.getHeight() : (ingredients.size() + 2) / 3;
+        List<ItemStack> grid = new ArrayList<>(); int[] used = new int[player.getInventory().items.size()];
+        List<CompoundTag> inputs = new ArrayList<>();
+        for (int i = 0; i < width * height; i++) {
+            if (i >= ingredients.size() || ingredients.get(i).isEmpty()) { grid.add(ItemStack.EMPTY); continue; }
+            var ingredient = ingredients.get(i); int found = -1;
+            for (int slot = 0; slot < used.length; slot++) {
+                ItemStack candidate = player.getInventory().getItem(slot);
+                if (candidate.getCount() > used[slot] && ingredient.test(candidate)) { found = slot; break; }
+            }
+            if (found < 0) return craftFailure("You do not have every ingredient for this recipe.");
+            used[found]++; ItemStack item = player.getInventory().getItem(found).copyWithCount(1);
+            grid.add(item); inputs.add(encode(item, player.server));
+        }
+        CraftingInput input = CraftingInput.of(width, height, grid);
+        if (!recipe.matches(input, player.serverLevel())) return craftFailure("The selected ingredients do not satisfy the native recipe.");
+        ItemStack result = recipe.assemble(input, player.registryAccess());
+        if (result.isEmpty() || result.getCount() > result.getMaxStackSize()) return craftFailure("The native recipe did not produce a supported stack.");
+        if (!professionAllows(player.server, specialist, result)) return craftFailure("That recipe belongs to another specialist profession.");
+        int rarity = result.getRarity().ordinal();
+        if (rarity > 0 && specialist.professionalReputation < rarity * 15) return craftFailure("This specialist needs more earned professional reputation for that item.");
+        List<CompoundTag> outputs = new ArrayList<>(); outputs.add(encode(result, player.server));
+        for (ItemStack remainder : recipe.getRemainingItems(input)) if (!remainder.isEmpty()) outputs.add(encode(remainder, player.server));
+        int days = CommerceRules.workDays(specialist.professionalReputation, rarity);
+        long fee = CommerceRules.workFee(nativeValue(result, data), days);
+        return new PreparedCraft(new Quote(true,"Labor plus the selected native recipe's real ingredients.",fee,days),name(result),inputs,outputs,used);
+    }
+    private static PreparedCraft craftFailure(String message){return new PreparedCraft(new Quote(false,message,0,0),"",List.of(),List.of(),new int[0]);}
+
+    public static Quote quoteEnchant(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialist){
+        thread(player.server);return prepareEnchant(player,data,state,specialist).quote();
+    }
+    public static Result commissionEnchant(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialist){
+        thread(player.server);prune(state);return commissionHands(player,data,state,specialist,prepareEnchant(player,data,state,specialist));
+    }
+    private static PreparedHands prepareEnchant(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId){
+        var specialist=data.getHunterProfile(specialistId);
+        if(!canWork(player.server,specialist)||!profession(player.server,specialist).equals("ENCHANTER"))return handsFailure("Choose an available enchanter.");
+        if(state.orders.size()>=CommerceState.MAX_ORDERS||activeOrders(state,specialistId)>=3)return handsFailure("This workshop's commission queue is full.");
+        ItemStack original=player.getMainHandItem(),book=player.getOffhandItem();
+        if(original.isEmpty()||original.getCount()!=1||!book.is(net.minecraft.world.item.Items.ENCHANTED_BOOK))return handsFailure("Hold one equipment item and an enchanted book in the other hand.");
+        var stored=book.getOrDefault(net.minecraft.core.component.DataComponents.STORED_ENCHANTMENTS,net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY);
+        if(stored.isEmpty()||stored.size()>16)return handsFailure("Use a supported enchanted book containing 1–16 enchantments.");
+        var merged=new net.minecraft.world.item.enchantment.ItemEnchantments.Mutable(net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentsForCrafting(original));
+        int maximum=0;boolean improved=false;
+        for(var entry:stored.entrySet()){
+            var enchantment=entry.getKey();int level=Math.min(entry.getIntValue(),enchantment.value().getMaxLevel());
+            if(!enchantment.value().canEnchant(original))return handsFailure("The native enchantment cannot be applied to that item.");
+            for(var existing:merged.keySet())if(!existing.equals(enchantment)&&!net.minecraft.world.item.enchantment.Enchantment.areCompatible(existing,enchantment))
+                return handsFailure("The book conflicts with an existing native enchantment.");
+            if(level>merged.getLevel(enchantment)){merged.upgrade(enchantment,level);improved=true;maximum=Math.max(maximum,level);}
+        }
+        if(!improved)return handsFailure("This book does not improve the held equipment.");
+        if(specialist.professionalReputation<Math.max(0,(maximum-1)*10))return handsFailure("This enchantment needs more earned professional experience.");
+        ItemStack result=original.copy();net.minecraft.world.item.enchantment.EnchantmentHelper.setEnchantments(result,merged.toImmutable());
+        int days=Math.min(4,1+maximum/2);long fee=CommerceRules.workFee(nativeValue(result,data),days);
+        return new PreparedHands(new Quote(true,"Consumes the actual enchanted book; preserves equipment wear and other components.",fee,days),"Enchant "+name(original),
+                List.of(encode(original.copy(),player.server),encode(book.copyWithCount(1),player.server)),List.of(encode(result,player.server)),-1);
+    }
+    public static Quote quoteBrew(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialist){
+        thread(player.server);return prepareBrew(player,data,state,specialist).quote();
+    }
+    public static Result commissionBrew(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialist){
+        thread(player.server);prune(state);return commissionHands(player,data,state,specialist,prepareBrew(player,data,state,specialist));
+    }
+    private static PreparedHands prepareBrew(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId){
+        var specialist=data.getHunterProfile(specialistId);
+        if(!canWork(player.server,specialist)||!profession(player.server,specialist).equals("ALCHEMIST"))return handsFailure("Choose an available alchemist.");
+        if(state.orders.size()>=CommerceState.MAX_ORDERS||activeOrders(state,specialistId)>=3)return handsFailure("This workshop's commission queue is full.");
+        ItemStack base=player.getMainHandItem(),reagent=player.getOffhandItem();var brewing=player.server.potionBrewing();
+        if(base.isEmpty()||base.getCount()!=1||reagent.isEmpty()||!brewing.hasMix(base,reagent))return handsFailure("Hold one native brewing input and its valid reagent in the other hand.");
+        int fuel=-1;for(int slot=0;slot<player.getInventory().items.size();slot++)
+            if(slot!=player.getInventory().selected&&player.getInventory().getItem(slot).is(net.minecraft.world.item.Items.BLAZE_POWDER)){fuel=slot;break;}
+        if(fuel<0)return handsFailure("Keep one additional blaze powder in your inventory to fuel the commission.");
+        ItemStack result=brewing.mix(reagent.copyWithCount(1),base.copy());
+        if(result.isEmpty()||result.getCount()>result.getMaxStackSize()||ItemStack.matches(result,base))return handsFailure("The native brewing registry did not produce a supported result.");
+        int rarity=result.getRarity().ordinal();
+        if(specialist.professionalReputation<rarity*15)return handsFailure("This recipe requires a more experienced alchemist.");
+        List<CompoundTag> outputs=new ArrayList<>();outputs.add(encode(result,player.server));
+        if(reagent.hasCraftingRemainingItem()){ItemStack remainder=reagent.copyWithCount(1).getCraftingRemainingItem();if(!remainder.isEmpty())outputs.add(encode(remainder,player.server));}
+        int days=CommerceRules.workDays(specialist.professionalReputation,rarity);long fee=CommerceRules.workFee(nativeValue(result,data),days);
+        return new PreparedHands(new Quote(true,"Consumes the real brewing input, reagent and one additional blaze powder.",fee,days),"Brew "+name(result),
+                List.of(encode(base.copy(),player.server),encode(reagent.copyWithCount(1),player.server),encode(player.getInventory().getItem(fuel).copyWithCount(1),player.server)),outputs,fuel);
+    }
+    private static PreparedHands handsFailure(String message){return new PreparedHands(new Quote(false,message,0,0),"",List.of(),List.of(),-1);}
+    private static Result commissionHands(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialist,PreparedHands prepared){
+        if(!prepared.quote.available())return fail(prepared.quote.message());
+        Order order=new Order(UUID.randomUUID(),player.getUUID(),specialist,trim(prepared.title,160),prepared.inputs,prepared.outputs,
+                prepared.quote.fee(),prepared.quote.days(),data.getSimulationCycle());
+        order.profession=profession(player.server,data.getHunterProfile(specialist));
+        if(!PlayerGuildFunds.spend(player,prepared.quote.fee()))return fail("Commission labor costs "+prepared.quote.fee()+" gold.");
+        player.getMainHandItem().shrink(1);player.getOffhandItem().shrink(1);
+        if(prepared.fuelSlot>=0)player.getInventory().getItem(prepared.fuelSlot).shrink(1);
+        state.orders.put(order.id,order);state.changed();data.setDirty();return ok("Materials and labor reserved. Collect the native result after the specialist completes the required work.",order.id);
+    }
+
+    public static Quote quoteRepair(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId) {
+        thread(player.server);var provider=data.getHunterProfile(specialistId);
+        if(!canWork(player.server,provider)||!canRepair(player.server,provider))return new Quote(false,"Choose an available blacksmith or engineer.",0,0);
+        ItemStack item=player.getMainHandItem(),material=player.getOffhandItem();
+        if(item.isEmpty()||!item.isDamaged()||item.getCount()!=1||material.isEmpty()||!item.getItem().isValidRepairItem(item,material))
+            return new Quote(false,"Hold a damaged item and its native repair material in the other hand.",0,0);
+        if(state.orders.size()>=CommerceState.MAX_ORDERS||activeOrders(state,specialistId)>=3)return new Quote(false,"Workshop queue full.",0,0);
+        return new Quote(true,"Native repair materials are required in addition to labor.",CommerceRules.workFee(nativeValue(item,data),1),1);
+    }
+    public static Quote quoteManager(MinecraftServer server,HunterSocietySavedData data,UUID specialistId,int days) {
+        var provider=data.getHunterProfile(specialistId);if(days<1||days>14||!canWork(server,provider)||!canManage(server,provider))return new Quote(false,"Manager unavailable.",0,0);
+        return new Quote(true,"Unused retainer is refundable; payment requires completed work.",managerRate(provider)*days,days);
+    }
+    public static Quote quoteSecurity(ServerPlayer player,HunterSocietySavedData data,UUID guardId,int days) {
+        var guard=data.getHunterProfile(guardId);if(days<1||days>7||!canWork(player.server,guard)||guard.slrGuildId!=null||guard.canonical||nearbyGuard(player,guard)==null)
+            return new Quote(false,"Meet an available independent hunter within 16 blocks.",0,0);
+        return new Quote(true,"Local escort duty only; unused retainer is refundable.",securityRate(guard)*days,days);
+    }
+    public static Quote quoteInsurance(int days) {
+        return days<1||days>14?new Quote(false,"Choose 1–14 days.",0,0):new Quote(true,"One observed death claim, limited by the real premium pool; premium is nonrefundable.",50L*days,days);
+    }
+    private static long managerRate(SocietyHunterProfile provider){return Math.max(10,Math.min(1000,Math.max(0,provider.dailySalary)/10));}
+    private static long securityRate(SocietyHunterProfile provider){return Math.max(25,Math.min(5000,Math.max(0,provider.dailySalary)));}
+
+    public static Result commissionRepair(ServerPlayer player, HunterSocietySavedData data, CommerceState state, UUID specialistId) {
+        thread(player.server); prune(state); SocietyHunterProfile specialist = data.getHunterProfile(specialistId);
+        if (!canWork(player.server, specialist) || !canRepair(player.server, specialist)) return fail("Choose an available blacksmith or equipment engineer.");
+        if (state.orders.size() >= CommerceState.MAX_ORDERS || activeOrders(state, specialistId) >= 3) return fail("This workshop's commission queue is full.");
+        ItemStack item = player.getMainHandItem(), material = player.getOffhandItem();
+        if (item.isEmpty() || !item.isDamaged() || item.getCount() != 1) return fail("Hold one damaged item in your main hand.");
+        if (material.isEmpty() || !item.getItem().isValidRepairItem(item, material)) return fail("Hold the item's native repair material in your off hand.");
+        int unit = Math.max(1, item.getMaxDamage() / 4);
+        int count = Math.min(material.getCount(), (item.getDamageValue() + unit - 1) / unit);
+        ItemStack repaired = item.copy(); repaired.setDamageValue(Math.max(0, item.getDamageValue() - unit * count));
+        long fee = CommerceRules.workFee(nativeValue(item, data), 1);
+        Order order = new Order(UUID.randomUUID(), player.getUUID(), specialistId, trim("Repair " + name(item),160),
+                List.of(encode(item.copy(), player.server), encode(material.copyWithCount(count), player.server)),
+                List.of(encode(repaired, player.server)), fee, 1, data.getSimulationCycle());
+        order.profession=profession(player.server,specialist);
+        if (!PlayerGuildFunds.spend(player, fee)) return fail("Repair labor costs " + fee + " gold.");
+        item.shrink(1); material.shrink(count); state.orders.put(order.id, order); state.changed(); data.setDirty();
+        return ok("Repair commissioned. Original components are preserved; only damage is repaired with the supplied material.", order.id);
+    }
+
+    public static Result hireManager(ServerPlayer player, HunterSocietySavedData data, CommerceState state, UUID specialistId, int days) {
+        thread(player.server); prune(state); SocietyHunterProfile specialist = data.getHunterProfile(specialistId);
+        if (!canWork(player.server, specialist) || !canManage(player.server, specialist)) return fail("Choose an available Association worker, researcher or civilian manager.");
+        if (days < 1 || days > 14 || state.contracts.size() >= CommerceState.MAX_CONTRACTS) return fail("Choose 1–14 society days and leave room for the contract.");
+        Owner customer = Owner.player(player.getUUID());
+        if (state.contracts.values().stream().anyMatch(c -> c.customer.equals(customer) && c.kind == ContractKind.MANAGER && c.status == ContractStatus.ACTIVE)) return fail("You already have an active manager.");
+        long daily = managerRate(specialist); long fee = daily * days;
+        long cycle = data.getSimulationCycle();
+        Contract contract = new Contract(UUID.randomUUID(), ContractKind.MANAGER, customer, specialistId, cycle, cycle + days, fee, 0, daily);
+        if (!PlayerGuildFunds.spend(player, fee)) return fail("The manager contract costs " + fee + " gold.");
+        state.contracts.put(contract.id, contract); state.changed(); data.setDirty();
+        return ok("Manager hired. While available, they collect your payable proceeds and report completed commissions each society day.", contract.id);
+    }
+
+    /** A sponsor funds a finite contract from their actual native wallet. */
+    public static Result requestSponsorship(ServerPlayer player, HunterSocietySavedData data, CommerceState state, UUID sponsorId) {
+        thread(player.server); prune(state); SocietyHunterProfile sponsor = data.getHunterProfile(sponsorId);
+        if (!canWork(player.server, sponsor) || !specialist(player.server, sponsor)) return fail("Choose an available specialist sponsor.");
+        var applicant = data.getOrCreatePlayerProfile(player.getUUID()); long cycle = data.getSimulationCycle();
+        if (applicant.publicReputation < 10 || applicant.soloGateClears + applicant.partyGateClears < 1) return fail("Sponsors require an already recorded gate clear and 10 public reputation.");
+        if (state.contracts.size() >= CommerceState.MAX_CONTRACTS || state.contracts.values().stream().anyMatch(c -> c.kind == ContractKind.SPONSORSHIP && Objects.equals(c.specialist, sponsorId) && cycle - c.createdCycle < 14)) return fail("This sponsor already funded a recent campaign.");
+        long funding = Math.min(5000, Math.max(0, sponsor.marketGold) / 20);
+        if (funding < 100) return fail("This sponsor cannot currently fund a campaign.");
+        Contract contract = new Contract(UUID.randomUUID(), ContractKind.SPONSORSHIP, Owner.player(player.getUUID()), sponsorId,
+                cycle, cycle + 14, funding, applicant.soloGateClears + applicant.partyGateClears, funding);
+        sponsor.marketGold -= funding; state.contracts.put(contract.id, contract); state.changed(); data.setDirty();
+        return ok("Sponsorship reserved: " + funding + " gold for your next recorded solo or party gate clear within 14 society days.", contract.id);
+    }
+
+    /** An economic guild funds its commercial sponsorship from its existing native organization treasury. */
+    public static Result requestGuildSponsorship(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID guildId){
+        thread(player.server);prune(state);
+        if(!canGuildSponsor(player.server,data,guildId))return fail("This native guild business is not currently funding sponsorships.");
+        var applicant=data.getOrCreatePlayerProfile(player.getUUID());long cycle=data.getSimulationCycle();
+        if(applicant.publicReputation<20||applicant.soloGateClears+applicant.partyGateClears<1)return fail("Guild business sponsors require a recorded gate clear and 20 public reputation.");
+        if(cycle>Long.MAX_VALUE-14||state.contracts.size()>=CommerceState.MAX_CONTRACTS
+                ||state.contracts.values().stream().anyMatch(c->c.kind==ContractKind.SPONSORSHIP&&guildId.equals(c.sponsorGuild)&&cycle-c.createdCycle<14))
+            return fail("This guild business has already funded a recent campaign.");
+        var guild=GuildSavedData.get(player.server.overworld()).getGuild(guildId);
+        long funding=Math.min(5000,GuildTreasuryManager.balance(guild,data)/100);
+        Contract contract=new Contract(UUID.randomUUID(),ContractKind.SPONSORSHIP,Owner.player(player.getUUID()),null,cycle,cycle+14,
+                funding,applicant.soloGateClears+applicant.partyGateClears,funding);contract.sponsorGuild=guildId;
+        if(!GuildTreasuryManager.spend(guild,funding,data,GuildTreasuryManager.FlowKind.OPERATIONS))return fail("The native organization treasury cannot fund this campaign.");
+        state.contracts.put(contract.id,contract);state.changed();data.setDirty();
+        return ok(guild.name+" reserved "+funding+" gold from its native business treasury for your next recorded gate clear within 14 days.",contract.id);
+    }
+    public static boolean canGuildSponsor(MinecraftServer server,HunterSocietySavedData data,UUID guildId){
+        var guild=GuildSavedData.get(server.overworld()).getGuild(guildId);var profile=data.getProfile(guildId);
+        return guild!=null&&profile!=null&&!GuildTreasuryManager.isPlayerOwned(guildId,data)
+                &&(profile.strategy==com.nexshey.huntersociety.data.GuildStrategy.ECONOMIC||profile.strategy==com.nexshey.huntersociety.data.GuildStrategy.COMPETITIVE)
+                &&GuildOrganizationService.leaderId(server,guildId)!=null&&GuildTreasuryManager.balance(guild,data)>=10_000;
+    }
+
+    /** Only existing premium money can fund one documented claim; insurance never creates gold. */
+    public static Result buyInsurance(ServerPlayer player, HunterSocietySavedData data, CommerceState state, int days) {
+        thread(player.server); prune(state); Owner customer = Owner.player(player.getUUID());
+        if (days < 1 || days > 14 || state.contracts.size() >= CommerceState.MAX_CONTRACTS) return fail("Choose 1–14 society days.");
+        if (state.contracts.values().stream().anyMatch(c -> c.kind == ContractKind.INSURANCE && c.customer.equals(customer) && c.status == ContractStatus.ACTIVE)) return fail("You already have active insurance.");
+        long premium = 50L * days;
+        if (state.insuranceReserve > CommerceState.MAX_PRICE - premium) return fail("The insurer is not accepting more premiums.");
+        long cycle=data.getSimulationCycle(); Contract contract=new Contract(UUID.randomUUID(),ContractKind.INSURANCE,customer,null,cycle,cycle+days,0,0,premium*3);
+        if (!PlayerGuildFunds.spend(player,premium)) return fail("The premium is " + premium + " gold.");
+        state.insuranceReserve += premium; state.contracts.put(contract.id,contract); state.changed(); data.setDirty();
+        return ok("Insurance active. One actual death pays up to " + contract.rate + " gold from the available premium pool; uncovered funds are never created.",contract.id);
+    }
+
+    /** Hiring never materializes a remote NPC or requires a guild: meet the existing hunter. */
+    public static Result hireSecurity(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID guardId,int days) {
+        thread(player.server); prune(state); SocietyHunterProfile guard=data.getHunterProfile(guardId);
+        HunterEntity entity=nearbyGuard(player,guard);
+        if (!canWork(player.server,guard) || guard.slrGuildId!=null || guard.canonical || entity==null || entity.getTarget()!=null)
+            return fail("Meet an available independent hunter within 16 blocks to hire local security.");
+        if (days<1||days>7||state.contracts.size()>=CommerceState.MAX_CONTRACTS) return fail("Choose 1–7 society days.");
+        if (HunterCombatRelationManager.isHunterAggressiveToPlayer(player,entity)) return fail("This hunter will not accept a contract while hostile to you.");
+        if (state.contracts.values().stream().anyMatch(c->c.kind==ContractKind.SECURITY&&c.status==ContractStatus.ACTIVE
+                &&(Objects.equals(c.specialist,guardId)||c.customer.equals(Owner.player(player.getUUID()))))) return fail("The hunter or customer already has a security contract.");
+        long rate=securityRate(guard); long fee=rate*days;
+        long cycle=data.getSimulationCycle(); Contract contract=new Contract(UUID.randomUUID(),ContractKind.SECURITY,Owner.player(player.getUUID()),guardId,cycle,cycle+days,fee,0,rate);
+        if (!PlayerGuildFunds.spend(player,fee)) return fail("The security retainer is "+fee+" gold.");
+        guard.setOperationalState(HunterOperationalState.SUPPORTING); state.contracts.put(contract.id,contract); state.changed(); data.setDirty();
+        return ok("Local security hired. Your guard follows through loaded terrain, protects against attacking monsters and earns pay only for observed duty. They do not teleport or cross gates.",contract.id);
+    }
+
+    public static Result cancelContract(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID id) {
+        thread(player.server); Contract contract=state.contracts.get(id);
+        if (contract==null||!contract.customer.equals(Owner.player(player.getUUID()))||contract.status!=ContractStatus.ACTIVE)
+            return fail("That active contract does not belong to you.");
+        if (contract.kind==ContractKind.SPONSORSHIP) return fail("Sponsorship reserves return to the sponsor automatically when the campaign expires.");
+        if (state.payments.size()>=CommerceState.MAX_PAYMENTS-2) return fail("Collect existing payments first.");
+        if (contract.escrow>0) payment(state,contract.customer,contract.escrow,"Unused service retainer");
+        contract.escrow=0; contract.status=ContractStatus.EXPIRED;
+        if (contract.kind==ContractKind.SECURITY) releaseGuard(player.server,data,contract);
+        state.changed();data.setDirty();return ok("Contract ended. Any unused retainer is ready to collect; insurance premiums are not refundable.",id);
+    }
+
+    /** Called by the real death event, never by a client claim packet. */
+    public static void recordDeath(Entity entity) {
+        if (!(entity.level() instanceof ServerLevel level)) return;
+        var services=SocietyServices.state(level.getServer()); if(services==null)return;
+        var data=HunterSocietySavedData.get(level.getServer().overworld()); var state=services.commerce();
+        Owner victim=null;
+        if(entity instanceof ServerPlayer player) victim=Owner.player(player.getUUID());
+        else if(entity instanceof HunterEntity hunter) {
+            captureOwnedEquipment(hunter,false);
+            if(hunter.getPersistentData().hasUUID(OWNED_VIEW)) {
+                // Escrow retains the original estate item. Remove the physical view
+                // before vanilla/native equipment drops can create another copy.
+                hunter.setItemSlot(EquipmentSlot.MAINHAND,ItemStack.EMPTY);hunter.getPersistentData().remove(OWNED_VIEW);
+            }
+            var profile=HunterPresenceManager.profileFor(data,hunter);if(profile!=null)victim=Owner.hunter(profile.hunterId);
+        }
+        if(victim==null)return;long cycle=data.getSimulationCycle();
+        for(Contract contract:state.contracts.values()) if(contract.kind==ContractKind.INSURANCE&&contract.status==ContractStatus.ACTIVE
+                &&contract.customer.equals(victim)&&cycle>=contract.createdCycle&&cycle<contract.endsCycle&&!contract.claimObserved){
+            contract.claimObserved=true;state.changed();data.setDirty();
+        }
+    }
+
+    /** Optional civic broker path. The lot must already exist and actually belong to its seller. */
+    public static Result purchasePrivateLot(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                             UUID buyer,UUID seller,UUID lotId,long amount) {
+        thread(server);Lot lot=state.lots.get(lotId);
+        if(lot==null||lot.status!=LotStatus.STORED||lot.equipped||!lot.owner.equals(Owner.hunter(seller))||buyer.equals(seller))
+            return fail("This private lot is not available from that seller.");
+        ItemStack item=decode(lot.stack,server); if(item.isEmpty())return fail("The lot's native item is unavailable.");
+        if(amount<Math.max(1,nativeValue(item,data)/2)||amount>CommerceState.MAX_PRICE||state.payments.size()>=CommerceState.MAX_PAYMENTS-2)
+            return fail("The private sale does not meet its reserve or payment capacity.");
+        if(!spend(server,data,Owner.hunter(buyer),amount))return fail("The buyer cannot fund the private purchase.");
+        payment(state,lot.owner,amount,"Private lot sale");lot.owner=Owner.hunter(buyer);lot.lastActionCycle=-1;
+        SocietyHunterProfile buyerProfile=data.getHunterProfile(buyer),sellerProfile=data.getHunterProfile(seller);
+        if(buyerProfile!=null)buyerProfile.marketPurchases++;if(sellerProfile!=null)sellerProfile.marketSales++;
+        state.changed();data.setDirty();return ok("The original item and real payment changed owners.",lotId);
+    }
+
+    /** Bounded native-cycle decisions; no wall-clock catch-up, chunk loading or second salary/XP owner. */
+    public static void advance(MinecraftServer server, HunterSocietySavedData data, CommerceState state, long cycle, int budget) {
+        thread(server); if (cycle < 0 || budget <= 0) return;
+        long before = state.changes(); long deadline = System.nanoTime() + 1_000_000L;
+        int limit = Math.min(32, budget);
+        if (state.hunterCursor >= state.pendingHunters.size() && cycle > state.pendingCycle) {
+            state.pendingHunters.clear();
+            data.allHunterProfiles().stream().map(p -> p.hunterId).filter(Objects::nonNull).sorted()
+                    .limit(CommerceState.MAX_ACTORS).forEach(state.pendingHunters::add);
+            state.hunterCursor = 0; state.pendingCycle = cycle; state.changed();
+        }
+        List<Lot> lots = List.copyOf(state.lots.values()); List<Order> orders = List.copyOf(state.orders.values());
+        List<Contract> contracts = List.copyOf(state.contracts.values());
+        for (int work = 0; work < limit && (work == 0 || System.nanoTime() < deadline); work++) {
+            if (!lots.isEmpty()) {
+                Lot lot = lots.get(state.lotCursor++ % lots.size());
+                if (state.lotCursor >= lots.size()) state.lotCursor = 0;
+                if (lot.status == LotStatus.AUCTION && cycle >= lot.endsCycle) settle(server, data, state, lot);
+                else if (lot.owner.kind() == Kind.HUNTER && lot.status == LotStatus.STORED && lot.lastActionCycle < cycle) maintainOwnedLot(server, data, state, lot, cycle);
+            }
+            if (!orders.isEmpty()) {
+                Order order = orders.get(state.orderCursor++ % orders.size()); if (state.orderCursor >= orders.size()) state.orderCursor = 0;
+                workOrder(server, data, state, order, cycle);
+            }
+            if (!contracts.isEmpty()) {
+                Contract contract = contracts.get(state.contractCursor++ % contracts.size()); if (state.contractCursor >= contracts.size()) state.contractCursor = 0;
+                workContract(server, data, state, contract, cycle);
+            }
+            GuildOrganizationService.advanceOne(server,data,state,cycle);
+            if (state.hunterCursor < state.pendingHunters.size()) {
+                SocietyHunterProfile hunter = data.getHunterProfile(state.pendingHunters.get(state.hunterCursor++));
+                if (hunter != null) autonomousBid(server, data, state, hunter, state.pendingCycle);
+                state.changed();
+            }
+        }
+        // Delivery is idempotent and stays pending when an account or registry is unavailable.
+        int paid = 0;
+        for (Payment payment : List.copyOf(state.payments.values())) {
+            if (paid++ >= limit) break;
+            if (payment.owner.kind() != Kind.PLAYER && deliver(server, data, payment)) { state.payments.remove(payment.id); state.changed(); }
+        }
+        if (state.changes() != before) data.setDirty();
+    }
+
+    public static Snapshot snapshot(ServerPlayer player, HunterSocietySavedData data, CommerceState state) {
+        Owner viewer = Owner.player(player.getUUID()); long cycle = data.getSimulationCycle();
+        List<AuctionView> auctions = new ArrayList<>(); List<LotView> lots = new ArrayList<>(); List<OrderView> orders = new ArrayList<>();
+        for (Lot lot : state.lots.values()) {
+            if (lot.status == LotStatus.AUCTION) auctions.add(new AuctionView(lot.id, lot.title, "AUCTION", lot.bid, lot.reserve, lot.endsCycle,
+                    lot.owner.equals(viewer), !lot.owner.equals(viewer) && cycle < lot.endsCycle));
+            if (lot.owner.equals(viewer) && lot.status != LotStatus.CLAIMED) lots.add(new LotView(lot.id, lot.title, lot.status.name(), lot.status == LotStatus.STORED, lot.equipped));
+        }
+        for (Order order : state.orders.values()) if (order.player.equals(player.getUUID()) && order.status != OrderStatus.CLAIMED)
+            orders.add(new OrderView(order.id, order.description, order.status.name(), order.completedWork, order.requiredWork,
+                    order.status == OrderStatus.READY || order.status == OrderStatus.CANCELLED));
+        List<SpecialistView> specialists = data.allHunterProfiles().stream().filter(p -> canWork(player.server, p))
+                .filter(p -> specialist(player.server,p) || canManage(player.server,p) || (p.slrGuildId==null&&!p.canonical&&nearbyGuard(player,p)!=null))
+                .sorted(Comparator.comparing((SocietyHunterProfile p)->profession(player.server,p)).thenComparing(CommerceService::safeName).thenComparing(p->p.hunterId))
+                .limit(CommerceState.MAX_ACTORS).map(p -> new SpecialistView(p.hunterId, safeName(p), profession(player.server,p), canRepair(player.server,p),
+                        specialist(player.server,p), canManage(player.server,p), specialist(player.server,p),p.slrGuildId==null&&!p.canonical&&nearbyGuard(player,p)!=null)).toList();
+        List<String> contracts = state.contracts.values().stream().filter(c -> c.customer.equals(viewer))
+                .map(c -> c.kind + " · " + c.status + " · ends day " + c.endsCycle).limit(CommerceState.MAX_CONTRACTS).toList();
+        long pending = state.payments.values().stream().filter(p -> p.owner.equals(viewer)).mapToLong(p -> p.amount).sum();
+        List<ContractView> contractRows=state.contracts.values().stream().filter(c->c.customer.equals(viewer)).limit(CommerceState.MAX_CONTRACTS)
+                .map(c->new ContractView(c.id,c.kind.name(),c.status.name(),c.endsCycle,c.escrow,c.status==ContractStatus.ACTIVE&&c.kind!=ContractKind.SPONSORSHIP)).toList();
+        return new Snapshot(List.copyOf(auctions), List.copyOf(lots), List.copyOf(orders), specialists, contracts, pending, state.pendingActors(),contractRows);
+    }
+
+    /** Call after native equipment ticks. Never overwrite wear, charges or components on a live owned view. */
+    public static void applyOwnedEquipment(Entity entity) {
+        if (!(entity instanceof HunterEntity hunter) || !(entity.level() instanceof ServerLevel level)
+                || !HunterPresenceManager.isSocietyCombatant(hunter)) return;
+        var services = SocietyServices.state(level.getServer()); if (services == null) return;
+        var data = HunterSocietySavedData.get(level.getServer().overworld());
+        SocietyHunterProfile profile = HunterPresenceManager.profileFor(data, hunter);
+        if (profile == null || profile.status == HunterLifeStatus.DEAD) return;
+        if(hunter.getPersistentData().hasUUID(OWNED_VIEW)) { captureOwnedEquipment(hunter,false); return; }
+        for (Lot lot : services.commerce().lots.values()) {
+            if (!lot.equipped || lot.status != LotStatus.STORED || !lot.owner.equals(Owner.hunter(profile.hunterId))) continue;
+            ItemStack exact = decode(lot.stack, level.getServer());
+            if (exact.isEmpty() || !BuiltInRegistries.ITEM.getKey(exact.getItem()).toString().equals(profile.mainWeaponId)) continue;
+            ItemStack hand = hunter.getMainHandItem();
+            if (!hand.isEmpty() && hand.is(exact.getItem())) {
+                hunter.setItemSlot(EquipmentSlot.MAINHAND, exact.copy());hunter.getPersistentData().putUUID(OWNED_VIEW,lot.id);
+                hunter.setDropChance(EquipmentSlot.MAINHAND, 0.0F);
+            }
+            return;
+        }
+    }
+
+    /** Native equipIfDifferent hook: reconstruction uses the original lot, not a default stack of its item ID. */
+    public static boolean equipOwned(HunterEntity hunter,EquipmentSlot slot,String itemId) {
+        if(slot!=EquipmentSlot.MAINHAND||!(hunter.level() instanceof ServerLevel level)||!HunterPresenceManager.isSocietyCombatant(hunter))return false;
+        var services=SocietyServices.state(level.getServer());if(services==null)return false;
+        var data=HunterSocietySavedData.get(level.getServer().overworld());var profile=HunterPresenceManager.profileFor(data,hunter);
+        if(profile==null)return false;
+        if(hunter.getPersistentData().hasUUID(OWNED_VIEW)) {
+            UUID view=hunter.getPersistentData().getUUID(OWNED_VIEW);Lot owned=services.commerce().lots.get(view);
+            captureOwnedEquipment(hunter,false);
+            // A worn-out/lost view is consumed; do not let this same native draw recreate it.
+            if(owned!=null&&owned.status==LotStatus.CLAIMED)return true;
+            if(owned!=null&&owned.status==LotStatus.STORED){
+                ItemStack current=decode(owned.stack,level.getServer());
+                if(!current.isEmpty()&&!BuiltInRegistries.ITEM.getKey(current.getItem()).toString().equals(itemId)){
+                    // A native loadout replacement stores this intact item; it is not a disarm or break.
+                    captureOwnedEquipment(hunter,true);owned.equipped=false;services.commerce().changed();data.setDirty();
+                }
+            }
+        }
+        for(Lot lot:services.commerce().lots.values()) {
+            if(!lot.equipped||lot.status!=LotStatus.STORED||!lot.owner.equals(Owner.hunter(profile.hunterId)))continue;
+            ItemStack exact=decode(lot.stack,level.getServer());
+            if(exact.isEmpty()||!BuiltInRegistries.ITEM.getKey(exact.getItem()).toString().equals(itemId))return false;
+            if(!hunter.getPersistentData().hasUUID(OWNED_VIEW))hunter.setItemSlot(EquipmentSlot.MAINHAND,exact.copy());
+            hunter.getPersistentData().putUUID(OWNED_VIEW,lot.id);hunter.setDropChance(EquipmentSlot.MAINHAND,0.0F);return true;
+        }
+        return false;
+    }
+
+    /** Before native sheathing/discarding, capture the genuine mutable item and detach only its visual representation. */
+    public static void captureOwnedEquipment(HunterEntity hunter,boolean nativeSheathing) {
+        if(!(hunter.level() instanceof ServerLevel level)||!hunter.getPersistentData().hasUUID(OWNED_VIEW))return;
+        var services=SocietyServices.state(level.getServer());if(services==null)return;
+        var data=HunterSocietySavedData.get(level.getServer().overworld());var profile=HunterPresenceManager.profileFor(data,hunter);
+        Lot lot=services.commerce().lots.get(hunter.getPersistentData().getUUID(OWNED_VIEW));
+        if(profile==null||lot==null||!lot.equipped||lot.status!=LotStatus.STORED||!lot.owner.equals(Owner.hunter(profile.hunterId))) {
+            hunter.getPersistentData().remove(OWNED_VIEW);return;
+        }
+        ItemStack actual=hunter.getMainHandItem(),original=decode(lot.stack,level.getServer());
+        if(!actual.isEmpty()&&!original.isEmpty()&&actual.is(original.getItem())) {
+            CompoundTag current=encode(actual,level.getServer());
+            if(!lot.stack.equals(current)){lot.stack=current;services.commerce().changed();data.setDirty();}
+        } else {
+            // Broken, consumed or disarmed items cannot be reclaimed from storage.
+            // This hook is at clearHands HEAD: an already missing item was lost before native sheathing.
+            lot.stack=new CompoundTag();lot.equipped=false;lot.status=LotStatus.CLAIMED;
+            profile.mainWeaponId="";hunter.getPersistentData().remove(com.nexshey.huntersociety.equipment.HunterEquipmentManager.TAG_WEAPON_MAIN);
+            hunter.getPersistentData().remove(OWNED_VIEW);services.commerce().changed();data.setDirty();
+        }
+        if(nativeSheathing)hunter.getPersistentData().remove(OWNED_VIEW);
+    }
+
+    /** Called after the native entity tick; native combat remains responsible for attacks and resource costs. */
+    public static void entityTick(Entity entity) {
+        applyOwnedEquipment(entity);
+        if(!(entity instanceof HunterEntity hunter)||!(entity.level() instanceof ServerLevel level)||hunter.tickCount%20!=0
+                ||!HunterPresenceManager.isSocietyCombatant(hunter))return;
+        var services=SocietyServices.state(level.getServer());if(services==null)return;
+        var data=HunterSocietySavedData.get(level.getServer().overworld());var profile=HunterPresenceManager.profileFor(data,hunter);
+        if(profile==null)return;
+        for(Contract contract:services.commerce().contracts.values()) {
+            if(contract.kind!=ContractKind.SECURITY||contract.status!=ContractStatus.ACTIVE||!profile.hunterId.equals(contract.specialist))continue;
+            if(profile.status!=HunterLifeStatus.ACTIVE||profile.injuryDaysRemaining>0)return;
+            ServerPlayer customer=loadedPlayer(level.getServer(),contract.customer.id());
+            if(customer==null||customer.level()!=level||!customer.isAlive()||hunter.distanceToSqr(customer)>48*48)return;
+            if(HunterCombatRelationManager.isHunterAggressiveToPlayer(customer,hunter))return;
+            if(profile.operationalState!=HunterOperationalState.SUPPORTING&&profile.operationalState!=HunterOperationalState.IDLE)return;
+            profile.setOperationalState(HunterOperationalState.SUPPORTING);
+            if(!HunterCombatRelationManager.isGameplayAlly(customer,hunter))return;
+            if(hunter.getTarget()==null||!hunter.getTarget().isAlive()) {
+                var threats=level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,customer.getBoundingBox().inflate(12),
+                        mob->mob instanceof net.minecraft.world.entity.monster.Enemy&&mob.isAlive()&&mob.getTarget()==customer&&hunter.hasLineOfSight(mob));
+                if(!threats.isEmpty())hunter.setTarget(threats.getFirst());
+                else if(hunter.distanceToSqr(customer)>5*5)hunter.getNavigation().moveTo(customer,1.0);
+            }
+            contract.checkpoint=Math.min(10_000,contract.checkpoint+20);services.commerce().changed();data.setDirty();return;
+        }
+    }
+
+    /** Mixin availability guard; does not resolve optional native classes on a client. */
+    public static boolean securityReserved(UUID hunterId) {
+        var server=net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();
+        if(server==null||!server.isSameThread())return false;
+        var services=SocietyServices.state(server);if(services==null)return false;
+        return services.commerce().contracts.values().stream().anyMatch(c->c.kind==ContractKind.SECURITY&&c.status==ContractStatus.ACTIVE&&hunterId.equals(c.specialist));
+    }
+
+    /** The native ally resolver calls this only after its own hostile/combat checks. */
+    public static boolean isPaidGuard(ServerPlayer customer,HunterEntity hunter){
+        if(customer.server==null||!customer.server.isSameThread()||!hunter.isAlive()||!customer.isAlive())return false;
+        var services=SocietyServices.state(customer.server);if(services==null)return false;
+        var data=HunterSocietySavedData.get(customer.server.overworld());var profile=HunterPresenceManager.profileFor(data,hunter);
+        if(profile==null||profile.status==HunterLifeStatus.DEAD||profile.status==HunterLifeStatus.RETIRED)return false;
+        return services.commerce().contracts.values().stream().anyMatch(c->c.kind==ContractKind.SECURITY&&c.status==ContractStatus.ACTIVE
+                &&c.customer.equals(Owner.player(customer.getUUID()))&&profile.hunterId.equals(c.specialist)&&c.endsCycle>=data.getSimulationCycle());
+    }
+
+    static Result placeBid(MinecraftServer server, HunterSocietySavedData data, CommerceState state,
+                           Lot lot, Owner bidder, long amount, long cycle) {
+        return placeBid(server,data,state,lot,bidder,amount,cycle,null);
+    }
+    private static Result placeBid(MinecraftServer server, HunterSocietySavedData data, CommerceState state,
+                           Lot lot, Owner bidder, long amount, long cycle,ServerPlayer presentPlayer) {
+        if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle) return fail("This auction has closed.");
+        if (lot.owner.equals(bidder)) return fail("The seller cannot bid on their own lot.");
+        long required = CommerceRules.nextBid(lot.reserve, lot.bid);
+        if (required < 0 || amount < required || amount > CommerceState.MAX_PRICE) return fail("The next bid must be at least " + (required < 0 ? "the market limit" : required) + " gold.");
+        if (lot.bids >= 1_000_000 || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return fail("The auction needs to settle existing payments first.");
+        long debit = bidder.equals(lot.bidder) ? amount - lot.bid : amount;
+        boolean funded=presentPlayer!=null&&bidder.equals(Owner.player(presentPlayer.getUUID()))
+                ? PlayerGuildFunds.balance(presentPlayer)<=MAX_WALLET&&PlayerGuildFunds.spend(presentPlayer,debit):spend(server,data,bidder,debit);
+        if (!funded) return fail("Insufficient available native funds for that bid.");
+        if (lot.bidder != null && !bidder.equals(lot.bidder)) payment(state, lot.bidder, lot.bid, "Auction outbid refund");
+        lot.bidder = bidder; lot.bid = amount; lot.bids++; state.changed(); data.setDirty();
+        return ok("Bid funded and held in escrow.", lot.id);
+    }
+
+    private static void settle(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot) {
+        if (lot.status != LotStatus.AUCTION || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return;
+        if (lot.bidder != null) {
+            payment(state, lot.owner, lot.bid, "Auction sale: " + trim(lot.title, 72));
+            if (lot.owner.kind() == Kind.HUNTER) { var seller = data.getHunterProfile(lot.owner.id()); if (seller != null) seller.marketSales++; }
+            else { var seller = data.getOrCreatePlayerProfile(lot.owner.id()); seller.marketSales++; seller.marketEarnings = cappedAdd(seller.marketEarnings, lot.bid); }
+            lot.owner = lot.bidder;
+            if (lot.owner.kind() == Kind.HUNTER) { var buyer = data.getHunterProfile(lot.owner.id()); if (buyer != null) buyer.marketPurchases++; }
+            lot.bidder = null; lot.bid = 0;
+        }
+        lot.status = LotStatus.STORED; lot.lastActionCycle = -1; state.changed(); data.setDirty();
+    }
+
+    private static void autonomousBid(MinecraftServer server, HunterSocietySavedData data, CommerceState state, SocietyHunterProfile hunter, long cycle) {
+        if (!canWork(server, hunter) || hunter.marketGold < 4) return;
+        for (Lot lot : state.lots.values()) {
+            Owner owner = Owner.hunter(hunter.hunterId);
+            if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle || lot.owner.equals(owner) || owner.equals(lot.bidder)) continue;
+            ItemStack item = decode(lot.stack, server);
+            if (item.isEmpty() || !weapon(item) || !roleCompatible(hunter, item)) continue;
+            long next = CommerceRules.nextBid(lot.reserve, lot.bid);
+            long maximum = CommerceRules.npcBidLimit(hunter.marketGold, nativeValue(item, data), hunter.greed);
+            if (next < 0 || next > maximum || next < 1) continue;
+            if (state.lots.values().stream().anyMatch(own -> own.owner.equals(owner) && own.status == LotStatus.STORED && own.equipped && sameItem(own, item, server))) continue;
+            // One offer per native identity and committed cycle, in the persisted queue.
+            placeBid(server, data, state, lot, owner, next, cycle); break;
+        }
+    }
+
+    private static void maintainOwnedLot(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot, long cycle) {
+        SocietyHunterProfile hunter = data.getHunterProfile(lot.owner.id());
+        lot.lastActionCycle = cycle; state.changed();
+        if (hunter == null) return; // retain lost identity's exact property for recovery; never invent a new owner
+        if (hunter.status == HunterLifeStatus.DEAD || hunter.status == HunterLifeStatus.RETIRED) { lot.equipped = false; return; }
+        ItemStack item = decode(lot.stack, server);
+        if (item.isEmpty()) return;
+        if (lot.equipped && !BuiltInRegistries.ITEM.getKey(item.getItem()).toString().equals(hunter.mainWeaponId)) lot.equipped = false;
+        if (canWork(server, hunter) && weapon(item) && roleCompatible(hunter, item) && !lot.equipped) {
+            boolean alreadyEquipped = state.lots.values().stream().anyMatch(other -> other != lot && other.equipped && other.owner.equals(lot.owner));
+            if (!alreadyEquipped) {
+                lot.precedingWeapon = hunter.mainWeaponId == null ? "" : hunter.mainWeaponId;
+                hunter.mainWeaponId = BuiltInRegistries.ITEM.getKey(item.getItem()).toString(); hunter.weaponLoadoutAssigned = true;
+                lot.equipped = true; hunter.addCareerEvent("Bought and equipped " + trim(lot.title, 80) + " through a funded auction."); return;
+            }
+        }
+        if (!lot.equipped && canWork(server, hunter) && cycle - lot.createdCycle >= 7 && cycle <= Long.MAX_VALUE - 3) {
+            long reserve = Math.max(1, Math.min(CommerceState.MAX_PRICE, nativeValue(item, data)));
+            startAuction(lot, reserve, 3, cycle); state.changed();
+        }
+    }
+
+    private static void workOrder(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Order order, long cycle) {
+        if (order.status != OrderStatus.WORKING || cycle <= order.lastWorkCycle || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return;
+        SocietyHunterProfile provider = data.getHunterProfile(order.specialist);
+        if (provider == null || provider.status == HunterLifeStatus.DEAD || provider.status == HunterLifeStatus.RETIRED) {
+            payment(state, Owner.player(order.player), order.fee, "Cancelled commission labor refund");
+            order.outputs.clear(); order.status = OrderStatus.CANCELLED; order.lastWorkCycle = cycle; state.changed(); return;
+        }
+        if (!canWork(server, provider) || !specialist(server, provider)||!order.profession.isEmpty()&&!order.profession.equals(profession(server,provider))) return;
+        order.lastWorkCycle = cycle; order.completedWork++;
+        var services=SocietyServices.state(server);if(services!=null)services.life().recordProfessionalWork(provider.hunterId,cycle);
+        if (order.completedWork >= order.requiredWork) {
+            order.inputs.clear(); order.status = OrderStatus.READY;
+            payment(state, Owner.hunter(provider.hunterId), order.fee, "Completed commission labor");
+            provider.professionalReputation=Math.min(100,provider.professionalReputation+1);
+            provider.addCareerEvent("Completed paid commission: " + trim(order.description, 80));
+        }
+        state.changed();
+    }
+
+    private static void workContract(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Contract contract, long cycle) {
+        if (contract.status != ContractStatus.ACTIVE || cycle <= contract.lastWorkCycle || state.payments.size() >= CommerceState.MAX_PAYMENTS - 3) return;
+        SocietyHunterProfile provider = contract.specialist == null ? null : data.getHunterProfile(contract.specialist);
+        boolean unavailable = provider == null || provider.status == HunterLifeStatus.DEAD || provider.status == HunterLifeStatus.RETIRED;
+        if (contract.kind == ContractKind.SPONSORSHIP) {
+            var player = data.getPlayerProfile(contract.customer.id());
+            long clears = player == null ? contract.checkpoint : player.soloGateClears + player.partyGateClears;
+            if (clears > contract.checkpoint && cycle <= contract.endsCycle) {
+                payment(state, contract.customer, contract.escrow, "Earned sponsorship campaign"); contract.escrow = 0; contract.status = ContractStatus.COMPLETED;
+            } else if (cycle >= contract.endsCycle) {
+                payment(state, contract.sponsorGuild==null?Owner.hunter(contract.specialist):Owner.guild(contract.sponsorGuild), contract.escrow, "Unused sponsorship reserve"); contract.escrow = 0; contract.status = ContractStatus.EXPIRED;
+            }
+        } else if (contract.kind == ContractKind.MANAGER) {
+            if (!unavailable && canWork(server, provider) && contract.escrow > 0 && cycle <= contract.endsCycle) {
+                ServerPlayer player = loadedPlayer(server,contract.customer.id());
+                if (player != null) {
+                    boolean collected=claimProceeds(player, data, state).ok();
+                    long ready = state.orders.values().stream().filter(o -> o.player.equals(player.getUUID()) && (o.status == OrderStatus.READY || o.status == OrderStatus.CANCELLED)).count();
+                    boolean reported=ready>0&&ready!=contract.checkpoint;
+                    if(reported)player.sendSystemMessage(net.minecraft.network.chat.Component.literal("Manager: " + ready + " commission(s) are ready to collect."));
+                    contract.checkpoint=ready;
+                    if(collected||reported){
+                        long earned=Math.min(contract.rate,contract.escrow);payment(state,Owner.hunter(provider.hunterId),earned,"Completed account management work");contract.escrow-=earned;
+                        var services=SocietyServices.state(server);if(services!=null)services.life().recordProfessionalWork(provider.hunterId,cycle);
+                    }
+                }
+            }
+            if (unavailable || cycle >= contract.endsCycle || contract.escrow == 0) {
+                if (contract.escrow > 0) payment(state, contract.customer, contract.escrow, "Unused manager retainer");
+                contract.escrow = 0; contract.status = unavailable ? ContractStatus.EXPIRED : ContractStatus.COMPLETED;
+            }
+        } else if(contract.kind==ContractKind.SECURITY) {
+            boolean onDuty=!unavailable&&provider.injuryDaysRemaining<=0&&provider.operationalState==HunterOperationalState.SUPPORTING;
+            if(onDuty&&contract.checkpoint>=100&&cycle<=contract.endsCycle&&contract.escrow>0) {
+                long earned=Math.min(contract.escrow,contract.rate);payment(state,Owner.hunter(contract.specialist),earned,"Completed local security duty");
+                contract.escrow-=earned;
+            }
+            contract.checkpoint=0;
+            if(unavailable||cycle>=contract.endsCycle||contract.escrow==0) {
+                if(contract.escrow>0)payment(state,contract.customer,contract.escrow,"Unused security retainer");
+                contract.escrow=0;contract.status=unavailable?ContractStatus.EXPIRED:ContractStatus.COMPLETED;releaseGuard(server,data,contract);
+            }
+        } else if(contract.kind==ContractKind.INSURANCE) {
+            if(contract.customer.kind()==Kind.HUNTER) {
+                var insured=data.getHunterProfile(contract.customer.id());
+                if(insured!=null&&insured.totalInjuries>contract.checkpoint&&cycle<=contract.endsCycle)contract.claimObserved=true;
+            }
+            if(contract.claimObserved&&state.insuranceReserve>0) {
+                long paid=Math.min(contract.rate,state.insuranceReserve);payment(state,contract.customer,paid,"Verified insurance claim");
+                state.insuranceReserve-=paid;contract.status=ContractStatus.COMPLETED;
+            } else if(cycle>=contract.endsCycle)contract.status=ContractStatus.EXPIRED;
+        }
+        contract.lastWorkCycle = cycle; state.changed();
+    }
+
+    private static void startAuction(Lot lot, long reserve, int days, long cycle) {
+        lot.status = LotStatus.AUCTION; lot.reserve = reserve; lot.openedCycle = cycle; lot.endsCycle = cycle + days;
+        lot.bid = 0; lot.bidder = null; lot.bids = 0; lot.equipped = false;
+    }
+    private static HunterEntity nearbyGuard(ServerPlayer player,SocietyHunterProfile profile) {
+        if(profile==null||profile.presenceEntityId==null)return null;
+        Entity entity=player.serverLevel().getEntity(profile.presenceEntityId);
+        if(!(entity instanceof HunterEntity hunter)||!hunter.isAlive()||hunter.distanceToSqr(player)>16*16)return null;
+        var data=HunterSocietySavedData.get(player.server.overworld());
+        return HunterPresenceManager.profileFor(data,hunter)==profile?hunter:null;
+    }
+    private static void releaseGuard(MinecraftServer server,HunterSocietySavedData data,Contract contract) {
+        var profile=data.getHunterProfile(contract.specialist);
+        if(profile!=null&&profile.operationalState==HunterOperationalState.SUPPORTING)profile.releaseToIdleIfNotInjured();
+        ServerPlayer customer=loadedPlayer(server,contract.customer.id());
+        if(customer!=null&&profile!=null&&profile.presenceEntityId!=null) {
+            Entity entity=customer.serverLevel().getEntity(profile.presenceEntityId);
+            if(entity instanceof HunterEntity hunter&&contract.addedAlliance&&HunterCombatRelationManager.isGameplayAlly(customer,hunter))
+                HunterCombatRelationManager.toggleTemporaryAlly(customer,hunter);
+        }
+        contract.addedAlliance=false;
+    }
+    private static ServerPlayer loadedPlayer(MinecraftServer server,UUID id) {
+        ServerPlayer player=server.getPlayerList().getPlayer(id);
+        if(player!=null)return player;
+        // A player can already be in a level during a connection/level handoff.
+        // Query the loaded player lists only; this never resolves or loads chunks.
+        for(ServerLevel level:server.getAllLevels())
+            if(level.getPlayerByUUID(id) instanceof ServerPlayer loaded&&!loaded.isRemoved())return loaded;
+        return null;
+    }
+    private static boolean spend(MinecraftServer server, HunterSocietySavedData data, Owner owner, long amount) {
+        if (amount <= 0 || amount > CommerceState.MAX_PRICE) return false;
+        if (owner.kind() == Kind.PLAYER) {
+            ServerPlayer player = server.getPlayerList().getPlayer(owner.id());
+            return player != null && PlayerGuildFunds.balance(player) <= MAX_WALLET && PlayerGuildFunds.spend(player, amount);
+        }
+        if(owner.kind()==Kind.GUILD){var guild=GuildSavedData.get(server.overworld()).getGuild(owner.id());return guild!=null&&GuildTreasuryManager.spend(guild,amount,data,GuildTreasuryManager.FlowKind.OPERATIONS);}
+        SocietyHunterProfile hunter = data.getHunterProfile(owner.id());
+        if (hunter == null || hunter.status != HunterLifeStatus.ACTIVE || hunter.marketGold < amount) return false;
+        hunter.marketGold -= amount; return true;
+    }
+    private static boolean deliver(MinecraftServer server, HunterSocietySavedData data, Payment payment) {
+        if (payment.owner.kind() == Kind.PLAYER) {
+            ServerPlayer player = server.getPlayerList().getPlayer(payment.owner.id());
+            return player != null && deliverPlayer(player,payment);
+        }
+        if(payment.owner.kind()==Kind.GUILD){
+            var guild=GuildSavedData.get(server.overworld()).getGuild(payment.owner.id());
+            return guild!=null&&GuildTreasuryManager.balance(guild,data)<=Long.MAX_VALUE-payment.amount
+                    &&GuildTreasuryManager.credit(guild,payment.amount,data,GuildTreasuryManager.FlowKind.OTHER);
+        }
+        SocietyHunterProfile hunter = data.getHunterProfile(payment.owner.id());
+        if (hunter == null || hunter.marketGold < 0 || hunter.marketGold > Long.MAX_VALUE - payment.amount) return false;
+        hunter.marketGold += payment.amount; return true;
+    }
+    private static boolean deliverPlayer(ServerPlayer player,Payment payment) {
+        return payment.owner.equals(Owner.player(player.getUUID()))&&PlayerGuildFunds.balance(player)<=MAX_WALLET-payment.amount
+                &&PlayerGuildFunds.add(player,payment.amount);
+    }
+    private static void payment(CommerceState state, Owner owner, long amount, String reason) {
+        if (amount <= 0) return;
+        if (state.payments.size() >= CommerceState.MAX_PAYMENTS) throw new IllegalStateException("Payment escrow capacity must be checked before mutation");
+        Payment payment = new Payment(UUID.randomUUID(), owner, amount, reason); state.payments.put(payment.id, payment); state.changed();
+    }
+    private static long cappedAdd(long before, long amount) { return before > Long.MAX_VALUE - amount ? Long.MAX_VALUE : before + amount; }
+    private static void prune(CommerceState state) {
+        boolean changed = state.lots.values().removeIf(l -> l.status == LotStatus.CLAIMED);
+        changed |= state.orders.values().removeIf(o -> o.status == OrderStatus.CLAIMED);
+        // Retain recent sponsor history; completed contracts can only be pruned after their cooldown window.
+        if (state.pendingCycle >= 60) changed |= state.contracts.values().removeIf(c -> c.status != ContractStatus.ACTIVE && state.pendingCycle - c.createdCycle > 60);
+        if (changed) state.changed();
+    }
+    private static int activeOrders(CommerceState state, UUID specialist) { return (int) state.orders.values().stream().filter(o -> o.specialist.equals(specialist) && o.status == OrderStatus.WORKING).count(); }
+    private static boolean canWork(MinecraftServer server, SocietyHunterProfile profile) { return profile != null && profile.status == HunterLifeStatus.ACTIVE && !profile.retirementRequested && profile.injuryDaysRemaining <= 0 && profile.isOperationallyIdle(); }
+    private static String profession(MinecraftServer server, SocietyHunterProfile profile) {
+        var services = SocietyServices.state(server);
+        if (services != null) {
+            var person = services.life().person(profile.hunterId);
+            if (person != null) return person.career().name();
+        }
+        return profile.staffRole == null ? "HUNTER" : profile.staffRole.toUpperCase(Locale.ROOT);
+    }
+    private static boolean specialist(MinecraftServer server, SocietyHunterProfile profile) { return List.of("BLACKSMITH", "ENCHANTER", "ALCHEMIST", "ENGINEER", "RESEARCHER").contains(profession(server,profile)); }
+    private static boolean canRepair(MinecraftServer server, SocietyHunterProfile profile) { return List.of("BLACKSMITH", "ENGINEER").contains(profession(server,profile)); }
+    private static boolean canManage(MinecraftServer server, SocietyHunterProfile profile) { return List.of("ASSOCIATION", "CIVILIAN", "RESEARCHER").contains(profession(server,profile)); }
+    private static boolean professionAllows(MinecraftServer server, SocietyHunterProfile specialist, ItemStack output) {
+        String career = profession(server,specialist);
+        boolean equipment = weapon(output) || output.getItem() instanceof ArmorItem || output.getItem() instanceof ShieldItem || output.getItem() instanceof DiggerItem;
+        if (career.equals("BLACKSMITH")) return equipment;
+        if (career.equals("ENGINEER")) return !equipment;
+        if (career.equals("ALCHEMIST")) return output.getItem() instanceof net.minecraft.world.item.PotionItem || output.has(net.minecraft.core.component.DataComponents.FOOD);
+        if (career.equals("ENCHANTER")) return output.isEnchanted() || output.is(net.minecraft.world.item.Items.BOOK) || output.is(net.minecraft.world.item.Items.ENCHANTED_BOOK);
+        return career.equals("RESEARCHER") && !equipment;
+    }
+    private static boolean roleCompatible(SocietyHunterProfile hunter, ItemStack stack) {
+        String role = hunter.hunterClass == null ? "" : hunter.hunterClass.toLowerCase(Locale.ROOT);
+        if (stack.getItem() instanceof BowItem || stack.getItem() instanceof CrossbowItem) return role.contains("archer") || role.contains("ranger");
+        return !role.contains("healer") && !role.contains("mage");
+    }
+    private static boolean weapon(ItemStack stack) {
+        String key=BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+        if(com.nexshey.huntersociety.equipment.HunterEquipmentManager.isNaturallyBlocked(key)
+                ||com.nexshey.huntersociety.equipment.HunterEquipmentManager.isRenderUnsafe(key))return false;
+        if (stack.getItem() instanceof SwordItem || stack.getItem() instanceof BowItem || stack.getItem() instanceof CrossbowItem) return true;
+        String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+        return path.contains("sword") || path.contains("dagger") || path.contains("spear") || path.contains("katana");
+    }
+    private static boolean sameItem(Lot lot, ItemStack stack, MinecraftServer server) { return decode(lot.stack,server).is(stack.getItem()); }
+    private static long nativeValue(ItemStack stack, HunterSocietySavedData data) { return Math.clamp(HunterMarketManager.resaleValue(stack, data.hunterMarketState()), 1, CommerceState.MAX_PRICE); }
+    private static CompoundTag encode(ItemStack stack, MinecraftServer server) { return (CompoundTag) stack.save(server.registryAccess()); }
+    private static ItemStack decode(CompoundTag tag, MinecraftServer server) { return tag.isEmpty() ? ItemStack.EMPTY : ItemStack.parseOptional(server.registryAccess(), tag); }
+    private static String name(ItemStack stack) { return trim(stack.getHoverName().getString(), 160); }
+    private static String safeName(SocietyHunterProfile profile) { return trim(profile.name == null ? "Hunter" : profile.name, 160); }
+    private static String trim(String value, int length) { return value.substring(0, Math.min(value.length(), length)); }
+    private static int emptySlot(ServerPlayer player) { var slots = emptySlots(player); return slots.isEmpty() ? -1 : slots.getFirst(); }
+    private static List<Integer> emptySlots(ServerPlayer player) { var slots = new ArrayList<Integer>(); for(int i=0;i<player.getInventory().items.size();i++) if(player.getInventory().getItem(i).isEmpty()) slots.add(i); return slots; }
+    private static void thread(MinecraftServer server) { if (server == null || !server.isSameThread()) throw new IllegalStateException("Commerce requires the authoritative server thread"); }
+    private static Result fail(String text) { return new Result(false,text,null); }
+    private static Result ok(String text, UUID id) { return new Result(true,text,id); }
+}

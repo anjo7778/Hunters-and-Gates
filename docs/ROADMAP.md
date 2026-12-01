@@ -3,8 +3,8 @@
 This records the accepted direction separately from implementation status.
 The first implementation is the player-power alpha described in POWERS_ALPHA.md.
 The repository manifest/lock now pin the verified starter-kit pack to `0.4.0-alpha.1`.
-The combined 0.4 development candidate merges all-family kits, native society and
-world policy; its exact-source verification and pack promotion remain separate.
+The combined 0.5 development candidate adds the expanded society to all-family
+kits and world policy; exact-source verification and pack promotion remain separate.
 A published addon tag does not itself change the installed pack pin.
 
 ## Project boundaries
@@ -218,15 +218,16 @@ contracts to every enabled family. Keep the existing asset-license, native
 GameTest, rendered-client and release promotion gates. No catalogue-only entry
 counts as a finished power.
 
-## 3. Hunter society — original baseline candidate; expanded subphases planned
+## 3. Hunter society — expanded 0.5 implementation candidate
 
 The original baseline requested for completion covers native identity/growth,
 power integration, mixed squad behavior, public assessment, existing encounter
 and loot contracts, abstract countries and the measured population workload.
-The later accepted Phase 3.1–3.15 additions below expand that foundation and remain
-planned/unmet. A verified baseline is not completion of the entire expanded
-Phase 3 roadmap. Native systems retained from Hunter Society provide integration
-owners, not evidence that every new career, relationship or service exists.
+The later accepted Phase 3.1–3.15 additions below are now implemented in the
+0.5 society candidate. [The society guide](SOCIETY_GUIDE.md) maps the actual controls
+and [the acceptance matrix](PHASE3_ACCEPTANCE.md) maps each subphase to its native
+contracts and regression evidence. The earlier baseline results do not substitute
+for the required full-suite and rendered checks of the expanded source.
 
 The branch now extends existing Hunter Society character records with stable
 hidden potential, earned training, rare capacity unlocks and delayed public rank
@@ -319,11 +320,12 @@ Planned city footprints are contained and non-overlapping. Physical terrain
 survey, Lost Cities placements and connected infrastructure use these records in
 Phase 4; country tests do not certify those future generation integrations.
 
-### Expanded Hunter careers, relationships and organizations — planned
+### Expanded Hunter careers, relationships and organizations — implemented candidate
 
-These later accepted additions remain planned. The baseline national records,
-public rank projection and retained native activities are foundations for them;
-they do not complete the full subphases, including 3.14 and 3.15.
+The 0.5 source extends the retained native systems with persistent life, civic,
+commerce and organization records. These subphases remain subject to exact-source
+verification and immutable release promotion; they are not physical city, building
+or transportation generation. Their accepted scope is unchanged below.
 
 | Subphase | Accepted scope |
 |---|---|

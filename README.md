@@ -1,12 +1,12 @@
 # Hunters & Gates
 
-The combined source candidate contains starter kits for all **74 requested families** (149 starters and 74 player-only Authorities), persistent world power settings, and the original Hunter Society integration baseline. See the [family table](docs/FAMILY_STATUS.md), [native combat contract](docs/NPC_COMBAT_INTEGRATION.md), and [baseline acceptance matrix](docs/PHASE3_ACCEPTANCE.md). The newly expanded **Phase 3.1–3.15 society roadmap remains planned**; completing the earlier baseline does not complete those additions.
+The **0.5.0-alpha.1 source candidate** implements the expanded **Phase 3.1–3.15 Hunter society** around the native Hunter Society population: careers and academies, relationships and families, licensing and investigations, guild succession and regional offices, markets and specialist services, public news and recorded achievements. It retains all **74 requested power families** (149 starters and 74 player-only Authorities). See the [society guide](docs/SOCIETY_GUIDE.md), [acceptance matrix](docs/PHASE3_ACCEPTANCE.md), [family table](docs/FAMILY_STATUS.md), and [native combat contract](docs/NPC_COMBAT_INTEGRATION.md).
 
-The repository's [manifest](manifest.json) and [lock](pack.lock.json) now pin the verified **0.4.0-alpha.1 starter-kit release** for managed installation. The Phase 3 society/settings/country integration in this draft candidate is additional development and requires its own exact-source tests and a later release promotion.
+The repository's [manifest](manifest.json) and [lock](pack.lock.json) now pin the verified **0.4.0-alpha.1 starter-kit release** for managed installation. The 0.5 society candidate has a distinct version and must pass its exact-source native and rendered-client gates before release promotion. The source version does not change the managed pack pin.
 
 ## Managed hunter powers alpha
 
-The gameplay addon source is in [`addon/`](addon/), on the combined **0.4 development** line for the exact
+The gameplay addon source is in [`addon/`](addon/), on the combined **0.5 development** line for the exact
 Minecraft / NeoForge / SLR versions below. It adds 74 saved awakening families and
 223 contributed skills through SLR's existing skill, mana and cooldown APIs.
 It includes an optional Epic Fight guard adapter and keeps native weapon movesets.
@@ -18,10 +18,10 @@ standalone animated FxUndertale Sans visuals, Quaternius Spirit Arsenal meshes,
 Kenney effects and licensed Wings art.
 [Research decisions](docs/ASSET_RESEARCH.md) record licenses and rejected sources.
 Native profile growth, mixed-squad power integration, registered-rank presentation
-and abstract country policies are implemented in the baseline candidate. The
-expanded careers, relationships, organizations and services in the later roadmap,
-plus broader family move sets, remain planned. Existing native Society behavior
-keeps its original owners.
+and abstract country policies are retained. The expanded society now adds functional
+careers, relationships, bounded family continuity, organizations and finite services.
+Existing native Society identities, AI, wallets and progression keep their original
+owners. Broader family move sets remain in the separate Phase 2.5 work.
 
 See [the alpha guide](docs/POWERS_ALPHA.md) for abilities, building, controls and
 the current testing boundary, [native integration notes](docs/SLR_INTEGRATION.md)

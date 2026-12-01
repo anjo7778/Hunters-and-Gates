@@ -1,0 +1,141 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.society.*;
+import com.huntersandgates.society.civic.CivicState;
+import com.huntersandgates.society.commerce.CommerceState;
+import com.huntersandgates.society.network.SocietyNetwork;
+import com.huntersandgates.society.network.SocietyView.*;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import io.netty.buffer.Unpooled;
+import java.util.UUID;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class NativeSocietyPortalGameTests {
+    @GameTest(template = "empty", batch = "society_portal", timeoutTicks = 60)
+    public static void publicPortalRedactsConcealedIdentityAndRejectsUnauthorizedPolicy(GameTestHelper helper) {
+        var data = SocietyServices.nativeData(helper.getLevel().getServer());
+        var carrier = (SocietyServicesCarrier) (Object) data;
+        var previous = carrier.hg$getServices(); var quarantine = carrier.hg$getQuarantinedServices();
+        var services = new SocietyServicesState();
+        UUID id = UUID.randomUUID();
+        var hunter = new SocietyHunterProfile(id, null, "Private portal identity", "C", "Fighter");
+        hunter.marketGold = 8675309; hunter.potential = 987654;
+        try (var actor = TestHunters.unawakened(helper)) {
+            carrier.hg$setServices(services); carrier.hg$setQuarantinedServices(null); data.putHunterProfile(hunter);
+            services.civic().observe(id, false, hunter.name, 0, "C", CivicState.LicenseStatus.ACTIVE, 0);
+            services.civic().conceal(id, true);
+            for (Page page : Page.values()) {
+                var reply = SocietyPortal.handle(actor.player, request(0, page, "read", ""));
+                helper.assertTrue(reply.healthy() && !reply.canEdit(), "Ordinary connections can read but cannot become world owners");
+                String serialized = reply.toString();
+                helper.assertTrue(!serialized.contains(hunter.name) && !serialized.contains(id.toString())
+                        && !serialized.contains("987654") && !serialized.contains("8675309"),
+                        "Public pages contain no concealed identity, hidden potential or private Hunter wallet");
+                var wire = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
+                try {
+                    var packet = new SocietyNetwork.Reply(1, reply); SocietyNetwork.Reply.CODEC.encode(wire, packet);
+                    helper.assertTrue(packet.equals(SocietyNetwork.Reply.CODEC.decode(wire)), "Actual portal page encodes with all action tooltips");
+                } finally { wire.release(); }
+            }
+            var denied = SocietyPortal.handle(actor.player, request(0, Page.SETTINGS, "careers_toggle", "life"));
+            helper.assertTrue(denied.status().equals("denied") && services.life().autonomousCareers()
+                    && services.policyRevision() == 0, "Forged owner action leaves all settings untouched");
+            services.advancePolicyRevision();
+            var stale = SocietyPortal.handle(actor.player, request(0, Page.SETTINGS, "relations_toggle", "life"));
+            helper.assertTrue(stale.status().equals("conflict") && services.life().relationshipsEnabled(),
+                    "Stale choices are rejected before an action can mutate the current world");
+        } finally {
+            data.allHunterProfiles().remove(hunter); carrier.hg$setServices(previous); carrier.hg$setQuarantinedServices(quarantine); data.setDirty();
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "society_portal", timeoutTicks = 40)
+    public static void quarantinedNativeServicesDenyActionsWithoutDiscardingOriginal(GameTestHelper helper) {
+        var data = SocietyServices.nativeData(helper.getLevel().getServer());
+        var carrier = (SocietyServicesCarrier) (Object) data;
+        var previous = carrier.hg$getServices(); var old = carrier.hg$getQuarantinedServices();
+        CompoundTag future = new CompoundTag(); future.putInt("schema", 999); future.putString("evidence", "retain");
+        try (var actor = TestHunters.unawakened(helper)) {
+            carrier.hg$setServices(null); carrier.hg$setQuarantinedServices(future.copy());
+            for (Page page : Page.values()) {
+                var denied = SocietyPortal.handle(actor.player, request(0, page, "auction_open", ""));
+                helper.assertTrue(!denied.healthy() && denied.status().equals("unavailable") && denied.rows().isEmpty(),
+                        "Unreadable native society records stop all page actions");
+            }
+            helper.assertTrue(carrier.hg$getServices() == null && future.equals(carrier.hg$getQuarantinedServices()),
+                    "UI access neither initializes a replacement record nor mutates the preserved future data");
+        } finally { carrier.hg$setServices(previous); carrier.hg$setQuarantinedServices(old); data.setDirty(); }
+        helper.succeed();
+    }
+
+    private static SocietyNetwork.Request request(long revision, Page page, String verb, String target) {
+        return new SocietyNetwork.Request(1, revision, page, 0, verb, target, "");
+    }
+
+    @GameTest(template = "empty", batch = "society_portal", timeoutTicks = 40)
+    public static void deadConnectionsCannotConsumeSavedItemEntitlements(GameTestHelper helper) {
+        var data = SocietyServices.nativeData(helper.getLevel().getServer());
+        var carrier = (SocietyServicesCarrier) (Object) data;
+        var previous = carrier.hg$getServices(); var quarantine = carrier.hg$getQuarantinedServices();
+        try (var buyer = TestHunters.awakened(helper)) {
+            var state = new SocietyServicesState(); carrier.hg$setServices(state); carrier.hg$setQuarantinedServices(null);
+            var original = new ItemStack(Items.DIAMOND_SWORD); original.setDamageValue(71);
+            buyer.player.setItemInHand(InteractionHand.MAIN_HAND, original.copy());
+            var opened = SocietyPortal.handle(buyer.player, new SocietyNetwork.Request(1, 0, Page.MARKET, 0, "auction_open", "", "1000"));
+            helper.assertTrue(opened.status().equals("applied"), "The original item enters native escrow");
+            var lot = state.commerce().lots().getFirst();
+            var cancelled = SocietyPortal.handle(buyer.player, request(0, Page.MARKET, "auction_cancel", lot.id.toString()));
+            helper.assertTrue(cancelled.status().equals("applied") && lot.status == CommerceState.LotStatus.STORED,
+                    "Cancelled auction retains one collectable item");
+            buyer.player.setHealth(0);
+            var denied = SocietyPortal.handle(buyer.player, request(0, Page.MARKET, "lot_claim", lot.id.toString()));
+            helper.assertTrue(denied.status().equals("denied") && lot.status == CommerceState.LotStatus.STORED
+                            && buyer.player.getInventory().countItem(Items.DIAMOND_SWORD) == 0,
+                    "A dead authenticated connection cannot consume escrow into its discarded inventory");
+            helper.assertTrue(SocietyPortal.handle(buyer.player, request(0, Page.MARKET, "read", "")).healthy(),
+                    "Dead connections can still inspect their retained records");
+            buyer.player.setHealth(20);
+            var claimed = SocietyPortal.handle(buyer.player, request(0, Page.MARKET, "lot_claim", lot.id.toString()));
+            helper.assertTrue(claimed.status().equals("applied") && lot.status == CommerceState.LotStatus.CLAIMED
+                            && buyer.player.getInventory().countItem(Items.DIAMOND_SWORD) == 1
+                            && buyer.player.getInventory().items.stream().anyMatch(item -> ItemStack.matches(item, original)),
+                    "A living connection later collects the exact original item once");
+        } finally { carrier.hg$setServices(previous); carrier.hg$setQuarantinedServices(quarantine); data.setDirty(); }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "society_portal", timeoutTicks = 40)
+    public static void serviceQuotesDoNotChargeUntilAcceptedAndCannotBeReplayed(GameTestHelper helper) {
+        var data = SocietyServices.nativeData(helper.getLevel().getServer());
+        var carrier = (SocietyServicesCarrier) (Object) data;
+        var previous = carrier.hg$getServices(); var quarantine = carrier.hg$getQuarantinedServices();
+        try (var buyer = TestHunters.awakened(helper); var stranger = TestHunters.awakened(helper)) {
+            carrier.hg$setServices(new SocietyServicesState()); carrier.hg$setQuarantinedServices(null);
+            buyer.state().golds = 1000; stranger.state().golds = 1000;
+            var quoted = SocietyPortal.handle(buyer.player, request(0, Page.SERVICES, "insurance", "insurance"));
+            var offer = quoted.rows().stream().filter(row -> row.actions().stream().anyMatch(a -> a.verb().equals("accept_offer"))).findFirst().orElseThrow();
+            helper.assertTrue(quoted.status().equals("applied") && offer.title().contains("350 gold") && buyer.state().golds == 1000,
+                    "Reviewing a real service exposes the exact price without spending gold");
+            var impersonation = SocietyPortal.handle(stranger.player, request(0, Page.SERVICES, "accept_offer", offer.id()));
+            helper.assertTrue(impersonation.status().equals("denied") && stranger.state().golds == 1000,
+                    "Another connection cannot accept a customer's quote");
+            var accepted = SocietyPortal.handle(buyer.player, request(0, Page.SERVICES, "accept_offer", offer.id()));
+            var repeated = SocietyPortal.handle(buyer.player, request(0, Page.SERVICES, "accept_offer", offer.id()));
+            helper.assertTrue(accepted.status().equals("applied") && repeated.status().equals("denied")
+                            && buyer.state().golds == 650 && carrier.hg$getServices().commerce().contracts().size() == 1,
+                    "One acceptance pays one quoted premium; replay never creates another charge or contract");
+        } finally { carrier.hg$setServices(previous); carrier.hg$setQuarantinedServices(quarantine); data.setDirty(); }
+        helper.succeed();
+    }
+}

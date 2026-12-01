@@ -1,0 +1,528 @@
+package com.huntersandgates.society.civic;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.huntersandgates.country.CountryModel;
+import com.huntersandgates.country.CountryState;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.UUID;
+
+/** Public civil records around native identities. This ledger never owns strength, money, equipment or XP. */
+public final class CivicState {
+    public static final int MAX_PEOPLE = 16_384, MAX_EVENTS = 8192, MAX_CASES = 2048, MAX_NEWS = 512;
+    public static final int MAX_BYTES = 64 * 1024 * 1024;
+    static final Gson JSON = new GsonBuilder().disableHtmlEscaping().serializeNulls().create();
+    public enum LicenseStatus { UNREGISTERED, ACTIVE, SUSPENDED, RETIRED, DECEASED }
+    public enum PublicUse { ALLOWED, LICENSED, EMERGENCY_ONLY }
+    public enum Offense { ASSAULT, KILLING, PROPERTY_DAMAGE, UNLICENSED_POWER, THEFT, BRIBERY }
+    public enum CaseStatus { REPORTED, INVESTIGATING, WARRANT, DISMISSED, RESOLVED, EXPIRED }
+    public enum Source { REPORT, WITNESS, VERIFIED }
+    public enum Topic { REGISTRATION, REASSESSMENT, RAID_SUCCESS, RAID_FAILURE, RESCUE, DISCOVERY,
+        RETIREMENT, MEMORIAL, MIGRATION, GUILD_LEADERSHIP, WARRANT, CASE_RESOLVED, COUNCIL, COMPETITION }
+    public enum Department { REGISTRATION, EVALUATION, RESEARCH, GATES, INVESTIGATIONS,
+        EMERGENCY_RESPONSE, MEDICAL, TRAINING, INTELLIGENCE }
+
+    public record Law(int country, boolean requireLicense, boolean recognizeNeutral, PublicUse publicUse,
+                      boolean protectProperty, boolean enforceWarrants) {
+        public Law { validCountry(country); Objects.requireNonNull(publicUse); }
+        public static Law defaults(int country) { return new Law(country, false, true, PublicUse.ALLOWED, true, true); }
+    }
+    public record Registration(UUID id, boolean player, String name, int country, String rank,
+                               LicenseStatus status, boolean concealed, long registeredCycle,
+                               long evaluatedCycle, long raids, long rescues, long discoveries,
+                               long lastObservedCycle) {
+        public Registration {
+            Objects.requireNonNull(id); name = text(name, 80); validCountry(country); rank = validRank(rank);
+            Objects.requireNonNull(status);
+            if (registeredCycle < 0 || evaluatedCycle < registeredCycle || raids < 0 || rescues < 0
+                    || discoveries < 0 || lastObservedCycle < registeredCycle) invalid("Invalid registration");
+        }
+        Registration observed(String nextName, int nextCountry, String nextRank, LicenseStatus nextStatus, long cycle) {
+            return new Registration(id, player, nextName, nextCountry, nextRank, nextStatus, concealed,
+                    registeredCycle, rank.equals(nextRank) ? evaluatedCycle : cycle, raids, rescues, discoveries, cycle);
+        }
+        Registration conceal(boolean value) { return new Registration(id, player, name, country, rank, status,
+                value, registeredCycle, evaluatedCycle, raids, rescues, discoveries, lastObservedCycle); }
+        Registration achievement(Topic kind) { return new Registration(id, player, name, country, rank, status,
+                concealed, registeredCycle, evaluatedCycle,
+                kind == Topic.RAID_SUCCESS ? Math.addExact(raids, 1) : raids,
+                kind == Topic.RESCUE ? Math.addExact(rescues, 1) : rescues,
+                kind == Topic.DISCOVERY ? Math.addExact(discoveries, 1) : discoveries, lastObservedCycle); }
+    }
+    /** Evidence identifies an observation. It contains no ability, hidden potential, System or private stat fields. */
+    public record Evidence(UUID witness, Source source, long cycle) {
+        public Evidence { Objects.requireNonNull(witness); Objects.requireNonNull(source); if (cycle < 0) invalid("Invalid evidence time"); }
+    }
+    public record Investigation(UUID id, UUID subject, int country, Offense offense, long openedCycle,
+                                long reviewedCycle, CaseStatus status, UUID investigator,
+                                List<Evidence> evidence, long warrantUntil) {
+        public Investigation {
+            Objects.requireNonNull(id); Objects.requireNonNull(subject); validCountry(country);
+            Objects.requireNonNull(offense); Objects.requireNonNull(status); evidence = List.copyOf(evidence);
+            if (openedCycle < 0 || reviewedCycle < -1 || evidence.isEmpty() || evidence.size() > 16
+                    || warrantUntil < -1 || (status == CaseStatus.WARRANT && warrantUntil < openedCycle)) invalid("Invalid investigation");
+            Set<UUID> witnesses = new LinkedHashSet<>();
+            for (Evidence item : evidence) if (item.witness().equals(subject) || item.cycle() < openedCycle
+                    || !witnesses.add(item.witness())) invalid("Invalid or duplicate witness");
+            if(status==CaseStatus.WARRANT&&(investigator==null||reviewedCycle<openedCycle
+                    ||evidence.stream().noneMatch(e->e.source()==Source.VERIFIED)
+                    &&evidence.stream().filter(e->e.source()==Source.WITNESS).count()<2))invalid("Unsupported civil warrant");
+        }
+        boolean supported() { return evidence.stream().anyMatch(e -> e.source() == Source.VERIFIED)
+                || evidence.stream().filter(e -> e.source() == Source.WITNESS).count() >= 2; }
+        boolean terminal() { return status == CaseStatus.DISMISSED || status == CaseStatus.RESOLVED || status == CaseStatus.EXPIRED; }
+    }
+    public record News(UUID id, Topic topic, UUID subject, int country, long cycle, String name, String detail,
+                       boolean anonymous, boolean verified) {
+        public News {
+            Objects.requireNonNull(id); Objects.requireNonNull(topic); Objects.requireNonNull(subject);
+            validCountry(country); name = text(name, 80); detail = text(detail, 160);
+            if (cycle < 0) invalid("Invalid news time");
+        }
+    }
+    public record Office(int country, Department department, List<UUID> staff, long lastWorkedCycle, long completedCases) {
+        public Office {
+            validCountry(country); Objects.requireNonNull(department); staff = List.copyOf(staff);
+            if (staff.size() > 4 || new LinkedHashSet<>(staff).size() != staff.size()
+                    || lastWorkedCycle < -1 || completedCases < 0) invalid("Invalid Association office");
+        }
+    }
+    public record Recognition(int issuer, int destination, boolean recognized) {
+        public Recognition { validCountry(issuer); validCountry(destination); if (issuer == destination) invalid("Domestic license is already recognized"); }
+    }
+    public record Memorial(UUID subject, String name, int country, long cycle, long rescues, long raids) {
+        public Memorial { Objects.requireNonNull(subject); name = text(name, 80); validCountry(country);
+            if (cycle < 0 || rescues < 0 || raids < 0) invalid("Invalid memorial"); }
+    }
+    public record EventReceipt(UUID id, long cycle) {
+        public EventReceipt { Objects.requireNonNull(id); if (cycle < 0) invalid("Invalid receipt"); }
+    }
+    public record Council(int country, List<UUID> members, long electedCycle) {
+        public Council { validCountry(country); members = List.copyOf(members);
+            if (members.size() > 5 || new LinkedHashSet<>(members).size() != members.size()
+                    || electedCycle < 0) invalid("Invalid council"); }
+    }
+    public record CouncilDirective(int country, long cycle, UUID caseId, List<UUID> voters) {
+        public CouncilDirective {
+            validCountry(country); Objects.requireNonNull(caseId); voters = List.copyOf(voters);
+            if (cycle < 0 || voters.size() < 2 || voters.size() > 5 || new LinkedHashSet<>(voters).size() != voters.size()) invalid("Invalid council directive");
+        }
+    }
+    public record PublicProfile(UUID id, String name, int country, String rank, LicenseStatus license,
+                                String title, long raids, long rescues, long discoveries) {}
+    public record Permit(boolean allowed, String reason) {
+        public static Permit allow() { return new Permit(true, "Association authorization accepted."); }
+        public static Permit deny(String reason) { return new Permit(false, reason); }
+    }
+    record Saved(int schema, long revision, int crimeIntensity, List<Law> laws, List<Registration> people,
+                 List<Recognition> recognitions, List<Investigation> cases, List<News> news, List<Office> offices,
+                 List<Memorial> memorials, List<Council> councils, List<EventReceipt> events, long eventFloor,
+                 long completedCycle, long workCycle, List<UUID> pending, int cursor, int untrackedPopulation, CivicCrimeState.Saved underground,
+                 CivicContractsState.Saved contracts, List<CouncilDirective> directives, CivicCompetitionState.Saved competitions) {}
+
+    private final Map<Integer, Law> laws = new LinkedHashMap<>();
+    private final Map<UUID, Registration> people = new LinkedHashMap<>();
+    private final Map<Integer, Recognition> recognition = new LinkedHashMap<>();
+    private final Map<UUID, Investigation> cases = new LinkedHashMap<>();
+    private final Map<Integer, Office> offices = new LinkedHashMap<>();
+    private final Map<UUID, Memorial> memorials = new LinkedHashMap<>();
+    private final Map<Integer, Council> councils = new LinkedHashMap<>();
+    private final Map<Integer, CouncilDirective> directives = new LinkedHashMap<>();
+    private final Map<UUID, EventReceipt> events = new LinkedHashMap<>();
+    private final List<News> news = new ArrayList<>();
+    private long revision, changes, eventFloor = -1, completedCycle = -1, workCycle = -1;
+    private int crimeIntensity, cursor, untrackedPopulation;
+    private List<UUID> pending = List.of();
+    private CivicCrimeState underground = new CivicCrimeState();
+    private CivicContractsState contracts = new CivicContractsState();
+    private CivicCompetitionState competitions = new CivicCompetitionState();
+
+    public long changes() { return changes + underground.changes() + contracts.changes() + competitions.changes(); }
+    /** Conservative UTF-8 proof for every logical cap together, including six-byte JSON escapes per UTF-16 character. */
+    public static long maximumValidJsonBytes() {
+        // Each ceiling includes the exact field names, maximum scalar widths, nested records and one separating comma.
+        // Full names, histories and tombstones may coexist; none of these collections is assumed sparse.
+        long civil=32L*140+MAX_PEOPLE*826L+992L*50+MAX_CASES*1918L+MAX_NEWS*1660L
+                +32L*Department.values().length*290+MAX_PEOPLE*640L+32L*257+MAX_EVENTS*74L+MAX_PEOPLE*39L;
+        long privateRecords=CivicCrimeState.MAX_CELLS*434L+CivicCrimeState.MAX_TRANSFERS*350L+CivicCrimeState.MAX_DOSSIERS*1202L;
+        long contracts=CivicContractsState.MAX_BOUNTIES*303L+CivicContractsState.MAX_BRIBES*574L+32L*297;
+        long competitions=CivicCompetitionState.MAX_CHALLENGES*524L+MAX_PEOPLE*73L;
+        return civil+privateRecords+contracts+competitions+4096; // root and nested wrapper fields, delimiters and scalar checkpoints
+    }
+    public CivicCrimeState underground() { return underground; }
+    public CivicContractsState contracts() { return contracts; }
+    public CivicCompetitionState competitions() { return competitions; }
+    public boolean competitions(long expectedRevision,boolean enabled) {
+        if(expectedRevision!=revision)throw new IllegalStateException("Society policy changed. Refresh before applying.");
+        if(competitions.enabled()==enabled)return false;long next=Math.addExact(revision,1);
+        competitions.enabled(enabled);revision=next;changes++;return true;
+    }
+    public long revision() { return revision; }
+    public int crimeIntensity() { return crimeIntensity; }
+    public long completedCycle() { return completedCycle; }
+    public long workCycle() { return workCycle; }
+    public int pendingCount() { return pending.size() - cursor; }
+    /** Native identities omitted from the latest pass because retained records already occupy the bounded registry. */
+    public int untrackedPopulation() { return untrackedPopulation; }
+    public boolean canObserve(UUID id) { return people.containsKey(id) || people.size() < MAX_PEOPLE; }
+    public Registration registration(UUID id) { return people.get(id); }
+    public Investigation investigation(UUID id) { return cases.get(id); }
+    public List<Registration> registrations() { return List.copyOf(people.values()); }
+    public List<Investigation> investigations() { return List.copyOf(cases.values()); }
+    public List<Office> offices() { return List.copyOf(offices.values()); }
+    public List<Memorial> memorials() { return List.copyOf(memorials.values()); }
+    public List<Council> councils() { return List.copyOf(councils.values()); }
+    public List<CouncilDirective> directives() { return List.copyOf(directives.values()); }
+    public List<News> news() { return List.copyOf(news); }
+    public List<Law> laws() { return List.copyOf(laws.values()); }
+    public List<Recognition> recognitions() { return List.copyOf(recognition.values()); }
+    public Law law(int country) { validCountry(country); return laws.getOrDefault(country, Law.defaults(country)); }
+
+    public void ensureCountry(int country) {
+        validCountry(country);
+        if (laws.putIfAbsent(country, Law.defaults(country)) == null) changes++;
+        for (Department department : Department.values()) {
+            int key = officeKey(country, department);
+            if (offices.putIfAbsent(key, new Office(country, department, List.of(), -1, 0)) == null) changes++;
+        }
+    }
+    public boolean configure(long expectedRevision, int intensity, Law policy) {
+        if (expectedRevision != revision) throw new IllegalStateException("Society policy changed. Refresh before applying.");
+        if (intensity < 0 || intensity > 3) invalid("Crime intensity must be 0–3");
+        Objects.requireNonNull(policy); ensureCountry(policy.country());
+        if (intensity == crimeIntensity && law(policy.country()).equals(policy)) return false;
+        long nextRevision = Math.addExact(revision, 1);
+        crimeIntensity = intensity; laws.put(policy.country(), policy); revision = nextRevision; changes++; return true;
+    }
+    public boolean recognize(long expectedRevision, int issuer, int destination, boolean recognized) {
+        if (expectedRevision != revision) throw new IllegalStateException("Society policy changed. Refresh before applying.");
+        Recognition next = new Recognition(issuer, destination, recognized); int key = issuer * 32 + destination;
+        if (next.equals(recognition.get(key))) return false;
+        long nextRevision = Math.addExact(revision, 1); recognition.put(key, next); revision = nextRevision; changes++; return true;
+    }
+    public Registration observe(UUID id, boolean player, String name, int country, String registeredRank,
+                                LicenseStatus status, long cycle) {
+        Objects.requireNonNull(id); if (cycle < 0) invalid("Invalid observation cycle"); validCountry(country);
+        Registration existing = people.get(id);
+        // A full extension must never crash the native owner's tick or evict an established identity.
+        if (existing == null && people.size() >= MAX_PEOPLE) return null;
+        ensureCountry(country);
+        if (existing == null) {
+            Registration added = new Registration(id, player, name, country, registeredRank, status, false, cycle, cycle, 0, 0, 0, cycle);
+            people.put(id, added); changes++; return added;
+        }
+        if (existing.player() != player) invalid("Registered identity kind cannot change");
+        if (cycle < existing.lastObservedCycle()) return existing;
+        Registration next = existing.observed(name, country, registeredRank, status, cycle);
+        if (next.equals(existing)) return existing;
+        people.put(id, next); changes++;
+        if(existing.country()!=country||status!=LicenseStatus.ACTIVE)removeStaff(id);
+        // Initial enrollment does not manufacture historical activities or deaths.
+        if (!existing.rank().equals(next.rank())) publish(derived(id, "evaluation", cycle), Topic.REASSESSMENT, id, country, cycle, "Registered rank " + next.rank(), true);
+        if (existing.country() != country) publish(derived(id, "migration", cycle), Topic.MIGRATION, id, country, cycle, "Residence registered with this Association.", true);
+        if (existing.status() != status && status == LicenseStatus.RETIRED)
+            publish(derived(id, "retirement", cycle), Topic.RETIREMENT, id, country, cycle, "Retired from active Hunter duties.", true);
+        if (existing.status() != status && status == LicenseStatus.DECEASED) {
+            memorials.put(id, new Memorial(id, next.concealed() ? "Anonymous Hunter" : next.name(), country, cycle, next.rescues(), next.raids()));
+            publish(derived(id, "memorial", cycle), Topic.MEMORIAL, id, country, cycle, "Recorded deceased; achievements preserved.", true);
+        }
+        return next;
+    }
+    public boolean conceal(UUID id, boolean value) {
+        Registration current = people.get(id); if (current == null || current.concealed() == value) return false;
+        people.put(id, current.conceal(value)); changes++; return true;
+    }
+    public boolean licenseRecognized(int issuer, int destination, CountryState countries) {
+        validCountry(issuer); validCountry(destination); if (issuer == destination) return true;
+        if (countries == null || issuer >= countries.config().countryCount() || destination >= countries.config().countryCount()) return false;
+        if (countries.relation(issuer, destination) == CountryModel.Relation.CLOSED) return false;
+        Recognition explicit = recognition.get(issuer * 32 + destination);
+        if (explicit != null) return explicit.recognized();
+        return countries.relation(issuer, destination) == CountryModel.Relation.COOPERATIVE || law(destination).recognizeNeutral();
+    }
+    /** A legal permit never bypasses native rank, composition, resource, gate ownership or entry checks. */
+    public Permit authorize(UUID id, int destination, CountryState countries, boolean emergency, long cycle) {
+        validCountry(destination); Law policy = law(destination); Registration person = people.get(id);
+        if (person == null) return policy.requireLicense() ? Permit.deny("Register with the Hunter Association before entering this country's Gates.") : Permit.allow();
+        if (person.status() == LicenseStatus.DECEASED || person.status() == LicenseStatus.RETIRED)
+            return Permit.deny("This Hunter is not registered for active duty.");
+        if (person.status() == LicenseStatus.SUSPENDED) return Permit.deny("This Hunter's license is suspended.");
+        if (crimeIntensity > 0 && policy.enforceWarrants() && wanted(id, destination, countries, cycle))
+            return Permit.deny("An active recognized warrant prevents new Gate authorization.");
+        CountryState.Citizen citizen = countries == null ? null : countries.citizen(id);
+        if (citizen != null && !countries.canEnter(citizen, destination, emergency)) return Permit.deny("This country's border policy does not permit entry.");
+        if (emergency && citizen != null && countries.canEnter(citizen, destination, true)) return Permit.allow();
+        if (policy.requireLicense() && person.status() == LicenseStatus.UNREGISTERED)
+            return Permit.deny("Register with the Hunter Association before entering this country's Gates.");
+        if (policy.requireLicense() && !licenseRecognized(person.country(), destination, countries))
+            return Permit.deny("This country's Association does not recognize the issuing license.");
+        return Permit.allow();
+    }
+    public boolean wanted(UUID subject, int country, CountryState countries, long cycle) {
+        return cases.values().stream().anyMatch(value -> value.subject().equals(subject) && value.status() == CaseStatus.WARRANT
+                && value.warrantUntil() >= cycle && (value.country() == country || licenseRecognized(value.country(), country, countries)));
+    }
+    public boolean publicUseAllowed(UUID subject, int country, boolean emergency) {
+        Law policy = law(country);
+        return switch (policy.publicUse()) {
+            case ALLOWED -> true;
+            case EMERGENCY_ONLY -> emergency;
+            case LICENSED -> emergency || people.containsKey(subject) && people.get(subject).status() == LicenseStatus.ACTIVE;
+        };
+    }
+    /** Caller must supply an actual observed event. Reports alone can never produce a warrant. */
+    public boolean report(UUID eventId, UUID subject, int country, Offense offense, UUID witness, Source source, long cycle) {
+        Objects.requireNonNull(eventId); Objects.requireNonNull(subject); Objects.requireNonNull(offense);
+        if (crimeIntensity == 0 || !people.containsKey(subject) || cycle <= eventFloor || subject.equals(witness)) return false;
+        if (offense == Offense.PROPERTY_DAMAGE && !law(country).protectProperty()) return false;
+        Investigation current = cases.get(eventId); Evidence evidence = new Evidence(witness, source, cycle);
+        if (current != null) {
+            if (!current.subject().equals(subject) || current.country() != country || current.offense() != offense
+                    || current.terminal() || current.evidence().size() >= 16) return false;
+            var observations = new ArrayList<>(current.evidence());
+            int duplicate = -1;
+            for (int i = 0; i < observations.size(); i++) if (observations.get(i).witness().equals(witness)) duplicate = i;
+            if (duplicate >= 0) {
+                if (observations.get(duplicate).source().ordinal() >= source.ordinal()) return false;
+                observations.set(duplicate, evidence);
+            } else observations.add(evidence);
+            cases.put(eventId, new Investigation(current.id(), subject, country, offense, current.openedCycle(),
+                    current.reviewedCycle(), current.status(), current.investigator(), observations, current.warrantUntil()));
+            changes++; return true;
+        }
+        UUID oldestClosed = null;
+        if (cases.size() >= MAX_CASES) {
+            oldestClosed = cases.values().stream().filter(Investigation::terminal).min(Comparator.comparingLong(Investigation::openedCycle))
+                    .map(Investigation::id).orElse(null);
+            if (oldestClosed == null) return false;
+        }
+        if (!receipt(eventId, cycle)) return false;
+        if (oldestClosed != null) cases.remove(oldestClosed);
+        cases.put(eventId, new Investigation(eventId, subject, country, offense, cycle, -1, CaseStatus.REPORTED, null, List.of(evidence), -1));
+        changes++; return true;
+    }
+    public boolean assignStaff(int country, Department department, UUID hunter) {
+        ensureCountry(country); Registration person = people.get(hunter);
+        if (person == null || person.player() || person.country() != country || person.status() != LicenseStatus.ACTIVE) return false;
+        int key = officeKey(country, department); Office office = offices.get(key);
+        if (office.staff().contains(hunter) || office.staff().size() >= 4) return false;
+        List<UUID> staff = new ArrayList<>(office.staff()); staff.add(hunter);
+        offices.put(key, new Office(country, department, staff, office.lastWorkedCycle(), office.completedCases())); changes++; return true;
+    }
+    public void removeStaff(UUID hunter) {
+        for (var entry : offices.entrySet()) if (entry.getValue().staff().contains(hunter)) {
+            Office old = entry.getValue(); var staff = new ArrayList<>(old.staff()); staff.remove(hunter);
+            entry.setValue(new Office(old.country(), old.department(), staff, old.lastWorkedCycle(), old.completedCases())); changes++;
+        }
+    }
+    /** At most one actual case per available office worker and committed day. No synthetic crime generation. */
+    public int investigate(long cycle, Set<UUID> availableStaff, int budget) {
+        if (crimeIntensity == 0 || cycle < 0 || budget < 1) return 0;
+        int used = 0;
+        for (var officeEntry : offices.entrySet()) {
+            Office office = officeEntry.getValue();
+            if (office.department() != Department.INVESTIGATIONS || office.lastWorkedCycle() >= cycle) continue;
+            long completed = office.completedCases(); boolean worked = false;
+            for (UUID investigator : office.staff()) {
+                if (used >= budget) break;
+                Registration officer = people.get(investigator);
+                if (!availableStaff.contains(investigator) || officer == null || officer.status() != LicenseStatus.ACTIVE) continue;
+                CouncilDirective directive = directives.get(office.country());
+                UUID priority = directive != null && directive.cycle() == cycle ? directive.caseId() : null;
+                Investigation pending = cases.values().stream().filter(c -> c.country() == office.country() && !c.terminal()
+                        && c.status() != CaseStatus.WARRANT && c.openedCycle() < cycle && c.reviewedCycle() < cycle
+                        && !c.subject().equals(investigator)).min(Comparator.comparingInt(c -> c.id().equals(priority) ? 0 : 1)).orElse(null);
+                if (pending == null) break;
+                CaseStatus next = pending.supported() ? CaseStatus.WARRANT
+                        : cycle - pending.openedCycle() >= 7 ? CaseStatus.DISMISSED : CaseStatus.INVESTIGATING;
+                long until = next == CaseStatus.WARRANT ? addCycle(cycle, 30) : -1;
+                cases.put(pending.id(), new Investigation(pending.id(), pending.subject(), pending.country(), pending.offense(),
+                        pending.openedCycle(), cycle, next, investigator, pending.evidence(), until));
+                if (next == CaseStatus.WARRANT) publish(derived(pending.id(), "warrant", cycle), Topic.WARRANT,
+                        pending.subject(), pending.country(), cycle, "Association warrant: " + pending.offense().name().toLowerCase().replace('_', ' '), true);
+                if (next == CaseStatus.WARRANT || next == CaseStatus.DISMISSED) completed = Math.addExact(completed, 1);
+                used++; worked = true; changes++;
+            }
+            if (worked) { officeEntry.setValue(new Office(office.country(), office.department(), office.staff(), cycle, completed)); changes++; }
+            if (used >= budget) break;
+        }
+        for (var entry : cases.entrySet()) {
+            Investigation current = entry.getValue();
+            if (current.status() == CaseStatus.WARRANT && current.warrantUntil() < cycle) {
+                entry.setValue(new Investigation(current.id(), current.subject(), current.country(), current.offense(),
+                        current.openedCycle(), cycle, CaseStatus.EXPIRED, current.investigator(), current.evidence(), current.warrantUntil())); changes++;
+            }
+        }
+        return used;
+    }
+    public boolean resolve(UUID caseId, boolean exonerated, long cycle) {
+        Investigation current = cases.get(caseId); if (current == null || current.terminal() || cycle < current.openedCycle()) return false;
+        CaseStatus next = exonerated ? CaseStatus.DISMISSED : CaseStatus.RESOLVED;
+        cases.put(caseId, new Investigation(current.id(), current.subject(), current.country(), current.offense(),
+                current.openedCycle(), cycle, next, current.investigator(), current.evidence(), current.warrantUntil()));
+        publish(derived(caseId, "resolved", cycle), Topic.CASE_RESOLVED, current.subject(), current.country(), cycle,
+                exonerated ? "Case dismissed after review." : "Case resolved by the Association.", true); changes++; return true;
+    }
+    /** An exposed, actually paid cover-up can be reopened without deleting the original evidence or event identity. */
+    public boolean reopen(UUID caseId, long cycle) {
+        Investigation current = cases.get(caseId);
+        if (current == null || !current.terminal() || cycle < current.openedCycle()) return false;
+        cases.put(caseId,new Investigation(current.id(),current.subject(),current.country(),current.offense(),current.openedCycle(),
+                -1,CaseStatus.REPORTED,null,current.evidence(),-1)); changes++; return true;
+    }
+    public boolean achievement(UUID event, UUID subject, int country, Topic topic, long cycle, boolean disclosed) {
+        if (!Set.of(Topic.RAID_SUCCESS, Topic.RAID_FAILURE, Topic.RESCUE, Topic.DISCOVERY).contains(topic)) invalid("Not an achievement event");
+        Registration current = people.get(subject); if (current == null) return false;
+        Registration next = disclosed ? current.achievement(topic) : current;
+        validCountry(country);
+        if (!receipt(event, cycle)) return false;
+        if (disclosed) {
+            people.put(subject, next);
+            Memorial memorial=memorials.get(subject);
+            if(memorial!=null)memorials.put(subject,new Memorial(subject,memorial.name(),memorial.country(),memorial.cycle(),next.rescues(),next.raids()));
+            appendNews(new News(event, topic, subject, country, cycle, current.concealed() ? "Anonymous Hunter" : current.name(),
+                    switch (topic) { case RAID_SUCCESS -> "Completed a recorded raid."; case RAID_FAILURE -> "Reported an unsuccessful raid.";
+                        case RESCUE -> "Completed a recorded rescue."; default -> "Disclosed a verified discovery."; }, current.concealed(), true));
+        }
+        changes++; return true;
+    }
+    public boolean publish(UUID event, Topic topic, UUID subject, int country, long cycle, String publicDetail, boolean verified) {
+        Registration person = people.get(subject); if (person == null) return false;
+        String name = person.concealed() ? "Anonymous Hunter" : person.name();
+        News item = new News(event, topic, subject, country, cycle, name, publicDetail, person.concealed(), verified);
+        if (!receipt(event, cycle)) return false;
+        appendNews(item); return true;
+    }
+    public boolean publishOrganization(UUID event, Topic topic, UUID organization, String name, int country, long cycle, String detail) {
+        if (!Set.of(Topic.RAID_SUCCESS, Topic.RAID_FAILURE, Topic.RESCUE, Topic.GUILD_LEADERSHIP).contains(topic)) invalid("Invalid organization report");
+        News item = new News(event, topic, organization, country, cycle, name, detail, false, true);
+        if (!receipt(event, cycle)) return false; appendNews(item); return true;
+    }
+    private void appendNews(News item) { news.add(item); while (news.size() > MAX_NEWS) news.removeFirst(); changes++; }
+    public List<PublicProfile> publicProfiles(int country, int limit) {
+        if (limit < 0 || limit > 256) invalid("Invalid roster limit");
+        return people.values().stream().filter(p -> country < 0 || p.country() == country).filter(p -> !p.concealed() && p.status() != LicenseStatus.UNREGISTERED)
+                .sorted(Comparator.comparingLong(Registration::rescues).reversed().thenComparing(Registration::name).thenComparing(Registration::id))
+                .limit(limit).map(p -> new PublicProfile(p.id(), p.name(), p.country(), p.rank(), p.status(), title(p), p.raids(), p.rescues(), p.discoveries())).toList();
+    }
+    public String title(Registration person) { return person.rescues() >= 10 ? "Rescue Vanguard" : competitions.wins(person.id()) >= 3 ? "Raid Circuit Champion"
+            : competitions.wins(person.id()) > 0 ? "Raid Circuit Winner" : person.discoveries() >= 3 ? "Verified Explorer"
+            : person.raids() >= 25 ? "Veteran Hunter" : person.status() == LicenseStatus.RETIRED ? "Retired Hunter" : "Registered Hunter"; }
+    public boolean electCouncil(int country, List<UUID> eligibleCandidates, long cycle) {
+        validCountry(country); if (cycle < 0) invalid("Invalid council cycle");
+        List<UUID> members = eligibleCandidates.stream().distinct().filter(id -> {
+            Registration p = people.get(id); return p != null && !p.player() && p.country() == country && !p.concealed()
+                    && p.status() == LicenseStatus.ACTIVE && rankIndex(p.rank()) >= 5;
+        }).limit(5).toList();
+        Council previous = councils.get(country);
+        if (previous != null && (cycle < previous.electedCycle() || previous.members().equals(members))) return false;
+        councils.put(country, new Council(country, members, cycle)); changes++; return true;
+    }
+    /** Councils allocate one existing investigation slot to serious actual reported harm; laws and budgets are unchanged. */
+    public boolean deliberate(int country, Set<UUID> availableCouncil, Set<UUID> availableStaff, long cycle) {
+        if (crimeIntensity == 0 || cycle < 0) return false;
+        Council council = councils.get(country); CouncilDirective previous = directives.get(country);
+        Office office = offices.get(officeKey(country,Department.INVESTIGATIONS));
+        if (council == null || office == null || previous != null && previous.cycle() >= cycle
+                || office.staff().stream().noneMatch(availableStaff::contains)) return false;
+        var pending = cases.values().stream().filter(c -> c.country() == country && !c.terminal() && c.status() != CaseStatus.WARRANT
+                && c.openedCycle() < cycle && c.reviewedCycle() < cycle)
+                .min(Comparator.comparingInt((Investigation c) -> switch (c.offense()) {
+                    case KILLING -> 0; case BRIBERY -> 1; case ASSAULT -> 2; case THEFT -> 3; case PROPERTY_DAMAGE -> 4; default -> 5;
+                }).thenComparingLong(Investigation::openedCycle)).orElse(null);
+        if (pending == null) return false;
+        List<UUID> voters = council.members().stream().filter(availableCouncil::contains).filter(id -> !id.equals(pending.subject())).toList();
+        if (voters.size() < 2) return false;
+        directives.put(country,new CouncilDirective(country,cycle,pending.id(),voters)); changes++; return true;
+    }
+    public boolean beginCycle(long cycle, List<UUID> currentIds) {
+        if (cycle < 0 || workCycle >= 0 || cycle <= completedCycle) return false;
+        // Existing native history is adopted once; missed wall time never becomes new society events.
+        List<UUID> ids = currentIds.stream().filter(Objects::nonNull).distinct()
+                .sorted(Comparator.comparing((UUID id) -> !people.containsKey(id)).thenComparing(Comparator.naturalOrder())).toList();
+        int known = (int) ids.stream().filter(people::containsKey).count();
+        int admitted = Math.min(ids.size() - known, MAX_PEOPLE - people.size());
+        untrackedPopulation = ids.size() - known - admitted;
+        pending = List.copyOf(ids.subList(0, known + admitted)); cursor = 0; workCycle = cycle; changes++; return true;
+    }
+    public UUID nextPending() { return cursor < pending.size() ? pending.get(cursor) : null; }
+    public void consumed() {
+        if (cursor >= pending.size()) invalid("No pending society observation");
+        // A real player registration may fill the last slot after the pass was checkpointed.
+        if (!people.containsKey(pending.get(cursor)) && people.size() >= MAX_PEOPLE && untrackedPopulation < Integer.MAX_VALUE)
+            untrackedPopulation++;
+        cursor++; changes++;
+    }
+    public boolean finishCycle() {
+        if (workCycle < 0 || cursor < pending.size()) return false;
+        completedCycle = workCycle; workCycle = -1; pending = List.of(); cursor = 0; changes++; return true;
+    }
+    private boolean receipt(UUID id, long cycle) {
+        Objects.requireNonNull(id); if (cycle < 0) invalid("Invalid event time");
+        if (cycle <= eventFloor || events.containsKey(id)) return false;
+        if (events.size() >= MAX_EVENTS) {
+            long oldest = events.values().stream().mapToLong(EventReceipt::cycle).min().orElseThrow();
+            if (oldest >= cycle) return false;
+            eventFloor = Math.max(eventFloor, oldest); events.values().removeIf(event -> event.cycle() <= eventFloor);
+        }
+        events.put(id, new EventReceipt(id, cycle)); changes++; return true;
+    }
+    public String toJson() {
+        String json = JSON.toJson(new Saved(1, revision, crimeIntensity, List.copyOf(laws.values()), List.copyOf(people.values()),
+                List.copyOf(recognition.values()), List.copyOf(cases.values()), List.copyOf(news), List.copyOf(offices.values()),
+                List.copyOf(memorials.values()), List.copyOf(councils.values()), List.copyOf(events.values()), eventFloor,
+                completedCycle, workCycle, pending, cursor, untrackedPopulation, underground.saved(),contracts.saved(),List.copyOf(directives.values()),competitions.saved()));
+        if (json.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES) throw new IllegalStateException("Society civil checkpoint too large");
+        return json;
+    }
+    public static CivicState fromJson(String json) { return CivicCodec.read(json); }
+    static CivicState restore(Saved saved) {
+        if (saved.schema() != 1 || saved.revision() < 0 || saved.crimeIntensity() < 0 || saved.crimeIntensity() > 3
+                || saved.eventFloor() < -1 || saved.completedCycle() < -1 || saved.workCycle() < -1
+                || saved.cursor() < 0 || saved.cursor() > saved.pending().size() || saved.untrackedPopulation() < 0
+                || saved.workCycle() < 0 && (!saved.pending().isEmpty() || saved.cursor() != 0)
+                || saved.workCycle() >= 0 && saved.workCycle() <= saved.completedCycle()) invalid("Invalid civic checkpoint");
+        CivicState result = new CivicState(); result.revision = saved.revision(); result.crimeIntensity = saved.crimeIntensity();
+        result.eventFloor = saved.eventFloor(); result.completedCycle = saved.completedCycle(); result.workCycle = saved.workCycle();
+        result.pending = List.copyOf(saved.pending()); result.cursor = saved.cursor(); result.untrackedPopulation = saved.untrackedPopulation();
+        if (new LinkedHashSet<>(result.pending).size() != result.pending.size()) invalid("Duplicate pending identity");
+        for (Law value : saved.laws()) unique(result.laws, value.country(), value);
+        for (Registration value : saved.people()) unique(result.people, value.id(), value);
+        for (Recognition value : saved.recognitions()) unique(result.recognition, value.issuer() * 32 + value.destination(), value);
+        for (Investigation value : saved.cases()) { if (!result.people.containsKey(value.subject())) invalid("Case subject is not registered"); unique(result.cases, value.id(), value); }
+        for (Office value : saved.offices()) {
+            for (UUID staff : value.staff()) if (!result.people.containsKey(staff)) invalid("Unknown Association worker");
+            unique(result.offices, officeKey(value.country(), value.department()), value);
+        }
+        for (Memorial value : saved.memorials()) { if (!result.people.containsKey(value.subject())) invalid("Unknown memorial identity"); unique(result.memorials, value.subject(), value); }
+        for (Council value : saved.councils()) { for (UUID member : value.members()) if (!result.people.containsKey(member)) invalid("Unknown council member"); unique(result.councils, value.country(), value); }
+        for (EventReceipt value : saved.events()) { if (value.cycle() <= result.eventFloor) invalid("Receipt predates replay floor"); unique(result.events, value.id(), value); }
+        Set<UUID> headlines = new LinkedHashSet<>();
+        for (News value : saved.news()) { if (!headlines.add(value.id())) invalid("Duplicate headline"); result.news.add(value); }
+        result.underground = CivicCrimeState.restore(saved.underground(), result.people.keySet());
+        result.contracts = CivicContractsState.restore(saved.contracts(),result.people.keySet(),result.cases);
+        result.competitions=CivicCompetitionState.restore(saved.competitions(),result.people.keySet());
+        for (CouncilDirective value : saved.directives()) {
+            for (UUID voter : value.voters()) if (!result.people.containsKey(voter)) invalid("Unknown council voter");
+            unique(result.directives,value.country(),value);
+        }
+        return result;
+    }
+    private static <K,V> void unique(Map<K,V> map, K key, V value) { if (map.putIfAbsent(key, value) != null) invalid("Duplicate civic identity"); }
+    static int officeKey(int country, Department department) { return country * Department.values().length + department.ordinal(); }
+    static void validCountry(int country) { if (country < 0 || country > 31) invalid("Invalid country identity"); }
+    static String validRank(String rank) { if (!List.of("E","D","C","B","A","S","SS","SSS","EX","X").contains(rank)) invalid("Invalid public Hunter rank"); return rank; }
+    static int rankIndex(String rank) { return List.of("E","D","C","B","A","S","SS","SSS","EX","X").indexOf(rank); }
+    static String text(String value, int max) { if (value == null || value.isBlank() || value.length() > max || value.codePoints().anyMatch(c -> Character.isISOControl(c) || c == 0xa7)) invalid("Invalid civil text"); return value; }
+    static void invalid(String reason) { throw new IllegalArgumentException(reason); }
+    public static UUID derived(UUID source, String kind, long cycle) { return UUID.nameUUIDFromBytes((source + ":" + kind + ":" + cycle).getBytes(StandardCharsets.UTF_8)); }
+    static long addCycle(long cycle, long amount) { return cycle > Long.MAX_VALUE - amount ? Long.MAX_VALUE : cycle + amount; }
+}

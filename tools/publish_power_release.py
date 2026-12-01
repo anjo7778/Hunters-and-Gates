@@ -116,6 +116,20 @@ def verified_results(path: Path, source_sha: str) -> dict:
     return {name: result[name]["tests"] for name in ("unit_tests", "native_integration")}
 
 
+def verified_society_results(root: Path) -> dict | None:
+    from collect_addon_results import SOCIETY_SOURCE, society_coverage
+    if not (root / SOCIETY_SOURCE).is_file():
+        return None
+    evidence = root / "test-results/powers"
+    actual = society_coverage(root, [evidence / "gametest-world/gametest-results.xml"],
+                              [evidence / "gametest-without-society/gametest-results.xml"])
+    recorded = json.loads((evidence / "result.json").read_text()).get("society_coverage")
+    if actual.get("status") != "pass" or recorded != actual:
+        raise ReleaseError("Every current expanded society GameTest must pass exactly once; common wire tests must also pass without Hunter Society.")
+    return {domain: result["passed"] for domain, result in actual["domains"].items()} | {
+        "wire_without_optional_society": actual["without_optional_society"]["passed"]}
+
+
 def package(root: Path, output: Path, source_sha: str) -> dict:
     if not SHA.fullmatch(source_sha):
         raise ReleaseError("A full source commit SHA is required.")
@@ -136,6 +150,8 @@ def package(root: Path, output: Path, source_sha: str) -> dict:
               "version": version, "tag": "huntersgates-v" + version, "filename": filename,
               "size": len(data), "sha256": digest(data),
               "tests": verified_results(root / "test-results/powers/result.json", source_sha)}
+    if society := verified_society_results(root):
+        record["tests"]["society_coverage"] = society
     if output.exists() and any(output.iterdir()):
         raise ReleaseError("Packaging destination must be empty; stale artifacts are not reused.")
     output.mkdir(parents=True, exist_ok=True)

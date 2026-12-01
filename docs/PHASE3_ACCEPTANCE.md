@@ -1,21 +1,14 @@
-# Original Phase 3 baseline — Hunter Society acceptance
+# Phase 3 Hunter society — expanded acceptance
 
-This matrix covers the **original Phase 3 baseline requested for completion**:
-native identity/growth and power integration, mixed squads, registered ranks,
-existing encounter/loot owners, abstract country policies and a measured workload.
-The later accepted [Phase 3.1–3.15 additions](ROADMAP.md#expanded-hunter-careers-relationships-and-organizations--planned)
-remain planned and unmet as full subphases. Baseline verification does not complete
-expanded careers, academies, families/relationships, Association departments,
-criminal investigations, markets, media, insurance or international licensing.
-The baseline country records are foundations for expanded 3.14/3.15 behavior.
+This matrix covers the original native integration baseline and the expanded
+Phase 3.1–3.15 implementation in the **0.5.0-alpha.1 source candidate**. Historical
+[PR #5](https://github.com/anjo7778/Hunters-and-Gates/pull/5) remains the baseline
+checkpoint; its successful tests are not new-feature evidence. The required native,
+optional-dependency, packaging and rendered-client gates run on the combined tree.
 
-The candidate now merges the separate 74-family starter-kit lane with this
-baseline. [Draft PR #5](https://github.com/anjo7778/Hunters-and-Gates/pull/5) records
-its exact source and evidence. Every required gate must pass on the combined
-source before the baseline is reported as verified. Prior society and family-lane
-runs remain historical checkpoints, not merged-tree results. The repository's
-manifest/lock now pin the starter-kit pack to `0.4.0-alpha.1`; an addon release tag
-and pack activation are separate actions.
+The [society guide](SOCIETY_GUIDE.md) describes the actual controls. The repository
+manifest/lock remains the source of truth for the installable pack; a source version,
+passing development test or release tag alone does not activate a managed update.
 
 ## Scope and ownership
 
@@ -81,8 +74,8 @@ records the existing encounter/economy owners and measured workload contract.
 The Folkhold code/algorithm assessment is documented with pinned source links;
 no Folkhold module, copied assets or second settlement/NPC engine is installed.
 
-The expanded Phase 3.1–3.15 requirements remain in Phase 3, with their own
-implementation and evidence still required. They are not moved to Phase 4.
+The expanded requirements remain in Phase 3 and are implemented by the modules
+and acceptance contracts below. They are not moved to Phase 4.
 
 Physical Lost Cities generation, terrain-aware placement, roads, stations,
 airports, ports, rail services, private/public vehicles, civilian traffic,
@@ -90,3 +83,48 @@ Lightman's Currency integration and additional selected dungeon/boss content
 remain in the accepted Phase 4 roadmap. They will consume the authoritative
 country/city identities and policy APIs; Phase 3 does not claim those physical
 transport/world-generation integrations have already passed their own gates.
+
+
+## Expanded Phase 3.1–3.15 contracts
+
+| Subphase | Functional implementation and required proof |
+| --- | --- |
+| 3.1 Identity and history | Native UUID biographies, original traits/ambitions, bounded memories from actual interactions and native outcomes. Life model/native tests, shared save and public-redaction tests. |
+| 3.2 Careers and licenses | Existing awakenings choose eligible careers; canonical/native staff are retained. Actual player registration, reassessment, solo/party gate checks and immediate supported-warrant enforcement. Native civic entry/report tests and real rendered registration packet. |
+| 3.3 Academies | Compatible paid native training, instructor/mentor capacity, actual country residence checks before tuition, earned native XP/fatigue, no duplicate training day. Life native tests, concealment projection and academy screen. |
+| 3.4 Routines and generations | Native work/retirement remains authoritative; specialist work, partner support and civil dependent care use actual native funds. A grown dependent can occupy only a native-authorized replacement vacancy, retaining its family UUID and receiving fresh native progression. Native lineage and interrupted-save tests. |
+| 3.5 Relationships and families | Reciprocal adult partnerships, friendship/rivalry, witnessed/shared-event memories, bounded adoptive households, guardianship and bereavement. No involuntary romance or fabricated initial family history. Life/family pure and native tests; family details restricted to owner views. |
+| 3.6 Associations and laws | Nine national departments, current-country licensing, directed international recognition, configurable public use/property rules, evidence-based investigation work and warrants. Civic state, native gate and actual assault tests. |
+| 3.7 Guilds | Native recruitment, contracts, payroll, promotions, teams, mergers and disbanding; persistent native-master succession/votes, finite treasury-funded regional offices and actual native offers. Native guild tests preserve player/canonical ownership and recheck current borders/funding. |
+| 3.8 Public knowledge | Disclosed titles, native raid/solo/guild and recorded rescue/discovery/challenge standings, anonymous news and paid public-record intelligence. No System/private potential reads. Native outcome/leaderboard/privacy tests; public portal and news screens. |
+| 3.9 Crime | Opt-in bounded groups use existing Hunters and actual wallets/items; secret research, brokers, supported cases, investigation escrow, witnessed corruption, international warrants and repeat-crime sanctions on existing native guilds. Actual transaction/replay/report/bribery tests. |
+| 3.10 Teams and rescue | Retained native parties, preparation, combat decisions and emergency dispatch; noncombat careers/serious rivalries/active escort reservations constrain actual native recruitment, and civic checks precede real gate entry costs. Baseline squad, native party and civic tests. |
+| 3.11 Economy | Exact-component item escrow, real NPC bids, refunds, native recipe/repair/enchantment/brewing commissions, reputation/time/material requirements and finite workshop/native-business sponsorships. Native commerce/guild money/item conservation tests plus UI quote, payment and saved-lot claim. |
+| 3.12 Society services | Recorded event news, councils prioritizing actual cases, loaded local escorts, managers paid for observed work, reserve-limited real-death insurance, memorials and optional future-raid challenges. Civic/commerce native tests; no automatic permanent crises or fabricated wins. |
+| 3.13 Offscreen persistence | Native simulation cycle, resumable bounded queues, domain record limits, native-save co-location for NPC wallets/escrow, quarantine of malformed/future data; no wall-clock catchup or forced chunks. Model, actual compressed save, interruption/replay and existing workload tests. |
+| 3.14 Countries | Retained stable countries, governments, national Associations, laws, relations and public registered rankings. Existing geometry/authority/save-rejoin tests plus national civic policies. |
+| 3.15 International society | Native-origin/nationality retention, lawful independent migration and emergency cooperation, international license recognition, current-residence tuition and treasury-funded regional recruitment. Country, life, civic and native guild acceptance tests. |
+
+The rendered client additionally uses the new ESC → Hunters & Gates Settings →
+Hunter society entry, captures all eight pages, submits authenticated registration,
+opens an actual item auction, reviews a price before paying one insurance premium,
+rejects a stale owner policy request, closes/reopens the real world, then cancels
+and claims exactly one original item. The independent verifier requires these
+checks, transaction identities, monetary differences, revisions and matching image
+hashes. Synthetic screenshots/fixture reports are used only in verifier unit tests.
+
+### Simulation and delivery limits
+
+Academies and regional offices are functional organizations; their generated physical
+buildings are Phase 4. Family continuity is explicitly adoptive: the native population
+has no biological parentage, and no extra combat population or copied parent stats
+is created. Private security is loaded local duty, with no forced travel or chunk
+loads. Enchantment and brewing use supplied native recipes/materials; neither
+specialists nor sponsors mint unlimited rare equipment or currency.
+
+Normal save/rejoin is verified. Separate vanilla player files and native guild/
+country files are not one cross-file crash transaction. Unknown data is preserved
+and its dependent services stop. The actual workload fixture and rendered run do
+not establish a months-long population soak, physical combat feel or a universal
+FPS guarantee. These are specific alpha acceptance boundaries, not replacements
+for any required gate above.

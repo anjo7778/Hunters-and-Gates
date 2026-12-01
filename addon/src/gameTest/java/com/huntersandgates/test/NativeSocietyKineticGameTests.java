@@ -227,7 +227,10 @@ public final class NativeSocietyKineticGameTests {
                 try (fixture) {
                     helper.assertTrue(tag.getInt(DEFENSE) == 0 && tag.getInt(SKILL) == 77
                                     && tag.getInt(BACKLINE) == 91,
-                            "Normal native ticks restore recurring defense while unrelated SLR timers remain untouched");
+                            "Normal native ticks restore recurring defense while unrelated SLR timers remain untouched: defense="
+                                    + tag.getInt(DEFENSE) + ", skill=" + tag.getInt(SKILL) + ", backline=" + tag.getInt(BACKLINE)
+                                    + ", removed=" + fixture.hunter().isRemoved() + ", alive=" + fixture.hunter().isAlive()
+                                    + ", entityTicks=" + fixture.hunter().tickCount);
                     double expected = Math.max(0, 40 - (helper.getLevel().getGameTime() - creditedAt) * .05);
                     near(helper, PowerCombat.kineticEnergy(fixture.hunter()), expected,
                             "Stored charge decays by elapsed game ticks while the hunter remains active");
@@ -332,7 +335,9 @@ public final class NativeSocietyKineticGameTests {
                     readyDecision(hunter);
                     helper.assertTrue(hunter.getPersistentData().getInt(DEFENSE) == 0
                                     && PowerCombat.kineticEnergy(hunter) >= 1,
-                            "The native defense cooldown naturally expires while enough earlier charge remains to release");
+                            "The native defense cooldown naturally expires while enough earlier charge remains to release: defense="
+                                    + hunter.getPersistentData().getInt(DEFENSE) + ", energy=" + PowerCombat.kineticEnergy(hunter)
+                                    + ", removed=" + hunter.isRemoved() + ", alive=" + hunter.isAlive() + ", entityTicks=" + hunter.tickCount);
                     long laterDeadline = helper.getLevel().getGameTime() + 500;
                     boolean[] observed = {false};
                     boolean[] nested = {true};

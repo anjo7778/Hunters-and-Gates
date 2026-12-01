@@ -4,10 +4,85 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+import re
 import xml.etree.ElementTree as ET
 
 from compatibility import scrub
 from family_evidence import catalog_at, catalog_hash_at, verify_gameplay
+
+
+SOCIETY_SOURCE = Path("addon/src/main/java/com/huntersandgates/society/SocietyServices.java")
+SOCIETY_TESTS = {
+    "services": "NativeSocietyServicesGameTests", "portal": "NativeSocietyPortalGameTests",
+    "life": "NativeSocietyLifeGameTests", "lineage": "NativeSocietyLineageGameTests",
+    "civic": "NativeSocietyCivicGameTests", "commerce": "NativeSocietyCommerceGameTests",
+    "guild": "NativeSocietyGuildGameTests", "wire": "SocietyWireGameTests",
+}
+_JAVA_COMMENTS = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*.*?\*/', re.S)
+_GAME_METHOD = re.compile(r"@GameTest\s*\([^)]*\)\s*public\s+static\s+void\s+([A-Za-z_$][\w$]*)\s*\(")
+
+
+def society_methods(root: Path) -> dict[str, list[str]]:
+    """Read the current annotated tests, so adding a regression also strengthens the release gate."""
+    expected = {}
+    seen = set()
+    for domain, name in SOCIETY_TESTS.items():
+        path = root / "addon/src/gameTest/java/com/huntersandgates/test" / (name + ".java")
+        source = path.read_text(encoding="utf-8")
+        source = _JAVA_COMMENTS.sub(lambda match: "" if match.group().startswith(("//", "/*")) else match.group(), source)
+        methods = sorted(method.lower() for method in _GAME_METHOD.findall(source))
+        if not methods or len(methods) != len(re.findall(r"@GameTest\b", source)) or len(set(methods)) != len(methods):
+            raise ValueError("Missing, duplicate or unsupported annotated GameTest methods in " + path.name)
+        if seen.intersection(methods):
+            raise ValueError("Expanded society GameTest names must be globally distinct")
+        seen.update(methods)
+        expected[domain] = methods
+    return expected
+
+
+def _society_cases(files: list[Path]) -> tuple[dict[str, list[bool]], list[str]]:
+    cases: dict[str, list[bool]] = {}
+    invalid = []
+    for path in files:
+        try:
+            if path.stat().st_size > 16 * 1024 * 1024:
+                raise ValueError("oversized report")
+            document = ET.parse(path).getroot()
+            for case in document.iter("testcase"):
+                passed = (case.get("classname", "").startswith("huntersgates:")
+                          and case.get("status", "run") in {"run", "pass", "passed"}
+                          and all(case.find(tag) is None for tag in ("skipped", "failure", "error")))
+                cases.setdefault(case.get("name", ""), []).append(passed)
+        except (OSError, ET.ParseError, ValueError):
+            invalid.append(path.name)
+    return cases, invalid
+
+
+def _society_domain(methods: list[str], cases: dict[str, list[bool]], invalid: list[str]) -> dict:
+    missing = [name for name in methods if name not in cases]
+    duplicate = [name for name in methods if len(cases.get(name, [])) > 1]
+    nonpassing = [name for name in methods if any(not passed for passed in cases.get(name, []))]
+    passed = sum(cases.get(name) == [True] for name in methods)
+    return {"status": "pass" if not (missing or duplicate or nonpassing or invalid) else "fail",
+            "expected": len(methods), "passed": passed, "methods": methods,
+            "missing": missing, "duplicate": duplicate, "nonpassing": nonpassing, "invalid_reports": invalid}
+
+
+def society_coverage(root: Path, native: list[Path], without_society: list[Path]) -> dict:
+    if not (root / SOCIETY_SOURCE).is_file():
+        return {"schema": 1, "status": "not_applicable"}
+    try:
+        expected = society_methods(root)
+    except (OSError, ValueError) as error:
+        return {"schema": 1, "status": "fail", "error": str(error)}
+    full, invalid = _society_cases(native)
+    absent, absent_invalid = _society_cases(without_society)
+    domains = {domain: _society_domain(methods, full, invalid) for domain, methods in expected.items()}
+    common = _society_domain(expected["wire"], absent, absent_invalid)
+    return {"schema": 1, "status": "pass" if all(d["status"] == "pass" for d in [*domains.values(), common]) else "fail",
+            "native_expected": sum(len(methods) for methods in expected.values()),
+            "native_passed": sum(domain["passed"] for domain in domains.values()),
+            "domains": domains, "without_optional_society": common}
 
 
 def counts(files: list[Path]) -> dict:
@@ -45,6 +120,7 @@ def collect(root: Path) -> dict:
         "unit_tests": counts(unit),
         "native_integration": counts(native),
         "without_optional_society": counts(without_society),
+        "society_coverage": society_coverage(root, native, without_society),
         "client_visuals": "not_tested_in_this_job",
         "rendered_client_evidence": "Separate required rendered-client job and artifact; do not infer its outcome from this report.",
     }

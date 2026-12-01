@@ -30,6 +30,11 @@ COUNTRY_PAGES = {"countries_creation": "CREATION", "countries_overview": "OVERVI
                  "countries_relations": "RELATIONS", "countries_policy": "POLICY", "countries_conflict": "POLICY",
                  "countries_registered_rankings": "RANKINGS"}
 REQUIRED |= COUNTRY_PAGES.keys()
+SOCIETY_PAGES = {"society_overview": "OVERVIEW", "society_hunters": "HUNTERS", "society_academy": "ACADEMY",
+                 "society_association": "ASSOCIATION", "society_news": "NEWS", "society_market": "MARKET",
+                 "society_services": "SERVICES", "society_quote": "SERVICES", "society_settings": "SETTINGS",
+                 "society_conflict": "SETTINGS", "society_rejoined_claim": "MARKET"}
+REQUIRED |= SOCIETY_PAGES.keys()
 REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
              "native_registered_nameplates", "native_registered_roster"}
 
@@ -230,7 +235,39 @@ def verify(evidence=EVIDENCE, expected=None):
     verify_countries(result.get("countries", {}), screenshots)
     verify_squad(result.get("npc_squad", {}), screenshots)
     verify_presentation(result.get("native_presentation", {}), screenshots)
+    verify_society_services(result.get("society_services", {}), screenshots, result.get("checks", []))
     return result
+
+
+def verify_society_services(services, screenshots, checks):
+    flags = ("registration_packet", "auction_packet", "quote_before_payment", "service_packet",
+             "owner_packet", "stale_rejected", "save_rejoin_verified", "claim_after_rejoin")
+    required = {"Association packet registers actual native player", "auction packet preserves original item in escrow",
+                "reviewing service quote leaves native gold untouched", "accepted service pays exactly one native premium",
+                "society owner packet changes actual policy", "stale society packet preserves current policy",
+                "society services survive actual reconnect", "claim after reconnect returns only original item"}
+    amounts = [services.get(key) for key in ("wallet_before", "wallet_after", "premium")]
+    revisions = [services.get(key) for key in ("saved_policy_revision", "reconnected_policy_revision")]
+    try:
+        identities = [str(UUID(services.get(key, ""))) for key in ("auction_uuid", "contract_uuid")]
+    except (ValueError, TypeError, AttributeError) as error:
+        raise ValueError("Missing actual society transaction identities.") from error
+    if (any(services.get(flag) is not True for flag in flags) or not required.issubset(checks)
+            or any(type(v) is not int for v in amounts + revisions) or amounts[2] != 350
+            or amounts[0] - amounts[1] != amounts[2] or amounts[1] < 0
+            or revisions[0] < 1 or revisions[0] != revisions[1] or len(set(identities)) != 2
+            or services.get("returned_item_count") != 1):
+        raise ValueError("Missing authenticated society payment, policy, escrow or save/rejoin evidence.")
+    for name, page in SOCIETY_PAGES.items():
+        frame = screenshots[name]
+        if (frame.get("screen") != "huntersgates_society" or frame.get("page") != page
+                or frame.get("construct_kind") != -2 or frame.get("owner_authorized") is not True
+                or type(frame.get("rows")) is not int or not 1 <= frame["rows"] <= 20):
+            raise ValueError("Society evidence must capture each actual populated native screen page.")
+    if (screenshots["society_conflict"].get("result_status") != "conflict"
+            or screenshots["society_quote"].get("result_status") != "applied"
+            or screenshots["society_rejoined_claim"].get("result_status") != "applied"):
+        raise ValueError("Society frames are missing the price review, rejected stale edit or saved item claim.")
 
 
 def verify_countries(countries, screenshots):

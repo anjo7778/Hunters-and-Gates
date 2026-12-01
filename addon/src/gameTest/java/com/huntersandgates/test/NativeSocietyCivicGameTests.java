@@ -1,0 +1,321 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.country.CountryState;
+import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.SocietyServicesCarrier;
+import com.huntersandgates.society.SocietyServicesState;
+import com.huntersandgates.society.civic.CivicCrimeState;
+import com.huntersandgates.society.civic.CivicCompetitionState;
+import com.huntersandgates.society.civic.CivicService;
+import com.huntersandgates.society.civic.CivicState;
+import com.huntersandgates.society.civic.CivicUndergroundService;
+import com.huntersandgates.society.commerce.GuildOrganizationService;
+import com.huntersandgates.society.life.LifeService;
+import com.huntersandgates.society.life.LifeState;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.data.GuildStrategy;
+import com.nexshey.huntersociety.data.SocietyGuildProfile;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import com.nexshey.huntersociety.gate.GateEntryManager;
+import com.nexshey.huntersociety.hunter.HunterProgressionRules;
+import com.nexshey.huntersociety.hunter.HunterLifeSimulation;
+import com.nexshey.huntersociety.ranker.RankerCareerManager;
+import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.nexshey.huntersociety.presence.HunterPresenceManager;
+import com.nexshey.huntersociety.reputation.HunterReputationManager;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.MinecraftServer;
+import net.solocraft.entity.HunterEntity;
+import net.solocraft.init.SololevelingModEntities;
+import net.solocraft.guild.GuildSavedData;
+import net.solocraft.guild.GuildHunter;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Actual native entry, reports, identities, wallets and one atomic native save owner. */
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class NativeSocietyCivicGameTests {
+    private static final String BATCH = "huntersgates_society_civic";
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void licenseBlocksRealNativeEntryBeforePaymentAndPreservesIndependentReturn(GameTestHelper helper) {
+        try (Fixture f = new Fixture(helper); var visitor = TestHunters.awakened(helper)) {
+            var gate = SololevelingModEntities.PORTAL.get().create(helper.getLevel());
+            var capital = f.countries.country(0).cities().getFirst(); gate.setPos(capital.x(),80,capital.z());
+            visitor.state().golds = 1000;
+            f.state.configure(0,0,new CivicState.Law(0,true,true,CivicState.PublicUse.ALLOWED,true,true));
+            helper.assertTrue(Boolean.TRUE.equals(GateEntryManager.beforeGateEntry(helper.getLevel(),gate,visitor.player)),
+                    "The transformed native entry method handles an unlicensed new entry before its native permit path");
+            helper.assertTrue(PlayerGuildFunds.balance(visitor.player)==1000 && !visitor.player.getPersistentData().hasUUID("hs_active_gate"),
+                    "A denied legal permit cannot spend money or start a native raid");
+            f.enrollPlayer(visitor);
+            CivicService.registerPlayer(visitor.player);
+            helper.assertTrue(CivicService.authorizePlayerGate(visitor.player,gate).allowed(),
+                    "Explicit registered independent Hunters pass legal entry without joining any guild");
+            f.state.observe(visitor.player.getUUID(),true,"HG_Test",0,"E",CivicState.LicenseStatus.SUSPENDED,f.cycle);
+            CivicService.registerPlayer(visitor.player);
+            helper.assertTrue(f.state.registration(visitor.player.getUUID()).status()==CivicState.LicenseStatus.SUSPENDED
+                            &&!CivicService.authorizePlayerGate(visitor.player,gate).allowed(),
+                    "Repeated registration cannot clear an existing suspension or reopen native gate authorization");
+            visitor.player.getPersistentData().putUUID("hs_active_gate",gate.getUUID());
+            helper.assertTrue(CivicService.authorizePlayerGate(visitor.player,gate).allowed(),
+                    "A later suspension cannot strand a player who already committed to the actual gate");
+            gate.discard();
+        }
+        helper.succeed();
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void unawakenedRegistrationCannotCreateOrUpgradeANativeHunterLicense(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var actor=TestHunters.unawakened(helper)){
+            CivicService.registerPlayer(actor.player);
+            helper.assertTrue(f.state.registration(actor.player.getUUID())==null,"Native awakening is required before any license enrollment");
+            f.enrollPlayer(actor);f.state.observe(actor.player.getUUID(),true,"Known incident subject",0,"E",CivicState.LicenseStatus.UNREGISTERED,f.cycle);
+            CivicService.registerPlayer(actor.player);
+            helper.assertTrue(f.state.registration(actor.player.getUUID()).status()==CivicState.LicenseStatus.UNREGISTERED
+                            &&f.state.publicProfiles(-1,128).stream().noneMatch(p->p.id().equals(actor.player.getUUID())),
+                    "A known unawakened incident identity cannot become an active public Hunter by repeating the request");
+        }helper.succeed();
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void actualNativeReportedIncidentCreatesOneCaseWithoutASecondPenalty(GameTestHelper helper) {
+        try (Fixture f = new Fixture(helper); var actor = TestHunters.unawakened(helper)) {
+            var victim = f.hunter("Reported victim",100,false); f.enable(); f.enrollPlayer(actor);
+            f.state.observe(actor.player.getUUID(),true,"HG_Test",0,"E",CivicState.LicenseStatus.UNREGISTERED,f.cycle);
+            int penalty = HunterReputationManager.recordReportedIncident(actor.player.getUUID(),victim,3,0.75,false,f.data);
+            var nativePlayer = f.data.getPlayerProfile(actor.player.getUUID());
+            helper.assertTrue(penalty>0 && nativePlayer.hunterAssaults==1 && f.state.investigations().size()==1,
+                    "The actual native reported-incident RETURN hook records one real reported assault, without incrementing its native count twice");
+            var allegation = f.state.investigations().getFirst();
+            helper.assertTrue(allegation.subject().equals(actor.player.getUUID()) && allegation.evidence().getFirst().source()==CivicState.Source.VERIFIED
+                            && f.state.publicProfiles(-1,128).stream().noneMatch(p -> p.id().equals(actor.player.getUUID())),
+                    "Authoritative incident evidence does not auto-publish or license an unregistered player's private profile");
+        }
+        helper.succeed();
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void actualTheftConservesNativeWalletsAndWitnessesAndSurvivesSave(GameTestHelper helper) throws Exception {
+        try (Fixture f = new Fixture(helper)) {
+            var thief=f.hunter("Actual thief",10,false); var partner=f.hunter("Existing partner",10,false);
+            var victim=f.hunter("Actual victim",500,false); var witness=f.hunter("Encounter witness",100,false); f.enable();
+            UUID cell=UUID.randomUUID(); f.state.underground().form(cell,0,0,CivicCrimeState.Purpose.ROGUE,List.of(thief.hunterId,partner.hunterId),f.cycle);
+            f.state.underground().attempt(cell,f.cycle);
+            helper.assertTrue(CivicUndergroundService.steal(f.server,f.data,f.state,f.countries,cell,thief.hunterId,victim.hunterId,witness.hunterId,25,f.cycle,true),
+                    "A configured actual native encounter transfers existing funds");
+            helper.assertTrue(thief.marketGold==35 && victim.marketGold==475 && thief.marketGold+victim.marketGold==510
+                            && f.state.investigations().getFirst().evidence().size()==2,
+                    "Only the actual theft creates distinct victim and encounter-witness evidence; gold is conserved exactly");
+            helper.assertTrue(SocietyServices.state(f.server).life().relationship(thief.hunterId,victim.hunterId)!=null,
+                    "The actually noticed betrayal changes the victim's relationship memory");
+            var restored=load(f.data.save(new CompoundTag(),helper.getLevel().registryAccess()),helper.getLevel().registryAccess());
+            var saved=((SocietyServicesCarrier)(Object)restored).hg$getServices().civic();
+            helper.assertTrue(restored.getHunterProfile(thief.hunterId).marketGold==35 && restored.getHunterProfile(victim.hunterId).marketGold==475
+                            && saved.underground().transfers().size()==1 && !saved.underground().attempt(cell,f.cycle),
+                    "Both native wallets and the exact encounter receipt persist atomically, preventing replay after native reload");
+            helper.assertTrue(!CivicUndergroundService.steal(f.server,f.data,f.state,f.countries,cell,thief.hunterId,victim.hunterId,witness.hunterId,25,f.cycle,true),
+                    "A repeated encounter cannot take the victim's money twice");
+            f.state.configure(f.state.revision(),0,f.state.law(0)); f.state.underground().attempt(cell,f.cycle+1);
+            helper.assertTrue(!CivicUndergroundService.steal(f.server,f.data,f.state,f.countries,cell,thief.hunterId,victim.hunterId,null,25,f.cycle+1,false)
+                            && victim.marketGold==475,"Disabling optional crime stops actual wallet changes while retaining evidence");
+        }
+        helper.succeed();
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void paidIntelligenceUsesNativeMoneyAndNeverDisclosesHiddenRecords(GameTestHelper helper) {
+        try (Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)) {
+            var broker=f.hunter("Actual researcher",10,false); var subject=f.hunter("Disclosed subject",100,false);
+            LifeService.changeCareer(f.server,broker.hunterId,LifeState.Career.RESEARCHER); f.enrollPlayer(customer); customer.state().golds=100;
+            var result=CivicService.buyIntelligence(customer.player,broker.hunterId,subject.hunterId);
+            helper.assertTrue(result.ok() && broker.marketGold==35 && PlayerGuildFunds.balance(customer.player)==75
+                            && result.message().contains("registered E") && !result.message().contains("potential"),
+                    "A real researcher earns exactly the player's 25 gold for a bounded report of disclosed native rank");
+            helper.assertTrue(CivicService.buyIntelligence(customer.player,broker.hunterId,subject.hunterId).ok()
+                            && broker.marketGold==35 && PlayerGuildFunds.balance(customer.player)==75,
+                    "Repeated delivery of today's purchased report never charges twice");
+            f.state.conceal(subject.hunterId,true);
+            helper.assertTrue(!CivicService.buyIntelligence(customer.player,broker.hunterId,subject.hunterId).ok()
+                            && broker.marketGold==35,"Payment cannot override concealment or grant private System knowledge");
+            f.state.observe(subject.hunterId,false,subject.name,0,"E",CivicState.LicenseStatus.DECEASED,f.cycle+1);
+            helper.assertTrue(f.state.memorials().stream().anyMatch(m->m.subject().equals(subject.hunterId))
+                            &&CivicService.snapshot(customer.player,f.state).memorials().stream().noneMatch(m->m.subject().equals(subject.hunterId)),
+                    "Internal memorials retain canonical identity while every public projection omits concealed memorial UUIDs");
+        }
+        helper.succeed();
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void investigationBountyPaysActualOfficerWorkAndUnusedEscrowRefundsOnce(GameTestHelper helper) {
+        try (Fixture f=new Fixture(helper);var sponsor=TestHunters.unawakened(helper)) {
+            f.enable(); var accused=f.hunter("Accused Hunter",100,false); var officer=f.hunter("Actual investigator",10,true);
+            LifeService.changeCareer(f.server,officer.hunterId,LifeState.Career.ASSOCIATION); f.enrollPlayer(sponsor); sponsor.state().golds=1000;
+            UUID allegation=UUID.randomUUID();f.state.report(allegation,accused.hunterId,0,CivicState.Offense.ASSAULT,sponsor.player.getUUID(),CivicState.Source.REPORT,f.cycle);
+            var funded=CivicService.fundInvestigation(sponsor.player,allegation,75);
+            helper.assertTrue(funded.ok() && PlayerGuildFunds.balance(sponsor.player)==925 && officer.marketGold==10,
+                    "The player's funded bounty enters escrow before any investigation payment");
+            f.advance(f.cycle+1);
+            helper.assertTrue(officer.marketGold==85 && f.state.contracts().bounty(funded.id()).status().name().equals("PAID")
+                            && f.state.investigation(allegation).status()==CivicState.CaseStatus.INVESTIGATING,
+                    "One real available officer earns the exact escrow for work, while one unsupported report does not become a warrant");
+            helper.assertTrue(!CivicService.refundInvestigation(sponsor.player,funded.id()).ok(),"A paid bounty cannot also be refunded");
+            UUID second=UUID.randomUUID(); f.state.report(second,accused.hunterId,0,CivicState.Offense.THEFT,sponsor.player.getUUID(),CivicState.Source.REPORT,f.cycle);
+            var unused=CivicService.fundInvestigation(sponsor.player,second,25);
+            helper.assertTrue(unused.ok() && CivicService.refundInvestigation(sponsor.player,unused.id()).ok()
+                            && !CivicService.refundInvestigation(sponsor.player,unused.id()).ok()
+                            && PlayerGuildFunds.balance(sponsor.player)+officer.marketGold==1010,
+                    "Cancellation returns only unused escrow exactly once; all actual native gold is conserved");
+        }
+        helper.succeed();
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void sameCycleFundedWorkCannotBeRefundedAndPaysTheActualInvestigator(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var sponsor=TestHunters.unawakened(helper)){
+            f.enable();var accused=f.hunter("Older reported case",100,false);var officer=f.hunter("Same-cycle investigator",10,true);
+            LifeService.changeCareer(f.server,officer.hunterId,LifeState.Career.ASSOCIATION);f.enrollPlayer(sponsor);sponsor.state().golds=1000;
+            UUID allegation=UUID.randomUUID();f.state.report(allegation,accused.hunterId,0,CivicState.Offense.ASSAULT,sponsor.player.getUUID(),CivicState.Source.REPORT,f.cycle);
+            long current=f.data.nextSimulationCycle();
+            var funded=CivicService.fundInvestigation(sponsor.player,allegation,75);
+            helper.assertTrue(funded.ok()&&f.state.contracts().bounty(funded.id()).createdCycle()==current,"The real current day funds an older unreviewed report");
+            f.state.assignStaff(0,CivicState.Department.INVESTIGATIONS,officer.hunterId);
+            f.state.investigate(current,java.util.Set.of(officer.hunterId),1);
+            helper.assertTrue(f.state.investigation(allegation).reviewedCycle()==current
+                            &&!CivicService.refundInvestigation(sponsor.player,funded.id()).ok(),
+                    "Actual same-day case work makes its funded escrow nonrefundable before settlement");
+            f.advance(current);
+            helper.assertTrue(officer.marketGold==85&&PlayerGuildFunds.balance(sponsor.player)==925
+                            &&f.state.contracts().bounty(funded.id()).status().name().equals("PAID")
+                            &&!CivicService.refundInvestigation(sponsor.player,funded.id()).ok(),
+                    "The same committed day pays actual completed investigator work once and cannot refund the earned payment");
+        }helper.succeed();
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void realNearbyOfficialCanAcceptBribeAndActualWitnessesExposeIt(GameTestHelper helper) {
+        try(Fixture f=new Fixture(helper);var accused=TestHunters.unawakened(helper)) {
+            f.enable();f.enrollPlayer(accused);
+            f.state.observe(accused.player.getUUID(),true,"Known accused",0,"E",CivicState.LicenseStatus.UNREGISTERED,f.cycle);accused.state().golds=500;
+            var official=f.hunter("Corrupt investigator",10,true);official.morality=10;official.greed=90;
+            var witness=f.hunter("First real witness",100,false);var second=f.hunter("Second real witness",100,false);
+            LifeService.changeCareer(f.server,official.hunterId,LifeState.Career.ASSOCIATION);
+            f.state.assignStaff(0,CivicState.Department.INVESTIGATIONS,official.hunterId);
+            f.body(official,2,1);f.body(witness,1,2);f.body(second,2,2);
+            UUID original=UUID.randomUUID();f.state.report(original,accused.player.getUUID(),0,CivicState.Offense.ASSAULT,witness.hunterId,CivicState.Source.VERIFIED,f.cycle);
+            var result=CivicService.offerBribe(accused.player,original,official.hunterId);
+            helper.assertTrue(result.ok() && PlayerGuildFunds.balance(accused.player)==300 && official.marketGold==210
+                            && f.state.investigation(original).status()==CivicState.CaseStatus.DISMISSED,
+                    "An actual close-range corrupt payment moves 200 native gold and changes the actual case");
+            helper.assertTrue(f.state.contracts().bribes().getFirst().witnesses().size()>=2
+                            && f.state.investigations().stream().filter(c -> c.offense()==CivicState.Offense.BRIBERY).count()==2,
+                    "Only the actual line-of-sight encounter witnesses report the paid official and payer");
+            var honest=f.hunter("Independent investigator",10,true);LifeService.changeCareer(f.server,honest.hunterId,LifeState.Career.ASSOCIATION);
+            f.advance(f.cycle+1);
+            helper.assertTrue(f.state.contracts().bribes().getFirst().exposed()
+                            && f.state.investigation(original).status()==CivicState.CaseStatus.REPORTED,
+                    "A different real investigator can support the witnessed corruption case, remove the paid official, and reopen the tainted case");
+        }
+        helper.succeed();
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void repeatedSupportedCrimesSanctionActualGuildWithoutReplacingItsOwner(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper)){
+            f.enable();var leader=f.hunter("Actual guild leader",100,false);var accomplice=f.hunter("Guild accomplice",100,false);
+            var innocent=f.hunter("Unaffiliated guild member",100,false);var witness=f.hunter("Verified victim",100,false);var officer=f.hunter("Lawful investigator",10,true);
+            var guilds=GuildSavedData.get(f.server.overworld());var guild=guilds.createGuild("Disposable civic guild",UUID.randomUUID(),leader.name);
+            try{
+                f.data.putProfile(new SocietyGuildProfile(guild.id,"hg_civic_test_"+guild.id,GuildStrategy.BALANCED,1000,90));f.countries.registerGuild(guild.id,0);
+                for(var p:List.of(leader,accomplice,innocent)){p.joinGuild(guild.id,0);guild.hunters.add(new GuildHunter(p.hunterId,p.name,p.rank,p.hunterClass));}
+                GuildOrganizationService.reconcileGuild(f.server,f.data,SocietyServices.state(f.server).commerce(),guild.id,f.cycle);
+                UUID nativeOwner=guild.ownerUUID;f.state.assignStaff(0,CivicState.Department.INVESTIGATIONS,officer.hunterId);
+                List<UUID> cases=new ArrayList<>();
+                for(int i=0;i<3;i++){UUID id=UUID.randomUUID();cases.add(id);f.state.report(id,i==0?leader.hunterId:accomplice.hunterId,0,CivicState.Offense.THEFT,witness.hunterId,CivicState.Source.VERIFIED,f.cycle);}
+                f.state.investigate(f.cycle+1,java.util.Set.of(officer.hunterId),8);
+                helper.assertTrue(CivicService.guildSanctions(f.server,f.state).isEmpty(),"One member warrant cannot condemn a native guild");
+                f.state.investigate(f.cycle+2,java.util.Set.of(officer.hunterId),8);f.state.investigate(f.cycle+3,java.util.Set.of(officer.hunterId),8);
+                helper.assertTrue(CivicService.guildSanctions(f.server,f.state).size()==1&&!innocent.isAvailable()
+                                &&guild.ownerUUID.equals(nativeOwner)&&guild.hunters.size()==3,
+                        "Three supported active cases involving actual leader and members suspend native new raid selection without a second guild owner");
+                f.state.resolve(cases.getFirst(),true,f.cycle+4);
+                helper.assertTrue(CivicService.guildSanctions(f.server,f.state).isEmpty()&&innocent.isAvailable(),
+                        "Resolving supporting evidence immediately lifts the collective restriction for an innocent member");
+            }finally{f.data.removeProfile(guild.id);guilds.deleteGuild(guild.id);guilds.markDirty();}
+        }helper.succeed();
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void genuineNativeRaidAndSoloCountersFeedPublicNewsAndLeaderboards(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var player=TestHunters.awakened(helper)){
+            var hunter=f.hunter("Recorded raider",100,false);f.enrollPlayer(player);CivicService.registerPlayer(player.player);
+            HunterLifeSimulation.recordRaidProfiles(List.of(hunter.hunterId),f.data,1,true,new java.util.Random(7),false);
+            helper.assertTrue(hunter.raids==1&&hunter.wins==1&&f.state.registration(hunter.hunterId).raids()==1,
+                    "The real native raid counter change publishes exactly one civic achievement without a second native raid");
+            RankerCareerManager.recordGateClear(player.player,UUID.randomUUID(),1,false,true);
+            var nativePlayer=f.data.getPlayerProfile(player.player.getUUID());
+            helper.assertTrue(nativePlayer.soloGateClears==1&&f.state.registration(player.player.getUUID()).raids()==1,
+                    "The native solo-clear owner publishes only the actual changed recorded outcome");
+            var board=CivicService.leaderboards(f.server,f.state,-1,10);
+            helper.assertTrue(board.stream().anyMatch(e->e.category().equals("SOLO_CLEARS")&&e.id().equals(player.player.getUUID())&&e.score()==1)
+                            &&board.stream().anyMatch(e->e.category().equals("RAID_CLEARS")&&e.id().equals(hunter.hunterId)&&e.score()==1),
+                    "International rankings read authoritative counters for disclosed players and actual native NPCs");
+            f.state.conceal(player.player.getUUID(),true);
+            helper.assertTrue(CivicService.leaderboards(f.server,f.state,0,10).stream().noneMatch(e->e.id().equals(player.player.getUUID())),
+                    "Concealment excludes a player from national and international standings");
+        }helper.succeed();
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void voluntaryRaidCompetitionUsesActualNativeActivitiesWithoutAddingRewards(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper)){
+            var first=f.hunter("First real competitor",100,false);var second=f.hunter("Second real competitor",100,false);
+            f.state.competitions(0,true);UUID id=UUID.randomUUID();
+            f.state.competitions().start(new CivicCompetitionState.Challenge(id,first.hunterId,second.hunterId,0,f.cycle,f.cycle+7,
+                    first.raids,first.wins,second.raids,second.wins,CivicCompetitionState.Status.OPEN,0,0,null,-1));
+            HunterLifeSimulation.recordRaidProfiles(List.of(first.hunterId,second.hunterId),f.data,1,true,new java.util.Random(4),false);
+            HunterLifeSimulation.recordRaidProfiles(List.of(first.hunterId),f.data,1,true,new java.util.Random(5),false);
+            long xp=first.xp,secondXp=second.xp,gold=first.marketGold+second.marketGold;
+            f.advance(f.cycle+7);
+            var challenge=f.state.competitions().challenges().stream().filter(c->c.id().equals(id)).findFirst().orElseThrow();
+            helper.assertTrue(challenge.winner().equals(first.hunterId)&&challenge.firstClears()==2&&challenge.secondClears()==1
+                            &&f.state.competitions().wins(first.hunterId)==1&&first.xp==xp&&second.xp==secondXp&&first.marketGold+second.marketGold==gold,
+                    "Only genuine future native raids decide the challenge; its title adds no XP, gold or duplicate raid");
+            helper.assertTrue(CivicService.leaderboards(f.server,f.state,-1,10).stream().anyMatch(e->e.category().equals("COMPETITION_WINS")
+                            &&e.id().equals(first.hunterId)&&e.score()==1),"Only the actually completed competition enters the public standings");
+        }helper.succeed();
+    }
+    private static HunterSocietySavedData load(CompoundTag tag,HolderLookup.Provider registries)throws Exception {
+        var method=HunterSocietySavedData.class.getDeclaredMethod("load",CompoundTag.class,HolderLookup.Provider.class);method.setAccessible(true);
+        return (HunterSocietySavedData)method.invoke(null,tag,registries);
+    }
+    private static final class Fixture implements AutoCloseable {
+        final GameTestHelper helper;final MinecraftServer server;final HunterSocietySavedData data;final SocietyServicesCarrier carrier;
+        final SocietyServicesState prior;final Tag quarantine;final CivicState state;final CountryState countries;final long cycle;
+        final List<SocietyHunterProfile> profiles=new ArrayList<>();final List<HunterEntity> bodies=new ArrayList<>();
+        Fixture(GameTestHelper helper) {
+            this.helper=helper;server=helper.getLevel().getServer();data=HunterSocietySavedData.get(server.overworld());
+            carrier=(SocietyServicesCarrier)(Object)data;prior=carrier.hg$getServices();quarantine=carrier.hg$getQuarantinedServices();
+            carrier.hg$setServices(new SocietyServicesState());carrier.hg$setQuarantinedServices(null);
+            state=SocietyServices.state(server).civic();countries=CountryServer.data(server).state();cycle=Math.max(0,data.getSimulationCycle());
+            SocietyServices.state(server).life().settings(false,true);
+        }
+        void enable(){state.configure(state.revision(),1,state.law(0));}
+        void enrollPlayer(TestHunters fixture){var city=countries.country(0).cities().getFirst();countries.enroll(fixture.player.getUUID(),true,"",city.x(),city.z(),true,null,cycle);}
+        SocietyHunterProfile hunter(String name,long gold,boolean investigator) {
+            UUID id;do{id=UUID.randomUUID();}while(investigator&&Math.floorMod(id.hashCode(),5)!=3);
+            var p=new SocietyHunterProfile(id,null,name,"E","Fighter");p.level=1;p.potential=50;p.awakeningPower=100;p.powerCeiling=500;
+            p.marketGold=gold;p.combatFatigue=0;p.markIndependent();HunterProgressionRules.recalculatePower(p);data.putHunterProfile(p);profiles.add(p);
+            var city=countries.country(0).cities().getFirst();countries.enroll(id,false,"",city.x(),city.z(),true,null,cycle);
+            state.observe(id,false,name,0,"E",CivicState.LicenseStatus.ACTIVE,cycle);
+            var life=SocietyServices.state(server).life();life.enroll(id,LifeState.Career.HUNTER,LifeState.Specialty.FRONTLINE,"Learn",false,25,false,cycle,0,0);
+            life.observe(id,cycle,0,0,true,false,0,LifeState.Routine.AVAILABLE);return p;
+        }
+        HunterEntity body(SocietyHunterProfile profile,int x,int z){
+            var body=(HunterEntity)SololevelingModEntities.HUNTER.get().create(helper.getLevel());BlockPos position=helper.absolutePos(new BlockPos(x,1,z));
+            body.setPos(position.getX()+0.5,position.getY(),position.getZ()+0.5);body.setNoGravity(true);body.setNoAi(true);
+            HunterPresenceManager.syncIdentity(profile,body,helper.getLevel().getGameTime());helper.getLevel().addFreshEntity(body);profile.presenceEntityId=body.getUUID();bodies.add(body);return body;
+        }
+        void advance(long nextCycle){state.beginCycle(nextCycle,profiles.stream().map(p -> p.hunterId).toList());CivicService.advance(server,data,state,nextCycle,64);}
+        @Override public void close(){for(var body:bodies)body.discard();for(var p:profiles)data.allHunterProfiles().remove(p);carrier.hg$setServices(prior);carrier.hg$setQuarantinedServices(quarantine);data.setDirty();}
+    }
+}

@@ -97,7 +97,8 @@ public final class PowerSettingsScreen extends Screen {
     @Override
     protected void init() {
         int contentWidth = Math.min(680, width - 24), left = (width - contentWidth) / 2;
-        int tabWidth = (contentWidth - 12) / 4;
+        int tabCount = isCreationDraft() ? 4 : 5;
+        int tabWidth = (contentWidth - 4 * (tabCount - 1)) / tabCount;
         for (Page choice : Page.values()) {
             var button = Button.builder(Component.literal(choice.title), ignored -> {
                 page = choice;
@@ -111,6 +112,10 @@ public final class PowerSettingsScreen extends Screen {
             if (isCreationDraft() && parent instanceof CreateWorldScreen world) CountryClient.openCreation(this, world);
             else CountryClient.openWorld(this);
         }).bounds(left + 3 * (tabWidth + 4), 40, tabWidth, 20).build());
+        if (!isCreationDraft()) {
+            addRenderableWidget(Button.builder(Component.literal("Hunter society"), ignored -> SocietyClient.open(this))
+                    .bounds(left + 4 * (tabWidth + 4), 40, tabWidth, 20).build());
+        }
         String viewLabel = page == Page.AWAKENING ? (familyOdds ? "Family weights" : "Rarity pools")
                 : showPlanned ? "All families" : "Implemented only";
         addRenderableWidget(Button.builder(Component.literal(viewLabel), ignored -> {

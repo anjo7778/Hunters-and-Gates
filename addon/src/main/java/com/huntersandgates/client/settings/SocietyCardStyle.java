@@ -14,7 +14,7 @@ record SocietyCardStyle(String category,int icon,int accent,String title,String 
             case ACADEMY -> style("ACADEMY / TRAINING",2,CivicStyle.ACCENT,title,false);
             case MARKET -> row.id().equals("proceeds")
                     ? style("MARKET PAYMENTS",3,CivicStyle.WARNING,title,true)
-                    : title.startsWith("Warehouse · ")
+                    : row.actions().stream().anyMatch(a->a.verb().equals("lot_claim"))
                     ? style("WAREHOUSE",3,CivicStyle.GREEN,title,false)
                     : style("MARKET LISTING",3,CivicStyle.WARNING,title,true);
             case SERVICES -> style(row.id().equals("insurance")?"INSURANCE":"SERVICE RECORD",4,CivicStyle.GREEN,title,true);

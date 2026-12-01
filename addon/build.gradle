@@ -180,7 +180,7 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
         directory.mkdirs()
         // Avoid first-launch accessibility prompts and retain the simulated input
         // when the CI virtual display has no window manager assigning focus.
-        new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:4\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
+        new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
         if (!fullPackRuntime) throw new GradleException('Client smoke requires -PfullPackRuntime=true.')
         lockedPack.overrides.each { name, expectedHash ->
             if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')

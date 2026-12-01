@@ -66,6 +66,7 @@ import net.solocraft.api.HunterMana;
 import net.solocraft.api.hunter.HunterClassRegistry;
 import net.solocraft.init.SololevelingModKeyMappings;
 import net.solocraft.network.SololevelingModVariables;
+import net.solocraft.util.CooldownManager;
 import org.slf4j.Logger;
 
 /**
@@ -123,7 +124,7 @@ public final class RenderedClientSmoke {
         action("create isolated flat survival world", () -> {
             mc.options.pauseOnLostFocus = false;
             mc.options.renderDistance().set(4);
-            mc.options.simulationDistance().set(4);
+            mc.options.simulationDistance().set(5);
             mc.options.framerateLimit().set(30);
             mc.options.enableVsync().set(false);
             mc.options.guiScale().set(2);
@@ -165,7 +166,8 @@ public final class RenderedClientSmoke {
         serverAction("combat off cannot cast", p -> {
             check(constructs(p) == 0, "Native combat off spawned constructs");
             check(!cooldown(p, "bone_barrage"), "Native combat off started cooldown");
-            check(HunterMana.current(p) >= manaBefore, "Native combat off spent mana");
+            check(HunterMana.current(p) >= manaBefore, "Native combat off spent mana: before=" + manaBefore
+                    + ", current=" + HunterMana.current(p) + ", cachedMax=" + vars(p).Mana + ", nativeMax=" + HunterMana.maximum(p));
         });
         pressMapping("native combat toggle input", () -> SololevelingModKeyMappings.SKILL_CYCLE_BUTTON);
         waitFor("native combat mode synchronizes", () -> clientVars() != null && clientVars().combatmode);
@@ -352,7 +354,12 @@ public final class RenderedClientSmoke {
         p.fallDistance = 0;
     }
     private static void refill(ServerPlayer p) {
-        vars(p).MP = HunterMana.maximum(p);
+        // Native regeneration clamps MP to its once-per-second cached capacity.
+        // Synchronize that test-fixture cache after changing Intelligence, and
+        // pause native regeneration so it cannot mask an accidental second spend.
+        vars(p).Mana = HunterMana.maximum(p);
+        vars(p).MP = vars(p).Mana;
+        CooldownManager.set(p, "mana_refresh", 12000);
         vars(p).syncPlayerVariables(p);
         check(HunterMana.current(p) > 0 && !HunterMana.isFree(p), "Fixture must pay actual native mana");
     }

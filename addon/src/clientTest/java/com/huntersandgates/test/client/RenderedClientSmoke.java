@@ -119,6 +119,7 @@ public final class RenderedClientSmoke {
     private UUID lightingSource;
     private Vec3 lightingDeparture,lightingArrival;
     private UUID lightingShortcutSource;
+    private UUID nativeRedGateSource;
     private Map<String,Object> nativeSlsIcons=Map.of();
     private Map<String,Object> nativeSlsWindowEvidence=Map.of();
     private final NativeSlsWindowSmoke nativeSlsWindow=new NativeSlsWindowSmoke(mc);
@@ -559,6 +560,7 @@ public final class RenderedClientSmoke {
         screenshot("native_gate_rank_badge",-1);
         action("close native gate display without entry",()->mc.setScreen(null));
         waitFor("native gate display closes without action",()->mc.screen==null);
+        planNativeRedGateWorld();
         action("start Low equipment effect gallery", () -> equipmentGallery=0);
         screenshot("equipment_gallery_low", -1);
         action("switch equipment effect gallery to Cinematic", () -> equipmentGallery=1);
@@ -1259,6 +1261,75 @@ public final class RenderedClientSmoke {
         serverAction("remove final black fixture source",RenderedClientSmoke::clearConstructs);
     }
 
+    /** Real native entity/renderer fixture; never activates a gate or finalizes a natural spawn. */
+    private void planNativeRedGateWorld(){
+        action("prepare native red gate world viewpoint",()->{
+            check(com.huntersandgates.client.appearance.NativeGateWorldDecorations.isSupported(),
+                    "Exact native gate renderer pins not present");
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+            mc.options.hideGui=true;
+            check(ClientVisualSettings.set(VisualQuality.LOW),"Cannot set Low gate fixture quality");
+        });
+        serverAction("prepare frozen native gate visual fixture",p->{
+            resetPosition(p);
+            var world=p.serverLevel();
+            // Temporary neutral background, outside the native portal model.
+            for(int x=-5;x<=5;x++)for(int y=81;y<=88;y++)
+                world.setBlockAndUpdate(new BlockPos(x,y,9),Blocks.GRAY_CONCRETE.defaultBlockState());
+            try{
+                int result=p.server.getCommands().getDispatcher().execute("tick freeze",
+                        p.createCommandSourceStack().withPermission(4).withSuppressedOutput());
+                check(result>0,"Could not freeze isolated native portal fixture");
+            }catch(Exception error){throw new IllegalStateException(error);}
+            var type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(
+                    ResourceLocation.fromNamespaceAndPath("sololeveling","red_gate"));
+            check(type!=null,"Missing native Red Gate registry entry");
+            var entity=type.create(world);
+            check(entity instanceof net.solocraft.entity.RedGateEntity,"Native gate registry identity differs");
+            entity.setPos(.5,81,5.5);
+            entity.setYRot(180);
+            entity.setNoGravity(true);
+            check(world.addFreshEntity(entity),"Could not synchronize actual native gate fixture");
+            nativeRedGateSource=entity.getUUID();
+        });
+        waitFor("actual native red gate renderer observed at Low",()->
+                com.huntersandgates.client.appearance.NativeGateWorldDecorations.lastReceipt(nativeRedGateSource)
+                        .equals(new com.huntersandgates.client.appearance.NativeGateWorldDecorations.Receipt(1,0)));
+        screenshot("native_red_gate_low",-1);
+        action("enable High native red gate decorative halo",()->
+                check(ClientVisualSettings.set(VisualQuality.HIGH),"Cannot set High gate fixture quality"));
+        waitFor("actual native red gate renders five added quads",()->
+                com.huntersandgates.client.appearance.NativeGateWorldDecorations.lastReceipt(nativeRedGateSource)
+                        .equals(new com.huntersandgates.client.appearance.NativeGateWorldDecorations.Receipt(1,5)));
+        screenshot("native_red_gate_high",-1);
+        action("native red gate quality frames differ",()->{
+            var low=(Map<?,?>)screenshots.get("native_red_gate_low");
+            var high=(Map<?,?>)screenshots.get("native_red_gate_high");
+            check(!low.get("sha256").equals(high.get("sha256")),"Native gate decoration frames are identical");
+        });
+        serverAction("remove real native gate before unfreezing fixture",p->{
+            var gate=p.serverLevel().getEntity(nativeRedGateSource);
+            check(gate instanceof net.solocraft.entity.RedGateEntity,"Native gate fixture lost source");
+            gate.discard();
+        });
+        waitFor("removed native gate no longer submits decoration",()->
+                mc.level!=null&&java.util.stream.StreamSupport.stream(mc.level.entitiesForRendering().spliterator(),false)
+                        .noneMatch(e->e.getUUID().equals(nativeRedGateSource))
+                &&com.huntersandgates.client.appearance.NativeGateWorldDecorations.lastReceipt(nativeRedGateSource).quads()==0);
+        serverAction("restore ordinary world after native gate fixture",p->{
+            for(int x=-5;x<=5;x++)for(int y=81;y<=88;y++)
+                p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,9),Blocks.AIR.defaultBlockState());
+            try{p.server.getCommands().getDispatcher().execute("tick unfreeze",
+                    p.createCommandSourceStack().withPermission(4).withSuppressedOutput());}
+            catch(Exception error){throw new IllegalStateException(error);}
+        });
+        action("restore prior ordinary visual quality and camera",()->{
+            check(ClientVisualSettings.set(VisualQuality.BALANCED),"Cannot restore quality");
+            mc.options.hideGui=false;
+            mc.options.setCameraType(shaderEnvironment.usesActiveShaders()?CameraType.FIRST_PERSON:CameraType.THIRD_PERSON_BACK);
+        });
+    }
+
     private void prepareFamily(PowerFamily family) {
         serverAction("prepare " + family.id() + " fixture", p -> {
             clearConstructs(p);
@@ -1883,6 +1954,24 @@ public final class RenderedClientSmoke {
                     check(gateLabelLines==4&&otherGateCounts.warnings()==1&&otherGateCounts.rank()==1,
                             "Gate labels missing or obscuring mandatory warning geometry");
                     passed.add("near gate labels render and far labels are culled");
+                }
+                if(name.equals("native_red_gate_low")||name.equals("native_red_gate_high")){
+                    int expected=name.endsWith("_high")?5:0;
+                    var actual=com.huntersandgates.client.appearance.NativeGateWorldDecorations.lastReceipt(nativeRedGateSource);
+                    check(actual.observed()==1&&actual.quads()==expected,
+                            "Actual native gate world-renderer receipt differs: "+actual);
+                    if(expected>0){
+                        int red=0;
+                        for(int y=image.getHeight()/6;y<image.getHeight()*5/6;y+=2)
+                            for(int x=image.getWidth()/6;x<image.getWidth()*5/6;x+=2){
+                                int rgba=image.getPixelRGBA(x,y),r=rgba&255,g=rgba>>8&255,b=rgba>>16&255;
+                                if(r>120&&r>g+35&&r>b+25)red++;
+                            }
+                        image.writeToFile(output.resolve("diagnostic-"+name+".png"));
+                        check(red>25,"Actual native Red Gate high-quality frame lacks visible red pixels");
+                        Files.deleteIfExists(output.resolve("diagnostic-"+name+".png"));
+                    }
+                    passed.add("native "+name+" actual renderer and quality budget verified");
                 }
                 if(nativeGateCapture){
                     image.writeToFile(output.resolve("diagnostic-"+name+".png"));

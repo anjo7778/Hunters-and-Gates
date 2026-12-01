@@ -13,7 +13,7 @@ from compatibility import scrub
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/client-test-world"
 EVIDENCE = CLIENT / "client-evidence"
-REQUIRED = {"society_art_original", "society_art_active", "epicfight_art_original", "epicfight_art_active", "wom_art_original", "wom_art_active", "forgeworks_art_original", "forgeworks_art_active", "slr_art_original", "slr_art_active", "native_sls_skills", "system_skill_textures", "system_icon_atlas", "dungeon_volcanic_active", "dungeon_forest_active", "dungeon_celestial_active", "dungeon_corrupted_active", "dungeon_omega_vanilla", "dungeon_omega_active", "dungeon_demon_active", "city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "native_gate_rank_badge", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_color_reference", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
+REQUIRED = {"society_art_original", "society_art_active", "epicfight_art_original", "epicfight_art_active", "wom_art_original", "wom_art_active", "forgeworks_art_original", "forgeworks_art_active", "slr_art_original", "slr_art_active", "native_sls_skills", "system_skill_textures", "system_icon_atlas", "dungeon_volcanic_active", "dungeon_forest_active", "dungeon_celestial_active", "dungeon_corrupted_active", "dungeon_omega_vanilla", "dungeon_omega_active", "dungeon_demon_active", "city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "native_gate_rank_badge", "native_red_gate_low", "native_red_gate_high", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_color_reference", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
 
 
 TOGGLE_FRAMES=("fx_gallery_shader_before_toggle","fx_gallery_shader_disabled","fx_gallery_shader_restored")
@@ -94,6 +94,8 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         min_colors=3 if name in {"system_icon_atlas","system_skill_textures","society_art_original","society_art_active"} else 33
         if (width, height) != (entry.get("width"), entry.get("height")) or width < 640 or height < 360 or entry.get("sampled_colors", 0) < min_colors:
             raise ValueError("Blank or inconsistent framebuffer capture.")
+    if screenshots["native_red_gate_low"]["sha256"]==screenshots["native_red_gate_high"]["sha256"]:
+        raise ValueError("Native gate quality frames are identical.")
     if screenshots["fx_animation_early"]["sha256"] == screenshots["fx_animation_late"]["sha256"]:
         raise ValueError("Animated effect frames must differ.")
     required_checks = {
@@ -102,6 +104,12 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         "native_gate_rank_badge screenshot saved",
         "actual native gate rank accent is visible in framebuffer",
         "native gate display closes without action",
+        "actual native red gate renderer observed at Low",
+        "actual native red gate renders five added quads",
+        "native native_red_gate_low actual renderer and quality budget verified",
+        "native native_red_gate_high actual renderer and quality budget verified",
+        "native red gate quality frames differ",
+        "removed native gate no longer submits decoration",
         "optional lighting is safely disabled without Veil",
         "local eye anchor persists and resets without changing default placement",
         "six original computer textures drawn", "society_art_original screenshot saved", "original computer fixture closed", "six replacement computer textures drawn", "society_art_active screenshot saved", "replacement computer fixture closed",

@@ -59,6 +59,12 @@ class ClientEvidenceTests(unittest.TestCase):
                 "native_gate_rank_badge screenshot saved",
                 "actual native gate rank accent is visible in framebuffer",
                 "native gate display closes without action",
+                "actual native red gate renderer observed at Low",
+                "actual native red gate renders five added quads",
+                "native native_red_gate_low actual renderer and quality budget verified",
+                "native native_red_gate_high actual renderer and quality budget verified",
+                "native red gate quality frames differ",
+                "removed native gate no longer submits decoration",
                 "optional lighting is safely disabled without Veil",
                 "local eye anchor persists and resets without changing default placement",
                 "six original computer textures drawn", "society_art_original screenshot saved", "original computer fixture closed", "six replacement computer textures drawn", "society_art_active screenshot saved", "replacement computer fixture closed",
@@ -127,7 +133,7 @@ class ClientEvidenceTests(unittest.TestCase):
                 "city_packs_active screenshot saved", "original resource reload completed",
                 "verify all prior resources restored", "city_packs_restored screenshot saved"]}
         for name in client.REQUIRED:
-            frame = png_fixture_variant() if name in {"fx_animation_late","fx_color_reference","city_packs_active","city_interior_active","dungeon_omega_active","slr_art_active","forgeworks_art_active","epicfight_art_active","wom_art_active","society_art_active"} else data
+            frame = png_fixture_variant() if name in {"fx_animation_late","fx_color_reference","native_red_gate_high","city_packs_active","city_interior_active","dungeon_omega_active","slr_art_active","forgeworks_art_active","epicfight_art_active","wom_art_active","society_art_active"} else data
             (self.evidence / (name + ".png")).write_bytes(frame)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
                 "sampled_colors": 120, "sha256": hashlib.sha256(frame).hexdigest()}

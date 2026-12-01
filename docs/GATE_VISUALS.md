@@ -157,3 +157,28 @@ without entry. A synthetic payload is not evidence that the real server
 provides Omega, stability or timer metadata. The deeper renderer/payload
 ABI audit identifies the reviewed render callback and exact disclosure
 keys for the next provider adapter. Native verification is pending.
+
+## Native gate UI validation and first world-space attachment
+
+Run 46664810681 at 8dac0f5a passed 366 native checks and 55 screenshots,
+including the actual optional GateEntryScreen constructor, immutable
+reported-rank snapshot, independent visible gold badge and closure without
+entry. The focused donor audit also found that Dungeon Expansion calls
+setCustomNameVisible(false) for some named datapack gates. No hidden name
+or rank is read, parsed or exposed in the world renderer.
+
+The next native world candidate listens to the exact reviewed SLR RedGateEntity
+and RedGateRenderer via GeckoLib's actual entity post-render callback. An
+isolated per-world-pass nearest set is bounded to 16 sources within 24 blocks.
+Only alive, visible, line-of-sight native gates receive an additive camera-
+facing red rim and optional orbiting sparks based on native entity dimensions.
+Low leaves the original gate alone; Balanced/High/Cinematic add 1/5/9 quads.
+The native portal mesh, texture, entry behavior, rank, state and timers are
+unchanged. No private gate labels, provider NBT or arbitrary entity scans are
+used. This is a type-only decorative aura, not a full native UV or portal-plane
+replacement, nor authorization to expose Omega/Red status on datapack gates.
+The new native fixture creates the reviewed actual Red Gate entity in a frozen
+disposable world, checks native renderer invocation at Low and High, captures
+actual frames and discards it before restoring simulation. The candidate
+remains unverified until the new build passes. Real gate gameplay state and
+full provider-aligned portal designs remain separate.

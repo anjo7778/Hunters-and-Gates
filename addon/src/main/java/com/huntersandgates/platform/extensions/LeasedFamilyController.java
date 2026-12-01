@@ -15,9 +15,10 @@ public abstract class LeasedFamilyController extends Entity implements BoundedFa
     protected LeasedFamilyController(EntityType<? extends LeasedFamilyController> type,Level level){super(type,level);noPhysics=true;}
     final boolean bind(FamilyExecution value){
         if(execution!=null||!value.valid()||value.limits().controllers()<1||level()!=value.level())return false;
-        execution=value;lifetime=Math.min(value.limits().durationTicks(),value.step().integer("duration_ticks",value.limits().durationTicks()));
+        execution=value.forController(this);if(execution==null)return false;
+        lifetime=Math.min(value.limits().durationTicks(),value.step().integer("duration_ticks",value.limits().durationTicks()));
         entityData.set(SOURCE,value.abilityId());entityData.set(FAMILY,value.family());
-        return lifetime>0&&initialize(value)&&value.loaded(getBoundingBox());
+        return lifetime>0&&initialize(execution)&&execution.loaded(getBoundingBox());
     }
     /** Called before world admission. A false result charges no native cast cost. */
     protected abstract boolean initialize(FamilyExecution execution);
@@ -29,14 +30,19 @@ public abstract class LeasedFamilyController extends Entity implements BoundedFa
     public final String sourceAbility(){return entityData.get(SOURCE);}
     public final String sourceFamily(){return entityData.get(FAMILY);}
     public final boolean ownedBy(LivingEntity actor){return execution!=null&&execution.actor()==actor;}
-    public final boolean leaseValid(){return execution!=null&&execution.valid()&&execution.loaded(getBoundingBox());}
+    final boolean liveSource(){return !ended&&!isRemoved();}
+    final boolean unbound(){return execution==null&&liveSource()&&!isAddedToLevel();}
+    public final boolean leaseValid(){return liveSource()&&execution!=null&&execution.valid()&&execution.loaded(getBoundingBox());}
     public final int controllerAge(){return age;}
     @Override public final void tick(){
         super.tick();if(!(level()instanceof ServerLevel))return;
         if(!leaseValid()||++age>lifetime){discard();return;}serverTick(execution,age);
     }
     @Override public final void remove(RemovalReason reason){
-        if(!ended){ended=true;try{if(execution!=null)cleanup(execution);}finally{FamilyConstructs.removed(this);super.remove(reason);}}
+        // A join callback can retire the source before the level attaches its
+        // removal callback. A post-admission discard must still detach that body.
+        if(ended){if(isAddedToLevel())super.remove(reason);return;}
+        ended=true;try{if(execution!=null)cleanup(execution);}finally{FamilyConstructs.removed(this);super.remove(reason);}
     }
     @Override protected final void readAdditionalSaveData(CompoundTag tag){execution=null;}
     @Override protected final void addAdditionalSaveData(CompoundTag tag){}

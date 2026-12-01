@@ -15,6 +15,10 @@ import net.solocraft.entity.HunterEntity;
 public final class FamilyExecution {
     private final LivingEntity actor;private final PowerEngine.StepLease lease;private final FamilyModuleRegistry.Entry entry;
     FamilyExecution(LivingEntity actor,PowerEngine.StepLease lease,FamilyModuleRegistry.Entry entry){this.actor=actor;this.lease=lease;this.entry=entry;}
+    FamilyExecution forController(LeasedFamilyController controller){
+        var scoped=lease.narrow(actor,controller::liveSource);
+        return scoped==null?null:new FamilyExecution(actor,scoped,entry);
+    }
     public LivingEntity actor(){return actor;}public ServerLevel level(){return (ServerLevel)actor.level();}
     public PowerEngine.StepLease lease(){return lease;}public PowerCatalog.Step step(){return lease.step();}
     public String abilityId(){return lease.abilityId();}public String family(){return entry.family();}public FamilyModule.Limits limits(){return entry.handler().limits();}

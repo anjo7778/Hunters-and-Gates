@@ -13,6 +13,8 @@ and acceptance files and submit changes to the integration branch.
 |---|---|---|
 | `516617f44f3dc761f81119239452f297c2bb5a1c` | Live family research may progress; a separate factory fixture preserves honest initial scaffolds | 23 focused research tests passed |
 | `eb3bcc82dc226e1ca08dc924ee83a7847f151ec9` | `FamilyGameTestProbe.prerequisites` declares finite real native preparation; `PowerOperations.externalMotionBlocked` supplies read-only motion arbitration | 194 JVM, 407 full-pack native and 208 absent-Society native tests passed; 74/277 generation has no drift |
+| `beda457872f5172efd45f3ff0b3fde0ff287a98b` | Once-only `beforePreparation` and final-ready `beforeCast` fixture hooks; default-denied handler `nativeMovement` fixture metadata | 200 JVM, 419 full-pack native and 219 absent-Society native tests passed; five new native lifecycle/routing cases; 74/277 generation has no drift |
+| `dbf6e1c9dc45f8b7da6e7c64f02e26e927f88630` | Confirmed charged-hit outcomes (SC-006), decoy victim/accounting safety (SC-008), controller-scoped source revocation across native callbacks | 200 JVM, 435 full-pack and 235 absent-Society native tests passed; includes reviewed Earth PR #25 and 279 skills |
 
 The prerequisite runner invokes the existing native player registry or managed
 NPC adapter and observes the real payment/deadline. It waits for actual native
@@ -36,12 +38,30 @@ all 211 absent-Society tests also pass. Both fresh XML reports have zero failure
 and errors. Earlier rendered evidence remains evidence for the unchanged visual
 implementation, not evidence for this new native preparation path. The
 exact-source [hosted run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46686314862)
-has passed its complete build-and-test job, including repository regressions,
-generation, asset verification and both native configurations; the rendered
-job is still in progress. The redundant local full Python rerun was stopped
+has passed its complete build-and-test and rendered-client jobs, including
+repository regressions, generation, asset verification and both native
+configurations. The redundant local full Python rerun was stopped
 without claiming a pass. See the [sanitized receipt](verification/shared-api-eb3bcc8.json).
 No production ability, asset, save schema or release pin is changed by this
 API checkpoint.
+
+The `beda457` generic fixture lifecycle keeps the opponent in its controlled
+preparation scenario while real native cadence becomes ready. `beforeCast` runs
+after the final readiness check, immediately before refreshed snapshots,
+observational capture and the paid native action in the same server callback.
+Retries preserve resources, preparation and deadlines. The native proof uses
+real Arsenal preparation/Recall, one allocation and the exact two costs, plus
+empty-plan and both setup-failure cases. This verifies the shared lifecycle;
+the Cursed Energy worker must still reproduce its reported NPC race using the
+published hooks before SC-007 receives family-specific acceptance.
+
+`nativeMovement()` is default-denied descriptive fixture metadata. It asks the
+existing managed fixture to prepare real native movement intent; it adds no
+runtime movement permission or generated corridor. Families still supply bounded
+geometry and pass `npcMayMove`, protection, loaded-body and source checks. The
+native routing regression rejects foreign/missing/non-extension metadata and
+proves the default NPC action/movement permissions remain denied.
+See the [source-specific receipt](verification/shared-api-beda457.json).
 
 ## Shared requests awaiting implementation and acceptance
 
@@ -69,6 +89,39 @@ already admits reviewed EXTENSION controls. Earth native proof confirms it.
 ELEM-004 and FORMS-005 are resolved by `516617f` above.
 
 ## Additional intake awaiting detailed contract review
+
+SC-006 and SC-008 were reproduced in actual native Minecraft by the Soul lane.
+The exact `dbf6e1c` checkpoint above passes both adopted reproductions plus
+cancellation, absorption, nested-damage, native body-capacity and admission
+regressions in both configurations. The existing mastery and construct owners
+retain control; no second progression or allocation store is introduced.
+See the [source-specific receipt](verification/shared-api-dbf6e1c.json).
+
+Each shared leased controller now receives a narrowed canonical lease. Source
+retirement closes that lease before cleanup, including synchronous damage and
+world-admission callbacks. Pending bodies reserve existing construct capacity
+before native admission. Direct family movement and other raw native operations
+still require their own source-local checks after synchronous callbacks.
+
+SC-007's family caller registered a burst of scheduled callbacks while GameTest
+was iterating its callback map. The lane replaced it with bounded native
+sequences and reports two complete 446-case passes at `8d6024b`, consuming the
+published hooks. Its source-specific family receipt remains separate from the
+generic fixture acceptance. Natural Cursed progression must now consume SC-006;
+the generic hit regression does not certify that family's full journey.
+
+Reviewed Earth PR #25 (`29921e2`) is integrated with its original history and
+stable authored node ordinals. Its two techniques append to the unchanged
+277-skill prefix; the assembled catalogue has 279 skills. No awakening pool,
+release pin, native save schema or installed instance is changed.
+
+Current delivery order is explicit owned EXTENSION status cleanup, authoritative
+native committed-use observation (developed in parallel), bounded recovery and
+precise cleanse, confirmed finite interception/rescue, then reversible forms and
+safe movement. Recovery allocation must come from an actual paid activation;
+mastery wound credit and pre-payment execution feedback cannot fund healing.
+These boundaries remain under implementation until their own native receipts
+are published. Family registration and final acceptance must reflect that state.
 
 [Physical/energy PR #22](https://github.com/anjo7778/Hunters-and-Gates/pull/22)
 requests PHY-001 through PHY-008: Kinetic charge withdrawal/provenance,

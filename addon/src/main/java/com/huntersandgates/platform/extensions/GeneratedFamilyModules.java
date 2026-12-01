@@ -5,6 +5,7 @@ public final class GeneratedFamilyModules {
     private GeneratedFamilyModules() {}
     public static java.util.List<FamilyModule> create() {
         return java.util.List.of(
+                scoped("earth", new com.huntersandgates.families.earth.EarthModule()),
                 scoped("sans", new com.huntersandgates.families.sans.SansModule())
         );
     }

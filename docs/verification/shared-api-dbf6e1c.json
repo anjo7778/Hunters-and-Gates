@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "source_commit": "dbf6e1c9dc45f8b7da6e7c64f02e26e927f88630",
+  "integration_branch": "feature/complete-power-families",
+  "immutable_ready_commit": "09715a8d83e702d53210b8a11a768352b99ec642",
+  "contracts": [
+    "Confirmed COUNTER/melee-charge HIT credit after actual native health settlement, bounded by consumed augmentation, committed damage and actual health loss",
+    "Temporary decoy victim exclusion through the existing summoner/farm policy and existing owner/regional construct accounting",
+    "Controller-scoped canonical leases, pending admission reservation and synchronous source cancellation across native callbacks"
+  ],
+  "verification": {
+    "all_four_source_sets": "passed at ce26348; dbf6e1c changes only nearest-native-image test selection",
+    "jvm_tests": 200,
+    "full_native": {
+      "tests": 435,
+      "failures": 0,
+      "errors": 0,
+      "xml_sha256": "b35b13fda5d315e2149cb77b9eaf63350bcb31ec54b70467d7a00a4fe2a79720"
+    },
+    "absent_society_native": {
+      "tests": 235,
+      "failures": 0,
+      "errors": 0,
+      "xml_sha256": "dc81213b26f4957b05306b97ccf81cc991572798180d585f61917c513bdc1610"
+    },
+    "families": 74,
+    "catalogue_abilities": 279,
+    "asset_manifest_sha256": "5800506b9d00196b60c2ce6cbfe11195fea7a815a88ebc7e752cf547b5485a32"
+  },
+  "regressions": [
+    "Actual paid charged melee earns the existing useful HIT outcome",
+    "Late damage cancellation, full absorption and nested reuse of the same DamageSource create no false charge receipt",
+    "Actual paid image victim yields no mastery outcome; canceled world admission yields no cost/cooldown/reservation leak",
+    "Native image owner and regional limits remain 12 and 256; source cleanup releases allocation",
+    "Controller discard or owner-wide clear during actual damage preserves the admitted hit/cost and prevents subsequent root/hit",
+    "Controller cancellation during world admission disposes the rejected body without payment; a later real cast succeeds"
+  ],
+  "integrated_component": {
+    "pull_request": 25,
+    "source_commit": "29921e2962a7667015976e6ce6d51a9b4a60e285",
+    "family": "earth",
+    "abilities_added": 2,
+    "stable_saved_prefix": 277
+  },
+  "retained_failure": {
+    "source_commit": "ce26348",
+    "reason": "Farm regression aimed at a farther image rather than the nearest native target; corrected the fixture without changing native targeting or exclusion policy"
+  },
+  "acceptance_boundaries": [
+    "Natural Cursed Energy progression and all lane content must consume and verify this source; these regressions do not certify a complete family.",
+    "Latest full rendered gesture proof remains source-specific to 8a99f26: 3258 checks and 404 captures. This shared outcome checkpoint has not yet passed a new combined rendered run.",
+    "Recovery, observed-cast borrowing, owned EXTENSION statuses, interception, Authority grants, release promotion and Test Studio installation are not delivered by this checkpoint."
+  ]
+}

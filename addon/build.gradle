@@ -32,16 +32,19 @@ addonDependencies.mods.each { mod ->
     if (existing == null) allMods.add(mod)
 }
 def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoolean() }.getOrElse(false)
+def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
 def requiredProjects = [1003429, 388172, 405076, 1686831] as Set
 def runtimeMods = allMods.findAll {
-    (fullPackRuntime || requiredProjects.contains(it.projectID as Integer)) &&
+    (fullPackRuntime || requiredProjects.contains(it.projectID as Integer) || cityRuntime && it.runtimeGroup == 'cities') &&
+            (it.runtimeGroup != 'cities' || cityRuntime) &&
             !(withoutSociety && it.projectID == 1686831)
 }
 def slr = lockedPack.mods.find { it.projectID == 1003429 }
 def epicFight = allMods.find { it.projectID == 405076 }
 def hunterSociety = allMods.find { it.projectID == 1686831 }
-if (slr == null || epicFight == null || hunterSociety == null || lockedPack.minecraft != minecraft_version || lockedPack.neoforge != neo_version) {
+def lostCities = allMods.find { it.projectID == 269024 }
+if (slr == null || epicFight == null || hunterSociety == null || lostCities == null || lockedPack.minecraft != minecraft_version || lockedPack.neoforge != neo_version) {
     throw new GradleException('The addon and pack.lock.json must target the same Minecraft, NeoForge and SLR versions.')
 }
 
@@ -49,6 +52,7 @@ sourceSets {
     gameTest {
         // This separate smoke exercises the real optional-dependency contract.
         if (withoutSociety) java.exclude '**/NativeSociety*GameTests.java'
+        if (!cityRuntime) java.exclude '**/LostCities*GameTests.java'
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
@@ -111,6 +115,14 @@ neoForge {
             systemProperty 'huntersgates.clientSmoke', 'true'
             programArguments.addAll('--username', 'HG_Client_Test', '--width', '960', '--height', '540')
         }
+        cityClientSmoke {
+            client()
+            sourceSet = sourceSets.clientTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
+            gameDirectory = layout.buildDirectory.dir('city-test-world').get().asFile
+            systemProperty 'huntersgates.citySmoke', 'true'
+            programArguments.addAll('--username', 'HG_City_Test', '--width', '960', '--height', '540')
+        }
         configureEach {
             logLevel = org.slf4j.event.Level.INFO
         }
@@ -121,6 +133,7 @@ dependencies {
     compileOnly files(".runtime-libs/${slr.filename}")
     compileOnly files(".runtime-libs/${epicFight.filename}")
     compileOnly files(".runtime-libs/${hunterSociety.filename}")
+    compileOnly files(".runtime-libs/${lostCities.filename}")
     compileOnly files(".runtime-libs/${lockedPack.mods.find { it.projectID == 388172 }.filename}")
     runtimeMods.each { mod -> localRuntime files(".runtime-libs/${mod.filename}") }
     testImplementation platform('org.junit:junit-bom:5.11.4')
@@ -133,7 +146,7 @@ def verifyPinnedDependencies = tasks.register('verifyPinnedDependencies') {
     group = 'verification'
     description = 'Checks external runtime mod bytes against the committed pack lock.'
     doLast {
-        (runtimeMods + [hunterSociety]).unique { it.projectID }.each { mod ->
+        (runtimeMods + [hunterSociety, lostCities]).unique { it.projectID }.each { mod ->
             def artifact = file(".runtime-libs/${mod.filename}")
             if (!artifact.isFile()) {
                 throw new GradleException("Missing ${mod.filename}. Run python tools/fetch_addon_dependencies.py" +
@@ -209,6 +222,30 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
 tasks.named('runClientSmoke').configure {
     dependsOn prepareClientSmokeEnvironment
 }
+
+def prepareCitySmokeEnvironment = tasks.register('prepareCitySmokeEnvironment') {
+    group = 'verification'
+    description = 'Prepares only the isolated optional city-generation client fixture.'
+    doLast {
+        if (!fullPackRuntime || !cityRuntime) throw new GradleException('City smoke requires -PfullPackRuntime=true -PcityRuntime=true.')
+        def directory = layout.buildDirectory.dir('city-test-world').get().asFile
+        delete directory
+        directory.mkdirs()
+        new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
+        lockedPack.overrides.each { name, expectedHash ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+            def source = file('../' + name)
+            def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+            if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+            def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes city test directory.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+    }
+}
+
+tasks.named('runCityClientSmoke').configure { dependsOn prepareCitySmokeEnvironment }
 
 tasks.withType(JavaCompile).configureEach {
     dependsOn verifyPinnedDependencies

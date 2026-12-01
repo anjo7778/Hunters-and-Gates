@@ -103,7 +103,6 @@ import org.slf4j.Logger;
  * Fixture setup is test-only; casts go through SLR's actual hotbar mixin and
  * client-to-server network handler. This is not a physical-keyboard playtest.
  */
-@Mod(value = "huntersgates_client_test", dist = Dist.CLIENT)
 public final class RenderedClientSmoke {
     private static final Logger LOG = LogUtils.getLogger();
     private static final String WORLD = "hunters-gates-client-smoke";

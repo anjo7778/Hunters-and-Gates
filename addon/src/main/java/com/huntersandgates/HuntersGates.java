@@ -22,6 +22,7 @@ public final class HuntersGates {
         PowerEntities.TYPES.register(modBus);
         com.huntersandgates.entity.PowerSounds.SOUNDS.register(modBus);
         modBus.addListener(this::commonSetup);
+        com.huntersandgates.worldgen.lostcities.LostCitiesIntegration.init(modBus);
         modBus.addListener(com.huntersandgates.policy.network.PowerPolicyNetwork::register);
         modBus.addListener(com.huntersandgates.country.network.CountryNetwork::register);
         modBus.addListener(com.huntersandgates.society.network.SocietyNetwork::register);

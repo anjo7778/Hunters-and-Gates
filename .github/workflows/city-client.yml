@@ -1,0 +1,57 @@
+name: Rendered city generation
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rendered-cities:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install virtual display and software OpenGL
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - name: Prepare verified optional city fixture
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Verify optional city runtime and existing-world isolation
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true runGameTestServer
+      - name: Generate physical country cities and verify real save/rejoin
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true runCityClientSmoke
+      - name: Require current successful client evidence
+        run: python tools/verify_city_smoke.py
+      - name: Collect bounded scrubbed client diagnostics
+        if: always()
+        run: python tools/verify_city_smoke.py --collect-only
+      - name: Retain native city regression XML
+        if: always()
+        run: |
+          mkdir -p addon/build/city-test-world/city-evidence
+          if test -f addon/build/gametest-world/gametest-results.xml; then
+            cp addon/build/gametest-world/gametest-results.xml addon/build/city-test-world/city-evidence/native-city-tests.xml
+          fi
+      - name: Upload bounded client evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: huntersgates-rendered-cities-${{ github.sha }}
+          path: addon/build/city-test-world/city-evidence/
+          if-no-files-found: warn
+          retention-days: 7

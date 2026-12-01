@@ -6,6 +6,9 @@ import com.huntersandgates.country.CountryModel.Relation;
 import com.huntersandgates.country.CountryServer.Edit;
 import com.huntersandgates.country.NewWorldCountryHandoff;
 import com.huntersandgates.country.network.CountryNetwork;
+import com.huntersandgates.worldgen.NewWorldCityHandoff;
+import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;
+import com.mojang.logging.LogUtils;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.concurrent.atomic.AtomicLong;
@@ -19,12 +22,15 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.slf4j.Logger;
 
 /** Connection-scoped country responses and exact-world creation drafts. */
 @EventBusSubscriber(modid = HuntersGates.ID, value = Dist.CLIENT)
 public final class CountryClient {
     public static final String ENTRY_LABEL = "Countries";
+    private static final Logger LOG = LogUtils.getLogger();
     private static final Map<CreateWorldScreen, CountryConfig> CREATION = new WeakHashMap<>();
+    private static final Map<CreateWorldScreen, Boolean> CREATION_CITIES = new WeakHashMap<>();
     private static final AtomicLong REQUESTS = new AtomicLong();
 
     private CountryClient() {}
@@ -38,18 +44,33 @@ public final class CountryClient {
 
     public static void openCreation(Screen parent, CreateWorldScreen world) {
         var config = CREATION.computeIfAbsent(world, ignored -> CountryConfig.defaults());
-        Minecraft.getInstance().setScreen(CountryScreen.forCreation(parent, config, value -> CREATION.put(world, value)));
+        boolean cities = CREATION_CITIES.computeIfAbsent(world, ignored -> false);
+        boolean available = LostCitiesIntegration.available();
+        Minecraft.getInstance().setScreen(CountryScreen.forCreation(parent, config, value -> CREATION.put(world, value),
+                available && cities, available ? value -> CREATION_CITIES.put(world, value) : null));
     }
 
     public static void stageCreation(CreateWorldScreen world, LevelStorageSource.LevelStorageAccess access) {
         CountryConfig config = CREATION.remove(world);
-        if (config != null) NewWorldCountryHandoff.stage(access.getLevelPath(LevelResource.ROOT),
-                Minecraft.getInstance().getGameProfile().getId(), config);
+        boolean requestedCities = Boolean.TRUE.equals(CREATION_CITIES.remove(world));
+        boolean cities = requestedCities && LostCitiesIntegration.available() && LostCitiesIntegration.selectForNewWorld();
+        if (!cities) {
+            LostCitiesIntegration.clearNewWorldSelection();
+            if (requestedCities) LOG.warn("Physical cities were requested, but the city generator could not be selected. "
+                    + "The new world will keep country records without generated cities.");
+        }
+        var path = access.getLevelPath(LevelResource.ROOT);
+        var owner = Minecraft.getInstance().getGameProfile().getId();
+        if (config != null) NewWorldCountryHandoff.stage(path, owner, config);
+        NewWorldCityHandoff.stage(path, owner, cities);
     }
 
     public static void cancelCreation(CreateWorldScreen world) {
         CREATION.remove(world);
+        CREATION_CITIES.remove(world);
         NewWorldCountryHandoff.cancel();
+        NewWorldCityHandoff.cancel();
+        LostCitiesIntegration.clearNewWorldSelection();
     }
 
     static void read(CountryScreen screen) {

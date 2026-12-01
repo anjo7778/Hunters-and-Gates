@@ -7,6 +7,10 @@ Expanded Phase 3.1–3.15 is complete within the published alpha acceptance boun
 [PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md) records the exact source, runtime
 evidence, artifact and active-pack compatibility. Further Phase 2.5 depth and Phase 4
 physical infrastructure retain their accepted scope.
+The first country-linked Phase 4.1 city adapter is implemented as an optional,
+default-off development integration. Its remaining native rendered-generation
+gate and broader terrain/infrastructure requirements are recorded below; it does
+not change the active `0.5.0-alpha.1` pack.
 A published addon tag does not itself change the installed pack pin.
 
 ## Project boundaries
@@ -318,9 +322,10 @@ world-creation and ESC controls, record/policy contracts, bounded per-profile wo
 whole-population costs, persistence limits and the Folkhold source assessment.
 The implementation uses first-party code after evaluating its MIT algorithms;
 no Folkhold binary, medieval population or copied source/assets are installed.
-Planned city footprints are contained and non-overlapping. Physical terrain
-survey, Lost Cities placements and connected infrastructure use these records in
-Phase 4; country tests do not certify those future generation integrations.
+Planned city footprints are contained and non-overlapping. The first Phase 4.1
+adapter uses these saved footprints for optional new-world Lost Cities generation.
+Physical terrain surveys and connected infrastructure remain separate Phase 4
+requirements; the country tests do not certify generated terrain or cities.
 
 ### Expanded Hunter careers, relationships and organizations — completed 0.5 scope
 
@@ -403,7 +408,7 @@ national emergencies. Use persistent event histories and bounded probabilities,
 not artificial constant crises or world-wide scaling to the player.
 
 
-## 4. Living world and gates — planned
+## 4. Living world and gates — first city integration in development
 
 Modern cities, hunter registration, guilds, contracts, raids, rescue/extraction,
 gate breaks, emergency response and reconstruction. Use existing structures and
@@ -414,7 +419,41 @@ Keep native dungeon content and identify overlapping campaign/skill/guild system
 before integration. Death/injury, replacement hunters, recruitment and recovery
 must let society continue without making individual lives meaningless.
 
-### Modern countries, cities and transportation — planned
+### First Phase 4.1 implementation and current evidence
+
+The optional adapter for pinned Lost Cities `1.21-8.4.8` connects native city
+generation to the existing country, capital and regional-site records. Its
+**Physical cities** creation option defaults to **Off** and is available only
+with the supported optional runtime. Applying it to a new world stages the
+country settings and city choice for that exact world path and owner. The server
+binds the native profile before generation and persists the approved geometry.
+Existing worlds have no retrofit toggle, and a missing or invalid activation or
+changed geometry cannot silently enable generation.
+
+The first profile disables native decay, random extra cities, highways and
+railways while retaining native building generation and local hierarchical
+streets inside eligible city chunks. Those local streets do not establish a
+connected road graph or transport service. The implementation and exact dependency
+boundary are described in [LOST_CITIES_ADAPTER.md](LOST_CITIES_ADAPTER.md).
+
+The full-pack plus optional-city configuration compiles, and its local native
+GameTest run passed **353 tests**. Actual rendered generation, native creation-UI
+selection, capital/regional building and street blocks, an outside-footprint
+sample and real save/rejoin are covered by the separate
+[rendered city workflow](../.github/workflows/city-client.yml). Its successful
+rendered result is still pending; local Xvfb could not open a display socket.
+The fixture targets one fixed-seed world and its rejoin. It does not establish
+independent world generation in reversed exploration order or multiple seeds.
+
+Phase 4.1 remains partial: terrain suitability, foundations, coast/river and
+slope handling, representative native structure conflicts, broader city/style
+acceptance, multiple seeds and independent generation-order checks remain.
+Connected roads, vehicle trials and rail/public transport retain the subphases
+and acceptance gates below. Hunter Society and completed Phase 3 remain in the
+active eight-mod `0.5.0-alpha.1` pack; this development integration changes no
+release or installed-pack pin.
+
+### Modern countries, cities and transportation — accepted scope
 
 | Subphase | Accepted scope |
 |---|---|

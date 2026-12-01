@@ -2,11 +2,18 @@
 
 This module extends the existing Hunter Society population. It does not install
 Folkhold, create a replacement population, own native XP/currency/loot, or start a
-second Hunter Society day. Physical city generation and road/vehicle integration
-are Phase 4 work consuming these records. This baseline supplies national records,
-policy, migration and native aid integration. The later planned Phase 3.1–3.15
-roadmap adds staffed departments, careers, international licenses, organizational
-politics and broader regional progression; those subphases remain unmet in full.
+second Hunter Society day. The first optional Phase 4.1 city adapter consumes
+these records; road/vehicle integration remains separate Phase 4 work.
+This baseline supplies national records,
+policy, migration and native aid integration. The `0.5.0-alpha.1` society release
+also completes the expanded Phase 3.1–3.15 services within the published alpha
+acceptance boundaries, including staffed departments, careers, international
+licenses, organizational politics and broader regional progression. This document
+describes the original country module; [PHASE3_ACCEPTANCE.md](PHASE3_ACCEPTANCE.md)
+and [PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md) record the combined society
+contracts and release evidence. The active eight-mod pack remains on that society
+release. The new city adapter is a development integration and does not establish
+functional Association/guild buildings or transport services.
 
 ## World records and player controls
 
@@ -42,6 +49,39 @@ is separately voluntary on both sides; it can permit humanitarian assistance
 between neutral countries. Disabling migration also prevents new domestic
 residence registrations in that destination. Defaults are neutral and open;
 there is no player-hostile faction default or automatic attack behavior.
+
+## Optional physical cities — Phase 4.1 development
+
+With the pinned Lost Cities `1.21-8.4.8` development runtime present, the new-world
+Countries editor exposes **Physical cities**, defaulting to **Off**. **Use for
+this world** applies both the country configuration and this choice; **Revert
+changes** restores their applied values. The in-game editor has no city-generation
+toggle. The active `0.5.0-alpha.1` pack is unchanged.
+
+The creation handoff is scoped to the exact new world path and owner. Before
+initial generation, the server binds the native `huntersgates_modern_v1` profile
+and freezes a seed/geometry fingerprint in separate physical-city SavedData.
+Only complete chunks contained in both an approved capital/regional footprint
+and its national bounds are eligible. Ordinary country queries still read
+records without loading chunks. Existing worlds are not retrofitted, and absent,
+changed, quarantined or unreadable activation/geometry pauses this generation
+path rather than replacing saved geography or player builds.
+
+Lost Cities supplies native buildings and local streets within eligible chunks.
+The development profile disables native decay, extra random cities, highways and
+railways. It does not yet create a connected intercity road network, furnish the
+buildings with other mods, or give civilian/transport services physical facilities.
+See [LOST_CITIES_ADAPTER.md](LOST_CITIES_ADAPTER.md) for the reviewed dependency,
+native lifecycle, generation hook and profile limits.
+
+The optional full-pack configuration compiles and passed **353 native GameTests**
+locally. The separate [rendered city workflow](../.github/workflows/city-client.yml)
+must still supply passing evidence for actual creation controls, capital and
+regional building/street blocks, outside-footprint denial, screenshots and
+same-world save/rejoin. That rendered gate is pending because the local display
+could not start. Its one fixed-seed fixture does not replace multiple-seed,
+independent generation-order or terrain-suitability acceptance. This is the first
+Phase 4.1 implementation, not completion of the whole subphase.
 
 ## Autonomous simulation and native emergency integration
 
@@ -95,11 +135,14 @@ Minecraft save system never committed before a process/storage failure.
 
 The population cap is 100,000 regional character records and the serialized
 checkpoint has a 64 MiB bound. These are defensive limits, not recommended live
-entity counts. City terrain suitability, coast/river-aware borders, physical city
-footprints, road topology, road construction and driveability are Phase 4 gates.
-A future terrain survey can relocate a planned city through `withSite`, which
-rejects any footprint escaping national bounds or overlapping another site. No
-country lookup, reconciliation or migration loads a chunk or spawns an entity.
+entity counts. The optional city adapter admits complete chunks inside the saved
+footprints; terrain suitability, coast/river-aware borders, foundations, city
+boundaries, road topology, construction and driveability still require Phase 4
+acceptance. A future terrain survey can relocate a planned city through `withSite`,
+which rejects any footprint escaping national bounds or overlapping another site.
+That survey must precede freezing the physical generation plan; a changed saved
+geometry currently pauses city generation rather than moving generated buildings.
+No country lookup, reconciliation or migration loads a chunk or spawns an entity.
 
 ## Folkhold assessment and provenance
 

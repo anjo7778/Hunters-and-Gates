@@ -97,6 +97,79 @@ public final class SealingDuelGameTests {
         });
     }
     @GameTest(template="formation_arena", setupTicks=4, timeoutTicks=120, batch=PvpBatchFixture.ENABLED_BATCH)
+    public static void failedNativeReadingSpendCannotRevealOrRetainACounterObservation(GameTestHelper helper) {
+        var duel = new Duel(helper); duel.start(() -> {
+            var pending = new SealReadingController[1]; boolean[] drained = {false};
+            java.util.function.Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> drain = event -> {
+                if (event.getEntity() instanceof SealReadingController read && read.ownedBy(duel.reader.player)) {
+                    pending[0] = read;
+                    helper.assertTrue(read.pendingFunding() && !read.fundedActive() && !read.renderAdmitted()
+                                    && !read.hasRoot() && !read.readyFor(duel.reader.player),
+                            "A newly admitted unpaid observation reveals no root or usable counter permission");
+                    for (int tick = 0; tick < 12; tick++) read.tick();
+                    helper.assertTrue(read.controllerAge() == 0 && !read.hasRoot() && !read.readyFor(duel.reader.player),
+                            "Join-time ticks cannot advance or use a still-unpaid reading");
+                    drained[0] = HunterMana.spend(duel.reader.player, (int) HunterMana.current(duel.reader.player));
+                }
+            };
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class, drain);
+            try { HunterAbilityRegistry.cast(duel.reader.player, PowerAbilities.byId("sealing_seal_reading").name()); }
+            finally { net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(drain); }
+            helper.assertTrue(drained[0] && pending[0] != null && pending[0].isRemoved()
+                            && !pending[0].fundedActive() && !pending[0].renderAdmitted() && !pending[0].hasRoot()
+                            && !pending[0].readyFor(duel.reader.player) && FamilyConstructs.count(duel.reader.player) == 0
+                            && !net.solocraft.api.AbilityCooldowns.isOnCooldown(duel.reader.player, "huntersgates", "sealing_seal_reading")
+                            && duel.source.array.leaseValid(),
+                    "Actual failed native payment retires only its observation, keeps no capacity/cooldown, and preserves the independently paid opposing array");
+            duel.close(); helper.succeed();
+        });
+    }
+    @GameTest(template="formation_arena", setupTicks=4, timeoutTicks=120, batch=PvpBatchFixture.ENABLED_BATCH)
+    public static void paidReadingActivatesItsExactRootOnlyAfterNativeCommit(GameTestHelper helper) {
+        var duel = new Duel(helper); duel.start(() -> {
+            boolean[] inspected = {false};
+            java.util.function.Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> inspect = event -> {
+                if (event.getEntity() instanceof SealReadingController read && read.ownedBy(duel.reader.player)) {
+                    for (int tick = 0; tick < 12; tick++) read.tick();
+                    helper.assertTrue(read.pendingFunding() && !read.renderAdmitted() && !read.hasRoot()
+                                    && read.controllerAge() == 0 && !read.readyFor(duel.reader.player),
+                            "A genuine admission callback cannot expose or age a pending reading");
+                    inspected[0] = true;
+                }
+            };
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class, inspect);
+            try { duel.paid("sealing_seal_reading"); }
+            finally { net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(inspect); }
+            var read = duel.reading();
+            helper.assertTrue(inspected[0] && read.fundedActive() && read.renderAdmitted() && read.hasRoot()
+                            && read.readyFor(duel.reader.player) && read.controllerAge() == 0
+                            && read.observedArray() == duel.source.array && read.root().equals(duel.source.array.nodes().getFirst()),
+                    "Actual native commit activates only the paid exact array/root, without granting a pending tick or an extra observation");
+            read.tick(); helper.assertTrue(read.controllerAge() == 1, "The first actual active tick starts the finite observation lifetime");
+            duel.close(); helper.succeed();
+        });
+    }
+    @GameTest(template="formation_arena", setupTicks=4, timeoutTicks=120, batch=PvpBatchFixture.ENABLED_BATCH)
+    public static void joinTimeLossOfTheObservedArrayRejectsTheUnpaidReadingPlan(GameTestHelper helper) {
+        var duel = new Duel(helper); duel.start(() -> {
+            double mana = HunterMana.current(duel.reader.player); var pending = new SealReadingController[1];
+            java.util.function.Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> retire = event -> {
+                if (event.getEntity() instanceof SealReadingController read && read.ownedBy(duel.reader.player)) {
+                    pending[0] = read; duel.source.array.discard();
+                }
+            };
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class, retire);
+            try { HunterAbilityRegistry.cast(duel.reader.player, PowerAbilities.byId("sealing_seal_reading").name()); }
+            finally { net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(retire); }
+            helper.assertTrue(pending[0] != null && pending[0].isRemoved() && !pending[0].hasRoot()
+                            && !pending[0].readyFor(duel.reader.player) && HunterMana.current(duel.reader.player) == mana
+                            && FamilyConstructs.count(duel.reader.player) == 0
+                            && !net.solocraft.api.AbilityCooldowns.isOnCooldown(duel.reader.player, "huntersgates", "sealing_seal_reading"),
+                    "Pure fresh revalidation rejects the lost native dependency before any payment, cooldown or lasting observation");
+            duel.close(); helper.succeed();
+        });
+    }
+    @GameTest(template="formation_arena", setupTicks=4, timeoutTicks=120, batch=PvpBatchFixture.ENABLED_BATCH)
     public static void failedNativeSpendCannotSacrificeThePreviouslyPaidArray(GameTestHelper helper) {
         var duel=new Duel(helper);duel.start(()->{
             var previous=duel.source.array;boolean[] drained={false};

@@ -75,20 +75,18 @@ public final class SealingModule implements FamilyModule {
     public static final class ReadingHandler implements Handler {
         public Set<String> parameters() { return Set.of("duration_ticks", "range"); }
         public Limits limits() { return new Limits(1, 1, 180, 12); }
+        public boolean fundedControllerAdmission() { return true; }
         public void validate(PowerCatalog.Step step) {
             if (step.number("duration_ticks", 0) != 180 || step.number("range", 0) != 12)
                 throw new IllegalArgumentException("A seal reading has a fixed finite observation window");
         }
         public boolean execute(FamilyExecution execution) {
-            if (!execution.valid()) return false;
+            if (!execution.planningValid() || !readings(execution.actor()).isEmpty()) return false;
             var source = exposedArray(execution.actor(), intent(execution));
             if (source.isEmpty()) return false;
             var next = new SealReadingController(READING.get(), execution.level());
             next.observe(source.get());
-            var previous = readings(execution.actor());
-            if (!execution.spawn(next)) return false;
-            previous.forEach(SealReadingController::discard);
-            return true;
+            return execution.spawnFunded(next);
         }
         public boolean npcUseful(HunterEntity hunter, PowerCatalog.Step step) {
             return hunter != null && hunter.getTarget() != null

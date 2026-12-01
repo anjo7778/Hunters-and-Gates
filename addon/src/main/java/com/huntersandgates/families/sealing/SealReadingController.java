@@ -18,14 +18,21 @@ public final class SealReadingController extends LeasedFamilyController {
     void observe(SealArrayController source) { observed = source; }
     protected void defineFamilyData(SynchedEntityData.Builder builder) { builder.define(ROOT, new CompoundTag()); }
     protected boolean initialize(FamilyExecution execution) {
-        if (observed == null || !observed.readableBy(execution.actor())) return false;
+        if (!execution.planningValid() || observed == null || !observed.readableBy(execution.actor())) return false;
         Vec3 root = observed.nodes().getFirst();
         var data = new CompoundTag(); data.putBoolean("present", true);
         data.putDouble("x", root.x); data.putDouble("y", root.y); data.putDouble("z", root.z);
         entityData.set(ROOT, data); setPos(execution.actor().getEyePosition().add(0, -.2, 0));
         return true;
     }
-    public boolean hasRoot() { return entityData.get(ROOT).getBoolean("present"); }
+    protected boolean validateFundedPlan(FamilyExecution execution) {
+        return execution.planningValid() && observed != null && !observed.isRemoved()
+                && observed.readableBy(execution.actor()) && entityData.get(ROOT).getBoolean("present")
+                && root().equals(observed.nodes().getFirst())
+                && position().distanceToSqr(execution.actor().getEyePosition().add(0, -.2, 0)) < .000001
+                && (!(execution.actor() instanceof HunterEntity hunter) || hunter.getTarget() == observed.sourceCaster());
+    }
+    public boolean hasRoot() { return renderAdmitted() && entityData.get(ROOT).getBoolean("present"); }
     public Vec3 root() {
         var data = entityData.get(ROOT); return new Vec3(data.getDouble("x"), data.getDouble("y"), data.getDouble("z"));
     }

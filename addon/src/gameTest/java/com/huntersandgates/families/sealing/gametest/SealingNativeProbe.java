@@ -62,7 +62,8 @@ public final class SealingNativeProbe implements FamilyGameTestProbe {
                 var readings = context.helper().getLevel().getEntitiesOfClass(SealReadingController.class,
                         context.actor().getBoundingBox().inflate(12), read -> read.ownedBy(context.actor()));
                 if (context.ability().id().equals("sealing_seal_reading")) {
-                    context.helper().assertTrue(readings.size() == 1 && readings.getFirst().readyFor(context.actor())
+                    context.helper().assertTrue(readings.size() == 1 && readings.getFirst().fundedActive() && readings.getFirst().hasRoot()
+                            && readings.getFirst().readyFor(context.actor())
                             && readings.getFirst().observedArray() == source.array && readings.getFirst().root().equals(source.array.nodes().getFirst()),
                             "The paid native reading observes the exact live opposing array and its real root");
                 } else {

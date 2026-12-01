@@ -96,6 +96,26 @@ def validate():
     require(marker in studio, "Missing preview profile definition")
     embedded = studio.split(marker, 1)[1].split("</script>", 1)[0]
     require(json.loads(embedded) == definition, "Preview/resource definition drift")
+    # Cross-check the plain Java preset catalog against the JSON/HTML definition.
+    # The unit test classpath deliberately has no external JSON libraries.
+    java = (ROOT.parent / "addon" / "src" / "main" / "java" /
+            "com" / "huntersandgates" / "appearance" / "SansAppearance.java").read_text(encoding="utf-8")
+    enum_body = java.split("public enum Channel {", 1)[1].split(";", 1)[0]
+    channels = re.findall(r'[A-Z_]+\("([a-z_]+)"\)', enum_body)
+    require(channels == list(definition["fields"]), "Java palette channel order differs")
+    actual_presets = {}
+    pattern = r'presets\.put\("([a-z]+)", new SansAppearance\(([\d.]+), palette\(([^)]+)\)\)\);'
+    for name, intensity, colors in re.findall(pattern, java):
+        values = [v.strip() for v in colors.split(",")]
+        require(len(values) == len(channels), f"Wrong Java palette length: {name}")
+        actual_presets[name] = {
+            "intensity": float(intensity),
+            "palette": dict(zip(channels, (f"#{int(v, 16):06X}" for v in values)))
+        }
+    expected_presets = {k: {"intensity": v["intensity"], "palette": v["palette"]}
+                        for k, v in definition["presets"].items()}
+    require(actual_presets == expected_presets, "Java and JSON preset definitions drifted")
+    require("SEMANTIC_BLUE = 0x32ADFF;" in java, "Java warning marker changed")
     # Core runtime copies must remain byte-identical to the starter source.
     bundled = ROOT.parent / "addon" / "src" / "main" / "resources"
     for source in (PACK / "assets").rglob("*"):

@@ -95,7 +95,8 @@ attachment stores the immutable Sans palette, copying on death. Commands
 validate living/awakened Sans ownership, exact hex RGB, bounded encoded length,
 finite intensity and known version. Malformed edits preserve the prior selection;
 unknown stored versions fall back to Classic without overwriting original data.
-**Network (next step):**
+**Network:** owner-only editor open/save/ack implemented in source;
+construct snapshot delivery is still the next integration step.
 Use existing server-authoritative cast behavior and replicate cosmetics to
 tracking clients only when needed. Reuse the native SLR UI or a separate
 cosmetic-only screen; no change to skill activation. NPCs use deterministic
@@ -119,6 +120,7 @@ for cosmetics after an actual Sans awakening.
 
 ```text
 /hunterappearance status
+/hunterappearance edit
 /hunterappearance preset crimson
 /hunterappearance color skull 101015
 /hunterappearance color eye FF303D
@@ -128,7 +130,15 @@ for cosmetics after an actual Sans awakening.
 /hunterappearance reset
 ```
 
-The palette offers all ten independent channels via completion. Preset or
+The palette offers all ten independent channels via completion or the
+client-only appearance screen. The editor previews the actual neutral masks
+for idle, charge and fire stages; skull material is a swatch, not the final
+3D model. It has RGB sliders, a hex field, an intensity slider, presets,
+Apply and Revert. Changes remain local until Apply; a bounded owner-only
+server payload validates the entire draft and its last-known baseline.
+Concurrent edits are rejected and the latest saved profile is returned.
+Older clients can use the text commands without the optional UI channel.
+If the scaled screen is too small, lower Minecraft GUI scale. Preset or
 color changes do not cast an ability, change damage or consume mana. They
 persist but do not visibly recolor an attack until the client renderer uses
 the snapshot. An explicit reset restores Classic only for recognized saved
@@ -169,7 +179,7 @@ client testing and an explicit pack delivery/rollback integration.
 - V1 renderer, tint of real assets, shader/no-shader rendering: not implemented.
 - V2 saved server palette, validated commands and immutable cast snapshot API:
   implemented candidate; native build and GameTests required.
-- V2 actual cosmetic screen and synchronized construct appearance: pending.
+- V2 in-game cosmetic editor and optional owner-only save/response protocol:\n  implemented candidate; compilation and interactive verification pending.\n- V2 synchronized construct appearance and actual model/beam renderer: pending.
 - Client testing: check idle/charge/fire, two owners with different palettes,
   NPC/default fallback, save/reload/death, resource reload, walls and
   telegraphs, shader on/off, low/high graphics and multi-blaster frame times.

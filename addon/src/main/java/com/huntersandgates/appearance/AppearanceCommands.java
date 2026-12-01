@@ -22,6 +22,7 @@ public final class AppearanceCommands {
                 .executes(context -> help(context.getSource()))
                 .then(Commands.literal("help").executes(context -> help(context.getSource())))
                 .then(Commands.literal("status").executes(context -> status(context.getSource())))
+                .then(Commands.literal("edit").executes(context -> openEditor(context.getSource())))
                 .then(Commands.literal("preset")
                         .then(Commands.argument("preset", StringArgumentType.word())
                                 .suggests((context, builder) -> SharedSuggestionProvider.suggest(
@@ -49,7 +50,22 @@ public final class AppearanceCommands {
         success(source, "/hunterappearance preset <classic|crimson|void|divine|frost>");
         success(source, "/hunterappearance color <channel> <RRGGBB> (or quoted \"#RRGGBB\")");
         success(source, "/hunterappearance intensity <10-100> | /hunterappearance reset");
-        success(source, "Settings persist; the final ability renderer and visual menu are not connected in this build.");
+        success(source, "/hunterappearance edit opens the cosmetic editor on a compatible client.");
+        success(source, "Saved settings persist; actual ability-model tinting is still pending.");
+        return 1;
+    }
+
+    private static int openEditor(CommandSourceStack source) throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        if (!AppearanceProfiles.canCustomize(player)) {
+            return fail(source, "Your assigned family must be Sans. Use /hunterpowers status.");
+        }
+        if (AppearanceProfiles.hasUnreadableData(player)) {
+            return fail(source, "Saved appearance version is not recognized; original data preserved.");
+        }
+        if (!AppearanceNetwork.open(player)) {
+            return fail(source, "This client lacks the appearance editor channel. Use /hunterappearance preset or color.");
+        }
         return 1;
     }
 

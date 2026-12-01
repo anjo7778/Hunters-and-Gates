@@ -48,6 +48,23 @@ public final class AppearanceProfiles {
     }
 
     /**
+     * An editor save replaces all ten colors atomically. A stale draft cannot
+     * overwrite a more recent command/editor change, or unknown saved versions.
+     */
+    public static SansAppearance saveDraft(ServerPlayer player, String baseline, String encoded) {
+        SansAppearance expected = SansAppearance.decode(baseline)
+                .orElseThrow(() -> new IllegalArgumentException("Invalid editor baseline."));
+        SansAppearance next = SansAppearance.decode(encoded)
+                .orElseThrow(() -> new IllegalArgumentException("Invalid appearance colors or intensity."));
+        return change(player, current -> {
+            if (!current.equals(expected)) {
+                throw new IllegalStateException("Appearance changed on the server. Review the latest colors.");
+            }
+            return next;
+        });
+    }
+
+    /**
      * Mutations run on the server thread for the requesting player only.
      * Reject foreign families and unknown stored versions before any write.
      */

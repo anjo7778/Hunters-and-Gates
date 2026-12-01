@@ -92,6 +92,27 @@ public final class AppearanceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void editorDraftIsAtomicAndRejectsStaleBaseline(GameTestHelper helper) {
+        try (var fixture = TestHunters.awakened(helper)) {
+            var player = fixture.player;
+            PowerProfiles.assignForTest(player, PowerFamily.SANS);
+            var baseline = AppearanceProfiles.saved(player);
+            var crimson = SansAppearance.preset("crimson");
+            var result = AppearanceProfiles.saveDraft(player, baseline.encode(), crimson.encode());
+            helper.assertTrue(result.equals(crimson) && AppearanceProfiles.saved(player).equals(crimson),
+                    "Editor applies a complete validated profile");
+            boolean stale = false, malformed = false;
+            try { AppearanceProfiles.saveDraft(player, baseline.encode(), SansAppearance.preset("void").encode()); }
+            catch (IllegalStateException expected) { stale=true; }
+            try { AppearanceProfiles.saveDraft(player, crimson.encode(), "invalid"); }
+            catch (IllegalArgumentException expected) { malformed=true; }
+            helper.assertTrue(stale && malformed && AppearanceProfiles.saved(player).equals(crimson),
+                    "Stale/malformed drafts must not overwrite the authoritative palette");
+        }
+        helper.succeed();
+    }
+
     private static int run(CommandSourceStack source, String command) throws CommandSyntaxException {
         return source.getServer().getCommands().getDispatcher().execute(command, source);
     }

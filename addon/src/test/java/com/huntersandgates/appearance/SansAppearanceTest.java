@@ -1,37 +1,22 @@
 package com.huntersandgates.appearance;
 
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.util.EnumMap;
-import java.util.HashSet;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class SansAppearanceTest {
-    @Test void presetsMatchBundledDefinition() throws Exception {
-        try (var input = SansAppearance.class.getResourceAsStream("/assets/huntersgates/appearance/sans.json")) {
-            assertNotNull(input);
-            JsonObject definition = JsonParser.parseReader(new InputStreamReader(input, StandardCharsets.UTF_8)).getAsJsonObject();
-            assertEquals(SansAppearance.POWER_ID, definition.get("power").getAsString());
-            assertEquals("classic", definition.get("default_preset").getAsString());
-            var presets = definition.getAsJsonObject("presets");
-            assertEquals(new HashSet<>(SansAppearance.presetIds()), presets.keySet());
-            for (String id : SansAppearance.presetIds()) {
-                var expected = presets.getAsJsonObject(id);
-                var actual = SansAppearance.preset(id);
-                assertEquals(id, actual.presetId());
-                assertEquals(expected.get("intensity").getAsDouble(), actual.intensity());
-                for (var channel : SansAppearance.Channel.values()) {
-                    assertEquals(expected.getAsJsonObject("palette").get(channel.id()).getAsString(),
-                            SansAppearance.hex(actual.rgb(channel)));
-                }
-                assertEquals(actual, SansAppearance.decode(actual.encode()).orElseThrow());
-                assertTrue(actual.encode().length() <= SansAppearance.MAX_ENCODED_LENGTH);
-            }
-            assertEquals("#32ADFF", SansAppearance.hex(SansAppearance.SEMANTIC_BLUE));
+    @Test void presetCatalogRoundTripsWithoutMinecraftOrJsonLibraries() {
+        assertEquals(List.of("classic", "crimson", "void", "divine", "frost"), SansAppearance.presetIds());
+        for (String id : SansAppearance.presetIds()) {
+            var actual = SansAppearance.preset(id);
+            assertEquals(id, actual.presetId());
+            assertEquals(actual, SansAppearance.decode(actual.encode()).orElseThrow());
+            assertTrue(actual.encode().length() <= SansAppearance.MAX_ENCODED_LENGTH);
         }
+        assertEquals(0xFF303D, SansAppearance.preset("crimson").rgb(SansAppearance.Channel.EYE));
+        assertEquals(0x27212B, SansAppearance.preset("crimson").rgb(SansAppearance.Channel.SKULL));
+        assertEquals("#32ADFF", SansAppearance.hex(SansAppearance.SEMANTIC_BLUE));
     }
 
     @Test void customColorsAreImmutableAndRoundTrip() {

@@ -104,21 +104,20 @@ public final class GateVisualRenderer {
         return new Counts(surface,rim,rank,warnings,extra);
     }
     /**
-     * Additive type-only halo for a visible native Red Gate. Native model,
-     * rank, warnings, state, animation, collision and entry remain native.
-     * The local plane is explicitly camera-facing; this is not native UV replacement.
+     * Additive rim fitted to the actual visible native model and texture.
+     * Rank, state, animation, collision, entry and native surface remain native.
      */
-    public static int nativeRedHalo(PoseStack pose,MultiBufferSource buffers,Vec3 center,Vec3 right,Vec3 up,
-                                    double halfWidth,double halfHeight,double ticks,VisualQuality quality,int light){
+    public static int nativePortalHalo(PoseStack pose,MultiBufferSource buffers,Vec3 center,Vec3 right,Vec3 up,
+                                    double halfWidth,double halfHeight,double ticks,VisualQuality quality,int light,int color){
         int budget=com.huntersandgates.appearance.NativeGateWorldPolicy.haloQuads(quality);
         if(budget==0||!finite(center)||!finite(right)||!finite(up)||!Double.isFinite(ticks)
                 ||!Double.isFinite(halfWidth)||!Double.isFinite(halfHeight)
-                ||halfWidth<.3||halfWidth>3||halfHeight<.4||halfHeight>5)return 0;
+                ||halfWidth<.3||halfWidth>7.9||halfHeight<.4||halfHeight>7.9
+                ||(color>>>24)!=255)return 0;
         Vec3 r=right.normalize(),u=up.subtract(r.scale(up.dot(r))).normalize();
         if(r.lengthSqr()<.5||u.lengthSqr()<.5)return 0;
         double phase=((ticks%120)+120)%120/120.0*Math.PI*2;
         double opacity=.72+.12*Math.sin(phase);
-        int color=GateAppearance.Kind.RED.energyArgb();
         int count=mask(pose,buffers,RIM,center,r,u,halfWidth,halfHeight,
                 EffectMotion.opacity(color,opacity),true,light);
         int sparks=budget-1;
@@ -126,7 +125,7 @@ public final class GateVisualRenderer {
             double angle=phase+Math.PI*2*i/sparks;
             Vec3 point=center.add(r.scale(Math.cos(angle)*halfWidth*1.10))
                     .add(u.scale(Math.sin(angle)*halfHeight*1.08));
-            double size=Math.max(.055,Math.min(.16,halfWidth*.10));
+            double size=Math.max(.055,Math.min(.24,halfWidth*.065));
             count+=mask(pose,buffers,SansEffectTexture.SPARK.location(),point,r,u,size,size,
                     EffectMotion.opacity(color,.86),true,light);
         }

@@ -20,7 +20,10 @@ FOCUSED={
              "net.solocraft.client.renderer.RedGateRenderer","net.solocraft.guild.GuildGateHelper"),
     1679201:("fr.saruki.slrdungeons.compat.solocraft.GateAppearance",),
     1686831:("com.nexshey.huntersociety.client.GateEntryScreen","com.nexshey.huntersociety.gate.GateEntryManager"),
-    GECKOLIB_PROJECT:("software.bernie.geckolib.event.GeoRenderEvent$Entity$Post",),
+    GECKOLIB_PROJECT:("software.bernie.geckolib.event.GeoRenderEvent$Entity$Post",
+                      "software.bernie.geckolib.renderer.GeoEntityRenderer",
+                      "software.bernie.geckolib.cache.object.BakedGeoModel",
+                      "software.bernie.geckolib.util.RenderUtil"),
 }
 MAX_CLASSES=40
 MAX_CLASS_BYTES=512*1024

@@ -1274,8 +1274,8 @@ public final class RenderedClientSmoke {
             resetPosition(p);
             var world=p.serverLevel();
             // Temporary neutral background, outside the native portal model.
-            for(int x=-5;x<=5;x++)for(int y=81;y<=88;y++)
-                world.setBlockAndUpdate(new BlockPos(x,y,9),Blocks.GRAY_CONCRETE.defaultBlockState());
+            for(int x=-8;x<=8;x++)for(int y=81;y<=94;y++)
+                world.setBlockAndUpdate(new BlockPos(x,y,20),Blocks.GRAY_CONCRETE.defaultBlockState());
             try{
                 int result=p.server.getCommands().getDispatcher().execute("tick freeze",
                         p.createCommandSourceStack().withPermission(4).withSuppressedOutput());
@@ -1286,7 +1286,10 @@ public final class RenderedClientSmoke {
             check(type!=null,"Missing native Red Gate registry entry");
             var entity=type.create(world);
             check(entity instanceof net.solocraft.entity.RedGateEntity,"Native gate registry identity differs");
-            entity.setPos(.5,81,5.5);
+            // The native model is several times larger than its hitbox.
+            // Frame the entire portal rather than crop it at close range.
+            entity.setPos(.5,81,14.5);
+            p.connection.teleport(.5,81,.5,0,-11);
             entity.setYRot(180);
             entity.setNoGravity(true);
             check(world.addFreshEntity(entity),"Could not synchronize actual native gate fixture");
@@ -1317,8 +1320,9 @@ public final class RenderedClientSmoke {
                         .noneMatch(e->e.getUUID().equals(nativeRedGateSource))
                 &&com.huntersandgates.client.appearance.NativeGateWorldDecorations.lastReceipt(nativeRedGateSource).quads()==0);
         serverAction("restore ordinary world after native gate fixture",p->{
-            for(int x=-5;x<=5;x++)for(int y=81;y<=88;y++)
-                p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,9),Blocks.AIR.defaultBlockState());
+            for(int x=-8;x<=8;x++)for(int y=81;y<=94;y++)
+                p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,20),Blocks.AIR.defaultBlockState());
+            resetPosition(p);
             try{p.server.getCommands().getDispatcher().execute("tick unfreeze",
                     p.createCommandSourceStack().withPermission(4).withSuppressedOutput());}
             catch(Exception error){throw new IllegalStateException(error);}
@@ -1961,14 +1965,23 @@ public final class RenderedClientSmoke {
                     check(actual.observed()==1&&actual.quads()==expected,
                             "Actual native gate world-renderer receipt differs: "+actual);
                     if(expected>0){
-                        int red=0;
-                        for(int y=image.getHeight()/6;y<image.getHeight()*5/6;y+=2)
-                            for(int x=image.getWidth()/6;x<image.getWidth()*5/6;x+=2){
-                                int rgba=image.getPixelRGBA(x,y),r=rgba&255,g=rgba>>8&255,b=rgba>>16&255;
-                                if(r>120&&r>g+35&&r>b+25)red++;
-                            }
                         image.writeToFile(output.resolve("diagnostic-"+name+".png"));
-                        check(red>25,"Actual native Red Gate high-quality frame lacks visible red pixels");
+                        var geometry=com.huntersandgates.client.appearance.NativeGateWorldDecorations
+                                .geometryReceipt(nativeRedGateSource).orElseThrow();
+                        check(geometry.vertices()>=4&&geometry.modelHalfWidth()>1.5&&geometry.modelHalfHeight()>1.5
+                                &&Math.abs(geometry.halfWidth()/geometry.modelHalfWidth()-1.06)<.001
+                                &&Math.abs(geometry.halfHeight()/geometry.modelHalfHeight()-1.06)<.001,
+                                "Native gate rim was not fitted to actual rendered model bounds: "+geometry);
+                        int tint=geometry.tint(),tr=tint>>16&255,tg=tint>>8&255,tb=tint&255;
+                        check(tb>tr+30&&tg>tr+15,"Blue native portal fixture received a conflicting tint: "+geometry);
+                        int cyan=0;
+                        for(int y=image.getHeight()/8;y<image.getHeight()*7/8;y+=2)
+                            for(int x=image.getWidth()/8;x<image.getWidth()*7/8;x+=2){
+                                int rgba=image.getPixelRGBA(x,y),r=rgba&255,g=rgba>>8&255,b=rgba>>16&255;
+                                if(b>120&&b>r+30&&g>r+15)cyan++;
+                            }
+                        check(cyan>50,"Actual native portal frame lacks matching cyan/blue color");
+                        LOG.info("Actual native portal geometry and selected texture: {}",geometry);
                         Files.deleteIfExists(output.resolve("diagnostic-"+name+".png"));
                     }
                     passed.add("native "+name+" actual renderer and quality budget verified");

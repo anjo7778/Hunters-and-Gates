@@ -28,8 +28,12 @@ import software.bernie.geckolib.event.GeoRenderEvent;
 /** Decorate only actual native-rendered, locally visible Red Gates in the reviewed runtime. */
 @EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.GAME,value=Dist.CLIENT)
 public final class NativeGateWorldDecorations {
-    private record Candidate(Entity entity,float partial,int light,double distance){}
+    private record Candidate(Entity entity,float partial,int light,double distance,
+                             java.util.List<Vec3> vertices,net.minecraft.resources.ResourceLocation texture){}
     public record Receipt(int observed,int quads){}
+    public record GeometryReceipt(double halfWidth,double halfHeight,double modelHalfWidth,double modelHalfHeight,
+                                  int vertices,int tint,String texture,String alignment){}
+    private static Map<UUID,GeometryReceipt> lastGeometry=Map.of();
     private static final Map<UUID,Candidate> observed=new HashMap<>();
     private static Map<UUID,Receipt> last=Map.of();
     private static boolean collecting;
@@ -59,9 +63,16 @@ public final class NativeGateWorldDecorations {
     public static Receipt lastReceipt(UUID id){
         return last.getOrDefault(id,new Receipt(0,0));
     }
+    public static java.util.Optional<GeometryReceipt> geometryReceipt(UUID id){
+        return java.util.Optional.ofNullable(lastGeometry.get(id));
+    }
+    private static <T extends Entity & software.bernie.geckolib.animatable.GeoAnimatable>
+    net.minecraft.resources.ResourceLocation selectedTexture(software.bernie.geckolib.renderer.GeoEntityRenderer<T> renderer){
+        return renderer.getTextureLocation(renderer.getAnimatable());
+    }
 
     @SubscribeEvent public static void frameStart(RenderFrameEvent.Pre event){
-        collecting=false;observed.clear();last=Map.of();
+        collecting=false;observed.clear();last=Map.of();lastGeometry=Map.of();
     }
 
     @SubscribeEvent public static void nativeRendered(GeoRenderEvent.Entity.Post event){
@@ -80,12 +91,21 @@ public final class NativeGateWorldDecorations {
             if(farthest.getValue().distance()<=distance)return;
             observed.remove(farthest.getKey());
         }
-        observed.put(gate.getUUID(),new Candidate(gate,event.getPartialTick(),event.getPackedLight(),distance));
+        var quality=ClientVisualSettings.quality();
+        java.util.List<Vec3> vertices=java.util.List.of();
+        net.minecraft.resources.ResourceLocation texture=null;
+        if(quality!=VisualQuality.LOW){
+            var captured=NativePortalGeometry.capture(event.getRenderer(),event.getModel());
+            if(captured.isEmpty())return;
+            vertices=captured.get();
+            texture=selectedTexture(event.getRenderer());
+        }
+        observed.put(gate.getUUID(),new Candidate(gate,event.getPartialTick(),event.getPackedLight(),distance,vertices,texture));
     }
 
     @SubscribeEvent public static void worldStage(RenderLevelStageEvent event){
         if(event.getStage()==RenderLevelStageEvent.Stage.AFTER_SKY){
-            observed.clear();last=Map.of();collecting=true;return;
+            observed.clear();last=Map.of();lastGeometry=Map.of();collecting=true;return;
         }
         if(event.getStage()!=RenderLevelStageEvent.Stage.AFTER_ENTITIES)return;
         collecting=false;
@@ -93,6 +113,7 @@ public final class NativeGateWorldDecorations {
         if(mc.level==null||mc.player==null||observed.isEmpty()){observed.clear();return;}
         var quality=ClientVisualSettings.quality();
         var receipts=new LinkedHashMap<UUID,Receipt>();
+        var geometry=new LinkedHashMap<UUID,GeometryReceipt>();
         try{
             var camera=event.getCamera();
             var look=camera.getLookVector();
@@ -112,20 +133,25 @@ public final class NativeGateWorldDecorations {
                             ||!mc.player.hasLineOfSight(gate))continue;
                     int quads=0;
                     if(quality!=VisualQuality.LOW){
-                        // Native bounding geometry, not a guessed rank, hidden
-                        // custom name, block scan or provider's private timer.
-                        double halfWidth=Math.clamp(gate.getBbWidth()*.66,.45,2.5);
-                        double halfHeight=Math.clamp(gate.getBbHeight()*.57,.65,3.5);
-                        Vec3 center=gate.getPosition(candidate.partial()).add(0,gate.getBbHeight()*.5,0)
-                                .subtract(camera.getPosition()).subtract(forward.scale(.08));
-                        quads=GateVisualRenderer.nativeRedHalo(event.getPoseStack(),buffers,center,right,up,
-                                halfWidth,halfHeight,gate.tickCount+candidate.partial(),quality,candidate.light());
+                        // Actual animated model pose and selected texture, not
+                        // collision dimensions or an inferred Red Gate color.
+                        var fit=NativePortalGeometry.fit(candidate.vertices(),event.getPoseStack().last().pose(),forward,up);
+                        var tint=NativePortalTint.tint(candidate.texture());
+                        if(fit.isEmpty()||tint.isEmpty())continue;
+                        var frame=fit.get();
+                        quads=GateVisualRenderer.nativePortalHalo(event.getPoseStack(),buffers,frame.center(),frame.right(),
+                                frame.up(),frame.halfWidth(),frame.halfHeight(),gate.tickCount+candidate.partial(),
+                                quality,candidate.light(),tint.getAsInt());
+                        if(quads>0)geometry.put(entry.getKey(),new GeometryReceipt(frame.halfWidth(),frame.halfHeight(),
+                                frame.modelHalfWidth(),frame.modelHalfHeight(),frame.vertices(),tint.getAsInt(),
+                                candidate.texture().toString(),frame.alignment()));
                     }
                     receipts.put(entry.getKey(),new Receipt(1,quads));
                 }
                 buffers.endBatch();
             }
             last=Map.copyOf(receipts);
+            lastGeometry=Map.copyOf(geometry);
         }finally{observed.clear();}
     }
 }

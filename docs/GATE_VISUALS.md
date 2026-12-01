@@ -182,3 +182,26 @@ disposable world, checks native renderer invocation at Low and High, captures
 actual frames and discards it before restoring simulation. The candidate
 remains unverified until the new build passes. Real gate gameplay state and
 full provider-aligned portal designs remain separate.
+
+## Model-fit visual review and correction
+
+Run 46666452992 passed 382 native checks and 57 screenshots, including the
+first real native Red Gate entity render and removal. Visual review of
+native_red_gate_high.png exposed a flaw in that first implementation:
+the native model is much larger than its collision box, so the added red
+rim was small and near its base. The actual frozen native fixture renders
+a blue portal. Passing a red-pixel count was not proof of proper alignment.
+
+The corrected candidate samples the already-animated baked model vertices
+using the exact pinned GeckoLib native model-render pose; it does not use
+collision size or mutate the donor model. A bounded fit uses the dominant
+model plane for planar geometry and a camera-facing rendered-bounds fit
+for other shapes. The original portal remains. If the native matrix,
+geometry or selected texture is unavailable/out of bounds, it draws no
+extra geometry. The cached tint derives only from the actually selected
+visible PNG's chromatic pixels, invalidates on resource reload, and never
+infers a rank, emergency state or concealed gate type. The fixture now
+frames the full portal from farther away and requires actual model-sized
+bounds, texture-consistent tint, geometry budget and distinct frames.
+This correction awaits native retesting and screenshot review. No new
+third-party artwork, gameplay logic or managed pack settings are added.

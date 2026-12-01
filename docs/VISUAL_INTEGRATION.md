@@ -33,3 +33,28 @@ that is not a change to the user's shader options.
 No public release, pack activation or main gameplay branch change is
 triggered by this branch. The new combined build must pass its own checks
 before a full integrated source receipt is claimed.
+
+## Promotion of verified provider features
+
+The full earlier unified source at f42318a5 passed the shader-free,
+Iris-off, Complementary and Photon round-trip, and isolated Veil workflows
+(run 46661192888). The provider branch descended directly from that source:
+
+| Source | Native evidence | Scope |
+| --- | --- | --- |
+| cbfa006b | 46662834413 | Native advanced equipment rarity tooltip; exact gate-provider ABI audit |
+| 8dac0f5a | 46664810681 | Actual optional native entry screen and disclosed-rank badge; 366 checks |
+| 9488524b | 46666452992 | First actual native portal callback; 382 checks |
+| 4c5a2836 | 46670959904 | Actual animated native portal geometry and texture-matched rim; 382 checks, 57 screenshots |
+
+The last verified provider source is now promoted into the unified branch.
+It includes only the already-passed native RedGateEntity renderer pair,
+not the unverified ordinary/datapack expansion. The standalone fit unit
+test's Minecraft Vec3 dependency was corrected by reusing the existing
+pure geometry Point type; native coordinate conversion remains at the
+client adapter boundary. The measured fit scale 1.06, tint, geometry
+limits and quality budgets are retained. Run all five separate rendering
+environments again on this combined revision before accepting it.
+The new 1.22 rim/variant/occlusion candidate stays on visual-providers.
+This source does not install a pack or publish a release. No main gameplay
+files or player profile settings are changed by the promotion.

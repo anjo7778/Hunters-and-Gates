@@ -1,6 +1,7 @@
 package com.huntersandgates.client.appearance;
 
 import com.huntersandgates.appearance.NativePortalFit;
+import com.huntersandgates.appearance.EffectMesh.Point;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
@@ -81,12 +82,13 @@ final class NativePortalGeometry {
         float determinant=stage.determinant();
         if(!Float.isFinite(determinant)||Math.abs(determinant)<.000001f)return Optional.empty();
         var inverse=new Matrix4f(stage).invert();
-        var world=new ArrayList<Vec3>(vertices.size());
+        var world=new ArrayList<Point>(vertices.size());
         for(var point:vertices){
             var v=inverse.transformPosition((float)point.x,(float)point.y,(float)point.z,new Vector3f());
             if(!v.isFinite())return Optional.empty();
-            world.add(new Vec3(v.x,v.y,v.z));
+            world.add(new Point(v.x,v.y,v.z));
         }
-        return NativePortalFit.fit(world,forward,up);
+        return NativePortalFit.fit(world,new Point(forward.x,forward.y,forward.z),
+                new Point(up.x,up.y,up.z));
     }
 }

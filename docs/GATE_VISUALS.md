@@ -205,3 +205,13 @@ frames the full portal from farther away and requires actual model-sized
 bounds, texture-consistent tint, geometry budget and distinct frames.
 This correction awaits native retesting and screenshot review. No new
 third-party artwork, gameplay logic or managed pack settings are added.
+
+### Verified model-fit baseline
+
+Run 46670959904 passed the ordinary full native client with 382 checks
+and 57 screenshots. The actual native portal selected portalgate2.png,
+used 720 vertices, measured model half-width 3.96875 and half-height 4.0,
+and fitted a plane-aligned blue rim. The screenshot confirms alignment;
+its outer edge is subtle. This promoted candidate retains that exact fit
+and color behavior. The expanded brighter rim and additional native
+portal variants are separate experiments, not part of this promotion.

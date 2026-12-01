@@ -426,3 +426,15 @@ lifecycle (46659844479). The nine-pack release preparation passed
 and runs all five independent client environments on a common source SHA.
 Combined Veil/Iris, provider integration, HD custom-mesh alignment, physical
 performance and durable managed release remain separate from these receipts.
+
+### Verified native-provider promotion
+
+Native item rarity and gate-entry rank badge passed baseline validation;
+model-aligned RedGateEntity decoration passed 382 checks and 57 screenshots
+(46670959904). The earlier unified five-environment build passed
+46661192888. The latest unified candidate adds those native provider
+features and the pure geometry test correction, retaining the already
+verified 1.06 halo fit. Full multi-renderer validation of the promoted
+source is pending. Ordinary and datapack gate variants remain isolated
+until their native evidence passes. Actual Omega and equipped elemental
+UV integration still require authoritative provider data.

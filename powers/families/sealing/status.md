@@ -2,6 +2,8 @@
 
 The next family-local test revision adds two forty-tick four-caster rendered workload samples, one before each real Reading/Counter input. Samples observe the existing production arrays, completed server ticks and actual frame intervals; they create no synthetic effects and reset no resources or deadlines. A separate bounded receipt will include the exact source, actual preparation debit and zero remaining source controllers/registered peers after cleanup. Client removal is awaited before continuing. This is unexecuted test code until a new source-matched client receipt is recorded, and does not replace the existing three-cycle native duel workload.
 
+Following the verified Titan fixture diagnostic, these client-only peers now drive their actual native packet-listener/body tick once per elapsed server tick only when the native connection list does not already own that transport. They wait 65 real startup ticks before initial scenario reserves and paid arrays; the previous tight loop of 61 spawn-grace ticks is removed. The normal body path is included in crowd sampling. Source-matched rendering of this refined fixture remains pending; no shared test fixture or production owner is modified.
+
 Owner: `forms-support`. Stable family ID: `sealing`.
 
 Full-family acceptance: **pending**. Preserved registration, starter or component

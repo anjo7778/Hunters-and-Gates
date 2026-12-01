@@ -47,6 +47,7 @@ final class SealCrowdSample {
         previousFrame=controllers==4&&nodes==24?now:0;
     }
     synchronized boolean poll(ServerPlayer player) {
+        scene.healthy();
         SealClientFixture.require(player==scene.hero&&active,"Crowd poll retains its exact native scene");
         SealClientFixture.require(scene.arrays.size()==4&&scene.arrays.stream().allMatch(array->array.leaseValid()&&array.nodes().size()==6),
             "Every sampled native tick retains four real leased six-node arrays");

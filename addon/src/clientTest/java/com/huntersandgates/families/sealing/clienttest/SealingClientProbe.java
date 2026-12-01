@@ -44,10 +44,14 @@ public final class SealingClientProbe implements FamilyClientProbe {
         boolean counter = ability.id().equals("sealing_counter_sigil");
         if (counter) host.serverAwait("prior real seal reading cooldown ends", player -> !AbilityCooldowns.isOnCooldown(player, "huntersgates", "sealing_seal_reading")
                 && !com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(player));
-        host.serverAction("prepare four independently paid hostile seal arrays", player -> {
+        host.serverAction("log in four independent native Sealing peers", player -> {
             player.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Husk.class, player.getBoundingBox().inflate(32))
                     .forEach(target -> { target.setPos(target.position().add(0, 8, 0)); target.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO); });
             scene = new SealClientFixture(player);
+        });
+        host.serverAwait("four native peer connections pass real startup",player->scene.ready());
+        host.serverAction("prepare four independently paid hostile seal arrays",player->{
+            scene.prepare();
             if (counter) SealClientFixture.paid(player, "sealing_seal_reading");
             crowd = new SealCrowdSample(scene,ability.id());
         });

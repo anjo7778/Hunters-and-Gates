@@ -35,7 +35,7 @@ final class SealClientFixture implements AutoCloseable {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, ServerTickEvent.Post.class, event -> {
             for (var scene : List.copyOf(LIVE)) {
                 if (scene.hero.isRemoved() || !scene.hero.isAlive() || scene.hero.serverLevel().getGameTime() > scene.deadline) scene.close();
-                else if (!scene.arrays.isEmpty()) scene.observeCounter();
+                else { scene.tickBodies();if (!scene.arrays.isEmpty()) scene.observeCounter(); }
             }
         });
         NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class,event -> {
@@ -47,14 +47,17 @@ final class SealClientFixture implements AutoCloseable {
     final List<SealArrayController> arrays = new ArrayList<>();
     final List<Peer> peers = new ArrayList<>();
     final long deadline;
+    private final long readyAt;
     double mainManaBefore;
     double preparationManaSpent;
     int mainCost;
     volatile boolean counterObserved;
-    private boolean closed;
+    private boolean closed,prepared;
+    private long lastBodyTick=-1;
+    private Throwable tickFailure;
 
     SealClientFixture(ServerPlayer hero) {
-        this.hero = hero; deadline = hero.serverLevel().getGameTime() + 600;
+        this.hero = hero;readyAt=hero.serverLevel().getGameTime()+65; deadline = hero.serverLevel().getGameTime() + 600;
         if (LIVE.size() >= 4) throw new IllegalStateException("Too many Sealing client scenes");
         LIVE.add(this);
         try {
@@ -62,6 +65,25 @@ final class SealClientFixture implements AutoCloseable {
             // Background opponents keep actual independent arrays in the frame.
             for (var offset : offsets) {
                 var peer = create(hero.position().add(offset)); peers.add(peer);
+            }
+        } catch (RuntimeException | Error error) { close(); throw error; }
+    }
+    private void tickBodies() {
+        long tick=hero.server.getTickCount();if(lastBodyTick==tick||tickFailure!=null)return;lastBodyTick=tick;
+        for(var peer:peers)if(!hero.server.getConnection().getConnections().contains(peer.player().connection.getConnection()))
+            try{peer.player().connection.tick();}catch(RuntimeException|Error error){tickFailure=error;return;}
+    }
+    void healthy() { if(tickFailure!=null)throw new IllegalStateException("Native Sealing peer connection/body tick failed",tickFailure); }
+    boolean ready() { healthy();return !closed&&hero.serverLevel().getGameTime()>=readyAt; }
+    void prepare() {
+        if(!ready()||prepared)throw new IllegalStateException("Sealing native sources must prepare once after actual startup");
+        prepared=true;
+        try {
+            for(var peer:peers) {
+                // Initial scenario reserves follow actual native startup. No
+                // resource/deadline reset occurs during a cast or observation.
+                var vars=peer.player().getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow();
+                vars.Intelligence=100;vars.MP=HunterMana.maximum(peer.player());
                 double before=HunterMana.current(peer.player());
                 paid(peer.player(), "sealing_interlocking_seal_array");
                 preparationManaSpent+=before-HunterMana.current(peer.player());
@@ -87,14 +109,11 @@ final class SealClientFixture implements AutoCloseable {
             player.setGameMode(GameType.SURVIVAL); player.getAbilities().instabuild = false; player.getAbilities().invulnerable = false;
             player.setNoGravity(true); player.setPos(position); player.setYRot(180); player.setXRot(0);
             require(HunterClassRegistry.assign(player, HunterClassRegistry.FIGHTER), "Real native source class attaches");
-            for (int i = 0; i < 61; i++) player.tick();
-            var vars = player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseThrow();
-            vars.Intelligence = 100;
             PowerProfiles.assignForTest(player, PowerFamily.fromId("sealing").orElseThrow());
             var portfolio = PowerProgression.get(player).orElseThrow(); var prior = portfolio.families().get("sealing");
             var next = portfolio.progress("sealing", prior.preserveLegacy(PowerMastery.TRANSCENDENT, prior.legacyAbilities()));
             require(next.equals(portfolio) || PowerProgression.updatePlayer(player, portfolio.revision(), next), "Independent source mastery fixture commits");
-            PowerProfiles.ensureAwakening(player); vars.MP = HunterMana.maximum(player);
+            PowerProfiles.ensureAwakening(player);
             return new Peer(player, channel);
         } catch (RuntimeException | Error error) {
             hero.server.getPlayerList().remove(player); player.discard(); channel.finishAndReleaseAll(); throw error;

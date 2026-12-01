@@ -95,6 +95,16 @@ public final class CursedNativeProbe implements FamilyGameTestProbe {
         });
     }
     @Override public int maximumObservationTicks(PowerCatalog.Ability ability) { return 45; }
+    @Override public void cleanup(Context context) { preparing.remove(context.actor());retireFixture(context); }
+    private void retireFixture(Context context) {
+        placement.remove(context.actor());traces.remove(context.actor());
+        var blocks=scenery.remove(context.actor());
+        if(blocks!=null)blocks.forEach((position,block)->{
+            context.helper().getLevel().setBlockAndUpdate(position,block);
+            context.helper().assertTrue(context.helper().getLevel().getBlockState(position).equals(block),
+                    "Preparation/cast scenery restores each original native block");
+        });
+    }
     @Override public void verify(Context context,Object captured) {
         var before=(Before)captured;
         try {
@@ -119,14 +129,7 @@ public final class CursedNativeProbe implements FamilyGameTestProbe {
                             +" observed="+field.observedTarget()+" expected="+context.target());
             }
         } finally {
-            placement.remove(context.actor());
-            traces.remove(context.actor());
-            var blocks=scenery.remove(context.actor());
-            if(blocks!=null)blocks.forEach((position,block)->{
-                context.helper().getLevel().setBlockAndUpdate(position,block);
-                context.helper().assertTrue(context.helper().getLevel().getBlockState(position).equals(block),
-                        "Preparation/cast scenery restores each original native block");
-            });
+            retireFixture(context);
         }
     }
 }

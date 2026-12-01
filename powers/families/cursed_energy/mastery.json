@@ -67,7 +67,7 @@
     {
       "id": "cursed_energy_master",
       "name": "Strike and Reinforce",
-      "objective": "Confirm 8 useful Precision Black Flash outcomes across at least 4 distinct targets and 4 separate encounters. Combine the timed strike with a different owned Cursed Energy technique; idle reinforcement does not count.",
+      "objective": "Confirm 8 useful strikes with Hunter Cursed Reinforcement or Precision Black Flash across at least 4 distinct targets and 4 separate encounters. Combine the strike with a different owned Cursed Energy technique; idle reinforcement does not count.",
       "unlocks": "master",
       "kinds": [
         "hit",

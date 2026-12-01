@@ -144,7 +144,17 @@
           ],
           "original_failed_report_sha256": "ef6d139229ee2f6449ef37108652e0311570543c2d8b68b7ced71e3815707fa7",
           "regression": "soulLanePaidChargedHitHasExactlyOneUsefulOutcome",
-          "limits": "The shared owner fixes native attribution/accounting. This lane adds no competing progression observer, permanent victim flag or resource owner."
+          "limits": "The shared owner fixes native attribution/accounting. This lane adds no competing progression observer, permanent victim flag or resource owner.",
+          "observation_foundation_followup": {
+            "shared_api": "dc319f69e308323183e1562c0f0c0cdbdc7f48f1",
+            "full_native": 489,
+            "without_society": 282,
+            "report_sha256": [
+              "72c8aa5d152f144c61293e397b8747b6b64e3bd43a8d1b193147f57ad7e543f8",
+              "addadfc6fe561d4391989448ea28a82f0efb974448501ad03113584b2a39487d"
+            ],
+            "scenario": "Unseeded managed-NPC first earned stage with actual native charges, fatigue/cadence/storage; player charge regression retained."
+          }
         }
       },
       {

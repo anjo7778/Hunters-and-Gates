@@ -200,6 +200,35 @@
           "This is a requested test-owner seam, not an Authority, copying, healing, control or resource grant",
           "Native simulated-session proof and full actual-client human-input/save-rejoin acceptance remain separately identified"
         ]
+      },
+      {
+        "id": "SC-010",
+        "families": [
+          "soul_manipulation"
+        ],
+        "status": "requested_from_shared_client_fixture_owner",
+        "capability": "Source-scoped native Hunter fixture registration in the existing rendered smoke cleanup owner",
+        "baseline": "At tested source dc319f69e308323183e1562c0f0c0cdbdc7f48f1, RenderedClientSmoke.java:288-290 discards every nearby HunterEntity unless it is galleryOpponent, in protectedNativeHunters, or an existing native fixture presence. FamilyClientProbe.Host exposes no registration. A properly initialized independently created Beginner caster is removed before the next serverAwait. The native GameTest scene has no such purge and passes.",
+        "inputs": [
+          "Current family/ability client-probe scope",
+          "One actual newly created HunterEntity in the disposable test world",
+          "Existing shared bounded fixture lifetime and cleanup scope"
+        ],
+        "outputs": [
+          "The existing protectedNativeHunters owner retains only this exact source fixture against background-harness cleanup",
+          "Idempotent release and cleanup on success, failure, gallery transition and shutdown preserve unrelated retained fixtures",
+          "All actual native NoAI, eligibility, mastery, cooldown/payment, session and lease checks remain authoritative"
+        ],
+        "repro": [
+          "Native finalizeSpawn/Beginner eligibility and addFreshEntity succeed, then 24d3b91 rendered job143002438155 fails at Observe initialized native image caster because the caster is absent.",
+          "With the tested shared scope, a NoAI=false eligible Beginner NPC actually casts native images through its cooldown-only contract; real paid Soul Reading classifies, draws and captures the actual hollow bodies.",
+          "Releasing this scope removes only its registration/created bodies and preserves previously retained native fixtures."
+        ],
+        "invariants": [
+          "No production protection, native entitlement or true Authority grant",
+          "No magic persistence tag, reflection into the harness, global purge edit or competing fixture owner",
+          "No synthetic hollow state, proxy geometry, corpse resurrection or NoAI workaround"
+        ]
       }
     ],
     "authority_content": {

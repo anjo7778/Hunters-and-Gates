@@ -547,6 +547,62 @@
       "provenance": "Original vector line-art atlas generated from visuals/generate_system_icons.cjs; no third-party art.",
       "purpose": "Neutral 25-cell native GUI artwork for skills, categories, equipment and gate status",
       "sha256": "8d72209918434b1c1be60feb72e91a726fd6b02cc12200c9166d041bdf058b09"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/bone_barrage.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/bone_barrage.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: bone_barrage",
+      "sha256": "9a5f8923a3cbf66516c72a8d9cd297ba1ec455ea828a0539075d3f0b67da0cad"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/shortcut.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/shortcut.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: shortcut",
+      "sha256": "9454e1739176a719048f8c9e0dc72d59eaea4f3c935c614248f00cb509c617a5"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/gaster_blaster.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/gaster_blaster.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: gaster_blaster",
+      "sha256": "8c25167419051e9f1ce2fb96ac7cabd876e9bb1376d2554ea62405aac1a283ce"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/lightning_mantle.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/lightning_mantle.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: lightning_mantle",
+      "sha256": "3bb369fe62843b9884655e0e1e1e133de99cf4f30d04f2d56ab456cf999d9184"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/arc_lightning.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/arc_lightning.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: arc_lightning",
+      "sha256": "8f0af1e10c11b5dba08e7a28d97b88c6bb45762958d739d7eafe7a844e522c81"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/spirit_arsenal.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/spirit_arsenal.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: spirit_arsenal",
+      "sha256": "8ffd7f6f5177ebb9b09de933bd9c00415605f2b54e634aa0bda900cc6c34effe"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/kinetic_release.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/kinetic_release.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: kinetic_release",
+      "sha256": "5b69134f9d6e56e32082b606788d9467266642fda69dba32ff1f42abfae510ae"
     }
   ]
 }

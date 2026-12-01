@@ -1,0 +1,82 @@
+package com.huntersandgates.client.settings;
+
+import com.huntersandgates.society.network.SocietyView.Page;
+import java.util.List;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+
+/** In-world home screen, using the native Hub supplied by the original mod. */
+public final class HunterTabletScreen extends Screen {
+    private final Screen nativeHub;
+    private CivicLayout layout;
+    private record App(String title,String description,int icon,Runnable action){}
+    public HunterTabletScreen(Screen nativeHub){
+        super(Component.literal("Hunter Tablet"));this.nativeHub=nativeHub;
+    }
+    public boolean hasDesktopApps(){return layout!=null&&layout.wide;}
+    @Override protected void init(){
+        layout=new CivicLayout(width,height,true,37);
+        var apps=List.of(
+            new App("Native Hunter Hub","Guilds, teams, gates, raids and original Hunter profile",9,()->minecraft.setScreen(nativeHub)),
+            new App("Hunter Society","Public society dashboard",0,()->SocietyClient.open(this,Page.OVERVIEW)),
+            new App("Hunters","Public Hunter identities and careers",1,()->SocietyClient.open(this,Page.HUNTERS)),
+            new App("Academies","Training, students and instructors",2,()->SocietyClient.open(this,Page.ACADEMY)),
+            new App("Market","Actual auctions and escrow",3,()->SocietyClient.open(this,Page.MARKET)),
+            new App("Services","Native quotes, contracts and commissions",4,()->SocietyClient.open(this,Page.SERVICES)),
+            new App("Association","Registration and public records",5,()->SocietyClient.open(this,Page.ASSOCIATION)),
+            new App("News","Reported events from the running world",6,()->SocietyClient.open(this,Page.NEWS)),
+            new App("Countries","National rankings, residence and laws",8,()->CountryClient.openWorld(this)),
+            new App("Policies","Public policies; only the world owner may edit",7,()->SocietyClient.open(this,Page.SETTINGS)),
+            new App("Power settings","World awakening settings and controls",11,()->PowerSettingsClient.openWorld(this))
+        );
+        int cols=layout.wide?3:4, rows=(apps.size()+cols-1)/cols;
+        int top=44, x=layout.bodyX+7, span=layout.bodyWidth-14, vertical=layout.bottom-top-7;
+        for(int i=0;i<apps.size();i++){
+            var app=apps.get(i);int col=i%cols,row=i/cols;
+            int xx=x+col*span/cols,ww=x+(col+1)*span/cols-5-xx;
+            int yy=top+row*vertical/rows,hh=top+(row+1)*vertical/rows-5-yy;
+            var button=addRenderableWidget(CivicTheme.button(Component.literal(app.title()),ignored->app.action().run())
+                    .bounds(xx,yy,ww,Math.max(18,hh)).icon(app.icon()).app().build());
+            button.setTooltip(Tooltip.create(Component.literal(app.title()+" • "+app.description())));
+        }
+        int closeW=Math.min(150,layout.width-16);
+        addRenderableWidget(CivicTheme.button(Component.literal("Close tablet"),ignored->onClose())
+                .bounds(layout.left+layout.width-closeW,height-28,closeW,20).build());
+    }
+    @Override public void renderBackground(GuiGraphics g,int mouseX,int mouseY,float delta){
+        super.renderBackground(g,mouseX,mouseY,delta);
+        CivicTheme.panel(g,layout.left-3,1,layout.width+6,height-2,true);
+        CivicTheme.art(g,layout.left-2,2,24,24,80,24,24,24);
+        CivicTheme.header(g,font,layout.left+4,5,layout.width-8,"HUNTER TABLET • HUNTERS & GATES","Home  /  Hunter network");
+        CivicTheme.panel(g,layout.bodyX,39,layout.bodyWidth,layout.bottom-39,false);
+        if(layout.wide){
+            int x=layout.left,w=layout.railWidth,y=39;
+            CivicTheme.panel(g,x,y,w,layout.bottom-y,false);
+            CivicTheme.line(g,font,"HUNTER IDENTITY",x+7,y+7,w-14,CivicTheme.BLUE);
+            if(minecraft.player!=null){
+                var p=minecraft.player;
+                CivicTheme.art(g,x+7,y+23,38,48,24,24,24,32);
+                CivicTheme.wrap(g,font,p.getGameProfile().getName(),x+51,y+28,w-58,3,CivicTheme.TEXT);
+                CivicTheme.line(g,font,"Connected",x+7,y+79,w-14,CivicTheme.GREEN);
+                CivicTheme.line(g,font,"Health  "+Math.round(p.getHealth())+" / "+Math.round(p.getMaxHealth()),x+7,y+100,w-14,CivicTheme.TEXT);
+                int barW=w-14;g.fill(x+7,y+112,x+7+barW,y+116,0xff303b4b);
+                int filled=Math.min(barW,Math.max(0,(int)(barW*p.getHealth()/Math.max(1f,p.getMaxHealth()))));
+                if(filled>0)g.fill(x+7,y+112,x+7+filled,y+116,0xffcb5c71);
+                CivicTheme.line(g,font,"Armor  "+p.getArmorValue(),x+7,y+127,w-14,CivicTheme.MUTED);
+                CivicTheme.line(g,font,"Food  "+p.getFoodData().getFoodLevel()+" / 20",x+7,y+140,w-14,CivicTheme.MUTED);
+            }
+            x=layout.detailX;w=layout.detailWidth;
+            CivicTheme.panel(g,x,y,w,layout.bottom-y,false);
+            CivicTheme.line(g,font,"HUNTER NETWORK",x+7,y+7,w-14,CivicTheme.BLUE);
+            CivicTheme.art(g,x+7,y+24,w-14,54,0,0,128,24);
+            CivicTheme.wrap(g,font,"Open News for actual society reports. Guild, team, gate and raid records remain in the native Hunter Hub.",x+7,y+88,w-14,8,CivicTheme.MUTED);
+            if(layout.bottom-y>210)CivicTheme.art(g,x+(w-40)/2,layout.bottom-54,40,40,48,24,32,24);
+        }
+        CivicTheme.line(g,font,"HOME  •  Connected to the running world",layout.left+7,height-21,
+                Math.max(1,layout.width-165),CivicTheme.MUTED);
+    }
+    @Override public boolean isPauseScreen(){return false;}
+    @Override public void onClose(){minecraft.setScreen(null);}
+}

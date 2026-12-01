@@ -24,6 +24,21 @@ FIRST_PARTY_HOSTS = {'github.com', 'release-assets.githubusercontent.com'}
 HOSTS = CURSEFORGE_HOSTS | FIRST_PARTY_HOSTS | {'maven.neoforged.net', 'codeload.github.com', 'api.github.com'}
 FIRST_PARTY_REPOSITORY = 'anjo7778/Hunters-and-Gates'
 FIRST_PARTY_MOD_ID = 'huntersgates'
+# Exact reviewed cosmetic pack names and namespaces, not arbitrary ZIPs.
+VISUAL_PACKS = {
+    'HG-Visual-Starter.zip': {'huntersgates'},
+    'HG-City-Architecture.zip': {'minecraft'},
+    'HG-City-Roads.zip': {'minecraft', 'huntersgates_city'},
+    'HG-Dungeon-Environments.zip': {'minecraft'},
+    'HG-SLR-Skill-Art.zip': {'sololeveling'},
+    'HG-Forgeworks-Materials.zip': {'slrforge'},
+    'HG-EpicFight-Skill-Art.zip': {'epicfight'},
+    'HG-WoM-Skill-Art.zip': {'wom'},
+    'HG-HunterSociety-Office-Materials.zip': {'hunter_society'},
+}
+MAX_VISUAL_ZIP = 32 * 1024 * 1024
+MAX_VISUAL_RESOURCE = 8 * 1024 * 1024
+MAX_VISUAL_EXPANDED = 64 * 1024 * 1024
 # NeoForge can rewrite these exact loader files on startup. Pack overrides
 # supply initial defaults only; do not mistake normal runtime writes for
 # tampering or overwrite a user's loader settings during an upgrade.
@@ -172,10 +187,123 @@ def _first_party(mod, filenames=None):
     checked_url(mod['url'], FIRST_PARTY_HOSTS)
 
 
+def owned_path(name):
+    path = relative(name)
+    if path.parts[0] in {'mods', 'config', 'defaultconfigs'}:
+        return path
+    if len(path.parts) == 2 and path.parts[0] == 'resourcepacks' and path.name in VISUAL_PACKS:
+        return path
+    raise PackError('Unsafe managed file path.')
+
+
+def visual_pins(lock):
+    pins = lock.get('resource_packs', [])
+    if (not isinstance(pins, list) or len(pins) > len(VISUAL_PACKS)
+            or (lock['schema'] < 3 and 'resource_packs' in lock)
+            or (lock['schema'] == 3 and 'resource_packs' not in lock)):
+        raise PackError('Invalid resource pack list for this lock schema.')
+    seen = set()
+    versions = set()
+    for pin in pins:
+        if not isinstance(pin, dict):
+            raise PackError('Invalid resource pack entry.')
+        name, version = pin.get('filename'), pin.get('version')
+        if (not isinstance(name, str) or name not in VISUAL_PACKS or name in seen
+                or not isinstance(version, str) or len(version) > 100 or not SEMVER.fullmatch(version)
+                or pin.get('repository') != FIRST_PARTY_REPOSITORY
+                or type(pin.get('pack_format')) is not int or pin['pack_format'] != 34
+                or pin.get('default_enabled') is not False
+                or type(pin.get('size')) is not int or not 0 < pin['size'] <= MAX_VISUAL_ZIP
+                or not isinstance(pin.get('sha256'), str) or not HEX.fullmatch(pin['sha256'])):
+            raise PackError('Invalid or duplicate resource pack pin.')
+        tag = 'huntersgates-visuals-v' + version
+        url = 'https://github.com/' + FIRST_PARTY_REPOSITORY + '/releases/download/' + tag + '/' + name
+        if pin.get('tag') != tag or pin.get('url') != url:
+            raise PackError('Resource pack release URL does not match its pin.')
+        checked_url(url, FIRST_PARTY_HOSTS)
+        seen.add(name)
+        versions.add(version)
+    if len(versions) > 1:
+        raise PackError('Resource packs must belong to one reviewed visual release.')
+    return pins
+
+
+def inspect_visual_zip(data, pin):
+    if len(data) != pin['size'] or digest(data) != pin['sha256']:
+        raise PackError('Resource pack hash / size mismatch: ' + pin['filename'])
+    resources, folded = set(), set()
+    metadata = None
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            entries = archive.infolist()
+            if not 0 < len(entries) <= 4096:
+                raise PackError('Invalid resource pack entry count.')
+            expanded = 0
+            for entry in entries:
+                name = entry.filename
+                path = relative(name)
+                mode = (entry.external_attr >> 16) & 0o170000
+                if (entry.orig_filename != name or entry.is_dir()
+                        or name.casefold() in folded or mode not in (0, stat.S_IFREG)
+                        or entry.flag_bits & 1 or not 0 < entry.file_size <= MAX_VISUAL_RESOURCE):
+                    raise PackError('Unsafe resource pack ZIP member: ' + name)
+                folded.add(name.casefold())
+                expanded += entry.file_size
+                if expanded > MAX_VISUAL_EXPANDED:
+                    raise PackError('Resource pack expanded size exceeds limit.')
+                if name == 'pack.mcmeta':
+                    if entry.file_size > 65536:
+                        raise PackError('Oversized resource pack metadata.')
+                    metadata = json.loads(archive.read(entry))
+                elif name == 'pack.png':
+                    if archive.read(entry)[:8] != b'\x89PNG\r\n\x1a\n':
+                        raise PackError('Invalid pack icon.')
+                else:
+                    if (len(path.parts) < 4 or path.parts[0] != 'assets'
+                            or path.parts[1] not in VISUAL_PACKS[pin['filename']]
+                            or not re.fullmatch(r'assets/[a-z0-9_.-]+/[a-z0-9_./-]+', name)
+                            or path.suffix not in {'.png', '.json', '.mcmeta'}):
+                        raise PackError('Unapproved cosmetic asset: ' + name)
+                    resources.add(name)
+                    # Validate CRC/content length without extracting.
+                    if len(archive.read(entry)) != entry.file_size:
+                        raise PackError('Invalid resource pack member length.')
+            if ('pack.png' not in folded or not isinstance(metadata, dict)
+                    or set(metadata) != {'pack'} or not isinstance(metadata['pack'], dict)
+                    or set(metadata['pack']) != {'pack_format', 'description'}
+                    or type(metadata['pack']['pack_format']) is not int
+                    or metadata['pack']['pack_format'] != 34
+                    or not isinstance(metadata['pack']['description'], str) or not resources):
+                raise PackError('Unsupported or incomplete resource pack metadata.')
+            for name in resources:
+                if name.endswith('.mcmeta') and name.removesuffix('.mcmeta') not in resources:
+                    raise PackError('Detached resource pack asset metadata.')
+    except PackError:
+        raise
+    except (ValueError, OSError, RuntimeError, zipfile.BadZipFile, TypeError, KeyError) as exc:
+        raise PackError('Invalid resource pack ZIP: ' + pin['filename']) from exc
+    return resources
+
+
+def visual_bytes(pin, cache, fetch=download):
+    cache = Path(cache)
+    cache.mkdir(parents=True, exist_ok=True)
+    path = inside(cache, cache/(pin['sha256']+'.zip'))
+    if path.is_file() and path.stat().st_size == pin['size'] and file_hash(path) == pin['sha256']:
+        data = path.read_bytes()
+        return data, inspect_visual_zip(data, pin)
+    data = fetch(pin['url'], MAX_VISUAL_ZIP)
+    if not isinstance(data, bytes):
+        raise PackError('Resource pack download did not return bytes.')
+    resources = inspect_visual_zip(data, pin)
+    atomic(path, data)
+    return data, resources
+
+
 def validate(root):
     root = Path(root)
     m, lock = read_json(root/'manifest.json'), read_json(root/'pack.lock.json')
-    if (type(lock.get('schema')) is not int or lock['schema'] not in {1, 2}
+    if (type(lock.get('schema')) is not int or lock['schema'] not in {1, 2, 3}
         or m.get('manifestVersion') != 1 or m.get('manifestType') != 'minecraftModpack'
         or m.get('overrides') != 'overrides' or m.get('minecraft', {}).get('version') != '1.21.1'
         or lock.get('minecraft') != '1.21.1' or not re.fullmatch(r'21\.1\.[0-9]+', lock.get('neoforge', ''))
@@ -194,9 +322,10 @@ def validate(root):
     first_party = lock.get('first_party', [])
     if (not isinstance(first_party, list) or len(first_party) > 1
             or lock['schema'] == 1 and first_party
-            or lock['schema'] == 2 and 'first_party' not in lock):
+            or lock['schema'] >= 2 and 'first_party' not in lock):
         raise PackError('Invalid first-party mod list for this lock schema.')
     for mod in first_party: _first_party(mod, filenames)
+    visual_pins(lock)
     if pairs != {(f['projectID'], f['fileID']) for f in m['files']} or len(m['files']) != len(pairs):
         raise PackError('Manifest and lock disagree.')
     configs = lock.get('overrides', {})
@@ -319,8 +448,7 @@ def _sync(root, definition, commit, fetch, *, instance=None):
     if (inst/'instance.cfg').exists() and not meta.exists(): raise PackError('Existing unmanaged instance will not be changed.')
     # Validate ownership and detect manual changes before downloading or overwriting anything.
     for name, sha in old['files'].items():
-        p = relative(name)
-        if p.parts[0] not in {'mods', 'config', 'defaultconfigs'}: raise PackError('Unsafe ownership record.')
+        p = owned_path(name)
         f = inside(inst, game.joinpath(*p.parts))
         if name not in RUNTIME_CONFIGS and f.exists() and file_hash(f) != sha: raise PackError('Local file changed; resolve it before sync: '+name)
     for f in (game/'mods').glob('*.jar'):
@@ -330,6 +458,23 @@ def _sync(root, definition, commit, fetch, *, instance=None):
         if mod['side'] != 'server': desired['mods/'+mod['filename']] = mod_bytes(mod, inside(root, root/'cache'), fetch)
     for name in lock['overrides']:
         desired[name.removeprefix('overrides/')] = (definition/name).read_bytes()
+    visual_resources = {}
+    for pin in visual_pins(lock):
+        name = 'resourcepacks/'+pin['filename']
+        target = inside(inst, game/name)
+        # Ignore unrelated packs, but do not adopt or overwrite a user's copy
+        # of an identically named ZIP (including case-insensitive conflicts).
+        for existing in target.parent.iterdir() if target.parent.is_dir() else ():
+            if existing.name.casefold() == target.name.casefold() and (
+                    existing.name != target.name or name not in old['files']):
+                raise PackError('Unmanaged resource pack conflict: '+existing.name)
+        data, resources = visual_bytes(pin, inside(root, root/'cache'), fetch)
+        for resource in resources:
+            logical = resource.removesuffix('.mcmeta')
+            if logical in visual_resources and visual_resources[logical] != name:
+                raise PackError('Conflicting managed resource pack asset: '+logical)
+            visual_resources[logical] = name
+        desired[name] = data
     for name in desired:
         f = inside(inst, game/name)
         if name not in RUNTIME_CONFIGS and f.exists() and name not in old['files']: raise PackError('Unmanaged configuration conflict: '+name)
@@ -375,7 +520,8 @@ def _sync(root, definition, commit, fetch, *, instance=None):
             if not prism.exists(): atomic(prism, b'[General]\nConfigVersion=1.3\nInstanceDir=instances\n')
         record = {'schema':1, 'repository':'anjo7778/Hunters-and-Gates', 'commit':commit,
                   'version':m['version'], 'minecraft':'1.21.1','neoforge':lock['neoforge'], 'files':hashes, 'backup':tx.name,
-                  'first_party':[mod.copy() for mod in lock.get('first_party', []) if mod['side'] != 'server']}
+                  'first_party':[mod.copy() for mod in lock.get('first_party', []) if mod['side'] != 'server'],
+                  'resource_packs':[pin.copy() for pin in visual_pins(lock)]}
         write_json(meta, record)
         write_json(tx/'complete.json', {'ok':True})
         inside(root,root/'pending.json').unlink(missing_ok=True)
@@ -402,8 +548,8 @@ def _backup_contents(root, tx, journal):
         for flag in ('had_meta', 'had_loader', 'had_config'):
             if type(journal.get(flag)) is not bool: raise PackError('Invalid transaction flags.')
         for name, exists in flags.items():
-            relative(name)
-            if name.split('/')[0] not in {'mods','config','defaultconfigs'} or type(exists) is not bool:
+            owned_path(name)
+            if type(exists) is not bool:
                 raise PackError('Unsafe recovery path.')
         names = {name for name, exists in flags.items() if exists}
         if journal['had_meta']: names.add('previous-meta.json')
@@ -474,7 +620,7 @@ def rollback(root, *, instance=None):
         recover(root, instance=inst)
         meta = inside(inst, inst/'.mts-pack.json'); current = read_json(meta)
         for name,sha in current['files'].items():
-            relative(name)
+            owned_path(name)
             f=inside(inst,inst/'.minecraft'/name)
             if name not in RUNTIME_CONFIGS and f.is_file() and file_hash(f)!=sha:raise PackError('Local file changed; resolve it before rollback: '+name)
         backup = current.get('backup', '')
@@ -488,8 +634,7 @@ def rollback(root, *, instance=None):
         if previous_meta is None: raise PackError('No earlier installed pack ownership record.')
         # A user may have recreated a filename removed by the upgrade. It is not ours to replace.
         for name in journal['files']:
-            relative(name)
-            if name.split('/')[0] not in {'mods','config','defaultconfigs'}: raise PackError('Unsafe rollback path.')
+            owned_path(name)
             f = inside(inst, inst/'.minecraft'/name)
             if name not in RUNTIME_CONFIGS and f.exists() and name not in current['files']:
                 raise PackError('Unmanaged file conflicts with rollback: '+name)
@@ -547,8 +692,7 @@ def verify_installed(root, *, instance=None):
         recover(root, instance=inst)
         record=read_json(inside(inst,inst/'.mts-pack.json'))
         for name,sha in record['files'].items():
-            relative(name)
-            if name.split('/')[0] not in {'mods','config','defaultconfigs'}:raise PackError('Unsafe install record.')
+            owned_path(name)
             f=inside(inst,inst/'.minecraft'/name)
             if name not in RUNTIME_CONFIGS and (not f.is_file() or file_hash(f)!=sha):raise PackError('Managed pack file is missing or changed: '+name)
         mods={f.name for f in (inst/'.minecraft/mods').glob('*.jar')}

@@ -1,0 +1,57 @@
+name: Verified visual release preparation
+on:
+  push:
+    branches: [development/visual-delivery]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Candidate visual asset semantic version'
+        type: string
+        default: '0.1.0'
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_visual_delivery.py' -v
+  client:
+    needs: contract
+    if: github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/client.yml
+  prepare:
+    needs: client
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Fetch this run's verified bundle and client receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --name "hg-optional-visual-bundle-$GITHUB_SHA" --dir dist/visual-release
+          gh run download "$GITHUB_RUN_ID" --name "huntersgates-rendered-client-$GITHUB_SHA" --dir dist/client-evidence
+      - name: Prepare exact durable-release pins (no publication)
+        env:
+          VISUAL_VERSION: ${{ inputs.version }}
+        run: python tools/prepare_visual_release.py --bundle dist/visual-release --evidence dist/client-evidence --version "$VISUAL_VERSION" --source "$GITHUB_SHA"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: hg-reviewed-visual-release-candidate-${{ github.sha }}
+          path: dist/visual-release/
+          if-no-files-found: error
+          retention-days: 7

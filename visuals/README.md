@@ -588,3 +588,24 @@ its shared-memory limit. The next isolated candidate disambiguates native
 cooldown timing and tests the upstream-recommended Photon SH Skylight-off
 option. Opt-in native shader toggle verification is integrated but remains
 unverified. See the shader compatibility contract for evidence and scope.
+
+## V14 Managed resource-pack delivery candidate
+
+The shared delivery library now understands schema 3 with an explicit
+`resource_packs` list. Studio candidate 0.5.2 uses the same library. Only
+the nine reviewed HG filenames and namespaces are eligible, and every
+pin includes the immutable visual release version/tag/URL, exact size
+and SHA-256, pack format 34, and default_enabled=false. The existing
+transaction, recovery and rollback own the installed ZIPs; unrelated
+resource packs and options.txt remain untouched. The user selects packs
+in Minecraft's resource-pack menu, never through an implicit settings edit.
+
+The candidate preparation workflow runs the current baseline native
+client and uses that same run's indexed bundle and verified frame receipt
+to generate `resource-pack-pins.json`. It recomputes the entire index and
+rejects mismatched archives. This is a preparation artifact, not an
+already-published release. After both candidate code paths pass tests,
+publish the reviewed ZIPs as durable assets under the receipt's exact tag,
+then update the main pack definition to schema 3 with those pins and
+release Studio 0.5.2. Do not pin expiring CI artifact URLs or publish
+incomplete/mismatched ZIPs. Existing main pack lock remains unchanged.

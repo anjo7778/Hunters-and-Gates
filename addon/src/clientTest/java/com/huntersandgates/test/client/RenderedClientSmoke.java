@@ -38,6 +38,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.TabButton;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.AbstractSelectionList;
 import net.minecraft.client.gui.components.EditBox;
@@ -107,6 +108,7 @@ public final class RenderedClientSmoke {
     private int tick;
     private int worldFrames;
     private int renderedFrames;
+    private int lastGuiStepFrame = -1;
     private long previousFrame;
     private final List<Double> frameIntervals=new ArrayList<>();
     private final Map<String,Object> beamGeometry=new LinkedHashMap<>();
@@ -550,8 +552,17 @@ public final class RenderedClientSmoke {
         var widget = widgets(mc.screen.children()).stream()
                 .filter(candidate -> candidate.active && candidate.visible && candidate.getMessage().getString().equals(message))
                 .findFirst().orElseThrow(() -> new IllegalStateException("Missing active native widget: " + message));
-        check(widget.mouseClicked(widget.getX() + widget.getWidth() / 2.0, widget.getY() + widget.getHeight() / 2.0, 0),
-                "Native widget rejected its click: " + message);
+        var screen = mc.screen;
+        double x = widget.getX() + widget.getWidth() / 2.0;
+        double y = widget.getY() + widget.getHeight() / 2.0;
+        check(widget.getX() >= 0 && widget.getY() >= 0 && widget.getRight() <= screen.width
+                && widget.getBottom() <= screen.height, "Native widget has no visible layout: " + message);
+        // Route through the same screen/container hierarchy as a mouse click.
+        // TabNavigationBar selects its tab when parent focus changes; a direct
+        // TabButton.mouseClicked call accepts the click without selecting it.
+        check(screen.mouseClicked(x, y, 0), "Native screen rejected its widget click: " + message);
+        screen.mouseReleased(x, y, 0);
+        if (widget instanceof TabButton tab) check(tab.isSelected(), "Native tab did not become selected: " + message);
     }
 
     private EditBox editWidget(String message) {
@@ -772,6 +783,9 @@ public final class RenderedClientSmoke {
                 return;
             }
             if (current == null) {
+                // A frame places row widgets after page changes, filtering or
+                // network replies. Catch-up client ticks can share a frame.
+                if (mc.screen != null && renderedFrames == lastGuiStepFrame) return;
                 current = steps.poll();
                 if (current == null) {
                     finished = true;
@@ -789,6 +803,7 @@ public final class RenderedClientSmoke {
             if (current.done().getAsBoolean()) {
                 passed.add(current.name());
                 current = null;
+                if (mc.screen != null) lastGuiStepFrame = renderedFrames;
             } else if (System.nanoTime() - stepStart > 120_000_000_000L) {
                 throw new IllegalStateException("Timed out: " + current.name() + "; screen=" + (mc.screen == null ? "none" : mc.screen.getClass().getName()));
             }

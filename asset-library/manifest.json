@@ -591,6 +591,57 @@
         "Converted original visual model offsets, cubes and UV sheets into declarative geometry; no donor Java code or flight mechanics."
       ],
       "purpose": "Animated visual mantle wings only; no flight system, equipment, donor class or mod dependency."
+    },
+    {
+      "id": "fx_undertale/textures/soul/soul_fill_blue.png",
+      "source": "FxUndertale",
+      "source_url": "https://modrinth.com/mod/fx_undertale/version/GGa0lBe2",
+      "source_path": "assets/fx_undertale/textures/gui/sprites/hud/soul_fill_blue.png",
+      "author": "dyed_fanxing",
+      "license": "MIT",
+      "license_verified": true,
+      "license_evidence": "https://github.com/dyed-fanxing/fx-undertale/blob/040d6cdc451750eeaf9ba9b5332bd5b005661171/LICENSE",
+      "attribution": "Copyright (c) 2026 dyed_fanxing; retain MIT license notice.",
+      "source_archive_sha256": "59b1a53e9f152a9dc6059641aacb0dbb73d9eccfecfda3381f0d06a9459e0bd7",
+      "original_sha256": "84df4e4c23e2497bddec6c7a48b4cea395754623e3ccadab2654a6f04a229af8",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/entity/sans/soul_fill_blue.png",
+      "sha256": "84df4e4c23e2497bddec6c7a48b4cea395754623e3ccadab2654a6f04a229af8",
+      "modifications": [],
+      "purpose": "Standalone Sans mechanical soul-state marker; no donor classes, equipment or runtime mod dependency."
+    },
+    {
+      "id": "fx_undertale/textures/soul/soul_outline_blue.png",
+      "source": "FxUndertale",
+      "source_url": "https://modrinth.com/mod/fx_undertale/version/GGa0lBe2",
+      "source_path": "assets/fx_undertale/textures/gui/sprites/hud/soul_outline_blue.png",
+      "author": "dyed_fanxing",
+      "license": "MIT",
+      "license_verified": true,
+      "license_evidence": "https://github.com/dyed-fanxing/fx-undertale/blob/040d6cdc451750eeaf9ba9b5332bd5b005661171/LICENSE",
+      "attribution": "Copyright (c) 2026 dyed_fanxing; retain MIT license notice.",
+      "source_archive_sha256": "59b1a53e9f152a9dc6059641aacb0dbb73d9eccfecfda3381f0d06a9459e0bd7",
+      "original_sha256": "656d92467f4a6316ed87dff424da018e8e70b5491a4f5aa3493851f6e8a61372",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/entity/sans/soul_outline_blue.png",
+      "sha256": "656d92467f4a6316ed87dff424da018e8e70b5491a4f5aa3493851f6e8a61372",
+      "modifications": [],
+      "purpose": "Standalone Sans mechanical soul-state marker; no donor classes, equipment or runtime mod dependency."
+    },
+    {
+      "id": "fx_undertale/textures/soul/soul_monster_white.png",
+      "source": "FxUndertale",
+      "source_url": "https://modrinth.com/mod/fx_undertale/version/GGa0lBe2",
+      "source_path": "assets/fx_undertale/textures/gui/sprites/hud/soul_monster_white.png",
+      "author": "dyed_fanxing",
+      "license": "MIT",
+      "license_verified": true,
+      "license_evidence": "https://github.com/dyed-fanxing/fx-undertale/blob/040d6cdc451750eeaf9ba9b5332bd5b005661171/LICENSE",
+      "attribution": "Copyright (c) 2026 dyed_fanxing; retain MIT license notice.",
+      "source_archive_sha256": "59b1a53e9f152a9dc6059641aacb0dbb73d9eccfecfda3381f0d06a9459e0bd7",
+      "original_sha256": "6c046e2acef8a3b23cf38db3e7316fb45c1f7e85e837d9788e152cbdae5d73f7",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/entity/sans/soul_monster_white.png",
+      "sha256": "6c046e2acef8a3b23cf38db3e7316fb45c1f7e85e837d9788e152cbdae5d73f7",
+      "modifications": [],
+      "purpose": "Standalone Sans mechanical soul-state marker; no donor classes, equipment or runtime mod dependency."
     }
   ],
   "first_party_assets": [

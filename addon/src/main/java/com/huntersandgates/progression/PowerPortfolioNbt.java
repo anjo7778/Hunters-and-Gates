@@ -6,19 +6,37 @@ import net.minecraft.nbt.*;
 
 /** Versioned bounded native tags; unknown/malformed data must be retained by its existing owner. */
 public final class PowerPortfolioNbt{
-    public static final int SCHEMA=1;
+    public static final int SCHEMA=2;
     private PowerPortfolioNbt(){}
     public static CompoundTag write(PowerPortfolio portfolio){
         var tag=new CompoundTag();tag.putInt("schema",SCHEMA);tag.putString("primary",portfolio.primary());tag.putLong("revision",portfolio.revision());
-        tag.put("families",families(portfolio.families()));tag.put("fusions",families(portfolio.fusions()));return tag;
+        tag.put("families",families(portfolio.families()));tag.put("fusions",families(portfolio.fusions()));
+        var controls=new CompoundTag();new TreeMap<>(portfolio.controls()).forEach((id,value)->controls.put(id,writeControls(value)));tag.put("controls",controls);return tag;
     }
     public static PowerPortfolio read(CompoundTag tag){
-        fields(tag,Set.of("schema","primary","revision","families","fusions"));require(tag,"schema",Tag.TAG_INT);
-        if(tag.getInt("schema")!=SCHEMA)throw new IllegalArgumentException("Unknown family progression schema");
+        require(tag,"schema",Tag.TAG_INT);int schema=tag.getInt("schema");
+        if(schema!=1&&schema!=SCHEMA)throw new IllegalArgumentException("Unknown family progression schema");
+        fields(tag,schema==1?Set.of("schema","primary","revision","families","fusions"):Set.of("schema","primary","revision","families","fusions","controls"));
         require(tag,"primary",Tag.TAG_STRING);require(tag,"revision",Tag.TAG_LONG);
         require(tag,"families",Tag.TAG_COMPOUND);require(tag,"fusions",Tag.TAG_COMPOUND);
         return new PowerPortfolio(tag.getString("primary"),readFamilies(tag.getCompound("families"),PowerPortfolio.MAX_FAMILIES),
-                readFamilies(tag.getCompound("fusions"),PowerPortfolio.MAX_FUSIONS),tag.getLong("revision"));
+                readFamilies(tag.getCompound("fusions"),PowerPortfolio.MAX_FUSIONS),schema==1?Map.of():readControls(tag),tag.getLong("revision"));
+    }
+    private static CompoundTag writeControls(AutomationControls c){
+        var tag=new CompoundTag();tag.putInt("flags",(c.offense()?1:0)|(c.defense()?2:0)|(c.protectAllies()?4:0)|(c.counters()?8:0)|(c.bones()?16:0)|(c.emergency()?32:0)|(c.reposition()?64:0));
+        tag.putInt("range",c.range());tag.putInt("constructs",c.maximumConstructs());tag.putInt("reserve",c.reservePercent());tag.putString("priority",c.priority().name());tag.putString("targets",c.targets().name());return tag;
+    }
+    private static Map<String,AutomationControls> readControls(CompoundTag saved){
+        require(saved,"controls",Tag.TAG_COMPOUND);var entries=saved.getCompound("controls");
+        if(entries.size()>PowerPortfolio.MAX_FAMILIES)throw new IllegalArgumentException("Too many saved family controls");var result=new LinkedHashMap<String,AutomationControls>();
+        for(String family:entries.getAllKeys()){
+            MasteryEvidence.requireId(family);require(entries,family,Tag.TAG_COMPOUND);var c=entries.getCompound(family);
+            fields(c,Set.of("flags","range","constructs","reserve","priority","targets"));for(String key:List.of("flags","range","constructs","reserve"))require(c,key,Tag.TAG_INT);
+            require(c,"priority",Tag.TAG_STRING);require(c,"targets",Tag.TAG_STRING);int flags=c.getInt("flags");if((flags&~127)!=0)throw new IllegalArgumentException("Unknown family control flags");
+            result.put(family,new AutomationControls((flags&1)!=0,(flags&2)!=0,(flags&4)!=0,(flags&8)!=0,(flags&16)!=0,(flags&32)!=0,(flags&64)!=0,
+                    c.getInt("range"),c.getInt("constructs"),c.getInt("reserve"),AutomationControls.Priority.valueOf(c.getString("priority")),AutomationControls.TargetPreference.valueOf(c.getString("targets"))));
+        }
+        return Map.copyOf(result);
     }
     private static CompoundTag families(Map<String,FamilyProgress> values){
         var result=new CompoundTag();new TreeMap<>(values).forEach((id,progress)->result.put(id,writeProgress(progress)));return result;

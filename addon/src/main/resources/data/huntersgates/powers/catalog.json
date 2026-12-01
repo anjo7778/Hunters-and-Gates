@@ -7223,6 +7223,206 @@
           "damage": 5
         }
       ]
+    },
+    {
+      "id": "sans_blue_soul",
+      "family": "sans",
+      "name": "Hunter Blue Soul",
+      "summary": "Blue Soul \u2014 Sans",
+      "detail": "A visible licensed blue soul marks a finite downward-gravity lease. Upward motion is constrained while ordinary horizontal movement remains available. Cleanup removes the marker and stops the imposed force.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "blue_soul",
+          "range": 16,
+          "duration_ticks": 100,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "id": "sans_soul_slam",
+      "family": "sans",
+      "name": "Hunter Soul Slam",
+      "summary": "Soul Slam \u2014 Sans",
+      "detail": "Commit a native-valid soul strike and a finite downward impulse. The target keeps native collision and damage protections; this does not replace blocks or teleport a victim through terrain.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "soul_slam",
+          "range": 16,
+          "duration_ticks": 35,
+          "damage": 6
+        }
+      ]
+    },
+    {
+      "id": "sans_gravity_reversal",
+      "family": "sans",
+      "name": "Hunter Gravity Reversal",
+      "summary": "Gravity Reversal \u2014 Sans",
+      "detail": "Reverse a bounded target gravity interval, lifting at most three blocks through loaded unobstructed space. No permanent no-gravity flag or flight state is written.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "gravity_reverse",
+          "range": 16,
+          "duration_ticks": 60,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "id": "sans_soul_immobilization",
+      "family": "sans",
+      "name": "Hunter Soul Immobilization",
+      "summary": "Soul Immobilization \u2014 Sans",
+      "detail": "A short visible soul binding suppresses horizontal movement through an owned transient attribute lease. Expiry, suppression, invalid targets and lifecycle cleanup restore native movement.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 200,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "soul_lock",
+          "range": 16,
+          "duration_ticks": 40,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "id": "sans_chain_shortcut",
+      "family": "sans",
+      "name": "Hunter Chain Shortcut",
+      "summary": "Chain Shortcut \u2014 Sans",
+      "detail": "Three consecutive short native teleports share one resource payment. Every segment validates loaded footing and collision; an unsafe segment is skipped without crossing walls.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "teleport",
+          "range": 4
+        },
+        {
+          "type": "teleport",
+          "range": 4
+        },
+        {
+          "type": "teleport",
+          "range": 4
+        }
+      ]
+    },
+    {
+      "id": "sans_emergency_shortcut",
+      "family": "sans",
+      "name": "Hunter Emergency Shortcut",
+      "summary": "Emergency Shortcut \u2014 Sans",
+      "detail": "Prepare one finite emergency response to a lethal or critical-health hostile hit. Teleport only to a loaded supported escape position; no safe route means the hit is not prevented.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 300,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "emergency_shortcut",
+          "duration_ticks": 180,
+          "range": 6,
+          "capacity": 1024,
+          "count": 1,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "sans_instinctive_dodge",
+      "family": "sans",
+      "name": "Hunter Instinctive Dodge",
+      "summary": "Instinctive Dodge \u2014 Sans",
+      "detail": "Prepare at most two collision-safe evasions against real hostile damage, with a recovery interval. The native stance has finite duration, mana and cooldown; standing in blocked terrain is not immunity.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "sans_dodge",
+          "duration_ticks": 120,
+          "range": 1.5,
+          "capacity": 12,
+          "count": 2,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "sans_karmic_retribution",
+      "family": "sans",
+      "name": "Hunter Karmic Retribution",
+      "summary": "Karmic Retribution \u2014 Sans",
+      "detail": "Place a visible finite retribution lease on a valid hostile. Bounded attributed pulses use native damage protection and cease when the source, target or policy becomes invalid; no arbitrary health or progression rewrite.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 260,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "karma",
+          "range": 16,
+          "duration_ticks": 120,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "id": "sans_judgment_domain",
+      "family": "sans",
+      "name": "Hunter Judgment Domain",
+      "summary": "Judgment Domain \u2014 Sans",
+      "detail": "A finite visible local judgment field applies bounded hostile damage and renewed blue-soul gravity to eligible occupants. Allies are protected; leaving the radius or ending the lease removes its control.",
+      "color": "AQUA",
+      "cost": "APEX",
+      "cooldown_ticks": 360,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "judgment",
+          "radius": 8,
+          "duration_ticks": 140,
+          "pulse_ticks": 20,
+          "damage": 3,
+          "target_limit": 8
+        }
+      ]
     }
   ]
 }

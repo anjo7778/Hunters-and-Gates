@@ -55,7 +55,7 @@ Every formation for one character shares its exposure and reaction pacing.
 Native tests cover allocations of 2/4/8/16/24/32/64, actual geometry, clipped
 damage, friendly-projectile protection and lease cleanup. The rendered client
 also demonstrates actual interceptions and all 64 firing Judgment Rain beams.
-Tactical autonomy, the remaining Sans moveset, crowded performance acceptance
+Tactical autonomy, crowded performance acceptance
 and eventual Complete-Authority 128 remain unfinished.
 
 ## Bone fields
@@ -72,8 +72,31 @@ The local bone checkpoint passes 141 JVM tests, 312 native GameTests and 103
 repository checks (one platform skip). The rendered client passes 2,531 checks
 with 343 screenshots, including all 245 current skills and real defensive
 interceptions. Native coverage is 245 player and 229 NPC techniques plus the 16
-legacy Authority denials. Sans soul/gravity/movement additions, Karmic Retribution,
-Judgment Domain and the complete configurable Absolute Judgment remain pending.
+legacy Authority denials. This checkpoint is retained as historical evidence.
+
+## Soul, gravity and movement checkpoint
+
+Nine additional Sans techniques are registered: Blue Soul, Soul Slam, Gravity
+Reversal, Soul Immobilization, Chain Shortcut, Emergency Shortcut, Instinctive
+Dodge, Karmic Retribution and Judgment Domain. Gravity, bindings and retribution
+are bounded native leases; retribution can coexist with gravity and be cleansed
+separately. Reactive escapes require a real hostile attack and safe loaded
+footing. Domain control ends when its controller ends or its target leaves.
+Three unchanged soul sprites from the pinned MIT FxUndertale archive have
+verified provenance. The actual client captures their above-head markers.
+
+Owned-family automation preferences persist in backward-compatible portfolio
+schema 2. The archive and self-owned `/hunterpowers automation` controls expose
+toggles, targeting, range, construct limits, resource reserves and dismissal.
+These preferences grant no mastery, skills or System ownership. Coordinated
+Absolute Judgment behavior remains in development.
+
+This local checkpoint passes 143 JVM tests, 320 native GameTests and 104
+repository checks (one platform skip). The actual client passes 2,603 checks
+with 352 screenshots and the independent evidence verifier accepts all 254
+registered skills. A composed dash now resolves its area impact at the actual
+destination, including native NPC reach estimation; cancellation prevents an
+orphan impact. Dedicated native tests cover timing, costs and cancellation.
 
 The rendered test's squad resource observer now snapshots the existing native
 fatigue pools at the real decision return. This avoids comparing a delayed UI

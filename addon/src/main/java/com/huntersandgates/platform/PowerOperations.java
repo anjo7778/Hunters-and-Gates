@@ -24,12 +24,22 @@ import net.solocraft.network.SololevelingModVariables;
 public final class PowerOperations {
     private static final Map<LivingEntity,List<State>> STATES=new WeakHashMap<>();
     private static final Map<LivingEntity,Control> CONTROLS=new WeakHashMap<>();
+    private static final Map<LivingEntity,Control> RETRIBUTIONS=new WeakHashMap<>();
     private static final Map<LivingEntity,Echo> ECHOES=new WeakHashMap<>();
     private record Echo(PowerCatalog.Ability ability,long until,PowerEngine.StepLease lease) {}
-    private record Control(LivingEntity owner,String mode,long until,ServerLevel level,Vec3 anchor,boolean noAi,PowerEngine.StepLease lease) {}
+    private static final class Control {
+        final LivingEntity owner;final String mode;final long until;final ServerLevel level;final Vec3 anchor;final boolean noAi;final PowerEngine.StepLease lease;
+        final PowerEffectEntity marker;long lastPulse=-100;
+        Control(LivingEntity owner,LivingEntity target,String mode,int ticks,PowerEngine.StepLease lease){
+            this.owner=owner;this.mode=mode;this.level=(ServerLevel)owner.level();this.until=level.getGameTime()+ticks;this.anchor=target.position();
+            this.noAi=target instanceof Mob mob&&mob.isNoAi();this.lease=lease;
+            marker=Set.of("blue_soul","soul_slam","gravity_reverse","soul_lock","karma").contains(mode)?PowerEffectEntity.soulState(owner,target,lease.abilityId(),mode,ticks):null;
+        }
+    }
     private static final class State {
         final String id;final PowerCatalog.Step spec;final long until;final ServerLevel level;final boolean noPhysics,noGravity;final PowerEngine.StepLease lease;
         Vec3 origin,destination;PowerEffectEntity effect;long lastTrigger=-100;int hits;double travelled;boolean used,leftPortal;
+        PowerCatalog.Step impact;PowerEngine.StepLease impactLease;
         State(LivingEntity actor,String id,PowerCatalog.Step spec,PowerEngine.StepLease lease){this.id=id;this.spec=spec;this.lease=lease;level=(ServerLevel)actor.level();origin=actor.position();until=level.getGameTime()+spec.integer("duration_ticks",100);noPhysics=actor.noPhysics;noGravity=actor.isNoGravity();}
     }
     private PowerOperations() {}
@@ -65,6 +75,19 @@ public final class PowerOperations {
         };
     }
     public static boolean reactive(LivingEntity actor,String id,PowerCatalog.Step spec){return spec!=null&&spec.type()==PowerCatalog.Operator.AUTOMATIC_DEFENSE&&add(actor,id,spec);}
+    /** A composed area strike belongs to its admitted dash and resolves once at the actual destination. */
+    public static boolean afterDash(LivingEntity actor,String id,PowerCatalog.Step spec){
+        if(spec.type()!=PowerCatalog.Operator.AREA_ATTACK)return false;var lease=PowerEngine.lease(actor,id,spec);if(lease==null)return false;
+        var states=STATES.getOrDefault(actor,List.of());
+        for(int i=states.size()-1;i>=0;i--){var state=states.get(i);
+            if(state.spec.type()==PowerCatalog.Operator.DASH&&state.lease.abilityId().equals(lease.abilityId())&&!expired(actor,state)&&state.impact==null){state.impact=spec;state.impactLease=lease;return true;}
+        }
+        return false;
+    }
+    private static void finishDash(LivingEntity actor,State state){
+        var impact=state.impact;var lease=state.impactLease;state.impact=null;state.impactLease=null;state.used=true;
+        if(state.travelled>.01&&impact!=null&&lease!=null&&lease.valid(actor))PowerRuntime.deferredArea(actor,impact,actor.position(),lease);
+    }
     public static boolean control(LivingEntity actor,PowerCatalog.Step spec){
         return control(actor,spec,PowerEngine.lease(actor,PowerCombat.abilityForStep(actor,spec),spec));
     }
@@ -91,7 +114,11 @@ public final class PowerOperations {
         if(mode.equals("drain"))PowerTargets.hit(actor,target,PowerEngine.damage(actor,spec.number("damage",3)),spec,lease);
         else if(spec.number("damage",0)>0)PowerTargets.hit(actor,target,PowerEngine.damage(actor,spec.number("damage",0)),spec,lease);
         PowerTargets.effects(actor,target,spec,lease);
-        if(Set.of("root","stasis","suppress","pull","metal_pull","lift","tether","confuse","interrupt","mark").contains(mode))applyControl(actor,target,mode,spec.integer("duration_ticks",80),lease);
+        if(Set.of("root","stasis","suppress","pull","metal_pull","lift","tether","confuse","interrupt","mark","blue_soul","soul_slam","gravity_reverse","soul_lock","karma").contains(mode)){
+            applyControl(actor,target,mode,spec.integer("duration_ticks",80),lease);
+            if(mode.equals("soul_slam"))target.setDeltaMovement(target.getDeltaMovement().multiply(.4,0,.4).add(0,-1.1,0));
+            if(mode.equals("gravity_reverse"))target.setDeltaMovement(target.getDeltaMovement().multiply(.5,0,.5).add(0,.3,0));
+        }
         if(mode.equals("mark"))PowerRuntime.applyStatus(actor,target,new MobEffectInstance(MobEffects.GLOWING,spec.integer("duration_ticks",100)),lease);
         return true;
     }
@@ -110,21 +137,23 @@ public final class PowerOperations {
         applyControl(owner,target,mode,ticks,PowerEngine.lease(owner,null,spec));
     }
     public static void applyControl(LivingEntity owner,LivingEntity target,String mode,int ticks,PowerEngine.StepLease lease){
-        if(lease==null||!lease.valid(owner)||ticks<=0||CONTROLS.size()>=256||!NativeHunterAccess.isValidTarget(owner,target))return;
+        if(lease==null||!lease.valid(owner)||ticks<=0||CONTROLS.size()+RETRIBUTIONS.size()>=256||!NativeHunterAccess.isValidTarget(owner,target))return;
         var spec=lease.step();
         boolean supported=(spec.type()==PowerCatalog.Operator.CONTROL||spec.type()==PowerCatalog.Operator.DOMAIN||spec.type()==PowerCatalog.Operator.AREA_ATTACK
                 ||spec.type()==PowerCatalog.Operator.BONE_FIELD&&Set.of("prison","wall").contains(spec.text("bone_pattern","")))&&spec.text("mode","").equals(mode)
-                ||spec.type()==PowerCatalog.Operator.COPY&&spec.text("mode","").equals("steal")&&mode.equals("suppress");
+                ||spec.type()==PowerCatalog.Operator.COPY&&spec.text("mode","").equals("steal")&&mode.equals("suppress")
+                ||spec.type()==PowerCatalog.Operator.DOMAIN&&spec.text("mode","").equals("judgment")&&mode.equals("blue_soul");
         double range=spec.type()==PowerCatalog.Operator.DOMAIN||spec.type()==PowerCatalog.Operator.AREA_ATTACK?spec.number("radius",5):spec.number("range",16);
         if(!supported||ticks>spec.integer("duration_ticks",100)||owner.distanceToSqr(target)>range*range||!PowerCombat.hasLoadedLineOfSight(owner,target))return;
-        var previous=CONTROLS.get(target);if(previous!=null)restore(target,previous);
-        var control=new Control(owner,mode,owner.level().getGameTime()+Math.min(200,ticks),(ServerLevel)owner.level(),target.position(),target instanceof Mob mob&&mob.isNoAi(),lease);
-        CONTROLS.put(target,control);
+        var storage=mode.equals("karma")?RETRIBUTIONS:CONTROLS;
+        var previous=storage.get(target);if(previous!=null)restore(target,previous);
+        var control=new Control(owner,target,mode,Math.min(200,ticks),lease);
+        storage.put(target,control);
         com.huntersandgates.progression.PowerMasteryEvents.control(owner,target,lease.abilityId(),previous==null||!valid(target,previous)||!previous.mode.equals(mode));
         if(target instanceof Mob mob&&Set.of("stasis","confuse","interrupt").contains(mode)){
             mob.getPersistentData().putBoolean("huntersgates_controlled_no_ai",true);mob.getPersistentData().putBoolean("huntersgates_original_no_ai",control.noAi);mob.setNoAi(true);mob.setTarget(null);
         }
-        if(Set.of("root","stasis","tether").contains(mode)&&target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED)!=null){
+        if(Set.of("root","stasis","tether","soul_lock").contains(mode)&&target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED)!=null){
             var speed=target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);var key=ResourceLocation.fromNamespaceAndPath("huntersgates","binding_control");speed.removeModifier(key);speed.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(key,-1,net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         }
     }
@@ -220,6 +249,26 @@ public final class PowerOperations {
         for(State state:STATES.getOrDefault(actor,List.of())){
             if(expired(actor,state)||state.spec.type()!=PowerCatalog.Operator.AUTOMATIC_DEFENSE)continue;
             String mode=state.spec.text("mode","chance");
+            if(Set.of("sans_dodge","emergency_shortcut").contains(mode)){
+                if(!(event.getSource().getEntity() instanceof LivingEntity attacker)||!NativeHunterAccess.isValidTarget(actor,attacker)
+                        ||event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)||actor.isPassenger()
+                        ||actor.level().getGameTime()-state.lastTrigger<20||state.hits>=state.spec.integer("count",1))continue;
+                if(mode.equals("emergency_shortcut")&&event.getAmount()<actor.getHealth()+actor.getAbsorptionAmount()
+                        &&actor.getHealth()>actor.getMaxHealth()*.25)continue;
+                Vec3 before=actor.position();double range=state.spec.number("range",mode.equals("sans_dodge")?1.5:6);
+                Vec3 away=attacker.position().subtract(before).multiply(1,0,1).normalize();if(away.lengthSqr()<.5)away=new Vec3(0,0,1);
+                Vec3 side=new Vec3(-away.z,0,away.x);boolean moved=false;
+                for(Vec3 direction:List.of(side,side.scale(-1),away.scale(-1),side.subtract(away).normalize(),side.scale(-1).subtract(away).normalize())){
+                    if(PowerTargets.safeTeleport(actor,before.add(direction.scale(range)))){moved=true;break;}
+                }
+                if(!moved)continue;
+                state.hits++;state.lastTrigger=actor.level().getGameTime();if(state.hits>=state.spec.integer("count",1))state.used=true;
+                float blocked=(float)Math.min(event.getAmount(),state.spec.number("capacity",12));event.setAmount(event.getAmount()-blocked);
+                com.huntersandgates.progression.PowerMasteryEvents.teleported(actor,before,actor.position(),state.lease.abilityId());
+                com.huntersandgates.progression.PowerMasteryEvents.defended(actor,attacker,state.lease.abilityId(),com.huntersandgates.progression.MasteryEvidence.Kind.DODGE,blocked);
+                PowerEffectEntity.spawnShortcut(actor,state.lease.abilityId(),before.add(0,1,0),actor.position().add(0,1,0),com.huntersandgates.appearance.AppearanceProfiles.snapshotForCast(actor));
+                break;
+            }
             if(mode.equals("infinity")&&event.getSource().getDirectEntity() instanceof Projectile){if(event.getSource().getEntity() instanceof LivingEntity attacker)com.huntersandgates.progression.PowerMasteryEvents.defended(actor,attacker,state.lease.abilityId(),com.huntersandgates.progression.MasteryEvidence.Kind.INTERCEPT,event.getAmount());event.setAmount(0);break;}
             if(Set.of("chance","dodge").contains(mode)&&actor.level().getGameTime()-state.lastTrigger>=8&&actor.getRandom().nextFloat()<state.spec.number("chance",.5)){
                 if(mode.equals("dodge")){
@@ -259,8 +308,15 @@ public final class PowerOperations {
             }
         }
     }
-    private static boolean valid(LivingEntity target,Control control){return target.level()==control.level&&target.isAlive()&&control.lease.valid(control.owner)&&NativeHunterAccess.isValidTarget(control.owner,target)&&control.level.getGameTime()<control.until;}
+    private static boolean valid(LivingEntity target,Control control){
+        return target.level()==control.level&&target.isAlive()&&control.lease.valid(control.owner)&&NativeHunterAccess.isValidTarget(control.owner,target)&&control.level.getGameTime()<control.until
+                &&(control.lease.step().type()!=PowerCatalog.Operator.DOMAIN||target.distanceToSqr(control.owner)<=Math.pow(control.lease.step().number("radius",5),2));
+    }
+    public static boolean controlled(LivingEntity target,String mode){var c=(mode.equals("karma")?RETRIBUTIONS:CONTROLS).get(target);return c!=null&&c.mode.equals(mode)&&valid(target,c);}
+    public static boolean cleanseRetribution(LivingEntity target){var c=RETRIBUTIONS.remove(target);if(c==null)return false;restore(target,c);return true;}
     private static void restore(LivingEntity target,Control control){
+        if(control.marker!=null)control.marker.discard();
+        if(control.mode.equals("karma"))return;
         if(target instanceof Mob mob&&Set.of("stasis","confuse","interrupt").contains(control.mode)){mob.setNoAi(control.noAi);mob.getPersistentData().remove("huntersgates_controlled_no_ai");mob.getPersistentData().remove("huntersgates_original_no_ai");}
         var speed=target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);if(speed!=null)speed.removeModifier(ResourceLocation.fromNamespaceAndPath("huntersgates","binding_control"));
     }
@@ -270,13 +326,30 @@ public final class PowerOperations {
         }
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
-        var controls=CONTROLS.entrySet().iterator();
-        while(controls.hasNext()){
-            var entry=controls.next();var target=entry.getKey();var c=entry.getValue();
-            if(!valid(target,c)){restore(target,c);controls.remove();continue;}
-            if(Set.of("root","stasis","tether","suppress").contains(c.mode)){target.setDeltaMovement(target.getDeltaMovement().multiply(0,1,0));target.hurtMarked=true;}
+        for(var entry:List.copyOf(CONTROLS.entrySet())){
+            var target=entry.getKey();var c=entry.getValue();if(CONTROLS.get(target)!=c)continue;
+            if(!valid(target,c)){restore(target,c);CONTROLS.remove(target,c);continue;}
+            if(Set.of("root","stasis","tether","suppress","soul_lock").contains(c.mode)){target.setDeltaMovement(target.getDeltaMovement().multiply(0,1,0));target.hurtMarked=true;}
             if(Set.of("pull","metal_pull").contains(c.mode)){target.setDeltaMovement(c.owner.position().subtract(target.position()).normalize().scale(.2));target.hurtMarked=true;}
             if(c.mode.equals("lift")){target.setDeltaMovement(0,target.getY()<c.anchor.y+1.8?.1:0,0);target.fallDistance=0;target.hurtMarked=true;}
+            if(c.mode.equals("blue_soul")||c.mode.equals("soul_slam")){
+                Vec3 motion=target.getDeltaMovement();target.setDeltaMovement(motion.x*.98,Math.max(-1.1,Math.min(.25,motion.y)-.12),motion.z*.98);target.hurtMarked=true;
+            }
+            if(c.mode.equals("gravity_reverse")){
+                double rise=target.getY()-c.anchor.y;
+                double lift=Math.max(0,Math.min(.24,3-rise));
+                if(lift>0&&PowerCombat.isLoadedAndUnobstructed(c.level,target,target.getBoundingBox().move(0,lift,0)))target.setDeltaMovement(target.getDeltaMovement().multiply(.98,0,.98).add(0,lift,0));
+                else target.setDeltaMovement(target.getDeltaMovement().multiply(.98,0,.98));
+                target.fallDistance=0;target.hurtMarked=true;
+            }
+        }
+        for(var entry:List.copyOf(RETRIBUTIONS.entrySet())){
+            var target=entry.getKey();var c=entry.getValue();if(RETRIBUTIONS.get(target)!=c)continue;
+            if(!valid(target,c)){restore(target,c);RETRIBUTIONS.remove(target,c);continue;}
+            if(c.level.getGameTime()-c.lastPulse>=20){
+                c.lastPulse=c.level.getGameTime();float damage=Math.min(2,Math.max(0,target.getHealth()-1));
+                if(damage>0)PowerTargets.hit(c.owner,target,damage,c.lease.step(),c.lease);
+            }
         }
         for(var entry:List.copyOf(STATES.entrySet())){
             var actor=entry.getKey();var states=entry.getValue();
@@ -289,11 +362,14 @@ public final class PowerOperations {
         ECHOES.entrySet().removeIf(e->!e.getValue().lease.valid(e.getKey())||e.getKey().level().getGameTime()>=e.getValue().until);
     }
     private static boolean tickState(LivingEntity actor,State state){
-                if(expired(actor,state)){cleanup(actor,state);return true;}
+                if(expired(actor,state)){
+                    if(state.spec.type()==PowerCatalog.Operator.DASH&&!state.used&&state.level==actor.level()&&actor.level().getGameTime()>=state.until&&state.lease.valid(actor))finishDash(actor,state);
+                    cleanup(actor,state);return true;
+                }
                 if(state.spec.type()==PowerCatalog.Operator.DASH){
                     if(!mayAdvance(actor)){cleanup(actor,state);return true;}
                     double remaining=Math.max(0,Math.min(64,state.spec.number("range",7))-state.travelled);
-                    if(remaining<.01){state.used=true;return false;}
+                    if(remaining<.01){finishDash(actor,state);return false;}
                     Vec3 delta=PowerTargets.aim(actor).multiply(1,0,1).normalize().scale(Math.min(remaining,Math.min(1.5,state.spec.number("speed",1.2))));
                     if(PowerCombat.isLoadedAndUnobstructed(state.level,actor,actor.getBoundingBox().move(delta))){
                         if(actor instanceof ServerPlayer player)player.connection.teleport(actor.getX()+delta.x,actor.getY(),actor.getZ()+delta.z,actor.getYRot(),actor.getXRot());else actor.move(MoverType.SELF,delta);
@@ -301,7 +377,7 @@ public final class PowerOperations {
                         state.travelled+=delta.length();
                         if(state.travelled>=2)com.huntersandgates.progression.PowerMasteryEvents.teleported(actor,state.origin,actor.position(),state.lease.abilityId());
                         if(state.spec.number("damage",0)>0)for(var target:PowerTargets.hostiles(actor,2,2))if(state.hits++==0)PowerTargets.hit(actor,target,PowerEngine.damage(actor,state.spec.number("damage",5)),state.spec,state.lease);
-                    }else state.used=true;
+                    }else finishDash(actor,state);
                     if(actor.tickCount%2==0)show(actor,state.lease.abilityId(),PowerEffectEntity.BURST,actor.position().add(0,1,0),actor.getEyePosition(),.7f,12);
                 }
                 if(state.spec.type()==PowerCatalog.Operator.PHASE){
@@ -350,10 +426,12 @@ public final class PowerOperations {
     public static void releaseControls(LivingEntity owner,PowerEngine.StepLease lease){
         if(owner==null||lease==null||owner.level().isClientSide)return;
         CONTROLS.entrySet().removeIf(e->{var control=e.getValue();if(control.owner==owner&&control.lease==lease){restore(e.getKey(),control);return true;}return false;});
+        RETRIBUTIONS.entrySet().removeIf(e->{var control=e.getValue();if(control.owner==owner&&control.lease==lease){restore(e.getKey(),control);return true;}return false;});
     }
     public static void clear(LivingEntity actor){
         var states=STATES.remove(actor);if(states!=null)states.forEach(s->cleanup(actor,s));ECHOES.remove(actor);
         CONTROLS.entrySet().removeIf(e->{if(e.getValue().owner==actor||e.getKey()==actor){restore(e.getKey(),e.getValue());return true;}return false;});
+        RETRIBUTIONS.entrySet().removeIf(e->{if(e.getValue().owner==actor||e.getKey()==actor){restore(e.getKey(),e.getValue());return true;}return false;});
     }
-    @SubscribeEvent public static void stopped(ServerStoppedEvent event){new ArrayList<>(STATES.keySet()).forEach(PowerOperations::clear);CONTROLS.forEach(PowerOperations::restore);CONTROLS.clear();ECHOES.clear();}
+    @SubscribeEvent public static void stopped(ServerStoppedEvent event){new ArrayList<>(STATES.keySet()).forEach(PowerOperations::clear);CONTROLS.forEach(PowerOperations::restore);CONTROLS.clear();RETRIBUTIONS.forEach(PowerOperations::restore);RETRIBUTIONS.clear();ECHOES.clear();}
 }

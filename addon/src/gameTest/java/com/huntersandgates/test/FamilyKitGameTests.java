@@ -58,7 +58,7 @@ public final class FamilyKitGameTests {
         int preparedTeleport=-1;
         int movementRetries;
         final boolean large;
-        double nativeLevel;String nativeRank,nativeClass;Vec3 start;float beforeHealth,beforeTarget;int beforeRepair;double beforeAttack,beforeSpeed,beforeArmor,beforeScale,beforeAttackSpeed;
+        double nativeLevel;String nativeRank,nativeClass;Vec3 start,targetStart;float beforeHealth,beforeTarget;int beforeRepair;double beforeAttack,beforeSpeed,beforeArmor,beforeScale,beforeAttackSpeed;
         Trial(GameTestHelper h,String family,boolean npc){this.h=h;this.family=family;this.npc=npc;kit=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family)&&(!npc||!a.tier().equals("authority"))).toList();large=kit.stream().flatMap(a->a.steps().stream()).anyMatch(s->s.integer("node_count",0)>0);}
         void start(){
             fixture=TestHunters.awakened(h);
@@ -112,12 +112,10 @@ public final class FamilyKitGameTests {
                 if(npc&&ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.TELEPORT||s.type()==PowerCatalog.Operator.PORTAL
                         ||s.type()==PowerCatalog.Operator.DASH||s.type()==PowerCatalog.Operator.CONTROL&&s.text("mode","").equals("blink_strike"))){
                     int distance=Math.max(14,(int)ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.TELEPORT||s.type()==PowerCatalog.Operator.PORTAL).mapToDouble(s->s.number("range",6)+4).max().orElse(14));
-                    // Meteor Rush includes a point-blank area strike. Use a
-                    // manageable unarmed hostile with its back exposed, so the
-                    // native evaluator has a real offensive opening in range.
-                    if(ability.id().equals("saiyan_2")){
-                        distance=5;target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40);target.setHealth(40);target.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
-                    }
+                    boolean dashImpact=ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.DASH)
+                            &&ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.AREA_ATTACK);
+                    if(dashImpact)distance=(int)(ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.DASH).mapToDouble(s->s.number("range",7)).sum()
+                            +ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.AREA_ATTACK).mapToDouble(s->s.number("radius",5)).min().orElse(5)-1);
                     // Stay inside this test column; a long Z path crosses the
                     // next row's real GameTest block and correctly fails LOS.
                     for(int x=0;x<=distance+5;x++){
@@ -125,7 +123,6 @@ public final class FamilyKitGameTests {
                         for(int y=2;y<=5;y++)h.setBlock(new BlockPos(x,y,1),Blocks.AIR);
                     }
                     place(target,3.5+distance,1.5);
-                    if(ability.id().equals("saiyan_2")){target.setYRot(-90);target.setYHeadRot(-90);}
                     if(preparedTeleport!=index){preparedTeleport=index;h.runAfterDelay(2,()->run(index));return;}
                 }
                 if(ability.steps().stream().anyMatch(s->s.integer("cleanse",0)>0))actor.addEffect(new MobEffectInstance(MobEffects.POISON,200),actor);
@@ -146,7 +143,7 @@ public final class FamilyKitGameTests {
                     }
                     h.assertTrue(PowerCombat.kineticEnergy(actor)>0,"Kinetic fixture must absorb an actual reduced hit");
                 }
-                start=actor.position();beforeHealth=actor.getHealth();beforeTarget=target.getHealth();beforeRepair=actor.getMainHandItem().getDamageValue();
+                start=actor.position();targetStart=target.position();beforeHealth=actor.getHealth();beforeTarget=target.getHealth();beforeRepair=actor.getMainHandItem().getDamageValue();
                 beforeAttack=value(Attributes.ATTACK_DAMAGE);beforeSpeed=value(Attributes.MOVEMENT_SPEED);beforeArmor=value(Attributes.ARMOR);beforeScale=value(Attributes.SCALE);beforeAttackSpeed=value(Attributes.ATTACK_SPEED);
                 double mana=npc?0:HunterMana.current(actor);
                 if(npc&&!managed.prepareForAbility(ability)){
@@ -187,7 +184,8 @@ public final class FamilyKitGameTests {
                 if(spec.type()==PowerCatalog.Operator.PHASE){h.assertTrue(actor.noPhysics,"Phase must change actual collision state");actor.move(MoverType.SELF,new Vec3(0,0,1));}
                 if(spec.type()==PowerCatalog.Operator.BARRIER||spec.type()==PowerCatalog.Operator.AUTOMATIC_DEFENSE){
                     if(npc)actor.getPersistentData().putInt("slr_hunter_defense_cd",72000);
-                    boolean reduced=false;for(int attempt=0;attempt<16;attempt++){actor.setHealth(actor.getMaxHealth());actor.invulnerableTime=0;DAMAGE.remove(actor);actor.hurt(actor.damageSources().mobAttack(target),8);reduced|=DAMAGE.getOrDefault(actor,8f)<8;}
+                    boolean emergency=spec.text("mode","").equals("emergency_shortcut");
+                    boolean reduced=false;for(int attempt=0;attempt<(emergency?1:16);attempt++){actor.setHealth(emergency?2:actor.getMaxHealth());actor.invulnerableTime=0;DAMAGE.remove(actor);actor.hurt(actor.damageSources().mobAttack(target),8);reduced|=DAMAGE.getOrDefault(actor,8f)<8;}
                     if(!spec.text("mode","").equals("reflect_projectiles")&&!spec.text("mode","").equals("infinity"))h.assertTrue(reduced,"Defense must reduce a real incoming hit: "+ability.id());
                 }
                 if(spec.type()==PowerCatalog.Operator.COPY&&!spec.text("mode","").equals("replay")){
@@ -213,7 +211,9 @@ public final class FamilyKitGameTests {
                     case TELEPORT,DASH,PORTAL,PHASE -> actor.position().distanceToSqr(start)>.1;
                     case ANCHOR -> PowerOperations.activeCount(actor)>0;
                     case SUMMON -> h.getLevel().getEntitiesOfClass(LivingEntity.class,actor.getBoundingBox().inflate(20),t->t.getPersistentData().getString("huntersgates_summoner").equals(actor.getUUID().toString())).size()>0&&target.getHealth()<beforeTarget||spec.text("mode","").equals("healer")&&actor.getHealth()>beforeHealth;
-                    case CONTROL,DEBUFF -> target.getHealth()<beforeTarget||!target.getActiveEffects().isEmpty()||PowerOperations.suppressed(target)||target.position().distanceToSqr(h.absoluteVec(new Vec3(3.5,2,4.5)))>.01||target instanceof Mob mob&&mob.isNoAi()||target.getAttribute(Attributes.MOVEMENT_SPEED).getValue()<.001;
+                    case CONTROL,DEBUFF -> target.getHealth()<beforeTarget||!target.getActiveEffects().isEmpty()||PowerOperations.suppressed(target)
+                            ||target.position().distanceToSqr(targetStart)>.01||PowerOperations.controlled(target,spec.text("mode",""))
+                            ||target.getAttribute(Attributes.MOVEMENT_SPEED).getValue()<.001;
                     case DECOY -> h.getLevel().getEntitiesOfClass(PowerDecoyEntity.class,actor.getBoundingBox().inflate(10),e->e.ownerId().equals(actor.getUUID())).size()>0;
                     case COPY -> spec.text("mode","").equals("replay")?target.getHealth()<beforeTarget:PowerOperations.hasCapturedTechnique(actor);
                     case BARRIER,AUTOMATIC_DEFENSE -> DAMAGE.getOrDefault(actor,8f)<8||PowerRuntime.activeCount(actor)>0||PowerOperations.activeCount(actor)>0;

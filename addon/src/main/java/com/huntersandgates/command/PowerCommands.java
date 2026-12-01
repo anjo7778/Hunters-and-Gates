@@ -38,6 +38,7 @@ public final class PowerCommands {
                 .executes(context -> help(context.getSource()))
                 .then(Commands.literal("help").executes(context -> help(context.getSource())))
                 .then(Commands.literal("status").executes(context -> status(context.getSource())))
+                .then(PowerControlCommands.tree())
                 .then(Commands.literal("cast").then(Commands.argument("ability", StringArgumentType.word())
                         .suggests((context, builder) -> SharedSuggestionProvider.suggest(PowerAbilities.all().stream()
                                 .map(PowerAbilities.Definition::id), builder))

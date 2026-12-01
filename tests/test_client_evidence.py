@@ -42,7 +42,7 @@ class ClientEvidenceTests(unittest.TestCase):
             "observed_render_types": [0, 1, 2, 3, 4], "family_native_casts":list(client.GALLERY),
             "family_gameplay":{key:{"mana_before":1000,"mana_after":900,"evolution_eligible":True,"base_scale":1,"real_hostile_interceptions":1} for key in client.GALLERY},
             "family_native_models":{key:[s["entity"] for s in a["operators"] if s["type"]=="summon"] for key,a in client.GALLERY.items()},
-            "family_render_audit":{key:[a["family"]+":effect_4",a["family"]+":beam_firing"] for key,a in client.GALLERY.items()},
+            "family_render_audit":{key:[a["family"]+":effect_4",a["family"]+":beam_firing",a['family']+':mechanical_soul_state'] for key,a in client.GALLERY.items()},
             "society_visible_textures":{"society_art_original":6,"society_art_active":6},
             "shader_environment":{"iris_loaded":False,"oculus_loaded":False,"mode":"baseline-no-shader"},
             "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
@@ -217,7 +217,7 @@ class ClientEvidenceTests(unittest.TestCase):
             (self.evidence / (name + ".png")).write_bytes(frame)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
                 "client_actor_scale":2 if name in {"family_titan_1","family_titan_authority"} else 1,
-                "sampled_colors": 120, "sha256": hashlib.sha256(frame).hexdigest()}
+                "sampled_colors": 120, "sha256": hashlib.sha256(frame).hexdigest(),"soul_state_marker":True}
         for key,ability in client.GALLERY.items():
             for step in ability['operators']:
                 if step.get('node_count',0)>0:
@@ -660,6 +660,10 @@ class ClientEvidenceTests(unittest.TestCase):
     def test_partial_formation_render_is_not_full_capacity_evidence(self):
         self.result['screenshots']['firing_sans_judgment_rain']['formation_firing_nodes']=32;self.save()
         with self.assertRaisesRegex(ValueError,'every configured skull'):client.verify(self.evidence,'abc123')
+
+    def test_control_state_and_generic_tether_are_not_licensed_soul_marker_evidence(self):
+        self.result['screenshots']['family_sans_blue_soul']['soul_state_marker']=False;self.save()
+        with self.assertRaisesRegex(ValueError,'mechanical soul-state marker'):client.verify(self.evidence,'abc123')
 
     def test_diagnostics_are_bounded_and_scrubbed(self):
         logs = self.root / "logs"

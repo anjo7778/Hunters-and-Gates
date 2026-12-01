@@ -12,6 +12,20 @@ import net.minecraft.world.phys.Vec3;
 public final class PowerEffectRenderer extends EntityRenderer<PowerEffectEntity>{
     public PowerEffectRenderer(EntityRendererProvider.Context context){super(context);}
     @Override public void render(PowerEffectEntity e,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
+        if(e.style()==PowerEffectEntity.SOUL_STATE){
+            FamilyRenderAudit.drawn(e.sourceAbility(),e.family(),"mechanical_soul_state");
+            Vec3 facing=Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().subtract(e.getPosition(partial)).normalize();
+            Vec3 right=facing.cross(new Vec3(0,1,0)).normalize();if(right.lengthSqr()<.5)right=new Vec3(1,0,0);Vec3 up=right.cross(facing).normalize();
+            boolean karma=e.mode().equals("karma");int color=karma?0xFFC15CFF:0xFFFFFFFF;
+            String stem=karma?"soul_monster_white":"soul_fill_blue";
+            var texture=ResourceLocation.fromNamespaceAndPath("huntersgates","textures/entity/sans/"+stem+".png");
+            double size=e.radius()*(1+Math.sin((e.age()+partial)*.15)*.035);
+            com.huntersandgates.client.appearance.WorldPowerEffects.billboard(pose,buffers,texture,Vec3.ZERO,right,up,size,size,color,true,15728880);
+            if(!karma)com.huntersandgates.client.appearance.WorldPowerEffects.billboard(pose,buffers,
+                    ResourceLocation.fromNamespaceAndPath("huntersgates","textures/entity/sans/soul_outline_blue.png"),
+                    facing.scale(.002),right,up,size,size,0xFFFFFFFF,true,15728880);
+            return;
+        }
         if(e.style()>=PowerEffectEntity.DOME&&e.style()!=PowerEffectEntity.SHORTCUT){FamilySpellRenderer.effect(e,partial,pose,buffers);return;}
         FamilyRenderAudit.drawn(e.sourceAbility(),e.family(),"legacy_effect_"+e.style());
         float progress=Math.min(1,(e.age()+partial)/(float)e.lifetime()),alpha=1-progress;

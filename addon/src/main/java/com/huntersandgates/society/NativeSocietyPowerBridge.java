@@ -364,6 +364,7 @@ public final class NativeSocietyPowerBridge {
 
     private static boolean useful(HunterEntity hunter, PowerCatalog.Ability ability) {
         double distance = hunter.distanceTo(hunter.getTarget());
+        double dashReach=0;
         for (PowerCatalog.Step step : ability.steps()) {
             double range = switch (step.type()) {
                 case PROJECTILE, FORMATION -> Math.min(32,
@@ -377,13 +378,15 @@ public final class NativeSocietyPowerBridge {
                 case TELEPORT, DASH, PORTAL -> 32;
                 default -> 16;
             };
-            if (distance > Math.max(1, Math.min(32, range))) return false;
+            double effectDistance=step.type()==PowerCatalog.Operator.AREA_ATTACK?Math.max(0,distance-dashReach):distance;
+            if (effectDistance > Math.max(1, Math.min(32, range))) return false;
             if (step.type() == PowerCatalog.Operator.TELEPORT
                     && (hunter.isPassenger() || distance <= step.number("range", 6) + 2
                     || !nativeIntentAllowsAdvance(hunter))) return false;
             if((step.type()==PowerCatalog.Operator.DASH||step.type()==PowerCatalog.Operator.PORTAL
                     ||step.type()==PowerCatalog.Operator.CONTROL&&step.text("mode","").equals("blink_strike"))
                     &&(hunter.isPassenger()||!nativeIntentAllowsAdvance(hunter)))return false;
+            if(step.type()==PowerCatalog.Operator.DASH)dashReach+=Math.min(step.number("range",7),step.number("duration_ticks",6)*Math.min(1.5,step.number("speed",1.2)));
         }
         return true;
     }
@@ -408,6 +411,15 @@ public final class NativeSocietyPowerBridge {
     }
     public static boolean mayAdvance(HunterEntity hunter){return eligible(hunter)&&nativeIntentAllowsAdvance(hunter);}
 
+    /** Upkeep belongs to an existing native action's construct, not another Hunter decision scheduler. */
+    public static boolean sustain(HunterEntity hunter,String abilityId,int reserve){
+        var ability=PowerCatalog.get().abilities().get(abilityId);
+        if(reserve<0||reserve>90||!com.huntersandgates.platform.PowerSustain.autonomous(ability)||!canUseAbility(hunter,ability))return false;
+        var owner=profile(hunter);if(owner==null)return false;var tag=hunter.getPersistentData();int current=nativeFatigue(tag,-1),cost=fatigueCost(owner,"NOMINAL");
+        if(current<0||cost<=0||current+cost>100-reserve)return false;
+        tag.putInt(HunterCombatAIManager.TAG_FATIGUE,current+cost);owner.combatFatigue=current+cost;
+        HunterSocietySavedData.get(hunter.getServer().overworld()).setDirty();return true;
+    }
     /** Provisional v1 weights map catalog cost bands to the native 0..100 fatigue scale. */
     private static int fatigueCost(SocietyHunterProfile profile, String band) {
         int base = switch (band) {

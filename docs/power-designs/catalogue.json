@@ -104,13 +104,15 @@
           "name": "Blue Soul",
           "mastery": "advanced",
           "role": "control",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_blue_soul"
         },
         {
           "name": "Soul Slam",
           "mastery": "advanced",
           "role": "control",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_soul_slam"
         },
         {
           "name": "Orbital Blasters",
@@ -137,37 +139,43 @@
           "name": "Gravity Reversal",
           "mastery": "expert",
           "role": "control",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_gravity_reversal"
         },
         {
           "name": "Soul Immobilization",
           "mastery": "expert",
           "role": "control",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_soul_immobilization"
         },
         {
           "name": "Chain Shortcut",
           "mastery": "expert",
           "role": "movement",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_chain_shortcut"
         },
         {
           "name": "Emergency Shortcut",
           "mastery": "expert",
           "role": "movement",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_emergency_shortcut"
         },
         {
           "name": "Instinctive Dodge",
           "mastery": "expert",
           "role": "defense",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_instinctive_dodge"
         },
         {
           "name": "Karmic Retribution",
           "mastery": "expert",
           "role": "passive",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_karmic_retribution"
         },
         {
           "name": "Blaster Wall",
@@ -208,7 +216,8 @@
           "name": "Judgment Domain",
           "mastery": "master",
           "role": "control",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_judgment_domain"
         },
         {
           "name": "Judgment Rain",
@@ -256,7 +265,16 @@
         "sans_bone_armor",
         "sans_blue_bones",
         "sans_bone_storm",
-        "sans_autonomous_bone_manipulation"
+        "sans_autonomous_bone_manipulation",
+        "sans_blue_soul",
+        "sans_soul_slam",
+        "sans_gravity_reversal",
+        "sans_soul_immobilization",
+        "sans_chain_shortcut",
+        "sans_emergency_shortcut",
+        "sans_instinctive_dodge",
+        "sans_karmic_retribution",
+        "sans_judgment_domain"
       ],
       "authority_eligible": true,
       "fusion_paths": [

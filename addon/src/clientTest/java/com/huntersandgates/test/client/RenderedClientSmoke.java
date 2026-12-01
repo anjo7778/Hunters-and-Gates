@@ -2123,6 +2123,9 @@ public final class RenderedClientSmoke {
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
         if (captureKind >= 0 && !captureViewApplied) return;
         if(captureSource!=null&&!FamilyRenderAudit.inFrame(captureSource))return;
+        if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream()
+                .anyMatch(s->s.type()==PowerCatalog.Operator.CONTROL&&Set.of("blue_soul","soul_slam","gravity_reverse","soul_lock","karma").contains(s.text("mode","")))
+                &&!FamilyRenderAudit.inFrame(captureSource,"mechanical_soul_state"))return;
         if(captureSource!=null){
             var formation=PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.integer("node_count",0)>0).findFirst();
             if(formation.isPresent()&&(frameFormationNodes!=formation.get().integer("node_count",0)
@@ -2364,6 +2367,7 @@ public final class RenderedClientSmoke {
                 image.writeToFile(output.resolve(name + ".png"));
                 Map<String, Object> capture = new LinkedHashMap<>();
                 capture.put("filename", name + ".png");
+                capture.put("soul_state_marker",captureSource!=null&&FamilyRenderAudit.inFrame(captureSource,"mechanical_soul_state"));
                 capture.put("width", image.getWidth());
                 capture.put("height", image.getHeight());
                 capture.put("sampled_colors", colors.size());

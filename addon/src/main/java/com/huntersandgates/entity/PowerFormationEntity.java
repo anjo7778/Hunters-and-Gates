@@ -122,6 +122,7 @@ public final class PowerFormationEntity extends Entity {
     public String family(){return entityData.get(FAMILY);}
     public int chargeTicks(){return entityData.get(CHARGE);}
     public int visualKind(){return entityData.get(KIND);}
+    public boolean isAutonomous(){return behavior.equals("absolute_judgment");}
     public Optional<UUID> visualOwner(){return entityData.get(VISUAL_OWNER);}
     public SansAppearance appearance(){return SansAppearance.decode(entityData.get(APPEARANCE)).orElse(SansAppearance.CLASSIC);}
     public int nodeCount(){return level().isClientSide?visualNodes().size():count;}

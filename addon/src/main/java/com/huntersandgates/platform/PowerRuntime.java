@@ -145,6 +145,9 @@ public final class PowerRuntime {
         var lease=PowerEngine.lease(actor,id,spec);
         return area(actor,spec,origin,lease);
     }
+    public static boolean deferredArea(LivingEntity actor,PowerCatalog.Step spec,Vec3 origin,PowerEngine.StepLease lease){
+        return spec.type()==PowerCatalog.Operator.AREA_ATTACK&&area(actor,spec,origin,lease);
+    }
     private static boolean area(LivingEntity actor,PowerCatalog.Step spec,Vec3 origin,PowerEngine.StepLease lease){
         if(lease==null||!lease.permits(actor,spec)||(spec.type()!=PowerCatalog.Operator.AREA_ATTACK&&spec.type()!=PowerCatalog.Operator.DOMAIN))return false;
         int hits=0;double radius=spec.number("radius",5);
@@ -155,6 +158,7 @@ public final class PowerRuntime {
             String mode=spec.text("mode","");
             if(Set.of("root","stasis","pull","suppress","confuse").contains(mode))PowerOperations.applyControl(actor,target,mode,Math.min(spec.integer("duration_ticks",100),Math.max(25,spec.integer("pulse_ticks",20)+5)),lease);
             if(mode.equals("poison")||mode.equals("weakness"))PowerTargets.effects(actor,target,spec,lease);
+            if(mode.equals("judgment"))PowerOperations.applyControl(actor,target,"blue_soul",Math.min(spec.integer("duration_ticks",100),spec.integer("pulse_ticks",20)+5),lease);
         }
         PowerEffectEntity.spawn(actor,lease.abilityId(),PowerEffectEntity.BURST,origin.add(0,.7,0),origin.add(PowerCombat.aim(actor)),(float)radius,18);
         return hits>0;
@@ -344,6 +348,7 @@ public final class PowerRuntime {
         return actor.level()==state.level&&now<state.until&&state.lease.valid(actor);
     }
     private static void cleanup(LivingEntity actor,Active state){
+        PowerOperations.releaseControls(actor,state.lease);
         ResourceLocation id=ResourceLocation.fromNamespaceAndPath("huntersgates",state.id);
         for(var attribute:List.of(Attributes.MOVEMENT_SPEED,Attributes.ATTACK_DAMAGE,Attributes.SCALE,Attributes.ARMOR,Attributes.ATTACK_SPEED,Attributes.KNOCKBACK_RESISTANCE))if(actor.getAttribute(attribute)!=null)actor.getAttribute(attribute).removeModifier(id);
         if(state.effect!=null)state.effect.discard();

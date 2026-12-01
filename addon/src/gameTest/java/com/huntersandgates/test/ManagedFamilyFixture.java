@@ -57,8 +57,11 @@ final class ManagedFamilyFixture implements AutoCloseable {
                 ||s.type()==com.huntersandgates.platform.PowerCatalog.Operator.DASH||s.type()==com.huntersandgates.platform.PowerCatalog.Operator.PORTAL
                 ||s.type()==com.huntersandgates.platform.PowerCatalog.Operator.CONTROL&&s.text("mode","").equals("blink_strike")))return true;
         try{
-            profile.getClass().getField("hunterClass").set(profile,"Fighter");profile.getClass().getField("combatPersonality").set(profile,"AGGRESSIVE");profile.getClass().getField("combatStrategy").set(profile,"PRESSURE");
-            hunter.getEntityData().set(HunterEntity.DATA_HunterClass,"Fighter");hunter.setHealth(hunter.getMaxHealth());
+            boolean impact=ability.steps().stream().anyMatch(s->s.type()==com.huntersandgates.platform.PowerCatalog.Operator.DASH)
+                    &&ability.steps().stream().anyMatch(s->s.type()==com.huntersandgates.platform.PowerCatalog.Operator.AREA_ATTACK);
+            String role=impact?"Tanker":"Fighter";
+            profile.getClass().getField("hunterClass").set(profile,role);profile.getClass().getField("combatPersonality").set(profile,"AGGRESSIVE");profile.getClass().getField("combatStrategy").set(profile,"PRESSURE");
+            hunter.getEntityData().set(HunterEntity.DATA_HunterClass,role);hunter.setHealth(hunter.getMaxHealth());
             var movement=Class.forName("com.nexshey.huntersociety.combat.HunterCombatMovementManager");
             movement.getMethod("begin",HunterEntity.class).invoke(null,hunter);movement.getMethod("tick",HunterEntity.class).invoke(null,hunter);
             // Native tactics can legitimately choose a strafe or evasion even for

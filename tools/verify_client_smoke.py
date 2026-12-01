@@ -117,6 +117,9 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
                 raise ValueError('Formation did not render every configured skull and aligned firing beam: '+key)
         if not audit.get(key) or any(not value.startswith(a["family"]+":") for value in audit[key]):
             raise ValueError("Missing the actual production renderer for "+key)
+        if any(s['type']=='control'and s.get('mode')in {'blue_soul','soul_slam','gravity_reverse','soul_lock','karma'}for s in a['operators']):
+            if a['family']+':mechanical_soul_state'not in audit[key]or screenshots['family_'+key].get('soul_state_marker')is not True:
+                raise ValueError('Missing an actual licensed mechanical soul-state marker: '+key)
         if key in BEAMS and a["family"]+":beam_firing" not in audit[key] and a["family"]!="sans":
             raise ValueError("Family beam never rendered its firing stage: "+key)
         expected_models={s["entity"] for s in a["operators"] if s["type"]=="summon"}

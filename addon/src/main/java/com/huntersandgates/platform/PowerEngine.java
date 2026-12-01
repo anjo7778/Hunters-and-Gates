@@ -106,11 +106,13 @@ public final class PowerEngine {
                 ||!constructBudget(caster,ability))return false;
         var previous=CURRENT.get();CURRENT.set(new Invocation(caster,ability,ability));
         try{
-            boolean changed=false;int index=0;
+            boolean changed=false,pendingDash=false;int index=0;
             for(var step:ability.steps()){
                 if(!PowerCombat.eligible(caster,family)||!PowerCombat.canUseAbility(caster,ability.id()))break;
                 String operationId=index++==0?ability.id():ability.id()+"_"+index;
-                changed|=executeStep(caster,family,operationId,step);
+                if(pendingDash&&step.type()==PowerCatalog.Operator.AREA_ATTACK){changed|=PowerOperations.afterDash(caster,operationId,step);continue;}
+                boolean performed=executeStep(caster,family,operationId,step);changed|=performed;
+                if(performed&&step.type()==PowerCatalog.Operator.DASH)pendingDash=true;
             }
             if(changed&&!LEGACY.contains(ability.id())&&!ability.family().equals("sans"))FamilySounds.cast(caster,ability.family());
             return changed;

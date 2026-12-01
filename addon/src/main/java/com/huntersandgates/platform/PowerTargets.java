@@ -105,6 +105,7 @@ public final class PowerTargets {
     }
     public static boolean cleanse(LivingEntity actor){
         var ids=actor.getActiveEffects().stream().filter(e->!e.getEffect().value().isBeneficial()).map(MobEffectInstance::getEffect).toList();
-        ids.forEach(actor::removeEffect);actor.clearFire();actor.setTicksFrozen(0);return !ids.isEmpty();
+        boolean changed=!ids.isEmpty()||actor.isOnFire()||actor.getTicksFrozen()>0;
+        ids.forEach(actor::removeEffect);actor.clearFire();actor.setTicksFrozen(0);return PowerOperations.cleanseRetribution(actor)||changed;
     }
 }

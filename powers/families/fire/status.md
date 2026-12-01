@@ -78,6 +78,24 @@ Full Fire acceptance remains pending: final balance, crowded Fire workload,
 human-paced resource playthrough, broader NPC tactical acceptance and fusion
 integration are not established by these tests. No release pin is changed.
 
+## Native scheduler workload follow-up
+
+Three additional family-owned native tests exercise a twenty-four-hostile
+Controlled Firestorm, overlapping Crown of Embers/Controlled Firestorm exposure,
+and Primordial Flame upkeep as a real occupant enters and leaves its cells.
+They use ordinary scheduled world ticks and actual native damage/payment.
+Twenty-four separate hostile bodies retain normal collision; ordinary damage
+knockback may remove a victim before the next useful pulse. There are no manual
+controller ticks, mid-test resource refills or changes to Fire runtime/assets.
+
+The tests check the first sixteen-victim scan, one controller for nine cells,
+the eight-pulse lifetime ceiling, natural expiry/owner cleanup, the shared
+ten-tick exposure window across signatures, and one native upkeep payment per
+useful Primordial pulse. Empty periods incur no upkeep. Exact-source results
+belong to this component's PR receipts. These are bounded workload and resource
+accounting checks; they do not establish server CPU/frame budgets, human-paced
+campaign balance, full NPC tactics, real rejoin or complete Fire acceptance.
+
 ## Native six-stage mastery acceptance
 
 Local source `d55e9cb85cd1ddf629f725bf8be05d002166081c` verifies all five

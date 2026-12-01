@@ -119,4 +119,24 @@ textures; the next inventory includes dimensions, original digests, face
 texture keys and UV ranges without copying any donor model or texture.
 No computer, operating display, keyboard or status indicator override is
 approved by that metadata alone. No new dependencies are installed.
-The latest combat pack checks are pending; no production activation.
+The combat resource and before/active gallery checks passed at
+b17c6e459fd3097910cb4b0dc3e60d75c34b4153 (run 46583407101).
+No production activation.
+
+## Hunter Society office materials candidate
+
+The verified guild-computer audit (run 46583407101) recorded 36 faces and six
+explicit texture bindings with UVs in [0,16]. The three mount textures
+bras, supp and connect are all 16x16 opaque PNGs and have identical source
+SHA-256. An independent optional pack replaces these three resources with a
+single original graphite alloy finish. Its exact-JAR and per-image checks
+require the reviewed texture keys and face mapping, source digests, native
+dimensions, opacity and absence of metadata. The screen, mouse and keyboard
+are explicitly excluded and their actual resource hashes must remain intact
+before, during and after activation. Native tests require all three actual
+guild computer baked sprite bindings and before/active texture captures.
+The combined eight-pack fixture now requires 89 texture resources, four
+models, and restoration of all 93 prior resources. New checks pending.
+Dungeon Expansion has no conventional environmental block targets; its
+entity/item art is intentionally left original until an explicit UV/model
+asset integration is justified. Candidate city mods remain unpinned.

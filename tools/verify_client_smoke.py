@@ -13,7 +13,7 @@ from compatibility import scrub
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/client-test-world"
 EVIDENCE = CLIENT / "client-evidence"
-REQUIRED = {"epicfight_art_original", "epicfight_art_active", "wom_art_original", "wom_art_active", "forgeworks_art_original", "forgeworks_art_active", "slr_art_original", "slr_art_active", "native_sls_skills", "system_skill_textures", "system_icon_atlas", "dungeon_volcanic_active", "dungeon_forest_active", "dungeon_celestial_active", "dungeon_corrupted_active", "dungeon_omega_vanilla", "dungeon_omega_active", "dungeon_demon_active", "city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
+REQUIRED = {"society_art_original", "society_art_active", "epicfight_art_original", "epicfight_art_active", "wom_art_original", "wom_art_active", "forgeworks_art_original", "forgeworks_art_active", "slr_art_original", "slr_art_active", "native_sls_skills", "system_skill_textures", "system_icon_atlas", "dungeon_volcanic_active", "dungeon_forest_active", "dungeon_celestial_active", "dungeon_corrupted_active", "dungeon_omega_vanilla", "dungeon_omega_active", "dungeon_demon_active", "city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
 
 
 def collect(client=CLIENT, evidence=EVIDENCE):
@@ -59,6 +59,7 @@ def verify(evidence=EVIDENCE, expected=None):
     if screenshots["fx_animation_early"]["sha256"] == screenshots["fx_animation_late"]["sha256"]:
         raise ValueError("Animated effect frames must differ.")
     required_checks = {
+        "six original computer textures drawn", "society_art_original screenshot saved", "original computer fixture closed", "six replacement computer textures drawn", "society_art_active screenshot saved", "replacement computer fixture closed",
         "five original Epic Fight textures drawn",
         "epicfight_art_original screenshot saved",
         "original Epic Fight artwork fixture closed",
@@ -126,6 +127,8 @@ def verify(evidence=EVIDENCE, expected=None):
     }
     if not required_checks.issubset(result.get("checks", [])):
         raise ValueError("Rendered client evidence is missing a required behavior check.")
+    if result.get("shader_environment")!={"iris_loaded":False,"oculus_loaded":False,"mode":"baseline-no-shader"}:
+        raise ValueError("Missing explicit no-shader baseline evidence.")
     if result.get("compatibility_mods") != {"epicfight": True, "wom": True}:
         raise ValueError("Compatibility evidence requires Epic Fight and Weapons of Miracles loaded together.")
     beam=result.get("observed_beam_geometry", {})
@@ -152,12 +155,12 @@ def verify(evidence=EVIDENCE, expected=None):
                                                         for name in ("bone_barrage","shortcut","gaster_blaster")}):
         raise ValueError("Missing actual native equipped-window artwork evidence.")
     city=result.get("city_resource_packs", {})
-    if (city.get("loaded_textures")!=86 or city.get("loaded_models")!=4
+    if (city.get("loaded_textures")!=89 or city.get("loaded_models")!=4
             or city.get("baked_dungeon_faces")!=40
             or city.get("baked_interior_faces")!=12
             or city.get("baked_road_facings")!=16 or city.get("restored") is not True
             or city.get("restored_resources")!=city.get("loaded_textures",0)+4
-            or city.get("active_pack_ids")!=["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip","file/HG-SLR-Skill-Art.zip","file/HG-Forgeworks-Materials.zip","file/HG-EpicFight-Skill-Art.zip","file/HG-WoM-Skill-Art.zip"]):
+            or city.get("active_pack_ids")!=["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip","file/HG-SLR-Skill-Art.zip","file/HG-Forgeworks-Materials.zip","file/HG-EpicFight-Skill-Art.zip","file/HG-WoM-Skill-Art.zip","file/HG-HunterSociety-Office-Materials.zip"]):
         raise ValueError("Missing native city resource reload and road model evidence.")
     slr_dimensions=city.get("slr_art_dimensions",{})
     expected_slr_paths={"assets/sololeveling/textures/screens/"+stem+".png" for stem in
@@ -176,6 +179,16 @@ def verify(evidence=EVIDENCE, expected=None):
             or any(not isinstance(v,str) or not re.fullmatch(r"[0-9]{2,3}x[0-9]{2,3}",v)
                    or any(not 16<=int(n)<=512 for n in v.split("x")) for v in forge_dimensions.values())):
         raise ValueError("Missing native Forgeworks material bindings or restoration evidence.")
+    society_dims=city.get("society_dimensions",{})
+    society_bindings=city.get("society_baked_bindings",{})
+    expected_society={"assets/hunter_society/textures/block/computer/"+stem+".png" for stem in ("bras","supp","connect")}
+    if (society_dims!={p:"16x16" for p in expected_society}
+            or set(society_bindings)!=expected_society
+            or any(v!="hunter_society:guild_computer" for v in society_bindings.values())
+            or city.get("protected_computer_images")!=3 or city.get("restored_society_art")!=3):
+        raise ValueError("Missing native Hunter Society material or protected-resource evidence.")
+    if screenshots["society_art_original"]["sha256"]==screenshots["society_art_active"]["sha256"]:
+        raise ValueError("Hunter Society material frame did not change.")
     combat_dimensions=city.get("combat_art_dimensions",{})
     expected_combat={"assets/epicfight/textures/gui/skills/dodge/roll.png",
                      "assets/epicfight/textures/gui/skills/dodge/step.png",

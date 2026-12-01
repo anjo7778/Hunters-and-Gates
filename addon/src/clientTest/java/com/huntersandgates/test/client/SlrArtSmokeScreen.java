@@ -21,7 +21,9 @@ final class SlrArtSmokeScreen extends Screen {
     private static final List<String> EPIC_LABELS=List.of("Roll","Step","Guard","Impact guard","Parrying");
     private static final List<String> WOM_STEMS=List.of("dodge/precise_roll","dodge/ender_step","guard/counter_attack","guard/perfect_bulwark","guard/vengeful_parry");
     private static final List<String> WOM_LABELS=List.of("Precise roll","Ender step","Counter attack","Perfect bulwark","Vengeful parry");
-    enum Gallery { SLR, FORGEWORKS, EPIC_FIGHT, WOM }
+    private static final List<String> SOCIETY_STEMS=List.of("bras","supp","connect","clavier","souris","ecran");
+    private static final List<String> SOCIETY_LABELS=List.of("Arm","Support","Connector","Keyboard (original)","Mouse (original)","Screen (original)");
+    enum Gallery { SLR, FORGEWORKS, EPIC_FIGHT, WOM, SOCIETY }
     private final Gallery gallery;
     private int drawn;
     SlrArtSmokeScreen(){this(Gallery.SLR);}
@@ -30,10 +32,10 @@ final class SlrArtSmokeScreen extends Screen {
     int drawn(){return drawn;}
     @Override protected void init(){
         samples.clear();
-        var stems=switch(gallery){case SLR->STEMS;case FORGEWORKS->FORGE_STEMS;case EPIC_FIGHT->EPIC_STEMS;case WOM->WOM_STEMS;};
-        var labels=switch(gallery){case SLR->LABELS;case FORGEWORKS->FORGE_LABELS;case EPIC_FIGHT->EPIC_LABELS;case WOM->WOM_LABELS;};
-        String namespace=switch(gallery){case SLR->"sololeveling";case FORGEWORKS->"slrforge";case EPIC_FIGHT->"epicfight";case WOM->"wom";};
-        String prefix=switch(gallery){case SLR->"textures/screens/";case FORGEWORKS->"textures/block/";case EPIC_FIGHT,WOM->"textures/gui/skills/";};
+        var stems=switch(gallery){case SLR->STEMS;case FORGEWORKS->FORGE_STEMS;case EPIC_FIGHT->EPIC_STEMS;case WOM->WOM_STEMS;case SOCIETY->SOCIETY_STEMS;};
+        var labels=switch(gallery){case SLR->LABELS;case FORGEWORKS->FORGE_LABELS;case EPIC_FIGHT->EPIC_LABELS;case WOM->WOM_LABELS;case SOCIETY->SOCIETY_LABELS;};
+        String namespace=switch(gallery){case SLR->"sololeveling";case FORGEWORKS->"slrforge";case EPIC_FIGHT->"epicfight";case WOM->"wom";case SOCIETY->"hunter_society";};
+        String prefix=switch(gallery){case SLR->"textures/screens/";case FORGEWORKS->"textures/block/";case EPIC_FIGHT,WOM->"textures/gui/skills/";case SOCIETY->"textures/block/computer/";};
         for(int i=0;i<stems.size();i++){
             var id=ResourceLocation.fromNamespaceAndPath(namespace,prefix+stems.get(i)+".png");
             var resource=minecraft.getResourceManager().getResource(id).orElseThrow();
@@ -50,7 +52,7 @@ final class SlrArtSmokeScreen extends Screen {
         int cell=Math.min(104,(width-20)/3),heightCell=Math.min(90,(height-40)/2);
         if(cell<64||heightCell<55)return;
         int left=(width-3*cell)/2,top=(height-2*heightCell)/2+6;
-        g.drawCenteredString(font,switch(gallery){case SLR->"SLR RESOURCE IDS / ARTWORK FIXTURE";case FORGEWORKS->"FORGEWORKS MATERIAL FIXTURE";case EPIC_FIGHT->"EPIC FIGHT SKILL ARTWORK FIXTURE";case WOM->"WEAPONS OF MIRACLES SKILL ARTWORK FIXTURE";},width/2,8,0xFFE1E9F6);
+        g.drawCenteredString(font,switch(gallery){case SLR->"SLR RESOURCE IDS / ARTWORK FIXTURE";case FORGEWORKS->"FORGEWORKS MATERIAL FIXTURE";case EPIC_FIGHT->"EPIC FIGHT SKILL ARTWORK FIXTURE";case WOM->"WEAPONS OF MIRACLES SKILL ARTWORK FIXTURE";case SOCIETY->"GUILD COMPUTER MATERIAL FIXTURE";},width/2,8,0xFFE1E9F6);
         for(var s:samples){
             int x=left+drawn%3*cell,y=top+drawn/3*heightCell;
             g.fill(x+2,y+2,x+cell-2,y+heightCell-2,0xFF1A2839);

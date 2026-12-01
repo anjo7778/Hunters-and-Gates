@@ -448,9 +448,23 @@ its block mappings. Two further independent candidates cover five original
 Epic Fight and five original Weapons of Miracles dodge/guard skill textures.
 The exact donor pin and native image dimensions are required. The expanded
 client test captures both original/active icon sets and checks restoration.
-Hunter Society's guild computer receives a read-only model-binding and UV
-metadata audit; no texture or UI replacement is inferred from it. Latest
-combat artwork verification pending.
+The combat resource and gallery checks passed at
+b17c6e459fd3097910cb4b0dc3e60d75c34b4153 (run 46583407101).
+The audited Hunter Society guild computer has three identical opaque mount
+textures, now a shared graphite replacement candidate. The screen, keyboard
+and mouse remain original and their resource hashes are protected. Dungeon
+Expansion entity atlases are deliberately not overridden. The eight-pack
+combined native tests are pending.
+
+## V11 Shader and lighting verification
+
+See [shader compatibility contract](../docs/SHADER_COMPATIBILITY.md).
+The existing renderer uses ordinary depth-tested emissive geometry and
+packed light; this is not dynamic lighting or a bloom implementation.
+The disposable baseline now records that neither Iris nor Oculus is loaded.
+Future optional shader runs require pinned, compatible artifacts and explicit
+shader state evidence; the production pack and user shader settings remain
+unchanged.
 
 ## Milestone gates
 

@@ -581,6 +581,11 @@ public final class RenderedClientSmoke {
         screenshot("wom_art_original",-1);
         action("close original Weapons of Miracles artwork fixture",()->mc.screen.onClose());
         waitFor("original Weapons of Miracles artwork fixture closed",()->mc.screen==null);
+        action("open original Hunter Society computer fixture",()->mc.setScreen(new SlrArtSmokeScreen(SlrArtSmokeScreen.Gallery.SOCIETY)));
+        waitFor("six original computer textures drawn",()->mc.screen instanceof SlrArtSmokeScreen screen&&screen.drawn()==6);
+        screenshot("society_art_original",-1);
+        action("close original Hunter Society computer fixture",()->mc.screen.onClose());
+        waitFor("original computer fixture closed",()->mc.screen==null);
         serverAction("move to office interior baseline",p->p.connection.teleport(.5,81,12.5,0,0));
         waitFor("office interior synchronized",()->Math.abs(mc.player.getZ()-12.5)<.2
                 &&mc.level.getBlockState(new BlockPos(-2,81,17)).is(Blocks.IRON_BLOCK)
@@ -620,6 +625,11 @@ public final class RenderedClientSmoke {
         screenshot("wom_art_active",-1);
         action("close replacement Weapons of Miracles artwork fixture",()->mc.screen.onClose());
         waitFor("replacement Weapons of Miracles artwork fixture closed",()->mc.screen==null);
+        action("open replacement Hunter Society computer fixture",()->mc.setScreen(new SlrArtSmokeScreen(SlrArtSmokeScreen.Gallery.SOCIETY)));
+        waitFor("six replacement computer textures drawn",()->mc.screen instanceof SlrArtSmokeScreen screen&&screen.drawn()==6);
+        screenshot("society_art_active",-1);
+        action("close replacement Hunter Society computer fixture",()->mc.screen.onClose());
+        waitFor("replacement computer fixture closed",()->mc.screen==null);
         serverAction("move to active office interior",p->p.connection.teleport(.5,81,12.5,0,0));
         waitFor("active office viewpoint synchronized",()->Math.abs(mc.player.getZ()-12.5)<.2);
         screenshot("city_interior_active", -1);
@@ -1148,7 +1158,7 @@ public final class RenderedClientSmoke {
                 equipmentCapture ? !(mc.screen instanceof EquipmentPreviewScreen) :
                 (captureName.equals("system_icon_atlas")||captureName.equals("system_skill_textures")) ? !(mc.screen instanceof SystemIconSmokeScreen) :
                 captureName.equals("native_sls_skills") ? !nativeSlsWindow.ready() :
-                (captureName.startsWith("slr_art_")||captureName.startsWith("forgeworks_art_")||captureName.startsWith("epicfight_art_")||captureName.startsWith("wom_art_")) ? !(mc.screen instanceof SlrArtSmokeScreen) : mc.screen!=null)return;
+                (captureName.startsWith("slr_art_")||captureName.startsWith("forgeworks_art_")||captureName.startsWith("epicfight_art_")||captureName.startsWith("wom_art_")||captureName.startsWith("society_art_")) ? !(mc.screen instanceof SlrArtSmokeScreen) : mc.screen!=null)return;
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
         if (captureKind >= 0 && !captureViewApplied) return;
         if (captureMinimumAge > frameConstructAge) return;
@@ -1366,6 +1376,8 @@ public final class RenderedClientSmoke {
                 var samples=frameIntervals.stream().sorted().toList();
                 evidence.put("frame_intervals_ms",Map.of("samples",samples.size(),"mean",samples.stream().mapToDouble(Double::doubleValue).average().orElse(0),"p95",samples.get((int)((samples.size()-1)*.95)),"p99",samples.get((int)((samples.size()-1)*.99)),"max",samples.getLast(),"scope","30 FPS capped integrated-client smoke including setup/reconnect; diagnostic, not steady-state FPS"));
             }
+            evidence.put("shader_environment",Map.of("iris_loaded",net.neoforged.fml.ModList.get().isLoaded("iris"),
+                    "oculus_loaded",net.neoforged.fml.ModList.get().isLoaded("oculus"),"mode","baseline-no-shader"));
             evidence.put("compatibility_mods",Map.of("epicfight",net.neoforged.fml.ModList.get().isLoaded("epicfight"),"wom",net.neoforged.fml.ModList.get().isLoaded("wom")));
             evidence.put("observed_render_types", renderKinds.stream().sorted().toList());
             evidence.put("checks", passed);

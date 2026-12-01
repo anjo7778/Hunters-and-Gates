@@ -25,6 +25,7 @@ on:
       - 'visuals/generate_slr_compat_pack.py'
       - 'visuals/generate_forgeworks_pack.py'
       - 'visuals/generate_combat_compat_packs.py'
+      - 'visuals/generate_hunter_society_pack.py'
       - 'tools/inspect_sls_icons.py'
   workflow_dispatch:
 

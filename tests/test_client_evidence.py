@@ -36,18 +36,22 @@ class ClientEvidenceTests(unittest.TestCase):
         self.evidence.mkdir()
         data = png_fixture()
         self.result = {"schema": 1, "status": "passed", "source_commit": "abc123", "world_frames": 300,
+            "shader_environment":{"iris_loaded":False,"oculus_loaded":False,"mode":"baseline-no-shader"},
             "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
-            "city_resource_packs": {"loaded_textures": 86, "loaded_models": 4, "baked_road_facings": 16, "baked_interior_faces": 12, "baked_dungeon_faces": 40, "restored": True, "restored_resources": 90, "restored_slr_art":6, "restored_forgeworks_art":4, "restored_combat_art":10,
+            "city_resource_packs": {"loaded_textures": 89, "loaded_models": 4, "baked_road_facings": 16, "baked_interior_faces": 12, "baked_dungeon_faces": 40, "restored": True, "restored_resources": 93, "protected_computer_images":3, "restored_society_art":3,
+                "society_dimensions":{"assets/hunter_society/textures/block/computer/"+stem+".png":"16x16" for stem in ("bras","supp","connect")},
+                "society_baked_bindings":{"assets/hunter_society/textures/block/computer/"+stem+".png":"hunter_society:guild_computer" for stem in ("bras","supp","connect")}, "restored_slr_art":6, "restored_forgeworks_art":4, "restored_combat_art":10,
                 "combat_art_dimensions":{path:"32x32" for path in ("assets/epicfight/textures/gui/skills/dodge/roll.png","assets/epicfight/textures/gui/skills/dodge/step.png","assets/epicfight/textures/gui/skills/guard/guard.png","assets/epicfight/textures/gui/skills/guard/impact_guard.png","assets/epicfight/textures/gui/skills/guard/parrying.png","assets/wom/textures/gui/skills/dodge/precise_roll.png","assets/wom/textures/gui/skills/dodge/ender_step.png","assets/wom/textures/gui/skills/guard/counter_attack.png","assets/wom/textures/gui/skills/guard/perfect_bulwark.png","assets/wom/textures/gui/skills/guard/vengeful_parry.png")},
                 "forgeworks_dimensions":{"assets/slrforge/textures/block/"+stem+".png":"32x32" for stem in ("forge_side","gem_cutting_station_side","mana_anvil_side","mana_pylon_base_side")},
                 "forgeworks_baked_bindings":{"assets/slrforge/textures/block/"+stem+".png":"slrforge:fixture" for stem in ("forge_side","gem_cutting_station_side","mana_anvil_side","mana_pylon_base_side")},
-                "slr_art_dimensions": {"assets/sololeveling/textures/screens/"+stem+".png":"64x64" for stem in ("icon_magicmissiles","icon_shadowstep","icon_telekinesis","icon_swordbeam","icon_slashfury","icon_groundslam")}, "active_pack_ids": ["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip","file/HG-SLR-Skill-Art.zip","file/HG-Forgeworks-Materials.zip","file/HG-EpicFight-Skill-Art.zip","file/HG-WoM-Skill-Art.zip"]},
+                "slr_art_dimensions": {"assets/sololeveling/textures/screens/"+stem+".png":"64x64" for stem in ("icon_magicmissiles","icon_shadowstep","icon_telekinesis","icon_swordbeam","icon_slashfury","icon_groundslam")}, "active_pack_ids": ["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip","file/HG-SLR-Skill-Art.zip","file/HG-Forgeworks-Materials.zip","file/HG-EpicFight-Skill-Art.zip","file/HG-WoM-Skill-Art.zip","file/HG-HunterSociety-Office-Materials.zip"]},
             "icon_visible_cells": {"system_icon_atlas":25,"system_skill_textures":7},
             "native_sls_icons":{"version":"1.2.0","release":"1.2.2","jar_sha256":"04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b","resolved_skills":7,"donor_preserved":True,"unknown_fallback_preserved":True,
                 "textures":["huntersgates:textures/appearance/skills/"+name+".png" for name in ("bone_barrage","shortcut","gaster_blaster","lightning_mantle","arc_lightning","spirit_arsenal","kinetic_release")]},
             "native_sls_window":{"window":"com.nexs.sls.client.hud.SkillsWindow","native_access":True,
                 "renderer_textures":["huntersgates:textures/appearance/skills/"+name+".png" for name in ("bone_barrage","shortcut","gaster_blaster")]},
             "observed_render_types": [0, 1, 2], "screenshots": {}, "checks": [
+                "six original computer textures drawn", "society_art_original screenshot saved", "original computer fixture closed", "six replacement computer textures drawn", "society_art_active screenshot saved", "replacement computer fixture closed",
                 "verify actual SLS resolver and native fallback",
                 "five original Epic Fight textures drawn",
                 "epicfight_art_original screenshot saved",
@@ -111,7 +115,7 @@ class ClientEvidenceTests(unittest.TestCase):
                 "city_packs_active screenshot saved", "original resource reload completed",
                 "verify all prior resources restored", "city_packs_restored screenshot saved"]}
         for name in client.REQUIRED:
-            frame = png_fixture_variant() if name in {"fx_animation_late","city_packs_active","city_interior_active","dungeon_omega_active","slr_art_active","forgeworks_art_active","epicfight_art_active","wom_art_active"} else data
+            frame = png_fixture_variant() if name in {"fx_animation_late","city_packs_active","city_interior_active","dungeon_omega_active","slr_art_active","forgeworks_art_active","epicfight_art_active","wom_art_active","society_art_active"} else data
             (self.evidence / (name + ".png")).write_bytes(frame)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
                 "sampled_colors": 120, "sha256": hashlib.sha256(frame).hexdigest()}
@@ -277,6 +281,17 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result["native_sls_window"]["renderer_textures"].pop()
         self.save()
         with self.assertRaisesRegex(ValueError,"native equipped-window"):
+            client.verify(self.evidence,"abc123")
+
+    def test_society_material_and_shader_baseline_are_mandatory(self):
+        self.result["city_resource_packs"]["protected_computer_images"]=2
+        self.save()
+        with self.assertRaisesRegex(ValueError,"Hunter Society"):
+            client.verify(self.evidence,"abc123")
+        self.result["city_resource_packs"]["protected_computer_images"]=3
+        self.result["shader_environment"]["iris_loaded"]=True
+        self.save()
+        with self.assertRaisesRegex(ValueError,"no-shader baseline"):
             client.verify(self.evidence,"abc123")
 
     def test_combat_art_evidence_is_mandatory(self):

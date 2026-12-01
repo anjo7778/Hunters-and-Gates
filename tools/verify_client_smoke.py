@@ -12,7 +12,7 @@ from compatibility import scrub
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/client-test-world"
 EVIDENCE = CLIENT / "client-evidence"
-REQUIRED = {"bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
+REQUIRED = {"appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
 
 
 def collect(client=CLIENT, evidence=EVIDENCE):
@@ -62,6 +62,8 @@ def verify(evidence=EVIDENCE, expected=None):
         "family change clears mantle", "real damage event credits guard energy",
         "kinetic release damages target and spends charge",
         "family and native progress survive actual reconnect", "clean singleplayer shutdown",
+        "appearance editor opens via owner payload", "appearance editor saves Crimson via owner payload",
+        "appearance editor receives authoritative save acknowledgment", "appearance palette survives actual reconnect",
     }
     if not required_checks.issubset(result.get("checks", [])):
         raise ValueError("Rendered client evidence is missing a required behavior check.")
@@ -75,7 +77,7 @@ def main():
     collect()
     if not args.collect_only:
         result = verify()
-        print(f"Rendered client passed {len(result['checks'])} steps; all 7 abilities, the beam, and reconnect have current frame evidence.")
+        print(f"Rendered client passed {len(result['checks'])} steps; all 7 abilities, the beam, appearance editor, and reconnect have current frame evidence.")
 
 
 if __name__ == "__main__":

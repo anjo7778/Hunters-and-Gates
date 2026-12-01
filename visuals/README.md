@@ -179,7 +179,11 @@ client testing and an explicit pack delivery/rollback integration.
 - V1 renderer, tint of real assets, shader/no-shader rendering: not implemented.
 - V2 saved server palette, validated commands and immutable cast snapshot API:
   implemented candidate; native build and GameTests required.
-- V2 in-game cosmetic editor and optional owner-only save/response protocol:\n  implemented candidate; compilation and interactive verification pending.\n- V2 synchronized construct appearance and actual model/beam renderer: pending.
+- V2 in-game cosmetic editor and optional owner-only save/response protocol:\n  implemented candidate; native compilation and rendered-client evidence pending.
+  The existing isolated client test now opens the editor through the real
+  command, clicks Crimson/Apply, verifies the server acknowledgment, captures
+  the rendered menu, closes it and verifies the palette after actual reconnect.
+  It uses synthetic input and does not certify Windows/physical input.\n- V2 synchronized construct appearance and actual model/beam renderer: pending.
 - Client testing: check idle/charge/fire, two owners with different palettes,
   NPC/default fallback, save/reload/death, resource reload, walls and
   telegraphs, shader on/off, low/high graphics and multi-blaster frame times.

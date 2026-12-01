@@ -34,7 +34,9 @@ class ClientEvidenceTests(unittest.TestCase):
                 "insufficient mana cannot create a cast", "second skill page synchronized", "shortcut moves to supported ground",
                 "mantle buffs actual player attributes", "arc damages native-valid target", "family change clears mantle",
                 "real damage event credits guard energy", "kinetic release damages target and spends charge",
-                "family and native progress survive actual reconnect", "clean singleplayer shutdown"]}
+                "family and native progress survive actual reconnect", "clean singleplayer shutdown",
+                "appearance editor opens via owner payload", "appearance editor saves Crimson via owner payload",
+                "appearance editor receives authoritative save acknowledgment", "appearance palette survives actual reconnect"]}
         for name in client.REQUIRED:
             (self.evidence / (name + ".png")).write_bytes(data)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
@@ -70,6 +72,17 @@ class ClientEvidenceTests(unittest.TestCase):
         del self.result["screenshots"]["gaster_beam"]
         self.save()
         with self.assertRaisesRegex(ValueError, "beam"):
+            client.verify(self.evidence, "abc123")
+
+    def test_appearance_editor_evidence_is_mandatory(self):
+        self.result["checks"].remove("appearance editor receives authoritative save acknowledgment")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "behavior check"):
+            client.verify(self.evidence, "abc123")
+        self.result["checks"].append("appearance editor receives authoritative save acknowledgment")
+        del self.result["screenshots"]["appearance_studio"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "missing"):
             client.verify(self.evidence, "abc123")
 
     def test_altered_image_and_unexpected_path_are_rejected(self):

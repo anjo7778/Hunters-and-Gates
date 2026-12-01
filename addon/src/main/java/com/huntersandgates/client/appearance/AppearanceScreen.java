@@ -194,7 +194,7 @@ public final class AppearanceScreen extends Screen {
         g.drawString(font,state,left+panelWidth-font.width(state)-9,top+9,0xFFB9C7DB,false);
         AppearancePreview.scene(g,draft,stage,left+8,top+69,previewWidth-12,83);
         g.drawString(font,"Effect preview only",left+9,top+155,0xFFBAC9DD,false);
-        g.drawString(font,"Blue warnings stay blue",left+9,top+165,0xFF32ADFF,false);
+        g.drawString(font,"Blue warnings",left+9,top+165,0xFF32ADFF,false);
         String name=channel.id().replace('_',' ');
         name=name.substring(0,1).toUpperCase(Locale.ROOT)+name.substring(1);
         g.drawCenteredString(font,name,right+rightWidth/2,top+52,0xFFE7EFFD);

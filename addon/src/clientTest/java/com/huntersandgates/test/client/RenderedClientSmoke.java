@@ -1,6 +1,9 @@
 package com.huntersandgates.test.client;
 
 import com.google.gson.GsonBuilder;
+import com.huntersandgates.appearance.AppearanceProfiles;
+import com.huntersandgates.appearance.SansAppearance;
+import com.huntersandgates.client.appearance.AppearanceScreen;
 import com.huntersandgates.client.PowerConstructRenderer;
 import com.huntersandgates.entity.PowerConstructEntity;
 import com.huntersandgates.integration.NativeHunterAccess;
@@ -164,6 +167,19 @@ public final class RenderedClientSmoke {
                 && !clientVars().Player && !clientVars().combatmode
                 && NativeHunterAccess.hasLearned(mc.player, ability("bone_barrage"))
                 && ability("bone_barrage").equals(NativeHunterAccess.equipped(mc.player, 1)));
+        action("request actual appearance editor through client command",
+                () -> mc.player.connection.sendCommand("hunterappearance edit"));
+        waitFor("appearance editor opens via owner payload", () -> mc.screen instanceof AppearanceScreen);
+        action("select Crimson through appearance editor widget", () -> pressAppearanceButton("Crimson"));
+        action("submit appearance draft through Apply widget", () -> pressAppearanceButton("Apply"));
+        serverAwait("appearance editor saves Crimson via owner payload",
+                p -> AppearanceProfiles.saved(p).equals(SansAppearance.preset("crimson")));
+        waitFor("appearance editor receives authoritative save acknowledgment",
+                () -> mc.screen instanceof AppearanceScreen && appearanceButton("Revert").active
+                        && !appearanceButton("Apply").active);
+        screenshot("appearance_studio", -1);
+        action("close appearance editor", () -> pressAppearanceButton("Close"));
+        waitFor("appearance editor returns to gameplay", () -> mc.screen == null);
         pressSlot(1, "combat off input");
         waitTicks("observe disabled combat input", 8);
         serverAction("combat off cannot cast", p -> {
@@ -291,12 +307,16 @@ public final class RenderedClientSmoke {
         waitFor("saved singleplayer rejoins", () -> mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null);
         serverAction("family and native progress survive actual reconnect", p -> {
             check(savedFamily.equals(p.getData(PowerProfiles.FAMILY)), "Family changed after saving and reconnecting");
+            check(AppearanceProfiles.saved(p).equals(SansAppearance.preset("crimson")), "Saved cosmetic profile changed after reconnect");
             check(savedClass.equals(NativeHunterAccess.hunterClass(p).toString()), "Native class changed after reconnect");
             check(savedRank.equals(NativeHunterAccess.rank(p)), "Native rank changed after reconnect");
             check(NativeHunterAccess.hasLearned(p, ability("gaster_blaster")), "Native learned skill was not saved");
             check(!NativeHunterAccess.isSystemPlayer(p), "Reconnect unexpectedly granted the native System");
             check(constructs(p) == 0, "Transient constructs restored from save");
             check(PowerCombat.kineticEnergy(p) == 0, "Transient energy restored from save");
+        });
+        serverAction("appearance palette survives actual reconnect", p -> {
+            check(AppearanceProfiles.saved(p).equals(SansAppearance.preset("crimson")), "Crimson did not survive actual save/reconnect");
         });
         waitFor("saved native skills synchronize again", () -> NativeHunterAccess.hasLearned(mc.player, ability("gaster_blaster")));
         screenshot("reconnected", -1);
@@ -348,6 +368,24 @@ public final class RenderedClientSmoke {
         action(name + " down", () -> mapping.get().setDown(true));
         action(name + " up", () -> mapping.get().setDown(false));
     }
+    private Button appearanceButton(String label) {
+        check(mc.screen instanceof AppearanceScreen, "Appearance editor is not open");
+        return mc.screen.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
+                .filter(button -> button.getMessage().getString().equals(label))
+                .findFirst().orElseThrow(() -> new IllegalStateException("Missing appearance button " + label));
+    }
+
+    private void pressAppearanceButton(String label) {
+        Button button = appearanceButton(label);
+        check(button.active && mc.screen.mouseClicked(button.getX()+button.getWidth()/2.0,
+                        button.getY()+button.getHeight()/2.0, 0),
+                "Could not click appearance button " + label);
+        // Match the mouse release normally following a real press.
+        if (mc.screen instanceof AppearanceScreen screen) {
+            screen.mouseReleased(button.getX()+button.getWidth()/2.0, button.getY()+button.getHeight()/2.0, 0);
+        }
+    }
+
     private void screenshot(String name, int kind) {
         action("request " + name + " screenshot", () -> beginCapture(name, kind));
         waitFor(name + " screenshot saved", () -> screenshots.containsKey(name));
@@ -551,7 +589,9 @@ public final class RenderedClientSmoke {
     }
 
     private void frameRendered(RenderFrameEvent.Post event) {
-        if (finished || captureName == null || mc.level == null || mc.screen != null || worldFrames < captureAfterFrames) return;
+        if (finished || captureName == null || mc.level == null || worldFrames < captureAfterFrames) return;
+        boolean appearanceCapture = captureName.equals("appearance_studio");
+        if (appearanceCapture ? !(mc.screen instanceof AppearanceScreen) : mc.screen != null) return;
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
         if (captureKind >= 0 && !captureViewApplied) return;
         if (captureMinimumAge > frameConstructAge) return;
@@ -565,7 +605,7 @@ public final class RenderedClientSmoke {
                 image.writeToFile(output.resolve(name + ".png"));
                 screenshots.put(name, Map.of("filename", name + ".png", "width", image.getWidth(), "height", image.getHeight(),
                         "sampled_colors", colors.size(), "world_frame", worldFrames, "construct_kind", captureKind,
-                        "construct_age", frameConstructAge, "viewpoint", captureKind >= 0 ? "test-only oblique viewport; player aim unchanged" : "normal third-person",
+                        "construct_age", frameConstructAge, "viewpoint", appearanceCapture ? "native appearance screen" : captureKind >= 0 ? "test-only oblique viewport; player aim unchanged" : "normal third-person",
                         "sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png"))))));
             }
             captureName = null;

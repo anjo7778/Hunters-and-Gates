@@ -19,6 +19,7 @@ final class VeilLightingProbe {
     private final Map<String,Map<String,Object>> samples=new LinkedHashMap<>();
     private Map<String,Object> environment=Map.of();
     private final Map<String,Map<String,Object>> budgets=new LinkedHashMap<>();
+    private final Map<String,Map<String,Object>> paths=new LinkedHashMap<>();
 
     void verifyEnvironment(){
         check(requested()&&ModList.get().isLoaded("veil"),"Veil test did not load Veil");
@@ -164,6 +165,66 @@ final class VeilLightingProbe {
             com.mojang.logging.LogUtils.getLogger().info("Native Veil budget {}: {}",stage,receipt);
         }catch(Exception error){throw new IllegalStateException("Cannot verify actual native lighting registry at "+stage,error);}
     }
+    record ExpectedPoint(net.minecraft.world.phys.Vec3 position,int rgb,float radius,float brightness){}
+    /** Independent live registry inspection for charge-to-beam, moving bone and teleport paths. */
+    void recordPath(String stage,java.util.List<ExpectedPoint> expected){
+        try{
+            String root="foundry.veil.api.client.render.";
+            var system=Class.forName(root+"VeilRenderSystem");
+            var rendererClass=Class.forName(root+"VeilRenderer");
+            var nativeRenderer=Class.forName(root+"light.renderer.LightRenderer");
+            var lightTypeRenderer=Class.forName(root+"light.renderer.LightTypeRenderer");
+            var handleType=Class.forName(root+"light.renderer.LightRenderHandle");
+            var pointType=Class.forName(root+"light.data.PointLightData");
+            var colorType=Class.forName("foundry.veil.api.client.color.Colorc");
+            Object renderer=rendererClass.getMethod("getLightRenderer").invoke(system.getMethod("renderer").invoke(null));
+            var renderers=(Map<?,?>)nativeRenderer.getMethod("getRenderers").invoke(renderer);
+            var seen=new java.util.HashSet<Integer>();
+            var observed=new java.util.ArrayList<Map<String,Object>>();
+            for(Object type:renderers.values()){
+                var handles=(java.util.Collection<?>)lightTypeRenderer.getMethod("getLights").invoke(type);
+                for(Object handle:handles){
+                    if(!Boolean.TRUE.equals(handleType.getMethod("isValid").invoke(handle)))continue;
+                    Object data=handleType.getMethod("getLightData").invoke(handle);
+                    if(!pointType.isInstance(data))continue;
+                    var position=(org.joml.Vector3dc)pointType.getMethod("getPosition").invoke(data);
+                    // Only the enclosed fixture room is ours. A residual
+                    // charge handle, extrapolated point or duplicate in that
+                    // room must fail rather than be silently skipped.
+                    if(position.x()<-6.01||position.x()>6.01||position.y()<80||position.y()>87
+                            ||position.z()<-3.01||position.z()>6.01)continue;
+                    int match=-1;
+                    for(int i=0;i<expected.size();i++){
+                        var p=expected.get(i).position();
+                        if(Math.abs(position.x()-p.x)<.025&&Math.abs(position.y()-p.y)<.025
+                                &&Math.abs(position.z()-p.z)<.025){match=i;break;}
+                    }
+                    check(match>=0&&seen.add(match),"Unexpected or duplicate native path light at "+position);
+                    Object color=pointType.getMethod("getColor").invoke(data);
+                    int r=Math.round(((Number)colorType.getMethod("red").invoke(color)).floatValue()*255);
+                    int g=Math.round(((Number)colorType.getMethod("green").invoke(color)).floatValue()*255);
+                    int b=Math.round(((Number)colorType.getMethod("blue").invoke(color)).floatValue()*255);
+                    int rgb=r<<16|g<<8|b;
+                    float radius=((Number)pointType.getMethod("getRadius").invoke(data)).floatValue();
+                    float brightness=((Number)pointType.getMethod("getBrightness").invoke(data)).floatValue();
+                    var wanted=expected.get(match);
+                    check(rgb==wanted.rgb()&&Math.abs(radius-wanted.radius())<.001
+                            &&Math.abs(brightness-wanted.brightness())<.015,"Native light data differs at "+stage);
+                    check(Boolean.TRUE.equals(pointType.getMethod("isOcclusionEnabled").invoke(data)),
+                            "Native path light lost occlusion");
+                    observed.add(Map.of("slot",match,"position",java.util.List.of(position.x(),position.y(),position.z()),
+                            "rgb",rgb,"radius",radius,"brightness",brightness,"occlusion",true));
+                }
+            }
+            int owned=ClientPowerLights.validHandleCount();
+            check(owned==expected.size()&&observed.size()==expected.size(),"Native path handle count differs at "+stage);
+            observed.sort(java.util.Comparator.comparingInt(row->((Number)row.get("slot")).intValue()));
+            var receipt=Map.<String,Object>of("owned_handles",owned,"native_handles",observed.size(),"points",observed);
+            paths.put(stage,receipt);
+            com.mojang.logging.LogUtils.getLogger().info("Native Veil path {}: {}",stage,receipt);
+        }catch(Exception error){throw new IllegalStateException("Cannot inspect native path registry at "+stage,error);}
+    }
+    Map<String,Map<String,Object>> pathReceipts(){return Map.copyOf(paths);}
     Map<String,Map<String,Object>> budgetReceipts(){return Map.copyOf(budgets);}
     Map<String,Object> environment(){return environment;}
     Map<String,Map<String,Object>> samples(){return Map.copyOf(samples);}

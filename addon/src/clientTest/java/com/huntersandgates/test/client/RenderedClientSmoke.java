@@ -117,6 +117,7 @@ public final class RenderedClientSmoke {
     private final ShaderSmokeEnvironment shaderEnvironment=new ShaderSmokeEnvironment();
     private final VeilLightingProbe veilProbe=new VeilLightingProbe();
     private UUID lightingSource;
+    private Vec3 lightingDeparture,lightingArrival;
     private Map<String,Object> nativeSlsIcons=Map.of();
     private Map<String,Object> nativeSlsWindowEvidence=Map.of();
     private final NativeSlsWindowSmoke nativeSlsWindow=new NativeSlsWindowSmoke(mc);
@@ -880,6 +881,7 @@ public final class RenderedClientSmoke {
         // the actual native renderer using frozen cosmetic sources, not extra
         // casts or changed gameplay capacity/cooldown rules.
         planVeilBudget();
+        planVeilLivePaths();
         action("finish lighting test without active handles",()->{
             com.huntersandgates.client.appearance.ClientPowerLights.set(false);
             mc.options.hideGui=false;
@@ -922,6 +924,152 @@ public final class RenderedClientSmoke {
         action("inspect native registry after all sources removed",()->veilProbe.recordBudget("removed",0));
         action("restore disposable Balanced lighting preference",()->
                 check(ClientVisualSettings.set(VisualQuality.BALANCED),"Cannot restore local quality"));
+    }
+
+    /**
+     * Advance the disposable frozen world by an exact number of native ticks.
+     * No tracked render fields are assigned artificially; real construct ticks
+     * calculate the firing interval and collision-clipped beam endpoint.
+     */
+    private static void stepLightingWorld(ServerPlayer p,int ticks){
+        if(ticks<1||ticks>80)throw new IllegalArgumentException("Invalid isolated lighting tick step");
+        try{
+            int result=p.server.getCommands().getDispatcher().execute("tick step "+ticks,
+                    p.createCommandSourceStack().withPermission(4).withSuppressedOutput());
+            check(result>0,"Could not advance the disposable frozen lighting world");
+        }catch(Exception error){throw new IllegalStateException(error);}
+    }
+
+    private PowerConstructEntity currentLightConstruct(){
+        if(mc.level==null||lightingSource==null)return null;
+        for(var entity:mc.level.entitiesForRendering())
+            if(entity instanceof PowerConstructEntity construct&&entity.getUUID().equals(lightingSource))return construct;
+        return null;
+    }
+
+    private PowerEffectEntity currentLightShortcut(){
+        if(mc.level==null)return null;
+        for(var entity:mc.level.entitiesForRendering())
+            if(entity instanceof PowerEffectEntity effect&&effect.style()==PowerEffectEntity.SHORTCUT
+                    &&effect.visualOwner().filter(playerId::equals).isPresent()
+                    &&effect.position().distanceToSqr(lightingDeparture)<.001
+                    &&effect.position().add(effect.end()).distanceToSqr(lightingArrival)<.001)return effect;
+        return null;
+    }
+
+    private void planVeilLivePaths(){
+        serverAction("spawn frozen source for real collision-clipped beam",p->{
+            AppearanceProfiles.change(p,old->SansAppearance.preset("crimson"));
+            var construct=PowerConstructEntity.create(p,PowerConstructEntity.BLASTER,
+                    new Vec3(2.6,82.2,-1.5),new Vec3(0,0,1),0,0);
+            check(p.serverLevel().addFreshEntity(construct),"Cannot add beam fixture source");
+            lightingSource=construct.getUUID();
+            // A later owner palette edit must not change a previously
+            // synchronized construct's actual beam illumination.
+            AppearanceProfiles.change(p,old->SansAppearance.CLASSIC);
+        });
+        waitFor("beam fixture has immutable Crimson charge",()->{
+            var construct=currentLightConstruct();
+            return construct!=null&&construct.visualAppearance().equals(SansAppearance.preset("crimson"))
+                    &&construct.visualAge()==0
+                    &&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==1;
+        });
+        action("inspect native charge point before firing",()->veilProbe.recordPath("beam-charge",
+                List.of(new VeilLightingProbe.ExpectedPoint(new Vec3(2.6,82.2,-1.5),0xFF4555,4f,.585f))));
+        serverAction("advance real blaster into firing interval",p->stepLightingWorld(p,26));
+        serverAwait("native server beam stops at chamber wall",p->{
+            var source=p.serverLevel().getEntity(lightingSource);
+            return source instanceof PowerConstructEntity construct&&construct.visualAge()==26
+                    &&Math.abs(construct.beamLength()-7.5)<.02;
+        });
+        waitFor("two native firing lights replace charge",()->{
+            var construct=currentLightConstruct();
+            return construct!=null&&construct.visualAge()==26&&Math.abs(construct.beamLength()-7.5)<.02
+                    &&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==2;
+        });
+        action("inspect two actual clipped Crimson firing lights",()->{
+            var source=currentLightConstruct();
+            check(source!=null&&source.visualAppearance().equals(SansAppearance.preset("crimson")),
+                    "Immutable firing palette changed");
+            veilProbe.recordPath("beam-firing",List.of(
+                    new VeilLightingProbe.ExpectedPoint(new Vec3(2.6,82.2,.375),0xFF152E,5f,.99f),
+                    new VeilLightingProbe.ExpectedPoint(new Vec3(2.6,82.2,4.125),0xFF152E,5f,.99f)));
+        });
+        serverAction("advance past natural blaster expiry",p->stepLightingWorld(p,8));
+        waitFor("natural beam expiry releases all path lights",()->
+                currentLightConstruct()==null&&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==0);
+        action("inspect renderer after natural beam expiry",()->veilProbe.recordPath("beam-expired",List.of()));
+
+        serverAction("perform validated native Shortcut in the chamber",p->{
+            resetPosition(p);
+            AppearanceProfiles.change(p,old->SansAppearance.preset("crimson"));
+            lightingDeparture=p.position().add(0,1,0);
+            check(PowerCombat.shortcut(p),"Native supported Shortcut fixture failed");
+            lightingArrival=p.position().add(0,1,0);
+            double distance=lightingDeparture.distanceTo(lightingArrival);
+            check(distance>1&&distance<=6&&lightingArrival.z<6,"Shortcut did not stop at supported chamber destination");
+            AppearanceProfiles.change(p,old->SansAppearance.CLASSIC);
+        });
+        waitFor("actual Shortcut endpoints and immutable soul color synchronize",()->{
+            var fx=currentLightShortcut();
+            return fx!=null&&fx.age()==0&&fx.soulArgb()==SansAppearance.preset("crimson").glowArgb(SansAppearance.Channel.SOUL)
+                    &&mc.player.position().add(0,1,0).distanceToSqr(lightingArrival)<.04;
+        });
+        serverAction("advance real Shortcut to peak soul fade",p->stepLightingWorld(p,8));
+        waitFor("two actual native Shortcut light handles",()->{
+            var fx=currentLightShortcut();
+            return fx!=null&&fx.age()==8&&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==2;
+        });
+        action("inspect both native Shortcut endpoint lights",()->{
+            float intensity=((SansAppearance.preset("crimson").glowArgb(SansAppearance.Channel.SOUL)>>>24)&255)/255f;
+            veilProbe.recordPath("shortcut-active",List.of(
+                    new VeilLightingProbe.ExpectedPoint(lightingDeparture,0xFD284D,3.5f,intensity),
+                    new VeilLightingProbe.ExpectedPoint(lightingArrival,0xFD284D,3.5f,intensity)));
+        });
+        serverAction("advance past natural Shortcut expiry",p->stepLightingWorld(p,9));
+        waitFor("natural Shortcut expiry releases endpoint lights",()->
+                currentLightShortcut()==null&&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==0);
+        action("inspect renderer after natural Shortcut expiry",()->veilProbe.recordPath("shortcut-expired",List.of()));
+
+        serverAction("spawn genuine moving bone with Crimson glow",p->{
+            resetPosition(p);
+            AppearanceProfiles.change(p,old->SansAppearance.preset("crimson"));
+            var construct=PowerConstructEntity.create(p,PowerConstructEntity.BONE,
+                    new Vec3(-2.5,82.2,-1.5),new Vec3(0,0,1),0,0);
+            check(p.serverLevel().addFreshEntity(construct),"Cannot add moving bone fixture");
+            lightingSource=construct.getUUID();
+        });
+        waitFor("bone source synchronized before movement",()->currentLightConstruct()!=null
+                &&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==1);
+        action("inspect original native bone light",()->veilProbe.recordPath("bone-start",
+                List.of(new VeilLightingProbe.ExpectedPoint(new Vec3(-2.5,82.2,-1.5),0xFF354A,2.5f,.36f))));
+        serverAction("advance real bone flight",p->stepLightingWorld(p,2));
+        waitFor("moving bone reaches its second simulation tick",()->{
+            var bone=currentLightConstruct();
+            return bone!=null&&bone.visualAge()==2&&bone.getZ()>0
+                    &&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==1;
+        });
+        action("inspect native light follows moved bone",()->veilProbe.recordPath("bone-moved",
+                List.of(new VeilLightingProbe.ExpectedPoint(currentLightConstruct().position(),0xFF354A,2.5f,.36f))));
+        serverAction("advance bone into chamber wall",p->stepLightingWorld(p,12));
+        waitFor("natural bone collision releases light",()->currentLightConstruct()==null
+                &&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==0);
+        action("inspect renderer after natural bone removal",()->veilProbe.recordPath("bone-expired",List.of()));
+        serverAction("spawn black non-emissive bone snapshot",p->{
+            AppearanceProfiles.change(p,old->SansAppearance.preset("crimson").withColor(SansAppearance.Channel.BONE_GLOW,0));
+            var construct=PowerConstructEntity.create(p,PowerConstructEntity.BONE,
+                    new Vec3(-2.5,82.2,-1.5),new Vec3(0,0,1),0,0);
+            check(p.serverLevel().addFreshEntity(construct),"Cannot add black-glow fixture");
+            lightingSource=construct.getUUID();
+            AppearanceProfiles.change(p,old->SansAppearance.preset("crimson"));
+        });
+        waitFor("black bone snapshot is actually synchronized",()->{
+            var bone=currentLightConstruct();
+            return bone!=null&&bone.visualAppearance().rgb(SansAppearance.Channel.BONE_GLOW)==0;
+        });
+        waitTicks("allow native light reconciliation for black source",4);
+        action("black glow allocates no native point light",()->veilProbe.recordPath("black-bone",List.of()));
+        serverAction("remove final black fixture source",RenderedClientSmoke::clearConstructs);
     }
 
     private void prepareFamily(PowerFamily family) {
@@ -1643,6 +1791,7 @@ public final class RenderedClientSmoke {
                 evidence.put("veil_environment",veilProbe.environment());
                 evidence.put("veil_wall_samples",veilProbe.samples());
                 evidence.put("veil_budget_receipts",veilProbe.budgetReceipts());
+                evidence.put("veil_path_receipts",veilProbe.pathReceipts());
             }else evidence.put("shader_environment",shaderEnvironment.environment());
             evidence.put("shader_checkpoints",shaderEnvironment.checkpoints());
             evidence.put("shader_toggle_checkpoints",shaderEnvironment.toggleCheckpoints());

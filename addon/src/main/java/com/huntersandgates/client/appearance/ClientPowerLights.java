@@ -32,6 +32,9 @@ public final class ClientPowerLights {
     private static ClientLevel level;
     private static Object renderer;
     private static final Map<Key,VeilPowerLightBackend.Owned> handles=new HashMap<>();
+    // Avoid dirtying unchanged native light buffers on every client tick.
+    // Moving sources, fades, new palettes and recreated handles still update.
+    private static final Map<Key,Light> submitted=new HashMap<>();
     private ClientPowerLights(){}
 
     /** Read-only diagnostic for the currently bound native backend. */
@@ -88,7 +91,7 @@ public final class ClientPowerLights {
             while(iterator.hasNext()){
                 var entry=iterator.next();
                 if(!keys.contains(entry.getKey())||!backend.isValid(entry.getValue())){
-                    backend.release(entry.getValue());iterator.remove();
+                    backend.release(entry.getValue());submitted.remove(entry.getKey());iterator.remove();
                 }
             }
             for(var value:wanted){
@@ -97,7 +100,11 @@ public final class ClientPowerLights {
                     handle=backend.create(current,value);
                     if(!backend.isValid(handle)){backend.release(handle);throw new IllegalStateException("Veil returned an invalid light handle");}
                     handles.put(value.key(),handle);
-                }else backend.update(handle,value);
+                    submitted.put(value.key(),value);
+                }else if(!value.equals(submitted.get(value.key()))){
+                    backend.update(handle,value);
+                    submitted.put(value.key(),value);
+                }
             }
         }catch(ReflectiveOperationException|LinkageError|RuntimeException error){
             LogUtils.getLogger().warn("Hunters & Gates: disabling optional light backend",error);
@@ -148,6 +155,7 @@ public final class ClientPowerLights {
             }
         }
         handles.clear();
+        submitted.clear();
     }
     private static void clear(){clearHandles();level=null;renderer=null;}
 }

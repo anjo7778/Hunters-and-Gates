@@ -491,6 +491,22 @@
       "source_commit": "5a711dfdc278bba1bcc5bdda1375504e59256994",
       "sha256": "a7a0ebf7f38eda72702c4e92b442434b787fd66c4c7a9dec404810cd7af55878",
       "purpose": "Unknown-state indicator"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/gate/eclipse.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/gate/eclipse.png",
+      "provenance": "Original procedural Omega gate mask created for the V5 visual development track; no third-party artwork.",
+      "source_commit": "001b8061a84419683ad1a1117be78f25572d9033",
+      "sha256": "bdf9c5dd8ac7703d05def43cbf6c66017d5d299237577eff7aca5ee427d68725",
+      "purpose": "Opaque dimensional eclipse interior"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/gate/omega.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/gate/omega.png",
+      "provenance": "Original procedural Omega gate mask created for the V5 visual development track; no third-party artwork.",
+      "source_commit": "001b8061a84419683ad1a1117be78f25572d9033",
+      "sha256": "4f52ae759c6ffbf9806e007f7c2429807a4029b9e10544aa8a63635c2e571e28",
+      "purpose": "Dedicated Omega rank glyph"
     }
   ]
 }

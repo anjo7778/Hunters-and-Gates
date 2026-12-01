@@ -247,3 +247,35 @@ managed nine-pack index or a release. A combined native pass is pending;
 previous separate green receipts do not prove this exact tree. Player
 Epic Fight patched armor, WoM custom weapons, combined active shader
 equipment rendering and human acceptance remain separate.
+
+## Epic Fight skinned armor candidate
+
+The combined four-pack source 1c97c7b0 passed native and static
+verification in run 46700454539. This isolated branch adds the
+optional native Epic Fight WearableItemLayer bridge. It uses the
+existing skinned mesh, live armature and pose matrices in the same
+render call as the ordinary material layer. Only the twelve exact
+vanilla equipment IDs and their known vanilla-model baked meshes
+qualify. The bridge excludes a custom animmodels resource, a
+substituted armor model, unknown preexisting mesh cache entries,
+invisible entities and non-visible passes. A weak bounded cache
+records mesh identities as observed during native baking, and no
+mesh is mutated or owned by this addon.
+
+The common armor overlay budget and exact base/mask resource owner
+checks still apply. Low disables glow. A distance check prevents the
+offscreen armor visibility bake from being mistaken for a visible
+native draw. The original native mesh draw, trims, glint, part
+visibility and attack animations are not replaced.
+
+Native acceptance equips actual full netherite armor on the local
+Epic Fight player, verifies all four animated base/glow calls with
+both mask addresses, records a changed joint-pose signature during
+the real SWORD_AUTO1 moving trail capture, tests Low and resource
+opt-out while the animated base layers remain present, restores the
+original four armor stacks, hand stack and day time, and retains all
+existing combined equipment and restoration checks. The new source
+is not yet verified. Slim and wide skin-specific appearance,
+first-person armor, other player renderers and active shader
+combinations require further dedicated visual checks. No release or
+managed profile is changed.

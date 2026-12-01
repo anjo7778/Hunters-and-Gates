@@ -116,6 +116,7 @@ public final class RenderedClientSmoke {
     private final CityResourceSmoke cityPacks=new CityResourceSmoke(mc);
     private final EquipmentResourceSmoke equipmentPilot=new EquipmentResourceSmoke(mc);
     private final NativeEpicTrailSmoke epicTrails=new NativeEpicTrailSmoke(mc);
+    private final AnimatedArmorSmoke animatedArmor=new AnimatedArmorSmoke(mc);
     private int nextTrailAttack;
     private final ShaderSmokeEnvironment shaderEnvironment=new ShaderSmokeEnvironment();
     private final VeilLightingProbe veilProbe=new VeilLightingProbe();
@@ -1270,9 +1271,20 @@ public final class RenderedClientSmoke {
 
     /** Real native entity/renderer fixture; never activates a gate or finalizes a natural spawn. */
     private void planEpicTrails(){
-        serverAction("equip actual native crimson sword on local hunter",epicTrails::equip);
-        waitFor("native sword synchronized",epicTrails::equipped);
+        serverAction("equip actual native crimson sword and complete netherite armor on local hunter",p->{epicTrails.equip(p);animatedArmor.equip(p);});
+        waitFor("native sword and armor synchronized",()->epicTrails.equipped()&&animatedArmor.equipped());
         action("arm actual Epic Fight attack animation observer",epicTrails::arm);
+        waitFor("night synchronized for animated armor",()->mc.level!=null&&mc.level.getDayTime()%24000>=17990);
+        waitTicks("settle local animated armor at night",40);
+        waitFor("actual local skinned armor layers submit four glow masks",animatedArmor::active);
+        action("record actual native Epic Fight idle armor pose",animatedArmor::recordIdle);
+        screenshot("epic_armor_idle_high",-1);
+        action("select Low while Epic Fight armor is visible",animatedArmor::low);
+        waitFor("Low preserves actual skinned armor but suppresses optional masks",animatedArmor::absent);
+        action("record animated armor Low quality refusal",animatedArmor::recordLow);
+        screenshot("epic_armor_idle_low",-1);
+        action("restore High skinned armor glow",animatedArmor::high);
+        waitFor("actual Epic Fight skinned glow resumes",animatedArmor::active);
         waitTicks("ensure idle native sword is not drawing custom trails",10);
         action("idle native trail remains absent",()->check(epicTrails.quiet(),"Idle weapon drew native trail"));
         action("request native animated crimson trail screenshot",()->{
@@ -1285,16 +1297,23 @@ public final class RenderedClientSmoke {
         });
         waitTicks("let actual attack trail finish naturally",60);
         action("native attack particle stops submitting after completion",()->check(epicTrails.quiet(),"Trail did not expire"));
-        action("restore prior Epic Fight mode and camera",epicTrails::finish);
-        serverAction("restore original held equipment and fixture position",p->{epicTrails.restoreHand(p);resetPosition(p);});
-        action("restore fixed equipped fixture view after actual native attack",()->{
-            mc.options.setCameraType(CameraType.FIRST_PERSON);mc.options.hideGui=true;
-        });
-        waitFor("equipped fixture viewpoint restored",equipmentPilot::visible);
+        serverAction("restore original held weapon and fixture position; retain armor for opt-out",p->{epicTrails.restoreHand(p);resetPosition(p);});
         action("disable all three combined effect packs while retaining base art",epicTrails::disable);
         waitFor("native combined effects opt-out reload",epicTrails::reloadComplete);
         action("verify original native skins and resource selection restored",epicTrails::verifyRestored);
         action("verify both equipment glow packs restored",equipmentPilot::verifyCombinedRestored);
+        waitFor("pack opt-out preserves actual animated armor but suppresses optional masks",animatedArmor::absent);
+        action("record actual animated armor resource opt-out",animatedArmor::recordOptOut);
+        screenshot("epic_armor_optout",-1);
+        action("restore prior Epic Fight mode and camera",epicTrails::finish);
+        serverAction("restore original four armor stacks and daytime",animatedArmor::restore);
+        waitFor("original armor synchronized",animatedArmor::restored);
+        waitFor("original daylight synchronized",()->mc.level!=null&&mc.level.getDayTime()%24000<6100);
+        waitTicks("settle restored native daylight",40);
+        action("restore fixed equipped fixture view after actual native attack",()->{
+            mc.options.setCameraType(CameraType.FIRST_PERSON);mc.options.hideGui=true;
+        });
+        waitFor("equipped fixture viewpoint restored",equipmentPilot::visible);
         waitFor("combined opt-out stops native armor glow",equipmentPilot::glowAbsent);
         action("record combined opt-out and restore prior visual quality",equipmentPilot::recordCombinedRestored);
     }
@@ -2076,8 +2095,10 @@ public final class RenderedClientSmoke {
 
     private void frameRendered(RenderFrameEvent.Post event) {
         if (finished || captureName == null || mc.level == null || mc.getOverlay()!=null || worldFrames < captureAfterFrames) return;
-        if(captureName.equals("epic_trail_crimson")&&!NativeEpicTrailSmoke.visibleFrame())return;
-        if(captureName.equals("epic_trail_crimson"))epicTrails.recordFrame();
+        if(captureName.equals("epic_trail_crimson")&&(!NativeEpicTrailSmoke.visibleFrame()||!animatedArmor.attackReady()))return;
+        if(captureName.equals("epic_trail_crimson")){epicTrails.recordFrame();animatedArmor.recordAttack();}
+        if(captureName.equals("epic_armor_idle_high")&&!animatedArmor.active())return;
+        if((captureName.equals("epic_armor_idle_low")||captureName.equals("epic_armor_optout"))&&!animatedArmor.absent())return;
         boolean appearanceCapture = captureName.equals("appearance_studio");
         boolean inspectionCapture=captureName.equals("gate_inspection")||captureName.equals("gate_inspection_break");
         boolean equipmentCapture=captureName.startsWith("equipment_preview_");
@@ -2432,6 +2453,7 @@ public final class RenderedClientSmoke {
             evidence.put("city_resource_packs",cityPacks.evidence());
             evidence.put("equipment_pilot",equipmentPilot.evidence());
             evidence.put("epic_trail_pilot",epicTrails.evidence());
+            evidence.put("epic_animated_armor",animatedArmor.evidence());
             evidence.put("native_sls_icons",nativeSlsIcons);
             evidence.put("native_sls_window",nativeSlsWindowEvidence);
             evidence.put("icon_visible_cells",iconCellEvidence);

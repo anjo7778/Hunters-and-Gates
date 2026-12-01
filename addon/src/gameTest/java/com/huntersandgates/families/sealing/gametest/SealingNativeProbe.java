@@ -18,7 +18,17 @@ public final class SealingNativeProbe implements FamilyGameTestProbe {
         duels.put(context.actor(), new SealDuelFixture(context));
     }
     public void beforeCast(Context context) {
-        if (duel(context.ability())) duels.get(context.actor()).finalGeometry();
+        if (duel(context.ability())) {
+            var source = duels.get(context.actor()); source.finalGeometry();
+            if (context.ability().id().equals("sealing_counter_sigil")) {
+                var reads = context.helper().getLevel().getEntitiesOfClass(SealReadingController.class,
+                        context.actor().getBoundingBox().inflate(12), r -> r.ownedBy(context.actor()));
+                context.helper().assertTrue(reads.size() == 1 && reads.getFirst().readyFor(context.actor()),
+                        "A real reading survives native readiness without resetting its source: count=" + reads.size()
+                                + " source_removed=" + source.array.isRemoved() + " source_live=" + source.array.hasLiveExpression()
+                                + (reads.isEmpty() ? "" : " read_age=" + reads.getFirst().controllerAge()));
+            }
+        }
     }
     public List<Prerequisite> prerequisites(PowerCatalog.Ability ability) {
         return ability.id().equals("sealing_counter_sigil") ? List.of(new Prerequisite("sealing_seal_reading", 30)) : List.of();

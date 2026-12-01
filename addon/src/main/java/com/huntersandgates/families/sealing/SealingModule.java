@@ -74,9 +74,9 @@ public final class SealingModule implements FamilyModule {
     }
     public static final class ReadingHandler implements Handler {
         public Set<String> parameters() { return Set.of("duration_ticks", "range"); }
-        public Limits limits() { return new Limits(1, 1, 100, 12); }
+        public Limits limits() { return new Limits(1, 1, 180, 12); }
         public void validate(PowerCatalog.Step step) {
-            if (step.number("duration_ticks", 0) != 100 || step.number("range", 0) != 12)
+            if (step.number("duration_ticks", 0) != 180 || step.number("range", 0) != 12)
                 throw new IllegalArgumentException("A seal reading has a fixed finite observation window");
         }
         public boolean execute(FamilyExecution execution) {

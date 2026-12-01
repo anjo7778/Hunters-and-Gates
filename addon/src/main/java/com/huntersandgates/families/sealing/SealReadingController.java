@@ -31,9 +31,11 @@ public final class SealReadingController extends LeasedFamilyController {
     }
     public SealArrayController observedArray() { return observed; }
     public LivingEntity observedCaster() { return observed == null ? null : observed.sourceCaster(); }
+    private boolean sourceVisibleTo(LivingEntity actor) {
+        return ownedBy(actor) && leaseValid() && observed != null && !observed.isRemoved() && observed.readableBy(actor);
+    }
     public boolean readyFor(LivingEntity actor) {
-        return ownedBy(actor) && leaseValid() && observed != null && !observed.isRemoved() && observed.readableBy(actor)
-                && (!(actor instanceof HunterEntity hunter) || hunter.getTarget() == observed.sourceCaster());
+        return sourceVisibleTo(actor) && (!(actor instanceof HunterEntity hunter) || hunter.getTarget() == observed.sourceCaster());
     }
     public boolean counter(FamilyExecution execution) {
         if (!execution.valid() || !execution.family().equals("sealing")
@@ -45,6 +47,8 @@ public final class SealReadingController extends LeasedFamilyController {
         return true;
     }
     protected void serverTick(FamilyExecution execution, int age) {
-        if (age % 5 == 0 && !readyFor(execution.actor())) discard();
+        // Looking at another threat does not erase knowledge; admission still
+        // requires the NPC's current native target to match the observed caster.
+        if (age % 5 == 0 && !sourceVisibleTo(execution.actor())) discard();
     }
 }

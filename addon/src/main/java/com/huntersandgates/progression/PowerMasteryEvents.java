@@ -109,7 +109,7 @@ public final class PowerMasteryEvents {
     }
     private static long clock(LivingEntity actor){return actor.getServer().overworld().getGameTime();}
     private static boolean temporary(LivingEntity target){
-        return target.getPersistentData().contains("huntersgates_summoner")||target.getPersistentData().getBoolean("huntersgates_mastery_farm");
+        return target instanceof com.huntersandgates.entity.PowerDecoyEntity||target.getPersistentData().contains("huntersgates_summoner")||target.getPersistentData().getBoolean("huntersgates_mastery_farm");
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event){ENCOUNTERS.clear();WOUNDS.clear();}
 }

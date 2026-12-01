@@ -18,6 +18,7 @@ final class VeilLightingProbe {
     static boolean requested(){return Boolean.getBoolean("huntersgates.veilLightingSmoke");}
     private final Map<String,Map<String,Object>> samples=new LinkedHashMap<>();
     private Map<String,Object> environment=Map.of();
+    private final Map<String,Map<String,Object>> budgets=new LinkedHashMap<>();
 
     void verifyEnvironment(){
         check(requested()&&ModList.get().isLoaded("veil"),"Veil test did not load Veil");
@@ -91,6 +92,79 @@ final class VeilLightingProbe {
     private static double value(Map<String,Object> data,String region,String key){
         return ((Number)((Map<?,?>)data.get(region)).get(key)).doubleValue();
     }
+    static net.minecraft.world.phys.Vec3 budgetPosition(int index){
+        if(index<0||index>=26)throw new IllegalArgumentException("Invalid lighting fixture source");
+        return new net.minecraft.world.phys.Vec3(-4.5+(index%6)*1.8,82.2,1.25+(index/6)*.95);
+    }
+    private static int sourceAt(double x,double y,double z){
+        for(int i=0;i<26;i++){
+            var p=budgetPosition(i);
+            if(Math.abs(x-p.x)<.003&&Math.abs(y-p.y)<.003&&Math.abs(z-p.z)<.003)return i;
+        }
+        return -1;
+    }
+    private static int expectedColor(int source){return source%2==0?0xFF4555:0x355DFF;}
+
+    boolean budgetSourcesReady(net.minecraft.client.multiplayer.ClientLevel level){
+        if(level==null)return false;
+        var seen=new java.util.HashSet<Integer>();
+        for(var entity:level.entitiesForRendering()){
+            if(!(entity instanceof com.huntersandgates.entity.PowerConstructEntity construct)
+                    ||construct.kind()!=com.huntersandgates.entity.PowerConstructEntity.BLASTER)continue;
+            int id=sourceAt(construct.getX(),construct.getY(),construct.getZ());
+            if(id<0||!seen.add(id)||construct.visualAge()>=construct.visualChargeTicks()
+                    ||construct.visualAppearance().rgb(com.huntersandgates.appearance.SansAppearance.Channel.CHARGE)!=expectedColor(id))
+                return false;
+        }
+        return seen.size()==26;
+    }
+
+    /** Inspect the actual native renderer registry, not only our owned map. */
+    void recordBudget(String stage,int expected){
+        try{
+            String root="foundry.veil.api.client.render.";
+            var system=Class.forName(root+"VeilRenderSystem");
+            var rendererClass=Class.forName(root+"VeilRenderer");
+            var nativeRenderer=Class.forName(root+"light.renderer.LightRenderer");
+            var lightTypeRenderer=Class.forName(root+"light.renderer.LightTypeRenderer");
+            var handleType=Class.forName(root+"light.renderer.LightRenderHandle");
+            var pointType=Class.forName(root+"light.data.PointLightData");
+            var colorType=Class.forName("foundry.veil.api.client.color.Colorc");
+            Object renderer=rendererClass.getMethod("getLightRenderer").invoke(system.getMethod("renderer").invoke(null));
+            var renderers=(Map<?,?>)nativeRenderer.getMethod("getRenderers").invoke(renderer);
+            var seen=new java.util.HashSet<Integer>();
+            int red=0,blue=0;
+            for(Object type:renderers.values()){
+                var handles=(java.util.Collection<?>)lightTypeRenderer.getMethod("getLights").invoke(type);
+                for(Object handle:handles){
+                    if(!Boolean.TRUE.equals(handleType.getMethod("isValid").invoke(handle)))continue;
+                    Object data=handleType.getMethod("getLightData").invoke(handle);
+                    if(!pointType.isInstance(data))continue;
+                    var position=(org.joml.Vector3dc)pointType.getMethod("getPosition").invoke(data);
+                    int source=sourceAt(position.x(),position.y(),position.z());
+                    if(source<0)continue; // unrelated native point lights are not ours
+                    check(seen.add(source),"Duplicate native handle for fixture source "+source);
+                    Object color=pointType.getMethod("getColor").invoke(data);
+                    int r=Math.round(((Number)colorType.getMethod("red").invoke(color)).floatValue()*255);
+                    int g=Math.round(((Number)colorType.getMethod("green").invoke(color)).floatValue()*255);
+                    int b=Math.round(((Number)colorType.getMethod("blue").invoke(color)).floatValue()*255);
+                    int rgb=r<<16|g<<8|b;
+                    check(rgb==expectedColor(source),"Native light color did not match immutable source palette");
+                    check(Boolean.TRUE.equals(pointType.getMethod("isOcclusionEnabled").invoke(data)),
+                            "Owned point light lost occlusion");
+                    if(source%2==0)red++;else blue++;
+                }
+            }
+            int owned=ClientPowerLights.validHandleCount();
+            check(owned==expected&&seen.size()==expected,"Owned and native light budgets differ: "+owned+"/"+seen.size());
+            check(expected==0||(red>0&&blue>0),"Crowded budget lost one independent palette");
+            var receipt=Map.<String,Object>of("owned_handles",owned,"native_handles",seen.size(),
+                    "red_sources",red,"blue_sources",blue,"occlusion_enabled",true);
+            budgets.put(stage,receipt);
+            com.mojang.logging.LogUtils.getLogger().info("Native Veil budget {}: {}",stage,receipt);
+        }catch(Exception error){throw new IllegalStateException("Cannot verify actual native lighting registry at "+stage,error);}
+    }
+    Map<String,Map<String,Object>> budgetReceipts(){return Map.copyOf(budgets);}
     Map<String,Object> environment(){return environment;}
     Map<String,Map<String,Object>> samples(){return Map.copyOf(samples);}
     private static void check(boolean ok,String message){if(!ok)throw new IllegalStateException(message);}

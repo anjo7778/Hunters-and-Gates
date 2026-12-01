@@ -53,3 +53,22 @@ frame hashes, ordering and complete lifecycle are checked separately.
 This is a new experiment; native success is pending. Beam/Shortcut multi-
 light tests, occlusion stress, quality transitions and actual hardware
 testing remain separate milestones.
+
+## Successful surface-light verification and crowded-source follow-up
+
+Native Veil-only run 46655717276 at 10b41a85 passed 32 checks and three
+actual frame captures. The nearby stone wall's mean red channel increased
+20.2254, the floor increased 24.9868, the far-wall control was unchanged,
+and the light-off restoration and source-removal checks passed. The tested
+source is a real synchronized Crimson charging construct. This certifies
+that isolated Veil lighting path, not Iris coexistence or all power families.
+
+The next disposable fixture spawns 26 frozen cosmetic charging sources,
+with independently snapshotted Crimson and custom blue palettes. This is
+not an alteration to gameplay's cast cap. It verifies 4/12/24/4/0/12/0
+actual native handles through quality changes and final source removal,
+inspecting Veil's light registry directly for the expected immutable RGB
+and position, duplicate handles and occlusion flags. The framebuffer
+comparison remains mandatory. The crowded-source verification is pending
+until the new run completes; performance, beam/Shortcut lighting and
+shader coexistence remain separate.

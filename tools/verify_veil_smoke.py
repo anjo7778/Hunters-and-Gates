@@ -23,9 +23,24 @@ def verify(evidence,source):
         raise ValueError("Incorrect actual native lighting runtime")
     required={"actual Crimson charging construct synchronized","actual native point light handle allocated",
               "native owned light handle released","verify colored stone surface and unchanged Minecraft block light",
-              "native light reallocated","source removal releases native handle","clean singleplayer shutdown"}
+              "native light reallocated","source removal releases native handle","clean singleplayer shutdown",
+              "all 26 distinct palette snapshots synchronize","all budget handles released on source removal",
+              "inspect native registry after all sources removed"}
     if not required.issubset(result.get("checks",[])):
         raise ValueError("Incomplete native lighting lifecycle checks")
+    budgets=result.get("veil_budget_receipts",{})
+    expected_budgets={"budget-0-balanced":4,"budget-1-high":12,"budget-2-cinematic":24,
+                      "budget-3-balanced":4,"budget-4-low":0,"budget-5-high":12,"removed":0}
+    if set(budgets)!=set(expected_budgets):
+        raise ValueError("Missing native quality-transition receipts")
+    for stage,count in expected_budgets.items():
+        actual=budgets[stage]
+        red,blue=actual.get("red_sources"),actual.get("blue_sources")
+        if (actual.get("owned_handles")!=count or actual.get("native_handles")!=count
+                or actual.get("occlusion_enabled") is not True
+                or type(red) is not int or type(blue) is not int or min(red,blue)<0
+                or red+blue!=count or (count>0 and min(red,blue)==0)):
+            raise ValueError("Native light budget or palette mismatch: "+stage)
     names=("veil_light_off","veil_light_on","veil_light_restored")
     samples=result.get("veil_wall_samples",{})
     frames=result.get("screenshots",{})

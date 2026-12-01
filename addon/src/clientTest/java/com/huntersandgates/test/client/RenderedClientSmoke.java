@@ -876,6 +876,10 @@ public final class RenderedClientSmoke {
         });
         waitFor("source removal releases native handle",()->
                 com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==0);
+        // The first real stone-light comparison passed independently. Stress
+        // the actual native renderer using frozen cosmetic sources, not extra
+        // casts or changed gameplay capacity/cooldown rules.
+        planVeilBudget();
         action("finish lighting test without active handles",()->{
             com.huntersandgates.client.appearance.ClientPowerLights.set(false);
             mc.options.hideGui=false;
@@ -886,6 +890,38 @@ public final class RenderedClientSmoke {
             catch(Exception error){throw new IllegalStateException(error);}
         });
         action("clean singleplayer shutdown",this::disconnectTestWorld);
+    }
+
+    private void planVeilBudget(){
+        serverAction("spawn 26 independent frozen red and blue light sources",p->{
+            for(int i=0;i<26;i++){
+                var palette=i%2==0?SansAppearance.preset("crimson"):
+                        SansAppearance.CLASSIC.withColor(SansAppearance.Channel.CHARGE,0x355DFF);
+                AppearanceProfiles.change(p,old->palette);
+                var construct=PowerConstructEntity.create(p,PowerConstructEntity.BLASTER,
+                        VeilLightingProbe.budgetPosition(i),new Vec3(0,0,1),0,i);
+                check(p.serverLevel().addFreshEntity(construct),"Could not add disposable lighting source "+i);
+            }
+            AppearanceProfiles.change(p,old->SansAppearance.preset("crimson"));
+        });
+        waitFor("all 26 distinct palette snapshots synchronize",()->veilProbe.budgetSourcesReady(mc.level));
+        var qualities=new VisualQuality[]{VisualQuality.BALANCED,VisualQuality.HIGH,VisualQuality.CINEMATIC,
+                VisualQuality.BALANCED,VisualQuality.LOW,VisualQuality.HIGH};
+        for(int sequence=0;sequence<qualities.length;sequence++){
+            var quality=qualities[sequence];
+            String stage="budget-"+sequence+"-"+quality.id();
+            int expected=com.huntersandgates.appearance.PowerLightBudget.limit(quality);
+            action("select "+stage,()->check(ClientVisualSettings.set(quality),"Cannot save fixture quality"));
+            waitFor("allocate "+expected+" native handles for "+stage,()->
+                    com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==expected);
+            action("inspect actual renderer registry for "+stage,()->veilProbe.recordBudget(stage,expected));
+        }
+        serverAction("remove all 26 disposable sources",RenderedClientSmoke::clearConstructs);
+        waitFor("all budget handles released on source removal",()->
+                com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==0);
+        action("inspect native registry after all sources removed",()->veilProbe.recordBudget("removed",0));
+        action("restore disposable Balanced lighting preference",()->
+                check(ClientVisualSettings.set(VisualQuality.BALANCED),"Cannot restore local quality"));
     }
 
     private void prepareFamily(PowerFamily family) {
@@ -1606,6 +1642,7 @@ public final class RenderedClientSmoke {
             if(VeilLightingProbe.requested()){
                 evidence.put("veil_environment",veilProbe.environment());
                 evidence.put("veil_wall_samples",veilProbe.samples());
+                evidence.put("veil_budget_receipts",veilProbe.budgetReceipts());
             }else evidence.put("shader_environment",shaderEnvironment.environment());
             evidence.put("shader_checkpoints",shaderEnvironment.checkpoints());
             evidence.put("shader_toggle_checkpoints",shaderEnvironment.toggleCheckpoints());

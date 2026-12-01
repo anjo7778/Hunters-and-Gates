@@ -482,12 +482,21 @@ public final class PowerSettingsScreen extends Screen {
         line(g, info.name(), x + 40, y + 10, w - 49, TEXT);
         line(g, wordsCategory(info.category()), x + 40, y + 23, w - 49, MUTED);
         g.fill(x + 9, y + 39, x + w - 9, y + 40, EDGE);
-        line(g, availability(rule.availability()), x + 9, y + 45, w - 18, BLUE);
         MasteryRule mastery = draft.npcMasteryFor(info.id());
-        line(g, words(mastery.mode()) + (rule.npcMastery() == null ? " (world)" : " (override)"), x + 9, y + 56, w - 18, TEXT);
-        line(g, "Known holders: " + holders.getOrDefault(info.id(), 0), x + 9, y + 67, w - 18, MUTED);
-        line(g, "Player " + percentage(probabilities(false).getOrDefault(info.id(), 0.0))
-                + " / NPC " + percentage(probabilities(true).getOrDefault(info.id(), 0.0)), x + 9, y + 78, w - 18, MUTED);
+        if(page==Page.MASTERY){
+            line(g,"EFFECTIVE NPC POLICY",x+9,y+45,w-18,BLUE);
+            line(g,info.implemented()&&info.npcUse()?words(mastery.mode()):"NPC kit unavailable",x+9,y+56,w-18,TEXT);
+            if(info.implemented()&&info.npcUse()){
+                line(g,MasteryPresentation.limit(mastery),x+9,y+67,w-18,MasteryPresentation.color(mastery));
+                line(g,rule.npcMastery()==null?"Inherited from world":"Family override",x+9,y+78,w-18,MUTED);
+            }
+        }else{
+            line(g, availability(rule.availability()), x + 9, y + 45, w - 18, BLUE);
+            line(g, words(mastery.mode()) + (rule.npcMastery() == null ? " (world)" : " (override)"), x + 9, y + 56, w - 18, TEXT);
+            line(g, "Known holders: " + holders.getOrDefault(info.id(), 0), x + 9, y + 67, w - 18, MUTED);
+            line(g, "Player " + percentage(probabilities(false).getOrDefault(info.id(), 0.0))
+                    + " / NPC " + percentage(probabilities(true).getOrDefault(info.id(), 0.0)), x + 9, y + 78, w - 18, MUTED);
+        }
         if (layout.bottom - y >= 214) wrapped(g, !info.implemented() ? "Planned: not editable."
                 : rule.availability() == Availability.PLAYER_EXCLUSIVE ? "NPC acquisition blocked."
                 : rule.availability() == Availability.DISABLED ? "New acquisition disabled."
@@ -771,7 +780,8 @@ public final class PowerSettingsScreen extends Screen {
     private final class RuleList extends ContainerObjectSelectionList<RuleRow> {
         RuleList(int width, int height, int top) {
             super(Minecraft.getInstance(), width, height, top,
-                    page==Page.AWAKENING?AwakeningPresentation.itemHeight(layout.dense):(layout.dense?42:58));
+                    page==Page.AWAKENING?AwakeningPresentation.itemHeight(layout.dense)
+                            :page==Page.MASTERY?MasteryPresentation.itemHeight(layout.dense):(layout.dense?42:58));
             centerListVertically = false;
         }
         @Override protected void renderListBackground(GuiGraphics g) {
@@ -1030,6 +1040,30 @@ public final class PowerSettingsScreen extends Screen {
                     anchor -> pickMastery(info, anchor, true), edit && rule != null && rule.mode() == MasteryMode.RESTRICTED);
         }
         private MasteryRule current() { return info == null ? draft.npcMastery() : draft.family(info.id()).npcMastery(); }
+        @Override void renderDetails(GuiGraphics g,int left,int top,int rowWidth){
+            if(info!=null&&(!info.implemented()||!info.npcUse())){
+                super.renderDetails(g,left,top,rowWidth);
+                return;
+            }
+            MasteryRule effective=info==null?draft.npcMastery():draft.npcMasteryFor(info.id());
+            int x=left+5,w=rowWidth-10,y=top+MasteryPresentation.captionY(layout.dense);
+            String source=info==null?"WORLD POLICY":current()==null?"INHERITED":"FAMILY OVERRIDE";
+            int color=MasteryPresentation.color(effective);
+            line(g,source+" • "+MasteryPresentation.limit(effective),x,y,w,color);
+            int stripY=top+MasteryPresentation.stripY(layout.dense);
+            PowerMastery[] stages=PowerMastery.values();
+            int gap=3,span=w+gap;
+            for(int i=0;i<stages.length;i++){
+                int sx=x+i*span/stages.length,sw=x+(i+1)*span/stages.length-gap-sx;
+                int state=MasteryPresentation.stageState(effective,stages[i]);
+                int edge=state==1?color:CivicStyle.EDGE;
+                int fill=state==1?CivicStyle.SELECTED:state<0?CivicStyle.DISABLED:CivicStyle.HEADER;
+                CivicTheme.surface(g,sx,stripY,sw,15,fill,edge);
+                String label=stages[i].displayName();
+                if(font.width(label)>sw-6)label=MasteryPresentation.shortName(stages[i]);
+                CivicTheme.line(g,font,label,sx+3,stripY+4,sw-6,state==1?TEXT:MUTED);
+            }
+        }
         @Override String detail() {
             if (info != null && !info.implemented()) return "Planned family — no NPC ability kit to configure yet.";
             if (info != null && !info.npcUse()) return "NPC use is not implemented for this family.";

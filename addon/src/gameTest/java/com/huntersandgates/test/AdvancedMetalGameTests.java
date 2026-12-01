@@ -17,7 +17,7 @@ public final class AdvancedMetalGameTests {
     public static void specialtiesRegisterAndUseDistinctMaterials(GameTestHelper helper) {
         var heavy=AdvancedMetalContent.ADAMANTITE;
         var rune=AdvancedMetalContent.ORICHALCUM;
-        for(var family:java.util.List.of(heavy,rune)){
+        for(var family:java.util.List.of(heavy,rune,AdvancedMetalContent.AETHERIUM,AdvancedMetalContent.ABYSSIUM,AdvancedMetalContent.ASTRALITE)){
             var id=BuiltInRegistries.BLOCK.getKey(family.ore().get()).getPath();
             helper.assertTrue(family.oreItem().get().getBlock()==family.ore().get(),"Correct ore block item");
             helper.assertTrue(family.weapon().get().getTier().getRepairIngredient().test(new ItemStack(family.ingot().get())),"Native repair ingredient");

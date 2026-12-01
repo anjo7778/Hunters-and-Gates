@@ -23,7 +23,13 @@ public final class AdvancedMetalContent {
                          DeferredHolder<Item,SwordItem> weapon) {}
     public static final Family ADAMANTITE=metal("adamantite","adamantite_greatsword",1100,7F,4F,14,5,-3.0F);
     public static final Family ORICHALCUM=metal("orichalcum","orichalcum_runeblade",950,8F,4F,22,3,-2.3F);
+    public static final Family AETHERIUM=metal("aetherium","aetherium_blade",1250,9F,5F,26,3,-2.1F,Rarity.RARE);
+    public static final Family ABYSSIUM=metal("abyssium","abyssium_reaver",1450,8F,5F,16,6,-3.0F,Rarity.RARE);
+    public static final Family ASTRALITE=metal("astralite","astralite_edge",1500,10F,6F,24,4,-2.4F,Rarity.RARE);
     private static Family metal(String id,String weaponId,int uses,float speed,float damage,int enchantability,int weaponDamage,float attackSpeed) {
+        return metal(id,weaponId,uses,speed,damage,enchantability,weaponDamage,attackSpeed,Rarity.UNCOMMON);
+    }
+    private static Family metal(String id,String weaponId,int uses,float speed,float damage,int enchantability,int weaponDamage,float attackSpeed,Rarity rarity) {
         var ore=BLOCKS.register(id+"_ore",()->new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_DIAMOND_ORE)));
         var oreItem=ITEMS.register(id+"_ore",()->new BlockItem(ore.get(),new Item.Properties()));
         var raw=ITEMS.register("raw_"+id,()->new Item(new Item.Properties()));
@@ -36,13 +42,13 @@ public final class AdvancedMetalContent {
             @Override public int getEnchantmentValue(){return enchantability;}
             @Override public Ingredient getRepairIngredient(){return Ingredient.of(ingot.get());}
         };
-        var weapon=ITEMS.register(weaponId,()->new SwordItem(tier,new Item.Properties().rarity(Rarity.UNCOMMON)
+        var weapon=ITEMS.register(weaponId,()->new SwordItem(tier,new Item.Properties().rarity(rarity)
             .attributes(SwordItem.createAttributes(tier,weaponDamage,attackSpeed))));
         return new Family(ore,oreItem,raw,ingot,weapon);
     }
     public static void register(IEventBus bus){BLOCKS.register(bus);ITEMS.register(bus);bus.addListener(AdvancedMetalContent::tabs);}
     private static void tabs(BuildCreativeModeTabContentsEvent event){
-        for(Family family:java.util.List.of(ADAMANTITE,ORICHALCUM)){
+        for(Family family:java.util.List.of(ADAMANTITE,ORICHALCUM,AETHERIUM,ABYSSIUM,ASTRALITE)){
             if(event.getTabKey().equals(CreativeModeTabs.NATURAL_BLOCKS))event.accept(family.oreItem().get());
             if(event.getTabKey().equals(CreativeModeTabs.INGREDIENTS)){event.accept(family.raw().get());event.accept(family.ingot().get());}
             if(event.getTabKey().equals(CreativeModeTabs.COMBAT))event.accept(family.weapon().get());

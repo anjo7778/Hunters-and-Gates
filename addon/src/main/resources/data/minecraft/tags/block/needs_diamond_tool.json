@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "huntersgates:adamantite_ore",
-    "huntersgates:orichalcum_ore"
+    "huntersgates:orichalcum_ore",
+    "huntersgates:aetherium_ore",
+    "huntersgates:abyssium_ore",
+    "huntersgates:astralite_ore"
   ]
 }

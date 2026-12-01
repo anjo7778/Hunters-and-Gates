@@ -668,6 +668,243 @@
       "modifications": [
         "Convert original axis-aligned faces and palette UVs to native single-face Minecraft model elements; provisional display transforms"
       ]
+    },
+    {
+      "id": "phase6/aetherium_ingot",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Mithril_Ingot_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "d1cd1e9c5ef0d91acb8f2a82403cf5e3d9031f4c0c55b148e9ab5652cd279b2f",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/aetherium_ingot.png",
+      "sha256": "cd2ed099be7bc784eed351eba143ce52ec9885e425947ba9785eeb4ffa30aaf6",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain original CC0 notice.",
+      "purpose": "Higher-tier material prototype texture",
+      "width": 16,
+      "height": 16,
+      "modifications": [
+        "Crop 48px sprite frame, hue remap, 16px pixel-art resampling",
+        "Preserve transparent item silhouette"
+      ]
+    },
+    {
+      "id": "phase6/raw_aetherium",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Silver_Ore_Chunk_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "7d01cd93bef150b855de95b4bbf23807e02808d4937183c91276a3c9e67c4653",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/raw_aetherium.png",
+      "sha256": "42b638f175c4f72cb0737fd11201bff554a2e73544781dee3b727760941e334a",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain original CC0 notice.",
+      "purpose": "Higher-tier material prototype texture",
+      "width": 16,
+      "height": 16,
+      "modifications": [
+        "Crop 48px sprite frame, hue remap, 16px pixel-art resampling",
+        "Preserve transparent item silhouette"
+      ]
+    },
+    {
+      "id": "phase6/aetherium_ore",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Silver_Ore_Chunk_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "7d01cd93bef150b855de95b4bbf23807e02808d4937183c91276a3c9e67c4653",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/block/phase6/aetherium_ore.png",
+      "sha256": "dddaaa57caabf43272b73591d463ca1a4fb343b40e7d61b82a78e5b81009ac5d",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain original CC0 notice.",
+      "purpose": "Higher-tier material prototype texture",
+      "width": 16,
+      "height": 16,
+      "modifications": [
+        "Crop 48px sprite frame, hue remap, 16px pixel-art resampling",
+        "Composite ore clusters on seeded stone pattern"
+      ]
+    },
+    {
+      "id": "phase6/abyssium_ingot",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Iron_Ingot_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "77f65ad642411301284e28d4808328579a42ffd9f2be378bbf9a51b26cd2a63e",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/abyssium_ingot.png",
+      "sha256": "84b2eee5e776730f55d240f7bafc5261687137206baed2040d31347f2b223620",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain original CC0 notice.",
+      "purpose": "Higher-tier material prototype texture",
+      "width": 16,
+      "height": 16,
+      "modifications": [
+        "Crop 48px sprite frame, hue remap, 16px pixel-art resampling",
+        "Preserve transparent item silhouette"
+      ]
+    },
+    {
+      "id": "phase6/raw_abyssium",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Obsidian_Shard_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "fd4fea699abb5e4eb2a6846164c5ca6c0c4fd2c6855eae3588e52af214d74268",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/raw_abyssium.png",
+      "sha256": "19ee60cc2004ce4ce9dc8e662ee8031ae8cf3a053fe0ca34390d74df76498fe2",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain original CC0 notice.",
+      "purpose": "Higher-tier material prototype texture",
+      "width": 16,
+      "height": 16,
+      "modifications": [
+        "Crop 48px sprite frame, hue remap, 16px pixel-art resampling",
+        "Preserve transparent item silhouette"
+      ]
+    },
+    {
+      "id": "phase6/abyssium_ore",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Obsidian_Shard_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "fd4fea699abb5e4eb2a6846164c5ca6c0c4fd2c6855eae3588e52af214d74268",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/block/phase6/abyssium_ore.png",
+      "sha256": "2bb049724dc85a6f579113fd188b0362e8d5eba5feccb4e75eb5042b64e5f9fd",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain original CC0 notice.",
+      "purpose": "Higher-tier material prototype texture",
+      "width": 16,
+      "height": 16,
+      "modifications": [
+        "Crop 48px sprite frame, hue remap, 16px pixel-art resampling",
+        "Composite ore clusters on seeded stone pattern"
+      ]
+    },
+    {
+      "id": "phase6/astralite_ingot",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Gold_Ingot_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "b79b596eb68e1dd8faef66f358a371c7562528448c5bc48383e5444c298ae9af",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/astralite_ingot.png",
+      "sha256": "ad76ba5d8d847adacbf1cbfa5cc21fc054b029378b5ffefa425b93d463cfb768",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain original CC0 notice.",
+      "purpose": "Higher-tier material prototype texture",
+      "width": 16,
+      "height": 16,
+      "modifications": [
+        "Crop 48px sprite frame, hue remap, 16px pixel-art resampling",
+        "Preserve transparent item silhouette"
+      ]
+    },
+    {
+      "id": "phase6/raw_astralite",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Raw_Diamond_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "022bf5a562252befe356d4402391e1dd43cc6d52ba49e731297b9b28cde218fe",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/raw_astralite.png",
+      "sha256": "ab851fdcdf791fbfc35a499d273164a9bfefc5ba5448f57c183e383d5d2778c7",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain original CC0 notice.",
+      "purpose": "Higher-tier material prototype texture",
+      "width": 16,
+      "height": 16,
+      "modifications": [
+        "Crop 48px sprite frame, hue remap, 16px pixel-art resampling",
+        "Preserve transparent item silhouette"
+      ]
+    },
+    {
+      "id": "phase6/astralite_ore",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Raw_Diamond_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "022bf5a562252befe356d4402391e1dd43cc6d52ba49e731297b9b28cde218fe",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/block/phase6/astralite_ore.png",
+      "sha256": "05460800ef17241787ed55619cab11e1e27a2c07b16dd23375e52b4852beda12",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain original CC0 notice.",
+      "purpose": "Higher-tier material prototype texture",
+      "width": 16,
+      "height": 16,
+      "modifications": [
+        "Crop 48px sprite frame, hue remap, 16px pixel-art resampling",
+        "Composite ore clusters on seeded stone pattern"
+      ]
+    },
+    {
+      "id": "phase6/voxel/aetherium_palette",
+      "source": "Voxel Weapons and Loot",
+      "author": "zaddy99999",
+      "source_path": "Voxel_Weapons_Loot_171_RPG_Items_Icon_Renders/GLB/sword_long.glb#embedded_image_0",
+      "source_archive_sha256": "0a778e544fb5b777f4a0bd1942508f25a7e2c2194f2cee78790adea257c5ef49",
+      "original_sha256": "e0532de1756302b23213db7b6208b67cd5d191823b1943319cd6d3a5e08acb03",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/aetherium_palette.png",
+      "sha256": "86b7fac6b0bc90c3d394778d56db7292559202c8d2dfb0e5d5339feb18480360",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain verbatim source license.",
+      "purpose": "Material-specific weapon palette",
+      "width": 128,
+      "height": 128,
+      "modifications": [
+        "Recolor original palette in place while preserving dark grip hues and UV layout"
+      ]
+    },
+    {
+      "id": "phase6/voxel/abyssium_palette",
+      "source": "Voxel Weapons and Loot",
+      "author": "zaddy99999",
+      "source_path": "Voxel_Weapons_Loot_171_RPG_Items_Icon_Renders/GLB/sword_long.glb#embedded_image_0",
+      "source_archive_sha256": "0a778e544fb5b777f4a0bd1942508f25a7e2c2194f2cee78790adea257c5ef49",
+      "original_sha256": "e0532de1756302b23213db7b6208b67cd5d191823b1943319cd6d3a5e08acb03",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/abyssium_palette.png",
+      "sha256": "3e76371aa2134e909846b4005ad19a495bf3077a12af92e502d686e36955b23d",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain verbatim source license.",
+      "purpose": "Material-specific weapon palette",
+      "width": 128,
+      "height": 128,
+      "modifications": [
+        "Recolor original palette in place while preserving dark grip hues and UV layout"
+      ]
+    },
+    {
+      "id": "phase6/voxel/astralite_palette",
+      "source": "Voxel Weapons and Loot",
+      "author": "zaddy99999",
+      "source_path": "Voxel_Weapons_Loot_171_RPG_Items_Icon_Renders/GLB/sword_long.glb#embedded_image_0",
+      "source_archive_sha256": "0a778e544fb5b777f4a0bd1942508f25a7e2c2194f2cee78790adea257c5ef49",
+      "original_sha256": "e0532de1756302b23213db7b6208b67cd5d191823b1943319cd6d3a5e08acb03",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/astralite_palette.png",
+      "sha256": "f1e8736318abefbd957eeea6a089b49d8f9ab0344da192f70f9f0e6e06e07cdd",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain verbatim source license.",
+      "purpose": "Material-specific weapon palette",
+      "width": 128,
+      "height": 128,
+      "modifications": [
+        "Recolor original palette in place while preserving dark grip hues and UV layout"
+      ]
     }
   ],
   "generated_definitions": [
@@ -709,7 +946,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "c7c6cea722a1c21848e4463361ca5b0e5bc164ed6bbf00f7e84abc57a6cb1305",
+      "sha256": "cbd607b319b856aefdf08074ed274695051b0733d2de845e4f18db2e77d4f76a",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -874,6 +1111,114 @@
       "sha256": "50a206795dde829a5fd4ce68c682fbf8b48ba73bbbf36df3f47587cc259a64fd",
       "provenance": "First-party Phase 6 native resource definition",
       "purpose": "Registered advanced material resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_ingot.json",
+      "sha256": "6647605fae974c037a2fa03bd52ceb978f72d568f1a126a7848578d241854ab5",
+      "provenance": "First-party Phase 6 Minecraft model definition",
+      "purpose": "High-tier specialty material prototype mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/raw_aetherium.json",
+      "sha256": "56403da43f194d9184211c459c85d704c3687a2b7db223c348f7b59fa9f83aae",
+      "provenance": "First-party Phase 6 Minecraft model definition",
+      "purpose": "High-tier specialty material prototype mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_ingot.json",
+      "sha256": "07f9a483a09bdc1c5278ce248c590668d5c60d9c03d602dff437f859e7131e93",
+      "provenance": "First-party Phase 6 Minecraft model definition",
+      "purpose": "High-tier specialty material prototype mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/raw_abyssium.json",
+      "sha256": "7b928a92d3c344baf109e246f0f00f7bb1ee5b7a53d6b77e1702a76578193a5a",
+      "provenance": "First-party Phase 6 Minecraft model definition",
+      "purpose": "High-tier specialty material prototype mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_ingot.json",
+      "sha256": "62a164c93ba131cc0888a1eb365357079851a252a56be3a167e44f484f6962df",
+      "provenance": "First-party Phase 6 Minecraft model definition",
+      "purpose": "High-tier specialty material prototype mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/raw_astralite.json",
+      "sha256": "34a0f1425b79af343cbcbf384417aac8ed83a625d878b1215c2ca90745f304cb",
+      "provenance": "First-party Phase 6 Minecraft model definition",
+      "purpose": "High-tier specialty material prototype mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/blockstates/aetherium_ore.json",
+      "sha256": "b4d33f09f70a223f41a6e59366fca6d1e143f7ecfc2d67cc52a0d90a22c8bef7",
+      "provenance": "First-party Phase 6 Minecraft model definition",
+      "purpose": "High-tier specialty material prototype mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/block/aetherium_ore.json",
+      "sha256": "301a358c5586a35fae5b8d93934ef7902db481f634951a7c3b145368c6d4e74b",
+      "provenance": "First-party Phase 6 Minecraft model definition",
+      "purpose": "High-tier specialty material prototype mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_ore.json",
+      "sha256": "979724c906815512083fd1ee68f9989cc6462234c7de69de4552518eaa055d99",
+      "provenance": "First-party Phase 6 Minecraft model definition",
+      "purpose": "High-tier specialty material prototype mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_blade.json",
+      "sha256": "edeafad216ce24dd34a73ce2cec7ceb6d898221626038d2f736e85e4edb6e750",
+      "provenance": "First-party Phase 6 Minecraft model definition",
+      "purpose": "High-tier specialty material prototype mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/blockstates/abyssium_ore.json",
+      "sha256": "add646e6e9827544726d27e7923f0c00b39a157fc901bd6c85c3d06a98f0a9fb",
+      "provenance": "First-party Phase 6 Minecraft model definition",
+      "purpose": "High-tier specialty material prototype mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/block/abyssium_ore.json",
+      "sha256": "735f54e3eb0d32dc80dc17991dcc9789a43c5d8f7818c55764b031610b4af8b7",
+      "provenance": "First-party Phase 6 Minecraft model definition",
+      "purpose": "High-tier specialty material prototype mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_ore.json",
+      "sha256": "face085a7a13072d98ad6aa665425cd6fb85546a1a21965fea767f5fe92b6797",
+      "provenance": "First-party Phase 6 Minecraft model definition",
+      "purpose": "High-tier specialty material prototype mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_reaver.json",
+      "sha256": "a1ac8e1a901b91e6034287063eb14a70ca5213be9e9bcaf13d3abe86bd6fd67c",
+      "provenance": "First-party Phase 6 Minecraft model definition",
+      "purpose": "High-tier specialty material prototype mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/blockstates/astralite_ore.json",
+      "sha256": "a3e0df3361c9ea132ac62f20647af8782e01f122db25fb44066ccb83d9a1f33e",
+      "provenance": "First-party Phase 6 Minecraft model definition",
+      "purpose": "High-tier specialty material prototype mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/block/astralite_ore.json",
+      "sha256": "9530ed167cd00011b4bdf581bbfdcf8fce6f884fa4c5208bfab9fc9721a19a77",
+      "provenance": "First-party Phase 6 Minecraft model definition",
+      "purpose": "High-tier specialty material prototype mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_ore.json",
+      "sha256": "74eea8a0e27a5cb35efb6cb140b78b2b25086d7cbed615a014a15d59b72b8aa3",
+      "provenance": "First-party Phase 6 Minecraft model definition",
+      "purpose": "High-tier specialty material prototype mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_edge.json",
+      "sha256": "aefbb21d00ff509c5687ac43a0ce7f52f1da994508849c4aefa3d75e2f51bc56",
+      "provenance": "First-party Phase 6 Minecraft model definition",
+      "purpose": "High-tier specialty material prototype mapping"
     }
   ]
 }

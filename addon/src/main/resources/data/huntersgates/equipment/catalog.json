@@ -103,8 +103,13 @@
         "S",
         "SS"
       ],
-      "status": "planned",
-      "role": "mana efficiency"
+      "status": "prototype_registered",
+      "role": "mana efficiency",
+      "ore": "huntersgates:aetherium_ore",
+      "raw": "huntersgates:raw_aetherium",
+      "refined": "huntersgates:aetherium_ingot",
+      "acquisition": "creative_or_command_only",
+      "required_tool": "diamond"
     },
     {
       "id": "abyssium",
@@ -112,8 +117,13 @@
         "SS",
         "SSS"
       ],
-      "status": "planned",
-      "role": "absorption"
+      "status": "prototype_registered",
+      "role": "absorption",
+      "ore": "huntersgates:abyssium_ore",
+      "raw": "huntersgates:raw_abyssium",
+      "refined": "huntersgates:abyssium_ingot",
+      "acquisition": "creative_or_command_only",
+      "required_tool": "diamond"
     },
     {
       "id": "astralite",
@@ -121,8 +131,13 @@
         "SSS",
         "EX"
       ],
-      "status": "planned",
-      "role": "spatial properties"
+      "status": "prototype_registered",
+      "role": "spatial properties",
+      "ore": "huntersgates:astralite_ore",
+      "raw": "huntersgates:raw_astralite",
+      "refined": "huntersgates:astralite_ingot",
+      "acquisition": "creative_or_command_only",
+      "required_tool": "diamond"
     },
     {
       "id": "voidsteel",
@@ -361,6 +376,51 @@
       "durability": 950,
       "role": "conductive",
       "repair": "huntersgates:orichalcum_ingot"
+    },
+    {
+      "id": "huntersgates:aetherium_blade",
+      "kind": "weapon",
+      "grade": "S",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "moveset": "vanilla_sword_pending_epic_fight_validation",
+      "effects": [],
+      "damage": 9,
+      "attack_speed": 1.9,
+      "durability": 1250,
+      "role": "conductive",
+      "repair": "huntersgates:aetherium_ingot",
+      "model_reuse": "orichalcum_runeblade"
+    },
+    {
+      "id": "huntersgates:abyssium_reaver",
+      "kind": "weapon",
+      "grade": "SS",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "moveset": "vanilla_sword_pending_epic_fight_validation",
+      "effects": [],
+      "damage": 12,
+      "attack_speed": 1,
+      "durability": 1450,
+      "role": "heavy",
+      "repair": "huntersgates:abyssium_ingot",
+      "model_reuse": "adamantite_greatsword"
+    },
+    {
+      "id": "huntersgates:astralite_edge",
+      "kind": "weapon",
+      "grade": "SSS",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "moveset": "vanilla_sword_pending_epic_fight_validation",
+      "effects": [],
+      "damage": 11,
+      "attack_speed": 1.6,
+      "durability": 1500,
+      "role": "spatial",
+      "repair": "huntersgates:astralite_ingot",
+      "model_reuse": "argentite_sword"
     }
   ],
   "worldgen_enabled": false,

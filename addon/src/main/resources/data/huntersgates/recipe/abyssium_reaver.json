@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " M ",
+    " M ",
+    "CSN"
+  ],
+  "key": {
+    "M": {
+      "item": "huntersgates:abyssium_ingot"
+    },
+    "C": {
+      "item": "huntersgates:corrupted_crystal"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "N": {
+      "item": "sololeveling:mana_crystal_s"
+    }
+  },
+  "result": {
+    "id": "huntersgates:abyssium_reaver",
+    "count": 1
+  }
+}

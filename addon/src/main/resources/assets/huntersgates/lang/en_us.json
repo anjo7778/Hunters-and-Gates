@@ -30,5 +30,17 @@
   "item.huntersgates.orichalcum_ingot": "Orichalcum Ingot",
   "item.huntersgates.orichalcum_runeblade": "Orichalcum Runeblade",
   "entity.huntersgates.orc_warrior": "Orc Warrior",
-  "entity.huntersgates.young_dragon": "Young Dragon"
+  "entity.huntersgates.young_dragon": "Young Dragon",
+  "block.huntersgates.aetherium_ore": "Aetherium Ore",
+  "item.huntersgates.raw_aetherium": "Raw Aetherium",
+  "item.huntersgates.aetherium_ingot": "Aetherium Ingot",
+  "item.huntersgates.aetherium_blade": "Aetherium Blade",
+  "block.huntersgates.abyssium_ore": "Abyssium Ore",
+  "item.huntersgates.raw_abyssium": "Raw Abyssium",
+  "item.huntersgates.abyssium_ingot": "Abyssium Ingot",
+  "item.huntersgates.abyssium_reaver": "Abyssium Reaver",
+  "block.huntersgates.astralite_ore": "Astralite Ore",
+  "item.huntersgates.raw_astralite": "Raw Astralite",
+  "item.huntersgates.astralite_ingot": "Astralite Ingot",
+  "item.huntersgates.astralite_edge": "Astralite Edge"
 }

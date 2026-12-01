@@ -1,0 +1,6 @@
+{
+  "parent": "huntersgates:item/orichalcum_runeblade",
+  "textures": {
+    "palette": "huntersgates:item/phase6/aetherium_palette"
+  }
+}

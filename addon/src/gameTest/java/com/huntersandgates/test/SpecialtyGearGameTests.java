@@ -34,7 +34,9 @@ public final class SpecialtyGearGameTests {
                 helper.assertTrue(item.getEnchantmentValue()==enchant[i],"Specialty enchantability");
                 helper.assertTrue(item.isValidRepairItem(stack,new ItemStack(metals.get(i).ingot().get())),"Correct specialty repair material");
                 helper.assertTrue(!item.isValidRepairItem(stack,new ItemStack(metals.get(1-i).ingot().get())),"No cross-metal repair");
-                helper.assertTrue(helper.getLevel().getRecipeManager().byKey(BuiltInRegistries.ITEM.getKey(item)).isPresent(),"Native recipe loads");
+                helper.assertTrue(helper.getLevel().getRecipeManager().byKey(BuiltInRegistries.ITEM.getKey(item)).isPresent()!=
+                    helper.getLevel().getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("huntersgates","forgeworks/"+BuiltInRegistries.ITEM.getKey(item).getPath())).isPresent(),
+                    "Exactly one armor manufacturing route");
                 wearer.setItemSlot(item.getEquipmentSlot(),stack);
                 helper.assertTrue(wearer.getItemBySlot(item.getEquipmentSlot()).is(item),"Actual native equipment");
                 total+=item.getDefense();uses+=stack.getMaxDamage();

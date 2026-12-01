@@ -31,7 +31,9 @@ public final class ArmorContentGameTests {
                     new ItemStack(EquipmentContent.MITHRIL_INGOT.get())), "Mithril repairs armor");
                 helper.assertTrue(!item.isValidRepairItem(new ItemStack(item),
                     new ItemStack(Items.IRON_INGOT)), "Iron cannot repair mithril armor");
-                helper.assertTrue(helper.getLevel().getRecipeManager().byKey(id).isPresent(), "Armor recipe loads");
+                helper.assertTrue(helper.getLevel().getRecipeManager().byKey(id).isPresent()!=
+                    helper.getLevel().getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("huntersgates","forgeworks/"+id.getPath())).isPresent(),
+                    "Exactly one armor manufacturing route");
                 var stack = new ItemStack(item);
                 helper.assertTrue(stack.isDamageableItem() && stack.getMaxStackSize()==1, "Native durable armor");
                 wearer.setItemSlot(item.getEquipmentSlot(), stack);

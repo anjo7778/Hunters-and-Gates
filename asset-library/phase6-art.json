@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "9c59711598d0185fa3793d5b32199280d337e32a805ba2c5ad058e56c9683f74",
+      "sha256": "2853400e7215b95ed772ee97758f26f78c50779354c75b2a144e761361d9472b",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -1731,6 +1731,78 @@
       "sha256": "6994ee1105726d045e46074c6a61f85cd2c643d5eb848954f557b979d71301c4",
       "provenance": "First-party Phase 6 Minecraft model or language mapping",
       "purpose": "Specialty armor, endgame material or artifact resource definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_helmet_blank.json",
+      "sha256": "28e11d85b9771112a41c16a3fb4ad3717705c8e85f1508de4b9a2e0badf5312a",
+      "provenance": "First-party Minecraft armor manufacturing component model",
+      "purpose": "Temporary native armor blank visualization"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_chestplate_blank.json",
+      "sha256": "cc8aab7fefa1b651d0bcdeed217149145cb3b8d5983c5b1c4c3c0ed7c0710f4d",
+      "provenance": "First-party Minecraft armor manufacturing component model",
+      "purpose": "Temporary native armor blank visualization"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_leggings_blank.json",
+      "sha256": "1d421a99f6ca1beaa4a2492ace7e1d44ed52dfeae23bb35f5008109fbd0599dc",
+      "provenance": "First-party Minecraft armor manufacturing component model",
+      "purpose": "Temporary native armor blank visualization"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_boots_blank.json",
+      "sha256": "de53014e3cd15bfaa8cbf077adc7343279fca5073b5ae9d60be77c75f985c483",
+      "provenance": "First-party Minecraft armor manufacturing component model",
+      "purpose": "Temporary native armor blank visualization"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_helmet_blank.json",
+      "sha256": "477189a6ad73fa59d866a2b894dca331d65eaadbc3966382a8447034660e9fd1",
+      "provenance": "First-party Minecraft armor manufacturing component model",
+      "purpose": "Temporary native armor blank visualization"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_chestplate_blank.json",
+      "sha256": "eddb063bcdecada4f3315841e56d953f89139cd9bba7f73374c6018b23cc6767",
+      "provenance": "First-party Minecraft armor manufacturing component model",
+      "purpose": "Temporary native armor blank visualization"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_leggings_blank.json",
+      "sha256": "19f9d938626ec87a142d1364fd77e3489e5e52a883f0f038664920ae4bef83e8",
+      "provenance": "First-party Minecraft armor manufacturing component model",
+      "purpose": "Temporary native armor blank visualization"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_boots_blank.json",
+      "sha256": "623a7e29ad674648fb599a7667a3c244cbac5432630e5ed3803aafaeb7bd2021",
+      "provenance": "First-party Minecraft armor manufacturing component model",
+      "purpose": "Temporary native armor blank visualization"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_helmet_blank.json",
+      "sha256": "ed369bd2af6efd34c2c54977d33584cd05d6768cfe58bc6bdcfa02961019503e",
+      "provenance": "First-party Minecraft armor manufacturing component model",
+      "purpose": "Temporary native armor blank visualization"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_chestplate_blank.json",
+      "sha256": "a8504b5e8a2aa513c23851b43da57e8ad1eee56a19bac51c0ad3a78052dd6c49",
+      "provenance": "First-party Minecraft armor manufacturing component model",
+      "purpose": "Temporary native armor blank visualization"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_leggings_blank.json",
+      "sha256": "efe33bd67944a8917172727b577c01884183378891ba1e5e3b36d29dcbda4cd4",
+      "provenance": "First-party Minecraft armor manufacturing component model",
+      "purpose": "Temporary native armor blank visualization"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_boots_blank.json",
+      "sha256": "86b8e715db103f902c10f12cb0e2169329d5b92cb6aff3c0c7c276098a60de02",
+      "provenance": "First-party Minecraft armor manufacturing component model",
+      "purpose": "Temporary native armor blank visualization"
     }
   ]
 }

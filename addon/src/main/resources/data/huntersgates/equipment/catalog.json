@@ -295,7 +295,23 @@
       "toughness": 1,
       "effects": [],
       "acquisition": "prototype_recipe",
-      "repair": "huntersgates:mithril_ingot"
+      "repair": "huntersgates:mithril_ingot",
+      "manufacturing": {
+        "status": "native_two_stage_pending_verification",
+        "preferred": "huntersgates:forgeworks/runefrost_helmet",
+        "fallback": "huntersgates:runefrost_helmet",
+        "shaping": "huntersgates:forgeworks/shaping/mithril_helmet_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:mithril_helmet_blank",
+        "metal": "huntersgates:mithril_ingot",
+        "metal_count": 5,
+        "catalyst": "huntersgates:frost_crystal",
+        "pattern": "slrforge:helmet_plate_pattern",
+        "lining": "slrforge:armor_lining_c",
+        "tier": 3,
+        "mana_per_stage": 160,
+        "time_ticks_per_stage": 160
+      }
     },
     {
       "id": "huntersgates:runefrost_chestplate",
@@ -310,7 +326,23 @@
       "toughness": 1,
       "effects": [],
       "acquisition": "prototype_recipe",
-      "repair": "huntersgates:mithril_ingot"
+      "repair": "huntersgates:mithril_ingot",
+      "manufacturing": {
+        "status": "native_two_stage_pending_verification",
+        "preferred": "huntersgates:forgeworks/runefrost_chestplate",
+        "fallback": "huntersgates:runefrost_chestplate",
+        "shaping": "huntersgates:forgeworks/shaping/mithril_chestplate_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:mithril_chestplate_blank",
+        "metal": "huntersgates:mithril_ingot",
+        "metal_count": 8,
+        "catalyst": "huntersgates:frost_crystal",
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "lining": "slrforge:armor_lining_c",
+        "tier": 3,
+        "mana_per_stage": 160,
+        "time_ticks_per_stage": 160
+      }
     },
     {
       "id": "huntersgates:runefrost_leggings",
@@ -325,7 +357,23 @@
       "toughness": 1,
       "effects": [],
       "acquisition": "prototype_recipe",
-      "repair": "huntersgates:mithril_ingot"
+      "repair": "huntersgates:mithril_ingot",
+      "manufacturing": {
+        "status": "native_two_stage_pending_verification",
+        "preferred": "huntersgates:forgeworks/runefrost_leggings",
+        "fallback": "huntersgates:runefrost_leggings",
+        "shaping": "huntersgates:forgeworks/shaping/mithril_leggings_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:mithril_leggings_blank",
+        "metal": "huntersgates:mithril_ingot",
+        "metal_count": 7,
+        "catalyst": "huntersgates:frost_crystal",
+        "pattern": "slrforge:leggings_plate_pattern",
+        "lining": "slrforge:armor_lining_c",
+        "tier": 3,
+        "mana_per_stage": 160,
+        "time_ticks_per_stage": 160
+      }
     },
     {
       "id": "huntersgates:runefrost_boots",
@@ -340,7 +388,23 @@
       "toughness": 1,
       "effects": [],
       "acquisition": "prototype_recipe",
-      "repair": "huntersgates:mithril_ingot"
+      "repair": "huntersgates:mithril_ingot",
+      "manufacturing": {
+        "status": "native_two_stage_pending_verification",
+        "preferred": "huntersgates:forgeworks/runefrost_boots",
+        "fallback": "huntersgates:runefrost_boots",
+        "shaping": "huntersgates:forgeworks/shaping/mithril_boots_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:mithril_boots_blank",
+        "metal": "huntersgates:mithril_ingot",
+        "metal_count": 4,
+        "catalyst": "huntersgates:frost_crystal",
+        "pattern": "slrforge:boots_plate_pattern",
+        "lining": "slrforge:armor_lining_c",
+        "tier": 3,
+        "mana_per_stage": 160,
+        "time_ticks_per_stage": 160
+      }
     },
     {
       "id": "huntersgates:runeblaze_helmet",
@@ -355,7 +419,23 @@
       "toughness": 1,
       "effects": [],
       "acquisition": "prototype_recipe",
-      "repair": "huntersgates:mithril_ingot"
+      "repair": "huntersgates:mithril_ingot",
+      "manufacturing": {
+        "status": "native_two_stage_pending_verification",
+        "preferred": "huntersgates:forgeworks/runeblaze_helmet",
+        "fallback": "huntersgates:runeblaze_helmet",
+        "shaping": "huntersgates:forgeworks/shaping/mithril_helmet_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:mithril_helmet_blank",
+        "metal": "huntersgates:mithril_ingot",
+        "metal_count": 5,
+        "catalyst": "huntersgates:flame_crystal",
+        "pattern": "slrforge:helmet_plate_pattern",
+        "lining": "slrforge:armor_lining_c",
+        "tier": 3,
+        "mana_per_stage": 160,
+        "time_ticks_per_stage": 160
+      }
     },
     {
       "id": "huntersgates:runeblaze_chestplate",
@@ -370,7 +450,23 @@
       "toughness": 1,
       "effects": [],
       "acquisition": "prototype_recipe",
-      "repair": "huntersgates:mithril_ingot"
+      "repair": "huntersgates:mithril_ingot",
+      "manufacturing": {
+        "status": "native_two_stage_pending_verification",
+        "preferred": "huntersgates:forgeworks/runeblaze_chestplate",
+        "fallback": "huntersgates:runeblaze_chestplate",
+        "shaping": "huntersgates:forgeworks/shaping/mithril_chestplate_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:mithril_chestplate_blank",
+        "metal": "huntersgates:mithril_ingot",
+        "metal_count": 8,
+        "catalyst": "huntersgates:flame_crystal",
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "lining": "slrforge:armor_lining_c",
+        "tier": 3,
+        "mana_per_stage": 160,
+        "time_ticks_per_stage": 160
+      }
     },
     {
       "id": "huntersgates:runeblaze_leggings",
@@ -385,7 +481,23 @@
       "toughness": 1,
       "effects": [],
       "acquisition": "prototype_recipe",
-      "repair": "huntersgates:mithril_ingot"
+      "repair": "huntersgates:mithril_ingot",
+      "manufacturing": {
+        "status": "native_two_stage_pending_verification",
+        "preferred": "huntersgates:forgeworks/runeblaze_leggings",
+        "fallback": "huntersgates:runeblaze_leggings",
+        "shaping": "huntersgates:forgeworks/shaping/mithril_leggings_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:mithril_leggings_blank",
+        "metal": "huntersgates:mithril_ingot",
+        "metal_count": 7,
+        "catalyst": "huntersgates:flame_crystal",
+        "pattern": "slrforge:leggings_plate_pattern",
+        "lining": "slrforge:armor_lining_c",
+        "tier": 3,
+        "mana_per_stage": 160,
+        "time_ticks_per_stage": 160
+      }
     },
     {
       "id": "huntersgates:runeblaze_boots",
@@ -400,7 +512,23 @@
       "toughness": 1,
       "effects": [],
       "acquisition": "prototype_recipe",
-      "repair": "huntersgates:mithril_ingot"
+      "repair": "huntersgates:mithril_ingot",
+      "manufacturing": {
+        "status": "native_two_stage_pending_verification",
+        "preferred": "huntersgates:forgeworks/runeblaze_boots",
+        "fallback": "huntersgates:runeblaze_boots",
+        "shaping": "huntersgates:forgeworks/shaping/mithril_boots_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:mithril_boots_blank",
+        "metal": "huntersgates:mithril_ingot",
+        "metal_count": 4,
+        "catalyst": "huntersgates:flame_crystal",
+        "pattern": "slrforge:boots_plate_pattern",
+        "lining": "slrforge:armor_lining_c",
+        "tier": 3,
+        "mana_per_stage": 160,
+        "time_ticks_per_stage": 160
+      }
     },
     {
       "id": "huntersgates:adamantite_greatsword",
@@ -567,7 +695,23 @@
       "role": "heavy",
       "effects": [],
       "acquisition": "prototype_recipe",
-      "repair": "huntersgates:adamantite_ingot"
+      "repair": "huntersgates:adamantite_ingot",
+      "manufacturing": {
+        "status": "native_two_stage_pending_verification",
+        "preferred": "huntersgates:forgeworks/adamantite_guardian_helmet",
+        "fallback": "huntersgates:adamantite_guardian_helmet",
+        "shaping": "huntersgates:forgeworks/shaping/adamantite_helmet_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:adamantite_helmet_blank",
+        "metal": "huntersgates:adamantite_ingot",
+        "metal_count": 5,
+        "catalyst": "huntersgates:resonance_crystal",
+        "pattern": "slrforge:helmet_plate_pattern",
+        "lining": "slrforge:armor_lining_b",
+        "tier": 4,
+        "mana_per_stage": 320,
+        "time_ticks_per_stage": 320
+      }
     },
     {
       "id": "huntersgates:adamantite_guardian_chestplate",
@@ -585,7 +729,23 @@
       "role": "heavy",
       "effects": [],
       "acquisition": "prototype_recipe",
-      "repair": "huntersgates:adamantite_ingot"
+      "repair": "huntersgates:adamantite_ingot",
+      "manufacturing": {
+        "status": "native_two_stage_pending_verification",
+        "preferred": "huntersgates:forgeworks/adamantite_guardian_chestplate",
+        "fallback": "huntersgates:adamantite_guardian_chestplate",
+        "shaping": "huntersgates:forgeworks/shaping/adamantite_chestplate_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:adamantite_chestplate_blank",
+        "metal": "huntersgates:adamantite_ingot",
+        "metal_count": 8,
+        "catalyst": "huntersgates:resonance_crystal",
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "lining": "slrforge:armor_lining_b",
+        "tier": 4,
+        "mana_per_stage": 320,
+        "time_ticks_per_stage": 320
+      }
     },
     {
       "id": "huntersgates:adamantite_guardian_leggings",
@@ -603,7 +763,23 @@
       "role": "heavy",
       "effects": [],
       "acquisition": "prototype_recipe",
-      "repair": "huntersgates:adamantite_ingot"
+      "repair": "huntersgates:adamantite_ingot",
+      "manufacturing": {
+        "status": "native_two_stage_pending_verification",
+        "preferred": "huntersgates:forgeworks/adamantite_guardian_leggings",
+        "fallback": "huntersgates:adamantite_guardian_leggings",
+        "shaping": "huntersgates:forgeworks/shaping/adamantite_leggings_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:adamantite_leggings_blank",
+        "metal": "huntersgates:adamantite_ingot",
+        "metal_count": 7,
+        "catalyst": "huntersgates:resonance_crystal",
+        "pattern": "slrforge:leggings_plate_pattern",
+        "lining": "slrforge:armor_lining_b",
+        "tier": 4,
+        "mana_per_stage": 320,
+        "time_ticks_per_stage": 320
+      }
     },
     {
       "id": "huntersgates:adamantite_guardian_boots",
@@ -621,7 +797,23 @@
       "role": "heavy",
       "effects": [],
       "acquisition": "prototype_recipe",
-      "repair": "huntersgates:adamantite_ingot"
+      "repair": "huntersgates:adamantite_ingot",
+      "manufacturing": {
+        "status": "native_two_stage_pending_verification",
+        "preferred": "huntersgates:forgeworks/adamantite_guardian_boots",
+        "fallback": "huntersgates:adamantite_guardian_boots",
+        "shaping": "huntersgates:forgeworks/shaping/adamantite_boots_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:adamantite_boots_blank",
+        "metal": "huntersgates:adamantite_ingot",
+        "metal_count": 4,
+        "catalyst": "huntersgates:resonance_crystal",
+        "pattern": "slrforge:boots_plate_pattern",
+        "lining": "slrforge:armor_lining_b",
+        "tier": 4,
+        "mana_per_stage": 320,
+        "time_ticks_per_stage": 320
+      }
     },
     {
       "id": "huntersgates:orichalcum_arcanist_helmet",
@@ -639,7 +831,23 @@
       "role": "mage",
       "effects": [],
       "acquisition": "prototype_recipe",
-      "repair": "huntersgates:orichalcum_ingot"
+      "repair": "huntersgates:orichalcum_ingot",
+      "manufacturing": {
+        "status": "native_two_stage_pending_verification",
+        "preferred": "huntersgates:forgeworks/orichalcum_arcanist_helmet",
+        "fallback": "huntersgates:orichalcum_arcanist_helmet",
+        "shaping": "huntersgates:forgeworks/shaping/orichalcum_helmet_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:orichalcum_helmet_blank",
+        "metal": "huntersgates:orichalcum_ingot",
+        "metal_count": 5,
+        "catalyst": "huntersgates:resonance_crystal",
+        "pattern": "slrforge:helmet_plate_pattern",
+        "lining": "slrforge:armor_lining_a",
+        "tier": 5,
+        "mana_per_stage": 640,
+        "time_ticks_per_stage": 640
+      }
     },
     {
       "id": "huntersgates:orichalcum_arcanist_chestplate",
@@ -657,7 +865,23 @@
       "role": "mage",
       "effects": [],
       "acquisition": "prototype_recipe",
-      "repair": "huntersgates:orichalcum_ingot"
+      "repair": "huntersgates:orichalcum_ingot",
+      "manufacturing": {
+        "status": "native_two_stage_pending_verification",
+        "preferred": "huntersgates:forgeworks/orichalcum_arcanist_chestplate",
+        "fallback": "huntersgates:orichalcum_arcanist_chestplate",
+        "shaping": "huntersgates:forgeworks/shaping/orichalcum_chestplate_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:orichalcum_chestplate_blank",
+        "metal": "huntersgates:orichalcum_ingot",
+        "metal_count": 8,
+        "catalyst": "huntersgates:resonance_crystal",
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "lining": "slrforge:armor_lining_a",
+        "tier": 5,
+        "mana_per_stage": 640,
+        "time_ticks_per_stage": 640
+      }
     },
     {
       "id": "huntersgates:orichalcum_arcanist_leggings",
@@ -675,7 +899,23 @@
       "role": "mage",
       "effects": [],
       "acquisition": "prototype_recipe",
-      "repair": "huntersgates:orichalcum_ingot"
+      "repair": "huntersgates:orichalcum_ingot",
+      "manufacturing": {
+        "status": "native_two_stage_pending_verification",
+        "preferred": "huntersgates:forgeworks/orichalcum_arcanist_leggings",
+        "fallback": "huntersgates:orichalcum_arcanist_leggings",
+        "shaping": "huntersgates:forgeworks/shaping/orichalcum_leggings_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:orichalcum_leggings_blank",
+        "metal": "huntersgates:orichalcum_ingot",
+        "metal_count": 7,
+        "catalyst": "huntersgates:resonance_crystal",
+        "pattern": "slrforge:leggings_plate_pattern",
+        "lining": "slrforge:armor_lining_a",
+        "tier": 5,
+        "mana_per_stage": 640,
+        "time_ticks_per_stage": 640
+      }
     },
     {
       "id": "huntersgates:orichalcum_arcanist_boots",
@@ -693,7 +933,23 @@
       "role": "mage",
       "effects": [],
       "acquisition": "prototype_recipe",
-      "repair": "huntersgates:orichalcum_ingot"
+      "repair": "huntersgates:orichalcum_ingot",
+      "manufacturing": {
+        "status": "native_two_stage_pending_verification",
+        "preferred": "huntersgates:forgeworks/orichalcum_arcanist_boots",
+        "fallback": "huntersgates:orichalcum_arcanist_boots",
+        "shaping": "huntersgates:forgeworks/shaping/orichalcum_boots_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:orichalcum_boots_blank",
+        "metal": "huntersgates:orichalcum_ingot",
+        "metal_count": 4,
+        "catalyst": "huntersgates:resonance_crystal",
+        "pattern": "slrforge:boots_plate_pattern",
+        "lining": "slrforge:armor_lining_a",
+        "tier": 5,
+        "mana_per_stage": 640,
+        "time_ticks_per_stage": 640
+      }
     },
     {
       "id": "huntersgates:divine_alloy",
@@ -722,6 +978,234 @@
           "reject_existing_absorption": true
         }
       ]
+    },
+    {
+      "id": "huntersgates:mithril_helmet_blank",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_shaping",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/mithril_helmet_blank",
+        "requires_mod": "slrforge",
+        "pattern": "slrforge:helmet_plate_pattern",
+        "metal": "huntersgates:mithril_ingot",
+        "metal_count": 5,
+        "tier": 3,
+        "mana": 160,
+        "time_ticks": 160
+      }
+    },
+    {
+      "id": "huntersgates:mithril_chestplate_blank",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_shaping",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/mithril_chestplate_blank",
+        "requires_mod": "slrforge",
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "metal": "huntersgates:mithril_ingot",
+        "metal_count": 8,
+        "tier": 3,
+        "mana": 160,
+        "time_ticks": 160
+      }
+    },
+    {
+      "id": "huntersgates:mithril_leggings_blank",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_shaping",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/mithril_leggings_blank",
+        "requires_mod": "slrforge",
+        "pattern": "slrforge:leggings_plate_pattern",
+        "metal": "huntersgates:mithril_ingot",
+        "metal_count": 7,
+        "tier": 3,
+        "mana": 160,
+        "time_ticks": 160
+      }
+    },
+    {
+      "id": "huntersgates:mithril_boots_blank",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_shaping",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/mithril_boots_blank",
+        "requires_mod": "slrforge",
+        "pattern": "slrforge:boots_plate_pattern",
+        "metal": "huntersgates:mithril_ingot",
+        "metal_count": 4,
+        "tier": 3,
+        "mana": 160,
+        "time_ticks": 160
+      }
+    },
+    {
+      "id": "huntersgates:adamantite_helmet_blank",
+      "kind": "component",
+      "grade": "B",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_shaping",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/adamantite_helmet_blank",
+        "requires_mod": "slrforge",
+        "pattern": "slrforge:helmet_plate_pattern",
+        "metal": "huntersgates:adamantite_ingot",
+        "metal_count": 5,
+        "tier": 4,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:adamantite_chestplate_blank",
+      "kind": "component",
+      "grade": "B",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_shaping",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/adamantite_chestplate_blank",
+        "requires_mod": "slrforge",
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "metal": "huntersgates:adamantite_ingot",
+        "metal_count": 8,
+        "tier": 4,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:adamantite_leggings_blank",
+      "kind": "component",
+      "grade": "B",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_shaping",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/adamantite_leggings_blank",
+        "requires_mod": "slrforge",
+        "pattern": "slrforge:leggings_plate_pattern",
+        "metal": "huntersgates:adamantite_ingot",
+        "metal_count": 7,
+        "tier": 4,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:adamantite_boots_blank",
+      "kind": "component",
+      "grade": "B",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_shaping",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/adamantite_boots_blank",
+        "requires_mod": "slrforge",
+        "pattern": "slrforge:boots_plate_pattern",
+        "metal": "huntersgates:adamantite_ingot",
+        "metal_count": 4,
+        "tier": 4,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:orichalcum_helmet_blank",
+      "kind": "component",
+      "grade": "A",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_shaping",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/orichalcum_helmet_blank",
+        "requires_mod": "slrforge",
+        "pattern": "slrforge:helmet_plate_pattern",
+        "metal": "huntersgates:orichalcum_ingot",
+        "metal_count": 5,
+        "tier": 5,
+        "mana": 640,
+        "time_ticks": 640
+      }
+    },
+    {
+      "id": "huntersgates:orichalcum_chestplate_blank",
+      "kind": "component",
+      "grade": "A",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_shaping",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/orichalcum_chestplate_blank",
+        "requires_mod": "slrforge",
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "metal": "huntersgates:orichalcum_ingot",
+        "metal_count": 8,
+        "tier": 5,
+        "mana": 640,
+        "time_ticks": 640
+      }
+    },
+    {
+      "id": "huntersgates:orichalcum_leggings_blank",
+      "kind": "component",
+      "grade": "A",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_shaping",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/orichalcum_leggings_blank",
+        "requires_mod": "slrforge",
+        "pattern": "slrforge:leggings_plate_pattern",
+        "metal": "huntersgates:orichalcum_ingot",
+        "metal_count": 7,
+        "tier": 5,
+        "mana": 640,
+        "time_ticks": 640
+      }
+    },
+    {
+      "id": "huntersgates:orichalcum_boots_blank",
+      "kind": "component",
+      "grade": "A",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_shaping",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/orichalcum_boots_blank",
+        "requires_mod": "slrforge",
+        "pattern": "slrforge:boots_plate_pattern",
+        "metal": "huntersgates:orichalcum_ingot",
+        "metal_count": 4,
+        "tier": 5,
+        "mana": 640,
+        "time_ticks": 640
+      }
     }
   ],
   "worldgen_enabled": false,

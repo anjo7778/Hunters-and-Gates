@@ -60,5 +60,17 @@
   "item.huntersgates.divine_alloy": "Divine Alloy",
   "item.huntersgates.guardian_pendant": "Guardian Pendant",
   "item.huntersgates.guardian_pendant.desc": "Use: gain 2 absorption hearts for 10 seconds. 45-second cooldown.",
-  "item.huntersgates.guardian_pendant.charges": "Charges remaining: %s / %s"
+  "item.huntersgates.guardian_pendant.charges": "Charges remaining: %s / %s",
+  "item.huntersgates.mithril_helmet_blank": "Mithril Helmet Blank",
+  "item.huntersgates.mithril_chestplate_blank": "Mithril Chestplate Blank",
+  "item.huntersgates.mithril_leggings_blank": "Mithril Leggings Blank",
+  "item.huntersgates.mithril_boots_blank": "Mithril Boots Blank",
+  "item.huntersgates.adamantite_helmet_blank": "Adamantite Helmet Blank",
+  "item.huntersgates.adamantite_chestplate_blank": "Adamantite Chestplate Blank",
+  "item.huntersgates.adamantite_leggings_blank": "Adamantite Leggings Blank",
+  "item.huntersgates.adamantite_boots_blank": "Adamantite Boots Blank",
+  "item.huntersgates.orichalcum_helmet_blank": "Orichalcum Helmet Blank",
+  "item.huntersgates.orichalcum_chestplate_blank": "Orichalcum Chestplate Blank",
+  "item.huntersgates.orichalcum_leggings_blank": "Orichalcum Leggings Blank",
+  "item.huntersgates.orichalcum_boots_blank": "Orichalcum Boots Blank"
 }

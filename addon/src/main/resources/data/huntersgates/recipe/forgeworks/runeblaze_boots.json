@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "slrforge:armor_lining_c"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "huntersgates:mithril_boots_blank"
+    },
+    {
+      "item": "huntersgates:flame_crystal"
+    },
+    {
+      "item": "slrforge:armor_lining_c"
+    }
+  ],
+  "tier": 3,
+  "mana": 160,
+  "time": 160,
+  "result": {
+    "id": "huntersgates:runeblaze_boots",
+    "count": 1
+  }
+}

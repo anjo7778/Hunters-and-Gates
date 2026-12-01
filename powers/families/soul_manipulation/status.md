@@ -67,3 +67,11 @@ Soul Reading/Echo Trace now distinguish the actual shared native image entity as
 A real two-player case pays for native images and Reading, moves their owner outside observation range, observes the exact image UUID, denies an image-only Pin without mana/cooldown, and checks that the images remain intact with no control or invented useful evidence. All 447 full native/247 Society-absent/205 JVM cases and all four source sets pass. The compiled client probe creates a separate Beginner native NPC, casts its eligible images through the existing native cooldown contract, then requires actual synchronized hollow state and production draw before capture. Actual rendered observation for this new counter remains pending its own hosted run; the previous 8d6024b rendering receipt is kept separate.
 
 This semantic counter does not fix SC-008's generic temporary-victim mastery/accounting defect. Original Soul Tether's reproduced farming gap still requires the shared owner fix; no local victim flag, progression observer, copied identity or new shared system is introduced.
+
+## Crowd bound and pending native rejoin seam
+
+A separate same-source checkpoint passes 448 full native and 248 Society-absent cases. In a real 64-body encounter, a paid Constellation admits one shared-accounted controller, holds exactly three original subjects, then retires and restores all movement without recapture or identity replacement. This is a capacity/lifecycle proof; final frame-time, autonomous tactics and balance acceptance remain pending.
+
+The first hollow-image client attempt at source `035fdeb8540539bdc9e0575c2b76dc98f35a981b` passed native casting but timed out observing hollow image classification in [rendered job 142914907304](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46723474142/job/142914907304). Its failed receipt is retained separately; the new hollow rendering is not accepted yet. The native image-caster lifecycle and selected subject are being checked without injecting hollow state or overriding AI eligibility.
+
+SC-009 requests real native player-data save/logout/load/rejoin through the existing fixture/transport owner. The four earned journeys currently prove native codec persistence. No competing family connection/session owner or claimed full rejoin is added; the lead has the concrete request and has queued review.

@@ -27,6 +27,38 @@ public final class SoulGameTests {
         var fields=helper.getLevel().getEntitiesOfClass(SoulLinks.class,fixture.player.getBoundingBox().inflate(24),field->field.ownedBy(fixture.player));
         helper.assertTrue(fields.size()==1,"Actual native paid cast owns one soul link");return fields.getFirst();
     }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    public static void aRealCrowdCannotExpandConstellationOrKeepMovementLockedAfterExpiry(GameTestHelper helper) {
+        var fixture=prepare(helper);var crowd=new java.util.ArrayList<LivingEntity>();
+        for(int i=0;i<64;i++) {
+            double angle=i*Math.PI/32,radius=6+i%4;
+            var target=helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.HUSK,net.minecraft.core.BlockPos.ZERO);
+            target.setNoGravity(true);target.setTarget(fixture.player);
+            target.teleportTo(fixture.player.getX()+Math.sin(angle)*radius,fixture.player.getY(),fixture.player.getZ()+Math.cos(angle)*radius);
+            crowd.add(target);
+        }
+        var identities=crowd.stream().map(net.minecraft.world.entity.Entity::getUUID).collect(java.util.stream.Collectors.toSet());
+        String id="soul_manipulation_soul_constellation";double mana=HunterMana.current(fixture.player);
+        int cost=HunterMana.cost(fixture.player,PowerAbilities.byId(id).cost());
+        HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(id).name());
+        var fields=helper.getLevel().getEntitiesOfClass(SoulLinks.class,fixture.player.getBoundingBox().inflate(24),link->link.ownedBy(fixture.player));
+        helper.assertTrue(fields.size()==1&&HunterMana.current(fixture.player)==mana-cost&&PowerCombat.activeConstructs(fixture.player)==1,
+                "One real paid native Constellation admits one shared-accounted controller for a 64-body encounter");
+        var field=fields.getFirst();
+        helper.runAfterDelay(14,()->helper.assertTrue(field.confirmedPins()==3
+                        &&crowd.stream().filter(target->PowerOperations.controlled(target,"soul_lock")).count()==3
+                        &&PowerCombat.activeConstructs(fixture.player)==1,
+                "A real crowd retains exactly three identity subjects and cannot multiply pin slots or controllers"));
+        helper.runAfterDelay(60,()->{
+            try {
+                helper.assertTrue(field.isRemoved()&&PowerCombat.activeConstructs(fixture.player)==0&&crowd.stream().allMatch(target->target.isAlive()
+                                &&identities.contains(target.getUUID())&&!PowerOperations.controlled(target,"soul_lock")
+                                &&target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).getValue()>0),
+                        "Native source expiry restores all 64 bodies' movement without replacing identities or recapturing new subjects");
+            } finally { crowd.forEach(net.minecraft.world.entity.Entity::discard);fixture.close(); }
+            helper.succeed();
+        });
+    }
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
     public static void aPaidReadingRecognizesAnImageWithoutInventingAPinnableSoulOrOwnerIdentity(GameTestHelper helper) {
         var reader=prepare(helper);var owner=FamilyTestFixture.awakened(helper);

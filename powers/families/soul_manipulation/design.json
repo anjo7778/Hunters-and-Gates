@@ -157,6 +157,49 @@
           "No duplicate defense credit or recursive reflection",
           "No overwrite of native resource, consent/friendship, ownership or progression policy"
         ]
+      },
+      {
+        "id": "SC-009",
+        "families": [
+          "ability_theft",
+          "copy",
+          "cursed_energy",
+          "illusions",
+          "mind_manipulation",
+          "shrine",
+          "soul_manipulation",
+          "telepathy",
+          "creation",
+          "destruction",
+          "divine_energy",
+          "nullification"
+        ],
+        "status": "requested_from_shared_fixture_owner",
+        "capability": "Real native player persistence and session replacement through the existing disposable fixture/transport owner",
+        "baseline": "Four family GameTests already earn all six stages via actual native useful outcomes and round-trip PowerPortfolioNbt. FamilyTestFixture exposes its existing native survival player, state and presence login but no owned reconnect lifecycle. A codec round-trip does not establish actual save/logout/load/rejoin. Family code must not clone TestHunters' private transport or implement another identity/session owner.",
+        "inputs": [
+          "The existing live disposable FamilyTestFixture and its original native profile UUID",
+          "Already-earned family portfolio, native level/rank/System state, learned skills, loadout, resources and actual cooldown deadlines",
+          "Existing temporary source controllers and exact source controls for lifecycle observation"
+        ],
+        "outputs": [
+          "The existing fixture owner saves through the actual native player-data owner, logs out/removes the old player, creates a fresh native ServerPlayer of the same profile and loads/joins it through the existing prepared transport",
+          "Family code receives the fresh native player reference and compares actual restored native/portfolio/learned state without injecting serialized progress",
+          "The fixture owner retains correct cleanup for old/new player references and the shared transport; no duplicate online profile or second private connection fixture",
+          "The path is usable when optional Hunter Society is absent and does not eagerly load its native classes"
+        ],
+        "repro": [
+          "After a real earned family transition, reconnect and observe the exact completed/evidence state and native skill provisioning on a fresh player instance with the same profile UUID.",
+          "Verify native level/rank/System identity and other-family progress remain intact, with no helper resource refill, cooldown/world-clock edits, fabricated evidence or unrelated native growth awards.",
+          "Observe that old transient source leases/controllers/controls retire instead of duplicating across the new session, and worldwide power ownership remains attached to the existing character.",
+          "Cast one actually earned and normally ready technique through the fresh player's native registry, verifying the existing resource/cooldown owner; do not manually manufacture readiness."
+        ],
+        "invariants": [
+          "No competing progression, native capability, identity, session or transport implementation in family packages",
+          "Native persistence/login behavior remains authoritative; any legitimate native recovery is observed explicitly rather than hidden by fixture resets",
+          "This is a requested test-owner seam, not an Authority, copying, healing, control or resource grant",
+          "Native simulated-session proof and full actual-client human-input/save-rejoin acceptance remain separately identified"
+        ]
       }
     ],
     "authority_content": {

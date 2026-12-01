@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "client.NativeGateEntryScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

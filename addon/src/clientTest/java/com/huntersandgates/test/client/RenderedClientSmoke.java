@@ -530,6 +530,35 @@ public final class RenderedClientSmoke {
         screenshot("gate_inspection_break", -1);
         action("close read-only inspector", () -> mc.screen.onClose());
         waitFor("gate inspector returns to gameplay", () -> mc.screen==null);
+        action("open actual optional native gate entry screen with disclosed rank",()->{
+            check(com.huntersandgates.client.appearance.NativeGateScreenBridge.isSupported(),
+                    "Actual native gate screen JAR did not match reviewed bytes");
+            // Test-only payload, not a new gate or a claim about an actual
+            // provider-generated server rank. The real screen constructor,
+            // optional mixin and render event must all execute.
+            var payload=new net.minecraft.nbt.CompoundTag();
+            payload.putString("gateRankLabel","S");
+            payload.putString("gateName","Native gate presentation fixture");
+            payload.putString("gateId",java.util.UUID.randomUUID().toString());
+            payload.putInt("gateRank",6);
+            payload.putString("status","BREAK"); // unreviewed metadata must be ignored
+            try{
+                Class<?> type=Class.forName(com.huntersandgates.client.appearance.NativeGateScreenBridge.NATIVE_SCREEN);
+                var screen=(net.minecraft.client.gui.screens.Screen)type.getConstructor(net.minecraft.nbt.CompoundTag.class)
+                        .newInstance(payload);
+                mc.setScreen(screen);
+            }catch(ReflectiveOperationException error){throw new IllegalStateException("Native gate screen constructor fixture failed",error);}
+        });
+        waitFor("actual gate screen exposes only its reported rank",()->{
+            var snapshot=com.huntersandgates.client.appearance.NativeGateScreenBridge.snapshot(mc.screen).orElse(null);
+            return snapshot!=null&&snapshot.appearance().rank()==GateAppearance.Rank.S
+                    &&snapshot.appearance().kind()==GateAppearance.Kind.UNKNOWN
+                    &&snapshot.appearance().state()==GateAppearance.State.UNKNOWN
+                    &&snapshot.reportedBreakTicks().isEmpty();
+        });
+        screenshot("native_gate_rank_badge",-1);
+        action("close native gate display without entry",()->mc.setScreen(null));
+        waitFor("native gate display closes without action",()->mc.screen==null);
         action("start Low equipment effect gallery", () -> equipmentGallery=0);
         screenshot("equipment_gallery_low", -1);
         action("switch equipment effect gallery to Cinematic", () -> equipmentGallery=1);
@@ -1699,7 +1728,9 @@ public final class RenderedClientSmoke {
         boolean appearanceCapture = captureName.equals("appearance_studio");
         boolean inspectionCapture=captureName.equals("gate_inspection")||captureName.equals("gate_inspection_break");
         boolean equipmentCapture=captureName.startsWith("equipment_preview_");
-        if(appearanceCapture ? !(mc.screen instanceof AppearanceScreen) :
+        boolean nativeGateCapture=captureName.equals("native_gate_rank_badge");
+        if(nativeGateCapture ? com.huntersandgates.client.appearance.NativeGateScreenBridge.snapshot(mc.screen).isEmpty() :
+                appearanceCapture ? !(mc.screen instanceof AppearanceScreen) :
                 inspectionCapture ? !(mc.screen instanceof GateInspectionScreen) :
                 equipmentCapture ? !(mc.screen instanceof EquipmentPreviewScreen) :
                 (captureName.equals("system_icon_atlas")||captureName.equals("system_skill_textures")) ? !(mc.screen instanceof SystemIconSmokeScreen) :
@@ -1852,6 +1883,31 @@ public final class RenderedClientSmoke {
                     check(gateLabelLines==4&&otherGateCounts.warnings()==1&&otherGateCounts.rank()==1,
                             "Gate labels missing or obscuring mandatory warning geometry");
                     passed.add("near gate labels render and far labels are culled");
+                }
+                if(nativeGateCapture){
+                    image.writeToFile(output.resolve("diagnostic-"+name+".png"));
+                    var snapshot=com.huntersandgates.client.appearance.NativeGateScreenBridge.snapshot(mc.screen).orElseThrow();
+                    check(snapshot.appearance().rank()==GateAppearance.Rank.S
+                            &&snapshot.appearance().state()==GateAppearance.State.UNKNOWN
+                            &&snapshot.appearance().kind()==GateAppearance.Kind.UNKNOWN
+                            &&snapshot.reportedBreakTicks().isEmpty(),"Native disclosed gate rank was not preserved");
+                    check(com.huntersandgates.client.appearance.NativeGateScreenBridge.fits(mc.screen),
+                            "Native rank badge fixture has insufficient GUI space");
+                    double sx=image.getWidth()/(double)mc.screen.width,sy=image.getHeight()/(double)mc.screen.height;
+                    int matched=0,total=0;
+                    // The solid independent rank accent has a known location.
+                    // Native rank text elsewhere cannot satisfy this check.
+                    for(int y=(int)(8*sy);y<(int)(30*sy);y++)
+                        for(int x=(int)(8*sx);x<(int)(11*sx);x++){
+                            int pixel=image.getPixelRGBA(x,y);
+                            int r=pixel&255,g=pixel>>8&255,b=pixel>>16&255;
+                            total++;
+                            if(Math.abs(r-255)<=10&&Math.abs(g-218)<=10&&Math.abs(b-120)<=10)matched++;
+                        }
+                    check(total>30&&matched>=total*.8,
+                            "Native gate rank accent did not render in its own region: "+matched+"/"+total);
+                    passed.add("actual native gate rank accent is visible in framebuffer");
+                    Files.deleteIfExists(output.resolve("diagnostic-"+name+".png"));
                 }
                 if(inspectionCapture){
                     var snapshot=((GateInspectionScreen)mc.screen).snapshot();

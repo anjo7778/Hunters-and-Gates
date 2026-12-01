@@ -46,3 +46,6 @@ side="BOTH"
 
 [[mixins]]
 config="huntersgates.sls_icons.mixins.json"
+
+[[mixins]]
+config="huntersgates.native_gate_visuals.mixins.json"

@@ -14,6 +14,14 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 PROJECTS={1003429:"SLR",1679201:"Dungeon Expansion",1686831:"Hunter Society"}
+GECKOLIB_PROJECT=388172
+FOCUSED={
+    1003429:("net.solocraft.entity.DatapackGateEntity","net.solocraft.entity.RedGateEntity",
+             "net.solocraft.client.renderer.RedGateRenderer","net.solocraft.guild.GuildGateHelper"),
+    1679201:("fr.saruki.slrdungeons.compat.solocraft.GateAppearance",),
+    1686831:("com.nexshey.huntersociety.client.GateEntryScreen","com.nexshey.huntersociety.gate.GateEntryManager"),
+    GECKOLIB_PROJECT:("software.bernie.geckolib.event.GeoRenderEvent$Entity$Post",),
+}
 MAX_CLASSES=40
 MAX_CLASS_BYTES=512*1024
 SAFE_CLASS=re.compile(r"[A-Za-z0-9_$/]+[.]class")
@@ -30,6 +38,37 @@ def read_lock(root):
     if len(mods)!=len(PROJECTS) or {m["projectID"] for m in mods}!=set(PROJECTS):
         raise ValueError("Gate provider inventory requires all three exact pins")
     return mods
+
+
+def focused(root):
+    """Exact bounded API signatures and only relevant disclosure/render call sites."""
+    lock=json.loads((root/"pack.lock.json").read_text(encoding="utf-8"))
+    results=[]
+    for project,classes in FOCUSED.items():
+        pin=next(m for m in lock["mods"] if m["projectID"]==project)
+        jar=root/"addon/.runtime-libs"/pin["filename"]
+        if not jar.is_file() or jar.is_symlink() or jar.stat().st_size!=pin["size"]:
+            raise ValueError("Focused provider pin missing")
+        with jar.open("rb") as stream:
+            if hashlib.file_digest(stream,"sha256").hexdigest()!=pin["sha256"]:
+                raise ValueError("Focused provider bytes changed")
+        with zipfile.ZipFile(jar) as archive:
+            names=set(archive.namelist())
+        for cls in classes:
+            entry=cls.replace(".","/")+".class"
+            if entry not in names:
+                results.append({"class":cls,"present":False})
+                continue
+            declarations=run_javap(jar,cls,"-s")
+            code=run_javap(jar,cls,"-c")
+            selected=[]
+            lines=code.splitlines()
+            for i,line in enumerate(lines):
+                if re.search(r"// String (?:gate[A-Za-z]+|rank[A-Za-z]*|redGate|isRed|break[A-Za-z]*|remaining[A-Za-z]*|[Ee]ntry[A-Za-z]*)\\b|// (?:Method|InterfaceMethod) .*?(?:getCustomName|setCustomName|getName|setCustomNameVisible|setTexture|setGate|setRank|isInvisible|setInvisible|getGuiGraphics|postRender|renderFinal|actuallyRender|firePostRenderEvent)",line):
+                    selected.extend(lines[max(0,i-2):i+3])
+            results.append({"class":cls,"present":True,"declarations":declarations[:18000],
+                            "focused_callsites":list(dict.fromkeys(s.strip()[:500] for s in selected))[:180]})
+    return results
 
 
 def class_priority(name):
@@ -93,7 +132,7 @@ def inspect(root=ROOT):
         raise ValueError("No native gate signatures found")
     return {"schema":1,"minecraft":"1.21.1","neoforge":"21.1.259",
             "scope":"ABI inventory only; no runtime gate state, disclosure approval or renderer binding",
-            "providers":inventory}
+            "providers":inventory,"focused":focused(root)}
 
 
 if __name__=="__main__":

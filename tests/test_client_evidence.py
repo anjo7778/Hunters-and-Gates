@@ -55,6 +55,10 @@ class ClientEvidenceTests(unittest.TestCase):
                 "renderer_textures":["huntersgates:textures/appearance/skills/"+name+".png" for name in ("bone_barrage","shortcut","gaster_blaster")]},
             "observed_render_types": [0, 1, 2], "screenshots": {}, "checks": [
                 "native advanced tooltips disclose only actual equipment rarity",
+                "actual gate screen exposes only its reported rank",
+                "native_gate_rank_badge screenshot saved",
+                "actual native gate rank accent is visible in framebuffer",
+                "native gate display closes without action",
                 "optional lighting is safely disabled without Veil",
                 "local eye anchor persists and resets without changing default placement",
                 "six original computer textures drawn", "society_art_original screenshot saved", "original computer fixture closed", "six replacement computer textures drawn", "society_art_active screenshot saved", "replacement computer fixture closed",

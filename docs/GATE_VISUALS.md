@@ -134,3 +134,26 @@ in a CI receipt. No arbitrary NBT access, gate mutation, server scan, new
 packets, inferred rank or renderer replacement is installed. The actual
 client-disclosed fields and existing renderer transform must be established
 before enabling a native gate presentation bridge. This audit is pending.
+
+## First actual native gate UI binding
+
+The inspected Hunter Society GateEntryScreen constructor receives a
+CompoundTag and the existing rank display reads gateRankLabel. The
+optional exact-byte-pinned constructor adapter retains only that bounded
+explicit rank label as an immutable GateInspection. No unreviewed type,
+stability, break timer, arbitrary NBT, server access or new packets are
+used. The native screen is not replaced: an additive rank accent and
+reported-rank label are rendered by the existing screen's post-render
+event on sufficiently large viewports. Missing/unsupported ranks or
+provider bytes leave the screen unchanged. This is a native client
+presentation path, not yet a real server gate state or world-renderer
+binding.
+
+The next actual rendered-client test opens the real native entry screen
+through its existing constructor with a disposable explicitly disclosed
+S-rank fixture. It requires the optional mixin, unknown-field preservation,
+visible independent gold rank accent in the actual framebuffer and close
+without entry. A synthetic payload is not evidence that the real server
+provides Omega, stability or timer metadata. The deeper renderer/payload
+ABI audit identifies the reviewed render callback and exact disclosure
+keys for the next provider adapter. Native verification is pending.

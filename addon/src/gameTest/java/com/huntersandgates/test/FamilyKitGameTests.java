@@ -39,7 +39,8 @@ public final class FamilyKitGameTests {
         List<TestFunction> tests=new ArrayList<>();int index=0;
         for(var family:PowerCatalog.get().enabledFamilies()){
             String batch="family_wave_"+(index++/6),id=family.id();
-            tests.add(new TestFunction(batch,"huntersgates:family_player_"+id,"huntersgates:empty",350,0,true,h->new Trial(h,id,false).start()));
+            boolean large=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(id)).flatMap(a->a.steps().stream()).anyMatch(s->s.integer("node_count",0)>0);
+            tests.add(new TestFunction(batch,"huntersgates:family_player_"+id,large?"huntersgates:formation_arena":"huntersgates:empty",350,large?4:0,true,h->new Trial(h,id,false).start()));
             if(net.neoforged.fml.ModList.get().isLoaded("hunter_society"))tests.add(new TestFunction(batch,"huntersgates:family_npc_"+id,"huntersgates:empty",350,0,true,h->new Trial(h,id,true).start()));
         }
         return tests;
@@ -49,8 +50,9 @@ public final class FamilyKitGameTests {
         TestHunters fixture;LivingEntity actor,target;TestHunters enemy;
         ManagedFamilyFixture managed;
         int preparedTeleport=-1;
+        final boolean large;
         double nativeLevel;String nativeRank,nativeClass;Vec3 start;float beforeHealth,beforeTarget;int beforeRepair;double beforeAttack,beforeSpeed,beforeArmor,beforeScale,beforeAttackSpeed;
-        Trial(GameTestHelper h,String family,boolean npc){this.h=h;this.family=family;this.npc=npc;kit=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family)&&(!npc||a.tier().equals("awakening"))).toList();}
+        Trial(GameTestHelper h,String family,boolean npc){this.h=h;this.family=family;this.npc=npc;kit=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family)&&(!npc||a.tier().equals("awakening"))).toList();large=kit.stream().flatMap(a->a.steps().stream()).anyMatch(s->s.integer("node_count",0)>0);}
         void start(){
             fixture=TestHunters.awakened(h);
             if(npc){
@@ -58,9 +60,13 @@ public final class FamilyKitGameTests {
                 var hunter=managed.hunter;actor=hunter;managed.target.discard();place(actor,3.5,1.5);
                 h.assertTrue(!PowerEngine.castNpc(hunter,PowerCatalog.get().abilities().get(family+"_authority")),"NPC Authority must fail without granting player progression");NPC_AUTHORITY_DENIED.add(family);
             }else{
-                actor=fixture.player;place(actor,3.5,1.5);actor.setNoGravity(true);h.getLevel().addNewPlayer(fixture.player);
+                actor=fixture.player;place(actor,large?8.5:3.5,large?8.5:1.5);actor.setNoGravity(true);h.getLevel().addNewPlayer(fixture.player);
                 for(int i=0;i<61;i++)fixture.player.tick(); // Real vanilla spawn grace, not an invulnerability bypass.
                 fixture.state().Intelligence=100;PowerProfiles.assignForTest(fixture.player,PowerFamily.fromId(family).orElseThrow());
+                var portfolio=com.huntersandgates.progression.PowerProgression.get(fixture.player).orElseThrow();
+                var progress=portfolio.families().get(family);
+                var next=portfolio.progress(family,progress.preserveLegacy(com.huntersandgates.policy.PowerMastery.TRANSCENDENT,progress.legacyAbilities()));
+                if(!next.equals(portfolio))h.assertTrue(com.huntersandgates.progression.PowerProgression.updatePlayer(fixture.player,portfolio.revision(),next),"Fixture seeds independent earned mastery without granting rank or XP");
             }
             if(family.equals("copy")||family.equals("ability_theft")){
                 if(npc){
@@ -85,7 +91,7 @@ public final class FamilyKitGameTests {
             if(actor instanceof ServerPlayer p){PowerCombat.clear(p);fixture.state().MP=HunterMana.maximum(p);}else managed.reset();
             for(var e:h.getLevel().getEntitiesOfClass(PowerConstructEntity.class,actor.getBoundingBox().inflate(40),e->e.ownedBy(actor)))e.discard();
             for(var e:h.getLevel().getEntitiesOfClass(PowerDecoyEntity.class,actor.getBoundingBox().inflate(40),e->e.ownerId().equals(actor.getUUID())))e.discard();
-            place(actor,3.5,1.5);place(target,3.5,4.5);actor.setDeltaMovement(Vec3.ZERO);target.setDeltaMovement(Vec3.ZERO);target.setHealth(target.getMaxHealth());target.invulnerableTime=0;actor.invulnerableTime=0;
+            place(actor,large?8.5:3.5,large?8.5:1.5);place(target,large?8.5:3.5,large?13.5:4.5);actor.setDeltaMovement(Vec3.ZERO);target.setDeltaMovement(Vec3.ZERO);target.setHealth(target.getMaxHealth());target.invulnerableTime=0;actor.invulnerableTime=0;
             actor.removeAllEffects();target.removeAllEffects();actor.setHealth(Math.max(1,actor.getMaxHealth()*.5f));actor.clearFire();target.clearFire();
             var blade=new ItemStack(Items.IRON_SWORD);blade.setDamageValue(100);actor.setItemInHand(InteractionHand.MAIN_HAND,blade);
             if(actor instanceof HunterEntity hunter)hunter.setTarget(target);
@@ -134,7 +140,8 @@ public final class FamilyKitGameTests {
                 if(npc)h.assertTrue(managed.fatigue()>0,"Successful native NPC cast pays its existing fatigue: "+ability.id());
                 if(!npc)h.assertTrue(HunterMana.current(actor)<mana,"Native survival mana must be spent exactly through the existing registry: "+ability.id()+"; actionLocked="+com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(fixture.player)+"; targetRange="+actor.distanceTo(target)+"; targetValid="+NativeHunterAccess.isValidTarget(actor,target)+"; targetInvulnerability="+target.invulnerableTime+"; targetHealth="+target.getHealth());
                 trigger(ability);
-                h.runAfterDelay(30,()->{try{verify(ability);(npc?NPCS:PLAYERS).computeIfAbsent(family,k->new LinkedHashSet<>()).add(ability.id());run(index+1);}catch(Throwable error){close();throw error;}});
+                int observation=ability.steps().stream().anyMatch(s->s.integer("node_count",0)>0)?ability.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+10).max().orElse(30):30;
+                h.runAfterDelay(observation,()->{try{verify(ability);(npc?NPCS:PLAYERS).computeIfAbsent(family,k->new LinkedHashSet<>()).add(ability.id());run(index+1);}catch(Throwable error){close();throw error;}});
             }catch(Throwable error){close();throw error;}
         }
         double value(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute){var a=actor.getAttribute(attribute);return a==null?0:a.getValue();}

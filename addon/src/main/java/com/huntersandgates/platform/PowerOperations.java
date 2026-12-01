@@ -26,7 +26,7 @@ public final class PowerOperations {
     private static final Map<LivingEntity,Control> CONTROLS=new WeakHashMap<>();
     private static final Map<LivingEntity,Echo> ECHOES=new WeakHashMap<>();
     private record Echo(PowerCatalog.Ability ability,long until) {}
-    private record Control(LivingEntity owner,String mode,long until,ServerLevel level,Vec3 anchor,boolean noAi) {}
+    private record Control(LivingEntity owner,String mode,long until,ServerLevel level,Vec3 anchor,boolean noAi,String source) {}
     private static final class State {
         final String id;final PowerCatalog.Step spec;final long until;final ServerLevel level;final boolean noPhysics,noGravity;
         Vec3 origin,destination;PowerEffectEntity effect;long lastTrigger=-100;int hits;double travelled;boolean used,leftPortal;
@@ -68,7 +68,7 @@ public final class PowerOperations {
         String mode=spec.text("mode","root");
         if(mode.equals("sense")){
             var targets=PowerTargets.hostiles(actor,spec.number("radius",16),8);
-            targets.forEach(t->t.addEffect(new MobEffectInstance(MobEffects.GLOWING,spec.integer("duration_ticks",100)),actor));
+            targets.forEach(t->{boolean changed=t.addEffect(new MobEffectInstance(MobEffects.GLOWING,spec.integer("duration_ticks",100)),actor);com.huntersandgates.progression.PowerMasteryEvents.control(actor,t,PowerEngine.currentAbility(),changed);});
             show(actor,PowerEffectEntity.SIGIL,actor.position(),actor.getEyePosition(),(float)spec.number("radius",3),30);
             return !targets.isEmpty();
         }
@@ -90,9 +90,12 @@ public final class PowerOperations {
         return true;
     }
     public static void applyControl(LivingEntity owner,LivingEntity target,String mode,int ticks){
+        applyControl(owner,target,mode,ticks,PowerEngine.currentAbility());
+    }
+    public static void applyControl(LivingEntity owner,LivingEntity target,String mode,int ticks,String source){
         if(CONTROLS.size()>=256||!NativeHunterAccess.isValidTarget(owner,target))return;
         var previous=CONTROLS.get(target);if(previous!=null)restore(target,previous);
-        var control=new Control(owner,mode,owner.level().getGameTime()+Math.min(200,ticks),(ServerLevel)owner.level(),target.position(),target instanceof Mob mob&&mob.isNoAi());
+        var control=new Control(owner,mode,owner.level().getGameTime()+Math.min(200,ticks),(ServerLevel)owner.level(),target.position(),target instanceof Mob mob&&mob.isNoAi(),source);
         CONTROLS.put(target,control);
         if(target instanceof Mob mob&&Set.of("stasis","confuse","interrupt").contains(mode)){
             mob.getPersistentData().putBoolean("huntersgates_controlled_no_ai",true);mob.getPersistentData().putBoolean("huntersgates_original_no_ai",control.noAi);mob.setNoAi(true);mob.setTarget(null);
@@ -100,6 +103,7 @@ public final class PowerOperations {
         if(Set.of("root","stasis","tether").contains(mode)&&target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED)!=null){
             var speed=target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);var key=ResourceLocation.fromNamespaceAndPath("huntersgates","binding_control");speed.removeModifier(key);speed.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(key,-1,net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         }
+        com.huntersandgates.progression.PowerMasteryEvents.control(owner,target,source,previous==null||!valid(target,previous)||!previous.mode.equals(mode));
     }
     private static boolean metal(LivingEntity target){
         for(ItemStack stack:target.getAllSlots()){
@@ -111,12 +115,14 @@ public final class PowerOperations {
     private static boolean heal(LivingEntity actor,PowerCatalog.Step spec){
         boolean changed=false;for(var ally:PowerTargets.allies(actor,spec.number("radius",0))){
             float before=ally.getHealth();ally.heal((float)Math.min(8,spec.number("heal",4)));changed|=ally.getHealth()>before;
+            com.huntersandgates.progression.PowerMasteryEvents.healed(actor,ally,PowerEngine.currentAbility(),ally.getHealth()-before);
             if(spec.integer("cleanse",0)>0)changed|=PowerTargets.cleanse(ally);
         }
         show(actor,PowerEffectEntity.BURST,actor.position().add(0,1,0),actor.getEyePosition(),2,25);return changed;
     }
     private static boolean repair(LivingEntity actor,PowerCatalog.Step spec){
-        boolean changed=false;for(ItemStack stack:actor.getAllSlots())if(stack.isDamageableItem()&&stack.getDamageValue()>0){stack.setDamageValue(Math.max(0,stack.getDamageValue()-Math.min(160,spec.integer("amount",80))));changed=true;}
+        boolean changed=false;int restored=0;for(ItemStack stack:actor.getAllSlots())if(stack.isDamageableItem()&&stack.getDamageValue()>0){int before=stack.getDamageValue();stack.setDamageValue(Math.max(0,stack.getDamageValue()-Math.min(160,spec.integer("amount",80))));restored+=before-stack.getDamageValue();changed=true;}
+        com.huntersandgates.progression.PowerMasteryEvents.repaired(actor,PowerEngine.currentAbility(),restored);
         show(actor,PowerEffectEntity.SIGIL,actor.position(),actor.getEyePosition(),1.5f,25);return changed;
     }
     private static boolean anchor(LivingEntity actor,String id,PowerCatalog.Step spec){
@@ -147,7 +153,7 @@ public final class PowerOperations {
             if(!PowerCombat.isLoadedAndUnobstructed((ServerLevel)actor.level(),actor,actor.getBoundingBox().move(offset)))continue;
             PowerDecoyEntity decoy=PowerDecoyEntity.create(actor,pos,spec.integer("duration_ticks",100));
             if(actor.level().addFreshEntity(decoy)){
-                created=true;for(var target:PowerTargets.hostiles(actor,12,4))if(target instanceof Mob mob)mob.setTarget(decoy);
+                created=true;for(var target:PowerTargets.hostiles(actor,12,4))if(target instanceof Mob mob){mob.setTarget(decoy);com.huntersandgates.progression.PowerMasteryEvents.control(actor,target,PowerEngine.currentAbility(),mob.getTarget()==decoy);}
             }
         }
         return created;
@@ -164,6 +170,7 @@ public final class PowerOperations {
         var ability=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family.get().id())&&PowerEngine.borrowAllowed(actor,a.id())).findFirst().orElse(null);
         if(ability==null)return false;
         ECHOES.put(actor,new Echo(ability,actor.level().getGameTime()+spec.integer("duration_ticks",200)));
+        com.huntersandgates.progression.PowerMasteryEvents.control(actor,target,PowerEngine.currentAbility(),true);
         if(mode.equals("steal"))applyControl(actor,target,"suppress",Math.min(100,spec.integer("duration_ticks",100)));
         show(actor,PowerEffectEntity.TETHER,actor.getEyePosition(),target.getEyePosition(),.15f,30);return true;
     }
@@ -188,13 +195,17 @@ public final class PowerOperations {
         for(State state:STATES.getOrDefault(actor,List.of())){
             if(expired(actor,state)||state.spec.type()!=PowerCatalog.Operator.AUTOMATIC_DEFENSE)continue;
             String mode=state.spec.text("mode","chance");
-            if(mode.equals("infinity")&&event.getSource().getDirectEntity() instanceof Projectile){event.setAmount(0);break;}
+            if(mode.equals("infinity")&&event.getSource().getDirectEntity() instanceof Projectile){
+                if(event.getSource().getEntity() instanceof LivingEntity attacker)com.huntersandgates.progression.PowerMasteryEvents.defended(actor,attacker,state.id,com.huntersandgates.progression.MasteryEvidence.Kind.INTERCEPT,event.getAmount());
+                event.setAmount(0);break;
+            }
             if(Set.of("chance","dodge").contains(mode)&&actor.level().getGameTime()-state.lastTrigger>=8&&actor.getRandom().nextFloat()<state.spec.number("chance",.5)){
                 if(mode.equals("dodge")){
                     Vec3 side=PowerTargets.aim(actor).cross(new Vec3(0,1,0)).normalize().scale(1.5);
                     if(!PowerTargets.safeTeleport(actor,actor.position().add(side))&&!PowerTargets.safeTeleport(actor,actor.position().subtract(side)))continue;
                 }
-                event.setAmount(Math.max(0,event.getAmount()-(float)state.spec.number("capacity",8)));state.lastTrigger=actor.level().getGameTime();
+                float before=event.getAmount();event.setAmount(Math.max(0,event.getAmount()-(float)state.spec.number("capacity",8)));state.lastTrigger=actor.level().getGameTime();
+                if(event.getSource().getEntity() instanceof LivingEntity attacker)com.huntersandgates.progression.PowerMasteryEvents.defended(actor,attacker,state.id,mode.equals("dodge")?com.huntersandgates.progression.MasteryEvidence.Kind.DODGE:com.huntersandgates.progression.MasteryEvidence.Kind.GUARD,before-event.getAmount());
                 show(actor,PowerEffectEntity.BURST,actor.getEyePosition(),actor.getEyePosition(),1.5f,12);break;
             }
         }
@@ -226,7 +237,8 @@ public final class PowerOperations {
             }
         }
     }
-    private static boolean valid(LivingEntity target,Control control){return target.level()==control.level&&target.isAlive()&&control.owner.isAlive()&&!control.owner.isRemoved()&&control.level.getGameTime()<control.until;}
+    private static boolean valid(LivingEntity target,Control control){return target.level()==control.level&&target.isAlive()&&control.owner.isAlive()&&!control.owner.isRemoved()&&control.level.getGameTime()<control.until
+            &&(control.source==null||control.source.isBlank()||PowerCombat.canUseAbility(control.owner,control.source));}
     private static void restore(LivingEntity target,Control control){
         if(target instanceof Mob mob&&Set.of("stasis","confuse","interrupt").contains(control.mode)){mob.setNoAi(control.noAi);mob.getPersistentData().remove("huntersgates_controlled_no_ai");mob.getPersistentData().remove("huntersgates_original_no_ai");}
         var speed=target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);if(speed!=null)speed.removeModifier(ResourceLocation.fromNamespaceAndPath("huntersgates","binding_control"));
@@ -258,6 +270,7 @@ public final class PowerOperations {
                         if(actor instanceof ServerPlayer player)player.connection.teleport(actor.getX()+delta.x,actor.getY(),actor.getZ()+delta.z,actor.getYRot(),actor.getXRot());else actor.move(MoverType.SELF,delta);
                         actor.fallDistance=0;
                         state.travelled+=delta.length();
+                        if(state.travelled>=2)com.huntersandgates.progression.PowerMasteryEvents.teleported(actor,state.origin,actor.position(),state.id);
                         if(state.spec.number("damage",0)>0)for(var target:PowerTargets.hostiles(actor,2,2))if(state.hits++==0)PowerTargets.hit(actor,target,PowerEngine.damage(actor,state.spec.number("damage",5)),state.spec);
                     }else state.used=true;
                     if(actor.tickCount%2==0)show(actor,PowerEffectEntity.BURST,actor.position().add(0,1,0),actor.getEyePosition(),.7f,12);
@@ -274,7 +287,9 @@ public final class PowerOperations {
                     for(var projectile:state.level.getEntitiesOfClass(Projectile.class,actor.getBoundingBox().inflate(3)).stream().limit(8).toList()){
                         if(projectile.getOwner()==actor||projectile.getOwner() instanceof LivingEntity owner&&!NativeHunterAccess.isValidTarget(actor,owner))continue;
                         Vec3 velocity=projectile.getDeltaMovement();if(velocity.dot(actor.getEyePosition().subtract(projectile.position()))<=0)continue;
+                        var originalOwner=projectile.getOwner();
                         projectile.setOwner(actor);projectile.setDeltaMovement(velocity.scale(-1));projectile.hurtMarked=true;
+                        if(originalOwner instanceof LivingEntity attacker)com.huntersandgates.progression.PowerMasteryEvents.defended(actor,attacker,state.id,com.huntersandgates.progression.MasteryEvidence.Kind.INTERCEPT,1);
                         show(actor,PowerEffectEntity.SLASH,projectile.position(),projectile.position().add(velocity.scale(-1)),1,12);
                     }
                 }

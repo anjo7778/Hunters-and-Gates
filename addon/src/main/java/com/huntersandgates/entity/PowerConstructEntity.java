@@ -166,6 +166,17 @@ public final class PowerConstructEntity extends Entity implements software.berni
     public boolean ownedBy(LivingEntity player) { return player.getUUID().equals(ownerId); }
     public String abilityId() { return abilityId; }
     public int visualAge(){return entityData.get(AGE);}
+    /** Client-only presentation instance; it is never spawned, ticked, saved or used for collision. */
+    public void presentFormationNode(String family,String source,Vec3 origin,Vec3 direction,float length,int localAge,int charge,
+                                     SansAppearance appearance,java.util.Optional<UUID> owner){
+        if(!level().isClientSide)throw new IllegalStateException("Formation presentation cannot alter a server construct");
+        entityData.set(KIND,BLASTER);entityData.set(FAMILY,family);entityData.set(SOURCE,source);
+        entityData.set(AGE,localAge);entityData.set(CHARGE,charge);entityData.set(BEAM_LENGTH,length);
+        entityData.set(AIM_X,(float)direction.x);entityData.set(AIM_Y,(float)direction.y);entityData.set(AIM_Z,(float)direction.z);
+        entityData.set(SANS_VISUAL,appearance.encode());entityData.set(VISUAL_OWNER,owner);entityData.set(EYE_LIFE,Math.min(200,charge+30));
+        tickCount=localAge;setPos(origin);xo=origin.x;yo=origin.y;zo=origin.z;
+        face(direction);yRotO=getYRot();xRotO=getXRot();
+    }
     /** Only present on an actual player-owned Sans construct. */
     public java.util.Optional<UUID> visualOwner(){return entityData.get(VISUAL_OWNER);}
     public int visualEyeLifetime(){return entityData.get(EYE_LIFE);}
@@ -266,7 +277,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
                         .clip(start, end).orElse(end).distanceToSqr(start))).limit(pierce).toList();
         for(LivingEntity hit:hits){
             struck.add(hit.getUUID());
-            if(specification==null)NativeHunterAccess.hurt(player,hit,damage);else com.huntersandgates.platform.PowerTargets.hit(player,hit,damage,specification);
+            if(specification==null)NativeHunterAccess.hurt(player,hit,damage);else com.huntersandgates.platform.PowerTargets.hit(player,hit,damage,specification,sourceAbility());
             level.sendParticles(ParticleTypes.CRIT, hit.getX(), hit.getY() + .8, hit.getZ(), 6, .2, .3, .2, .03);
             if(--pierce<=0){discard();return;}
         }
@@ -293,7 +304,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
                                         && target.getBoundingBox().inflate(.45).clip(position(), end).isPresent()
                                         && clearLineTo(level, position(), target))
                         .stream().sorted(Comparator.comparingDouble(this::distanceToSqr)).limit(5)
-                        .forEach(target -> {if(specification==null)NativeHunterAccess.hurt(player,target,damage);else com.huntersandgates.platform.PowerTargets.hit(player,target,damage,specification);});
+                        .forEach(target -> {if(specification==null)NativeHunterAccess.hurt(player,target,damage);else com.huntersandgates.platform.PowerTargets.hit(player,target,damage,specification,sourceAbility());});
             }
         }
         if (age >= chargeTicks+durationTicks) discard();

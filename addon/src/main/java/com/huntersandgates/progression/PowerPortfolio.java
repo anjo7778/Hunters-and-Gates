@@ -14,6 +14,26 @@ public record PowerPortfolio(String primary,Map<String,FamilyProgress> families,
         families=Map.copyOf(families);fusions=Map.copyOf(fusions);
     }
     public boolean owns(String family){return families.containsKey(family);}
+    /** Reject stale writers and loss of earned progress at every native storage boundary. */
+    public boolean preserves(PowerPortfolio previous){
+        if(equals(previous))return true;
+        return revision>previous.revision&&preserves(families,previous.families)&&preserves(fusions,previous.fusions);
+    }
+    private static boolean preserves(Map<String,FamilyProgress> next,Map<String,FamilyProgress> previous){
+        for(var entry:previous.entrySet()){
+            var old=entry.getValue();var value=next.get(entry.getKey());
+            if(value==null||value.earned().ordinal()<old.earned().ordinal()||value.lastOutcomeTick()<old.lastOutcomeTick()
+                    ||!value.completed().containsAll(old.completed())||!value.legacyAbilities().containsAll(old.legacyAbilities()))return false;
+            for(var proof:old.evidence().entrySet()){
+                if(value.completed().contains(proof.getKey()))continue;
+                var retained=value.evidence().get(proof.getKey());var before=proof.getValue();
+                if(retained==null||retained.outcomes()<before.outcomes()||retained.lastTick()<before.lastTick()
+                        ||!retained.events().containsAll(before.events())||!retained.targets().containsAll(before.targets())
+                        ||!retained.encounters().containsAll(before.encounters())||!retained.pairs().containsAll(before.pairs()))return false;
+            }
+        }
+        return true;
+    }
     /** The server acquisition policy must commit before calling this storage operation. */
     public PowerPortfolio acquire(String family){
         MasteryEvidence.requireId(family);if(owns(family))return this;

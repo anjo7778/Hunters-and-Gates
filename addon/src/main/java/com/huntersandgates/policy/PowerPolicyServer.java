@@ -179,6 +179,19 @@ public final class PowerPolicyServer {
         catch (IllegalArgumentException | IllegalStateException invalid) { return Optional.of(invalid.getMessage()); }
     }
 
+    public static java.util.Set<String> ownedFamilies(MinecraftServer server,PowerHolder holder){
+        requireThread(server);return java.util.Set.copyOf(data(server).ownership().families(holder));
+    }
+
+    /** Additional acquisition keeps every existing claim; all ordinary restrictions still apply. */
+    public static Optional<String> tryAcquireAdditional(MinecraftServer server,PowerHolder holder,String family){
+        requireThread(server);var saved=data(server);
+        if(!saved.healthy()||saved.revision()==Long.MAX_VALUE)return Optional.of("World power ownership is unavailable.");
+        if(saved.ownership().families(holder).contains(family))return Optional.empty();
+        if(!allowed(server,saved,holder,family))return Optional.of("That family is unavailable, reserved, uniquely held, or blocked by unresolved ownership.");
+        try{saved.observe(holder,family);return Optional.empty();}catch(IllegalArgumentException|IllegalStateException e){return Optional.of(e.getMessage());}
+    }
+
     public static void transferEntityToNative(MinecraftServer server, UUID entityId, UUID hunterId, String family) {
         requireThread(server);
         var data = data(server);

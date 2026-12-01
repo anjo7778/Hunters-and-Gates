@@ -57,16 +57,22 @@ public final class PowerTargets {
         Vec3 start=actor.position();
         if(actor instanceof ServerPlayer player)player.connection.teleport(destination.x,destination.y,destination.z,player.getYRot(),player.getXRot());else actor.teleportTo(destination.x,destination.y,destination.z);
         actor.setDeltaMovement(Vec3.ZERO);actor.fallDistance=0;
+        com.huntersandgates.progression.PowerMasteryEvents.teleported(actor,start,destination,PowerEngine.currentAbility());
         com.huntersandgates.entity.PowerEffectEntity.spawn(actor,com.huntersandgates.entity.PowerEffectEntity.PORTAL,start,start.add(0,2,0),1,15);
         return true;
     }
     public static boolean hit(LivingEntity actor,LivingEntity target,float damage,PowerCatalog.Step spec){
+        return hit(actor,target,damage,spec,PowerEngine.currentAbility());
+    }
+    public static boolean hit(LivingEntity actor,LivingEntity target,float damage,PowerCatalog.Step spec,String source){
         double bonus=spec.number("execute_bonus",0)*(1-target.getHealth()/Math.max(1,target.getMaxHealth()));
         if(target.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD))bonus+=spec.number("undead_bonus",0);
         float before=target.getHealth()+target.getAbsorptionAmount();
+        boolean hostile=NativeHunterAccess.isValidTarget(actor,target);
         if(!NativeHunterAccess.hurt(actor,target,(float)Math.min(1024,damage*(1+bonus))))return false;
         effects(actor,target,spec);
         double life=spec.number("lifesteal",0);float actual=Math.max(0,before-target.getHealth()-target.getAbsorptionAmount());
+        com.huntersandgates.progression.PowerMasteryEvents.damage(actor,target,spec,source,actual,hostile);
         if(life>0)actor.heal((float)Math.min(8,actual*life));
         double force=spec.number("knockback",0);if(force>0)target.knockback(Math.min(1.5,force),actor.getX()-target.getX(),actor.getZ()-target.getZ());
         return true;

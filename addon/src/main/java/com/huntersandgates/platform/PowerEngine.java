@@ -43,7 +43,8 @@ public final class PowerEngine {
         int requested=ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.PROJECTILE||s.type()==PowerCatalog.Operator.FORMATION||s.type()==PowerCatalog.Operator.BEAM)
                 .mapToInt(s->s.type()==PowerCatalog.Operator.BEAM?1:s.integer("count",1)).sum();
         if(requested>0&&(PowerCombat.activeConstructs(caster)+requested>12
-                ||level.getEntitiesOfClass(PowerConstructEntity.class,caster.getBoundingBox().inflate(128)).size()+requested>256))return false;
+                ||level.getEntitiesOfClass(PowerConstructEntity.class,caster.getBoundingBox().inflate(128)).size()
+                    +level.getEntitiesOfClass(com.huntersandgates.entity.PowerFormationEntity.class,caster.getBoundingBox().inflate(128)).size()+requested>256))return false;
         String previous=CURRENT.get();CURRENT.set(ability.id());
         try{boolean changed=false;int index=0;for(var step:ability.steps())changed|=executeStep(caster,family,index++==0?ability.id():ability.id()+"_"+index,step);
             if(changed&&!SetHolder.LEGACY.contains(ability.id())&&!ability.family().equals("sans"))FamilySounds.cast(caster,ability.family());return changed;}
@@ -90,6 +91,7 @@ public final class PowerEngine {
             }
             case BEAM -> {
                 if(aim.lengthSqr()<.001)yield false;
+                if(step.integer("node_count",0)>0)yield com.huntersandgates.entity.PowerFormationEntity.spawn(actor,id,step);
                 Vec3 side=new Vec3(-aim.z,0,aim.x).normalize().scale(.7);
                 Vec3 origin=actor.getEyePosition().add(side).add(0,.35,0);
                 if(PowerCombat.blockedEnd(level,actor,actor.getEyePosition(),origin).distanceToSqr(origin)>.001)origin=actor.getEyePosition();

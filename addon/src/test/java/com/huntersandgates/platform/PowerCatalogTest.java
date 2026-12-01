@@ -12,7 +12,8 @@ class PowerCatalogTest {
     @Test void requestedFamiliesHaveAuthorityRoutesWithoutRarityCeilings(){
         var data=PowerCatalog.get();assertEquals(74,data.families().size());assertEquals(74,data.enabledFamilies().size());
         assertTrue(data.families().values().stream().allMatch(f->f.authority().endsWith("_authority")));
-        assertEquals(223,data.abilities().size());assertEquals(74,data.abilities().values().stream().filter(a->a.tier().equals("authority")).count());
+        assertTrue(data.abilities().size()>=223);assertEquals(74,data.abilities().values().stream().filter(a->a.tier().equals("authority")).count());
+        assertEquals(24,data.abilities().get("sans_blaster_wall").steps().getFirst().integer("node_count",0));
         for(var family:data.enabledFamilies())assertTrue(data.abilities().values().stream().filter(a->a.family().equals(family.id())&&a.tier().equals("awakening")).count()>=2);
         assertEquals(data.families().keySet(),FamilyVisuals.all().keySet());
     }

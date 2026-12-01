@@ -87,15 +87,51 @@ public final class NativeSocietyPowerBridge {
         if (server == null || !PowerPolicyServer.healthy(server)) return Optional.empty();
         var carrier = (NativeGrowthCarrier) (Object) profile;
         var state = carrier.hg$getPowers();
-        return Optional.of(PowerPolicyServer.policy(server).npcMasteryFor(state.familyId())
-                .effective(state.earnedMastery(), carrier.hg$getGrowth().nativeMasteryPotential()));
+        return effectiveMastery(hunter,state.familyId());
+    }
+
+    public static Optional<com.huntersandgates.progression.PowerPortfolio> portfolio(HunterEntity hunter){
+        var state=NativePowerStorage.state(hunter).orElse(null);if(state==null)return Optional.empty();
+        if(state.portfolio().families().isEmpty()){
+            var value=com.huntersandgates.progression.PowerPortfolio.EMPTY.acquire(state.familyId());
+            value=value.progress(state.familyId(),com.huntersandgates.progression.FamilyProgress.BEGINNER.preserveLegacy(
+                    state.earnedMastery(),com.huntersandgates.progression.PowerLegacy.starterIds(state.familyId())));
+            NativePowerStorage.setState(hunter,state.withPortfolio(value));state=NativePowerStorage.state(hunter).orElseThrow();
+        }
+        return Optional.of(state.portfolio());
+    }
+    public static Optional<PowerMastery> maximumMastery(HunterEntity hunter,String family){
+        var profile=profile(hunter);if(profile==null||!NativePowerStorage.eligible(hunter)||!PowerPolicyServer.healthy(hunter.getServer()))return Optional.empty();
+        var carrier=(NativeGrowthCarrier)(Object)profile;
+        return Optional.of(PowerPolicyServer.policy(hunter.getServer()).npcMasteryFor(family)
+                .effective(PowerMastery.TRANSCENDENT,carrier.hg$getGrowth().nativeMasteryPotential()));
+    }
+    public static Optional<PowerMastery> effectiveMastery(HunterEntity hunter,String family){
+        var progress=portfolio(hunter).map(p->p.families().get(family));
+        return progress.flatMap(p->maximumMastery(hunter,family).map(cap->PowerMastery.min(p.earned(),cap)));
+    }
+    public static boolean updatePortfolio(HunterEntity hunter,long expected,com.huntersandgates.progression.PowerPortfolio next){
+        var state=NativePowerStorage.state(hunter).orElse(null);
+        if(state==null||state.portfolio().revision()!=expected||next.revision()<=expected||!next.primary().equals(state.familyId()))return false;
+        var previous=state.portfolio();if(!next.preserves(previous))return false;
+        var holder=com.huntersandgates.policy.PowerHolder.nativeHunter(state.hunterId());
+        var owned=PowerPolicyServer.ownedFamilies(hunter.getServer(),holder);
+        if(next.families().keySet().stream().anyMatch(f->!previous.owns(f)&&!owned.contains(f)))return false;
+        for(var entry:previous.families().entrySet()){
+            var value=next.families().get(entry.getKey());var old=entry.getValue();
+            if(value.earned().ordinal()<old.earned().ordinal()||!value.completed().containsAll(old.completed())||!value.legacyAbilities().containsAll(old.legacyAbilities()))return false;
+        }
+        NativePowerStorage.setState(hunter,state.withPortfolio(next));return true;
     }
 
     public static boolean canUseAbility(HunterEntity hunter, PowerCatalog.Ability ability) {
         if (ability == null || PowerCatalog.get().abilities().get(ability.id()) != ability || !eligible(hunter)) return false;
-        return NativePowerStorage.state(hunter).filter(state -> state.familyId().equals(ability.family())).isPresent()
-                && com.huntersandgates.platform.PowerEvolution.canUse(hunter,ability)
-                && mastery(hunter).filter(stage -> stage.ordinal() >= ability.requiredMastery().ordinal()).isPresent();
+        if(!com.huntersandgates.platform.PowerEvolution.canUse(hunter,ability))return false;
+        var progress=portfolio(hunter).map(p->p.families().get(ability.family())).orElse(null);
+        if(progress==null)return false;
+        return effectiveMastery(hunter,ability.family()).filter(stage->stage.ordinal()>=ability.requiredMastery().ordinal()).isPresent()
+                ||progress.legacyAbilities().contains(ability.id())&&maximumMastery(hunter,ability.family())
+                    .filter(stage->stage.ordinal()>=ability.requiredMastery().ordinal()).isPresent();
     }
 
     public static Optional<PowerMastery> masteryForBorrow(HunterEntity hunter,String family){
@@ -155,8 +191,9 @@ public final class NativeSocietyPowerBridge {
                 .startsWith(CUSTOM_SKILL_PREFIX)
                 && now < saturatingAdd(state.globalReadyAt(), globalDelay(profile))) return false;
         // Least recently used first prevents a cheap first catalog entry starving a beam.
-        List<PowerCatalog.Ability> choices = ABILITIES.getOrDefault(state.familyId(), List.of())
-                .stream().filter(ability -> state.ready(ability.id(), now) && canUseAbility(hunter, ability))
+        List<PowerCatalog.Ability> choices = portfolio(hunter).stream().flatMap(p->p.families().keySet().stream())
+                .flatMap(family->ABILITIES.getOrDefault(family,List.of()).stream())
+                .filter(ability -> state.ready(ability.id(), now) && canUseAbility(hunter, ability))
                 .sorted(Comparator.comparingInt((PowerCatalog.Ability ability)->tacticalPriority(hunter,ability)).reversed()
                         .thenComparingLong(ability -> lastUse(state, ability)).thenComparing(PowerCatalog.Ability::id)).toList();
         for (PowerCatalog.Ability ability : choices) {
@@ -181,8 +218,9 @@ public final class NativeSocietyPowerBridge {
     /** Existing per-second entity hook, same native fatigue/deadlines; no independent combat scheduler. */
     public static void tickRecovery(HunterEntity hunter){
         if(!eligible(hunter)||hunter.getTarget()!=null||hunter.getHealth()>=hunter.getMaxHealth()*.65)return;
-        var family=family(hunter).orElse(null);if(family==null)return;
-        for(var ability:ABILITIES.getOrDefault(family.id(),List.of()))if(recoveryAbility(ability)&&tryCast(hunter,ability))return;
+        var owned=portfolio(hunter).orElse(null);if(owned==null)return;
+        for(var family:owned.families().keySet())for(var ability:ABILITIES.getOrDefault(family,List.of()))
+            if(recoveryAbility(ability)&&tryCast(hunter,ability))return;
     }
 
     /** Only a completed world operation spends native fatigue and advances checkpoints. */

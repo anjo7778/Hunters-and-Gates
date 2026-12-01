@@ -40,6 +40,10 @@ public final class SocietyPowerAccess {
         return isManaged(hunter)?NativePowerStorage.state(hunter).map(s->com.huntersandgates.policy.PowerHolder.nativeHunter(s.hunterId())).orElse(null)
                 :com.huntersandgates.policy.PowerHolder.entityHunter(hunter.getUUID());
     }
+    public static Optional<com.huntersandgates.progression.PowerPortfolio> portfolio(HunterEntity hunter){return loaded()?NativeSocietyPowerBridge.portfolio(hunter):Optional.empty();}
+    public static Optional<PowerMastery> effectiveMastery(HunterEntity hunter,String family){return loaded()?NativeSocietyPowerBridge.effectiveMastery(hunter,family):Optional.empty();}
+    public static Optional<PowerMastery> maximumMastery(HunterEntity hunter,String family){return loaded()?NativeSocietyPowerBridge.maximumMastery(hunter,family):Optional.empty();}
+    public static boolean updatePortfolio(HunterEntity hunter,long revision,com.huntersandgates.progression.PowerPortfolio value){return loaded()&&NativeSocietyPowerBridge.updatePortfolio(hunter,revision,value);}
     public static boolean canUseAbility(HunterEntity hunter, PowerCatalog.Ability ability) {
         return loaded() && NativeSocietyPowerBridge.canUseAbility(hunter, ability);
     }

@@ -251,6 +251,7 @@ public final class NativeSocietyPowerRuntimeGameTests {
         var carrier = (NativeGrowthCarrier) (Object) fixture.profile;
         carrier.hg$setPowers(new NativePowerState(fixture.profile.hunterId,family,0,Map.of())
                 .observeMastery(fixture.profile.level));
+        com.huntersandgates.society.SocietyPowerAccess.portfolio(fixture.hunter);
     }
 
     private record Fixture(HunterSocietySavedData data, SocietyHunterProfile profile,

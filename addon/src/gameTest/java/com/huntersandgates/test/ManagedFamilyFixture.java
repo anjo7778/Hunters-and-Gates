@@ -42,7 +42,10 @@ final class ManagedFamilyFixture implements AutoCloseable {
     void reset(){
         PowerCombat.clear(hunter);
         var old=NativePowerStorage.state(hunter).orElseThrow();
-        NativePowerStorage.setState(hunter,new NativePowerState(old.hunterId(),old.familyId(),0,Map.of(),PowerMastery.TRANSCENDENT));
+        var portfolio=old.portfolio();
+        var progress=portfolio.families().get(old.familyId());
+        portfolio=portfolio.progress(old.familyId(),progress.preserveLegacy(PowerMastery.TRANSCENDENT,progress.legacyAbilities()));
+        NativePowerStorage.setState(hunter,new NativePowerState(old.hunterId(),old.familyId(),0,Map.of(),PowerMastery.TRANSCENDENT,portfolio));
         // Use the exact pinned native names through reflection, not guessed resource tags.
         nativeTag("TAG_FATIGUE",0);nativeTag("TAG_GLOBAL_READY",0L);
         nativeTag("TAG_LAST_DECISION",Long.MAX_VALUE);nativeTag("TAG_LAST_SKILL","native_fixture");

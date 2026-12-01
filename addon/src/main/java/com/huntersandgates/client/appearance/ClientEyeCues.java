@@ -32,6 +32,7 @@ public final class ClientEyeCues {
             var cue=sample(e);
             if(cue==null||!cue.valid())continue;
             UUID owner=e instanceof PowerConstructEntity construct?construct.visualOwner().orElse(null):
+                    e instanceof com.huntersandgates.entity.PowerFormationEntity formation?formation.visualOwner().orElse(null):
                     ((PowerEffectEntity)e).visualOwner().orElse(null);
             if(owner==null)continue;
             Entity previous=next.get(owner);
@@ -61,6 +62,8 @@ public final class ClientEyeCues {
         }
         if(e instanceof PowerEffectEntity fx&&fx.style()==PowerEffectEntity.SHORTCUT&&fx.visualOwner().isPresent())
             return new SansEyePulse.Cue(SansEyePulse.Kind.SHORTCUT,fx.eyeArgb(),fx.age(),fx.lifetime(),fx.getId());
+        if(e instanceof com.huntersandgates.entity.PowerFormationEntity formation&&formation.family().equals("sans")&&formation.visualOwner().isPresent())
+            return new SansEyePulse.Cue(SansEyePulse.Kind.BLASTER,formation.appearance().glowArgb(SansAppearance.Channel.EYE),formation.visualAge(),formation.visualEyeLifetime(),formation.getId());
         return null;
     }
 }

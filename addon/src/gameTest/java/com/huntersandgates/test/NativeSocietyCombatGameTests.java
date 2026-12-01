@@ -159,7 +159,8 @@ public final class NativeSocietyCombatGameTests {
             // A previous, now-ready barrage has been used; the beam has not.
             NativePowerStorage.setState(hunter, new NativePowerState(
                     fixture.profile().hunterId, "sans", 0, Map.of("bone_barrage", now),
-                    NativePowerStorage.state(hunter).orElseThrow().earnedMastery()));
+                    NativePowerStorage.state(hunter).orElseThrow().earnedMastery(),
+                    NativePowerStorage.state(hunter).orElseThrow().portfolio()));
             hunter.getPersistentData().putString(HunterCombatAIManager.TAG_LAST_SKILL, "native_skill");
             helper.assertTrue(NativeSocietyPowerBridge.tickCombat(hunter), "An available ranged family action is selected");
             helper.assertTrue(constructs(hunter).size() == 1
@@ -224,6 +225,7 @@ public final class NativeSocietyCombatGameTests {
         helper.assertTrue(helper.getLevel().addFreshEntity(target), "Hostile target enters the real test level");
         hunter.setTarget(target);
         NativePowerStorage.ensure(hunter);
+        com.huntersandgates.society.SocietyPowerAccess.portfolio(hunter);
         return new Fixture(data, profile, hunter, target);
     }
 

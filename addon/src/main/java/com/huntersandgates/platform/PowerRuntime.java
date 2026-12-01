@@ -51,6 +51,10 @@ public final class PowerRuntime {
     private PowerRuntime() {}
     public static int activeCount(){return ACTIVE.values().stream().mapToInt(List::size).sum();}
     public static int activeCount(LivingEntity actor){return ACTIVE.getOrDefault(actor,List.of()).size();}
+    public static List<String> activeTechniques(LivingEntity actor,PowerCatalog.Operator... types){
+        var accepted=Set.of(types);long now=actor.level().getGameTime();
+        return ACTIVE.getOrDefault(actor,List.of()).stream().filter(s->accepted.contains(s.spec.type())&&valid(actor,s,now)).map(s->s.id).distinct().limit(8).toList();
+    }
     public static boolean activate(LivingEntity actor,String id,PowerCatalog.Step spec){
         if(!admitted(actor,id,spec))return false;
         return switch(spec.type()){
@@ -123,9 +127,9 @@ public final class PowerRuntime {
         for(var target:targets(actor,radius).stream().limit(spec.integer("target_limit",8)).toList()){
             if(target.position().distanceToSqr(origin)>radius*radius)continue;
             if(spec.text("mode","").equals("cone")&&target.position().subtract(actor.position()).normalize().dot(PowerTargets.aim(actor))<.2)continue;
-            if(spec.number("damage",3)>0&&PowerTargets.hit(actor,target,PowerEngine.damage(actor,spec.number("damage",3)),spec))hits++;
+            if(spec.number("damage",3)>0&&PowerTargets.hit(actor,target,PowerEngine.damage(actor,spec.number("damage",3)),spec,id))hits++;
             String mode=spec.text("mode","");
-            if(Set.of("root","stasis","pull","suppress","confuse").contains(mode))PowerOperations.applyControl(actor,target,mode,Math.max(25,spec.integer("pulse_ticks",20)+5));
+            if(Set.of("root","stasis","pull","suppress","confuse").contains(mode))PowerOperations.applyControl(actor,target,mode,Math.max(25,spec.integer("pulse_ticks",20)+5),id);
             if(mode.equals("poison")||mode.equals("weakness"))PowerTargets.effects(actor,target,spec);
         }
         PowerEffectEntity.spawn(actor,id,PowerEffectEntity.BURST,origin.add(0,.7,0),origin.add(PowerTargets.aim(actor)),(float)radius,18);
@@ -144,7 +148,7 @@ public final class PowerRuntime {
         }
         for(int i=0;i<spec.integer("jumps",3)&&current!=null;i++){
             hit.add(current.getUUID());PowerEffectEntity.spawn(actor,id,PowerEffectEntity.ARC,previous,current.getEyePosition(),.08f,8);
-            NativeHunterAccess.hurt(actor,current,(float)(PowerEngine.damage(actor,spec.number("damage",5))*Math.max(0,1-i*spec.number("falloff",.2))));
+            PowerTargets.hit(actor,current,(float)(PowerEngine.damage(actor,spec.number("damage",5))*Math.max(0,1-i*spec.number("falloff",.2))),spec,id);
             LivingEntity origin=current;previous=current.getEyePosition();
             current=possible.stream().filter(t->!hit.contains(t.getUUID())&&t.distanceTo(origin)<=spec.number("jump_range",4)&&PowerCombat.hasLoadedLineOfSight(origin,t)).findFirst().orElse(null);
         }
@@ -167,7 +171,9 @@ public final class PowerRuntime {
     }
     public static boolean teleport(LivingEntity actor,String id,PowerCatalog.Step spec){
         if(!admitted(actor,id,spec)||(spec.type()!=PowerCatalog.Operator.TELEPORT&&spec.type()!=PowerCatalog.Operator.PORTAL))return false;
-        return teleportUnchecked(actor,spec.number("range",6));
+        var start=actor.position();boolean moved=teleportUnchecked(actor,spec.number("range",6));
+        if(moved)com.huntersandgates.progression.PowerMasteryEvents.teleported(actor,start,actor.position(),id);
+        return moved;
     }
     private static boolean teleportUnchecked(LivingEntity actor,double range){
         if(!(actor.level() instanceof ServerLevel)||!Double.isFinite(range)||range<=0||range>64)return false;
@@ -228,6 +234,8 @@ public final class PowerRuntime {
                 blocked=(float)Math.min(event.getAmount(),blocked+event.getAmount()*Math.min(.6,state.repeatedHits*.1));
             }
             event.setAmount(Math.max(0,event.getAmount()-blocked));
+            if(event.getSource().getEntity() instanceof LivingEntity attacker)
+                com.huntersandgates.progression.PowerMasteryEvents.defended(actor,attacker,state.id,com.huntersandgates.progression.MasteryEvidence.Kind.GUARD,blocked);
             if(state.spec.text("mode","").equals("mana_absorption")&&event.getSource().getEntity() instanceof LivingEntity enemy&&NativeHunterAccess.isValidTarget(actor,enemy))PowerOperations.restoreMana(actor,blocked*.25);
             if(state.spec.text("mode","").equals("kinetic_guard"))PowerCombat.recordGuard(actor,blocked);
             if(event.getSource().getEntity() instanceof LivingEntity attacker&&state.spec.number("reflection",0)>0){
@@ -248,9 +256,9 @@ public final class PowerRuntime {
                     if(state.spec.type()==PowerCatalog.Operator.DOMAIN)area(actor,state.id,state.spec,actor.position());
                     if(state.spec.type()==PowerCatalog.Operator.AURA){
                         double heal=state.spec.number("heal",0);
-                        for(var ally:PowerTargets.allies(actor,state.spec.number("radius",5))){if(heal>0)ally.heal((float)Math.min(8,heal));if(state.spec.integer("cleanse",0)>0)PowerTargets.cleanse(ally);}
+                        for(var ally:PowerTargets.allies(actor,state.spec.number("radius",5))){if(heal>0){float before=ally.getHealth();ally.heal((float)Math.min(8,heal));com.huntersandgates.progression.PowerMasteryEvents.healed(actor,ally,state.id,ally.getHealth()-before);}if(state.spec.integer("cleanse",0)>0)PowerTargets.cleanse(ally);}
                     }
-                    if(state.spec.type()==PowerCatalog.Operator.TRANSFORMATION&&state.spec.number("heal",0)>0)actor.heal((float)Math.min(8,state.spec.number("heal",0)));
+                    if(state.spec.type()==PowerCatalog.Operator.TRANSFORMATION&&state.spec.number("heal",0)>0){float before=actor.getHealth();actor.heal((float)Math.min(8,state.spec.number("heal",0)));com.huntersandgates.progression.PowerMasteryEvents.healed(actor,actor,state.id,actor.getHealth()-before);}
                 }
                 return false;
             });
@@ -267,10 +275,10 @@ public final class PowerRuntime {
             if(delta.lengthSqr()>3){Vec3 move=delta.normalize().scale(.18);if(!pet.isNoGravity())move=move.multiply(1,0,1);if(PowerCombat.isLoadedAndUnobstructed(state.level,pet,pet.getBoundingBox().move(move)))pet.move(MoverType.SELF,move);}
             if(pet instanceof Mob mob){mob.setAggressive(target!=null);mob.getLookControl().setLookAt(target!=null?target:actor,30,30);}
             if(actor.level().getGameTime()%20!=0)continue;
-            if(healer){actor.heal(1);PowerEffectEntity.spawn(actor,PowerEffectEntity.TETHER,pet.getEyePosition(),actor.getEyePosition(),.08f,15);}
+            if(healer){float before=actor.getHealth();actor.heal(1);com.huntersandgates.progression.PowerMasteryEvents.healed(actor,actor,state.id,actor.getHealth()-before);PowerEffectEntity.spawn(actor,PowerEffectEntity.TETHER,pet.getEyePosition(),actor.getEyePosition(),.08f,15);}
             else if(target!=null){
                 boolean ranged=state.spec.text("mode","").equals("ranged");
-                if(ranged||pet.distanceToSqr(target)<6){pet.swing(net.minecraft.world.InteractionHand.MAIN_HAND);PowerTargets.hit(actor,target,PowerEngine.damage(actor,state.spec.number("damage",3)),state.spec);PowerEffectEntity.spawn(actor,ranged?PowerEffectEntity.ARC:PowerEffectEntity.SLASH,pet.getEyePosition(),target.getEyePosition(),.1f,12);}
+                if(ranged||pet.distanceToSqr(target)<6){pet.swing(net.minecraft.world.InteractionHand.MAIN_HAND);PowerTargets.hit(actor,target,PowerEngine.damage(actor,state.spec.number("damage",3)),state.spec,state.id);PowerEffectEntity.spawn(actor,ranged?PowerEffectEntity.ARC:PowerEffectEntity.SLASH,pet.getEyePosition(),target.getEyePosition(),.1f,12);}
             }
             if(state.spec.text("mode","").equals("puppet"))PowerEffectEntity.spawn(actor,PowerEffectEntity.TETHER,actor.getEyePosition(),pet.getEyePosition(),.04f,25);
         }

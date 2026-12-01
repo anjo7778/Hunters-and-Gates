@@ -64,10 +64,10 @@ public final class NativeSocietyPowerStorageGameTests {
             var bound = carrier(reloaded).hg$getPowers();
             helper.assertTrue(bound.familyId().equals("lightning")
                             && bound.readyAt().get("gaster_blaster") == deadline
-                            && bound.earnedMastery() == PowerMastery.MASTER
+                            && bound.earnedMastery() == PowerMastery.BEGINNER
                             && carrier(reloaded).hg$getPendingPowers() == null
                             && carrier(reloaded).hg$getGrowth().growth().potentialCeiling() == A,
-                    "Binding retains the original deadline/potential and observes actual native mastery without a second draw");
+                    "A newly acquired family retains old deadlines/potential but begins its own mastery without copying native levels");
         }
         helper.succeed();
     }

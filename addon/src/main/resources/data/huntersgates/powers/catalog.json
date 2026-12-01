@@ -6613,6 +6613,34 @@
         }
       ],
       "npc_mastery": "transcendent"
+    },
+    {
+      "id": "sans_blaster_wall",
+      "family": "sans",
+      "name": "Blaster Wall",
+      "summary": "Command a wall of twenty-four individually animated Gaster Blasters.",
+      "detail": "Master technique: one shared controller coordinates a four-by-six wall. Converging, server-clipped beams share an exposure damage budget. Ordinary movement remains available; native mana and cooldowns are charged once.",
+      "color": "AQUA",
+      "cost": "APEX",
+      "cooldown_ticks": 280,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "beam",
+          "node_count": 24,
+          "columns": 6,
+          "spacing": 1.25,
+          "formation": "wall",
+          "mode": "converge",
+          "damage": 16,
+          "range": 32,
+          "charge_ticks": 36,
+          "duration_ticks": 24,
+          "firing_gap": 2,
+          "visual": "gaster_blaster"
+        }
+      ]
     }
   ]
 }

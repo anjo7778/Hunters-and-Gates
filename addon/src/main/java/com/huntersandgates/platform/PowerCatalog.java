@@ -47,7 +47,7 @@ public final class PowerCatalog {
         public List<Family> awakeningFamilies(){return families.values().stream().filter(f->f.enabled()&&f.automaticAwakening()).toList();}
     }
     private static final Pattern ID=Pattern.compile("[a-z][a-z0-9_]{0,79}");
-    private static final Set<String> NUMBERS=Set.of("count","damage","speed","spread","lifetime","range","charge_ticks","duration_ticks","movement_speed","attack_damage","jumps","jump_range","falloff","interval_ticks","target_limit","damage_per_energy","radius","amplifier","capacity","pulse_ticks","health","reflection","heal","knockback","chance","lifesteal","self_cost","execute_bonus","undead_bonus","armor","attack_speed","knockback_resistance","slow_falling","cleanse","resistance","scale","strength","drain","amount","pierce","fire_ticks","frost_ticks");
+    private static final Set<String> NUMBERS=Set.of("count","damage","speed","spread","lifetime","range","charge_ticks","duration_ticks","movement_speed","attack_damage","jumps","jump_range","falloff","interval_ticks","target_limit","damage_per_energy","radius","amplifier","capacity","pulse_ticks","health","reflection","heal","knockback","chance","lifesteal","self_cost","execute_bonus","undead_bonus","armor","attack_speed","knockback_resistance","slow_falling","cleanse","resistance","scale","strength","drain","amount","pierce","fire_ticks","frost_ticks","node_count","columns","spacing","firing_gap");
     private static String fingerprint;
     private static final Snapshot BUNDLED=load();
     private PowerCatalog() {}
@@ -103,15 +103,24 @@ public final class PowerCatalog {
                         if(Set.of("fire_ticks","frost_ticks").contains(param.getKey())&&(n>200||n!=Math.rint(n)))throw new IllegalArgumentException("Invalid elemental duration");
                         if(param.getKey().equals("scale")&&(n<.5||n>3))throw new IllegalArgumentException("Invalid transformation scale");
                         if(param.getKey().equals("pierce")&&(n<1||n>4||n!=Math.rint(n)))throw new IllegalArgumentException("Invalid pierce count");
+                        if(param.getKey().equals("node_count")&&(n<1||n>64||n!=Math.rint(n)))throw new IllegalArgumentException("Formation exceeds verified-node budget");
+                        if(param.getKey().equals("columns")&&(n<1||n>16||n!=Math.rint(n)))throw new IllegalArgumentException("Invalid formation columns");
+                        if(param.getKey().equals("spacing")&&(n<.5||n>2.5))throw new IllegalArgumentException("Invalid formation spacing");
+                        if(param.getKey().equals("firing_gap")&&(n<1||n>8||n!=Math.rint(n)))throw new IllegalArgumentException("Invalid sequential firing gap");
                         if(Set.of("strength","attack_speed").contains(param.getKey())&&n>2)throw new IllegalArgumentException("Invalid force/speed");
                         if(param.getKey().equals("armor")&&n>12||param.getKey().equals("amount")&&n>160||param.getKey().equals("self_cost")&&n>4||param.getKey().equals("drain")&&n>100)throw new IllegalArgumentException("Effect exceeds budget");
-                    }else if(!Set.of("visual","entity","effect","attribute","target","mode").contains(param.getKey()))throw new IllegalArgumentException("Unknown parameter "+param.getKey());
+                    }else if(!Set.of("visual","entity","effect","attribute","target","mode","formation").contains(param.getKey()))throw new IllegalArgumentException("Unknown parameter "+param.getKey());
                     params.put(param.getKey(),value.deepCopy());
+                }
+                if(params.containsKey("node_count")){
+                    if(type!=Operator.BEAM)throw new IllegalArgumentException("Blaster formations require the beam controller");
+                    com.huntersandgates.formation.FormationLayout.Shape.valueOf(params.getOrDefault("formation",new JsonPrimitive("wall")).getAsString().toUpperCase(Locale.ROOT));
+                    com.huntersandgates.formation.FormationLayout.Mode.valueOf(params.getOrDefault("mode",new JsonPrimitive("parallel")).getAsString().toUpperCase(Locale.ROOT));
                 }
                 steps.add(new Step(type,Collections.unmodifiableMap(params)));
             }
             String tier=a.has("tier")?text(a,"tier",20):"awakening";
-            if(!Set.of("awakening","authority").contains(tier))throw new IllegalArgumentException("Unknown progression tier");
+            if(!Set.of("awakening","mastery","signature","transcendence","authority").contains(tier))throw new IllegalArgumentException("Unknown progression tier");
             Ability def=new Ability(id,family,name,text(a,"summary",300),text(a,"detail",600),text(a,"color",24),cost,cooldown,tier,List.copyOf(steps),
                     a.has("npc_mastery")?PowerMastery.valueOf(text(a,"npc_mastery",24).toUpperCase(Locale.ROOT)):PowerMastery.BEGINNER);
             if(abilities.putIfAbsent(id,def)!=null)throw new IllegalArgumentException("Duplicate ability "+id);

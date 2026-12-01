@@ -29,6 +29,7 @@ public final class PowerAbilities {
 
     public static void register() {
         if (registered) return;
+        com.huntersandgates.progression.PowerMasteryCatalog.entries("sans"); // Validate all challenge references before gameplay.
         for (var spec : com.huntersandgates.platform.PowerCatalog.get().abilities().values()) {
             var family = PowerFamily.fromId(spec.family());
             if (family.isEmpty()) continue;

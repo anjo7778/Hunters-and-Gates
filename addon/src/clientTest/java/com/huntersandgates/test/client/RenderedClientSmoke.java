@@ -159,6 +159,7 @@ public final class RenderedClientSmoke {
     private final Map<String,Object> beamGeometry=new LinkedHashMap<>();
     private int frameKinds;
     private int frameConstructAge;
+    private int frameFormationNodes,frameFormationFiring;
     private int frameNpcConstructAge;
     private float frameNpcBeamLength;
     private UUID frameNpcWaveId;
@@ -231,12 +232,17 @@ public final class RenderedClientSmoke {
         NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->FamilyRenderAudit.beginFrame());
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
         NeoForge.EVENT_BUS.addListener(this::captureView);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent event)->{
+            if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().anyMatch(s->s.integer("node_count",0)>0))event.setDistance(14);
+        });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Pre event)->{
             // This mod exists only in the disposable test world. Society's normal
             // background population must not attack/interfere with cast fixtures.
             if(finished||playerId==null)return;
             var player=event.getServer().getPlayerList().getPlayer(playerId);if(player==null)return;
-            player.serverLevel().getEntitiesOfClass(net.solocraft.entity.HunterEntity.class,player.getBoundingBox().inflate(96),h->!h.getUUID().equals(galleryOpponent)).forEach(net.minecraft.world.entity.Entity::discard);
+            player.serverLevel().getEntitiesOfClass(net.solocraft.entity.HunterEntity.class,player.getBoundingBox().inflate(96),h->!h.getUUID().equals(galleryOpponent)
+                    &&!(ModList.get().isLoaded("hunter_society")&&(NativeSocietyClientProbe.isFixturePresence(h)||NativeKineticClientProbe.isFixturePresence(h))))
+                    .forEach(net.minecraft.world.entity.Entity::discard);
         });
         plan();
         report("running", null);
@@ -879,6 +885,7 @@ public final class RenderedClientSmoke {
                 vars(p).Player=skill.tier().equals("authority");vars(p).Level=vars(p).Player?100:1;vars(p).prevLevel=vars(p).Level;
                 vars(p).PskillPage=1;vars(p).combatmode=true;
                 PowerProfiles.assignForTest(p,PowerFamily.fromId(skill.family()).orElseThrow());
+                grantFixtureMastery(p,skill.family());
                 PowerProfiles.ensureAwakening(p);
                 check(NativeHunterAccess.equip(p,ability(id),1),"Cannot equip native gallery skill: "+id);
                 AbilityCooldowns.clear(p,"huntersgates",id);
@@ -1124,6 +1131,10 @@ public final class RenderedClientSmoke {
             clearTargets(p);
             resetPosition(p);
             PowerProfiles.assignForTest(p, family);
+            grantFixtureMastery(p,family.id());PowerProfiles.ensureAwakening(p);
+            int slot=1;
+            for(var ability:PowerAbilities.forFamily(family))if(PowerEvolution.canUse(p,PowerCatalog.get().abilities().get(ability.id()))&&slot<=16)
+                check(NativeHunterAccess.equip(p,ability.name(),slot++),"Cannot equip the selected fixture family's native slots");
             vars(p).PskillPage = 1;
             vars(p).combatmode = true;
             refill(p);
@@ -1137,6 +1148,13 @@ public final class RenderedClientSmoke {
 
     private void castWithCapture(String id, int visibleSlot, int kind) {
         castWithCapture(id, visibleSlot, kind, id);
+    }
+
+    private void grantFixtureMastery(ServerPlayer player,String family){
+        var portfolio=com.huntersandgates.progression.PowerProgression.get(player).orElseThrow();
+        var progress=portfolio.families().get(family);
+        var next=portfolio.progress(family,progress.preserveLegacy(com.huntersandgates.policy.PowerMastery.TRANSCENDENT,progress.legacyAbilities()));
+        if(!next.equals(portfolio))check(com.huntersandgates.progression.PowerProgression.updatePlayer(player,portfolio.revision(),next),"Cannot seed earned test mastery independently of native rank/level");
     }
 
     private void castWithCapture(String id, int visibleSlot, int kind, String captureId) {
@@ -1402,6 +1420,7 @@ public final class RenderedClientSmoke {
             observedCrimsonEyeCue=true;
         frameKinds = 0;
         frameConstructAge = 0;
+        frameFormationNodes=frameFormationFiring=0;
         frameNpcConstructAge = 0;
         frameNpcBeamLength = 0;
         frameNpcWaveId = null;
@@ -1413,6 +1432,14 @@ public final class RenderedClientSmoke {
                 var skill=PowerCatalog.get().abilities().get(captureSource);
                 String type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString();
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.SUMMON&&s.text("entity","").equals(type)))galleryNativeModels.computeIfAbsent(captureSource,k->new HashSet<>()).add(type);
+            }
+            if(entity instanceof com.huntersandgates.entity.PowerFormationEntity formation
+                    &&formation.sourceAbility().equals(captureSource)&&event.getFrustum().isVisible(formation.getBoundingBoxForCulling())){
+                check(mc.getEntityRenderDispatcher().getRenderer(formation) instanceof com.huntersandgates.client.PowerFormationRenderer,
+                        "Synchronized formation is missing its production renderer");
+                frameFormationNodes=(int)formation.visualNodes().stream().filter(com.huntersandgates.entity.PowerFormationEntity.Node::enabled).count();
+                frameFormationFiring=formation.firingNodes();frameKinds|=1<<PowerConstructEntity.BLASTER;renderKinds.add(PowerConstructEntity.BLASTER);
+                frameConstructAge=formation.visualNodes().stream().mapToInt(com.huntersandgates.entity.PowerFormationEntity.Node::age).max().orElse(0);
             }
             if (entity instanceof PowerConstructEntity construct && event.getFrustum().isVisible(construct.getBoundingBox().inflate(1))) {
                 // Correlate the native NPC capture with the exact construct
@@ -1614,7 +1641,7 @@ public final class RenderedClientSmoke {
     private void frameRendered(RenderFrameEvent.Post event) {
         renderedFrames++;
         boolean guiCapture=captureKind==-2;
-        if (finished || captureName == null || mc.level == null || mc.getOverlay()!=null || (guiCapture?renderedFrames:worldFrames) < captureAfterFrames) return;
+        if (finished || captureName == null || !guiCapture&&mc.level==null || mc.getOverlay()!=null || (guiCapture?renderedFrames:worldFrames) < captureAfterFrames) return;
         boolean appearanceCapture = captureName.equals("appearance_studio");
         boolean inspectionCapture=captureName.equals("gate_inspection")||captureName.equals("gate_inspection_break");
         boolean equipmentCapture=captureName.startsWith("equipment_preview_");
@@ -1627,6 +1654,11 @@ public final class RenderedClientSmoke {
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
         if (captureKind >= 0 && !captureViewApplied) return;
         if(captureSource!=null&&!FamilyRenderAudit.inFrame(captureSource))return;
+        if(captureSource!=null){
+            var formation=PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.integer("node_count",0)>0).findFirst();
+            if(formation.isPresent()&&(frameFormationNodes!=formation.get().integer("node_count",0)
+                    ||captureName.startsWith("firing_")&&frameFormationFiring!=frameFormationNodes))return;
+        }
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.parameters().containsKey("scale")).anyMatch(s->Math.abs(mc.player.getAttributeValue(Attributes.SCALE)-galleryBaseScale*s.number("scale",1))>.01))return;
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity",""))))return;
         if (captureMinimumAge > frameConstructAge) return;
@@ -1851,7 +1883,8 @@ public final class RenderedClientSmoke {
                 capture.put("world_frame", worldFrames);
                 capture.put("construct_kind", captureKind);
                 capture.put("construct_age", name.equals("npc_gaster_blaster") ? frameNpcConstructAge : frameConstructAge);
-                capture.put("client_actor_scale",mc.player.getAttributeValue(Attributes.SCALE));
+                capture.put("client_actor_scale",mc.player==null?1:mc.player.getAttributeValue(Attributes.SCALE));
+                if(frameFormationNodes>0){capture.put("formation_nodes",frameFormationNodes);capture.put("formation_firing_nodes",frameFormationFiring);}
                 capture.put("viewpoint", guiCapture ? "native world settings screen" : appearanceCapture ? "native appearance screen" : inspectionCapture ? "read-only gate inspection fixture" : equipmentCapture ? "equipment sample gallery" : captureKind >= 0 || captureSource!=null || captureKind == KINETIC_EFFECT_CAPTURE
                         ? "test-only oblique viewport; player aim unchanged" : "normal third-person");
                 capture.put("sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png")))));

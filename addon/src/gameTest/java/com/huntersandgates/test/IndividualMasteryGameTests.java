@@ -9,6 +9,20 @@ import net.neoforged.neoforge.gametest.*;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class IndividualMasteryGameTests{
+    @GameTest(template="empty")public static void nativeResourceWriterCannotEraseAnInitializedPortfolio(GameTestHelper h){
+        if(!net.neoforged.fml.ModList.get().isLoaded("hunter_society")){h.succeed();return;}
+        try(var fixture=new ManagedFamilyFixture(h,com.huntersandgates.power.PowerFamily.LIGHTNING)){
+            var old=com.huntersandgates.society.NativePowerStorage.state(fixture.hunter).orElseThrow();
+            h.assertTrue(!old.portfolio().families().isEmpty(),"Managed fixture has initialized per-family progress");
+            boolean rejected=false;
+            try{com.huntersandgates.society.NativePowerStorage.setState(fixture.hunter,
+                    new com.huntersandgates.society.NativePowerState(old.hunterId(),old.familyId(),0,Map.of(),old.earnedMastery()));}
+            catch(IllegalStateException expected){rejected=true;}
+            h.assertTrue(rejected&&com.huntersandgates.society.NativePowerStorage.state(fixture.hunter).orElseThrow().equals(old),
+                    "A legacy/stale resource writer cannot erase acquired powers or reopen migration");
+        }
+        h.succeed();
+    }
     @GameTest(template="empty")public static void nativeTagRoundTripRetainsIndependentPowersAndRetiredIds(GameTestHelper h){
         var challenge=new MasteryChallenge("controlled_hits",PowerMastery.INTERMEDIATE,Set.of(MasteryEvidence.Kind.HIT),Set.of(),3,3,2,100,1,false);
         var progress=FamilyProgress.BEGINNER.observe(List.of(challenge),new MasteryEvidence(UUID.randomUUID(),UUID.randomUUID(),UUID.randomUUID(),"bone_barrage",MasteryEvidence.Kind.HIT,100,4,true,false,false));

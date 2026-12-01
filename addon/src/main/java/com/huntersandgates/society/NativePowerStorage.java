@@ -54,8 +54,10 @@ public final class NativePowerStorage {
             var owner = carrier(profile);
             var state = owner.hg$getPowers();
             if (state == null && owner.hg$getPendingPowers() != null) state = owner.hg$getPendingPowers().powers();
-            if (state != null) PowerPolicyServer.observeExisting(server,
-                    PowerHolder.nativeHunter(profile.hunterId), state.familyId());
+            if(state!=null){
+                var families=state.portfolio().families().isEmpty()?java.util.Set.of(state.familyId()):state.portfolio().families().keySet();
+                for(var family:families)PowerPolicyServer.observeExisting(server,PowerHolder.nativeHunter(profile.hunterId),family);
+            }
         }
     }
 
@@ -137,7 +139,7 @@ public final class NativePowerStorage {
         var acquired = PowerPolicyServer.acquireInitial(hunter.getServer(), PowerHolder.nativeHunter(profile.hunterId),
                 family -> NativeSocietyGuardBridge.canAcquireFamily(profile, family));
         if (acquired.isEmpty()) return;
-        owner.hg$setPowers(new NativePowerState(profile.hunterId, acquired.get(), 0, java.util.Map.of()));
+        owner.hg$setPowers(NativePowerState.fresh(profile.hunterId,acquired.get()));
         NativeSocietyPowerBridge.observeMastery(profile);
         dirty(hunter);
     }
@@ -201,6 +203,9 @@ public final class NativePowerStorage {
         }
         if (state.earnedMastery().ordinal() < owner.hg$getPowers().earnedMastery().ordinal()) {
             throw new IllegalStateException("Resource updates cannot erase earned native mastery");
+        }
+        if(!state.portfolio().preserves(owner.hg$getPowers().portfolio())){
+            throw new IllegalStateException("Resource updates cannot erase or roll back acquired power progression");
         }
         owner.hg$setPowers(state);
         dirty(hunter);

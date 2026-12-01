@@ -10,6 +10,11 @@ import com.huntersandgates.policy.PowerPolicyServer;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.power.PowerProfiles;
+import com.huntersandgates.progression.*;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import com.huntersandgates.society.NativeGrowthCarrier;
 import com.huntersandgates.society.NativePowerStorage;
 import com.huntersandgates.society.NativeSocietyPowerBridge;
@@ -36,25 +41,27 @@ import net.solocraft.init.SololevelingModEntities;
 public final class NativeSocietyMasteryGameTests {
     @GameTest(template="empty",batch="huntersgates_mastery",timeoutTicks=40)
     public static void nativeRewardDuringExecutionCannotLosePaymentOrEarnedCheckpoint(GameTestHelper helper) {
-        try(var policy=new PolicyScope(helper);var fixture=NativeSocietyCombatGameTests.fixture(helper,PowerFamily.SANS)) {
+        try(var policy=new PolicyScope(helper);var fixture=NativeSocietyCombatGameTests.fixture(helper,PowerFamily.LIGHTNING)) {
             fixture.profile().level=20;
             fixture.profile().xp=HunterProgressionRules.xpForNextLevel(20)-1;
             boolean[] rewarded={false};
-            Consumer<EntityJoinLevelEvent> reward=event->{
-                if(!rewarded[0]&&event.getEntity() instanceof PowerConstructEntity construct&&construct.ownedBy(fixture.hunter())){
+            var challenge=new MasteryChallenge("native_chain_trial",PowerMastery.INTERMEDIATE,Set.of(MasteryEvidence.Kind.CHAIN),Set.of("arc_lightning"),1,1,1,20,1,false);
+            Consumer<LivingIncomingDamageEvent> reward=event->{
+                if(!rewarded[0]&&event.getEntity()==fixture.target()&&event.getSource().getEntity()==fixture.hunter()){
                     rewarded[0]=true;
                     HunterProgressionRules.awardXp(fixture.profile(),1);
+                    helper.assertTrue(PowerProgression.observe(fixture.hunter(),"lightning",List.of(challenge),new MasteryEvidence(UUID.randomUUID(),UUID.randomUUID(),fixture.target().getUUID(),"arc_lightning",MasteryEvidence.Kind.CHAIN,helper.getLevel().getGameTime(),event.getAmount(),true,false,false)),"Actual outgoing native damage can complete its authored milestone during the resource commit");
                 }
             };
-            NeoForge.EVENT_BUS.addListener(EntityJoinLevelEvent.class,reward);
+            NeoForge.EVENT_BUS.addListener(LivingIncomingDamageEvent.class,reward);
             try {
-                helper.assertTrue(PowerEngine.castNpc(fixture.hunter(),PowerCatalog.get().abilities().get("bone_barrage")),
-                        "A successful action may synchronously observe native progression while its constructs enter the world");
+                helper.assertTrue(PowerEngine.castNpc(fixture.hunter(),PowerCatalog.get().abilities().get("arc_lightning")),
+                        "A successful native attack can synchronously advance native XP and independent family mastery");
             } finally { NeoForge.EVENT_BUS.unregister(reward); }
             var state=NativePowerStorage.state(fixture.hunter()).orElseThrow();
             helper.assertTrue(rewarded[0]&&fixture.profile().level==21&&fixture.profile().xp==0
                             &&state.earnedMastery()==PowerMastery.INTERMEDIATE
-                            &&!state.ready("bone_barrage",helper.getLevel().getServer().overworld().getGameTime())
+                            &&!state.ready("arc_lightning",helper.getLevel().getServer().overworld().getGameTime())
                             &&fixture.profile().combatFatigue>0&&fixture.profile().combatSkillsUsed==1,
                     "Reentrant native rewards preserve the earned checkpoint and the same action's fatigue/cooldown commit");
         }
@@ -149,6 +156,7 @@ public final class NativeSocietyMasteryGameTests {
     @GameTest(template="empty",batch="huntersgates_mastery",timeoutTicks=40)
     public static void nativeAwardPersistsEarnedStagesSeparatelyFromConfiguredCap(GameTestHelper helper) {
         try(var policy=new PolicyScope(helper);var fixture=NativeSocietyCombatGameTests.fixture(helper,PowerFamily.SANS)) {
+            grantEarned(fixture.hunter(),PowerMastery.INTERMEDIATE);
             policy.set("sans",PowerPolicy.MasteryMode.RESTRICTED,PowerMastery.BEGINNER);
             fixture.profile().level=20;
             fixture.profile().xp=HunterProgressionRules.xpForNextLevel(20)-1;
@@ -158,7 +166,7 @@ public final class NativeSocietyMasteryGameTests {
             helper.assertTrue(fixture.profile().level==21&&fixture.profile().xp==0
                             &&fixture.profile().trainingSessions==sessions&&earned.earnedMastery()==PowerMastery.INTERMEDIATE
                             &&NativeSocietyPowerBridge.mastery(fixture.hunter()).orElseThrow()==PowerMastery.BEGINNER,
-                    "One actual native XP award reaches Intermediate while the configured cap only suspends access");
+                    "Native XP changes native level while the already earned individual stage stays saved under a lower access cap");
             var loaded=SocietyHunterProfile.load(fixture.profile().save());
             helper.assertTrue(((NativeGrowthCarrier)(Object)loaded).hg$getPowers().equals(earned),
                     "Native serialization keeps earned mastery and cooldown state together");
@@ -176,7 +184,8 @@ public final class NativeSocietyMasteryGameTests {
     @GameTest(template="empty",batch="huntersgates_mastery",timeoutTicks=40)
     public static void balancedNaturalCapAndUnrestrictedEarnedStageRemainDistinct(GameTestHelper helper) {
         try(var policy=new PolicyScope(helper);var fixture=NativeSocietyCombatGameTests.fixture(helper,PowerFamily.SANS)) {
-            fixture.profile().level=100;
+            grantEarned(fixture.hunter(),PowerMastery.TRANSCENDENT);
+            fixture.profile().level=1;
             NativeSocietyPowerBridge.observeMastery(fixture.profile());
             long xp=fixture.profile().xp;
             policy.set("sans",PowerPolicy.MasteryMode.BALANCED,PowerMastery.MASTER);
@@ -184,7 +193,7 @@ public final class NativeSocietyMasteryGameTests {
                     "Balanced uses this character's immutable native aptitude50 rather than rank or family rarity");
             policy.set("sans",PowerPolicy.MasteryMode.UNRESTRICTED,PowerMastery.MASTER);
             helper.assertTrue(NativeSocietyPowerBridge.mastery(fixture.hunter()).orElseThrow()==PowerMastery.TRANSCENDENT,
-                    "Unrestricted permits the Transcendent stage already earned at native level100");
+                    "Unrestricted permits earned Transcendence independently of the native level");
             policy.set("sans",PowerPolicy.MasteryMode.RESTRICTED,PowerMastery.MASTER);
             helper.assertTrue(NativeSocietyPowerBridge.mastery(fixture.hunter()).orElseThrow()==PowerMastery.MASTER
                             &&NativePowerStorage.state(fixture.hunter()).orElseThrow().earnedMastery()==PowerMastery.TRANSCENDENT
@@ -209,6 +218,10 @@ public final class NativeSocietyMasteryGameTests {
         helper.succeed();
     }
 
+    private static void grantEarned(HunterEntity hunter,PowerMastery stage){
+        var state=NativePowerStorage.state(hunter).orElseThrow();var portfolio=state.portfolio();var old=portfolio.families().get(state.familyId());
+        NativePowerStorage.setState(hunter,state.withPortfolio(portfolio.progress(state.familyId(),old.preserveLegacy(stage,Set.of()))));
+    }
     private static final class PolicyScope implements AutoCloseable {
         private final MinecraftServer server;
         private final PowerPolicy original;

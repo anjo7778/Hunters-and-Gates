@@ -293,8 +293,12 @@ public final class NativeSocietyClientProbe {
 
     private static HunterEntity hunter(ServerPlayer player) {
         var entity = originalPresenceId == null ? null : player.serverLevel().getEntity(originalPresenceId);
-        require(entity instanceof HunterEntity, "Native NPC fixture presence is missing");
+        var profile=profile(player);
+        require(entity instanceof HunterEntity, "Native NPC fixture presence is missing; current="+profile.presenceEntityId+" anchored="+profile.presenceAnchored+" status="+profile.status+" operation="+profile.operationalState);
         return (HunterEntity) entity;
+    }
+    public static boolean isFixturePresence(net.minecraft.world.entity.Entity entity){
+        return fixtureId!=null&&entity.getPersistentData().getString(HunterPresenceManager.TAG_PROFILE_ID).equals(fixtureId.toString());
     }
 
     private static Husk target(ServerPlayer player) {

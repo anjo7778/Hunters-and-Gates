@@ -70,10 +70,12 @@ public final class PowerCombat {
     public static UUID castSession(LivingEntity player) { return state(player).session; }
     public static void trackConstruct(LivingEntity owner,com.huntersandgates.entity.PowerConstructEntity construct){state(owner).constructs.add(construct);}
     public static void trackEffect(LivingEntity owner,com.huntersandgates.entity.PowerEffectEntity effect){state(owner).effects.add(effect);}
+    public static void trackFormation(LivingEntity owner,com.huntersandgates.entity.PowerFormationEntity formation){state(owner).formations.add(formation);}
     public static int activeConstructs(LivingEntity owner){
         var constructs=state(owner).constructs;
         constructs.removeIf(Entity::isRemoved);
-        return (int)constructs.stream().filter(Entity::isAddedToLevel).count();
+        var formations=state(owner).formations;formations.removeIf(Entity::isRemoved);
+        return (int)constructs.stream().filter(Entity::isAddedToLevel).count()+(int)formations.stream().filter(Entity::isAddedToLevel).count();
     }
 
     public static boolean isCurrentSession(LivingEntity player, UUID session) {
@@ -86,10 +88,10 @@ public final class PowerCombat {
         if(!(player instanceof ServerPlayer serverPlayer))return player instanceof net.solocraft.entity.HunterEntity hunter
                 && player.isAlive()&&!player.isRemoved()
                 &&(!SocietyPowerAccess.isManaged(hunter)||SocietyPowerAccess.eligible(hunter))
-                &&NpcPowerProfiles.family(hunter).filter(family::equals).isPresent();
+                &&com.huntersandgates.progression.PowerProgression.owns(hunter,family.id());
         return player.isAlive() && !player.isSpectator() && !player.isRemoved()
                 && NativeHunterAccess.isAwakened(player)
-                && PowerProfiles.family(serverPlayer).filter(family::equals).isPresent();
+                && com.huntersandgates.progression.PowerProgression.owns(serverPlayer,family.id());
     }
 
     /** NPC-only ability admission; the player's native progression and resource rules remain authoritative. */
@@ -245,7 +247,7 @@ public final class PowerCombat {
             // keep that new charge, while denying a recursive release before this action completes.
             double spent = state.charge.discharge(now);
             for (LivingEntity target : targets) {
-                if (NativeHunterAccess.hurt(actor, target, (float) (3 + spent * spec.number("damage_per_energy", .65)))) {
+                if (com.huntersandgates.platform.PowerTargets.hit(actor,target,(float)(3+spent*spec.number("damage_per_energy",.65)),spec,abilityId)) {
                     target.knockback(.7, actor.getX() - target.getX(), actor.getZ() - target.getZ());
                 }
             }
@@ -267,6 +269,7 @@ public final class PowerCombat {
     public static void lightningMantle(ServerPlayer player) {
         lightningMantle(player,com.huntersandgates.platform.PowerCatalog.get().abilities().get("lightning_mantle").steps().getFirst());
     }
+    public static boolean mantleActive(LivingEntity actor){var existing=STATES.get(actor);return existing!=null&&existing.mantleUntil>actor.level().getGameTime()&&eligible(actor,PowerFamily.LIGHTNING);}
     public static void lightningMantle(ServerPlayer player,com.huntersandgates.platform.PowerCatalog.Step spec) {
         clearMantle(player);
         player.getAttribute(Attributes.MOVEMENT_SPEED).addTransientModifier(
@@ -290,7 +293,7 @@ public final class PowerCombat {
             hit.add(current.getUUID());
             particles(player.serverLevel(), ParticleTypes.ELECTRIC_SPARK, previous, current.getEyePosition(), 22);
             com.huntersandgates.entity.PowerEffectEntity.spawn(player,com.huntersandgates.entity.PowerEffectEntity.ARC,previous,current.getEyePosition(),.08f,8);
-            NativeHunterAccess.hurt(player, current, damage(player, (float)spec.number("damage",5)) * (float)Math.max(0,1-chain*spec.number("falloff",.2)));
+            com.huntersandgates.platform.PowerTargets.hit(player,current,damage(player,(float)spec.number("damage",5))*(float)Math.max(0,1-chain*spec.number("falloff",.2)),spec,"arc_lightning");
             LivingEntity origin = current;
             previous = current.getEyePosition();
             current = player.serverLevel().getEntitiesOfClass(LivingEntity.class,
@@ -393,7 +396,7 @@ public final class PowerCombat {
         com.huntersandgates.platform.PowerRuntime.clear(actor);
         if(actor instanceof ServerPlayer player)clearMantle(player);
         State state=STATES.remove(actor);
-        if(state!=null){List.copyOf(state.constructs).forEach(Entity::discard);List.copyOf(state.effects).forEach(Entity::discard);}
+        if(state!=null){List.copyOf(state.constructs).forEach(Entity::discard);List.copyOf(state.effects).forEach(Entity::discard);List.copyOf(state.formations).forEach(Entity::discard);}
     }
 
     /** Called after a committed world-policy update; retain lower-stage effects from the same family. */
@@ -417,8 +420,10 @@ public final class PowerCombat {
                 .forEach(Entity::discard);
         List.copyOf(state.effects).stream().filter(effect -> !canUseAbility(hunter, effect.abilityId()))
                 .forEach(Entity::discard);
+        List.copyOf(state.formations).stream().filter(formation->!canUseAbility(hunter,formation.sourceAbility())).forEach(Entity::discard);
         state.constructs.removeIf(Entity::isRemoved);
         state.effects.removeIf(Entity::isRemoved);
+        state.formations.removeIf(Entity::isRemoved);
     }
 
     @SubscribeEvent public static void npcTick(EntityTickEvent.Post event) {
@@ -545,6 +550,7 @@ public final class PowerCombat {
         final UUID session = UUID.randomUUID();
         final java.util.Set<com.huntersandgates.entity.PowerConstructEntity> constructs=java.util.Collections.newSetFromMap(new WeakHashMap<>());
         final java.util.Set<com.huntersandgates.entity.PowerEffectEntity> effects=java.util.Collections.newSetFromMap(new WeakHashMap<>());
+        final java.util.Set<com.huntersandgates.entity.PowerFormationEntity> formations=java.util.Collections.newSetFromMap(new WeakHashMap<>());
         final KineticCharge charge;
         final String npcFamily;
         long mantleUntil;

@@ -1,0 +1,33 @@
+package com.huntersandgates.client;
+
+import com.huntersandgates.entity.*;
+import com.mojang.blaze3d.vertex.PoseStack;
+import java.util.*;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.entity.*;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.resources.ResourceLocation;
+
+/** Render-only cached Gecko instances retain each skull's jaw, eyes, palette and beam. */
+public final class PowerFormationRenderer extends EntityRenderer<PowerFormationEntity> {
+    private final PowerConstructRenderer skullRenderer;
+    private final Map<PowerFormationEntity,List<PowerConstructEntity>> proxies=new WeakHashMap<>();
+    public PowerFormationRenderer(EntityRendererProvider.Context context){super(context);skullRenderer=new PowerConstructRenderer(context);}
+    @Override public void render(PowerFormationEntity entity,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
+        var nodes=entity.visualNodes();var instances=proxies.computeIfAbsent(entity,e->new ArrayList<>());
+        while(instances.size()<nodes.size())instances.add(new PowerConstructEntity(PowerEntities.CONSTRUCT.get(),entity.level()));
+        var appearance=entity.appearance();int drawn=0,firing=0;
+        for(int i=0;i<nodes.size();i++){
+            var node=nodes.get(i);if(!node.enabled())continue;
+            var skull=instances.get(i);
+            skull.presentFormationNode(entity.family(),entity.sourceAbility(),node.position(),node.direction(),node.length(),
+                    node.age(),entity.chargeTicks(),appearance,entity.visualOwner());
+            pose.pushPose();var delta=node.position().subtract(entity.position());pose.translate(delta.x,delta.y,delta.z);
+            skullRenderer.render(skull,skull.getYRot(),partial,pose,buffers,light);pose.popPose();
+            drawn++;if(node.length()>0)firing++;
+        }
+        if(drawn>0)FamilyRenderAudit.drawn(entity.sourceAbility(),entity.family(),"formation_nodes_"+drawn);
+        if(firing>0)FamilyRenderAudit.drawn(entity.sourceAbility(),entity.family(),"formation_firing_"+firing);
+    }
+    @Override public ResourceLocation getTextureLocation(PowerFormationEntity entity){return TextureAtlas.LOCATION_BLOCKS;}
+}

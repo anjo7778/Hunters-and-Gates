@@ -34,7 +34,8 @@ public final class PowerEffectEntity extends Entity {
         if(!PowerCombat.canUseAbility(actor,abilityId))return null;
         if(!(actor.level() instanceof ServerLevel level)||level.getEntitiesOfClass(PowerEffectEntity.class,actor.getBoundingBox().inflate(128)).size()>=128)return null;
         PowerEffectEntity e=new PowerEffectEntity(PowerEntities.EFFECT.get(),level);e.owner=actor.getUUID();e.abilityId=abilityId;e.session=PowerCombat.castSession(actor);e.setPos(from);
-        e.entityData.set(FAMILY,actor instanceof net.minecraft.server.level.ServerPlayer p?com.huntersandgates.power.PowerProfiles.family(p).map(f->f.id()).orElse("sans"):actor instanceof net.solocraft.entity.HunterEntity h?com.huntersandgates.platform.NpcPowerProfiles.family(h).map(f->f.id()).orElse("sans"):"sans");
+        var source=PowerCombat.operationAbility(abilityId);
+        e.entityData.set(FAMILY,source!=null?source.family():actor instanceof net.minecraft.server.level.ServerPlayer p?com.huntersandgates.power.PowerProfiles.family(p).map(f->f.id()).orElse("sans"):actor instanceof net.solocraft.entity.HunterEntity h?com.huntersandgates.platform.NpcPowerProfiles.family(h).map(f->f.id()).orElse("sans"):"sans");
         e.entityData.set(ACTOR,actor.getId());
         e.entityData.set(SOURCE,com.huntersandgates.platform.PowerEngine.currentAbility());
         e.entityData.set(STYLE,style);e.entityData.set(LIFE,Math.max(1,Math.min(style>=DOME?1200:40,life)));e.entityData.set(RADIUS,Math.min(64,Math.max(.01f,radius)));

@@ -1,0 +1,1122 @@
+{
+  "schema": 1,
+  "source_commit": "1caa512db286d7907229f634a3b3f99b92d09163",
+  "catalog_sha256": "113292698e721723c1c85b486eaaf3b3da62c9ed40a7e0f7c1e7aebae2365897",
+  "abilities": [
+    {
+      "id": "bone_barrage",
+      "family": "sans",
+      "tier": "awakening"
+    },
+    {
+      "id": "shortcut",
+      "family": "sans",
+      "tier": "awakening"
+    },
+    {
+      "id": "gaster_blaster",
+      "family": "sans",
+      "tier": "awakening"
+    },
+    {
+      "id": "lightning_mantle",
+      "family": "lightning",
+      "tier": "awakening"
+    },
+    {
+      "id": "arc_lightning",
+      "family": "lightning",
+      "tier": "awakening"
+    },
+    {
+      "id": "spirit_arsenal",
+      "family": "spirit_arsenal",
+      "tier": "awakening"
+    },
+    {
+      "id": "kinetic_release",
+      "family": "kinetic",
+      "tier": "awakening"
+    },
+    {
+      "id": "fire_1",
+      "family": "fire",
+      "tier": "awakening"
+    },
+    {
+      "id": "fire_2",
+      "family": "fire",
+      "tier": "awakening"
+    },
+    {
+      "id": "water_1",
+      "family": "water",
+      "tier": "awakening"
+    },
+    {
+      "id": "water_2",
+      "family": "water",
+      "tier": "awakening"
+    },
+    {
+      "id": "earth_1",
+      "family": "earth",
+      "tier": "awakening"
+    },
+    {
+      "id": "earth_2",
+      "family": "earth",
+      "tier": "awakening"
+    },
+    {
+      "id": "wind_1",
+      "family": "wind",
+      "tier": "awakening"
+    },
+    {
+      "id": "wind_2",
+      "family": "wind",
+      "tier": "awakening"
+    },
+    {
+      "id": "ice_1",
+      "family": "ice",
+      "tier": "awakening"
+    },
+    {
+      "id": "ice_2",
+      "family": "ice",
+      "tier": "awakening"
+    },
+    {
+      "id": "lava_1",
+      "family": "lava",
+      "tier": "awakening"
+    },
+    {
+      "id": "lava_2",
+      "family": "lava",
+      "tier": "awakening"
+    },
+    {
+      "id": "crystal_1",
+      "family": "crystal",
+      "tier": "awakening"
+    },
+    {
+      "id": "crystal_2",
+      "family": "crystal",
+      "tier": "awakening"
+    },
+    {
+      "id": "nature_1",
+      "family": "nature",
+      "tier": "awakening"
+    },
+    {
+      "id": "nature_2",
+      "family": "nature",
+      "tier": "awakening"
+    },
+    {
+      "id": "weather_1",
+      "family": "weather",
+      "tier": "awakening"
+    },
+    {
+      "id": "weather_2",
+      "family": "weather",
+      "tier": "awakening"
+    },
+    {
+      "id": "super_strength_1",
+      "family": "super_strength",
+      "tier": "awakening"
+    },
+    {
+      "id": "super_strength_2",
+      "family": "super_strength",
+      "tier": "awakening"
+    },
+    {
+      "id": "super_speed_1",
+      "family": "super_speed",
+      "tier": "awakening"
+    },
+    {
+      "id": "super_speed_2",
+      "family": "super_speed",
+      "tier": "awakening"
+    },
+    {
+      "id": "regeneration_1",
+      "family": "regeneration",
+      "tier": "awakening"
+    },
+    {
+      "id": "regeneration_2",
+      "family": "regeneration",
+      "tier": "awakening"
+    },
+    {
+      "id": "bloodcraft_1",
+      "family": "bloodcraft",
+      "tier": "awakening"
+    },
+    {
+      "id": "bloodcraft_2",
+      "family": "bloodcraft",
+      "tier": "awakening"
+    },
+    {
+      "id": "poison_1",
+      "family": "poison",
+      "tier": "awakening"
+    },
+    {
+      "id": "poison_2",
+      "family": "poison",
+      "tier": "awakening"
+    },
+    {
+      "id": "adaptation_1",
+      "family": "adaptation",
+      "tier": "awakening"
+    },
+    {
+      "id": "adaptation_2",
+      "family": "adaptation",
+      "tier": "awakening"
+    },
+    {
+      "id": "ultra_instinct_1",
+      "family": "ultra_instinct",
+      "tier": "awakening"
+    },
+    {
+      "id": "ultra_instinct_2",
+      "family": "ultra_instinct",
+      "tier": "awakening"
+    },
+    {
+      "id": "predator_1",
+      "family": "predator",
+      "tier": "awakening"
+    },
+    {
+      "id": "predator_2",
+      "family": "predator",
+      "tier": "awakening"
+    },
+    {
+      "id": "vector_manipulation_1",
+      "family": "vector_manipulation",
+      "tier": "awakening"
+    },
+    {
+      "id": "vector_manipulation_2",
+      "family": "vector_manipulation",
+      "tier": "awakening"
+    },
+    {
+      "id": "ki_1",
+      "family": "ki",
+      "tier": "awakening"
+    },
+    {
+      "id": "ki_2",
+      "family": "ki",
+      "tier": "awakening"
+    },
+    {
+      "id": "chakra_1",
+      "family": "chakra",
+      "tier": "awakening"
+    },
+    {
+      "id": "chakra_2",
+      "family": "chakra",
+      "tier": "awakening"
+    },
+    {
+      "id": "nen_1",
+      "family": "nen",
+      "tier": "awakening"
+    },
+    {
+      "id": "nen_2",
+      "family": "nen",
+      "tier": "awakening"
+    },
+    {
+      "id": "light_1",
+      "family": "light",
+      "tier": "awakening"
+    },
+    {
+      "id": "light_2",
+      "family": "light",
+      "tier": "awakening"
+    },
+    {
+      "id": "darkness_1",
+      "family": "darkness",
+      "tier": "awakening"
+    },
+    {
+      "id": "darkness_2",
+      "family": "darkness",
+      "tier": "awakening"
+    },
+    {
+      "id": "plasma_1",
+      "family": "plasma",
+      "tier": "awakening"
+    },
+    {
+      "id": "plasma_2",
+      "family": "plasma",
+      "tier": "awakening"
+    },
+    {
+      "id": "absorption_1",
+      "family": "absorption",
+      "tier": "awakening"
+    },
+    {
+      "id": "absorption_2",
+      "family": "absorption",
+      "tier": "awakening"
+    },
+    {
+      "id": "destruction_1",
+      "family": "destruction",
+      "tier": "awakening"
+    },
+    {
+      "id": "destruction_2",
+      "family": "destruction",
+      "tier": "awakening"
+    },
+    {
+      "id": "creation_1",
+      "family": "creation",
+      "tier": "awakening"
+    },
+    {
+      "id": "creation_2",
+      "family": "creation",
+      "tier": "awakening"
+    },
+    {
+      "id": "divine_energy_1",
+      "family": "divine_energy",
+      "tier": "awakening"
+    },
+    {
+      "id": "divine_energy_2",
+      "family": "divine_energy",
+      "tier": "awakening"
+    },
+    {
+      "id": "teleportation_1",
+      "family": "teleportation",
+      "tier": "awakening"
+    },
+    {
+      "id": "teleportation_2",
+      "family": "teleportation",
+      "tier": "awakening"
+    },
+    {
+      "id": "portals_1",
+      "family": "portals",
+      "tier": "awakening"
+    },
+    {
+      "id": "portals_2",
+      "family": "portals",
+      "tier": "awakening"
+    },
+    {
+      "id": "gravity_1",
+      "family": "gravity",
+      "tier": "awakening"
+    },
+    {
+      "id": "gravity_2",
+      "family": "gravity",
+      "tier": "awakening"
+    },
+    {
+      "id": "magnetism_1",
+      "family": "magnetism",
+      "tier": "awakening"
+    },
+    {
+      "id": "magnetism_2",
+      "family": "magnetism",
+      "tier": "awakening"
+    },
+    {
+      "id": "telekinesis_1",
+      "family": "telekinesis",
+      "tier": "awakening"
+    },
+    {
+      "id": "telekinesis_2",
+      "family": "telekinesis",
+      "tier": "awakening"
+    },
+    {
+      "id": "limitless_1",
+      "family": "limitless",
+      "tier": "awakening"
+    },
+    {
+      "id": "limitless_2",
+      "family": "limitless",
+      "tier": "awakening"
+    },
+    {
+      "id": "dimensional_manipulation_1",
+      "family": "dimensional_manipulation",
+      "tier": "awakening"
+    },
+    {
+      "id": "dimensional_manipulation_2",
+      "family": "dimensional_manipulation",
+      "tier": "awakening"
+    },
+    {
+      "id": "time_1",
+      "family": "time",
+      "tier": "awakening"
+    },
+    {
+      "id": "time_2",
+      "family": "time",
+      "tier": "awakening"
+    },
+    {
+      "id": "probability_1",
+      "family": "probability",
+      "tier": "awakening"
+    },
+    {
+      "id": "probability_2",
+      "family": "probability",
+      "tier": "awakening"
+    },
+    {
+      "id": "reality_1",
+      "family": "reality",
+      "tier": "awakening"
+    },
+    {
+      "id": "reality_2",
+      "family": "reality",
+      "tier": "awakening"
+    },
+    {
+      "id": "necromancy_1",
+      "family": "necromancy",
+      "tier": "awakening"
+    },
+    {
+      "id": "necromancy_2",
+      "family": "necromancy",
+      "tier": "awakening"
+    },
+    {
+      "id": "soul_manipulation_1",
+      "family": "soul_manipulation",
+      "tier": "awakening"
+    },
+    {
+      "id": "soul_manipulation_2",
+      "family": "soul_manipulation",
+      "tier": "awakening"
+    },
+    {
+      "id": "cursed_energy_1",
+      "family": "cursed_energy",
+      "tier": "awakening"
+    },
+    {
+      "id": "cursed_energy_2",
+      "family": "cursed_energy",
+      "tier": "awakening"
+    },
+    {
+      "id": "shrine_1",
+      "family": "shrine",
+      "tier": "awakening"
+    },
+    {
+      "id": "shrine_2",
+      "family": "shrine",
+      "tier": "awakening"
+    },
+    {
+      "id": "illusions_1",
+      "family": "illusions",
+      "tier": "awakening"
+    },
+    {
+      "id": "illusions_2",
+      "family": "illusions",
+      "tier": "awakening"
+    },
+    {
+      "id": "telepathy_1",
+      "family": "telepathy",
+      "tier": "awakening"
+    },
+    {
+      "id": "telepathy_2",
+      "family": "telepathy",
+      "tier": "awakening"
+    },
+    {
+      "id": "mind_manipulation_1",
+      "family": "mind_manipulation",
+      "tier": "awakening"
+    },
+    {
+      "id": "mind_manipulation_2",
+      "family": "mind_manipulation",
+      "tier": "awakening"
+    },
+    {
+      "id": "copy_1",
+      "family": "copy",
+      "tier": "awakening"
+    },
+    {
+      "id": "copy_2",
+      "family": "copy",
+      "tier": "awakening"
+    },
+    {
+      "id": "ability_theft_1",
+      "family": "ability_theft",
+      "tier": "awakening"
+    },
+    {
+      "id": "ability_theft_2",
+      "family": "ability_theft",
+      "tier": "awakening"
+    },
+    {
+      "id": "gate_of_babylon_1",
+      "family": "gate_of_babylon",
+      "tier": "awakening"
+    },
+    {
+      "id": "gate_of_babylon_2",
+      "family": "gate_of_babylon",
+      "tier": "awakening"
+    },
+    {
+      "id": "weapon_projection_1",
+      "family": "weapon_projection",
+      "tier": "awakening"
+    },
+    {
+      "id": "weapon_projection_2",
+      "family": "weapon_projection",
+      "tier": "awakening"
+    },
+    {
+      "id": "ten_shadows_1",
+      "family": "ten_shadows",
+      "tier": "awakening"
+    },
+    {
+      "id": "ten_shadows_2",
+      "family": "ten_shadows",
+      "tier": "awakening"
+    },
+    {
+      "id": "beast_summoning_1",
+      "family": "beast_summoning",
+      "tier": "awakening"
+    },
+    {
+      "id": "beast_summoning_2",
+      "family": "beast_summoning",
+      "tier": "awakening"
+    },
+    {
+      "id": "puppet_master_1",
+      "family": "puppet_master",
+      "tier": "awakening"
+    },
+    {
+      "id": "puppet_master_2",
+      "family": "puppet_master",
+      "tier": "awakening"
+    },
+    {
+      "id": "spirit_contract_1",
+      "family": "spirit_contract",
+      "tier": "awakening"
+    },
+    {
+      "id": "spirit_contract_2",
+      "family": "spirit_contract",
+      "tier": "awakening"
+    },
+    {
+      "id": "weapon_morphing_1",
+      "family": "weapon_morphing",
+      "tier": "awakening"
+    },
+    {
+      "id": "weapon_morphing_2",
+      "family": "weapon_morphing",
+      "tier": "awakening"
+    },
+    {
+      "id": "saiyan_1",
+      "family": "saiyan",
+      "tier": "awakening"
+    },
+    {
+      "id": "saiyan_2",
+      "family": "saiyan",
+      "tier": "awakening"
+    },
+    {
+      "id": "phoenix_1",
+      "family": "phoenix",
+      "tier": "awakening"
+    },
+    {
+      "id": "phoenix_2",
+      "family": "phoenix",
+      "tier": "awakening"
+    },
+    {
+      "id": "dragon_1",
+      "family": "dragon",
+      "tier": "awakening"
+    },
+    {
+      "id": "dragon_2",
+      "family": "dragon",
+      "tier": "awakening"
+    },
+    {
+      "id": "devil_1",
+      "family": "devil",
+      "tier": "awakening"
+    },
+    {
+      "id": "devil_2",
+      "family": "devil",
+      "tier": "awakening"
+    },
+    {
+      "id": "angel_1",
+      "family": "angel",
+      "tier": "awakening"
+    },
+    {
+      "id": "angel_2",
+      "family": "angel",
+      "tier": "awakening"
+    },
+    {
+      "id": "titan_1",
+      "family": "titan",
+      "tier": "awakening"
+    },
+    {
+      "id": "titan_2",
+      "family": "titan",
+      "tier": "awakening"
+    },
+    {
+      "id": "elemental_body_1",
+      "family": "elemental_body",
+      "tier": "awakening"
+    },
+    {
+      "id": "elemental_body_2",
+      "family": "elemental_body",
+      "tier": "awakening"
+    },
+    {
+      "id": "beast_transformation_1",
+      "family": "beast_transformation",
+      "tier": "awakening"
+    },
+    {
+      "id": "beast_transformation_2",
+      "family": "beast_transformation",
+      "tier": "awakening"
+    },
+    {
+      "id": "healing_1",
+      "family": "healing",
+      "tier": "awakening"
+    },
+    {
+      "id": "healing_2",
+      "family": "healing",
+      "tier": "awakening"
+    },
+    {
+      "id": "barriers_1",
+      "family": "barriers",
+      "tier": "awakening"
+    },
+    {
+      "id": "barriers_2",
+      "family": "barriers",
+      "tier": "awakening"
+    },
+    {
+      "id": "reinforcement_1",
+      "family": "reinforcement",
+      "tier": "awakening"
+    },
+    {
+      "id": "reinforcement_2",
+      "family": "reinforcement",
+      "tier": "awakening"
+    },
+    {
+      "id": "sealing_1",
+      "family": "sealing",
+      "tier": "awakening"
+    },
+    {
+      "id": "sealing_2",
+      "family": "sealing",
+      "tier": "awakening"
+    },
+    {
+      "id": "reflection_1",
+      "family": "reflection",
+      "tier": "awakening"
+    },
+    {
+      "id": "reflection_2",
+      "family": "reflection",
+      "tier": "awakening"
+    },
+    {
+      "id": "intangibility_1",
+      "family": "intangibility",
+      "tier": "awakening"
+    },
+    {
+      "id": "intangibility_2",
+      "family": "intangibility",
+      "tier": "awakening"
+    },
+    {
+      "id": "purification_1",
+      "family": "purification",
+      "tier": "awakening"
+    },
+    {
+      "id": "purification_2",
+      "family": "purification",
+      "tier": "awakening"
+    },
+    {
+      "id": "nullification_1",
+      "family": "nullification",
+      "tier": "awakening"
+    },
+    {
+      "id": "nullification_2",
+      "family": "nullification",
+      "tier": "awakening"
+    },
+    {
+      "id": "kinetic_brace",
+      "family": "kinetic",
+      "tier": "awakening"
+    },
+    {
+      "id": "arsenal_guard",
+      "family": "spirit_arsenal",
+      "tier": "awakening"
+    },
+    {
+      "id": "sans_authority",
+      "family": "sans",
+      "tier": "authority"
+    },
+    {
+      "id": "lightning_authority",
+      "family": "lightning",
+      "tier": "authority"
+    },
+    {
+      "id": "spirit_arsenal_authority",
+      "family": "spirit_arsenal",
+      "tier": "authority"
+    },
+    {
+      "id": "kinetic_authority",
+      "family": "kinetic",
+      "tier": "authority"
+    },
+    {
+      "id": "crystal_authority",
+      "family": "crystal",
+      "tier": "authority"
+    },
+    {
+      "id": "earth_authority",
+      "family": "earth",
+      "tier": "authority"
+    },
+    {
+      "id": "fire_authority",
+      "family": "fire",
+      "tier": "authority"
+    },
+    {
+      "id": "ice_authority",
+      "family": "ice",
+      "tier": "authority"
+    },
+    {
+      "id": "lava_authority",
+      "family": "lava",
+      "tier": "authority"
+    },
+    {
+      "id": "nature_authority",
+      "family": "nature",
+      "tier": "authority"
+    },
+    {
+      "id": "water_authority",
+      "family": "water",
+      "tier": "authority"
+    },
+    {
+      "id": "weather_authority",
+      "family": "weather",
+      "tier": "authority"
+    },
+    {
+      "id": "wind_authority",
+      "family": "wind",
+      "tier": "authority"
+    },
+    {
+      "id": "adaptation_authority",
+      "family": "adaptation",
+      "tier": "authority"
+    },
+    {
+      "id": "bloodcraft_authority",
+      "family": "bloodcraft",
+      "tier": "authority"
+    },
+    {
+      "id": "poison_authority",
+      "family": "poison",
+      "tier": "authority"
+    },
+    {
+      "id": "predator_authority",
+      "family": "predator",
+      "tier": "authority"
+    },
+    {
+      "id": "regeneration_authority",
+      "family": "regeneration",
+      "tier": "authority"
+    },
+    {
+      "id": "super_speed_authority",
+      "family": "super_speed",
+      "tier": "authority"
+    },
+    {
+      "id": "super_strength_authority",
+      "family": "super_strength",
+      "tier": "authority"
+    },
+    {
+      "id": "ultra_instinct_authority",
+      "family": "ultra_instinct",
+      "tier": "authority"
+    },
+    {
+      "id": "vector_manipulation_authority",
+      "family": "vector_manipulation",
+      "tier": "authority"
+    },
+    {
+      "id": "absorption_authority",
+      "family": "absorption",
+      "tier": "authority"
+    },
+    {
+      "id": "chakra_authority",
+      "family": "chakra",
+      "tier": "authority"
+    },
+    {
+      "id": "creation_authority",
+      "family": "creation",
+      "tier": "authority"
+    },
+    {
+      "id": "darkness_authority",
+      "family": "darkness",
+      "tier": "authority"
+    },
+    {
+      "id": "destruction_authority",
+      "family": "destruction",
+      "tier": "authority"
+    },
+    {
+      "id": "divine_energy_authority",
+      "family": "divine_energy",
+      "tier": "authority"
+    },
+    {
+      "id": "ki_authority",
+      "family": "ki",
+      "tier": "authority"
+    },
+    {
+      "id": "light_authority",
+      "family": "light",
+      "tier": "authority"
+    },
+    {
+      "id": "nen_authority",
+      "family": "nen",
+      "tier": "authority"
+    },
+    {
+      "id": "plasma_authority",
+      "family": "plasma",
+      "tier": "authority"
+    },
+    {
+      "id": "dimensional_manipulation_authority",
+      "family": "dimensional_manipulation",
+      "tier": "authority"
+    },
+    {
+      "id": "gravity_authority",
+      "family": "gravity",
+      "tier": "authority"
+    },
+    {
+      "id": "limitless_authority",
+      "family": "limitless",
+      "tier": "authority"
+    },
+    {
+      "id": "magnetism_authority",
+      "family": "magnetism",
+      "tier": "authority"
+    },
+    {
+      "id": "portals_authority",
+      "family": "portals",
+      "tier": "authority"
+    },
+    {
+      "id": "probability_authority",
+      "family": "probability",
+      "tier": "authority"
+    },
+    {
+      "id": "reality_authority",
+      "family": "reality",
+      "tier": "authority"
+    },
+    {
+      "id": "telekinesis_authority",
+      "family": "telekinesis",
+      "tier": "authority"
+    },
+    {
+      "id": "teleportation_authority",
+      "family": "teleportation",
+      "tier": "authority"
+    },
+    {
+      "id": "time_authority",
+      "family": "time",
+      "tier": "authority"
+    },
+    {
+      "id": "ability_theft_authority",
+      "family": "ability_theft",
+      "tier": "authority"
+    },
+    {
+      "id": "copy_authority",
+      "family": "copy",
+      "tier": "authority"
+    },
+    {
+      "id": "cursed_energy_authority",
+      "family": "cursed_energy",
+      "tier": "authority"
+    },
+    {
+      "id": "illusions_authority",
+      "family": "illusions",
+      "tier": "authority"
+    },
+    {
+      "id": "mind_manipulation_authority",
+      "family": "mind_manipulation",
+      "tier": "authority"
+    },
+    {
+      "id": "necromancy_authority",
+      "family": "necromancy",
+      "tier": "authority"
+    },
+    {
+      "id": "shrine_authority",
+      "family": "shrine",
+      "tier": "authority"
+    },
+    {
+      "id": "soul_manipulation_authority",
+      "family": "soul_manipulation",
+      "tier": "authority"
+    },
+    {
+      "id": "telepathy_authority",
+      "family": "telepathy",
+      "tier": "authority"
+    },
+    {
+      "id": "beast_summoning_authority",
+      "family": "beast_summoning",
+      "tier": "authority"
+    },
+    {
+      "id": "gate_of_babylon_authority",
+      "family": "gate_of_babylon",
+      "tier": "authority"
+    },
+    {
+      "id": "puppet_master_authority",
+      "family": "puppet_master",
+      "tier": "authority"
+    },
+    {
+      "id": "spirit_contract_authority",
+      "family": "spirit_contract",
+      "tier": "authority"
+    },
+    {
+      "id": "ten_shadows_authority",
+      "family": "ten_shadows",
+      "tier": "authority"
+    },
+    {
+      "id": "weapon_morphing_authority",
+      "family": "weapon_morphing",
+      "tier": "authority"
+    },
+    {
+      "id": "weapon_projection_authority",
+      "family": "weapon_projection",
+      "tier": "authority"
+    },
+    {
+      "id": "angel_authority",
+      "family": "angel",
+      "tier": "authority"
+    },
+    {
+      "id": "beast_transformation_authority",
+      "family": "beast_transformation",
+      "tier": "authority"
+    },
+    {
+      "id": "devil_authority",
+      "family": "devil",
+      "tier": "authority"
+    },
+    {
+      "id": "dragon_authority",
+      "family": "dragon",
+      "tier": "authority"
+    },
+    {
+      "id": "elemental_body_authority",
+      "family": "elemental_body",
+      "tier": "authority"
+    },
+    {
+      "id": "phoenix_authority",
+      "family": "phoenix",
+      "tier": "authority"
+    },
+    {
+      "id": "saiyan_authority",
+      "family": "saiyan",
+      "tier": "authority"
+    },
+    {
+      "id": "titan_authority",
+      "family": "titan",
+      "tier": "authority"
+    },
+    {
+      "id": "barriers_authority",
+      "family": "barriers",
+      "tier": "authority"
+    },
+    {
+      "id": "healing_authority",
+      "family": "healing",
+      "tier": "authority"
+    },
+    {
+      "id": "intangibility_authority",
+      "family": "intangibility",
+      "tier": "authority"
+    },
+    {
+      "id": "nullification_authority",
+      "family": "nullification",
+      "tier": "authority"
+    },
+    {
+      "id": "purification_authority",
+      "family": "purification",
+      "tier": "authority"
+    },
+    {
+      "id": "reflection_authority",
+      "family": "reflection",
+      "tier": "authority"
+    },
+    {
+      "id": "reinforcement_authority",
+      "family": "reinforcement",
+      "tier": "authority"
+    },
+    {
+      "id": "sealing_authority",
+      "family": "sealing",
+      "tier": "authority"
+    }
+  ]
+}

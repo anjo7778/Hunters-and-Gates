@@ -210,3 +210,28 @@ reports. Both archives are checksum-verified. Current player Gyo/grapple/thread
 frames are source/hash-linked; NPC journey proof is native server evidence,
 not a new family-specific NPC visual claim. Later Adhesive Venom work and all
 remaining full-family/Transcendence/Authority acceptance are outside this cohort.
+
+## Native cleanse boundary and earned NPC follow-up
+
+The Poison native cleanse repro also establishes a wording limitation for Chakra:
+the current shared `PowerTargets.cleanse` does not retire generic root/tether
+controls. Thread Net's description now promises separation, cover, actual owned
+control loss and suppression only. A removed native control is never reasserted;
+general cleanse admission/retirement remains PHY004 with the shared owner. No
+parallel manager, potion marker or global root/tether removal is introduced.
+
+The family-owned Chakra NPC journey is under verification. It starts fresh at
+Beginner, retains native identity/rank/level, uses natural fatigue and casting
+cadence, and checks actual Threads/Net/Lattice restraints and exactly one actual
+Spiral Palm hit. A real hostile hit late in the original paid Chakra Guard is a
+defensive combination opening. No earned stages, outcome events or cooldowns
+are injected. Component setup and mastery earning are explicitly distinct;
+this is not full Chakra or unique Transcendence acceptance.
+
+The subsequent local build/all four source sets and all 486 full native cases
+pass, including the new Chakra NPC journey and the earlier Ki/Nen/Poison NPC
+journeys. Exact changed source, XML and log hashes were preserved in the local
+`chakra-npc-development-proof` receipt before further authoring. Initial NPC
+aptitude100 is fixture preparation; earned milestones are actual outcomes.
+Optional absence and hosted combined verification of this follow-up remain
+pending. The corrected wording adds no runtime cleanse support.

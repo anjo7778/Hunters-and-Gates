@@ -67,7 +67,7 @@ public final class ChakraWeave extends LeasedFamilyController {
                 continue;
             }
             boolean ownControl = PowerOperations.controlledBy(execution.actor(), target, "tether", execution.lease());
-            // Revalidate every strand; never reassert after cleanse or steal another source's binding.
+            // Revalidate every strand; never reassert a removed control or steal another source's binding.
             if (!valid || claimed[i] && !ownControl || !claimed[i] && PowerOperations.externalMotionBlocked(target)) {
                 release(execution, i); continue;
             }

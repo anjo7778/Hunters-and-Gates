@@ -84,7 +84,13 @@
     "registered_ids": [
       "chakra_1",
       "chakra_2",
-      "chakra_authority"
+      "chakra_authority",
+      "chakra_sense",
+      "chakra_guard",
+      "chakra_thread_net",
+      "chakra_spiral_palm",
+      "chakra_lattice",
+      "chakra_clone"
     ],
     "authority_eligible": false,
     "fusion_paths": [],

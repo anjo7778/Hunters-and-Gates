@@ -30,9 +30,7 @@ public final class CountryClient {
     private CountryClient() {}
 
     public static void openWorld(Screen parent) {
-        CountryNetwork.setClientReceiver(reply -> {
-            if (Minecraft.getInstance().screen instanceof CountryScreen screen) screen.receive(reply);
-        });
+        bindReplies();
         Minecraft.getInstance().setScreen(CountryScreen.forWorld(parent));
     }
 
@@ -50,6 +48,20 @@ public final class CountryClient {
     public static void cancelCreation(CreateWorldScreen world) {
         CREATION.remove(world);
         NewWorldCountryHandoff.cancel();
+    }
+
+    private static void bindReplies() {
+        CountryNetwork.setClientReceiver(reply -> {
+            var current = Minecraft.getInstance().screen;
+            if (current instanceof CountryScreen screen) screen.receive(reply);
+            else if (current instanceof HunterTabletScreen tablet) tablet.receiveCountries(reply);
+        });
+    }
+    static void readTablet(HunterTabletScreen screen) {
+        bindReplies();
+        long request = REQUESTS.incrementAndGet();
+        screen.waitingCountries(request);
+        PacketDistributor.sendToServer(new CountryNetwork.Read(request));
     }
 
     static void read(CountryScreen screen) {

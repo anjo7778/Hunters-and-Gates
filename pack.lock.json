@@ -94,12 +94,12 @@
       "name": "Hunters & Gates powers",
       "repository": "anjo7778/Hunters-and-Gates",
       "modId": "huntersgates",
-      "version": "0.5.0-alpha.2",
-      "tag": "huntersgates-v0.5.0-alpha.2",
-      "filename": "huntersgates-0.5.0-alpha.2.jar",
-      "url": "https://github.com/anjo7778/Hunters-and-Gates/releases/download/huntersgates-v0.5.0-alpha.2/huntersgates-0.5.0-alpha.2.jar",
-      "size": 1924255,
-      "sha256": "d620705df7ea9d3e179a7930a50b006e5f80ffe3bda9ba0f48c9ea2c98bd55b5",
+      "version": "0.5.0-alpha.3",
+      "tag": "huntersgates-v0.5.0-alpha.3",
+      "filename": "huntersgates-0.5.0-alpha.3.jar",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/releases/download/huntersgates-v0.5.0-alpha.3/huntersgates-0.5.0-alpha.3.jar",
+      "size": 1989624,
+      "sha256": "0b7d564afb3ecf8169825a142942b932c11eb0e0fac78f736ed670d382cd1e6e",
       "side": "both"
     }
   ]

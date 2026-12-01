@@ -200,6 +200,11 @@ class ReleaseTests(unittest.TestCase):
         config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
         release.inspect_jar(make_jar({name: config.read_bytes()}), VERSION)
 
+    def test_archive_accepts_only_registered_original_civic_notice(self):
+        release.inspect_jar(make_jar({"META-INF/licenses/Civic-Original.txt": b"Original civic artwork"}), VERSION)
+        with self.assertRaises(release.ReleaseError):
+            release.inspect_jar(make_jar({"META-INF/licenses/Unverified-Donor.txt": b"Unverified"}), VERSION)
+
     def test_archive_rejects_wrong_version_mod_dependency_and_bytecode(self):
         for metadata in (METADATA.replace(VERSION, "9.9.9"),
                          METADATA.replace('modId="huntersgates"', 'modId="foreign"', 1),

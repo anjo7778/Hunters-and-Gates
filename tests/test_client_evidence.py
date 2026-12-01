@@ -63,7 +63,21 @@ class ClientEvidenceTests(unittest.TestCase):
                 "native squad corpse removal synchronizes before loot capture",
                 "view actual native enemy loot after squad defeat", "npc_squad_loot screenshot saved",
                 "extended registered nameplates and native skins synchronize", "observe synchronized public native nameplates",
-                "request authorized native guild roster payload", "native guild roster receives four registered ranks",
+                "open authorized native guild roster through tablet app", "native guild roster receives four registered ranks",
+                "tablet receives authenticated home records", "refresh tablet home through native control",
+                "tablet refresh receives authenticated home records",
+                "native tablet shell renders the actual roster",
+                "native tablet full-size control retains the original screen",
+                "restore framed native tablet using its keyboard shortcut",
+                "desktop framed roster keeps authenticated records",
+                "click native Home tab through transformed pointer coordinates",
+                "native tab click receives a different authorized view",
+                "open native operations through framed main tab", "native operations receives its authorized view",
+                "open native emergency through framed main tab", "native emergency receives its authorized view",
+                "open native market through framed main tab", "native market receives its authorized view",
+                "open native rankings through framed main tab", "native rankings receives its authorized view",
+                "return native page to tablet home through frame control",
+                "returned tablet still opens the authorized native roster",
                 "national rankings observe registered native identities", "registered native rank and skin survive actual reconnect",
                 "phase native movement crosses solid wall", "phase restores native collision and gravity", "phase client collision restores"],
             "world_settings": {"creation_handoff": True, "owner_authorized": True, "planned_locked": True,
@@ -140,6 +154,13 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
                 "client_actor_scale":2 if name in {"family_titan_1","family_titan_authority"} else 1,
                 "sampled_colors": 120, "sha256": hashlib.sha256(data).hexdigest()}
+        for key in client.BEAMS:
+            ability=client.GALLERY[key]
+            step=next(s for s in ability["operators"] if s["type"]=="beam")
+            sans=ability["family"]=="sans"
+            self.result["screenshots"]["firing_"+key].update({"source_ability":key,
+                "construct_kind":2 if sans else 4,"construct_age":step.get("charge_ticks",16),
+                "beam_length":step.get("range",24),"render_component":"legacy_construct_2" if sans else "beam_firing"})
         for name, page in client.SOCIETY_PAGES.items():
             self.result["screenshots"][name].update({"screen": "huntersgates_society", "page": page,
                 "construct_kind": -2, "owner_authorized": True, "rows": 4,
@@ -161,6 +182,17 @@ class ClientEvidenceTests(unittest.TestCase):
                 "creation": name == "countries_creation", "construct_kind": -2,
                 "result_status": "draft_applied" if name == "countries_creation" else "conflict" if name == "countries_conflict"
                     else "applied" if name == "countries_policy" else "loaded"})
+        for name, flag in (("countries_overview_wide", "desktop_directory"),
+                           ("society_overview_wide", "desktop_sidebar"),
+                           ("hunter_tablet_home_wide", "desktop_apps")):
+            self.result["screenshots"][name].update({flag: True, "gui_width": 960, "gui_height": 540})
+        self.result["screenshots"]["countries_overview_wide"]["national_dashboard"] = True
+        self.result["screenshots"]["society_overview_wide"]["dashboard_metrics"] = True
+        for name, desktop in (("hunter_tablet_home", False), ("hunter_tablet_home_wide", True)):
+            self.result["screenshots"][name].update({"screen": "huntersgates_tablet", "page": "HOME",
+                "construct_kind": -2, "desktop_apps": desktop, "framed_app_grid": True,
+                "home_records_loaded": True, "public_report_count": 0,
+                "gui_width": 960 if desktop else 480, "gui_height": 540 if desktop else 270})
         self.result["screenshots"]["npc_squad_beam"].update({"actor": "managed_native_npc",
             "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 16,
             "construct_uuid": self.result["npc_squad"]["construct_uuid"]})
@@ -174,8 +206,18 @@ class ClientEvidenceTests(unittest.TestCase):
             "item_player_distance": 2.25, "item_center_dot": 1.0})
         self.result["screenshots"]["native_registered_nameplates"].update({"actor": "managed_native_npcs", "construct_kind": -1,
             "visible_actor_count": 4, "entity_ids": self.result["native_presentation"]["entity_ids"], "registered_ranks": ["SS", "SSS", "EX", "X"]})
-        self.result["screenshots"]["native_registered_roster"].update({"screen": "hunter_society_hub", "construct_kind": -2,
-            "page": "hunters", "registered_ranks": ["SS", "SSS", "EX", "X"]})
+        for name, framed, width, height, scale in (
+                ("native_registered_roster", True, 480, 270, 222/270),
+                ("native_registered_roster_wide", True, 960, 540, 492/540),
+                ("native_registered_roster_full_size", False, 480, 270, 1.0)):
+            self.result["screenshots"][name].update({"screen": "hunter_society_hub", "construct_kind": -2,
+                "page": "hunters", "registered_ranks": ["SS", "SSS", "EX", "X"],
+                "native_frame_drawn": framed, "native_frame_scale": scale, "gui_width": width, "gui_height": height,
+                "native_theme_surfaces": 20 if framed else 0, "native_theme_labels": 6 if framed else 0})
+        for name in ("home", "operations", "emergency", "market", "rankings"):
+            self.result["screenshots"]["native_tab_" + name].update({"screen": "hunter_society_hub",
+                "construct_kind": -2, "page": name, "native_frame_drawn": True, "native_frame_scale": 222/270,
+                "gui_width": 480, "gui_height": 270, "native_theme_surfaces": 12, "native_theme_labels": 4})
         self.result["screenshots"]["countries_registered_rankings"].update({"country_id": 4, "displayed_registered_rank": "X"})
         self.save()
 
@@ -186,6 +228,21 @@ class ClientEvidenceTests(unittest.TestCase):
         self.assertEqual(client.verify(self.evidence, "abc123")["status"], "passed")
         with self.assertRaisesRegex(ValueError, "current source"):
             client.verify(self.evidence, "different")
+
+    def test_native_tablet_palette_is_scoped_and_main_tabs_are_distinct(self):
+        good = deepcopy(self.result)
+        for name, field, value in (
+                ("native_registered_roster", "native_theme_surfaces", 0),
+                ("native_registered_roster_full_size", "native_theme_labels", 1),
+                ("native_tab_market", "native_theme_surfaces", -1),
+                ("native_tab_rankings", "page", "market")):
+            self.result = deepcopy(good)
+            self.result["screenshots"][name][field] = value
+            self.save()
+            with self.assertRaises(ValueError):
+                client.verify(self.evidence, "abc123")
+        self.result = good
+        self.save()
 
     def test_society_requires_actual_money_item_and_rejoin_evidence(self):
         good = deepcopy(self.result)
@@ -220,6 +277,16 @@ class ClientEvidenceTests(unittest.TestCase):
         self.save()
         with self.assertRaisesRegex(ValueError, "beam"):
             client.verify(self.evidence, "abc123")
+
+    def test_gallery_beam_screenshot_requires_actual_firing_stage(self):
+        original=deepcopy(self.result)
+        key="shrine_authority"
+        for field,bad in (("beam_length",0),("source_ability","fire_1"),("render_component","beam_charging"),("construct_age",0)):
+            self.result=deepcopy(original)
+            self.result["screenshots"]["firing_"+key][field]=bad
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError,"firing-stage beam frame"):
+                client.verify(self.evidence,"abc123")
 
     def test_altered_image_and_unexpected_path_are_rejected(self):
         path = self.evidence / "gaster_blaster.png"

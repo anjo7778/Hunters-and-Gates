@@ -2,6 +2,7 @@ package com.huntersandgates.client.settings;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.society.network.SocietyNetwork;
+import com.huntersandgates.society.network.SocietyView.Page;
 import java.util.concurrent.atomic.AtomicLong;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -15,11 +16,12 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class SocietyClient {
     private static final AtomicLong REQUESTS = new AtomicLong();
     private SocietyClient() {}
-    public static void open(Screen parent) {
+    public static void open(Screen parent) { open(parent, Page.OVERVIEW); }
+    public static void open(Screen parent, Page page) {
         SocietyNetwork.setClientReceiver(reply -> {
             if (Minecraft.getInstance().screen instanceof SocietyScreen screen) screen.receive(reply);
         });
-        Minecraft.getInstance().setScreen(new SocietyScreen(parent));
+        Minecraft.getInstance().setScreen(new SocietyScreen(parent,page));
     }
     static void request(SocietyScreen screen, String verb, String target, String value) {
         long id = REQUESTS.incrementAndGet();

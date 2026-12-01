@@ -11,6 +11,7 @@ on:
       - 'tools/verify_city_terrain_audit.py'
       - 'tools/summarize_city_generation_failures.py'
       - 'tools/city_terrain_evidence.py'
+      - 'tools/city_physical_evidence.py'
       - '.github/workflows/city-client.yml'
       - 'tools/collect_addon_results.py'
       - 'tools/publish_power_release.py'

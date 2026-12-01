@@ -4,6 +4,6 @@
   "package": "com.huntersandgates.test.client.mixin",
   "plugin": "com.huntersandgates.test.client.mixin.CityAuditMixinPlugin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["NativeCityGenerationMixin", "WorldGenRegionFeatureWriteMixin"],
+  "mixins": ["NativeCityGenerationMixin", "WorldGenRegionFeatureWriteMixin", "CityFoundationEvidenceMixin"],
   "injectors": { "defaultRequire": 1 }
 }

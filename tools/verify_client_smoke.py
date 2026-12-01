@@ -34,15 +34,18 @@ REQUIRED.add("npc_kinetic_release")
 COUNTRY_PAGES = {"countries_creation": "CREATION", "countries_overview": "OVERVIEW",
                  "countries_cities": "CITIES", "countries_rankings": "RANKINGS",
                  "countries_relations": "RELATIONS", "countries_policy": "POLICY", "countries_conflict": "POLICY",
-                 "countries_registered_rankings": "RANKINGS"}
+                 "countries_registered_rankings": "RANKINGS", "countries_overview_wide": "OVERVIEW"}
 REQUIRED |= COUNTRY_PAGES.keys()
 SOCIETY_PAGES = {"society_overview": "OVERVIEW", "society_hunters": "HUNTERS", "society_academy": "ACADEMY",
                  "society_association": "ASSOCIATION", "society_news": "NEWS", "society_market": "MARKET",
                  "society_services": "SERVICES", "society_quote": "SERVICES", "society_settings": "SETTINGS",
-                 "society_conflict": "SETTINGS", "society_rejoined_claim": "MARKET"}
+                 "society_conflict": "SETTINGS", "society_rejoined_claim": "MARKET", "society_overview_wide": "OVERVIEW"}
 REQUIRED |= SOCIETY_PAGES.keys()
+REQUIRED |= {"hunter_tablet_home", "hunter_tablet_home_wide"}
 REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
-             "native_registered_nameplates", "native_registered_roster"}
+             "native_registered_nameplates", "native_registered_roster",
+             "native_registered_roster_wide", "native_registered_roster_full_size",
+             "native_tab_home", "native_tab_operations", "native_tab_emergency", "native_tab_market", "native_tab_rankings"}
 
 
 def collect(client=CLIENT, evidence=EVIDENCE):
@@ -87,6 +90,10 @@ def verify_capture_diagnostics(result, screenshots):
             raise ValueError("Capture diagnostics contain invalid or unbounded measurements: " + str(name))
         frames = record["frames_considered"]
         counts = record.get("first_rejection_counts")
+        source = record.get("source_ability")
+        # Beam charge/firing follows synchronized server age; projectile capture
+        # still follows client age. Neither clock is ordered against the other.
+        server_age = source in BEAMS and record["construct_kind"] == (2 if GALLERY[source]["family"] == "sans" else 4)
         if (type(counts) is not dict or not set(counts).issubset(CAPTURE_BLOCKERS)
                 or any(type(value) is not int or not 1 <= value <= frames for value in counts.values())
                 or sum(counts.values()) > frames
@@ -94,7 +101,8 @@ def verify_capture_diagnostics(result, screenshots):
                 or any(type(record.get(field)) is not int or not 0 <= record[field] <= frames
                        for field in ("source_draw_frames", "source_visible_frames"))
                 or record["max_visible_source_client_age"] > record["max_source_client_age"]
-                or record["max_visible_source_client_age"] > record["max_construct_age"]
+                or not server_age and record["max_visible_source_client_age"] > record["max_construct_age"]
+                or server_age and record["max_source_server_age"] >= 0 and record["max_construct_age"] > record["max_source_server_age"]
                 or (record["source_visible_frames"] > 0) != (record["max_visible_source_client_age"] >= 0)):
             raise ValueError("Capture diagnostic counters contradict their bounded frame observations: " + name)
         if record["captured"] and (frames < 1 or name not in screenshots
@@ -171,8 +179,19 @@ def verify(evidence=EVIDENCE, expected=None):
             raise ValueError("Native gallery ability had no accepted gameplay effect: "+key)
         if not audit.get(key) or any(not value.startswith(a["family"]+":") for value in audit[key]):
             raise ValueError("Missing the actual production renderer for "+key)
-        if key in BEAMS and a["family"]+":beam_firing" not in audit[key] and a["family"]!="sans":
-            raise ValueError("Family beam never rendered its firing stage: "+key)
+        if key in BEAMS:
+            if a["family"]+":beam_firing" not in audit[key] and a["family"]!="sans":
+                raise ValueError("Family beam never rendered its firing stage: "+key)
+            firing=screenshots["firing_"+key]
+            step=next(s for s in a["operators"] if s["type"]=="beam")
+            component="legacy_construct_2" if a["family"]=="sans" else "beam_firing"
+            length=firing.get("beam_length")
+            age=firing.get("construct_age")
+            if (firing.get("source_ability")!=key or firing.get("render_component")!=component
+                    or firing.get("construct_kind")!=(2 if a["family"]=="sans" else 4)
+                    or type(length) not in (int,float) or not math.isfinite(length) or not 0<length<=step.get("range",24)+.01
+                    or type(age) is not int or age<step.get("charge_ticks",16)):
+                raise ValueError("Missing source-matched firing-stage beam frame: "+key)
         expected_models={s["entity"] for s in a["operators"] if s["type"]=="summon"}
         if not expected_models.issubset(result.get("family_native_models",{}).get(key,[])):
             raise ValueError("Missing rendered native summon model: "+key)
@@ -225,7 +244,21 @@ def verify(evidence=EVIDENCE, expected=None):
         "native squad corpse removal synchronizes before loot capture",
         "view actual native enemy loot after squad defeat", "npc_squad_loot screenshot saved",
         "extended registered nameplates and native skins synchronize", "observe synchronized public native nameplates",
-        "request authorized native guild roster payload", "native guild roster receives four registered ranks",
+        "open authorized native guild roster through tablet app", "native guild roster receives four registered ranks",
+        "tablet receives authenticated home records", "refresh tablet home through native control",
+        "tablet refresh receives authenticated home records",
+        "native tablet shell renders the actual roster",
+        "native tablet full-size control retains the original screen",
+        "restore framed native tablet using its keyboard shortcut",
+        "desktop framed roster keeps authenticated records",
+        "click native Home tab through transformed pointer coordinates",
+        "native tab click receives a different authorized view",
+        "open native operations through framed main tab", "native operations receives its authorized view",
+        "open native emergency through framed main tab", "native emergency receives its authorized view",
+        "open native market through framed main tab", "native market receives its authorized view",
+        "open native rankings through framed main tab", "native rankings receives its authorized view",
+        "return native page to tablet home through frame control",
+        "returned tablet still opens the authorized native roster",
         "national rankings observe registered native identities", "registered native rank and skin survive actual reconnect",
         "phase native movement crosses solid wall", "phase restores native collision and gravity", "phase client collision restores",
     }
@@ -332,6 +365,7 @@ def verify(evidence=EVIDENCE, expected=None):
             or screenshots["settings_conflict"].get("result_status") != "conflict"):
         raise ValueError("World settings frames are missing the committed creation draft or rejected stale edit.")
     verify_countries(result.get("countries", {}), screenshots)
+    verify_civic_layouts(screenshots)
     verify_squad(result.get("npc_squad", {}), screenshots)
     verify_presentation(result.get("native_presentation", {}), screenshots)
     verify_society_services(result.get("society_services", {}), screenshots, result.get("checks", []))
@@ -369,6 +403,30 @@ def verify_society_services(services, screenshots, checks):
             or screenshots["society_quote"].get("result_status") != "applied"
             or screenshots["society_rejoined_claim"].get("result_status") != "applied"):
         raise ValueError("Society frames are missing the price review, rejected stale edit or saved item claim.")
+
+
+def verify_civic_layouts(screenshots):
+    for name, flag in (("countries_overview_wide", "desktop_directory"),
+                       ("society_overview_wide", "desktop_sidebar"),
+                       ("hunter_tablet_home_wide", "desktop_apps")):
+        frame = screenshots[name]
+        if (frame.get(flag) is not True or type(frame.get("gui_width")) is not int
+                or type(frame.get("gui_height")) is not int
+                or frame["gui_width"] < 640 or frame["gui_height"] < 340
+                or frame.get("construct_kind") != -2):
+            raise ValueError("Missing wide civic layout evidence: " + name)
+    for name, flag in (("countries_overview_wide", "national_dashboard"),
+                       ("society_overview_wide", "dashboard_metrics")):
+        if screenshots[name].get(flag) is not True:
+            raise ValueError("Missing live civic dashboard evidence: " + name)
+    for name, desktop in (("hunter_tablet_home", False), ("hunter_tablet_home_wide", True)):
+        frame = screenshots[name]
+        if (frame.get("screen") != "huntersgates_tablet" or frame.get("page") != "HOME"
+                or frame.get("desktop_apps") is not desktop or frame.get("framed_app_grid") is not True
+                or frame.get("home_records_loaded") is not True
+                or type(frame.get("public_report_count")) is not int or not 0 <= frame["public_report_count"] <= 3
+                or frame.get("construct_kind") != -2):
+            raise ValueError("Missing authentic redesigned tablet home: " + name)
 
 
 def verify_countries(countries, screenshots):
@@ -498,6 +556,41 @@ def verify_presentation(presentation, screenshots):
             or roster.get("page") != "hunters" or roster.get("registered_ranks") != ranks
             or national.get("country_id") != country or national.get("displayed_registered_rank") != "X"):
         raise ValueError("Native presentation frames require four synchronized nameplates, real native roster and public national ranking.")
+    for name, framed, dimensions in (
+            ("native_registered_roster", True, (480, 270)),
+            ("native_registered_roster_wide", True, (960, 540)),
+            ("native_registered_roster_full_size", False, (480, 270))):
+        frame = screenshots[name]
+        scale = frame.get("native_frame_scale")
+        if (frame.get("screen") != "hunter_society_hub" or frame.get("page") != "hunters"
+                or frame.get("construct_kind") != -2 or frame.get("registered_ranks") != ranks
+                or frame.get("native_frame_drawn") is not framed
+                or (frame.get("gui_width"), frame.get("gui_height")) != dimensions
+                or type(scale) not in (int, float) or not math.isfinite(scale)
+                or (not 0.7 <= scale < 1 if framed else scale != 1)):
+            raise ValueError("Native tablet framing or full-size fallback evidence is missing: " + name)
+        verify_native_palette(frame, framed)
+    # The actual native tab names are supplied by the matching server
+    # snapshots, not assumed from English labels. Each real main-tab click
+    # must reach a distinct authorized non-roster page.
+    pages = {"hunters"}
+    for name in ("home", "operations", "emergency", "market", "rankings"):
+        frame = screenshots["native_tab_" + name]
+        page = frame.get("page")
+        if (frame.get("screen") != "hunter_society_hub" or frame.get("construct_kind") != -2
+                or not isinstance(page, str) or not page.strip() or page in pages
+                or frame.get("native_frame_drawn") is not True
+                or (frame.get("gui_width"), frame.get("gui_height")) != (480, 270)):
+            raise ValueError("Missing distinct authorized native main-tab frame: " + name)
+        pages.add(page)
+        verify_native_palette(frame, True)
+
+
+def verify_native_palette(frame, framed):
+    surfaces, labels = frame.get("native_theme_surfaces"), frame.get("native_theme_labels")
+    if (type(surfaces) is not int or type(labels) is not int or surfaces < 0 or labels < 0
+            or (surfaces <= 0 if framed else surfaces != 0 or labels != 0)):
+        raise ValueError("Native tablet palette must render inside the frame only.")
 
 
 def main():

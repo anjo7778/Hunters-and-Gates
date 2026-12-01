@@ -8,6 +8,8 @@ import com.huntersandgates.client.settings.PowerSettingsScreen;
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.worldgen.CitySitePlan;
+import com.huntersandgates.worldgen.CityGenerationDomains;
+import com.huntersandgates.worldgen.CityStructureReferenceOracle;
 import com.huntersandgates.worldgen.CityTerrainSurvey;
 import com.huntersandgates.worldgen.WorldCityServer;
 import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;
@@ -59,16 +61,20 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.LevelEvent;
 import org.slf4j.Logger;
 
 /**
@@ -86,6 +92,8 @@ public final class RenderedCitySmoke {
     private static final int MAX_SITE_CANDIDATES = 49;
     // Two 7x7 searches, one outside chunk, and five same-world rereads.
     private static final int MAX_CHUNK_REQUESTS = MAX_SITE_CANDIDATES * 2 + 6;
+    private static final long TOTAL_DEADLINE_NANOS = 1_080_000_000_000L;
+    private static final long STEP_DEADLINE_NANOS = 180_000_000_000L;
     private static final String HASH_SCOPE = "all block registry IDs in the recorded 16x16 chunk/Y slab, ordered y/z/x; mutable state properties excluded";
     private final Minecraft mc = Minecraft.getInstance();
     private final Path output;
@@ -93,8 +101,9 @@ public final class RenderedCitySmoke {
     private final List<String> passed = new ArrayList<>();
     private final Map<String, Object> screenshots = new LinkedHashMap<>();
     private final long totalStart = System.nanoTime();
+    private final CityFixtureWatchdog watchdog;
     private Step current;
-    private long stepStart;
+    private long watchdogStep;
     private int tick;
     private int worldFrames;
     private int renderedFrames;
@@ -112,6 +121,11 @@ public final class RenderedCitySmoke {
     private volatile CitySitePlan cityPlan;
     private volatile CityTerrainSurvey.Result initialTerrain;
     private volatile Map<String, Object> terrainEvidence = Map.of();
+    private volatile Map<String, Object> generationEvidence = Map.of();
+    private List<CityGenerationDomains.Domain> initialDomains = List.of();
+    private volatile CityPhysicalAudit physicalAudit;
+    private volatile Throwable asynchronousFailure;
+    private boolean initialPhysicalComplete;
     private volatile String profile = "";
     private volatile Observer observer;
     // Immutable publications prevent report writes racing the server probes.
@@ -128,7 +142,10 @@ public final class RenderedCitySmoke {
         if (!Boolean.getBoolean("huntersgates.citySmoke"))
             throw new IllegalStateException("City verification requires the isolated cityClientSmoke profile.");
         output = mc.gameDirectory.toPath().resolve("city-evidence");
+        watchdog = new CityFixtureWatchdog(CityFixtureWatchdog.Fixture.SMOKE, output, totalStart,
+                TOTAL_DEADLINE_NANOS, STEP_DEADLINE_NANOS);
         NeoForge.EVENT_BUS.addListener(this::tick);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, this::loaded);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre event) -> {
             if (mc.screen == null) mc.mouseHandler.releaseMouse();
         });
@@ -216,6 +233,11 @@ public final class RenderedCitySmoke {
             capture(name + "_skyline", false);
         }
         serverAction("outside footprint denies native city generation", this::probeOutside);
+        serverAction("verify every actual city foundation and adjoining terrain column", player -> {
+            check(physicalAudit != null, "Fresh city physical capture did not bind before spawn generation");
+            physicalAudit.finish();
+            initialPhysicalComplete = true;
+        });
         serverAction("checkpoint actual generated blocks before save", player -> {
             check(savedSamples.size() == 5, "Expected capital/regional buildings and streets plus outside sample");
             // Retain hashes from the actual block scans. No uncounted chunk
@@ -247,6 +269,18 @@ public final class RenderedCitySmoke {
         waitFor("final city server fully closed", () -> mc.player == null && mc.level == null && mc.getSingleplayerServer() == null);
     }
 
+    private void loaded(LevelEvent.Load event) {
+        if (reloading || physicalAudit != null || !(event.getLevel() instanceof ServerLevel level)
+                || !Level.OVERWORLD.equals(level.dimension())) return;
+        if (!level.getServer().getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize()
+                .getFileName().toString().equals(savedWorldFolder)) return;
+        try {
+            check(level.getSeed() == SEED, "Physical capture attached to the wrong actual seed");
+            var plan = WorldCityServer.planFor(level).orElseThrow();
+            physicalAudit = CityPhysicalAudit.bind(level, CityPhysicalAudit.protectedChunksForSites(level, plan.sites()));
+        } catch (Throwable error) { asynchronousFailure = error; }
+    }
+
     private void beginWorld(ServerPlayer player) {
         var level = player.serverLevel();
         check(level.getSeed() == SEED, "The actual world did not use the requested seed");
@@ -256,6 +290,11 @@ public final class RenderedCitySmoke {
         cityPlan = WorldCityServer.planFor(level).orElseThrow(() -> new IllegalStateException("Physical city generation is not active"));
         check(cityPlan.siteCount() == 2, "Expected one capital and one regional city site");
         initialTerrain = WorldCityServer.terrainFor(level).orElseThrow(() -> new IllegalStateException("Fresh city world has no saved terrain survey"));
+        initialDomains = WorldCityServer.coordinatedDomainsFor(level)
+                .orElseThrow(() -> new IllegalStateException("Fresh city world did not select the coordinated native policy"));
+        generationEvidence = Map.of("schema", 3, "policy", CityGenerationDomains.POLICY,
+                "fingerprint", CityGenerationDomains.fingerprint(initialDomains),
+                "rejoin_unchanged", false, "retained_structure_domains", 0);
         check(initialTerrain.admittedSiteCount() == 2, "Both fixed smoke sites must be admitted naturally by the terrain survey");
         var diagnostics = WorldCityServer.terrainDiagnosticsFor(level).orElseThrow(() -> new IllegalStateException("Fresh city creation did not sample terrain"));
         terrainEvidence = Map.of("policy_version", CityTerrainSurvey.POLICY_VERSION, "seed", initialTerrain.seed(),
@@ -348,6 +387,14 @@ public final class RenderedCitySmoke {
                         && initialTerrain.decisions().equals(restoredTerrain.decisions())
                         && WorldCityServer.terrainDiagnosticsFor(level).isEmpty(),
                 "Saved terrain decisions changed or terrain was resampled on rejoin");
+        var restoredDomains = WorldCityServer.coordinatedDomainsFor(level)
+                .orElseThrow(() -> new IllegalStateException("Saved native generation policy vanished after rejoin"));
+        check(initialDomains.equals(restoredDomains) && restoredDomains.stream()
+                        .allMatch(domain -> CityStructureReferenceOracle.hasPreparedFacts(level, domain)),
+                "Rejoin changed dependency geometry or lost complete structure facts before city reads");
+        generationEvidence = Map.of("schema", 3, "policy", CityGenerationDomains.POLICY,
+                "fingerprint", CityGenerationDomains.fingerprint(restoredDomains),
+                "rejoin_unchanged", true, "retained_structure_domains", restoredDomains.size());
         player.setGameMode(GameType.SPECTATOR);
         level.setDayTime(6000);
         rejoinEvidence = Map.of("profile_unchanged", true, "geometry_unchanged", true, "hashes_unchanged", false,
@@ -408,6 +455,9 @@ public final class RenderedCitySmoke {
         check(++chunkRequests <= MAX_CHUNK_REQUESTS, "Explicit FULL chunk request limit exceeded");
         ChunkAccess chunk = level.getChunk(x, z, ChunkStatus.FULL, true);
         check(chunk != null && chunk.getPersistedStatus().isOrAfter(ChunkStatus.FULL), "Requested chunk is not fully generated");
+        check(physicalAudit != null, "Physical capture is unavailable for the actual FULL result");
+        if (initialPhysicalComplete) physicalAudit.verifyReopened(chunk);
+        else physicalAudit.observeFull(chunk);
         return chunk;
     }
 
@@ -579,6 +629,7 @@ public final class RenderedCitySmoke {
     private boolean joined() { return mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null; }
 
     private void disconnectTestWorld() {
+        if (physicalAudit != null) physicalAudit.stop();
         if (mc.level != null) mc.level.disconnect();
         mc.disconnect(new TitleScreen());
     }
@@ -633,7 +684,7 @@ public final class RenderedCitySmoke {
 
     private void frameRendered(RenderFrameEvent.Post event) {
         renderedFrames++;
-        if (finished || captureName == null) return;
+        if (finished || !watchdog.active() || captureName == null) return;
         if (captureGui) {
             if (renderedFrames < captureAfterFrame || !(mc.screen instanceof CountryScreen screen)
                     || !screen.isCreationDraft() || !screen.physicalCitiesDraft()
@@ -683,11 +734,11 @@ public final class RenderedCitySmoke {
     }
 
     private void tick(ClientTickEvent.Post event) {
-        if (finished || inTick) return;
+        if (finished || !watchdog.active() || inTick) return;
         inTick = true;
         try {
+            if (asynchronousFailure != null) throw new IllegalStateException("City physical capture failed before native spawn generation", asynchronousFailure);
             tick++;
-            check(System.nanoTime() - totalStart <= 1_080_000_000_000L, "City verification exceeded eighteen minutes");
             if (creating && mc.screen instanceof ConfirmScreen screen
                     && (screen.getTitle().equals(Component.translatable("selectWorld.warning.experimental.title"))
                     || screen.getTitle().equals(Component.translatable("selectWorld.warning.deprecated.title")))) {
@@ -706,6 +757,7 @@ public final class RenderedCitySmoke {
                 if (mc.screen != null && renderedFrames == lastGuiStepFrame) return;
                 current = steps.poll();
                 if (current == null) {
+                    if (!watchdog.finish()) return;
                     finished = true;
                     report("passed", null);
                     LOG.info("HUNTERS_GATES_CITY_SMOKE_PASSED: {} checks, {} screenshots, {} explicit chunk requests",
@@ -714,16 +766,16 @@ public final class RenderedCitySmoke {
                     return;
                 }
                 LOG.info("City verification: {}", current.name());
-                stepStart = System.nanoTime();
+                watchdogStep = watchdog.beginStep(current.name(), System.nanoTime());
+                if (watchdogStep < 0) return;
                 report("running", null);
                 current.begin().run();
             }
             if (current.done().getAsBoolean()) {
+                if (!watchdog.completeStep(watchdogStep)) return;
                 passed.add(current.name()); current = null;
                 if (mc.screen != null) lastGuiStepFrame = renderedFrames;
-            } else if (System.nanoTime() - stepStart > 180_000_000_000L)
-                throw new IllegalStateException("City step timed out: " + current.name() + "; screen="
-                        + (mc.screen == null ? "none" : mc.screen.getClass().getName()));
+            }
         } catch (Throwable error) { fail(error); }
         finally { inTick = false; }
     }
@@ -746,7 +798,9 @@ public final class RenderedCitySmoke {
 
     private void fail(Throwable error) {
         if (finished) return;
+        if (!watchdog.finish()) return;
         finished = true;
+        if (physicalAudit != null) physicalAudit.stop();
         LOG.error("HUNTERS_GATES_CITY_SMOKE_FAILED at {}", current == null ? "startup" : current.name(), error);
         report("failed", error.toString());
         mc.stop();
@@ -776,10 +830,12 @@ public final class RenderedCitySmoke {
             cities.put("profile", profile); cities.put("plan_fingerprint", cityPlan == null ? "" : cityPlan.fingerprint());
             cities.put("sites", siteEvidence); cities.put("outside", outsideEvidence); cities.put("rejoin", rejoinEvidence);
             cities.put("terrain", terrainEvidence);
+            cities.put("generation_policy", generationEvidence);
+            cities.put("physical_city_output", physicalAudit == null ? Map.of() : physicalAudit.evidence());
             evidence.put("cities", cities); evidence.put("checks", List.copyOf(passed)); evidence.put("screenshots", Map.copyOf(screenshots));
             if (current != null) evidence.put("current_step", current.name());
             if (error != null) evidence.put("error", error);
-            Files.writeString(output.resolve("result.json"), new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence));
+            watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence));
         } catch (Exception errorWriting) { LOG.error("Cannot write city-client evidence", errorWriting); }
     }
 

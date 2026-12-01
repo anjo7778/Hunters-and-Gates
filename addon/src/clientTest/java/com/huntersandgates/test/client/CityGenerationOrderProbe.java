@@ -2,6 +2,9 @@ package com.huntersandgates.test.client;
 
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.worldgen.CityConstructionProtection;
+import com.huntersandgates.worldgen.CityGenerationCoordinator;
+import com.huntersandgates.worldgen.CityGenerationDomains;
 import com.huntersandgates.worldgen.CitySitePlan;
 import com.huntersandgates.worldgen.WorldCityServer;
 import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;
@@ -60,6 +63,9 @@ final class CityGenerationOrderProbe {
     private Map<String, Object> featurePipeline = Map.of();
     private Map<String, Object> featurePipelineAtFinish = Map.of();
     private Map<String, Object> survey = Map.of();
+    private Map<String, Object> generationPolicy = Map.of();
+    private Map<String, Object> generationProgress = Map.of();
+    private Map<String, Object> constructionProtection = Map.of();
     private volatile Map<Long, Target> watched = Map.of();
     private List<Target> manifest = List.of();
     private List<Target> ordered = List.of();
@@ -77,6 +83,7 @@ final class CityGenerationOrderProbe {
     private IDimensionInfo nativeProvider;
     private CityAuditNativeGenerationRecorder nativeGenerationRecorder;
     private CityFeatureWriteTrace featureWriteTrace;
+    private CityPhysicalAudit physicalAudit;
     private int scanIndex;
     private int peakTickets;
     private boolean coldVerified;
@@ -109,6 +116,10 @@ final class CityGenerationOrderProbe {
         check(candidate.getSeed() == seed, "The fresh world's actual seed differs from the requested seed");
         plan = WorldCityServer.planFor(candidate).orElseThrow(() -> new IllegalStateException("No active country city plan at Level.Load"));
         var result = WorldCityServer.terrainFor(candidate).orElseThrow(() -> new IllegalStateException("No persisted terrain survey at Level.Load"));
+        var domains = WorldCityServer.coordinatedDomainsFor(candidate)
+                .orElseThrow(() -> new IllegalStateException("Fresh city audit did not select the coordinated native policy"));
+        generationPolicy = Map.of("schema", 3, "policy", CityGenerationDomains.POLICY,
+                "fingerprint", CityGenerationDomains.fingerprint(domains));
         check(result.seed() == seed, "Terrain survey belongs to another seed");
         selectedSiteIds = plan.sites().stream().filter(site -> site.countryId() == 0 && !site.capital()
                         && result.admitted(site.countryId(), site.cityId()))
@@ -155,6 +166,9 @@ final class CityGenerationOrderProbe {
         watched = Map.copyOf(lookup);
         nativeGenerationRecorder = CityAuditNativeGenerationRecorder.bind(candidate, watched.keySet());
         featureWriteTrace = CityFeatureWriteTrace.bind(candidate, watched.keySet());
+        var physicalSites = plan.sites().stream().filter(site -> site.countryId() == 0
+                && selectedSiteIds.contains(site.cityId())).toList();
+        physicalAudit = CityPhysicalAudit.bind(candidate, CityPhysicalAudit.protectedChunksForSites(candidate, physicalSites));
         // Publish level last: generation callbacks may run on worldgen threads.
         level = candidate;
         publish();
@@ -230,6 +244,7 @@ final class CityGenerationOrderProbe {
         ChunkAccess chunk = level.getChunk(target.x(), target.z(), ChunkStatus.FULL, true);
         check(!aborted, "City audit was canceled while its ordered FULL request was pending");
         check(chunk != null && chunk.getPersistedStatus().isOrAfter(ChunkStatus.FULL), "Ordered request did not return an actual FULL chunk");
+        physicalAudit.observeFull(chunk);
         check(observations.containsKey(target.key()), "No actual native city/outside generation event was observed for the FULL target");
         ChunkPos position = new ChunkPos(target.x(), target.z());
         // Only retain AFTER this coordinate has completed its ordered FULL request.
@@ -360,6 +375,7 @@ final class CityGenerationOrderProbe {
             check(building != null && street != null, "Regional city " + cityId + " has no verified physical building and clear paved street in the fixed manifest");
             representatives.put(cityId, new Representatives(building, street));
         }
+        physicalAudit.finish();
         scanned = true;
         publish();
     }
@@ -383,6 +399,7 @@ final class CityGenerationOrderProbe {
         if (level == null) {
             if (nativeGenerationRecorder != null) nativeGenerationRecorder.stop();
             if (featureWriteTrace != null) featureWriteTrace.stop();
+            if (physicalAudit != null) physicalAudit.stop();
             publish();
             return;
         }
@@ -391,6 +408,7 @@ final class CityGenerationOrderProbe {
         retained.clear();
         if (nativeGenerationRecorder != null) nativeGenerationRecorder.stop();
         if (featureWriteTrace != null) featureWriteTrace.stop();
+        if (physicalAudit != null) physicalAudit.stop();
         publish();
     }
 
@@ -407,6 +425,7 @@ final class CityGenerationOrderProbe {
         aborted = true;
         if (nativeGenerationRecorder != null) nativeGenerationRecorder.stop();
         if (featureWriteTrace != null) featureWriteTrace.stop();
+        if (physicalAudit != null) physicalAudit.stop();
     }
 
     static Map<String, Object> compare(CityGenerationOrderProbe first, CityGenerationOrderProbe second) {
@@ -418,6 +437,8 @@ final class CityGenerationOrderProbe {
         check(first.profile.equals(second.profile) && first.plan.sites().equals(second.plan.sites())
                         && first.plan.fingerprint().equals(second.plan.fingerprint())
                         && first.surveyFingerprint.equals(second.surveyFingerprint), "Fresh world geometry, profile or survey changed");
+        check(!first.generationPolicy.isEmpty() && first.generationPolicy.equals(second.generationPolicy),
+                "Independent worlds selected different city generation policies");
         check(first.manifest.equals(second.manifest), "Comparison coordinates differ");
         var reverse = new ArrayList<>(first.requested); Collections.reverse(reverse);
         check(reverse.equals(second.requested), "FULL request sequences are not exact reverses");
@@ -436,7 +457,8 @@ final class CityGenerationOrderProbe {
         result.put("scope", "two fresh normal worlds with opposite regional discovery and FULL request orders; not every internal scheduler order");
         for (String flag : List.of("worlds_distinct", "profile_equal", "geometry_equal", "survey_equal", "manifest_equal",
                 "request_order_reversed", "native_site_order_reversed", "native_event_sets_complete", "all_block_hashes_equal",
-                "all_native_metadata_equal", "all_block_counts_equal", "representatives_equal", "feature_pipeline_equal")) result.put(flag, true);
+                "all_native_metadata_equal", "all_block_counts_equal", "representatives_equal", "feature_pipeline_equal",
+                "generation_policy_equal")) result.put(flag, true);
         result.put("matched_chunks", MANIFEST_SIZE); result.put("explicit_full_requests", 196);
         return Map.copyOf(result);
     }
@@ -547,6 +569,14 @@ final class CityGenerationOrderProbe {
         data.put("feature_pipeline_sha256_at_finish", featurePipelineAtFinish.getOrDefault("sha256", ""));
         data.put("native_generation_calls", nativeGenerationRecorder == null ? Map.of() : nativeGenerationRecorder.evidence());
         data.put("feature_write_trace", featureWriteTrace == null ? Map.of() : featureWriteTrace.evidence());
+        data.put("physical_city_output", physicalAudit == null ? Map.of() : physicalAudit.evidence());
+        if (level != null && WorldCityServer.coordinatedDomainsFor(level).isPresent()) {
+            generationProgress = CityGenerationCoordinator.diagnostics(level);
+            constructionProtection = CityConstructionProtection.diagnostics(level);
+        }
+        data.put("generation_policy", generationPolicy);
+        data.put("generation_coordinator", generationProgress);
+        data.put("construction_protection", constructionProtection);
         data.put("profile", profile == null ? "" : profile);
         data.put("geometry_fingerprint", plan == null ? "" : plan.fingerprint()); data.put("survey", survey);
         data.put("saved_geometry", plan == null ? List.of() : plan.sites().stream().map(site -> Map.of(

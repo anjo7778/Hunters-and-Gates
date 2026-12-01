@@ -2,11 +2,11 @@
 
 The **0.5.0-alpha.1 release** implements the expanded **Phase 3.1–3.15 Hunter society** around the native Hunter Society population: careers and academies, relationships and families, licensing and investigations, guild succession and regional offices, markets and specialist services, public news and recorded achievements. It retains all **74 requested power families** (149 starters and 74 player-only Authorities). See the [society guide](docs/SOCIETY_GUIDE.md), [acceptance matrix](docs/PHASE3_ACCEPTANCE.md), [verification record](docs/PHASE3_VERIFICATION.md), [family table](docs/FAMILY_STATUS.md), and [native combat contract](docs/NPC_COMBAT_INTEGRATION.md).
 
-The repository's [manifest](manifest.json) and [lock](pack.lock.json) select **0.5.0-alpha.2** for managed installation, retaining the 0.5 society release and adding the redesigned settings screen. See [settings redesign and release evidence](docs/SETTINGS_UI_REDESIGN.md) and the historical [Phase 3 verification](docs/PHASE3_VERIFICATION.md). Studio installs the selected version after **Get latest build** synchronizes the current pin.
+The repository's [manifest](manifest.json) and [lock](pack.lock.json) select **0.5.0-alpha.3** for managed installation, retaining the 0.5 society release and redesigned settings screen, with redesigned Countries, Hunter Society and Hunter Tablet interfaces. See [civic redesign and release evidence](docs/CIVIC_UI_REDESIGN.md), [settings redesign](docs/SETTINGS_UI_REDESIGN.md) and the historical [Phase 3 verification](docs/PHASE3_VERIFICATION.md). Studio installs the selected version after **Get latest build** synchronizes the current pin.
 
 ## Managed hunter powers alpha
 
-The gameplay addon source is in [`addon/`](addon/), in the verified **0.5.0-alpha.2 release** for the exact
+The gameplay addon source is in [`addon/`](addon/), in the verified **0.5.0-alpha.3 release** for the exact
 Minecraft / NeoForge / SLR versions below. It adds 74 saved awakening families and
 223 contributed skills through SLR's existing skill, mana and cooldown APIs.
 It includes an optional Epic Fight guard adapter and keeps native weapon movesets.
@@ -38,8 +38,8 @@ addon is pinned to a permanent GitHub prerelease, including its size and SHA-256
 Studio also verifies the JAR's mod identity and version before installation.
 
 Use Studio's **Hunters & Gates → Get latest build**, then **Launch test instance**.
-The details should show **Pack 0.5.0-alpha.2** and **Powers 0.5.0-alpha.2**.
-The [published addon](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.5.0-alpha.2)
+The details should show **Pack 0.5.0-alpha.3** and **Powers 0.5.0-alpha.3**.
+The [published addon](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.5.0-alpha.3)
 passed hosted build, native GameTests and rendered-client gates before activation.
 Studio installs the addon and its dependencies together in `MTS-Hunters-and-Gates`
 under the approved shared test Prism instances folder; updates and rollback cover

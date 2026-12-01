@@ -63,6 +63,8 @@ import org.slf4j.Logger;
  */
 public final class RenderedCityTerrainAudit {
     private static final Logger LOG = LogUtils.getLogger();
+    private static final long TOTAL_DEADLINE_NANOS = 1_440_000_000_000L;
+    private static final long STEP_DEADLINE_NANOS = 180_000_000_000L;
     private final Minecraft mc = Minecraft.getInstance();
     private final long seed = Long.parseLong(System.getProperty("huntersgates.cityAuditSeed", "3"));
     private final Path output;
@@ -71,12 +73,13 @@ public final class RenderedCityTerrainAudit {
     private final Map<String, Object> screenshots = new LinkedHashMap<>();
     private final CityGenerationOrderProbe[] worlds = new CityGenerationOrderProbe[2];
     private final long totalStart = System.nanoTime();
+    private final CityFixtureWatchdog watchdog;
     private volatile CityGenerationOrderProbe activeProbe;
     private volatile CityGenerationOrderProbe.View observer;
     private volatile Throwable asynchronousFailure;
     private volatile Map<String, Object> comparison = Map.of();
     private Step current;
-    private long stepStart;
+    private long watchdogStep;
     private UUID playerId;
     private int tick;
     private int renderedFrames;
@@ -93,6 +96,8 @@ public final class RenderedCityTerrainAudit {
         if (!Boolean.getBoolean("huntersgates.cityAudit"))
             throw new IllegalStateException("Terrain audit requires its isolated cityAudit client profile.");
         output = mc.gameDirectory.toPath().resolve("city-audit-evidence");
+        watchdog = new CityFixtureWatchdog(CityFixtureWatchdog.Fixture.AUDIT, output, totalStart,
+                TOTAL_DEADLINE_NANOS, STEP_DEADLINE_NANOS);
         NeoForge.EVENT_BUS.register(this);
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre event) -> {
@@ -318,7 +323,7 @@ public final class RenderedCityTerrainAudit {
     }
     private void frameRendered(RenderFrameEvent.Post event) {
         renderedFrames++;
-        if (finished || captureName == null) return;
+        if (finished || !watchdog.active() || captureName == null) return;
         if (captureGui) {
             if (renderedFrames < captureAfterFrame || !(mc.screen instanceof CountryScreen screen)
                     || !screen.isCreationDraft() || !screen.physicalCitiesDraft() || !screen.resultStatus().equals("draft_applied")) return;
@@ -359,12 +364,11 @@ public final class RenderedCityTerrainAudit {
     }
 
     private void tick(ClientTickEvent.Post event) {
-        if (finished || inTick) return;
+        if (finished || !watchdog.active() || inTick) return;
         inTick = true;
         try {
             tick++;
             if (asynchronousFailure != null) throw new IllegalStateException("Terrain audit world-load observation failed", asynchronousFailure);
-            check(System.nanoTime() - totalStart <= 1_440_000_000_000L, "Two-world terrain audit exceeded twenty-four minutes");
             if (creating && mc.screen instanceof ConfirmScreen screen
                     && (screen.getTitle().equals(Component.translatable("selectWorld.warning.experimental.title"))
                     || screen.getTitle().equals(Component.translatable("selectWorld.warning.deprecated.title")))) {
@@ -377,19 +381,22 @@ public final class RenderedCityTerrainAudit {
                 if (mc.screen != null && renderedFrames == lastGuiStepFrame) return;
                 current = steps.poll();
                 if (current == null) {
+                    if (!watchdog.finish()) return;
                     finished = true;
                     report("passed", null);
                     LOG.info("HUNTERS_GATES_CITY_AUDIT_PASSED: seed {}, {} checks, {} screenshots, 196 ordered FULL requests", seed, passed.size(), screenshots.size());
                     mc.stop(); return;
                 }
                 LOG.info("City terrain audit: {}", current.name());
-                stepStart = System.nanoTime(); report("running", null); current.begin().run();
+                watchdogStep = watchdog.beginStep(current.name(), System.nanoTime());
+                if (watchdogStep < 0) return;
+                report("running", null); current.begin().run();
             }
             if (current.done().getAsBoolean()) {
+                if (!watchdog.completeStep(watchdogStep)) return;
                 passed.add(current.name()); current = null;
                 if (mc.screen != null) lastGuiStepFrame = renderedFrames;
-            } else if (System.nanoTime() - stepStart > 180_000_000_000L)
-                throw new IllegalStateException("Audit step timed out: " + current.name() + "; screen=" + (mc.screen == null ? "none" : mc.screen.getClass().getName()));
+            }
         } catch (Throwable error) { fail(error); }
         finally { inTick = false; }
     }
@@ -410,6 +417,7 @@ public final class RenderedCityTerrainAudit {
 
     private void fail(Throwable error) {
         if (finished) return;
+        if (!watchdog.finish()) return;
         finished = true;
         LOG.error("HUNTERS_GATES_CITY_AUDIT_FAILED at {}", current == null ? "startup" : current.name(), error);
         report("failed", error.toString());
@@ -451,7 +459,7 @@ public final class RenderedCityTerrainAudit {
             result.put("comparison", comparison); result.put("screenshots", Map.copyOf(screenshots)); result.put("checks", List.copyOf(passed));
             if (current != null) result.put("current_step", current.name());
             if (error != null) result.put("error", error);
-            Files.writeString(output.resolve("result.json"), new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(result));
+            watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(result));
         } catch (Exception writeError) { LOG.error("Cannot write city terrain audit evidence", writeError); }
     }
     private static void check(boolean value, String message) { CityGenerationOrderProbe.check(value, message); }

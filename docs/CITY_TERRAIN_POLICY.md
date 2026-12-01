@@ -32,8 +32,9 @@ candidate must satisfy all of these screening rules:
 
 Native heights are first-free Y values; ground comparisons use the occupied block
 one below. The grade estimate follows the pinned native thresholds 75, 83, 91,
-99, 107, 115, 123 and 131, with ground 71 plus six blocks per level. The adapter
-does not override native elevation or place terrain blocks itself.
+99, 107, 115, 123 and 131, with ground 71 plus six blocks per level. The survey
+does not override native elevation. New schema-3 worlds additionally use the
+[coordinated construction policy](CITY_GENERATION_POLICY.md) after admission.
 
 If no candidate passes, the original logical coordinates remain in the country
 ledger and the site's physical city factor is zero. No unsuitable fallback is
@@ -67,14 +68,17 @@ checkpoint. The country-state batch is validated in full before any site moves.
 Applying it consumes the initial-placement opportunity even if no sites moved.
 Restored country state is never eligible for this operation.
 
-New opt-in worlds save schema 2 of `huntersgates_physical_cities`. It binds the
+New opt-in worlds save schema 3 of `huntersgates_physical_cities`. Its terrain
+fields preserve the schema-2 format and bind the
 world seed, policy version, complete decisions and selected sample points to a
 canonical SHA-256 fingerprint. The country geometry has its own independent
 fingerprint. Rejoin restores and validates these decisions without any terrain
 sampler. Names and policies do not participate in placement fingerprints.
 
 Schema 1 worlds retain their existing activation and geometry behavior; they
-are not surveyed or relocated. Missing or disabled old-world checkpoints do not
+are not surveyed or relocated. Schema-2 worlds retain their original survey and
+generation behavior. Only new worlds select the schema-3 generation policy and
+dependency fingerprint. Missing or disabled old-world checkpoints do not
 authorize a retrofit. Unknown fields, future schema/policy versions, malformed
 records and mixed legacy/terrain fields are quarantined and preserved by value.
 Unreadable files are never overwritten. A mismatched country/city checkpoint

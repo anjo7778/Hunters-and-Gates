@@ -19,6 +19,8 @@ import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import verify_city_smoke as city
+from verify_city_terrain_audit import generation_policy_fingerprint
+from test_city_physical_evidence import synthetic_physical_output
 
 
 def png_chunk(kind, data):
@@ -165,6 +167,13 @@ def report_fixture(image_data, colors):
         },
     }
     terrain = terrain_fixture()
+    physical = synthetic_physical_output(city.validate_terrain(terrain, 9,
+        {"country_count": 1, "country_size": 1024, "regional_cities": 1}),
+        reopened_keys={f"{site[kind]['chunk_x']},{site[kind]['chunk_z']}"
+                       for site in sites.values() for kind in ("building", "street")},
+        native_samples={f"{site[kind]['chunk_x']},{site[kind]['chunk_z']}": site[kind]
+                        for site in sites.values() for kind in ("building", "street")},
+        observed_full_results=sum(site["candidate_requests"] for site in sites.values()))
     outside = block_sample("outside", 3, 14)
     hashes = {f"{name}_{kind}": site[kind]["sha256"] for name, site in sites.items() for kind in ("building", "street")}
     hashes["outside"] = outside["sha256"]
@@ -181,6 +190,11 @@ def report_fixture(image_data, colors):
         "world_frames": 400, "explicit_chunk_requests": 20, "explicit_chunk_request_limit": 104,
         "chunk_request_scope": "only fixture FULL requests; ordinary spawn preparation and client render-distance loading are separate",
         "cities": {"profile": "huntersgates_modern_v1", "plan_fingerprint": fingerprint, "sites": sites, "outside": outside, "terrain": terrain,
+                   "physical_city_output": physical,
+                   "generation_policy": {"schema": 3, "policy": "canonical_native_city_v1",
+                       "fingerprint": generation_policy_fingerprint(city.validate_terrain(terrain, 9,
+                           {"country_count": 1, "country_size": 1024, "regional_cities": 1})),
+                       "rejoin_unchanged": True, "retained_structure_domains": 2},
                    "rejoin": {"profile_unchanged": True, "geometry_unchanged": True, "hashes_unchanged": True,
                               "profile": "huntersgates_modern_v1", "plan_fingerprint": fingerprint,
                               "world_folder": "hunters-gates-city-smoke", "hashes": hashes,
@@ -192,7 +206,8 @@ def report_fixture(image_data, colors):
             "create actual configured world", "actual singleplayer world joined", "verify active country plan and native profile",
             "capital actual building and street blocks verified", "capital city chunks and observer synchronized", "capital_skyline screenshot saved",
             "regional actual building and street blocks verified", "regional city chunks and observer synchronized", "regional_skyline screenshot saved",
-            "outside footprint denies native city generation", "checkpoint actual generated blocks before save",
+            "outside footprint denies native city generation", "verify every actual city foundation and adjoining terrain column",
+            "checkpoint actual generated blocks before save",
             "save and close actual city world", "city server fully closed", "reopen exact saved city world", "saved city world joined",
             "rejoin preserves native profile and country geometry", "rejoin preserves all generated block hashes",
             "rejoined city chunks and observer synchronized", "city_rejoined screenshot saved", "city evidence complete",
@@ -267,6 +282,14 @@ class CityEvidenceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "current source"):
                 city.verify(self.evidence)
 
+    def test_physical_support_must_match_the_existing_city_sample(self):
+        sample = self.result["cities"]["sites"]["capital"]["building"]
+        key = f"{sample['chunk_x']},{sample['chunk_z']}"
+        self.reject(lambda report: report["cities"]["physical_city_output"]["chunks"][key]["foundation"].__setitem__(
+            "ground_y", sample["ground_y"] + 1), "Physical construction support contradicts")
+        self.reject(lambda report: report["cities"]["physical_city_output"].__setitem__(
+            "observed_existing_full_results", 15), "exactly the existing city candidate")
+
     def test_cli_can_verify_downloaded_artifact_without_claiming_order_proof(self):
         output = io.StringIO()
         with patch.object(sys, "argv", ["verify_city_smoke.py", "--evidence", str(self.evidence), "--expected-source", "abc123"]), \
@@ -284,6 +307,7 @@ class CityEvidenceTests(unittest.TestCase):
         self.assertEqual(self.result["cities"]["terrain"]["fingerprint"],
                          "9e428a6f3e0199449da306f50a9cd7ad3df4bd93951079869c675303b6284556")
         self.reject(lambda report: report["cities"].pop("terrain"), "terrain")
+
         for key, value in (("policy_version", True), ("policy_version", 2), ("seed", 10), ("seed", 9.0),
                            ("sampled_coordinates", 32), ("sampled_coordinates", True), ("fingerprint", "a" * 64)):
             with self.subTest(key=key, value=value):
@@ -293,6 +317,14 @@ class CityEvidenceTests(unittest.TestCase):
             sample.update({"oceanFloorHeight": 67, "surfaceHeight": 67})
             refresh_terrain_hash(report)
         self.reject(suitable_but_uncalibrated, "calibration")
+
+    def test_rejoin_requires_the_exact_new_policy_and_complete_retained_structure_domains(self):
+        self.reject(lambda report: report["cities"].pop("generation_policy"), "generation policy")
+        for key, value in (("schema", 2), ("policy", "unknown"), ("fingerprint", "f" * 64),
+                           ("rejoin_unchanged", False), ("retained_structure_domains", 1),
+                           ("retained_structure_domains", True)):
+            with self.subTest(field=key, value=value):
+                self.reject(lambda report: report["cities"]["generation_policy"].__setitem__(key, value))
 
     def test_terrain_thresholds_are_recomputed_even_when_claims_and_hashes_agree(self):
         bad_heights = (
@@ -615,7 +647,7 @@ class CityEvidenceTests(unittest.TestCase):
         path.write_text(text)
         with self.assertRaisesRegex(ValueError, "Duplicate JSON"):
             city.verify(self.evidence, "abc123")
-        path.write_text(" " * 1_000_001)
+        path.write_text(" " * 16_000_001)
         with self.assertRaisesRegex(ValueError, "file size"):
             city.verify(self.evidence, "abc123")
         self.save()

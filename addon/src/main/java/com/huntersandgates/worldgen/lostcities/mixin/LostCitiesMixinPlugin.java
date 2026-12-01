@@ -29,6 +29,22 @@ public final class LostCitiesMixinPlugin implements IMixinConfigPlugin {
                     "com.huntersandgates.worldgen.lostcities.mixin.CityFactorMixin".equals(mixinClassName);
             case "mcjty.lostcities.worldgen.lost.StructureAvoidance" ->
                     "com.huntersandgates.worldgen.lostcities.mixin.StructureAvoidanceMixin".equals(mixinClassName);
+            case "mcjty.lostcities.worldgen.street.HierarchicalBridgePlanner" ->
+                    "com.huntersandgates.worldgen.lostcities.mixin.DisabledPlannedBridgeMixin".equals(mixinClassName);
+            case "net.minecraft.server.level.ChunkMap" ->
+                    "com.huntersandgates.worldgen.lostcities.mixin.ChunkMapCityGenerationMixin".equals(mixinClassName);
+            case "net.minecraft.server.level.ServerChunkCache" ->
+                    "com.huntersandgates.worldgen.lostcities.mixin.ServerChunkCacheCityGenerationMixin".equals(mixinClassName);
+            case "net.minecraft.server.level.GenerationChunkHolder" ->
+                    "com.huntersandgates.worldgen.lostcities.mixin.GenerationChunkHolderCityGenerationMixin".equals(mixinClassName);
+            case "mcjty.lostcities.worldgen.LostCityTerrainFeature" ->
+                    "com.huntersandgates.worldgen.lostcities.mixin.CityConstructionVolumeMixin".equals(mixinClassName);
+            case "net.minecraft.world.level.levelgen.placement.PlacedFeature" ->
+                    "com.huntersandgates.worldgen.lostcities.mixin.CityPlacedFeatureMixin".equals(mixinClassName);
+            case "net.minecraft.server.level.WorldGenRegion" ->
+                    "com.huntersandgates.worldgen.lostcities.mixin.CityFeatureWriteProtectionMixin".equals(mixinClassName);
+            case "mcjty.lostcities.setup.Config" ->
+                    "com.huntersandgates.worldgen.lostcities.mixin.LostCitiesConfigAccessor".equals(mixinClassName);
             default -> false;
         };
     }

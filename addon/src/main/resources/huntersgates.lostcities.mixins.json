@@ -6,7 +6,15 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "CityFactorMixin",
-    "StructureAvoidanceMixin"
+    "StructureAvoidanceMixin",
+    "DisabledPlannedBridgeMixin",
+    "ChunkMapCityGenerationMixin",
+    "ServerChunkCacheCityGenerationMixin",
+    "GenerationChunkHolderCityGenerationMixin",
+    "CityConstructionVolumeMixin",
+    "CityPlacedFeatureMixin",
+    "CityFeatureWriteProtectionMixin",
+    "LostCitiesConfigAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

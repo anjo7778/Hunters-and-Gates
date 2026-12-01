@@ -8,6 +8,9 @@ import com.huntersandgates.client.settings.PowerSettingsScreen;
 import com.huntersandgates.client.settings.CountryClient;
 import com.huntersandgates.client.settings.CountryScreen;
 import com.huntersandgates.client.settings.SocietyScreen;
+import com.huntersandgates.client.settings.HunterTabletScreen;
+import com.huntersandgates.client.settings.NativeTabletShell;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 import com.huntersandgates.society.network.SocietyView;
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryModel;
@@ -149,8 +152,10 @@ public final class RenderedClientSmoke {
     private Vec3 lootViewPosition;
     private int captureAfterFrames;
     private String captureName;
+    private String nativeTabBefore;
     private int captureKind = -1;
     private int captureMinimumAge;
+    private float frameGalleryBeamLength;
     private boolean captureViewApplied;
     private boolean holdNativeUse;
     private boolean holdPhaseForward;
@@ -476,11 +481,78 @@ public final class RenderedClientSmoke {
             action("observe synchronized public native nameplates", NativePresentationClientProbe::observeClientNames);
             screenshot("native_registered_nameplates", -1);
             serverAction("open actual native tablet for public roster", NativePresentationClientProbe::openTablet);
+            waitFor("actual native tablet opens redesigned home", () -> mc.screen instanceof HunterTabletScreen tablet && tablet.hasFramedAppGrid());
+            waitFor("tablet receives authenticated home records", () -> mc.screen instanceof HunterTabletScreen tablet && tablet.hasLiveHomeRecords());
+            action("refresh tablet home through native control", () -> clickWidget("Refresh home"));
+            waitFor("tablet refresh receives authenticated home records", () -> mc.screen instanceof HunterTabletScreen tablet && tablet.hasLiveHomeRecords());
+            screenCapture("hunter_tablet_home");
+            action("resize tablet to wide layout", () -> {
+                mc.options.guiScale().set(1); mc.resizeDisplay();
+                check(mc.screen instanceof HunterTabletScreen tablet && tablet.hasDesktopApps() && tablet.hasFramedAppGrid(), "Tablet desktop framed app grid did not open");
+            });
+            screenCapture("hunter_tablet_home_wide");
+            action("restore ordinary tablet GUI scale", () -> { mc.options.guiScale().set(2); mc.resizeDisplay(); });
+            action("open authorized native guild roster through tablet app", () -> clickWidget("Guild roster"));
             waitFor("actual native tablet viewer opens", this::isNativeHubScreen);
-            action("request authorized native guild roster payload", NativePresentationClientProbe::requestRoster);
             waitFor("native guild roster receives four registered ranks", NativePresentationClientProbe::rosterReady);
             action("observe registered ranks in native roster", NativePresentationClientProbe::observeRoster);
+            waitFor("native tablet shell renders the actual roster", () -> NativeTabletShell.hasRenderedFrame(mc.screen));
             screenCapture("native_registered_roster");
+            action("native tablet full-size control retains the original screen", () -> {
+                var hub=mc.screen;
+                var v=NativeTabletShell.viewport(hub);
+                clickNativeFrame(v.fullX()+v.homeWidth()/2d,v.homeY()+8);
+                check(mc.screen==hub&&NativeTabletShell.attached(hub)&&!NativeTabletShell.framed(hub),
+                        "Full-size fallback replaced the original native Hub");
+            });
+            screenCapture("native_registered_roster_full_size");
+            action("restore framed native tablet using its keyboard shortcut", () -> {
+                var event=new ScreenEvent.KeyPressed.Pre(mc.screen,org.lwjgl.glfw.GLFW.GLFW_KEY_F,0,org.lwjgl.glfw.GLFW.GLFW_MOD_ALT);
+                NeoForge.EVENT_BUS.post(event);
+                check(event.isCanceled()&&NativeTabletShell.framed(mc.screen),"Native frame shortcut was not handled");
+            });
+            action("resize actual native roster to desktop tablet frame", () -> {
+                mc.options.guiScale().set(1);mc.resizeDisplay();
+                check(isNativeHubScreen()&&NativeTabletShell.framed(mc.screen),"Desktop native Hub lost its frame");
+            });
+            waitFor("desktop framed roster keeps authenticated records", NativePresentationClientProbe::rosterReady);
+            screenCapture("native_registered_roster_wide");
+            action("restore ordinary native roster GUI scale", () -> {mc.options.guiScale().set(2);mc.resizeDisplay();});
+            waitFor("compact framed roster keeps authenticated records", NativePresentationClientProbe::rosterReady);
+            action("click native Home tab through transformed pointer coordinates", () -> {
+                // Pinned SLHS 1.0.11's 480x270 fixture: Home label at native x28,y33.
+                var hub=mc.screen;var v=NativeTabletShell.viewport(hub);
+                check(v.width()==480&&v.height()==270,"Native fixture viewport changed; update the real Home target");
+                clickNativeFrame(v.actualX(28),v.actualY(33));
+                check(mc.screen==hub,"Native tab click unexpectedly replaced the screen");
+            });
+            waitFor("native tab click receives a different authorized view", NativePresentationClientProbe::otherTabReady);
+            screenCapture("native_tab_home");
+            // These are the visible main-tab centers of the pinned native
+            // 480x270 roster UI. Exercise the real pointer event path, not
+            // synthetic records or direct requests for guessed tab IDs.
+            record MainTab(String name,int x){}
+            for(var tab:List.of(new MainTab("operations",88),new MainTab("emergency",130),
+                    new MainTab("market",167),new MainTab("rankings",200))){
+                action("open native "+tab.name()+" through framed main tab", () -> {
+                    var hub=mc.screen;var v=NativeTabletShell.viewport(hub);
+                    check(v.width()==480&&v.height()==270,"Pinned native main-tab viewport changed");
+                    nativeTabBefore=NativePresentationClientProbe.currentNativeTab();
+                    clickNativeFrame(v.actualX(tab.x()),v.actualY(33));
+                    check(mc.screen==hub,"Native main tab replaced the authenticated screen");
+                });
+                waitFor("native "+tab.name()+" receives its authorized view",
+                        () -> NativePresentationClientProbe.differentTabReady(nativeTabBefore));
+                screenCapture("native_tab_"+tab.name());
+            }
+            action("return native page to tablet home through frame control", () -> {
+                var v=NativeTabletShell.viewport(mc.screen);
+                clickNativeFrame(v.homeX()+v.homeWidth()/2d,v.homeY()+8);
+                check(mc.screen instanceof HunterTabletScreen,"Native frame Home did not return to the tablet");
+            });
+            waitFor("tablet home reloads authenticated records after native view", () -> mc.screen instanceof HunterTabletScreen tablet&&tablet.hasLiveHomeRecords());
+            action("reopen native roster from returned tablet home", () -> clickWidget("Guild roster"));
+            waitFor("returned tablet still opens the authorized native roster", NativePresentationClientProbe::rosterReady);
             action("close actual native tablet viewer", () -> mc.screen.onClose());
             waitFor("native tablet closes to the world", () -> mc.screen == null);
             serverAction("restore fixture item after native tablet", NativePresentationClientProbe::closeTablet);
@@ -640,6 +712,13 @@ public final class RenderedClientSmoke {
         serverAction("prepare funded society UI fixture", NativeSocietyServicesClientProbe::prepare);
         openSocietyPlan("initial");
         screenCapture("society_overview");
+        action("resize Society to desktop layout", () -> {
+            mc.options.guiScale().set(1); mc.resizeDisplay();
+            check(societyScreen().hasDesktopSidebar() && societyScreen().hasDashboardMetrics(),
+                    "Society desktop layout or public metrics missing");
+        });
+        screenCapture("society_overview_wide");
+        action("restore ordinary Society scale", () -> { mc.options.guiScale().set(2); mc.resizeDisplay(); });
         for (var page : List.of(SocietyView.Page.HUNTERS, SocietyView.Page.ACADEMY)) {
             societyPage(page); screenCapture("society_" + page.name().toLowerCase(java.util.Locale.ROOT));
         }
@@ -918,6 +997,17 @@ public final class RenderedClientSmoke {
         waitFor("country records receive authenticated snapshot", () -> mc.screen instanceof CountryScreen screen
                 && !screen.pending() && screen.resultStatus().equals("loaded") && screen.snapshot().healthy());
         screenCapture("countries_overview");
+        action("resize Countries to desktop layout", () -> {
+            mc.options.guiScale().set(1); mc.resizeDisplay();
+            check(countryScreen().hasDesktopDirectory() && countryScreen().hasNationalDashboard(),
+                    "Country desktop directory or national dashboard missing");
+            var search=editWidget("Search countries");
+            search.setValue("no-country-matches-this-search");
+            search.setValue("");
+            check(countryScreen().pageIndex()==0, "Directory search changed country page");
+        });
+        screenCapture("countries_overview_wide");
+        action("restore ordinary country scale", () -> { mc.options.guiScale().set(2); mc.resizeDisplay(); });
         action("page national overview through native control", () -> clickRightmostWidget(">"));
         action("verify paged overview retains authoritative countries", () -> {
             check(countryScreen().pageIndex() == 1 && countryScreen().snapshot().countries().size() == 7,
@@ -1129,6 +1219,18 @@ public final class RenderedClientSmoke {
                 .orElseThrow(() -> new IllegalStateException("Missing active native edit box: " + message));
     }
 
+    private void clickNativeFrame(double x,double y){
+        var screen=mc.screen;
+        var press=new ScreenEvent.MouseButtonPressed.Pre(screen,x,y,0);
+        NeoForge.EVENT_BUS.post(press);
+        check(press.isCanceled(),"Native tablet framed pointer event was not handled");
+        if(mc.screen==screen&&NativeTabletShell.framed(screen)){
+            var release=new ScreenEvent.MouseButtonReleased.Pre(screen,x,y,0);
+            NeoForge.EVENT_BUS.post(release);
+            check(release.isCanceled(),"Native tablet framed release event was not handled");
+        }
+    }
+
     private void screenCapture(String name) {
         action("capture " + name + " native settings screen", () -> beginCapture(name, -2));
         waitFor(name + " native screen captured", () -> screenshots.containsKey(name));
@@ -1218,7 +1320,7 @@ public final class RenderedClientSmoke {
                 return true;
             });
             if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BEAM)){
-                action("gallery beam arm "+id,()->{beginCapture("firing_"+id,skill.family().equals("sans")?PowerConstructEntity.BLASTER:PowerConstructEntity.SPELL_BEAM);captureSource=id;captureMinimumAge=skill.steps().stream().filter(s->s.type()==PowerCatalog.Operator.BEAM).findFirst().orElseThrow().integer("charge_ticks",16);});
+                action("gallery beam arm "+id,()->check(screenshots.containsKey("firing_"+id)||("firing_"+id).equals(captureName),"Firing capture was not armed after the first gallery frame: "+id));
                 waitFor("gallery beam firing "+id,()->screenshots.containsKey("firing_"+id));
             }
             if(id.equals("intangibility_1")){
@@ -1346,8 +1448,9 @@ public final class RenderedClientSmoke {
         // offset. Changing only the render angles naturally orbits that camera;
         // the real camera/input entity and player aim remain unchanged. Never
         // call Camera.setup here: it would recursively fire this same event.
-        event.setYaw(mc.player.getYRot()-40.6f);
-        event.setPitch(net.minecraft.util.Mth.clamp(mc.player.getXRot()+13,-70,70));
+        boolean projectileGallery=captureSource!=null&&(captureKind==PowerConstructEntity.SPELL||captureKind==PowerConstructEntity.BONE);
+        event.setYaw(mc.player.getYRot()-(projectileGallery?12f:40.6f));
+        event.setPitch(net.minecraft.util.Mth.clamp(mc.player.getXRot()+(projectileGallery?6:13),-70,70));
         event.setRoll(0);
         captureViewApplied = true;
     }
@@ -1545,6 +1648,7 @@ public final class RenderedClientSmoke {
         frameKinds = 0;
         frameConstructAge = 0;
         frameSourceConstructAge=frameSourceVisualAge=frameVisibleSourceConstructAge=-1;
+        frameGalleryBeamLength = 0;
         frameNpcConstructAge = 0;
         frameNpcBeamLength = 0;
         frameNpcWaveId = null;
@@ -1581,7 +1685,7 @@ public final class RenderedClientSmoke {
                 String type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString();
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.SUMMON&&s.text("entity","").equals(type)))galleryNativeModels.computeIfAbsent(captureSource,k->new HashSet<>()).add(type);
             }
-            if (entity instanceof PowerConstructEntity construct && event.getFrustum().isVisible(construct.getBoundingBox().inflate(1))) {
+            if (entity instanceof PowerConstructEntity construct && event.getFrustum().isVisible(construct.getBoundingBoxForCulling().inflate(1))) {
                 // Correlate the native NPC capture with the exact construct
                 // observed on the server, not any player cast in the same scene.
                 if (isNpcBeamCapture(captureName) && !construct.getUUID().equals(npcBeamId(captureName))) continue;
@@ -1593,7 +1697,16 @@ public final class RenderedClientSmoke {
                         "Synchronized construct is missing its production renderer");
                 renderKinds.add(construct.kind());
                 frameKinds |= 1 << construct.kind();
-                if (construct.kind() == captureKind) frameConstructAge = Math.max(frameConstructAge, construct.tickCount);
+                if (construct.kind() == captureKind && (captureSource==null||captureSource.equals(construct.sourceAbility()))) {
+                    // Projectile evidence retains its two actual client ticks. Beam
+                    // charging uses the server age that drives the firing geometry.
+                    boolean beamCapture=captureSource!=null&&(captureKind==PowerConstructEntity.BLASTER||captureKind==PowerConstructEntity.SPELL_BEAM);
+                    if (!beamCapture) frameConstructAge = Math.max(frameConstructAge, construct.tickCount);
+                    else if (!captureName.startsWith("firing_") || construct.beamLength()>0) {
+                        frameConstructAge=Math.max(frameConstructAge,construct.visualAge());
+                        frameGalleryBeamLength=Math.max(frameGalleryBeamLength,construct.beamLength());
+                    }
+                }
                 if(construct.kind()==PowerConstructEntity.BLASTER&&construct.beamLength()>0){
                     beamGeometry.put("length",construct.beamLength());beamGeometry.put("direction",List.of(construct.visualDirection().x,construct.visualDirection().y,construct.visualDirection().z));
                     beamGeometry.put("yaw",construct.getYRot());beamGeometry.put("pitch",construct.getXRot());
@@ -1621,7 +1734,7 @@ public final class RenderedClientSmoke {
                 captureSource!=null&&FamilyRenderAudit.inFrame(captureSource));
         if (guiCapture) {
             if (!(mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
-                    || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
+                    || mc.screen instanceof HunterTabletScreen || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
             if(renderedFrames<captureAfterFrames){captureRejected(CaptureBlocker.GUI_SETTLING);return;}
         } else {
             if(mc.level==null){captureRejected(CaptureBlocker.WORLD_ABSENT);return;}
@@ -1631,6 +1744,12 @@ public final class RenderedClientSmoke {
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) {captureRejected(CaptureBlocker.KIND_NOT_VISIBLE);return;}
         if (captureKind >= 0 && !captureViewApplied) {captureRejected(CaptureBlocker.CAMERA_NOT_APPLIED);return;}
         if(captureSource!=null&&!FamilyRenderAudit.inFrame(captureSource)){captureRejected(CaptureBlocker.SOURCE_NOT_DRAWN);return;}
+        if(captureSource!=null){
+            var skill=PowerCatalog.get().abilities().get(captureSource);
+            if(captureKind==PowerConstructEntity.SPELL&&!FamilyRenderAudit.inFrame(captureSource,skill.family(),"projectile")){captureRejected(CaptureBlocker.SOURCE_NOT_DRAWN);return;}
+            if(captureKind==PowerConstructEntity.SPELL_BEAM&&!FamilyRenderAudit.inFrame(captureSource,skill.family(),"beam_charging")&&!FamilyRenderAudit.inFrame(captureSource,skill.family(),"beam_firing")){captureRejected(CaptureBlocker.SOURCE_NOT_DRAWN);return;}
+            if(captureName.startsWith("firing_")&&(frameGalleryBeamLength<=0||!FamilyRenderAudit.inFrame(captureSource,skill.family(),skill.family().equals("sans")?"legacy_construct_2":"beam_firing"))){captureRejected(CaptureBlocker.SOURCE_NOT_DRAWN);return;}
+        }
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.parameters().containsKey("scale")).anyMatch(s->Math.abs(mc.player.getAttributeValue(Attributes.SCALE)-galleryBaseScale*s.number("scale",1))>.01)){captureRejected(CaptureBlocker.TRANSFORMATION_NOT_SYNCED);return;}
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity","")))){captureRejected(CaptureBlocker.SUMMON_NOT_VISIBLE);return;}
         if (captureMinimumAge > frameConstructAge) {captureRejected(CaptureBlocker.CONSTRUCT_TOO_YOUNG);return;}
@@ -1664,6 +1783,11 @@ public final class RenderedClientSmoke {
                 capture.put("world_frame", worldFrames);
                 capture.put("construct_kind", captureKind);
                 capture.put("construct_age", isNpcBeamCapture(name) ? frameNpcConstructAge : frameConstructAge);
+                if(captureSource!=null&&name.startsWith("firing_")){
+                    capture.put("source_ability",captureSource);
+                    capture.put("beam_length",frameGalleryBeamLength);
+                    capture.put("render_component",PowerCatalog.get().abilities().get(captureSource).family().equals("sans")?"legacy_construct_2":"beam_firing");
+                }
                 capture.put("viewpoint", guiCapture ? "native game screen" : captureKind == NATIVE_LOOT_CAPTURE
                         ? "test-only close first-person item view; reward unchanged"
                         : captureKind >= 0 || captureKind == KINETIC_EFFECT_CAPTURE || captureSource != null
@@ -1723,6 +1847,10 @@ public final class RenderedClientSmoke {
                         capture.put("page_index", screen.pageIndex());
                         capture.put("creation", screen.isCreationDraft());
                         capture.put("result_status", screen.resultStatus());
+                        capture.put("desktop_directory", screen.hasDesktopDirectory());
+                        capture.put("national_dashboard", screen.hasNationalDashboard());
+                        capture.put("gui_width", screen.width);
+                        capture.put("gui_height", screen.height);
                         if (name.equals("countries_registered_rankings")) {
                             capture.put("country_id", screen.selectedCountryId());
                             capture.put("displayed_registered_rank", "X");
@@ -1733,16 +1861,48 @@ public final class RenderedClientSmoke {
                         capture.put("result_status", screen.snapshot().status());
                         capture.put("owner_authorized", screen.snapshot().canEdit());
                         capture.put("rows", screen.snapshot().rows().size());
+                        capture.put("desktop_sidebar", screen.hasDesktopSidebar());
+                        capture.put("dashboard_metrics", screen.hasDashboardMetrics());
+                        capture.put("gui_width", screen.width);
+                        capture.put("gui_height", screen.height);
+                    } else if (mc.screen instanceof HunterTabletScreen tablet) {
+                        capture.put("screen", "huntersgates_tablet");
+                        capture.put("page", "HOME");
+                        capture.put("desktop_apps", tablet.hasDesktopApps());
+                        capture.put("framed_app_grid", tablet.hasFramedAppGrid());
+                        capture.put("home_records_loaded", tablet.hasLiveHomeRecords());
+                        capture.put("public_report_count", tablet.publicReportCount());
+                        capture.put("gui_width", tablet.width);
+                        capture.put("gui_height", tablet.height);
                     } else {
                         capture.put("screen", "hunter_society_hub");
-                        capture.put("page", "hunters");
+                        capture.put("page", NativePresentationClientProbe.currentNativeTab());
                         capture.put("registered_ranks", NativePresentationClientProbe.registeredRanks());
+                        capture.put("native_frame_drawn", NativeTabletShell.hasRenderedFrame(mc.screen));
+                        capture.put("native_theme_surfaces", NativeTabletShell.themedSurfaceCount(mc.screen));
+                        capture.put("native_theme_labels", NativeTabletShell.themedLabelCount(mc.screen));
+                        capture.put("native_frame_scale", NativeTabletShell.framed(mc.screen)?NativeTabletShell.viewport(mc.screen).scale():1d);
+                        capture.put("gui_width", mc.screen.width);
+                        capture.put("gui_height", mc.screen.height);
                     }
                 }
                 screenshots.put(name, Map.copyOf(capture));
             }
             if(diagnostic!=null)diagnostic.captured=true;
+            // Arm the second frame immediately rather than spending several game ticks
+            // advancing the scripted steps while a short beam is already firing.
+            if(captureSource!=null&&name.equals("family_"+captureSource)){
+                String source=captureSource;
+                var skill=PowerCatalog.get().abilities().get(source);
+                var beam=skill.steps().stream().filter(s->s.type()==PowerCatalog.Operator.BEAM).findFirst();
+                if(beam.isPresent()){
+                    beginCapture("firing_"+source,skill.family().equals("sans")?PowerConstructEntity.BLASTER:PowerConstructEntity.SPELL_BEAM);
+                    captureSource=source;captureMinimumAge=beam.get().integer("charge_ticks",16);
+                    return;
+                }
+            }
             captureName = null;
+            captureSource = null;
             restoreLootCamera();
         } catch (Throwable error) { fail(error); }
     }

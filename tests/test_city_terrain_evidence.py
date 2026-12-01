@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import city_terrain_evidence as terrain
 import verify_city_terrain_audit as audit
 from test_city_evidence import framebuffer_png
+from test_city_physical_evidence import synthetic_physical_output
 
 SOURCE = "a" * 40
 SEED = 3
@@ -38,6 +39,39 @@ def synthetic_pipeline():
                                                        ["minecraft:patch_grass_plain"]]}
     pipeline["sha256"] = pipeline_hash(pipeline)
     return pipeline
+
+
+def synthetic_generation_policy(facts):
+    """Independent fixture encoder; synthetic input is never native generation proof."""
+    admitted = {(decision["country_id"], decision["city_id"]) for decision in facts["decisions"]
+                if decision["outcome"] in {"READY", "RELOCATED"}}
+    remaining = [site for site in facts["sites"] if (site["country_id"], site["city_id"]) in admitted]
+    groups = []
+    while remaining:
+        group = [remaining.pop()]
+        while True:
+            connected = []
+            for candidate in remaining:
+                left, top, right, bottom = candidate["chunk_bounds"]
+                if any(left <= member["chunk_bounds"][2] + 11 and right >= member["chunk_bounds"][0] - 11
+                       and top <= member["chunk_bounds"][3] + 11 and bottom >= member["chunk_bounds"][1] - 11
+                       for member in group):
+                    connected.append(candidate)
+            if not connected:
+                break
+            group.extend(connected)
+            remaining = [site for site in remaining if site not in connected]
+        groups.append(group)
+    identities = []
+    for group in groups:
+        core = {(x, z) for site in group
+                for z in range(site["chunk_bounds"][1], site["chunk_bounds"][3] + 1)
+                for x in range(site["chunk_bounds"][0], site["chunk_bounds"][2] + 1)}
+        text = "canonical_native_city_v1\n" + facts["geometry_fingerprint"] + "\n" + facts["fingerprint"] + "\n"
+        text += "".join(f"{x},{z}\n" for x, z in sorted(core, key=lambda coordinate: (coordinate[1], coordinate[0])))
+        identities.append(hashlib.sha256(text.encode()).hexdigest())
+    text = "canonical_native_city_v1\n" + "".join(identity + "\n" for identity in sorted(identities))
+    return {"schema": 3, "policy": "canonical_native_city_v1", "fingerprint": hashlib.sha256(text.encode()).hexdigest()}
 
 
 def synthetic_survey():
@@ -129,6 +163,8 @@ def synthetic_world(label, survey):
             "feature_pipeline": pipeline, "feature_pipeline_at_finish": deepcopy(pipeline),
             "feature_pipeline_sha256_at_finish": pipeline["sha256"],
             "geometry_fingerprint": facts["geometry_fingerprint"], "survey": deepcopy(survey),
+            "generation_policy": synthetic_generation_policy(facts),
+            "physical_city_output": synthetic_physical_output(facts, selected_site_ids=[1, 2], observed_full_results=98, native_samples=chunks),
             "saved_geometry": facts["sites"], "selected_site_ids": [1, 2], "manifest": manifest,
             "request_order": [[target["chunk_x"], target["chunk_z"]] for target in ordered],
             "explicit_full_requests": 98, "scanned_chunks": 98, "retained_tickets": 0,
@@ -163,7 +199,7 @@ def synthetic_report(png, colors):
     result["comparison"].update(dict.fromkeys(("worlds_distinct", "profile_equal", "geometry_equal", "survey_equal",
         "manifest_equal", "request_order_reversed", "native_site_order_reversed", "native_event_sets_complete",
         "all_block_hashes_equal", "all_native_metadata_equal", "all_block_counts_equal", "representatives_equal",
-        "feature_pipeline_equal"), True))
+        "feature_pipeline_equal", "generation_policy_equal"), True))
     for index, world in enumerate(worlds):
         label = world["label"]
         for ordinal, suffix in enumerate(("creation", "regional_1", "regional_2")):
@@ -192,6 +228,62 @@ def synthetic_report(png, colors):
                     capture[kind + "_sample"] = {key: world["chunks"][reference[kind]][key] for key in ("chunk_x", "chunk_z", "sha256")}
             result["screenshots"][name] = capture
     return result
+
+
+class GenerationPolicyFingerprintTests(unittest.TestCase):
+    """Pure serialization/geometry checks, never synthetic acceptance of a world."""
+
+    @staticmethod
+    def facts(bounds, outcomes=None):
+        outcomes = outcomes or ["READY"] * len(bounds)
+        return {"geometry_fingerprint": "a" * 64, "fingerprint": "b" * 64,
+                "sites": [{"country_id": 0, "city_id": index, "chunk_bounds": box}
+                          for index, box in enumerate(bounds)],
+                "decisions": [{"country_id": 0, "city_id": index, "outcome": outcome}
+                              for index, outcome in enumerate(outcomes)]}
+
+    @staticmethod
+    def expected(groups):
+        identities = []
+        for core in groups:
+            text = "canonical_native_city_v1\n" + "a" * 64 + "\n" + "b" * 64 + "\n"
+            text += "".join(f"{x},{z}\n" for x, z in sorted(core, key=lambda coordinate: (coordinate[1], coordinate[0])))
+            identities.append(hashlib.sha256(text.encode()).hexdigest())
+        text = "canonical_native_city_v1\n" + "".join(identity + "\n" for identity in sorted(identities))
+        return hashlib.sha256(text.encode()).hexdigest()
+
+    def test_eleven_chunk_interactions_merge_transitively_with_signed_z_x_serialization(self):
+        facts = self.facts([[-6, -4, -5, -3], [6, -4, 7, -3], [18, -4, 19, -3]])
+        core = {(x, z) for x in (-6, -5, 6, 7, 18, 19) for z in (-4, -3)}
+        expected = self.expected([core])
+        self.assertEqual(audit.generation_policy_fingerprint(facts), expected)
+        facts["sites"].reverse()
+        facts["decisions"].reverse()
+        self.assertEqual(audit.generation_policy_fingerprint(facts), expected)
+
+    def test_twelve_chunk_gap_stays_separate_despite_overlapping_activation_aprons(self):
+        facts = self.facts([[0, 0, 1, 1], [13, 0, 14, 1]])
+        groups = [{(x, z) for x in (0, 1) for z in (0, 1)}, {(x, z) for x in (13, 14) for z in (0, 1)}]
+        self.assertEqual(audit.generation_policy_fingerprint(facts), self.expected(groups))
+        self.assertNotEqual(audit.generation_policy_fingerprint(facts), self.expected([set.union(*groups)]))
+
+    def test_only_admitted_cores_are_hashed_and_world_survey_identity_is_bound(self):
+        facts = self.facts([[0, 0, 1, 1], [12, 0, 13, 1], [24, 0, 25, 1]], ["READY", "UNSUITABLE", "RELOCATED"])
+        groups = [{(x, z) for x in (0, 1) for z in (0, 1)}, {(x, z) for x in (24, 25) for z in (0, 1)}]
+        baseline = audit.generation_policy_fingerprint(facts)
+        self.assertEqual(baseline, self.expected(groups))
+        facts["fingerprint"] = "c" * 64
+        self.assertNotEqual(audit.generation_policy_fingerprint(facts), baseline)
+        facts["fingerprint"] = "b" * 64
+        facts["geometry_fingerprint"] = "d" * 64
+        self.assertNotEqual(audit.generation_policy_fingerprint(facts), baseline)
+        self.assertEqual(audit.generation_policy_fingerprint(self.facts([], [])), self.expected([]))
+
+    def test_oversized_dependency_areas_fail_before_expansion(self):
+        with self.assertRaisesRegex(ValueError, "bounded dependency area"):
+            audit.generation_policy_fingerprint(self.facts([[0, 0, 2_000_000, 2_000_000]]))
+        with self.assertRaisesRegex(ValueError, "dependency budget"):
+            audit.generation_policy_fingerprint(self.facts([[12 * index, 0, 12 * index + 1, 1] for index in range(48)]))
 
 
 class CityTerrainEvidenceTests(unittest.TestCase):
@@ -229,11 +321,55 @@ class CityTerrainEvidenceTests(unittest.TestCase):
         self.report["seed"] = 19
         self.reject("explicit seed")
 
+    def test_physical_support_must_match_its_full_height_native_sample(self):
+        key = self.report["worlds"][0]["representatives"]["regional_1"]["building"]
+        self.report["worlds"][0]["physical_city_output"]["chunks"][key]["foundation"]["ground_y"] += 6
+        self.reject("Physical construction support contradicts")
+
+    def test_physical_capture_cannot_change_existing_full_request_accounting(self):
+        for count, message in ((97, "exactly the existing 98 ordered"), (99, "bounded integer")):
+            with self.subTest(count=count):
+                self.report["worlds"][0]["physical_city_output"]["observed_existing_full_results"] = count
+                self.reject(message)
+
     def test_requires_actual_runtime_level_seed(self):
         for value in (None, True, 19):
             with self.subTest(actual_seed=value):
                 self.report["worlds"][0]["actual_level_seed"] = value
                 self.reject("Actual ServerLevel seed")
+
+    def test_rejects_missing_legacy_or_unrecognized_generation_policy(self):
+        original = deepcopy(self.report)
+        invalid = (None, {}, {"schema": 2}, {"schema": True}, {"schema": 3.0},
+                   {"policy": "native_partial_metadata"}, {"unexpected": "future field"})
+        for changed in invalid:
+            with self.subTest(changed=changed):
+                self.report = deepcopy(original)
+                if changed is None:
+                    del self.report["worlds"][0]["generation_policy"]
+                elif not changed:
+                    self.report["worlds"][0]["generation_policy"] = {}
+                else:
+                    self.report["worlds"][0]["generation_policy"].update(changed)
+                self.reject("Generation policy")
+
+    def test_rejects_detached_or_missing_generation_domain_fingerprint(self):
+        original = deepcopy(self.report)
+        for changed in (None, "f" * 64, True):
+            with self.subTest(changed=changed):
+                self.report = deepcopy(original)
+                policy = self.report["worlds"][1]["generation_policy"]
+                if changed is None:
+                    del policy["fingerprint"]
+                else:
+                    policy["fingerprint"] = changed
+                self.reject("Generation policy")
+
+    def test_requires_generation_policy_comparison_checkpoint(self):
+        for changed in (None, False, 1):
+            with self.subTest(changed=changed):
+                self.report["comparison"]["generation_policy_equal"] = changed
+                self.reject("generation_policy_equal")
 
     def test_rejects_changed_feature_order_with_stale_digest(self):
         self.report["worlds"][0]["feature_pipeline"]["placed_features_by_step_and_index"][1].reverse()

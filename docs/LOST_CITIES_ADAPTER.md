@@ -33,13 +33,15 @@ This ordering matters because native `Config.getProfileForDimension` gives a non
 The first-party handoff also saves whether physical cities were enabled and the immutable geometry fingerprint. A native profile name alone does not authorize generation. Missing, incompatible, quarantined, or changed geometry has no published plan and therefore yields a zero city factor.
 
 New opt-in worlds additionally use the [bounded initial terrain survey](CITY_TERRAIN_POLICY.md).
-Only sites admitted by their saved schema-2 decisions can generate physical city
-chunks. Unsuitable sites remain in the country ledger without physical admission;
-legacy schema-1 worlds retain their saved geometry and are never surveyed again.
+Only sites admitted by their saved terrain decisions can generate physical city
+chunks. New worlds save schema 3 and the [coordinated generation policy](CITY_GENERATION_POLICY.md).
+Unsuitable sites remain in the country ledger without physical admission.
+Schema-1 and schema-2 worlds retain their saved behavior and are never surveyed
+again or automatically upgraded.
 
 ## Generation hook and lifecycle
 
-The optional Mixin changes only this method and profile:
+The city-eligibility Mixin changes this method only for the owned profile:
 
 ```text
 City.getCityFactor(ChunkCoord, IDimensionInfo, LostCityProfile): float
@@ -52,7 +54,12 @@ Hooking city factor keeps native raw city decisions, multi-building decisions, a
 
 NeoForge 21.1.259 posts the overworld `LevelEvent.Load` before `setInitialSpawn` and its `CreateSpawnPosition` event. `CountryServer` loads at `HIGHEST`; `WorldCityServer` publishes at `NORMAL`. The reviewed Lost Cities source has no `LevelEvent.Load` listener. Its `CreateSpawnPosition` listener initializes native worldgen afterward. `selectedProfile(ServerLevel)` calls only native `Config.getProfileForDimension`; it does not initialize dimension features or request chunks.
 
-World unload and server stop remove the first-party published plan. Native generation remains responsible for its own caches, locks, and normal chunk feature lifecycle. The adapter never queues a retrofit or rewrites previously generated chunks.
+Additional exact-version mixins correct the native SINGLE footprint offset and,
+only in schema-3 worlds, supply complete structure decisions, coordinate the
+original FEATURES operations, and protect construction from later natural writes.
+[CITY_GENERATION_POLICY.md](CITY_GENERATION_POLICY.md) describes their bounds and
+lifecycle. Normal shutdown drains active batches; unload clears transient state.
+The adapter never queues a retrofit or repeats decoration of existing chunks.
 
 ## Explicit profile choices
 

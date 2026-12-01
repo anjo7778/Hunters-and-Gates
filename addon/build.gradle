@@ -342,6 +342,29 @@ tasks.named('test', Test) {
     testLogging { events 'failed', 'skipped' }
 }
 
+// No Minecraft launch: the parent checks independent disposable JVM timeouts,
+// atomic completion and bounded diagnostics. These classes stay in clientTest.
+def verifyCityFixtureWatchdog = tasks.register('verifyCityFixtureWatchdog', JavaExec) {
+    group = 'verification'
+    description = 'Checks disposable city-client watchdog deadlines in separate JVMs.'
+    dependsOn tasks.named('clientTestClasses')
+    classpath = sourceSets.clientTest.runtimeClasspath
+    mainClass = 'com.huntersandgates.test.client.CityFixtureWatchdogChecks'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    args 'suite', layout.buildDirectory.dir('city-watchdog-checks').get().asFile.absolutePath
+}
+tasks.named('check').configure { dependsOn verifyCityFixtureWatchdog }
+
+def verifyCitySupportColumns = tasks.register('verifyCitySupportColumns', JavaExec) {
+    group = 'verification'
+    description = 'Rejects gaps, flooded support, missing floors and changed anchors using the final city-audit predicate.'
+    dependsOn tasks.named('clientTestClasses')
+    classpath = sourceSets.clientTest.runtimeClasspath
+    mainClass = 'com.huntersandgates.test.client.CitySupportColumnChecks'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+}
+tasks.named('check').configure { dependsOn verifyCitySupportColumns }
+
 tasks.named('jar', Jar) {
     preserveFileTimestamps = false
     reproducibleFileOrder = true

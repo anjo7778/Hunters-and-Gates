@@ -14,6 +14,7 @@ import os
 import re
 
 from city_terrain_evidence import digest, integer, mapping, require, validate_terrain
+from city_physical_evidence import validate_physical_output
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/city-audit-world"
@@ -25,7 +26,75 @@ ACTUAL_SOURCE = "native NoiseBasedChunkGenerator base heights through CityTerrai
 SELECTION = "lowest two naturally admitted regional IDs from the full nine-site survey; no production reroll or admission override"
 ORDER_SCOPE = "two fresh normal worlds with opposite regional discovery and FULL request orders; not every internal scheduler order"
 FEATURE_SOURCE = "Public FeatureSorter reconstruction from the actual generator's possibleBiomes and getBiomeGenerationSettings; no private supplier access"
+GENERATION_POLICY = "canonical_native_city_v1"
 BLOCK = re.compile(r"[a-z0-9_.-]+:[a-z0-9_./-]+\Z")
+
+
+def generation_policy_fingerprint(facts):
+    """Reconstruct bounded native generation domains from already validated admission.
+
+    This encoder does not consume reported domains or trust a supplied Java hash.
+    Each writer apron reaches one chunk; its activation apron reaches ten. Sites
+    interact when their protected rectangles are within eleven chunks on both axes.
+    """
+    admitted = {(decision["country_id"], decision["city_id"]) for decision in facts["decisions"]
+                if decision["outcome"] in {"READY", "RELOCATED"}}
+    sites = sorted((site for site in facts["sites"] if (site["country_id"], site["city_id"]) in admitted),
+                   key=lambda site: (site["country_id"], site["city_id"]))
+    require(len(sites) <= 288, "Generation policy exceeds the bounded city domain count.")
+    envelopes = ((0, 2048), (1, 2048), (9, 8192), (10, 12288))
+    for site in sites:
+        min_x, min_z, max_x, max_z = site["chunk_bounds"]
+        for radius, maximum in envelopes:
+            width, depth = max_x - min_x + 1 + 2 * radius, max_z - min_z + 1 + 2 * radius
+            require(1 <= width <= maximum and 1 <= depth <= maximum and width * depth <= maximum,
+                    "Generation policy site exceeds its bounded dependency area.")
+    parents = list(range(len(sites)))
+
+    def root(index):
+        while parents[index] != index:
+            parents[index] = parents[parents[index]]
+            index = parents[index]
+        return index
+
+    for i, first in enumerate(sites):
+        a = first["chunk_bounds"]
+        for j in range(i + 1, len(sites)):
+            b = sites[j]["chunk_bounds"]
+            if a[0] <= b[2] + 11 and b[0] <= a[2] + 11 and a[1] <= b[3] + 11 and b[1] <= a[3] + 11:
+                parents[root(j)] = root(i)
+    groups = {}
+    for index, site in enumerate(sites):
+        groups.setdefault(root(index), []).append(site)
+    identities = []
+    for group in groups.values():
+        core = None
+        for radius, maximum in envelopes:
+            coordinates = set()
+            for site in group:
+                min_x, min_z, max_x, max_z = site["chunk_bounds"]
+                for z in range(min_z - radius, max_z + radius + 1):
+                    for x in range(min_x - radius, max_x + radius + 1):
+                        coordinates.add((x, z))
+                        require(len(coordinates) <= maximum, "Generation policy connected cities exceed their dependency budget.")
+            if radius == 0:
+                core = coordinates
+        canonical = GENERATION_POLICY + "\n" + facts["geometry_fingerprint"] + "\n" + facts["fingerprint"] + "\n"
+        canonical += "".join(f"{x},{z}\n" for x, z in sorted(core, key=lambda coordinate: (coordinate[1], coordinate[0])))
+        identities.append(hashlib.sha256(canonical.encode("utf-8")).hexdigest())
+    canonical = GENERATION_POLICY + "\n" + "".join(identity + "\n" for identity in sorted(identities))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def validate_generation_policy(value, facts):
+    policy = mapping(value, "Generation policy")
+    require(set(policy) == {"schema", "policy", "fingerprint"}
+            and type(policy.get("schema")) is int and policy["schema"] == 3
+            and policy.get("policy") == GENERATION_POLICY,
+            "Generation policy must identify the exact schema-3 coordinated native mode.")
+    require(digest(policy.get("fingerprint"), "Generation policy fingerprint") == generation_policy_fingerprint(facts),
+            "Generation policy fingerprint differs from independently reconstructed admitted city domains.")
+    return policy
 
 
 def validate_feature_pipeline(value):
@@ -190,6 +259,7 @@ def _world(value, label, seed):
             "Saved city geometry must use exact integer coordinates and boolean capital flags.")
     require(digest(world.get("geometry_fingerprint"), "Saved geometry fingerprint") == facts["geometry_fingerprint"]
             and world.get("saved_geometry") == facts["sites"], "Saved city geometry differs from independently reconstructed survey geometry.")
+    validate_generation_policy(world.get("generation_policy"), facts)
     admitted = [decision["city_id"] for decision in facts["decisions"]
                 if decision["country_id"] == 0 and decision["city_id"] > 0 and decision["outcome"] in {"READY", "RELOCATED"}]
     require(len(admitted) >= 2 and world.get("selected_site_ids") == admitted[:2]
@@ -272,6 +342,15 @@ def _world(value, label, seed):
         require(type(example.get("country_id")) is int and type(example.get("city_id")) is int
                 and example == {"country_id": 0, "city_id": city_id, "building": buildings[0], "street": streets[0]},
                 "Physical examples are not the canonical first qualifying chunks in the fixed manifest.")
+    physical = validate_physical_output(world.get("physical_city_output"), facts, selected_site_ids=selected)
+    require(physical["observed_existing_full_results"] == 98,
+            "Physical support capture must reuse exactly the existing 98 ordered FULL results.")
+    for key, sample in chunks.items():
+        constructed = physical["protected_chunks"][key]
+        require(constructed["native_city"] == sample["native_city"]
+                and constructed["native_building"] == (sample["native_building"] is not None)
+                and (not sample["native_city"] or constructed["foundation"]["ground_y"] == sample["ground_y"]),
+                "Physical construction support contradicts its actual full-height native sample.")
     return facts
 
 
@@ -358,7 +437,7 @@ def verify(evidence=EVIDENCE, expected_source=None, expected_seed=None):
     expected_source = expected_source if expected_source is not None else os.environ.get("GITHUB_SHA")
     require(type(expected_source) is str and bool(expected_source), "An explicit source commit or GITHUB_SHA is required.")
     integer(expected_seed, -(1 << 63), (1 << 63) - 1, "Explicit expected seed")
-    result = mapping(json.loads(_read_file(evidence / "result.json", 2, 4_000_000),
+    result = mapping(json.loads(_read_file(evidence / "result.json", 2, 24_000_000),
                                 object_pairs_hook=_unique_object, parse_constant=_invalid_constant), "Terrain audit report")
     require(type(result.get("schema")) is int and result["schema"] == 1 and result.get("status") == "passed"
             and result.get("source_commit") == expected_source and "error" not in result and "current_step" not in result,
@@ -394,6 +473,7 @@ def verify(evidence=EVIDENCE, expected_source=None, expected_seed=None):
     facts = [_world(world, label, expected_seed) for world, label in zip(worlds, ("forward", "reverse"))]
     first, second = worlds
     require(first["folder"] != second["folder"], "Two order runs reused one saved world.")
+    require(first["generation_policy"] == second["generation_policy"], "Independent worlds used different native generation policies.")
     require(first["feature_pipeline"] == second["feature_pipeline"]
             and first["feature_pipeline_at_finish"] == second["feature_pipeline_at_finish"]
             and first["feature_pipeline_sha256_at_finish"] == second["feature_pipeline_sha256_at_finish"],
@@ -417,7 +497,7 @@ def verify(evidence=EVIDENCE, expected_source=None, expected_seed=None):
     for field in ("worlds_distinct", "profile_equal", "geometry_equal", "survey_equal", "manifest_equal",
                   "request_order_reversed", "native_site_order_reversed", "native_event_sets_complete",
                   "all_block_hashes_equal", "all_native_metadata_equal", "all_block_counts_equal", "representatives_equal",
-                  "feature_pipeline_equal"):
+                  "feature_pipeline_equal", "generation_policy_equal"):
         require(comparison.get(field) is True, "Missing independently verified comparison: " + field)
     require(comparison.get("scope") == ORDER_SCOPE and type(comparison.get("matched_chunks")) is int and comparison["matched_chunks"] == 98
             and type(comparison.get("explicit_full_requests")) is int and comparison["explicit_full_requests"] == 196,

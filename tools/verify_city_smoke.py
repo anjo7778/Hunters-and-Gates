@@ -21,6 +21,8 @@ import zlib
 
 from verify_client_smoke import collect as collect_client_diagnostics
 from city_terrain_evidence import validate_terrain
+from verify_city_terrain_audit import validate_generation_policy
+from city_physical_evidence import validate_physical_output
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/city-test-world"
@@ -59,6 +61,7 @@ REQUIRED_CHECKS = (
     "regional city chunks and observer synchronized",
     "regional_skyline screenshot saved",
     "outside footprint denies native city generation",
+    "verify every actual city foundation and adjoining terrain column",
     "checkpoint actual generated blocks before save",
     "save and close actual city world",
     "city server fully closed",
@@ -337,7 +340,9 @@ def collect(client=CLIENT, evidence=EVIDENCE):
 def verify(evidence=EVIDENCE, expected=None):
     evidence = Path(evidence)
     expected = expected if expected is not None else os.environ.get("GITHUB_SHA", "local")
-    result = mapping(json.loads(_read_file(evidence / "result.json", 2, 1_000_000),
+    # Full 256-column original/final terrain and foundation planes are retained
+    # for both fixed city footprints, not just the five screenshot samples.
+    result = mapping(json.loads(_read_file(evidence / "result.json", 2, 16_000_000),
                                 object_pairs_hook=_unique_object, parse_constant=_invalid_constant), "City report")
     require(type(result.get("schema")) is int and result["schema"] == 1
             and result.get("status") == "passed" and result.get("source_commit") == expected
@@ -376,6 +381,13 @@ def verify(evidence=EVIDENCE, expected=None):
     require(cities.get("profile") == PROFILE and digest(cities.get("plan_fingerprint"), "City plan") == FINGERPRINT,
             "City profile or fixed-seed country geometry fingerprint changed.")
     terrain = _terrain(cities.get("terrain"), cities["plan_fingerprint"])
+    generation = mapping(cities.get("generation_policy"), "Saved city generation policy")
+    require(set(generation) == {"schema", "policy", "fingerprint", "rejoin_unchanged", "retained_structure_domains"},
+            "Saved city generation policy has missing or unexpected evidence fields.")
+    validate_generation_policy({key: generation[key] for key in ("schema", "policy", "fingerprint")}, terrain)
+    require(generation.get("rejoin_unchanged") is True
+            and type(generation.get("retained_structure_domains")) is int and generation["retained_structure_domains"] == 2,
+            "Save/rejoin must preserve both complete city structure domains and the exact generation policy before city reads.")
     sites = mapping(cities.get("sites"), "City sites")
     require(set(sites) == set(GEOMETRY), "Exactly one capital and one regional site must be verified.")
     samples, candidate_requests = {}, 0
@@ -403,6 +415,16 @@ def verify(evidence=EVIDENCE, expected=None):
                 != (site["street"]["chunk_x"], site["street"]["chunk_z"]),
                 name + " building and street must be distinct actual chunks.")
     require(requests == candidate_requests + 6, "City request accounting must include outside and all five rejoin FULL requests.")
+    physical = validate_physical_output(cities.get("physical_city_output"), terrain,
+        reopened_keys={f"{sample['chunk_x']},{sample['chunk_z']}" for sample in samples.values()})
+    require(physical["observed_existing_full_results"] == candidate_requests,
+            "Physical support capture must reuse exactly the existing city candidate FULL results.")
+    for sample in samples.values():
+        constructed = physical["protected_chunks"][f"{sample['chunk_x']},{sample['chunk_z']}"]
+        require(constructed["native_city"] == sample["native_city"]
+                and constructed["native_building"] == (sample["native_building"] is not None)
+                and constructed["foundation"]["ground_y"] == sample["ground_y"],
+                "Physical construction support contradicts the actual saved city sample.")
     outside = _sample(cities.get("outside"), "outside", "outside")
     require(not any(_inside(outside, geometry) for geometry in GEOMETRY.values()), "Outside probe is inside an approved city footprint.")
     require((outside["chunk_x"], outside["chunk_z"]) == (3, 14), "Outside probe escaped the bounded fixed-seed fixture.")

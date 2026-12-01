@@ -1,6 +1,7 @@
 package com.huntersandgates.client.appearance;
 
 import com.huntersandgates.appearance.GateInspection;
+import com.huntersandgates.appearance.PowerIconCatalog;
 import java.util.Objects;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -45,7 +46,8 @@ public final class GateInspectionScreen extends Screen {
         g.fill(x,y,x+w,y+148,0xFF101927);
         g.renderOutline(x,y,w,148,0xFF40546B);
         g.fill(x+1,y+1,x+w-1,y+3,snapshot.appearance().rank().argb());
-        g.drawString(font,"GATE INSPECTION",x+10,y+12,0xFFDCEBFF,false);
+        SystemIcons.draw(g,PowerIconCatalog.gate(snapshot.appearance()),x+10,y+7,17,snapshot.appearance().state().markerArgb());
+        g.drawString(font,"GATE INSPECTION",x+32,y+12,0xFFDCEBFF,false);
         g.fill(x+10,y+27,x+w-10,y+28,0xFF304256);
         int row=y+35;
         for(var line:snapshot.inspectionLines()){

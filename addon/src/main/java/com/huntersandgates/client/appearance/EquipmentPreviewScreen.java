@@ -1,6 +1,7 @@
 package com.huntersandgates.client.appearance;
 
 import com.huntersandgates.appearance.EquipmentAppearance;
+import com.huntersandgates.appearance.PowerIconCatalog;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -43,7 +44,8 @@ public final class EquipmentPreviewScreen extends Screen {
         g.fill(x,y,x+w,y+162,0xFF101827);
         g.renderOutline(x,y,w,162,0xFF40546B);
         g.fill(x+1,y+1,x+w-1,y+3,a.rarity().argb());
-        g.drawString(font,"EQUIPMENT VISUAL GALLERY",x+8,y+10,0xFFE3EAF5,false);
+        SystemIcons.draw(g,PowerIconCatalog.equipment(a.kind()),x+8,y+6,16,a.rarity().argb());
+        g.drawString(font,"EQUIPMENT VISUAL GALLERY",x+29,y+10,0xFFE3EAF5,false);
         g.drawString(font,s.title(),x+8,y+25,a.rarity().argb(),false);
         // A real unmodified vanilla item icon, with separate labeled material/effect swatches.
         g.fill(x+8,y+41,x+65,y+108,0xFF080D16);

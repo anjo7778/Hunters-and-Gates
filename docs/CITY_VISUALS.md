@@ -129,5 +129,6 @@ vanilla signs, counters, lighting and windows. The first expanded native run (46
 failed because its quartz underside assertion incorrectly expected quartz_block_bottom.
 The vanilla 1.21.1 quartz model uses quartz_block_top for both ends;
 smooth quartz uses quartz_block_bottom. The fixture now tests both actual
-models without removing either texture or relaxing the assertion. Retest pending.
+models without removing either texture or relaxing the assertion. The corrected interior checks passed with the expanded dungeon pack at
+15e38a84dd4f7a5f76ab619f3d5493ea4cc2098d (run 46575465999).
 Neither run establishes Lost Cities/provider integration or shader support.

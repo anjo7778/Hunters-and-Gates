@@ -115,7 +115,9 @@ System access, while the System interface remains available after its unlock.
 
 SLS 1.2.2's icon resolver is a fixed switch. Unknown addon skills use its native
 `icon_template.png` fallback. Registering an addon icon does not by itself make
-SLS display that icon. Distinct icons need a later, explicit SLS adapter.
+SLS display that icon. Distinct icons need an explicit SLS adapter. V9 now provides original artwork,
+exact contributed-name resolution and addon-screen drawing helpers, but no
+native SLS method interception has been installed yet.
 
 The normal native hotbar casting path also requires native `combatmode`.
 Selecting an Epic Fight mode does not prove that SLR's mode is enabled; the

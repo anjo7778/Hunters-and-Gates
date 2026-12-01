@@ -252,9 +252,9 @@ world is complete. The visuals branch is `development/visuals`. See
 | V4 | Match ability effects to Codex's models, native animations and licensed sounds | FxUndertale model tint, Crimson beam, bone emission and Shortcut sync tests passed; Soul/eye pending |
 | V5 | Gate visuals by rank and type, readable threat telegraphs | Base/Omega/stabilization galleries and read-only inspection verified; native gate hook pending |
 | V6 | Equipment materials, rarity effects and accessories | Catalog, UV material/emission, weapon sweep and preview automated tests passed; equipped hooks pending |
-| V7 | Modern-world roads, architecture, shops and interiors | Native city-pack reload/16 road facings verified; expanded interior palette and corrected quartz fixture candidate; managed delivery and city-provider integration pending |
-| V8 | Gate-world and dungeon environmental textures | Ten original material palettes (40 textures), optional dungeon pack and expanded native fixture candidate; actual gate-world mapping pending |
-| V9 | Visual polish and icons for the native SLR/SLS UI | Planned |
+| V7 | Modern-world roads, architecture, shops and interiors | Expanded city/interior pack native checks passed; managed delivery and city-provider integration pending |
+| V8 | Gate-world and dungeon environmental textures | Ten original material palettes (40 textures), combined native resource and fixture checks passed; actual gate-world mapping pending |
+| V9 | Visual polish and icons for the native SLR/SLS UI | Original 25-cell icon atlas, all current skill mappings, category fallback and addon screen integration candidate; native SLS resolver hook pending |
 | V10 | Verified third-party resource overrides | Planned |
 | V11 | Iris/shader/no-shader compatibility and optional lighting/bloom | Planned |
 | V12 | Low, Balanced, High and Cinematic presets; client/performance regression evidence | Local shared-renderer quality preference implemented; performance tests pending |

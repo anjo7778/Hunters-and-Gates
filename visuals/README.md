@@ -405,6 +405,23 @@ celestial and corrupted material alcoves.
 Static and native tests for the expanded source are pending. No activation
 in the managed Prism profile.
 
+## V9 Original System artwork
+
+See [interface visual contract](../docs/SYSTEM_VISUALS.md). Original neutral
+25-cell artwork atlas: seven skill-specific symbols, family/category
+fallbacks and gate/equipment status icons. All 74 catalog families resolve
+to artwork without changing enabled status. The source generator produces
+the bundled and optional-pack atlas byte-identically. Existing addon
+appearance, gate inspection and equipment preview screens use the shared
+blitter; the native SLS resolver is still a separate integration boundary.
+No new player skill menu or progression system is introduced.
+
+The combined V7/V8 environment tests passed at
+15e38a84dd4f7a5f76ab619f3d5493ea4cc2098d (run 46575465999):
+66 textures, four models, sixteen road orientations, twelve interior faces,
+forty dungeon faces and restoration of 70 prior resources. Actual city/gate
+providers and Studio ZIP delivery remain pending.
+
 ## Milestone gates
 
 - V1 data, starter masks and offline editor: implemented in this branch.

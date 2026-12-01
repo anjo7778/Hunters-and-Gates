@@ -2,6 +2,7 @@ package com.huntersandgates.client.appearance;
 
 import com.huntersandgates.appearance.AppearanceNetwork;
 import com.huntersandgates.appearance.SansAppearance;
+import com.huntersandgates.appearance.PowerIconCatalog;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -196,7 +197,8 @@ public final class AppearanceScreen extends Screen {
         g.fill(left,top,left+panelWidth,top+204,0xFF111826);
         g.renderOutline(left,top,panelWidth,204,0xFF4D5F77);
         g.fill(left+1,top+1,left+panelWidth-1,top+3,draft.opaqueArgb(SansAppearance.Channel.EYE));
-        g.drawString(font,"POWER APPEARANCE / SANS",left+8,top+9,0xFFF2F5FA,false);
+        SystemIcons.draw(g,PowerIconCatalog.Icon.SANS,left+8,top+5,15,draft.opaqueArgb(SansAppearance.Channel.EYE));
+        g.drawString(font,"POWER APPEARANCE / SANS",left+27,top+9,0xFFF2F5FA,false);
         String state=draft.equals(baseline)?"Saved":"Draft";
         g.drawString(font,state,left+panelWidth-font.width(state)-9,top+9,0xFFB9C7DB,false);
         AppearancePreview.scene(g,draft,stage,left+8,top+69,previewWidth-12,83);

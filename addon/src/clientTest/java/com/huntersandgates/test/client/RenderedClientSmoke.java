@@ -617,6 +617,11 @@ public final class RenderedClientSmoke {
         waitFor("original resource reload completed",cityPacks::reloadComplete);
         action("verify all prior resources restored",cityPacks::verifyRestored);
         screenshot("city_packs_restored", -1);
+        action("open isolated System icon atlas fixture", () -> mc.setScreen(new SystemIconSmokeScreen()));
+        waitFor("all original System icon cells rendered",()->mc.screen instanceof SystemIconSmokeScreen screen&&screen.count()==25);
+        screenshot("system_icon_atlas", -1);
+        action("close isolated System icon atlas fixture",()->mc.screen.onClose());
+        waitFor("System icon fixture returns to gameplay",()->mc.screen==null);
         action("render evidence complete", () -> {
             check(renderKinds.containsAll(Set.of(PowerConstructEntity.BONE, PowerConstructEntity.SWORD, PowerConstructEntity.BLASTER)),
                     "Missing a synchronized construct renderer in actual world frames");
@@ -1069,7 +1074,8 @@ public final class RenderedClientSmoke {
         boolean equipmentCapture=captureName.startsWith("equipment_preview_");
         if(appearanceCapture ? !(mc.screen instanceof AppearanceScreen) :
                 inspectionCapture ? !(mc.screen instanceof GateInspectionScreen) :
-                equipmentCapture ? !(mc.screen instanceof EquipmentPreviewScreen) : mc.screen!=null)return;
+                equipmentCapture ? !(mc.screen instanceof EquipmentPreviewScreen) :
+                captureName.equals("system_icon_atlas") ? !(mc.screen instanceof SystemIconSmokeScreen) : mc.screen!=null)return;
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
         if (captureKind >= 0 && !captureViewApplied) return;
         if (captureMinimumAge > frameConstructAge) return;
@@ -1211,6 +1217,23 @@ public final class RenderedClientSmoke {
                     check(a.rarity()==EquipmentAppearance.Rarity.LEGENDARY&&a.element()==
                             (name.endsWith("fire")?EquipmentAppearance.Element.FIRE:EquipmentAppearance.Element.SHADOW),
                             "Equipment preview sample mismatch");
+                }
+                if(name.equals("system_icon_atlas")){
+                    var screen=(SystemIconSmokeScreen)mc.screen;
+                    check(screen.count()==25,"Not all original icon cells submitted");
+                    double sx=(double)image.getWidth()/screen.width,sy=(double)image.getHeight()/screen.height;
+                    int cells=0;
+                    for(var sample:screen.samples()){
+                        int white=0;
+                        for(int y=(int)(sample.y()*sy);y<(int)((sample.y()+sample.size())*sy);y+=2)
+                            for(int x=(int)(sample.x()*sx);x<(int)((sample.x()+sample.size())*sx);x+=2){
+                                int rgba=image.getPixelRGBA(x,y);
+                                if((rgba&255)>210&&(rgba>>8&255)>210&&(rgba>>16&255)>210)white++;
+                            }
+                        if(white>=8)cells++;
+                    }
+                    check(cells==25,"Original icon atlas framebuffer missing cells: "+cells);
+                    passed.add("all 25 icon cells contain visible artwork");
                 }
                 image.writeToFile(output.resolve(name + ".png"));
                 screenshots.put(name, Map.of("filename", name + ".png", "width", image.getWidth(), "height", image.getHeight(),

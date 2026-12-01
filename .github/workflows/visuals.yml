@@ -26,6 +26,7 @@ jobs:
         run: |
           python visuals/build_pack.py --check
           node visuals/test_preview.cjs
+          node visuals/generate_system_icons.cjs --check
           python visuals/generate_city_packs.py --check
           python -m unittest discover -s visuals -p 'test_city_packs.py' -v
           python visuals/generate_dungeon_pack.py --check
@@ -36,6 +37,7 @@ jobs:
           python visuals/build_pack.py --output /tmp/HG-Visual-Starter.zip
           cmp dist/HG-Visual-Starter.zip /tmp/HG-Visual-Starter.zip
           cp visuals/appearance-studio.html dist/
+          node visuals/generate_system_icons.cjs --preview dist/system-icon-gallery.html
           python visuals/generate_city_packs.py --output dist/
           python visuals/generate_city_packs.py --output /tmp/hg-city-packs/
           cmp dist/HG-City-Architecture.zip /tmp/hg-city-packs/HG-City-Architecture.zip

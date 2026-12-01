@@ -52,6 +52,8 @@ ZIPs, validates 40 baked dungeon faces in addition to twelve city interior
 faces and sixteen road orientations, and captures demon, Omega and the four
 new themed alcoves. The Omega baseline/active frame
 must change and all resource hashes must restore on disabling the packs.
-These tests are pending for the expanded source; a fixture does not prove
+The combined resource and rendered-client tests passed at
+15e38a84dd4f7a5f76ab619f3d5493ea4cc2098d (run 46575465999).
+A fixture does not prove
 actual dungeon generation, live gate hooks, shader compatibility or
 human acceptance.

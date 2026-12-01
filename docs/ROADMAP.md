@@ -369,7 +369,7 @@ world is complete. The visuals branch is `development/visuals`. See
 | V10 | Verified third-party resource overrides | All eight optional packs passed native reload/restoration; Hunter Society mounting/protected resource checks verified; Dungeon Expansion entity atlases deliberately excluded |
 | V11 | Iris/shader/no-shader compatibility and optional lighting/bloom | Complementary/Photon immutable test pins audited; eight-pack shader-free baseline verified; isolated unmodified Iris/Sodium shader-off experiment added; shader-active tests pending |
 | V12 | Low, Balanced, High and Cinematic presets; client/performance regression evidence; indexed optional pack bundle | Local quality preference implemented; four-pack index validation passed; full bundle and performance tests pending |
-| V13 | Finish Sans cosmetic channels and owner-specific presentation | Cast-snapshotted soul echo and standard/slim player eye layer implemented; active-cast owner/tint/expiry and native layer submission tests added; rendered verification, custom HD eye alignment and alternate Epic Fight renderer pending |
+| V13 | Finish Sans cosmetic channels and owner-specific presentation | Soul/eye build, unit and GameTests passed; rendered client timed out at Gaster Blaster eye capture (run 46588734669). Epic Fight Head-joint adapter and separate cue/vertex diagnostics added; rendered retest and custom HD eye alignment pending |
 
 Sans is the reference implementation: classic, crimson/black, void, divine,
 frost and free custom colors. Independent skull material, eye, charge, beam

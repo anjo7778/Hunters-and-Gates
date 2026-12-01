@@ -3,9 +3,10 @@
   "family": "sans",
   "status": "in_progress",
   "gaps": [
-    "The user selected simple original caster gestures. Three original right-arm motions are implemented and awaiting actual client visual/temporal acceptance; no donor animation was imported.",
-    "Native Epic Fight and the existing unpatched hunter/vanilla render paths need source-matched actual draw/capture and cancellation/commitment checks.",
-    "Broader Sans visual/sound comparisons, complete mastery, Authority/fusion, balance and crowded workload acceptance remain pending."
+    "Original FLICK/RAISE/SLAM caster gestures passed source-matched native client proof at8a99f26 (3258checks/404captures). Broader moving/slim combinations remain pending.",
+    "User requested higher-detail classic skull, new beam and faithful Sans bones. Five new source/permission/format records are candidates only; no HD art has been imported or Minecraft accepted.",
+    "Skull/ray alignment passes actual six-direction production-pose observations and full rendered verification at483b50d (3361checks/414captures). Some artificialY85 directional photos are cropped; compatible0.5.0-alpha.3 hotfix/readable grounded frames remain separate pending acceptance.",
+    "Broader Sans sounds, complete mastery, Authority/fusion, balance, crowded workload and release/TestStudio promotion remain pending."
   ],
   "candidates": [
     {
@@ -109,6 +110,125 @@
           "sha256": "5b1f4915d187e9202c25ce5a324df8972d22946488abef8bd732ed6fc6cafa77"
         }
       ]
+    },
+    {
+      "rendered_artifacts": [],
+      "asset_refs": [],
+      "decision": "unresolved",
+      "id": "hd_gaster_parkurp",
+      "source_type": "online_library",
+      "source_url": "https://sketchfab.com/3d-models/gaster-blaster-5c02d42011c4492f94733bb4159f4372",
+      "author": "Parkurp",
+      "source_version": "Public creator model 5c02d42011c4492f94733bb4159f4372; metadata inspected 2026-12-01",
+      "source_files": [],
+      "license": "CC-BY-4.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://api.sketchfab.com/v3/models/5c02d42011c4492f94733bb4159f4372",
+        "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "reason": "The inspected primary preview has the classic long skull, distinct lower jaw and open mouth. It is a faithful silhouette candidate, rather than a claim of high texture resolution. Official API reports 1402 triangles and zero animations. Attribution is required. Official archive download requires authenticated access (HTTP401); no model archive, rig, UVs or texture files were obtained or imported.",
+      "comparison": {
+        "online_vs_mod": "Mod-first inspection retains existing MIT FxUndertale as the runtime baseline. ARR alternatives are excluded; nipabag archive remains uninspected after official403. These are external preview candidates only.",
+        "visible_improvement": "Potentially cleaner skull curvature in the creator preview; no before/after Minecraft comparison yet.",
+        "technical_suitability": "Actual archive acquisition, source/credits inspection, animated lower jaw/eyes, muzzle orientation, materials, bounds and finite formation rendering all remain required. No full donor mod dependency."
+      }
+    },
+    {
+      "rendered_artifacts": [],
+      "asset_refs": [],
+      "decision": "unresolved",
+      "id": "hd_gaster_pagodnik",
+      "source_type": "online_library",
+      "source_url": "https://sketchfab.com/3d-models/gaster-blaster-9226d6e975074cafa2a2d28f5b12959a",
+      "author": "Pagodnik",
+      "source_version": "Public creator model 9226d6e975074cafa2a2d28f5b12959a; metadata inspected 2026-12-01",
+      "source_files": [],
+      "license": "CC-BY-4.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://api.sketchfab.com/v3/models/9226d6e975074cafa2a2d28f5b12959a",
+        "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "reason": "The inspected primary preview has a smoother skull surface and rounded long face; its higher triangle count could improve close views, but is not itself visual acceptance. Official API reports 10860 triangles and zero animations. Attribution is required. Official archive download requires authenticated access (HTTP401); no model archive, rig, UVs or texture files were obtained or imported.",
+      "comparison": {
+        "online_vs_mod": "Mod-first inspection retains existing MIT FxUndertale as the runtime baseline. ARR alternatives are excluded; nipabag archive remains uninspected after official403. These are external preview candidates only.",
+        "visible_improvement": "Potentially cleaner skull curvature in the creator preview; no before/after Minecraft comparison yet.",
+        "technical_suitability": "Actual archive acquisition, source/credits inspection, animated lower jaw/eyes, muzzle orientation, materials, bounds and finite formation rendering all remain required. No full donor mod dependency."
+      }
+    },
+    {
+      "rendered_artifacts": [],
+      "asset_refs": [],
+      "decision": "unresolved",
+      "id": "kaykit_classic_sans_bone_c",
+      "source_type": "online_library",
+      "source_url": "https://github.com/KayKit-Game-Assets/KayKit-Halloween-Bits-1.0/tree/6dc69bf6b2fa766a985754f35ec6a0324090e6c6",
+      "author": "Kay Lousberg / KayKit",
+      "source_version": "6dc69bf6b2fa766a985754f35ec6a0324090e6c6",
+      "source_files": [
+        "LICENSE.txt",
+        "addons/kaykit_halloween_bits/Assets/obj/bone_C.obj",
+        "addons/kaykit_halloween_bits/Assets/obj/bone_C.mtl",
+        "addons/kaykit_halloween_bits/Assets/obj/halloweenbits_texture.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://github.com/KayKit-Game-Assets/KayKit-Halloween-Bits-1.0/blob/6dc69bf6b2fa766a985754f35ec6a0324090e6c6/LICENSE.txt"
+      ],
+      "reason": "Downloaded only relevant original creator files to scratch, verified hashes and parsed/rendered actual geometry:204triangles/104OBJpositions, straight shaft with paired end lobes, no rig/clips. Bone C OBJ SHA256 c86e93064a666b2f3d74edeb37b3d419e91001f4b6f2f531396f451ae355fe08. Attribution is optional; retain KayKit credit if admitted. No production import yet.",
+      "comparison": {
+        "online_vs_mod": "The existing FxUndertale16px bone remains baseline. Mod-first alternatives are preserved in the research receipt. KayKit C supplies an actually inspected permitted cartoon mesh, unlike anatomical bone scans and unrelated skeleton bodies.",
+        "visible_improvement": "Offline actual geometry has the requested straight shaft and double-lobed ends. It is beige/faceted, so white nonmetal material and rounded-cap silhouette adaptation are still required; a1024px palette atlas does not imply bespoke HD surface detail.",
+        "technical_suitability": "Must convert source X-axis/scale to current bone presentation while retaining source-owned animation, palette/emission, projectile/wall silhouette and existing gameplay geometry. No Minecraft or crowded acceptance yet."
+      }
+    },
+    {
+      "rendered_artifacts": [],
+      "asset_refs": [],
+      "decision": "unresolved",
+      "id": "pend00_cc0_energy_beam",
+      "source_type": "online_library",
+      "source_url": "https://godotshaders.com/shader/energy-beams/",
+      "author": "pend00",
+      "source_version": "Public original shader source inspected2026-12-01; SHA256 b02fa0eb73f1ed1077ef4194a804f93336c0107fbf6c1742f9eea2a1057c9fd7",
+      "source_files": [
+        "Energy Beams shader source (4599characters, original CC0 header retained in scratch)"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://godotshaders.com/shader/energy-beams/"
+      ],
+      "reason": "Downloaded and inspected the original source with its explicit CC0 notice. Offers animated noise-shaped energy, bright core and colored outline. Source is Godot canvas_item dialect, not a drop-in Minecraft shader. No production import or new runtime dependency.",
+      "comparison": {
+        "online_vs_mod": "Existing licensed/native beam materials and original beam_profile remain baseline; this external source is considered for a visible animated core/edge improvement.",
+        "visible_improvement": "Potential richer animated edge and clean core; no Minecraft comparison or final choice yet.",
+        "technical_suitability": "Requires a bounded Minecraft renderer or permitted baked animation, correct alpha/depth and exact authoritative clipped endpoints, clear Low-quality core, existing palette settings and no mandatory shader pack. Must test charge/firing/impact and multiple blasters."
+      }
+    },
+    {
+      "rendered_artifacts": [],
+      "asset_refs": [],
+      "decision": "unresolved",
+      "id": "pipann_gaster_fbx_terms_pending",
+      "source_type": "online_library",
+      "source_url": "https://www.deviantart.com/pipann/art/DL-All-My-Old-SFM-Models-879981865",
+      "author": "Pipann",
+      "source_version": "Workshop2017 model; creator Q&A revised2021-05-19",
+      "source_files": [],
+      "license": "Custom creator terms pending exact review",
+      "license_verified": false,
+      "license_evidence": [],
+      "reason": "Detailed classic skull with articulated jaw and hand-painted material is a visual lead. Creator links a newer FBX release and says old terms were superseded. New release page access failed; current terms/archive were not obtained. No asset import or assumed port/redistribution permission.",
+      "comparison": {
+        "online_vs_mod": "A higher-detail external fan model is considered after the mod-first search.",
+        "visible_improvement": "Creator preview is promising; no actual geometry or Minecraft proof.",
+        "technical_suitability": "Current redistribution/conversion terms, exact source archive and optimized runtime jaw/eyes remain required. Workshop download availability is not permission."
+      }
     }
   ],
   "existing_asset_refs": [

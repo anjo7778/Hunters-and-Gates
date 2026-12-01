@@ -16,6 +16,13 @@ public final class FamilyGameTestProbes {
         var matches=matching(ability);int ticks=matches.isEmpty()?0:matches.getFirst().maximumObservationTicks(ability);
         if(ticks<0||ticks>1200)throw new IllegalArgumentException("Unbounded family probe timeout");return ticks;
     }
+    public static boolean opposingPlayers(PowerCatalog.Ability ability){
+        var matches=matching(ability);return !matches.isEmpty()&&matches.getFirst().opposingPlayers(ability);
+    }
+    public static Runnable cleanupScope(FamilyGameTestProbe.Context context){
+        var matches=matching(context.ability());var probe=matches.isEmpty()?null:matches.getFirst();
+        return new Runnable(){private boolean closed;@Override public void run(){if(!closed){closed=true;if(probe!=null)probe.cleanup(context);}}};
+    }
     public static List<FamilyGameTestProbe.Prerequisite> prerequisites(PowerCatalog.Ability ability){
         var matches=matching(ability);
         return validatePrerequisites(ability,matches.isEmpty()?List.of():matches.getFirst().prerequisites(ability));

@@ -476,6 +476,7 @@ public final class RenderedClientSmoke {
             refill(p);
         });
         castWithCapture("gaster_blaster",8,PowerConstructEntity.BLASTER,"gaster_beam");
+        planSansAimDirections();
         serverAwait("blaster expires normally",p->constructs(p)==0);
         waitFor("expired cast removes player eye cue",()->ClientEyeCues.current(mc.player)==null);
         pressMapping("return to first skill page", () -> SololevelingModKeyMappings.USE_SKILL);
@@ -1815,6 +1816,49 @@ public final class RenderedClientSmoke {
                 && clientVars().PskillPage == 1 && PowerAbilities.forFamily(family).stream()
                         .filter(a->!com.huntersandgates.platform.PowerCatalog.get().abilities().get(a.id()).tier().equals("authority"))
                         .allMatch(a -> NativeHunterAccess.hasLearned(mc.player, a.name())));
+    }
+
+    private void planSansAimDirections(){
+        // Real native input, including no hostile target. Deliberately separate
+        // head/view aim from the body's retained heading in each scenario.
+        float[][] directions={{0,0},{90,0},{180,0},{-90,0},{45,-35},{-135,35}};
+        for(int i=0;i<directions.length;i++){
+            final float yaw=directions[i][0],pitch=directions[i][1];final int index=i;
+            String name="gaster_aim_"+i;
+            serverAction("prepare real unopposed skull aim "+name,p->{
+                PowerCombat.clear(p);clearConstructs(p);clearTargets(p);
+                p.connection.teleport(.5,85,.5,yaw,pitch);p.yBodyRot=0;p.setDeltaMovement(Vec3.ZERO);
+                AbilityCooldowns.clear(p,"huntersgates","gaster_blaster");refill(p);
+                check(PowerTargets.aimed(p,24)==null,"Directional visual case has no hostile auto-target");
+            });
+            waitFor("synchronize actual head aim "+name,()->mc.player!=null
+                    &&Math.abs(net.minecraft.util.Mth.wrapDegrees(mc.player.getYRot()-yaw))<.1
+                    &&Math.abs(mc.player.getXRot()-pitch)<.1);
+            waitFor("retire preceding skull before "+name,()->{
+                for(var e:mc.level.entitiesForRendering())if(e instanceof PowerConstructEntity c&&c.kind()==PowerConstructEntity.BLASTER)return false;
+                return true;
+            });
+            action("reset current actual skull draw "+name,()->FamilyRenderAudit.reset("gaster_blaster"));
+            castWithCapture("gaster_blaster",8,PowerConstructEntity.BLASTER,name);
+            action("verify actual rendered skull muzzle "+name,()->{
+                PowerConstructEntity skull=null;
+                for(var e:mc.level.entitiesForRendering())if(e instanceof PowerConstructEntity c&&c.kind()==PowerConstructEntity.BLASTER&&c.sourceAbility().equals("gaster_blaster")){skull=c;break;}
+                check(skull!=null,"Actual source skull is still rendered "+name);
+                var observed=com.huntersandgates.client.SansAimAudit.last(skull.getUUID());
+                check(observed.get("muzzle_dot") instanceof Number d&&d.doubleValue()>.9999
+                        &&FamilyRenderAudit.snapshot().getOrDefault("gaster_blaster",Set.of()).contains("sans:sans_muzzle_aligned"),
+                        "Actual production pose points along its synchronized beam "+name+" "+observed);
+                var expected=Vec3.directionFromRotation(pitch,yaw);
+                check(skull.visualDirection().dot(expected)>.9999,"The real no-target native cast retains view aim "+name);
+                var capture=new LinkedHashMap<String,Object>();
+                check(screenshots.get(name) instanceof Map,"Actual directional framebuffer metadata is present "+name);
+                ((Map<?,?>)screenshots.get(name)).forEach((key,value)->capture.put(key.toString(),value));
+                capture.put("sans_aim",Map.of("scenario",index,"yaw",yaw,"pitch",pitch,"target_present",false,"draw",observed));
+                screenshots.put(name,Map.copyOf(capture));
+            });
+        }
+        serverAction("restore ordinary native view after directional skull cases",RenderedClientSmoke::resetPosition);
+        waitFor("normal look is synchronized after skull cases",()->mc.player!=null&&Math.abs(mc.player.getYRot())<.1&&Math.abs(mc.player.getXRot())<.1);
     }
 
     private void castWithCapture(String id, int visibleSlot, int kind) {

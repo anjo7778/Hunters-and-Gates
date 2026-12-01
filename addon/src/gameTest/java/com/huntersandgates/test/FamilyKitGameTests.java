@@ -49,7 +49,8 @@ public final class FamilyKitGameTests {
             boolean large=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(id)).flatMap(a->a.steps().stream()).anyMatch(s->s.integer("node_count",0)>0);
             int deadline=150+PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(id))
                     .mapToInt(a->Math.max(a.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+22).max().orElse(40),
-                            com.huntersandgates.test.extensions.FamilyGameTestProbes.observationBudget(a))+30).sum();
+                            com.huntersandgates.test.extensions.FamilyGameTestProbes.observationBudget(a))+30
+                            +com.huntersandgates.test.extensions.FamilyGameTestProbes.preparationBudget(a)).sum();
             tests.add(new TestFunction(batch,"huntersgates:family_player_"+id,large?"huntersgates:formation_arena":"huntersgates:empty",deadline,large?4:0,true,h->new Trial(h,id,false).start()));
             if(net.neoforged.fml.ModList.get().isLoaded("hunter_society"))tests.add(new TestFunction(batch,"huntersgates:family_npc_"+id,large?"huntersgates:formation_arena":"huntersgates:empty",deadline,large?4:0,true,h->new Trial(h,id,true).start()));
         }
@@ -157,12 +158,30 @@ public final class FamilyKitGameTests {
                     }
                     h.assertTrue(PowerCombat.kineticEnergy(actor)>0,"Kinetic fixture must absorb an actual reduced hit");
                 }
+                var prerequisites=com.huntersandgates.test.extensions.FamilyGameTestProbes.prerequisites(ability);
+                if(prerequisites.isEmpty())castPrepared(index,ability,false);
+                else{
+                    // Independent fixture admission occurs once before the first paid cast.
+                    // Never refill mana/fatigue or clear cadence between prerequisites.
+                    if(!npc)for(var prerequisite:prerequisites)
+                        AbilityCooldowns.clear(actor,"huntersgates",prerequisite.abilityId());
+                    com.huntersandgates.test.extensions.FamilyPrerequisiteRunner.run(context(ability),prerequisites,
+                            candidate->!npc||managed.prepareForAbility(candidate),
+                            ()->castPrepared(index,ability,true),this::close);
+                }
+            }catch(Throwable error){close();throw error;}
+        }
+        com.huntersandgates.test.extensions.FamilyGameTestProbe.Context context(PowerCatalog.Ability ability){
+            return new com.huntersandgates.test.extensions.FamilyGameTestProbe.Context(h,actor,target,ability,npc);
+        }
+        void castPrepared(int index,PowerCatalog.Ability ability,boolean preservePrerequisites){
+            try{
                 start=actor.position();targetStart=target.position();beforeHealth=actor.getHealth();beforeTarget=target.getHealth();beforeRepair=actor.getMainHandItem().getDamageValue();
                 beforeAttack=value(Attributes.ATTACK_DAMAGE);beforeSpeed=value(Attributes.MOVEMENT_SPEED);beforeArmor=value(Attributes.ARMOR);beforeScale=value(Attributes.SCALE);beforeAttackSpeed=value(Attributes.ATTACK_SPEED);
                 double mana=npc?0:HunterMana.current(actor);
-                if(npc&&!managed.prepareForAbility(ability)){
-                    h.assertTrue(++movementRetries<=10,"Native frontline window must become available: "+ability.id()+managed.diagnostic(ability.id()));
-                    h.runAfterDelay(6,()->run(index));return;
+                if((npc&&!managed.prepareForAbility(ability))||(preservePrerequisites&&!com.huntersandgates.test.extensions.FamilyPrerequisiteRunner.nativeReady(context(ability),ability))){
+                    h.assertTrue(++movementRetries<=(preservePrerequisites?20:10),"Native cast window must become available: "+ability.id()+(npc?managed.diagnostic(ability.id()):""));
+                    h.runAfterDelay(6,()->{if(preservePrerequisites)castPrepared(index,ability,true);else run(index);});return;
                 }
                 movementRetries=0;
                 var extensionEvidence=com.huntersandgates.test.extensions.FamilyGameTestProbes.capture(

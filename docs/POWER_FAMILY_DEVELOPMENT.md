@@ -180,6 +180,8 @@ fully complete. The lead retains Sans and shared cross-family acceptance.
 
 ## Integration procedure
 
+Family forces can call `PowerOperations.externalMotionBlocked(target)` on the server thread before attempting motion. This read-only query blocks live shared root/stasis/soul-lock/suppression/tether/force controls, active dash/phase ownership, and residual source-owned no-AI tags or the binding modifier. Natural `Mob.isNoAi()` alone does not block; a lingering portal or return anchor grants no motion immunity. Null, removed, dead, client-side and off-thread contexts fail closed. A false result grants no mutation permission: retain the canonical lease, native targeting, loaded collision and resistance checks. The query never repairs another source's state.
+
 1. Verify the published READY SHA, clone independently and branch from that
    exact commit using the lane branch in the handoff.
 2. Edit only assigned authored paths. Regenerate locally, run the appropriate

@@ -74,4 +74,39 @@ public final class SealArrayGameTests {
             } finally { helper.getLevel().setBlockAndUpdate(block, prior); }
         } helper.succeed();
     }
+    @GameTest(template="formation_arena", setupTicks=4, timeoutTicks=80)
+    public static void paidReweavePreservesSpentExpressionAndOriginalControllerAge(GameTestHelper helper) {
+        try (var fixture = prepare(helper)) {
+            var target = FamilyTestFixture.enemy(helper); target.setPos(fixture.player.position().add(0, 0, 4));
+            var array = cast(helper, fixture, "sealing_living_seal_script");
+            for (int i = 0; i < 5; i++) array.tick();
+            int spent = array.spentMask(); helper.assertTrue(spent != 0, "The native suppression has spent a real expression");
+            var block = array.support(1); var prior = helper.getLevel().getBlockState(block);
+            helper.getLevel().setBlockAndUpdate(block, Blocks.AIR.defaultBlockState());
+            try { for (int i = 0; i < 5; i++) array.tick(); }
+            finally { helper.getLevel().setBlockAndUpdate(block, prior); }
+            helper.assertTrue(!array.isRemoved() && (array.activeMask() & 2) == 0, "Only the broken branch is released");
+            int age = array.controllerAge(); double mana = HunterMana.current(fixture.player);
+            var ability = PowerAbilities.byId("sealing_prepared_script"); int cost = HunterMana.cost(fixture.player, ability.cost());
+            HunterAbilityRegistry.cast(fixture.player, ability.name());
+            var arrays = helper.getLevel().getEntitiesOfClass(SealArrayController.class, fixture.player.getBoundingBox().inflate(12), f -> f.ownedBy(fixture.player));
+            helper.assertTrue(arrays.size() == 1 && arrays.getFirst() == array && (array.activeMask() & 2) != 0, "A paid preparation repairs the existing script instead of spawning a duplicate");
+            helper.assertTrue(array.controllerAge() == age && array.spentMask() == spent && HunterMana.current(fixture.player) == mana - cost,
+                    "Exactly one native payment repairs one node without restoring a charge or resetting lifetime");
+            PowerCombat.clear(fixture.player); target.discard();
+        } helper.succeed();
+    }
+    @GameTest(template="formation_arena", setupTicks=4, timeoutTicks=80)
+    public static void scriptCleanupPreservesAReplacementControlFromAnotherLease(GameTestHelper helper) {
+        try (var fixture = prepare(helper)) {
+            var target = FamilyTestFixture.enemy(helper); target.setPos(fixture.player.position().add(0, 0, 4));
+            var array = cast(helper, fixture, "sealing_layered_binding");
+            for (int i = 0; i < 5; i++) array.tick();
+            helper.assertTrue(PowerOperations.controlled(target, "root"), "The initial script owns a real binding");
+            HunterAbilityRegistry.cast(fixture.player, PowerAbilities.byId("sealing_1").name());
+            array.discard();
+            helper.assertTrue(PowerOperations.controlled(target, "root"), "Releasing this controller cannot erase the newer native Binding Sigil lease");
+            PowerCombat.clear(fixture.player); target.discard();
+        } helper.succeed();
+    }
 }

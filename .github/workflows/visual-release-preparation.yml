@@ -8,6 +8,10 @@ on:
         description: 'Candidate visual asset semantic version'
         type: string
         default: '0.1.0'
+      publish:
+        description: 'Explicitly publish the verified optional ZIP prerelease (does not install or enable packs)'
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -22,7 +26,9 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s tests -p 'test_visual_delivery.py' -v
+      - run: |
+          python -m unittest discover -s tests -p 'test_visual_delivery.py' -v
+          python -m unittest discover -s tests -p 'test_visual_publication.py' -v
   client:
     needs: contract
     uses: ./.github/workflows/client.yml
@@ -54,3 +60,32 @@ jobs:
           path: dist/visual-release/
           if-no-files-found: error
           retention-days: 7
+
+  publish:
+    needs: prepare
+    if: github.event_name == 'workflow_dispatch' && inputs.publish == true && github.ref == 'refs/heads/development/visual-delivery'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Download this exact run's candidate and native client receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --name "hg-reviewed-visual-release-candidate-$GITHUB_SHA" --dir dist/visual-release
+          gh run download "$GITHUB_RUN_ID" --name "huntersgates-rendered-client-$GITHUB_SHA" --dir dist/client-evidence
+      - name: Reverify and publish only original reviewed visual ZIP assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VISUAL_VERSION: ${{ inputs.version }}
+          HG_VISUAL_PUBLISH_APPROVED: ${{ inputs.publish }}
+        run: python tools/publish_visual_release.py --bundle dist/visual-release --evidence dist/client-evidence --version "$VISUAL_VERSION" --source "$GITHUB_SHA"

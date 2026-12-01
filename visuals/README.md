@@ -609,3 +609,18 @@ publish the reviewed ZIPs as durable assets under the receipt's exact tag,
 then update the main pack definition to schema 3 with those pins and
 release Studio 0.5.2. Do not pin expiring CI artifact URLs or publish
 incomplete/mismatched ZIPs. Existing main pack lock remains unchanged.
+
+### Durable optional visual release gate
+
+The delivery workflow has an explicitly opt-in manual publication input
+(`publish=true`, default false) restricted to development/visual-delivery.
+Ordinary pushes still prepare only a CI artifact. The publication job has
+its own narrow write permission and downloads the exact same run's native
+receipt and reviewed bundle, recomputes the full index, validates all nine
+ZIPs, compares the pin receipt and checksums, and verifies every uploaded
+asset's server digest before publishing a new non-latest prerelease.
+A conflicting tag, existing published version, altered draft, incomplete
+upload or mismatched digest fails closed; no asset or tag is overwritten.
+The original compatibility artwork contains no donor binaries or textures.
+The main pack definition and Studio installation remain unchanged until
+separately coordinated. No publication is triggered by this source change.

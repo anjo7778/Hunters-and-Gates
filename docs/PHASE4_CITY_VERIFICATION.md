@@ -4,11 +4,16 @@ This is the historical first-generation proof. The subsequent
 [terrain policy and independent-world audit](CITY_TERRAIN_POLICY.md) adds bounded
 placement decisions; the original wet-ground seed below is now a rejection case
 for fresh worlds. Earlier saved schema-1 worlds retain their original placement.
-The later [Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) records a
-complete historical pass on source `f850c51b658d1b273120e8f1888d1b00a6d98e7c`
-and subsequently reopened shutdown gates after repeated final checks. Its current
-status supersedes earlier closure language. Nothing in those later results changes
-what the historical source below tested.
+The later [Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) records the
+complete historical pass on `f850c51b658d1b273120e8f1888d1b00a6d98e7c`, the
+subsequent shutdown failures at `6f3c795f30bffc667a3f2e74a4423186fe95a596` and
+its PR checkout, and their closure at corrected implementation
+`a2b989f82ea0d0be497743e4dfc4dc4d6af3fe64`. That corrected source and PR checkout
+`5f300a96330d21af8e595a697c87c11575ddd065` share tree
+`e237a56f17df5f16c4f9133f63f5139333cc422e` and passed the full native, rendered
+and compatibility gates. Its current acceptance supersedes earlier status
+language; nothing in those later results changes what the historical source below
+tested or activates the optional city integration in the managed pack.
 
 The first optional Phase 4.1 integration has passed actual Minecraft generation
 and same-world save/rejoin. This is a bounded development result for one normal

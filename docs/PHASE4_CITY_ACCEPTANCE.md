@@ -1,11 +1,12 @@
 # Phase 4.1 city acceptance record
 
-**Status: shutdown acceptance reopened; the corrected implementation awaits
-complete native and rendered validation.** The earlier source below passed all
-original gates once, but repeated final checks found two real shutdown failures.
-Those failures supersede the earlier closure decision. No required seed, request
-manifest, block comparison, watchdog deadline or representative threshold is
-relaxed. Historical successful evidence remains attributable to its exact source.
+**Status: Phase 4.1 development acceptance complete at
+`a2b989f82ea0d0be497743e4dfc4dc4d6af3fe64`.** The corrected shutdown implementation
+passed every original native, rendered and compatibility gate on the branch head
+and its identical-tree PR checkout. All six original city archives were downloaded,
+their archive digests verified, and their exact-source validators rerun successfully.
+The two earlier shutdown failures remain recorded below. No required seed, request
+manifest, block comparison, watchdog deadline or representative threshold changed.
 
 This record concerns optional development, not pack activation or a city release.
 The active `0.5.0-alpha.3` civic UI pack remains unchanged. Earlier failures remain
@@ -20,7 +21,7 @@ schema 3 and `canonical_native_city_v1`, while the saved terrain survey remains
 `21.1.259`, Java 21 and Lost Cities `1.21-8.4.8`, with the other dependencies and
 overrides verified from the tested repository's lock file.
 
-## Reopened shutdown gates
+## Historical shutdown failures and their correction
 
 Final documentation head `6f3c795f30bffc667a3f2e74a4423186fe95a596` and PR merge
 `8c4bfb2363bc0e649e1b42e33d07f65e4b7e7e9b` have identical tree
@@ -58,10 +59,73 @@ Deterministic native regressions exercise both real cache reservations and real
 native holder/unload queues, including that expired-deadline boundary.
 
 Head seeds 3 and 23, PR seed 23, ordinary rendered clients, build and compatibility
-passed at this final source; they do not waive the failed shutdown gates. All
-metrics and success decisions in the remaining historical sections below belong
-to the earlier `f850` source until a new complete exact-source ledger supersedes
-them.
+passed at that source; they did not waive the failed shutdown gates. The current
+ledger below records a complete subsequent pass with the cleanup/unload correction.
+The historical `f850` ledger retains its original source attribution.
+
+## Current exact-source evidence ledger — a2b989f
+
+| Record | Value |
+| --- | --- |
+| Tested branch-head source | `a2b989f82ea0d0be497743e4dfc4dc4d6af3fe64` |
+| Tested PR merge checkout | `5f300a96330d21af8e595a697c87c11575ddd065` |
+| Identical source tree, confirmed from Git objects/API | `e237a56f17df5f16c4f9133f63f5139333cc422e` |
+| Preserved main base, including planned Phase 3.16 | `06992436e4b04f0c408305a327cda231580cce40` |
+| Branch-head workflow | [46737612427](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737612427), push, passed |
+| PR workflow | [46737626510](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737626510), pull-request merge checkout, passed |
+| Active-pack compatibility workflow | [46737626589](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737626589), passed |
+| Successful workflow completion, UTC | Head: `2026-12-01T20:36:41Z`; PR: `2026-12-01T20:37:00Z`; compatibility: `2026-12-01T20:28:18Z` |
+| Python / existing asset-license records | 227 tests passed / 38 records verified in the branch-head build log |
+| Java unit tests | 203 passed; zero failures, errors or skips in retained XML |
+| Native integration with Lost Cities | 397 passed in each `rendered-cities` artifact; zero failures, errors or skips |
+| Native integration without Lost Cities | 366 passed; zero failures, errors or skips |
+| Native integration without optional Society | 242 passed; zero failures, errors or skips |
+| Ordinary rendered-client regression | 2,257 checks and 287 screenshots; downloaded evidence passes the exact-source validator |
+| Production packaging | Verified JAR checksum; no client/game-test or watchdog classes packaged |
+| Acceptance decision | Original Phase 4.1 gates, including the reopened shutdown gates, passed within the explicit scope below |
+
+The artifacts below retain separate head and PR stamps. Every downloaded archive
+matched the recorded GitHub **archive** SHA-256. The city validators independently
+accepted all six directories; neither a success label nor a diagnostic summary
+was substituted for the original JSON, PNGs, native XML and scrubbed logs.
+
+| Required evidence | Workflow | Artifact ID | Archive SHA-256 |
+| --- | --- | --- | --- |
+| Seed 9, head | `46737612427` | `15536099251` | `d2dc4099f224808fa6b147eb8da096d99bba803546618a20078c43f7e52ff772` |
+| Seed 3, head | `46737612427` | `15535669886` | `34240ac6c0cc846e516582438c7ec1dd4ac190a0c910cd33d40daa474a3f57ee` |
+| Seed 23, head | `46737612427` | `15536729376` | `8c7b604aaa7def6d240556b7867edf1394423ddbe06f2401a3f23ae38eb0f769` |
+| Seed 9, PR | `46737626510` | `15537880024` | `5aba6480648b3547bfda1f2f74b7d765a2583daed4344d5d47608f83cc08530a` |
+| Seed 3, PR | `46737626510` | `15537341382` | `6336ee8d28f4518d9416050bcaff79f0cd7b9570f375628f54b41ed37400d102` |
+| Seed 23, PR | `46737626510` | `15535344973` | `ebe39f10a7e59b4f0a7c62213d227224a100c15f247dea3ed14a6863dde61bed` |
+| Unit/native/optional absence | `46737612427` | `15536458367` | `645404511e6245c6618dc153f4e6b3935c01e29fc4eaf89412f6c519752c3cfc` |
+| Ordinary rendered client | `46737612427` | `15536513823` | `3cd94e1a71c0901963d71d28744aca0e457e2ce75394fe753581d28b368319b5` |
+| First-party addon | `46737612427` | `15536508250` | `881d6830d5e73fec61310b9f4138d5b2ff20709a790558ecee90d90ead8bb9df` |
+| Active-pack compatibility | `46737626589` | `15534134921` | `01966adc96fbbf1b76fd54ef6be5c2aeaa6c6fc457c7fe103f4d897355966c61` |
+
+The current development JAR is `huntersgates-0.5.0-alpha.3.jar`, **2,157,538 bytes**,
+SHA-256 `6385dcff02ab44db7cb8cc2d681c971fe2e9b38564fd9d120acd3572489d074f`.
+Its inherited version/tag labels in build metadata do not publish or activate a
+release. Compatibility separately booted, ticked, saved and stopped the existing
+eight-mod pinned pack; it is not evidence that the development JAR was installed.
+
+Both seed-9 native XML files explicitly contain all five new passing regressions:
+
+- `nativeStoppingWaitsForSuccessfulDrainWithoutClearingAnActiveCache`
+- `nativeStartupAndLegacyStoppingKeepTheirOriginalTiming`
+- `stoppedFinallyWithoutSuccessfulDrainCannotClearLiveNativeState`
+- `nativeUnloadYieldsUntilAnExpiredServerWaitReleasesItsClaim`
+- `unloadBudgetsPreserveUnownedLifecycleScopeAndNativeFalse`
+
+These exercise real native cache reservations and holder/unload queues, including
+the transformed base-server wait with its deadline already expired. All six city
+logs contain two normal all-dimension save completions, and no city archive
+contains a watchdog timeout artifact. Every independent-order world records its
+own plan removed after close. Earlier failed artifacts remain failed.
+
+The compact [machine-readable ledger](evidence/phase4-city-a2b989f.json) preserves
+the source/run/artifact identities, computed results and qualification details.
+The original archives remain authoritative. This documentation commit does not
+relabel their source stamps or claim that later commits have already run.
 
 ## Historical exact-source evidence ledger — f850
 
@@ -117,9 +181,10 @@ these archives. A later documentation-only commit does not change this tested
 implementation source; its own CI is separate evidence. Diagnostic summaries and
 the city-disabled order control were not substituted for city acceptance.
 
-## Requirement matrix
+## Current requirement matrix
 
-All rows below passed their implemented acceptance checks at the recorded source.
+All rows below passed their implemented checks at the current `a2b989f` source
+and its identical-tree PR checkout; the preceding `f850` section is historical.
 
 | Requirement | Implemented evidence mechanism | Observed acceptance |
 | --- | --- | --- |
@@ -131,7 +196,7 @@ All rows below passed their implemented acceptance checks at the recorded source
 | Independent generation orders | Canonical native FEATURES writers with held publication | Both seeds passed 98 complete comparisons and exactly 196 explicit FULL requests per pair, with opposite actual regional discovery/request order; PR corroborated both |
 | Save/rejoin and legacy isolation | Saved policy/domain identity; no rejoin resurvey; schema-1/2 policy preservation | Seed 9 preserved all five sampled hashes and both domains, rescanned four existing city results, and saved/closed normally; legacy/corruption regressions passed |
 | Failure and shutdown behavior | Scoped failure propagation, retained in-flight claims and persistent quarantine | Native lifecycle/failure/quarantine regressions passed, including first-writer CARVERS rejoin refusal; all rendered worlds closed with saved dimensions |
-| Optional runtime and pack boundaries | Exact-version adapter, default-off choice, new-world-only authorization | 392 city-enabled, 366 city-absent and 242 Society-absent native tests passed; ordinary client/compatibility passed and production JAR excludes diagnostics |
+| Optional runtime and pack boundaries | Exact-version adapter, default-off choice, new-world-only authorization | 397 city-enabled, 366 city-absent and 242 Society-absent native tests passed; ordinary client/compatibility passed and production JAR excludes diagnostics |
 
 Representative native test names, grouped by purpose:
 
@@ -165,9 +230,9 @@ presence of a test or diagnostic class was not used as acceptance evidence.
 
 | Fixture | Successful branch-head job | Successful PR job |
 | --- | --- | --- |
-| Seed 9 save/rejoin | [142922431061](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46725561391/job/142922431061) | [142922474542](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46725573435/job/142922474542) |
-| Seed 3 independent worlds | [142922430996](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46725561391/job/142922430996) | [142922474638](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46725573435/job/142922474638) |
-| Seed 23 independent worlds | [142922431133](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46725561391/job/142922431133) | [142922474842](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46725573435/job/142922474842) |
+| Seed 9 save/rejoin | [142965658427](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737612427/job/142965658427) | [142965709903](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737626510/job/142965709903) |
+| Seed 3 independent worlds | [142965658277](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737612427/job/142965658277) | [142965709955](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737626510/job/142965709955) |
+| Seed 23 independent worlds | [142965658656](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737612427/job/142965658656) | [142965709456](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737626510/job/142965709456) |
 
 ### Seed 9: actual creation, generation, save and rejoin
 
@@ -237,23 +302,28 @@ For each seed, the two head worlds and two PR worlds also had identical complete
 domains with 81 / 90 original FEATURES operations and 625 / 650 CARVERS terrain
 prerequisites. Seed 23 completed two domains of 81 writers and 625 prerequisites
 each. Failed domains and final fixture-retention tickets were zero. Coordinator
-snapshots are earlier observations: seed 3's head reverse snapshot still records
-four held FEATURES futures and four owned tickets after both selected writer
-batches completed; the PR forward/reverse snapshots retain three and two
-respectively. Later normal save/close and plan removal passed; this record does
-not relabel those earlier coordinator snapshots as zero. The prerequisite and
-coordinator counts are separate from the explicit FULL request manifest.
+snapshots are earlier observations: seed 3's head forward snapshot records five
+held FEATURES futures and five owned tickets after both selected writer batches
+completed; the PR forward snapshot records eight of each. Both reverse snapshots
+record zero, as do all seed-23 snapshots. Later normal save/close and plan removal
+passed; this record does not relabel the earlier nonzero snapshots as zero.
+The prerequisite and coordinator counts are separate from the explicit FULL
+request manifest.
 
 The seed-3 representatives were city 5 building `(0,-165)` / street `(4,-165)`
 and city 7 building `(-172,-10)` / street `(-166,-10)`. Seed 23 used city 4 building
 `(-176,166)` / street `(-172,166)` and city 5 building `(-3,-169)` / street `(0,-165)`.
 Each world has its original creation and two regional PNGs. All 16 original
-branch-head city screenshots were additionally viewed. They show modern native
-buildings, intact facades, streets, parks and surrounding terrain. Distant client
-rendering differs between captures: notably seed 23's head
-`reverse_regional_2.png` omits a distant tower visible in the other city-5 views,
-despite exact server block/support equality. The images are not pixel-identical,
-do not expose every underside, and do not establish human visual approval.
+branch-head city screenshots and 11 PR world screenshots were additionally viewed.
+They show modern native buildings, intact facades, streets, parks and surrounding
+terrain. Distant client rendering differs between captures: seed 3's
+`forward_regional_2.png` omits a distant brown tower visible in the reverse view;
+seed 23's far tower also has different visible extents. Seed 9 shows an additional
+far-right building after rejoin while its central buildings remain consistent.
+These image differences do not themselves prove differing server blocks; the
+complete seed-3/23 block/support comparisons pass. The images are not
+pixel-identical, do not expose every underside, and do not establish human visual
+approval.
 
 ## Original-anchor and physical-output evidence
 
@@ -301,7 +371,13 @@ The record retains actual grade, clearance, cut/raise, rim and water measurement
 Parks, stairs, structures and city boundaries do not share one universal flatness
 threshold. These observations do not establish a connected road graph or vehicle
 driveability. The following values are **per generated world**, not sums across
-the repeated head/PR or forward/reverse runs. Each seed's repeated reports agree.
+the repeated head/PR or forward/reverse runs. Seeds 3 and 23 have identical complete
+physical-output reports across all four worlds per seed. Seed 9's scalar support/edge totals agree,
+but its head and PR physical reports differ at one unprotected rim surface cell:
+chunk `(-23,-17)`, flattened Z/X index `243`, is height `68` in head and `67` in PR;
+that chunk's raised-column count is `9` versus `8`. All other physical fields and
+the five required saved/rejoined sample hashes agree. Seed 9 proves same-world
+persistence and support, not complete cross-run terrain identity.
 
 | Physical support metric | Seed 9 | Seed 3 | Seed 23 |
 | --- | --- | --- | --- |
@@ -387,15 +463,17 @@ waterfront showcase. Conservative sampled-water rejection, real native fluid/cav
 regressions and these final physical scans jointly close the implemented contract
 without changing either required independent-order seed.
 
-## Historical closure decision — superseded by the shutdown failures above
+## Current closure decision
 
 Earlier seed-23 metadata/order mismatches and rendered shutdown failures remain
-failed evidence for their historical sources. The new policy resolves the
-observed blockers through canonical production writer ordering, complete and
-saved structure-reference facts, original-terrain foundation anchoring,
-construction protection, failure propagation beyond the native exception catch,
-and persistent first-writer quarantine. The unchanged strict seed-3/23 gates and
-seed-9 save/rejoin now pass on the recorded source and identical-tree PR source.
+failed evidence for their historical sources. The policy resolves the observed
+generation blockers through canonical production writer ordering, complete saved
+structure-reference facts, original-terrain foundation anchoring, construction
+protection, failure propagation beyond the native exception catch, and persistent
+first-writer quarantine. The corrected full native cleanup timing and bounded
+unload/main-executor progress close the two later shutdown blockers. All unchanged
+strict seed-3/23, seed-9 save/rejoin, native, ordinary-client and compatibility gates
+pass on the current recorded source and identical-tree PR checkout.
 
 This closes those Phase 4.1 blockers rather than reinterpreting the earlier
 results. It is not a promise that every old schema world becomes deterministic,
@@ -452,7 +530,7 @@ commit. Do not stamp a later documentation checkout as if it were this run:
 
 ```bash
 git status --short
-CITY_ACCEPTANCE_SOURCE="f850c51b658d1b273120e8f1888d1b00a6d98e7c"
+CITY_ACCEPTANCE_SOURCE="a2b989f82ea0d0be497743e4dfc4dc4d6af3fe64"
 test "$(git rev-parse HEAD)" = "$CITY_ACCEPTANCE_SOURCE"
 export GITHUB_SHA="$CITY_ACCEPTANCE_SOURCE"
 export LIBGL_ALWAYS_SOFTWARE=true

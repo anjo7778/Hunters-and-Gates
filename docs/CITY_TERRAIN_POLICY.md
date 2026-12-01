@@ -8,13 +8,23 @@ The terrain work does not activate the optional city runtime in the managed pack
 The separately released settings update and completed Hunter Society services are
 preserved when this development branch incorporates main.
 
-**Current verification:** shutdown acceptance is reopened. The
-[Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) preserves the historical
-strict seed-3/23, seed-9 save/rejoin and original-anchor support pass on source
-`f850c51b658d1b273120e8f1888d1b00a6d98e7c`, together with two later shutdown
-failures on unchanged implementation. Corrected cleanup/drain behavior must pass
-all original gates before closure. Historical results below retain their own
-source-specific conclusions.
+**Current verification:** Phase 4.1's unchanged terrain, generation-order and
+shutdown gates passed at corrected source
+`a2b989f82ea0d0be497743e4dfc4dc4d6af3fe64` and identical-tree PR checkout
+`5f300a96330d21af8e595a697c87c11575ddd065`. The
+[Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) binds the successful
+head, PR and compatibility workflows and all six validated city artifacts to
+that source. Seed 9 preserved its five sampled hashes without resurvey; seeds 3
+and 23 each retained all 98 complete comparisons and 196 explicit FULL requests
+per independent-world pair. Original-anchor support and both normal server
+closures passed in every artifact. This closes the reopened shutdown acceptance
+without changing the policy or its limits below.
+
+The earlier complete pass at `f850c51b658d1b273120e8f1888d1b00a6d98e7c` and
+the subsequent shutdown failures at `6f3c795f30bffc667a3f2e74a4423186fe95a596`
+and its PR checkout remain separately recorded. Historical results below retain
+their own source-specific conclusions. The optional default-off, new-world-only
+integration remains development work; active `0.5.0-alpha.3` pins are unchanged.
 
 ## Placement policy
 

@@ -9,11 +9,12 @@ Phase 3.16 (Advanced Hunter Society Simulation) is accepted future work, not imp
 [PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md) records the exact source, runtime
 evidence, artifact and active-pack compatibility. Further Phase 2.5 depth and Phase 4
 physical infrastructure retain their accepted scope.
-Phase 4.1's country-linked city foundation is implemented as an optional,
-default-off development integration. Shutdown acceptance is reopened after two
-failures in repeated final checks; corrections must pass the complete original
-native and rendered gates before closure. The [acceptance record](PHASE4_CITY_ACCEPTANCE.md)
-binds both historical successes and later failures to their tested sources.
+Phase 4.1's country-linked city foundation has passed its complete native,
+rendered and compatibility gates as an optional, default-off development
+integration. The shutdown corrections passed at source
+`a2b989f82ea0d0be497743e4dfc4dc4d6af3fe64` and its identical-tree PR checkout.
+The [acceptance record](PHASE4_CITY_ACCEPTANCE.md) binds that closure, the earlier
+successful source and the intervening shutdown failures to their own evidence.
 Later infrastructure retains the subphases below. The active pack is unchanged.
 A published addon tag does not itself change the installed pack pin.
 
@@ -345,8 +346,9 @@ no Folkhold binary, medieval population or copied source/assets are installed.
 Planned city footprints are contained and non-overlapping. The Phase 4.1
 adapter uses these saved footprints for optional new-world Lost Cities generation.
 Physical terrain and city construction have their own
-[acceptance record](PHASE4_CITY_ACCEPTANCE.md), currently reopened for shutdown; connected infrastructure retains
-the later Phase 4 subphases. Country tests alone do not certify generated cities.
+[acceptance record](PHASE4_CITY_ACCEPTANCE.md), including the completed shutdown
+correction gates; connected infrastructure retains the later Phase 4 subphases.
+Country tests alone do not certify generated cities.
 
 ### Expanded Hunter careers, relationships and organizations — completed 0.5 scope
 
@@ -622,7 +624,7 @@ through the existing exact-source, native, rendered-client, compatibility
 and release gates; no roadmap entry alone counts as implementation.
 
 
-## 4. Living world and gates — city foundation validation; later subphases planned
+## 4. Living world and gates — city foundation accepted; later subphases planned
 
 Modern cities, hunter registration, guilds, contracts, raids, rescue/extraction,
 gate breaks, emergency response and reconstruction. Use existing structures and
@@ -633,7 +635,7 @@ Keep native dungeon content and identify overlapping campaign/skill/guild system
 before integration. Death/injury, replacement hunters, recruitment and recovery
 must let society continue without making individual lives meaningless.
 
-### Phase 4.1 city foundation — shutdown validation reopened
+### Phase 4.1 city foundation — accepted development implementation
 
 The optional adapter for pinned Lost Cities `1.21-8.4.8` connects native city
 generation to the existing country, capital and regional-site records. Its
@@ -659,24 +661,35 @@ prevents later natural features from damaging them. Failed partial generation is
 quarantined before reuse. Existing schema-1/2 worlds retain their saved policies,
 and rejoining a schema-3 world never repeats its terrain survey.
 
-Source `f850c51b658d1b273120e8f1888d1b00a6d98e7c` passed the full
-[branch-head workflow](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46725561391)
-and its identical-tree
-[PR workflow](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46725573435).
-The evidence includes 227 Python tests, 203 Java unit tests, 392 city-enabled native
+The corrected implementation at `a2b989f82ea0d0be497743e4dfc4dc4d6af3fe64`
+passed the full
+[branch-head workflow](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737612427),
+the [PR workflow](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737626510)
+at checkout `5f300a96330d21af8e595a697c87c11575ddd065`, and
+[active-pack compatibility](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737626589).
+Both tested sources have tree `e237a56f17df5f16c4f9133f63f5139333cc422e`.
+The evidence includes 227 Python tests, 203 Java unit tests, 397 city-enabled native
 tests, 366 native tests without Lost Cities, 242 tests without Hunter Society,
-the ordinary rendered client, and the active-pack compatibility check.
+and 2,257 ordinary rendered-client checks with 287 screenshots.
 
-In those historical runs, seed 9 passed real creation, city generation and save/close/rejoin, including actual
-original-ground water, complete floor-to-anchor checks and the unchanged outside
-sample. Seeds 3 and 23 each passed all 98 full-height block-ID hash/count/native-metadata
+At both tested sources, seed 9 passed 51 checks and 15 explicit FULL requests for
+real creation, city generation and save/close/rejoin. All five sampled hashes
+survived rejoin without a terrain resurvey. Complete floor-to-anchor support,
+actual original-ground water and the unchanged outside sample passed. Seeds 3
+and 23 each passed all 98 full-height block-ID hash/count/native-metadata
 comparisons across two independently created worlds with reversed request/discovery
 orders and exactly 196 explicit FULL requests. Complete selected city footprints
-and their one-chunk rims are physically audited without extra fixture requests.
-Repeated final runs on unchanged implementation later exposed a native cache-lock
-inversion during early cleanup and a native unload queue that did not yield.
-The corrected cleanup/drain behavior awaits the complete unchanged gates; the
-historical passing runs do not waive either failure.
+and their one-chunk rims were physically audited without extra fixture requests.
+All six head/PR city artifacts passed their exact-source validators and recorded
+both normal server closures, with no watchdog failure.
+
+The earlier complete pass at `f850c51b658d1b273120e8f1888d1b00a6d98e7c` remains
+historical. Repeated final runs at `6f3c795f30bffc667a3f2e74a4423186fe95a596`
+and its PR checkout exposed a native cache-lock inversion during early cleanup
+and a native unload queue that did not yield. Those failures remain retained.
+The corrected source above closes both gates through deferred native cleanup,
+bounded unload passes and native executor progress; no seed, request manifest,
+comparison threshold or watchdog deadline was weakened.
 The [Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) contains exact sources,
 artifact digests, measured support/grade/water/structure results, screenshot review
 and reproduction commands. Earlier failures remain in the terrain policy's

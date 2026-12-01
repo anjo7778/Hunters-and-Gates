@@ -238,11 +238,26 @@ does not claim to repair an interrupted multi-file save.
 
 ## Validation
 
-The [Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) records historical
-native and rendered verification of `f850c51b658d1b273120e8f1888d1b00a6d98e7c`
-and two later shutdown failures on unchanged implementation. Shutdown acceptance
-is reopened pending full validation of the corrections above. The mechanisms
-below describe how the original terrain/order results are established and bounded.
+The [Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) closes the shutdown
+gates for corrected implementation `a2b989f82ea0d0be497743e4dfc4dc4d6af3fe64`
+and PR checkout `5f300a96330d21af8e595a697c87c11575ddd065`, both with source tree
+`e237a56f17df5f16c4f9133f63f5139333cc422e`. The complete
+[head](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737612427),
+[PR](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737626510) and
+[compatibility](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46737626589)
+workflows passed. Both sets of original seed-9 save/rejoin and seed-3/23
+independent-world artifacts passed the unchanged validators, including normal
+shutdown. The record separately retains the earlier complete pass at
+`f850c51b658d1b273120e8f1888d1b00a6d98e7c` and the subsequent shutdown failures
+at `6f3c795f30bffc667a3f2e74a4423186fe95a596` and its PR checkout.
+
+The corrected source passed 397 city-enabled native tests, including five new
+regressions for native cache reservations, successful/exceptional cleanup
+boundaries, legacy/startup timing, native unload self-rescheduling and expired
+wait deadlines. The accepted implementation remains optional, default-off and
+new-world-only; this verification does not merge, release or activate it in the
+managed pack. The mechanisms below describe how the terrain/order results are
+established and bounded.
 
 Tests cover dependency closure, bounds, strict policy and legacy roundtrips,
 transformed native avoidance, real feature-write permissions, outside approaches,

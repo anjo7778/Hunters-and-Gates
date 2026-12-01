@@ -37,6 +37,7 @@ public final class SocietyScreen extends Screen {
     private Component hoveredRowTitle;
     private CivicLayout layout;
     private CivicTabs tabs;
+    private SocietyPageLayout directory;
     private String query = "";
     private Row inspected;
     public boolean hasDesktopSidebar() { return layout != null && layout.wide; }
@@ -65,21 +66,22 @@ public final class SocietyScreen extends Screen {
             }).bounds(navX,navY,navW,CivicTabs.HEIGHT).selected(choice==page).tab().build());
             button.active=choice!=page&&!pending;
         }
-        int filterY=layout.wide?tabs.bodyTop()+4:height-72;
         metrics=layout.wide&&page==Page.OVERVIEW?SocietyDashboard.from(snapshot):null;
-        int listTop=layout.wide?filterY+24+(metrics==null?0:47):tabs.bodyTop()+4;
+        directory=new SocietyPageLayout(tabs.bodyTop(),layout.bottom,height,metrics!=null);
+        int filterY=directory.filterY;
+        int listTop=directory.listTop;
         int bodyWidth=layout.bodyWidth-6,bodyX=layout.bodyX+3;
         int textWidth=Math.max(1,bodyWidth-18-14);
         int actionColumns=Math.max(1,Math.min(4,textWidth/88));
         var entries=new ArrayList<SocietyEntry>();
         if(snapshot!=null)for(Row row:snapshot.rows())entries.add(new SocietyEntry(row,textWidth,actionColumns));
         int itemHeight=Math.max(MIN_ROW_HEIGHT,entries.stream().mapToInt(SocietyEntry::requiredHeight).max().orElse(MIN_ROW_HEIGHT));
-        rows=addRenderableWidget(new Rows(bodyWidth,Math.max(28,layout.bottom-listTop),listTop,itemHeight));
+        rows=addRenderableWidget(new Rows(bodyWidth,directory.listHeight,listTop,itemHeight));
         rows.setX(bodyX);entries.forEach(rows::add);
         int utilityWidth=Math.min(148,Math.max(94,contentWidth/4));
-        int filterWidth=layout.wide?Math.max(44,Math.min(62,bodyWidth/4)):44;
-        int searchX=layout.wide?bodyX+5:left;
-        int searchW=layout.wide?bodyWidth-filterWidth-14:Math.max(70,contentWidth/4);
+        int filterWidth=directory.searchInBody?Math.max(44,Math.min(62,bodyWidth/4)):44;
+        int searchX=directory.searchInBody?bodyX+5:left;
+        int searchW=directory.searchInBody?bodyWidth-filterWidth-14:Math.max(70,contentWidth/4);
         var search=new EditBox(font,searchX,filterY,searchW,18,Component.literal("Search society records"));
         search.setMaxLength(128);search.setHint(Component.literal("Search "+page.label().toLowerCase(java.util.Locale.ROOT)+" records"));
         search.setValue(query);search.setResponder(text->query=text);addRenderableWidget(search);
@@ -88,7 +90,7 @@ public final class SocietyScreen extends Screen {
         }).bounds(searchX+searchW+4,filterY,filterWidth,18).build());
         filter.setTooltip(Tooltip.create(Component.literal("Search this page by name or public record. Clear the search field to show all records.")));
         filter.active=!pending&&snapshot!=null&&snapshot.healthy();
-        int inputX=layout.wide?left:searchX+searchW+filterWidth+8;
+        int inputX=directory.searchInBody?left:searchX+searchW+filterWidth+8;
         input=new EditBox(font,inputX,height-72,left+contentWidth-utilityWidth-4-inputX,20,Component.literal("Amount or selection"));
         input.setMaxLength(128);input.setHint(Component.literal(page==Page.MARKET?"Amount in gold / action choice":"Action amount or choice (see action tooltip)"));
         input.setValue(value);input.setResponder(text->value=text);addRenderableWidget(input);
@@ -145,6 +147,15 @@ public final class SocietyScreen extends Screen {
         CivicTheme.tabBar(graphics,tabs);
         int top=tabs.bodyTop();
         CivicTheme.panel(graphics,layout.bodyX,top,layout.bodyWidth,layout.bottom-top,false);
+        if(directory.showHeading){
+            CivicTheme.section(graphics,font,page.label().toUpperCase(java.util.Locale.ROOT)+" / RECORDS",
+                    layout.bodyX,top,layout.bodyWidth);
+            if(snapshot!=null&&layout.bodyWidth>=230){
+                String count=snapshot.total()+" records";
+                CivicTheme.line(graphics,font,count,layout.bodyX+layout.bodyWidth-font.width(count)-8,top+6,
+                        font.width(count),CivicTheme.MUTED);
+            }
+        }
         if(layout.wide){
             if(metrics!=null)renderDashboardMetrics(graphics);
             renderInspector(graphics);
@@ -157,7 +168,7 @@ public final class SocietyScreen extends Screen {
         int[] types={1,0,2,5};
         for(int i=0;i<4;i++){
             int xx=x+i*span/4,ww=x+(i+1)*span/4-4-xx;
-            CivicTheme.metric(g,font,xx,tabs.bodyTop()+27,ww,40,labels[i],String.format(java.util.Locale.ROOT,"%,d",values[i]),types[i],CivicTheme.TEXT);
+            CivicTheme.metric(g,font,xx,directory.metricsY,ww,40,labels[i],String.format(java.util.Locale.ROOT,"%,d",values[i]),types[i],CivicTheme.TEXT);
         }
     }
     private void renderInspector(GuiGraphics g){
@@ -191,11 +202,21 @@ public final class SocietyScreen extends Screen {
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         hoveredRowTitle = null;
         super.render(graphics, mouseX, mouseY, partialTick);
+        if(rows!=null&&(snapshot==null||snapshot.rows().isEmpty())){
+            int x=layout.bodyX+12,y=directory.listTop+8,w=layout.bodyWidth-24;
+            String title=pending?"Synchronizing records":snapshot==null?"Records unavailable":
+                    !snapshot.healthy()?"Records unavailable":"No matching records";
+            CivicTheme.line(graphics,font,title,x,y,w,CivicTheme.TEXT);
+            int lines=Math.max(0,Math.min(3,(directory.listHeight-22)/(font.lineHeight+1)));
+            CivicTheme.wrap(graphics,font,pending?"Waiting for the server.":snapshot!=null&&snapshot.healthy()
+                    ?"Try another search or clear the filter.":"Use Refresh to request the current records.",
+                    x,y+14,w,lines,CivicTheme.MUTED);
+        }
         graphics.drawString(font, font.plainSubstrByWidth(message, width - 24), 12, height - 45,
-                snapshot != null && !snapshot.healthy() ? 0xffff9999 : 0xffb7d1e8, false);
+                snapshot != null && !snapshot.healthy() ? CivicStyle.DANGER : CivicTheme.TEXT, false);
         if (snapshot != null) graphics.drawString(font, "Items " + (snapshot.total() == 0 ? 0 : offset + 1) + "–"
                 + Math.min(snapshot.total(), offset + SocietyView.PAGE_SIZE) + " of " + snapshot.total()
-                + " · society day " + snapshot.cycle(), 12, height - 35, 0xff849bb4, false);
+                + " · society day " + snapshot.cycle(), 12, height - 35, CivicTheme.MUTED, false);
         if (mouseY >= height - 46 && mouseY <= height - 35 && font.width(message) > width - 24)
             graphics.renderTooltip(font, font.split(Component.literal(message), Math.max(120, width - 40)), mouseX, mouseY);
         if (hoveredRowTitle != null)
@@ -242,11 +263,11 @@ public final class SocietyScreen extends Screen {
             if(hovered)inspected=row;
             CivicTheme.icon(graphics,page.ordinal(),x+6,y+3,12);
             CivicTheme.line(graphics,font,row.title(),x+22,y+5,rowWidth-29,CivicTheme.TEXT);
-            if (hovered && mouseY >= y + 5 && mouseY < y + 5 + font.lineHeight && font.width(row.title()) > rowWidth - 14)
+            if (hovered && mouseY >= y + 5 && mouseY < y + 5 + font.lineHeight && font.width(row.title()) > rowWidth - 29)
                 hoveredRowTitle = Component.literal(row.title());
             int lineY = y + DESCRIPTION_TOP;
             for (FormattedCharSequence line : description) {
-                graphics.drawString(font, line, x + 7, lineY, 0xffa9c1da, false);
+                graphics.drawString(font, line, x + 7, lineY, CivicTheme.MUTED, false);
                 lineY += font.lineHeight + 1;
             }
             int cols=Math.min(actionColumns,Math.max(1,actions.size()));

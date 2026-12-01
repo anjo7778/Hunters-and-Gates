@@ -87,3 +87,29 @@ uses a longer real single-projectile flight path while preserving production
 speed/lifetime and requiring the same actual draw evidence; the full gate passed.
 No donor casting motion was imported. Full family completion, moving/slim-player
 combinations, final balance and release/Test Studio promotion remain pending.
+
+
+### Facing correction and HD asset research (2026-12-01)
+
+The reported skull-forward/beam-behind mismatch is corrected in shared source
+`483b50d332c5c783a08820ff9a7fdd62233dc16a`: use GeckoLib4.9.5's actually invoked
+scale-aware rotation hook and the synchronized ray's yaw/pitch convention.
+202JVM/all4source sets and the independent3361-check/414-capture full client
+gate pass. Six real native no-target casts cover front/rear/left/right and two
+pitched views; actual production pose-to-ray dots exceed0.9999. Non-blaster
+native rendering and combat geometry are preserved. See the lead receipt
+`docs/verification/sans-facing-483b50d.json` for exact source and limitations.
+
+These are alignment proofs, not final art-quality frames: the artificialY85
+fixture let the player fall and cropped some close photos. A compatible
+0.5.0-alpha.3 hotfix is isolated for its own native/client acceptance and grounded
+visual review. No installed instance, managed release pin or HD art is changed.
+
+The new HD research records distinguish acquired geometry from previews:
+KayKit Bone C is actually downloaded/parsed/rendered offline from its pinned
+CC0 creator source, with the requested straight shaft and double-lobed ends;
+white/nonmetal material and rounded-cap adaptation remain. Pend00's CC0 energy
+beam source is downloaded/inspected but needs a bounded Minecraft adaptation.
+Parkurp/Pagodnik attribution-licensed skulls are preview/API candidates behind
+official authenticated archive access. Pipann's current FBX terms remain
+unverified. None is falsely marked imported, superior in Minecraft or complete.

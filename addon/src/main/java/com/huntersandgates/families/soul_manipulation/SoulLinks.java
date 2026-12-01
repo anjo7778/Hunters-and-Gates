@@ -15,6 +15,7 @@ public final class SoulLinks extends LeasedFamilyController {
     private static final EntityDataAccessor<String> MODE=SynchedEntityData.defineId(SoulLinks.class,EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> ACTIVE=SynchedEntityData.defineId(SoulLinks.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> PINNED=SynchedEntityData.defineId(SoulLinks.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> HOLLOW=SynchedEntityData.defineId(SoulLinks.class,EntityDataSerializers.INT);
     private static final List<EntityDataAccessor<Integer>> IDS=java.util.stream.IntStream.range(0,3)
             .mapToObj(i->SynchedEntityData.defineId(SoulLinks.class,EntityDataSerializers.INT)).toList();
     private static final List<EntityDataAccessor<Float>> POINTS=java.util.stream.IntStream.range(0,18)
@@ -26,11 +27,12 @@ public final class SoulLinks extends LeasedFamilyController {
     private int confirmed;
     public SoulLinks(EntityType<? extends SoulLinks> type,Level level) { super(type,level); }
     @Override protected void defineFamilyData(SynchedEntityData.Builder builder) {
-        builder.define(MODE,"");builder.define(ACTIVE,0);builder.define(PINNED,0);
+        builder.define(MODE,"");builder.define(ACTIVE,0);builder.define(PINNED,0);builder.define(HOLLOW,0);
         IDS.forEach(key->builder.define(key,-1));POINTS.forEach(key->builder.define(key,0f));
     }
     public static boolean mayPin(LivingEntity target) {
-        return target.getType()!=EntityType.WITHER&&target.getType()!=EntityType.ENDER_DRAGON
+        return !(target instanceof com.huntersandgates.entity.PowerDecoyEntity)
+                &&target.getType()!=EntityType.WITHER&&target.getType()!=EntityType.ENDER_DRAGON
                 &&CONTROLS.stream().noneMatch(mode->PowerOperations.controlled(target,mode));
     }
     @Override protected boolean initialize(FamilyExecution execution) {
@@ -40,6 +42,7 @@ public final class SoulLinks extends LeasedFamilyController {
         if(candidates.isEmpty())return false;
         for(var target:candidates) {
             int slot=subjects.size();subjects.add(target);anchors.add(target.position());entityData.set(IDS.get(slot),target.getId());
+            if(target instanceof com.huntersandgates.entity.PowerDecoyEntity)entityData.set(HOLLOW,entityData.get(HOLLOW)|(1<<slot));
             writePoint(slot,0,target.getBoundingBox().getCenter());writePoint(slot,1,target.getBoundingBox().getCenter());
             entityData.set(ACTIVE,entityData.get(ACTIVE)|(1<<slot));
         }
@@ -49,6 +52,8 @@ public final class SoulLinks extends LeasedFamilyController {
     public String mode() { return entityData.get(MODE); }
     public boolean active(int slot) { return (entityData.get(ACTIVE)&(1<<slot))!=0; }
     public boolean pinned(int slot) { return (entityData.get(PINNED)&(1<<slot))!=0; }
+    /** Observes this actual native image body; never exposes or copies its owner. */
+    public boolean hollow(int slot) { return active(slot)&&(entityData.get(HOLLOW)&(1<<slot))!=0; }
     public Entity subject(int slot) { return level().getEntity(entityData.get(IDS.get(slot))); }
     public int confirmedPins() { return confirmed; }
     public Vec3 point(int slot,int point) {

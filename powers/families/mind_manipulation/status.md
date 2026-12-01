@@ -61,3 +61,7 @@ New-wave hosted rendered acceptance, autonomous NPC tactics, final workloads, ba
 ## Observational capture migration
 
 Consumed tested shared fixture API `beda457872f5172efd45f3ff0b3fde0ff287a98b`: controlled setup uses beforeCast and capture observes only. The same candidate passes two full 446-case native runs, 246 Society-absent cases, 205 JVM tests, all four source sets and 45 focused family Python regressions. Exact Cursed fixture source/report hashes are recorded in that family's latest status entry. This migration adds no production scheduler or native eligibility/resource override. Autonomous tactics, final visual/workload quality and full live save/rejoin acceptance remain pending.
+
+## Hosted lifecycle checkpoint
+
+Both required jobs in [run 46719026894](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46719026894) pass at worker head `8d6024b2dca43c813e5bd21196f639c519399637`, synthetic merge `445fce7b6a0ac328dbbf40866fffc4b1f0e68787`: 178 Python checks, 205 JVM tests, 446 full native and 246 Society-absent native tests, plus actual rendered-client checks. The source-specific build/render results and hashes are retained separately. This is the published lifecycle/guard checkpoint; later Soul hollow-image changes require their own rendered receipt. Physical keyboard/Epic Fight guard, human visual quality, autonomous family tactics, workloads, full live save/rejoin and complete-family acceptance are still pending.

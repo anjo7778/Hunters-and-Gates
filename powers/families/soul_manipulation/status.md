@@ -55,3 +55,15 @@ New-wave hosted rendered acceptance, autonomous NPC tactics, final workloads, ba
 ## Shared temporary-victim blocker
 
 The actual SC-008 reproduction recorded in Illusions also blocks Soul's complete acceptance: a paid original Soul Tether killing a different player's one-health native image incorrectly receives a useful mastery outcome. The exact regression and hashed 437-case/two-failure report were sent to the shared owner; all original 435 cases passed in that separate run. No local farm marker, competing progression observer or claimed fix is added. The newer green fixture suites do not imply that this deliberately isolated shared regression is resolved. The lead-owned native decoy/mastery owner must fix and test it before complete acceptance.
+
+## Hosted lifecycle checkpoint
+
+Both required jobs in [run 46719026894](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46719026894) pass at worker head `8d6024b2dca43c813e5bd21196f639c519399637`, synthetic merge `445fce7b6a0ac328dbbf40866fffc4b1f0e68787`: 178 Python checks, 205 JVM tests, 446 full native and 246 Society-absent native tests, plus actual rendered-client checks. The source-specific build/render results and hashes are retained separately. This is the published lifecycle/guard checkpoint; later Soul hollow-image changes require their own rendered receipt. Physical keyboard/Epic Fight guard, human visual quality, autonomous family tactics, workloads, full live save/rejoin and complete-family acceptance are still pending.
+
+## Native hollow-image counter
+
+Soul Reading/Echo Trace now distinguish the actual shared native image entity as hollow. Only that visible body's entity ID and observed positions are synchronized; the image owner's distant identity, private data and abilities are not copied or revealed. Soul Pin/Constellation cannot manufacture an independent soul for those bodies. The production renderer uses a broken amber outline for a hollow observation and records its audit only after drawing real geometry.
+
+A real two-player case pays for native images and Reading, moves their owner outside observation range, observes the exact image UUID, denies an image-only Pin without mana/cooldown, and checks that the images remain intact with no control or invented useful evidence. All 447 full native/247 Society-absent/205 JVM cases and all four source sets pass. The compiled client probe creates a separate Beginner native NPC, casts its eligible images through the existing native cooldown contract, then requires actual synchronized hollow state and production draw before capture. Actual rendered observation for this new counter remains pending its own hosted run; the previous 8d6024b rendering receipt is kept separate.
+
+This semantic counter does not fix SC-008's generic temporary-victim mastery/accounting defect. Original Soul Tether's reproduced farming gap still requires the shared owner fix; no local victim flag, progression observer, copied identity or new shared system is introduced.

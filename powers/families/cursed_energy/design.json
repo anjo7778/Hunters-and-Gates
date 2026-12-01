@@ -175,7 +175,24 @@
             "b74f4d3ff681ef9e1aa5ececdde43cd3700f602616cbaea0f45f8eaa0b2bdfcb"
           ],
           "fixture": "beforePreparation holds the actual opponent away during real paid native cadence; beforeCast restores contact only after final readiness; capture observes only. Bounded GameTest sequences replace callback bursts, with assertions rejecting duplicate preparation/pre-cast entry.",
-          "preserved_failures": "Original pre-capture autonomous cast, later owner-presence failure and the diagnostic callback-map crash remain separate receipts. The crash directly shows repeated scheduled continuation/paid Flow admissions and a fastutil iterator failure; no historical owner loss is attributed to void damage."
+          "preserved_failures": "Original pre-capture autonomous cast, later owner-presence failure and the diagnostic callback-map crash remain separate receipts. The crash directly shows repeated scheduled continuation/paid Flow admissions and a fastutil iterator failure; no historical owner loss is attributed to void damage.",
+          "hosted": {
+            "worker_head": "8d6024b2dca43c813e5bd21196f639c519399637",
+            "source_commit": "445fce7b6a0ac328dbbf40866fffc4b1f0e68787",
+            "run_id": 46719026894,
+            "build_job": 142899011220,
+            "rendered_job": 142899012065,
+            "build_status": "passed",
+            "rendered_status": "passed",
+            "python_tests": 178,
+            "jvm_tests": 205,
+            "full_native": 446,
+            "without_society": 246,
+            "build_artifact": 15524573509,
+            "rendered_artifact": 15526699894,
+            "build_result_sha256": "118b837a7190e2f40dcbc4350816c169eb70229de723e173b87ec2f44d4ab11c",
+            "rendered_result_sha256": "01422e2538bee0f92fd9ea879efdad252540a083f455c8ad838473ef5d2839f7"
+          }
         }
       }
     ]

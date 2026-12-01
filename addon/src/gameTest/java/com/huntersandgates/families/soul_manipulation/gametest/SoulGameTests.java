@@ -28,6 +28,39 @@ public final class SoulGameTests {
         helper.assertTrue(fields.size()==1,"Actual native paid cast owns one soul link");return fields.getFirst();
     }
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    public static void aPaidReadingRecognizesAnImageWithoutInventingAPinnableSoulOrOwnerIdentity(GameTestHelper helper) {
+        var reader=prepare(helper);var owner=FamilyTestFixture.awakened(helper);
+        owner.player.setPos(reader.player.position().add(0,0,8));owner.player.setNoGravity(true);
+        helper.getLevel().addNewPlayer(owner.player);for(int i=0;i<61;i++)owner.player.tick();
+        PowerProfiles.assignForTest(owner.player,PowerFamily.fromId("illusions").orElseThrow());
+        owner.state().MP=HunterMana.maximum(owner.player);double ownerMana=HunterMana.current(owner.player);
+        HunterAbilityRegistry.cast(owner.player,PowerAbilities.byId("illusions_1").name());
+        var images=helper.getLevel().getEntitiesOfClass(com.huntersandgates.entity.PowerDecoyEntity.class,
+                owner.player.getBoundingBox().inflate(8),image->image.ownerId().equals(owner.player.getUUID()));
+        helper.assertTrue(images.size()==3&&HunterMana.current(owner.player)<ownerMana,"A separate actual player pays for the three native image bodies");
+        owner.player.teleportTo(reader.player.getX(),reader.player.getY(),reader.player.getZ()+40);
+        double mana=HunterMana.current(reader.player);
+        HunterAbilityRegistry.cast(reader.player,PowerAbilities.byId("soul_manipulation_soul_reading").name());
+        var fields=helper.getLevel().getEntitiesOfClass(SoulLinks.class,reader.player.getBoundingBox().inflate(24),field->field.ownedBy(reader.player));
+        helper.assertTrue(fields.size()==1&&HunterMana.current(reader.player)<mana,"Soul Reading pays native mana to observe an actual image");
+        var reading=fields.getFirst();var observed=reading.subject(0).getUUID();
+        helper.assertTrue(reading.hollow(0)&&images.stream().anyMatch(image->image.getUUID().equals(observed))
+                        &&!observed.equals(owner.player.getUUID()),"The hollow cue names only the visible image entity, never its distant owner");
+        mana=HunterMana.current(reader.player);
+        HunterAbilityRegistry.cast(reader.player,PowerAbilities.byId("soul_manipulation_soul_pin").name());
+        helper.assertTrue(HunterMana.current(reader.player)==mana&&!net.solocraft.api.AbilityCooldowns.isOnCooldown(reader.player,"huntersgates","soul_manipulation_soul_pin"),
+                "An image-only encounter admits no soul pin, native payment or cooldown");
+        helper.runAfterDelay(12,()->{
+            try {
+                helper.assertTrue(reading.hollow(0)&&reading.confirmedPins()==0&&images.stream().allMatch(image->image.isAlive()
+                                &&image.getHealth()==1&&!PowerOperations.controlled(image,"soul_lock"))
+                                &&PowerProgression.get(reader.player).orElseThrow().families().get("soul_manipulation").evidence().isEmpty(),
+                        "Reading leaves fragile images intact and invents no control, useful outcome or independent soul");
+            } finally { images.forEach(net.minecraft.world.entity.Entity::discard);owner.close();reader.close(); }
+            helper.succeed();
+        });
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
     public static void escapingPreparationConsumesTheAttemptAndPreservesIdentity(GameTestHelper helper) {
         var fixture=prepare(helper);var enemy=FamilyTestFixture.enemy(helper);var identity=enemy.getUUID();
         double mana=HunterMana.current(fixture.player);var links=cast(helper,fixture);

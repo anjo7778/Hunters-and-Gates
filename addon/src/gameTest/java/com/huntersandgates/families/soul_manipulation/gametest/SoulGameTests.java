@@ -28,6 +28,39 @@ public final class SoulGameTests {
         helper.assertTrue(fields.size()==1,"Actual native paid cast owns one soul link");return fields.getFirst();
     }
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    public static void aNormallySpawnedNativeCasterKeepsItsRealImagesReadableAcrossNativeTicks(GameTestHelper helper) {
+        var reader=prepare(helper);
+        var type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation.parse("sololeveling:hunter"));
+        var caster=(net.solocraft.entity.HunterEntity)type.create(helper.getLevel());
+        caster.setPos(reader.player.position().add(0,0,12));caster.setNoGravity(true);caster.setNoAi(false);
+        caster.finalizeSpawn(helper.getLevel(),helper.getLevel().getCurrentDifficultyAt(caster.blockPosition()),net.minecraft.world.entity.MobSpawnType.COMMAND,null);
+        caster.getPersistentData().putString("huntersgates_family_v1","illusions");com.huntersandgates.platform.NpcPowerProfiles.ensure(caster);
+        helper.assertTrue(helper.getLevel().addFreshEntity(caster),"The separate source follows actual native spawn finalization and world admission");
+        var images=new java.util.ArrayList<com.huntersandgates.entity.PowerDecoyEntity>();
+        helper.runAfterDelay(3,()->{
+            try {
+                var capability=caster.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null);
+                helper.assertTrue(caster.isAlive()&&!caster.isNoAi()&&(capability==null||capability.isEmpty())
+                                &&com.huntersandgates.platform.PowerEngine.castNpc(caster,com.huntersandgates.platform.PowerCatalog.get().abilities().get("illusions_1")),
+                        "An ordinarily initialized Beginner native source casts without manufactured player mana or disabled AI");
+                images.addAll(helper.getLevel().getEntitiesOfClass(com.huntersandgates.entity.PowerDecoyEntity.class,caster.getBoundingBox().inflate(8),image->image.ownerId().equals(caster.getUUID())));
+                helper.assertTrue(images.size()==3,"The eligible native source actually admits three images");
+                int slot=0;for(var image:images)image.teleportTo(reader.player.getX()+slot++*.5,reader.player.getY(),reader.player.getZ()+2.5);
+                HunterAbilityRegistry.cast(reader.player,PowerAbilities.byId("soul_manipulation_soul_reading").name());
+            } catch(RuntimeException|Error failure) { images.forEach(net.minecraft.world.entity.Entity::discard);PowerCombat.clear(caster);caster.discard();reader.close();throw failure; }
+        });
+        helper.runAfterDelay(7,()->{
+            try {
+                var fields=helper.getLevel().getEntitiesOfClass(SoulLinks.class,reader.player.getBoundingBox().inflate(24),field->field.ownedBy(reader.player));
+                helper.assertTrue(caster.isAlive()&&fields.size()==1&&fields.getFirst().hollow(0)
+                                &&images.stream().allMatch(net.minecraft.world.entity.Entity::isAlive),
+                        "The real native caster and its observed hollow bodies survive ordinary native ticks: caster="+caster
+                                +" subjects="+fields.stream().map(field->String.valueOf(field.subject(0))).toList()+" images="+images.stream().map(image->image.isAlive()+" "+image.position()).toList());
+            } finally { images.forEach(net.minecraft.world.entity.Entity::discard);PowerCombat.clear(caster);caster.discard();reader.close(); }
+            helper.succeed();
+        });
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
     public static void aRealCrowdCannotExpandConstellationOrKeepMovementLockedAfterExpiry(GameTestHelper helper) {
         var fixture=prepare(helper);var crowd=new java.util.ArrayList<LivingEntity>();
         for(int i=0;i<64;i++) {

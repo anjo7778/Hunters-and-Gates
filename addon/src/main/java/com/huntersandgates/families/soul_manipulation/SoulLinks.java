@@ -79,6 +79,7 @@ public final class SoulLinks extends LeasedFamilyController {
                 }
             } else if(age==8) {
                 if(mayPin(subject)&&execution.control(subject,"soul_lock",40)) {
+                    if(!execution.valid())return;
                     entityData.set(PINNED,entityData.get(PINNED)|(1<<slot));confirmed++;
                 } else retire(execution,slot);
             }

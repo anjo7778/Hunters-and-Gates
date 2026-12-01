@@ -102,7 +102,7 @@
         "families": [
           "cursed_energy"
         ],
-        "status": "native_reproduced_waiting_shared_owner_fix",
+        "status": "tested_shared_api_consumed_original_native_reproduction_passed",
         "capability": "Confirmed native charged-melee outcome attribution through the existing damage/mastery owner",
         "baseline": "Source audit: PowerOperations.incoming consumes COUNTER/melee_charge and augments damage, while PowerMasteryEvents.wounded attributes active BUFF/TRANSFORMATION techniques only. No confirmed COUNTER outcome attribution was found. The Beginner Cursed milestone accepts only cursed_energy_1 HIT evidence. Native failing milestone reproduction is pending; no shared fix or completion is claimed.",
         "inputs": [
@@ -133,6 +133,18 @@
           "intentional_regression_failures": 2,
           "observed": "An independently Beginner Cursed player paid through the original native registry, consumed Hunter Black Flash on an actual melee hit and dealt 18.408691 total health damage. Expected one useful HIT receipt; observed evidence={} and lastOutcomeTick=-1.",
           "isolation": "Temporary family-owned native regression sources and report are retained in lane scratch and sent to the authorized lead; removed from the normal test tree after reproducing. The earlier435/236/201 passing checkpoint remains separate."
+        },
+        "native_verification": {
+          "shared_api": "dbf6e1c9dc45f8b7da6e7c64f02e26e927f88630",
+          "full_native": 473,
+          "without_society": 269,
+          "report_sha256": [
+            "f17d05426a9f3a187dcde6e38b8742ad3a8890e9d1d44f0431a39e5dbee2cfa4",
+            "588bedc64f0dff322ff2bfc3e0e1f27068c6f542a3a4d12b8790a00ebcc13711"
+          ],
+          "original_failed_report_sha256": "ef6d139229ee2f6449ef37108652e0311570543c2d8b68b7ced71e3815707fa7",
+          "regression": "soulLanePaidChargedHitHasExactlyOneUsefulOutcome",
+          "limits": "The shared owner fixes native attribution/accounting. This lane adds no competing progression observer, permanent victim flag or resource owner."
         }
       },
       {

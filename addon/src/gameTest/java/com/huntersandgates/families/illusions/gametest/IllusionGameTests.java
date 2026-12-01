@@ -27,6 +27,28 @@ public final class IllusionGameTests {
         var fields=helper.getLevel().getEntitiesOfClass(MirrorArrangement.class,fixture.player.getBoundingBox().inflate(24),field->field.ownedBy(fixture.player));
         helper.assertTrue(fields.size()==1,"One paid arrangement exists");return fields.getFirst();
     }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    public static void anotherNativeBindingPreventsAnImageFromBeingRearranged(GameTestHelper helper) {
+        var fixture=prepare(helper);var binder=FamilyTestFixture.formationArena(helper,PowerMastery.BEGINNER);
+        binder.player.teleportTo(fixture.player.getX()+4,fixture.player.getY(),fixture.player.getZ());
+        PowerProfiles.assignForTest(binder.player,PowerFamily.fromId("soul_manipulation").orElseThrow());
+        var enemy=FamilyTestFixture.enemy(helper);fixture.player.setShiftKeyDown(true);
+        cast(fixture,"illusions_manifested_illusion");var field=arrangement(helper,fixture);
+        var image=(PowerDecoyEntity)field.image(0);var initial=image.position();
+        helper.assertTrue(!com.huntersandgates.platform.PowerOperations.externalMotionBlocked(image),"A native image's natural NoAI flag alone grants no motion immunity");
+        // Independent controlled scenario, through the existing native control
+        // owner. No field/control receipt, attribute or outcome is fabricated.
+        com.huntersandgates.platform.PowerOperations.applyControl(binder.player,image,"root",60);
+        helper.assertTrue(com.huntersandgates.platform.PowerOperations.controlled(image,"root"),"The independent native binding is actually admitted");
+        helper.runAfterDelay(5,()->{
+            try {
+                helper.assertTrue(field.shifts()==1&&image.isAlive()&&image.position().distanceToSqr(initial)<.001
+                                &&com.huntersandgates.platform.PowerOperations.controlled(image,"root"),
+                        "An attempted paid arrangement preserves the real external binding and spends its finite shift without moving the bound body");
+            } finally { enemy.discard();fixture.close();binder.close(); }
+            helper.succeed();
+        });
+    }
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
     public static void nativeProjectileContactRevealsAndConsumesFragileCover(GameTestHelper helper) {
         var fixture=prepare(helper);var enemy=FamilyTestFixture.enemy(helper);

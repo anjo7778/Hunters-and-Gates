@@ -127,7 +127,7 @@ public final class CursedExpression extends LeasedFamilyController {
                         "blue_soul","soul_slam","gravity_reverse","soul_lock").stream().noneMatch(mode->PowerOperations.controlled(victim,mode))
                         &&execution.control(victim,"root",60);
                 else changed=execution.hit(victim,execution.step().number("damage",0));
-                if(changed) {
+                if(changed&&execution.valid()) {
                     confirmed++;
                     execution.effect(com.huntersandgates.entity.PowerEffectEntity.BURST,victim.getBoundingBox().getCenter(),victim.getEyePosition(),.7f,20);
                     if(mode().equals("black_flash")) {

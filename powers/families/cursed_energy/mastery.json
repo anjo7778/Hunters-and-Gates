@@ -43,7 +43,7 @@
     {
       "id": "cursed_energy_expert",
       "name": "Contested Timing",
-      "objective": "Use Hunter Black Flash for 6 confirmed useful outcomes across at least 3 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "objective": "Confirm 6 useful hits or bindings with Hunter Black Flash, Divergent Strike or Binding Residue across at least 3 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
       "unlocks": "expert",
       "kinds": [
         "hit",
@@ -67,7 +67,7 @@
     {
       "id": "cursed_energy_master",
       "name": "Strike and Reinforce",
-      "objective": "Use Hunter Cursed Reinforcement for 8 confirmed useful outcomes across at least 4 distinct targets and 4 separate encounters. Alternate this technique with a different owned technique in the same family.",
+      "objective": "Confirm 8 useful Precision Black Flash outcomes across at least 4 distinct targets and 4 separate encounters. Combine the timed strike with a different owned Cursed Energy technique; idle reinforcement does not count.",
       "unlocks": "master",
       "kinds": [
         "hit",
@@ -90,7 +90,7 @@
     {
       "id": "cursed_energy_transcendent",
       "name": "Refined Cursed Flow",
-      "objective": "Use Hunter Black Flash for 12 confirmed useful outcomes across at least 5 distinct targets and 5 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "objective": "Confirm 12 useful Hunter Black Flash or Personal Domain outcomes across at least 5 distinct targets and 5 separate encounters. Keep the threat within the expression's boundary while acting under pressure.",
       "unlocks": "transcendent",
       "kinds": [
         "hit",

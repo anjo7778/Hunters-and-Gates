@@ -69,10 +69,12 @@ public final class MirrorArrangement extends LeasedFamilyController {
                 ?execution.actor().getHealth()<execution.actor().getMaxHealth()*.5:execution.actor().isShiftKeyDown());
         int attempt=shifts();entityData.set(SHIFTS,attempt+1);
         for(int i=0;i<images.size();i++)if(active(i)) {
+            if(!execution.valid())return;
             var image=images.get(i);var destination=positionFor(i,cover,attempt);
             if(destination.distanceToSqr(execution.actor().position())<=256
                     &&execution.loaded(image.getBoundingBox().move(destination.subtract(image.position())))
-                    &&PowerTargets.standable(image,destination))image.teleportTo(destination.x,destination.y,destination.z);
+                    &&PowerTargets.standable(image,destination)&&execution.valid()
+                    &&!PowerOperations.externalMotionBlocked(image))image.teleportTo(destination.x,destination.y,destination.z);
         }
     }
     @Override protected void cleanup(FamilyExecution execution) {

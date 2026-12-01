@@ -53,3 +53,11 @@ The separate build job fails its native Cursed NPC prerequisite race; this is a 
 ## Hosted lifecycle checkpoint
 
 Both required jobs in [run 46719026894](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46719026894) pass at worker head `8d6024b2dca43c813e5bd21196f639c519399637`, synthetic merge `445fce7b6a0ac328dbbf40866fffc4b1f0e68787`: 178 Python checks, 205 JVM tests, 446 full native and 246 Society-absent native tests, plus actual rendered-client checks. The source-specific build/render results and hashes are retained separately. This is the published lifecycle/guard checkpoint; later Soul hollow-image changes require their own rendered receipt. Physical keyboard/Epic Fight guard, human visual quality, autonomous family tactics, workloads, full live save/rejoin and complete-family acceptance are still pending.
+
+## Shared attribution and five-journey checkpoint
+
+Consumed exact tested shared source `dbf6e1c9dc45f8b7da6e7c64f02e26e927f88630`. All 473 full native, 269 Society-absent and 205 JVM tests pass; all four source sets compile. Repository checks pass 178 cases with one platform skip. Full report SHA-256: `f17d05426a9f3a187dcde6e38b8742ad3a8890e9d1d44f0431a39e5dbee2cfa4`; absent report: `588bedc64f0dff322ff2bfc3e0e1f27068c6f542a3a4d12b8790a00ebcc13711`. Generation retains 74 families/309 skills and 67 licensed asset records. Source/report hashes are preserved independently of all earlier green and failed checkpoints.
+
+The original SC-008 two-player image-farming reproduction now passes after consuming the exact shared fix: killing another player's actual one-health native image grants no useful mastery. Native images use the existing 12-owner/256-regional body accounting; no family-local counter or farm marker is introduced. A separate real image bound by another canonical native control cannot be rearranged by Manifested Illusions, while ordinary image NoAI alone does not block lawful rearrangement. The finite arrangement attempt is spent without breaking the other source's control. Mirror Counter still awaits SC-005; final autonomous tactics, balance/workloads and full rejoin remain pending.
+
+Full-family acceptance remains pending; no new borrowing, scoped theft, Authority, fusion or shared system is delivered by this checkpoint.

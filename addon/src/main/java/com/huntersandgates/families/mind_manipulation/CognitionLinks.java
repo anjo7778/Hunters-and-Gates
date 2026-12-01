@@ -74,6 +74,7 @@ public final class CognitionLinks extends LeasedFamilyController {
                 PowerOperations.releaseControl(execution.actor(),mob,execution.lease());
                 continue;
             }
+            if(!execution.valid())return;
             if (!budget.engage(target.getUUID())) { PowerOperations.releaseControl(execution.actor(),mob,execution.lease()); continue; }
             int slot=0; while (slot<3 && active(slot)) slot++;
             if (slot>=3) throw new IllegalStateException("Attention exceeded its reviewed capacity");

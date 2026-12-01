@@ -24,6 +24,7 @@ public final class SealArrayController extends LeasedFamilyController {
     private BlockPos[] supports;
     private SealScript script;
     private int confirmed;
+    private long nextFocusTick;
 
     public SealArrayController(EntityType<? extends SealArrayController> type, Level level) { super(type, level); }
     protected void defineFamilyData(SynchedEntityData.Builder builder) {
@@ -91,27 +92,31 @@ public final class SealArrayController extends LeasedFamilyController {
         bindings.entrySet().removeIf(entry -> {
             var target = entry.getValue();
             boolean retained = script.active(entry.getKey()) && target.isAlive() && target.level() == execution.level()
-                    && target.position().distanceToSqr(points.get(entry.getKey())) <= 16;
+                    && target.position().distanceToSqr(points.get(entry.getKey())) <= 16
+                    && PowerOperations.controlledBy(execution.actor(), target, mode().equals("living") ? "suppress" : "root", execution.lease());
             if (!retained) PowerOperations.releaseControl(execution.actor(), target, execution.lease());
             return !retained;
         });
         if (script.activeMask() == 0) { discard(); return; }
         if (mode().equals("prepared")) { sync(); return; }
         boolean living = mode().equals("living");
-        int limit = living ? 1 : mode().equals("binding") ? 1 : 3;
-        if (claimed.size() >= limit) { sync(); return; }
+        int limit = mode().equals("binding") ? 1 : 3;
+        if (claimed.size() >= limit || living && (!bindings.isEmpty() || execution.level().getGameTime() < nextFocusTick)) { sync(); return; }
         for (var target : execution.hostiles(8, 8)) {
             if (execution.actor() instanceof HunterEntity hunter && hunter.getTarget() != target || claimed.contains(target.getUUID())) continue;
-            for (int i = 0; i < script.size(); i++) {
-                if (!script.available(i) || target.position().distanceToSqr(points.get(i)) > 16) continue;
-                if (execution.control(target, living ? "suppress" : "root", execution.step().integer("bind_ticks", 40))) {
+            for (int i = script.size() - 1; i >= 0; i--) {
+                if (!script.expression(i) || !script.available(i) || target.position().distanceToSqr(points.get(i)) > 16) continue;
+                int ticks = execution.step().integer("bind_ticks", 40);
+                if (execution.control(target, living ? "suppress" : "root", ticks)) {
                     script.spend(i); bindings.put(i, target); claimed.add(target.getUUID()); confirmed++;
+                    // Breaking a focus early cannot skip its original duration or recovery gap.
+                    if (living) nextFocusTick = execution.level().getGameTime() + ticks + 20;
                     execution.level().playSound(null, points.get(i).x, points.get(i).y, points.get(i).z,
                             SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, .4f, living ? .7f : 1.2f);
                 }
                 break;
             }
-            if (claimed.size() >= limit) break;
+            if (claimed.size() >= limit || living && !bindings.isEmpty()) break;
         }
         sync();
     }

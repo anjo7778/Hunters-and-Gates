@@ -26,6 +26,12 @@ public final class SealScript {
     public int repairsRemaining() { return repairs; }
     public boolean active(int node) { check(node); return (active & (1 << node)) != 0; }
     public boolean available(int node) { return active(node) && (spent & (1 << node)) == 0; }
+    /** Routers remain prerequisites even when every expression below them is broken. */
+    public boolean expression(int node) {
+        check(node);
+        for (int parent : parents) if (parent == node) return false;
+        return true;
+    }
 
     /** Returns only the nodes newly released, including all dependent descendants. */
     public int breakAnchor(int node) {
@@ -38,7 +44,7 @@ public final class SealScript {
     }
 
     public boolean spend(int node) {
-        if (!available(node)) return false;
+        if (!available(node) || !expression(node)) return false;
         spent |= 1 << node;
         return true;
     }

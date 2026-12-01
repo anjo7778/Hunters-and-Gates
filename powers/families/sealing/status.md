@@ -1,4 +1,4 @@
-# Sealing — implementation status
+# Sealing â€” implementation status
 
 Owner: `forms-support`. Stable family ID: `sealing`.
 
@@ -8,7 +8,7 @@ fusion, balance or performance acceptance. Keep unverified content explicit.
 
 ## Preserved checkpoint row
 
-| Sealing | Binding Sigil; Hex Lock; Sealing Authority | sealing_authority — signature | Passed locally | Passed locally | Pending |
+| Sealing | Binding Sigil; Hex Lock; Sealing Authority | sealing_authority â€” signature | Passed locally | Passed locally | Pending |
 
 ## Lane evidence
 
@@ -16,13 +16,13 @@ Record source SHA, commands, native outcomes, rendered artifact links, counters,
 cleanup/save checks and remaining shared-interface requests here. Do not commit
 runtime worlds, private logs, credentials or third-party mod JARs.
 
-## Forms/support lane intake — 2026-12-01
+## Forms/support lane intake â€” 2026-12-01
 
 Branch `power/forms-support` starts at verified READY `09715a8d83e702d53210b8a11a768352b99ec642`. Family-local asset research now records primary project links, permission decisions and preserved reusable resources. Research remains `in_progress`: no new donor art was imported, no comparative rendering is claimed and the complete moveset/Transcendence is not yet accepted. Native costs, stable skill IDs/names and existing gameplay remain unchanged by this research checkpoint.
 
 ## Dependency-script implementation wave
 
-Four additional native skills are authored: Prepared Script (Intermediate), Layered Binding (Advanced), Interlocking Seal Array (Master) and Living Seal Script (Transcendent). They use one unsaved canonical leased controller with 3/4/6/8 visible ground anchors. Removing an existing supporting block breaks that prerequisite and releases its descendants. No spell modifies terrain. Bindings have finite duration, per-node use and per-cast target budgets; Living Script focuses on one suppression expression. Paid Prepared Script reweaves at most two supported broken nodes without recharging spent expressions or resetting expiry. Failed replacement keeps the existing script. Native target, cost, progression, control cleanup and NPC scheduler owners are reused.
+Four additional native skills are authored: Prepared Script (Intermediate), Layered Binding (Advanced), Interlocking Seal Array (Master) and Living Seal Script (Transcendent). They use one unsaved canonical leased controller with 3/4/6/8 visible ground anchors. Removing an existing supporting block breaks that prerequisite and releases its descendants. No spell modifies terrain. Bindings have finite duration, per-node use and per-cast target budgets; Living Script focuses on one suppression expression at a time, recovers for 20 ticks and admits at most three distinct victims per cast. Only leaf expressions can bind; router nodes remain prerequisites. Paid Prepared Script reweaves at most two supported broken nodes without recharging spent expressions or resetting expiry. Failed replacement keeps the existing script. Native target, cost, progression, control cleanup and NPC scheduler owners are reused.
 
 The family renderer draws synchronized prerequisite edges, glyphs and spent/broken states. This is new original procedural geometry, not a donor model import or a claim of rendered acceptance. The registered native/client probes assert actual controllers, useful control and production drawing. Stable legacy skill definitions remain intact; milestone IDs/counts remain intact with new earned-technique alternatives.
 
@@ -44,3 +44,9 @@ Probe capture SHA-256 values:
 - `probe_sealing_prepared_script_dependency_graph.png`: `06c5b746ee5b7dd7b52719d9e5e43b8d688dca5cc2f6147d5a979d8e58e4f272`
 
 Remaining: four catalogue techniques, complete six-stage playthrough, final Sealing balance/visual polish/crowded performance, applicable integration and the other fourteen expansions. True Authority remains ineligible and the three original native names/IDs remain preserved.
+
+## Attention and prerequisite self-review
+
+Expired or replaced native controls now release their local attention entry using the exact source lease. Living Script can then spend a different leaf after its original suppression duration plus a 20-tick recovery gap; it never re-suppresses a previous victim and admits at most three distinct victims during the unchanged lifetime. Breaking a focus early cannot shorten recovery. Routing anchors cannot act as fallback expressions when leaves are broken. New JVM and real-time native regression coverage is pending execution for this revision.
+
+The preceding exact-head rendered retry at `ae497bf9c4fc0cd67b284779cbf77c9766459cab` passed the unchanged independent verifier (3,285 steps, 407 captures, all firing beams). The earlier failed `7564e06` attempt is preserved separately. The corrected repository suite passed 175 tests with one skip, and the production build passed 202 JVM cases before this algorithm revision. These results do not verify the new changes above or complete the family.

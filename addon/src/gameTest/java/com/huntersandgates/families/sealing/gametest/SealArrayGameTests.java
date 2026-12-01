@@ -109,4 +109,54 @@ public final class SealArrayGameTests {
             PowerCombat.clear(fixture.player); target.discard();
         } helper.succeed();
     }
+    @GameTest(template="formation_arena", setupTicks=4, timeoutTicks=80)
+    public static void intactRoutersCannotBindThroughBrokenLeafExpressions(GameTestHelper helper) {
+        try (var fixture = prepare(helper)) {
+            var target = FamilyTestFixture.enemy(helper); target.setPos(fixture.player.position().add(0, 0, 4));
+            var array = cast(helper, fixture, "sealing_layered_binding");
+            var first = array.support(2); var second = array.support(3);
+            var firstState = helper.getLevel().getBlockState(first); var secondState = helper.getLevel().getBlockState(second);
+            helper.getLevel().setBlockAndUpdate(first, Blocks.AIR.defaultBlockState());
+            helper.getLevel().setBlockAndUpdate(second, Blocks.AIR.defaultBlockState());
+            try { for (int i = 0; i < 5; i++) array.tick(); }
+            finally {
+                helper.getLevel().setBlockAndUpdate(first, firstState);
+                helper.getLevel().setBlockAndUpdate(second, secondState);
+            }
+            helper.assertTrue(!array.isRemoved() && array.activeMask() == 3, "The root and router survive the broken leaf supports");
+            helper.assertTrue(array.confirmedBindings() == 0 && !PowerOperations.controlled(target, "root"),
+                    "Intact routing glyphs cannot bypass broken expression prerequisites");
+            PowerCombat.clear(fixture.player); target.discard();
+        } helper.succeed();
+    }
+    @GameTest(template="formation_arena", setupTicks=4, timeoutTicks=300)
+    public static void livingAttentionReleasesRecoversAndNeverSuppressesTheSameVictimTwice(GameTestHelper helper) {
+        var fixture = prepare(helper);
+        var targets = java.util.stream.IntStream.range(0, 3).mapToObj(i -> {
+            var target = FamilyTestFixture.enemy(helper); target.setPos(fixture.player.position().add(0, 0, 4 + i * .25)); return target;
+        }).toList();
+        var array = cast(helper, fixture, "sealing_living_seal_script");
+        helper.runAfterDelay(30, () -> {
+            helper.assertTrue(array.confirmedBindings() == 1 && targets.stream().filter(t -> PowerOperations.controlled(t, "suppress")).count() == 1,
+                    "Living Script spends only one expression at a time despite three eligible hostiles");
+        });
+        helper.runAfterDelay(75, () -> {
+            helper.assertTrue(array.confirmedBindings() == 1 && targets.stream().noneMatch(t -> PowerOperations.controlled(t, "suppress")),
+                    "The first actual control expires before the network recovery gap ends");
+        });
+        helper.runAfterDelay(110, () -> helper.assertTrue(array.confirmedBindings() == 2
+                && targets.stream().filter(t -> PowerOperations.controlled(t, "suppress")).count() == 1,
+                "Expired focus frees attention for a distinct hostile after recovery"));
+        helper.runAfterDelay(190, () -> helper.assertTrue(array.confirmedBindings() == 3
+                && targets.stream().filter(t -> PowerOperations.controlled(t, "suppress")).count() == 1,
+                "The third distinct hostile uses one remaining leaf expression"));
+        helper.runAfterDelay(260, () -> {
+            try {
+                helper.assertTrue(!array.isRemoved() && array.confirmedBindings() == 3 && Integer.bitCount(array.spentMask()) == 3
+                        && targets.stream().noneMatch(t -> PowerOperations.controlled(t, "suppress")),
+                        "The lifetime budget prevents re-suppressing any previous victim while the original script remains visible");
+                helper.succeed();
+            } finally { PowerCombat.clear(fixture.player); targets.forEach(net.minecraft.world.entity.Entity::discard); fixture.close(); }
+        });
+    }
 }

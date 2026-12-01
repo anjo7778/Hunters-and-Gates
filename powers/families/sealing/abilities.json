@@ -146,7 +146,7 @@
       "family": "sealing",
       "name": "Hunter Living Seal Script",
       "summary": "Living Seal Script \u2014 Sealing",
-      "detail": "An eight-node dependency script focuses on one finite suppression expression. Prepared Script can reweave two broken supported nodes at its own native cost; used nodes never recharge, the root cannot be repaired and the original lease expiry remains fixed.",
+      "detail": "An eight-node dependency script suppresses one hostile at a time, with a 20-tick recovery gap and at most three distinct victims. Only leaf expressions can bind. Prepared Script can reweave two broken supported nodes at its own native cost; used nodes never recharge, the root cannot be repaired and the original lease expiry remains fixed.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 500,

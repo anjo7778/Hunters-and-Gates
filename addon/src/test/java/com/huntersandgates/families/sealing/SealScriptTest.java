@@ -14,6 +14,12 @@ final class SealScriptTest {
     @Test void breakingRootReleasesWholeNetwork() {
         var graph = graph(); assertEquals(63, graph.breakAnchor(0)); assertEquals(0, graph.activeMask()); assertFalse(graph.repair(0));
     }
+    @Test void brokenExpressionsCannotPromoteTheirRouterIntoABinding() {
+        var graph = graph(); graph.breakAnchor(3); graph.breakAnchor(4);
+        assertTrue(graph.active(1)); assertFalse(graph.expression(1)); assertFalse(graph.spend(1));
+        assertFalse(graph.spend(0)); assertTrue(graph.expression(5)); assertTrue(graph.spend(5));
+        assertEquals(1 << 5, graph.spentMask());
+    }
     @Test void repairDoesNotRechargeSpentExpressionsOrDescendants() {
         var graph = graph(); assertTrue(graph.spend(3)); assertFalse(graph.spend(3)); graph.breakAnchor(1);
         assertTrue(graph.repair(1)); assertFalse(graph.active(3)); assertTrue(graph.repair(3));

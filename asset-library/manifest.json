@@ -459,6 +459,38 @@
       "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
       "sha256": "f9a071cfb65f795de1454231cc8dd380ab2501ad2fedb76ea6fde0e5e3e00d5e",
       "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/gate/surface.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/gate/surface.png",
+      "provenance": "Original procedural neutral gate mask created in the V5 visual development track; no third-party artwork.",
+      "source_commit": "5a711dfdc278bba1bcc5bdda1375504e59256994",
+      "sha256": "16896679c22dc7debe242e65fce40f6517e2e6eee919022be1ab1d4ad3766d61",
+      "purpose": "Animated portal interior and rotating energy layer"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/gate/rim.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/gate/rim.png",
+      "provenance": "Original procedural neutral gate mask created in the V5 visual development track; no third-party artwork.",
+      "source_commit": "5a711dfdc278bba1bcc5bdda1375504e59256994",
+      "sha256": "009c346be9b175c74002df9ae3a38172d1f227bd04e66b91e22d284593eabc24",
+      "purpose": "Gate rim and rank indicators"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/gate/warning.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/gate/warning.png",
+      "provenance": "Original procedural neutral gate mask created in the V5 visual development track; no third-party artwork.",
+      "source_commit": "5a711dfdc278bba1bcc5bdda1375504e59256994",
+      "sha256": "76f83b1b3b83f310957c82eda4cd37ad29e60e626e124fbd35856a3e8499a299",
+      "purpose": "Dungeon instability and break warning glyph"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/gate/question.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/gate/question.png",
+      "provenance": "Original procedural neutral gate mask created in the V5 visual development track; no third-party artwork.",
+      "source_commit": "5a711dfdc278bba1bcc5bdda1375504e59256994",
+      "sha256": "a7a0ebf7f38eda72702c4e92b442434b787fd66c4c7a9dec404810cd7af55878",
+      "purpose": "Unknown-state indicator"
     }
   ]
 }

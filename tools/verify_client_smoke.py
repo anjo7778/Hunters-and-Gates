@@ -18,6 +18,8 @@ REQUIRED = {"society_art_original", "society_art_active", "epicfight_art_origina
 
 TOGGLE_FRAMES=("fx_gallery_shader_before_toggle","fx_gallery_shader_disabled","fx_gallery_shader_restored")
 TOGGLE_CHECKS={"snapshot shader toggle fixture state","disable shaders through native Iris API",
+    "snapshot authoritative hunter state before shader toggle","disabled shader retains authoritative hunter state",
+    "restored shader retains authoritative hunter state",
     "verify disabled shader retains world pack order quality and expired effects",
     "restore shaders through native Iris API","verify restored shader retains world pack order quality and expired effects",
     *(name+" screenshot saved" for name in TOGGLE_FRAMES)}

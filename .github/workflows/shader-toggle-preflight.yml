@@ -1,14 +1,30 @@
-name: Shader toggle candidate preflight
+name: Native shader round-trip verification
 on:
   push:
     branches: [development/visual-shader-toggle]
   workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: native-shader-round-trip-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  evidence-contract:
+  shader-toggle:
+    name: Actual shader off/on / ${{ matrix.mode }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        mode: [complementary, photon]
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+      SHADER_MODE: ${{ matrix.mode }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -16,7 +32,33 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
-      - name: Verify shader pin and toggle evidence guards only
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify immutable renderer pins and toggle evidence guards
         run: |
           python -m unittest discover -s tests -p 'test_shader_test_lock.py' -v
           python -m unittest discover -s tests -p 'test_client_evidence.py' -v
+      - name: Prepare isolated renderer test
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/prepare_shader_test.py --mode "$SHADER_MODE"
+      - name: Full native client plus actual Iris off/on transition
+        working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 24m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true "-PshaderSmokeMode=$SHADER_MODE" -PshaderToggleSmoke=true runClientSmoke
+      - name: Require actual off/on, unchanged state and full regression
+        run: python tools/verify_client_smoke.py --shader-mode "$SHADER_MODE" --require-shader-toggle
+      - name: Collect bounded diagnostics
+        if: always()
+        run: python tools/verify_client_smoke.py --shader-mode "$SHADER_MODE" --require-shader-toggle --collect-only
+      - name: Upload isolated shader round-trip evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: hg-shader-toggle-${{ matrix.mode }}-${{ github.sha }}
+          path: addon/build/client-${{ matrix.mode }}-toggle-test-world/client-evidence/
+          if-no-files-found: warn
+          retention-days: 7

@@ -240,3 +240,22 @@ production cosmetic change, not a change to gate state or a relaxed pixel
 gate. New tests retain the existing color and geometry requirements.
 The complete current matrix and the optional off/on round trip still need
 successful native results; no hardware FPS or combined Veil support is claimed.
+
+## Complete fixed shader matrix and dedicated off/on follow-up
+
+Run 46657639613 at be6e10df passed all three independent renderer rows:
+Iris/Sodium shader-off, Complementary Unbound original settings, and Photon
+with the audited SH Skylight-off test profile. Native cast captures, gallery
+checks including the corrected Omega pulse, and resource reload/restoration
+passed. The shader-disabled and shader-active successes refer to those exact
+isolated configurations, not arbitrary driver settings or RTX hardware.
+
+The old shader-toggle branch now follows that successful source. Its push
+workflow explicitly runs the full client in each active shader profile
+with the opt-in off/on round trip enabled. Additional server-side snapshots
+verify the immutable saved Crimson appearance, family, native class/rank,
+System access and all native equipped slots/learned addon powers before,
+during and after the native Iris transition. No transient mana/timing state
+is frozen or restored. All prior actual pipeline/frame/hash and local world,
+pack order, quality and expired cue gates remain mandatory. The dedicated
+round-trip result is pending; the already-passed ordinary matrix is retained.

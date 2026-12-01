@@ -791,6 +791,14 @@ public final class RenderedClientSmoke {
         final java.util.concurrent.atomic.AtomicReference<List<String>> originalPacks=
                 new java.util.concurrent.atomic.AtomicReference<>();
         final int[] startFrame={0};
+        final java.util.concurrent.atomic.AtomicReference<ToggleHunterState> originalHunter=
+                new java.util.concurrent.atomic.AtomicReference<>();
+        serverAction("snapshot authoritative hunter state before shader toggle",p->{
+            var state=toggleHunterState(p);
+            check(state.appearance().equals(SansAppearance.preset("crimson").encode())
+                    &&!state.system(),"Unexpected original hunter fixture state");
+            originalHunter.set(state);
+        });
         action("snapshot shader toggle fixture state",()->{
             check(mc.level!=null&&mc.player!=null&&mc.screen==null,"No active test world");
             check(galleryQuality==VisualQuality.CINEMATIC&&ClientVisualSettings.quality()==galleryQuality,
@@ -816,9 +824,28 @@ public final class RenderedClientSmoke {
         action("disable shaders through native Iris API",()->shaderEnvironment.applyToggle(false));
         screenshot("fx_gallery_shader_disabled",-1);
         action("verify disabled shader retains world pack order quality and expired effects",unchanged);
+        serverAction("disabled shader retains authoritative hunter state",p->
+                check(toggleHunterState(p).equals(originalHunter.get()),"Disabling shaders changed saved hunter state"));
         action("restore shaders through native Iris API",()->shaderEnvironment.applyToggle(true));
         screenshot("fx_gallery_shader_restored",-1);
         action("verify restored shader retains world pack order quality and expired effects",unchanged);
+        serverAction("restored shader retains authoritative hunter state",p->
+                check(toggleHunterState(p).equals(originalHunter.get()),"Restoring shaders changed saved hunter state"));
+    }
+
+    /** Exclude transient mana/timers, which can advance normally during a renderer reload. */
+    private record ToggleHunterState(String family,String hunterClass,String rank,
+                                     String appearance,boolean system,List<String> slots,
+                                     List<String> learned){}
+    private static ToggleHunterState toggleHunterState(ServerPlayer player){
+        var slots=new ArrayList<String>(16);
+        for(int i=1;i<=16;i++)slots.add(NativeHunterAccess.equipped(player,i));
+        var learned=PowerAbilities.all().stream().filter(a->NativeHunterAccess.hasLearned(player,a.name()))
+                .map(a->a.id()).sorted().toList();
+        return new ToggleHunterState(player.getData(PowerProfiles.FAMILY),
+                NativeHunterAccess.hunterClass(player).toString(),NativeHunterAccess.rank(player),
+                AppearanceProfiles.saved(player).encode(),NativeHunterAccess.isSystemPlayer(player),
+                List.copyOf(slots),learned);
     }
 
     /** Vanilla tick-rate command, restricted to this disposable integrated server. */

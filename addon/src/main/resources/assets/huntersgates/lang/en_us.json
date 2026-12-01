@@ -28,5 +28,6 @@
   "block.huntersgates.orichalcum_ore": "Orichalcum Ore",
   "item.huntersgates.raw_orichalcum": "Raw Orichalcum",
   "item.huntersgates.orichalcum_ingot": "Orichalcum Ingot",
-  "item.huntersgates.orichalcum_runeblade": "Orichalcum Runeblade"
+  "item.huntersgates.orichalcum_runeblade": "Orichalcum Runeblade",
+  "entity.huntersgates.orc_warrior": "Orc Warrior"
 }

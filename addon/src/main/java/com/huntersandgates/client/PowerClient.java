@@ -18,6 +18,7 @@ public final class PowerClient {
         event.registerEntityRenderer(PowerEntities.EFFECT.get(),PowerEffectRenderer::new);
         event.registerEntityRenderer(PowerEntities.DECOY.get(),PowerDecoyRenderer::new);
         event.registerEntityRenderer(com.huntersandgates.bestiary.MonsterEntities.GREEN_SLIME.get(), GreenSlimeRigRenderer::new);
+        event.registerEntityRenderer(com.huntersandgates.bestiary.MonsterEntities.ORC_WARRIOR.get(), OrcWarriorPreviewRenderer::new);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(FamilyClientState::tick);
     }
 }

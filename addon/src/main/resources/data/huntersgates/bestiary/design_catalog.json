@@ -371,7 +371,7 @@
       "id": "orc_warrior",
       "name": "Orc Warrior",
       "threat_class": "C",
-      "status": "design_candidate",
+      "status": "prototype_registered",
       "native_equivalent_review": true,
       "encounter_enabled": false,
       "repeatable": true,
@@ -389,7 +389,9 @@
         "combat_design": "melee weapon",
         "loot_candidate": "monster_fang",
         "verification": "source_clip_names_checked_runtime_unverified"
-      }
+      },
+      "runtime_entity": "huntersgates:orc_warrior",
+      "renderer": "temporary_native_humanoid_preview"
     },
     {
       "id": "orc_archer",

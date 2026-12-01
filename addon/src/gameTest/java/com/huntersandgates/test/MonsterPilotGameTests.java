@@ -40,4 +40,28 @@ public final class MonsterPilotGameTests {
             helper.assertTrue(victim.getHealth()>=before-3, "One bounded damage event");
         });
     }
+    @GameTest(template = "empty", batch = "monster_pilot", timeoutTicks = 65)
+    public static void orcRegistrationAndOneNativeStrike(GameTestHelper helper) {
+        var type=MonsterEntities.ORC_WARRIOR.get();
+        helper.assertTrue(BuiltInRegistries.ENTITY_TYPE.getKey(type).toString().equals("huntersgates:orc_warrior"),"Stable orc ID");
+        for(int x=1;x<=5;x++) for(int z=1;z<=5;z++) helper.setBlock(new BlockPos(x,1,z),Blocks.STONE);
+        var pos=helper.absolutePos(new BlockPos(2,2,2));
+        var orc=type.create(helper.getLevel());
+        var victim=EntityType.COW.create(helper.getLevel());
+        helper.assertTrue(orc!=null && victim!=null,"Create actual native mobs");
+        orc.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
+        victim.setPos(pos.getX()+2.4,pos.getY(),pos.getZ()+.5);
+        victim.setNoAi(true);orc.setPersistenceRequired();
+        helper.getLevel().addFreshEntity(orc);helper.getLevel().addFreshEntity(victim);
+        helper.assertTrue(orc.getAttributeValue(Attributes.MAX_HEALTH)==48,"Native orc health");
+        helper.assertTrue(orc.getAttributeValue(Attributes.ATTACK_DAMAGE)==7,"Native orc damage");
+        helper.assertTrue(orc.attackStartTick()==-1,"Attack state starts empty");
+        float before=victim.getHealth();
+        orc.setTarget(victim);
+        helper.succeedWhen(()->{
+            helper.assertTrue(victim.getHealth()<before,"Actual timed native orc attack");
+            helper.assertTrue(orc.attackStartTick()>=0,"Attack start replicates");
+            helper.assertTrue(victim.getHealth()>=before-7,"One bounded native damage event");
+        });
+    }
 }

@@ -166,7 +166,7 @@ public final class RenderedClientSmoke {
     private int frameNpcWaveAge;
     private int frameNpcWaveLifetime;
     private float frameNpcWaveRadius;
-    private boolean frameCrimsonBlaster,frameCrimsonBone;
+    private boolean frameCrimsonBlaster,frameCrimsonBone,frameFiringBlaster;
     private boolean observedCrimsonEyeCue;
     private int captureAfterFrames;
     private String captureName;
@@ -358,11 +358,24 @@ public final class RenderedClientSmoke {
             check(HunterMana.current(p) < manaBefore, "Survival bone cast did not consume native mana");
             manaBefore = HunterMana.current(p);
         });
-        pressSlot(1, "cooldown repeat input");
-        waitTicks("observe cooldown rejection", 5);
+        // A slow framebuffer capture can exceed the legal 60-tick cooldown.
+        // Use the actual native hotbar handler twice in one server task for
+        // an independent negative fixture. The first cast above still uses
+        // actual client input and a rendered frame.
         serverAction("cooldown repeat does not spend twice", p -> {
-            check(cooldown(p, "bone_barrage"), "Expected native bone cooldown");
-            check(HunterMana.current(p) >= manaBefore, "Cooldown-rejected cast spent mana again");
+            clearConstructs(p);
+            AbilityCooldowns.clear(p, "huntersgates", "bone_barrage");
+            refill(p);
+            double before=HunterMana.current(p);
+            net.solocraft.network.UseSkillMessage.pressAction(p,10,0);
+            check(cooldown(p,"bone_barrage")&&constructs(p)>0&&HunterMana.current(p)<before,
+                    "Native hotbar fixture did not start the first paid cast");
+            double afterFirst=HunterMana.current(p);
+            int firstCount=constructs(p);
+            net.solocraft.network.UseSkillMessage.pressAction(p,10,0);
+            check(cooldown(p,"bone_barrage")&&constructs(p)==firstCount
+                            &&Math.abs(HunterMana.current(p)-afterFirst)<.0001,
+                    "Same-tick cooldown-rejected cast spent mana or created constructs");
         });
         serverAction("prepare zero mana check", p -> {
             clearConstructs(p);
@@ -382,18 +395,27 @@ public final class RenderedClientSmoke {
         waitFor("page two slot synchronizes", () -> ability("gaster_blaster").equals(NativeHunterAccess.equipped(mc.player, 16)));
         pressMapping("native skill page toggle", () -> SololevelingModKeyMappings.USE_SKILL);
         waitFor("second skill page synchronized", () -> clientVars() != null && clientVars().PskillPage == 2);
+        // Software OpenGL can miss a seven-tick beam while reading a prior
+        // screenshot. Slow only the disposable shader fixture's simulation
+        // clock; do not change the ability's actual tick durations or cooldowns.
+        if(shaderEnvironment.usesActiveShaders())
+            serverAction("slow isolated shader fixture for transient captures",p->fixtureTickRate(p,5));
         castWithCapture("gaster_blaster", 8, PowerConstructEntity.BLASTER);
         action("actual blaster eye cue selected from synchronized owner",()->check(observedCrimsonEyeCue,
                 "The real client cast did not resolve the player's Crimson eye cue"));
         action("actual player head layer submits Crimson eye vertices",()->check(NativeEyeLayerSmoke.crimsonBlasterSubmitted(),
                 "No actual native player-head layer eye vertex submission was observed"));
-        action("arm blaster beam capture", () -> {
-            beginCapture("gaster_beam", PowerConstructEntity.BLASTER);
-            captureMinimumAge = 26;
+        // A second real native cast is armed before input, independently of
+        // the first screenshot's readback delay. Require a synchronized firing
+        // construct in the actual capture frame, not an estimated local age.
+        serverAwait("first blaster expires normally",p->constructs(p)==0);
+        waitFor("first blaster eye cue expires",()->ClientEyeCues.current(mc.player)==null);
+        serverAction("prepare independent blaster firing capture",p->{
+            AbilityCooldowns.clear(p,"huntersgates","gaster_blaster");
+            refill(p);
         });
-        waitFor("blaster firing frame captured", () -> screenshots.containsKey("gaster_beam"));
-        waitTicks("blaster charge and beam render interval", 32);
-        serverAction("blaster expires normally", p -> check(constructs(p) == 0, "Blaster outlived its bounded cast"));
+        castWithCapture("gaster_blaster",8,PowerConstructEntity.BLASTER,"gaster_beam");
+        serverAwait("blaster expires normally",p->constructs(p)==0);
         waitFor("expired cast removes player eye cue",()->ClientEyeCues.current(mc.player)==null);
         pressMapping("return to first skill page", () -> SololevelingModKeyMappings.USE_SKILL);
         waitFor("first skill page synchronized", () -> clientVars() != null && clientVars().PskillPage == 1);
@@ -414,6 +436,8 @@ public final class RenderedClientSmoke {
             return false;
         });
         screenshot("shortcut", -1);
+        if(shaderEnvironment.usesActiveShaders())
+            serverAction("restore normal isolated simulation rate",p->fixtureTickRate(p,20));
 
         prepareFamily(PowerFamily.LIGHTNING);
         castWithCapture("lightning_mantle", 1, -1);
@@ -554,6 +578,7 @@ public final class RenderedClientSmoke {
             var late=(Map<?,?>)screenshots.get("fx_animation_late");
             check(!early.get("sha256").equals(late.get("sha256")), "Animation samples are identical");
         });
+        if(ShaderSmokeEnvironment.toggleRequested())planShaderToggle();
         action("restore local visual quality and clear gallery", () -> {
             galleryQuality = null;
             animationGalleryProgress=-1;
@@ -1125,6 +1150,55 @@ public final class RenderedClientSmoke {
         waitFor(name + " native screen captured", () -> screenshots.containsKey(name));
     }
 
+    /** Additional, explicitly opt-in round trip before the city fixtures are built. */
+    private void planShaderToggle(){
+        // A stable gallery already proven to submit the expected core/glow
+        // geometry. The exact same view/quality is retained across all three frames.
+        final net.minecraft.client.multiplayer.ClientLevel[] originalLevel={null};
+        final UUID[] originalPlayer={null};
+        final java.util.concurrent.atomic.AtomicReference<List<String>> originalPacks=
+                new java.util.concurrent.atomic.AtomicReference<>();
+        final int[] startFrame={0};
+        action("snapshot shader toggle fixture state",()->{
+            check(mc.level!=null&&mc.player!=null&&mc.screen==null,"No active test world");
+            check(galleryQuality==VisualQuality.CINEMATIC&&ClientVisualSettings.quality()==galleryQuality,
+                    "Unexpected toggle fixture quality");
+            check(ClientEyeCues.current(mc.player)==null,"Stale eye cue before toggle");
+            originalLevel[0]=mc.level;
+            originalPlayer[0]=mc.player.getUUID();
+            originalPacks.set(List.copyOf(mc.getResourcePackRepository().getSelectedIds()));
+            startFrame[0]=worldFrames;
+            animationGalleryProgress=-1;
+        });
+        Runnable unchanged=()->{
+            check(mc.level==originalLevel[0]&&mc.player!=null&&mc.player.getUUID().equals(originalPlayer[0]),
+                    "Shader toggle replaced the active world or player");
+            check(List.copyOf(mc.getResourcePackRepository().getSelectedIds()).equals(originalPacks.get()),
+                    "Shader toggle changed selected resource packs or order");
+            check(ClientVisualSettings.quality()==VisualQuality.CINEMATIC&&galleryQuality==VisualQuality.CINEMATIC,
+                    "Shader toggle changed local effect quality");
+            check(ClientEyeCues.current(mc.player)==null,"Shader toggle resurrected an expired eye cue");
+            check(worldFrames>startFrame[0],"No actual world frames rendered");
+        };
+        screenshot("fx_gallery_shader_before_toggle",-1);
+        action("disable shaders through native Iris API",()->shaderEnvironment.applyToggle(false));
+        screenshot("fx_gallery_shader_disabled",-1);
+        action("verify disabled shader retains world pack order quality and expired effects",unchanged);
+        action("restore shaders through native Iris API",()->shaderEnvironment.applyToggle(true));
+        screenshot("fx_gallery_shader_restored",-1);
+        action("verify restored shader retains world pack order quality and expired effects",unchanged);
+    }
+
+    /** Vanilla tick-rate command, restricted to this disposable integrated server. */
+    private static void fixtureTickRate(ServerPlayer p,int rate){
+        check(rate==5||rate==20,"Invalid disposable fixture tick rate");
+        try{
+            int result=p.server.getCommands().getDispatcher().execute("tick rate "+rate,
+                    p.createCommandSourceStack().withPermission(4).withSuppressedOutput());
+            check(result>0,"Native tick-rate command failed");
+        }catch(Exception error){throw new IllegalStateException("Cannot set disposable fixture tick rate",error);}
+    }
+
     private void prepareFamily(PowerFamily family) {
         serverAction("prepare " + family.id() + " fixture", p -> {
             clearConstructs(p);
@@ -1426,7 +1500,7 @@ public final class RenderedClientSmoke {
         frameNpcWaveId = null;
         frameNpcWaveAge = frameNpcWaveLifetime = 0;
         frameNpcWaveRadius = 0;
-        frameCrimsonBlaster=false;frameCrimsonBone=false;
+        frameCrimsonBlaster=false;frameCrimsonBone=false;frameFiringBlaster=false;
         for (var entity : mc.level.entitiesForRendering()) {
             if(captureSource!=null&&event.getFrustum().isVisible(entity.getBoundingBox())){
                 var skill=PowerCatalog.get().abilities().get(captureSource);
@@ -1454,7 +1528,10 @@ public final class RenderedClientSmoke {
                         "Synchronized construct is missing its production renderer");
                 renderKinds.add(construct.kind());
                 if(construct.visualAppearance().equals(SansAppearance.preset("crimson"))){
-                    if(construct.kind()==PowerConstructEntity.BLASTER)frameCrimsonBlaster=true;
+                    if(construct.kind()==PowerConstructEntity.BLASTER){
+                        frameCrimsonBlaster=true;
+                        if(construct.beamLength()>0)frameFiringBlaster=true;
+                    }
                     if(construct.kind()==PowerConstructEntity.BONE)frameCrimsonBone=true;
                 }
                 frameKinds |= 1 << construct.kind();
@@ -1476,12 +1553,28 @@ public final class RenderedClientSmoke {
         }
     }
 
+    /**
+     * Gallery vertices are camera-relative, not player-eye relative. Epic Fight
+     * and shader renderers can change the camera independently of player yaw.
+     * Use the actual camera basis for every fixture; do not rotate player aim.
+     */
+    private record GalleryBasis(Vec3 forward,Vec3 right,Vec3 up){}
+    private GalleryBasis galleryBasis(){
+        var camera=mc.gameRenderer.getMainCamera();
+        var look=camera.getLookVector();
+        var upVector=camera.getUpVector();
+        Vec3 forward=new Vec3(look.x(),look.y(),look.z()).normalize();
+        Vec3 up=new Vec3(upVector.x(),upVector.y(),upVector.z()).normalize();
+        Vec3 right=forward.cross(up).normalize();
+        check(forward.lengthSqr()>.9&&right.lengthSqr()>.9&&up.lengthSqr()>.9,
+                "Invalid actual camera basis");
+        return new GalleryBasis(forward,right,up);
+    }
+
     /** Test-only fixture: exercises production geometry in a real 3D framebuffer, never a cast. */
     private void renderEffectGallery(RenderLevelStageEvent event) {
-        Vec3 forward = mc.player.getLookAngle().normalize();
-        Vec3 right = forward.cross(new Vec3(0,1,0)).normalize();
-        if (right.lengthSqr() < .5) right = new Vec3(1,0,0);
-        Vec3 up = right.cross(forward).normalize();
+        var basis=galleryBasis();
+        Vec3 forward=basis.forward(),right=basis.right(),up=basis.up();
         Vec3 center = forward.scale(3.3);
         Vec3 startRed = center.add(right.scale(-1.1)).add(up.scale(.4));
         Vec3 endRed = center.add(right.scale(1.1)).add(up.scale(.4)).add(forward.scale(.2));
@@ -1533,10 +1626,8 @@ public final class RenderedClientSmoke {
 
     /** Test-only world-space gate fixture; no actual gates or gameplay state are created. */
     private void renderGateGallery(RenderLevelStageEvent event){
-        Vec3 forward=mc.player.getLookAngle().normalize();
-        Vec3 right=forward.cross(new Vec3(0,1,0)).normalize();
-        if(right.lengthSqr()<.5)right=new Vec3(1,0,0);
-        Vec3 up=right.cross(forward).normalize();
+        var basis=galleryBasis();
+        Vec3 forward=basis.forward(),right=basis.right(),up=basis.up();
         Vec3 center=forward.scale(4.0);
         var quality=gateGallery==0||gateGallery==4?VisualQuality.HIGH:
                 gateGallery==3?VisualQuality.CINEMATIC:VisualQuality.LOW;
@@ -1571,10 +1662,8 @@ public final class RenderedClientSmoke {
 
     /** Isolated display of explicit local ornament masks; not equipped item gameplay. */
     private void renderEquipmentGallery(RenderLevelStageEvent event){
-        Vec3 forward=mc.player.getLookAngle().normalize();
-        Vec3 right=forward.cross(new Vec3(0,1,0)).normalize();
-        if(right.lengthSqr()<.5)right=new Vec3(1,0,0);
-        Vec3 up=right.cross(forward).normalize();
+        var basis=galleryBasis();
+        Vec3 forward=basis.forward(),right=basis.right(),up=basis.up();
         Vec3 center=forward.scale(3.3);
         if(equipmentGallery==2){renderEquipmentUvSweep(event,forward,right,up,center);return;}
         var quality=equipmentGallery==0?VisualQuality.LOW:VisualQuality.CINEMATIC;
@@ -1667,6 +1756,7 @@ public final class RenderedClientSmoke {
         if (captureKind == KINETIC_EFFECT_CAPTURE && (!captureViewApplied || frameNpcWaveId == null
                 || frameNpcWaveAge < 2 || frameNpcWaveAge >= Math.min(9, frameNpcWaveLifetime))) return;
         if (captureName.equals("gaster_blaster")&&(!observedCrimsonEyeCue||!NativeEyeLayerSmoke.crimsonBlasterSubmitted()))return;
+        if (captureName.equals("gaster_beam")&&!frameFiringBlaster)return;
         try {
             Files.createDirectories(output);
             String name = captureName;
@@ -1703,21 +1793,29 @@ public final class RenderedClientSmoke {
                     passed.add("actual "+name+" synchronized Crimson palette");
                 }
                 if (name.startsWith("fx_gallery_")) {
+                    // Keep the exact failed framebuffer, not only a stack trace.
+                    // This is especially important for shader tone mapping and
+                    // late-stage buffer compatibility investigations.
+                    image.writeToFile(output.resolve("diagnostic-"+name+".png"));
                     check(galleryCounts != null && galleryCounts.core()==4
                                     && galleryCounts.total()==2*galleryQuality.beamQuads(),
                             "Shared renderer did not submit the mandatory cores and expected quality layers");
                     int redPixels=0,cyanPixels=0;
+                    int[] redByBand=new int[3],cyanByBand=new int[3];
                     for(int y=image.getHeight()/5;y<image.getHeight()*4/5;y+=2)
                         for(int x=image.getWidth()/5;x<image.getWidth()*4/5;x+=2) {
                             int rgba=image.getPixelRGBA(x,y);
                             int r=rgba&255,g=rgba>>8&255,b=rgba>>16&255;
-                            if(r>160 && r>g+55 && r>b+55)redPixels++;
-                            if(b>140 && g>110 && r+45<b && r+45<g)cyanPixels++;
+                            int band=Math.min(2,3*y/image.getHeight());
+                            if(r>160 && r>g+55 && r>b+55){redPixels++;redByBand[band]++;}
+                            if(b>140 && g>110 && r+45<b && r+45<g){cyanPixels++;cyanByBand[band]++;}
                         }
+                    LOG.info("Effect gallery {}: {} quads, red pixels {} bands {}, cyan pixels {} bands {}, camera {}",
+                            galleryQuality,galleryCounts.total(),redPixels,java.util.Arrays.toString(redByBand),
+                            cyanPixels,java.util.Arrays.toString(cyanByBand),galleryBasis());
                     check(redPixels>20 && cyanPixels>20,
                             "Effect gallery missing red/cyan pixels: red="+redPixels+" cyan="+cyanPixels);
-                    LOG.info("Effect gallery {}: {} quads, red pixels {}, cyan pixels {}",
-                            galleryQuality,galleryCounts.total(),redPixels,cyanPixels);
+                    Files.deleteIfExists(output.resolve("diagnostic-"+name+".png"));
                 }
                 if(name.startsWith("fx_animation_")) {
                     check(animationGalleryProgress>=0 && animationGalleryQuads==17,
@@ -1951,6 +2049,7 @@ public final class RenderedClientSmoke {
             }
             evidence.put("shader_environment",shaderEnvironment.environment());
             evidence.put("shader_checkpoints",shaderEnvironment.checkpoints());
+            evidence.put("shader_toggle_checkpoints",shaderEnvironment.toggleCheckpoints());
             evidence.put("compatibility_mods",Map.of("epicfight",net.neoforged.fml.ModList.get().isLoaded("epicfight"),"wom",net.neoforged.fml.ModList.get().isLoaded("wom")));
             // Keep the two independent eye-render gates in the failure receipt.
             // A timed-out screenshot alone cannot distinguish absent cue data

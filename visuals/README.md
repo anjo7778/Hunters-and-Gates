@@ -581,3 +581,10 @@ identity and non-fallback world-pipeline receipts at nine captured frames.
 See [shader compatibility](../docs/SHADER_COMPATIBILITY.md) for the exact
 matrix and limitations. Shader-active runs remain pending; no automatic
 shader installation or colored world lighting is claimed.
+
+Initial shader-active run 46591276228 passed Iris-off; Complementary
+failed a cooldown test after a slow screenshot and Photon fell back at
+its shared-memory limit. The next isolated candidate disambiguates native
+cooldown timing and tests the upstream-recommended Photon SH Skylight-off
+option. Opt-in native shader toggle verification is integrated but remains
+unverified. See the shader compatibility contract for evidence and scope.

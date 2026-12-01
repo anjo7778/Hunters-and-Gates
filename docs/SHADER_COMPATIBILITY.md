@@ -143,3 +143,65 @@ unchanged; Python fixtures explicitly reject wrong identity/hash, fallback,
 inactive world frames and missing receipts. Failed runs retain bounded diagnostic
 artifacts. Active-shader results are pending; runtime toggling, dynamic colored
 illumination and physical RTX 3070 visual/performance acceptance remain separate.
+
+## Opt-in runtime shader toggle round trip
+
+Prepared independently on the `development/visual-shader-toggle` candidate
+branch so the active shader matrix on `development/visuals` can finish
+without cancellation. Run this additional test only after the matching
+shader-active baseline succeeds. The ordinary smoke path remains unchanged
+unless `-PshaderToggleSmoke=true` is explicitly provided; the verifier must
+also be given `--require-shader-toggle`.
+
+```sh
+python tools/prepare_shader_test.py --mode complementary
+cd addon
+./gradlew -PfullPackRuntime=true -PshaderSmokeMode=complementary -PshaderToggleSmoke=true runClientSmoke
+# From the repository root:
+# python tools/verify_client_smoke.py --shader-mode complementary --require-shader-toggle
+```
+
+The opt-in run uses its own `client-complementary-toggle-test-world` directory
+(or `client-photon-toggle-test-world`). It calls the real Iris API on the
+client thread to disable and restore the same selected pack, without
+rewriting shader files. Three ordered comparison screenshots reuse the
+same Cinematic effect gallery and retain its existing geometry and red/cyan
+framebuffer gates. Separate runtime receipts require on/off/on pipeline
+state, the expected loaded/selected pack identity, no fallback, and the
+reviewed archive hash at every comparison frame. Assertions check the same
+world and player identity, selected resource-pack order, local visual
+quality and absence of stale eye cues after each transition. The full
+ordinary regression and subsequent resource restoration checks still run.
+Python fixtures reject absent receipts, failed restoration, wrong pack/hash,
+fallback, stale/unordered images and missing preservation checks.
+
+This is candidate test implementation, not a claim of a successful native
+shader toggle or real dynamic lighting. The first active-shader matrix is
+still pending; no managed profile or production shaders are touched.
+
+## Active matrix failure review and next candidate
+
+Run 46591276228: iris-off passed; Complementary reached gameplay with the
+active pipeline, but the cooldown-repeat check failed after a three-second
+framebuffer capture. Bone Barrage's real cooldown is 60 ticks. The native
+hotbar repeat assertion now calls the actual SLR handler twice in one server
+task in a fresh disposable fixture. It still requires a paid first cast,
+active cooldown, unchanged construct count and no second mana deduction.
+The original real-input first-cast and frame checks remain mandatory. This
+removes the timing ambiguity; it does not assert the old failure was proven
+to be a cooldown expiry or change the production cooldown.
+
+Photon's default shader failed at title: deferred4_a shared memory
+36860/32768. The upstream author recommends disabling SH Skylight for
+this exact error (https://github.com/sixthsurge/photon/issues/357). The next
+CI-only Photon candidate retains the immutable ZIP and verifies that its
+settings contain SH_SKYLIGHT before writing an Iris option sidecar setting
+SH_SKYLIGHT=false. The sidecar is checked at startup/completion/toggle
+frames. Receipts label this profile separately from original settings;
+no shader source, production configuration or hardware limit is modified.
+
+The toggle candidate's Python preflight found a missing legacy diagnostic
+word in the missing-beam screenshot error; that contract is restored.
+Toggle code is included in the visual branch but remains explicitly opt-in
+via the documented Gradle and verifier flags. A normal push reruns the active
+matrix without toggling. No success claim until current runtime evidence.

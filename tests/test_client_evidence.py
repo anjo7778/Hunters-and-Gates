@@ -386,7 +386,8 @@ class ClientEvidenceTests(unittest.TestCase):
                 shader={"mode":mode,"iris_loaded":True,"sodium_loaded":True,"oculus_loaded":False,
                         "iris_version":mods["iris"]["declared_version"],"sodium_version":mods["sodium"]["declared_version"],
                         "shaders_enabled":True,"shader_pack_in_use":True,"runtime_pins_verified":True,
-                        "shader_pack_name":mods[mode]["filename"],"shader_pack_sha256":mods[mode]["sha256"],"fallback":False}
+                        "shader_pack_name":mods[mode]["filename"],"shader_pack_sha256":mods[mode]["sha256"],"fallback":False,
+                        "shader_test_profile":"sh-skylight-off" if mode=="photon" else "original-settings"}
                 self.result["shader_environment"]=dict(shader)
                 receipts={stage:dict(shader) for stage in stages+frames}
                 receipts["title"]["shader_pack_in_use"]=False
@@ -410,6 +411,66 @@ class ClientEvidenceTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,"shader-active checkpoint"):
                     client.verify(self.evidence,"abc123",shader_mode=mode)
                 receipts["frame/shortcut"]=missing
+
+    def test_shader_toggle_requires_independent_ordered_off_on_receipts(self):
+        # Start from genuine verifier-shaped active shader evidence, then add
+        # distinct hashed PNG fixtures for the native round-trip contract.
+        lock=json.loads((client.ROOT/"addon/shader-test.lock.json").read_text())
+        mods={item["role"]:item for item in lock["artifacts"]}
+        mode="complementary"
+        shader={"mode":mode,"iris_loaded":True,"sodium_loaded":True,"oculus_loaded":False,
+                "iris_version":mods["iris"]["declared_version"],"sodium_version":mods["sodium"]["declared_version"],
+                "shaders_enabled":True,"shader_pack_in_use":True,"runtime_pins_verified":True,
+                "shader_pack_name":mods[mode]["filename"],"shader_pack_sha256":mods[mode]["sha256"],"fallback":False,
+                        "shader_test_profile":"sh-skylight-off" if mode=="photon" else "original-settings"}
+        stages=["title","joined","reconnected","packs-active","packs-restored","completed"]
+        stages.extend("frame/"+name for name in ("gaster_blaster","gaster_beam","shortcut","reconnected",
+            "fx_gallery_cinematic","fx_animation_early","gate_gallery_omega_break","city_packs_active","city_packs_restored"))
+        self.result["shader_environment"]=dict(shader)
+        self.result["shader_checkpoints"]={stage:dict(shader) for stage in stages}
+        self.result["checks"]+=["verify actual renderer environment at title","verify actual renderer environment after join",
+                "verify actual renderer environment after reconnect","verify actual renderer environment after resource activation",
+                "verify actual renderer environment after resource restoration","verify actual renderer environment at completion"]
+        self.save()
+        self.assertEqual(client.verify(self.evidence,"abc123",shader_mode=mode)["status"],"passed")
+        with self.assertRaisesRegex(ValueError,"shader toggle screenshot"):
+            client.verify(self.evidence,"abc123",shader_mode=mode,require_shader_toggle=True)
+        self.result["checks"]+=sorted(client.TOGGLE_CHECKS)
+        receipts={}
+        for index,name in enumerate(client.TOGGLE_FRAMES):
+            data=png_fixture_variant() if index==1 else png_fixture()
+            (self.evidence/(name+".png")).write_bytes(data)
+            self.result["screenshots"][name]={"filename":name+".png","width":640,"height":360,
+                    "sampled_colors":120,"sha256":hashlib.sha256(data).hexdigest(),"world_frame":200+index*5}
+            receipt=dict(shader,selected_pack_name=shader["shader_pack_name"])
+            if index==1:receipt.update(shaders_enabled=False,shader_pack_in_use=False,shader_pack_name="(off)")
+            receipts["frame/"+name]=receipt
+        self.result["shader_toggle_checkpoints"]=receipts
+        self.save()
+        self.assertEqual(client.verify(self.evidence,"abc123",shader_mode=mode,require_shader_toggle=True)["status"],"passed")
+        off="frame/"+client.TOGGLE_FRAMES[1]
+        on="frame/"+client.TOGGLE_FRAMES[2]
+        for stage,field,value in ((off,"shader_pack_in_use",True),(off,"selected_pack_name","wrong.zip"),
+                (on,"fallback",True),(on,"shader_pack_sha256","0"*64)):
+            old=receipts[stage][field]
+            receipts[stage][field]=value
+            self.save()
+            with self.assertRaisesRegex(ValueError,"Wrong shader toggle"):
+                client.verify(self.evidence,"abc123",shader_mode=mode,require_shader_toggle=True)
+            receipts[stage][field]=old
+        last=self.result["screenshots"][client.TOGGLE_FRAMES[2]]
+        last["world_frame"]=200
+        self.save()
+        with self.assertRaisesRegex(ValueError,"ordered world frames"):
+            client.verify(self.evidence,"abc123",shader_mode=mode,require_shader_toggle=True)
+        last["world_frame"]=210
+        removed="verify restored shader retains world pack order quality and expired effects"
+        self.result["checks"].remove(removed)
+        self.save()
+        with self.assertRaisesRegex(ValueError,"state-preservation"):
+            client.verify(self.evidence,"abc123",shader_mode=mode,require_shader_toggle=True)
+        with self.assertRaisesRegex(ValueError,"requires an active"):
+            client.verify(self.evidence,"abc123",shader_mode="iris-off",require_shader_toggle=True)
 
     def test_society_material_and_shader_baseline_are_mandatory(self):
         self.result["city_resource_packs"]["protected_computer_images"]=2

@@ -84,3 +84,19 @@ a neutral steel plate without emission, and a sampled weapon arc.
 Native metadata/tooltip integration, actual equipped UV assets, armor and
 accessory hooks, Epic Fight pose sampling, shader and load testing remain
 future work. The fixtures do not establish equipped-item compatibility.
+
+## Native advanced-tooltip provider candidate
+
+The native item stack is now the first actual equipment metadata source.
+For native SwordItem/BowItem/CrossbowItem/TridentItem and ArmorItem subclasses,
+the adapter reads ItemStack.getRarity() rather than inferring from a name,
+texture or enchantment. The advanced tooltip (F3+H) appends a single
+explicitly labeled Native rarity line in the existing rarity palette.
+Normal tooltips, null-player search indexing, other items and native lines
+are untouched. Material and element remain UNKNOWN; the native property
+must not be interpreted as an SLR-specific combat rank or trigger emission.
+The client fixture reads actual ItemStack tooltips through NeoForge's
+ItemTooltipEvent, verifies the custom native rarity component is respected,
+normal/null-player/non-equipment exclusion, and no item mutation.
+The candidate's real runtime test is pending. Actual held-item UV/animation
+hooks and custom SLR material or elemental metadata remain separate.

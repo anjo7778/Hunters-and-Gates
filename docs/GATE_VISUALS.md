@@ -121,3 +121,16 @@ not establish native provider authorization or visibility.
 The fixture is not a live dungeon; native gate mapping,
 visual alignment, human readability, shader compatibility and many-gate frame
 times must still be tested when gameplay integration is ready.
+
+## Native provider ABI candidate
+
+The current main gameplay branch uses GuildGateHelper for entry/identity and
+Hunter Society's GateEntryManager for server-side civic authorization. Those
+entry hooks are not client visual disclosure permissions. The read-only audit
+inspects the exact locked SLR 1.3.3, Dungeon Expansion 0.34.1-beta and Hunter
+Society 1.0.11 JARs after size/SHA-256 validation. Bounded class declarations,
+JVM descriptors and relevant tracked-data/renderer call sites are retained
+in a CI receipt. No arbitrary NBT access, gate mutation, server scan, new
+packets, inferred rank or renderer replacement is installed. The actual
+client-disclosed fields and existing renderer transform must be established
+before enabling a native gate presentation bridge. This audit is pending.

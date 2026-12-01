@@ -561,6 +561,37 @@ public final class RenderedClientSmoke {
         screenshot("equipment_preview_shadow", -1);
         action("close equipment preview", () -> mc.screen.onClose());
         waitFor("equipment preview returns to gameplay", () -> mc.screen==null);
+        action("native advanced tooltips disclose only actual equipment rarity",()->{
+            var weapon=new ItemStack(Items.DIAMOND_SWORD);
+            weapon.set(net.minecraft.core.component.DataComponents.RARITY,net.minecraft.world.item.Rarity.EPIC);
+            var before=weapon.copy();
+            var actual=com.huntersandgates.appearance.NativeEquipmentAppearance.snapshot(weapon);
+            check(actual.kind()==EquipmentAppearance.Kind.WEAPON&&actual.rarity()==EquipmentAppearance.Rarity.EPIC
+                    &&actual.material()==EquipmentAppearance.Material.UNKNOWN
+                    &&actual.element()==EquipmentAppearance.Element.UNKNOWN&&!actual.hasElementalEffect(),
+                    "Native equipment provider guessed material, element or rank");
+            var advanced=weapon.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.EMPTY,mc.player,
+                    net.minecraft.world.item.TooltipFlag.Default.ADVANCED);
+            var normal=weapon.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.EMPTY,mc.player,
+                    net.minecraft.world.item.TooltipFlag.Default.NORMAL);
+            check(advanced.stream().filter(line->line.getString().equals("Native rarity: Epic")).count()==1
+                    &&normal.stream().noneMatch(line->line.getString().startsWith("Native rarity: ")),
+                    "Actual native tooltip event did not respect the advanced-only boundary");
+            check(ItemStack.isSameItemSameComponents(before,weapon)&&before.getCount()==weapon.getCount(),
+                    "Read-only tooltip integration mutated the source item");
+            var armor=com.huntersandgates.appearance.NativeEquipmentAppearance.snapshot(new ItemStack(Items.IRON_CHESTPLATE));
+            check(armor.kind()==EquipmentAppearance.Kind.ARMOR&&!armor.hasElementalEffect(),"Native armor not conservatively classified");
+            var nonEquipment=new ItemStack(Items.APPLE);
+            nonEquipment.set(net.minecraft.core.component.DataComponents.RARITY,net.minecraft.world.item.Rarity.EPIC);
+            check(nonEquipment.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.EMPTY,mc.player,
+                    net.minecraft.world.item.TooltipFlag.Default.ADVANCED).stream()
+                    .noneMatch(line->line.getString().startsWith("Native rarity: ")),
+                    "Non-equipment received a fabricated equipment tooltip");
+            check(weapon.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.EMPTY,null,
+                    net.minecraft.world.item.TooltipFlag.Default.ADVANCED).stream()
+                    .noneMatch(line->line.getString().startsWith("Native rarity: ")),
+                    "Tooltip search indexing exposed client-only decoration");
+        });
         serverAction("prepare actual city block fixture", p -> {
             clearTargets(p);
             var level=p.serverLevel();

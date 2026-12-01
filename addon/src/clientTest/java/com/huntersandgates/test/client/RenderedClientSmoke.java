@@ -830,6 +830,25 @@ public final class RenderedClientSmoke {
         action("open live world mastery choices", () -> clickWidget("Restricted"));
         action("choose balanced NPC mastery through native control", () -> clickWidget("Balanced"));
         screenCapture("settings_mastery");
+        action("switch settings to desktop GUI scale without changing the draft", () -> {
+            var before = settingsScreen().draft();
+            mc.options.guiScale().set(1);
+            mc.resizeDisplay();
+            check(settingsScreen().hasDesktopInspector() && settingsScreen().usesDenseRows()
+                    && settingsScreen().draft().equals(before), "Desktop layout lost its inspector, compact rows or draft");
+        });
+        action("select Sans in the desktop inspector", () -> {
+            editWidget("Find family or category").setValue("Sans");
+            check(settingsScreen().selectedFamily().equals("sans"), "Desktop inspector is not bound to Sans");
+            editWidget("Find family or category").setValue("");
+        });
+        screenCapture("settings_mastery_wide");
+        action("restore ordinary GUI scale and preserve pending settings", () -> {
+            var before = settingsScreen().draft();
+            mc.options.guiScale().set(2);
+            mc.resizeDisplay();
+            check(settingsScreen().draft().equals(before), "GUI scaling changed the settings draft");
+        });
         action("owner applies world settings through actual payload", () -> clickWidget("Apply changes"));
         waitFor("owner settings apply is acknowledged", () -> !settingsScreen().pending()
                 && settingsScreen().resultStatus().equals("applied")
@@ -1596,6 +1615,10 @@ public final class RenderedClientSmoke {
                         capture.put("page", screen.page().name());
                         capture.put("creation", screen.isCreationDraft());
                         capture.put("result_status", screen.resultStatus());
+                        capture.put("gui_width", screen.width);
+                        capture.put("gui_height", screen.height);
+                        capture.put("desktop_inspector", screen.hasDesktopInspector());
+                        capture.put("dense_rows", screen.usesDenseRows());
                     } else if (mc.screen instanceof CountryScreen screen) {
                         capture.put("screen", "huntersgates_countries");
                         capture.put("page", screen.isCreationDraft() ? "CREATION" : screen.page().name());

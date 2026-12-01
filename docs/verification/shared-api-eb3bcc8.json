@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "purpose": "Post-READY paid native preparation and read-only motion arbitration acceptance",
+  "immutable_ready_source": "09715a8d83e702d53210b8a11a768352b99ec642",
+  "api_source": "eb3bcc82dc226e1ca08dc924ee83a7847f151ec9",
+  "base_acceptance": {
+    "jvm_tests": 194,
+    "native_tests": 407,
+    "absent_society_native_tests": 208,
+    "failures": 0,
+    "errors": 0,
+    "families": 74,
+    "abilities": 277,
+    "generated_drift": false
+  },
+  "independent_provider_acceptance": {
+    "fixture": "tools/fixtures/family_extension",
+    "authored_source": "e17571382a14dd52092b0543acaf2c0614ea44e8",
+    "derived_tested_source": "e5136221d39a5768f7e5868d8342f000b61a102c",
+    "git_tree": "73cdf98ed14b4202da16f60c3d823208307ee6c3",
+    "addon_tree": "3b370a617dd3131318c830101dc98fc56ebd0c4e",
+    "catalogue_sha256": "ce05cf179ce99a3ee3f1aee9918ba5e9de3712280cdb4026fd83d88410a3409e",
+    "native_tests": 410,
+    "absent_society_native_tests": 211,
+    "failures": 0,
+    "errors": 0,
+    "fresh_xml_checked": true,
+    "process_exit_codes": [0, 0],
+    "generic_player_paid_prerequisite_passed": true,
+    "generic_managed_npc_paid_prerequisite_passed": true,
+    "absent_society_player_prerequisite_passed": true,
+    "rendered_sources_match_previous_proof": true,
+    "rendered_client_rerun": false,
+    "synthetic_fixture_is_production_family_content": false
+  },
+  "hosted_follow_up": {
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46686314862",
+    "source": "eb3bcc82dc226e1ca08dc924ee83a7847f151ec9",
+    "build_and_test_job": "success",
+    "rendered_job_at_attestation": "in_progress"
+  },
+  "limits": [
+    "This receipt does not certify full family, Authority, fusion or release readiness.",
+    "The local full Python rerun was stopped; the hosted complete repository regression step passed.",
+    "No production ability definitions, asset bytes, save schemas or release pins changed.",
+    "The immutable READY branch and tag were not moved."
+  ]
+}

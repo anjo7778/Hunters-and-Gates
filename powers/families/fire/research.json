@@ -1,12 +1,89 @@
 {
   "schema": 1,
   "family": "fire",
-  "status": "pending",
+  "status": "in_progress",
   "gaps": [
-    "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-    "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+    "Preserve existing columns, ash, warm-up, safe corridor and finite ward visuals. Crowded Fire workload, all mastery transitions and full NPC tactics still need acceptance.",
+    "No new art or audio imported. Additional permitted mod candidates and online comparisons may still be needed for the missing components.",
+    "Actual family-specific rendered comparisons, timings, sound audition, player/NPC parity, crowded workload and exact-source capture hashes remain pending."
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "irons_spells",
+      "source_type": "minecraft_mod",
+      "source_url": "https://github.com/iron431/Irons-Spells-n-Spellbooks/tree/3d6165c75f374e2924016201699f4aa1f573baea",
+      "author": "iron431",
+      "source_version": "3d6165c75f374e2924016201699f4aa1f573baea",
+      "source_files": [
+        "src/main/resources/assets/irons_spellbooks/sounds/fire_breath_loop.ogg",
+        "src/main/resources/assets/irons_spellbooks/sounds/fire_impact.ogg"
+      ],
+      "license": "All Rights Reserved",
+      "license_verified": false,
+      "license_evidence": [
+        "https://github.com/iron431/Irons-Spells-n-Spellbooks/blob/3d6165c75f374e2924016201699f4aa1f573baea/LICENSE.md"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "The pinned root license prohibits reusing mod art; no art or audio imported.",
+      "comparison": {
+        "online_vs_mod": "Official source tree and permission record inspected before considering online art. No donor texture/model/audio quality or audition claim is made from filenames.",
+        "visible_improvement": "",
+        "technical_suitability": "The listed components match parts of this family, but permission is not cleared for importing them. No donor runtime or gameplay dependency is proposed."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kenney_existing_components",
+      "source_type": "online_library",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "author": "Kenney",
+      "source_version": "Existing reviewed Particle Pack; canonical original and derived hashes retained in asset manifest",
+      "source_files": [
+        "PNG (Transparent)/flame_01.png",
+        "PNG (Transparent)/smoke_07.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://kenney.nl/assets/particle-pack"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:kenney/flame_01",
+        "assets:kenney/smoke_07"
+      ],
+      "reason": "Reuse already approved supporting sprites only. This does not finish the family geometry, animations or sounds.",
+      "comparison": {
+        "online_vs_mod": "The matching donor above was excluded or unresolved. Preserve already reviewed library sprites while pursuing family-specific geometry. No claim of superior visual quality over a permission-cleared mod candidate.",
+        "visible_improvement": "No new online asset chosen over a suitable permitted mod; this is reuse of existing bytes.",
+        "technical_suitability": "Existing renderer-ready transparent sprites, verified against canonical SHA-256; use bounded emitters as accents, not as the complete family presentation."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "existing_fire_atlas",
+      "source_type": "native",
+      "source_url": "https://www.minecraft.net/en-us/about-minecraft",
+      "author": "Mojang",
+      "source_version": "Minecraft 1.21.1 runtime reference preserved from Fire checkpoint aab5133",
+      "source_files": [
+        "minecraft:block/fire_0"
+      ],
+      "license": null,
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "native_reference",
+      "asset_refs": [],
+      "reason": "Preserve the working animated Fire atlas lookup in the family renderer; no Minecraft art copied or redistributed.",
+      "comparison": {
+        "online_vs_mod": "Existing approved native runtime reference takes precedence over replacing completed Fire work.",
+        "visible_improvement": "",
+        "technical_suitability": "Atlas UV animation is already integrated in PowerFieldRenderer; rerun source-specific rendered acceptance."
+      },
+      "rendered_artifacts": []
+    }
+  ],
   "existing_asset_refs": [
     "assets:kenney/dirt_01",
     "assets:kenney/flame_01",

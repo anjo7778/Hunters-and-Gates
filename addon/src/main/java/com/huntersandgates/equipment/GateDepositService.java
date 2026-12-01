@@ -44,7 +44,7 @@ public final class GateDepositService {
             if(pos==null||!cell(pos).within(origin)||level.isOutsideBuildHeight(pos)
                 ||!level.getWorldBorder().isWithinBounds(pos))
                 return new Result(Status.INVALID_CONTEXT,count,0);
-            if(!neighborsLoaded(level,pos))return new Result(Status.DEFERRED,count,0);
+            if(!cellChunkLoaded(level,pos))return new Result(Status.DEFERRED,count,0);
             if(replaceable(level.getBlockState(pos)))usable.add(cell(pos));
         }
         var planned=GateDepositPlan.plan(level.getSeed(),nativeInstance,nativeThreat,origin,usable);
@@ -66,7 +66,7 @@ public final class GateDepositService {
         int placed=0;
         for(var p:plan){
             var pos=new BlockPos(p.cell().x(),p.cell().y(),p.cell().z());
-            if(neighborsLoaded(level,pos)&&replaceable(level.getBlockState(pos))
+            if(cellChunkLoaded(level,pos)&&replaceable(level.getBlockState(pos))
                 &&level.setBlock(pos,states.get(p.metal()),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE))
                 placed++;
         }
@@ -79,11 +79,13 @@ public final class GateDepositService {
         return state.is(Blocks.STONE)||state.is(Blocks.DEEPSLATE)||state.is(Blocks.TUFF)
             ||state.is(Blocks.ANDESITE);
     }
-    private static boolean neighborsLoaded(ServerLevel level,BlockPos p){
-        int x=p.getX()>>4,z=p.getZ()>>4;
-        for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)
-            if(level.getChunkSource().getChunkNow(x+dx,z+dz)==null)return false;
-        return true;
+    private static boolean cellChunkLoaded(ServerLevel level,BlockPos p){
+        // Native generation prepares the authored room, not a 3x3 FULL-chunk
+        // neighborhood. Inspect only its already-loaded target chunk. Placement
+        // uses UPDATE_CLIENTS | UPDATE_KNOWN_SHAPE, so it sends the block change
+        // without running neighbor or shape propagation that needs an outer ring.
+        // The entire allocation runs on the server thread and never requests a chunk.
+        return level.getChunkSource().getChunkNow(p.getX()>>4,p.getZ()>>4)!=null;
     }
     private GateDepositService(){}
 }

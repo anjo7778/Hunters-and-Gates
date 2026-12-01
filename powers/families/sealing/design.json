@@ -18,13 +18,13 @@
         "name": "Prepared Script",
         "mastery": "intermediate",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "runtime_implementation_pending_native_rendered_and_full_family_acceptance"
       },
       {
         "name": "Layered Binding",
         "mastery": "advanced",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "runtime_implementation_pending_native_rendered_and_full_family_acceptance"
       },
       {
         "name": "Ward Seal",
@@ -48,13 +48,13 @@
         "name": "Interlocking Seal Array",
         "mastery": "master",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "runtime_implementation_pending_native_rendered_and_full_family_acceptance"
       },
       {
         "name": "Living Seal Script",
         "mastery": "transcendent",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "runtime_implementation_pending_native_rendered_and_full_family_acceptance"
       }
     ],
     "weaknesses_and_limits": "Preparation, visible break points, resistance, range and suppression permit escape; no permanent player imprisonment or editing ownership/progression records.",

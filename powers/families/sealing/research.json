@@ -100,6 +100,28 @@
         "technical_suitability": "Existing shared renderer and texture cache already consume these sprites. No new rig or donor runtime dependency."
       },
       "rendered_artifacts": []
+    },
+    {
+      "id": "dependency_graph_geometry",
+      "source_type": "original",
+      "source_url": null,
+      "author": "Hunters & Gates forms/support lane",
+      "source_version": "power/forms-support from READY 09715a8d83e702d53210b8a11a768352b99ec642",
+      "source_files": [
+        "addon/src/main/java/com/huntersandgates/families/sealing/client/SealArrayRenderer.java"
+      ],
+      "license": "Project-owned procedural renderer; no imported asset",
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "original",
+      "asset_refs": [],
+      "reason": "Reserved donor sigils cannot be imported. Original dependency edges and cracked/spent rune geometry communicate actual server graph state, rather than merely recoloring an existing spell.",
+      "comparison": {
+        "online_vs_mod": "Relevant Jujutsu Craft and Mahou Tsukai candidates are reserved; retain existing approved shared sprites for legacy techniques. No replacement online model selected.",
+        "visible_improvement": "No rendered superiority claim before the actual client pass.",
+        "technical_suitability": "At most eight glyphs and seven graph edges in one production entity renderer; native actor animation remains unchanged."
+      },
+      "rendered_artifacts": []
     }
   ],
   "existing_asset_refs": [

@@ -49,7 +49,8 @@
         "control"
       ],
       "abilities": [
-        "sealing_1"
+        "sealing_1",
+        "sealing_layered_binding"
       ],
       "outcomes": 6,
       "targets": 3,
@@ -70,7 +71,8 @@
         "control"
       ],
       "abilities": [
-        "sealing_2"
+        "sealing_2",
+        "sealing_layered_binding"
       ],
       "outcomes": 8,
       "targets": 4,
@@ -91,7 +93,8 @@
         "control"
       ],
       "abilities": [
-        "sealing_1"
+        "sealing_1",
+        "sealing_interlocking_seal_array"
       ],
       "outcomes": 12,
       "targets": 5,

@@ -71,6 +71,98 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "sealing_prepared_script",
+      "family": "sealing",
+      "name": "Hunter Prepared Script",
+      "summary": "Prepared Script \u2014 Sealing",
+      "detail": "Prepare three visible ground-anchored seal prerequisites. No cast-count mastery. When a living script exists, a paid preparation instead repairs one supported broken node without restoring spent expressions or extending expiry.",
+      "color": "LIGHT_PURPLE",
+      "cost": "LOW",
+      "cooldown_ticks": 120,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sealing:script",
+          "mode": "prepared",
+          "node_count": 3,
+          "range": 12,
+          "duration_ticks": 140,
+          "bind_ticks": 30
+        }
+      ]
+    },
+    {
+      "id": "sealing_layered_binding",
+      "family": "sealing",
+      "name": "Hunter Layered Binding",
+      "summary": "Layered Binding \u2014 Sealing",
+      "detail": "Four interdependent ground anchors bind one eligible hostile once. Breaking its prerequisite terrain releases dependents. Crossing the local boundary releases this source-owned restraint.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sealing:script",
+          "mode": "binding",
+          "node_count": 4,
+          "range": 12,
+          "duration_ticks": 160,
+          "bind_ticks": 40
+        }
+      ]
+    },
+    {
+      "id": "sealing_interlocking_seal_array",
+      "family": "sealing",
+      "name": "Hunter Interlocking Seal Array",
+      "summary": "Interlocking Seal Array \u2014 Sealing",
+      "detail": "Six visible anchors share a maximum of three one-use hostile bindings. Broken supports release their descendant expressions; native allies and occluded targets are excluded.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 300,
+      "tier": "mastery",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sealing:script",
+          "mode": "array",
+          "node_count": 6,
+          "range": 12,
+          "duration_ticks": 220,
+          "bind_ticks": 50
+        }
+      ]
+    },
+    {
+      "id": "sealing_living_seal_script",
+      "family": "sealing",
+      "name": "Hunter Living Seal Script",
+      "summary": "Living Seal Script \u2014 Sealing",
+      "detail": "An eight-node dependency script focuses on one finite suppression expression. Prepared Script can reweave two broken supported nodes at its own native cost; used nodes never recharge, the root cannot be repaired and the original lease expiry remains fixed.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 500,
+      "tier": "transcendence",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "sealing:script",
+          "mode": "living",
+          "node_count": 8,
+          "range": 12,
+          "duration_ticks": 280,
+          "bind_ticks": 60
+        }
+      ]
     }
   ]
 }

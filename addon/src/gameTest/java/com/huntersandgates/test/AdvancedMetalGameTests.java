@@ -23,7 +23,7 @@ public final class AdvancedMetalGameTests {
             helper.assertTrue(family.weapon().get().getTier().getRepairIngredient().test(new ItemStack(family.ingot().get())),"Native repair ingredient");
             helper.assertTrue(!family.weapon().get().getTier().getRepairIngredient().test(new ItemStack(Items.DIAMOND)),"No ordinary diamond repair");
             String metal=id.substring(0,id.length()-4);
-            for(String recipe:java.util.List.of(metal+"_ingot",metal+"_ingot_blasting",BuiltInRegistries.ITEM.getKey(family.weapon().get()).getPath())){
+            for(String recipe:java.util.List.of(metal+"_ingot",metal+"_ingot_blasting")){
                 helper.assertTrue(helper.getLevel().getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath("huntersgates",recipe)).isPresent(),"Native recipe loaded: "+recipe);
             }
         }

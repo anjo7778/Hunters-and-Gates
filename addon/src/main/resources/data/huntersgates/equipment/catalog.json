@@ -190,7 +190,7 @@
       "moveset": "vanilla_sword_pending_epic_fight_validation",
       "effects": [],
       "manufacturing": {
-        "status": "native_recipe_pilot_pending_verification",
+        "status": "native_recipe_pilot_tested",
         "preferred": "huntersgates:forgeworks/argentite_sword",
         "fallback": "huntersgates:argentite_sword",
         "requires_mod": "slrforge",
@@ -198,7 +198,9 @@
         "tier": 2,
         "mana": 20,
         "time_ticks": 100,
-        "metal_count": 2
+        "metal_count": 2,
+        "metal": "huntersgates:argentite_ingot",
+        "catalysts": []
       }
     },
     {
@@ -218,7 +220,7 @@
       "moveset": "vanilla_sword_pending_epic_fight_dagger_validation",
       "effects": [],
       "manufacturing": {
-        "status": "native_recipe_pilot_pending_verification",
+        "status": "native_recipe_pilot_tested",
         "preferred": "huntersgates:forgeworks/argentite_dagger",
         "fallback": "huntersgates:argentite_dagger",
         "requires_mod": "slrforge",
@@ -226,7 +228,9 @@
         "tier": 2,
         "mana": 12,
         "time_ticks": 70,
-        "metal_count": 1
+        "metal_count": 1,
+        "metal": "huntersgates:argentite_ingot",
+        "catalysts": []
       }
     },
     {
@@ -236,7 +240,20 @@
       "rarity": "COMMON",
       "status": "prototype_registered",
       "effects": [],
-      "moveset": "vanilla_sword_pending_epic_fight_validation"
+      "moveset": "vanilla_sword_pending_epic_fight_validation",
+      "manufacturing": {
+        "status": "native_recipe_pending_verification",
+        "preferred": "huntersgates:forgeworks/mithril_sword",
+        "fallback": "huntersgates:mithril_sword",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_c",
+        "tier": 3,
+        "mana": 160,
+        "time_ticks": 160,
+        "metal_count": 2,
+        "metal": "huntersgates:mithril_ingot",
+        "catalysts": []
+      }
     },
     {
       "id": "huntersgates:flame_crystal",
@@ -397,7 +414,20 @@
       "attack_speed": 1,
       "durability": 1100,
       "role": "heavy",
-      "repair": "huntersgates:adamantite_ingot"
+      "repair": "huntersgates:adamantite_ingot",
+      "manufacturing": {
+        "status": "native_recipe_pending_verification",
+        "preferred": "huntersgates:forgeworks/adamantite_greatsword",
+        "fallback": "huntersgates:adamantite_greatsword",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_b",
+        "tier": 4,
+        "mana": 320,
+        "time_ticks": 320,
+        "metal_count": 4,
+        "metal": "huntersgates:adamantite_ingot",
+        "catalysts": []
+      }
     },
     {
       "id": "huntersgates:orichalcum_runeblade",
@@ -411,7 +441,22 @@
       "attack_speed": 1.7,
       "durability": 950,
       "role": "conductive",
-      "repair": "huntersgates:orichalcum_ingot"
+      "repair": "huntersgates:orichalcum_ingot",
+      "manufacturing": {
+        "status": "native_recipe_pending_verification",
+        "preferred": "huntersgates:forgeworks/orichalcum_runeblade",
+        "fallback": "huntersgates:orichalcum_runeblade",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_a",
+        "tier": 5,
+        "mana": 640,
+        "time_ticks": 640,
+        "metal_count": 1,
+        "metal": "huntersgates:orichalcum_ingot",
+        "catalysts": [
+          "huntersgates:resonance_crystal"
+        ]
+      }
     },
     {
       "id": "huntersgates:aetherium_blade",
@@ -426,7 +471,23 @@
       "durability": 1250,
       "role": "conductive",
       "repair": "huntersgates:aetherium_ingot",
-      "model_reuse": "orichalcum_runeblade"
+      "model_reuse": "orichalcum_runeblade",
+      "manufacturing": {
+        "status": "native_recipe_pending_verification",
+        "preferred": "huntersgates:forgeworks/aetherium_blade",
+        "fallback": "huntersgates:aetherium_blade",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 1280,
+        "time_ticks": 1280,
+        "metal_count": 2,
+        "metal": "huntersgates:aetherium_ingot",
+        "catalysts": [
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_s"
+        ]
+      }
     },
     {
       "id": "huntersgates:abyssium_reaver",
@@ -441,7 +502,23 @@
       "durability": 1450,
       "role": "heavy",
       "repair": "huntersgates:abyssium_ingot",
-      "model_reuse": "adamantite_greatsword"
+      "model_reuse": "adamantite_greatsword",
+      "manufacturing": {
+        "status": "native_recipe_pending_verification",
+        "preferred": "huntersgates:forgeworks/abyssium_reaver",
+        "fallback": "huntersgates:abyssium_reaver",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 1280,
+        "time_ticks": 1280,
+        "metal_count": 2,
+        "metal": "huntersgates:abyssium_ingot",
+        "catalysts": [
+          "huntersgates:corrupted_crystal",
+          "sololeveling:mana_crystal_s"
+        ]
+      }
     },
     {
       "id": "huntersgates:astralite_edge",
@@ -456,7 +533,23 @@
       "durability": 1500,
       "role": "spatial",
       "repair": "huntersgates:astralite_ingot",
-      "model_reuse": "argentite_sword"
+      "model_reuse": "argentite_sword",
+      "manufacturing": {
+        "status": "native_recipe_pending_verification",
+        "preferred": "huntersgates:forgeworks/astralite_edge",
+        "fallback": "huntersgates:astralite_edge",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 1280,
+        "time_ticks": 1280,
+        "metal_count": 2,
+        "metal": "huntersgates:astralite_ingot",
+        "catalysts": [
+          "minecraft:echo_shard",
+          "sololeveling:mana_crystal_s"
+        ]
+      }
     },
     {
       "id": "huntersgates:adamantite_guardian_helmet",

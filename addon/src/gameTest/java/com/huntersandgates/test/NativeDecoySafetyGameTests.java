@@ -98,12 +98,13 @@ public final class NativeDecoySafetyGameTests {
             var images=helper.getLevel().getEntitiesOfClass(PowerDecoyEntity.class,owner.player.getBoundingBox().inflate(8),
                     image->image.ownerId().equals(owner.player.getUUID()));
             helper.assertTrue(images.size()==3,"Native image owner admits the original three attackable bodies");
-            var image=images.getFirst();var aim=image.getEyePosition().subtract(attacker.player.getEyePosition());
+            var image=images.stream().min(Comparator.comparingDouble(attacker.player::distanceToSqr)).orElseThrow();
+            var aim=image.getEyePosition().subtract(attacker.player.getEyePosition());
             attacker.player.setYRot((float)Math.toDegrees(Math.atan2(-aim.x,aim.z)));
             attacker.player.setXRot((float)-Math.toDegrees(Math.atan2(aim.y,Math.hypot(aim.x,aim.z))));
             helper.assertTrue(NativeHunterAccess.isValidTarget(attacker.player,image),"The native hostile-image interaction is actually admitted");
             HunterAbilityRegistry.cast(attacker.player,PowerAbilities.byId("soul_manipulation_1").name());
-            helper.assertTrue(!image.isAlive(),"A paid original Soul Tether actually damages the native one-health image");
+            helper.assertTrue(!image.isAlive(),"A paid original Soul Tether damages the actually aimed closest native image; selected="+image.getId()+" remaining="+images.stream().filter(PowerDecoyEntity::isAlive).count());
             var progress=PowerProgression.get(attacker.player).orElseThrow().families().get("soul_manipulation");
             helper.assertTrue(progress.earned()==PowerMastery.BEGINNER&&progress.evidence().isEmpty(),
                     "An actual image hit/kill must not be a useful mastery victim: "+progress);

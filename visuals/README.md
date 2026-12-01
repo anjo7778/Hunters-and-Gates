@@ -19,6 +19,10 @@ a working offline palette preview, not an installed renderer or a new power.
   the instance's resourcepacks folder. The pack introduces new namespaced
   textures only. It does not override vanilla textures, and has no visible
   gameplay effect until the renderer uses them.
+- Run `node visuals/test_preview.cjs` to test the real editor validation logic.
+  The [visuals workflow](../.github/workflows/visuals.yml) validates the pack,
+  checks the editor logic and uploads the installable ZIP and standalone HTML
+  when the run succeeds. This does not launch Minecraft.
 
 ## Ownership / coordination
 

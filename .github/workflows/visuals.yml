@@ -1,0 +1,41 @@
+name: Visual starter validation
+on:
+  push:
+    branches: [development/visuals]
+    paths: ['visuals/**', '.github/workflows/visuals.yml']
+  pull_request:
+    paths: ['visuals/**', '.github/workflows/visuals.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: visuals-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Validate PNGs, profile and preview
+        run: |
+          python visuals/build_pack.py --check
+          node visuals/test_preview.cjs
+      - name: Verify deterministic resource pack
+        run: |
+          python visuals/build_pack.py --output dist/HG-Visual-Starter.zip
+          python visuals/build_pack.py --output /tmp/HG-Visual-Starter.zip
+          cmp dist/HG-Visual-Starter.zip /tmp/HG-Visual-Starter.zip
+          cp visuals/appearance-studio.html dist/
+      - name: Upload testable starter
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: hg-visual-starter
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7

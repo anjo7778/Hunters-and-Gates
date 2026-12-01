@@ -74,14 +74,16 @@ buildings with other mods, or give civilian/transport services physical faciliti
 See [LOST_CITIES_ADAPTER.md](LOST_CITIES_ADAPTER.md) for the reviewed dependency,
 native lifecycle, generation hook and profile limits.
 
-The optional full-pack configuration compiles and passed **353 native GameTests**
-locally. The separate [rendered city workflow](../.github/workflows/city-client.yml)
-must still supply passing evidence for actual creation controls, capital and
-regional building/street blocks, outside-footprint denial, screenshots and
-same-world save/rejoin. That rendered gate is pending because the local display
-could not start. Its one fixed-seed fixture does not replace multiple-seed,
-independent generation-order or terrain-suitability acceptance. This is the first
-Phase 4.1 implementation, not completion of the whole subphase.
+The first optional full-pack CI run and its separate
+[rendered city workflow](../.github/workflows/city-client.yml) passed. The rendered
+fixture exercised actual creation controls, capital and regional building/street
+blocks, outside-footprint denial, screenshots and same-world save/rejoin with
+unchanged sampled block hashes. [PHASE4_CITY_VERIFICATION.md](PHASE4_CITY_VERIFICATION.md)
+identifies the successful source and evidence, the preserved baseline gates and
+the follow-up rerun required after fixture-only accounting/presentation changes.
+This one fixed-seed result does not replace multiple-seed, independent
+generation-order or terrain-suitability acceptance. The implementation remains
+partial Phase 4.1, with the active society pack unchanged.
 
 ## Autonomous simulation and native emergency integration
 

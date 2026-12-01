@@ -345,7 +345,11 @@ def verify(evidence=EVIDENCE, expected=None):
         require(type(geometry.get("capital")) is bool and type(geometry.get("chunk_bounds")) is list
                 and len(geometry["chunk_bounds"]) == 4 and all(type(v) is int for v in geometry["chunk_bounds"])
                 and geometry == expected_geometry, name + " stable identity or approved whole-chunk footprint changed.")
-        candidate_requests += integer(site.get("candidate_requests"), 2, 49, name + ".candidate_requests")
+        site_requests = integer(site.get("candidate_requests"), 2, 49, name + ".candidate_requests")
+        integer(site.get("native_noncity_candidates"), 0, site_requests - 2, name + ".native_noncity_candidates")
+        # Skipped native non-city candidates still consume a FULL request. Two
+        # distinct requests must remain for the actual building and street.
+        candidate_requests += site_requests
         for kind in ("building", "street"):
             sample = _sample(site.get(kind), kind, name + "." + kind)
             require(_inside(sample, geometry), name + " actual block sample is not wholly inside its approved city and country.")

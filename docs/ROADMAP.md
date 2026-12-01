@@ -8,9 +8,10 @@ Expanded Phase 3.1–3.15 is complete within the published alpha acceptance boun
 evidence, artifact and active-pack compatibility. Further Phase 2.5 depth and Phase 4
 physical infrastructure retain their accepted scope.
 The first country-linked Phase 4.1 city adapter is implemented as an optional,
-default-off development integration. Its remaining native rendered-generation
-gate and broader terrain/infrastructure requirements are recorded below; it does
-not change the active `0.5.0-alpha.1` pack.
+default-off development integration. Its first fixed-seed rendered generation
+and save/rejoin run passed; the source-specific evidence and remaining
+terrain/infrastructure requirements are recorded below. It does not change the
+active `0.5.0-alpha.1` pack.
 A published addon tag does not itself change the installed pack pin.
 
 ## Project boundaries
@@ -436,14 +437,17 @@ streets inside eligible city chunks. Those local streets do not establish a
 connected road graph or transport service. The implementation and exact dependency
 boundary are described in [LOST_CITIES_ADAPTER.md](LOST_CITIES_ADAPTER.md).
 
-The full-pack plus optional-city configuration compiles, and its local native
-GameTest run passed **353 tests**. Actual rendered generation, native creation-UI
-selection, capital/regional building and street blocks, an outside-footprint
-sample and real save/rejoin are covered by the separate
-[rendered city workflow](../.github/workflows/city-client.yml). Its successful
-rendered result is still pending; local Xvfb could not open a display socket.
-The fixture targets one fixed-seed world and its rejoin. It does not establish
-independent world generation in reversed exploration order or multiple seeds.
+The first full CI run passed source, native, absence and compatibility gates,
+alongside both the baseline rendered client and the separate
+[rendered city workflow](../.github/workflows/city-client.yml). The city run
+verified actual creation-UI selection, capital/regional building and street
+blocks, an outside-footprint sample, screenshots and real save/rejoin with
+unchanged sampled block hashes. [PHASE4_CITY_VERIFICATION.md](PHASE4_CITY_VERIFICATION.md)
+records the exact successful source, artifact identities, counts and subsequent
+verification status. The later fixture-only native-exclusion accounting and HUD
+presentation changes require a fresh CI run; the first result is not evidence
+for an untested revision. This fixture covers one fixed-seed world and its
+rejoin, not independent generation orders or multiple seeds.
 
 Phase 4.1 remains partial: terrain suitability, foundations, coast/river and
 slope handling, representative native structure conflicts, broader city/style

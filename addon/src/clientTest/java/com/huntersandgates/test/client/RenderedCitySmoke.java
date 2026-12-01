@@ -275,13 +275,19 @@ public final class RenderedCitySmoke {
                 + ", street=" + (probe.street != null));
         ChunkPoint point = probe.candidates.get(probe.next++);
         ChunkAccess chunk = fullChunk(level, point.x(), point.z());
+        check(WorldCityServer.cityFactor(level, point.x(), point.z()) == 1,
+                "The city probe escaped its admitted footprint");
         ILostCityInformation information = information(level);
         // Native API explicitly forbids getChunkInfo during world generation.
         // fullChunk returned FULL before this read-only metadata query.
         ILostChunkInfo nativeChunk = information.getChunkInfo(point.x(), point.z());
-        check(nativeChunk.isCity(), "A generated, admitted city chunk was not a native city: " + point);
-        check(WorldCityServer.cityFactor(level, point.x(), point.z()) == 1,
-                "The city probe escaped its admitted footprint");
+        if (!nativeChunk.isCity()) {
+            // An eligible chunk may still be excluded by native generation.
+            // Keep it inside the same search budget without guessing a reason.
+            probe.nativeNoncityCandidates++;
+            publishSites();
+            return false;
+        }
         check(nativeChunk.getRuinLevel() == -1 && nativeChunk.getExplosions().isEmpty(),
                 "The modern city profile unexpectedly includes native decay");
         int ground = information.getRealHeight(nativeChunk.getCityLevel());
@@ -473,6 +479,7 @@ public final class RenderedCitySmoke {
             Map<String, Object> site = new LinkedHashMap<>();
             site.put("geometry", siteMap(probe.site));
             site.put("candidate_requests", probe.next);
+            site.put("native_noncity_candidates", probe.nativeNoncityCandidates);
             if (probe.building != null) site.put("building", sampleMap(latestSample(probe.building)));
             if (probe.street != null) site.put("street", sampleMap(latestSample(probe.street)));
             published.put(entry.getKey(), Map.copyOf(site));
@@ -596,6 +603,9 @@ public final class RenderedCitySmoke {
             captureName = name; captureGui = gui;
             captureAfterFrame = (gui ? renderedFrames : worldFrames) + (gui ? 3 : 30);
             mc.options.setCameraType(CameraType.FIRST_PERSON);
+            // Keep native quest/chat HUDs from obscuring the generated city.
+            // This changes only the disposable observer's presentation.
+            mc.options.hideGui = !gui;
         });
         waitFor(name + " screenshot saved", () -> screenshots.containsKey(name));
     }
@@ -766,6 +776,7 @@ public final class RenderedCitySmoke {
         final CitySitePlan.Site site;
         final List<ChunkPoint> candidates;
         int next;
+        int nativeNoncityCandidates;
         BlockSample building;
         BlockSample street;
         SiteProbe(CitySitePlan.Site site) {

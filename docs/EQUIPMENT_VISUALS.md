@@ -272,3 +272,18 @@ renderer checkpoints. The original full regression verifier is
 not replaced. The matrix is a candidate until its jobs pass; WoM
 special weapons and the separate Epic Fight skinned armor bridge
 are not included in this test source.
+
+### Dedicated shader receipt label correction
+
+The original equipment matrix produced successful Minecraft receipts
+for Iris-off and Complementary, but its external verifier expected the
+ordinary screenshot helper's completion label for the native Epic Fight
+attack capture. The actual attack loop uses the more specific moving
+vertex submission completion label. The Iris-off artifact (run
+46707594061, artifact 15519486914) recorded passed status, all 117
+checks and 12 screenshots; the only missing generic label was
+`epic_trail_crimson screenshot saved`. Require the actual named
+native attack completion check instead, while retaining every screenshot
+hash, frame, motion, resource, pixel and restoration assertion.
+Report exact missing check names on failure. Rerun the exact corrected
+source; do not relabel the old failed workflow as green.

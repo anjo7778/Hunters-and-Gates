@@ -154,6 +154,15 @@
       "rarity": "UNCOMMON",
       "status": "prototype_registered",
       "effects": []
+    },
+    {
+      "id": "huntersgates:argentite_dagger",
+      "kind": "weapon",
+      "grade": "D",
+      "rarity": "COMMON",
+      "status": "prototype_registered",
+      "moveset": "vanilla_sword_pending_epic_fight_dagger_validation",
+      "effects": []
     }
   ],
   "worldgen_enabled": false,

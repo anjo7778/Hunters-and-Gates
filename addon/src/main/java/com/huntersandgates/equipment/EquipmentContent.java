@@ -43,6 +43,10 @@ public final class EquipmentContent {
         "argentite_sword", () -> new SwordItem(ARGENTITE_TIER,
             new Item.Properties().attributes(SwordItem.createAttributes(ARGENTITE_TIER, 3, -2.4F))));
 
+    public static final DeferredHolder<Item, SwordItem> ARGENTITE_DAGGER = ITEMS.register(
+        "argentite_dagger", () -> new SwordItem(ARGENTITE_TIER,
+            new Item.Properties().attributes(SwordItem.createAttributes(ARGENTITE_TIER, 1, -1.8F))));
+
     public static void register(IEventBus bus) {
         BLOCKS.register(bus);
         ITEMS.register(bus);
@@ -56,7 +60,10 @@ public final class EquipmentContent {
             event.accept(ARGENTITE_INGOT.get());
             event.accept(RESONANCE_CRYSTAL.get());
         }
-        if (event.getTabKey().equals(CreativeModeTabs.COMBAT)) event.accept(ARGENTITE_SWORD.get());
+        if (event.getTabKey().equals(CreativeModeTabs.COMBAT)) {
+            event.accept(ARGENTITE_SWORD.get());
+            event.accept(ARGENTITE_DAGGER.get());
+        }
     }
 
     private EquipmentContent() {}

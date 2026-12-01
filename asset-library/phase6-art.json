@@ -72,6 +72,63 @@
         "Crop source alpha bounds (22,23,105,106)",
         "Trim alpha, resize to fit 28px within 32px transparent canvas, quantize to 32 colors"
       ]
+    },
+    {
+      "id": "phase6/voxel/palette",
+      "source": "Voxel Weapons and Loot",
+      "author": "zaddy99999",
+      "source_path": "Voxel_Weapons_Loot_171_RPG_Items_Icon_Renders/GLB/sword_long.glb#embedded_image_0",
+      "source_archive_sha256": "0a778e544fb5b777f4a0bd1942508f25a7e2c2194f2cee78790adea257c5ef49",
+      "original_sha256": "e0532de1756302b23213db7b6208b67cd5d191823b1943319cd6d3a5e08acb03",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/voxel_palette.png",
+      "sha256": "e0532de1756302b23213db7b6208b67cd5d191823b1943319cd6d3a5e08acb03",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain verbatim source license in addon.",
+      "purpose": "Shared source palette for baked voxel weapons",
+      "modifications": [
+        "Extract embedded PNG without modification"
+      ]
+    },
+    {
+      "id": "phase6/voxel/argentite_sword_model",
+      "source": "Voxel Weapons and Loot",
+      "author": "zaddy99999",
+      "source_path": "Voxel_Weapons_Loot_171_RPG_Items_Icon_Renders/GLB/sword_long.glb",
+      "source_archive_sha256": "0a778e544fb5b777f4a0bd1942508f25a7e2c2194f2cee78790adea257c5ef49",
+      "original_sha256": "0f4a0574129bb8b744dc4ffdbd7085c58f25be4873a20aae15b53dbb324ed504",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_sword.json",
+      "sha256": "493415a2cf8670e6519bfbd50a879e2f46cbeefce2511c12be09ece70ab5982e",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain verbatim source license in addon.",
+      "purpose": "Native baked item model preserving source colored face geometry",
+      "modifications": [
+        "Decode axis-aligned glTF quads at 1/20 source unit",
+        "Uniform scale and grip anchor",
+        "One thin single-face Minecraft element per source quad, palette UV inset",
+        "Provisional native display transforms"
+      ]
+    },
+    {
+      "id": "phase6/voxel/argentite_dagger_model",
+      "source": "Voxel Weapons and Loot",
+      "author": "zaddy99999",
+      "source_path": "Voxel_Weapons_Loot_171_RPG_Items_Icon_Renders/GLB/dagger.glb",
+      "source_archive_sha256": "0a778e544fb5b777f4a0bd1942508f25a7e2c2194f2cee78790adea257c5ef49",
+      "original_sha256": "8e49114bbd4b37461afcb53e822bf9609eba83c27f4ed766eef6badf90755876",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_dagger.json",
+      "sha256": "91c387b8579197c96eb291e79f146ef0390d60bb86dec35b8aedb91f677761ff",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain verbatim source license in addon.",
+      "purpose": "Native baked item model preserving source colored face geometry",
+      "modifications": [
+        "Decode axis-aligned glTF quads at 1/20 source unit",
+        "Uniform scale and grip anchor",
+        "One thin single-face Minecraft element per source quad, palette UV inset",
+        "Provisional native display transforms"
+      ]
     }
   ],
   "generated_definitions": [
@@ -90,12 +147,6 @@
     {
       "path": "addon/src/main/resources/assets/huntersgates/models/item/resonance_crystal.json",
       "sha256": "e47564c5dd0f0af7a731dea434fcdc1128630abbdc84de315b2c5dc9186e9242",
-      "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
-      "purpose": "Registered equipment prototype resource mapping"
-    },
-    {
-      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_sword.json",
-      "sha256": "f6a7fdd28de282999f92e6cd922a38f87ff656f05a4062d1eef6d0065d0fe596",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -119,7 +170,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "a90a5ae51226938f9dc2e6c3610ca61c3dabcd3d71ae7da20eb581538b885db1",
+      "sha256": "87e758cd6ef6b26bc01aa318d5a03818d1538dd7bfb50916e4a7a6e54da23102",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     }

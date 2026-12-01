@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "source_archive_sha256": "0a778e544fb5b777f4a0bd1942508f25a7e2c2194f2cee78790adea257c5ef49",
+  "palette_sha256": "e0532de1756302b23213db7b6208b67cd5d191823b1943319cd6d3a5e08acb03",
+  "format": "Eight biased bytes per face (minXYZ,maxXYZ,normal direction,8x8 atlas tile); subtract 128. Source positions in 1/20 units.",
+  "entries": [
+    {
+      "id": "argentite_sword",
+      "source": "sword_long",
+      "source_sha256": "0f4a0574129bb8b744dc4ffdbd7085c58f25be4873a20aae15b53dbb324ed504",
+      "face_count": 127,
+      "grip": 14,
+      "packed": "dpp9dp6BgYOCgHuChn2BhIKAgYKGg4GEgoZ9goiBgYmCiH2CioGBioKKfYKMgYGJgox9go6BgYqCjn2CkIGBiYKQfYKSgYGKgpJ9gpSBgYmClH2CloGBioKWg4KahYGHgtB9gtaBgYCEgH2EhoGBhISWe4ScfYGEhJaBhJyDgYSEzn2E0IGBgIaafYbOgYGAjpZ9jp6BgYNyln1ynoGAg3qafXrOgYCAfJZ7fJx9gIR8gH18hoGAhHzOfXzQgYCAfJaBfJyDgIR+gHt+hn2AhH6GfX6IgYCJfoh9foqBgIp+in1+jIGAiX6MfX6OgYCKfo59fpCBgIl+kH1+koGAin6SfX6UgYCJfpR9fpaBgIp+0H1+1oGAgH6AgX6Gg4CEfpaDfpiFgId+mIN+moWAhoqafYqegYCDfoZ7goZ9g4R8hn1+hoGDhIKGfYSGgYOEfoaBgoaDg4R2mn16moGDhIaafYqagYOEfpqDgJqFg4aAmoOCmoWDh3yce4ScfYOEfJyBhJyDg4Rynn12noGDg4qefY6egYODes59fM6Bg4CEzn2GzoGDgHzQfX7QgYOAgtB9hNCBg4B+1n2C1oGDgHyAfYSAgYKEfoB7goB9goR+gIGCgIOChHKWfXSWgYKDdJZ9fpaBgoR8lnuEln2ChHyWgYSWg4KEfpaDgpaFgoeCln2MloGChIyWfY6WgYKDcpaBdJ6BhYN0loF8moGFhHSagXaegYWDepqBfM6BhYB8gIF+hoGFhHycgX7OgYWBfM6BftCBhYB+hoGCiIGFiX6IgYKKgYWKfoqBgoyBhYl+jIGCjoGFin6OgYKQgYWJfpCBgpKBhYp+koGClIGFiX6UgYKWgYWKfpyBhJ6BhYF+noGCyoGFgn7KgYLQgYWBftCBgtaBhYCCgIGEhoGFhIKegYTOgYWBgs6BhNCBhYCEloGMmoGFhISagYbOgYWAipqBjp6BhYOMloGOmoGFg3yWg36cg4WEfoCDgoaDhYR+moOEnIOFhIKWg4Sag4WEfpaFgpiFhYd+mIWAmoWFhoCYhYKahYWHfoB7goZ7hIR8lnuEnHuEhHyAfX6GfYSEgoB9hIZ9hIR+hn2CiH2EiX6IfYKKfYSKfop9gox9hIl+jH2Cjn2Ein6OfYKQfYSJfpB9gpJ9hIp+kn2ClH2EiX6UfYKWfYSKcpZ9dJ59hIN0ln18mn2EhISWfYyafYSEjJZ9jp59hIN0mn12nn2Eg3qafXzOfYSAhJp9hs59hICKmn2Mnn2Eg3ycfYSefYSBfJ59fs59hIF+nn2Cyn2EgoKefYTOfYSBfsp9gtB9hIF8zn1+0H2EgILOfYTQfYSAftB9gtZ9hIA="
+    },
+    {
+      "id": "argentite_dagger",
+      "source": "dagger",
+      "source_sha256": "8e49114bbd4b37461afcb53e822bf9609eba83c27f4ed766eef6badf90755876",
+      "face_count": 84,
+      "grip": 11,
+      "packed": "goB8goZ+gYSCgIKChoSBhIKGfoKIgoGJgoh+goqCgYqCin6CjIKBiYKMfoKOgoGKgo5+gpCCgYmCpH6CrIKBgISAfoSGgoGEhJB8hJZ+gYSEkIKEloSBhISUfoSWgoGEhJZ+hKSCgYCIkH6IlIKBg3iQfniUgoCDfJB8fJZ+gIR8gH58hoKAhHyUfnyWhICEfJZ+fKSCgIB8kIJ8lISAhH6AfH6GfoCEfoZ+foiCgIl+iH5+ioKAin6Kfn6MgoCJfox+fo6CgIp+jn5+kIKAiX6kfn6sgoCAfoCCfoaEgIR+hnyChn6DhHyGfn6GgoOEgoZ+hIaCg4R+hoKChoSDhHiUfnqUgoODepR+fJSCg4SElH6GlIKDhIaUfoiUgoODfJZ8hJZ+g4R8loKEloSDhHykfn6kgoOAgqR+hKSCg4B+rH6CrIKDgHyAfoSAgoKEfoB8goB+goR+gIKCgISChHiQfnqQgoKDepB+fpCCgoR8kHyEkH6ChHyQgoSQhIKEgpB+hpCCgoSGkH6IkIKCg3iQgnqUgoWDepCCfJSChYR8gIJ+hoKFhHyWgn6kgoWAfoaCgoiChYl+iIKCioKFin6KgoKMgoWJfoyCgo6ChYp+joKCkIKFiX6WgoKkgoWBfqSCgqyChYCCgIKEhoKFhIKWgoSkgoWAhJCChpSChYSGkIKIlIKFg3yQhISWhIWEfoCEgoaEhYR+gHyChnyEhHyQfISWfISEfIB+foZ+hISCgH6Ehn6EhH6GfoKIfoSJfoh+gop+hIp+in6CjH6EiX6MfoKOfoSKfo5+gpB+hIl4kH56lH6Eg3qQfnyUfoSEhJB+hpR+hISGkH6IlH6Eg3yWfn6kfoSAfpZ+gqR+hIGCln6EpH6EgH6kfoKsfoSA"
+    }
+  ]
+}

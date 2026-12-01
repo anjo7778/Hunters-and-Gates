@@ -48,7 +48,32 @@ real projectile/domain outcomes, actual quiet encounter windows and the native
 save codec. Test setup refills native mana and clears cooldowns between casts;
 it does not prove natural resource balance or a human-paced playthrough.
 
-Acceptance commands and results will be recorded after the exact final source
-has passed the native, absent-dependency and rendered gates. Full Fire acceptance
-remains pending: final balance, crowded Fire workload and fusion integration
-are not established by these tests.
+Verified first-wave source: `a81e822b7d29a9daa248ac2418aef97f4d42c700`.
+[Hosted native and rendered gates](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46679794736)
+passed on that source; the separate repository compatibility workflow also passed.
+
+- `python tools/family_content.py generate --check`: 74 families, 277 abilities;
+  no generated drift. The source-only PR leaves aggregates unstaged.
+- `python -m unittest discover -s tests -q`: 175 tests, one platform skip.
+- `gradlew.bat --no-daemon -PfullPackRuntime=true build`: 196 JVM tests passed.
+- `gradlew.bat --no-daemon -PfullPackRuntime=true runGameTestServer`:
+  399 native tests passed, including the complete six-stage Fire journey.
+- `gradlew.bat --no-daemon -PfullPackRuntime=true -PwithoutSociety=true runGameTestServer`:
+  201 tests passed without the optional native Society dependency.
+- `gradlew.bat --no-daemon -PfullPackRuntime=true runClientSmoke` and
+  `python tools/verify_client_smoke.py`: local 3,216 checks and 399 screenshots;
+  all 277 registered abilities and required production-rendered evidence verified.
+  Local evidence uses the runner's `local` source marker; exact-source hosted
+  acceptance is the run linked above. Catalogue SHA-256:
+  `d5281787b9d8d52150920d919371fbc688b06340286495f9922c46bf37ceb1fe`.
+- `python tools/verify_asset_library.py --jar addon/build/libs/huntersgates-0.6.0-alpha.1.jar`:
+  all 67 asset records and packaged notices passed. No asset bytes changed.
+
+Actual `active_fire_primordial_flame.png` and
+`active_fire_controlled_firestorm.png` captures were visually inspected: the
+existing animated columns, separate sector origins and active native cast are
+preserved. The hosted client artifacts retain the source-specific captures.
+
+Full Fire acceptance remains pending: final balance, crowded Fire workload,
+human-paced resource playthrough, broader NPC tactical acceptance and fusion
+integration are not established by these tests. No release pin is changed.

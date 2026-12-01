@@ -1,0 +1,3 @@
+Hunters & Gates — original civic interface concept artwork
+
+This atlas was produced for this project from the original generated UI concepts approved by the user. It consists of cropped, resized and quantized decorative art, with illustrative text and numbers excluded. No donor mod textures are included. This notice records origin and permission to incorporate the art into this project; it does not assert a separate license grant or ownership of third-party material. See docs/CIVIC_UI_REDESIGN.md for source image hashes.

@@ -1439,6 +1439,18 @@ public final class RenderedClientSmoke {
             evidence.put("shader_environment",shaderEnvironment.environment());
             evidence.put("shader_checkpoints",shaderEnvironment.checkpoints());
             evidence.put("compatibility_mods",Map.of("epicfight",net.neoforged.fml.ModList.get().isLoaded("epicfight"),"wom",net.neoforged.fml.ModList.get().isLoaded("wom")));
+            // Keep the two independent eye-render gates in the failure receipt.
+            // A timed-out screenshot alone cannot distinguish absent cue data
+            // from an alternate renderer that never invokes the eye layer.
+            evidence.put("eye_render_diagnostic",Map.of(
+                    "crimson_blaster_cue_observed",observedCrimsonEyeCue,
+                    "crimson_blaster_vertices_submitted",NativeEyeLayerSmoke.crimsonBlasterSubmitted(),
+                    "camera",mc.options.getCameraType().name(),
+                    "capture_kind",captureKind,"capture_minimum_age",captureMinimumAge,
+                    "frame_construct_age",frameConstructAge,
+                    "capture_view_applied",captureViewApplied,
+                    "local_player_present",mc.player!=null,
+                    "local_eye_visibility_allowed",com.huntersandgates.client.appearance.SansPlayerEyeLayer.canRender(mc.player)));
             evidence.put("observed_render_types", renderKinds.stream().sorted().toList());
             evidence.put("checks", passed);
             evidence.put("screenshots", screenshots);

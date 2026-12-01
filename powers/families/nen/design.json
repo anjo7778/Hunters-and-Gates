@@ -24,7 +24,9 @@
         "name": "Gyo Strike",
         "mastery": "intermediate",
         "role": "offense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_native_and_rendered_verification_pending",
+        "runtime_id": "nen_gyo_strike",
+        "mechanics": "One paid 80-tick next-hit aura augments a real native-valid melee event; no automatic counterattack, parallel aura pool or replacement weapon animation. Native scheduler and weapon combat own NPC contact. Misses and disengagement can waste the commitment."
       },
       {
         "name": "Ken",
@@ -84,7 +86,8 @@
     "registered_ids": [
       "nen_1",
       "nen_2",
-      "nen_authority"
+      "nen_authority",
+      "nen_gyo_strike"
     ],
     "authority_eligible": false,
     "fusion_paths": [],

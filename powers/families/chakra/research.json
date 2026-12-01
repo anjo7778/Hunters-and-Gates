@@ -85,7 +85,28 @@
         "visible_improvement": "Not claimed: actual side-by-side in-game comparison and family rendering are pending.",
         "technical_suitability": "Existing transparent sprites fit the native VFX material path and bounded batching. Distinct family geometry, timing, sound, readability and crowded workload still require implementation and Minecraft captures."
       },
-      "rendered_artifacts": []
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/physical-energy/rendered-3930832/probe_chakra_clone_close.png",
+          "source_commit": "39308323025b2eec507568f87947bade3fc00301",
+          "sha256": "3b8d99d2984050778cff4ac0ee0d7eb8501303af67b9c018082ca5330466217a"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-3930832/probe_chakra_thread_net_close.png",
+          "source_commit": "39308323025b2eec507568f87947bade3fc00301",
+          "sha256": "a9d145b5865f1503ff9173ce13598f4eaed955852f5f331289e965fa2abd67fc"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-3930832/probe_chakra_lattice_close.png",
+          "source_commit": "39308323025b2eec507568f87947bade3fc00301",
+          "sha256": "506d3a625155999e464536a1a3b1d3155b0c539ea3f755d31aaa9075f116062d"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-3930832/probe_chakra_spiral_palm_close.png",
+          "source_commit": "39308323025b2eec507568f87947bade3fc00301",
+          "sha256": "44d71e875b633680ddcac2961c6e33dc38356d57a689e39a2e28e3de49879941"
+        }
+      ]
     },
     {
       "id": "original_chakra_weave",

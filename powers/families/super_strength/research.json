@@ -82,7 +82,13 @@
         "visible_improvement": "Not claimed: actual side-by-side in-game comparison and family rendering are pending.",
         "technical_suitability": "Existing transparent sprites fit the native VFX material path and bounded batching. Distinct family geometry, timing, sound, readability and crowded workload still require implementation and Minecraft captures."
       },
-      "rendered_artifacts": []
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/physical-energy/rendered-3930832/probe_super_strength_ground_grapple_close.png",
+          "source_commit": "39308323025b2eec507568f87947bade3fc00301",
+          "sha256": "689c9b54734e5e1fcbbdb9afbfb2c3653f6319c5162b435e12246a2d45182f3a"
+        }
+      ]
     },
     {
       "id": "original_contact_brace",

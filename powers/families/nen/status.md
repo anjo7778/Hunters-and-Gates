@@ -101,3 +101,29 @@ counts are component evidence; the 12 inherited formation cases are not a
 dedicated workload acceptance for this family. New Chakra/Poison probe frames
 were inspected and are linked through their research records. No complete
 family, physical keyboard/guard or release-promotion claim is made.
+
+## Gyo Strike — native weapon contact component
+
+`nen_gyo_strike` prepares one 80-tick concentrated aura through the existing
+reviewed native `COUNTER` operation. It augments one real native-valid melee
+contact and never attacks automatically. Ordinary player/NPC weapons and
+Epic Fight/Weapons of Miracles animations remain authoritative. Retreat,
+spacing, native guard or waiting out preparation can waste the paid commitment.
+The native MEDIUM cost and 160-tick cooldown are paid once; no secondary aura
+economy or synthetic guard/mastery receipt is added.
+
+Dedicated native tests cover actual player melee consumption and idle expiry;
+the shared matrix covers native player/NPC payment, tactical fallback and
+protected targets. The client probe requests real native attack input and a
+source-owned contact framebuffer. These new checks are pending, not yet a
+rendered verification claim. Existing earned milestone paths remain preserved;
+Gyo does not fabricate a missing typed mastery receipt. Nen's full moveset,
+vow/Transcendence, allocation channels and complete-family acceptance remain
+pending with the shared confirmed-reaction/reversible-channel contracts.
+
+Local component follow-up passes 200 JVM and 445 full native tests, including
+actual native player melee consuming the aura once and idle expiry without
+damage/refund. The absent-Society suite also passes all 245 native cases. All
+twelve earned player milestone paths still pass in both configurations. The
+new real Epic Fight input/framebuffer probe remains pending; the earlier
+443-test hosted cohort does not verify this addition.

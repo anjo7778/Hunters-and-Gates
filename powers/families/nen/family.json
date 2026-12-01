@@ -17,5 +17,6 @@
     "restricted": false,
     "default_availability": "shared",
     "rarity": "rare"
-  }
+  },
+  "client_test_provider": "com.huntersandgates.families.nen.clienttest.NenClientProbe"
 }

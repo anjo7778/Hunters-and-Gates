@@ -83,7 +83,13 @@
         "visible_improvement": "Not claimed: actual side-by-side in-game comparison and family rendering are pending.",
         "technical_suitability": "Existing transparent sprites fit the native VFX material path and bounded batching. Distinct family geometry, timing, sound, readability and crowded workload still require implementation and Minecraft captures."
       },
-      "rendered_artifacts": []
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/physical-energy/rendered-3930832/probe_poison_corrosive_spit_close.png",
+          "source_commit": "39308323025b2eec507568f87947bade3fc00301",
+          "sha256": "4704b87e1eef571fe06adc42522ba840ff7e0e32800022c346b09323ed4ba40b"
+        }
+      ]
     },
     {
       "id": "original_corrosive_glob",

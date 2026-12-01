@@ -129,3 +129,18 @@ remain green. Ground Grapple's native NPC may make ordinary native weapon hits
 while holding contact; the probe validates its real restraint/lease separately
 from the player-only no-free-spell-damage assertion. Exact-source absent-Society
 and rendered checks for this follow-up remain pending its hosted run.
+
+## Contact-frame cohort at d6651ec
+
+Authored `d6651ec7da2cfd3a87cc6e3ed1bfa89f69fa363f` / tested combined `39308323025b2eec507568f87947bade3fc00301` passes
+[all hosted gates](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46714480687):
+200 JVM, 443 full native, 243 absent-Society tests; all twelve lane-specific
+player milestone journeys pass in both XML reports. The rendered client passes
+3,477 checks and captures 435 real frames. Six close production frames across
+Chakra, Poison and Super Strength were inspected and hash-linked through their
+family research records. Native clone/body placement, source-aligned strands,
+palm preparation, corrosive impact and grapple contact are visibly readable.
+The palm close frame shows preparation, not impact. The 12 inherited formation
+diagnostics do not certify new-family crowded acceptance. Source-specific native
+tests prove the associated outcomes separately. This immutable cohort excludes
+later Nen work and probe refinements; full-family acceptance remains pending.

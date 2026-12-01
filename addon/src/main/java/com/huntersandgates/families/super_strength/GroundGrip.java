@@ -16,7 +16,7 @@ public final class GroundGrip extends LeasedFamilyController {
     private static final EntityDataAccessor<Integer> OWNER=SynchedEntityData.defineId(GroundGrip.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> TARGET=SynchedEntityData.defineId(GroundGrip.class,EntityDataSerializers.INT);
     private LivingEntity target;
-    private boolean held;
+    private boolean held,heldOnce;
     private float vitals;
     private DamageSource lastDamage;
     private int hurtStamp;
@@ -62,10 +62,12 @@ public final class GroundGrip extends LeasedFamilyController {
                 ||actor.distanceToSqr(target)>Math.pow(execution.step().number("range",2.6),2)
                 ||!PowerCombat.hasLoadedLineOfSight(actor,target)||held&&!own
                 ||!held&&PowerOperations.externalMotionBlocked(target)) {discard();return;}
-        if(!held){held=execution.control(target,"tether",execution.step().integer("duration_ticks",40)-age);if(!held)discard();}
+        if(!held){held=execution.control(target,"tether",execution.step().integer("duration_ticks",40)-age);heldOnce|=held;if(!held)discard();}
     }
     protected void cleanup(FamilyExecution execution){PowerOperations.releaseControls(execution.actor(),execution.lease());held=false;}
     public boolean holding(){return held;}
+    /** Historical observation of real native control, retained after ordinary severing. */
+    public boolean heldOnce(){return heldOnce;}
     public Entity ownerEntity(){return level().getEntity(entityData.get(OWNER));}
     public Entity targetEntity(){return level().getEntity(entityData.get(TARGET));}
 }

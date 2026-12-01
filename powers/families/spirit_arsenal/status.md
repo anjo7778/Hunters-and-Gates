@@ -63,3 +63,21 @@ full/absent/build/client gates; historical combined receipts do not replace
 those exact-source checks. Native initial funding/nonspawn/old-allocation
 transaction contracts remain shared-owner acceptance dependencies and are not
 certified by these source-cancellation changes.
+
+## Isolated Arsenal runtime receipt
+
+Runtime `cb1fb25a51898c57992b572135e84cd7fbb35596`, including reviewed shared
+checkpoint `c6858840ec0bb154abf3f632bc46f8b8af9c2020`, passes the production
+build, all four Java source sets, 207 JVM tests, 478 full native tests and
+276 without Hunter Society. Generation is 74 families / 289 abilities; all
+67 licensed asset records and seven authored-path ownership checks pass.
+The actual client passes 3,583 checks / 437 captures and the independent verifier.
+Manual review confirms the existing opaque weapon meshes in the 32-node
+Phalanx opening and a real Dominion flight frame. These scenes preserve
+existing appearance; they do not certify new audio, all-angle visual quality,
+multi-owner client performance or a genuine persistence/rejoin cycle.
+
+A test-only successor adds real world-join exact-source removal coverage:
+rejected admission must retain no live/tracked formation, mana debit or native
+cooldown. It also preserves the actor/session and rejects a stale source tick.
+Its full/absent/hosted exact-head gates remain required before integration.

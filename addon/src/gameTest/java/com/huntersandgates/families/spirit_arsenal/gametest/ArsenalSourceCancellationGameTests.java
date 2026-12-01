@@ -23,6 +23,29 @@ public final class ArsenalSourceCancellationGameTests {
     public static void exactArmamentCancellationCannotResumePinning(GameTestHelper h){cancel(h,false);}
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
     public static void ownerArmamentCleanupCannotResumePinning(GameTestHelper h){cancel(h,true);}
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    public static void worldAdmissionCannotRetainAnAlreadyRemovedArmament(GameTestHelper h){
+        try(var f=FamilyTestFixture.formationArena(h,PowerMastery.TRANSCENDENT)){
+            PowerProfiles.assignForTest(f.player,PowerFamily.SPIRIT_ARSENAL);var p=PowerProgression.get(f.player).orElseThrow();var prior=p.families().get("spirit_arsenal");
+            var next=p.progress("spirit_arsenal",prior.preserveLegacy(PowerMastery.TRANSCENDENT,prior.legacyAbilities()));
+            if(!next.equals(p)&&!PowerProgression.updatePlayer(f.player,p.revision(),next))throw new AssertionError("Cannot prepare native Arsenal admission fixture");
+            PowerProfiles.ensureAwakening(f.player);f.state().MP=HunterMana.maximum(f.player);net.solocraft.util.CooldownManager.set(f.player,"mana_refresh",12000);
+            double before=HunterMana.current(f.player);int[] joins={0};
+            var actorLease=PowerEngine.lease(f.player,ID,PowerCatalog.get().abilities().get(ID).steps().getFirst());
+            var removed=new java.util.concurrent.atomic.AtomicReference<PowerArmamentEntity>();
+            java.util.function.Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> stop=event->{
+                if(event.getEntity()instanceof PowerArmamentEntity field&&field.ownedBy(f.player)&&field.sourceAbility().equals(ID)){joins[0]++;removed.set(field);field.discard();}
+            };
+            NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class,stop);
+            try{
+                HunterAbilityRegistry.cast(f.player,PowerAbilities.byId(ID).name());
+                h.assertTrue(joins[0]==1&&removed.get()!=null&&removed.get().isRemoved()&&actorLease.valid(f.player),"A real world-join callback removes only the exact source while its actor/session remains valid");
+                h.assertTrue(PowerCombat.activeConstructs(f.player)==0&&h.getLevel().getEntitiesOfClass(PowerArmamentEntity.class,f.player.getBoundingBox().inflate(32),c->c.ownedBy(f.player)).isEmpty(),"A source removed during admission cannot remain tracked or alive in the native world");
+                h.assertTrue(HunterMana.current(f.player)==before&&!net.solocraft.api.AbilityCooldowns.isOnCooldown(f.player,"huntersgates",ID),"Rejected removed-source admission consumes no native mana or cooldown");
+                removed.get().tick();h.assertTrue(removed.get().hits()==0&&PowerCombat.activeConstructs(f.player)==0,"A stale callback source cannot activate later");
+            }finally{NeoForge.EVENT_BUS.unregister(stop);PowerCombat.clear(f.player);}
+        }h.succeed();
+    }
     private static void cancel(GameTestHelper h,boolean clearOwner){
         try(var f=FamilyTestFixture.formationArena(h,PowerMastery.TRANSCENDENT)){
             PowerProfiles.assignForTest(f.player,PowerFamily.SPIRIT_ARSENAL);var p=PowerProgression.get(f.player).orElseThrow();var prior=p.families().get("spirit_arsenal");

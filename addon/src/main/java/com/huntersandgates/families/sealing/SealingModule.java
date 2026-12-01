@@ -98,7 +98,7 @@ public final class SealingModule implements FamilyModule {
     }
     public static final class CounterHandler implements Handler {
         public Set<String> parameters() { return Set.of("duration_ticks", "range"); }
-        public Limits limits() { return new Limits(0, 1, 20, 12); }
+        public Limits limits() { return new Limits(0, 0, 20, 12); }
         public Set<String> controls() { return Set.of("suppress"); }
         public void validate(PowerCatalog.Step step) {
             if (step.number("duration_ticks", 0) != 20 || step.number("range", 0) != 12)

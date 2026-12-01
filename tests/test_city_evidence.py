@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import verify_city_smoke as city
 from verify_city_terrain_audit import generation_policy_fingerprint
 from test_city_physical_evidence import synthetic_physical_output
+from road_topology_evidence import graph_fingerprint, shortest_route, NATIVE_STREET_FINGERPRINT
 
 
 def png_chunk(kind, data):
@@ -152,6 +153,54 @@ def refresh_terrain_hash(report):
     report["cities"]["rejoin"]["terrain_fingerprint"] = terrain["fingerprint"]
 
 
+def road_fixture(terrain):
+    """A synthetic graph input for the verifier, never a native road generation claim."""
+    graph = {"policy": 1, "seed": 9, "geometryFingerprint": terrain["geometry_fingerprint"],
+             "terrainFingerprint": terrain["fingerprint"], "anchors": [], "nodes": [], "edges": []}
+    for site in terrain["sites"]:
+        country, city = site["country_id"], site["city_id"]
+        x, z = site["center_x"] // 16 * 16 + 8, site["center_z"] // 16 * 16 + 8
+        west, north, east, south = site["chunk_bounds"]
+        coordinates = {"junction": (x, z), "north": (x, north * 16), "east": (east * 16 + 15, z),
+                       "south": (x, south * 16 + 15), "west": (west * 16, z)}
+        anchors = {role: {"point": {"x": point[0], "z": point[1]}, "nativeStreetCandidate": False}
+                   for role, point in coordinates.items()}
+        graph["anchors"].append({"site": {"countryId": country, "cityId": city}, "anchors": anchors})
+        admission = next(row["outcome"] for row in terrain["decisions"] if row["city_id"] == city)
+        for role, anchor in anchors.items():
+            graph["nodes"].append({"id": f"city/{country}/{city}/{role}",
+                "kind": "CITY_JUNCTION" if role == "junction" else "CITY_ENTRANCE", "countryId": country, "cityId": city,
+                "point": anchor["point"], "admission": admission, "nativeStreetCandidate": False})
+        for role in ("north", "east", "south", "west"):
+            graph["edges"].append({"id": "edge/" + hashlib.sha256(f"synthetic/{country}/{city}/{role}".encode()).hexdigest(),
+                "kind": "LOCAL", "from": f"city/{country}/{city}/junction", "to": f"city/{country}/{city}/{role}",
+                "waypoints": [anchors["junction"]["point"], anchors[role]["point"]], "alternative": False, "state": "UNSURVEYED"})
+    first = graph["anchors"][0]["anchors"]["north"]["point"]
+    last = graph["anchors"][1]["anchors"]["south"]["point"]
+    graph["edges"].append({"id": "edge/" + hashlib.sha256(b"synthetic/national").hexdigest(), "kind": "NATIONAL",
+        "from": "city/0/0/north", "to": "city/0/1/south", "waypoints": [first, {"x": last["x"], "z": first["z"]}, last],
+        "alternative": False, "state": "UNSURVEYED"})
+    graph["nodes"].sort(key=lambda row: row["id"])
+    graph["edges"].sort(key=lambda row: row["id"])
+    graph["fingerprint"] = graph_fingerprint(graph)
+    route = shortest_route(graph, "city/0/0/junction", "city/0/1/junction")
+    saved = {"schema": 1, "origin": "NEW_CITY_WORLD", "native_street_fingerprint": NATIVE_STREET_FINGERPRINT, "graph": graph}
+    return {"schema": 1, "scope": "planned_graph_only", "physical_connectivity": "not_tested", "vehicle_driveability": "not_tested",
+        "initial": saved, "reopened": deepcopy(saved), "initial_route": route, "reopened_route": deepcopy(route),
+        "initial_publication": {"before_spawn": True, "new_city_world": True, "created_during_load": True, "anchor_samples": 90},
+        "reopen_publication": {"before_spawn": True, "new_city_world": True, "created_during_load": False, "anchor_samples": 0},
+        "from": {"countryId": 0, "cityId": 0}, "to": {"countryId": 0, "cityId": 1},
+        "new_runtime_objects": True, "checkpoint_unchanged": True, "load_events": 2, "operational_route_available": False,
+        "command_permission_level": 0, "command_count": 2,
+        "commands": ["hunterroads status", "hunterroads route 0 0 0 1"], "command_results": [1, 1], "read_only_commands": True,
+        "status_feedback_received": True, "route_feedback_received": True, "pending_construction_feedback_received": True,
+        "save_rejoin_verified": True,
+        "received_feedback": [f"Road plan {graph['fingerprint'][:12]}: 2 city sites; 2 approved for buildings.",
+            "Connections are planned. Road construction and vehicle travel are pending.",
+            f"Planned route 0:0 -> 0:1: {route['distanceBlocks']} blocks, {len(route['edgeIds'])} sections.",
+            "Terrain surveys, road construction and vehicle travel are pending."]}
+
+
 def report_fixture(image_data, colors):
     fingerprint = "4c0b3523ae6a5aafe7f40e99a6b1535a9f965b7b4523e00ef56e521822de1db3"
     sites = {
@@ -167,6 +216,8 @@ def report_fixture(image_data, colors):
         },
     }
     terrain = terrain_fixture()
+    roads = road_fixture(city.validate_terrain(terrain, 9,
+        {"country_count": 1, "country_size": 1024, "regional_cities": 1}))
     physical = synthetic_physical_output(city.validate_terrain(terrain, 9,
         {"country_count": 1, "country_size": 1024, "regional_cities": 1}),
         reopened_keys={f"{site[kind]['chunk_x']},{site[kind]['chunk_z']}"
@@ -184,6 +235,7 @@ def report_fixture(image_data, colors):
         "human_visual_acceptance": "not_claimed", "generation_order_comparison": "not_run",
         "generation_order_limit": "one world plus same-world save/rejoin; capital can generate during native spawn preparation",
         "vehicle_driveability": "not_tested", "intercity_connectivity": "not_tested",
+        "road_topology": roads,
         "lostcities_version": "1.21-8.4.8",
         "world": {"seed": 9, "preset": "minecraft:normal", "folder": "hunters-gates-city-smoke",
                   "country_count": 1, "country_size": 1024, "regional_cities": 1},
@@ -208,21 +260,24 @@ def report_fixture(image_data, colors):
             "regional actual building and street blocks verified", "regional city chunks and observer synchronized", "regional_skyline screenshot saved",
             "outside footprint denies native city generation", "verify every actual city foundation and adjoining terrain column",
             "checkpoint actual generated blocks before save",
+            "inspect automatic road topology with real permission-zero commands", "actual road status and planned route feedback received",
+            "roads_status screenshot saved",
             "save and close actual city world", "city server fully closed", "reopen exact saved city world", "saved city world joined",
-            "rejoin preserves native profile and country geometry", "rejoin preserves all generated block hashes",
+            "rejoin preserves native profile and country geometry", "rejoin preserves automatic road graph and planned route",
+            "rejoin preserves all generated block hashes",
             "rejoined city chunks and observer synchronized", "city_rejoined screenshot saved", "city evidence complete",
             "clean city client shutdown", "final city server fully closed",
         ],
         "screenshots": {},
     }
-    for name, frame in (("cities_creation", 0), ("capital_skyline", 100), ("regional_skyline", 200), ("city_rejoined", 350)):
+    for name, frame in (("cities_creation", 0), ("capital_skyline", 100), ("regional_skyline", 200), ("roads_status", 250), ("city_rejoined", 350)):
         capture = {"filename": name + ".png", "width": 640, "height": 360, "sampled_colors": colors,
                    "world_frame": frame, "sha256": hashlib.sha256(image_data).hexdigest()}
         if name == "cities_creation":
             capture.update({"viewpoint": "actual applied CountryScreen", "screen": "huntersgates_countries", "page": "CREATION",
                             "creation": True, "physical_cities": True, "result_status": "draft_applied"})
         else:
-            site_name = "regional" if name == "regional_skyline" else "capital"
+            site_name = "regional" if name in ("regional_skyline", "roads_status") else "capital"
             site, geometry = sites[site_name], sites[site_name]["geometry"]
             x, z = geometry["center_x"] - geometry["radius"] * .6, geometry["center_z"] + geometry["radius"] * .9
             y = 128
@@ -234,6 +289,9 @@ def report_fixture(image_data, colors):
                             "plan_fingerprint": fingerprint, "observer_position": [x, y, z], "observer_aim": [yaw, pitch]})
             for kind in ("building", "street"):
                 capture[kind + "_sample"] = {key: site[kind][key] for key in ("chunk_x", "chunk_z", "sha256")}
+            if name == "roads_status":
+                capture.update({"road_graph_fingerprint": roads["initial"]["graph"]["fingerprint"],
+                                "road_command_count": 2, "road_feedback_received": True})
         result["screenshots"][name] = capture
     return result
 
@@ -281,6 +339,63 @@ class CityEvidenceTests(unittest.TestCase):
         with patch.dict("os.environ", {"GITHUB_SHA": "different"}):
             with self.assertRaisesRegex(ValueError, "current source"):
                 city.verify(self.evidence)
+
+    def test_road_graph_is_required_and_cannot_claim_physical_travel(self):
+        self.reject(lambda report: report.pop("road_topology"), "Road topology")
+        for key, value in (("schema", True), ("schema", 2), ("scope", "driveable"),
+                           ("physical_connectivity", "passed"), ("vehicle_driveability", "passed"),
+                           ("operational_route_available", True), ("future_claim", "built")):
+            with self.subTest(key=key):
+                self.reject(lambda report: report["road_topology"].__setitem__(key, value))
+
+    def test_road_publication_and_real_reopen_cannot_be_replaced_by_lazy_replanning(self):
+        for publication, key, value in (("initial_publication", "before_spawn", False),
+                ("initial_publication", "created_during_load", False), ("initial_publication", "anchor_samples", 91),
+                ("reopen_publication", "created_during_load", True), ("reopen_publication", "anchor_samples", 90),
+                ("reopen_publication", "anchor_samples", False)):
+            with self.subTest(publication=publication, key=key):
+                self.reject(lambda report: report["road_topology"][publication].__setitem__(key, value))
+        for key in ("new_runtime_objects", "checkpoint_unchanged", "save_rejoin_verified"):
+            self.reject(lambda report: report["road_topology"].__setitem__(key, False))
+        self.reject(lambda report: report["road_topology"].__setitem__("load_events", 1))
+        self.reject(lambda report: report["road_topology"]["reopened"]["graph"]["edges"].pop(), "save/reopen")
+
+    def test_road_native_policy_and_actual_city_admission_are_bound(self):
+        for key, value in (("origin", "EXISTING_WORLD_PLAN_ONLY"), ("schema", True), ("native_street_fingerprint", "a" * 64)):
+            self.reject(lambda report: report["road_topology"]["initial"].__setitem__(key, value))
+        for key, value in (("seed", 3), ("geometryFingerprint", "f" * 64), ("terrainFingerprint", "f" * 64),
+                           ("fingerprint", "f" * 64)):
+            self.reject(lambda report: report["road_topology"]["initial"]["graph"].__setitem__(key, value))
+        self.reject(lambda report: report["road_topology"]["initial"]["graph"]["nodes"][0].__setitem__("admission", "UNSUITABLE"), "admission")
+        self.reject(lambda report: report["road_topology"]["initial"]["graph"]["anchors"][0]["anchors"]["north"]["point"].__setitem__("z", 1), "boundary")
+        self.reject(lambda report: report["road_topology"]["initial"]["graph"]["anchors"][0]["anchors"]["junction"].__setitem__("nativeStreetCandidate", 1), "boolean")
+
+    def test_road_path_and_connected_topology_are_recomputed(self):
+        def disconnect_with_consistent_hash(report):
+            road = report["road_topology"]
+            graph = road["initial"]["graph"]
+            nodes = {node["id"]: node for node in graph["nodes"]}
+            edge = next(row for row in graph["edges"] if row["kind"] == "NATIONAL")
+            edge["to"] = "city/0/0/west"
+            start, end = nodes[edge["from"]]["point"], nodes[edge["to"]]["point"]
+            edge["waypoints"] = [start, {"x": end["x"], "z": start["z"]}, end]
+            graph["fingerprint"] = graph_fingerprint(graph)
+            road["reopened"] = deepcopy(road["initial"])
+        self.reject(disconnect_with_consistent_hash, "disconnected")
+        self.reject(lambda report: report["road_topology"]["initial_route"].__setitem__("distanceBlocks", 1), "actual|exact graph path")
+        self.reject(lambda report: report["road_topology"]["initial_route"]["edgeIds"].reverse(), "exact graph path")
+        for key, value in (("state", "BUILT"), ("from", {}), ("to", "city/0/8/junction"), ("alternative", 1)):
+            self.reject(lambda report: report["road_topology"]["initial"]["graph"]["edges"][0].__setitem__(key, value))
+
+    def test_road_commands_require_received_permission_zero_feedback_and_capture(self):
+        for key, value in (("command_permission_level", 4), ("command_permission_level", False), ("command_count", 1),
+                           ("command_results", [True, True]), ("read_only_commands", False), ("status_feedback_received", False),
+                           ("route_feedback_received", False), ("pending_construction_feedback_received", False),
+                           ("received_feedback", ["Roads ready to drive."])):
+            self.reject(lambda report: report["road_topology"].__setitem__(key, value))
+        self.reject(lambda report: report["screenshots"].pop("roads_status"), "screenshot")
+        for key, value in (("road_graph_fingerprint", "f" * 64), ("road_command_count", True), ("road_feedback_received", False)):
+            self.reject(lambda report: report["screenshots"]["roads_status"].__setitem__(key, value), "Road status screenshot")
 
     def test_physical_support_must_match_the_existing_city_sample(self):
         sample = self.result["cities"]["sites"]["capital"]["building"]

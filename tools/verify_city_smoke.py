@@ -23,6 +23,7 @@ from verify_client_smoke import collect as collect_client_diagnostics
 from city_terrain_evidence import validate_terrain
 from verify_city_terrain_audit import validate_generation_policy
 from city_physical_evidence import validate_physical_output
+from road_topology_evidence import validate_road_topology
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/city-test-world"
@@ -43,7 +44,7 @@ GEOMETRY = {
     "regional": {"country_id": 0, "city_id": 1, "center_x": -357, "center_z": -327,
                  "radius": 64, "capital": False, "chunk_bounds": [-26, -24, -20, -18]},
 }
-SCREENSHOTS = ("cities_creation", "capital_skyline", "regional_skyline", "city_rejoined")
+SCREENSHOTS = ("cities_creation", "capital_skyline", "regional_skyline", "roads_status", "city_rejoined")
 REQUIRED_CHECKS = (
     "open actual normal world creation",
     "set fixed normal-noise seed and disposable observation rules",
@@ -63,11 +64,15 @@ REQUIRED_CHECKS = (
     "outside footprint denies native city generation",
     "verify every actual city foundation and adjoining terrain column",
     "checkpoint actual generated blocks before save",
+    "inspect automatic road topology with real permission-zero commands",
+    "actual road status and planned route feedback received",
+    "roads_status screenshot saved",
     "save and close actual city world",
     "city server fully closed",
     "reopen exact saved city world",
     "saved city world joined",
     "rejoin preserves native profile and country geometry",
+    "rejoin preserves automatic road graph and planned route",
     "rejoin preserves all generated block hashes",
     "rejoined city chunks and observer synchronized",
     "city_rejoined screenshot saved",
@@ -381,6 +386,7 @@ def verify(evidence=EVIDENCE, expected=None):
     require(cities.get("profile") == PROFILE and digest(cities.get("plan_fingerprint"), "City plan") == FINGERPRINT,
             "City profile or fixed-seed country geometry fingerprint changed.")
     terrain = _terrain(cities.get("terrain"), cities["plan_fingerprint"])
+    road = validate_road_topology(result.get("road_topology"), terrain)
     generation = mapping(cities.get("generation_policy"), "Saved city generation policy")
     require(set(generation) == {"schema", "policy", "fingerprint", "rejoin_unchanged", "retained_structure_domains"},
             "Saved city generation policy has missing or unexpected evidence fields.")
@@ -454,7 +460,7 @@ def verify(evidence=EVIDENCE, expected=None):
                     and capture.get("viewpoint") == "actual applied CountryScreen",
                     "City creation screenshot must show the actual applied native CountryScreen and enabled city choice.")
             continue
-        site_name = "regional" if name == "regional_skyline" else "capital"
+        site_name = "regional" if name in ("regional_skyline", "roads_status") else "capital"
         geometry, site = GEOMETRY[site_name], sites[site_name]
         require(frame >= 30 and capture.get("site") == site_name and capture.get("camera_type") == "FIRST_PERSON"
                 and type(capture.get("country_id")) is int and capture["country_id"] == geometry["country_id"]
@@ -462,6 +468,11 @@ def verify(evidence=EVIDENCE, expected=None):
                 and capture.get("plan_fingerprint") == FINGERPRINT
                 and capture.get("viewpoint") == "test-only spectator observing unmodified generated city",
                 "City skyline must identify the actual observed city and unmodified generated scene.")
+        if name == "roads_status":
+            require(capture.get("road_graph_fingerprint") == road["fingerprint"]
+                    and type(capture.get("road_command_count")) is int and capture["road_command_count"] == 2
+                    and capture.get("road_feedback_received") is True,
+                    "Road status screenshot must retain the actual saved graph and received production command feedback.")
         for kind in ("building", "street"):
             reference = mapping(capture.get(kind + "_sample"), name + "." + kind + "_sample")
             require(all(type(reference.get(key)) is int for key in ("chunk_x", "chunk_z"))

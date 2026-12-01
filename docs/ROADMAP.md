@@ -973,6 +973,30 @@ permissions can be evaluated. Physical facilities and broader autonomous
 permit management retain their separate requirements. No release or active
 pack pin is changed by this work.
 
+### Phase 4.3 road topology — development implementation
+
+The automatic road planner now persists a seed-stable graph bound to the saved
+country/city geometry and frozen city admission. It records city junctions and
+boundary entrances, regional/national corridors, actual shared national-border
+anchors and explicit planned intersections. Raw local street hints come from
+the exact pinned Lost Cities hierarchical planner without requesting chunks.
+The optional city profile and existing physical-city schemas are unchanged.
+
+Read-only `/hunterroads` status, city-list and route queries expose the saved
+plan. Strict bounded NBT restoration preserves exact anchors and topology;
+malformed/future data is retained and pauses road planning. Existing worlds
+receive planning-only provenance. Countries changing names, laws or diplomacy
+do not reroll their physical planning identity.
+
+All corridors remain unsurveyed. Logical reachability is separate from city
+admission, actual street joins, mainland membership and driveable routes.
+Phase 4.4 construction and the later vehicle/transport gates remain required;
+future facility access must use real reserved building/gate entrances. The
+actual-client proof extends the city fixture with pre-spawn publication,
+permission-zero production queries and exact save/reopen without new chunk
+requests. See [the road-network guide](PHASE4_ROAD_NETWORK.md) and
+[native street/highway audit](PHASE4_ROAD_NATIVE_AUDIT.md).
+
 ### Modern countries, cities and transportation — accepted scope
 
 | Subphase | Accepted scope |

@@ -34,7 +34,8 @@ public final class DragonClientProbe implements FamilyClientProbe {
                 player.getBoundingBox().inflate(12),b->b.ownedBy(player)&&b.confirmedHits()>0).size()==1);
         host.serverAction("assert conserved breath channel",player->{var breaths=player.serverLevel().getEntitiesOfClass(BreathSweepController.class,
                 player.getBoundingBox().inflate(12),b->b.ownedBy(player));
-            host.check(breaths.size()==1&&sample!=null&&breaths.getFirst().getUUID().equals(sample.controller())&&breaths.getFirst().confirmedHits()>0&&breaths.getFirst().confirmedHits()<=8&&breaths.getFirst().beam().lengthSqr()<=144.01,
+            host.check(breaths.size()==1&&sample!=null&&breaths.getFirst().fundedActive()&&breaths.getFirst().getUUID().equals(sample.controller())&&breaths.getFirst().confirmedHits()>0&&breaths.getFirst().confirmedHits()<=8
+                    &&breaths.getFirst().position().add(breaths.getFirst().beam()).distanceToSqr(player.position())<=144.0001,
                     "The rendered stream belongs to one real finite channel with confirmed native damage and a loaded clipped endpoint");
         });
     }

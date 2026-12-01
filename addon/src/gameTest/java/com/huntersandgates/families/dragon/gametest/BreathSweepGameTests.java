@@ -36,7 +36,8 @@ public final class BreathSweepGameTests {
         HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(SWEEP).name());
         var fields=helper.getLevel().getEntitiesOfClass(BreathSweepController.class,fixture.player.getBoundingBox().inflate(12),b->b.ownedBy(fixture.player));
         helper.assertTrue(fields.size()==1&&before-HunterMana.current(fixture.player)==cost
-                &&AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",SWEEP),"One real native payment admits one source-owned breath channel");
+                &&fields.getFirst().fundedActive()&&fields.getFirst().leaseValid()
+                &&AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",SWEEP),"One real native payment activates one source-owned breath channel");
         return fields.getFirst();
     }
     private static LivingEntity target(GameTestHelper helper,LivingEntity actor,Vec3 offset) {
@@ -112,8 +113,75 @@ public final class BreathSweepGameTests {
             helper.assertTrue(drained[0]&&pending[0]!=null&&HunterMana.current(fixture.player)==0,"The actual world-join callback spends native MP between precheck and final cast payment");
             for(int tick=0;tick<66&&!pending[0].isRemoved();tick++)pending[0].tick();
             helper.assertTrue(target.getHealth()==before&&pending[0].confirmedHits()==0&&pending[0].isRemoved()
+                    &&!pending[0].fundedActive()&&!AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",SWEEP)
                     &&PowerCombat.activeConstructs(fixture.player)==0,"An admitted but unpaid source cannot run a free delayed attack or keep capacity");
         }finally{PowerCombat.clear(fixture.player);if(target!=null)target.discard();}
+        helper.succeed();
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="dragon_breath")
+    public static void joinTimeTicksCannotActivateOrAdvanceTheUnpaidMouthPlan(GameTestHelper helper) {
+        try(var fixture=dragon(helper)) {
+            boolean[] observed={false};int[] sounds={0};
+            Consumer<net.neoforged.neoforge.event.PlayLevelSoundEvent.AtPosition> listen=event->{
+                if(event.getLevel()==helper.getLevel()&&event.getSound()!=null
+                    &&event.getSound().value()==net.minecraft.sounds.SoundEvents.ENDER_DRAGON_GROWL
+                    &&event.getPosition().distanceToSqr(fixture.player.position())<=4)sounds[0]++;
+            };
+            Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> inspect=event->{
+                if(event.getEntity() instanceof BreathSweepController breath&&breath.ownedBy(fixture.player)) {
+                    helper.assertTrue(breath.pendingFunding()&&!breath.fundedActive()&&!breath.leaseValid(),
+                        "Actual world admission sees a dormant source without an effect lease");
+                    for(int tick=0;tick<16;tick++)breath.tick();
+                    helper.assertTrue(!breath.isRemoved()&&breath.phaseAge()==0&&breath.controllerAge()==0&&breath.confirmedHits()==0&&sounds[0]==0,
+                        "Join callbacks cannot run the paid charge, sound or damaging family tick");
+                    observed[0]=true;
+                }
+            };
+            NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.PlayLevelSoundEvent.AtPosition.class,listen);
+            NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class,inspect);
+            try {
+                var breath=cast(helper,fixture);
+                helper.assertTrue(observed[0]&&breath.fundedActive()&&breath.phaseAge()==0&&sounds[0]==0,"Actual native payment activates once without advancing the charge or emitting its sound");
+                breath.tick();helper.assertTrue(breath.phaseAge()==1&&breath.confirmedHits()==0&&sounds[0]==1,"The first active production tick starts the real charge and its single native sound");
+            } finally {
+                NeoForge.EVENT_BUS.unregister(inspect);NeoForge.EVENT_BUS.unregister(listen);PowerCombat.clear(fixture.player);
+            }
+        }
+        helper.succeed();
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="dragon_breath")
+    public static void joinTimeAimChangeRejectsTheStalePlanBeforeNativePayment(GameTestHelper helper) {
+        try(var fixture=dragon(helper)) {
+            double mana=HunterMana.current(fixture.player);var pending=new BreathSweepController[1];
+            Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> turn=event->{
+                if(event.getEntity() instanceof BreathSweepController breath&&breath.ownedBy(fixture.player)) {
+                    pending[0]=breath;fixture.player.setYRot(90);
+                }
+            };
+            NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class,turn);
+            try{HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(SWEEP).name());}
+            finally{NeoForge.EVENT_BUS.unregister(turn);}
+            helper.assertTrue(pending[0]!=null&&pending[0].isRemoved()&&HunterMana.current(fixture.player)==mana
+                &&!AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",SWEEP)&&PowerCombat.activeConstructs(fixture.player)==0,
+                "Pure fresh validation rejects changed native aim without cost, cooldown or a surviving source");
+            PowerCombat.clear(fixture.player);
+        }
+        helper.succeed();
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="dragon_breath")
+    public static void steepSteeringKeepsTheEndpointWithinTheActorRelativeRange(GameTestHelper helper) {
+        try(var fixture=dragon(helper)) {
+            fixture.player.setXRot(-89);var breath=cast(helper,fixture);
+            for(float pitch:new float[]{-89,0,89}) {
+                fixture.player.setXRot(pitch);
+                for(int tick=0;tick<8;tick++) {
+                    breath.tick();
+                    helper.assertTrue(!breath.isRemoved()&&breath.position().add(breath.beam()).distanceToSqr(fixture.player.position())<=144.0001,
+                        "Current clipped endpoint respects the full three-dimensional twelve-block budget including native eye height");
+                }
+            }
+            PowerCombat.clear(fixture.player);
+        }
         helper.succeed();
     }
 }

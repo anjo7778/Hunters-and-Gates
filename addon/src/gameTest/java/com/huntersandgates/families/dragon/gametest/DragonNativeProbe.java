@@ -11,7 +11,7 @@ public final class DragonNativeProbe implements FamilyGameTestProbe {
     public int maximumObservationTicks(PowerCatalog.Ability ability) { return 70; }
     public void afterCast(Context context,Object before) {
         var breaths=context.helper().getLevel().getEntitiesOfClass(BreathSweepController.class,context.actor().getBoundingBox().inflate(12),b->b.ownedBy(context.actor()));
-        context.helper().assertTrue(breaths.size()==1&&breaths.getFirst().leaseValid(),"One native payment admits one actual source-owned breath channel");
+        context.helper().assertTrue(breaths.size()==1&&breaths.getFirst().fundedActive()&&breaths.getFirst().leaseValid(),"One native payment activates one actual source-owned breath channel");
         ((Before)before).breath=breaths.getFirst();
     }
     public void verify(Context context,Object before) {

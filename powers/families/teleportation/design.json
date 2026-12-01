@@ -5,26 +5,26 @@
     "transcendence": {
       "name": "Perfect Arrival",
       "mechanics": "Preserve a few validated arrival frames with position, facing and collision clearance. Choose an eligible anchor to escape or intercept; moving geometry invalidates an arrival instead of allowing clipping.",
-      "status": "planned"
+      "status": "partial_position_only_circuit_native_rendered_and_facing_restore_pending"
     },
     "additional_techniques": [
       {
         "name": "Safe Anchor",
         "mastery": "intermediate",
         "role": "utility",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
       },
       {
         "name": "Blink Guard",
         "mastery": "intermediate",
         "role": "defense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
       },
       {
         "name": "Linked Blink",
         "mastery": "advanced",
         "role": "movement",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
       },
       {
         "name": "Rescue Step",
@@ -36,7 +36,7 @@
         "name": "Displaced Strike",
         "mastery": "advanced",
         "role": "offense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
       },
       {
         "name": "Return Counter",
@@ -48,13 +48,19 @@
         "name": "Instant Circuit",
         "mastery": "master",
         "role": "movement",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
       },
       {
         "name": "Perfect Arrival",
         "mastery": "transcendent",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
+      },
+      {
+        "name": "Return Step",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
       }
     ],
     "weaknesses_and_limits": "Anchor limits, unloaded areas, hostile seals and blocked destinations prevent universal escape; no forced ally teleport or dimension bypass.",
@@ -66,7 +72,14 @@
     "registered_ids": [
       "teleportation_1",
       "teleportation_2",
-      "teleportation_authority"
+      "teleportation_authority",
+      "teleportation_safe_anchor",
+      "teleportation_blink_guard",
+      "teleportation_linked_blink",
+      "teleportation_return_step",
+      "teleportation_displaced_strike",
+      "teleportation_instant_circuit",
+      "teleportation_perfect_arrival"
     ],
     "authority_eligible": false,
     "fusion_paths": [],

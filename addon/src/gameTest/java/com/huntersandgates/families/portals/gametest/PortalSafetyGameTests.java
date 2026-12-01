@@ -80,4 +80,30 @@ public final class PortalSafetyGameTests {
             h.succeed();
         }
     }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=65)
+    public static void ordinaryNativeWalkingDuringChargeMovesOneValidatedPairThenFreezesItsGeometry(GameTestHelper h) {
+        var f=prepare(h); var graph=cast(h,f); var initial=graph.nodes();
+        for(int tick=1;tick<=4;tick++) h.runAfterDelay(tick,()->f.player.move(net.minecraft.world.entity.MoverType.SELF,new net.minecraft.world.phys.Vec3(.25,0,0)));
+        h.runAfterDelay(12,()-> {
+            h.assertTrue(graph.transits()==1 && graph.nodes().getFirst().feet().distanceToSqr(initial.getFirst().feet())>.5
+                    && graph.nodes().getFirst().feet().subtract(initial.getFirst().feet()).distanceToSqr(graph.nodes().get(1).feet().subtract(initial.get(1).feet()))<.001,
+                    "Real native walking primes both safe endpoints together and preserves pair span before actual canonical traversal");
+            var settled=graph.nodes();
+            h.runAfterDelay(15,()-> { try(f) {
+                h.assertTrue(graph.nodes().equals(settled)&&graph.transits()==1,"The charged graph stops following its actor and cannot rebound without leaving and reentry");
+                PowerCombat.clear(f.player); h.succeed();
+            }});
+        });
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=65)
+    public static void newlyObstructedPrimingGeometryClosesItsPairWithoutMovingTheActorThroughIt(GameTestHelper h) {
+        var f=prepare(h); var start=f.player.position(); var graph=cast(h,f);
+        h.setBlock(new BlockPos(15,3,8),Blocks.STONE);
+        for(int tick=1;tick<=4;tick++) h.runAfterDelay(tick,()->f.player.move(net.minecraft.world.entity.MoverType.SELF,new net.minecraft.world.phys.Vec3(.25,0,0)));
+        h.runAfterDelay(25,()-> { try(f) {
+            h.assertTrue(graph.isRemoved()&&graph.transits()==0&&graph.invalidated()==1&&Math.abs(f.player.getX()-start.x-1)<.01
+                    &&h.getBlockState(new BlockPos(15,3,8)).is(Blocks.STONE),"A freshly clipped moving endpoint closes both routes; only the explicit ordinary walking occurs and the world obstruction remains");
+            PowerCombat.clear(f.player); h.succeed();
+        }});
+    }
 }

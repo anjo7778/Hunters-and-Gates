@@ -26,12 +26,12 @@ public final class PortalNativeProbe implements FamilyGameTestProbe {
             for(int y=2;y<=5;y++) h.setBlock(new net.minecraft.core.BlockPos(x,y,z),net.minecraft.world.level.block.Blocks.AIR);
         }
         place(context,context.actor(),8.5,8.5);
-        place(context,context.target(),20.5,8.5);
+        place(context,context.target(),24.5,8.5);
     }
     @Override public void beforeCast(Context context) {
         if(!context.ability().id().equals("portals_relink_thresholds")) {
             place(context,context.actor(),8.5,8.5);
-            place(context,context.target(),20.5,8.5);
+            place(context,context.target(),24.5,8.5);
         }
     }
     private void place(Context context,net.minecraft.world.entity.LivingEntity entity,double x,double z) {

@@ -32,4 +32,16 @@ class PortalTopologyTest {
         guard.committed(120); guard.observe(true); assertFalse(guard.ready(140));
         assertThrows(IllegalStateException.class,()->guard.committed(140));
     }
+    @Test void callbackReentryAndNativeVetoCannotReuseAnUncommittedTraversal() {
+        var guard=new PortalTopology.TransitGuard(); var attempts=new java.util.concurrent.atomic.AtomicInteger();
+        assertFalse(guard.ready(-1));
+        assertTrue(guard.traverse(100,()-> {
+            attempts.incrementAndGet(); guard.observe(false);
+            assertFalse(guard.traverse(100,()-> { attempts.incrementAndGet(); return true; }));
+            return true;
+        }));
+        assertEquals(1,attempts.get()); assertFalse(guard.ready(119)); assertTrue(guard.ready(120));
+        assertFalse(guard.traverse(120,()->false));
+        assertFalse(guard.ready(1000)); guard.observe(false); assertTrue(guard.ready(1000));
+    }
 }

@@ -4,8 +4,8 @@
   "challenges": [
     {
       "id": "portals_intermediate",
-      "name": "Paired Gate Step",
-      "objective": "Use Hunter Gate Step for 3 confirmed useful outcomes across at least 2 distinct targets and 1 separate encounters.",
+      "name": "Safe Gate Step",
+      "objective": "Use an actual supported Gate Step in a hostile encounter. Earn 3 useful outcomes across 2 targets and 1 encounters.",
       "unlocks": "intermediate",
       "kinds": [
         "teleport"
@@ -23,8 +23,8 @@
     },
     {
       "id": "portals_advanced",
-      "name": "Rift Alignment",
-      "objective": "Use Hunter Rift Crosscut for 4 confirmed useful outcomes across at least 3 distinct targets and 2 separate encounters.",
+      "name": "Native Rift Crosscut",
+      "objective": "Land an actual native Rift Crosscut on eligible opponents. Earn 4 useful outcomes across 3 targets and 2 encounters.",
       "unlocks": "advanced",
       "kinds": [
         "beam"
@@ -42,14 +42,14 @@
     },
     {
       "id": "portals_expert",
-      "name": "Distant Crosscut",
-      "objective": "Use Hunter Gate Step for 6 confirmed useful outcomes across at least 3 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "name": "Contested Portal Chain",
+      "objective": "Traverse a real charged Portal Chain while eligible hostiles threaten the arrival. Earn 6 useful outcomes across 3 targets and 3 encounters.",
       "unlocks": "expert",
       "kinds": [
         "teleport"
       ],
       "abilities": [
-        "portals_1"
+        "portals_portal_chain"
       ],
       "outcomes": 6,
       "targets": 3,
@@ -63,14 +63,14 @@
     },
     {
       "id": "portals_master",
-      "name": "Transit and Crossfire",
-      "objective": "Use Hunter Rift Crosscut for 8 confirmed useful outcomes across at least 4 distinct targets and 4 separate encounters. Alternate this technique with a different owned technique in the same family.",
+      "name": "Crosscut and Cross",
+      "objective": "Follow a real Rift Crosscut hit with an actual Portal Chain traversal in the same combination window. Earn 8 useful outcomes across 4 targets and 4 encounters.",
       "unlocks": "master",
       "kinds": [
-        "beam"
+        "teleport"
       ],
       "abilities": [
-        "portals_2"
+        "portals_portal_chain"
       ],
       "outcomes": 8,
       "targets": 4,
@@ -84,14 +84,14 @@
     },
     {
       "id": "portals_transcendent",
-      "name": "Linked Gate Network",
-      "objective": "Use Hunter Gate Step for 12 confirmed useful outcomes across at least 5 distinct targets and 5 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "name": "Gate Network Restraint",
+      "objective": "Use actual supported Gate Network arrivals under hostile pressure. Earn 12 useful outcomes across 5 targets and 5 encounters.",
       "unlocks": "transcendent",
       "kinds": [
         "teleport"
       ],
       "abilities": [
-        "portals_1"
+        "portals_gate_network"
       ],
       "outcomes": 12,
       "targets": 5,

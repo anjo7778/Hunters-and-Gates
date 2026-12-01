@@ -38,7 +38,14 @@ public final class PortalTopology {
         private long last=Long.MIN_VALUE;
         private boolean left=true;
         public void observe(boolean inside) { if(!inside) left=true; }
-        public boolean ready(long tick) { return left && (last==Long.MIN_VALUE || tick>=last && tick-last>=20); }
+        public boolean ready(long tick) { return tick>=0 && left && (last==Long.MIN_VALUE || tick>=last && tick-last>=20); }
+        /** Reserve before the real transport callback, including a native veto. */
+        public boolean traverse(long tick,java.util.function.BooleanSupplier nativeTransport) {
+            java.util.Objects.requireNonNull(nativeTransport);
+            if(!ready(tick)) return false;
+            committed(tick);
+            return nativeTransport.getAsBoolean();
+        }
         public void committed(long tick) {
             if(!ready(tick)) throw new IllegalStateException("Portal reentry is not admitted");
             last=tick; left=false;

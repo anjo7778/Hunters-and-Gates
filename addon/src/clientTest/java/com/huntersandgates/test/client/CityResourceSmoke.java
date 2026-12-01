@@ -22,13 +22,14 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /** Native resource-pack round trip in the disposable client only. */
 final class CityResourceSmoke {
-    private static final List<String> FILENAMES=List.of("HG-City-Architecture.zip","HG-City-Roads.zip","HG-Dungeon-Environments.zip");
+    private static final List<String> FILENAMES=List.of("HG-City-Architecture.zip","HG-City-Roads.zip","HG-Dungeon-Environments.zip","HG-SLR-Skill-Art.zip");
     private final Minecraft mc;
     private List<String> previousSelection;
     private CompletableFuture<Void> reload;
     private final Map<String,String> before=new LinkedHashMap<>();
     private final Map<String,String> expected=new LinkedHashMap<>();
     private final Map<String,String> owners=new LinkedHashMap<>();
+    private final Map<String,String> slrDimensions=new LinkedHashMap<>();
     private final Map<String,Object> evidence=new LinkedHashMap<>();
     CityResourceSmoke(Minecraft mc){this.mc=mc;}
     Map<String,Object> evidence(){return Map.copyOf(evidence);}
@@ -57,12 +58,23 @@ final class CityResourceSmoke {
                     }
                     owners.put(path,packId);
                     String original=resourceHash(path);
-                    if(path.startsWith("assets/minecraft/"))check(!original.equals("missing"),"Override does not target an existing resource: "+path);
+                    if(path.startsWith("assets/minecraft/")||path.startsWith("assets/sololeveling/"))
+                        check(!original.equals("missing"),"Override does not target an existing resource: "+path);
+                    if(path.startsWith("assets/sololeveling/")){
+                        var loaded=mc.getResourceManager().getResource(id(path)).orElseThrow();
+                        try(var originalStream=loaded.open();var newStream=archive.getInputStream(entry)){
+                            byte[] a=originalStream.readNBytes(24),b=newStream.readNBytes(24);
+                            check(a.length==24&&b.length==24&&Arrays.equals(Arrays.copyOfRange(a,16,24),Arrays.copyOfRange(b,16,24)),
+                                    "Native SLR icon dimensions changed: "+path);
+                            var dimensions=java.nio.ByteBuffer.wrap(a,16,8);
+                            slrDimensions.put(path,dimensions.getInt()+"x"+dimensions.getInt());
+                        }
+                    }
                     before.put(path,original);
                 }
             }catch(IOException error){throw new IllegalStateException("Cannot read generated city ZIP",error);}
         }
-        check(expected.size()==70,"Combined city/dungeon pack fixture is incomplete");
+        check(expected.size()==76&&slrDimensions.size()==6,"Combined environment/SLR art fixture is incomplete");
         repo.setSelected(selected);
         reload=mc.reloadResourcePacks();
     }
@@ -146,6 +158,7 @@ final class CityResourceSmoke {
         dungeons+=face(Blocks.SOUL_SAND,Direction.NORTH,"soul_sand");
         dungeons+=face(Blocks.WARPED_WART_BLOCK,Direction.NORTH,"warped_wart_block");
         dungeons+=face(Blocks.NETHER_WART_BLOCK,Direction.NORTH,"nether_wart_block");
+        evidence.put("slr_art_dimensions",Map.copyOf(slrDimensions));
         evidence.put("baked_dungeon_faces",dungeons);
         evidence.put("baked_interior_faces",interiors);
         evidence.put("loaded_textures",textures);
@@ -209,6 +222,7 @@ final class CityResourceSmoke {
                 "Original resource-pack selection was not restored");
         for(var item:before.entrySet())
             check(resourceHash(item.getKey()).equals(item.getValue()),"Resource did not restore after disable: "+item.getKey());
+        evidence.put("restored_slr_art",slrDimensions.size());
         evidence.put("restored_resources",before.size());
         evidence.put("restored",true);
     }

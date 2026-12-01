@@ -195,8 +195,21 @@ def generateClientDungeonPack = tasks.register('generateClientDungeonPack', Exec
             layout.buildDirectory.dir('dungeon-pack-fixture').get().asFile.absolutePath
 }
 
+def generateClientSlrArtPack = tasks.register('generateClientSlrArtPack', Exec) {
+    group = 'verification'
+    dependsOn verifyPinnedDependencies
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
+            file('../pack.lock.json'), file('dependencies.lock.json')
+    inputs.files runtimeMods.collect { file(".runtime-libs/${it.filename}") }
+    outputs.dir layout.buildDirectory.dir('slr-art-fixture')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_slr_compat_pack.py', '--output',
+            layout.buildDirectory.dir('slr-art-fixture').get().asFile.absolutePath
+}
+
 def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironment') {
-    dependsOn generateClientCityPacks, generateClientDungeonPack
+    dependsOn generateClientCityPacks, generateClientDungeonPack, generateClientSlrArtPack
     group = 'verification'
     description = 'Prepares the isolated rendered client test; never touches a launcher profile.'
     doLast {
@@ -211,6 +224,11 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
         copy {
             from layout.buildDirectory.dir('dungeon-pack-fixture')
             include 'HG-Dungeon-Environments.zip'
+            into new File(directory, 'resourcepacks')
+        }
+        copy {
+            from layout.buildDirectory.dir('slr-art-fixture')
+            include 'HG-SLR-Skill-Art.zip'
             into new File(directory, 'resourcepacks')
         }
         // Avoid first-launch accessibility prompts and retain the simulated input

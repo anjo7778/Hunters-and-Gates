@@ -31,6 +31,8 @@ jobs:
           python -m unittest discover -s visuals -p 'test_city_packs.py' -v
           python visuals/generate_dungeon_pack.py --check
           python -m unittest discover -s visuals -p 'test_dungeon_pack.py' -v
+          python visuals/generate_slr_compat_pack.py --check
+          python -m unittest discover -s visuals -p 'test_slr_compat_pack.py' -v
       - name: Verify deterministic resource pack
         run: |
           python visuals/build_pack.py --output dist/HG-Visual-Starter.zip

@@ -22,6 +22,8 @@ on:
       - 'asset-library/**'
       - 'visuals/generate_city_packs.py'
       - 'visuals/generate_dungeon_pack.py'
+      - 'visuals/generate_slr_compat_pack.py'
+      - 'tools/inspect_sls_icons.py'
   workflow_dispatch:
 
 permissions:

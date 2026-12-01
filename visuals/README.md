@@ -418,13 +418,25 @@ No new player skill menu or progression system is introduced. The initial
 atlas test failed its visible-cell assertion; client captures revealed
 background blur over custom art. The custom screens now explicitly own
 their backgrounds; the strict visible-cell check and failure diagnostics
-remain. The pinned SLS inspection confirmed both native skill windows use the same texture(String) method. A narrow optional mixin and actual resolver/whole-texture checks are now implemented; latest verification remains pending.
+remain. The pinned SLS inspection confirmed both native skill windows use the same texture(String) method. The narrow optional mixin, exact-JAR checks, whole-texture artwork and actual equipped-skills window passed native verification at 9fa84742e5d52ea961169ed67ad6e2a11b6985dd (run 46579633237). Full native list navigation and human acceptance remain pending.
 
 The combined V7/V8 environment tests passed at
 15e38a84dd4f7a5f76ab619f3d5493ea4cc2098d (run 46575465999):
 66 textures, four models, sixteen road orientations, twelve interior faces,
 forty dungeon faces and restoration of 70 prior resources. Actual city/gate
 providers and Studio ZIP delivery remain pending.
+
+## V10 Optional native SLR compatibility artwork
+
+See [compatibility contract](../docs/THIRD_PARTY_VISUALS.md). The first
+optional override pack contains six original SLR skill texture candidates.
+Its generator verifies the actual pinned SLR JAR and original dimensions,
+refuses missing or animated targets, and exports original art only.
+The full-pack client fixture builds the ZIP, captures the actual six
+resource IDs before/after activation, verifies dimensions/loaded bytes,
+and restores all resources. A bounded read-only inventory of all locked
+mod JARs prepares future compatibility work. No candidate mod installation,
+world generation, animation or gameplay changes. New verification pending.
 
 ## Milestone gates
 

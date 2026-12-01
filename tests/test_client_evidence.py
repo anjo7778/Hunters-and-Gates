@@ -37,7 +37,8 @@ class ClientEvidenceTests(unittest.TestCase):
         data = png_fixture()
         self.result = {"schema": 1, "status": "passed", "source_commit": "abc123", "world_frames": 300,
             "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
-            "city_resource_packs": {"loaded_textures": 66, "loaded_models": 4, "baked_road_facings": 16, "baked_interior_faces": 12, "baked_dungeon_faces": 40, "restored": True, "restored_resources": 70, "active_pack_ids": ["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip"]},
+            "city_resource_packs": {"loaded_textures": 72, "loaded_models": 4, "baked_road_facings": 16, "baked_interior_faces": 12, "baked_dungeon_faces": 40, "restored": True, "restored_resources": 76, "restored_slr_art":6,
+                "slr_art_dimensions": {"assets/sololeveling/textures/screens/"+stem+".png":"64x64" for stem in ("icon_magicmissiles","icon_shadowstep","icon_telekinesis","icon_swordbeam","icon_slashfury","icon_groundslam")}, "active_pack_ids": ["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip","file/HG-SLR-Skill-Art.zip"]},
             "icon_visible_cells": {"system_icon_atlas":25,"system_skill_textures":7},
             "native_sls_icons":{"version":"1.2.0","release":"1.2.2","jar_sha256":"04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b","resolved_skills":7,"donor_preserved":True,"unknown_fallback_preserved":True,
                 "textures":["huntersgates:textures/appearance/skills/"+name+".png" for name in ("bone_barrage","shortcut","gaster_blaster","lightning_mantle","arc_lightning","spirit_arsenal","kinetic_release")]},
@@ -45,6 +46,8 @@ class ClientEvidenceTests(unittest.TestCase):
                 "renderer_textures":["huntersgates:textures/appearance/skills/"+name+".png" for name in ("bone_barrage","shortcut","gaster_blaster")]},
             "observed_render_types": [0, 1, 2], "screenshots": {}, "checks": [
                 "verify actual SLS resolver and native fallback",
+                "six original SLR textures drawn", "slr_art_original screenshot saved", "original artwork fixture closed",
+                "six replacement SLR textures drawn", "slr_art_active screenshot saved", "replacement artwork fixture closed",
                 "native System remains locked before fixture grant", "temporary native System access and slots synchronized",
                 "open actual native equipped skills window", "native equipped skills window draws three original icons",
                 "native_sls_skills screenshot saved", "native equipped skills window closed", "original native System access restored",
@@ -91,7 +94,7 @@ class ClientEvidenceTests(unittest.TestCase):
                 "city_packs_active screenshot saved", "original resource reload completed",
                 "verify all prior resources restored", "city_packs_restored screenshot saved"]}
         for name in client.REQUIRED:
-            frame = png_fixture_variant() if name in {"fx_animation_late","city_packs_active","city_interior_active","dungeon_omega_active"} else data
+            frame = png_fixture_variant() if name in {"fx_animation_late","city_packs_active","city_interior_active","dungeon_omega_active","slr_art_active"} else data
             (self.evidence / (name + ".png")).write_bytes(frame)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
                 "sampled_colors": 120, "sha256": hashlib.sha256(frame).hexdigest()}
@@ -257,6 +260,17 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result["native_sls_window"]["renderer_textures"].pop()
         self.save()
         with self.assertRaisesRegex(ValueError,"native equipped-window"):
+            client.verify(self.evidence,"abc123")
+
+    def test_slr_compatibility_art_evidence_is_mandatory(self):
+        self.result["city_resource_packs"]["restored_slr_art"]=5
+        self.save()
+        with self.assertRaisesRegex(ValueError,"SLR artwork"):
+            client.verify(self.evidence,"abc123")
+        self.result["city_resource_packs"]["restored_slr_art"]=6
+        self.result["city_resource_packs"]["slr_art_dimensions"]["assets/sololeveling/textures/screens/icon_magicmissiles.png"]="0x0"
+        self.save()
+        with self.assertRaisesRegex(ValueError,"SLR artwork"):
             client.verify(self.evidence,"abc123")
 
     def test_standalone_skill_texture_evidence_is_mandatory(self):

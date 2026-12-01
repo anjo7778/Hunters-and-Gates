@@ -561,6 +561,11 @@ public final class RenderedClientSmoke {
                 &&mc.level.getBlockState(new BlockPos(1,82,10)).is(Blocks.GLASS)
                 &&Math.abs(mc.player.getZ()-.5)<.2);
         screenshot("city_vanilla", -1);
+        action("open original native SLR artwork fixture",()->mc.setScreen(new SlrArtSmokeScreen()));
+        waitFor("six original SLR textures drawn",()->mc.screen instanceof SlrArtSmokeScreen screen&&screen.drawn()==6);
+        screenshot("slr_art_original",-1);
+        action("close original native SLR artwork fixture",()->mc.screen.onClose());
+        waitFor("original artwork fixture closed",()->mc.screen==null);
         serverAction("move to office interior baseline",p->p.connection.teleport(.5,81,12.5,0,0));
         waitFor("office interior synchronized",()->Math.abs(mc.player.getZ()-12.5)<.2
                 &&mc.level.getBlockState(new BlockPos(-2,81,17)).is(Blocks.IRON_BLOCK)
@@ -580,6 +585,11 @@ public final class RenderedClientSmoke {
         waitFor("city resource reload completed",cityPacks::reloadComplete);
         action("verify loaded city textures and all sixteen road facings",cityPacks::verifyEnabled);
         screenshot("city_packs_active", -1);
+        action("open optional replacement SLR artwork fixture",()->mc.setScreen(new SlrArtSmokeScreen()));
+        waitFor("six replacement SLR textures drawn",()->mc.screen instanceof SlrArtSmokeScreen screen&&screen.drawn()==6);
+        screenshot("slr_art_active",-1);
+        action("close replacement SLR artwork fixture",()->mc.screen.onClose());
+        waitFor("replacement artwork fixture closed",()->mc.screen==null);
         serverAction("move to active office interior",p->p.connection.teleport(.5,81,12.5,0,0));
         waitFor("active office viewpoint synchronized",()->Math.abs(mc.player.getZ()-12.5)<.2);
         screenshot("city_interior_active", -1);
@@ -1107,7 +1117,8 @@ public final class RenderedClientSmoke {
                 inspectionCapture ? !(mc.screen instanceof GateInspectionScreen) :
                 equipmentCapture ? !(mc.screen instanceof EquipmentPreviewScreen) :
                 (captureName.equals("system_icon_atlas")||captureName.equals("system_skill_textures")) ? !(mc.screen instanceof SystemIconSmokeScreen) :
-                captureName.equals("native_sls_skills") ? !nativeSlsWindow.ready() : mc.screen!=null)return;
+                captureName.equals("native_sls_skills") ? !nativeSlsWindow.ready() :
+                captureName.startsWith("slr_art_") ? !(mc.screen instanceof SlrArtSmokeScreen) : mc.screen!=null)return;
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
         if (captureKind >= 0 && !captureViewApplied) return;
         if (captureMinimumAge > frameConstructAge) return;

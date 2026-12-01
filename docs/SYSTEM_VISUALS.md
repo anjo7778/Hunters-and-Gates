@@ -109,4 +109,7 @@ SystemHudManager.openSkillsFromSlrPanel window. A test-source-only Mixin
 observes the inspected HologramStyle.fillTexturedQuad call and requires all
 three original texture IDs to come from SkillsWindow.render. A real frame is
 captured, the window is closed, and the original locked access is restored.
-This test never ships in the production JAR. New combined verification pending.
+This test never ships in the production JAR. Combined native compilation,
+GameTests, packaging, all atlas/whole-texture checks and actual native equipped
+window passed at 9fa84742e5d52ea961169ed67ad6e2a11b6985dd (run 46579633237).
+Full native list navigation and human acceptance remain pending.

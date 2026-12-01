@@ -13,7 +13,7 @@ from compatibility import scrub
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/client-test-world"
 EVIDENCE = CLIENT / "client-evidence"
-REQUIRED = {"native_sls_skills", "system_skill_textures", "system_icon_atlas", "dungeon_volcanic_active", "dungeon_forest_active", "dungeon_celestial_active", "dungeon_corrupted_active", "dungeon_omega_vanilla", "dungeon_omega_active", "dungeon_demon_active", "city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
+REQUIRED = {"slr_art_original", "slr_art_active", "native_sls_skills", "system_skill_textures", "system_icon_atlas", "dungeon_volcanic_active", "dungeon_forest_active", "dungeon_celestial_active", "dungeon_corrupted_active", "dungeon_omega_vanilla", "dungeon_omega_active", "dungeon_demon_active", "city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
 
 
 def collect(client=CLIENT, evidence=EVIDENCE):
@@ -59,6 +59,8 @@ def verify(evidence=EVIDENCE, expected=None):
     if screenshots["fx_animation_early"]["sha256"] == screenshots["fx_animation_late"]["sha256"]:
         raise ValueError("Animated effect frames must differ.")
     required_checks = {
+        "six original SLR textures drawn", "slr_art_original screenshot saved", "original artwork fixture closed",
+        "six replacement SLR textures drawn", "slr_art_active screenshot saved", "replacement artwork fixture closed",
         "verify actual SLS resolver and native fallback",
         "native System remains locked before fixture grant", "temporary native System access and slots synchronized",
         "open actual native equipped skills window", "native equipped skills window draws three original icons",
@@ -136,13 +138,23 @@ def verify(evidence=EVIDENCE, expected=None):
                                                         for name in ("bone_barrage","shortcut","gaster_blaster")}):
         raise ValueError("Missing actual native equipped-window artwork evidence.")
     city=result.get("city_resource_packs", {})
-    if (city.get("loaded_textures")!=66 or city.get("loaded_models")!=4
+    if (city.get("loaded_textures")!=72 or city.get("loaded_models")!=4
             or city.get("baked_dungeon_faces")!=40
             or city.get("baked_interior_faces")!=12
             or city.get("baked_road_facings")!=16 or city.get("restored") is not True
             or city.get("restored_resources")!=city.get("loaded_textures",0)+4
-            or city.get("active_pack_ids")!=["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip"]):
+            or city.get("active_pack_ids")!=["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip","file/HG-SLR-Skill-Art.zip"]):
         raise ValueError("Missing native city resource reload and road model evidence.")
+    slr_dimensions=city.get("slr_art_dimensions",{})
+    expected_slr_paths={"assets/sololeveling/textures/screens/"+stem+".png" for stem in
+                        ("icon_magicmissiles","icon_shadowstep","icon_telekinesis","icon_swordbeam","icon_slashfury","icon_groundslam")}
+    if (set(slr_dimensions)!=expected_slr_paths or city.get("restored_slr_art")!=6
+            or any(not isinstance(value,str) or not re.fullmatch(r"[0-9]{2,3}x[0-9]{2,3}",value)
+                   or any(not 16<=int(n)<=512 for n in value.split("x"))
+                   for value in slr_dimensions.values())):
+        raise ValueError("Missing native SLR artwork dimensions or restoration evidence.")
+    if screenshots["slr_art_original"]["sha256"]==screenshots["slr_art_active"]["sha256"]:
+        raise ValueError("SLR artwork frame did not change.")
     if screenshots["city_vanilla"]["sha256"]==screenshots["city_packs_active"]["sha256"]:
         raise ValueError("City resource capture did not change.")
     if screenshots["city_interior_vanilla"]["sha256"]==screenshots["city_interior_active"]["sha256"]:

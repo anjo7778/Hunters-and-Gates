@@ -36,6 +36,13 @@ jobs:
         run: timeout --signal=TERM --kill-after=30s 15m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true runClientSmoke
       - name: Require current successful client evidence
         run: python tools/verify_client_smoke.py
+      - name: Upload verified optional SLR compatibility artwork
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: hg-slr-compatibility-art-${{ github.sha }}
+          path: addon/build/slr-art-fixture/
+          if-no-files-found: error
+          retention-days: 7
       - name: Collect bounded scrubbed client diagnostics
         if: always()
         run: python tools/verify_client_smoke.py --collect-only

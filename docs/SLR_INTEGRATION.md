@@ -122,8 +122,8 @@ for one of the seven exact contributed names on the pinned SLS release 1.2.2.
 The actual internal metadata version is 1.2.0; the runtime bridge verifies
 that version plus exact installed JAR size/SHA-256. Other names and missing
 resources retain the original resolver. Actual resolver and equipped-window
-render evidence are required; full interactive skill-list navigation remains
-pending.
+render evidence passed in run 46579633237; full interactive skill-list navigation
+remains pending.
 
 The normal native hotbar casting path also requires native `combatmode`.
 Selecting an Epic Fight mode does not prove that SLR's mode is enabled; the

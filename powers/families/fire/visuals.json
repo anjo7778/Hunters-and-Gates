@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "fire",
+  "definition": {
+    "family": "fire",
+    "primary": "#ff661c",
+    "secondary": "#ffe699",
+    "shape": "flame",
+    "glyph": "flame_01",
+    "form": "none"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "family": "reinforcement",
+  "abilities": [
+    {
+      "id": "reinforcement_1",
+      "family": "reinforcement",
+      "name": "Hunter Body Reinforcement",
+      "summary": "Body Reinforcement \u2014 Reinforcement",
+      "detail": "Uses native hunter mana and cooldowns. buff.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "attack_damage": 0.25,
+          "armor": 5
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "reinforcement_2",
+      "family": "reinforcement",
+      "name": "Hunter Impact Fortification",
+      "summary": "Impact Fortification \u2014 Reinforcement",
+      "detail": "Uses native hunter mana and cooldowns. barrier, buff.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 6,
+          "duration_ticks": 160
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "knockback_resistance": 0.7
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "reinforcement_authority",
+      "family": "reinforcement",
+      "name": "Hunter Reinforcement Authority",
+      "summary": "God-class expression of Reinforcement.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "buff",
+          "duration_ticks": 320,
+          "attack_damage": 0.25,
+          "armor": 5
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

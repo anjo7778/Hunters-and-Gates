@@ -12,7 +12,7 @@ public final class PowerSustain {
     private PowerSustain(){}
     public static boolean autonomous(PowerCatalog.Ability ability){return ability!=null&&ability.family().equals("sans")&&ability.tier().equals("transcendence")
             &&ability.steps().stream().anyMatch(s->s.text("behavior","").equals("absolute_judgment"));}
-    public static boolean supportsUpkeep(PowerCatalog.Ability ability){return autonomous(ability)||ability!=null&&ability.family().equals("fire")&&ability.tier().equals("transcendence")
+    public static boolean supportsUpkeep(PowerCatalog.Ability ability){return com.huntersandgates.platform.extensions.FamilyModules.supportsUpkeep(ability)||autonomous(ability)||ability!=null&&ability.family().equals("fire")&&ability.tier().equals("transcendence")
             &&ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FIELD&&s.text("mode","").equals("primordial"))
             ||ability!=null&&ability.family().equals("spirit_arsenal")&&ability.tier().equals("transcendence")
                 &&ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("armament")&&s.text("mode","").equals("dominion"));}

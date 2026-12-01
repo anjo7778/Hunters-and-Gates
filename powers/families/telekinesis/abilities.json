@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "telekinesis",
+  "abilities": [
+    {
+      "id": "telekinesis_1",
+      "family": "telekinesis",
+      "name": "Hunter Psychic Grip",
+      "summary": "Psychic Grip \u2014 Telekinesis",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "lift",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "strength": 0.12
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "telekinesis_2",
+      "family": "telekinesis",
+      "name": "Hunter Psychic Throw",
+      "summary": "Psychic Throw \u2014 Telekinesis",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "throw",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "damage": 8,
+          "strength": 1.2
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "telekinesis_authority",
+      "family": "telekinesis",
+      "name": "Hunter Telekinesis Authority",
+      "summary": "God-class expression of Telekinesis.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "lift",
+          "range": 14,
+          "duration_ticks": 160,
+          "target_limit": 4,
+          "strength": 0.12
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

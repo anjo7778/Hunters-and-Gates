@@ -408,13 +408,22 @@ tasks.named('runClientSmoke').configure {
     dependsOn prepareClientSmokeEnvironment
 }
 
+def verifyFamilySources = tasks.register('verifyFamilySources', Exec) {
+    group = 'verification'
+    description = 'Rejects stale generated catalogues and provider indexes; author powers/families, then generate explicitly.'
+    workingDir rootProject.projectDir.parentFile
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'tools/family_content.py', 'generate', '--check'
+}
+
 tasks.withType(JavaCompile).configureEach {
-    dependsOn verifyPinnedDependencies
+    dependsOn verifyPinnedDependencies, verifyFamilySources
     options.encoding = 'UTF-8'
     options.release = 21
 }
 
 tasks.withType(ProcessResources).configureEach {
+    dependsOn verifyFamilySources
     inputs.property 'version', project.version
     filesMatching('META-INF/neoforge.mods.toml') {
         expand version: project.version

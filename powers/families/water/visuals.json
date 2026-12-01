@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "water",
+  "definition": {
+    "family": "water",
+    "primary": "#248eff",
+    "secondary": "#b0fff2",
+    "shape": "water",
+    "glyph": "twirl_01",
+    "form": "none"
+  }
+}

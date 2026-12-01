@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "super_strength",
+  "definition": {
+    "family": "super_strength",
+    "primary": "#ed9a55",
+    "secondary": "#ffe3b0",
+    "shape": "rock",
+    "glyph": "dirt_01",
+    "form": "none"
+  }
+}

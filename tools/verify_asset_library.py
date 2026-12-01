@@ -9,6 +9,70 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "addon/src/main/resources/"
 NOTICES = {"FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt", "Quaternius Animated Animals":"Quaternius-Animated-Animals-CC0.txt"}
+ART_SUFFIXES = {".json", ".png", ".ogg", ".obj", ".mtl"}
+FAMILY_PATH = re.compile(r"(?:addon/src/main/resources/assets/huntersgates/families/|asset-library/families/)([a-z][a-z0-9_]*)/")
+
+
+def safe_relative(path):
+    if not isinstance(path, str) or not path:
+        raise ValueError("Unsafe asset path")
+    parts = PurePosixPath(path)
+    if (parts.is_absolute() or "\\" in path or ":" in path or ".." in parts.parts
+            or parts.as_posix() != path):
+        raise ValueError("Unsafe asset path")
+    return parts
+
+
+def art_bytes(root, path):
+    parts = safe_relative(path)
+    file = root.joinpath(*parts.parts)
+    # Check every component, including a linked directory inside the checkout.
+    if (not file.is_file() or root not in file.resolve().parents
+            or any(parent.is_symlink() for parent in (file, *file.parents) if parent != root)
+            or file.stat().st_size > 4_000_000):
+        raise ValueError("Missing, linked or oversized art")
+    return file.read_bytes()
+
+
+def checked_hash(data, expected, label):
+    if not isinstance(expected, str) or not re.fullmatch(r"[a-f0-9]{64}", expected) or hashlib.sha256(data).hexdigest() != expected:
+        raise ValueError(label)
+
+
+def family_owner(root, section, item):
+    match = FAMILY_PATH.match(item["path"])
+    if match is None:
+        if item["path"].startswith((PREFIX + "assets/huntersgates/families/", "asset-library/families/")):
+            raise ValueError("Unsafe family asset namespace")
+        return None
+    family = match[1]
+    authoring = root / "powers/families" / family / "assets.json"
+    if not authoring.is_file() or authoring.is_symlink():
+        raise ValueError("Missing canonical family asset provenance")
+    document = json.loads(authoring.read_text(encoding="utf-8"))
+    records = document.get("records", {}).get(section, [])
+    if (document.get("schema") != 1 or document.get("family") != family
+            or not isinstance(records, list) or sum(record == item for record in records) != 1):
+        raise ValueError("Family asset must match its canonical owner record")
+    return family
+
+
+def family_evidence(root, family, item, tracked):
+    evidence = item.get("evidence_files", [])
+    if not isinstance(evidence, list):
+        raise ValueError("Invalid family evidence files")
+    seen = set()
+    for record in evidence:
+        if not isinstance(record, dict) or set(record) != {"path", "sha256"}:
+            raise ValueError("Invalid family evidence record")
+        path = record["path"]
+        parts = safe_relative(path)
+        if (not path.startswith("asset-library/families/" + family + "/")
+                or parts.suffix.lower() not in {".txt", ".md", ".json"} or path.lower() in seen):
+            raise ValueError("Family evidence must stay in its owning source namespace")
+        seen.add(path.lower())
+        checked_hash(art_bytes(root, path), record["sha256"], "Family evidence integrity mismatch")
+        tracked.add(path.lower())
 
 
 def verify(root=ROOT, jar=None):
@@ -20,31 +84,47 @@ def verify(root=ROOT, jar=None):
     packaged = {}
     for item in manifest["assets"]:
         path = item["path"]
-        parts = PurePosixPath(path)
-        if (parts.is_absolute() or "\\" in path or ":" in path or ".." in parts.parts
-                or not path.startswith((PREFIX + "assets/huntersgates/", "asset-library/sources/"))
-                or parts.suffix.lower() not in {".json", ".png", ".ogg", ".obj", ".mtl"} or path.lower() in tracked):
+        parts = safe_relative(path)
+        family = family_owner(root, "assets", item)
+        if (not path.startswith((PREFIX + "assets/huntersgates/", "asset-library/sources/")) and family is None
+                or parts.suffix.lower() not in ART_SUFFIXES or path.lower() in tracked):
             raise ValueError("Unsafe, duplicate or non-art library path")
         tracked.add(path.lower())
-        if item.get("license_verified") is not True or item.get("license") not in {"MIT", "CC0-1.0"} or item.get("source") not in NOTICES:
+        if (item.get("license_verified") is not True or item.get("license") not in {"MIT", "CC0-1.0"}
+                or not isinstance(item.get("source"), str) or not item["source"].strip()
+                or family is None and item["source"] not in NOTICES):
             raise ValueError("Unverified redistribution permission")
         for field in ("author", "source_path", "attribution", "purpose"):
             if not isinstance(item.get(field), str) or not item[field].strip():
                 raise ValueError("Incomplete provenance: " + field)
         for field in ("source_url", "license_evidence", "download_file_url"):
             if field not in item:
+                if family is not None and field != "download_file_url":
+                    raise ValueError("Family art needs permanent source and license evidence")
                 continue
+            if not isinstance(item[field], str):
+                raise ValueError("Invalid provenance URL")
             url = urllib.parse.urlsplit(item[field])
             if url.scheme != "https" or not url.hostname or url.username or url.password or url.query:
                 raise ValueError("Provenance must use permanent HTTPS URLs without credentials or signed queries")
-        file = root.joinpath(*parts.parts)
-        if file.is_symlink() or not file.is_file() or root not in file.resolve().parents or file.stat().st_size > 4_000_000:
-            raise ValueError("Missing, linked or oversized art")
-        data = file.read_bytes()
-        if not re.fullmatch(r"[a-f0-9]{64}", item.get("sha256", "")) or hashlib.sha256(data).hexdigest() != item["sha256"]:
-            raise ValueError("Asset integrity mismatch: " + path)
+        data = art_bytes(root, path)
+        checked_hash(data, item.get("sha256"), "Asset integrity mismatch: " + path)
+        if family is not None:
+            family_evidence(root, family, item, tracked)
         if path.startswith(PREFIX):
             packaged[path.removeprefix(PREFIX)] = data
+        if family is not None:
+            notice_path = item.get("notice_path")
+            safe_relative(notice_path)
+            if not re.fullmatch(re.escape(PREFIX + "assets/huntersgates/families/" + family + "/licenses/") + r"[A-Za-z0-9_.-]+\.txt", notice_path):
+                raise ValueError("Family license notice must stay in its owning runtime namespace")
+            notice_data = art_bytes(root, notice_path)
+            if not notice_data.strip():
+                raise ValueError("Empty family license notice")
+            checked_hash(notice_data, item.get("notice_sha256"), "Family license notice integrity mismatch")
+            tracked.add(notice_path.lower())
+            packaged[notice_path.removeprefix(PREFIX)] = notice_data
+            continue
         notice = NOTICES[item["source"]]
         source_notice = root / "asset-library/licenses" / notice
         packed_notice = root / PREFIX / "META-INF/licenses" / notice
@@ -59,35 +139,44 @@ def verify(root=ROOT, jar=None):
     original_prefix = PREFIX + "assets/huntersgates/"
     for item in first_party:
         path = item["path"]
+        parts = safe_relative(path)
+        family = family_owner(root, "first_party_assets", item)
         relative = path.removeprefix(original_prefix)
-        if (not path.startswith(original_prefix) or
-                not re.fullmatch(r"(?:appearance/[a-z0-9_]+\.json|textures/appearance/[a-z0-9_]+/[a-z0-9_]+\.png)", relative)
-                or path.lower() in tracked
-                or item.get("source_path") != "visuals/resourcepack/assets/huntersgates/" + relative
-                or not re.fullmatch(r"[a-f0-9]{40}", item.get("source_commit", ""))):
+        source_path = item.get("source_path")
+        if family is not None:
+            safe_relative(source_path)
+            permitted = (parts.suffix.lower() in ART_SUFFIXES
+                         and source_path.startswith("asset-library/families/" + family + "/")
+                         and PurePosixPath(source_path).suffix.lower() in ART_SUFFIXES)
+        else:
+            permitted = (path.startswith(original_prefix)
+                and re.fullmatch(r"(?:appearance/[a-z0-9_]+\.json|textures/appearance/[a-z0-9_]+/[a-z0-9_]+\.png)", relative)
+                and source_path == "visuals/resourcepack/assets/huntersgates/" + relative)
+        if (not permitted or path.lower() in tracked
+                or not isinstance(item.get("source_commit"), str)
+                or not re.fullmatch(r"[a-f0-9]{40}", item["source_commit"])):
             raise ValueError("Unsafe or unrecorded first-party asset path")
         if any(not isinstance(item.get(k), str) or not item[k].strip() for k in ("provenance", "purpose")):
             raise ValueError("Incomplete first-party provenance")
         tracked.add(path.lower())
-        file = root / path
-        source = root / item["source_path"]
-        if (file.is_symlink() or source.is_symlink() or not file.is_file() or not source.is_file()
-                or root not in file.resolve().parents or root not in source.resolve().parents
-                or file.stat().st_size > 4_000_000 or source.stat().st_size > 4_000_000):
-            raise ValueError("Missing, linked or oversized original art")
-        data = file.read_bytes()
-        if (not re.fullmatch(r"[a-f0-9]{64}", item.get("sha256", ""))
-                or hashlib.sha256(data).hexdigest() != item["sha256"] or source.read_bytes() != data):
+        data = art_bytes(root, path)
+        checked_hash(data, item.get("sha256"), "First-party asset integrity mismatch: " + path)
+        if art_bytes(root, source_path) != data:
             raise ValueError("First-party asset integrity mismatch: " + path)
-        packaged[path.removeprefix(PREFIX)] = data
-    for folder in (root / PREFIX / "assets/huntersgates", root / "asset-library/sources"):
+        if family is not None:
+            family_evidence(root, family, item, tracked)
+            tracked.add(source_path.lower())
+        if path.startswith(PREFIX):
+            packaged[path.removeprefix(PREFIX)] = data
+    for folder in (root / PREFIX / "assets/huntersgates", root / "asset-library/sources", root / "asset-library/families"):
         for file in folder.rglob("*"):
-            if file.is_file() and file.name != "sounds.json" and file.relative_to(root).as_posix().lower() not in tracked:
+            if (file.is_file() and file.relative_to(root).as_posix() != PREFIX + "assets/huntersgates/sounds.json"
+                    and file.relative_to(root).as_posix().lower() not in tracked):
                 raise ValueError("Unrecorded asset: " + file.relative_to(root).as_posix())
     if jar is not None:
         with zipfile.ZipFile(jar) as archive:
             for name, expected in packaged.items():
-                if archive.read(name) != expected:
+                if name not in archive.namelist() or archive.read(name) != expected:
                     raise ValueError("Packaged asset/notice differs from verified source: " + name)
     return len(manifest["assets"]) + len(first_party)
 

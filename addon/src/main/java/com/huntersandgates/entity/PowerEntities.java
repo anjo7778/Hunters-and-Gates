@@ -1,4 +1,6 @@
 package com.huntersandgates.entity;
+import com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity;
+import com.huntersandgates.families.fire.PowerFieldEntity;
 
 import com.huntersandgates.HuntersGates;
 import net.minecraft.core.registries.Registries;

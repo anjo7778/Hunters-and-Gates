@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "probability",
+  "definition": {
+    "family": "probability",
+    "primary": "#e9bd50",
+    "secondary": "#ffffda",
+    "shape": "rune",
+    "glyph": "star_01",
+    "form": "none"
+  }
+}

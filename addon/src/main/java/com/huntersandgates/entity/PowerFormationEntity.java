@@ -28,7 +28,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /** One authoritative simulation for up to 64 independently presented skulls or bones. No node entities tick. */
-public final class PowerFormationEntity extends Entity {
+public final class PowerFormationEntity extends Entity implements com.huntersandgates.platform.extensions.BoundedFamilyConstruct {
     public static final int MAX_NODES=64,REGION_NODE_BUDGET=384,STRIDE=9;
     private static final EntityDataAccessor<CompoundTag> FRAME=SynchedEntityData.defineId(PowerFormationEntity.class,EntityDataSerializers.COMPOUND_TAG);
     private static final EntityDataAccessor<String> SOURCE=SynchedEntityData.defineId(PowerFormationEntity.class,EntityDataSerializers.STRING);
@@ -335,10 +335,9 @@ public final class PowerFormationEntity extends Entity {
             var destination=before.add(direction.scale(emergency?5:1.5));
             if(!PowerTargets.standable(actor,destination))continue;
             if(!PowerSustain.spend(actor,lease,controls))return 0;
-            if(!PowerTargets.safeTeleport(actor,destination))return 0;
+            if(!PowerTargets.safeTeleport(actor,destination,lease))return 0;
             FormationCombatBudget.react(actor);lastReaction=age;lastEvasion=age;if(emergency)emergencies++;else evasions++;
             float blocked=Math.min(amount,emergency?1024:12);
-            com.huntersandgates.progression.PowerMasteryEvents.teleported(actor,before,actor.position(),sourceAbility());
             com.huntersandgates.progression.PowerMasteryEvents.defended(actor,attacker,sourceAbility(),com.huntersandgates.progression.MasteryEvidence.Kind.DODGE,blocked);
             PowerEffectEntity.spawnShortcut(actor,sourceAbility(),before.add(0,1,0),actor.position().add(0,1,0),AppearanceProfiles.snapshotForCast(actor));return blocked;
         }

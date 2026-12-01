@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "adaptation",
+  "definition": {
+    "family": "adaptation",
+    "primary": "#99a89a",
+    "secondary": "#f2e9bd",
+    "shape": "crystal",
+    "glyph": "magic_02",
+    "form": "none"
+  }
+}

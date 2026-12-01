@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "spirit_arsenal",
+  "definition": {
+    "family": "spirit_arsenal",
+    "primary": "#a874ff",
+    "secondary": "#f5dd9a",
+    "shape": "metal",
+    "glyph": "circle_03",
+    "form": "none"
+  }
+}

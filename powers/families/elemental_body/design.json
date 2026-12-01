@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "elemental_body",
+  "definition": {
+    "transcendence": {
+      "name": "Perfect Elemental Continuity",
+      "mechanics": "Redistribute a finite manifested body between cohesive and dispersed regions. The selected element changes traversal/defense rules and weaknesses; dispersal ends incompatible offense and cannot make the whole actor permanently untouchable.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Elemental Cohesion",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Chosen Element",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Selective Dispersal",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Elemental Flow",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Aspect Burst",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Reconstituting Counter",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Elemental Envelope",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Perfect Elemental Continuity",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Elemental counters, cohesion cost, suppression and safe reconstitution positions matter; no global phasing, item loss or duplicate bodies.",
+    "npc_strategy": "Choose the appropriate aspect, disperse only against an eligible threat, and reconstitute on a loaded collision-safe route.",
+    "optional_artifact": "Elemental Heart",
+    "id": "elemental_body",
+    "name": "Elemental Body",
+    "category": "transformations",
+    "registered_ids": [
+      "elemental_body_1",
+      "elemental_body_2",
+      "elemental_body_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "elemental_body_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

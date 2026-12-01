@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "family": "gravity",
+  "definition": {
+    "transcendence": {
+      "name": "Sovereign Gravity",
+      "mechanics": "Set a few finite field anchors with independent attractive/repulsive axes and safe allied exclusions. Transfer a target between fields deliberately; a singularity controls trajectories and exposure without consuming world blocks.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Mass Reading",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Gravity Screen",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Lift Field",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Gravitic Step",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Falling Star",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Orbit Capture",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Weight Relief",
+        "mastery": "expert",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Three-Field Conjunction",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Controlled Singularity",
+        "mastery": "master",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Sovereign Gravity",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Anchors, range, force ceilings, suppression and native boss resistance constrain control; fields cannot cause unbounded velocity, chunk loading or instant terrain collapse.",
+    "npc_strategy": "Choose useful axes, protect squad footing, and release control when a target would collide with a friendly formation.",
+    "optional_artifact": "Singularity Core",
+    "id": "gravity",
+    "name": "Gravity",
+    "category": "spatial",
+    "registered_ids": [
+      "gravity_1",
+      "gravity_2",
+      "gravity_authority"
+    ],
+    "authority_eligible": true,
+    "fusion_paths": [
+      "singularity"
+    ],
+    "authority": {
+      "name": "Authority of Gravitation",
+      "partial": "One limited property or manifestation after compatible fragment attunement and the authored partial trial.",
+      "trial": "Coordinate attraction, repulsion and safe allied footing without runaway velocity.",
+      "complete": "Assign a local reference mass/field relationship while preserving finite acceleration and safe exclusions.",
+      "npc_partial": "extremely rare, policy/potential/mastery/resources required",
+      "npc_complete": "disabled by default; never grants System or bypasses X"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

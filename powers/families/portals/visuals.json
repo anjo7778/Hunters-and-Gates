@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "portals",
+  "definition": {
+    "family": "portals",
+    "primary": "#716bdb",
+    "secondary": "#d7d3ff",
+    "shape": "spatial",
+    "glyph": "circle_03",
+    "form": "none"
+  }
+}

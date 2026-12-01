@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "weapon_projection",
+  "definition": {
+    "family": "weapon_projection",
+    "primary": "#8ac9e2",
+    "secondary": "#e9faff",
+    "shape": "metal",
+    "glyph": "trace_01",
+    "form": "none"
+  }
+}

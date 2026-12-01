@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "family": "barriers",
+  "abilities": [
+    {
+      "id": "barriers_1",
+      "family": "barriers",
+      "name": "Hunter Aegis Dome",
+      "summary": "Aegis Dome \u2014 Barriers",
+      "detail": "Uses native hunter mana and cooldowns. barrier.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "barriers_2",
+      "family": "barriers",
+      "name": "Hunter Bulwark Pulse",
+      "summary": "Bulwark Pulse \u2014 Barriers",
+      "detail": "Uses native hunter mana and cooldowns. area attack, barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 3,
+          "radius": 5,
+          "target_limit": 8,
+          "knockback": 1
+        },
+        {
+          "type": "barrier",
+          "capacity": 4,
+          "duration_ticks": 160
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "barriers_authority",
+      "family": "barriers",
+      "name": "Hunter Barriers Authority",
+      "summary": "God-class expression of Barriers.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 16,
+          "duration_ticks": 320
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

@@ -1,4 +1,6 @@
 package com.huntersandgates.test.client;
+import com.huntersandgates.families.spirit_arsenal.client.PowerArmamentRenderer;
+import com.huntersandgates.families.fire.client.PowerFieldRenderer;
 
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.appearance.AppearanceProfiles;
@@ -35,8 +37,8 @@ import com.huntersandgates.client.FamilyRenderAudit;
 import com.huntersandgates.platform.*;
 import com.huntersandgates.entity.PowerEffectEntity;
 import com.huntersandgates.entity.PowerFormationEntity;
-import com.huntersandgates.entity.PowerFieldEntity;
-import com.huntersandgates.entity.PowerArmamentEntity;
+import com.huntersandgates.families.fire.PowerFieldEntity;
+import com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity;
 import com.huntersandgates.entity.PowerDecoyEntity;
 import com.huntersandgates.client.PowerEffectRenderer;
 import com.huntersandgates.client.settings.PowerSettingsClient;
@@ -155,6 +157,8 @@ public final class RenderedClientSmoke {
     private final Queue<Step> steps = new ArrayDeque<>();
     private final List<String> passed = new ArrayList<>();
     private final Map<String, Object> screenshots = new LinkedHashMap<>();
+    private final List<Consumer<RenderLevelStageEvent>> familyFrameObservers=new ArrayList<>();
+    private final Map<String,Set<String>> familyProbeChecks=new LinkedHashMap<>();
     private final Set<Integer> renderKinds = new HashSet<>();
     private final Path output;
     private Step current;
@@ -1053,6 +1057,10 @@ public final class RenderedClientSmoke {
         for(var skill:PowerCatalog.get().abilities().values()){
             if(legacy.contains(skill.id()))continue;
             String id=skill.id();
+            var familyProbe=com.huntersandgates.test.client.extensions.FamilyClientProbes.find(skill);
+            if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.EXTENSION)&&familyProbe.isEmpty())
+                throw new IllegalStateException("Family EXTENSION requires a client acceptance probe: "+id);
+            action("gallery clear family frame observers "+id,()->familyFrameObservers.clear());
             serverAction("gallery setup "+id,p->{
                 PowerCombat.clear(p);clearConstructs(p);clearTargets(p);
                 p.serverLevel().getEntitiesOfClass(PowerDecoyEntity.class,p.getBoundingBox().inflate(96)).forEach(PowerDecoyEntity::discard);
@@ -1099,6 +1107,7 @@ public final class RenderedClientSmoke {
                 serverAwait("gallery actual owned warm zone charged "+id,p->p.serverLevel().getEntitiesOfClass(PowerFieldEntity.class,p.getBoundingBox().inflate(32),f->f.ownedBy(p)).stream().anyMatch(f->f.cells().stream().anyMatch(c->c.age()>=0&&c.role()==PowerFieldEntity.EMBER)));
             if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION&&s.text("behavior","").equals("arsenal_recall")))
                 serverAwait("gallery actual owned blades ready for recall "+id,p->p.serverLevel().getEntitiesOfClass(PowerArmamentEntity.class,p.getBoundingBox().inflate(64),f->f.ownedBy(p)).stream().anyMatch(f->f.visualAge()>=f.chargeTicks()));
+            familyProbe.ifPresent(probe->probe.beforeCast(familyProbeHost(skill),skill));
             action("gallery arm "+id,()->{
                 mc.gui.clear();mc.gui.getChat().clearMessages(false);mc.gui.setOverlayMessage(Component.empty(),false);FamilyRenderAudit.reset(id);
                 int kind=skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BONE_FIELD)?PowerConstructEntity.BONE
@@ -1137,7 +1146,10 @@ public final class RenderedClientSmoke {
                 galleryCasts.add(id);return true;
             });
             action("gallery native input released "+id,()->{galleryInput=null;mc.options.keyHotbarSlots[0].setDown(false);});
+            familyProbe.ifPresent(probe->probe.plan(familyProbeHost(skill),skill));
             waitFor("gallery real render "+id,()->screenshots.containsKey("family_"+id)&&FamilyRenderAudit.saw(id));
+            if(familyProbe.isPresent())action("family probe assertions observed "+id,()->check(
+                    !familyProbeChecks.getOrDefault(id,Set.of()).isEmpty(),"Family client probe supplied no actual assertions: "+id));
             if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FIELD)){
                 action("gallery active field arm "+id,()->{beginCapture("active_"+id,-1);captureSource=id;});
                 waitFor("gallery actual active field "+id,()->screenshots.containsKey("active_"+id));
@@ -1193,6 +1205,28 @@ public final class RenderedClientSmoke {
             if(galleryOpponent!=null){var old=p.serverLevel().getEntity(galleryOpponent);if(old!=null)old.discard();galleryOpponent=null;}
             vars(p).Player=false;vars(p).Level=1;vars(p).prevLevel=1;vars(p).syncPlayerVariables(p);
         });
+        action("clear final family frame observers",()->familyFrameObservers.clear());
+    }
+
+    private com.huntersandgates.test.client.extensions.FamilyClientProbe.Host familyProbeHost(PowerCatalog.Ability skill){
+        return new com.huntersandgates.test.client.extensions.FamilyClientProbe.Host(){
+            @Override public void action(String name,Runnable task){RenderedClientSmoke.this.action(name,task);}
+            @Override public void serverAction(String name,Consumer<ServerPlayer> task){RenderedClientSmoke.this.serverAction(name,task);}
+            @Override public void serverAwait(String name,java.util.function.Predicate<ServerPlayer> condition){RenderedClientSmoke.this.serverAwait(name,condition::test);}
+            @Override public void await(String name,BooleanSupplier condition){waitFor(name,condition);}
+            @Override public void capture(String name,String source,int kind,int minimumAge){
+                if(!source.equals(skill.id())||!name.startsWith("probe_"+skill.id()+"_")||minimumAge<0||minimumAge>1200)
+                    throw new IllegalArgumentException("Family probe captures must be scoped to their own ability");
+                action("family probe capture "+name,()->{beginCapture(name,kind);captureSource=source;captureMinimumAge=minimumAge;captureAfterFrames=worldFrames+1;});
+                waitFor("family probe frame saved "+name,()->screenshots.containsKey(name));
+            }
+            @Override public void observeFrames(Consumer<RenderLevelStageEvent> observer){action("install family frame observation",()->familyFrameObservers.add(observer));}
+            @Override public void check(boolean condition,String message){
+                RenderedClientSmoke.this.check(condition,message);
+                var checks=familyProbeChecks.computeIfAbsent(skill.id(),key->new java.util.LinkedHashSet<>());
+                if(checks.size()<32)checks.add(message.length()>256?message.substring(0,256):message);
+            }
+        };
     }
 
     private void acquireSelectedUniqueStart(ServerPlayer player) {
@@ -2039,6 +2073,7 @@ public final class RenderedClientSmoke {
 
     private void worldRendered(RenderLevelStageEvent event) {
         if (finished || event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || mc.level == null || mc.player == null) return;
+        for(var observer:List.copyOf(familyFrameObservers))observer.accept(event);
         worldFrames++;
         FormationPerformanceProbe.rendered(event);
         long now=System.nanoTime();
@@ -2097,13 +2132,13 @@ public final class RenderedClientSmoke {
             if(entity instanceof PowerArmamentEntity armament&&captureSource!=null
                     &&(armament.sourceAbility().equals(captureSource)||captureSource.equals("arsenal_recall")&&armament.visualOwner().orElse(new UUID(0,0)).equals(mc.player.getUUID()))
                     &&event.getFrustum().isVisible(armament.getBoundingBoxForCulling())){
-                check(mc.getEntityRenderDispatcher().getRenderer(armament)instanceof com.huntersandgates.client.PowerArmamentRenderer,"Armament is missing its production renderer");
+                check(mc.getEntityRenderDispatcher().getRenderer(armament)instanceof com.huntersandgates.families.spirit_arsenal.client.PowerArmamentRenderer,"Armament is missing its production renderer");
                 frameArmamentId=armament.getUUID();frameArmamentBlades=(int)armament.blades().stream().filter(b->b.role()!=PowerArmamentEntity.SPENT).count();
                 frameArmamentFlying=(int)armament.blades().stream().filter(b->b.role()==PowerArmamentEntity.FLYING).count();
                 frameArmamentGuards=(int)armament.blades().stream().filter(b->b.role()==PowerArmamentEntity.GUARD).count();
             }
             if(entity instanceof PowerFieldEntity field&&field.sourceAbility().equals(captureSource)&&event.getFrustum().isVisible(field.getBoundingBoxForCulling())){
-                check(mc.getEntityRenderDispatcher().getRenderer(field)instanceof com.huntersandgates.client.PowerFieldRenderer,"Field is missing its production renderer");
+                check(mc.getEntityRenderDispatcher().getRenderer(field)instanceof com.huntersandgates.families.fire.client.PowerFieldRenderer,"Field is missing its production renderer");
                 frameFieldCells=(int)field.cells().stream().filter(c->c.role()!=PowerFieldEntity.SPENT).count();
                 frameFieldActive=(int)field.cells().stream().filter(c->c.role()!=PowerFieldEntity.SPENT&&c.role()!=3&&c.age()>=0).count();
                 frameFieldHeight=(float)field.cells().stream().mapToDouble(PowerFieldEntity.Cell::height).max().orElse(0);
@@ -2769,6 +2804,7 @@ public final class RenderedClientSmoke {
             evidence.put("human_visual_acceptance", "not_claimed");
             evidence.put("physical_keyboard_and_epic_fight_guard", "not_claimed");
             evidence.put("world_frames", worldFrames);
+            evidence.put("family_probe_checks",familyProbeChecks);
             evidence.put("camera_type",mc.options.getCameraType().name());
             if(mc.player!=null)evidence.put("player_aim",List.of(mc.player.getYRot(),mc.player.getXRot()));
             if(!frameIntervals.isEmpty()){

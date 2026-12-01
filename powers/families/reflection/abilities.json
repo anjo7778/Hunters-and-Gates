@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "family": "reflection",
+  "abilities": [
+    {
+      "id": "reflection_1",
+      "family": "reflection",
+      "name": "Hunter Mirror Ward",
+      "summary": "Mirror Ward \u2014 Reflection",
+      "detail": "Uses native hunter mana and cooldowns. barrier.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 7,
+          "duration_ticks": 160,
+          "reflection": 0.8
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "reflection_2",
+      "family": "reflection",
+      "name": "Hunter Reversal Field",
+      "summary": "Reversal Field \u2014 Reflection",
+      "detail": "Uses native hunter mana and cooldowns. automatic defense.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "reflect_projectiles",
+          "capacity": 4,
+          "duration_ticks": 140
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "reflection_authority",
+      "family": "reflection",
+      "name": "Hunter Reflection Authority",
+      "summary": "God-class expression of Reflection.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 14,
+          "duration_ticks": 320,
+          "reflection": 0.8
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

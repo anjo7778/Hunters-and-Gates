@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "wind",
+  "definition": {
+    "family": "wind",
+    "primary": "#70eadb",
+    "secondary": "#eaffff",
+    "shape": "wind",
+    "glyph": "trace_01",
+    "form": "none"
+  }
+}

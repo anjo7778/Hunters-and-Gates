@@ -63,12 +63,18 @@ public final class PowerTargets {
         return level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),Direction.UP);
     }
     public static boolean safeTeleport(LivingEntity actor,Vec3 destination){
+        return safeTeleportAttributed(actor,destination,PowerEngine.currentAbility(actor));
+    }
+    public static boolean safeTeleport(LivingEntity actor,Vec3 destination,PowerEngine.StepLease lease){
+        return lease!=null&&lease.valid(actor)&&safeTeleportAttributed(actor,destination,lease.abilityId());
+    }
+    private static boolean safeTeleportAttributed(LivingEntity actor,Vec3 destination,String source){
         if(!standable(actor,destination))return false;
         Vec3 start=actor.position();
         if(actor instanceof ServerPlayer player)player.connection.teleport(destination.x,destination.y,destination.z,player.getYRot(),player.getXRot());else actor.teleportTo(destination.x,destination.y,destination.z);
         actor.setDeltaMovement(Vec3.ZERO);actor.fallDistance=0;
-        com.huntersandgates.progression.PowerMasteryEvents.teleported(actor,start,destination,PowerEngine.currentAbility(actor));
-        com.huntersandgates.entity.PowerEffectEntity.spawn(actor,com.huntersandgates.entity.PowerEffectEntity.PORTAL,start,start.add(0,2,0),1,15);
+        com.huntersandgates.progression.PowerMasteryEvents.teleported(actor,start,destination,source);
+        com.huntersandgates.entity.PowerEffectEntity.spawn(actor,source,com.huntersandgates.entity.PowerEffectEntity.PORTAL,start,start.add(0,2,0),1,15);
         return true;
     }
     public static boolean hit(LivingEntity actor,LivingEntity target,float damage,PowerCatalog.Step spec){

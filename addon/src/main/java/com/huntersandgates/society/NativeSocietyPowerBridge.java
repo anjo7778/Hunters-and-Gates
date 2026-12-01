@@ -1,4 +1,5 @@
 package com.huntersandgates.society;
+import com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity;
 
 import com.huntersandgates.platform.HumanPotential;
 import com.huntersandgates.platform.PowerCatalog;
@@ -365,11 +366,13 @@ public final class NativeSocietyPowerBridge {
     }
 
     private static boolean useful(HunterEntity hunter, PowerCatalog.Ability ability) {
+        if(ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.EXTENSION
+                &&!com.huntersandgates.platform.extensions.FamilyModules.npcUseful(hunter,ability.family(),s)))return false;
         if(ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.SUMMON&&s.text("mode","").equals("healer"))
                 &&com.huntersandgates.platform.PowerTargets.allies(hunter,6).stream().noneMatch(a->a.getHealth()<a.getMaxHealth()*.9))return false;
         for(var step:ability.steps())if(step.type()==PowerCatalog.Operator.FORMATION){
             if(step.text("behavior","").equals("arsenal_recall")&&hunter.level().getEntitiesOfClass(
-                    com.huntersandgates.entity.PowerArmamentEntity.class,hunter.getBoundingBox().inflate(64),
+                    com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity.class,hunter.getBoundingBox().inflate(64),
                     f->f.ownedBy(hunter)&&f.recalls()==0).isEmpty())return false;
             if(step.text("behavior","").equals("armament")&&java.util.Set.of("guard","parry","citadel").contains(step.text("mode",""))
                     &&hunter.distanceToSqr(hunter.getTarget())>64

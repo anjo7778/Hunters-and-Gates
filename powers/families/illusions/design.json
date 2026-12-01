@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "illusions",
+  "definition": {
+    "transcendence": {
+      "name": "Manifested Illusion",
+      "mechanics": "Give a limited set of authored illusions temporary interaction: one can draw a projectile or provide fragile cover, but interacting reveals its nature and consumes its allocation. Preserve actual entity identity and server targeting.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Perception Reading",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Illusory Marker",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "False Cover",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Mirage Corridor",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Displaced Silhouette",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Mirror Counter",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Theatre of Mirrors",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Manifested Illusion",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Sensing, contact, area attacks and suppression reveal illusions; no fake ownership, inventory items or irreversible client deception.",
+    "npc_strategy": "Redirect a real threat, cover an ally's retreat, and move an exposed illusion rather than spawning endless identical decoys.",
+    "optional_artifact": "Mirage Lens",
+    "id": "illusions",
+    "name": "Illusions",
+    "category": "supernatural",
+    "registered_ids": [
+      "illusions_1",
+      "illusions_2",
+      "illusions_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "illusions_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

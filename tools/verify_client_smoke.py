@@ -122,6 +122,15 @@ def collect(client=CLIENT, evidence=EVIDENCE):
         (evidence / ("diagnostic-" + source.name + ".txt")).write_text(text, encoding="utf-8", newline="\n")
 
 
+def verify_family_probes(catalog, result):
+    for ability in catalog['abilities']:
+        if any(step['type']=='extension' for step in ability['operators']):
+            checks=result.get('family_probe_checks',{}).get(ability['id'])
+            if (not isinstance(checks,list) or not 1<=len(checks)<=32
+                    or any(not isinstance(check,str) or not check.strip() or len(check)>256 for check in checks)):
+                raise ValueError('Family extension lacks bounded client-probe assertions: '+ability['id'])
+
+
 def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_shader_toggle=False):
     if require_shader_toggle and shader_mode not in ("complementary","photon"):
         raise ValueError("Shader toggle requires an active pinned shader mode.")
@@ -131,6 +140,7 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         raise ValueError("Rendered client did not pass for the current source commit.")
     if result.get("catalog_sha256")!=CATALOG_SHA:
         raise ValueError("Rendered client tested different kit definitions.")
+    verify_family_probes(CATALOG,result)
     verify_performance(result)
     if result.get("observed_render_types") != [0, 1, 2, 3, 4] or result.get("world_frames", 0) < 20:
         raise ValueError("Missing actual world-frame evidence for the native and family construct models.")

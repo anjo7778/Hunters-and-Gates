@@ -11,7 +11,7 @@ import java.util.regex.Pattern;
 /** Immutable bounded definitions. Family ids and effect compositions are data rather than enums. */
 public final class PowerCatalog {
     public static final int MAX_ABILITIES_PER_FAMILY=64;
-    public enum Operator { PROJECTILE,BEAM,SUMMON,BARRIER,TRANSFORMATION,TELEPORT,DOMAIN,AURA,BUFF,DEBUFF,AUTOMATIC_DEFENSE,AREA_ATTACK,CHAIN,FORMATION,KINETIC_RELEASE,CONTROL,DASH,HEAL,REPAIR,ANCHOR,PORTAL,DECOY,COPY,COUNTER,REVIVE,PHASE,BONE_FIELD,FIELD,FIELD_ACTION }
+    public enum Operator { PROJECTILE,BEAM,SUMMON,BARRIER,TRANSFORMATION,TELEPORT,DOMAIN,AURA,BUFF,DEBUFF,AUTOMATIC_DEFENSE,AREA_ATTACK,CHAIN,FORMATION,KINETIC_RELEASE,CONTROL,DASH,HEAL,REPAIR,ANCHOR,PORTAL,DECOY,COPY,COUNTER,REVIVE,PHASE,BONE_FIELD,FIELD,FIELD_ACTION,EXTENSION }
     public record Family(String id,String name,String category,int weight,boolean enabled,boolean automaticAwakening,String authority,
                          PowerPolicy.Rarity rarity,PowerPolicy.Availability defaultAvailability,
                          boolean restricted,boolean playerUse,boolean npcUse,boolean authorityEligible) {
@@ -92,7 +92,7 @@ public final class PowerCatalog {
             for(JsonElement op:ops){
                 JsonObject o=op.getAsJsonObject();Operator type=Operator.valueOf(text(o,"type",40).toUpperCase(Locale.ROOT));Map<String,JsonElement> params=new LinkedHashMap<>();
                 for(var param:o.entrySet())if(!param.getKey().equals("type")){
-                    JsonElement value=param.getValue();if(!value.isJsonPrimitive())throw new IllegalArgumentException("Nested/executable parameters are unsupported");
+                    JsonElement value=param.getValue();if(type!=Operator.EXTENSION&&!value.isJsonPrimitive())throw new IllegalArgumentException("Nested/executable parameters are unsupported");
                     if(NUMBERS.contains(param.getKey())){
                         double n=value.getAsDouble();if(!Double.isFinite(n)||n<0||n>72000)throw new IllegalArgumentException("Invalid bounded parameter");
                         if(Set.of("range","radius").contains(param.getKey())&&n>64)throw new IllegalArgumentException("Range exceeds loaded-area budget");
@@ -115,7 +115,7 @@ public final class PowerCatalog {
                         if(param.getKey().equals("height")&&(n<1||n>8))throw new IllegalArgumentException("Invalid field height");
                         if(Set.of("strength","attack_speed").contains(param.getKey())&&n>2)throw new IllegalArgumentException("Invalid force/speed");
                         if(param.getKey().equals("armor")&&n>12||param.getKey().equals("amount")&&n>160||param.getKey().equals("self_cost")&&n>4||param.getKey().equals("drain")&&n>100)throw new IllegalArgumentException("Effect exceeds budget");
-                    }else if(!Set.of("visual","entity","effect","attribute","target","mode","formation","behavior","bone_pattern","model").contains(param.getKey()))throw new IllegalArgumentException("Unknown parameter "+param.getKey());
+                    }else if(type!=Operator.EXTENSION&&!Set.of("visual","entity","effect","attribute","target","mode","formation","behavior","bone_pattern","model").contains(param.getKey()))throw new IllegalArgumentException("Unknown parameter "+param.getKey());
                     params.put(param.getKey(),value.deepCopy());
                 }
                 if(type==Operator.FIELD){
@@ -138,7 +138,7 @@ public final class PowerCatalog {
                         if(mode.equals("dominion")&&params.get("node_count").getAsInt()>16)throw new IllegalArgumentException("Persistent weapons have a separate sixteen-blade budget");
                     }
                 }
-                if(params.containsKey("node_count")&&type!=Operator.FIELD&&!armament){
+                if(params.containsKey("node_count")&&type!=Operator.FIELD&&type!=Operator.EXTENSION&&!armament){
                     if(type!=Operator.BEAM&&type!=Operator.BONE_FIELD)throw new IllegalArgumentException("Formation requires a shared controller");
                     if(type==Operator.BONE_FIELD){
                         if(!family.equals("sans"))throw new IllegalArgumentException("Bone fields require the reviewed Sans model and rules");
@@ -153,12 +153,15 @@ public final class PowerCatalog {
                     if(behavior.equals("absolute_judgment")&&(!family.equals("sans")||type!=Operator.BEAM||params.get("node_count").getAsInt()>16))
                         throw new IllegalArgumentException("Coordinated autonomy requires reviewed Sans mechanics and a separate sixteen-node limit");
                 }
-                if(params.containsKey("behavior")&&!params.containsKey("node_count")&&!recall)throw new IllegalArgumentException("Formation behavior requires a shared controller");
-                if(type==Operator.BONE_FIELD&&!params.containsKey("node_count")||params.containsKey("bone_pattern")&&type!=Operator.BONE_FIELD)throw new IllegalArgumentException("Bone field requires a bounded node allocation");
-                if(params.containsKey("model")&&(type!=Operator.SUMMON||!Set.of("wolf","stag").contains(params.get("model").getAsString())
+                if(params.containsKey("behavior")&&!params.containsKey("node_count")&&!recall&&type!=Operator.EXTENSION)throw new IllegalArgumentException("Formation behavior requires a shared controller");
+                if(type==Operator.BONE_FIELD&&!params.containsKey("node_count")||params.containsKey("bone_pattern")&&type!=Operator.BONE_FIELD&&type!=Operator.EXTENSION)throw new IllegalArgumentException("Bone field requires a bounded node allocation");
+                if(type!=Operator.EXTENSION&&params.containsKey("model")&&(type!=Operator.SUMMON||!Set.of("wolf","stag").contains(params.get("model").getAsString())
                         ||!params.getOrDefault("entity",new JsonPrimitive("")).getAsString().equals("huntersgates:power_summon")))throw new IllegalArgumentException("Creature model requires a reviewed leased summon");
                 if(type==Operator.SUMMON&&params.getOrDefault("entity",new JsonPrimitive("")).getAsString().equals("huntersgates:power_summon")&&!params.containsKey("model"))throw new IllegalArgumentException("Custom summon needs a reviewed model");
-                steps.add(new Step(type,Collections.unmodifiableMap(params)));
+                var step=new Step(type,Collections.unmodifiableMap(params));
+                if(type==Operator.EXTENSION)com.huntersandgates.platform.extensions.FamilyModules.validate(family,step);
+                else if(params.containsKey("handler"))throw new IllegalArgumentException("Handler key requires a typed family extension");
+                steps.add(step);
             }
             String tier=a.has("tier")?text(a,"tier",20):"awakening";
             if(!Set.of("awakening","mastery","signature","transcendence","authority").contains(tier))throw new IllegalArgumentException("Unknown progression tier");

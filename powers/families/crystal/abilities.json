@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "family": "crystal",
+  "abilities": [
+    {
+      "id": "crystal_1",
+      "family": "crystal",
+      "name": "Hunter Prism Lance",
+      "summary": "Prism Lance \u2014 Crystal",
+      "detail": "Uses native hunter mana and cooldowns. projectile.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 7,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "pierce": 2
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "crystal_2",
+      "family": "crystal",
+      "name": "Hunter Prism Aegis",
+      "summary": "Prism Aegis \u2014 Crystal",
+      "detail": "Uses native hunter mana and cooldowns. barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 5,
+          "duration_ticks": 160,
+          "reflection": 0.35,
+          "mode": "crystal"
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "crystal_authority",
+      "family": "crystal",
+      "name": "Hunter Crystal Authority",
+      "summary": "God-class expression of Crystal.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 14,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "pierce": 2
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "family": "gate_of_babylon",
+  "abilities": [
+    {
+      "id": "gate_of_babylon_1",
+      "family": "gate_of_babylon",
+      "name": "Hunter Royal Treasury",
+      "summary": "Royal Treasury \u2014 Gate of Babylon",
+      "detail": "Uses native hunter mana and cooldowns. formation.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "formation",
+          "count": 6,
+          "damage": 5,
+          "speed": 1.4,
+          "lifetime": 80,
+          "charge_ticks": 16,
+          "interval_ticks": 4,
+          "mode": "portal_volley"
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "gate_of_babylon_2",
+      "family": "gate_of_babylon",
+      "name": "Hunter Golden Bulwark",
+      "summary": "Golden Bulwark \u2014 Gate of Babylon",
+      "detail": "Uses native hunter mana and cooldowns. barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 7,
+          "duration_ticks": 160,
+          "reflection": 0.25
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "gate_of_babylon_authority",
+      "family": "gate_of_babylon",
+      "name": "Hunter Gate of Babylon Authority",
+      "summary": "God-class expression of Gate of Babylon.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "formation",
+          "count": 6,
+          "damage": 10,
+          "speed": 1.4,
+          "lifetime": 80,
+          "charge_ticks": 16,
+          "interval_ticks": 4,
+          "mode": "portal_volley"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "family": "water",
+  "abilities": [
+    {
+      "id": "water_1",
+      "family": "water",
+      "name": "Hunter Undertow",
+      "summary": "Undertow \u2014 Water",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "pull",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "strength": 0.3
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "water_2",
+      "family": "water",
+      "name": "Hunter Tidal Break",
+      "summary": "Tidal Break \u2014 Water",
+      "detail": "Uses native hunter mana and cooldowns. area attack.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 5,
+          "radius": 5,
+          "target_limit": 8,
+          "knockback": 1.2,
+          "effect": "minecraft:slowness",
+          "amplifier": 1,
+          "duration_ticks": 60
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "water_authority",
+      "family": "water",
+      "name": "Hunter Water Authority",
+      "summary": "God-class expression of Water.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "pull",
+          "range": 14,
+          "duration_ticks": 160,
+          "target_limit": 4,
+          "strength": 0.3
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

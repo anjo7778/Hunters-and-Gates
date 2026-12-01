@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "soul_manipulation",
+  "definition": {
+    "family": "soul_manipulation",
+    "primary": "#5ae1dd",
+    "secondary": "#eaffff",
+    "shape": "soul",
+    "glyph": "light_01",
+    "form": "none"
+  }
+}

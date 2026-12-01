@@ -1,8 +1,8 @@
 package com.huntersandgates.command;
 
 import com.huntersandgates.entity.PowerFormationEntity;
-import com.huntersandgates.entity.PowerFieldEntity;
-import com.huntersandgates.entity.PowerArmamentEntity;
+import com.huntersandgates.families.fire.PowerFieldEntity;
+import com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity;
 import com.huntersandgates.progression.*;
 import com.mojang.brigadier.arguments.*;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;

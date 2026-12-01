@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "family": "gate_of_babylon",
+  "definition": {
+    "transcendence": {
+      "name": "Royal Treasury Dominion",
+      "mechanics": "Coordinate a large shared portal/weapon formation and choose authored armament roles. Portal and weapon slots share finite allocation; releasing a special weapon retires its support portal instead of creating permanent gear.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Treasury Catalogue",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Golden Shutter",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Crossfire Treasury",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Weapon Gate Net",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Royal Cover",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Returned Armament",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "King's Procession",
+        "mastery": "master",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Vault Rampart",
+        "mastery": "master",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Royal Treasury Dominion",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Warm-up, native reserves, occlusion and per-victim exposure budgets matter; projected weapons cannot be collected or sold.",
+    "npc_strategy": "Use a small useful volley against ordinary threats, interpose a shutter for an ally, and reserve broad arrays for a crowded fight.",
+    "optional_artifact": "Treasury Key",
+    "id": "gate_of_babylon",
+    "name": "Gate of Babylon",
+    "category": "weapons_and_summons",
+    "registered_ids": [
+      "gate_of_babylon_1",
+      "gate_of_babylon_2",
+      "gate_of_babylon_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "gate_of_babylon_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the existing licensed CC0 Quaternius weapon meshes with source-specific portal, trail and impact effects. Native Epic Fight/WoM remains responsible for equipped weapon animation; large projections use shared controllers."
+  }
+}

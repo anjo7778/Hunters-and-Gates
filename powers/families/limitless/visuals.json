@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "limitless",
+  "definition": {
+    "family": "limitless",
+    "primary": "#635dff",
+    "secondary": "#ff779e",
+    "shape": "void",
+    "glyph": "twirl_01",
+    "form": "none"
+  }
+}

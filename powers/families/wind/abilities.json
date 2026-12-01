@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "family": "wind",
+  "abilities": [
+    {
+      "id": "wind_1",
+      "family": "wind",
+      "name": "Hunter Wind Cutter",
+      "summary": "Wind Cutter \u2014 Wind",
+      "detail": "Uses native hunter mana and cooldowns. projectile.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 5,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "knockback": 1
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "wind_2",
+      "family": "wind",
+      "name": "Hunter Slipstream",
+      "summary": "Slipstream \u2014 Wind",
+      "detail": "Uses native hunter mana and cooldowns. dash, buff.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "dash",
+          "range": 7,
+          "speed": 1.4,
+          "duration_ticks": 6
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "movement_speed": 0.25,
+          "slow_falling": 1
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "wind_authority",
+      "family": "wind",
+      "name": "Hunter Wind Authority",
+      "summary": "God-class expression of Wind.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 10,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "knockback": 1
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

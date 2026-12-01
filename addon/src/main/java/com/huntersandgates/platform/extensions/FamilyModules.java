@@ -1,0 +1,48 @@
+package com.huntersandgates.platform.extensions;
+
+import com.huntersandgates.HuntersGates;
+import com.huntersandgates.platform.*;
+import com.huntersandgates.power.PowerCombat;
+import java.util.*;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.*;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.*;
+import net.solocraft.entity.HunterEntity;
+
+/** Lead-owned bootstrap/routing; generated provider indices are derived from family-scoped sources. */
+public final class FamilyModules {
+    private static final DeferredRegister<EntityType<?>> TYPES=DeferredRegister.create(Registries.ENTITY_TYPE,HuntersGates.ID);
+    private static boolean bootstrapped;
+    private static final class Holder {
+        static final FamilyModuleRegistry REGISTRY=FamilyModuleRegistry.create(GeneratedFamilyModules.create(),FamilyModules::registerController);
+    }
+    private FamilyModules(){}
+    @SuppressWarnings({"unchecked","rawtypes"}) private static DeferredHolder<EntityType<?>,?> registerController(String family,String local,EntityType.EntityFactory<?> factory,float width,float height){
+        String id="families/"+family+"/"+local;
+        return TYPES.register(id,()->EntityType.Builder.of((EntityType.EntityFactory)factory,MobCategory.MISC).sized(width,height)
+                .clientTrackingRange(10).updateInterval(2).noSave().noSummon().build(HuntersGates.ID+":"+id));
+    }
+    public static void bootstrap(IEventBus bus){if(bootstrapped)throw new IllegalStateException("Family modules already bootstrapped");registry();TYPES.register(bus);bootstrapped=true;}
+    public static FamilyModuleRegistry registry(){return Holder.REGISTRY;}
+    public static void validate(String family,PowerCatalog.Step step){registry().validate(family,step);}
+    public static boolean execute(LivingEntity actor,String id,PowerCatalog.Step step){
+        var lease=PowerEngine.lease(actor,id,step);var ability=PowerCombat.operationAbility(lease==null?id:lease.abilityId());
+        if(lease==null||!lease.valid(actor)||ability==null||PowerOperations.suppressed(actor))return false;
+        var entry=registry().find(ability.family(),step).orElse(null);
+        return entry!=null&&(!(actor instanceof HunterEntity hunter)||entry.handler().npcUseful(hunter,step))
+                &&entry.handler().execute(new FamilyExecution(actor,lease,entry));
+    }
+    public static int controllers(String family,PowerCatalog.Step step){return registry().find(family,step).map(e->e.handler().limits().controllers()).orElse(0);}
+    public static boolean npcUseful(HunterEntity hunter,String family,PowerCatalog.Step step){return registry().find(family,step).map(e->e.handler().npcUseful(hunter,step)).orElse(false);}
+    public static boolean supportsUpkeep(PowerCatalog.Ability ability){return ability!=null&&ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.EXTENSION
+            &&registry().find(ability.family(),s).map(e->e.handler().nativeUpkeep()).orElse(false));}
+    public static boolean permitsControl(PowerEngine.StepLease lease,String mode){
+        var ability=lease==null?null:PowerCatalog.get().abilities().get(lease.abilityId());return ability!=null&&lease.step().type()==PowerCatalog.Operator.EXTENSION
+                &&registry().find(ability.family(),lease.step()).map(e->e.handler().controls().contains(mode)).orElse(false);
+    }
+    public static com.huntersandgates.progression.MasteryEvidence.Kind damageKind(String source,PowerCatalog.Step step){
+        var ability=PowerCatalog.get().abilities().get(source);return ability==null?com.huntersandgates.progression.MasteryEvidence.Kind.HIT
+                :registry().find(ability.family(),step).map(e->e.handler().damageKind()).orElse(com.huntersandgates.progression.MasteryEvidence.Kind.HIT);
+    }
+}

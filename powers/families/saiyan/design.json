@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "family": "saiyan",
+  "definition": {
+    "transcendence": {
+      "name": "Limit-Breaking Ascension",
+      "mechanics": "Manage distinct authored transformation states with control, exhaustion and energy upkeep. A perfected state trades peak bursts for stable simultaneous movement/combat; temporary limits never raise native rank or remove human NPC potential ceilings.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Battle Control",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ki Reading",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Focused Ki Wave",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Controlled Burst",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ki Guard",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ascended Form",
+        "mastery": "expert",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Momentum Counter",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Perfected Form",
+        "mastery": "master",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Limit Wave",
+        "mastery": "master",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Limit-Breaking Ascension",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Exhaustion, interrupted charge, suppression and finite native mana keep forms distinct; no permanent damage-farming stat growth or automatic access to every named transformation.",
+    "npc_strategy": "Use a controlled form for sustained fights, reserve a burst for a real opening, and power down before fatigue endangers the squad.",
+    "optional_artifact": "Ascension Band",
+    "id": "saiyan",
+    "name": "Saiyan",
+    "category": "transformations",
+    "registered_ids": [
+      "saiyan_1",
+      "saiyan_2",
+      "saiyan_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "saiyan_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

@@ -1,4 +1,6 @@
 package com.huntersandgates.power;
+import com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity;
+import com.huntersandgates.families.fire.PowerFieldEntity;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.integration.NativeHunterAccess;
@@ -56,6 +58,7 @@ import com.huntersandgates.society.SocietyPowerAccess;
 /** Server-owned temporary combat state. No second mana pool or XP progression. */
 public final class PowerCombat {
     private static final Map<LivingEntity, State> STATES = new WeakHashMap<>();
+    private static final java.util.Set<Entity> SHARED_CONSTRUCTS=java.util.Collections.newSetFromMap(new WeakHashMap<>());
     private static final ResourceLocation MANTLE = ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "lightning_mantle");
 
     private PowerCombat() {}
@@ -69,11 +72,17 @@ public final class PowerCombat {
     }
 
     public static UUID castSession(LivingEntity player) { return state(player).session; }
-    public static void trackConstruct(LivingEntity owner,com.huntersandgates.entity.PowerConstructEntity construct){state(owner).constructs.add(construct);}
+    public static void trackConstruct(LivingEntity owner,com.huntersandgates.entity.PowerConstructEntity construct){state(owner).constructs.add(construct);trackSharedConstruct(construct);}
     public static void trackEffect(LivingEntity owner,com.huntersandgates.entity.PowerEffectEntity effect){state(owner).effects.add(effect);}
-    public static void trackFormation(LivingEntity owner,com.huntersandgates.entity.PowerFormationEntity formation){state(owner).formations.add(formation);}
-    public static void trackField(LivingEntity owner,com.huntersandgates.entity.PowerFieldEntity field){state(owner).fields.add(field);}
-    public static void trackArmament(LivingEntity owner,com.huntersandgates.entity.PowerArmamentEntity formation){state(owner).armaments.add(formation);}
+    public static void trackFormation(LivingEntity owner,com.huntersandgates.entity.PowerFormationEntity formation){state(owner).formations.add(formation);trackSharedConstruct(formation);}
+    public static void trackField(LivingEntity owner,com.huntersandgates.families.fire.PowerFieldEntity field){state(owner).fields.add(field);trackSharedConstruct(field);}
+    public static void trackArmament(LivingEntity owner,com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity formation){state(owner).armaments.add(formation);trackSharedConstruct(formation);}
+    public static void trackSharedConstruct(Entity construct){SHARED_CONSTRUCTS.add(construct);}
+    public static boolean constructBudget(LivingEntity owner,int requested){
+        if(requested<0||requested>12)return false;SHARED_CONSTRUCTS.removeIf(Entity::isRemoved);
+        var region=owner.getBoundingBox().inflate(128);
+        return activeConstructs(owner)+requested<=12&&SHARED_CONSTRUCTS.stream().filter(e->e.level()==owner.level()&&e.isAddedToLevel()&&region.intersects(e.getBoundingBox())).count()+requested<=256;
+    }
     public static void trackDecoy(LivingEntity owner,com.huntersandgates.entity.PowerDecoyEntity decoy){state(owner).decoys.add(decoy);}
     public static int activeConstructs(LivingEntity owner){
         var constructs=state(owner).constructs;
@@ -81,7 +90,7 @@ public final class PowerCombat {
         var formations=state(owner).formations;formations.removeIf(Entity::isRemoved);
         var fields=state(owner).fields;fields.removeIf(Entity::isRemoved);
         var armaments=state(owner).armaments;armaments.removeIf(Entity::isRemoved);
-        return (int)constructs.stream().filter(Entity::isAddedToLevel).count()+(int)formations.stream().filter(Entity::isAddedToLevel).count()+(int)fields.stream().filter(Entity::isAddedToLevel).count()+(int)armaments.stream().filter(Entity::isAddedToLevel).count();
+        return (int)constructs.stream().filter(Entity::isAddedToLevel).count()+(int)formations.stream().filter(Entity::isAddedToLevel).count()+(int)fields.stream().filter(Entity::isAddedToLevel).count()+(int)armaments.stream().filter(Entity::isAddedToLevel).count()+com.huntersandgates.platform.extensions.FamilyConstructs.count(owner);
     }
 
     public static boolean isCurrentSession(LivingEntity player, UUID session) {
@@ -418,8 +427,9 @@ public final class PowerCombat {
 
     /** Invalidate a non-player cast session and promptly remove its temporary combat effects. */
     public static void clear(LivingEntity actor) {
+        com.huntersandgates.platform.extensions.FamilyConstructs.clear(actor);
         com.huntersandgates.entity.PowerFormationEntity.clearDefenses(actor);
-        com.huntersandgates.entity.PowerFieldEntity.clear(actor);
+        com.huntersandgates.families.fire.PowerFieldEntity.clear(actor);
         com.huntersandgates.platform.PowerRuntime.clear(actor);
         if(actor instanceof ServerPlayer player)clearMantle(player);
         State state=STATES.remove(actor);
@@ -430,6 +440,7 @@ public final class PowerCombat {
     public static void refreshNpcPolicy(MinecraftServer server) {
         if (server == null || !server.isSameThread()) return;
         for (LivingEntity actor : List.copyOf(STATES.keySet())) {
+            if(actor.getServer()==server)com.huntersandgates.platform.extensions.FamilyConstructs.refresh(actor);
             if (actor instanceof HunterEntity hunter && hunter.getServer() == server) refreshNpc(hunter);
         }
         com.huntersandgates.platform.PowerRuntime.refreshNpcPolicy(server);
@@ -584,8 +595,8 @@ public final class PowerCombat {
         final java.util.Set<com.huntersandgates.entity.PowerConstructEntity> constructs=java.util.Collections.newSetFromMap(new WeakHashMap<>());
         final java.util.Set<com.huntersandgates.entity.PowerEffectEntity> effects=java.util.Collections.newSetFromMap(new WeakHashMap<>());
         final java.util.Set<com.huntersandgates.entity.PowerFormationEntity> formations=java.util.Collections.newSetFromMap(new WeakHashMap<>());
-        final java.util.Set<com.huntersandgates.entity.PowerFieldEntity> fields=java.util.Collections.newSetFromMap(new WeakHashMap<>());
-        final java.util.Set<com.huntersandgates.entity.PowerArmamentEntity> armaments=java.util.Collections.newSetFromMap(new WeakHashMap<>());
+        final java.util.Set<com.huntersandgates.families.fire.PowerFieldEntity> fields=java.util.Collections.newSetFromMap(new WeakHashMap<>());
+        final java.util.Set<com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity> armaments=java.util.Collections.newSetFromMap(new WeakHashMap<>());
         final java.util.Set<com.huntersandgates.entity.PowerDecoyEntity> decoys=java.util.Collections.newSetFromMap(new WeakHashMap<>());
         final KineticCharge charge;
         final String npcFamily;

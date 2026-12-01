@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "weapon_morphing",
+  "definition": {
+    "transcendence": {
+      "name": "Living Armament",
+      "mechanics": "Change an authored power construct's collision role between edge, reach, shield and binding shapes. A committed change has a short transition and cannot cancel a paid native weapon attack or overwrite an equipped item's identity.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Shape Memory",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Utility Form",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Shield Form",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Whip Form",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Binding Form",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Reactive Morph",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Flowing Armament",
+        "mastery": "master",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Living Armament",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Transition windows, limited reach, suppression and native attack ownership remain counters; no duplicating weapons or injecting arbitrary WoM movesets.",
+    "npc_strategy": "Select a role-fitting shape, preserve native combo timing, and switch to shield only when there is an actual incoming threat.",
+    "optional_artifact": "Morphing Focus",
+    "id": "weapon_morphing",
+    "name": "Weapon Morphing",
+    "category": "weapons_and_summons",
+    "registered_ids": [
+      "weapon_morphing_1",
+      "weapon_morphing_2",
+      "weapon_morphing_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "weapon_morphing_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the existing licensed CC0 Quaternius weapon meshes with source-specific portal, trail and impact effects. Native Epic Fight/WoM remains responsible for equipped weapon animation; large projections use shared controllers."
+  }
+}

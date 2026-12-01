@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "teleportation",
+  "definition": {
+    "family": "teleportation",
+    "primary": "#6899ff",
+    "secondary": "#dbedff",
+    "shape": "spatial",
+    "glyph": "magic_02",
+    "form": "none"
+  }
+}

@@ -1,4 +1,7 @@
 package com.huntersandgates.test;
+import com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity;
+import com.huntersandgates.families.fire.PowerMarks;
+import com.huntersandgates.families.fire.PowerFieldEntity;
 
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.entity.*;
@@ -45,7 +48,8 @@ public final class FamilyKitGameTests {
             String batch="family_wave_"+(index++/6),id=family.id();
             boolean large=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(id)).flatMap(a->a.steps().stream()).anyMatch(s->s.integer("node_count",0)>0);
             int deadline=150+PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(id))
-                    .mapToInt(a->a.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+22).max().orElse(40)+30).sum();
+                    .mapToInt(a->Math.max(a.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+22).max().orElse(40),
+                            com.huntersandgates.test.extensions.FamilyGameTestProbes.observationBudget(a))+30).sum();
             tests.add(new TestFunction(batch,"huntersgates:family_player_"+id,large?"huntersgates:formation_arena":"huntersgates:empty",deadline,large?4:0,true,h->new Trial(h,id,false).start()));
             if(net.neoforged.fml.ModList.get().isLoaded("hunter_society"))tests.add(new TestFunction(batch,"huntersgates:family_npc_"+id,large?"huntersgates:formation_arena":"huntersgates:empty",deadline,large?4:0,true,h->new Trial(h,id,true).start()));
         }
@@ -161,6 +165,8 @@ public final class FamilyKitGameTests {
                     h.runAfterDelay(6,()->run(index));return;
                 }
                 movementRetries=0;
+                var extensionEvidence=com.huntersandgates.test.extensions.FamilyGameTestProbes.capture(
+                        new com.huntersandgates.test.extensions.FamilyGameTestProbe.Context(h,actor,target,ability,npc));
                 boolean performed;
                 if(npc)performed=PowerEngine.castNpc((HunterEntity)actor,ability);
                 else{h.assertTrue(NativeHunterAccess.hasLearned(actor,PowerAbilities.byId(ability.id()).name()),"Native skill must be learned before cast: "+ability.id());HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(ability.id()).name());performed=AbilityCooldowns.isOnCooldown(actor,"huntersgates",ability.id());}
@@ -169,6 +175,7 @@ public final class FamilyKitGameTests {
                 if(npc)h.assertTrue(managed.fatigue()>0,"Successful native NPC cast pays its existing fatigue: "+ability.id());
                 if(!npc)h.assertTrue(HunterMana.current(actor)<mana,"Native survival mana must be spent exactly through the existing registry: "+ability.id()+"; actionLocked="+com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(fixture.player)+"; targetRange="+actor.distanceTo(target)+"; targetValid="+NativeHunterAccess.isValidTarget(actor,target)+"; targetInvulnerability="+target.invulnerableTime+"; targetHealth="+target.getHealth());
                 trigger(ability);
+                if(extensionEvidence!=null)extensionEvidence.afterCast();
                 if(ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BONE_FIELD&&s.text("bone_pattern","").equals("blue"))){
                     int activation=ability.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+2).max().orElse(1);
                     h.runAfterDelay(activation,()->target.move(MoverType.SELF,new Vec3(.65,0,0)));
@@ -185,7 +192,8 @@ public final class FamilyKitGameTests {
                     });
                 }
                 int observation=ability.steps().stream().anyMatch(s->s.integer("node_count",0)>0)?ability.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+10).max().orElse(30):30;
-                h.runAfterDelay(observation,()->{try{verify(ability);(npc?NPCS:PLAYERS).computeIfAbsent(family,k->new LinkedHashSet<>()).add(ability.id());run(index+1);}catch(Throwable error){close();throw error;}});
+                if(extensionEvidence!=null)observation=Math.max(observation,extensionEvidence.observationTicks());
+                h.runAfterDelay(observation,()->{try{if(extensionEvidence!=null)extensionEvidence.verify();verify(ability,extensionEvidence!=null);(npc?NPCS:PLAYERS).computeIfAbsent(family,k->new LinkedHashSet<>()).add(ability.id());run(index+1);}catch(Throwable error){close();throw error;}});
             }catch(Throwable error){close();throw error;}
         }
         double value(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute){var a=actor.getAttribute(attribute);return a==null?0:a.getValue();}
@@ -205,7 +213,7 @@ public final class FamilyKitGameTests {
                 }
             }
         }
-        void verify(PowerCatalog.Ability ability){
+        void verify(PowerCatalog.Ability ability,boolean familyProbeVerified){
             boolean evidence=false;
             for(var spec:ability.steps()){
                 evidence|=switch(spec.type()){
@@ -238,6 +246,7 @@ public final class FamilyKitGameTests {
                     case BARRIER,AUTOMATIC_DEFENSE -> DAMAGE.getOrDefault(actor,8f)<8||PowerRuntime.activeCount(actor)>0||PowerOperations.activeCount(actor)>0;
                     case COUNTER -> target.getHealth()<beforeTarget;
                     case REVIVE -> actor.isAlive()&&actor.getHealth()>0;
+                    case EXTENSION -> familyProbeVerified;
                 };
             }
             h.assertTrue(evidence,"No functional gameplay outcome for "+ability.id()+(npc?managed.diagnostic(ability.id()):""));

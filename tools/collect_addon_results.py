@@ -131,6 +131,12 @@ def collect(root: Path) -> dict:
         (output / "family-evidence.json").write_text(json.dumps(family,indent=2)+"\n",encoding="utf-8")
     except (OSError,ValueError,KeyError,TypeError) as error:
         result["family_coverage"]={"status":"fail","error":str(error)}
+    try:
+        family=json.loads((build / "gametest-without-society/family-evidence.json").read_text(encoding="utf-8"))
+        result["family_coverage_without_society"]=verify_gameplay(catalog_at(root),family,os.environ.get("GITHUB_SHA","local"),catalog_hash_at(root),with_npcs=False)
+        (output / "family-evidence-without-society.json").write_text(json.dumps(family,indent=2)+"\n",encoding="utf-8")
+    except (OSError,ValueError,KeyError,TypeError) as error:
+        result["family_coverage_without_society"]={"status":"fail","error":str(error)}
     files = unit + native + without_society
     for directory, pattern in [("logs", "*.log"), ("crash-reports", "*.txt")]:
         files.extend((build / "gametest-world" / directory).glob(pattern))

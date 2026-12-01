@@ -27,3 +27,14 @@ class FamilyEvidenceTests(unittest.TestCase):
     def test_old_commit_evidence_is_rejected(self):
         with self.assertRaisesRegex(ValueError,"current source"):verify_gameplay(self.catalog,self.evidence,"other")
         with self.assertRaisesRegex(ValueError,"different kit definitions"):verify_gameplay(self.catalog,self.evidence,"test","changed-catalog")
+
+    def test_absent_society_requires_every_current_player_skill_from_its_own_fixture(self):
+        evidence=deepcopy(self.evidence)
+        evidence.update(npcs={},npc_authority_denied=[])
+        self.assertEqual(verify_gameplay(self.catalog,evidence,"test",with_npcs=False)["player_abilities"],len(self.catalog['abilities']))
+        for mutation in (lambda e:e['players']['fire'].pop(),lambda e:e['players']['fire'].append(e['players']['fire'][0]),
+                         lambda e:e['players'].pop('sans'),lambda e:e.update(npcs={'sans':[]})):
+            changed=deepcopy(evidence);mutation(changed)
+            with self.subTest(changed=changed.keys()),self.assertRaises(ValueError):
+                verify_gameplay(self.catalog,changed,"test",with_npcs=False)
+        with self.assertRaises(ValueError):verify_gameplay(self.catalog,evidence,"other",with_npcs=False)

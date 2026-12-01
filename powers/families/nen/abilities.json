@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "family": "nen",
+  "abilities": [
+    {
+      "id": "nen_1",
+      "family": "nen",
+      "name": "Hunter Ren",
+      "summary": "Ren \u2014 Nen",
+      "detail": "Uses native hunter mana and cooldowns. barrier, buff.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 4,
+          "duration_ticks": 160
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "attack_damage": 0.2
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "nen_2",
+      "family": "nen",
+      "name": "Hunter En",
+      "summary": "En \u2014 Nen",
+      "detail": "Uses native hunter mana and cooldowns. control, buff.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "sense",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "radius": 12
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "attack_speed": 0.2
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "nen_authority",
+      "family": "nen",
+      "name": "Hunter Nen Authority",
+      "summary": "God-class expression of Nen.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 320
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 320,
+          "attack_damage": 0.2
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

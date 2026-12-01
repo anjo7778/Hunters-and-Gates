@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "family": "probability",
+  "definition": {
+    "transcendence": {
+      "name": "Causal Ledger",
+      "mechanics": "Declare a limited set of combat outcomes and track actual resolved risks. Spend a bounded success allocation to influence an eligible future interaction, then accept an authored drawback; repeated rolls cannot force certainty.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Risk Reading",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Declared Outcome",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Weighted Ward",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Unlucky Opening",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Shared Fortune",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Consequence Transfer",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Field of Possibilities",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Causal Ledger",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Finite scope, explicit event types, diminishing repeated targets and a consequence ledger prevent universal luck, reroll loops or loot duplication.",
+    "npc_strategy": "Choose one high-value risk, protect an ally, and accept a conservative fallback when the declared interaction never happens.",
+    "optional_artifact": "Fate Die",
+    "id": "probability",
+    "name": "Probability",
+    "category": "spatial",
+    "registered_ids": [
+      "probability_1",
+      "probability_2",
+      "probability_authority"
+    ],
+    "authority_eligible": true,
+    "fusion_paths": [],
+    "authority": {
+      "name": "Authority of Fate",
+      "partial": "One limited property or manifestation after compatible fragment attunement and the authored partial trial.",
+      "trial": "Resolve declared risks and accept the required consequence without repeat-roll abuse.",
+      "complete": "Bind an eligible future combat outcome to an explicit condition and conserved consequence.",
+      "npc_partial": "extremely rare, policy/potential/mastery/resources required",
+      "npc_complete": "disabled by default; never grants System or bypasses X"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

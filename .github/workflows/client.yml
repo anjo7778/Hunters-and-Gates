@@ -29,6 +29,11 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
       - name: Prepare verified complete client pack
         run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Assemble source-only family PR contributions
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'power/')
+        run: python tools/family_content.py generate --write
+      - name: Require current family sources and provider indexes
+        run: python tools/family_content.py generate --check
       - name: Inspect exact pinned SLS artwork resolver
         run: python tools/inspect_sls_icons.py
       - name: Exercise rendered client and real native skill connection

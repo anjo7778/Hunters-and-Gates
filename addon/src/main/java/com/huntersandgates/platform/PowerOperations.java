@@ -144,7 +144,8 @@ public final class PowerOperations {
                 ||spec.type()==PowerCatalog.Operator.COPY&&spec.text("mode","").equals("steal")&&mode.equals("suppress")
                 ||spec.type()==PowerCatalog.Operator.DOMAIN&&spec.text("mode","").equals("judgment")&&mode.equals("blue_soul")
                 ||spec.type()==PowerCatalog.Operator.FORMATION&&spec.text("behavior","").equals("armament")
-                    &&spec.text("mode","").equals("pinning")&&mode.equals("root");
+                    &&spec.text("mode","").equals("pinning")&&mode.equals("root")
+                ||com.huntersandgates.platform.extensions.FamilyModules.permitsControl(lease,mode);
         double range=spec.type()==PowerCatalog.Operator.DOMAIN||spec.type()==PowerCatalog.Operator.AREA_ATTACK?spec.number("radius",5):spec.number("range",16);
         if(!supported||ticks>spec.integer("duration_ticks",100)||owner.distanceToSqr(target)>range*range||!PowerCombat.hasLoadedLineOfSight(owner,target))return;
         var storage=mode.equals("karma")?RETRIBUTIONS:CONTROLS;
@@ -182,7 +183,7 @@ public final class PowerOperations {
     }
     private static boolean anchor(LivingEntity actor,String id,PowerCatalog.Step spec){
         var states=STATES.getOrDefault(actor,List.of());var existing=states.stream().filter(s->s.id.equals(id)).findFirst().orElse(null);
-        if(existing!=null){if(expired(actor,existing)||existing.level!=actor.level()||!PowerTargets.safeTeleport(actor,existing.origin))return false;existing.used=true;return true;}
+        if(existing!=null){if(expired(actor,existing)||existing.level!=actor.level()||!PowerTargets.safeTeleport(actor,existing.origin,existing.lease))return false;existing.used=true;return true;}
         return add(actor,id,spec);
     }
     private static boolean portal(LivingEntity actor,String id,PowerCatalog.Step spec){
@@ -261,12 +262,11 @@ public final class PowerOperations {
                 Vec3 away=attacker.position().subtract(before).multiply(1,0,1).normalize();if(away.lengthSqr()<.5)away=new Vec3(0,0,1);
                 Vec3 side=new Vec3(-away.z,0,away.x);boolean moved=false;
                 for(Vec3 direction:List.of(side,side.scale(-1),away.scale(-1),side.subtract(away).normalize(),side.scale(-1).subtract(away).normalize())){
-                    if(PowerTargets.safeTeleport(actor,before.add(direction.scale(range)))){moved=true;break;}
+                    if(PowerTargets.safeTeleport(actor,before.add(direction.scale(range)),state.lease)){moved=true;break;}
                 }
                 if(!moved)continue;
                 state.hits++;state.lastTrigger=actor.level().getGameTime();if(state.hits>=state.spec.integer("count",1))state.used=true;
                 float blocked=(float)Math.min(event.getAmount(),state.spec.number("capacity",12));event.setAmount(event.getAmount()-blocked);
-                com.huntersandgates.progression.PowerMasteryEvents.teleported(actor,before,actor.position(),state.lease.abilityId());
                 com.huntersandgates.progression.PowerMasteryEvents.defended(actor,attacker,state.lease.abilityId(),com.huntersandgates.progression.MasteryEvidence.Kind.DODGE,blocked);
                 PowerEffectEntity.spawnShortcut(actor,state.lease.abilityId(),before.add(0,1,0),actor.position().add(0,1,0),com.huntersandgates.appearance.AppearanceProfiles.snapshotForCast(actor));
                 break;
@@ -275,7 +275,7 @@ public final class PowerOperations {
             if(Set.of("chance","dodge").contains(mode)&&actor.level().getGameTime()-state.lastTrigger>=8&&actor.getRandom().nextFloat()<state.spec.number("chance",.5)){
                 if(mode.equals("dodge")){
                     Vec3 side=PowerTargets.aim(actor).cross(new Vec3(0,1,0)).normalize().scale(1.5);
-                    if(!PowerTargets.safeTeleport(actor,actor.position().add(side))&&!PowerTargets.safeTeleport(actor,actor.position().subtract(side)))continue;
+                    if(!PowerTargets.safeTeleport(actor,actor.position().add(side),state.lease)&&!PowerTargets.safeTeleport(actor,actor.position().subtract(side),state.lease))continue;
                 }
                 float before=event.getAmount();event.setAmount(Math.max(0,event.getAmount()-(float)state.spec.number("capacity",8)));state.lastTrigger=actor.level().getGameTime();
                 if(event.getSource().getEntity() instanceof LivingEntity attacker)com.huntersandgates.progression.PowerMasteryEvents.defended(actor,attacker,state.lease.abilityId(),mode.equals("dodge")?com.huntersandgates.progression.MasteryEvidence.Kind.DODGE:com.huntersandgates.progression.MasteryEvidence.Kind.GUARD,before-event.getAmount());
@@ -315,6 +315,9 @@ public final class PowerOperations {
                 &&(control.lease.step().type()!=PowerCatalog.Operator.DOMAIN||target.distanceToSqr(control.owner)<=Math.pow(control.lease.step().number("radius",5),2));
     }
     public static boolean controlled(LivingEntity target,String mode){var c=(mode.equals("karma")?RETRIBUTIONS:CONTROLS).get(target);return c!=null&&c.mode.equals(mode)&&valid(target,c);}
+    public static boolean controlledBy(LivingEntity owner,LivingEntity target,String mode,PowerEngine.StepLease lease){
+        var c=(mode.equals("karma")?RETRIBUTIONS:CONTROLS).get(target);return c!=null&&c.owner==owner&&c.lease==lease&&c.mode.equals(mode)&&valid(target,c);
+    }
     public static boolean cleanseRetribution(LivingEntity target){var c=RETRIBUTIONS.remove(target);if(c==null)return false;restore(target,c);return true;}
     private static void restore(LivingEntity target,Control control){
         if(control.marker!=null)control.marker.discard();
@@ -388,7 +391,7 @@ public final class PowerOperations {
                 }
                 if(state.spec.type()==PowerCatalog.Operator.PORTAL&&actor.distanceToSqr(state.origin)>2)state.leftPortal=true;
                 if(state.spec.type()==PowerCatalog.Operator.PORTAL&&state.destination!=null&&state.leftPortal&&actor.distanceToSqr(state.origin)<.5){
-                    if(PowerTargets.safeTeleport(actor,state.destination))state.used=true;
+                    if(PowerTargets.safeTeleport(actor,state.destination,state.lease))state.used=true;
                 }
                 if(state.spec.text("mode","").equals("reflect_projectiles")&&actor.tickCount%2==0){
                     for(var projectile:state.level.getEntitiesOfClass(Projectile.class,actor.getBoundingBox().inflate(3)).stream().limit(8).toList()){
@@ -420,6 +423,7 @@ public final class PowerOperations {
         if(state.spec.type()==PowerCatalog.Operator.PHASE){
             actor.noPhysics=state.noPhysics;actor.setNoGravity(state.noGravity);Vec3 safe=state.destination==null?state.origin:state.destination;
             if(actor.level()==state.level&&!PowerTargets.standable(actor,actor.position())){
+                // Collision recovery must still work after expiry/revocation; this is not a new leased power action.
                 boolean returned=PowerTargets.safeTeleport(actor,safe);
                 for(int y=0;y<=3&&!returned;y++)for(int x=-2;x<=2&&!returned;x++)for(int z=-2;z<=2&&!returned;z++)returned=PowerTargets.safeTeleport(actor,state.origin.add(x,y,z));
             }

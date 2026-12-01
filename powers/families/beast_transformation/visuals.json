@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "beast_transformation",
+  "definition": {
+    "family": "beast_transformation",
+    "primary": "#c59b57",
+    "secondary": "#e6f4b8",
+    "shape": "slash",
+    "glyph": "slash_01",
+    "form": "beast"
+  }
+}

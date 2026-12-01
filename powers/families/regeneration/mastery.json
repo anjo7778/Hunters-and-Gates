@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "family": "regeneration",
+  "challenges": [
+    {
+      "id": "regeneration_intermediate",
+      "name": "Recover Real Wounds",
+      "objective": "Use Hunter Accelerated Recovery for 3 confirmed useful outcomes across at least 1 distinct targets and 1 separate encounters.",
+      "unlocks": "intermediate",
+      "kinds": [
+        "heal"
+      ],
+      "abilities": [
+        "regeneration_1"
+      ],
+      "outcomes": 3,
+      "targets": 1,
+      "encounters": 1,
+      "minimum_interval": 80,
+      "minimum_magnitude": 0.5,
+      "allows_training": true,
+      "tactics": []
+    },
+    {
+      "id": "regeneration_advanced",
+      "name": "Timely Second Wind",
+      "objective": "Use Hunter Second Wind for 4 confirmed useful outcomes across at least 1 distinct targets and 2 separate encounters.",
+      "unlocks": "advanced",
+      "kinds": [
+        "heal"
+      ],
+      "abilities": [
+        "regeneration_2"
+      ],
+      "outcomes": 4,
+      "targets": 1,
+      "encounters": 2,
+      "minimum_interval": 100,
+      "minimum_magnitude": 0.5,
+      "allows_training": true,
+      "tactics": []
+    },
+    {
+      "id": "regeneration_expert",
+      "name": "Recovery Under Threat",
+      "objective": "Use Hunter Accelerated Recovery for 6 confirmed useful outcomes across at least 1 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "unlocks": "expert",
+      "kinds": [
+        "heal"
+      ],
+      "abilities": [
+        "regeneration_1"
+      ],
+      "outcomes": 6,
+      "targets": 1,
+      "encounters": 3,
+      "minimum_interval": 140,
+      "minimum_magnitude": 0.5,
+      "allows_training": false,
+      "tactics": [
+        "under_pressure"
+      ]
+    },
+    {
+      "id": "regeneration_master",
+      "name": "Alternating Repair",
+      "objective": "Use Hunter Second Wind for 8 confirmed useful outcomes across at least 1 distinct targets and 4 separate encounters. Alternate this technique with a different owned technique in the same family.",
+      "unlocks": "master",
+      "kinds": [
+        "heal"
+      ],
+      "abilities": [
+        "regeneration_2"
+      ],
+      "outcomes": 8,
+      "targets": 1,
+      "encounters": 4,
+      "minimum_interval": 180,
+      "minimum_magnitude": 0.5,
+      "allows_training": false,
+      "tactics": [
+        "combination"
+      ]
+    },
+    {
+      "id": "regeneration_transcendent",
+      "name": "Eternal Body Control",
+      "objective": "Use Hunter Accelerated Recovery for 12 confirmed useful outcomes across at least 1 distinct targets and 5 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "unlocks": "transcendent",
+      "kinds": [
+        "heal"
+      ],
+      "abilities": [
+        "regeneration_1"
+      ],
+      "outcomes": 12,
+      "targets": 1,
+      "encounters": 5,
+      "minimum_interval": 240,
+      "minimum_magnitude": 0.5,
+      "allows_training": false,
+      "tactics": [
+        "under_pressure"
+      ]
+    }
+  ]
+}

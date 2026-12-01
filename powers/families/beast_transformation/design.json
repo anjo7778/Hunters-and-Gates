@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "beast_transformation",
+  "definition": {
+    "transcendence": {
+      "name": "Primal Integration",
+      "mechanics": "Blend a small authored set of senses, hide and movement traits into the normal actor rather than stacking every beast stat. A committed trait occupies a slot and preserves the actor's original identity and player agency.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Primal Senses",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Chosen Beast Aspect",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Hide Guard",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Territorial Roar",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Predatory Climb",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Rending Reprisal",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Alpha Charge",
+        "mastery": "master",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Primal Integration",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Trait slots, terrain, sensory counters, native resources and suppression prevent universal adaptation or permanent uncontrolled transformation.",
+    "npc_strategy": "Pick a useful aspect for terrain and role, protect its pack, and use native retreat before an unsafe charge.",
+    "optional_artifact": "Primal Totem",
+    "id": "beast_transformation",
+    "name": "Beast Transformation",
+    "category": "transformations",
+    "registered_ids": [
+      "beast_transformation_1",
+      "beast_transformation_2",
+      "beast_transformation_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "beast_transformation_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

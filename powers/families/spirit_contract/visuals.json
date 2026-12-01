@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "spirit_contract",
+  "definition": {
+    "family": "spirit_contract",
+    "primary": "#a6a4f4",
+    "secondary": "#eeecff",
+    "shape": "soul",
+    "glyph": "magic_01",
+    "form": "none"
+  }
+}

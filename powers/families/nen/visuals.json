@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "nen",
+  "definition": {
+    "family": "nen",
+    "primary": "#e3e4e4",
+    "secondary": "#ffffff",
+    "shape": "soul",
+    "glyph": "magic_01",
+    "form": "none"
+  }
+}

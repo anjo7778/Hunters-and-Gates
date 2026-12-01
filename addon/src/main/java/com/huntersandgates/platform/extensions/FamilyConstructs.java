@@ -1,0 +1,36 @@
+package com.huntersandgates.platform.extensions;
+
+import com.huntersandgates.HuntersGates;
+import com.huntersandgates.power.PowerCombat;
+import java.util.*;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.*;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+
+/** Common ownership/accounting for independently authored family controllers. */
+@EventBusSubscriber(modid=HuntersGates.ID)
+public final class FamilyConstructs {
+    private static final Map<LivingEntity,Set<LeasedFamilyController>> OWNED=new WeakHashMap<>();
+    private FamilyConstructs(){}
+    public static int count(LivingEntity owner){var set=OWNED.get(owner);if(set==null)return 0;set.removeIf(Entity::isRemoved);return (int)set.stream().filter(Entity::isAddedToLevel).count();}
+    static boolean spawn(FamilyExecution execution,LeasedFamilyController controller){
+        if(controller==null||!execution.valid()||controller.level()!=execution.level()||execution.limits().controllers()<1)return false;
+        var id=BuiltInRegistries.ENTITY_TYPE.getKey(controller.getType());
+        if(!id.getNamespace().equals(HuntersGates.ID)||!id.getPath().startsWith("families/"+execution.family()+"/"))return false;
+        var owned=OWNED.computeIfAbsent(execution.actor(),key->Collections.newSetFromMap(new WeakHashMap<>()));owned.removeIf(Entity::isRemoved);
+        if(owned.stream().filter(c->c.sourceAbility().equals(execution.abilityId())).count()>=execution.limits().controllers()
+                ||!PowerCombat.constructBudget(execution.actor(),1))return false;
+        if(!controller.bind(execution)){controller.discard();return false;}
+        if(!execution.level().addFreshEntity(controller)){controller.discard();return false;}
+        owned.add(controller);PowerCombat.trackSharedConstruct(controller);return true;
+    }
+    public static void clear(LivingEntity actor){var owned=OWNED.remove(actor);if(owned!=null)List.copyOf(owned).forEach(Entity::discard);}
+    public static void refresh(LivingEntity actor){var owned=OWNED.get(actor);if(owned==null)return;List.copyOf(owned).stream().filter(c->!c.leaseValid()).forEach(Entity::discard);owned.removeIf(Entity::isRemoved);}
+    static void removed(LeasedFamilyController controller){OWNED.values().forEach(set->set.remove(controller));}
+    @SubscribeEvent public static void joined(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event){
+        if(!event.getLevel().isClientSide&&event.getEntity()instanceof BoundedFamilyConstruct)PowerCombat.trackSharedConstruct(event.getEntity());
+    }
+    @SubscribeEvent public static void stopped(ServerStoppedEvent event){for(var actor:List.copyOf(OWNED.keySet()))clear(actor);OWNED.clear();}
+}

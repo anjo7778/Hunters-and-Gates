@@ -1,4 +1,6 @@
 package com.huntersandgates.client;
+import com.huntersandgates.families.spirit_arsenal.client.PowerArmamentRenderer;
+import com.huntersandgates.families.fire.client.PowerFieldRenderer;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.entity.PowerEntities;
@@ -14,6 +16,7 @@ public final class PowerClient {
         event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)manager->{PowerMeshRenderer.clear();CreatureRenderer.clear();FamilyWingRenderer.clear();FamilyForms.clear();});
     }
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+        com.huntersandgates.client.extensions.FamilyClientModules.register(event);
         event.registerEntityRenderer(PowerEntities.CONSTRUCT.get(), PowerConstructRenderer::new);
         event.registerEntityRenderer(PowerEntities.FORMATION.get(),PowerFormationRenderer::new);
         event.registerEntityRenderer(PowerEntities.FIELD.get(),PowerFieldRenderer::new);

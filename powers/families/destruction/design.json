@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "family": "destruction",
+  "definition": {
+    "transcendence": {
+      "name": "Selective Unmaking",
+      "mechanics": "Mark and unmake a limited category of eligible temporary constructs/effects while preserving chosen allies and terrain. Unmaking is a counter interaction with bounded targets, not deletion of arbitrary entities, items or saves.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Unmaking Sight",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Disintegration Screen",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Weak-Point Sever",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Focused Erasure",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Interrupted Construct",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Quiet Annihilation",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Selective Unmaking",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Strong wards, mixed targets, resistant bosses and missing sight counter selection; it cannot erase player inventories or permanent world ownership.",
+    "npc_strategy": "Dismantle a dangerous construct, open one line for the squad, and avoid indiscriminate area casts.",
+    "optional_artifact": "Unmaking Lens",
+    "id": "destruction",
+    "name": "Destruction",
+    "category": "energy",
+    "registered_ids": [
+      "destruction_1",
+      "destruction_2",
+      "destruction_authority"
+    ],
+    "authority_eligible": true,
+    "fusion_paths": [],
+    "authority": {
+      "name": "Authority of Destruction",
+      "partial": "One limited property or manifestation after compatible fragment attunement and the authored partial trial.",
+      "trial": "Unmake only eligible hostile constructs while preserving protected targets and terrain.",
+      "complete": "Sever one authored hostile dependency rather than deleting arbitrary entities or save records.",
+      "npc_partial": "extremely rare, policy/potential/mastery/resources required",
+      "npc_complete": "disabled by default; never grants System or bypasses X"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

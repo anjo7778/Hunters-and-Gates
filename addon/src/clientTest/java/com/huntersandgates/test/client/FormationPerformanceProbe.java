@@ -1,4 +1,5 @@
 package com.huntersandgates.test.client;
+import com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity;
 
 import com.huntersandgates.entity.*;
 import com.huntersandgates.platform.*;

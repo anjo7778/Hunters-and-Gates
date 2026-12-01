@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "family": "reflection",
+  "definition": {
+    "id": "reflection",
+    "name": "Reflection",
+    "category": "support",
+    "awakening_weight": 1,
+    "enabled": true,
+    "authority": "reflection_authority",
+    "authority_eligible": false,
+    "status": "development_kit",
+    "player_use": true,
+    "npc_use": true,
+    "maximum_strength_determined_by_rarity": false,
+    "automatic_awakening": false,
+    "restricted": false,
+    "default_availability": "shared",
+    "rarity": "rare"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "super_strength",
+  "definition": {
+    "transcendence": {
+      "name": "Perfect Leverage",
+      "mechanics": "Redirect force through an explicitly braced contact and controlled follow-through. Catch a heavy attack, anchor briefly, then choose a throw, a protective shove or a focused break; raw rank still limits total output.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Braced Leverage",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Controlled Lift",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ground Grapple",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Crushing Guard",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Power Leap",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Returned Impact",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Atlas Break",
+        "mastery": "master",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Perfect Leverage",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Requires contact and footing; unbraced air movement cannot exert infinite force; failed catches expose recovery windows and never grant permanent strength stats.",
+    "npc_strategy": "Close through native frontline movement, brace against a heavy threat, and shove an enemy away from an ally rather than scattering targets at random.",
+    "optional_artifact": "Atlas Grip",
+    "id": "super_strength",
+    "name": "Super Strength",
+    "category": "physical",
+    "registered_ids": [
+      "super_strength_1",
+      "super_strength_2",
+      "super_strength_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "super_strength_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

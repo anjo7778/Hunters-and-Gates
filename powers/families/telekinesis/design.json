@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "family": "telekinesis",
+  "definition": {
+    "transcendence": {
+      "name": "Dominion of Matter",
+      "mechanics": "Allocate a bounded shared weight/precision budget across held objects, temporary matter and eligible targets. Use one controller for coordinated paths; releasing one hold frees its budget and restores native behavior.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Force Grip",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Psychic Screen",
+        "mastery": "intermediate",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Multi-Object Hold",
+        "mastery": "advanced",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Force Step",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Orbiting Debris",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Rescue Grip",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Redirected Missile",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Commanded Matter Field",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Coordinated Throw",
+        "mastery": "master",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Dominion of Matter",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Mass, target resistance, sight and suppression impose limits; block debris is cosmetic/authored and cannot duplicate or steal world resources.",
+    "npc_strategy": "Hold only useful objects, protect a threatened ally, and choose controlled paths rather than scattering projectiles through its squad.",
+    "optional_artifact": "Psychic Fulcrum",
+    "id": "telekinesis",
+    "name": "Telekinesis",
+    "category": "spatial",
+    "registered_ids": [
+      "telekinesis_1",
+      "telekinesis_2",
+      "telekinesis_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "telekinesis_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

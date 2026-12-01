@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "gravity",
+  "definition": {
+    "family": "gravity",
+    "primary": "#7957b5",
+    "secondary": "#d8b4ff",
+    "shape": "spatial",
+    "glyph": "twirl_01",
+    "form": "none"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "necromancy",
+  "definition": {
+    "family": "necromancy",
+    "primary": "#88bda2",
+    "secondary": "#dcf6c6",
+    "shape": "soul",
+    "glyph": "smoke_07",
+    "form": "none"
+  }
+}

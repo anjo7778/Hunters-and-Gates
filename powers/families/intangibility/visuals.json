@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "intangibility",
+  "definition": {
+    "family": "intangibility",
+    "primary": "#9fbed6",
+    "secondary": "#eefaff",
+    "shape": "soul",
+    "glyph": "smoke_07",
+    "form": "none"
+  }
+}

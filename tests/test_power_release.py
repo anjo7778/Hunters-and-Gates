@@ -178,6 +178,10 @@ class ReleaseTests(unittest.TestCase):
 
     def test_archive_rejects_vendor_code_test_mod_and_embedded_dependency(self):
         for name in ("net/solocraft/Foreign.class", "com/huntersandgates/test/Fixture.class",
+                     "com/huntersandgates/families/fire/FireFieldGameTests.class",
+                     "com/huntersandgates/families/fire/FireFieldGameTests$Fixture.class",
+                     "com/huntersandgates/families/water/WaterClientProbe.class",
+                     "com/huntersandgates/families/time/TimeTest.class",
                      "META-INF/jarjar/dependency.jar", "assets/huntersgates/dependency.jar",
                      "../escape.class", "com\\huntersandgates\\Other.class", "foreign.mixins.json"):
             with self.subTest(name=name), self.assertRaises(release.ReleaseError):

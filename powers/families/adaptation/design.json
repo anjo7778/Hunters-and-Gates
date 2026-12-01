@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "family": "adaptation",
+  "definition": {
+    "transcendence": {
+      "name": "Perfect Evolution",
+      "mechanics": "Persist a bounded set of learned threat categories but activate only a few adaptations. Switching protections incurs a delay and sacrifices an existing slot; adaptation learns from meaningful hostile exposure rather than granting universal invulnerability.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Damage Reading",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Resistance Memory",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Adaptive Layer",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Targeted Recovery",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Predicted Response",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Trait Selection",
+        "mastery": "expert",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Reset Adaptation",
+        "mastery": "master",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Perfect Evolution",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Unseen mixed damage, suppression and adaptation switching remain counters; protections have ceilings and do not increase native human potential/rank.",
+    "npc_strategy": "Study the main threat, protect a current weakness, and change one adaptation deliberately instead of equipping all resistances.",
+    "optional_artifact": "Evolutionary Catalyst",
+    "id": "adaptation",
+    "name": "Adaptation",
+    "category": "physical",
+    "registered_ids": [
+      "adaptation_1",
+      "adaptation_2",
+      "adaptation_authority"
+    ],
+    "authority_eligible": true,
+    "fusion_paths": [
+      "adaptive_regeneration"
+    ],
+    "authority": {
+      "name": "Authority of Evolution",
+      "partial": "One limited property or manifestation after compatible fragment attunement and the authored partial trial.",
+      "trial": "Survive mixed meaningful threats with a limited adaptation set and real switching weaknesses.",
+      "complete": "Rewrite one learned adaptation rule after a trial; never activate universal immunity or raise NPC rank ceilings.",
+      "npc_partial": "extremely rare, policy/potential/mastery/resources required",
+      "npc_complete": "disabled by default; never grants System or bypasses X"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

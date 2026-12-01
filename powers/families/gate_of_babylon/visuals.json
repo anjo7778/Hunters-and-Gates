@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "gate_of_babylon",
+  "definition": {
+    "family": "gate_of_babylon",
+    "primary": "#e2aa32",
+    "secondary": "#fff2b0",
+    "shape": "metal",
+    "glyph": "circle_03",
+    "form": "none"
+  }
+}

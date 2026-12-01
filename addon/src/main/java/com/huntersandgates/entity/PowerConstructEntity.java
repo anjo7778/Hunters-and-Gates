@@ -27,7 +27,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Short-lived server-authoritative magical constructs with standalone visual assets.
  */
-public final class PowerConstructEntity extends Entity implements software.bernie.geckolib.animatable.GeoEntity {
+public final class PowerConstructEntity extends Entity implements software.bernie.geckolib.animatable.GeoEntity,com.huntersandgates.platform.extensions.BoundedFamilyConstruct {
     public static final int BONE = 0;
     public static final int SWORD = 1;
     public static final int BLASTER = 2;

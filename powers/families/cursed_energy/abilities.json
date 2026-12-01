@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "family": "cursed_energy",
+  "abilities": [
+    {
+      "id": "cursed_energy_1",
+      "family": "cursed_energy",
+      "name": "Hunter Black Flash",
+      "summary": "Black Flash \u2014 Cursed Energy",
+      "detail": "Uses native hunter mana and cooldowns. counter.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "counter",
+          "mode": "melee_charge",
+          "damage": 12,
+          "duration_ticks": 120
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "cursed_energy_2",
+      "family": "cursed_energy",
+      "name": "Hunter Cursed Reinforcement",
+      "summary": "Cursed Reinforcement \u2014 Cursed Energy",
+      "detail": "Uses native hunter mana and cooldowns. buff, barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "attack_damage": 0.3
+        },
+        {
+          "type": "barrier",
+          "capacity": 4,
+          "duration_ticks": 160
+        }
+      ],
+      "npc_mastery": "beginner"
+    },
+    {
+      "id": "cursed_energy_authority",
+      "family": "cursed_energy",
+      "name": "Hunter Cursed Energy Authority",
+      "summary": "God-class expression of Cursed Energy.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "operators": [
+        {
+          "type": "counter",
+          "mode": "melee_charge",
+          "damage": 24,
+          "duration_ticks": 240
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ],
+      "npc_mastery": "master"
+    }
+  ]
+}

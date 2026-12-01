@@ -1,4 +1,6 @@
 package com.huntersandgates;
+import com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity;
+import com.huntersandgates.families.fire.PowerFieldEntity;
 
 import com.huntersandgates.appearance.AppearanceCommands;
 import com.huntersandgates.appearance.AppearanceProfiles;
@@ -21,6 +23,7 @@ public final class HuntersGates {
     public static final String ID = "huntersgates";
 
     public HuntersGates(IEventBus modBus) {
+        com.huntersandgates.platform.extensions.FamilyModules.bootstrap(modBus);
         PowerProfiles.ATTACHMENTS.register(modBus);
         AppearanceProfiles.ATTACHMENTS.register(modBus);
         PowerEntities.TYPES.register(modBus);
@@ -35,8 +38,8 @@ public final class HuntersGates {
         NeoForge.EVENT_BUS.register(PowerProfiles.class);
         NeoForge.EVENT_BUS.register(PowerCombat.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.entity.PowerFormationEntity.class);
-        NeoForge.EVENT_BUS.register(com.huntersandgates.entity.PowerFieldEntity.class);
-        NeoForge.EVENT_BUS.register(com.huntersandgates.entity.PowerArmamentEntity.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.families.fire.PowerFieldEntity.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity.class);
         NeoForge.EVENT_BUS.register(PowerCommands.class);
         NeoForge.EVENT_BUS.register(AppearanceCommands.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.platform.PowerRuntime.class);

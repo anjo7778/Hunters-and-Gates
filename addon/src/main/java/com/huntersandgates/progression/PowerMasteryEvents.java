@@ -51,6 +51,7 @@ public final class PowerMasteryEvents {
     public static void damage(LivingEntity actor,LivingEntity target,PowerCatalog.Step spec,String source,double actual,boolean wasHostile){
         if(actual<=0||!wasHostile||temporary(target))return;
         Kind kind=switch(spec.type()){
+            case EXTENSION->com.huntersandgates.platform.extensions.FamilyModules.damageKind(source,spec);
             case BEAM->Kind.BEAM;case CHAIN->Kind.CHAIN;case DOMAIN->Kind.DOMAIN;case SUMMON->Kind.SUMMON_ASSIST;
             case CONTROL,DEBUFF->Kind.CONTROL;default->Kind.HIT;
         };

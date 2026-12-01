@@ -7,11 +7,20 @@ not claim the refactor or branches already exist.
 Repository: anjo7778/Hunters-and-Gates.
 Lead integration lane: [PR #11](https://github.com/anjo7778/Hunters-and-Gates/pull/11),
 `feature/complete-power-families`.
-Assignment inventory checked against source commit `aab5133b67b2eee20b39b8e33df5b762daba3984`,
-catalogue blob `3c08f29b9739f97aca83f2d1fe5491bab6f04c8b`: **74 distinct families, 266 registered
+Assignment inventory preserved from power checkpoint `822e35b4b9eb7b8eb0bbbbb687d9e12d6109b0f9`,
+catalogue blob `cc74fcc074822786c6b967f39445b9a52863c5bc`: **74 distinct families, 277 registered
 abilities**. All 74 IDs are assigned exactly once (73 delegated, one lead).
 This checked source is NOT the READY branch point. The lead must reconcile
 latest main and publish the tested readiness SHA before workers branch.
+
+The lead has checkpointed the power work, reconciled main through Society 0.5
+(`9ab3f7d`) and preserved visual fixes through `be6e10d`. Family authoring is
+now split under `powers/families/<id>/`; the five aggregate JSON files retain
+their exact pre-refactor bytes. Read the [development contract](POWER_FAMILY_DEVELOPMENT.md)
+and [source/generator guide](../powers/README.md) for exact paths, provider APIs,
+ownership checks and commands. The six source-only branch merge smoke passes;
+full combined native, absent-dependency and rendered acceptance is still
+pending. This progress record is **not READY**.
 
 ## Lane ownership
 

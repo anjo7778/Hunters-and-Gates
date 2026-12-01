@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "family": "ability_theft",
+  "definition": {
+    "transcendence": {
+      "name": "Law of Acquisition",
+      "mechanics": "Win an authored contested technique window and temporarily deny only the supported hostile expression while holding a bounded echo. Persistent acquisition requires a separate valid path and cannot overwrite the original owner's identity or uniqueness ledger.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Seizure Analysis",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Captured Slot",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Contested Seizure",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Refined Stolen Echo",
+        "mastery": "advanced",
+        "role": "offense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Acquisition Counter",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Bounded Repertoire",
+        "mastery": "master",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Law of Acquisition",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Resistance, source rules, timeout and finite slots matter; no stealing System, rank, private data, unearned mastery or unrestricted permanent powers.",
+    "npc_strategy": "Seize the most dangerous eligible expression, keep a safe replay, and release a powerless target rather than spamming theft.",
+    "optional_artifact": "Acquisition Seal",
+    "id": "ability_theft",
+    "name": "Ability Theft",
+    "category": "supernatural",
+    "registered_ids": [
+      "ability_theft_1",
+      "ability_theft_2",
+      "ability_theft_authority"
+    ],
+    "authority_eligible": true,
+    "fusion_paths": [],
+    "authority": {
+      "name": "Authority of Acquisition",
+      "partial": "One limited property or manifestation after compatible fragment attunement and the authored partial trial.",
+      "trial": "Win a permitted contested expression, use it lawfully and surrender an invalid acquisition.",
+      "complete": "Change a supported acquisition permission through an explicit trial while preserving uniqueness, exclusivity and original identity.",
+      "npc_partial": "extremely rare, policy/potential/mastery/resources required",
+      "npc_complete": "disabled by default; never grants System or bypasses X"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

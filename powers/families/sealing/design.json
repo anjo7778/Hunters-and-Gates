@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "family": "sealing",
+  "definition": {
+    "transcendence": {
+      "name": "Living Seal Script",
+      "mechanics": "Build a bounded dependency graph of authored seals with visible anchors and release conditions. Breaking a prerequisite releases its dependents; a strong suppression seal consumes the network's attention and cannot lock all powers indefinitely.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Seal Reading",
+        "mastery": "intermediate",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Prepared Script",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Layered Binding",
+        "mastery": "advanced",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Ward Seal",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Protective Script",
+        "mastery": "advanced",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Counter-Sigil",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Interlocking Seal Array",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Living Seal Script",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Preparation, visible break points, resistance, range and suppression permit escape; no permanent player imprisonment or editing ownership/progression records.",
+    "npc_strategy": "Seal an exposed dangerous expression, protect one ally, and release a redundant binding to preserve resources.",
+    "optional_artifact": "Script Keystone",
+    "id": "sealing",
+    "name": "Sealing",
+    "category": "support",
+    "registered_ids": [
+      "sealing_1",
+      "sealing_2",
+      "sealing_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "sealing_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

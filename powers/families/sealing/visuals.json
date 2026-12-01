@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "family": "sealing",
+  "definition": {
+    "family": "sealing",
+    "primary": "#bd7364",
+    "secondary": "#ffe3bc",
+    "shape": "rune",
+    "glyph": "magic_02",
+    "form": "none"
+  }
+}

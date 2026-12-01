@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "family": "nature",
+  "definition": {
+    "transcendence": {
+      "name": "Worldroot Concord",
+      "mechanics": "Join temporary roots, scouts and recovery patches into one bounded organism. Send recovery toward a wounded ally or convert a branch to restraint; severed branches cannot keep acting autonomously.",
+      "status": "planned"
+    },
+    "additional_techniques": [
+      {
+        "name": "Root Snare",
+        "mastery": "intermediate",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Living Ground",
+        "mastery": "intermediate",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Briar Screen",
+        "mastery": "advanced",
+        "role": "defense",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Vine Traverse",
+        "mastery": "advanced",
+        "role": "movement",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Seed Scout",
+        "mastery": "advanced",
+        "role": "utility",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Thorn Reprisal",
+        "mastery": "expert",
+        "role": "counter",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Shared Sap",
+        "mastery": "expert",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Worldroot Grove",
+        "mastery": "master",
+        "role": "control",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Season of Renewal",
+        "mastery": "master",
+        "role": "support",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      },
+      {
+        "name": "Worldroot Concord",
+        "mastery": "transcendent",
+        "role": "passive",
+        "status": "design_pending_implementation_and_gameplay_verification"
+      }
+    ],
+    "weaknesses_and_limits": "Fire, barren gaps and severed links reduce coverage; healing consumes native energy and recent meaningful wounds; growth creates no farmable crops or wood.",
+    "npc_strategy": "Protect a healer route, bind pursuing threats, and prune dangerous branches around civilians.",
+    "optional_artifact": "Worldroot Seed",
+    "id": "nature",
+    "name": "Nature",
+    "category": "elemental",
+    "registered_ids": [
+      "nature_1",
+      "nature_2",
+      "nature_authority"
+    ],
+    "authority_eligible": false,
+    "fusion_paths": [],
+    "authority": {
+      "legacy_id": "nature_authority",
+      "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
+    },
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+  }
+}

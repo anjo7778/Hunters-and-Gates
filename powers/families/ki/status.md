@@ -55,17 +55,25 @@ Acceptance: Run python -m unittest discover -s tests -q after research is author
 
 These requests are content contracts for lead review, not independently implemented shared engine replacements. Family code must not fabricate guard/trial receipts, mutate native resources directly, grant Authority, or introduce a second persistent character owner.
 
-## First-wave verification
+## First-wave component verification — 2026-12-01
 
-- Deterministic family generation passes: 74 families / 283 abilities; all inherited IDs and names preserved.
-- Asset verifier passes all 67 existing licensed records; no new donor files imported.
-- Java 21 build, all test source sets and 194 JVM tests pass.
-- Native full-pack `runGameTestServer` passes all 400 tests, including player/NPC use of all six additions and the three dedicated trajectory tests.
-- Repository checks collect 174 cases: 172 pass, one Windows skip, and one shared research-scaffold assertion fails (PHY-009). Shared test source is left unchanged.
-- Absent-Society build/native gate and actual rendered client remain pending at this checkpoint. No crowded Ki performance or complete mastery/Transcendence acceptance is claimed.
+Six new techniques are implemented and have native player/NPC component proof:
+Ki Sense, Ki Screen, Ki Dash, Focused Lance, Pressure Ring and Spiral Wave.
+All 36 inherited lane ability definitions compare exactly with READY.
 
-Commands from repository root: `python tools/family_content.py generate --write`, `python tools/family_content.py generate --check`, `python tools/verify_asset_library.py`, `python -m unittest discover -s tests -q`; from `addon`: `gradlew.bat --no-daemon -PfullPackRuntime=true build compileGameTestJava compileClientTestJava` and `gradlew.bat --no-daemon -PfullPackRuntime=true runGameTestServer`. All worlds and outputs are confined to this lane checkout.
+- Java 21 build and 194 JVM tests pass on the initial contribution.
+- Full native suite: 400/400 pass, including the three dedicated Ki trajectory tests.
+- Without optional Society: 202/202 pass, with a fresh build/JVM run.
+- Local repository suite: 175 collected, zero failures, one Windows skip.
+- Generation passes at 74 families / 283 abilities; source and production-JAR asset checks verify all 67 existing records and notices.
+- The hosted rendered-client job passes 3,299 assertions with 410 captured frames. Its 12 inherited formation cases are diagnostics, not dedicated crowded Ki acceptance.
 
-### PHY-009 resolved by the lead
+Rendered source: `2670ad1901b324f15b1f6d92d90ff81c2981f551`; [successful rendered job](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46687938811/job/142787005344); [captured artifact](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46687938811/artifacts/15510944300). The artifact contains the five `probe_ki_*` PNGs listed in `research.json`. Their relative `test-results/physical-energy/rendered-2670ad1/` references are exact local mirrors of the artifact basenames, with the actual image SHA-256 and source commit recorded. Focused Lance release, Spiral Wave release and pressure impact were visually inspected; they use production geometry after real native hotbar input.
 
-The lead published `516617f44f3dc761f81119239452f297c2bb5a1c` before this contribution PR. This lane has now consumed that exact correction together with the READY attestation. It tests fresh scaffolds separately from valid real research progress. No worker-authored shared test or engine change was made. The earlier failing run remains historical evidence; a full repository rerun follows.
+Two local full-gallery attempts timed out on unchanged Earth/Fire capstone screenshots before reaching Ki. No local rendered pass is claimed. The complete hosted rendered pass is the visual receipt.
+
+The lead integration/source-only ownership fix is consumed unchanged. Combined CI on the synced integration source is recorded on PR #22; earlier component counts do not certify new shared code. No independent edits to shared runtime, tests, renderer, ownership or release pins were made.
+
+Commands: root `python tools/family_content.py generate --write`, `generate --check`, `owners --lane physical-energy --base <integration-sha> --head HEAD`, `python tools/verify_asset_library.py`, `python tools/verify_asset_library.py --jar addon/build/libs/huntersgates-0.6.0-alpha.1.jar`, `python -m unittest discover -s tests -q`; `addon` Java 21 `gradlew.bat --no-daemon -PfullPackRuntime=true build compileGameTestJava compileClientTestJava`, `runGameTestServer`, `-PwithoutSociety=true build runGameTestServer`, `runClientSmoke`; actual-client evidence is required by `python tools/verify_client_smoke.py`. All runtime worlds are disposable and isolated.
+
+**Full Ki and 12-family acceptance remains pending.** Energy Circulation, Wave Clash, Ki Bastion, Perfect Circulation, all mastery playthroughs, dedicated crowded/balance/counter checks and final integration are unfinished. PHY-001 through PHY-008 remain lead-reviewed shared requests; PHY-009 was resolved by the consumed lead fix. The historical Authority ID remains a signature and does not grant true Authority.

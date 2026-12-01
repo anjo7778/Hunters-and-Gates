@@ -12,31 +12,31 @@
         "name": "Ki Sense",
         "mastery": "intermediate",
         "role": "utility",
-        "status": "implemented_native_verified_rendered_acceptance_pending"
+        "status": "native_and_rendered_components_verified_full_family_pending"
       },
       {
         "name": "Ki Screen",
         "mastery": "intermediate",
         "role": "defense",
-        "status": "implemented_native_verified_rendered_acceptance_pending"
+        "status": "native_and_rendered_components_verified_full_family_pending"
       },
       {
         "name": "Ki Dash",
         "mastery": "intermediate",
         "role": "movement",
-        "status": "implemented_native_verified_rendered_acceptance_pending"
+        "status": "native_and_rendered_components_verified_full_family_pending"
       },
       {
         "name": "Focused Lance",
         "mastery": "advanced",
         "role": "offense",
-        "status": "implemented_native_verified_rendered_acceptance_pending"
+        "status": "native_and_rendered_components_verified_full_family_pending"
       },
       {
         "name": "Pressure Ring",
         "mastery": "advanced",
         "role": "control",
-        "status": "implemented_native_verified_rendered_acceptance_pending"
+        "status": "native_and_rendered_components_verified_full_family_pending"
       },
       {
         "name": "Energy Circulation",
@@ -54,7 +54,7 @@
         "name": "Spiral Wave",
         "mastery": "master",
         "role": "offense",
-        "status": "implemented_native_verified_rendered_acceptance_pending"
+        "status": "native_and_rendered_components_verified_full_family_pending"
       },
       {
         "name": "Ki Bastion",
@@ -106,7 +106,19 @@
         "Five useful-outcome mastery playthroughs",
         "Crowded balance and performance",
         "Final shared cross-family gates"
-      ]
+      ],
+      "component_verification": {
+        "local_jvm_tests": 194,
+        "local_native_tests": 400,
+        "local_without_society_tests": 202,
+        "local_repository_cases": 175,
+        "local_repository_skips": 1,
+        "rendered_source": "2670ad1901b324f15b1f6d92d90ff81c2981f551",
+        "rendered_run": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46687938811",
+        "rendered_checks": 3299,
+        "rendered_frames": 410,
+        "full_family_complete": false
+      }
     },
     "shared_api_requests": [
       {

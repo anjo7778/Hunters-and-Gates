@@ -56,3 +56,7 @@ These requests are content contracts for lead review, not independently implemen
 ### PHY-009 resolved by the lead
 
 The lead published `516617f44f3dc761f81119239452f297c2bb5a1c` before this contribution PR. This lane has now consumed that exact correction together with the READY attestation. It tests fresh scaffolds separately from valid real research progress. No worker-authored shared test or engine change was made. The earlier failing run remains historical evidence; a full repository rerun follows.
+
+## Preparation verification receipt
+
+The first contribution's repository rerun passes: 175 collected cases, zero failures and one Windows skip. Generation, inherited IDs/names, asset hashes and packaged notices pass. This validates the authored research/contracts and retained source; no new executable family techniques, complete mastery, Transcendence, Authority runtime or family visual acceptance are claimed here. Ki's separate native/rendered component receipt is in its own status file.

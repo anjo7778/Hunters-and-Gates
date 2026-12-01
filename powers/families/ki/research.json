@@ -3,9 +3,9 @@
   "family": "ki",
   "status": "in_progress",
   "gaps": [
-    "Implement and render: Focused lance charge/firing/impact phases, twin-helix Spiral Wave, protective screen and channel exchange cues with native combat movement.",
-    "Capture actual signature charge, active and impact phases for player and NPC; verify collision, ally safety, camera readability, native animations and crowded performance.",
-    "No new donor art selected. Additional donor files may only be admitted after exact-version asset-specific permission and original/derived hash verification."
+    "Energy Circulation, Wave Clash, Ki Bastion and Perfect Circulation need reviewed native reaction/channel/recovery contracts.",
+    "Complete six-stage useful-outcome playthrough, realistic counter/balance and dedicated crowded Ki profiling remain pending.",
+    "The optional Ki Focus and additional appearance controls remain design-only; no complete-family or Authority execution claim."
   ],
   "candidates": [
     {
@@ -80,14 +80,20 @@
         "visible_improvement": "Not claimed: actual side-by-side in-game comparison and family rendering are pending.",
         "technical_suitability": "Existing transparent sprites fit the native VFX material path and bounded batching. Distinct family geometry, timing, sound, readability and crowded workload still require implementation and Minecraft captures."
       },
-      "rendered_artifacts": []
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/physical-energy/rendered-2670ad1/probe_ki_pressure_ring_impact.png",
+          "source_commit": "2670ad1901b324f15b1f6d92d90ff81c2981f551",
+          "sha256": "9446631d1765c2cfbe524d659df29d71466dd0b07d94f79f8f804527627daab7"
+        }
+      ]
     },
     {
       "id": "original_ki_trajectories",
       "source_type": "original",
       "source_url": null,
       "author": "Hunters and Gates contributors",
-      "source_version": "power/physical-energy wave one; exact commit and test receipts recorded in status.md",
+      "source_version": "2670ad1901b324f15b1f6d92d90ff81c2981f551 (successful hosted render source)",
       "source_files": [
         "addon/src/main/java/com/huntersandgates/families/ki/client/KiWaveRenderer.java"
       ],
@@ -96,13 +102,34 @@
       "license_evidence": [],
       "decision": "original",
       "asset_refs": [],
-      "reason": "Original mathematical needle, charge loop and travelling double helix. No donor rig, copied bitmap or third-party game asset.",
+      "reason": "Original mathematical needle, charge loop and travelling double helix. No donor rig, copied bitmap or third-party game asset. Exact captured frames are mirrored unchanged from https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46687938811/artifacts/15510944300; status.md maps the relative evidence paths to their original artifact filenames.",
       "comparison": {
         "online_vs_mod": "Matching Dragon Block C and AcademyCraft assets were not admitted. The existing Kenney sprites remain shared, while trajectory geometry is authored to match server clipping.",
-        "visible_improvement": "Pending actual Minecraft captures; no claim of visual completion.",
+        "visible_improvement": "Actual captures show a separate charge loop, thin released lance and travelling double helix. No claim of superiority to permission-restricted mod art or full-family visual completion.",
         "technical_suitability": "One leased server entity, at most 24 logical helix segments, no custom player animation or skeleton, finite charge and firing phases."
       },
-      "rendered_artifacts": []
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/physical-energy/rendered-2670ad1/probe_ki_focused_lance_charge.png",
+          "source_commit": "2670ad1901b324f15b1f6d92d90ff81c2981f551",
+          "sha256": "de9f9c0a4de6be28008ecd485eb043552f5753e036b5ab724da5a569b225bfdd"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-2670ad1/probe_ki_focused_lance_release.png",
+          "source_commit": "2670ad1901b324f15b1f6d92d90ff81c2981f551",
+          "sha256": "a15e9a5213b34a59112b8c727162c532f6362f14989817709668c415848dd843"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-2670ad1/probe_ki_spiral_wave_charge.png",
+          "source_commit": "2670ad1901b324f15b1f6d92d90ff81c2981f551",
+          "sha256": "d14cd9e72acadf29f5e5c450e14533d5d1b60d06e00b76676dedb29ebb2ece9f"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-2670ad1/probe_ki_spiral_wave_release.png",
+          "source_commit": "2670ad1901b324f15b1f6d92d90ff81c2981f551",
+          "sha256": "6ab07ed8ebec0cd6d7905789289df3db5ed004f9a5bbeeec9b5b950b7dea0f70"
+        }
+      ]
     }
   ],
   "existing_asset_refs": [

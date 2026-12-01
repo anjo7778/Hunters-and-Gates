@@ -100,7 +100,7 @@
             "Zero-damage exposure and immunity animations",
             "Failure, interrupted attempt or fabricated client facts"
           ],
-          "manifestation": "Counterexample Memory: retain one inactive learned fallback and replace one active slot deliberately. It grants neither a third active immunity nor extra native rank/potential."
+          "manifestation": "Symbiotic Response: lend one active learned adaptation to a consenting eligible ally for one matching hostile hit or 80 ticks. The holder immediately forfeits that slot, including its own matching protection, until the external lease ends and the ordinary switching delay is paid. The shared native owner must admit the cost and actual guard receipt. Recipient support grants no acquired family, Authority or rank."
         },
         "complete_trial": {
           "id": "adaptation_unwritten_weakness",
@@ -109,7 +109,8 @@
           "facts": [
             "Survive mixed real threats from four eligible sources across two encounters with the same two-slot ceiling",
             "Correct an observed mismatch without erasing the actual damage history",
-            "Survive the exposed switching interval and forfeit one protection before choosing its new rule"
+            "Survive the exposed switching interval and forfeit one protection before choosing its new rule",
+            "After Partial grant, demonstrate one confirmed matching allied prevention through a loaned slot while the holder remains exposed; no simultaneous self-and-ally duplication"
           ],
           "rule_rewrite": "Replace one learned immediate-mitigation rule with delayed matching-wound repair: after an uninterrupted 60-tick interval, native recovery may restore only a bounded part of actual recent matching hostile damage. The rewritten slot no longer mitigates that damage immediately.",
           "caps": "Provisional repair ceiling four health per paid recovery, never beyond actual unhealed matching wounds; native energy, source expiry and shared recovery admission remain required.",
@@ -122,7 +123,7 @@
         },
         "ownership_and_policy": "Only the shared Authority owner may evaluate, consume fragments or grant progress. No level, XP, rank, System or unique ownership fields are changed by this content.",
         "npc": "Partial requires explicit family eligibility, native potential, effective mastery and resources. Complete defaults disabled; enabling it never grants the unique player System or permits rank beyond X.",
-        "visual_content": "Two active category glyphs and an empty switching slot; Partial adds an inactive fallback marker; Complete changes only the rewritten glyph into a delayed repair pulse. Native body and Epic Fight/WoM animations remain intact.",
+        "visual_content": "Two active category glyphs and an empty switching slot; Partial moves one glyph along a finite allied link and leaves its source slot empty; Complete changes only the rewritten glyph into a delayed repair pulse. Native body and Epic Fight/WoM animations remain intact.",
         "verification_pending": [
           "Shared trial fact/provenance/replay API",
           "Native resource and wound transaction",

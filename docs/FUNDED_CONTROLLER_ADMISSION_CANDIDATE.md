@@ -1,4 +1,4 @@
-# Funded dormant controller admission — isolated verified candidate
+# Funded dormant controller admission â€” isolated verified candidate
 
 The lead reviewed this protocol and the nine-file layer, then approved an
 isolated proof rebased with exact reviewed hunks onto
@@ -124,6 +124,8 @@ condition invalidated by actual payment, mixed-path preflight, cleanup, native
 fatigue capacity/late reserve veto and replaced profile denial. They are not a
 Water feature, release payload, rendered test or old-allocation proof. Install
 only into a disposable candidate with `--disposable` and regenerate lead-derived
-outputs there. The original template README retains the pre-run draft marker;
-this dated protocol/receipt records the subsequently completed isolated proof.
+outputs there. The tools-only fixture manifest records the separate installed proof. Clean
+production gates and JAR inspection are recorded in
+`docs/verification/funded-controller-admission.json`; no fixture is installed in
+the production catalogue or provider indexes.
 Root retains final integration responsibility.

@@ -7,6 +7,14 @@ does not complete that target.
 
 ## Shared contracts implemented
 
+- All 74 families now have authored design targets, covering 675 intended
+  additional techniques, unique mechanical Transcendence, counters, NPC tactics,
+  optional artifacts, asset plans and five initial hybrids. Design entries are
+  explicitly pending implementation and gameplay acceptance.
+- Authority eligibility is selective catalogue data: 16 candidates. The other
+  58 historical `_authority` IDs are Master signatures. All 223 historical IDs
+  and native learned/equipped names are preserved and checked against the pinned
+  legacy boundary. True Authority fragment/trial runtime remains unfinished.
 - Acquired powers remain owned when selecting another family. Native learned
   skills and existing integrations remain intact. The existing worldwide
   ownership ledger validates additional acquisition, including uniqueness,
@@ -40,10 +48,15 @@ native cost, unearned casts, canceled allocation and lifecycle cleanup.
 
 The controller supports bounded wall/crossfire/orbit/dome/tunnel/rain/wedge
 geometry and parallel/simultaneous/sequential/sweeping/converging/independent/
-tracking ray calculations. **Only the 24-wall skill is registered so far.**
-Other layouts, defense/interception behavior, tactical autonomy and the full
-Sans moveset require their own native and rendered acceptance. Counts through
-64 and eventual Complete-Authority 128 are not yet performance-accepted.
+tracking ray calculations. All 14 requested blaster formation skills are now
+registered. Shield/Dome have finite real hostile projectile/attack interception;
+Counter Blaster fires damaging return beams only after an eligible interception.
+Every formation for one character shares its exposure and reaction pacing.
+Native tests cover allocations of 2/4/8/16/24/32/64, actual geometry, clipped
+damage, friendly-projectile protection and lease cleanup. The rendered client
+also demonstrates actual interceptions and all 64 firing Judgment Rain beams.
+Tactical autonomy, the remaining Sans moveset, crowded performance acceptance
+and eventual Complete-Authority 128 remain unfinished.
 
 ## Verification checkpoints
 
@@ -55,14 +68,19 @@ Sans moveset require their own native and rendered acceptance. Counts through
   outcomes and all required screenshot hashes. This includes the current 224
   skills, native NPC beam/Kinetic/squad/loot, country UI, public rank presentation,
   shared appearance and actual reconnect.
-- Current native checkpoint: 308 passing GameTests, including the newly integrated
+- Current local checkpoint: 140 JVM tests, 310 native GameTests and 102 repository
+  checks (one platform skip). Native coverage verifies 237 player techniques,
+  221 NPC techniques and 16 mastery-only Authority denials. The actual combined
+  Windows client passed 2,461 checks with 335 screenshots and the independent
+  evidence verifier accepted all configured skull counts and real interceptions.
+- The current native tests include the newly integrated
   country, squad, presentation, encounter and population workload contracts; actual native
   projectile hits advancing the authored Sans milestone while misses and
   temporary victims grant nothing; actual save/load and death-clone retention;
   stale native resource writers cannot erase an initialized portfolio.
-- The 24-skull wall has a clear charge/firing overview, preserving its licensed
-  animated skulls and saved appearance. Larger formation counts and the other
-  unregistered layouts still require their own gameplay/performance acceptance.
+- The 24-skull wall and 64-skull Judgment Rain have clear firing overviews,
+  preserving licensed animated skulls and saved appearance. Crowded high-count
+  performance and complete family playthrough acceptance remain pending.
 - Existing 0.4 release/Studio upgrade/rollback evidence remains historical and
   valid for that immutable release. No 0.5 candidate is released or activated.
 
@@ -71,12 +89,13 @@ required again after the next society/visual merge and before any release.
 
 ## Unfinished acceptance
 
-The complete design catalogue and expanded movesets, unique mechanical
+The expanded movesets, unique mechanical
 Transcendence for all 74 families, selective true Authority runtime, real
 fragments and attunement/consumption, Partial/Complete trials, authored fusions,
 family automation controls and the full verification/performance matrix remain
-in progress. Current catalogue Authority metadata is still legacy and must be
-reclassified before this lane is accepted. No family is marked fully expanded.
+in progress. Legacy true Authority skills still retain their native System and
+level-100 gates while the new fragment/trial runtime is built. No family is
+marked fully expanded.
 
 The source now integrates society `7462a8c` (countries, squads,
 encounter/presentation/workload evidence) and visual `6b4f17b` (shader/camera

@@ -20,12 +20,13 @@ def verify_gameplay(catalog, evidence, source, expected_catalog=None):
         raise ValueError("Family gameplay evidence belongs to different kit definitions.")
     if set(evidence.get("players", {})) != families or set(evidence.get("npcs", {})) != families:
         raise ValueError("Missing player or NPC family gameplay cases.")
-    if set(evidence.get("npc_authority_denied", [])) != families:
-        raise ValueError("Every NPC family must reject player-only Authority progression.")
+    authority_families={f['id'] for f in catalog['families'] if f['enabled'] and f.get('authority_eligible',False)}
+    if set(evidence.get("npc_authority_denied", [])) != authority_families:
+        raise ValueError("Every eligible NPC family must reject Authority acquired from mastery alone.")
     for family in families:
         abilities = {a["id"] for a in catalog["abilities"] if a["family"] == family}
         starters = {a["id"] for a in catalog["abilities"] if a["family"] == family and a.get("tier", "awakening") != "authority"}
         if set(evidence["players"][family]) != abilities or set(evidence["npcs"][family]) != starters:
             raise ValueError("Incomplete native gameplay coverage for " + family)
     return {"status": "pass", "families": len(families), "player_abilities": sum(len(v) for v in evidence["players"].values()),
-            "npc_abilities": sum(len(v) for v in evidence["npcs"].values()), "npc_authority_denied": len(families)}
+            "npc_abilities": sum(len(v) for v in evidence["npcs"].values()), "npc_authority_denied": len(authority_families)}

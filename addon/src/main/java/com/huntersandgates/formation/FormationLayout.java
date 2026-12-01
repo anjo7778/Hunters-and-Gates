@@ -48,7 +48,7 @@ public final class FormationLayout {
         return result.lengthSquared()>256?result.normal().scale(16):result;
     }
     public static Point direction(Mode mode,Point origin,Point aim,Point target,int index,int count,double firingAge){
-        if(mode==Mode.CONVERGE||mode==Mode.INDEPENDENT||mode==Mode.TRACKING)return target.subtract(origin).normal();
+        if(mode==Mode.CONVERGE||mode==Mode.INDEPENDENT||mode==Mode.TRACKING||mode==Mode.SIMULTANEOUS||mode==Mode.SEQUENTIAL)return target.subtract(origin).normal();
         var forward=aim.normal();
         if(mode!=Mode.SWEEP)return forward;
         double angle=Math.sin(firingAge*.045)*.5+(index-(count-1)*.5)*.008;

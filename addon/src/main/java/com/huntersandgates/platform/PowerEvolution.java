@@ -5,7 +5,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.solocraft.network.SololevelingModVariables;
 
-/** Family evolution follows native System levels. It never grants levels, System or native rank. */
+/** Individual mastery unlocks techniques; legacy Authority retains its native System/level gate. */
 public final class PowerEvolution {
     public static final int AUTHORITY_NATIVE_LEVEL=100;
     private PowerEvolution() {}

@@ -107,6 +107,14 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         gameplay=result.get("family_gameplay",{}).get(key,{})
         if not gameplay.get("mana_after",0)<gameplay.get("mana_before",0) or gameplay.get("evolution_eligible") is not True:
             raise ValueError("Native gallery ability had no accepted gameplay effect: "+key)
+        formations=[s for s in a['operators']if s.get('node_count',0)>0]
+        if any(s.get('behavior','offense')!='offense'for s in formations):
+            if type(gameplay.get('real_hostile_interceptions'))is not int or gameplay['real_hostile_interceptions']<1:
+                raise ValueError('Defensive formation lacks an actual hostile interception: '+key)
+        for formation in formations:
+            expected=formation['node_count'];charge=screenshots['family_'+key];firing=screenshots['firing_'+key]
+            if charge.get('formation_nodes')!=expected or firing.get('formation_nodes')!=expected or firing.get('formation_firing_nodes')!=expected:
+                raise ValueError('Formation did not render every configured skull and aligned firing beam: '+key)
         if not audit.get(key) or any(not value.startswith(a["family"]+":") for value in audit[key]):
             raise ValueError("Missing the actual production renderer for "+key)
         if key in BEAMS and a["family"]+":beam_firing" not in audit[key] and a["family"]!="sans":

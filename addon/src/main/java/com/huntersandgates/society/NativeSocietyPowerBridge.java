@@ -41,7 +41,7 @@ import net.solocraft.util.MageCombatHelper;
 /** Optional native adapter: one character, one native fatigue pool and shared action pacing. */
 public final class NativeSocietyPowerBridge {
     private static final String CUSTOM_SKILL_PREFIX = "huntersgates:";
-    private static final int MAX_ABILITIES_PER_FAMILY = 32;
+    private static final int MAX_ABILITIES_PER_FAMILY = PowerCatalog.MAX_ABILITIES_PER_FAMILY;
     private static final Set<HunterEntity> CASTING = Collections.newSetFromMap(new IdentityHashMap<>());
     private static final Map<String, List<PowerCatalog.Ability>> ABILITIES =
             PowerCatalog.get().abilities().values().stream()

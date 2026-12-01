@@ -25,7 +25,7 @@
       "awakening_weight": 4,
       "enabled": true,
       "authority": "lightning_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -42,7 +42,7 @@
       "awakening_weight": 3,
       "enabled": true,
       "authority": "spirit_arsenal_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -59,7 +59,7 @@
       "awakening_weight": 4,
       "enabled": true,
       "authority": "kinetic_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -76,7 +76,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "crystal_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -93,7 +93,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "earth_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -110,7 +110,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "fire_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -127,7 +127,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "ice_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -144,7 +144,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "lava_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -161,7 +161,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "nature_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -178,7 +178,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "water_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -195,7 +195,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "weather_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -212,7 +212,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "wind_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -246,7 +246,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "bloodcraft_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -263,7 +263,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "poison_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -280,7 +280,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "predator_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -297,7 +297,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "regeneration_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -314,7 +314,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "super_speed_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -331,7 +331,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "super_strength_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -348,7 +348,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "ultra_instinct_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -382,7 +382,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "absorption_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -399,7 +399,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "chakra_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -433,7 +433,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "darkness_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -484,7 +484,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "ki_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -501,7 +501,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "light_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -518,7 +518,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "nen_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -535,7 +535,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "plasma_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -603,7 +603,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "magnetism_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -620,7 +620,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "portals_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -671,7 +671,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "telekinesis_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -688,7 +688,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "teleportation_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -756,7 +756,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "cursed_energy_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -773,7 +773,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "illusions_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -790,7 +790,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "mind_manipulation_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -824,7 +824,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "shrine_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -858,7 +858,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "telepathy_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -875,7 +875,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "beast_summoning_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -892,7 +892,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "gate_of_babylon_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -909,7 +909,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "puppet_master_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -926,7 +926,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "spirit_contract_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -943,7 +943,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "ten_shadows_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -960,7 +960,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "weapon_morphing_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -977,7 +977,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "weapon_projection_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -994,7 +994,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "angel_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -1011,7 +1011,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "beast_transformation_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -1028,7 +1028,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "devil_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -1045,7 +1045,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "dragon_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -1062,7 +1062,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "elemental_body_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -1079,7 +1079,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "phoenix_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -1096,7 +1096,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "saiyan_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -1113,7 +1113,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "titan_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -1130,7 +1130,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "barriers_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -1147,7 +1147,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "healing_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -1164,7 +1164,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "intangibility_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -1181,7 +1181,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "nullification_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -1198,7 +1198,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "purification_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -1215,7 +1215,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "reflection_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -1232,7 +1232,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "reinforcement_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -1249,7 +1249,7 @@
       "awakening_weight": 1,
       "enabled": true,
       "authority": "sealing_authority",
-      "authority_eligible": true,
+      "authority_eligible": false,
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
@@ -4597,11 +4597,11 @@
       "family": "lightning",
       "name": "Hunter Lightning Authority",
       "summary": "God-class expression of Lightning.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "buff",
@@ -4617,18 +4617,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "spirit_arsenal_authority",
       "family": "spirit_arsenal",
       "name": "Hunter Spirit Arsenal Authority",
       "summary": "God-class expression of Spirit Arsenal.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "barrier",
@@ -4644,18 +4644,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "kinetic_authority",
       "family": "kinetic",
       "name": "Hunter Kinetic Authority",
       "summary": "God-class expression of Kinetic.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "barrier",
@@ -4670,18 +4670,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "crystal_authority",
       "family": "crystal",
       "name": "Hunter Crystal Authority",
       "summary": "God-class expression of Crystal.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "projectile",
@@ -4698,18 +4698,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "earth_authority",
       "family": "earth",
       "name": "Hunter Earth Authority",
       "summary": "God-class expression of Earth.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "projectile",
@@ -4726,18 +4726,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "fire_authority",
       "family": "fire",
       "name": "Hunter Fire Authority",
       "summary": "God-class expression of Fire.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "projectile",
@@ -4754,18 +4754,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "ice_authority",
       "family": "ice",
       "name": "Hunter Ice Authority",
       "summary": "God-class expression of Ice.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "projectile",
@@ -4785,18 +4785,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "lava_authority",
       "family": "lava",
       "name": "Hunter Lava Authority",
       "summary": "God-class expression of Lava.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "projectile",
@@ -4813,18 +4813,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "nature_authority",
       "family": "nature",
       "name": "Hunter Nature Authority",
       "summary": "God-class expression of Nature.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "projectile",
@@ -4843,18 +4843,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "water_authority",
       "family": "water",
       "name": "Hunter Water Authority",
       "summary": "God-class expression of Water.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "control",
@@ -4871,18 +4871,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "weather_authority",
       "family": "weather",
       "name": "Hunter Weather Authority",
       "summary": "God-class expression of Weather.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "domain",
@@ -4901,18 +4901,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "wind_authority",
       "family": "wind",
       "name": "Hunter Wind Authority",
       "summary": "God-class expression of Wind.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "projectile",
@@ -4929,7 +4929,7 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "adaptation_authority",
@@ -4963,11 +4963,11 @@
       "family": "bloodcraft",
       "name": "Hunter Bloodcraft Authority",
       "summary": "God-class expression of Bloodcraft.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "projectile",
@@ -4985,18 +4985,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "poison_authority",
       "family": "poison",
       "name": "Hunter Poison Authority",
       "summary": "God-class expression of Poison.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "projectile",
@@ -5015,18 +5015,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "predator_authority",
       "family": "predator",
       "name": "Hunter Predator Authority",
       "summary": "God-class expression of Predator.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "control",
@@ -5044,18 +5044,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "regeneration_authority",
       "family": "regeneration",
       "name": "Hunter Regeneration Authority",
       "summary": "God-class expression of Regeneration.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "aura",
@@ -5072,18 +5072,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "super_speed_authority",
       "family": "super_speed",
       "name": "Hunter Super Speed Authority",
       "summary": "God-class expression of Super Speed.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "dash",
@@ -5103,18 +5103,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "super_strength_authority",
       "family": "super_strength",
       "name": "Hunter Super Strength Authority",
       "summary": "God-class expression of Super Strength.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "area_attack",
@@ -5132,18 +5132,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "ultra_instinct_authority",
       "family": "ultra_instinct",
       "name": "Hunter Ultra Instinct Authority",
       "summary": "God-class expression of Ultra Instinct.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "automatic_defense",
@@ -5159,7 +5159,7 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "vector_manipulation_authority",
@@ -5192,11 +5192,11 @@
       "family": "absorption",
       "name": "Hunter Absorption Authority",
       "summary": "God-class expression of Absorption.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "barrier",
@@ -5211,18 +5211,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "chakra_authority",
       "family": "chakra",
       "name": "Hunter Chakra Authority",
       "summary": "God-class expression of Chakra.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "control",
@@ -5239,7 +5239,7 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "creation_authority",
@@ -5273,11 +5273,11 @@
       "family": "darkness",
       "name": "Hunter Darkness Authority",
       "summary": "God-class expression of Darkness.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "control",
@@ -5295,7 +5295,7 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "destruction_authority",
@@ -5357,11 +5357,11 @@
       "family": "ki",
       "name": "Hunter Ki Authority",
       "summary": "God-class expression of Ki.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "projectile",
@@ -5378,18 +5378,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "light_authority",
       "family": "light",
       "name": "Hunter Light Authority",
       "summary": "God-class expression of Light.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "projectile",
@@ -5407,18 +5407,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "nen_authority",
       "family": "nen",
       "name": "Hunter Nen Authority",
       "summary": "God-class expression of Nen.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "barrier",
@@ -5437,18 +5437,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "plasma_authority",
       "family": "plasma",
       "name": "Hunter Plasma Authority",
       "summary": "God-class expression of Plasma.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "beam",
@@ -5464,7 +5464,7 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "dimensional_manipulation_authority",
@@ -5555,11 +5555,11 @@
       "family": "magnetism",
       "name": "Hunter Magnetism Authority",
       "summary": "God-class expression of Magnetism.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "control",
@@ -5576,18 +5576,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "portals_authority",
       "family": "portals",
       "name": "Hunter Portals Authority",
       "summary": "God-class expression of Portals.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "portal",
@@ -5601,7 +5601,7 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "probability_authority",
@@ -5665,11 +5665,11 @@
       "family": "telekinesis",
       "name": "Hunter Telekinesis Authority",
       "summary": "God-class expression of Telekinesis.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "control",
@@ -5686,18 +5686,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "teleportation_authority",
       "family": "teleportation",
       "name": "Hunter Teleportation Authority",
       "summary": "God-class expression of Teleportation.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "control",
@@ -5714,7 +5714,7 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "time_authority",
@@ -5802,11 +5802,11 @@
       "family": "cursed_energy",
       "name": "Hunter Cursed Energy Authority",
       "summary": "God-class expression of Cursed Energy.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "counter",
@@ -5821,18 +5821,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "illusions_authority",
       "family": "illusions",
       "name": "Hunter Illusions Authority",
       "summary": "God-class expression of Illusions.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "decoy",
@@ -5846,18 +5846,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "mind_manipulation_authority",
       "family": "mind_manipulation",
       "name": "Hunter Mind Manipulation Authority",
       "summary": "God-class expression of Mind Manipulation.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "control",
@@ -5873,7 +5873,7 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "necromancy_authority",
@@ -5908,11 +5908,11 @@
       "family": "shrine",
       "name": "Hunter Shrine Authority",
       "summary": "God-class expression of Shrine.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "beam",
@@ -5929,7 +5929,7 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "soul_manipulation_authority",
@@ -5965,11 +5965,11 @@
       "family": "telepathy",
       "name": "Hunter Telepathy Authority",
       "summary": "God-class expression of Telepathy.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "control",
@@ -5986,18 +5986,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "beast_summoning_authority",
       "family": "beast_summoning",
       "name": "Hunter Beast Summoning Authority",
       "summary": "God-class expression of Beast Summoning.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "summon",
@@ -6013,18 +6013,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "gate_of_babylon_authority",
       "family": "gate_of_babylon",
       "name": "Hunter Gate of Babylon Authority",
       "summary": "God-class expression of Gate of Babylon.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "formation",
@@ -6043,18 +6043,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "puppet_master_authority",
       "family": "puppet_master",
       "name": "Hunter Puppet Master Authority",
       "summary": "God-class expression of Puppet Master.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "summon",
@@ -6071,18 +6071,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "spirit_contract_authority",
       "family": "spirit_contract",
       "name": "Hunter Spirit Contract Authority",
       "summary": "God-class expression of Spirit Contract.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "summon",
@@ -6099,18 +6099,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "ten_shadows_authority",
       "family": "ten_shadows",
       "name": "Hunter Ten Shadows Authority",
       "summary": "God-class expression of Ten Shadows.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "summon",
@@ -6127,18 +6127,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "weapon_morphing_authority",
       "family": "weapon_morphing",
       "name": "Hunter Weapon Morphing Authority",
       "summary": "God-class expression of Weapon Morphing.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "buff",
@@ -6154,18 +6154,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "weapon_projection_authority",
       "family": "weapon_projection",
       "name": "Hunter Weapon Projection Authority",
       "summary": "God-class expression of Weapon Projection.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "formation",
@@ -6183,18 +6183,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "angel_authority",
       "family": "angel",
       "name": "Hunter Angel Authority",
       "summary": "God-class expression of Angel.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "transformation",
@@ -6212,18 +6212,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "beast_transformation_authority",
       "family": "beast_transformation",
       "name": "Hunter Beast Transformation Authority",
       "summary": "God-class expression of Beast Transformation.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "transformation",
@@ -6239,18 +6239,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "devil_authority",
       "family": "devil",
       "name": "Hunter Devil Authority",
       "summary": "God-class expression of Devil.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "transformation",
@@ -6266,18 +6266,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "dragon_authority",
       "family": "dragon",
       "name": "Hunter Dragon Authority",
       "summary": "God-class expression of Dragon.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "transformation",
@@ -6295,18 +6295,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "elemental_body_authority",
       "family": "elemental_body",
       "name": "Hunter Elemental Body Authority",
       "summary": "God-class expression of Elemental Body.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "transformation",
@@ -6323,18 +6323,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "phoenix_authority",
       "family": "phoenix",
       "name": "Hunter Phoenix Authority",
       "summary": "God-class expression of Phoenix.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "transformation",
@@ -6352,18 +6352,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "saiyan_authority",
       "family": "saiyan",
       "name": "Hunter Saiyan Authority",
       "summary": "God-class expression of Saiyan.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "transformation",
@@ -6379,18 +6379,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "titan_authority",
       "family": "titan",
       "name": "Hunter Titan Authority",
       "summary": "God-class expression of Titan.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "transformation",
@@ -6408,18 +6408,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "barriers_authority",
       "family": "barriers",
       "name": "Hunter Barriers Authority",
       "summary": "God-class expression of Barriers.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "barrier",
@@ -6433,18 +6433,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "healing_authority",
       "family": "healing",
       "name": "Hunter Healing Authority",
       "summary": "God-class expression of Healing.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "heal",
@@ -6457,18 +6457,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "intangibility_authority",
       "family": "intangibility",
       "name": "Hunter Intangibility Authority",
       "summary": "God-class expression of Intangibility.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "phase",
@@ -6481,18 +6481,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "nullification_authority",
       "family": "nullification",
       "name": "Hunter Nullification Authority",
       "summary": "God-class expression of Nullification.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "control",
@@ -6508,18 +6508,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "purification_authority",
       "family": "purification",
       "name": "Hunter Purification Authority",
       "summary": "God-class expression of Purification.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "heal",
@@ -6533,18 +6533,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "reflection_authority",
       "family": "reflection",
       "name": "Hunter Reflection Authority",
       "summary": "God-class expression of Reflection.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "barrier",
@@ -6559,18 +6559,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "reinforcement_authority",
       "family": "reinforcement",
       "name": "Hunter Reinforcement Authority",
       "summary": "God-class expression of Reinforcement.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "buff",
@@ -6585,18 +6585,18 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "sealing_authority",
       "family": "sealing",
       "name": "Hunter Sealing Authority",
       "summary": "God-class expression of Sealing.",
-      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "detail": "High-mastery signature. Player-only evolution earned through native System progression; no separate XP or mana pool. The historical native skill name is retained for saved loadouts; this technique grants no true Authority.",
       "color": "LIGHT_PURPLE",
       "cost": "APEX",
       "cooldown_ticks": 600,
-      "tier": "authority",
+      "tier": "signature",
       "operators": [
         {
           "type": "control",
@@ -6612,7 +6612,7 @@
           "mode": "authority"
         }
       ],
-      "npc_mastery": "transcendent"
+      "npc_mastery": "master"
     },
     {
       "id": "sans_blaster_wall",
@@ -6639,6 +6639,386 @@
           "duration_ticks": 24,
           "firing_gap": 2,
           "visual": "gaster_blaster"
+        }
+      ]
+    },
+    {
+      "id": "sans_twin_blasters",
+      "family": "sans",
+      "name": "Hunter Twin Blasters",
+      "summary": "Twin Blasters \u2014 Sans",
+      "detail": "Independently animated skulls share native costs and a per-character exposure budget. Rays clip loaded terrain; the actor retains ordinary movement.",
+      "color": "LIGHT_PURPLE",
+      "cost": "LOW",
+      "cooldown_ticks": 100,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 2,
+          "columns": 2,
+          "spacing": 1.25,
+          "formation": "wall",
+          "mode": "converge",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 8,
+          "charge_ticks": 20,
+          "duration_ticks": 16,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_quad_blasters",
+      "family": "sans",
+      "name": "Hunter Quad Blasters",
+      "summary": "Quad Blasters \u2014 Sans",
+      "detail": "Independently animated skulls share native costs and a per-character exposure budget. Rays clip loaded terrain; the actor retains ordinary movement.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 130,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 4,
+          "columns": 4,
+          "spacing": 1.25,
+          "formation": "crossfire",
+          "mode": "simultaneous",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 10,
+          "charge_ticks": 24,
+          "duration_ticks": 18,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_crossfire",
+      "family": "sans",
+      "name": "Hunter Crossfire",
+      "summary": "Crossfire \u2014 Sans",
+      "detail": "Independently animated skulls share native costs and a per-character exposure budget. Rays clip loaded terrain; the actor retains ordinary movement.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 140,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 4,
+          "columns": 4,
+          "spacing": 1.25,
+          "formation": "crossfire",
+          "mode": "independent",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 12,
+          "charge_ticks": 24,
+          "duration_ticks": 20,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_blaster_barrage",
+      "family": "sans",
+      "name": "Hunter Blaster Barrage",
+      "summary": "Blaster Barrage \u2014 Sans",
+      "detail": "Independently animated skulls share native costs and a per-character exposure budget. Rays clip loaded terrain; the actor retains ordinary movement.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 200,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 8,
+          "columns": 6,
+          "spacing": 1.25,
+          "formation": "wedge",
+          "mode": "sequential",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 11,
+          "charge_ticks": 24,
+          "duration_ticks": 16,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_tracking_blasters",
+      "family": "sans",
+      "name": "Hunter Tracking Blasters",
+      "summary": "Tracking Blasters \u2014 Sans",
+      "detail": "Independently animated skulls share native costs and a per-character exposure budget. Rays clip loaded terrain; the actor retains ordinary movement.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 4,
+          "columns": 4,
+          "spacing": 1.25,
+          "formation": "wall",
+          "mode": "tracking",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 12,
+          "charge_ticks": 26,
+          "duration_ticks": 28,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_blaster_shield",
+      "family": "sans",
+      "name": "Hunter Blaster Shield",
+      "summary": "Blaster Shield \u2014 Sans",
+      "detail": "Charged skulls intercept hostile trajectories and a finite number of supported real attacks. Every interception spends a node reaction; reserves, terrain, startup and cooldown remain counters.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 4,
+          "columns": 4,
+          "spacing": 1.25,
+          "formation": "dome",
+          "mode": "tracking",
+          "behavior": "shield",
+          "range": 32,
+          "damage": 0,
+          "charge_ticks": 18,
+          "duration_ticks": 90,
+          "firing_gap": 2,
+          "capacity": 10
+        }
+      ]
+    },
+    {
+      "id": "sans_counter_blaster",
+      "family": "sans",
+      "name": "Hunter Counter Blaster",
+      "summary": "Counter Blaster \u2014 Sans",
+      "detail": "A charged finite guard intercepts a supported attack, then directs a counter beam at its actual attacker. No counter damage is emitted before a real eligible interception.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 2,
+          "columns": 2,
+          "spacing": 1.25,
+          "formation": "crossfire",
+          "mode": "tracking",
+          "behavior": "counter",
+          "range": 32,
+          "damage": 16,
+          "charge_ticks": 16,
+          "duration_ticks": 70,
+          "firing_gap": 2,
+          "capacity": 10
+        }
+      ]
+    },
+    {
+      "id": "sans_orbital_blasters",
+      "family": "sans",
+      "name": "Hunter Orbital Blasters",
+      "summary": "Orbital Blasters \u2014 Sans",
+      "detail": "Independently animated skulls share native costs and a per-character exposure budget. Rays clip loaded terrain; the actor retains ordinary movement.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 240,
+      "tier": "signature",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 8,
+          "columns": 6,
+          "spacing": 1.25,
+          "formation": "orbit",
+          "mode": "independent",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 14,
+          "charge_ticks": 28,
+          "duration_ticks": 32,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_blaster_formation",
+      "family": "sans",
+      "name": "Hunter Blaster Formation",
+      "summary": "Blaster Formation \u2014 Sans",
+      "detail": "Independently animated skulls share native costs and a per-character exposure budget. Rays clip loaded terrain; the actor retains ordinary movement.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 280,
+      "tier": "signature",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 16,
+          "columns": 6,
+          "spacing": 1.25,
+          "formation": "wedge",
+          "mode": "independent",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 16,
+          "charge_ticks": 32,
+          "duration_ticks": 28,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_concentrated_judgment",
+      "family": "sans",
+      "name": "Hunter Concentrated Judgment",
+      "summary": "Concentrated Judgment \u2014 Sans",
+      "detail": "Independently animated skulls share native costs and a per-character exposure budget. Rays clip loaded terrain; the actor retains ordinary movement.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 260,
+      "tier": "signature",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 8,
+          "columns": 6,
+          "spacing": 1.25,
+          "formation": "wall",
+          "mode": "converge",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 32,
+          "charge_ticks": 60,
+          "duration_ticks": 8,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_blaster_dome",
+      "family": "sans",
+      "name": "Hunter Blaster Dome",
+      "summary": "Blaster Dome \u2014 Sans",
+      "detail": "Charged skulls intercept hostile trajectories and a finite number of supported real attacks. Every interception spends a node reaction; reserves, terrain, startup and cooldown remain counters.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 320,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 16,
+          "columns": 6,
+          "spacing": 1.25,
+          "formation": "dome",
+          "mode": "independent",
+          "behavior": "shield",
+          "range": 32,
+          "damage": 0,
+          "charge_ticks": 28,
+          "duration_ticks": 100,
+          "firing_gap": 2,
+          "capacity": 10
+        }
+      ]
+    },
+    {
+      "id": "sans_blaster_tunnel",
+      "family": "sans",
+      "name": "Hunter Blaster Tunnel",
+      "summary": "Blaster Tunnel \u2014 Sans",
+      "detail": "Independently animated skulls share native costs and a per-character exposure budget. Rays clip loaded terrain; the actor retains ordinary movement.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 340,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 32,
+          "columns": 8,
+          "spacing": 1.25,
+          "formation": "tunnel",
+          "mode": "independent",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 18,
+          "charge_ticks": 38,
+          "duration_ticks": 24,
+          "firing_gap": 2
+        }
+      ]
+    },
+    {
+      "id": "sans_judgment_rain",
+      "family": "sans",
+      "name": "Hunter Judgment Rain",
+      "summary": "Judgment Rain \u2014 Sans",
+      "detail": "Independently animated skulls share native costs and a per-character exposure budget. Rays clip loaded terrain; the actor retains ordinary movement.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 440,
+      "tier": "mastery",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 64,
+          "columns": 8,
+          "spacing": 1.25,
+          "formation": "rain",
+          "mode": "independent",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 20,
+          "charge_ticks": 48,
+          "duration_ticks": 24,
+          "firing_gap": 2
         }
       ]
     }

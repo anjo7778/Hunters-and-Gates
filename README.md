@@ -2,22 +2,33 @@
 
 The `0.5.0-alpha.1` source branch is expanding the verified starter milestone into
 complete family systems. It reconciles the native society/policy and appearance
-branches and begins independent family mastery storage. Full movesets,
-Transcendence, selective Authority, fragments and formations remain in progress.
+branches, stores independent mastery for acquired families and defines the full
+74-family design catalogue. Fourteen shared blaster formation skills are in
+development, including finite interception and counter behavior. Full movesets,
+unique Transcendence, fragment/trial Authority and fusions remain in progress.
 See the [accepted expansion](docs/COMPLETE_FAMILY_EXPANSION.md) and
 [shared contracts](docs/POWER_EXPANSION_CONTRACTS.md). The active pack pin below
 remains the verified 0.4 release until the new source passes all promotion gates.
 
-The **0.4.0-alpha.1 starter-kit alpha** implements starter kits for all **74 requested families** (223 native skills, including 74 progression-gated Authorities). See the [per-family implementation/evidence table](docs/FAMILY_STATUS.md) and [engine contract](docs/POWER_PLATFORM.md). The installed pack follows its verified release pin; the pack is activated only after distributable-package verification. Natural awakenings temporarily retain the original four; all 74 kits support explicit assignment pending shared world-policy settings.
-The combined source candidate contains starter kits for all **74 requested families** (149 starters and 74 player-only Authorities), persistent world power settings, and the original Hunter Society integration baseline. See the [family table](docs/FAMILY_STATUS.md), [native combat contract](docs/NPC_COMBAT_INTEGRATION.md), and [baseline acceptance matrix](docs/PHASE3_ACCEPTANCE.md). The newly expanded **Phase 3.1â€“3.15 society roadmap remains planned**; completing the earlier baseline does not complete those additions.
+The released **0.4.0-alpha.1 starter alpha** contains 223 native skills for all
+74 families. The 0.5 source preserves those IDs and native saved skill names,
+reclassifies 58 historical Authorities as Master signatures and initially keeps
+16 families eligible for true Authority. See the [family evidence table](docs/FAMILY_STATUS.md),
+[complete design catalogue](docs/POWER_DESIGN_CATALOGUE.md),
+[current expansion status](docs/EXPANSION_STATUS.md),
+[native combat contract](docs/NPC_COMBAT_INTEGRATION.md) and
+[society acceptance matrix](docs/PHASE3_ACCEPTANCE.md).
+Natural awakenings temporarily retain the original four, subject to the existing
+saved world availability/odds policies. Completing the earlier society baseline
+does not complete the later Phase 3 career, relationship and service expansions.
 
 The repository's [manifest](manifest.json) and [lock](pack.lock.json) now pin the verified **0.4.0-alpha.1 starter-kit release** for managed installation. The Phase 3 society/settings/country integration in this draft candidate is additional development and requires its own exact-source tests and a later release promotion.
 
 ## Managed hunter powers alpha
 
-The gameplay addon source is in [`addon/`](addon/), on the combined **0.4 development** line for the exact
-Minecraft / NeoForge / SLR versions below. It adds 74 saved awakening families and
-223 contributed skills through SLR's existing skill, mana and cooldown APIs.
+The gameplay addon source is in [`addon/`](addon/), on the combined **0.5 development** line for the exact
+Minecraft / NeoForge / SLR versions below. Its contributed skills use SLR's
+existing skill, mana and cooldown APIs and the existing native character owners.
 It includes an optional Epic Fight guard adapter and keeps native weapon movesets.
 
 The [power platform](docs/POWER_PLATFORM.md) moves the existing skills into a

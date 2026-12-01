@@ -1,27 +1,15 @@
-# All-family implementation status — 0.4.0-alpha.1
+# All-family implementation status — 0.5 development
 
-**Evidence provenance:** the pass rows below retain the separate family lane's
-historical results described in [VERIFICATION_0_4_0.md](VERIFICATION_0_4_0.md).
-They are not pass claims for the newly merged Society/settings/country tree.
-That candidate must rerun the all-family matrix and complete rendered gallery
-alongside the [original society baseline gates](PHASE3_ACCEPTANCE.md). The later
-planned Phase 3.1–3.15 additions are not covered by either historical result.
-
-All 74 requested families have authored, enabled development kits: 149 starter skills and 74 player-only Authorities (223 skills total). The seven original native skill names/ids stay stable. This document distinguishes an implemented starter kit from a complete fictional power set or finished long-term balance.
+All 74 requested families retain their development kits (237 registered techniques). The complete expansion is specified in POWER_DESIGN_CATALOGUE.md; detailed remaining work is in EXPANSION_STATUS.md. Existing IDs and native learned/equipped skill names stay stable. A registered kit is not a fully expanded or balanced family.
 
 The installed pack follows its verified release pin. A development branch is not automatically installed in a Minecraft instance. Promotion requires all current source tests, licensed asset checks, rendered client evidence and Studio delivery verification.
 
-Natural awakening temporarily retains Sans, Lightning, Spirit Arsenal and Kinetic
-as the default pool, with availability restrictions. All 74 kits are registered
-and support explicit selection subject to the now-implemented world policy.
-New default random weights are zero for `automatic_awakening=false` families;
-owners can configure them, and existing saved rules are preserved. Availability,
-worldwide ownership and NPC mastery controls are part of the merged candidate.
+Default random acquisition retains Sans, Lightning, Spirit Arsenal and Kinetic, subject to shared availability, rarity and ownership policy. The other 70 implemented kits default to zero random weights and can be explicitly selected or configured in world settings. Existing saved policy and assigned families are preserved.
 
 ## Progression and boundaries
 
-- Rarity changes awakening frequency only. Every family has an Authority, gated by native System ownership and native level 100. This initial milestone uses SLR state and creates no extra XP, skill window or mana pool.
-- Managed Society starters use stable native profile identity, earned mastery, native fatigue/global pacing and native target AI. Unmanaged Beginner fixtures cannot stand in for higher managed mastery. NPCs cannot receive player-only Authorities. Human growth remains capped at X; the complete merged matrix must verify these contracts without changing native resource or progression ownership.
+- Rarity changes awakening frequency only. Six-stage mastery is independently stored for each acquired family. Only 16 families are initially Authority-eligible; 58 historical Authority IDs are now Master signatures. Historical names remain for saved native loadouts. Legacy true Authority techniques retain native System/level-100 gates; new fragment/trial progression is not complete.
+- Managed Hunter Society techniques use native target AI, effective mastery, fatigue and global pacing. Unmanaged SLR hunters use native cooldowns and Beginner admission without player-capability mana. Mastery alone grants no NPC Authority. Planned rare NPC Partial Authority remains separate from the X human rank ceiling.
 - Copy/Theft borrow one reviewed starter technique temporarily; theft suppresses temporarily. They do not erase another hunter’s permanent skills or copy Authorities. Time, reality and other broad families have bounded combat interpretations, not arbitrary world rewrites.
 - Forms add reversible effects/scale and attached art while retaining the real player skeleton. Wings provide a visual mantle and slow falling where configured; powered flight is not claimed. Summons use reviewed native models with temporary ownership/cleanup.
 - Native team, party, pet, shadow, PvP and wall protections remain authoritative. Original SAO and MineColonies instances are outside this work.
@@ -30,82 +18,82 @@ worldwide ownership and NPC mastery controls are part of the merged candidate.
 
 “Server” means the complete player kit and NPC starter kit were exercised with actual native gameplay outcomes. “Rendered” requires the complete client run, production-renderer callbacks and captured frames for every skill. It is not a human balance or camera-feel acceptance claim.
 
-| Family | Starter skills | Authority | Server | Rendered |
-|---|---|---|---|---|
-| Sans | Bone Barrage; Shortcut; Gaster Blaster | Sans Authority | Passed CI | Passed CI |
-| Lightning | Lightning Mantle; Arc Lightning | Lightning Authority | Passed CI | Passed CI |
-| Spirit Arsenal | Spirit Arsenal; Arsenal Guard | Spirit Arsenal Authority | Passed CI | Passed CI |
-| Kinetic | Kinetic Release; Impact Brace | Kinetic Authority | Passed CI | Passed CI |
-| Crystal | Prism Lance; Prism Aegis | Crystal Authority | Passed CI | Passed CI |
-| Earth | Stone Spear; Earth Bastion | Earth Authority | Passed CI | Passed CI |
-| Fire | Cinder Lance; Flame Front | Fire Authority | Passed CI | Passed CI |
-| Ice | Frost Lance; Frozen Ground | Ice Authority | Passed CI | Passed CI |
-| Lava | Molten Spear; Magma Crucible | Lava Authority | Passed CI | Passed CI |
-| Nature | Thorn Bind; Verdant Sanctuary | Nature Authority | Passed CI | Passed CI |
-| Water | Undertow; Tidal Break | Water Authority | Passed CI | Passed CI |
-| Weather | Storm Front; Pressure Squall | Weather Authority | Passed CI | Passed CI |
-| Wind | Wind Cutter; Slipstream | Wind Authority | Passed CI | Passed CI |
-| Adaptation | Adaptive Carapace; Adaptive Recovery | Adaptation Authority | Passed CI | Passed CI |
-| Bloodcraft | Crimson Lance; Sanguine Tether | Bloodcraft Authority | Passed CI | Passed CI |
-| Poison | Venom Fang; Toxic Miasma | Poison Authority | Passed CI | Passed CI |
-| Predator | Prey Mark; Predatory Rush | Predator Authority | Passed CI | Passed CI |
-| Regeneration | Accelerated Recovery; Second Wind | Regeneration Authority | Passed CI | Passed CI |
-| Super Speed | Velocity Burst; Afterimage Rush | Super Speed Authority | Passed CI | Passed CI |
-| Super Strength | Seismic Blow; Overpower | Super Strength Authority | Passed CI | Passed CI |
-| Ultra Instinct | Autonomous Evasion; Reflex Counter | Ultra Instinct Authority | Passed CI | Passed CI |
-| Vector Manipulation | Vector Reversal; Vector Impulse | Vector Manipulation Authority | Passed CI | Passed CI |
-| Absorption | Absorption Mantle; Siphon Pulse | Absorption Authority | Passed CI | Passed CI |
-| Chakra | Chakra Threads; Chakra Spiral | Chakra Authority | Passed CI | Passed CI |
-| Creation | Guardian Fabrication; Mend Matter | Creation Authority | Passed CI | Passed CI |
-| Darkness | Umbral Bind; Nightfall | Darkness Authority | Passed CI | Passed CI |
-| Destruction | Erasure Ray; Annihilation Pulse | Destruction Authority | Passed CI | Passed CI |
-| Divine Energy | Sanctified Ray; Divine Grace | Divine Energy Authority | Passed CI | Passed CI |
-| Ki | Ki Volley; Focused Wave | Ki Authority | Passed CI | Passed CI |
-| Light | Radiant Lance; Radiant Flash | Light Authority | Passed CI | Passed CI |
-| Nen | Ren; En | Nen Authority | Passed CI | Passed CI |
-| Plasma | Plasma Lance; Ionized Burst | Plasma Authority | Passed CI | Passed CI |
-| Dimensional Manipulation | Rift Lattice; Folded Refuge | Dimensional Manipulation Authority | Passed CI | Passed CI |
-| Gravity | Gravitic Well; Repulsion | Gravity Authority | Passed CI | Passed CI |
-| Limitless | Infinity Veil; Convergence | Limitless Authority | Passed CI | Passed CI |
-| Magnetism | Magnetic Grip; Rail Spike | Magnetism Authority | Passed CI | Passed CI |
-| Portals | Gate Step; Rift Crosscut | Portals Authority | Passed CI | Passed CI |
-| Probability | Fortune Ward; Misfortune Field | Probability Authority | Passed CI | Passed CI |
-| Reality | Rule of Stillness; Restorative Rewrite | Reality Authority | Passed CI | Passed CI |
-| Telekinesis | Psychic Grip; Psychic Throw | Telekinesis Authority | Passed CI | Passed CI |
-| Teleportation | Blink Strike; Return Anchor | Teleportation Authority | Passed CI | Passed CI |
-| Time | Temporal Lock; Borrowed Moment | Time Authority | Passed CI | Passed CI |
-| Ability Theft | Seize Technique; Stolen Echo | Ability Theft Authority | Passed CI | Passed CI |
-| Copy | Observe Technique; Replay Technique | Copy Authority | Passed CI | Passed CI |
-| Cursed Energy | Black Flash; Cursed Reinforcement | Cursed Energy Authority | Passed CI | Passed CI |
-| Illusions | Mirror Images; False Horizon | Illusions Authority | Passed CI | Passed CI |
-| Mind Manipulation | Discord Command; Psychic Interdiction | Mind Manipulation Authority | Passed CI | Passed CI |
-| Necromancy | Skeletal Retainer; Grave Grasp | Necromancy Authority | Passed CI | Passed CI |
-| Shrine | Dismantle; Malevolent Shrine | Shrine Authority | Passed CI | Passed CI |
-| Soul Manipulation | Soul Tether; Soul Ward | Soul Manipulation Authority | Passed CI | Passed CI |
-| Telepathy | Hunter Sense; Mind Lance | Telepathy Authority | Passed CI | Passed CI |
-| Beast Summoning | Hunting Pack; Beast Bond | Beast Summoning Authority | Passed CI | Passed CI |
-| Gate of Babylon | Royal Treasury; Golden Bulwark | Gate of Babylon Authority | Passed CI | Passed CI |
-| Puppet Master | Marionette; Binding Strings | Puppet Master Authority | Passed CI | Passed CI |
-| Spirit Contract | Bound Guardian; Pact Blessing | Spirit Contract Authority | Passed CI | Passed CI |
-| Ten Shadows | Divine Dogs; Nue | Ten Shadows Authority | Passed CI | Passed CI |
-| Weapon Morphing | Morphing Edge; Elastic Slash | Weapon Morphing Authority | Passed CI | Passed CI |
-| Weapon Projection | Traced Blade; Traced Guard | Weapon Projection Authority | Passed CI | Passed CI |
-| Angel | Seraphic Mantle; Judgment Lance | Angel Authority | Passed CI | Passed CI |
-| Beast Transformation | Primal Form; Rending Pounce | Beast Transformation Authority | Passed CI | Passed CI |
-| Devil | Devil Trigger; Infernal Rend | Devil Authority | Passed CI | Passed CI |
-| Dragon | Draconic Ascension; Dragon Breath | Dragon Authority | Passed CI | Passed CI |
-| Elemental Body | Elemental Body; Elemental Discharge | Elemental Body Authority | Passed CI | Passed CI |
-| Phoenix | Phoenix Mantle; Rebirth Covenant | Phoenix Authority | Passed CI | Passed CI |
-| Saiyan | Super Saiyan; Meteor Rush | Saiyan Authority | Passed CI | Passed CI |
-| Titan | Titan Form; Titan Stomp | Titan Authority | Passed CI | Passed CI |
-| Barriers | Aegis Dome; Bulwark Pulse | Barriers Authority | Passed CI | Passed CI |
-| Healing | Restoring Touch; Sanctuary | Healing Authority | Passed CI | Passed CI |
-| Intangibility | Phase Walk; Spectral Passage | Intangibility Authority | Passed CI | Passed CI |
-| Nullification | Disrupt; Null Field | Nullification Authority | Passed CI | Passed CI |
-| Purification | Purifying Light; Consecration | Purification Authority | Passed CI | Passed CI |
-| Reflection | Mirror Ward; Reversal Field | Reflection Authority | Passed CI | Passed CI |
-| Reinforcement | Body Reinforcement; Impact Fortification | Reinforcement Authority | Passed CI | Passed CI |
-| Sealing | Binding Sigil; Hex Lock | Sealing Authority | Passed CI | Passed CI |
+| Family | Registered ordinary techniques | Historical capstone classification | Server kit | Rendered kit | Full expansion |
+|---|---|---|---|---|---|
+| Sans | Bone Barrage; Shortcut; Gaster Blaster; Blaster Wall; Twin Blasters; Quad Blasters; Crossfire; Blaster Barrage; Tracking Blasters; Blaster Shield; Counter Blaster; Orbital Blasters; Blaster Formation; Concentrated Judgment; Blaster Dome; Blaster Tunnel; Judgment Rain | sans_authority — authority | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Lightning | Lightning Mantle; Arc Lightning; Lightning Authority | lightning_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Spirit Arsenal | Spirit Arsenal; Arsenal Guard; Spirit Arsenal Authority | spirit_arsenal_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Kinetic | Kinetic Release; Impact Brace; Kinetic Authority | kinetic_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Crystal | Prism Lance; Prism Aegis; Crystal Authority | crystal_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Earth | Stone Spear; Earth Bastion; Earth Authority | earth_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Fire | Cinder Lance; Flame Front; Fire Authority | fire_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Ice | Frost Lance; Frozen Ground; Ice Authority | ice_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Lava | Molten Spear; Magma Crucible; Lava Authority | lava_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Nature | Thorn Bind; Verdant Sanctuary; Nature Authority | nature_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Water | Undertow; Tidal Break; Water Authority | water_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Weather | Storm Front; Pressure Squall; Weather Authority | weather_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Wind | Wind Cutter; Slipstream; Wind Authority | wind_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Adaptation | Adaptive Carapace; Adaptive Recovery | adaptation_authority — authority | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Bloodcraft | Crimson Lance; Sanguine Tether; Bloodcraft Authority | bloodcraft_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Poison | Venom Fang; Toxic Miasma; Poison Authority | poison_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Predator | Prey Mark; Predatory Rush; Predator Authority | predator_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Regeneration | Accelerated Recovery; Second Wind; Regeneration Authority | regeneration_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Super Speed | Velocity Burst; Afterimage Rush; Super Speed Authority | super_speed_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Super Strength | Seismic Blow; Overpower; Super Strength Authority | super_strength_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Ultra Instinct | Autonomous Evasion; Reflex Counter; Ultra Instinct Authority | ultra_instinct_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Vector Manipulation | Vector Reversal; Vector Impulse | vector_manipulation_authority — authority | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Absorption | Absorption Mantle; Siphon Pulse; Absorption Authority | absorption_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Chakra | Chakra Threads; Chakra Spiral; Chakra Authority | chakra_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Creation | Guardian Fabrication; Mend Matter | creation_authority — authority | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Darkness | Umbral Bind; Nightfall; Darkness Authority | darkness_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Destruction | Erasure Ray; Annihilation Pulse | destruction_authority — authority | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Divine Energy | Sanctified Ray; Divine Grace | divine_energy_authority — authority | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Ki | Ki Volley; Focused Wave; Ki Authority | ki_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Light | Radiant Lance; Radiant Flash; Light Authority | light_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Nen | Ren; En; Nen Authority | nen_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Plasma | Plasma Lance; Ionized Burst; Plasma Authority | plasma_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Dimensional Manipulation | Rift Lattice; Folded Refuge | dimensional_manipulation_authority — authority | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Gravity | Gravitic Well; Repulsion | gravity_authority — authority | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Limitless | Infinity Veil; Convergence | limitless_authority — authority | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Magnetism | Magnetic Grip; Rail Spike; Magnetism Authority | magnetism_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Portals | Gate Step; Rift Crosscut; Portals Authority | portals_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Probability | Fortune Ward; Misfortune Field | probability_authority — authority | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Reality | Rule of Stillness; Restorative Rewrite | reality_authority — authority | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Telekinesis | Psychic Grip; Psychic Throw; Telekinesis Authority | telekinesis_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Teleportation | Blink Strike; Return Anchor; Teleportation Authority | teleportation_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Time | Temporal Lock; Borrowed Moment | time_authority — authority | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Ability Theft | Seize Technique; Stolen Echo | ability_theft_authority — authority | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Copy | Observe Technique; Replay Technique | copy_authority — authority | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Cursed Energy | Black Flash; Cursed Reinforcement; Cursed Energy Authority | cursed_energy_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Illusions | Mirror Images; False Horizon; Illusions Authority | illusions_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Mind Manipulation | Discord Command; Psychic Interdiction; Mind Manipulation Authority | mind_manipulation_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Necromancy | Skeletal Retainer; Grave Grasp | necromancy_authority — authority | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Shrine | Dismantle; Malevolent Shrine; Shrine Authority | shrine_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Soul Manipulation | Soul Tether; Soul Ward | soul_manipulation_authority — authority | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Telepathy | Hunter Sense; Mind Lance; Telepathy Authority | telepathy_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Beast Summoning | Hunting Pack; Beast Bond; Beast Summoning Authority | beast_summoning_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Gate of Babylon | Royal Treasury; Golden Bulwark; Gate of Babylon Authority | gate_of_babylon_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Puppet Master | Marionette; Binding Strings; Puppet Master Authority | puppet_master_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Spirit Contract | Bound Guardian; Pact Blessing; Spirit Contract Authority | spirit_contract_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Ten Shadows | Divine Dogs; Nue; Ten Shadows Authority | ten_shadows_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Weapon Morphing | Morphing Edge; Elastic Slash; Weapon Morphing Authority | weapon_morphing_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Weapon Projection | Traced Blade; Traced Guard; Weapon Projection Authority | weapon_projection_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Angel | Seraphic Mantle; Judgment Lance; Angel Authority | angel_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Beast Transformation | Primal Form; Rending Pounce; Beast Transformation Authority | beast_transformation_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Devil | Devil Trigger; Infernal Rend; Devil Authority | devil_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Dragon | Draconic Ascension; Dragon Breath; Dragon Authority | dragon_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Elemental Body | Elemental Body; Elemental Discharge; Elemental Body Authority | elemental_body_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Phoenix | Phoenix Mantle; Rebirth Covenant; Phoenix Authority | phoenix_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Saiyan | Super Saiyan; Meteor Rush; Saiyan Authority | saiyan_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Titan | Titan Form; Titan Stomp; Titan Authority | titan_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Barriers | Aegis Dome; Bulwark Pulse; Barriers Authority | barriers_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Healing | Restoring Touch; Sanctuary; Healing Authority | healing_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Intangibility | Phase Walk; Spectral Passage; Intangibility Authority | intangibility_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Nullification | Disrupt; Null Field; Nullification Authority | nullification_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Purification | Purifying Light; Consecration; Purification Authority | purification_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Reflection | Mirror Ward; Reversal Field; Reflection Authority | reflection_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Reinforcement | Body Reinforcement; Impact Fortification; Reinforcement Authority | reinforcement_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
+| Sealing | Binding Sigil; Hex Lock; Sealing Authority | sealing_authority — signature | Passed in the local 0.5 development run | Passed in the local 0.5 development run | Pending |
 
 ## Remaining development after starter-kit verification
 
@@ -113,4 +101,4 @@ worldwide ownership and NPC mastery controls are part of the merged candidate.
 2. Promote the verified artifact, exercise hashed Studio synchronization and rollback, and preserve existing saved skills/settings.
 3. Expand each family beyond its starter kit in authored waves; balance counters, NPC decisions and teamwork against real encounters.
 4. Add bespoke summon rigs where the native model is insufficient, richer sound sets, crowded-fight profiling and multiplayer adversarial tests.
-5. Integrate the separately reviewed Hunter Society growth/appearance branches without overwriting their work. Live datapack skill registration/reload and 100–200-family simultaneous-battle claims remain future work.
+5. Preserve the integrated Hunter Society growth, policy and appearance contracts while completing the explicitly planned expanded society subphases. Live datapack skill registration/reload and 100–200-family simultaneous-battle claims remain future work.

@@ -153,6 +153,15 @@ boundaries and the older-world unique-ownership safeguard.
 | 2.5.11 | Persistent Authority Fragments, anti-duplication, NPC ownership/trading and existing economy hooks |
 | 2.5.12 | Shared large formations, family-specific autonomy and progressive 1â€“64-node native/render/performance tests |
 
+The current 0.5 development checkpoint has a complete authored design catalogue,
+independent acquired-family mastery, selective 16-family Authority metadata,
+58 preserved legacy capstones reclassified as Master signatures, and all 14
+Sans blaster formation skills. It passes 310 native GameTests and a 2,461-check
+rendered client run, including 64 firing skulls and real defensive interceptions.
+These are verified components; unique Transcendence, fragments, trials, fusions,
+remaining expanded movesets and crowded performance remain incomplete. See
+[EXPANSION_STATUS.md](EXPANSION_STATUS.md) and [POWER_DESIGN_CATALOGUE.md](POWER_DESIGN_CATALOGUE.md).
+
 ### Power availability and awakening probabilities
 
 Keep three independent controls: **who can possess a power**, **how likely an

@@ -9,10 +9,12 @@ import static org.junit.jupiter.api.Assertions.*;
 class PowerCatalogTest {
     private JsonObject catalog(){return JsonParser.parseReader(new InputStreamReader(getClass().getResourceAsStream("/data/huntersgates/powers/catalog.json"))).getAsJsonObject();}
     private JsonObject firstOperator(JsonObject data){return data.getAsJsonArray("abilities").get(0).getAsJsonObject().getAsJsonArray("operators").get(0).getAsJsonObject();}
-    @Test void requestedFamiliesHaveAuthorityRoutesWithoutRarityCeilings(){
+    @Test void requestedFamiliesKeepLegacyIdsWithSelectiveAuthorityWithoutRarityCeilings(){
         var data=PowerCatalog.get();assertEquals(74,data.families().size());assertEquals(74,data.enabledFamilies().size());
         assertTrue(data.families().values().stream().allMatch(f->f.authority().endsWith("_authority")));
-        assertTrue(data.abilities().size()>=223);assertEquals(74,data.abilities().values().stream().filter(a->a.tier().equals("authority")).count());
+        assertTrue(data.abilities().size()>=223);assertEquals(16,data.families().values().stream().filter(PowerCatalog.Family::authorityEligible).count());
+        assertEquals(16,data.abilities().values().stream().filter(a->a.tier().equals("authority")).count());
+        assertEquals(58,data.families().values().stream().filter(f->!f.authorityEligible()).filter(f->data.abilities().get(f.authority()).tier().equals("signature")).count());
         assertEquals(24,data.abilities().get("sans_blaster_wall").steps().getFirst().integer("node_count",0));
         for(var family:data.enabledFamilies())assertTrue(data.abilities().values().stream().filter(a->a.family().equals(family.id())&&a.tier().equals("awakening")).count()>=2);
         assertEquals(data.families().keySet(),FamilyVisuals.all().keySet());
@@ -33,6 +35,18 @@ class PowerCatalogTest {
         var data=catalog();firstOperator(data).add("command",new JsonObject());assertThrows(IllegalArgumentException.class,()->PowerCatalog.parse(data));
     }
     @Test void rejectsRarityStrengthCeilings(){var data=catalog();data.getAsJsonArray("families").get(0).getAsJsonObject().addProperty("maximum_strength_determined_by_rarity",true);assertThrows(IllegalArgumentException.class,()->PowerCatalog.parse(data));}
+    @Test void existingNativeLearnedAndEquippedNamesRemainStable(){
+        var legacy=JsonParser.parseReader(new InputStreamReader(getClass().getResourceAsStream("/data/huntersgates/powers/legacy_0_4.json"))).getAsJsonObject().getAsJsonArray("abilities");
+        assertEquals(223,legacy.size());
+        for(var entry:legacy){var old=entry.getAsJsonObject();var current=PowerCatalog.get().abilities().get(old.get("id").getAsString());
+            assertNotNull(current);assertEquals(old.get("native_name").getAsString(),current.name(),"Native learned skills and saved slots use names");
+            assertEquals(old.get("family").getAsString(),current.family());
+        }
+    }
+    @Test void trueAuthorityRequiresExplicitEligibility(){
+        var data=catalog();data.getAsJsonArray("families").get(0).getAsJsonObject().addProperty("authority_eligible",false);
+        assertThrows(IllegalArgumentException.class,()->PowerCatalog.parse(data));
+    }
     @Test void immutableDefinitions(){assertThrows(UnsupportedOperationException.class,()->PowerCatalog.get().families().clear());assertThrows(UnsupportedOperationException.class,()->PowerCatalog.get().abilities().get("bone_barrage").steps().getFirst().parameters().clear());}
     @Test void hiddenNpcPotentialIsStableAndNeverExceedsX(){
         for(int i=0;i<10000;i++){var id=new UUID(i,~i);var p=HumanPotential.predetermined(id,731L);assertEquals(p,HumanPotential.predetermined(id,731L));assertTrue(p.ceiling().ordinal()<=HumanPotential.Rank.X.ordinal());assertFalse(p.permits(HumanPotential.Rank.GOD,false));assertTrue(p.permits(HumanPotential.Rank.GOD,true));}

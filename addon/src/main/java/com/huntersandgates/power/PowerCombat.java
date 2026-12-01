@@ -414,6 +414,7 @@ public final class PowerCombat {
 
     /** Invalidate a non-player cast session and promptly remove its temporary combat effects. */
     public static void clear(LivingEntity actor) {
+        com.huntersandgates.entity.PowerFormationEntity.clearDefenses(actor);
         com.huntersandgates.platform.PowerRuntime.clear(actor);
         if(actor instanceof ServerPlayer player)clearMantle(player);
         State state=STATES.remove(actor);

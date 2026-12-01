@@ -13,13 +13,15 @@
           "name": "Twin Blasters",
           "mastery": "intermediate",
           "role": "offense",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_twin_blasters"
         },
         {
           "name": "Quad Blasters",
           "mastery": "intermediate",
           "role": "offense",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_quad_blasters"
         },
         {
           "name": "Bone Spikes",
@@ -37,31 +39,36 @@
           "name": "Crossfire",
           "mastery": "advanced",
           "role": "offense",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_crossfire"
         },
         {
           "name": "Blaster Barrage",
           "mastery": "advanced",
           "role": "offense",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_blaster_barrage"
         },
         {
           "name": "Tracking Blasters",
           "mastery": "advanced",
           "role": "offense",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_tracking_blasters"
         },
         {
           "name": "Blaster Shield",
           "mastery": "advanced",
           "role": "defense",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_blaster_shield"
         },
         {
           "name": "Counter Blaster",
           "mastery": "advanced",
           "role": "counter",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_counter_blaster"
         },
         {
           "name": "Bone Wall",
@@ -103,19 +110,22 @@
           "name": "Orbital Blasters",
           "mastery": "expert",
           "role": "offense",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_orbital_blasters"
         },
         {
           "name": "Blaster Formation",
           "mastery": "expert",
           "role": "offense",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_blaster_formation"
         },
         {
           "name": "Concentrated Judgment",
           "mastery": "expert",
           "role": "offense",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_concentrated_judgment"
         },
         {
           "name": "Gravity Reversal",
@@ -157,19 +167,22 @@
           "name": "Blaster Wall",
           "mastery": "master",
           "role": "offense",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_blaster_wall"
         },
         {
           "name": "Blaster Dome",
           "mastery": "master",
           "role": "defense",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_blaster_dome"
         },
         {
           "name": "Blaster Tunnel",
           "mastery": "master",
           "role": "control",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_blaster_tunnel"
         },
         {
           "name": "Bone Storm",
@@ -193,7 +206,8 @@
           "name": "Judgment Rain",
           "mastery": "transcendent",
           "role": "offense",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "sans_judgment_rain"
         },
         {
           "name": "Absolute Judgment",
@@ -213,7 +227,20 @@
         "shortcut",
         "gaster_blaster",
         "sans_authority",
-        "sans_blaster_wall"
+        "sans_blaster_wall",
+        "sans_twin_blasters",
+        "sans_quad_blasters",
+        "sans_crossfire",
+        "sans_blaster_barrage",
+        "sans_tracking_blasters",
+        "sans_blaster_shield",
+        "sans_counter_blaster",
+        "sans_orbital_blasters",
+        "sans_blaster_formation",
+        "sans_concentrated_judgment",
+        "sans_blaster_dome",
+        "sans_blaster_tunnel",
+        "sans_judgment_rain"
       ],
       "authority_eligible": true,
       "fusion_paths": [

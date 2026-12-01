@@ -16,42 +16,42 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Identity and unique Transcendence — Absolute Judgment.** Coordinate independent offensive and defensive skulls, bone hazards and eligible evasions while the actor moves or attacks. Allocate a small threat-appropriate persistent squad, track targets independently, intercept real threats, obey reserve/priority controls, and leave massive wall attacks manual by default.
 
-**Existing registered techniques (preserved):** Bone Barrage (`bone_barrage`, LOW, 60 ticks); Hunter Shortcut (`shortcut`, LOW, 100 ticks); Gaster Blaster (`gaster_blaster`, HIGH, 240 ticks); Hunter Sans Authority (`sans_authority`, APEX, 600 ticks); Blaster Wall (`sans_blaster_wall`, APEX, 280 ticks).
+**Existing registered techniques (preserved):** Bone Barrage (`bone_barrage`, LOW, 60 ticks); Hunter Shortcut (`shortcut`, LOW, 100 ticks); Gaster Blaster (`gaster_blaster`, HIGH, 240 ticks); Hunter Sans Authority (`sans_authority`, APEX, 600 ticks); Blaster Wall (`sans_blaster_wall`, APEX, 280 ticks); Hunter Twin Blasters (`sans_twin_blasters`, LOW, 100 ticks); Hunter Quad Blasters (`sans_quad_blasters`, MEDIUM, 130 ticks); Hunter Crossfire (`sans_crossfire`, MEDIUM, 140 ticks); Hunter Blaster Barrage (`sans_blaster_barrage`, HIGH, 200 ticks); Hunter Tracking Blasters (`sans_tracking_blasters`, HIGH, 180 ticks); Hunter Blaster Shield (`sans_blaster_shield`, HIGH, 220 ticks); Hunter Counter Blaster (`sans_counter_blaster`, MEDIUM, 180 ticks); Hunter Orbital Blasters (`sans_orbital_blasters`, HIGH, 240 ticks); Hunter Blaster Formation (`sans_blaster_formation`, APEX, 280 ticks); Hunter Concentrated Judgment (`sans_concentrated_judgment`, APEX, 260 ticks); Hunter Blaster Dome (`sans_blaster_dome`, APEX, 320 ticks); Hunter Blaster Tunnel (`sans_blaster_tunnel`, APEX, 340 ticks); Hunter Judgment Rain (`sans_judgment_rain`, APEX, 440 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Twin Blasters | offense |
-| Intermediate | Quad Blasters | offense |
-| Intermediate | Bone Spikes | control |
-| Intermediate | Bone Armor | defense |
-| Advanced | Crossfire | offense |
-| Advanced | Blaster Barrage | offense |
-| Advanced | Tracking Blasters | offense |
-| Advanced | Blaster Shield | defense |
-| Advanced | Counter Blaster | counter |
-| Advanced | Bone Wall | control |
-| Advanced | Bone Prison | control |
-| Advanced | Bone Wave | offense |
-| Advanced | Blue Bones | control |
-| Advanced | Blue Soul | control |
-| Advanced | Soul Slam | control |
-| Expert | Orbital Blasters | offense |
-| Expert | Blaster Formation | offense |
-| Expert | Concentrated Judgment | offense |
-| Expert | Gravity Reversal | control |
-| Expert | Soul Immobilization | control |
-| Expert | Chain Shortcut | movement |
-| Expert | Emergency Shortcut | movement |
-| Expert | Instinctive Dodge | defense |
-| Expert | Karmic Retribution | passive |
-| Master | Blaster Wall | offense |
-| Master | Blaster Dome | defense |
-| Master | Blaster Tunnel | control |
-| Master | Bone Storm | offense |
-| Master | Autonomous Bone Manipulation | utility |
-| Master | Judgment Domain | control |
-| Transcendent | Judgment Rain | offense |
-| Transcendent | Absolute Judgment | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Twin Blasters | offense | Registered `sans_twin_blasters`; full family acceptance pending |
+| Intermediate | Quad Blasters | offense | Registered `sans_quad_blasters`; full family acceptance pending |
+| Intermediate | Bone Spikes | control | Planned |
+| Intermediate | Bone Armor | defense | Planned |
+| Advanced | Crossfire | offense | Registered `sans_crossfire`; full family acceptance pending |
+| Advanced | Blaster Barrage | offense | Registered `sans_blaster_barrage`; full family acceptance pending |
+| Advanced | Tracking Blasters | offense | Registered `sans_tracking_blasters`; full family acceptance pending |
+| Advanced | Blaster Shield | defense | Registered `sans_blaster_shield`; full family acceptance pending |
+| Advanced | Counter Blaster | counter | Registered `sans_counter_blaster`; full family acceptance pending |
+| Advanced | Bone Wall | control | Planned |
+| Advanced | Bone Prison | control | Planned |
+| Advanced | Bone Wave | offense | Planned |
+| Advanced | Blue Bones | control | Planned |
+| Advanced | Blue Soul | control | Planned |
+| Advanced | Soul Slam | control | Planned |
+| Expert | Orbital Blasters | offense | Registered `sans_orbital_blasters`; full family acceptance pending |
+| Expert | Blaster Formation | offense | Registered `sans_blaster_formation`; full family acceptance pending |
+| Expert | Concentrated Judgment | offense | Registered `sans_concentrated_judgment`; full family acceptance pending |
+| Expert | Gravity Reversal | control | Planned |
+| Expert | Soul Immobilization | control | Planned |
+| Expert | Chain Shortcut | movement | Planned |
+| Expert | Emergency Shortcut | movement | Planned |
+| Expert | Instinctive Dodge | defense | Planned |
+| Expert | Karmic Retribution | passive | Planned |
+| Master | Blaster Wall | offense | Registered `sans_blaster_wall`; full family acceptance pending |
+| Master | Blaster Dome | defense | Registered `sans_blaster_dome`; full family acceptance pending |
+| Master | Blaster Tunnel | control | Registered `sans_blaster_tunnel`; full family acceptance pending |
+| Master | Bone Storm | offense | Planned |
+| Master | Autonomous Bone Manipulation | utility | Planned |
+| Master | Judgment Domain | control | Planned |
+| Transcendent | Judgment Rain | offense | Registered `sans_judgment_rain`; full family acceptance pending |
+| Transcendent | Absolute Judgment | passive | Planned |
 
 **Counters and resource limits.** Warm-up, occlusion, mana reserves and simultaneous node budgets matter; stationary victims evade blue-bone damage; dodges require a loaded collision-safe destination.
 
@@ -73,18 +73,18 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Lightning Mantle (`lightning_mantle`, MEDIUM, 320 ticks); Hunter Arc Lightning (`arc_lightning`, MEDIUM, 100 ticks); Hunter Lightning Authority (`lightning_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Conductive Mark | passive |
-| Intermediate | Flash Step | movement |
-| Advanced | Grounding Rod | defense |
-| Advanced | Thunder Spear | offense |
-| Advanced | Arc Network | control |
-| Expert | Return Stroke | counter |
-| Expert | Storm Sense | utility |
-| Master | Coordinated Thunderstorm | offense |
-| Master | Faraday Shelter | defense |
-| Transcendent | Living Lightning | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Conductive Mark | passive | Planned |
+| Intermediate | Flash Step | movement | Planned |
+| Advanced | Grounding Rod | defense | Planned |
+| Advanced | Thunder Spear | offense | Planned |
+| Advanced | Arc Network | control | Planned |
+| Expert | Return Stroke | counter | Planned |
+| Expert | Storm Sense | utility | Planned |
+| Master | Coordinated Thunderstorm | offense | Planned |
+| Master | Faraday Shelter | defense | Planned |
+| Transcendent | Living Lightning | passive | Planned |
 
 **Counters and resource limits.** Insulating cover, unloaded gaps and grounded wards break routes; no actual weather strike or terrain fire is required; traversal keeps native collision checks.
 
@@ -106,18 +106,18 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Spirit Arsenal (`spirit_arsenal`, MEDIUM, 160 ticks); Hunter Arsenal Guard (`arsenal_guard`, MEDIUM, 240 ticks); Hunter Spirit Arsenal Authority (`spirit_arsenal_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Blade Guard | defense |
-| Intermediate | Arsenal Recall | utility |
-| Advanced | Guided Volley | offense |
-| Advanced | Pinning Lances | control |
-| Advanced | Blade Step | movement |
-| Expert | Parrying Constellation | counter |
-| Expert | Escort Blades | support |
-| Master | Thousandfold Phalanx | offense |
-| Master | Arsenal Citadel | defense |
-| Transcendent | Infinite Blade Dominion | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Blade Guard | defense | Planned |
+| Intermediate | Arsenal Recall | utility | Planned |
+| Advanced | Guided Volley | offense | Planned |
+| Advanced | Pinning Lances | control | Planned |
+| Advanced | Blade Step | movement | Planned |
+| Expert | Parrying Constellation | counter | Planned |
+| Expert | Escort Blades | support | Planned |
+| Master | Thousandfold Phalanx | offense | Planned |
+| Master | Arsenal Citadel | defense | Planned |
+| Transcendent | Infinite Blade Dominion | passive | Planned |
 
 **Counters and resource limits.** Cover, interception, disarm pressure and native energy remain counters; projections cannot become permanent inventory items, mine blocks or inherit arbitrary weapon passives.
 
@@ -139,17 +139,17 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Kinetic Release (`kinetic_release`, LOW, 100 ticks); Impact Brace (`kinetic_brace`, MEDIUM, 240 ticks); Hunter Kinetic Authority (`kinetic_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Impact Screen | defense |
-| Intermediate | Impulse Step | movement |
-| Advanced | Momentum Anchor | utility |
-| Advanced | Redirected Blow | counter |
-| Advanced | Shared Brace | support |
-| Expert | Focused Impulse | offense |
-| Expert | Residual Recovery | passive |
-| Master | Momentum Field | control |
-| Transcendent | Closed Momentum Cycle | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Impact Screen | defense | Planned |
+| Intermediate | Impulse Step | movement | Planned |
+| Advanced | Momentum Anchor | utility | Planned |
+| Advanced | Redirected Blow | counter | Planned |
+| Advanced | Shared Brace | support | Planned |
+| Expert | Focused Impulse | offense | Planned |
+| Expert | Residual Recovery | passive | Planned |
+| Master | Momentum Field | control | Planned |
+| Transcendent | Closed Momentum Cycle | passive | Planned |
 
 **Counters and resource limits.** Energy decays, cannot be generated by fake guard animations or friendly attacks, and cannot exceed the native guard/cap policy; storage is transient across save/rejoin.
 
@@ -171,17 +171,17 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Prism Lance (`crystal_1`, MEDIUM, 100 ticks); Hunter Prism Aegis (`crystal_2`, MEDIUM, 100 ticks); Hunter Crystal Authority (`crystal_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Prism Anchor | utility |
-| Intermediate | Resonant Facet | passive |
-| Advanced | Crystal Cage | control |
-| Advanced | Refracted Lance | offense |
-| Advanced | Clear Resonance | support |
-| Expert | Facet Return | counter |
-| Master | Prismatic Citadel | defense |
-| Master | Sevenfold Refraction | offense |
-| Transcendent | Perfect Lattice | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Prism Anchor | utility | Planned |
+| Intermediate | Resonant Facet | passive | Planned |
+| Advanced | Crystal Cage | control | Planned |
+| Advanced | Refracted Lance | offense | Planned |
+| Advanced | Clear Resonance | support | Planned |
+| Expert | Facet Return | counter | Planned |
+| Master | Prismatic Citadel | defense | Planned |
+| Master | Sevenfold Refraction | offense | Planned |
+| Transcendent | Perfect Lattice | passive | Planned |
 
 **Counters and resource limits.** Prisms require clear paths and can break; splitting never duplicates full damage; tuning occupies finite nodes and cannot produce harvestable crystal blocks.
 
@@ -203,18 +203,18 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Stone Spear (`earth_1`, MEDIUM, 100 ticks); Hunter Earth Bastion (`earth_2`, MEDIUM, 100 ticks); Hunter Earth Authority (`earth_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Stone Rampart | defense |
-| Intermediate | Grounded Stance | passive |
-| Advanced | Fault Line | control |
-| Advanced | Stone Step | movement |
-| Advanced | Seismic Survey | utility |
-| Expert | Rising Bastion | counter |
-| Expert | Stone Fist | offense |
-| Master | Terraced Battlefield | control |
-| Master | Mountain Keep | defense |
-| Transcendent | Worldbearing Foundation | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Stone Rampart | defense | Planned |
+| Intermediate | Grounded Stance | passive | Planned |
+| Advanced | Fault Line | control | Planned |
+| Advanced | Stone Step | movement | Planned |
+| Advanced | Seismic Survey | utility | Planned |
+| Expert | Rising Bastion | counter | Planned |
+| Expert | Stone Fist | offense | Planned |
+| Master | Terraced Battlefield | control | Planned |
+| Master | Mountain Keep | defense | Planned |
+| Transcendent | Worldbearing Foundation | passive | Planned |
 
 **Counters and resource limits.** Needs loaded ground and preparation; airborne enemies bypass low faults; breaking a support severs that network section; structures expire without drops or terrain replacement.
 
@@ -236,18 +236,18 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Cinder Lance (`fire_1`, MEDIUM, 100 ticks); Hunter Flame Front (`fire_2`, MEDIUM, 160 ticks); Hunter Fire Authority (`fire_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Firebreak | defense |
-| Intermediate | Flame Jet | movement |
-| Advanced | Flame Pillar | offense |
-| Advanced | Ash Veil | control |
-| Advanced | Kindled Mark | passive |
-| Expert | Backdraft Counter | counter |
-| Expert | Warmth Transfer | support |
-| Master | Crown of Embers | offense |
-| Master | Controlled Firestorm | control |
-| Transcendent | Primordial Flame | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Firebreak | defense | Planned |
+| Intermediate | Flame Jet | movement | Planned |
+| Advanced | Flame Pillar | offense | Planned |
+| Advanced | Ash Veil | control | Planned |
+| Advanced | Kindled Mark | passive | Planned |
+| Expert | Backdraft Counter | counter | Planned |
+| Expert | Warmth Transfer | support | Planned |
+| Master | Crown of Embers | offense | Planned |
+| Master | Controlled Firestorm | control | Planned |
+| Transcendent | Primordial Flame | passive | Planned |
 
 **Counters and resource limits.** Water/ice and missing line of sight disrupt ignition; wet targets resist marks; sustained fields spend native energy and cannot turn into permanent world fire.
 
@@ -269,18 +269,18 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Frost Lance (`ice_1`, MEDIUM, 100 ticks); Hunter Frozen Ground (`ice_2`, MEDIUM, 160 ticks); Hunter Ice Authority (`ice_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Ice Screen | defense |
-| Intermediate | Brittle Mark | passive |
-| Advanced | Ice Prison | control |
-| Advanced | Frost Bridge | movement |
-| Advanced | Thermal Reading | utility |
-| Expert | Shatter Counter | counter |
-| Expert | Layered Frost | defense |
-| Master | Glacial Battlefield | control |
-| Master | Glacial Spearfall | offense |
-| Transcendent | Absolute Winter | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Ice Screen | defense | Planned |
+| Intermediate | Brittle Mark | passive | Planned |
+| Advanced | Ice Prison | control | Planned |
+| Advanced | Frost Bridge | movement | Planned |
+| Advanced | Thermal Reading | utility | Planned |
+| Expert | Shatter Counter | counter | Planned |
+| Expert | Layered Frost | defense | Planned |
+| Master | Glacial Battlefield | control | Planned |
+| Master | Glacial Spearfall | offense | Planned |
+| Transcendent | Absolute Winter | passive | Planned |
 
 **Counters and resource limits.** Heat breaks layers, stationary braced targets resist sliding, and frozen control has escape windows; the field cannot grief terrain or freeze entire chunks.
 
@@ -302,17 +302,17 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Molten Spear (`lava_1`, MEDIUM, 100 ticks); Hunter Magma Crucible (`lava_2`, MEDIUM, 160 ticks); Hunter Lava Authority (`lava_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Cooling Crust | defense |
-| Intermediate | Heat Pressure | passive |
-| Advanced | Magma Channels | control |
-| Advanced | Volcanic Vent | offense |
-| Advanced | Molten Tempering | utility |
-| Expert | Crust Rupture | counter |
-| Master | Caldera Field | control |
-| Master | Basalt Carapace | defense |
-| Transcendent | Living Mantle | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Cooling Crust | defense | Planned |
+| Intermediate | Heat Pressure | passive | Planned |
+| Advanced | Magma Channels | control | Planned |
+| Advanced | Volcanic Vent | offense | Planned |
+| Advanced | Molten Tempering | utility | Planned |
+| Expert | Crust Rupture | counter | Planned |
+| Master | Caldera Field | control | Planned |
+| Master | Basalt Carapace | defense | Planned |
+| Transcendent | Living Mantle | passive | Planned |
 
 **Counters and resource limits.** Water and cooling interrupt pressure; slow deployment and finite thermal allocation prevent simultaneous maximum offense/defense; no placed lava or free ore.
 
@@ -334,18 +334,18 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Thorn Bind (`nature_1`, MEDIUM, 100 ticks); Hunter Verdant Sanctuary (`nature_2`, MEDIUM, 100 ticks); Hunter Nature Authority (`nature_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Root Snare | control |
-| Intermediate | Living Ground | passive |
-| Advanced | Briar Screen | defense |
-| Advanced | Vine Traverse | movement |
-| Advanced | Seed Scout | utility |
-| Expert | Thorn Reprisal | counter |
-| Expert | Shared Sap | support |
-| Master | Worldroot Grove | control |
-| Master | Season of Renewal | support |
-| Transcendent | Worldroot Concord | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Root Snare | control | Planned |
+| Intermediate | Living Ground | passive | Planned |
+| Advanced | Briar Screen | defense | Planned |
+| Advanced | Vine Traverse | movement | Planned |
+| Advanced | Seed Scout | utility | Planned |
+| Expert | Thorn Reprisal | counter | Planned |
+| Expert | Shared Sap | support | Planned |
+| Master | Worldroot Grove | control | Planned |
+| Master | Season of Renewal | support | Planned |
+| Transcendent | Worldroot Concord | passive | Planned |
 
 **Counters and resource limits.** Fire, barren gaps and severed links reduce coverage; healing consumes native energy and recent meaningful wounds; growth creates no farmable crops or wood.
 
@@ -367,18 +367,18 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Undertow (`water_1`, MEDIUM, 100 ticks); Hunter Tidal Break (`water_2`, MEDIUM, 100 ticks); Hunter Water Authority (`water_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Water Screen | defense |
-| Intermediate | Pressure Thread | utility |
-| Advanced | Current Ride | movement |
-| Advanced | Water Prison | control |
-| Advanced | Cooling Wash | support |
-| Expert | Returning Current | counter |
-| Expert | Pressure Lance | offense |
-| Master | Great Wave | control |
-| Master | Flowing Citadel | defense |
-| Transcendent | Endless Current | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Water Screen | defense | Planned |
+| Intermediate | Pressure Thread | utility | Planned |
+| Advanced | Current Ride | movement | Planned |
+| Advanced | Water Prison | control | Planned |
+| Advanced | Cooling Wash | support | Planned |
+| Expert | Returning Current | counter | Planned |
+| Expert | Pressure Lance | offense | Planned |
+| Master | Great Wave | control | Planned |
+| Master | Flowing Citadel | defense | Planned |
+| Transcendent | Endless Current | passive | Planned |
 
 **Counters and resource limits.** Limited volume, freezing and evaporative pressure constrain the cycle; prisons break under enough force; no placed water, infinite buckets or resource generation.
 
@@ -400,17 +400,17 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Storm Front (`weather_1`, MEDIUM, 160 ticks); Hunter Pressure Squall (`weather_2`, MEDIUM, 100 ticks); Hunter Weather Authority (`weather_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Pressure Reading | utility |
-| Intermediate | Windbreak | defense |
-| Advanced | Rain Curtain | control |
-| Advanced | Hail Front | offense |
-| Advanced | Storm Draft | movement |
-| Expert | Pressure Rebound | counter |
-| Master | Four Fronts | control |
-| Master | Clear Sky Refuge | support |
-| Transcendent | Atmospheric Balance | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Pressure Reading | utility | Planned |
+| Intermediate | Windbreak | defense | Planned |
+| Advanced | Rain Curtain | control | Planned |
+| Advanced | Hail Front | offense | Planned |
+| Advanced | Storm Draft | movement | Planned |
+| Expert | Pressure Rebound | counter | Planned |
+| Master | Four Fronts | control | Planned |
+| Master | Clear Sky Refuge | support | Planned |
+| Transcendent | Atmospheric Balance | passive | Planned |
 
 **Counters and resource limits.** Requires setup and visible regional coverage; fronts cannot stack all outcomes in the same cell or alter global weather; interior shelter counters it.
 
@@ -432,17 +432,17 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Wind Cutter (`wind_1`, MEDIUM, 100 ticks); Hunter Slipstream (`wind_2`, MEDIUM, 100 ticks); Hunter Wind Authority (`wind_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Air Step | movement |
-| Intermediate | Crosswind Screen | defense |
-| Advanced | Pressure Funnel | control |
-| Advanced | Gale Lance | offense |
-| Advanced | Tailwind Lane | support |
-| Expert | Shear Reversal | counter |
-| Expert | Pressure Sense | passive |
-| Master | Eye of the Tempest | control |
-| Transcendent | Still Air Sovereign | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Air Step | movement | Planned |
+| Intermediate | Crosswind Screen | defense | Planned |
+| Advanced | Pressure Funnel | control | Planned |
+| Advanced | Gale Lance | offense | Planned |
+| Advanced | Tailwind Lane | support | Planned |
+| Expert | Shear Reversal | counter | Planned |
+| Expert | Pressure Sense | passive | Planned |
+| Master | Eye of the Tempest | control | Planned |
+| Transcendent | Still Air Sovereign | passive | Planned |
 
 **Counters and resource limits.** Shelter and walls break continuous flow; large bodies resist displacement; the calm corridor is finite and storm control is interrupted by suppression.
 
@@ -464,16 +464,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Adaptive Carapace (`adaptation_1`, MEDIUM, 100 ticks); Hunter Adaptive Recovery (`adaptation_2`, MEDIUM, 100 ticks); Hunter Adaptation Authority (`adaptation_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Damage Reading | utility |
-| Intermediate | Resistance Memory | passive |
-| Advanced | Adaptive Layer | defense |
-| Advanced | Targeted Recovery | support |
-| Expert | Predicted Response | counter |
-| Expert | Trait Selection | passive |
-| Master | Reset Adaptation | utility |
-| Transcendent | Perfect Evolution | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Damage Reading | utility | Planned |
+| Intermediate | Resistance Memory | passive | Planned |
+| Advanced | Adaptive Layer | defense | Planned |
+| Advanced | Targeted Recovery | support | Planned |
+| Expert | Predicted Response | counter | Planned |
+| Expert | Trait Selection | passive | Planned |
+| Master | Reset Adaptation | utility | Planned |
+| Transcendent | Perfect Evolution | passive | Planned |
 
 **Counters and resource limits.** Unseen mixed damage, suppression and adaptation switching remain counters; protections have ceilings and do not increase native human potential/rank.
 
@@ -495,17 +495,17 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Crimson Lance (`bloodcraft_1`, MEDIUM, 100 ticks); Hunter Sanguine Tether (`bloodcraft_2`, MEDIUM, 100 ticks); Hunter Bloodcraft Authority (`bloodcraft_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Coagulated Edge | passive |
-| Intermediate | Blood Screen | defense |
-| Advanced | Sanguine Threads | control |
-| Advanced | Blood Sense | utility |
-| Advanced | Crimson Pull | movement |
-| Expert | Coagulation Counter | counter |
-| Master | Crimson Network | control |
-| Master | Life Circuit | support |
-| Transcendent | Living Blood Dominion | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Coagulated Edge | passive | Planned |
+| Intermediate | Blood Screen | defense | Planned |
+| Advanced | Sanguine Threads | control | Planned |
+| Advanced | Blood Sense | utility | Planned |
+| Advanced | Crimson Pull | movement | Planned |
+| Expert | Coagulation Counter | counter | Planned |
+| Master | Crimson Network | control | Planned |
+| Master | Life Circuit | support | Planned |
+| Transcendent | Living Blood Dominion | passive | Planned |
 
 **Counters and resource limits.** Finite health costs, cleanse, separation and suppression break the circuit; cannot use civilians or self-harm loops as a source of free health/mana.
 
@@ -527,16 +527,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Venom Fang (`poison_1`, MEDIUM, 100 ticks); Hunter Toxic Miasma (`poison_2`, MEDIUM, 160 ticks); Hunter Poison Authority (`poison_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Venom Profile | passive |
-| Intermediate | Antidote | utility |
-| Advanced | Adhesive Venom | control |
-| Advanced | Corrosive Spit | offense |
-| Advanced | Repellent Screen | defense |
-| Expert | Reactive Toxin | counter |
-| Master | Selective Miasma | control |
-| Transcendent | Adaptive Venom Library | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Venom Profile | passive | Planned |
+| Intermediate | Antidote | utility | Planned |
+| Advanced | Adhesive Venom | control | Planned |
+| Advanced | Corrosive Spit | offense | Planned |
+| Advanced | Repellent Screen | defense | Planned |
+| Expert | Reactive Toxin | counter | Planned |
+| Master | Selective Miasma | control | Planned |
+| Transcendent | Adaptive Venom Library | passive | Planned |
 
 **Counters and resource limits.** Cleansing, immunity and distance counter exposure; no permanent attribute loss, instant universal poison or farmable potion duplication.
 
@@ -558,16 +558,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Prey Mark (`predator_1`, MEDIUM, 100 ticks); Hunter Predatory Rush (`predator_2`, MEDIUM, 100 ticks); Hunter Predator Authority (`predator_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Trail Sense | utility |
-| Intermediate | Prey Study | passive |
-| Advanced | Harrier Mark | control |
-| Advanced | Predatory Feint | defense |
-| Advanced | Cutoff Pounce | movement |
-| Expert | Exposed-Opening Strike | counter |
-| Master | Hunting Ground | control |
-| Transcendent | Apex Pursuit | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Trail Sense | utility | Planned |
+| Intermediate | Prey Study | passive | Planned |
+| Advanced | Harrier Mark | control | Planned |
+| Advanced | Predatory Feint | defense | Planned |
+| Advanced | Cutoff Pounce | movement | Planned |
+| Expert | Exposed-Opening Strike | counter | Planned |
+| Master | Hunting Ground | control | Planned |
+| Transcendent | Apex Pursuit | passive | Planned |
 
 **Counters and resource limits.** Line breaks, decoys, changed routes and suppression invalidate predictions; protected/neutral targets cannot become prey.
 
@@ -589,15 +589,15 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Accelerated Recovery (`regeneration_1`, MEDIUM, 100 ticks); Hunter Second Wind (`regeneration_2`, MEDIUM, 100 ticks); Hunter Regeneration Authority (`regeneration_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Wound Memory | passive |
-| Intermediate | Toxin Recovery | utility |
-| Advanced | Emergency Stabilization | defense |
-| Advanced | Shared Recovery | support |
-| Expert | Scar Adaptation | passive |
-| Master | Full Reconstitution | support |
-| Transcendent | Eternal Body | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Wound Memory | passive | Planned |
+| Intermediate | Toxin Recovery | utility | Planned |
+| Advanced | Emergency Stabilization | defense | Planned |
+| Advanced | Shared Recovery | support | Planned |
+| Expert | Scar Adaptation | passive | Planned |
+| Master | Full Reconstitution | support | Planned |
+| Transcendent | Eternal Body | passive | Planned |
 
 **Counters and resource limits.** Suppression, sustained bursts, exhaustion and unrecoverable periods remain meaningful; friendly/self damage and temporary enemies provide no recovery-training credit.
 
@@ -619,16 +619,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Velocity Burst (`super_speed_1`, MEDIUM, 100 ticks); Hunter Afterimage Rush (`super_speed_2`, MEDIUM, 100 ticks); Hunter Super Speed Authority (`super_speed_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Momentum Reading | passive |
-| Intermediate | Brake Step | defense |
-| Advanced | Slipstream Trip | control |
-| Advanced | Rapid Rescue | utility |
-| Advanced | Passing Strikes | offense |
-| Expert | Afterimage Counter | counter |
-| Master | Seven-Step Circuit | movement |
-| Transcendent | Stillness at Velocity | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Momentum Reading | passive | Planned |
+| Intermediate | Brake Step | defense | Planned |
+| Advanced | Slipstream Trip | control | Planned |
+| Advanced | Rapid Rescue | utility | Planned |
+| Advanced | Passing Strikes | offense | Planned |
+| Expert | Afterimage Counter | counter | Planned |
+| Master | Seven-Step Circuit | movement | Planned |
+| Transcendent | Stillness at Velocity | passive | Planned |
 
 **Counters and resource limits.** Walls, narrow corridors and bad braking choices matter; no permanent time dilation or movement-packet bypass; sustained sprinting spends energy.
 
@@ -650,16 +650,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Seismic Blow (`super_strength_1`, MEDIUM, 100 ticks); Hunter Overpower (`super_strength_2`, MEDIUM, 100 ticks); Hunter Super Strength Authority (`super_strength_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Braced Leverage | passive |
-| Intermediate | Controlled Lift | utility |
-| Advanced | Ground Grapple | control |
-| Advanced | Crushing Guard | defense |
-| Advanced | Power Leap | movement |
-| Expert | Returned Impact | counter |
-| Master | Atlas Break | offense |
-| Transcendent | Perfect Leverage | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Braced Leverage | passive | Planned |
+| Intermediate | Controlled Lift | utility | Planned |
+| Advanced | Ground Grapple | control | Planned |
+| Advanced | Crushing Guard | defense | Planned |
+| Advanced | Power Leap | movement | Planned |
+| Expert | Returned Impact | counter | Planned |
+| Master | Atlas Break | offense | Planned |
+| Transcendent | Perfect Leverage | passive | Planned |
 
 **Counters and resource limits.** Requires contact and footing; unbraced air movement cannot exert infinite force; failed catches expose recovery windows and never grant permanent strength stats.
 
@@ -681,16 +681,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Autonomous Evasion (`ultra_instinct_1`, MEDIUM, 100 ticks); Hunter Reflex Counter (`ultra_instinct_2`, MEDIUM, 100 ticks); Hunter Ultra Instinct Authority (`ultra_instinct_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Threat Reading | passive |
-| Intermediate | Instinctive Guard | defense |
-| Advanced | Reflex Step | movement |
-| Advanced | Opening Counter | counter |
-| Advanced | Quiet Mind | utility |
-| Expert | Multi-Angle Evasion | defense |
-| Master | Independent Reflex | passive |
-| Transcendent | Effortless Awareness | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Threat Reading | passive | Planned |
+| Intermediate | Instinctive Guard | defense | Planned |
+| Advanced | Reflex Step | movement | Planned |
+| Advanced | Opening Counter | counter | Planned |
+| Advanced | Quiet Mind | utility | Planned |
+| Expert | Multi-Angle Evasion | defense | Planned |
+| Master | Independent Reflex | passive | Planned |
+| Transcendent | Effortless Awareness | passive | Planned |
 
 **Counters and resource limits.** Exhaustion, overlapping threats, terrain and suppression defeat perfect evasion; it never replaces native Epic Fight/WoM attack animation or grants permanent dodge immunity.
 
@@ -712,17 +712,17 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Vector Reversal (`vector_manipulation_1`, MEDIUM, 100 ticks); Hunter Vector Impulse (`vector_manipulation_2`, MEDIUM, 100 ticks); Hunter Vector Manipulation Authority (`vector_manipulation_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Vector Read | utility |
-| Intermediate | Directed Step | movement |
-| Advanced | Directional Ward | defense |
-| Advanced | Vector Pin | control |
-| Advanced | Vector Cut | offense |
-| Expert | Momentum Reversal | counter |
-| Expert | Ally Deflection | support |
-| Master | Vector Frame | control |
-| Transcendent | Absolute Vector Calculus | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Vector Read | utility | Planned |
+| Intermediate | Directed Step | movement | Planned |
+| Advanced | Directional Ward | defense | Planned |
+| Advanced | Vector Pin | control | Planned |
+| Advanced | Vector Cut | offense | Planned |
+| Expert | Momentum Reversal | counter | Planned |
+| Expert | Ally Deflection | support | Planned |
+| Master | Vector Frame | control | Planned |
+| Transcendent | Absolute Vector Calculus | passive | Planned |
 
 **Counters and resource limits.** Unknown vectors, area effects, line breaks and finite calculation/energy slots remain counters; no infinite acceleration or passive universal reflection.
 
@@ -744,16 +744,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Absorption Mantle (`absorption_1`, MEDIUM, 100 ticks); Hunter Siphon Pulse (`absorption_2`, MEDIUM, 100 ticks); Hunter Absorption Authority (`absorption_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Energy Profile | passive |
-| Intermediate | Selective Absorption | defense |
-| Advanced | Discharge Filter | utility |
-| Advanced | Stored Discharge | offense |
-| Advanced | Reserve Transfer | support |
-| Expert | Overload Rejection | counter |
-| Master | Absorption Field | control |
-| Transcendent | Selective Conversion | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Energy Profile | passive | Planned |
+| Intermediate | Selective Absorption | defense | Planned |
+| Advanced | Discharge Filter | utility | Planned |
+| Advanced | Stored Discharge | offense | Planned |
+| Advanced | Reserve Transfer | support | Planned |
+| Expert | Overload Rejection | counter | Planned |
+| Master | Absorption Field | control | Planned |
+| Transcendent | Selective Conversion | passive | Planned |
 
 **Counters and resource limits.** Conversion losses, native resource caps, decay and overload prevent positive-energy loops; self, ally and reflected-own attacks cannot refill it.
 
@@ -775,19 +775,19 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Chakra Threads (`chakra_1`, MEDIUM, 100 ticks); Hunter Chakra Spiral (`chakra_2`, MEDIUM, 100 ticks); Hunter Chakra Authority (`chakra_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Chakra Control | passive |
-| Intermediate | Chakra Sense | utility |
-| Intermediate | Surface Step | movement |
-| Advanced | Chakra Guard | defense |
-| Advanced | Thread Net | control |
-| Advanced | Targeted Chakra Care | support |
-| Advanced | Spiral Palm | offense |
-| Expert | Chakra Clone | utility |
-| Expert | Thread Reversal | counter |
-| Master | Chakra Lattice | control |
-| Transcendent | Inner Path Harmony | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Chakra Control | passive | Planned |
+| Intermediate | Chakra Sense | utility | Planned |
+| Intermediate | Surface Step | movement | Planned |
+| Advanced | Chakra Guard | defense | Planned |
+| Advanced | Thread Net | control | Planned |
+| Advanced | Targeted Chakra Care | support | Planned |
+| Advanced | Spiral Palm | offense | Planned |
+| Expert | Chakra Clone | utility | Planned |
+| Expert | Thread Reversal | counter | Planned |
+| Master | Chakra Lattice | control | Planned |
+| Transcendent | Inner Path Harmony | passive | Planned |
 
 **Counters and resource limits.** Suppression, severed threads and divided concentration matter; clones grant no XP/loot and cannot own fragments or copy powers.
 
@@ -809,19 +809,19 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Guardian Fabrication (`creation_1`, MEDIUM, 160 ticks); Hunter Mend Matter (`creation_2`, MEDIUM, 100 ticks); Hunter Creation Authority (`creation_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Tool Construct | utility |
-| Intermediate | Fabricated Cover | defense |
-| Advanced | Support Drone | support |
-| Advanced | Binding Frame | control |
-| Advanced | Construct Step | movement |
-| Advanced | Pattern Memory | passive |
-| Expert | Functional Blueprint | utility |
-| Expert | Replacement Shell | counter |
-| Master | Workshop Field | control |
-| Master | Repair Array | support |
-| Transcendent | Living Blueprint | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Tool Construct | utility | Planned |
+| Intermediate | Fabricated Cover | defense | Planned |
+| Advanced | Support Drone | support | Planned |
+| Advanced | Binding Frame | control | Planned |
+| Advanced | Construct Step | movement | Planned |
+| Advanced | Pattern Memory | passive | Planned |
+| Expert | Functional Blueprint | utility | Planned |
+| Expert | Replacement Shell | counter | Planned |
+| Master | Workshop Field | control | Planned |
+| Master | Repair Array | support | Planned |
+| Transcendent | Living Blueprint | passive | Planned |
 
 **Counters and resource limits.** Preparation, maintenance and total budget limit scope; copied recipes do not bypass acquisition, crafting owners or economy; no arbitrary code/command execution.
 
@@ -843,17 +843,17 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Umbral Bind (`darkness_1`, MEDIUM, 100 ticks); Hunter Nightfall (`darkness_2`, MEDIUM, 160 ticks); Hunter Darkness Authority (`darkness_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Shadow Affinity | passive |
-| Intermediate | Umbral Screen | defense |
-| Intermediate | Shadow Step | movement |
-| Advanced | Dark Scout | utility |
-| Advanced | Shadow Tendrils | control |
-| Advanced | Umbral Lance | offense |
-| Expert | Shadow Double | counter |
-| Master | Night Kingdom | control |
-| Transcendent | Living Umbra | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Shadow Affinity | passive | Planned |
+| Intermediate | Umbral Screen | defense | Planned |
+| Intermediate | Shadow Step | movement | Planned |
+| Advanced | Dark Scout | utility | Planned |
+| Advanced | Shadow Tendrils | control | Planned |
+| Advanced | Umbral Lance | offense | Planned |
+| Expert | Shadow Double | counter | Planned |
+| Master | Night Kingdom | control | Planned |
+| Transcendent | Living Umbra | passive | Planned |
 
 **Counters and resource limits.** Strong illumination, separated cover, suppression and finite shadow nodes disrupt control; no universal invisibility or travel through unloaded terrain.
 
@@ -875,15 +875,15 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Erasure Ray (`destruction_1`, MEDIUM, 100 ticks); Hunter Annihilation Pulse (`destruction_2`, MEDIUM, 100 ticks); Hunter Destruction Authority (`destruction_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Unmaking Sight | utility |
-| Intermediate | Disintegration Screen | defense |
-| Advanced | Weak-Point Sever | control |
-| Advanced | Focused Erasure | offense |
-| Expert | Interrupted Construct | counter |
-| Master | Quiet Annihilation | control |
-| Transcendent | Selective Unmaking | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Unmaking Sight | utility | Planned |
+| Intermediate | Disintegration Screen | defense | Planned |
+| Advanced | Weak-Point Sever | control | Planned |
+| Advanced | Focused Erasure | offense | Planned |
+| Expert | Interrupted Construct | counter | Planned |
+| Master | Quiet Annihilation | control | Planned |
+| Transcendent | Selective Unmaking | passive | Planned |
 
 **Counters and resource limits.** Strong wards, mixed targets, resistant bosses and missing sight counter selection; it cannot erase player inventories or permanent world ownership.
 
@@ -905,16 +905,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Sanctified Ray (`divine_energy_1`, MEDIUM, 100 ticks); Hunter Divine Grace (`divine_energy_2`, MEDIUM, 100 ticks); Hunter Divine Energy Authority (`divine_energy_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Sanctified Presence | passive |
-| Intermediate | Divine Ward | defense |
-| Advanced | Benediction | support |
-| Advanced | Consecrated Ground | control |
-| Advanced | Grace Step | movement |
-| Expert | Judicious Reprisal | counter |
-| Master | Sanctuary of Dawn | support |
-| Transcendent | Providence Covenant | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Sanctified Presence | passive | Planned |
+| Intermediate | Divine Ward | defense | Planned |
+| Advanced | Benediction | support | Planned |
+| Advanced | Consecrated Ground | control | Planned |
+| Advanced | Grace Step | movement | Planned |
+| Expert | Judicious Reprisal | counter | Planned |
+| Master | Sanctuary of Dawn | support | Planned |
+| Transcendent | Providence Covenant | passive | Planned |
 
 **Counters and resource limits.** Broken line of protection, incompatible covenants, suppression and native reserves limit support; no automatic resurrection or free rank advancement.
 
@@ -936,18 +936,18 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Ki Volley (`ki_1`, MEDIUM, 100 ticks); Hunter Focused Wave (`ki_2`, MEDIUM, 100 ticks); Hunter Ki Authority (`ki_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Ki Sense | utility |
-| Intermediate | Ki Screen | defense |
-| Intermediate | Ki Dash | movement |
-| Advanced | Focused Lance | offense |
-| Advanced | Pressure Ring | control |
-| Advanced | Energy Circulation | passive |
-| Expert | Wave Clash | counter |
-| Master | Spiral Wave | offense |
-| Master | Ki Bastion | defense |
-| Transcendent | Perfect Circulation | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Ki Sense | utility | Planned |
+| Intermediate | Ki Screen | defense | Planned |
+| Intermediate | Ki Dash | movement | Planned |
+| Advanced | Focused Lance | offense | Planned |
+| Advanced | Pressure Ring | control | Planned |
+| Advanced | Energy Circulation | passive | Planned |
+| Expert | Wave Clash | counter | Planned |
+| Master | Spiral Wave | offense | Planned |
+| Master | Ki Bastion | defense | Planned |
+| Transcendent | Perfect Circulation | passive | Planned |
 
 **Counters and resource limits.** Interruptible charge, native reserves and conflicting channels limit output; no charge-cancel mana multiplication or permanent flight.
 
@@ -969,17 +969,17 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Radiant Lance (`light_1`, MEDIUM, 100 ticks); Hunter Radiant Flash (`light_2`, MEDIUM, 100 ticks); Hunter Light Authority (`light_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Revelation | utility |
-| Intermediate | Light Screen | defense |
-| Intermediate | Prism Step | movement |
-| Advanced | Blind Angle | control |
-| Advanced | Refraction Beam | offense |
-| Advanced | Guiding Ray | support |
-| Expert | Prismatic Return | counter |
-| Master | Radiant Lattice | control |
-| Transcendent | Prismatic Continuity | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Revelation | utility | Planned |
+| Intermediate | Light Screen | defense | Planned |
+| Intermediate | Prism Step | movement | Planned |
+| Advanced | Blind Angle | control | Planned |
+| Advanced | Refraction Beam | offense | Planned |
+| Advanced | Guiding Ray | support | Planned |
+| Expert | Prismatic Return | counter | Planned |
+| Master | Radiant Lattice | control | Planned |
+| Transcendent | Prismatic Continuity | passive | Planned |
 
 **Counters and resource limits.** Opaque cover, disrupted facets and finite branches limit it; blinding respects bounded duration and accessibility settings.
 
@@ -1001,19 +1001,19 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Ren (`nen_1`, MEDIUM, 100 ticks); Hunter En (`nen_2`, MEDIUM, 100 ticks); Hunter Nen Authority (`nen_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Ten | passive |
-| Intermediate | Zetsu | utility |
-| Intermediate | Gyo Strike | offense |
-| Advanced | Ken | defense |
-| Advanced | Ryu Step | movement |
-| Advanced | In | utility |
-| Advanced | Shu Binding | control |
-| Expert | Ko Counter | counter |
-| Expert | Authored Vow | passive |
-| Master | En Territory | control |
-| Transcendent | Perfect Personal Hatsu | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Ten | passive | Planned |
+| Intermediate | Zetsu | utility | Planned |
+| Intermediate | Gyo Strike | offense | Planned |
+| Advanced | Ken | defense | Planned |
+| Advanced | Ryu Step | movement | Planned |
+| Advanced | In | utility | Planned |
+| Advanced | Shu Binding | control | Planned |
+| Expert | Ko Counter | counter | Planned |
+| Expert | Authored Vow | passive | Planned |
+| Master | En Territory | control | Planned |
+| Transcendent | Perfect Personal Hatsu | passive | Planned |
 
 **Counters and resource limits.** Vow restrictions, concealment counters, limited En radius and concentration prevent a universal toolkit; Native mana pays each expression.
 
@@ -1035,17 +1035,17 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Plasma Lance (`plasma_1`, MEDIUM, 100 ticks); Hunter Ionized Burst (`plasma_2`, MEDIUM, 100 ticks); Hunter Plasma Authority (`plasma_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Ion Trace | passive |
-| Intermediate | Containment Shell | defense |
-| Intermediate | Ion Step | movement |
-| Advanced | Magnetic Channel | control |
-| Advanced | Plasma Cutter | offense |
-| Expert | Overload Vent | counter |
-| Expert | Controlled Tempering | support |
-| Master | Stellar Array | offense |
-| Transcendent | Stable Starfire | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Ion Trace | passive | Planned |
+| Intermediate | Containment Shell | defense | Planned |
+| Intermediate | Ion Step | movement | Planned |
+| Advanced | Magnetic Channel | control | Planned |
+| Advanced | Plasma Cutter | offense | Planned |
+| Expert | Overload Vent | counter | Planned |
+| Expert | Controlled Tempering | support | Planned |
+| Master | Stellar Array | offense | Planned |
+| Transcendent | Stable Starfire | passive | Planned |
 
 **Counters and resource limits.** Insulating cover, cooling, broken containment and suppressed concentration impose clear downtime; no world fire or free material conversion.
 
@@ -1067,18 +1067,18 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Rift Lattice (`dimensional_manipulation_1`, MEDIUM, 100 ticks); Hunter Folded Refuge (`dimensional_manipulation_2`, MEDIUM, 100 ticks); Hunter Dimensional Manipulation Authority (`dimensional_manipulation_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Spatial Survey | utility |
-| Intermediate | Fold Screen | defense |
-| Advanced | Rift Anchor | control |
-| Advanced | Folded Step | movement |
-| Advanced | Planar Cut | offense |
-| Expert | Pocket Refuge | utility |
-| Expert | Angle Inversion | counter |
-| Master | Folded Battlefield | control |
-| Master | Refuge Corridor | support |
-| Transcendent | Absolute Space | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Spatial Survey | utility | Planned |
+| Intermediate | Fold Screen | defense | Planned |
+| Advanced | Rift Anchor | control | Planned |
+| Advanced | Folded Step | movement | Planned |
+| Advanced | Planar Cut | offense | Planned |
+| Expert | Pocket Refuge | utility | Planned |
+| Expert | Angle Inversion | counter | Planned |
+| Master | Folded Battlefield | control | Planned |
+| Master | Refuge Corridor | support | Planned |
+| Transcendent | Absolute Space | passive | Planned |
 
 **Counters and resource limits.** Finite cells, explicit supported dimensions, seals and clear exits constrain it; no arbitrary new dimension generation or inaccessible player prisons.
 
@@ -1100,18 +1100,18 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Gravitic Well (`gravity_1`, MEDIUM, 160 ticks); Hunter Repulsion (`gravity_2`, MEDIUM, 100 ticks); Hunter Gravity Authority (`gravity_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Mass Reading | passive |
-| Intermediate | Gravity Screen | defense |
-| Advanced | Lift Field | control |
-| Advanced | Gravitic Step | movement |
-| Advanced | Falling Star | offense |
-| Expert | Orbit Capture | counter |
-| Expert | Weight Relief | support |
-| Master | Three-Field Conjunction | control |
-| Master | Controlled Singularity | offense |
-| Transcendent | Sovereign Gravity | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Mass Reading | passive | Planned |
+| Intermediate | Gravity Screen | defense | Planned |
+| Advanced | Lift Field | control | Planned |
+| Advanced | Gravitic Step | movement | Planned |
+| Advanced | Falling Star | offense | Planned |
+| Expert | Orbit Capture | counter | Planned |
+| Expert | Weight Relief | support | Planned |
+| Master | Three-Field Conjunction | control | Planned |
+| Master | Controlled Singularity | offense | Planned |
+| Transcendent | Sovereign Gravity | passive | Planned |
 
 **Counters and resource limits.** Anchors, range, force ceilings, suppression and native boss resistance constrain control; fields cannot cause unbounded velocity, chunk loading or instant terrain collapse.
 
@@ -1133,18 +1133,18 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Infinity Veil (`limitless_1`, MEDIUM, 100 ticks); Hunter Convergence (`limitless_2`, MEDIUM, 160 ticks); Hunter Limitless Authority (`limitless_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Spatial Reading | passive |
-| Intermediate | Selective Admission | utility |
-| Advanced | Reversal Red | offense |
-| Advanced | Spatial Step | movement |
-| Advanced | Blue Anchor | control |
-| Expert | Convergence Counter | counter |
-| Expert | Infinity Priority | defense |
-| Master | Hollow Convergence | offense |
-| Master | Bounded Void | control |
-| Transcendent | Discriminating Infinity | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Spatial Reading | passive | Planned |
+| Intermediate | Selective Admission | utility | Planned |
+| Advanced | Reversal Red | offense | Planned |
+| Advanced | Spatial Step | movement | Planned |
+| Advanced | Blue Anchor | control | Planned |
+| Expert | Convergence Counter | counter | Planned |
+| Expert | Infinity Priority | defense | Planned |
+| Master | Hollow Convergence | offense | Planned |
+| Master | Bounded Void | control | Planned |
+| Transcendent | Discriminating Infinity | passive | Planned |
 
 **Counters and resource limits.** Energy drain, threat count, suppression, domains and space-disrupting counters remain effective; no permanent universal invulnerability or instant kill.
 
@@ -1166,17 +1166,17 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Magnetic Grip (`magnetism_1`, MEDIUM, 100 ticks); Hunter Rail Spike (`magnetism_2`, MEDIUM, 100 ticks); Hunter Magnetism Authority (`magnetism_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Metal Sense | passive |
-| Intermediate | Polar Screen | defense |
-| Advanced | Polarity Mark | control |
-| Advanced | Magnetic Traverse | movement |
-| Advanced | Rail Burst | offense |
-| Expert | Polarity Reversal | counter |
-| Expert | Disarm Eligible Metal | utility |
-| Master | Polar Lattice | control |
-| Transcendent | Magnetic Dominion | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Metal Sense | passive | Planned |
+| Intermediate | Polar Screen | defense | Planned |
+| Advanced | Polarity Mark | control | Planned |
+| Advanced | Magnetic Traverse | movement | Planned |
+| Advanced | Rail Burst | offense | Planned |
+| Expert | Polarity Reversal | counter | Planned |
+| Expert | Disarm Eligible Metal | utility | Planned |
+| Master | Polar Lattice | control | Planned |
+| Transcendent | Magnetic Dominion | passive | Planned |
 
 **Counters and resource limits.** Material eligibility, insulating wards, broken lines and finite polarity slots matter; no arbitrary inventory theft or permanent gear deletion.
 
@@ -1198,17 +1198,17 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Gate Step (`portals_1`, MEDIUM, 100 ticks); Hunter Rift Crosscut (`portals_2`, MEDIUM, 100 ticks); Hunter Portals Authority (`portals_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Linked Pair | utility |
-| Intermediate | Portal Shutter | defense |
-| Advanced | Crossfire Gates | control |
-| Advanced | Evacuation Pair | support |
-| Advanced | Portal Chain | movement |
-| Expert | Returned Trajectory | counter |
-| Master | Gate Network | control |
-| Master | Folded Bulwark | defense |
-| Transcendent | Interlinked Thresholds | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Linked Pair | utility | Planned |
+| Intermediate | Portal Shutter | defense | Planned |
+| Advanced | Crossfire Gates | control | Planned |
+| Advanced | Evacuation Pair | support | Planned |
+| Advanced | Portal Chain | movement | Planned |
+| Expert | Returned Trajectory | counter | Planned |
+| Master | Gate Network | control | Planned |
+| Master | Folded Bulwark | defense | Planned |
+| Transcendent | Interlinked Thresholds | passive | Planned |
 
 **Counters and resource limits.** Every endpoint needs loaded clearance and a valid dimension policy; closed pairs, seals and finite graph slots counter travel; no infinite portal recursion.
 
@@ -1230,16 +1230,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Fortune Ward (`probability_1`, MEDIUM, 100 ticks); Hunter Misfortune Field (`probability_2`, MEDIUM, 160 ticks); Hunter Probability Authority (`probability_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Risk Reading | passive |
-| Intermediate | Declared Outcome | utility |
-| Advanced | Weighted Ward | defense |
-| Advanced | Unlucky Opening | control |
-| Advanced | Shared Fortune | support |
-| Expert | Consequence Transfer | counter |
-| Master | Field of Possibilities | control |
-| Transcendent | Causal Ledger | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Risk Reading | passive | Planned |
+| Intermediate | Declared Outcome | utility | Planned |
+| Advanced | Weighted Ward | defense | Planned |
+| Advanced | Unlucky Opening | control | Planned |
+| Advanced | Shared Fortune | support | Planned |
+| Expert | Consequence Transfer | counter | Planned |
+| Master | Field of Possibilities | control | Planned |
+| Transcendent | Causal Ledger | passive | Planned |
 
 **Counters and resource limits.** Finite scope, explicit event types, diminishing repeated targets and a consequence ledger prevent universal luck, reroll loops or loot duplication.
 
@@ -1261,16 +1261,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Rule of Stillness (`reality_1`, MEDIUM, 160 ticks); Hunter Restorative Rewrite (`reality_2`, MEDIUM, 100 ticks); Hunter Reality Authority (`reality_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Clause Reading | utility |
-| Intermediate | Consistent Ward | defense |
-| Advanced | Declared Constraint | control |
-| Advanced | Local Restoration | support |
-| Advanced | Contradiction Strike | offense |
-| Expert | Rejected Clause | counter |
-| Master | Rule-Bound Theatre | control |
-| Transcendent | Consistent Reality | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Clause Reading | utility | Planned |
+| Intermediate | Consistent Ward | defense | Planned |
+| Advanced | Declared Constraint | control | Planned |
+| Advanced | Local Restoration | support | Planned |
+| Advanced | Contradiction Strike | offense | Planned |
+| Expert | Rejected Clause | counter | Planned |
+| Master | Rule-Bound Theatre | control | Planned |
+| Transcendent | Consistent Reality | passive | Planned |
 
 **Counters and resource limits.** Rules cannot target arbitrary save data, inventories, ownership or commands; incompatible clauses, boundary breaks and suppression create counterplay.
 
@@ -1292,18 +1292,18 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Psychic Grip (`telekinesis_1`, MEDIUM, 100 ticks); Hunter Psychic Throw (`telekinesis_2`, MEDIUM, 100 ticks); Hunter Telekinesis Authority (`telekinesis_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Force Grip | passive |
-| Intermediate | Psychic Screen | defense |
-| Advanced | Multi-Object Hold | utility |
-| Advanced | Force Step | movement |
-| Advanced | Orbiting Debris | control |
-| Advanced | Rescue Grip | support |
-| Expert | Redirected Missile | counter |
-| Master | Commanded Matter Field | control |
-| Master | Coordinated Throw | offense |
-| Transcendent | Dominion of Matter | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Force Grip | passive | Planned |
+| Intermediate | Psychic Screen | defense | Planned |
+| Advanced | Multi-Object Hold | utility | Planned |
+| Advanced | Force Step | movement | Planned |
+| Advanced | Orbiting Debris | control | Planned |
+| Advanced | Rescue Grip | support | Planned |
+| Expert | Redirected Missile | counter | Planned |
+| Master | Commanded Matter Field | control | Planned |
+| Master | Coordinated Throw | offense | Planned |
+| Transcendent | Dominion of Matter | passive | Planned |
 
 **Counters and resource limits.** Mass, target resistance, sight and suppression impose limits; block debris is cosmetic/authored and cannot duplicate or steal world resources.
 
@@ -1325,16 +1325,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Blink Strike (`teleportation_1`, MEDIUM, 100 ticks); Hunter Return Anchor (`teleportation_2`, MEDIUM, 100 ticks); Hunter Teleportation Authority (`teleportation_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Safe Anchor | utility |
-| Intermediate | Blink Guard | defense |
-| Advanced | Linked Blink | movement |
-| Advanced | Rescue Step | support |
-| Advanced | Displaced Strike | offense |
-| Expert | Return Counter | counter |
-| Master | Instant Circuit | movement |
-| Transcendent | Perfect Arrival | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Safe Anchor | utility | Planned |
+| Intermediate | Blink Guard | defense | Planned |
+| Advanced | Linked Blink | movement | Planned |
+| Advanced | Rescue Step | support | Planned |
+| Advanced | Displaced Strike | offense | Planned |
+| Expert | Return Counter | counter | Planned |
+| Master | Instant Circuit | movement | Planned |
+| Transcendent | Perfect Arrival | passive | Planned |
 
 **Counters and resource limits.** Anchor limits, unloaded areas, hostile seals and blocked destinations prevent universal escape; no forced ally teleport or dimension bypass.
 
@@ -1356,18 +1356,18 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Temporal Lock (`time_1`, MEDIUM, 160 ticks); Hunter Borrowed Moment (`time_2`, MEDIUM, 100 ticks); Hunter Time Authority (`time_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Temporal Reading | passive |
-| Intermediate | Brief Reprieve | defense |
-| Advanced | Time Snare | control |
-| Advanced | Actor Snapshot | utility |
-| Advanced | Borrowed Step | movement |
-| Expert | Delayed Strike | counter |
-| Expert | Rescue Moment | support |
-| Master | Localized Chronosphere | control |
-| Master | Rewind Position | utility |
-| Transcendent | Temporal Sovereignty | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Temporal Reading | passive | Planned |
+| Intermediate | Brief Reprieve | defense | Planned |
+| Advanced | Time Snare | control | Planned |
+| Advanced | Actor Snapshot | utility | Planned |
+| Advanced | Borrowed Step | movement | Planned |
+| Expert | Delayed Strike | counter | Planned |
+| Expert | Rescue Moment | support | Planned |
+| Master | Localized Chronosphere | control | Planned |
+| Master | Rewind Position | utility | Planned |
+| Transcendent | Temporal Sovereignty | passive | Planned |
 
 **Counters and resource limits.** Finite duration, resistant targets, broken domains and suppression counter it; cannot duplicate loot, remove paid costs or freeze the server tick loop.
 
@@ -1389,15 +1389,15 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Seize Technique (`ability_theft_1`, MEDIUM, 100 ticks); Hunter Stolen Echo (`ability_theft_2`, HIGH, 100 ticks); Hunter Ability Theft Authority (`ability_theft_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Seizure Analysis | utility |
-| Intermediate | Captured Slot | passive |
-| Advanced | Contested Seizure | control |
-| Advanced | Refined Stolen Echo | offense |
-| Expert | Acquisition Counter | counter |
-| Master | Bounded Repertoire | utility |
-| Transcendent | Law of Acquisition | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Seizure Analysis | utility | Planned |
+| Intermediate | Captured Slot | passive | Planned |
+| Advanced | Contested Seizure | control | Planned |
+| Advanced | Refined Stolen Echo | offense | Planned |
+| Expert | Acquisition Counter | counter | Planned |
+| Master | Bounded Repertoire | utility | Planned |
+| Transcendent | Law of Acquisition | passive | Planned |
 
 **Counters and resource limits.** Resistance, source rules, timeout and finite slots matter; no stealing System, rank, private data, unearned mastery or unrestricted permanent powers.
 
@@ -1419,15 +1419,15 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Observe Technique (`copy_1`, MEDIUM, 100 ticks); Hunter Replay Technique (`copy_2`, HIGH, 100 ticks); Hunter Copy Authority (`copy_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Technique Analysis | utility |
-| Intermediate | Pattern Retention | passive |
-| Advanced | Counterstudy | defense |
-| Advanced | Refined Replay | offense |
-| Expert | Authored Combination | utility |
-| Master | Perfect Observation | passive |
-| Transcendent | Faithful Replication | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Technique Analysis | utility | Planned |
+| Intermediate | Pattern Retention | passive | Planned |
+| Advanced | Counterstudy | defense | Planned |
+| Advanced | Refined Replay | offense | Planned |
+| Expert | Authored Combination | utility | Planned |
+| Master | Perfect Observation | passive | Planned |
+| Transcendent | Faithful Replication | passive | Planned |
 
 **Counters and resource limits.** Worldwide uniqueness, player exclusivity, disabled powers, source caps and replay limits apply continuously; recursive copying and Authority theft are denied.
 
@@ -1449,17 +1449,17 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Black Flash (`cursed_energy_1`, MEDIUM, 100 ticks); Hunter Cursed Reinforcement (`cursed_energy_2`, MEDIUM, 100 ticks); Hunter Cursed Energy Authority (`cursed_energy_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Cursed Flow | passive |
-| Intermediate | Residual Sense | utility |
-| Advanced | Divergent Strike | offense |
-| Advanced | Focused Reinforcement | defense |
-| Advanced | Binding Residue | control |
-| Expert | Precision Black Flash | counter |
-| Expert | Reverse Recovery | support |
-| Master | Personal Domain | control |
-| Transcendent | Refined Cursed Expression | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Cursed Flow | passive | Planned |
+| Intermediate | Residual Sense | utility | Planned |
+| Advanced | Divergent Strike | offense | Planned |
+| Advanced | Focused Reinforcement | defense | Planned |
+| Advanced | Binding Residue | control | Planned |
+| Expert | Precision Black Flash | counter | Planned |
+| Expert | Reverse Recovery | support | Planned |
+| Master | Personal Domain | control | Planned |
+| Transcendent | Refined Cursed Expression | passive | Planned |
 
 **Counters and resource limits.** Timing, finite reserves, broken domains and suppression matter; no automatic Black Flash, universal healing or copying native progression systems.
 
@@ -1481,16 +1481,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Mirror Images (`illusions_1`, MEDIUM, 100 ticks); Hunter False Horizon (`illusions_2`, MEDIUM, 100 ticks); Hunter Illusions Authority (`illusions_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Perception Reading | passive |
-| Intermediate | Illusory Marker | utility |
-| Advanced | False Cover | defense |
-| Advanced | Mirage Corridor | control |
-| Advanced | Displaced Silhouette | movement |
-| Expert | Mirror Counter | counter |
-| Master | Theatre of Mirrors | control |
-| Transcendent | Manifested Illusion | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Perception Reading | passive | Planned |
+| Intermediate | Illusory Marker | utility | Planned |
+| Advanced | False Cover | defense | Planned |
+| Advanced | Mirage Corridor | control | Planned |
+| Advanced | Displaced Silhouette | movement | Planned |
+| Expert | Mirror Counter | counter | Planned |
+| Master | Theatre of Mirrors | control | Planned |
+| Transcendent | Manifested Illusion | passive | Planned |
 
 **Counters and resource limits.** Sensing, contact, area attacks and suppression reveal illusions; no fake ownership, inventory items or irreversible client deception.
 
@@ -1512,16 +1512,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Discord Command (`mind_manipulation_1`, MEDIUM, 100 ticks); Hunter Psychic Interdiction (`mind_manipulation_2`, MEDIUM, 100 ticks); Hunter Mind Manipulation Authority (`mind_manipulation_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Mental Reading | passive |
-| Intermediate | Psychic Boundary | defense |
-| Advanced | Conflicting Command | control |
-| Advanced | Memory Echo | utility |
-| Advanced | Calming Signal | support |
-| Expert | Command Reversal | counter |
-| Master | Mental Theatre | control |
-| Transcendent | Bounded Cognition | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Mental Reading | passive | Planned |
+| Intermediate | Psychic Boundary | defense | Planned |
+| Advanced | Conflicting Command | control | Planned |
+| Advanced | Memory Echo | utility | Planned |
+| Advanced | Calming Signal | support | Planned |
+| Expert | Command Reversal | counter | Planned |
+| Master | Mental Theatre | control | Planned |
+| Transcendent | Bounded Cognition | passive | Planned |
 
 **Counters and resource limits.** Resistance, contact, wards and suppression counter control; no permanent personality rewrite, forced player agency or guild/identity ownership changes.
 
@@ -1543,18 +1543,18 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Skeletal Retainer (`necromancy_1`, MEDIUM, 160 ticks); Hunter Grave Grasp (`necromancy_2`, MEDIUM, 100 ticks); Hunter Necromancy Authority (`necromancy_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Grave Sense | passive |
-| Intermediate | Bone Sentinel | defense |
-| Advanced | Deathly Scout | utility |
-| Advanced | Grave Circle | control |
-| Advanced | Retainer Mending | support |
-| Expert | Grave Archer | offense |
-| Expert | Sacrificial Guard | counter |
-| Master | Ordered Legion | control |
-| Master | Command Hierarchy | utility |
-| Transcendent | Deathless Host | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Grave Sense | passive | Planned |
+| Intermediate | Bone Sentinel | defense | Planned |
+| Advanced | Deathly Scout | utility | Planned |
+| Advanced | Grave Circle | control | Planned |
+| Advanced | Retainer Mending | support | Planned |
+| Expert | Grave Archer | offense | Planned |
+| Expert | Sacrificial Guard | counter | Planned |
+| Master | Ordered Legion | control | Planned |
+| Master | Command Hierarchy | utility | Planned |
+| Transcendent | Deathless Host | passive | Planned |
 
 **Counters and resource limits.** Summons have no loot/XP, fragment ownership or infinite on-death chains; control range, suppression and leader loss matter; no duplication of native SLR shadow progression.
 
@@ -1576,15 +1576,15 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Dismantle (`shrine_1`, MEDIUM, 100 ticks); Hunter Malevolent Shrine (`shrine_2`, MEDIUM, 160 ticks); Hunter Shrine Authority (`shrine_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Cut Reading | passive |
-| Intermediate | Cleave | offense |
-| Advanced | Crosscut Lanes | control |
-| Advanced | Severing Screen | defense |
-| Expert | Measured Reprisal | counter |
-| Master | World-Cutting Line | offense |
-| Transcendent | Surgical Shrine | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Cut Reading | passive | Planned |
+| Intermediate | Cleave | offense | Planned |
+| Advanced | Crosscut Lanes | control | Planned |
+| Advanced | Severing Screen | defense | Planned |
+| Expert | Measured Reprisal | counter | Planned |
+| Master | World-Cutting Line | offense | Planned |
+| Transcendent | Surgical Shrine | passive | Planned |
 
 **Counters and resource limits.** Occlusion, domain breaks, suppression and finite cut cadence permit escape; no arbitrary world slicing, infinite hits or automatic deletion of bosses.
 
@@ -1606,17 +1606,17 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Soul Tether (`soul_manipulation_1`, MEDIUM, 100 ticks); Hunter Soul Ward (`soul_manipulation_2`, MEDIUM, 100 ticks); Hunter Soul Manipulation Authority (`soul_manipulation_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Soul Reading | passive |
-| Intermediate | Soul Boundary | defense |
-| Advanced | Soul Pin | control |
-| Advanced | Spirit Stabilization | support |
-| Advanced | Echo Trace | utility |
-| Expert | Soul Reversal | counter |
-| Master | Soul Constellation | control |
-| Master | Shared Soul Ward | support |
-| Transcendent | Sovereign Soul Boundary | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Soul Reading | passive | Planned |
+| Intermediate | Soul Boundary | defense | Planned |
+| Advanced | Soul Pin | control | Planned |
+| Advanced | Spirit Stabilization | support | Planned |
+| Advanced | Echo Trace | utility | Planned |
+| Expert | Soul Reversal | counter | Planned |
+| Master | Soul Constellation | control | Planned |
+| Master | Shared Soul Ward | support | Planned |
+| Transcendent | Sovereign Soul Boundary | passive | Planned |
 
 **Counters and resource limits.** Consent/ally rules, finite links, cleanse, suppression and resistance matter; it cannot rewrite personality, steal identities or create indefinite immortality.
 
@@ -1638,16 +1638,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Hunter Sense (`telepathy_1`, MEDIUM, 100 ticks); Hunter Mind Lance (`telepathy_2`, MEDIUM, 100 ticks); Hunter Telepathy Authority (`telepathy_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Intent Reading | passive |
-| Intermediate | Shared Warning | support |
-| Advanced | Linked Awareness | utility |
-| Advanced | Focused Interruption | control |
-| Advanced | Psychic Quiet | defense |
-| Expert | Thought Reprisal | counter |
-| Master | Squad Mindlink | support |
-| Transcendent | Shared Awareness | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Intent Reading | passive | Planned |
+| Intermediate | Shared Warning | support | Planned |
+| Advanced | Linked Awareness | utility | Planned |
+| Advanced | Focused Interruption | control | Planned |
+| Advanced | Psychic Quiet | defense | Planned |
+| Expert | Thought Reprisal | counter | Planned |
+| Master | Squad Mindlink | support | Planned |
+| Transcendent | Shared Awareness | passive | Planned |
 
 **Counters and resource limits.** Range, line interruptions, mental wards and suppression break communication; no reading private player text, controlling allies or exposing hidden potential.
 
@@ -1669,17 +1669,17 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Hunting Pack (`beast_summoning_1`, MEDIUM, 160 ticks); Hunter Beast Bond (`beast_summoning_2`, MEDIUM, 100 ticks); Hunter Beast Summoning Authority (`beast_summoning_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Pack Signals | passive |
-| Intermediate | Beast Scout | utility |
-| Advanced | Guardian Beast | defense |
-| Advanced | Harrier Pack | control |
-| Advanced | Pack Rescue | support |
-| Expert | Alpha Pounce | offense |
-| Master | Coordinated Hunt | control |
-| Master | Pack Sanctuary | support |
-| Transcendent | Wild Concord | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Pack Signals | passive | Planned |
+| Intermediate | Beast Scout | utility | Planned |
+| Advanced | Guardian Beast | defense | Planned |
+| Advanced | Harrier Pack | control | Planned |
+| Advanced | Pack Rescue | support | Planned |
+| Expert | Alpha Pounce | offense | Planned |
+| Master | Coordinated Hunt | control | Planned |
+| Master | Pack Sanctuary | support | Planned |
+| Transcendent | Wild Concord | passive | Planned |
 
 **Counters and resource limits.** Finite pack capacity, range, suppression and disrupted leadership matter; no loot/XP breeding loops or replacing native pet ownership.
 
@@ -1701,17 +1701,17 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Royal Treasury (`gate_of_babylon_1`, MEDIUM, 100 ticks); Hunter Golden Bulwark (`gate_of_babylon_2`, MEDIUM, 100 ticks); Hunter Gate of Babylon Authority (`gate_of_babylon_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Treasury Catalogue | utility |
-| Intermediate | Golden Shutter | defense |
-| Advanced | Crossfire Treasury | offense |
-| Advanced | Weapon Gate Net | control |
-| Advanced | Royal Cover | support |
-| Expert | Returned Armament | counter |
-| Master | King's Procession | offense |
-| Master | Vault Rampart | defense |
-| Transcendent | Royal Treasury Dominion | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Treasury Catalogue | utility | Planned |
+| Intermediate | Golden Shutter | defense | Planned |
+| Advanced | Crossfire Treasury | offense | Planned |
+| Advanced | Weapon Gate Net | control | Planned |
+| Advanced | Royal Cover | support | Planned |
+| Expert | Returned Armament | counter | Planned |
+| Master | King's Procession | offense | Planned |
+| Master | Vault Rampart | defense | Planned |
+| Transcendent | Royal Treasury Dominion | passive | Planned |
 
 **Counters and resource limits.** Warm-up, native reserves, occlusion and per-victim exposure budgets matter; projected weapons cannot be collected or sold.
 
@@ -1733,17 +1733,17 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Marionette (`puppet_master_1`, MEDIUM, 160 ticks); Hunter Binding Strings (`puppet_master_2`, MEDIUM, 100 ticks); Hunter Puppet Master Authority (`puppet_master_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Thread Capacity | passive |
-| Intermediate | Scout Marionette | utility |
-| Advanced | Interposing Puppet | defense |
-| Advanced | Armed Marionette | offense |
-| Advanced | String Field | control |
-| Expert | Puppet Exchange | counter |
-| Expert | Control Transfer | utility |
-| Master | Marionette Theatre | control |
-| Transcendent | Distributed Puppetry | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Thread Capacity | passive | Planned |
+| Intermediate | Scout Marionette | utility | Planned |
+| Advanced | Interposing Puppet | defense | Planned |
+| Advanced | Armed Marionette | offense | Planned |
+| Advanced | String Field | control | Planned |
+| Expert | Puppet Exchange | counter | Planned |
+| Expert | Control Transfer | utility | Planned |
+| Master | Marionette Theatre | control | Planned |
+| Transcendent | Distributed Puppetry | passive | Planned |
 
 **Counters and resource limits.** Line breaks, thread cuts, finite channels and suppression counter it; no commandeering player bodies, native inventories or permanently owned NPCs.
 
@@ -1765,16 +1765,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Bound Guardian (`spirit_contract_1`, MEDIUM, 160 ticks); Hunter Pact Blessing (`spirit_contract_2`, MEDIUM, 100 ticks); Hunter Spirit Contract Authority (`spirit_contract_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Spirit Counsel | utility |
-| Intermediate | Pact Terms | passive |
-| Advanced | Oath Guardian | defense |
-| Advanced | Binding Covenant | control |
-| Advanced | Shared Benediction | support |
-| Expert | Protective Intercession | counter |
-| Master | Spirit Council | support |
-| Transcendent | Concordant Pact | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Spirit Counsel | utility | Planned |
+| Intermediate | Pact Terms | passive | Planned |
+| Advanced | Oath Guardian | defense | Planned |
+| Advanced | Binding Covenant | control | Planned |
+| Advanced | Shared Benediction | support | Planned |
+| Expert | Protective Intercession | counter | Planned |
+| Master | Spirit Council | support | Planned |
+| Transcendent | Concordant Pact | passive | Planned |
 
 **Counters and resource limits.** Pact terms, manifestation slots, native reserves and suppression prevent every boon at once; no forced contracts or unlimited resurrection.
 
@@ -1796,20 +1796,20 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Divine Dogs (`ten_shadows_1`, MEDIUM, 160 ticks); Hunter Nue (`ten_shadows_2`, MEDIUM, 160 ticks); Hunter Ten Shadows Authority (`ten_shadows_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Shadow Channel | passive |
-| Intermediate | Rabbit Escape | utility |
-| Advanced | Toad Bind | control |
-| Advanced | Great Serpent | offense |
-| Advanced | Round Deer | support |
-| Advanced | Shadow Storage Step | movement |
-| Expert | Max Elephant | offense |
-| Expert | Piercing Ox | offense |
-| Expert | Summon Combination | utility |
-| Master | Chimera Shadow Garden | control |
-| Master | Adaptation Trial | offense |
-| Transcendent | Shadow Dominion | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Shadow Channel | passive | Planned |
+| Intermediate | Rabbit Escape | utility | Planned |
+| Advanced | Toad Bind | control | Planned |
+| Advanced | Great Serpent | offense | Planned |
+| Advanced | Round Deer | support | Planned |
+| Advanced | Shadow Storage Step | movement | Planned |
+| Expert | Max Elephant | offense | Planned |
+| Expert | Piercing Ox | offense | Planned |
+| Expert | Summon Combination | utility | Planned |
+| Master | Chimera Shadow Garden | control | Planned |
+| Master | Adaptation Trial | offense | Planned |
+| Transcendent | Shadow Dominion | passive | Planned |
 
 **Counters and resource limits.** Summon slots, control range, suppression and lost shadow channels matter; temporary creatures give no XP/loot, do not own powers/fragments, and do not replace SLR's native shadow army.
 
@@ -1831,16 +1831,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Morphing Edge (`weapon_morphing_1`, MEDIUM, 100 ticks); Hunter Elastic Slash (`weapon_morphing_2`, MEDIUM, 100 ticks); Hunter Weapon Morphing Authority (`weapon_morphing_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Shape Memory | passive |
-| Intermediate | Utility Form | utility |
-| Advanced | Shield Form | defense |
-| Advanced | Whip Form | offense |
-| Advanced | Binding Form | control |
-| Expert | Reactive Morph | counter |
-| Master | Flowing Armament | offense |
-| Transcendent | Living Armament | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Shape Memory | passive | Planned |
+| Intermediate | Utility Form | utility | Planned |
+| Advanced | Shield Form | defense | Planned |
+| Advanced | Whip Form | offense | Planned |
+| Advanced | Binding Form | control | Planned |
+| Expert | Reactive Morph | counter | Planned |
+| Master | Flowing Armament | offense | Planned |
+| Transcendent | Living Armament | passive | Planned |
 
 **Counters and resource limits.** Transition windows, limited reach, suppression and native attack ownership remain counters; no duplicating weapons or injecting arbitrary WoM movesets.
 
@@ -1862,16 +1862,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Traced Blade (`weapon_projection_1`, MEDIUM, 100 ticks); Hunter Traced Guard (`weapon_projection_2`, MEDIUM, 100 ticks); Hunter Weapon Projection Authority (`weapon_projection_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Structural Trace | utility |
-| Intermediate | Armament Memory | passive |
-| Advanced | Paired Projection | offense |
-| Advanced | Traced Interposition | defense |
-| Advanced | Borrowed Shape | support |
-| Expert | Broken Phantasm | counter |
-| Master | Projected Arsenal | offense |
-| Transcendent | Perfect Armament Memory | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Structural Trace | utility | Planned |
+| Intermediate | Armament Memory | passive | Planned |
+| Advanced | Paired Projection | offense | Planned |
+| Advanced | Traced Interposition | defense | Planned |
+| Advanced | Borrowed Shape | support | Planned |
+| Expert | Broken Phantasm | counter | Planned |
+| Master | Projected Arsenal | offense | Planned |
+| Transcendent | Perfect Armament Memory | passive | Planned |
 
 **Counters and resource limits.** Patterns require observation, have explicit exclusions and expire without loot; breaking a projection removes its associated function.
 
@@ -1893,16 +1893,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Seraphic Mantle (`angel_1`, MEDIUM, 160 ticks); Hunter Judgment Lance (`angel_2`, MEDIUM, 100 ticks); Hunter Angel Authority (`angel_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Seraphic Poise | passive |
-| Intermediate | Guiding Light | support |
-| Advanced | Wing Aegis | defense |
-| Advanced | Graceful Ascent | movement |
-| Advanced | Radiant Restraint | control |
-| Expert | Protective Judgment | counter |
-| Master | Seraphic Sanctuary | support |
-| Transcendent | Seraphic Concord | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Seraphic Poise | passive | Planned |
+| Intermediate | Guiding Light | support | Planned |
+| Advanced | Wing Aegis | defense | Planned |
+| Advanced | Graceful Ascent | movement | Planned |
+| Advanced | Radiant Restraint | control | Planned |
+| Expert | Protective Judgment | counter | Planned |
+| Master | Seraphic Sanctuary | support | Planned |
+| Transcendent | Seraphic Concord | passive | Planned |
 
 **Counters and resource limits.** Limited wing allocation, native reserves, suppression and gaps in coverage prevent simultaneous perfect mobility/defense.
 
@@ -1924,16 +1924,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Primal Form (`beast_transformation_1`, MEDIUM, 160 ticks); Hunter Rending Pounce (`beast_transformation_2`, MEDIUM, 100 ticks); Hunter Beast Transformation Authority (`beast_transformation_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Primal Senses | passive |
-| Intermediate | Chosen Beast Aspect | utility |
-| Advanced | Hide Guard | defense |
-| Advanced | Territorial Roar | control |
-| Advanced | Predatory Climb | movement |
-| Expert | Rending Reprisal | counter |
-| Master | Alpha Charge | offense |
-| Transcendent | Primal Integration | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Primal Senses | passive | Planned |
+| Intermediate | Chosen Beast Aspect | utility | Planned |
+| Advanced | Hide Guard | defense | Planned |
+| Advanced | Territorial Roar | control | Planned |
+| Advanced | Predatory Climb | movement | Planned |
+| Expert | Rending Reprisal | counter | Planned |
+| Master | Alpha Charge | offense | Planned |
+| Transcendent | Primal Integration | passive | Planned |
 
 **Counters and resource limits.** Trait slots, terrain, sensory counters, native resources and suppression prevent universal adaptation or permanent uncontrolled transformation.
 
@@ -1955,16 +1955,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Devil Trigger (`devil_1`, MEDIUM, 160 ticks); Hunter Infernal Rend (`devil_2`, MEDIUM, 100 ticks); Hunter Devil Authority (`devil_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Infernal Focus | passive |
-| Intermediate | Devil Guard | defense |
-| Advanced | Infernal Lance | offense |
-| Advanced | Devil Rush | movement |
-| Advanced | Dread Ring | control |
-| Expert | Reprisal Trigger | counter |
-| Master | Sin Burst | offense |
-| Transcendent | Sovereign Devil | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Infernal Focus | passive | Planned |
+| Intermediate | Devil Guard | defense | Planned |
+| Advanced | Infernal Lance | offense | Planned |
+| Advanced | Devil Rush | movement | Planned |
+| Advanced | Dread Ring | control | Planned |
+| Expert | Reprisal Trigger | counter | Planned |
+| Master | Sin Burst | offense | Planned |
+| Transcendent | Sovereign Devil | passive | Planned |
 
 **Counters and resource limits.** Recovery exposure, suppression, finite reserves and native resource costs remain counters; no farming self-damage for permanent power.
 
@@ -1986,18 +1986,18 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Draconic Ascension (`dragon_1`, MEDIUM, 160 ticks); Hunter Dragon Breath (`dragon_2`, MEDIUM, 100 ticks); Hunter Dragon Authority (`dragon_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Draconic Senses | passive |
-| Intermediate | Scale Guard | defense |
-| Advanced | Breath Sweep | offense |
-| Advanced | Wing Burst | movement |
-| Advanced | Dragon Pressure | control |
-| Expert | Tail Reprisal | counter |
-| Expert | Elemental Breath Choice | utility |
-| Master | Elder Breath | offense |
-| Master | Ancient Scales | defense |
-| Transcendent | Ancient Dragon | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Draconic Senses | passive | Planned |
+| Intermediate | Scale Guard | defense | Planned |
+| Advanced | Breath Sweep | offense | Planned |
+| Advanced | Wing Burst | movement | Planned |
+| Advanced | Dragon Pressure | control | Planned |
+| Expert | Tail Reprisal | counter | Planned |
+| Expert | Elemental Breath Choice | utility | Planned |
+| Master | Elder Breath | offense | Planned |
+| Master | Ancient Scales | defense | Planned |
+| Transcendent | Ancient Dragon | passive | Planned |
 
 **Counters and resource limits.** Aspect weaknesses, breath warm-up, tight terrain, native energy and suppression matter; no destructive boss grief or permanent size escalation.
 
@@ -2019,16 +2019,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Elemental Body (`elemental_body_1`, MEDIUM, 160 ticks); Hunter Elemental Discharge (`elemental_body_2`, MEDIUM, 100 ticks); Hunter Elemental Body Authority (`elemental_body_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Elemental Cohesion | passive |
-| Intermediate | Chosen Element | utility |
-| Advanced | Selective Dispersal | defense |
-| Advanced | Elemental Flow | movement |
-| Advanced | Aspect Burst | offense |
-| Expert | Reconstituting Counter | counter |
-| Master | Elemental Envelope | control |
-| Transcendent | Perfect Elemental Continuity | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Elemental Cohesion | passive | Planned |
+| Intermediate | Chosen Element | utility | Planned |
+| Advanced | Selective Dispersal | defense | Planned |
+| Advanced | Elemental Flow | movement | Planned |
+| Advanced | Aspect Burst | offense | Planned |
+| Expert | Reconstituting Counter | counter | Planned |
+| Master | Elemental Envelope | control | Planned |
+| Transcendent | Perfect Elemental Continuity | passive | Planned |
 
 **Counters and resource limits.** Elemental counters, cohesion cost, suppression and safe reconstitution positions matter; no global phasing, item loss or duplicate bodies.
 
@@ -2050,16 +2050,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Phoenix Mantle (`phoenix_1`, MEDIUM, 160 ticks); Hunter Rebirth Covenant (`phoenix_2`, MEDIUM, 160 ticks); Hunter Phoenix Authority (`phoenix_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Ember Memory | passive |
-| Intermediate | Healing Plume | support |
-| Advanced | Phoenix Dive | offense |
-| Advanced | Ash Screen | defense |
-| Advanced | Flame Ascent | movement |
-| Expert | Rekindled Counter | counter |
-| Master | Renewal Field | support |
-| Transcendent | Undying Covenant | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Ember Memory | passive | Planned |
+| Intermediate | Healing Plume | support | Planned |
+| Advanced | Phoenix Dive | offense | Planned |
+| Advanced | Ash Screen | defense | Planned |
+| Advanced | Flame Ascent | movement | Planned |
+| Expert | Rekindled Counter | counter | Planned |
+| Master | Renewal Field | support | Planned |
+| Transcendent | Undying Covenant | passive | Planned |
 
 **Counters and resource limits.** Suppression, depleted embers, interrupted recovery and native cooldowns counter renewal; no infinite invulnerability, XP from summoned flames or permanent flight.
 
@@ -2081,18 +2081,18 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Super Saiyan (`saiyan_1`, MEDIUM, 160 ticks); Hunter Meteor Rush (`saiyan_2`, MEDIUM, 100 ticks); Hunter Saiyan Authority (`saiyan_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Battle Control | passive |
-| Intermediate | Ki Reading | utility |
-| Advanced | Focused Ki Wave | offense |
-| Advanced | Controlled Burst | movement |
-| Advanced | Ki Guard | defense |
-| Expert | Ascended Form | offense |
-| Expert | Momentum Counter | counter |
-| Master | Perfected Form | passive |
-| Master | Limit Wave | offense |
-| Transcendent | Limit-Breaking Ascension | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Battle Control | passive | Planned |
+| Intermediate | Ki Reading | utility | Planned |
+| Advanced | Focused Ki Wave | offense | Planned |
+| Advanced | Controlled Burst | movement | Planned |
+| Advanced | Ki Guard | defense | Planned |
+| Expert | Ascended Form | offense | Planned |
+| Expert | Momentum Counter | counter | Planned |
+| Master | Perfected Form | passive | Planned |
+| Master | Limit Wave | offense | Planned |
+| Transcendent | Limit-Breaking Ascension | passive | Planned |
 
 **Counters and resource limits.** Exhaustion, interrupted charge, suppression and finite native mana keep forms distinct; no permanent damage-farming stat growth or automatic access to every named transformation.
 
@@ -2114,16 +2114,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Titan Form (`titan_1`, MEDIUM, 160 ticks); Hunter Titan Stomp (`titan_2`, MEDIUM, 100 ticks); Hunter Titan Authority (`titan_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Stable Giant Frame | passive |
-| Intermediate | Titan Brace | defense |
-| Advanced | Sweeping Blow | offense |
-| Advanced | Heavy Lift | utility |
-| Advanced | Ground Shock | control |
-| Expert | Anchored Reprisal | counter |
-| Master | Worldbearing Guard | defense |
-| Transcendent | Worldbearing Titan | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Stable Giant Frame | passive | Planned |
+| Intermediate | Titan Brace | defense | Planned |
+| Advanced | Sweeping Blow | offense | Planned |
+| Advanced | Heavy Lift | utility | Planned |
+| Advanced | Ground Shock | control | Planned |
+| Expert | Anchored Reprisal | counter | Planned |
+| Master | Worldbearing Guard | defense | Planned |
+| Transcendent | Worldbearing Titan | passive | Planned |
 
 **Counters and resource limits.** Size has an explicit ceiling, cramped terrain matters, movement/brace compete, and suppression ends the form safely without terrain destruction.
 
@@ -2145,17 +2145,17 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Aegis Dome (`barriers_1`, MEDIUM, 100 ticks); Hunter Bulwark Pulse (`barriers_2`, MEDIUM, 100 ticks); Hunter Barriers Authority (`barriers_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Stress Reading | passive |
-| Intermediate | Selective Passage | utility |
-| Advanced | Directional Panel | defense |
-| Advanced | Ally Interposition | support |
-| Advanced | Segmented Wall | control |
-| Expert | Stress Release | counter |
-| Master | Layered Citadel | defense |
-| Master | Evacuation Dome | support |
-| Transcendent | Living Aegis | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Stress Reading | passive | Planned |
+| Intermediate | Selective Passage | utility | Planned |
+| Advanced | Directional Panel | defense | Planned |
+| Advanced | Ally Interposition | support | Planned |
+| Advanced | Segmented Wall | control | Planned |
+| Expert | Stress Release | counter | Planned |
+| Master | Layered Citadel | defense | Planned |
+| Master | Evacuation Dome | support | Planned |
+| Transcendent | Living Aegis | passive | Planned |
 
 **Counters and resource limits.** Visible stress, panel gaps, native energy, suppression and sustained multi-angle attacks counter defense; no permanent invulnerability or world-block grief.
 
@@ -2177,17 +2177,17 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Restoring Touch (`healing_1`, MEDIUM, 100 ticks); Hunter Sanctuary (`healing_2`, MEDIUM, 100 ticks); Hunter Healing Authority (`healing_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Triage Reading | utility |
-| Intermediate | Wound Provenance | passive |
-| Advanced | Focused Restoration | support |
-| Advanced | Stabilizing Ward | defense |
-| Advanced | Cleanse Wound | utility |
-| Expert | Shared Triage | support |
-| Expert | Emergency Intervention | counter |
-| Master | Grand Recovery Field | support |
-| Transcendent | Merciful Restoration | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Triage Reading | utility | Planned |
+| Intermediate | Wound Provenance | passive | Planned |
+| Advanced | Focused Restoration | support | Planned |
+| Advanced | Stabilizing Ward | defense | Planned |
+| Advanced | Cleanse Wound | utility | Planned |
+| Expert | Shared Triage | support | Planned |
+| Expert | Emergency Intervention | counter | Planned |
+| Master | Grand Recovery Field | support | Planned |
+| Transcendent | Merciful Restoration | passive | Planned |
 
 **Counters and resource limits.** Native energy, recent meaningful wounds, suppression and line of protection constrain it; no farming friendly damage, overheal-to-mana loops or automatic God rank.
 
@@ -2209,16 +2209,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Phase Walk (`intangibility_1`, MEDIUM, 160 ticks); Hunter Spectral Passage (`intangibility_2`, MEDIUM, 100 ticks); Hunter Intangibility Authority (`intangibility_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Phase Awareness | passive |
-| Intermediate | Solid Anchor | utility |
-| Advanced | Selective Phase | defense |
-| Advanced | Spectral Step | movement |
-| Advanced | Rescue Passage | support |
-| Expert | Reentry Counter | counter |
-| Master | Controlled Reconstitution | utility |
-| Transcendent | Selective Tangibility | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Phase Awareness | passive | Planned |
+| Intermediate | Solid Anchor | utility | Planned |
+| Advanced | Selective Phase | defense | Planned |
+| Advanced | Spectral Step | movement | Planned |
+| Advanced | Rescue Passage | support | Planned |
+| Expert | Reentry Counter | counter | Planned |
+| Master | Controlled Reconstitution | utility | Planned |
+| Transcendent | Selective Tangibility | passive | Planned |
 
 **Counters and resource limits.** Duration, safe anchors, suppression and energy drain constrain it; no spectator mode, permanent noclip, unloaded travel or attacking through walls while immune.
 
@@ -2240,16 +2240,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Disrupt (`nullification_1`, MEDIUM, 100 ticks); Hunter Null Field (`nullification_2`, MEDIUM, 160 ticks); Hunter Nullification Authority (`nullification_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Expression Reading | passive |
-| Intermediate | Selective Exception | utility |
-| Advanced | Focused Silence | control |
-| Advanced | Null Screen | defense |
-| Advanced | Ally Exemption | support |
-| Expert | Counter-Expression | counter |
-| Master | Selective Null Domain | control |
-| Transcendent | Selective Silence | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Expression Reading | passive | Planned |
+| Intermediate | Selective Exception | utility | Planned |
+| Advanced | Focused Silence | control | Planned |
+| Advanced | Null Screen | defense | Planned |
+| Advanced | Ally Exemption | support | Planned |
+| Expert | Counter-Expression | counter | Planned |
+| Master | Selective Null Domain | control | Planned |
+| Transcendent | Selective Silence | passive | Planned |
 
 **Counters and resource limits.** Preparation, category choice, resistance, boundary breaks and native reserves prevent universal shutdown; inventory, native progression and System ownership remain untouched.
 
@@ -2271,16 +2271,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Purifying Light (`purification_1`, MEDIUM, 100 ticks); Hunter Consecration (`purification_2`, MEDIUM, 160 ticks); Hunter Purification Authority (`purification_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Corruption Reading | utility |
-| Intermediate | Clean Boundaries | passive |
-| Advanced | Focused Cleanse | support |
-| Advanced | Purity Ward | defense |
-| Advanced | Consecrated Path | control |
-| Expert | Rebuking Light | counter |
-| Master | Sanctified Refuge | support |
-| Transcendent | Immutable Sanctity | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Corruption Reading | utility | Planned |
+| Intermediate | Clean Boundaries | passive | Planned |
+| Advanced | Focused Cleanse | support | Planned |
+| Advanced | Purity Ward | defense | Planned |
+| Advanced | Consecrated Path | control | Planned |
+| Expert | Rebuking Light | counter | Planned |
+| Master | Sanctified Refuge | support | Planned |
+| Transcendent | Immutable Sanctity | passive | Planned |
 
 **Counters and resource limits.** Native energy, effect eligibility, suppressed wards and renewed pressure counter cleansing; it does not erase unrelated mod progression, forms or player choices.
 
@@ -2302,16 +2302,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Mirror Ward (`reflection_1`, MEDIUM, 100 ticks); Hunter Reversal Field (`reflection_2`, MEDIUM, 100 ticks); Hunter Reflection Authority (`reflection_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Angle Reading | passive |
-| Intermediate | Mirror Tuning | utility |
-| Advanced | Directional Mirror | defense |
-| Advanced | Ally Reflection | support |
-| Advanced | Focused Return | offense |
-| Expert | Reciprocal Counter | counter |
-| Master | Mirror Constellation | defense |
-| Transcendent | Perfect Reciprocity | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Angle Reading | passive | Planned |
+| Intermediate | Mirror Tuning | utility | Planned |
+| Advanced | Directional Mirror | defense | Planned |
+| Advanced | Ally Reflection | support | Planned |
+| Advanced | Focused Return | offense | Planned |
+| Expert | Reciprocal Counter | counter | Planned |
+| Master | Mirror Constellation | defense | Planned |
+| Transcendent | Perfect Reciprocity | passive | Planned |
 
 **Counters and resource limits.** Angles, threat type, simultaneous limit, suppression and non-projectile attacks provide counters; no infinite reflection recursion or ownership theft.
 
@@ -2333,16 +2333,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Body Reinforcement (`reinforcement_1`, MEDIUM, 100 ticks); Hunter Impact Fortification (`reinforcement_2`, MEDIUM, 100 ticks); Hunter Reinforcement Authority (`reinforcement_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Force Alignment | passive |
-| Intermediate | Focused Limb | utility |
-| Advanced | Layered Brace | defense |
-| Advanced | Shared Reinforcement | support |
-| Advanced | Transmitted Strike | offense |
-| Expert | Impact Return | counter |
-| Master | Perfect Transmission | passive |
-| Transcendent | Unified Reinforcement | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Force Alignment | passive | Planned |
+| Intermediate | Focused Limb | utility | Planned |
+| Advanced | Layered Brace | defense | Planned |
+| Advanced | Shared Reinforcement | support | Planned |
+| Advanced | Transmitted Strike | offense | Planned |
+| Expert | Impact Return | counter | Planned |
+| Master | Perfect Transmission | passive | Planned |
+| Transcendent | Unified Reinforcement | passive | Planned |
 
 **Counters and resource limits.** Finite allocation, recovery windows, suppression and mixed angles matter; no permanent native stat/rank changes or unlimited armor stacking.
 
@@ -2364,16 +2364,16 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Existing registered techniques (preserved):** Hunter Binding Sigil (`sealing_1`, MEDIUM, 100 ticks); Hunter Hex Lock (`sealing_2`, MEDIUM, 100 ticks); Hunter Sealing Authority (`sealing_authority`, APEX, 600 ticks).
 
-| Stage | Intended additional technique | Role |
-| --- | --- | --- |
-| Intermediate | Seal Reading | utility |
-| Intermediate | Prepared Script | passive |
-| Advanced | Layered Binding | control |
-| Advanced | Ward Seal | defense |
-| Advanced | Protective Script | support |
-| Expert | Counter-Sigil | counter |
-| Master | Interlocking Seal Array | control |
-| Transcendent | Living Seal Script | passive |
+| Stage | Intended additional technique | Role | Implementation |
+| --- | --- | --- | --- |
+| Intermediate | Seal Reading | utility | Planned |
+| Intermediate | Prepared Script | passive | Planned |
+| Advanced | Layered Binding | control | Planned |
+| Advanced | Ward Seal | defense | Planned |
+| Advanced | Protective Script | support | Planned |
+| Expert | Counter-Sigil | counter | Planned |
+| Master | Interlocking Seal Array | control | Planned |
+| Transcendent | Living Seal Script | passive | Planned |
 
 **Counters and resource limits.** Preparation, visible break points, resistance, range and suppression permit escape; no permanent player imprisonment or editing ownership/progression records.
 

@@ -40,7 +40,7 @@ class ClientEvidenceTests(unittest.TestCase):
             "catalog_sha256":client.CATALOG_SHA,
             "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
             "observed_render_types": [0, 1, 2, 3, 4], "family_native_casts":list(client.GALLERY),
-            "family_gameplay":{key:{"mana_before":1000,"mana_after":900,"evolution_eligible":True,"base_scale":1} for key in client.GALLERY},
+            "family_gameplay":{key:{"mana_before":1000,"mana_after":900,"evolution_eligible":True,"base_scale":1,"real_hostile_interceptions":1} for key in client.GALLERY},
             "family_native_models":{key:[s["entity"] for s in a["operators"] if s["type"]=="summon"] for key,a in client.GALLERY.items()},
             "family_render_audit":{key:[a["family"]+":effect_4",a["family"]+":beam_firing"] for key,a in client.GALLERY.items()},
             "society_visible_textures":{"society_art_original":6,"society_art_active":6},
@@ -218,6 +218,11 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
                 "client_actor_scale":2 if name in {"family_titan_1","family_titan_authority"} else 1,
                 "sampled_colors": 120, "sha256": hashlib.sha256(frame).hexdigest()}
+        for key,ability in client.GALLERY.items():
+            for step in ability['operators']:
+                if step.get('node_count',0)>0:
+                    for prefix in ('family_','firing_'):
+                        self.result['screenshots'][prefix+key].update({'formation_nodes':step['node_count'],'formation_firing_nodes':step['node_count']if prefix=='firing_'else 0})
         self.result["screenshots"]["npc_gaster_blaster"].update({"actor": "managed_native_npc",
             "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 24,
             "construct_uuid": self.result["npc_combat"]["construct_uuid"]})
@@ -641,6 +646,15 @@ class ClientEvidenceTests(unittest.TestCase):
     def test_transformation_requires_actual_client_scale(self):
         self.result["screenshots"]["family_titan_1"]["client_actor_scale"]=1;self.save()
         with self.assertRaisesRegex(ValueError,"transformation scale"):client.verify(self.evidence,"abc123")
+
+    def test_defensive_cost_and_visuals_do_not_prove_interception(self):
+        key=next(key for key,a in client.GALLERY.items()if any(s.get('behavior','offense')!='offense'for s in a['operators']))
+        self.result['family_gameplay'][key]['real_hostile_interceptions']=0;self.save()
+        with self.assertRaisesRegex(ValueError,'actual hostile interception'):client.verify(self.evidence,'abc123')
+
+    def test_partial_formation_render_is_not_full_capacity_evidence(self):
+        self.result['screenshots']['firing_sans_judgment_rain']['formation_firing_nodes']=32;self.save()
+        with self.assertRaisesRegex(ValueError,'every configured skull'):client.verify(self.evidence,'abc123')
 
     def test_diagnostics_are_bounded_and_scrubbed(self):
         logs = self.root / "logs"

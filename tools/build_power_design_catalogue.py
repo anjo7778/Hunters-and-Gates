@@ -147,6 +147,11 @@ def build():
     records=[]
     for family in catalog['families']:
         fid=family['id'];plan=plans[fid];existing=[a for a in catalog['abilities']if a['family']==fid]
+        registered={a['name'].removeprefix('Hunter ').casefold():a['id']for a in existing}
+        for technique in plan['additional_techniques']:
+            matched=registered.get(technique['name'].casefold())
+            if matched:
+                technique['registered_id']=matched;technique['status']='registered_pending_full_family_acceptance'
         plan.update({'id':fid,'name':family['name'],'category':family['category'],'registered_ids':[a['id']for a in existing],
                      'authority_eligible':fid in AUTHORITY,'fusion_paths':[key for key,value in FUSIONS.items()if fid in value['families']or fid==value.get('alternative_partner')]})
         if fid in AUTHORITY:
@@ -155,8 +160,8 @@ def build():
         out.extend(['## '+family['name'],'',
           '**Identity and unique Transcendence — '+plan['transcendence']['name']+'.** '+plan['transcendence']['mechanics'],'',
           '**Existing registered techniques (preserved):** '+ '; '.join(f"{a['name']} (`{a['id']}`, {a['cost']}, {a['cooldown_ticks']} ticks)"for a in existing)+'.','',
-          '| Stage | Intended additional technique | Role |','| --- | --- | --- |'])
-        out.extend(f"| {t['mastery'].title()} | {t['name']} | {t['role']} |" for t in plan['additional_techniques'])
+          '| Stage | Intended additional technique | Role | Implementation |','| --- | --- | --- | --- |'])
+        out.extend(f"| {t['mastery'].title()} | {t['name']} | {t['role']} | "+('Registered `'+t['registered_id']+'`; full family acceptance pending'if 'registered_id'in t else'Planned')+' |' for t in plan['additional_techniques'])
         out.extend(['','**Counters and resource limits.** '+plan['weaknesses_and_limits'],'',
           '**Autonomous NPC plan.** '+plan['npc_strategy']+' All actions use existing native decision/resource ownership, effective per-family mastery and availability.','',
           '**Optional artifact.** '+plan['optional_artifact']+' — changes one relevant authored interaction; it is not a required focus or an acquisition shortcut.','',

@@ -23,6 +23,53 @@ import net.solocraft.api.skill.HunterAbilityRegistry;
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class FormationGameTests {
     private static final String WALL="sans_blaster_wall";
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    public static void authoredBlasterLayoutsUseBoundedSharedSimulationThroughSixtyFourNodes(GameTestHelper h){
+        try(var fixture=prepare(h,PowerMastery.TRANSCENDENT)){
+            var player=fixture.player;var target=enemy(h);var counts=new HashSet<Integer>();
+            for(var skill:PowerCatalog.get().abilities().values()){
+                if(!skill.family().equals("sans")||skill.steps().stream().noneMatch(s->s.integer("node_count",0)>0))continue;
+                PowerCombat.clear(player);fixture.state().MP=HunterMana.maximum(player);target.setHealth(target.getMaxHealth());target.invulnerableTime=0;
+                HunterAbilityRegistry.cast(player,PowerAbilities.byId(skill.id()).name());var controller=only(h,player);
+                int expected=skill.steps().getFirst().integer("node_count",0);counts.add(expected);
+                h.assertTrue(PowerCombat.activeConstructs(player)==1&&controller.nodeCount()==expected,
+                        "All visible skulls use one authoritative entity: "+skill.id());
+                h.assertTrue(controller.visualNodes().size()==expected&&controller.visualNodes().stream().allMatch(n->
+                                PowerCombat.isLoadedAndUnobstructed(h.getLevel(),player,new net.minecraft.world.phys.AABB(n.position().subtract(.35,.35,.35),n.position().add(.35,.35,.35)))
+                                        &&PowerCombat.blockedEnd(h.getLevel(),player,player.getEyePosition(),n.position()).distanceToSqr(n.position())<.001),
+                        "Every configured skull has a clear loaded origin: "+skill.id());
+                for(int i=0;i<controller.chargeTicks()+5;i++)controller.tick();
+                if(skill.steps().getFirst().text("behavior","offense").equals("offense"))
+                    h.assertTrue(controller.firingNodes()>0&&target.getHealth()<target.getMaxHealth(),"Formation emits real clipped damaging beams: "+skill.id());
+                else h.assertTrue(controller.firingNodes()==0,"Defensive skulls do not pretend to counter before an incoming threat: "+skill.id());
+            }
+            h.assertTrue(counts.containsAll(Set.of(2,4,8,16,24,32,64)),"Progressive allocation counts are exercised in Minecraft");
+            PowerCombat.clear(player);target.discard();
+        }
+        h.succeed();
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    public static void counterRequiresRealHostileInterceptionAndStopsWithItsLease(GameTestHelper h){
+        try(var fixture=prepare(h,PowerMastery.ADVANCED);var ally=TestHunters.awakened(h)){
+            var player=fixture.player;var enemy=enemy(h);var id="sans_counter_blaster";
+            HunterAbilityRegistry.cast(player,PowerAbilities.byId(id).name());var controller=only(h,player);
+            for(int i=0;i<controller.chargeTicks()+1;i++)controller.tick();
+            h.assertTrue(controller.firingNodes()==0&&enemy.getHealth()==enemy.getMaxHealth(),"A ready counter does not attack without an incoming hostile trajectory");
+            var arrow=new net.minecraft.world.entity.projectile.Arrow(EntityType.ARROW,h.getLevel());arrow.setOwner(enemy);arrow.setNoGravity(true);
+            arrow.setPos(player.getEyePosition().add(0,0,2));arrow.setDeltaMovement(0,0,-1);h.getLevel().addFreshEntity(arrow);
+            controller.tick();controller.tick();
+            h.assertTrue(arrow.isRemoved()&&controller.interceptions()==1,"A real predicted hostile arrow is intercepted by one finite charged reaction");
+            controller.tick();controller.tick();
+            h.assertTrue(controller.firingNodes()==2&&enemy.getHealth()<enemy.getMaxHealth(),"The counter beams punish their actual hostile attacker after interception");
+            fixture.state().party="counter_allies";ally.state().party="counter_allies";h.getLevel().addNewPlayer(ally.player);
+            var friendly=new net.minecraft.world.entity.projectile.Arrow(EntityType.ARROW,h.getLevel());friendly.setOwner(ally.player);friendly.setNoGravity(true);
+            friendly.setPos(player.getEyePosition().add(0,0,2));friendly.setDeltaMovement(0,0,-1);h.getLevel().addFreshEntity(friendly);
+            controller.tick();controller.tick();h.assertTrue(!friendly.isRemoved(),"An allied projectile cannot trigger a hostile interception");
+            PowerCombat.clear(player);h.assertTrue(controller.isRemoved(),"Ending the canonical lease removes the charged defense and pending counter");
+            friendly.discard();enemy.discard();
+        }
+        h.succeed();
+    }
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)public static void wallUsesOneControllerWithTwentyFourAnimatedNodePosesAndOneNativeCost(GameTestHelper h){
         try(var fixture=prepare(h,PowerMastery.MASTER)){
             var player=fixture.player;var enemy=enemy(h);double mana=HunterMana.current(player);
@@ -79,6 +126,7 @@ public final class FormationGameTests {
     private static TestHunters prepare(GameTestHelper h,PowerMastery mastery){
         var fixture=TestHunters.awakened(h);var player=fixture.player;
         var pos=h.absolutePos(new BlockPos(8,2,8));player.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);player.setYRot(0);player.setXRot(0);player.setNoGravity(true);h.getLevel().addNewPlayer(player);
+        for(int i=0;i<61;i++)player.tick();
         fixture.state().Intelligence=100;PowerProfiles.assignForTest(player,PowerFamily.SANS);grant(player,mastery);PowerProfiles.ensureAwakening(player);
         fixture.state().MP=HunterMana.maximum(player);AbilityCooldowns.clear(player,"huntersgates",WALL);return fixture;
     }

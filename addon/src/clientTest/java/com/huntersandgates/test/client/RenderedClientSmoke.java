@@ -34,6 +34,7 @@ import com.huntersandgates.client.PowerConstructRenderer;
 import com.huntersandgates.client.FamilyRenderAudit;
 import com.huntersandgates.platform.*;
 import com.huntersandgates.entity.PowerEffectEntity;
+import com.huntersandgates.entity.PowerFormationEntity;
 import com.huntersandgates.entity.PowerDecoyEntity;
 import com.huntersandgates.client.PowerEffectRenderer;
 import com.huntersandgates.client.settings.PowerSettingsClient;
@@ -1056,6 +1057,22 @@ public final class RenderedClientSmoke {
             });
             action("gallery native input released "+id,()->{galleryInput=null;mc.options.keyHotbarSlots[0].setDown(false);});
             waitFor("gallery real render "+id,()->screenshots.containsKey("family_"+id)&&FamilyRenderAudit.saw(id));
+            if(skill.steps().stream().anyMatch(s->!s.text("behavior","offense").equals("offense"))){
+                serverAwait("gallery defensive charge ready "+id,p->p.serverLevel().getEntitiesOfClass(PowerFormationEntity.class,p.getBoundingBox().inflate(32),f->f.ownedBy(p)&&f.sourceAbility().equals(id))
+                        .stream().anyMatch(f->f.visualAge()>=f.chargeTicks()));
+                serverAction("gallery real hostile defensive projectile "+id,p->{
+                    var incoming=new net.minecraft.world.entity.projectile.Arrow(EntityType.ARROW,p.serverLevel());incoming.setOwner(target(p));incoming.setNoGravity(true);
+                    var direction=target(p).getEyePosition().subtract(p.getEyePosition()).normalize();incoming.setPos(p.getEyePosition().add(direction.scale(3)));incoming.setDeltaMovement(direction.scale(-1));
+                    check(p.serverLevel().addFreshEntity(incoming),"Cannot create the real defensive projectile: "+id);
+                });
+                serverAwait("gallery actual defensive interception "+id,p->{
+                    var formation=p.serverLevel().getEntitiesOfClass(PowerFormationEntity.class,p.getBoundingBox().inflate(32),f->f.ownedBy(p)&&f.sourceAbility().equals(id)).stream().findFirst().orElse(null);
+                    if(formation==null||formation.interceptions()<1)return false;
+                    var prior=galleryGameplay.get(id);check(prior instanceof Map<?,?>,"Missing native defensive cast receipt");
+                    var receipt=new LinkedHashMap<String,Object>();((Map<?,?>)prior).forEach((key,value)->receipt.put(key.toString(),value));
+                    receipt.put("real_hostile_interceptions",formation.interceptions());galleryGameplay.put(id,receipt);return true;
+                });
+            }
             if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BEAM)){
                 action("gallery beam arm "+id,()->{beginCapture("firing_"+id,skill.family().equals("sans")?PowerConstructEntity.BLASTER:PowerConstructEntity.SPELL_BEAM);captureSource=id;captureMinimumAge=skill.steps().stream().filter(s->s.type()==PowerCatalog.Operator.BEAM).findFirst().orElseThrow().integer("charge_ticks",16);});
                 waitFor("gallery beam firing "+id,()->screenshots.containsKey("firing_"+id));

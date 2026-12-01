@@ -44,8 +44,10 @@ public final class FamilyKitGameTests {
         for(var family:PowerCatalog.get().enabledFamilies()){
             String batch="family_wave_"+(index++/6),id=family.id();
             boolean large=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(id)).flatMap(a->a.steps().stream()).anyMatch(s->s.integer("node_count",0)>0);
-            tests.add(new TestFunction(batch,"huntersgates:family_player_"+id,large?"huntersgates:formation_arena":"huntersgates:empty",350,large?4:0,true,h->new Trial(h,id,false).start()));
-            if(net.neoforged.fml.ModList.get().isLoaded("hunter_society"))tests.add(new TestFunction(batch,"huntersgates:family_npc_"+id,"huntersgates:empty",350,0,true,h->new Trial(h,id,true).start()));
+            int deadline=150+PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(id))
+                    .mapToInt(a->a.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+22).max().orElse(40)+30).sum();
+            tests.add(new TestFunction(batch,"huntersgates:family_player_"+id,large?"huntersgates:formation_arena":"huntersgates:empty",deadline,large?4:0,true,h->new Trial(h,id,false).start()));
+            if(net.neoforged.fml.ModList.get().isLoaded("hunter_society"))tests.add(new TestFunction(batch,"huntersgates:family_npc_"+id,large?"huntersgates:formation_arena":"huntersgates:empty",deadline,large?4:0,true,h->new Trial(h,id,true).start()));
         }
         return tests;
     }
@@ -57,13 +59,15 @@ public final class FamilyKitGameTests {
         int movementRetries;
         final boolean large;
         double nativeLevel;String nativeRank,nativeClass;Vec3 start;float beforeHealth,beforeTarget;int beforeRepair;double beforeAttack,beforeSpeed,beforeArmor,beforeScale,beforeAttackSpeed;
-        Trial(GameTestHelper h,String family,boolean npc){this.h=h;this.family=family;this.npc=npc;kit=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family)&&(!npc||a.tier().equals("awakening"))).toList();large=kit.stream().flatMap(a->a.steps().stream()).anyMatch(s->s.integer("node_count",0)>0);}
+        Trial(GameTestHelper h,String family,boolean npc){this.h=h;this.family=family;this.npc=npc;kit=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family)&&(!npc||!a.tier().equals("authority"))).toList();large=kit.stream().flatMap(a->a.steps().stream()).anyMatch(s->s.integer("node_count",0)>0);}
         void start(){
             fixture=TestHunters.awakened(h);
             if(npc){
                 managed=new ManagedFamilyFixture(h,PowerFamily.fromId(family).orElseThrow());
                 var hunter=managed.hunter;actor=hunter;managed.target.discard();place(actor,3.5,1.5);
-                h.assertTrue(!PowerEngine.castNpc(hunter,PowerCatalog.get().abilities().get(family+"_authority")),"NPC Authority must fail without granting player progression");NPC_AUTHORITY_DENIED.add(family);
+                if(PowerCatalog.get().families().get(family).authorityEligible()){
+                    h.assertTrue(!PowerEngine.castNpc(hunter,PowerCatalog.get().abilities().get(family+"_authority")),"Mastery alone must not grant NPC Authority");NPC_AUTHORITY_DENIED.add(family);
+                }
             }else{
                 actor=fixture.player;place(actor,large?8.5:3.5,large?8.5:1.5);actor.setNoGravity(true);h.getLevel().addNewPlayer(fixture.player);
                 for(int i=0;i<61;i++)fixture.player.tick(); // Real vanilla spawn grace, not an invulnerability bypass.
@@ -108,11 +112,11 @@ public final class FamilyKitGameTests {
                 if(npc&&ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.TELEPORT||s.type()==PowerCatalog.Operator.PORTAL
                         ||s.type()==PowerCatalog.Operator.DASH||s.type()==PowerCatalog.Operator.CONTROL&&s.text("mode","").equals("blink_strike"))){
                     int distance=Math.max(14,(int)ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.TELEPORT||s.type()==PowerCatalog.Operator.PORTAL).mapToDouble(s->s.number("range",6)+4).max().orElse(14));
-                    // Meteor Rush includes a point-blank area strike. Give the
-                    // native opening evaluator an injured, unarmed hostile in
-                    // that strike's real range rather than an impossible 14m cast.
+                    // Meteor Rush includes a point-blank area strike. Use a
+                    // manageable unarmed hostile with its back exposed, so the
+                    // native evaluator has a real offensive opening in range.
                     if(ability.id().equals("saiyan_2")){
-                        distance=5;target.setHealth(8);target.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+                        distance=5;target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40);target.setHealth(40);target.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
                     }
                     // Stay inside this test column; a long Z path crosses the
                     // next row's real GameTest block and correctly fails LOS.
@@ -121,6 +125,7 @@ public final class FamilyKitGameTests {
                         for(int y=2;y<=5;y++)h.setBlock(new BlockPos(x,y,1),Blocks.AIR);
                     }
                     place(target,3.5+distance,1.5);
+                    if(ability.id().equals("saiyan_2")){target.setYRot(-90);target.setYHeadRot(-90);}
                     if(preparedTeleport!=index){preparedTeleport=index;h.runAfterDelay(2,()->run(index));return;}
                 }
                 if(ability.steps().stream().anyMatch(s->s.integer("cleanse",0)>0))actor.addEffect(new MobEffectInstance(MobEffects.POISON,200),actor);
@@ -157,6 +162,15 @@ public final class FamilyKitGameTests {
                 if(npc)h.assertTrue(managed.fatigue()>0,"Successful native NPC cast pays its existing fatigue: "+ability.id());
                 if(!npc)h.assertTrue(HunterMana.current(actor)<mana,"Native survival mana must be spent exactly through the existing registry: "+ability.id()+"; actionLocked="+com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(fixture.player)+"; targetRange="+actor.distanceTo(target)+"; targetValid="+NativeHunterAccess.isValidTarget(actor,target)+"; targetInvulnerability="+target.invulnerableTime+"; targetHealth="+target.getHealth());
                 trigger(ability);
+                if(ability.steps().stream().anyMatch(s->!s.text("behavior","offense").equals("offense"))){
+                    int activation=ability.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+1).max().orElse(1);
+                    h.runAfterDelay(activation,()->{
+                        if(npc)actor.getPersistentData().putInt("slr_hunter_defense_cd",72000);
+                        var arrow=new net.minecraft.world.entity.projectile.Arrow(EntityType.ARROW,h.getLevel());arrow.setOwner(target);arrow.setNoGravity(true);
+                        Vec3 direction=target.getEyePosition().subtract(actor.getEyePosition()).normalize();arrow.setPos(actor.getEyePosition().add(direction.scale(3)));arrow.setDeltaMovement(direction.scale(-1));
+                        h.assertTrue(h.getLevel().addFreshEntity(arrow),"A real hostile projectile enters the defensive formation trial");
+                    });
+                }
                 int observation=ability.steps().stream().anyMatch(s->s.integer("node_count",0)>0)?ability.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+10).max().orElse(30):30;
                 h.runAfterDelay(observation,()->{try{verify(ability);(npc?NPCS:PLAYERS).computeIfAbsent(family,k->new LinkedHashSet<>()).add(ability.id());run(index+1);}catch(Throwable error){close();throw error;}});
             }catch(Throwable error){close();throw error;}
@@ -181,7 +195,10 @@ public final class FamilyKitGameTests {
             boolean evidence=false;
             for(var spec:ability.steps()){
                 evidence|=switch(spec.type()){
-                    case PROJECTILE,BEAM,FORMATION,CHAIN,KINETIC_RELEASE,AREA_ATTACK -> target.getHealth()<beforeTarget;
+                    case PROJECTILE,FORMATION,CHAIN,KINETIC_RELEASE,AREA_ATTACK -> target.getHealth()<beforeTarget;
+                    case BEAM -> spec.text("behavior","offense").equals("shield")
+                            ?!h.getLevel().getEntitiesOfClass(PowerFormationEntity.class,actor.getBoundingBox().inflate(24),f->f.ownedBy(actor)&&f.interceptions()>0).isEmpty()
+                            :target.getHealth()<beforeTarget;
                     case DOMAIN -> target.getHealth()<beforeTarget||PowerOperations.suppressed(target)||target.getActiveEffects().size()>0||target instanceof Mob mob&&mob.isNoAi();
                     case BUFF,TRANSFORMATION -> value(Attributes.ATTACK_DAMAGE)!=beforeAttack||value(Attributes.MOVEMENT_SPEED)!=beforeSpeed||value(Attributes.ARMOR)!=beforeArmor||value(Attributes.SCALE)!=beforeScale||value(Attributes.ATTACK_SPEED)!=beforeAttackSpeed;
                     case AURA,HEAL -> actor.getHealth()>beforeHealth||!actor.hasEffect(MobEffects.POISON);

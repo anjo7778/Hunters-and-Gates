@@ -10,10 +10,15 @@ import java.util.regex.Pattern;
 
 /** Immutable bounded definitions. Family ids and effect compositions are data rather than enums. */
 public final class PowerCatalog {
+    public static final int MAX_ABILITIES_PER_FAMILY=64;
     public enum Operator { PROJECTILE,BEAM,SUMMON,BARRIER,TRANSFORMATION,TELEPORT,DOMAIN,AURA,BUFF,DEBUFF,AUTOMATIC_DEFENSE,AREA_ATTACK,CHAIN,FORMATION,KINETIC_RELEASE,CONTROL,DASH,HEAL,REPAIR,ANCHOR,PORTAL,DECOY,COPY,COUNTER,REVIVE,PHASE }
     public record Family(String id,String name,String category,int weight,boolean enabled,boolean automaticAwakening,String authority,
                          PowerPolicy.Rarity rarity,PowerPolicy.Availability defaultAvailability,
-                         boolean restricted,boolean playerUse,boolean npcUse) {
+                         boolean restricted,boolean playerUse,boolean npcUse,boolean authorityEligible) {
+        public Family(String id,String name,String category,int weight,boolean enabled,boolean automaticAwakening,String authority,
+                      PowerPolicy.Rarity rarity,PowerPolicy.Availability defaultAvailability,boolean restricted,boolean playerUse,boolean npcUse){
+            this(id,name,category,weight,enabled,automaticAwakening,authority,rarity,defaultAvailability,restricted,playerUse,npcUse,true);
+        }
         public Family(String id,String name,String category,int weight,boolean enabled,boolean automaticAwakening,String authority) {
             this(id,name,category,weight,enabled,automaticAwakening,authority,PowerPolicy.Rarity.COMMON,PowerPolicy.Availability.SHARED,false,true,true);
         }
@@ -67,12 +72,12 @@ public final class PowerCatalog {
         if(fs.isEmpty()||fs.size()>256||as.size()>2048)throw new IllegalArgumentException("Catalog exceeds bounded capacity");
         for(JsonElement e:fs){
             JsonObject f=e.getAsJsonObject();String id=id(f,"id");int weight=f.get("awakening_weight").getAsInt();
-            if(weight<1||weight>100000||!f.get("authority_eligible").getAsBoolean()||f.get("maximum_strength_determined_by_rarity").getAsBoolean())throw new IllegalArgumentException("Rarity is frequency, never a strength ceiling");
+            if(weight<1||weight>100000||f.get("maximum_strength_determined_by_rarity").getAsBoolean())throw new IllegalArgumentException("Rarity is frequency, never a strength ceiling");
             boolean enabled=flag(f,"enabled",false);
             Family def=new Family(id,text(f,"name",100),id(f,"category"),weight,enabled,flag(f,"automatic_awakening",enabled),id(f,"authority"),
                     f.has("rarity")?PowerPolicy.Rarity.valueOf(text(f,"rarity",24).toUpperCase(Locale.ROOT)):PowerPolicy.Rarity.COMMON,
                     f.has("default_availability")?PowerPolicy.Availability.valueOf(text(f,"default_availability",32).toUpperCase(Locale.ROOT)):PowerPolicy.Availability.SHARED,
-                    flag(f,"restricted",false),flag(f,"player_use",true),flag(f,"npc_use",true));
+                    flag(f,"restricted",false),flag(f,"player_use",true),flag(f,"npc_use",true),flag(f,"authority_eligible",false));
             if(families.putIfAbsent(id,def)!=null)throw new IllegalArgumentException("Duplicate family "+id);
         }
         for(JsonElement e:as){
@@ -109,18 +114,21 @@ public final class PowerCatalog {
                         if(param.getKey().equals("firing_gap")&&(n<1||n>8||n!=Math.rint(n)))throw new IllegalArgumentException("Invalid sequential firing gap");
                         if(Set.of("strength","attack_speed").contains(param.getKey())&&n>2)throw new IllegalArgumentException("Invalid force/speed");
                         if(param.getKey().equals("armor")&&n>12||param.getKey().equals("amount")&&n>160||param.getKey().equals("self_cost")&&n>4||param.getKey().equals("drain")&&n>100)throw new IllegalArgumentException("Effect exceeds budget");
-                    }else if(!Set.of("visual","entity","effect","attribute","target","mode","formation").contains(param.getKey()))throw new IllegalArgumentException("Unknown parameter "+param.getKey());
+                    }else if(!Set.of("visual","entity","effect","attribute","target","mode","formation","behavior").contains(param.getKey()))throw new IllegalArgumentException("Unknown parameter "+param.getKey());
                     params.put(param.getKey(),value.deepCopy());
                 }
                 if(params.containsKey("node_count")){
                     if(type!=Operator.BEAM)throw new IllegalArgumentException("Blaster formations require the beam controller");
                     com.huntersandgates.formation.FormationLayout.Shape.valueOf(params.getOrDefault("formation",new JsonPrimitive("wall")).getAsString().toUpperCase(Locale.ROOT));
                     com.huntersandgates.formation.FormationLayout.Mode.valueOf(params.getOrDefault("mode",new JsonPrimitive("parallel")).getAsString().toUpperCase(Locale.ROOT));
+                    if(!Set.of("offense","shield","counter").contains(params.getOrDefault("behavior",new JsonPrimitive("offense")).getAsString()))throw new IllegalArgumentException("Unknown formation behavior");
                 }
+                if(params.containsKey("behavior")&&!params.containsKey("node_count"))throw new IllegalArgumentException("Formation behavior requires a shared controller");
                 steps.add(new Step(type,Collections.unmodifiableMap(params)));
             }
             String tier=a.has("tier")?text(a,"tier",20):"awakening";
             if(!Set.of("awakening","mastery","signature","transcendence","authority").contains(tier))throw new IllegalArgumentException("Unknown progression tier");
+            if(tier.equals("authority")&&!families.get(family).authorityEligible())throw new IllegalArgumentException("Authority technique requires an eligible family: "+family);
             Ability def=new Ability(id,family,name,text(a,"summary",300),text(a,"detail",600),text(a,"color",24),cost,cooldown,tier,List.copyOf(steps),
                     a.has("npc_mastery")?PowerMastery.valueOf(text(a,"npc_mastery",24).toUpperCase(Locale.ROOT)):PowerMastery.BEGINNER);
             if(abilities.putIfAbsent(id,def)!=null)throw new IllegalArgumentException("Duplicate ability "+id);
@@ -128,6 +136,7 @@ public final class PowerCatalog {
         if(families.values().stream().noneMatch(Family::enabled))throw new IllegalArgumentException("No enabled awakening families");
         if(families.values().stream().noneMatch(f->f.enabled()&&f.automaticAwakening()))throw new IllegalArgumentException("No automatic awakening families configured");
         for(Family f:families.values())if(f.enabled()&&abilities.values().stream().noneMatch(a->a.family().equals(f.id())))throw new IllegalArgumentException("Enabled family has no abilities: "+f.id());
+        for(Family f:families.values())if(abilities.values().stream().filter(a->a.family().equals(f.id())).count()>MAX_ABILITIES_PER_FAMILY)throw new IllegalArgumentException("Family exceeds bounded technique catalogue: "+f.id());
         return new Snapshot(Collections.unmodifiableMap(families),Collections.unmodifiableMap(abilities));
     }
     private static String id(JsonObject o,String key){String v=text(o,key,80);if(!ID.matcher(v).matches())throw new IllegalArgumentException("Invalid stable id");return v;}

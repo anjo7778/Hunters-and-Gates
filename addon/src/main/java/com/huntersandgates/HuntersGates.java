@@ -32,6 +32,7 @@ public final class HuntersGates {
         modBus.addListener(com.huntersandgates.country.network.CountryNetwork::register);
         NeoForge.EVENT_BUS.register(PowerProfiles.class);
         NeoForge.EVENT_BUS.register(PowerCombat.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.entity.PowerFormationEntity.class);
         NeoForge.EVENT_BUS.register(PowerCommands.class);
         NeoForge.EVENT_BUS.register(AppearanceCommands.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.platform.PowerRuntime.class);

@@ -18,7 +18,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 /** One pass over tracked entities per client tick; no render-time world scan or new packets. */
-@EventBusSubscriber(modid=HuntersGates.ID,value=Dist.CLIENT)
+@EventBusSubscriber(modid=HuntersGates.ID,bus=EventBusSubscriber.Bus.GAME,value=Dist.CLIENT)
 public final class ClientEyeCues {
     private static ClientLevel level;
     private static Map<UUID,Entity> sources=Map.of();

@@ -77,6 +77,27 @@ consume this source and verify its real two-caster Sealing scenarios.
 See [source-specific receipt](verification/shared-pvp-d1f310f.json) and the
 [fixture concurrency/lifecycle contract](POWER_FAMILY_EXTENSION_API.md).
 
+## Verified native committed-use observation
+
+`dc319f69e308323183e1562c0f0c0cdbdc7f48f1` delivers the bounded server-only
+`NativeCastCommits` observation foundation and public
+`FamilyTestFixture.opposing(GameTestHelper)` facade. The latter delegates to the
+existing tested unique-name Survival login/transport; callers still own real
+login grace, native PvP scope and initial scenario setup. Both real enabled and
+disabled payment/target tests now exercise this public facade.
+
+202JVM/all4source sets,450full/248absent native cases pass, including12/10
+applicable observation cases. See the [exact receipt](verification/native-commit-dc319f6.json)
+and [contracts/limits](NATIVE_CAST_COMMIT_OBSERVATION.md).
+
+**Observed payment is not funded admission.** Required Summons/Forms native
+reproductions show an admitted source or old-allocation sacrifice can precede a
+failed native spend. This checkpoint emits no receipt/deferred callback for that
+failure, but intentionally does not pretend to roll back the original execution.
+Opt-in dormant admission and later exact old-allocation reservation/claim are
+under implementation; no new source may infer funding from mana snapshots or
+cooldowns. Copy/Theft ownership, recovery budgets and Authority remain pending.
+
 ## Shared requests awaiting implementation and acceptance
 
 These are reviewed requirements and dependencies, not delivered capabilities.

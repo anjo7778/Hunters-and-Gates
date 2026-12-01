@@ -170,3 +170,14 @@ Sealing-array scenario still requires its own source-specific native acceptance.
 Authority and fusion content contracts may be documented/generated but do not imply Authority/fusion runtime readiness. Advanced transfer graphs, terrain edits, new control physics, novel native sustain preferences and additional engine operations require lead review. A family passing this SPI's contract fixture is not thereby functionally or visually complete. Gameplay, visuals, performance, cleanup, save/rejoin and cross-family interactions still need the family's own Minecraft acceptance evidence.
 
 The disposable example in `tools/fixtures/family_extension` demonstrates a nine-node non-Fire controller, four providers and probes using only family-owned paths. It must stay out of the production READY baseline after the independent-contribution smoke finishes.
+
+
+### Public opposing-player facade
+
+`FamilyTestFixture.opposing(helper)` delegates to the tested unique-name
+Survival fixture without exposing or copying its private transport. Call
+`observeNativePresences()` for actual login, wait65 real startup ticks and
+establish initial scenario reserves before real paid preparation. It does not
+enable PvP itself: use the reviewed `PvpBatchFixture` batch/scope and once-only
+cleanup. Native enabled/disabled regressions exercise this public facade at
+`dc319f6`, in both full and absent-Society configurations.

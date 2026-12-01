@@ -184,7 +184,7 @@ then checks saved family/cooldowns through a replacement presence.
 
 The local integration checkpoint passed compilation/JUnit, the full combined
 native GameTest suite and a separate disposable run with Hunter Society absent.
-Exact counts and remaining rendered-client evidence are recorded in
+Exact counts and the rendered-client evidence contract are recorded in
 [NPC_COMBAT_INTEGRATION.md](NPC_COMBAT_INTEGRATION.md). Neither disk persistence
 nor save/rejoin fixtures certify crash recovery.
 

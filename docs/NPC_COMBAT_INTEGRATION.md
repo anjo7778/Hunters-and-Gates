@@ -42,6 +42,20 @@ The first binding supports the published platform's entity tags:
   rank is its lower bound. After binding, native growth is the sole potential
   authority; replacement entity tags cannot overwrite it.
 
+Native startup can remove a loaded presence before growth enrollment. Hooks at
+the start of native `savePhysicalState` and `discardManaged` therefore capture
+its old tags first. A temporary `legacy_entity_v1` form of the same private
+`huntersgates_powers` key holds the validated assignment and optional old ceiling.
+It survives save/load and same-character replacement. Normal growth enrollment
+consumes it before observing offscreen earned growth, and removes the temporary
+ceiling from the power extension. Later entity tags cannot replace pending data.
+Cooldowns move to the overworld clock at capture and are never restarted on bind.
+
+Only encountered legacy entity data can be imported. Migration does not force
+old chunks to load or recover entities that were already discarded. If an old
+ceiling is discovered after extension growth has already been earned, the existing
+growth record remains authoritative as described above.
+
 Wrong types, invalid IDs, unsupported schemas and identity mismatches preserve
 the original data in quarantine and disable custom powers. Malformed legacy
 input likewise receives a preserved quarantine marker. No silent family or
@@ -121,23 +135,30 @@ a safe population size or large-battle frame rate.
 
 The adapter does not equip donor items. Other catalog families, Authority abilities
 and their distinct kits remain planned. Further Phase 3 work includes native NPC
-Kinetic guard integration, broader squad tactics, extended public-rank presentation,
-encounter/loot mappings, balance and population workloads. Human NPCs remain capped
-at X; player transcendence is a separate planned path.
+Kinetic guard integration, the Phase 2.5 availability/ownership and NPC mastery
+policies, broader squad tactics, extended public-rank presentation, encounter/loot
+mappings, balance and population workloads. Current family enablement and awakening
+weights remain the published alpha values until those policies are implemented.
+Human NPCs remain capped at X Hunter rank; power mastery and the player's beyond-X
+Authority path are distinct planned contracts.
 
 ## Evidence and release gates
 
-The local integration checkpoint passed compilation, 55 JUnit tests, 64 full-pack
+The local integration checkpoint passed compilation, 57 JUnit tests, 67 full-pack
 native GameTests, 40 GameTests with Hunter Society absent and 54 Python tests.
 Production JAR checks and all 23 licensed asset records/notices also passed.
-Rendered-client results must still be recorded for the exact candidate before
-promotion; this checkpoint does not mark that gate passed.
+CI and rendered-client run references are recorded against their source revisions
+in [PR #5](https://github.com/anjo7778/Hunters-and-Gates/pull/5). Both native and
+rendered-client gates must pass for the release source before promotion.
 
 The evidence layers exercise different contracts:
 
 - Pure tests cover immutable deadlines, bounded maps, saturation and initial
   potential migration. Storage GameTests exercise transformed native profile
-  save/load, legacy adoption, replacement identity and quarantine.
+  save/load, legacy adoption, replacement identity and quarantine. Additional
+  fixtures invoke the real native save/discard methods for one owned presence,
+  then verify pending save/load, replacement and offscreen binding; they do not
+  rerun global startup reconciliation over the shared test server.
 - Combat GameTests exercise the native decision hook, costs, eligibility, target
   protections and the disabled Kinetic path. Shared runtime fixtures cover chain
   target choice, formation aim, own-stat damage and lifecycle cleanup.

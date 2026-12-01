@@ -1,6 +1,7 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.platform.NpcPowerProfiles;
+import com.huntersandgates.power.AwakeningRules;
 import com.huntersandgates.society.*;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
@@ -15,6 +16,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.api.AbilityCooldowns;
@@ -27,6 +29,103 @@ import static com.huntersandgates.society.NpcGrowthProfile.HumanRank.A;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyPowerStorageGameTests {
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void nativeSaveAndDiscardStageLegacyUntilOffscreenEnrollment(GameTestHelper helper) {
+        try (var fixture = fixture(helper)) {
+            carrier(fixture.profile()).hg$setGrowth(null);
+            var oldPresence = hunter(helper, fixture.profile());
+            oldPresence.getPersistentData().putString("huntersgates_family_v1", "sans");
+            oldPresence.getPersistentData().putString("huntersgates_hidden_potential_v1", "A");
+            AbilityCooldowns.set(oldPresence, "huntersgates", "gaster_blaster", 160);
+            invokeNativePresence("savePhysicalState",
+                    new Class<?>[]{SocietyHunterProfile.class, HunterEntity.class, long.class},
+                    fixture.profile(), oldPresence, helper.getLevel().getGameTime());
+            var pending = carrier(fixture.profile()).hg$getPendingPowers();
+            helper.assertTrue(pending != null && pending.powers().familyId().equals("sans")
+                            && carrier(fixture.profile()).hg$getGrowth() == null
+                            && NativePowerStorage.state(oldPresence).isEmpty()
+                            && !NativePowerStorage.eligible(oldPresence),
+                    "Native physical-state capture preserves legacy identity without enrolling growth or enabling powers");
+            invokeNativePresence("discardManaged", new Class<?>[]{ServerLevel.class, HunterEntity.class},
+                    helper.getLevel(), oldPresence);
+            helper.assertTrue(oldPresence.isRemoved(), "The actual native discard path ran");
+
+            var loaded = SocietyHunterProfile.load(fixture.profile().save());
+            helper.assertTrue(pending.equals(carrier(loaded).hg$getPendingPowers())
+                            && carrier(loaded).hg$getGrowth() == null && carrier(loaded).hg$getPowers() == null,
+                    "A save and reload before growth enrollment preserves the pending assignment and converted deadline");
+            // A native replacement carrying another identity must inherit the staged record.
+            carrier(loaded).hg$setPendingPowers(null);
+            carrier(loaded).hg$setPowers(new NativePowerState(loaded.hunterId, "lightning", 0, Map.of()));
+            fixture.data().putHunterProfile(loaded);
+            helper.assertTrue(pending.equals(carrier(loaded).hg$getPendingPowers())
+                            && carrier(loaded).hg$getPowers() == null,
+                    "Same-character replacement preserves staged identity before any replacement presence exists");
+
+            NativeSocietyGrowthBridge.enroll(loaded);
+            helper.assertTrue(pending.powers().equals(carrier(loaded).hg$getPowers())
+                            && carrier(loaded).hg$getGrowth().growth().potentialCeiling() == A
+                            && carrier(loaded).hg$getPendingPowers() == null,
+                    "Normal offscreen enrollment consumes the pending identity before earned growth can start");
+            var savedPower = loaded.save().getCompound(NativePowerCodec.TAG_KEY);
+            helper.assertTrue(!savedPower.contains("migration") && !savedPower.contains("previous_potential")
+                            && NativePowerCodec.read(savedPower).equals(pending.powers()),
+                    "Binding removes temporary potential and saves only the stable character power state");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void directDiscardFreezesMissingFamilyBeforeReplacementTags(GameTestHelper helper) {
+        try (var fixture = fixture(helper)) {
+            carrier(fixture.profile()).hg$setGrowth(null);
+            var oldPresence = hunter(helper, fixture.profile());
+            oldPresence.getPersistentData().putString("huntersgates_hidden_potential_v1", "A");
+            AbilityCooldowns.set(oldPresence, "huntersgates", "gaster_blaster", 160);
+            String expected = AwakeningRules.assign(fixture.profile().hunterId,
+                    helper.getLevel().getServer().overworld().getSeed()).id();
+            invokeNativePresence("discardManaged", new Class<?>[]{ServerLevel.class, HunterEntity.class},
+                    helper.getLevel(), oldPresence);
+            var pending = carrier(fixture.profile()).hg$getPendingPowers();
+            helper.assertTrue(pending != null && expected.equals(pending.powers().familyId()),
+                    "Direct native discard freezes a deterministic family when only old potential/cooldowns exist");
+            var replacement = hunter(helper, fixture.profile());
+            replacement.getPersistentData().putString("huntersgates_family_v1",
+                    expected.equals("sans") ? "lightning" : "sans");
+            replacement.getPersistentData().putString("huntersgates_hidden_potential_v1", "X");
+            AbilityCooldowns.set(replacement, "huntersgates", "gaster_blaster", 9999);
+            NativePowerStorage.ensure(replacement);
+            helper.assertTrue(pending.equals(carrier(fixture.profile()).hg$getPendingPowers())
+                            && carrier(fixture.profile()).hg$getGrowth() == null,
+                    "Replacement tags cannot change or restart an already captured migration");
+            NativeSocietyGrowthBridge.enroll(fixture.profile());
+            helper.assertTrue(pending.powers().equals(NativePowerStorage.state(replacement).orElseThrow())
+                            && carrier(fixture.profile()).hg$getGrowth().growth().potentialCeiling() == A,
+                    "Binding uses the original family, ceiling and absolute deadline rather than replacement tags");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void unknownStagedFamilyRemainsSavedAndDisabled(GameTestHelper helper) {
+        try (var fixture = fixture(helper)) {
+            var pending = new NativePowerMigration(new NativePowerState(fixture.profile().hunterId,
+                    "future_family", 0, Map.of("future_ability", 1200L)), A);
+            var saved = fixture.profile().save();
+            saved.put(NativePowerCodec.TAG_KEY, NativePowerCodec.writeMigration(pending));
+            var loaded = SocietyHunterProfile.load(saved);
+            fixture.data().putHunterProfile(loaded);
+            helper.assertTrue(NativePowerStorage.bindPending(loaded), "Saved pending state can bind after growth exists");
+            var replacement = hunter(helper, loaded);
+            replacement.getPersistentData().putString("huntersgates_family_v1", "sans");
+            NativePowerStorage.ensure(replacement);
+            helper.assertTrue(pending.powers().equals(NativePowerStorage.state(replacement).orElseThrow())
+                            && NpcPowerProfiles.family(replacement).isEmpty(),
+                    "An unknown valid staged family is preserved and disabled instead of becoming a new assignment");
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 40)
     public static void legacyFamilyPotentialAndNativeCooldownMigrateOnlyOnce(GameTestHelper helper) {
         try (var fixture = fixture(helper)) {
@@ -88,13 +187,27 @@ public final class NativeSocietyPowerStorageGameTests {
             var future = new CompoundTag();
             future.putInt("schema", NativePowerCodec.SCHEMA + 1);
             future.putString("future_data", "preserve");
-            for (Tag malformed : new Tag[]{future, StringTag.valueOf("wrong type")}) {
+            var pending = NativePowerCodec.writeMigration(new NativePowerMigration(
+                    new NativePowerState(fixture.profile().hunterId, "sans", 0, Map.of()), A));
+            var futurePending = pending.copy();
+            futurePending.putInt("schema", NativePowerCodec.SCHEMA + 1);
+            var invalidPotential = pending.copy();
+            invalidPotential.putInt("previous_potential", 3);
+            var invalidKind = pending.copy();
+            invalidKind.putString("migration", "future_migration");
+            var mixedForms = pending.copy();
+            mixedForms.putString("family", "lightning");
+            var foreignIdentity = NativePowerCodec.writeMigration(new NativePowerMigration(
+                    new NativePowerState(UUID.randomUUID(), "sans", 0, Map.of()), A));
+            for (Tag malformed : new Tag[]{future, StringTag.valueOf("wrong type"),
+                    futurePending, invalidPotential, invalidKind, mixedForms, foreignIdentity}) {
                 var input = nativeSave.copy();
                 input.put(NativePowerCodec.TAG_KEY, malformed.copy());
                 var loaded = SocietyHunterProfile.load(input);
                 helper.assertTrue(loaded.hunterId.equals(fixture.profile().hunterId)
                                 && carrier(loaded).hg$getGrowth() != null
                                 && carrier(loaded).hg$getPowers() == null
+                                && carrier(loaded).hg$getPendingPowers() == null
                                 && malformed.equals(loaded.save().get(NativePowerCodec.TAG_KEY)),
                         "Power quarantine preserves the native character, independent growth and original encoded data");
             }
@@ -108,8 +221,15 @@ public final class NativeSocietyPowerStorageGameTests {
             var hunter = hunter(helper, fixture.profile());
             hunter.getPersistentData().putInt("huntersgates_family_v1", 3);
             var originalGrowth = carrier(fixture.profile()).hg$getGrowth();
-            NativePowerStorage.ensure(hunter);
+            carrier(fixture.profile()).hg$setGrowth(null);
+            invokeNativePresence("discardManaged", new Class<?>[]{ServerLevel.class, HunterEntity.class},
+                    helper.getLevel(), hunter);
             var originalTag = carrier(fixture.profile()).hg$getQuarantinedPowers().copy();
+            helper.assertTrue(carrier(fixture.profile()).hg$getGrowth() == null
+                            && carrier(fixture.profile()).hg$getPendingPowers() == null
+                            && ((CompoundTag) originalTag).getInt("huntersgates_family_v1") == 3,
+                    "Malformed legacy data is preserved before native discard without early growth enrollment");
+            carrier(fixture.profile()).hg$setGrowth(originalGrowth);
             hunter.getPersistentData().remove("huntersgates_family_v1");
             NativePowerStorage.ensure(hunter);
             helper.assertTrue(NativePowerStorage.state(hunter).isEmpty()
@@ -140,6 +260,17 @@ public final class NativeSocietyPowerStorageGameTests {
 
     private static NativeGrowthCarrier carrier(SocietyHunterProfile profile) {
         return (NativeGrowthCarrier) (Object) profile;
+    }
+
+    /** Exercise only this fixture's actual native path; never reconcile/reset the shared test server. */
+    private static void invokeNativePresence(String method, Class<?>[] parameters, Object... arguments) {
+        try {
+            var nativeMethod = HunterPresenceManager.class.getDeclaredMethod(method, parameters);
+            nativeMethod.setAccessible(true);
+            nativeMethod.invoke(null, arguments);
+        } catch (ReflectiveOperationException failure) {
+            throw new AssertionError("Could not exercise native presence " + method, failure);
+        }
     }
 
     private static HunterEntity hunter(GameTestHelper helper, SocietyHunterProfile profile) {

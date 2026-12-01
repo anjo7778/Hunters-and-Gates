@@ -94,6 +94,7 @@ public final class NativeSocietyGrowthBridge {
             carrier.hg$setGrowth(NativeGrowthState.enroll(profile.hunterId, start,
                     profile.awakeningPower, profile.powerCeiling, profile.potential,
                     profile.trainingSessions, profile.raids, profile.wins, Math.max(0, profile.createdCycle)));
+            NativePowerStorage.bindPending(profile);
         } catch (RuntimeException invalid) {
             var marker = new CompoundTag();
             marker.putInt("schema", -1);
@@ -153,14 +154,15 @@ public final class NativeSocietyGrowthBridge {
     }
 
     private static boolean observe(SocietyHunterProfile profile) {
+        boolean boundPending = NativePowerStorage.bindPending(profile);
         var carrier = carrier(profile);
         var state = carrier.hg$getGrowth();
-        if (state == null) return false;
+        if (state == null) return boundPending;
         try {
             boolean active = mayGrow(profile);
             var next = state.observe(profile.trainingSessions, profile.raids, profile.wins,
                     profile.lastGateRank, active);
-            if (next.equals(state)) return false;
+            if (next.equals(state)) return boundPending;
             carrier.hg$setGrowth(next);
             return true;
         } catch (RuntimeException invalid) {

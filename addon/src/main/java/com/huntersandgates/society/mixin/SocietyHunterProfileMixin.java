@@ -4,6 +4,7 @@ import com.huntersandgates.society.NativeGrowthCarrier;
 import com.huntersandgates.society.NativeGrowthState;
 import com.huntersandgates.society.NativeSocietyGrowthBridge;
 import com.huntersandgates.society.NativePowerState;
+import com.huntersandgates.society.NativePowerMigration;
 import com.huntersandgates.society.NativePowerStorage;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import net.minecraft.nbt.CompoundTag;
@@ -27,6 +28,9 @@ public abstract class SocietyHunterProfileMixin implements NativeGrowthCarrier {
 
     @Unique
     private NativePowerState huntersgates$powers;
+
+    @Unique
+    private NativePowerMigration huntersgates$pendingPowers;
 
     @Unique
     private Tag huntersgates$quarantinedPowers;
@@ -56,6 +60,12 @@ public abstract class SocietyHunterProfileMixin implements NativeGrowthCarrier {
 
     @Override
     public void hg$setPowers(NativePowerState powers) { huntersgates$powers = powers; }
+
+    @Override
+    public NativePowerMigration hg$getPendingPowers() { return huntersgates$pendingPowers; }
+
+    @Override
+    public void hg$setPendingPowers(NativePowerMigration migration) { huntersgates$pendingPowers = migration; }
 
     @Override
     public Tag hg$getQuarantinedPowers() { return huntersgates$quarantinedPowers; }

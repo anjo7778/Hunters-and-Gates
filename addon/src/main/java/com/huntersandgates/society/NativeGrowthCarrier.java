@@ -10,6 +10,8 @@ public interface NativeGrowthCarrier {
     void hg$setQuarantinedGrowth(Tag tag);
     NativePowerState hg$getPowers();
     void hg$setPowers(NativePowerState powers);
+    NativePowerMigration hg$getPendingPowers();
+    void hg$setPendingPowers(NativePowerMigration migration);
     Tag hg$getQuarantinedPowers();
     void hg$setQuarantinedPowers(Tag tag);
 }

@@ -116,6 +116,7 @@ public final class RenderedClientSmoke {
     private final CityResourceSmoke cityPacks=new CityResourceSmoke(mc);
     private final EquipmentResourceSmoke equipmentPilot=new EquipmentResourceSmoke(mc);
     private final NativeEpicTrailSmoke epicTrails=new NativeEpicTrailSmoke(mc);
+    private final NativeWomTrailSmoke womTrails=new NativeWomTrailSmoke(mc);
     private int nextTrailAttack;
     private final ShaderSmokeEnvironment shaderEnvironment=new ShaderSmokeEnvironment();
     private final VeilLightingProbe veilProbe=new VeilLightingProbe();
@@ -188,6 +189,7 @@ public final class RenderedClientSmoke {
         NeoForge.EVENT_BUS.addListener(this::captureView);
         NeoForge.EVENT_BUS.addListener(equipmentPilot::observed);
         NeoForge.EVENT_BUS.addListener(NativeEpicTrailSmoke::startFrame);
+        NeoForge.EVENT_BUS.addListener(NativeWomTrailSmoke::startFrame);
         plan();
         report("running", null);
     }
@@ -844,7 +846,7 @@ public final class RenderedClientSmoke {
         action("verify all prior resources restored",cityPacks::verifyRestored);
         action("verify actual renderer environment after resource restoration",()->shaderEnvironment.sample("packs-restored"));
         screenshot("city_packs_restored", -1);
-        if(!shaderEnvironment.usesActiveShaders()&&!VeilLightingProbe.requested()){planEquipmentPilot();planEpicTrails();}
+        if(!shaderEnvironment.usesActiveShaders()&&!VeilLightingProbe.requested()){planEquipmentPilot();planEpicTrails();planWomTrails();}
         action("verify actual SLS resolver and native fallback",()->nativeSlsIcons=NativeSlsIconSmoke.verify());
         action("open isolated System icon atlas fixture", () -> mc.setScreen(new SystemIconSmokeScreen()));
         waitFor("all original System icon cells rendered",()->mc.screen instanceof SystemIconSmokeScreen screen&&screen.count()==25);
@@ -1293,6 +1295,35 @@ public final class RenderedClientSmoke {
         action("disable independent Epic Fight trail pack",epicTrails::disable);
         waitFor("native Epic Fight item skin opt-out reload",epicTrails::reloadComplete);
         action("verify original native skins and resource selection restored",epicTrails::verifyRestored);
+    }
+
+    private void planWomTrails(){
+        action("enable exact WoM generic and signature trail candidates",womTrails::enable);
+        waitFor("WoM native item skin reload completed",womTrails::reloadComplete);
+        action("verify seven actual WoM renderers and all native skin fields",womTrails::verifyActive);
+        serverAction("save both original held stacks for WoM attack fixture",womTrails::saveHands);
+        action("prepare actual native Epic Fight player for WoM attacks",womTrails::begin);
+        for(String m:NativeWomTrailSmoke.ATTACKS){
+            serverAction("equip actual native WoM "+m,p->womTrails.equip(p,m));
+            waitFor("actual WoM "+m+" equipment synchronized",()->womTrails.equipped(m));
+            action("resolve native "+m+" combo animation and trail",()->womTrails.arm(m));
+            waitTicks("confirm no idle "+m+" native trail",10);
+            action("require idle "+m+" trail absent",()->check(womTrails.quiet(),"Idle native WoM weapon drew trail"));
+            String capture="wom_trail_attack_"+m;
+            action("request actual native "+m+" attack screenshot",()->{beginCapture(capture,-1);nextTrailAttack=tick;});
+            waitFor("capture actual native "+m+" moving trail vertices",()->{
+                if(screenshots.containsKey(capture))return true;
+                if(tick>=nextTrailAttack){womTrails.attack();nextTrailAttack=tick+80;}
+                return false;
+            });
+            waitTicks("let native "+m+" trail expire normally",100);
+            action("require natural "+m+" trail expiry",womTrails::disarm);
+        }
+        action("restore original camera and combat mode",womTrails::finish);
+        serverAction("restore original both hand stacks and fixture position",p->{womTrails.restoreHands(p);resetPosition(p);});
+        action("remove both optional WoM trail packs",womTrails::disable);
+        waitFor("WoM original native skin reload",womTrails::reloadComplete);
+        action("verify all seven original native WoM skins and resources restored",womTrails::verifyRestored);
     }
 
     private void planEquipmentPilot(){
@@ -2039,6 +2070,8 @@ public final class RenderedClientSmoke {
         if (finished || captureName == null || mc.level == null || mc.getOverlay()!=null || worldFrames < captureAfterFrames) return;
         if(captureName.equals("epic_trail_crimson")&&!NativeEpicTrailSmoke.visibleFrame())return;
         if(captureName.equals("epic_trail_crimson"))epicTrails.recordFrame();
+        if(captureName.startsWith("wom_trail_attack_")&&!NativeWomTrailSmoke.visibleFrame())return;
+        if(captureName.startsWith("wom_trail_attack_"))womTrails.recordFrame(captureName);
         boolean appearanceCapture = captureName.equals("appearance_studio");
         boolean inspectionCapture=captureName.equals("gate_inspection")||captureName.equals("gate_inspection_break");
         boolean equipmentCapture=captureName.startsWith("equipment_preview_");
@@ -2393,6 +2426,7 @@ public final class RenderedClientSmoke {
             evidence.put("city_resource_packs",cityPacks.evidence());
             evidence.put("equipment_pilot",equipmentPilot.evidence());
             evidence.put("epic_trail_pilot",epicTrails.evidence());
+            evidence.put("wom_trail_pilot",womTrails.evidence());
             evidence.put("native_sls_icons",nativeSlsIcons);
             evidence.put("native_sls_window",nativeSlsWindowEvidence);
             evidence.put("icon_visible_cells",iconCellEvidence);

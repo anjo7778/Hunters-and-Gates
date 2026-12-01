@@ -1,12 +1,67 @@
 {
   "schema": 1,
   "family": "water",
-  "status": "pending",
+  "status": "in_progress",
   "gaps": [
-    "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-    "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+    "Wave crests, water screen surfaces, pressure threads and finite shared-volume changes need geometry; a broad wave must have readable movement and impact.",
+    "No new art or audio imported. Additional permitted mod candidates and online comparisons may still be needed for the missing components.",
+    "Actual family-specific rendered comparisons, timings, sound audition, player/NPC parity, crowded workload and exact-source capture hashes remain pending."
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "ars_nouveau",
+      "source_type": "minecraft_mod",
+      "source_url": "https://github.com/baileyholl/Ars-Nouveau/tree/a4070672b58183e0a59dd86f3e20ad45dda07d24",
+      "author": "baileyholl",
+      "source_version": "a4070672b58183e0a59dd86f3e20ad45dda07d24",
+      "source_files": [
+        "src/main/resources/assets/ars_nouveau/models/item/water_essence.json",
+        "src/main/resources/assets/ars_nouveau/textures/block/runes/rune_water.png"
+      ],
+      "license": "All Rights Reserved (art)",
+      "license_verified": false,
+      "license_evidence": [
+        "https://github.com/baileyholl/Ars-Nouveau/blob/a4070672b58183e0a59dd86f3e20ad45dda07d24/license.txt"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Pinned asset terms reserve textures and models; no explicit compatible permission was established. No import.",
+      "comparison": {
+        "online_vs_mod": "Official source tree and permission record inspected before considering online art. No donor texture/model/audio quality or audition claim is made from filenames.",
+        "visible_improvement": "",
+        "technical_suitability": "The listed components match parts of this family, but permission is not cleared for importing them. No donor runtime or gameplay dependency is proposed."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kenney_existing_components",
+      "source_type": "online_library",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "author": "Kenney",
+      "source_version": "Existing reviewed Particle Pack; canonical original and derived hashes retained in asset manifest",
+      "source_files": [
+        "PNG (Transparent)/twirl_01.png",
+        "PNG (Transparent)/trace_01.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://kenney.nl/assets/particle-pack"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:kenney/twirl_01",
+        "assets:kenney/trace_01"
+      ],
+      "reason": "Reuse already approved supporting sprites only. This does not finish the family geometry, animations or sounds.",
+      "comparison": {
+        "online_vs_mod": "The matching donor above was excluded or unresolved. Preserve already reviewed library sprites while pursuing family-specific geometry. No claim of superior visual quality over a permission-cleared mod candidate.",
+        "visible_improvement": "No new online asset chosen over a suitable permitted mod; this is reuse of existing bytes.",
+        "technical_suitability": "Existing renderer-ready transparent sprites, verified against canonical SHA-256; use bounded emitters as accents, not as the complete family presentation."
+      },
+      "rendered_artifacts": []
+    }
+  ],
   "existing_asset_refs": [
     "assets:kenney/dirt_01",
     "assets:kenney/flame_01",

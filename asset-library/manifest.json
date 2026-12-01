@@ -507,6 +507,22 @@
       "source_commit": "001b8061a84419683ad1a1117be78f25572d9033",
       "sha256": "4f52ae759c6ffbf9806e007f7c2429807a4029b9e10544aa8a63635c2e571e28",
       "purpose": "Dedicated Omega rank glyph"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/rune_strip.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/equipment/rune_strip.png",
+      "provenance": "Original procedural equipment ornament mask created for the V6 visual development track; no third-party artwork.",
+      "source_commit": "e63b970c5928bdf1a8d4102dbd2e86d45eba6256",
+      "sha256": "12f08cdbe6a8b90aabbfaafec1ae3900c44c563141ced0db8403d78d090bc547",
+      "purpose": "Neutral elongated rune strip for weapon surface ornaments"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/socket.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/equipment/socket.png",
+      "provenance": "Original procedural equipment ornament mask created for the V6 visual development track; no third-party artwork.",
+      "source_commit": "e63b970c5928bdf1a8d4102dbd2e86d45eba6256",
+      "sha256": "1cf5f1ebd6160294ead005e6fade7cc8ed3cf4289d8016c91c02277e89fced3a",
+      "purpose": "Neutral gem/socket ornament for armor and accessories"
     }
   ]
 }

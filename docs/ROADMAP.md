@@ -259,10 +259,15 @@ must let society continue without making individual lives meaningless.
 | 4.2 | Gate ownership, raid rights, Association permits and independent solo access |
 | 4.3 | Connected city street, regional, national and international road graph |
 | 4.4 | Vehicle-friendly road construction, bridges, tunnels, intersections and border crossings |
-| 4.5 | Automobility compatibility, dealerships, garages, parking and transport facilities |
+| 4.5 | Vehicle engine evaluation (Automobility baseline; Immersive Vehicles alternative), ownership, dealerships, garages and parking |
 | 4.6 | Road navigation, route planning and optional JourneyMap integration |
 | 4.7 | Autonomous civilian/Hunter traffic, emergency transport and offscreen travel |
-| 4.8 | World-generation, route connectivity, driveability, persistence and performance acceptance |
+| 4.8 | Shared transportation acceptance gates: world generation, connectivity, operation, persistence and performance (applies to all following subphases too) |
+| 4.9 | Licensed infrastructure asset library and automatic station, airport, port and terminal placement |
+| 4.10 | Connected regional, intercity, international and urban railway infrastructure |
+| 4.11 | Automated railway operations: native rail registration, stations, depots, fleets, routes and timetables |
+| 4.12 | Buses, taxis, metro, ferries, passenger flights and emergency/private transport |
+| 4.13 | Passenger demand, ticketing, transfers, travel UI and public transport economy |
 
 Use The Lost Cities as the primary modern physical city generator, subject to
 verified Minecraft 1.21.1 / NeoForge 21.1.259 integration. Discover its actual
@@ -273,7 +278,7 @@ and missing-link generator where needed. Keep cities and national borders
 consistent with Phase 3's country records. Avoid medieval structures, damaged
 or obstructed roads by default, and unintended duplicate structures.
 
-### Connected road network and Automobility
+### Connected road network and vehicle integration
 
 **Every generated mainland city must have a continuous driveable road route to
 its capital and to other mainland cities through the national/international
@@ -291,13 +296,15 @@ intentional isolated locations or restricted/temporarily closed routes.
 - Validate road-to-road joins at chunk boundaries, city entrances and
   intersections. Use physically traversable road surfaces, gradients, turning
   radii, clearances, bridge/tunnel entrances and parking access suited to
-  Automobility vehicle collision and handling. Choose dimensions from actual
+  the selected vehicle engine's collision and handling. Choose dimensions from actual
   representative vehicle tests, not arbitrary assumptions about the mod.
   Avoid sudden cliffs, missing segments, blocked lanes, excessive slopes,
   impassable water crossings and roads ending in buildings. Use terrain-aware
   routing and bounded generation; never destroy existing player builds to
   repair a route. Persist generated routes and safe migration policy.
-- Pin and test Automobility on the exact loader/pack before activating it.
+- Automobility remains the planned baseline until an exact-version comparison
+  with Immersive Vehicles is completed (see vehicle selection below). Pin and
+  test the selected engine on the exact loader/pack before activating it.
   Reuse compatible slope/road blocks if appropriate; support ordinary player
   driving throughout the network. Plan dealerships, garages, parking lots,
   roadside service areas/rest stops and other vehicle infrastructure; integrate
@@ -308,12 +315,182 @@ intentional isolated locations or restricted/temporarily closed routes.
   Border controls must be configurable; countries' political access policies
   do not invalidate physical connectivity.
 - NPC driving and civilian traffic require separate verified AI/vehicle
-  integration; Automobility alone is not evidence of autonomous drivers.
+  integration; neither a vehicle engine nor its content packs alone establish
+  autonomous drivers.
   Hunters and guilds travel to gates, civilians commute, and police,
   ambulances and evacuation vehicles respond to incidents. Simulate distant
   trips as lightweight records on the shared Phase 3 scheduler and materialize
   vehicles only near loaded areas. Prevent duplicate travelers, stuck traffic
   and unbounded entity/chunk-loading costs. Close the game to pause simulation.
+
+### Vehicle selection, variety and ownership
+
+Automobility is the baseline; evaluate Immersive Vehicles (Minecraft Transport
+Simulator) as a potentially broader alternative for cars, commercial and
+emergency vehicles, aircraft and customizable vehicle content. Candidate packs
+include the Immersive Vehicles Official Content Pack, UNU Civilian Vehicles,
+its required parts pack, and the Official Automobile Pack. Verify the exact
+1.21.1 NeoForge artifacts, required dependencies, content coverage, native
+APIs, licensing, renderer/SLR/Epic Fight compatibility and performance.
+Do not assume all candidate versions or vehicle types are supported. Prefer
+one primary vehicle engine rather than duplicate ownership/physics systems;
+switch the baseline only after a documented comparison and successful testing.
+Minecraft Transit Railway (MTR) and Public Transport Mod are separately
+evaluated public-transport candidates, not automatic additions to the live pack.
+
+Aim for compact cars, sedans, luxury cars, SUVs, sports cars, motorcycles and
+scooters, pickups, vans, trucks, buses, taxis, police/medical/fire vehicles,
+guild equipment and raid transport, helicopters, private/passenger aircraft,
+boats, ferries and rail vehicles where supported. Reuse suitable existing
+models and content packs before commissioning new assets. Integrate vehicle
+registration/ownership, keys and locks, dealerships (including used vehicles),
+rental, garages, repairs, supported customization, NPC purchases and guild
+fleets with the shared economy. Evaluate configurable fuel consumption,
+damage, maintenance, insurance, theft, driving-license requirements and traffic
+violations; avoid mandatory excessive maintenance or duplicate native mechanics.
+Traffic density must be configurable, including disabled. NPC transport choices
+depend on income, profession, location and travel needs rather than player rank.
+
+### Infrastructure asset library and placement
+
+**Zero player construction or manual transportation configuration is required
+for the normal generated world.** Reuse finished, suitably licensed Minecraft
+builds and schematics rather than requiring the player to design or place
+stations, terminals, airports or tracks. Build a reusable infrastructure asset
+library with reviewed provenance, redistribution/adaptation permissions,
+attribution, version/block-palette compatibility, validated interiors and
+metadata. Download availability alone is not permission to redistribute.
+
+Candidate references for asset review, not preapproved bundled assets:
+[Modern American Airport](https://www.planetminecraft.com/project/modern-american-airport-schematic-1-20-1/),
+[mextremel airport](https://www.planetminecraft.com/project/minecraft-airport/),
+[Gare de Minecraft](https://www.planetminecraft.com/project/gare-de-minecraft-minecraft-train-station-map-download-schematic/),
+and [regional railway station](https://www.planetminecraft.com/project/train-station-5571490/).
+Use WorldEdit or equivalent conversion tooling in development only; convert
+reviewed schematic/world assets to reusable Lost Cities custom building assets
+or Minecraft structure templates (split into bounded multi-chunk sections for
+large complexes). No manual schematic pasting or mandatory editing tools for
+the player. Use original or openly licensed alternatives when permission or
+compatibility is insufficient.
+
+Each asset defines its footprint, rotation, terrain/foundation needs,
+clearance, entrances, road/rail/platform/terminal connection anchors and
+functional integration points. Plan site reservation before affected chunks
+generate, with deterministic placement and nonoverlapping footprints; use
+Lost Cities styles/assets for compatible structures and a dedicated large-site
+planner when necessary. Large airports require flat or appropriately graded
+land, runway approach clearance and road access, not random placement inside
+a downtown grid. Avoid cutting through occupied buildings or altering
+existing player construction.
+
+| Facility | Small town | Regional city | Capital/major metropolitan area |
+|---|---|---|---|
+| Bus stops | Yes | Yes | Yes |
+| Bus terminal | Where demand warrants | Yes | Yes |
+| Railway station | On the regional network | Yes | Central station and regional services |
+| Metro/subway | Not required | Optional | Where city scale warrants |
+| Regional airport | Not required | Where geography/demand warrants | As appropriate |
+| International airport | Not required | Optional major hub | Planned national/international hub |
+| Helipads | Where needed | Yes | Including hospitals and suitable rooftops |
+| Parking/garages | Local | Yes | Multi-level where appropriate |
+| Port/ferry terminal | Coastal demand | Coastal demand | Coastal demand |
+
+Provide terminals, runways, taxiways, stands, hangars and control towers as
+appropriate to airports; platforms, entrances, concourses and depots for
+railway stations; bus bays, stops, shelters, ferry docks, helipads and parking.
+Provide functional entrances, safe passenger access and road connections.
+The same asset pipeline may supply other approved city facilities (Hunter
+Association and guild headquarters, hospitals, police stations, dealerships,
+hotels, shops, restaurants and emergency facilities).
+
+### Connected railway network and automatic operation
+
+Use a seed-stable multimodal transportation graph derived from the country,
+city and facility registry. Reuse the Lost Cities railway corridors, surface
+and underground station assets, tunnels and bridges where compatible; inspect
+the pinned version rather than assume its rail generation is complete or
+compatible with the operational train engine. Plan local metro loops/lines,
+regional services connecting towns to cities, intercity express links between
+major cities, international links between capitals and suitable freight
+corridors. Provide transfers between services and cross-border connectivity
+where geography permits; islands may use ferries or flights instead of
+impossible rail routes.
+
+- Reserve railway rights-of-way and station footprints before chunk
+  generation; route around terrain/building conflicts with terrain-aware
+  curves, grade, clearance, tunnels, bridges, junctions and passing or
+  turnback tracks. Coordinate with the road graph at crossings and
+  interchanges. Generate physical segments lazily and consistently at chunk
+  boundaries regardless of exploration direction, without pregenerating a
+  whole country. Preserve generated route identities across saves.
+- Register operational rails, rail endpoints/nodes, platform track sections,
+  stations, sidings and depots through the selected train engine's verified
+  native integration. Vanilla rails or decorative railway meshes alone do
+  not establish a functioning MTR route. Adapt station schematic anchors
+  to the real rail geometry and platform lengths; validate rail directions,
+  slopes, curves, clearance, junctions, depot access and return paths.
+- Automatically provision train fleets, service routes, route directions,
+  stopping patterns, depot assignments, departure boards and timetables
+  once the relevant infrastructure is ready. Resolve partially generated
+  routes safely, prevent duplicate registration on chunk reload, and
+  handle service startup, closure, rerouting and recovery after save/load.
+  Use an authoritative persistent route registry; do not require player
+  use of creative dashboards, rail tools or manual timetable setup.
+- MTR is a candidate for automated trains/metro and possibly other modes.
+  Its exact 1.21.1 NeoForge version, native Java/server data contracts,
+  route registration and synchronization need proof of concept. Do not
+  rely on the removed older HTTP management API or assume a stable public
+  API. If supported integration is unavailable, evaluate another maintained
+  train engine or a bounded custom adapter, retaining the zero-manual-setup
+  requirement. Public Transport Mod is a separate candidate for buses,
+  traffic, pedestrians, trams and signals; verify rather than duplicate
+  the selected engine's functionality.
+- Illustrative service speeds (not tested vehicle guarantees): metro
+  60–100 km/h, regional 100–160, intercity express 160–200, international
+  high-speed 250–300, freight 60–100. Tune to actual track geometry, selected
+  vehicle capabilities, world distances, stopping safety and performance.
+
+### Other public transportation and passenger services
+
+Provide public travel without private vehicle ownership: city buses and
+scheduled bus routes, on-demand taxis, metro, intercity/international trains,
+coastal ferries and scheduled flights between appropriate airport hubs.
+Private aircraft, helicopters and emergency transport supplement ordinary
+services. Allow physical travel as a passenger; optional safe travel skipping
+for long journeys must preserve time, fares, destinations and NPC outcomes
+without duplicating travelers. Use separate configurable options for
+simulation complexity and traffic density.
+
+Automatically construct compatible stop locations, terminals, depots, routes
+and schedules from the city and country plan. Buses/taxis follow driveable
+roads; boats/ferries connect navigable water routes and accessible docks;
+airports use aircraft-appropriate runways, approach and departure paths or
+helipads. A generated building is not proof that a transport mode works.
+Verify the actual flight, ferry and ground transport support of MTR, Public
+Transport Mod or the selected vehicle engine before committing to an adapter.
+Where a candidate cannot operate a planned mode, retain the requirement and
+record the missing integration rather than claiming it is implemented.
+
+NPCs commute, shop, travel to work and gates, visit other regions and respond
+to emergencies using the available modes, based on demand, travel cost,
+schedules and availability. Keep vehicles and travelers physical near the
+player; use lightweight trip records and the existing Phase 3 scheduler for
+distant travel without keeping entire routes loaded. Preserve identities,
+tickets, cargo/ownership, transfer state and trip progress on materialization,
+unloading, save/reload, interruptions and gate-break detours. Avoid two
+competing schedulers for the same vehicle; integrate with native transit
+simulation where available. Trips stop progressing when the singleplayer
+world closes.
+
+Use the shared economy (evaluate the planned Lightman's Currency integration)
+for fares, tickets, rental and travel expenses without duplicate currency.
+Support station/airport information boards, departure/arrival times,
+destinations, routes/transfers, ticket purchase/validation, cancellation or
+service disruption, passenger boarding/alighting, configurable international
+travel and border policies, and optional map/GPS navigation. A player should
+be able to enter a naturally generated station or airport, purchase a ticket,
+board a working service and reach another city or country without constructing
+or configuring transport first.
 
 ### Gate access and independent Hunters
 
@@ -331,7 +508,7 @@ Before enabling the new pack features, verify exact mod versions and pinned
 dependencies in disposable test worlds. Test multiple seeds and both chunk
 generation orders; prove graph reachability for every planned mainland city,
 verify real generated road segments and road joins, and drive representative
-Automobility vehicles between cities and across a national border. Include
+vehicles from the selected engine between cities and across a national border. Include
 mountain slopes, bridges/tunnels, urban junctions, off/on ramps, parking and
 water crossings where present. Verify save/reload, safe handling of existing
 chunks, gate access, SLR/SLHS compatibility, rendered client gameplay and
@@ -339,6 +516,23 @@ bounded road generation/offscreen traffic costs. Report actual evidence
 separately for topology, world generation, vehicle playtesting and performance.
 Do not change the live pack or claim in-game compatibility solely from a source
 review or standalone algorithm test.
+
+Extend the same gates to the infrastructure and public-transport subphases:
+verify asset permissions and block palettes; generate representative towns,
+cities, capitals and coastal/airport sites in multiple seeds and exploration
+orders; validate all reserved footprints and connection anchors. Verify
+physical rail continuity and native operational graph reachability, platform
+and depot connectivity, automatic route/fleet/timetable registration and
+idempotent reload. Demonstrate a train journey from a generated station to a
+different city (and across a border), including return/depot operation.
+Test each additional service independently: bus/taxi boarding and arrival,
+metro transfer, ferry/water connectivity and airport/flight boarding and
+arrival where supported. Test ticket purchase, NPC trips, emergency detours,
+save/reload, missing/partially generated segments, no duplicate vehicles and
+bounded chunk/entity/tick costs. Record real rendered singleplayer evidence
+that a new world provides usable facilities and services without manual
+construction or configuration. Mod declarations, downloaded schematics,
+algorithm tests and server boot alone do not pass these gates.
 
 ## 5. Tournaments and suppression — planned
 

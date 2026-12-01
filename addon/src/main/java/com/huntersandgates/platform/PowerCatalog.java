@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 /** Immutable bounded definitions. Family ids and effect compositions are data rather than enums. */
 public final class PowerCatalog {
     public enum Operator { PROJECTILE,BEAM,SUMMON,BARRIER,TRANSFORMATION,TELEPORT,DOMAIN,AURA,BUFF,DEBUFF,AUTOMATIC_DEFENSE,AREA_ATTACK,CHAIN,FORMATION,KINETIC_RELEASE,CONTROL,DASH,HEAL,REPAIR,ANCHOR,PORTAL,DECOY,COPY,COUNTER,REVIVE,PHASE }
-    public record Family(String id,String name,String category,int weight,boolean enabled,String authority) {}
+    public record Family(String id,String name,String category,int weight,boolean enabled,boolean automaticAwakening,String authority) {}
     public record Step(Operator type,Map<String,JsonElement> parameters) {
         public double number(String key,double fallback) {var v=parameters.get(key);return v==null?fallback:v.getAsDouble();}
         public int integer(String key,int fallback) {return (int)number(key,fallback);}
@@ -18,6 +18,7 @@ public final class PowerCatalog {
     public record Ability(String id,String family,String name,String summary,String detail,String color,String cost,int cooldown,String tier,List<Step> steps) {}
     public record Snapshot(Map<String,Family> families,Map<String,Ability> abilities) {
         public List<Family> enabledFamilies() {return families.values().stream().filter(Family::enabled).toList();}
+        public List<Family> awakeningFamilies(){return families.values().stream().filter(f->f.enabled()&&f.automaticAwakening()).toList();}
     }
     private static final Pattern ID=Pattern.compile("[a-z][a-z0-9_]{0,79}");
     private static final Set<String> NUMBERS=Set.of("count","damage","speed","spread","lifetime","range","charge_ticks","duration_ticks","movement_speed","attack_damage","jumps","jump_range","falloff","interval_ticks","target_limit","damage_per_energy","radius","amplifier","capacity","pulse_ticks","health","reflection","heal","knockback","chance","lifesteal","self_cost","execute_bonus","undead_bonus","armor","attack_speed","knockback_resistance","slow_falling","cleanse","resistance","scale","strength","drain","amount","pierce","fire_ticks","frost_ticks");
@@ -41,7 +42,8 @@ public final class PowerCatalog {
         for(JsonElement e:fs){
             JsonObject f=e.getAsJsonObject();String id=id(f,"id");int weight=f.get("awakening_weight").getAsInt();
             if(weight<1||weight>100000||!f.get("authority_eligible").getAsBoolean()||f.get("maximum_strength_determined_by_rarity").getAsBoolean())throw new IllegalArgumentException("Rarity is frequency, never a strength ceiling");
-            Family def=new Family(id,text(f,"name",100),id(f,"category"),weight,f.get("enabled").getAsBoolean(),id(f,"authority"));
+            boolean enabled=f.get("enabled").getAsBoolean();
+            Family def=new Family(id,text(f,"name",100),id(f,"category"),weight,enabled,f.has("automatic_awakening")?f.get("automatic_awakening").getAsBoolean():enabled,id(f,"authority"));
             if(families.putIfAbsent(id,def)!=null)throw new IllegalArgumentException("Duplicate family "+id);
         }
         for(JsonElement e:as){
@@ -85,6 +87,7 @@ public final class PowerCatalog {
             if(abilities.putIfAbsent(id,def)!=null)throw new IllegalArgumentException("Duplicate ability "+id);
         }
         if(families.values().stream().noneMatch(Family::enabled))throw new IllegalArgumentException("No enabled awakening families");
+        if(families.values().stream().noneMatch(f->f.enabled()&&f.automaticAwakening()))throw new IllegalArgumentException("No automatic awakening families configured");
         for(Family f:families.values())if(f.enabled()&&abilities.values().stream().noneMatch(a->a.family().equals(f.id())))throw new IllegalArgumentException("Enabled family has no abilities: "+f.id());
         return new Snapshot(Collections.unmodifiableMap(families),Collections.unmodifiableMap(abilities));
     }

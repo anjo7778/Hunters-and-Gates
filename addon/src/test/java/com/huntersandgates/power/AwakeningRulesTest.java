@@ -44,13 +44,14 @@ class AwakeningRulesTest {
 
     @Test
     void bothIdentityHalvesAndTheWorldSeedAffectTheAssignment() {
+        var families=com.huntersandgates.platform.PowerCatalog.get().enabledFamilies();
         var mostSignificantChanges = new HashSet<PowerFamily>();
         var leastSignificantChanges = new HashSet<PowerFamily>();
         var seedChanges = new HashSet<PowerFamily>();
         for (long value = 0; value < 4096; value++) {
-            mostSignificantChanges.add(AwakeningRules.assign(new UUID(value, 42), 99));
-            leastSignificantChanges.add(AwakeningRules.assign(new UUID(42, value), 99));
-            seedChanges.add(AwakeningRules.assign(new UUID(42, 99), value));
+            mostSignificantChanges.add(AwakeningRules.assign(new UUID(value, 42), 99,families));
+            leastSignificantChanges.add(AwakeningRules.assign(new UUID(42, value), 99,families));
+            seedChanges.add(AwakeningRules.assign(new UUID(42, 99), value,families));
         }
         assertEquals(Set.of(PowerFamily.values()), mostSignificantChanges);
         assertEquals(Set.of(PowerFamily.values()), leastSignificantChanges);
@@ -60,12 +61,23 @@ class AwakeningRulesTest {
     @Test
     void fixedPopulationReflectsRareSansAndTheConfiguredFamilyWeights() {
         var counts = new HashMap<PowerFamily, Integer>();
+        var families=com.huntersandgates.platform.PowerCatalog.get().enabledFamilies();
         for (int index = 0; index < 48_000; index++) {
-            PowerFamily family = AwakeningRules.assign(new UUID(0x12345678L, index), -20261130L);
+            PowerFamily family = AwakeningRules.assign(new UUID(0x12345678L, index), -20261130L,families);
             counts.merge(family, 1, Integer::sum);
         }
-        var families=com.huntersandgates.platform.PowerCatalog.get().enabledFamilies();double total=families.stream().mapToInt(f->f.weight()).sum();
+        double total=families.stream().mapToInt(f->f.weight()).sum();
         for(var f:families){double expected=48000*f.weight()/total;assertInRange(counts.get(PowerFamily.fromId(f.id()).orElseThrow()),(int)(expected*.8),(int)(expected*1.2));}
+    }
+
+    @Test void automaticPoolStaysOriginalWhileEveryKitRemainsAssignable(){
+        var catalog=com.huntersandgates.platform.PowerCatalog.get();
+        assertEquals(Set.of("sans","lightning","spirit_arsenal","kinetic"),catalog.awakeningFamilies().stream().map(f->f.id()).collect(java.util.stream.Collectors.toSet()));
+        assertEquals(74,PowerFamily.values().length);
+        for(int i=0;i<4096;i++){
+            var assigned=AwakeningRules.assign(new UUID(i,~i),17);
+            assertTrue(catalog.awakeningFamilies().stream().anyMatch(f->f.id().equals(assigned.id())));
+        }
     }
 
     @Test

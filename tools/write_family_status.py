@@ -23,6 +23,7 @@ def main():
     lines=['# All-family implementation status — 0.4.0-alpha.1','',
         'All 74 requested families have authored, enabled development kits: 149 starter skills and 74 player-only Authorities (223 skills total). The seven original native skill names/ids stay stable. This document distinguishes an implemented starter kit from a complete fictional power set or finished long-term balance.','',
         'The installed pack follows its verified release pin. A development branch is not automatically installed in a Minecraft instance. Promotion requires all current source tests, licensed asset checks, rendered client evidence and Studio delivery verification.','',
+        'Natural awakening retains Sans, Lightning, Spirit Arsenal and Kinetic at the original weights. The other 70 kits are registered and available for explicit assignment/testing; shared availability/mastery settings remain Phase 2.5 work. This preserves existing acquisition defaults as requested for 0.4.','',
         '## Progression and boundaries','',
         '- Rarity changes awakening frequency only. Every family has an Authority, gated by native System ownership and native level 100. This initial milestone uses SLR state and creates no extra XP, skill window or mana pool.',
         '- NPC starters use native target AI and native cooldowns. The pinned SLR NPC cast paths do not spend player-capability mana. NPCs cannot receive player-only Authorities. Hidden identity-based human potential remains at or below X; expanded society growth remains a separate tracked integration.',

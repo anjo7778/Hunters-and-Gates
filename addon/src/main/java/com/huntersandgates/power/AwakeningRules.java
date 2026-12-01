@@ -20,10 +20,11 @@ public final class AwakeningRules {
      * These are family frequencies, not rank or potential probabilities.
      */
     public static PowerFamily assign(UUID identity, long worldSeed) {
-        return assign(identity,worldSeed,PowerCatalog.get().enabledFamilies());
+        return assign(identity,worldSeed,PowerCatalog.get().awakeningFamilies());
     }
-    static PowerFamily assign(UUID identity,long worldSeed,java.util.List<PowerCatalog.Family> families){
+    public static PowerFamily assign(UUID identity,long worldSeed,java.util.List<PowerCatalog.Family> families){
         Objects.requireNonNull(identity, "identity");
+        if(families.isEmpty())throw new IllegalArgumentException("An eligible awakening pool is required");
         long mixed = mix64(worldSeed ^ identity.getMostSignificantBits());
         mixed = mix64(mixed ^ identity.getLeastSignificantBits());
         int total=families.stream().mapToInt(PowerCatalog.Family::weight).sum();

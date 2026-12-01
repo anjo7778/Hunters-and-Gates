@@ -6,6 +6,11 @@ The installed pack follows its verified release pin. A development branch is not
 
 ## Progression and boundaries
 
+Natural awakening temporarily retains Sans, Lightning, Spirit Arsenal and Kinetic
+at their original weights, as requested for 0.4. All 74 kits are registered and
+support explicit assignment/testing. Shared availability, ownership and mastery
+settings remain Phase 2.5 work.
+
 - Rarity changes awakening frequency only. Every family has an Authority, gated by native System ownership and native level 100. This initial milestone uses SLR state and creates no extra XP, skill window or mana pool.
 - NPC starters use native target AI and native cooldowns. The pinned SLR NPC cast paths do not spend player-capability mana. NPCs cannot receive player-only Authorities. Hidden identity-based human potential remains at or below X; expanded society growth remains a separate tracked integration.
 - Copy/Theft borrow one reviewed starter technique temporarily; theft suppresses temporarily. They do not erase another hunter’s permanent skills or copy Authorities. Time, reality and other broad families have bounded combat interpretations, not arbitrary world rewrites.

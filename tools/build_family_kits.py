@@ -141,7 +141,11 @@ def build():
             if 'duration_ticks' in o:o['duration_ticks']=min(400,o['duration_ticks']*2)
         operators.append(ward(8,duration_ticks=160,mode='authority'))
         additions.append({'id':family+'_authority','family':family,'name':'Hunter '+families[family]['name']+' Authority','summary':'God-class expression of '+families[family]['name']+'.','detail':'Player-only evolution earned through native System progression; no separate XP or mana pool.','color':'LIGHT_PURPLE','cost':'APEX','cooldown_ticks':600,'tier':'authority','operators':operators})
-    for f in families.values():f['enabled']=True;f['status']='development_kit'
+    for f in families.values():
+        f['enabled']=True;f['status']='development_kit'
+        # Runtime implementation is separate from automatic acquisition. Keep
+        # the original natural pool until shared world-policy settings land.
+        f['automatic_awakening']=f['id'] in {'sans','lightning','spirit_arsenal','kinetic'}
     catalog['abilities']=existing+additions
     (DATA/'catalog.json').write_text(json.dumps(catalog,indent=2)+'\n',encoding='utf-8',newline='\n')
     visuals=[]

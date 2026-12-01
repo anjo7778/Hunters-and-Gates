@@ -6,8 +6,11 @@ still follows `pack.lock.json`; development definitions are promoted only after
 verification. [Every family and its evidence](FAMILY_STATUS.md) is tracked separately.
 
 The seven original native skill names, ids, saved family ids, slot integration and
-cooldown keys remain stable. Saved families are never rerolled. New awakenings use
-all enabled family weights; rarity changes frequency, never the maximum strength.
+cooldown keys remain stable. Saved families are never rerolled. Natural awakenings retain the original four-family pool and weights. All 74 kits
+remain available for explicit assignment/testing. The separate automatic_awakening
+flag is temporary acquisition eligibility, not a runtime implementation switch;
+shared world-policy settings remain planned. Rarity changes frequency, never the
+maximum strength.
 
 ## Authoring
 

@@ -14,7 +14,9 @@ tournament, expanded society-growth or parkour roadmap.
 
 1. Complete SLR's native Hunter Rank Evaluator assessment. An additional saved
    family is assigned automatically. Native class, rank and existing progress
-   remain intact. New awakenings draw from all enabled family weights; existing
+   remain intact. Natural awakenings temporarily retain Sans, Lightning, Spirit Arsenal and
+   Kinetic with their original weights; all 74 kits are available for explicit
+   assignment/testing while shared availability settings are developed. Existing
    saved families never reroll. Rarity controls frequency, not maximum strength.
 2. Run `/hunterpowers status` for your family, native class/rank, System access,
    combat mode, page, skills, native costs/cooldowns and slots.

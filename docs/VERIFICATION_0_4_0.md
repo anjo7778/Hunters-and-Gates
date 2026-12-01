@@ -1,10 +1,16 @@
 # All-family starter-kit verification — 0.4.0-alpha.1
 
-The complete production implementation passed [hosted run 46584131175](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46584131175)
+The complete family-kit implementation passed [hosted run 46584131175](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46584131175)
 at source `d28585b42c1df881c928b3bbb78ed72a888ed4f0`. The subsequent test-harness
 revision explicitly fixes its camera perspective before captures and waits for
 the actual client scale on scale-changing transformations. Release publication
 still requires all checks for its exact final source, including those assertions.
+
+The subsequent integration with the updated main roadmap separates implemented
+kits from automatic acquisition. Natural draws retain the original four families
+and weights; every other kit remains assignable. An additional unit regression
+checks that boundary. The final-source pipeline must reverify the updated catalog
+hash before publication; the earlier run below remains historical evidence.
 
 | Evidence | Result |
 |---|---|

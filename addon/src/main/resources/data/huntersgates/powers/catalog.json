@@ -12,7 +12,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": true
     },
     {
       "id": "lightning",
@@ -25,7 +26,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": true
     },
     {
       "id": "spirit_arsenal",
@@ -38,7 +40,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": true
     },
     {
       "id": "kinetic",
@@ -51,7 +54,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": true
     },
     {
       "id": "crystal",
@@ -64,7 +68,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "earth",
@@ -77,7 +82,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "fire",
@@ -90,7 +96,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "ice",
@@ -103,7 +110,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "lava",
@@ -116,7 +124,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "nature",
@@ -129,7 +138,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "water",
@@ -142,7 +152,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "weather",
@@ -155,7 +166,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "wind",
@@ -168,7 +180,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "adaptation",
@@ -181,7 +194,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "bloodcraft",
@@ -194,7 +208,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "poison",
@@ -207,7 +222,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "predator",
@@ -220,7 +236,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "regeneration",
@@ -233,7 +250,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "super_speed",
@@ -246,7 +264,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "super_strength",
@@ -259,7 +278,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "ultra_instinct",
@@ -272,7 +292,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "vector_manipulation",
@@ -285,7 +306,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "absorption",
@@ -298,7 +320,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "chakra",
@@ -311,7 +334,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "creation",
@@ -324,7 +348,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "darkness",
@@ -337,7 +362,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "destruction",
@@ -350,7 +376,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "divine_energy",
@@ -363,7 +390,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "ki",
@@ -376,7 +404,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "light",
@@ -389,7 +418,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "nen",
@@ -402,7 +432,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "plasma",
@@ -415,7 +446,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "dimensional_manipulation",
@@ -428,7 +460,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "gravity",
@@ -441,7 +474,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "limitless",
@@ -454,7 +488,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "magnetism",
@@ -467,7 +502,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "portals",
@@ -480,7 +516,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "probability",
@@ -493,7 +530,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "reality",
@@ -506,7 +544,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "telekinesis",
@@ -519,7 +558,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "teleportation",
@@ -532,7 +572,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "time",
@@ -545,7 +586,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "ability_theft",
@@ -558,7 +600,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "copy",
@@ -571,7 +614,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "cursed_energy",
@@ -584,7 +628,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "illusions",
@@ -597,7 +642,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "mind_manipulation",
@@ -610,7 +656,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "necromancy",
@@ -623,7 +670,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "shrine",
@@ -636,7 +684,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "soul_manipulation",
@@ -649,7 +698,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "telepathy",
@@ -662,7 +712,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "beast_summoning",
@@ -675,7 +726,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "gate_of_babylon",
@@ -688,7 +740,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "puppet_master",
@@ -701,7 +754,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "spirit_contract",
@@ -714,7 +768,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "ten_shadows",
@@ -727,7 +782,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "weapon_morphing",
@@ -740,7 +796,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "weapon_projection",
@@ -753,7 +810,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "angel",
@@ -766,7 +824,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "beast_transformation",
@@ -779,7 +838,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "devil",
@@ -792,7 +852,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "dragon",
@@ -805,7 +866,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "elemental_body",
@@ -818,7 +880,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "phoenix",
@@ -831,7 +894,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "saiyan",
@@ -844,7 +908,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "titan",
@@ -857,7 +922,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "barriers",
@@ -870,7 +936,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "healing",
@@ -883,7 +950,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "intangibility",
@@ -896,7 +964,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "nullification",
@@ -909,7 +978,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "purification",
@@ -922,7 +992,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "reflection",
@@ -935,7 +1006,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "reinforcement",
@@ -948,7 +1020,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     },
     {
       "id": "sealing",
@@ -961,7 +1034,8 @@
       "status": "development_kit",
       "player_use": true,
       "npc_use": true,
-      "maximum_strength_determined_by_rarity": false
+      "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false
     }
   ],
   "abilities": [

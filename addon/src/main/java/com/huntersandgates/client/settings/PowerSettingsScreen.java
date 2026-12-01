@@ -135,7 +135,7 @@ public final class PowerSettingsScreen extends Screen {
         ((ChromeButton) categoryButton).dropdown = true;
         categoryButton.active = browsing() && !pending;
         categoryButton.setTooltip(Tooltip.create(Component.literal("Choose a category. Search also matches category names.")));
-        var search = new EditBox(font, x + filterWidth + 4, layout.filterY + 1,
+        var search = new CivicEditBox(font, x + filterWidth + 4, layout.filterY + 1,
                 Math.max(1, inner - 2 * filterWidth - 8), 18, Component.literal("Find family or category"));
         search.setMaxLength(80);
         search.setHint(Component.literal("Search families"));
@@ -237,7 +237,7 @@ public final class PowerSettingsScreen extends Screen {
             optionButtons.clear();
             EditBox search = null;
             if (searchable) {
-                search = new EditBox(font, x + 8, geometry.searchY, panelWidth - 16, 18, Component.literal("Search choices"));
+                search = new CivicEditBox(font, x + 8, geometry.searchY, panelWidth - 16, 18, Component.literal("Search choices"));
                 search.setMaxLength(80);
                 search.setHint(Component.literal("Search choices"));
                 // Vanilla EditBox can notify its responder during cursor/focus
@@ -855,7 +855,7 @@ public final class PowerSettingsScreen extends Screen {
             return self[0];
         }
         EditBox number(String label, int value, IntConsumer change, boolean active) {
-            var field = new EditBox(font, 0, 0, 100, 20, Component.literal(name + " " + label));
+            var field = new CivicEditBox(font, 0, 0, 100, 20, Component.literal(name + " " + label));
             field.setMaxLength(6);
             field.setFilter(text -> text.matches("[0-9]{0,6}") && (text.isEmpty() || Integer.parseInt(text) <= PowerPolicy.MAX_WEIGHT));
             field.setValue(Integer.toString(value));

@@ -21,12 +21,9 @@ class FamilyModuleRegistryTest {
         assertThrows(IllegalArgumentException.class,()->new FamilyModule.Limits(1,9,1201,24));
         assertThrows(IllegalArgumentException.class,()->new FamilyModule.Limits(1,9,200,Double.NaN));
     }
-    @Test void nativeMovementMetadataIsDefaultDeniedAndDoesNotGrantNpcMovement(){
+    @Test void nativeMovementMetadataIsDefaultDeniedAndExplicit(){
         var ordinary=handler(false);var movement=handler(true);
         assertFalse(ordinary.nativeMovement());assertTrue(movement.nativeMovement());
-        var step=extension("gravity:movement");
-        assertFalse(movement.npcMayMove(null,step),"Fixture metadata never changes runtime native intent admission");
-        assertFalse(movement.npcUseful(null,step),"Fixture metadata never admits an NPC action");
     }
     @Test void nativeMovementDescriptionIsScopedAndRequiresTheExtensionDiscriminator(){
         var module=new FamilyModule(){

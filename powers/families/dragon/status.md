@@ -6,6 +6,12 @@ Breath Sweep is registered at Advanced mastery using one leased mouth controller
 
 The production renderer uses the synchronized endpoint and phase for a distinct mouth charge and moving flame stream, with existing licensed Kenney flame art. It references the native Minecraft dragon sound instead of copying it. Existing forms, IDs, skill names and high-mastery signature remain intact. Expert/Master challenge IDs, thresholds and tactics are retained, with actual Breath Sweep outcomes added as another route. Native matrix/client probes and interruption/occlusion/budget cases are being added. Compilation, real native and rendered acceptance are pending for this new technique; full Dragon form/flight, elemental breath choice, Ancient Dragon and family completion remain pending reviewed shared owners.
 
+### FORMS-006 — funded activation and replacement
+
+The lead agrees that admission before the final native spend is not proof of payment. A real world-join callback can consume native MP after the registry precheck, leaving an otherwise valid delayed source unpaid. Receipt observation alone cannot activate it. The required shared boundary is opt-in dormant counted admission, single-use activation after actual native payment, and cleanup on failed spend, exception or revocation. A failed replacement must preserve the preceding paid allocation. Family code must not infer funding from MP snapshots or native deadlines.
+
+Concrete real-registry negatives now cover the competing native spend inside Breath Sweep admission followed by channel ticks (no free hit/capacity), and Sealing replacement admission (no sacrifice of the earlier paid array). These are expected current shared gaps, not passing acceptance claims. The native-commit/funded-admission API remains pending reviewed delivery. Breath Sweep cannot receive full component acceptance until this is resolved and its adapter is registered against that delivered boundary.
+
 Owner: `forms-support`. Stable family ID: `dragon`.
 
 Full-family acceptance: **pending**. Preserved registration, starter or component

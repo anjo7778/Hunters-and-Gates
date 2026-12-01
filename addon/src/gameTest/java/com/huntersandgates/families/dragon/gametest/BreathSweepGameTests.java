@@ -95,4 +95,25 @@ public final class BreathSweepGameTests {
         }finally{targets.forEach(net.minecraft.world.entity.Entity::discard);}
         helper.succeed();
     }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80,batch="dragon_breath")
+    public static void failedPostAdmissionNativeSpendCannotFundDelayedBreathDamage(GameTestHelper helper) {
+        var fixture=dragon(helper);LivingEntity target=null;
+        try(fixture) {
+            target=target(helper,fixture.player,new Vec3(0,0,5));float before=target.getHealth();
+            var pending=new BreathSweepController[1];boolean[] drained={false};
+            Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> drain=event->{
+                if(event.getEntity() instanceof BreathSweepController breath&&breath.ownedBy(fixture.player)){
+                    pending[0]=breath;drained[0]=HunterMana.spend(fixture.player,(int)HunterMana.current(fixture.player));
+                }
+            };
+            NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent.class,drain);
+            try{HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(SWEEP).name());}
+            finally{NeoForge.EVENT_BUS.unregister(drain);}
+            helper.assertTrue(drained[0]&&pending[0]!=null&&HunterMana.current(fixture.player)==0,"The actual world-join callback spends native MP between precheck and final cast payment");
+            for(int tick=0;tick<66&&!pending[0].isRemoved();tick++)pending[0].tick();
+            helper.assertTrue(target.getHealth()==before&&pending[0].confirmedHits()==0&&pending[0].isRemoved()
+                    &&PowerCombat.activeConstructs(fixture.player)==0,"An admitted but unpaid source cannot run a free delayed attack or keep capacity");
+        }finally{PowerCombat.clear(fixture.player);if(target!=null)target.discard();}
+        helper.succeed();
+    }
 }

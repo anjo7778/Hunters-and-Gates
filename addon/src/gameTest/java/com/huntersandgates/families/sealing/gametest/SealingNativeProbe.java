@@ -16,6 +16,8 @@ public final class SealingNativeProbe implements FamilyGameTestProbe {
     }
     public String familyId() { return "sealing"; }
     public boolean supports(PowerCatalog.Ability ability) { return ability.steps().stream().anyMatch(s -> s.text("handler", "").startsWith("sealing:")); }
+    public boolean opposingPlayers(PowerCatalog.Ability ability) { return duel(ability); }
+    public void cleanup(Context context) { var source=duels.remove(context.actor());if(source!=null)source.close(); }
     private boolean duel(PowerCatalog.Ability ability) { return ability.id().equals("sealing_seal_reading") || ability.id().equals("sealing_counter_sigil"); }
     public void beforePreparation(Context context) {
         if (!duel(context.ability())) return;
@@ -44,7 +46,8 @@ public final class SealingNativeProbe implements FamilyGameTestProbe {
         if (!context.ability().id().equals("sealing_counter_sigil")) return;
         var prior = (Before) before;
         context.helper().runAfterDelay(3, () -> {
-            prior.counterObserved = prior.duel.array.isRemoved() && PowerOperations.controlled(prior.duel.source.player, "suppress")
+            if (prior.duel == null || prior.duel.actor.isRemoved()) return;
+            prior.counterObserved = prior.duel.array.isRemoved() && PowerOperations.controlled(prior.duel.caster, "suppress")
                     && context.helper().getLevel().getEntitiesOfClass(SealReadingController.class,
                             context.actor().getBoundingBox().inflate(12), read -> read.ownedBy(context.actor())).isEmpty();
             context.helper().assertTrue(prior.counterObserved, "The finite counter is observed while its real suppression is live");
@@ -64,7 +67,7 @@ public final class SealingNativeProbe implements FamilyGameTestProbe {
                             "The paid native reading observes the exact live opposing array and its real root");
                 } else {
                     context.helper().assertTrue(prior.counterObserved && readings.isEmpty() && source.array.isRemoved()
-                                    && !PowerOperations.controlled(source.source.player, "suppress"),
+                                    && !PowerOperations.controlled(source.caster, "suppress"),
                             "The observed counter consumes the reading, ends that array and expires without leaking suppression");
                 }
                 context.helper().assertTrue(context.target().getHealth() == prior.targetHealth, "Reading and countering invent no damage to satisfy mastery");

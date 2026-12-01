@@ -34,11 +34,15 @@ def verify(evidence,source):
     for name,count in zip(names,(0,1,0)):
         sample=samples[name]
         if (sample.get("valid_handles")!=count or sample.get("block_light")!=0
-                or sample.get("sky_light")!=0 or sample.get("sample_count",0)<=100):
+                or sample.get("sky_light")!=0):
             raise ValueError("Wrong actual handle count or world light state")
-        if any(type(sample.get(c)) not in (int,float) or not math.isfinite(sample[c])
-               or not 0<=sample[c]<=255 for c in ("red","green","blue")):
-            raise ValueError("Invalid wall measurement")
+        for region in ("wall","floor","far_wall"):
+            patch=sample.get(region,{})
+            if type(patch.get("sample_count")) is not int or patch["sample_count"]<=100:
+                raise ValueError("Missing fixed lighting region")
+            if any(type(patch.get(c)) not in (int,float) or not math.isfinite(patch[c])
+                   or not 0<=patch[c]<=255 for c in ("red","green","blue")):
+                raise ValueError("Invalid surface measurement")
         frame=frames[name]
         if frame.get("filename")!=name+".png":raise ValueError("Unexpected capture filename")
         raw=(evidence/(name+".png")).read_bytes()
@@ -52,14 +56,18 @@ def verify(evidence,source):
     if not 0<timestamps[0]<timestamps[1]<timestamps[2]:
         raise ValueError("Lighting frames are not ordered")
     off,on,restored=[samples[n] for n in names]
-    dr,dg,db=(on[c]-off[c] for c in ("red","green","blue"))
-    if dr<3 or dr<dg+2 or dr<db+2:
-        raise ValueError("No independent red wall illumination")
-    if any(abs(restored[c]-off[c])>3 for c in ("red","green","blue")):
-        raise ValueError("Wall illumination did not restore")
+    for region in ("wall","floor","far_wall"):
+        dr,dg,db=(on[region][c]-off[region][c] for c in ("red","green","blue"))
+        if region=="far_wall":
+            if max(abs(dr),abs(dg),abs(db))>3:
+                raise ValueError("Distant negative control changed")
+        elif dr<3 or dr<dg+2 or dr<db+2:
+            raise ValueError("No independent red "+region+" illumination")
+        if any(abs(restored[region][c]-off[region][c])>3 for c in ("red","green","blue")):
+            raise ValueError("Surface illumination did not restore: "+region)
+        print("Native Veil "+region+" response:",dr,dg,db)
     if frames[names[0]]["sha256"]==frames[names[1]]["sha256"]:
         raise ValueError("Light-off and light-on images are identical")
-    print("Native Veil wall response:",dr,dg,db)
     return result
 
 

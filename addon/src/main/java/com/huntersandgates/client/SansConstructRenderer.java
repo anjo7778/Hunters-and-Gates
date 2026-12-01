@@ -1,0 +1,35 @@
+package com.huntersandgates.client;
+
+import com.huntersandgates.entity.PowerConstructEntity;
+import com.mojang.blaze3d.vertex.*;
+import com.mojang.math.Axis;
+import net.minecraft.client.renderer.*;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.resources.ResourceLocation;
+import software.bernie.geckolib.model.GeoModel;
+import software.bernie.geckolib.renderer.GeoEntityRenderer;
+import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
+import software.bernie.geckolib.cache.object.BakedGeoModel;
+
+/** MIT FxUndertale art, animated by the already-pinned GeckoLib; no donor mod or item. */
+public final class SansConstructRenderer extends GeoEntityRenderer<PowerConstructEntity>{
+    private static ResourceLocation resource(String path){return ResourceLocation.fromNamespaceAndPath("huntersgates",path);}
+    public SansConstructRenderer(EntityRendererProvider.Context context){
+        super(context,new GeoModel<>(){
+            private String name(PowerConstructEntity e){return e.kind()==PowerConstructEntity.BLASTER?"gaster_blaster":"bone";}
+            @Override public ResourceLocation getModelResource(PowerConstructEntity e){return resource("geo/sans/"+name(e)+".geo.json");}
+            @Override public ResourceLocation getTextureResource(PowerConstructEntity e){return resource("textures/entity/sans/"+name(e)+".png");}
+            @Override public ResourceLocation getAnimationResource(PowerConstructEntity e){return resource("animations/sans/"+name(e)+".animation.json");}
+        });
+        addRenderLayer(new GeoRenderLayer<>(this){
+            @Override public void render(PoseStack pose,PowerConstructEntity e,BakedGeoModel model,RenderType type,MultiBufferSource buffers,VertexConsumer vertices,float partial,int light,int overlay){
+                if(e.kind()!=PowerConstructEntity.BLASTER)return;
+                RenderType eyes=RenderType.eyes(resource("textures/entity/sans/gaster_blaster_eyes.png"));
+                getRenderer().reRender(model,pose,buffers,e,eyes,buffers.getBuffer(eyes),partial,15728880,overlay,-1);
+            }
+        });
+    }
+    @Override protected void applyRotations(PowerConstructEntity e,PoseStack pose,float age,float yaw,float partial){
+        pose.mulPose(Axis.YP.rotationDegrees(180-e.getYRot()));pose.mulPose(Axis.XP.rotationDegrees(e.getXRot()));
+    }
+}

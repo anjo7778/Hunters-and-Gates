@@ -1,18 +1,21 @@
 package com.huntersandgates.power;
 
-import java.util.Optional;
+import com.huntersandgates.platform.PowerCatalog;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 /** Stable identifiers for the additional awakening families, independent of native hunter class. */
-public enum PowerFamily {
-    SANS("sans", "Sans"),
-    LIGHTNING("lightning", "Lightning"),
-    SPIRIT_ARSENAL("spirit_arsenal", "Spirit Arsenal"),
-    KINETIC("kinetic", "Kinetic Absorption");
+public final class PowerFamily {
+    private static final Map<String,PowerFamily> INTERNED=new ConcurrentHashMap<>();
+    public static final PowerFamily SANS=intern("sans","Sans");
+    public static final PowerFamily LIGHTNING=intern("lightning","Lightning");
+    public static final PowerFamily SPIRIT_ARSENAL=intern("spirit_arsenal","Spirit Arsenal");
+    public static final PowerFamily KINETIC=intern("kinetic","Kinetic Absorption");
 
     private final String id;
     private final String displayName;
 
-    PowerFamily(String id, String displayName) {
+    private PowerFamily(String id, String displayName) {
         this.id = id;
         this.displayName = displayName;
     }
@@ -27,11 +30,11 @@ public enum PowerFamily {
 
     /** Unknown saved identifiers are not silently converted into another family. */
     public static Optional<PowerFamily> fromId(String id) {
-        for (PowerFamily family : values()) {
-            if (family.id.equals(id)) {
-                return Optional.of(family);
-            }
-        }
-        return Optional.empty();
+        var definition=PowerCatalog.get().families().get(id);
+        return definition==null||!definition.enabled()?Optional.empty():Optional.of(intern(definition.id(),definition.name()));
     }
+    private static PowerFamily intern(String id,String name) {return INTERNED.computeIfAbsent(id,key->new PowerFamily(key,name));}
+    public static PowerFamily[] values() {return PowerCatalog.get().enabledFamilies().stream().map(f->intern(f.id(),f.name())).toArray(PowerFamily[]::new);}
+    @Override public boolean equals(Object value) {return value instanceof PowerFamily other&&id.equals(other.id);}
+    @Override public int hashCode() {return id.hashCode();}
 }

@@ -1,3 +1,9 @@
 * text=auto eol=lf
 # Configurations are hash-pinned byte-for-byte, including their original line endings.
 overrides/** -text whitespace=cr-at-eol
+# Licensed imports are hash-pinned bytes too. Do not rewrite donor JSON/notices
+# when checking out on a different operating system.
+addon/src/main/resources/assets/** -text whitespace=cr-at-eol,-blank-at-eol
+addon/src/main/resources/META-INF/licenses/** -text whitespace=cr-at-eol,-blank-at-eol
+asset-library/sources/** -text whitespace=cr-at-eol,-blank-at-eol
+asset-library/licenses/** -text whitespace=cr-at-eol,-blank-at-eol

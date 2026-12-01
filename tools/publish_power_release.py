@@ -71,7 +71,7 @@ def inspect_jar(data: bytes, version: str) -> None:
             for entry in entries:
                 name = entry.filename
                 path = PurePosixPath(name.rstrip("/"))
-                if (not name or "\\" in name or ":" in name or path.is_absolute()
+                if (not name or "\\" in entry.orig_filename or ":" in name or path.is_absolute()
                         or any(part in {"", ".", ".."} for part in name.rstrip("/").split("/"))
                         or name.lower() in seen or ((entry.external_attr >> 16) & 0o170000) == 0o120000):
                     raise ReleaseError("Unsafe or duplicate addon archive entry.")
@@ -84,7 +84,7 @@ def inspect_jar(data: bytes, version: str) -> None:
                     header = jar.read(name)[:8]
                     if len(header) != 8 or header[:4] != b"\xca\xfe\xba\xbe" or int.from_bytes(header[6:8], "big") != 65:
                         raise ReleaseError("Expected Java 21 addon bytecode.")
-                elif name not in {"META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta"}:
+                elif name not in {"META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta", "META-INF/licenses/FxUndertale-MIT.txt", "META-INF/licenses/Kenney-CC0.txt", "META-INF/licenses/Quaternius-CC0.txt"}:
                     if not name.startswith(("assets/huntersgates/", "data/huntersgates/")) or name.lower().endswith(".jar"):
                         raise ReleaseError("Production JAR contains an unexpected bundled file.")
             if "com/huntersandgates/huntersgates.class" not in seen:
@@ -121,6 +121,9 @@ def package(root: Path, output: Path, source_sha: str) -> dict:
     filename = f"{MOD_ID}-{version}.jar"
     data = (root / "addon/build/libs" / filename).read_bytes()
     inspect_jar(data, version)
+    if (root / "asset-library/manifest.json").is_file():
+        from verify_asset_library import verify
+        verify(root, io.BytesIO(data))
     record = {"schema": 1, "repository": REPOSITORY, "source_sha": source_sha,
               "version": version, "tag": "huntersgates-v" + version, "filename": filename,
               "size": len(data), "sha256": digest(data),
@@ -129,7 +132,7 @@ def package(root: Path, output: Path, source_sha: str) -> dict:
         raise ReleaseError("Packaging destination must be empty; stale artifacts are not reused.")
     output.mkdir(parents=True, exist_ok=True)
     (output / filename).write_bytes(data)
-    (output / CHECKSUMS).write_text(f"{record['sha256']}  {filename}\n", encoding="ascii")
+    (output / CHECKSUMS).write_text(f"{record['sha256']}  {filename}\n", encoding="ascii", newline="\n")
     (output / RECEIPT).write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     return record
 
@@ -202,6 +205,7 @@ def release_body(record: dict) -> str:
             "Publication also requires the rendered singleplayer client job to pass on this source. "
             "Its separate artifact records native keybinding/network checks and framebuffer captures. "
             "Physical combat input and visual polish remain separate playtests.\n\n"
+            "Licensed visual asset notices are included in META-INF/licenses; the repository asset library records provenance.\n\n"
             "This download contains only the Hunters & Gates addon. Its third-party dependencies are separate downloads.")
 
 

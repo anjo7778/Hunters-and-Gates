@@ -3,6 +3,17 @@
   "minecraft": "1.21.1",
   "mods": [
     {
+      "name": "Weapons of Miracles",
+      "projectID": 918614,
+      "fileID": 8829395,
+      "filename": "WeaponsOfMiracles-2.0.178.jar",
+      "url": "https://edge.forgecdn.net/files/8829/395/WeaponsOfMiracles-2.0.178.jar",
+      "sha256": "0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc",
+      "size": 20941584,
+      "side": "both",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/weapons-of-miracles-epicfight/files/8829395"
+    },
+    {
       "name": "Epic Fight",
       "projectID": 405076,
       "fileID": 8175609,

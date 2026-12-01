@@ -2,6 +2,7 @@ package com.huntersandgates.power;
 
 import java.util.Objects;
 import java.util.UUID;
+import com.huntersandgates.platform.PowerCatalog;
 
 /**
  * First-assignment rules only. The caller must persist the assigned identifier and use the saved
@@ -22,17 +23,14 @@ public final class AwakeningRules {
         Objects.requireNonNull(identity, "identity");
         long mixed = mix64(worldSeed ^ identity.getMostSignificantBits());
         mixed = mix64(mixed ^ identity.getLeastSignificantBits());
-        int ticket = (int) Long.remainderUnsigned(mixed, 12);
-        if (ticket < 1) {
-            return PowerFamily.SANS;
+        var families=PowerCatalog.get().enabledFamilies();
+        int total=families.stream().mapToInt(PowerCatalog.Family::weight).sum();
+        int ticket=(int)Long.remainderUnsigned(mixed,total);
+        for(var family:families){
+            if(ticket<family.weight())return PowerFamily.fromId(family.id()).orElseThrow();
+            ticket-=family.weight();
         }
-        if (ticket < 5) {
-            return PowerFamily.LIGHTNING;
-        }
-        if (ticket < 8) {
-            return PowerFamily.SPIRIT_ARSENAL;
-        }
-        return PowerFamily.KINETIC;
+        throw new IllegalStateException("Invalid awakening distribution");
     }
 
     // Fixed SplitMix64 finalizer: stable across JDK versions and server restarts.

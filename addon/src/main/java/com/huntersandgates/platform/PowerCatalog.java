@@ -1,0 +1,85 @@
+package com.huntersandgates.platform;
+
+import com.google.gson.*;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import java.util.regex.Pattern;
+
+/** Immutable bounded definitions. Family ids and effect compositions are data rather than enums. */
+public final class PowerCatalog {
+    public enum Operator { PROJECTILE,BEAM,SUMMON,BARRIER,TRANSFORMATION,TELEPORT,DOMAIN,AURA,BUFF,DEBUFF,AUTOMATIC_DEFENSE,AREA_ATTACK,CHAIN,FORMATION,KINETIC_RELEASE }
+    public record Family(String id,String name,String category,int weight,boolean enabled,String authority) {}
+    public record Step(Operator type,Map<String,JsonElement> parameters) {
+        public double number(String key,double fallback) {var v=parameters.get(key);return v==null?fallback:v.getAsDouble();}
+        public int integer(String key,int fallback) {return (int)number(key,fallback);}
+        public String text(String key,String fallback) {var v=parameters.get(key);return v==null?fallback:v.getAsString();}
+    }
+    public record Ability(String id,String family,String name,String summary,String detail,String color,String cost,int cooldown,List<Step> steps) {}
+    public record Snapshot(Map<String,Family> families,Map<String,Ability> abilities) {
+        public List<Family> enabledFamilies() {return families.values().stream().filter(Family::enabled).toList();}
+    }
+    private static final Pattern ID=Pattern.compile("[a-z][a-z0-9_]{0,79}");
+    private static final Set<String> NUMBERS=Set.of("count","damage","speed","spread","lifetime","range","charge_ticks","duration_ticks","movement_speed","attack_damage","jumps","jump_range","falloff","interval_ticks","target_limit","damage_per_energy","radius","amplifier","capacity","pulse_ticks","health","reflection","heal","knockback");
+    private static final Snapshot BUNDLED=load();
+    private PowerCatalog() {}
+    public static Snapshot get() {return BUNDLED;}
+    private static Snapshot load() {
+        try(var stream=PowerCatalog.class.getResourceAsStream("/data/huntersgates/powers/catalog.json")) {
+            if(stream==null)throw new IllegalStateException("Missing power catalog");
+            return parse(JsonParser.parseReader(new InputStreamReader(stream,StandardCharsets.UTF_8)).getAsJsonObject());
+        }catch(java.io.IOException e){throw new IllegalStateException("Cannot load power catalog",e);}
+    }
+    public static Snapshot parse(JsonObject root) {
+        if(root.get("schema").getAsInt()!=1)throw new IllegalArgumentException("Unknown power schema");
+        Map<String,Family> families=new LinkedHashMap<>();Map<String,Ability> abilities=new LinkedHashMap<>();Set<String> names=new HashSet<>();
+        JsonArray fs=root.getAsJsonArray("families"),as=root.getAsJsonArray("abilities");
+        if(fs.isEmpty()||fs.size()>256||as.size()>2048)throw new IllegalArgumentException("Catalog exceeds bounded capacity");
+        for(JsonElement e:fs){
+            JsonObject f=e.getAsJsonObject();String id=id(f,"id");int weight=f.get("awakening_weight").getAsInt();
+            if(weight<1||weight>100000||!f.get("authority_eligible").getAsBoolean()||f.get("maximum_strength_determined_by_rarity").getAsBoolean())throw new IllegalArgumentException("Rarity is frequency, never a strength ceiling");
+            Family def=new Family(id,text(f,"name",100),id(f,"category"),weight,f.get("enabled").getAsBoolean(),id(f,"authority"));
+            if(families.putIfAbsent(id,def)!=null)throw new IllegalArgumentException("Duplicate family "+id);
+        }
+        for(JsonElement e:as){
+            JsonObject a=e.getAsJsonObject();String id=id(a,"id"),family=id(a,"family");
+            if(!families.containsKey(family))throw new IllegalArgumentException("Missing family "+family);
+            String name=text(a,"name",100);if(!names.add(name))throw new IllegalArgumentException("Duplicate native skill name");
+            String cost=text(a,"cost",16);if(!Set.of("NOMINAL","LOW","MEDIUM","HIGH","APEX").contains(cost))throw new IllegalArgumentException("Unknown native mana band");
+            if(!Set.of("BLACK","DARK_BLUE","DARK_GREEN","DARK_AQUA","DARK_RED","DARK_PURPLE","GOLD","GRAY","DARK_GRAY","BLUE","GREEN","AQUA","RED","LIGHT_PURPLE","YELLOW","WHITE").contains(text(a,"color",24)))throw new IllegalArgumentException("Unknown native text color");
+            int cooldown=a.get("cooldown_ticks").getAsInt();if(cooldown<1||cooldown>72000)throw new IllegalArgumentException("Invalid cooldown");
+            List<Step> steps=new ArrayList<>();JsonArray ops=a.getAsJsonArray("operators");
+            if(ops.isEmpty()||ops.size()>8)throw new IllegalArgumentException("Invalid composition size");
+            for(JsonElement op:ops){
+                JsonObject o=op.getAsJsonObject();Operator type=Operator.valueOf(text(o,"type",40).toUpperCase(Locale.ROOT));Map<String,JsonElement> params=new LinkedHashMap<>();
+                for(var param:o.entrySet())if(!param.getKey().equals("type")){
+                    JsonElement value=param.getValue();if(!value.isJsonPrimitive())throw new IllegalArgumentException("Nested/executable parameters are unsupported");
+                    if(NUMBERS.contains(param.getKey())){
+                        double n=value.getAsDouble();if(!Double.isFinite(n)||n<0||n>72000)throw new IllegalArgumentException("Invalid bounded parameter");
+                        if(Set.of("range","radius").contains(param.getKey())&&n>64)throw new IllegalArgumentException("Range exceeds loaded-area budget");
+                        if(Set.of("count","jumps","target_limit").contains(param.getKey())&&(n<1||n>16||n!=Math.rint(n)))throw new IllegalArgumentException("Invalid effect count");
+                        if(param.getKey().equals("speed")&&(n<=0||n>4))throw new IllegalArgumentException("Invalid speed");
+                        if(Set.of("lifetime","duration_ticks","charge_ticks","interval_ticks","pulse_ticks").contains(param.getKey())&&(n<1||n>1200||n!=Math.rint(n)))throw new IllegalArgumentException("Invalid bounded lifetime");
+                        if(Set.of("movement_speed","attack_damage","damage_per_energy").contains(param.getKey())&&n>4)throw new IllegalArgumentException("Attribute multiplier exceeds budget");
+                        if(Set.of("falloff","reflection").contains(param.getKey())&&n>1)throw new IllegalArgumentException("Invalid ratio");
+                        if(Set.of("damage","capacity","health").contains(param.getKey())&&n>1024)throw new IllegalArgumentException("Damage/health exceeds budget");
+                        if(param.getKey().equals("heal")&&n>8)throw new IllegalArgumentException("Healing exceeds pulse budget");
+                        if(param.getKey().equals("amplifier")&&(n>4||n!=Math.rint(n)))throw new IllegalArgumentException("Invalid effect amplifier");
+                    }else if(!Set.of("visual","entity","effect","attribute","target").contains(param.getKey()))throw new IllegalArgumentException("Unknown parameter "+param.getKey());
+                    params.put(param.getKey(),value.deepCopy());
+                }
+                steps.add(new Step(type,Collections.unmodifiableMap(params)));
+            }
+            Ability def=new Ability(id,family,name,text(a,"summary",300),text(a,"detail",600),text(a,"color",24),cost,cooldown,List.copyOf(steps));
+            if(abilities.putIfAbsent(id,def)!=null)throw new IllegalArgumentException("Duplicate ability "+id);
+        }
+        if(families.values().stream().noneMatch(Family::enabled))throw new IllegalArgumentException("No enabled awakening families");
+        for(Family f:families.values())if(f.enabled()&&abilities.values().stream().noneMatch(a->a.family().equals(f.id())))throw new IllegalArgumentException("Enabled family has no abilities: "+f.id());
+        return new Snapshot(Collections.unmodifiableMap(families),Collections.unmodifiableMap(abilities));
+    }
+    private static String id(JsonObject o,String key){String v=text(o,key,80);if(!ID.matcher(v).matches())throw new IllegalArgumentException("Invalid stable id");return v;}
+    private static String text(JsonObject o,String key,int max){
+        if(!o.has(key)||!o.get(key).isJsonPrimitive())throw new IllegalArgumentException("Missing field "+key);
+        String value=o.get(key).getAsString();if(value.isBlank()||value.length()>max)throw new IllegalArgumentException("Invalid field "+key);return value;
+    }
+}

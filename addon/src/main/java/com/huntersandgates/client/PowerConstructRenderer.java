@@ -6,29 +6,37 @@ import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.ItemRenderer;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemDisplayContext;
 
-/** Reuses vanilla models; custom skull art can replace this without touching player animation. */
+/** Licensed standalone meshes and animated constructs, independent of player animation. */
 public final class PowerConstructRenderer extends EntityRenderer<PowerConstructEntity> {
-    private final ItemRenderer items;
+    private final SansConstructRenderer sans;
     public PowerConstructRenderer(EntityRendererProvider.Context context) {
         super(context);
-        items = context.getItemRenderer();
+        sans=new SansConstructRenderer(context);
     }
     @Override public void render(PowerConstructEntity entity, float yaw, float partialTick,
                                  PoseStack pose, MultiBufferSource buffers, int packedLight) {
+        if(entity.kind()!=PowerConstructEntity.SWORD){
+            pose.pushPose();
+            if(entity.kind()==PowerConstructEntity.BLASTER){
+                // Fx's mouth locator is 6.5 model pixels above its origin.
+                // Keep that mouth on the authoritative beam ray, at a readable scale.
+                pose.translate(0,-6.5/16*.6,0);
+                pose.scale(.6f,.6f,.6f);
+            }
+            sans.render(entity,yaw,partialTick,pose,buffers,15728880);
+            pose.popPose();
+            if(entity.kind()==PowerConstructEntity.BLASTER&&entity.beamLength()>0)
+                PowerGeometry.beam(pose,buffers,net.minecraft.world.phys.Vec3.ZERO,entity.visualDirection().scale(entity.beamLength()),.09,0x75eaff,.9f);
+            return;
+        }
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(180 - entity.getYRot()));
+        pose.mulPose(Axis.YP.rotationDegrees(entity.getYRot()));
         pose.mulPose(Axis.XP.rotationDegrees(entity.getXRot()));
-        float scale = entity.kind() == PowerConstructEntity.BLASTER ? 1.6f : .85f;
-        pose.scale(scale, scale, scale);
-        if (entity.kind() != PowerConstructEntity.BLASTER) pose.mulPose(Axis.ZP.rotationDegrees(-45));
-        items.renderStatic(entity.visualItem(), ItemDisplayContext.FIXED, 15728880,
-                OverlayTexture.NO_OVERLAY, pose, buffers, entity.level(), entity.getId());
+        PowerMeshRenderer.render(entity.getId(),pose,buffers);
+        if(!entity.flying())PowerGeometry.ring(pose,buffers,.3,0,0xb88aff,.45f,0,Math.PI*2);
         pose.popPose();
         super.render(entity, yaw, partialTick, pose, buffers, packedLight);
     }

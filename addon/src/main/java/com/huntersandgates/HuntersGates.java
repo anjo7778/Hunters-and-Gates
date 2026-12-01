@@ -24,12 +24,15 @@ public final class HuntersGates {
         PowerProfiles.ATTACHMENTS.register(modBus);
         AppearanceProfiles.ATTACHMENTS.register(modBus);
         PowerEntities.TYPES.register(modBus);
+        com.huntersandgates.entity.PowerSounds.SOUNDS.register(modBus);
         modBus.addListener(AppearanceNetwork::register);
         modBus.addListener(this::commonSetup);
         NeoForge.EVENT_BUS.register(PowerProfiles.class);
         NeoForge.EVENT_BUS.register(PowerCombat.class);
         NeoForge.EVENT_BUS.register(PowerCommands.class);
         NeoForge.EVENT_BUS.register(AppearanceCommands.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.platform.PowerRuntime.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.platform.NpcPowerProfiles.class);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

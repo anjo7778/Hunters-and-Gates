@@ -94,6 +94,14 @@ jobs:
       - name: Collect bounded scrubbed client diagnostics
         if: always()
         run: python tools/verify_city_terrain_audit.py --expected-seed ${{ matrix.seed }} --collect-only
+      - name: Summarize retained generation failures without granting acceptance
+        if: always()
+        run: |
+          if test -f addon/build/city-audit-world/city-audit-evidence/result.json; then
+            python tools/summarize_city_generation_failures.py \
+              addon/build/city-audit-world/city-audit-evidence/result.json \
+              --output addon/build/city-audit-world/city-audit-evidence/generation-diagnostics.json
+          fi
       - name: Upload independent-world evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

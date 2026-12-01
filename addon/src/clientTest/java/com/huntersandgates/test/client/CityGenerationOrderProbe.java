@@ -75,6 +75,8 @@ final class CityGenerationOrderProbe {
     private final Map<Block, Identity> blockIds = new IdentityHashMap<>();
     private ILostCityInformation nativeInformation;
     private IDimensionInfo nativeProvider;
+    private CityAuditNativeGenerationRecorder nativeGenerationRecorder;
+    private CityFeatureWriteTrace featureWriteTrace;
     private int scanIndex;
     private int peakTickets;
     private boolean coldVerified;
@@ -151,6 +153,8 @@ final class CityGenerationOrderProbe {
         Map<Long, Target> lookup = new LinkedHashMap<>();
         for (var target : targets) check(lookup.put(target.key(), target) == null, "Overlapping regional comparison manifests");
         watched = Map.copyOf(lookup);
+        nativeGenerationRecorder = CityAuditNativeGenerationRecorder.bind(candidate, watched.keySet());
+        featureWriteTrace = CityFeatureWriteTrace.bind(candidate, watched.keySet());
         // Publish level last: generation callbacks may run on worldgen threads.
         level = candidate;
         publish();
@@ -247,14 +251,16 @@ final class CityGenerationOrderProbe {
         check(chunk != null, "Retained target unloaded; the scan must not issue a hidden chunk request");
         var generation = observations.get(target.key());
         NativeMetadata info = readNativeMetadata(target, generation);
-        check(generation != null && generation.kind().equals(info.nativeCity() ? "city" : "outside"),
-                "Native generated-event kind and final chunk metadata disagree at " + target.coordinateKey());
-        check(WorldCityServer.cityFactor(level, target.x(), target.z()) == 1, "Scanned target escaped the admitted plan");
-        if (info.nativeCity()) check(info.ruin() == -1 && info.explosions() == 0, "Modern city contains native ruin/explosion decay");
+        // Preserve actual blocks even when event/metadata consistency fails at this target.
         Snapshot sample = scan(chunk, target, info.nativeCity(), info.buildingType(), info.ground(), info.floors(),
                 info.ruin(), info.explosions());
         snapshots.put(target.key(), sample);
         publish();
+        check(generation != null && generation.kind().equals(info.nativeCity() ? "city" : "outside"),
+                "Native generated-event kind and final chunk metadata disagree at " + target.coordinateKey());
+        check(WorldCityServer.cityFactor(level, target.x(), target.z()) == 1, "Scanned target escaped the admitted plan");
+        if (info.nativeCity()) check(info.ruin() == -1 && info.explosions() == 0, "Modern city contains native ruin/explosion decay");
+        nativeGenerationRecorder.requireCompleteTarget(target.key());
         return scanIndex == MANIFEST_SIZE;
     }
 
@@ -290,6 +296,7 @@ final class CityGenerationOrderProbe {
             diagnostic.put("before_read_is_actual_level", before == level);
             check(before == level, "Native metadata read did not bind the actual ServerLevel before getChunkInfo");
             var info = rebound.getChunkInfo(target.x(), target.z());
+            diagnostic.put("generation_call", nativeGenerationRecorder.compareReadback(target.key(), info));
             var after = provider.getWorld();
             diagnostic.put("after_read_world_class", after == null ? "null" : after.getClass().getName());
             diagnostic.put("after_read_is_actual_level", after == level);
@@ -333,6 +340,9 @@ final class CityGenerationOrderProbe {
         check(featurePipeline.equals(featurePipelineAtFinish), "Public biome/feature index inputs changed during the city audit");
         check(requested.size() == MANIFEST_SIZE && snapshots.size() == MANIFEST_SIZE, "Comparison manifest was not completely generated and scanned");
         check(metadataReadback.keySet().equals(watched.keySet()), "Native metadata readback does not cover the exact target manifest");
+        nativeGenerationRecorder.requireComplete();
+        check(((Number) featureWriteTrace.evidence().get("error_count")).longValue() == 0,
+                "The bounded feature-write observer recorded errors");
         check(observations.keySet().equals(watched.keySet()) && duplicates.get() == 0, "Actual native generation set differs from the exact watched manifest");
         var expectedOrder = new ArrayList<>(selectedSiteIds);
         if (label.equals("reverse")) Collections.reverse(expectedOrder);
@@ -370,10 +380,17 @@ final class CityGenerationOrderProbe {
     }
 
     void releaseTickets() {
-        if (level == null) return;
+        if (level == null) {
+            if (nativeGenerationRecorder != null) nativeGenerationRecorder.stop();
+            if (featureWriteTrace != null) featureWriteTrace.stop();
+            publish();
+            return;
+        }
         check(level.getServer().isSameThread(), "Fixture tickets must be released on their server thread");
         for (ChunkPos position : retained) level.getChunkSource().removeRegionTicket(RETAIN, position, 0, position);
         retained.clear();
+        if (nativeGenerationRecorder != null) nativeGenerationRecorder.stop();
+        if (featureWriteTrace != null) featureWriteTrace.stop();
         publish();
     }
 
@@ -386,7 +403,11 @@ final class CityGenerationOrderProbe {
 
     Map<String, Object> evidence() { return published; }
     int requestCount() { return ((Number) published.getOrDefault("explicit_full_requests", 0)).intValue(); }
-    void abort() { aborted = true; }
+    void abort() {
+        aborted = true;
+        if (nativeGenerationRecorder != null) nativeGenerationRecorder.stop();
+        if (featureWriteTrace != null) featureWriteTrace.stop();
+    }
 
     static Map<String, Object> compare(CityGenerationOrderProbe first, CityGenerationOrderProbe second) {
         check(first.scanned && second.scanned && first.stopped, "Both complete independent-world scans are required");
@@ -524,6 +545,8 @@ final class CityGenerationOrderProbe {
         data.put("feature_pipeline", featurePipeline);
         data.put("feature_pipeline_at_finish", featurePipelineAtFinish);
         data.put("feature_pipeline_sha256_at_finish", featurePipelineAtFinish.getOrDefault("sha256", ""));
+        data.put("native_generation_calls", nativeGenerationRecorder == null ? Map.of() : nativeGenerationRecorder.evidence());
+        data.put("feature_write_trace", featureWriteTrace == null ? Map.of() : featureWriteTrace.evidence());
         data.put("profile", profile == null ? "" : profile);
         data.put("geometry_fingerprint", plan == null ? "" : plan.fingerprint()); data.put("survey", survey);
         data.put("saved_geometry", plan == null ? List.of() : plan.sites().stream().map(site -> Map.of(

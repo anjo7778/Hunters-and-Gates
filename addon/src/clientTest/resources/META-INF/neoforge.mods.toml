@@ -11,6 +11,9 @@ description='''Development-only client verification. Excluded from the productio
 [[mixins]]
 config="huntersgates.client_test.society.mixins.json"
 
+[[mixins]]
+config="huntersgates.client_test.city.mixins.json"
+
 [[dependencies.huntersgates_client_test]]
 modId="huntersgates"
 type="required"

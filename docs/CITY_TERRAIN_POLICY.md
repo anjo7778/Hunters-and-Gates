@@ -245,6 +245,69 @@ reconstruct unavailable structure decisions. The event, physical-block and exact
 cross-world comparisons remain unchanged. Reproduction on the same seed is
 required before treating the query correction as resolving its earlier failure.
 
+### Reproduction after rebinding and bounded call-site diagnostics
+
+[Run 46690986702](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46690986702)
+tested merge `b5b7de19095e3b8e42444b4f6a8d364c4dedc988` for head
+`50e4cf84f50404410f9dd4b4db0b470658949473`. The build, ordinary rendered client,
+seed-9 rendered city/save-rejoin fixture and city-disabled control jobs completed
+successfully. Both strict independent-city jobs still failed. The control job's
+success means that its diagnostic evidence was captured, not that its blocks
+matched.
+
+Seed 23 again stopped at forward scan 68, coordinate `(1,-167)`, after all 98
+ordered requests. Its retained diagnostic now proves that the same information
+and provider objects were reacquired and that the actual `ServerLevel` remained
+bound throughout metadata extraction. The recorded native event says city while
+the final native query says non-city. A stale fallback world alone therefore
+does not explain this reproduction. The existing record does not identify the
+exact `BuildingInfo` object originally used for generation, so it cannot yet
+distinguish a changed cached object from a different planning result.
+
+Seed 3 again completed both worlds. Its report contains a specific building
+material lead: `library10` at `(-166,-7)` has 46 fewer above-ground light gray
+terracotta blocks and 46 more rooted-dirt blocks in reverse order. `building8`
+at `(-172,-4)` has five fewer light blue glass panes and seven more red mushroom
+blocks. The recorded pipeline runs Lost Cities in decoration step 0 and rooted
+azalea in step 9. Pinned vanilla root placement can replace tagged terracotta;
+large mushroom caps can replace nonsolid-rendering blocks. These count changes
+and source paths suggest later vegetation writes, but they are not yet a
+successful-write trace proving the writer of each changed block.
+
+The audit now includes two strictly test-only observers, enabled only by its
+explicit `cityAudit` run flag and the exact reviewed Lost Cities version:
+
+- The native observer wraps the single original `getBuildingInfo` call in native
+  generation, returns that same object unchanged, and records its immutable
+  fields. It retains at most 98 references for direct `==` comparison with later
+  queries. It never makes a second planner query. Existing 3x3 structure
+  references are read with `create=false`, bounded to 32 structure types per
+  chunk and 128 start coordinates per type, with explicit truncation errors.
+- The feature observer wraps the original `ChunkAccess.setBlockState` invocation
+  inside `WorldGenRegion.setBlock`. After that write returns, it records actual
+  changes over manufactured-looking block IDs in the fixed 98 target chunks,
+  including the active feature identity and generating-region center. It keeps
+  512 individual samples and 256 aggregate transitions, with omitted-write
+  accounting. It makes no additional block read or chunk request. It does not
+  observe direct section writes such as vanilla ore placement, and it does not
+  infer that every matching source block came from a city.
+
+The original calls execute exactly once. Diagnostic errors are collected rather
+than thrown into generation; validation rejects incomplete native observations
+and observer errors afterward. Instrumentation can affect thread timing, so a
+traced run is not evidence of every scheduler order. Object identity hashes are
+labels only; object sameness is recorded from retained references. All observers
+are excluded from the production addon JAR and disabled in the ordinary client
+and rendered-city fixtures.
+
+A failing event/metadata assertion now retains its full-height block snapshot
+before throwing. The assertion itself, physical building/street requirements,
+98-chunk manifest, opposite discovery orders, exact full-height equality and
+196-request budget remain intact. `tools/summarize_city_generation_failures.py`
+summarizes retained reports without granting city acceptance; CI uploads that
+summary alongside the original report and screenshots. Missing reverse worlds,
+partial scans and omitted diagnostic samples remain explicit.
+
 Nine sampled points can miss narrow rivers, ridges and caves. Raw-noise cut/fill
 estimates do not measure actual earthwork volumes. Complete foundation support,
 shorelines, slopes, native structure conflicts and adjacent terrain smoothing

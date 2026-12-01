@@ -9,6 +9,7 @@ on:
       - 'tools/fetch_addon_dependencies.py'
       - 'tools/verify_city_smoke.py'
       - 'tools/verify_city_terrain_audit.py'
+      - 'tools/summarize_city_generation_failures.py'
       - 'tools/city_terrain_evidence.py'
       - '.github/workflows/city-client.yml'
       - 'tools/collect_addon_results.py'

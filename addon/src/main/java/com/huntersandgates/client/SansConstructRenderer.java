@@ -47,7 +47,18 @@ public final class SansConstructRenderer extends GeoEntityRenderer<PowerConstruc
         var channel=e.kind()==PowerConstructEntity.BLASTER?SansAppearance.Channel.SKULL:SansAppearance.Channel.BONE;
         return new Color(e.visualAppearance().opaqueArgb(channel));
     }
-    @Override protected void applyRotations(PowerConstructEntity e,PoseStack pose,float age,float yaw,float partial){
-        pose.mulPose(Axis.YP.rotationDegrees(180-e.getYRot()));pose.mulPose(Axis.XP.rotationDegrees(e.getXRot()));
+    @Override protected void applyRotations(PowerConstructEntity e,PoseStack pose,float age,float yaw,float partial,float nativeScale){
+        if(e.kind()==PowerConstructEntity.BLASTER){
+            // Entity.face uses atan2(+x,z), unlike Minecraft body yaw. Rotate
+            // the skull's -Z muzzle from the exact synchronized beam ray.
+            var direction=e.visualDirection();
+            var rotation=com.huntersandgates.families.sans.SansAim.rotation(direction.x,direction.y,direction.z);
+            var before=SansAimAudit.before(pose);
+            pose.mulPose(Axis.YP.rotationDegrees(rotation.yawDegrees()));
+            pose.mulPose(Axis.XP.rotationDegrees(rotation.pitchDegrees()));
+            SansAimAudit.drawn(e,pose,before);
+        }else{
+            super.applyRotations(e,pose,age,yaw,partial,nativeScale);
+        }
     }
 }

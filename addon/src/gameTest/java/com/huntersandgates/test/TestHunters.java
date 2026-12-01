@@ -23,15 +23,19 @@ import net.solocraft.network.SololevelingModVariables;
  * mock hardcodes creative mode (which makes native casts free).
  */
 final class TestHunters implements AutoCloseable {
+    private static int opposingNames;
     final ServerPlayer player;
     private final EmbeddedChannel channel;
     private final Connection transport;
     private final CommonListenerCookie loginCookie;
+    private final boolean opposingLogin;
     private boolean observing;
 
-    private TestHunters(GameTestHelper helper) {
+    private TestHunters(GameTestHelper helper) {this(helper,false);}
+    private TestHunters(GameTestHelper helper,boolean opposing) {
+        opposingLogin=opposing;
         var level = helper.getLevel();
-        var profile = new GameProfile(UUID.randomUUID(), "HG_Test");
+        var profile = new GameProfile(UUID.randomUUID(), opposing?"HG_PvP_"+Integer.toUnsignedString(++opposingNames,36):"HG_Test");
         var initial = CommonListenerCookie.createInitial(profile, false);
         var cookie = new CommonListenerCookie(profile, 0, initial.clientInformation(), false,
                 ConnectionType.NEOFORGE);
@@ -58,7 +62,11 @@ final class TestHunters implements AutoCloseable {
     }
 
     static TestHunters awakened(GameTestHelper helper) {
-        var fixture = unawakened(helper);
+        return awaken(helper,unawakened(helper));
+    }
+    /** Unique display name for simultaneous genuine login fixtures; UUID remains the native identity. */
+    static TestHunters opposing(GameTestHelper helper) {return awaken(helper,new TestHunters(helper,true));}
+    private static TestHunters awaken(GameTestHelper helper,TestHunters fixture) {
         helper.assertTrue(HunterClassRegistry.assign(fixture.player, HunterClassRegistry.FIGHTER),
                 "Native class assignment must succeed in fixture setup");
         helper.assertTrue(NativeHunterAccess.isAwakened(fixture.player), "Fixture must be awakened");
@@ -74,6 +82,9 @@ final class TestHunters implements AutoCloseable {
     void observeNativePresences(){
         if(observing)return;
         player.server.getPlayerList().placeNewPlayer(transport,player,loginCookie);
+        // The native GameTest level defaults to Creative. These real opponents
+        // explicitly enter Survival after login so native casts must pay.
+        if(opposingLogin)player.setGameMode(GameType.SURVIVAL);
         observing=true;
     }
 

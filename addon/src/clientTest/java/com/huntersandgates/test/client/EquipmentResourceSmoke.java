@@ -105,7 +105,7 @@ final class EquipmentResourceSmoke {
         return true;
     }
     void observed(RenderLivingEvent.Post<?,?> event){
-        if(event.getEntity() instanceof ArmorStand&&event.getRenderer() instanceof ArmorStandRenderer
+        if(ShaderSmokeEnvironment.visibleWorldPass()&&event.getEntity() instanceof ArmorStand&&event.getRenderer() instanceof ArmorStandRenderer
                 &&stands.contains(event.getEntity().getUUID()))rendered.add(event.getEntity().getUUID());
     }
     void resetRenderObservation(){rendered.clear();}

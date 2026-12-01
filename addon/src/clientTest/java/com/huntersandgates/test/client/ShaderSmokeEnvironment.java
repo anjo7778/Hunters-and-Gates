@@ -19,6 +19,26 @@ final class ShaderSmokeEnvironment {
             "fx_animation_early","gate_gallery_omega_break","native_red_gate_low","native_red_gate_high",
             "native_portal1_low","native_portal1_high","native_datapack_gate_low","native_datapack_gate_high","city_packs_active","city_packs_restored");
     private static final boolean TOGGLE=Boolean.getBoolean("huntersgates.shaderToggleSmoke");
+    private static final boolean EQUIPMENT=Boolean.getBoolean("huntersgates.equipmentShaderSmoke");
+    private static final Set<String> GEAR_CAPTURES=Set.of(
+            "equipment_pilot_before","equipment_pilot_active","equipment_pilot_restored",
+            "equipment_glow_dark_base","equipment_glow_dark_active","equipment_glow_dark_low",
+            "equipment_glow_dark_restored","weapon_glow_dark_base","weapon_glow_dark_active",
+            "weapon_glow_dark_restored","equipment_all_effects_active","epic_trail_crimson");
+    static boolean equipmentRequested(){
+        check(!EQUIPMENT||(!TOGGLE&&!MODE.equals("baseline")&&!VeilLightingProbe.requested()),
+                "Dedicated gear smoke requires one pinned Iris profile");
+        return EQUIPMENT;
+    }
+    /** Never attribute a shader shadow draw to visible native equipment. */
+    static boolean visibleWorldPass(){
+        if(!equipmentRequested())return true;
+        try{
+            var type=Class.forName("net.irisshaders.iris.api.v0.IrisApi");
+            Object api=type.getMethod("getInstance").invoke(null);
+            return Boolean.FALSE.equals(type.getMethod("isRenderingShadowPass").invoke(api));
+        }catch(ReflectiveOperationException|LinkageError unavailable){return false;}
+    }
     private static final Set<String> TOGGLE_CAPTURES=Set.of("fx_gallery_shader_before_toggle",
             "fx_gallery_shader_disabled","fx_gallery_shader_restored");
     private final Map<String,Map<String,Object>> checkpoints=new LinkedHashMap<>();
@@ -94,7 +114,9 @@ final class ShaderSmokeEnvironment {
 
     /** Evidence is sampled in the actual frame, not inferred from a config file. */
     void sampleFrame(String capture){
-        if(toggleRequested()&&TOGGLE_CAPTURES.contains(capture)){
+        if(equipmentRequested()&&GEAR_CAPTURES.contains(capture)){
+            sample("frame/"+capture);
+        }else if(toggleRequested()&&TOGGLE_CAPTURES.contains(capture)){
             sample("frame/"+capture,!capture.equals("fx_gallery_shader_disabled"),true);
         }else if(ACTIVE&&WORLD_CAPTURES.contains(capture))sample("frame/"+capture);
     }

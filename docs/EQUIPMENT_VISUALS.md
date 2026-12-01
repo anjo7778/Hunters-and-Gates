@@ -247,3 +247,28 @@ managed nine-pack index or a release. A combined native pass is pending;
 previous separate green receipts do not prove this exact tree. Player
 Epic Fight patched armor, WoM custom weapons, combined active shader
 equipment rendering and human acceptance remain separate.
+
+## Combined equipment shader matrix
+
+The previously verified combined four-pack candidate at 1c97c7b0 is
+the base. A separate test-only Gradle property equipmentShaderSmoke
+requires an exact pinned Iris profile and full isolated runtime. Its
+own disposable game directory and explicit equipment-shader-only
+receipt prevent the narrower run from being accepted as ordinary
+full client regression. Existing full shader and baseline plans
+remain unchanged.
+
+The dedicated matrix checks Iris-off, Complementary Unbound and
+Photon (the existing locked SH Skylight-off software-renderer test
+profile). Each uses the real combined equipment plan with all
+standalone native resources, native armor and weapon glow, actual
+Epic Fight moving trail vertices, pixel reversion, Low-quality
+suppression and exact opt-out restoration still required. Every
+equipment screenshot requires the actual pinned renderer state;
+shader shadow callbacks do not count as visible stand or trail
+evidence. The independent verifier checks the same strict combined
+equipment assertions and current screenshot hashes, plus exact
+renderer checkpoints. The original full regression verifier is
+not replaced. The matrix is a candidate until its jobs pass; WoM
+special weapons and the separate Epic Fight skinned armor bridge
+are not included in this test source.

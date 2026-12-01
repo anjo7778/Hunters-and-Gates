@@ -221,6 +221,10 @@ public final class RenderedClientSmoke {
             else shaderEnvironment.sample("joined");
         });
         action("retain client identity", () -> playerId = mc.player.getUUID());
+        if(ShaderSmokeEnvironment.equipmentRequested()){
+            planEquipmentShaderOnly();
+            return;
+        }
         if(!VeilLightingProbe.requested()){
             action("optional lighting is safely disabled without Veil",()->{
                 check(!net.neoforged.fml.ModList.get().isLoaded("veil"),
@@ -1269,6 +1273,23 @@ public final class RenderedClientSmoke {
     }
 
     /** Real native entity/renderer fixture; never activates a gate or finalizes a natural spawn. */
+    /** Dedicated equipment matrix. The ordinary full regression plan is untouched. */
+    private void planEquipmentShaderOnly(){
+        serverAction("prepare isolated equipment shader arena",this::prepareArena);
+        waitFor("equipment shader arena synchronized",()->mc.player!=null&&mc.level!=null
+                &&mc.player.position().distanceToSqr(new Vec3(.5,81,.5))<.04
+                &&mc.level.getBlockState(new BlockPos(0,80,0)).is(Blocks.SMOOTH_STONE));
+        action("verify equipment test starts with explicit pinned renderer state",()->shaderEnvironment.sample("equipment-ready"));
+        planEquipmentPilot();
+        action("verify actual renderer environment at completion",()->shaderEnvironment.sample("completed"));
+        action("complete dedicated equipment shader regression",()->{
+            check(equipmentPilot.evidence().get("combined_optout_restored")==Boolean.TRUE
+                    &&epicTrails.evidence().get("native_skins_restored")==Boolean.TRUE,
+                    "Dedicated gear smoke requires exact native restoration");
+        });
+        action("clean singleplayer shutdown",this::disconnectTestWorld);
+    }
+
     private void planEpicTrails(){
         serverAction("equip actual native crimson sword on local hunter",epicTrails::equip);
         waitFor("native sword synchronized",epicTrails::equipped);
@@ -2387,11 +2408,12 @@ public final class RenderedClientSmoke {
             Files.createDirectories(output);
             Map<String, Object> evidence = new LinkedHashMap<>();
             evidence.put("schema", 1);
+            if(ShaderSmokeEnvironment.equipmentRequested())evidence.put("verification_scope","equipment-shader-only");
             evidence.put("status", status);
             evidence.put("source_commit", System.getenv().getOrDefault("GITHUB_SHA", "local"));
             evidence.put("recorded_at", Instant.now().toString());
-            evidence.put("input", "synthetic KeyMapping transitions through native SLR mixin and local network connection");
-            evidence.put("fixture", "isolated flat survival world; native class setup is test-only; power tests never grant System access; final native window fixture temporarily grants/restores its test-only flag");
+            evidence.put("input", ShaderSmokeEnvironment.equipmentRequested()?"native equipped item and animation fixture, no synthetic particle":"synthetic KeyMapping transitions through native SLR mixin and local network connection");
+            evidence.put("fixture", ShaderSmokeEnvironment.equipmentRequested()?"isolated equipped armor stands and actual native Epic Fight attack; no power or System access claims":"isolated flat survival world; native class setup is test-only; power tests never grant System access; final native window fixture temporarily grants/restores its test-only flag");
             evidence.put("human_visual_acceptance", "not_claimed");
             evidence.put("physical_keyboard_and_epic_fight_guard", "not_claimed");
             evidence.put("world_frames", worldFrames);

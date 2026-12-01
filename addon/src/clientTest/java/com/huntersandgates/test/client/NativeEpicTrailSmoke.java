@@ -132,7 +132,7 @@ public final class NativeEpicTrailSmoke {
     public static void startFrame(RenderFrameEvent.Pre event){frameDraws=frameEdges=0;frameMotion=0;frameJoint="";}
     /** Observe only when the native particle executes its first actual vertex call. */
     public static void observe(Object particle){
-        if(!armed||!particle.getClass().getName().equals("yesman.epicfight.client.particle.AnimationTrailParticle"))return;
+        if(!armed||!ShaderSmokeEnvironment.visibleWorldPass()||!particle.getClass().getName().equals("yesman.epicfight.client.particle.AnimationTrailParticle"))return;
         try{
             var base=particle.getClass().getSuperclass();
             var ownerField=base.getDeclaredField("owner");var infoField=base.getDeclaredField("trailInfo");

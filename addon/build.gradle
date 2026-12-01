@@ -40,6 +40,11 @@ if (!(shaderSmokeMode in ['baseline','iris-off','complementary','photon'])) {
 def shaderTestRuntime = shaderSmokeMode != 'baseline'
 def activeShaderRole = shaderSmokeMode in ['complementary','photon'] ? shaderSmokeMode : null
 def shaderToggleSmoke = providers.gradleProperty('shaderToggleSmoke').map { it.toBoolean() }.getOrElse(false)
+// Distinct test-only scope; never substitute this for full client regression.
+def equipmentShaderSmoke = providers.gradleProperty('equipmentShaderSmoke').map { it.toBoolean() }.getOrElse(false)
+if (equipmentShaderSmoke && (!shaderTestRuntime || !fullPackRuntime || shaderToggleSmoke)) {
+    throw new GradleException('Equipment shader smoke requires a pinned Iris mode and the complete test pack, without toggle smoke.')
+}
 if (shaderToggleSmoke && activeShaderRole == null) {
     throw new GradleException('Shader toggle smoke requires an active pinned shader mode.')
 }
@@ -71,7 +76,7 @@ if (veilSmoke && (veilPin.schema != 1 || veilPin.minecraft != minecraft_version 
         || veilPin.sha256 != 'e372d963f6b9162b68a5e4caeabde7e7ffbdf9ddaf03ebdf7ec47997e9718d66')) {
     throw new GradleException('Unexpected reviewed Veil test pin.')
 }
-def smokeDirectory = veilSmoke ? 'client-veil-test-world' : !shaderTestRuntime ? 'client-test-world' :
+def smokeDirectory = equipmentShaderSmoke ? "client-gear-${shaderSmokeMode}-test-world" : veilSmoke ? 'client-veil-test-world' : !shaderTestRuntime ? 'client-test-world' :
         (shaderSmokeMode == 'iris-off' ? 'client-iris-test-world' :
             "client-${shaderSmokeMode}${shaderToggleSmoke ? '-toggle' : ''}-test-world")
 def requiredProjects = [1003429, 388172, 405076] as Set
@@ -146,6 +151,7 @@ neoForge {
             systemProperty 'huntersgates.clientSmoke', 'true'
             systemProperty 'huntersgates.shaderSmokeMode', shaderSmokeMode
             systemProperty 'huntersgates.shaderToggleSmoke', shaderToggleSmoke.toString()
+            systemProperty 'huntersgates.equipmentShaderSmoke', equipmentShaderSmoke.toString()
             systemProperty 'huntersgates.veilLightingSmoke', veilSmoke.toString()
             if (selectedShader != null) {
                 systemProperty 'huntersgates.shaderSmokeName', selectedShader.filename

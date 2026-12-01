@@ -136,6 +136,10 @@ public final class AppearanceGameTests {
             try {
                 helper.assertTrue(a.visualAppearance().equals(crimson)&&b.visualAppearance().equals(frost),
                         "Actual constructs must capture their individual owner palette");
+                helper.assertTrue(a.visualOwner().filter(first.player.getUUID()::equals).isPresent()
+                                &&b.visualOwner().filter(second.player.getUUID()::equals).isPresent()
+                                &&a.visualEyeLifetime()==31&&b.visualEyeLifetime()==12,
+                        "Eye pulses must use actual independent construct owners and bounded default lifetime");
                 AppearanceProfiles.change(first.player,old->SansAppearance.CLASSIC);
                 helper.assertTrue(a.visualAppearance().equals(crimson),
                         "An existing construct keeps its immutable visual snapshot");
@@ -183,10 +187,13 @@ public final class AppearanceGameTests {
                 helper.assertTrue(effect.colorArgb()==crimson.glowArgb(SansAppearance.Channel.SHORTCUT)
                                 &&effect.auraArgb()==crimson.opaqueArgb(SansAppearance.Channel.AURA)
                                 &&effect.soulArgb()==crimson.glowArgb(SansAppearance.Channel.SOUL)
+                                &&effect.eyeArgb()==crimson.glowArgb(SansAppearance.Channel.EYE)
+                                &&effect.visualOwner().filter(player.getUUID()::equals).isPresent()
                                 &&effect.lifetime()==16,"Shortcut must use saved tint and finite lifetime");
                 AppearanceProfiles.change(player,old->SansAppearance.CLASSIC);
                 helper.assertTrue(effect.colorArgb()==crimson.glowArgb(SansAppearance.Channel.SHORTCUT)
-                                &&effect.soulArgb()==crimson.glowArgb(SansAppearance.Channel.SOUL),
+                                &&effect.soulArgb()==crimson.glowArgb(SansAppearance.Channel.SOUL)
+                                &&effect.eyeArgb()==crimson.glowArgb(SansAppearance.Channel.EYE),
                         "Active endpoint effect must retain its original palette");
                 helper.assertTrue(!PowerEffectEntity.spawnShortcut(player,departure,departure,crimson)
                         &&!PowerEffectEntity.spawnShortcut(player,departure,departure.add(0,0,100),crimson),

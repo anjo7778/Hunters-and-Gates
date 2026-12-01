@@ -58,11 +58,11 @@ public final class SealingClientProbe implements FamilyClientProbe {
                 if (!counter && entity instanceof SealReadingController reading && reading.sourceAbility().equals(ability.id()) && reading.hasRoot()
                         && FamilyRenderAudit.inFrame(ability.id(), "seal_reading")) rendered = true;
                 if (counter && entity instanceof PowerEffectEntity effect && effect.sourceAbility().equals(ability.id()) && effect.style() == PowerEffectEntity.SIGIL
-                        && FamilyRenderAudit.inFrame(ability.id(), "legacy_effect_4")) rendered = true;
+                        && FamilyRenderAudit.inFrame(ability.id(), "effect_4")) rendered = true;
             }
         });
         if (counter) host.armFrameCapture("probe_" + ability.id() + "_paid_counter", ability.id(), () -> rendered,
-                () -> Map.of("production_renderer", "legacy_effect_4", "native_paid_observation", true));
+                () -> Map.of("production_renderer", "effect_4", "native_paid_observation", true));
     }
     private void planDuel(Host host, PowerCatalog.Ability ability) {
         boolean counter = ability.id().equals("sealing_counter_sigil");

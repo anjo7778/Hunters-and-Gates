@@ -10,7 +10,7 @@ import create_phase6_mine_gallery as gallery
 class NativeOreTrialTests(unittest.TestCase):
     def test_single_rank_native_trial_and_safe_authored_markers(self):
         d=json.loads((DATA/"slr/dungeons/ore_gallery_trial.json").read_text())
-        self.assertEqual(d["format_version"],2)
+        self.assertEqual(d["format_version"],3)
         self.assertEqual(d["generation"],"preset")
         self.assertEqual(d["ranks"],["D"])
         self.assertEqual(d["size"],list(gallery.SIZE))
@@ -23,7 +23,11 @@ class NativeOreTrialTests(unittest.TestCase):
             self.assertNotIn(p,gallery.CELLS)
             self.assertEqual(states[p],0)
             self.assertEqual(states[(p[0],p[1]+1,p[2])],0)
-        waves=[wave for encounter in d["encounters"] for wave in encounter["waves"]]
+        self.assertEqual(len(d["encounters"]),1)
+        self.assertEqual(d["encounters"][0]["trigger_region"],"gallery")
+        waves=d["encounters"][0]["waves"]
+        self.assertEqual([w["boss"] for w in waves],[False,True])
+        self.assertEqual(waves[-1]["delay_ticks"],20)
         self.assertEqual(sum(w["count"] for w in waves),3)
         self.assertEqual(sum(w["boss"] for w in waves),1)
         for wave in waves:

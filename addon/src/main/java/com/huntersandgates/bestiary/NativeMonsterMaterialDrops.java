@@ -30,30 +30,36 @@ public final class NativeMonsterMaterialDrops {
     }
 
     /** Require an actual tracked UUID, native marker, matching dimension and enrolled survivor. */
-    public static boolean eligible(TimedMeleeMonster mob,ServerPlayer killer){
+    public static boolean eligible(TimedMeleeMonster mob,ServerPlayer killer){return authorization(mob,killer)!=null;}
+
+    private static SpeciesMaterialLedger.Key authorization(TimedMeleeMonster mob,ServerPlayer killer){
         if(!(mob.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
             ||killer==null||!killer.isAlive()||killer.isCreative()||killer.isSpectator()
             ||killer.level()!=level||mob.getPersistentData().getBoolean(CLAIMED)
-            ||material(mob)==null||!level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT))return false;
+            ||material(mob)==null||!level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT))return null;
         var tag=mob.getPersistentData();
-        if(!tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG))return false;
+        if(!tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG))return null;
         UUID instanceId;
         try{instanceId=UUID.fromString(tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG));}
-        catch(IllegalArgumentException invalid){return false;}
+        catch(IllegalArgumentException invalid){return null;}
         String encounterId=tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG);
         String markerId=tag.getString(DungeonMobLevelAdapter.MARKER_TAG);
-        if(encounterId.isBlank()||markerId.isBlank())return false;
+        if(encounterId.isBlank()||markerId.isBlank())return null;
         var instance=DungeonInstanceSavedData.get(level).getInstance(instanceId).orElse(null);
         if(instance==null||instance.completed()||!instance.dimension().equals(level.dimension())
-            ||!instance.participants().contains(killer.getUUID()))return false;
+            ||!instance.participants().contains(killer.getUUID()))return null;
         var encounter=instance.encounter(encounterId).orElse(null);
         if(encounter==null||!encounter.activated()||encounter.completed()
-            ||!encounter.trackedMobs().contains(mob.getUUID()))return false;
-        if(encounter.markers().stream().noneMatch(marker->marker.id().equals(markerId)))return false;
+            ||!encounter.trackedMobs().contains(mob.getUUID()))return null;
+        if(encounter.markers().stream().noneMatch(marker->marker.id().equals(markerId)))return null;
         // Keep the material tied to the actual occupied native room, not to a mob
         // moved out of its instance into an ordinary world.
-        return instance.rooms().stream().anyMatch(room->room.bounds().contains(mob.blockPosition()))
-            &&instance.rooms().stream().anyMatch(room->room.bounds().contains(killer.blockPosition()));
+        if(!instance.rooms().stream().anyMatch(room->room.bounds().contains(mob.blockPosition()))
+            ||!instance.rooms().stream().anyMatch(room->room.bounds().contains(killer.blockPosition())))return null;
+        try{
+            var key=new SpeciesMaterialLedger.Key(instanceId,encounterId,markerId);
+            return SpeciesMaterialLedger.get(level.getServer()).available(key)?key:null;
+        }catch(IllegalArgumentException malformed){return null;}
     }
 
     /** Snapshot before SLR's death handler can untrack or complete the native encounter. */
@@ -61,8 +67,10 @@ public final class NativeMonsterMaterialDrops {
     public static void beforeNativeDeath(LivingDeathEvent event){
         if(!(event.getEntity() instanceof TimedMeleeMonster mob))return;
         mob.clearMaterialClaim();
-        if(event.getSource().getEntity() instanceof ServerPlayer killer&&eligible(mob,killer))
-            mob.prepareMaterialClaim(killer.getUUID(),mob.level().getGameTime());
+        if(event.getSource().getEntity() instanceof ServerPlayer killer){
+            var key=authorization(mob,killer);
+            if(key!=null)mob.prepareMaterialClaim(killer.getUUID(),mob.level().getGameTime(),key);
+        }
     }
 
     /** Use the normal drop event, so native loot rules/cancellation still apply. */
@@ -73,11 +81,12 @@ public final class NativeMonsterMaterialDrops {
         if(!(event.getSource().getEntity() instanceof ServerPlayer killer)){
             mob.clearMaterialClaim();return;
         }
-        boolean approved=mob.consumeMaterialClaim(killer.getUUID(),level.getGameTime());
+        var approved=mob.consumeMaterialClaim(killer.getUUID(),level.getGameTime());
         Item item=material(mob);
-        if(!approved||item==null||!mob.isDeadOrDying()||killer.isCreative()||killer.isSpectator()
+        if(approved==null||item==null||!mob.isDeadOrDying()||killer.isCreative()||killer.isSpectator()
             ||!level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)
             ||mob.getPersistentData().getBoolean(CLAIMED))return;
+        if(!SpeciesMaterialLedger.get(level.getServer()).reserve(approved))return;
         mob.getPersistentData().putBoolean(CLAIMED,true);
         var drop=new ItemEntity(level,mob.getX(),mob.getY()+.2,mob.getZ(),new ItemStack(item));
         drop.setDefaultPickUpDelay();

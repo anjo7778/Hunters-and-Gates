@@ -22,6 +22,7 @@ public abstract class TimedMeleeMonster extends Monster {
     private UUID activeVictim;
     private UUID materialKiller;
     private long materialTick=-1;
+    private SpeciesMaterialLedger.Key materialKey;
     private final double reachSquared;
 
     protected TimedMeleeMonster(EntityType<? extends Monster> type, Level level, String pilotId, double reach) {
@@ -108,12 +109,13 @@ public abstract class TimedMeleeMonster extends Monster {
 
     // Only a same-tick native tracked death may enable the species drop pipeline.
     // No in-flight claim is serialized; no ordinary command-spawned loot.
-    final void prepareMaterialClaim(UUID killer,long tick){materialKiller=killer;materialTick=tick;}
-    final void clearMaterialClaim(){materialKiller=null;materialTick=-1;}
-    final boolean consumeMaterialClaim(UUID killer,long tick){
-        boolean valid=materialKiller!=null&&materialKiller.equals(killer)&&materialTick==tick;
-        clearMaterialClaim();
-        return valid;
+    final void prepareMaterialClaim(UUID killer,long tick,SpeciesMaterialLedger.Key key){
+        materialKiller=killer;materialTick=tick;materialKey=key;
+    }
+    final void clearMaterialClaim(){materialKiller=null;materialTick=-1;materialKey=null;}
+    final SpeciesMaterialLedger.Key consumeMaterialClaim(UUID killer,long tick){
+        var key=materialKiller!=null&&materialKiller.equals(killer)&&materialTick==tick?materialKey:null;
+        clearMaterialClaim();return key;
     }
     @Override protected boolean shouldDropLoot() {
         return materialKiller!=null&&materialTick==level().getGameTime()

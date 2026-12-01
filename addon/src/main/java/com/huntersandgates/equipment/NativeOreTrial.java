@@ -21,7 +21,12 @@ public final class NativeOreTrial {
     public static boolean definitionMatches(){
         var definition=DungeonDataManager.snapshot().dungeon(DUNGEON).orElse(null);
         return definition!=null
+            &&definition.formatVersion()==3
             &&definition.kind()==DungeonDataTypes.DungeonKind.PRESET
+            &&definition.encounters().size()==1
+            &&definition.encounters().getFirst().waves().size()==2
+            &&!definition.encounters().getFirst().waves().getFirst().boss()
+            &&definition.encounters().getFirst().waves().getLast().boss()
             &&definition.allowedRanks().equals(Set.of(ProceduralDungeonRank.D))
             &&definition.structure().filter(NativeMineGallery.TEMPLATE::equals).isPresent()
             &&definition.size().filter(s->s.x()==15&&s.y()==7&&s.z()==13).isPresent();

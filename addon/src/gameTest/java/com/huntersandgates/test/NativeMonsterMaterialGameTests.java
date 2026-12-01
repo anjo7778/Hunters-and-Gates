@@ -88,6 +88,21 @@ public final class NativeMonsterMaterialGameTests {
             helper.assertTrue(!mob.isAlive()&&count(level,area,originals,reward)==1,"Real attributed death produces one actual item");
             mob.hurt(level.damageSources().playerAttack(player),1000F);
             helper.assertTrue(count(level,area,originals,reward)==1,"No repeat payout on dead mob");
+            // Real native missing-mob recovery can reset a marker and assign a new
+            // entity UUID. It must not recreate an already extracted material.
+            var originalId=mob.getUUID();
+            mob.discard();untracked.discard();
+            helper.assertTrue(encounter.resetProgress()&&encounter.activate(),"Native encounter recovery fixture");
+            var recovered=DungeonMobLevelAdapter.spawnExact(level,species,spawn,0F,spec);
+            helper.assertTrue(recovered.succeeded()&&recovered.mob() instanceof TimedMeleeMonster,"Native replacement spawned");
+            mob=(TimedMeleeMonster)recovered.mob();
+            mob.setNoAi(true);mob.setNoGravity(true);
+            if(!encounter.trackedMobs().contains(mob.getUUID()))encounter.trackMob(mob.getUUID());
+            registry.setDirty();
+            helper.assertTrue(!originalId.equals(mob.getUUID())&&!NativeMonsterMaterialDrops.eligible(mob,player),
+                "Replacement entity UUID does not reset marker receipt");
+            mob.setHealth(.25F);mob.hurt(level.damageSources().playerAttack(player),1000F);
+            helper.assertTrue(!mob.isAlive()&&count(level,area,originals,reward)==1,"Recovered marker cannot pay again");
             for(String name:List.of("resonance_crystal_from_orc","flame_crystal_from_dragon","resonance_crystal_from_slime")){
                 helper.assertTrue(level.getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath("huntersgates",name)).isPresent(),"Material catalyst recipe loaded");
             }

@@ -51,6 +51,11 @@ public final class NativeOreTrialClientProbe {
             check(instance.encounters().size()==2&&instance.encounters().stream().filter(e->e.boss()).count()==1
                 &&instance.encounters().stream().mapToInt(e->e.markers().size()).sum()==3,
                 "Native generator persisted two slime and one orc markers");
+            var first=instance.encounters().stream().filter(e->!e.boss()).findFirst().orElseThrow();
+            var last=instance.encounters().stream().filter(e->e.boss()).findFirst().orElseThrow();
+            check(first.sequenced()&&last.sequenced()&&first.sequenceKey().equals(last.sequenceKey())
+                &&first.sequenceOrder()==0&&last.sequenceOrder()==1&&last.delayTicks()==20
+                &&first.triggerBounds().isPresent(),"Actual native saved wave sequence and trigger");
             var authored=NativeMineGallery.resolve(level,instance.rooms().getFirst()).orElseThrow();
             var ore=EquipmentContent.ARGENTITE_ORE.get();
             var positions=authored.cells().stream().filter(p->level.getBlockState(p).is(ore)).toList();

@@ -16,8 +16,13 @@ public final class NativeOreTrialGameTests {
     public static void nativeDataLoaderAcceptsDOnlyAuthoredGallery(GameTestHelper helper){
         helper.assertTrue(NativeOreTrial.definitionMatches(),"Actual pinned native definition and rank");
         var definition=DungeonDataManager.snapshot().dungeon(NativeOreTrial.DUNGEON).orElseThrow();
-        helper.assertTrue(definition.encounters().size()==2&&definition.markers().size()==5,
-            "Native loader retains exact authored encounters and markers");
+        helper.assertTrue(definition.formatVersion()==3&&definition.encounters().size()==1&&definition.markers().size()==5,
+            "Native loader retains authored schema-v3 sequence and markers");
+        var sequence=definition.encounters().getFirst();
+        helper.assertTrue(sequence.triggerRegion().filter("gallery"::equals).isPresent()
+            &&sequence.waves().size()==2&&!sequence.waves().getFirst().boss()
+            &&sequence.waves().getLast().boss()&&sequence.waves().getLast().delayTicks()==20,
+            "First wave must complete before delayed terminal boss");
         for(var rank:ProceduralDungeonRank.values()){
             boolean offered=DatapackDungeonGateHandler.optionsForRank(rank).stream()
                 .anyMatch(option->NativeOreTrial.DUNGEON.equals(option.id()));

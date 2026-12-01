@@ -1,5 +1,5 @@
 {
-  "format_version": 2,
+  "format_version": 3,
   "generation": "preset",
   "display_name": "Argentite Gallery",
   "ranks": [
@@ -93,7 +93,8 @@
   ],
   "encounters": [
     {
-      "id": "slime_patrol",
+      "id": "gallery_defense",
+      "trigger_region": "gallery",
       "waves": [
         {
           "id": "slimes",
@@ -101,18 +102,14 @@
           "pool": "huntersgates:ore_gallery/slimes",
           "count": 2,
           "boss": false
-        }
-      ]
-    },
-    {
-      "id": "ore_guard",
-      "waves": [
+        },
         {
           "id": "guard",
           "marker_group": "guard",
           "pool": "huntersgates:ore_gallery/orc_guard",
           "count": 1,
-          "boss": true
+          "boss": true,
+          "delay_ticks": 20
         }
       ]
     }

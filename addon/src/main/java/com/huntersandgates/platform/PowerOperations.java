@@ -127,7 +127,7 @@ public final class PowerOperations {
     private static boolean portal(LivingEntity actor,String id,PowerCatalog.Step spec){
         Vec3 before=actor.position();if(!add(actor,id,spec))return false;
         State state=STATES.get(actor).getLast();
-        if(!PowerRuntime.teleport(actor,spec.number("range",12))){STATES.get(actor).remove(state);cleanup(actor,state);return false;}
+        if(!PowerRuntime.teleport(actor,id,spec)){STATES.get(actor).remove(state);cleanup(actor,state);return false;}
         Vec3 destination=actor.position();state.origin=destination;state.destination=before;
         show(actor,PowerEffectEntity.PORTAL,destination,destination.add(0,2,0),1.2f,spec.integer("duration_ticks",140));
         show(actor,PowerEffectEntity.PORTAL,before,before.add(0,2,0),1.2f,spec.integer("duration_ticks",140));
@@ -161,12 +161,13 @@ public final class PowerOperations {
         LivingEntity target=PowerTargets.aimed(actor,spec.number("range",16));if(target==null)return false;
         Optional<PowerFamily> family=target instanceof ServerPlayer p?PowerProfiles.family(p):target instanceof net.solocraft.entity.HunterEntity h?NpcPowerProfiles.family(h):Optional.empty();
         if(family.isEmpty())return false;
-        var ability=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family.get().id())&&!a.tier().equals("authority")&&a.steps().stream().noneMatch(s->s.type()==PowerCatalog.Operator.COPY||s.type()==PowerCatalog.Operator.REVIVE)).findFirst().orElse(null);
+        var ability=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family.get().id())&&PowerEngine.borrowAllowed(actor,a.id())).findFirst().orElse(null);
         if(ability==null)return false;
         ECHOES.put(actor,new Echo(ability,actor.level().getGameTime()+spec.integer("duration_ticks",200)));
         if(mode.equals("steal"))applyControl(actor,target,"suppress",Math.min(100,spec.integer("duration_ticks",100)));
         show(actor,PowerEffectEntity.TETHER,actor.getEyePosition(),target.getEyePosition(),.15f,30);return true;
     }
+    public static boolean hasCapturedTechnique(LivingEntity actor){var echo=ECHOES.get(actor);return echo!=null&&actor.level().getGameTime()<echo.until&&PowerEngine.borrowAllowed(actor,echo.ability.id());}
     private static void transferMana(LivingEntity actor,LivingEntity target,double amount){
         if(!(actor instanceof ServerPlayer)||!(target instanceof ServerPlayer))return;
         var a=actor.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null);var b=target.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null);

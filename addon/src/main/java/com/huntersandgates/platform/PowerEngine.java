@@ -15,7 +15,25 @@ import net.solocraft.api.HunterMana;
 /** Shared bounded operations. Player mana/cooldowns are charged only by SLR's native registry. */
 public final class PowerEngine {
     private static final ThreadLocal<String> CURRENT=ThreadLocal.withInitial(()->"");
+    private record Borrow(LivingEntity actor,PowerCatalog.Ability source){}
+    private static final ThreadLocal<Borrow> BORROW=new ThreadLocal<>();
     public static String currentAbility(){return CURRENT.get();}
+    public static String borrowedSource(LivingEntity actor){var b=BORROW.get();return b!=null&&b.actor()==actor?b.source().id():"";}
+    public static boolean permitsBorrow(LivingEntity actor,PowerCatalog.Step step){
+        var b=BORROW.get();return b!=null&&b.actor()==actor&&b.source().steps().stream().anyMatch(s->s==step)&&borrowAllowed(actor,b.source().id());
+    }
+    public static boolean borrowedOperator(LivingEntity actor,PowerCatalog.Operator type){
+        var b=BORROW.get();return b!=null&&b.actor()==actor&&b.source().steps().stream().anyMatch(s->s.type()==type)&&borrowAllowed(actor,b.source().id());
+    }
+    public static boolean borrowAllowed(LivingEntity actor,String sourceId){
+        var source=PowerCatalog.get().abilities().get(sourceId);
+        if(source==null||!source.tier().equals("awakening")||source.steps().stream().anyMatch(s->s.type()!=PowerCatalog.Operator.PROJECTILE&&s.type()!=PowerCatalog.Operator.BEAM&&s.type()!=PowerCatalog.Operator.CHAIN))return false;
+        if(!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return false;
+        var holder=actor instanceof ServerPlayer p?com.huntersandgates.policy.PowerHolder.player(p.getUUID()):actor instanceof net.solocraft.entity.HunterEntity h?SocietyPowerAccess.holder(h):null;
+        if(holder==null||!com.huntersandgates.policy.PowerPolicyServer.mayBorrow(level.getServer(),holder,source.family()))return false;
+        return !(actor instanceof net.solocraft.entity.HunterEntity h)||SocietyPowerAccess.masteryForBorrow(h,source.family())
+                .filter(stage->stage.ordinal()>=source.requiredMastery().ordinal()).isPresent();
+    }
     private PowerEngine() {}
     public static boolean execute(LivingEntity caster,PowerCatalog.Ability ability) {
         if(caster==null||ability==null||!PowerCombat.canUseAbility(caster,ability.id())
@@ -34,10 +52,12 @@ public final class PowerEngine {
     private static final class SetHolder {private static final java.util.Set<String> LEGACY=java.util.Set.of("bone_barrage","shortcut","gaster_blaster","lightning_mantle","arc_lightning","spirit_arsenal","kinetic_release");}
     public static boolean replay(LivingEntity caster,PowerCatalog.Ability source){
         var family=caster instanceof ServerPlayer p?PowerProfiles.family(p).orElse(null):caster instanceof net.solocraft.entity.HunterEntity h?NpcPowerProfiles.family(h).orElse(null):null;
-        if(family==null||!PowerCombat.eligible(caster,family)||source.tier().equals("authority")||source.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.COPY))return false;
+        if(family==null||!PowerCombat.eligible(caster,family)||!borrowAllowed(caster,source.id()))return false;
         int requested=source.steps().stream().filter(s->s.type()==PowerCatalog.Operator.PROJECTILE||s.type()==PowerCatalog.Operator.BEAM||s.type()==PowerCatalog.Operator.FORMATION).mapToInt(s->s.type()==PowerCatalog.Operator.BEAM?1:s.integer("count",1)).sum();
         if(PowerCombat.activeConstructs(caster)+requested>12||caster.level().getEntitiesOfClass(PowerConstructEntity.class,caster.getBoundingBox().inflate(128)).size()+requested>256)return false;
-        boolean result=false;int index=0;for(var step:source.steps())result|=executeStep(caster,family,"echo_"+source.id()+"_"+index++,step);return result;
+        var prior=BORROW.get();BORROW.set(new Borrow(caster,source));
+        try{boolean result=false;int index=0;for(var step:source.steps())result|=executeStep(caster,family,index++==0?currentAbility():currentAbility()+"_"+index,step);return result;}
+        finally{if(prior==null)BORROW.remove();else BORROW.set(prior);}
     }
     /** Managed hunters use native society resources; other NPCs still require their existing native mana. */
     public static boolean castNpc(net.solocraft.entity.HunterEntity caster,PowerCatalog.Ability ability) {
@@ -79,7 +99,19 @@ public final class PowerEngine {
                 if(!spawned)construct.discard();
                 yield spawned;
             }
-            case TELEPORT -> PowerRuntime.teleport(actor,id,step);
+            case TELEPORT -> {
+                double range=step.number("range",6);
+                Vec3 departure=actor.position().add(0,1,0);
+                boolean moved=PowerRuntime.teleport(actor,id,step);
+                // The existing six-block player shortcut already emits its
+                // cosmetic. Other validated Sans Shortcut paths use endpoints too.
+                if(moved&&PowerFamily.SANS.equals(family)&&id.equals("shortcut")
+                        &&!(actor instanceof ServerPlayer&&range==6))
+                    com.huntersandgates.entity.PowerEffectEntity.spawnShortcut(actor,departure,
+                            actor.position().add(0,1,0),
+                            com.huntersandgates.appearance.AppearanceProfiles.snapshotForCast(actor));
+                yield moved;
+            }
             case BUFF -> {
                 if(actor instanceof ServerPlayer player&&id.equals("lightning_mantle")){PowerCombat.lightningMantle(player,step);yield true;}
                 yield PowerRuntime.buff(actor,id,step);

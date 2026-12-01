@@ -2,7 +2,10 @@
 
 `manifest.json` records every imported/derived file, original URL/path, author,
 license evidence, required credit, SHA-256, modifications and intended use. Only
-MIT and CC0 imports are currently admitted. Permissions were checked on the
+MIT and CC0 third-party imports are currently admitted. Original Hunters & Gates
+visual assets use a separate `first_party_assets` section with restricted paths,
+source-commit provenance and byte-identical source/bundled SHA-256 checks. This
+does not assign a new license to project-owned work or relax import permissions. Permissions were checked on the
 primary project/author sources; unresolved candidates remain research links and
 are not redistributed. Keep notices in `licenses/` and the addon JAR's matching
 `META-INF/licenses/` entries. Our addon code's rights do not replace these licenses.

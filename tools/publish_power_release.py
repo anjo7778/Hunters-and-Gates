@@ -19,6 +19,13 @@ import zipfile
 REPOSITORY = "anjo7778/Hunters-and-Gates"
 MOD_ID = "huntersgates"
 CHECKSUMS = "SHA256SUMS"
+SLS_MIXIN_CONFIG = "huntersgates.sls_icons.mixins.json"
+SLS_MIXIN_CLASS = "com/huntersandgates/mixin/client/SlsSkillIconsMixin.class"
+SLS_MIXIN_DEFINITION = {"required": False, "minVersion": "0.8",
+                        "package": "com.huntersandgates.mixin",
+                        "compatibilityLevel": "JAVA_21",
+                        "client": ["client.SlsSkillIconsMixin"],
+                        "injectors": {"defaultRequire": 0}}
 RECEIPT = "release.json"
 MAX_JAR = 20 * 1024 * 1024
 SHA = re.compile(r"[a-f0-9]{40}")
@@ -84,13 +91,42 @@ def inspect_jar(data: bytes, version: str) -> None:
                     header = jar.read(name)[:8]
                     if len(header) != 8 or header[:4] != b"\xca\xfe\xba\xbe" or int.from_bytes(header[6:8], "big") != 65:
                         raise ReleaseError("Expected Java 21 addon bytecode.")
-                elif name not in {"META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta", "huntersgates.mixins.json", "huntersgates.society.mixins.json", "huntersgates.client.mixins.json", "META-INF/licenses/FxUndertale-MIT.txt", "META-INF/licenses/Kenney-CC0.txt", "META-INF/licenses/Quaternius-CC0.txt", "META-INF/licenses/Wings-MIT.txt"}:
+                elif name not in {SLS_MIXIN_CONFIG, "META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta", "huntersgates.mixins.json", "huntersgates.society.mixins.json", "huntersgates.client.mixins.json", "META-INF/licenses/FxUndertale-MIT.txt", "META-INF/licenses/Kenney-CC0.txt", "META-INF/licenses/Quaternius-CC0.txt", "META-INF/licenses/Wings-MIT.txt"}:
                     if not name.startswith(("assets/huntersgates/", "data/huntersgates/")) or name.lower().endswith(".jar"):
                         raise ReleaseError("Production JAR contains an unexpected bundled file.")
             if "com/huntersandgates/huntersgates.class" not in seen:
                 raise ReleaseError("Production addon entrypoint is missing.")
             metadata = tomllib.loads(jar.read("META-INF/neoforge.mods.toml").decode("utf-8"))
-    except (zipfile.BadZipFile, KeyError, UnicodeError, tomllib.TOMLDecodeError) as error:
+            # Preserve the platform's reviewed phase, society and settings
+            # mixins alongside the strictly pinned optional SLS icon adapter.
+            mixins = metadata.get("mixins", [])
+            owned={"huntersgates.mixins.json","huntersgates.society.mixins.json","huntersgates.client.mixins.json"}
+            if (not isinstance(mixins,list) or any(not isinstance(entry,dict)
+                    or set(entry)!={"config"} or entry["config"] not in owned|{SLS_MIXIN_CONFIG}
+                    for entry in mixins) or len({entry["config"] for entry in mixins})!=len(mixins)):
+                raise ReleaseError("Unexpected or duplicate addon mixin declaration.")
+            sls_mixins=[entry for entry in mixins if entry["config"]==SLS_MIXIN_CONFIG]
+            config_present = SLS_MIXIN_CONFIG.lower() in seen
+            class_present = SLS_MIXIN_CLASS.lower() in seen
+            if config_present or class_present or sls_mixins:
+                if (not config_present or not class_present
+                        or sls_mixins != [{"config": SLS_MIXIN_CONFIG}]):
+                    raise ReleaseError("Addon mixin configuration, class and metadata must agree.")
+                info = jar.getinfo(SLS_MIXIN_CONFIG)
+                if not 0 < info.file_size <= 4096:
+                    raise ReleaseError("Unexpected client mixin configuration size.")
+                def unique_object(pairs):
+                    result = {}
+                    for key, value in pairs:
+                        if key in result:
+                            raise ReleaseError("Duplicate client mixin configuration key.")
+                        result[key] = value
+                    return result
+                config = json.loads(jar.read(info).decode("utf-8"), object_pairs_hook=unique_object)
+                if (config != SLS_MIXIN_DEFINITION or config.get("required") is not False
+                        or type(config["injectors"]["defaultRequire"]) is not int):
+                    raise ReleaseError("Unexpected client mixin configuration.")
+    except (zipfile.BadZipFile, KeyError, UnicodeError, tomllib.TOMLDecodeError, json.JSONDecodeError) as error:
         raise ReleaseError("Invalid NeoForge addon archive or metadata.") from error
     mods = metadata.get("mods", [])
     if (metadata.get("modLoader") != "javafml" or len(mods) != 1

@@ -1,5 +1,7 @@
 package com.huntersandgates.entity;
 
+import com.huntersandgates.appearance.AppearanceProfiles;
+import com.huntersandgates.appearance.SansAppearance;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
@@ -39,6 +41,13 @@ public final class PowerConstructEntity extends Entity implements software.berni
     private static final EntityDataAccessor<Float> BEAM_LENGTH = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> CHARGE = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> AIM_X=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT),AIM_Y=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT),AIM_Z=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT);
+    // Immutable appearance snapshot, sent as ordinary tracked entity data once.
+    private static final EntityDataAccessor<String> SANS_VISUAL = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.STRING);
+    // Client-only presentation association. Never used for damage or ownership checks.
+    private static final EntityDataAccessor<java.util.Optional<UUID>> VISUAL_OWNER = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.OPTIONAL_UUID);
+    private static final EntityDataAccessor<Integer> EYE_LIFE = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.INT);
+    private String cachedVisualEncoding = "";
+    private SansAppearance cachedVisual = SansAppearance.CLASSIC;
     private final software.bernie.geckolib.animatable.instance.AnimatableInstanceCache animations=software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
     private UUID ownerId;
     private UUID castSession;
@@ -49,6 +58,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
     private String familyId;
     private String abilityId;
     private boolean npcOwner;
+    private String borrowedSource="";
     private int lifetime=70,chargeTicks=24,durationTicks=7,intervalTicks=7;
     private double beamRange=24,projectileSpeed=1.25;
     private com.huntersandgates.platform.PowerCatalog.Step specification;
@@ -73,21 +83,29 @@ public final class PowerConstructEntity extends Entity implements software.berni
         entity.entityData.set(FAMILY,family.id());
         entity.entityData.set(SOURCE,com.huntersandgates.platform.PowerEngine.currentAbility());
         entity.abilityId=abilityId;
+        entity.borrowedSource=com.huntersandgates.platform.PowerEngine.borrowedSource(owner);
         entity.npcOwner=owner instanceof net.solocraft.entity.HunterEntity;
         entity.ownerId = owner.getUUID();
         if(owner instanceof net.solocraft.entity.HunterEntity){
             var ability=PowerCombat.operationAbility(abilityId);
-            var operator=kind==BONE?com.huntersandgates.platform.PowerCatalog.Operator.PROJECTILE
+            var operator=kind==BONE||kind==SPELL?com.huntersandgates.platform.PowerCatalog.Operator.PROJECTILE
                     :kind==SWORD?com.huntersandgates.platform.PowerCatalog.Operator.FORMATION
                     :com.huntersandgates.platform.PowerCatalog.Operator.BEAM;
             if(!PowerCombat.canUseAbility(owner,abilityId)||ability==null||!ability.family().equals(family.id())
-                    ||ability.steps().stream().noneMatch(step->step.type()==operator)){
+                     ||ability.steps().stream().noneMatch(step->step.type()==operator)&&!com.huntersandgates.platform.PowerEngine.borrowedOperator(owner,operator)){
                 entity.discard();return entity;
             }
         }
         entity.castSession = PowerCombat.castSession(owner);
         PowerCombat.trackConstruct(owner,entity);
         entity.entityData.set(KIND, kind);
+        if(PowerFamily.SANS.equals(family)&&kind!=SWORD) {
+            entity.entityData.set(SANS_VISUAL,AppearanceProfiles.snapshotForCast(owner).encode());
+            if(owner instanceof ServerPlayer){
+                entity.entityData.set(VISUAL_OWNER,java.util.Optional.of(owner.getUUID()));
+                entity.refreshEyeLifetime();
+            }
+        }
         entity.damage = damage;
         entity.slot = slot;
         entity.aim = aim.normalize();
@@ -114,7 +132,14 @@ public final class PowerConstructEntity extends Entity implements software.berni
         durationTicks=spec.integer("duration_ticks",7);intervalTicks=spec.integer("interval_ticks",7);
         beamRange=spec.number("range",24);projectileSpeed=spec.number("speed",kind()==BONE?1.1:1.25);
         entityData.set(CHARGE,chargeTicks);
+        refreshEyeLifetime();
         if(kind()==BONE||kind()==SPELL)setDeltaMovement(aim.scale(projectileSpeed));return this;
+    }
+
+    private void refreshEyeLifetime(){
+        if(visualOwner().isEmpty())return;
+        long active=kind()==BLASTER?Math.min((long)lifetime+1,(long)chargeTicks+durationTicks):Math.min((long)lifetime+1,12L);
+        entityData.set(EYE_LIFE,(int)Math.max(0,Math.min(200L,active)));
     }
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
@@ -122,6 +147,9 @@ public final class PowerConstructEntity extends Entity implements software.berni
         builder.define(FLYING, false);
         builder.define(AGE,0);builder.define(BEAM_LENGTH,0f);
         builder.define(CHARGE,24);
+        builder.define(SANS_VISUAL,SansAppearance.CLASSIC.encode());
+        builder.define(VISUAL_OWNER,java.util.Optional.empty());
+        builder.define(EYE_LIFE,0);
         builder.define(AIM_X,0f);builder.define(AIM_Y,0f);builder.define(AIM_Z,1f);
         builder.define(FAMILY,"sans");
         builder.define(SOURCE,"");
@@ -138,7 +166,19 @@ public final class PowerConstructEntity extends Entity implements software.berni
     public boolean ownedBy(LivingEntity player) { return player.getUUID().equals(ownerId); }
     public String abilityId() { return abilityId; }
     public int visualAge(){return entityData.get(AGE);}
+    /** Only present on an actual player-owned Sans construct. */
+    public java.util.Optional<UUID> visualOwner(){return entityData.get(VISUAL_OWNER);}
+    public int visualEyeLifetime(){return entityData.get(EYE_LIFE);}
     public float beamLength(){return entityData.get(BEAM_LENGTH);}
+    public int visualChargeTicks(){return Math.max(1,entityData.get(CHARGE));}
+    public SansAppearance visualAppearance(){
+        String raw=entityData.get(SANS_VISUAL);
+        if(!raw.equals(cachedVisualEncoding)){
+            cachedVisualEncoding=raw;
+            cachedVisual=SansAppearance.decode(raw).orElse(SansAppearance.CLASSIC);
+        }
+        return cachedVisual;
+    }
     public Vec3 visualDirection(){if(beam())return new Vec3(entityData.get(AIM_X),entityData.get(AIM_Y),entityData.get(AIM_Z)).normalize();double y=Math.toRadians(getYRot()),p=Math.toRadians(getXRot());return new Vec3(Math.sin(y)*Math.cos(p),-Math.sin(p),Math.cos(y)*Math.cos(p));}
     @Override public software.bernie.geckolib.animatable.instance.AnimatableInstanceCache getAnimatableInstanceCache(){return animations;}
     @Override public void registerControllers(software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar controllers){
@@ -161,6 +201,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
         Entity owner = ownerId == null ? null : level.getEntity(ownerId);
         if (!(owner instanceof LivingEntity player) || !PowerCombat.eligible(player,PowerFamily.fromId(familyId).orElse(null))
                 || !PowerCombat.canUseAbility(player,abilityId)
+                ||!borrowedSource.isBlank()&&!com.huntersandgates.platform.PowerEngine.borrowAllowed(player,borrowedSource)
                 || !PowerCombat.isCurrentSession(player, castSession) || age > lifetime) {
             discard();
             return;

@@ -211,6 +211,10 @@ public final class NativeSocietyCombatGameTests {
         hunter.setPos(origin.getX() + 2.5, origin.getY() + 2, origin.getZ() + 1.5);
         hunter.setNoGravity(true);
         hunter.setNoAi(false);
+        profile.presenceAnchored=true;
+        profile.presenceEntityId=hunter.getUUID();
+        profile.presenceX=hunter.getX();profile.presenceY=hunter.getY();profile.presenceZ=hunter.getZ();
+        profile.presenceLastSeenTick=helper.getLevel().getGameTime();
         HunterPresenceManager.syncIdentity(profile, hunter, helper.getLevel().getGameTime());
         hunter.getPersistentData().putString("huntersgates_family_v1", family.id());
         helper.assertTrue(helper.getLevel().addFreshEntity(hunter), "Native hunter enters the real test level");

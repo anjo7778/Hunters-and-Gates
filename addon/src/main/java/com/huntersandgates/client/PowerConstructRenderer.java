@@ -1,6 +1,13 @@
 package com.huntersandgates.client;
 
 import com.huntersandgates.entity.PowerConstructEntity;
+import com.huntersandgates.appearance.SansAppearance;
+import com.huntersandgates.appearance.PowerEffectStyle;
+import com.huntersandgates.client.appearance.AnimatedPowerEffects;
+import com.huntersandgates.client.appearance.ClientVisualSettings;
+import com.huntersandgates.client.appearance.WorldPowerEffects;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.phys.Vec3;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -30,8 +37,27 @@ public final class PowerConstructRenderer extends EntityRenderer<PowerConstructE
             }
             sans.render(entity,yaw,partialTick,pose,buffers,15728880);
             pose.popPose();
-            if(entity.kind()==PowerConstructEntity.BLASTER&&entity.beamLength()>0)
-                PowerGeometry.beam(pose,buffers,net.minecraft.world.phys.Vec3.ZERO,entity.visualDirection().scale(entity.beamLength()),.09,0x75eaff,.9f);
+            if(entity.kind()==PowerConstructEntity.BLASTER){
+                // The original alignment and server-clipped ray are unchanged.
+                // No client collision, range, duration, or damage decisions.
+                var palette=entity.visualAppearance();
+                var quality=ClientVisualSettings.quality();
+                Vec3 observer=Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()
+                        .subtract(entity.getPosition(partialTick));
+                if(entity.beamLength()>0){
+                    WorldPowerEffects.sansBeam(pose,buffers,Vec3.ZERO,
+                            entity.visualDirection().scale(entity.beamLength()),observer,.27,
+                            palette,quality,packedLight);
+                }else if(entity.visualAge()<entity.visualChargeTicks()){
+                    Vec3 facing=observer.normalize();
+                    Vec3 right=facing.cross(new Vec3(0,1,0)).normalize();
+                    if(right.lengthSqr()<.5)right=new Vec3(1,0,0);
+                    Vec3 up=right.cross(facing).normalize();
+                    double progress=Math.min(1,(entity.visualAge()+partialTick)/(double)entity.visualChargeTicks());
+                    AnimatedPowerEffects.charge(pose,buffers,Vec3.ZERO,right,up,.28,progress,
+                            palette.intensity(),PowerEffectStyle.sans(palette),quality);
+                }
+            }
             return;
         }
         pose.pushPose();

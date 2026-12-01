@@ -592,5 +592,223 @@
       ],
       "purpose": "Animated visual mantle wings only; no flight system, equipment, donor class or mod dependency."
     }
+  ],
+  "first_party_assets": [
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/appearance/sans.json",
+      "source_path": "visuals/resourcepack/assets/huntersgates/appearance/sans.json",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "74bd2e44e8bc64348a3408e815e98cac412d7d84617de58678c7210d9f6e13b6",
+      "purpose": "Versioned Sans cosmetic palette definition"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/aura.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/aura.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "375303b31cb9dcef0256858928a672f79f4c95f6a642b7c925feb3c5ed178b45",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/beam_profile.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/beam_profile.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "501a5148b869ef09c610e39ea0f07fc4bf9c5b63",
+      "sha256": "e35edfab1c32281ccab298c4e6b2532fa68ae5c2e6b8d46eca0617a700fbd3eb",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/charge.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/charge.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "5b2debf5d74f35af75e26b773f30479425048383874dbbd5499d2e0c5644be92",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/eye_flare.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/eye_flare.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "2131a27db9841a5ca3359e7c7dda2fd0a6d584516ebe37aec48b6312c44702d0",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/impact_ring.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/impact_ring.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "63b7ff6bd368de838fbe6b2bd30a127eb3390818b2be6242d0789e1b6d3c6137",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/soul.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/soul.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "138d0f46716cf32c294ae76c0427f98ec58a495c1bcb6210b8910159f109a92e",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/spark.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/spark.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "9aaa63c2e65069c06893ba22508d3d1437d25b91323ad7aaf26051f6d6ea4304",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/sans/trail.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/sans/trail.png",
+      "provenance": "original procedural resource created for Hunters & Gates visual development; not an imported third-party asset",
+      "source_commit": "e8db32d9f6e61e4379dd2d71dd9629712f10061d",
+      "sha256": "f9a071cfb65f795de1454231cc8dd380ab2501ad2fedb76ea6fde0e5e3e00d5e",
+      "purpose": "Original neutral RGBA effect mask"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/gate/surface.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/gate/surface.png",
+      "provenance": "Original procedural neutral gate mask created in the V5 visual development track; no third-party artwork.",
+      "source_commit": "5a711dfdc278bba1bcc5bdda1375504e59256994",
+      "sha256": "16896679c22dc7debe242e65fce40f6517e2e6eee919022be1ab1d4ad3766d61",
+      "purpose": "Animated portal interior and rotating energy layer"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/gate/rim.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/gate/rim.png",
+      "provenance": "Original procedural neutral gate mask created in the V5 visual development track; no third-party artwork.",
+      "source_commit": "5a711dfdc278bba1bcc5bdda1375504e59256994",
+      "sha256": "009c346be9b175c74002df9ae3a38172d1f227bd04e66b91e22d284593eabc24",
+      "purpose": "Gate rim and rank indicators"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/gate/warning.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/gate/warning.png",
+      "provenance": "Original procedural neutral gate mask created in the V5 visual development track; no third-party artwork.",
+      "source_commit": "5a711dfdc278bba1bcc5bdda1375504e59256994",
+      "sha256": "76f83b1b3b83f310957c82eda4cd37ad29e60e626e124fbd35856a3e8499a299",
+      "purpose": "Dungeon instability and break warning glyph"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/gate/question.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/gate/question.png",
+      "provenance": "Original procedural neutral gate mask created in the V5 visual development track; no third-party artwork.",
+      "source_commit": "5a711dfdc278bba1bcc5bdda1375504e59256994",
+      "sha256": "a7a0ebf7f38eda72702c4e92b442434b787fd66c4c7a9dec404810cd7af55878",
+      "purpose": "Unknown-state indicator"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/gate/eclipse.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/gate/eclipse.png",
+      "provenance": "Original procedural Omega gate mask created for the V5 visual development track; no third-party artwork.",
+      "source_commit": "001b8061a84419683ad1a1117be78f25572d9033",
+      "sha256": "bdf9c5dd8ac7703d05def43cbf6c66017d5d299237577eff7aca5ee427d68725",
+      "purpose": "Opaque dimensional eclipse interior"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/gate/omega.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/gate/omega.png",
+      "provenance": "Original procedural Omega gate mask created for the V5 visual development track; no third-party artwork.",
+      "source_commit": "001b8061a84419683ad1a1117be78f25572d9033",
+      "sha256": "4f52ae759c6ffbf9806e007f7c2429807a4029b9e10544aa8a63635c2e571e28",
+      "purpose": "Dedicated Omega rank glyph"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/rune_strip.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/equipment/rune_strip.png",
+      "provenance": "Original procedural equipment ornament mask created for the V6 visual development track; no third-party artwork.",
+      "source_commit": "e63b970c5928bdf1a8d4102dbd2e86d45eba6256",
+      "sha256": "12f08cdbe6a8b90aabbfaafec1ae3900c44c563141ced0db8403d78d090bc547",
+      "purpose": "Neutral elongated rune strip for weapon surface ornaments"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/socket.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/equipment/socket.png",
+      "provenance": "Original procedural equipment ornament mask created for the V6 visual development track; no third-party artwork.",
+      "source_commit": "e63b970c5928bdf1a8d4102dbd2e86d45eba6256",
+      "sha256": "1cf5f1ebd6160294ead005e6fade7cc8ed3cf4289d8016c91c02277e89fced3a",
+      "purpose": "Neutral gem/socket ornament for armor and accessories"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/plate_material.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/equipment/plate_material.png",
+      "provenance": "Original procedural UV atlas for the V6 armor-panel sample; no third-party artwork.",
+      "source_commit": "70eae53943abddc8cca99d4ba3234f92a739ee01",
+      "sha256": "531c3e843585c9c901e55fc1d772cc95de0b517ddb992b4a15d70adddbecf218",
+      "purpose": "Neutral base material mask matched to original three-face sample panel UVs"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/plate_emission.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/equipment/plate_emission.png",
+      "provenance": "Original procedural UV atlas for the V6 armor-panel sample; no third-party artwork.",
+      "source_commit": "70eae53943abddc8cca99d4ba3234f92a739ee01",
+      "sha256": "2d20d860b107cb674752033242b2e0eee72ab13c636b89bb80c93c607b508e73",
+      "purpose": "Independent emissive rune mask matched to original three-face sample panel UVs"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/ui/icons.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/ui/icons.png",
+      "source_commit": "d8ee139ed1cc0f618ead80700082247cf7b19be5",
+      "provenance": "Original vector line-art atlas generated from visuals/generate_system_icons.cjs; no third-party art.",
+      "purpose": "Neutral 25-cell native GUI artwork for skills, categories, equipment and gate status",
+      "sha256": "8d72209918434b1c1be60feb72e91a726fd6b02cc12200c9166d041bdf058b09"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/bone_barrage.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/bone_barrage.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: bone_barrage",
+      "sha256": "9a5f8923a3cbf66516c72a8d9cd297ba1ec455ea828a0539075d3f0b67da0cad"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/shortcut.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/shortcut.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: shortcut",
+      "sha256": "9454e1739176a719048f8c9e0dc72d59eaea4f3c935c614248f00cb509c617a5"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/gaster_blaster.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/gaster_blaster.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: gaster_blaster",
+      "sha256": "8c25167419051e9f1ce2fb96ac7cabd876e9bb1376d2554ea62405aac1a283ce"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/lightning_mantle.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/lightning_mantle.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: lightning_mantle",
+      "sha256": "3bb369fe62843b9884655e0e1e1e133de99cf4f30d04f2d56ab456cf999d9184"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/arc_lightning.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/arc_lightning.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: arc_lightning",
+      "sha256": "8f0af1e10c11b5dba08e7a28d97b88c6bb45762958d739d7eafe7a844e522c81"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/spirit_arsenal.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/spirit_arsenal.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: spirit_arsenal",
+      "sha256": "8ffd7f6f5177ebb9b09de933bd9c00415605f2b54e634aa0bda900cc6c34effe"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/skills/kinetic_release.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/skills/kinetic_release.png",
+      "source_commit": "50be463d3c1b14042a36317d75950c2938573a30",
+      "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
+      "purpose": "Standalone native skill texture: kinetic_release",
+      "sha256": "5b69134f9d6e56e32082b606788d9467266642fda69dba32ff1f42abfae510ae"
+    }
   ]
 }

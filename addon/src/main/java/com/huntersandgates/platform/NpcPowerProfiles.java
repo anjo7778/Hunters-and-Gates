@@ -43,7 +43,7 @@ public final class NpcPowerProfiles {
         if(!(event.getEntity() instanceof HunterEntity hunter)||hunter.level().isClientSide||hunter.tickCount%20!=0||!hunter.isAlive()||hunter.isNoAi())return;
         ensure(hunter);
         // Managed characters cast inside their native decision window, using its shared fatigue and pacing.
-        if(SocietyPowerAccess.isManaged(hunter))return;
+        if(SocietyPowerAccess.isManaged(hunter)){SocietyPowerAccess.tickRecovery(hunter);return;}
         if(!com.huntersandgates.integration.NativeHunterAccess.isAvailable(hunter))return;
         var target=hunter.getTarget();
         boolean combat=target!=null&&com.huntersandgates.integration.NativeHunterAccess.isValidTarget(hunter,target)&&PowerCombat.hasLoadedLineOfSight(hunter,target);

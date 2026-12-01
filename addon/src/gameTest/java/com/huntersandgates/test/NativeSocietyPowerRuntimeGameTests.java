@@ -130,8 +130,9 @@ public final class NativeSocietyPowerRuntimeGameTests {
             // Advance only these constructs so unrelated native AI cannot rotate the fixture's body.
             for (int tick = 0; tick < 16; tick++) blades.forEach(PowerConstructEntity::tick);
             var first = blades.stream().filter(PowerConstructEntity::flying).findFirst().orElseThrow();
-            helper.assertTrue(first.getDeltaMovement().x > .9 && Math.abs(first.getDeltaMovement().z) < .3,
-                    "The first blade aims east at the native target despite the hunter looking south");
+            var expected=target.getEyePosition().subtract(first.position()).normalize();
+            helper.assertTrue(first.getDeltaMovement().x > 0 && first.getDeltaMovement().normalize().dot(expected)>.99,
+                    "The first blade converges on the native target from its own orbit position despite unrelated body gaze: "+first.getDeltaMovement());
             fixture.hunter.setTarget(null);
             for (int tick = 0; tick < 15; tick++) {
                 blades.stream().filter(blade -> !blade.flying() && !blade.isRemoved()).forEach(PowerConstructEntity::tick);

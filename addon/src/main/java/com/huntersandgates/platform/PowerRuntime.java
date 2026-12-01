@@ -166,7 +166,7 @@ public final class PowerRuntime {
         return teleportUnchecked(actor,range);
     }
     public static boolean teleport(LivingEntity actor,String id,PowerCatalog.Step spec){
-        if(!admitted(actor,id,spec)||spec.type()!=PowerCatalog.Operator.TELEPORT)return false;
+        if(!admitted(actor,id,spec)||(spec.type()!=PowerCatalog.Operator.TELEPORT&&spec.type()!=PowerCatalog.Operator.PORTAL))return false;
         return teleportUnchecked(actor,spec.number("range",6));
     }
     private static boolean teleportUnchecked(LivingEntity actor,double range){

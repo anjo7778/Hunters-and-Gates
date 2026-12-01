@@ -1,0 +1,34 @@
+package com.huntersandgates.progression;
+
+import java.util.*;
+
+/** Stored inside the existing character owner; contains no identity, inventory or resource pool. */
+public record PowerPortfolio(String primary,Map<String,FamilyProgress> families,Map<String,FamilyProgress> fusions,long revision){
+    public static final int MAX_FAMILIES=256,MAX_FUSIONS=64;
+    public static final PowerPortfolio EMPTY=new PowerPortfolio("",Map.of(),Map.of(),0);
+    public PowerPortfolio{
+        Objects.requireNonNull(primary);Objects.requireNonNull(families);Objects.requireNonNull(fusions);
+        if(families.size()>MAX_FAMILIES||fusions.size()>MAX_FUSIONS||revision<0)throw new IllegalArgumentException("Power portfolio exceeds storage bounds");
+        families.keySet().forEach(MasteryEvidence::requireId);fusions.keySet().forEach(MasteryEvidence::requireId);
+        if(primary.isEmpty()!=families.isEmpty()||!primary.isEmpty()&&!families.containsKey(primary)||families.values().stream().anyMatch(Objects::isNull)||fusions.values().stream().anyMatch(Objects::isNull))throw new IllegalArgumentException("Invalid primary family or progress");
+        families=Map.copyOf(families);fusions=Map.copyOf(fusions);
+    }
+    public boolean owns(String family){return families.containsKey(family);}
+    /** The server acquisition policy must commit before calling this storage operation. */
+    public PowerPortfolio acquire(String family){
+        MasteryEvidence.requireId(family);if(owns(family))return this;
+        var added=new LinkedHashMap<>(families);added.put(family,FamilyProgress.BEGINNER);
+        return new PowerPortfolio(primary.isEmpty()?family:primary,added,fusions,nextRevision());
+    }
+    public PowerPortfolio progress(String family,FamilyProgress next){
+        var previous=families.get(family);if(previous==null)throw new IllegalArgumentException("Cannot train an unacquired power");
+        if(next.earned().ordinal()<previous.earned().ordinal()||!next.completed().containsAll(previous.completed())||!next.legacyAbilities().containsAll(previous.legacyAbilities()))throw new IllegalArgumentException("Earned progress cannot be reduced");
+        if(next.equals(previous))return this;var changed=new LinkedHashMap<>(families);changed.put(family,next);
+        return new PowerPortfolio(primary,changed,fusions,nextRevision());
+    }
+    public PowerPortfolio select(String family){
+        if(!owns(family))throw new IllegalArgumentException("Cannot select an unacquired power");
+        return primary.equals(family)?this:new PowerPortfolio(family,families,fusions,nextRevision());
+    }
+    private long nextRevision(){if(revision==Long.MAX_VALUE)throw new IllegalStateException("Power portfolio revision exhausted");return revision+1;}
+}

@@ -20,6 +20,14 @@ def png_fixture():
     return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 640, 360, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b"")
 
 
+def png_fixture_variant():
+    # A genuinely different valid PNG, not trailing bytes appended to the image.
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    pixels = b"".join(b"\0" + bytes((x * 23 + y * 11) % 256 for x in range(640 * 3)) for y in range(360))
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 640, 360, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b"")
+
+
 class ClientEvidenceTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -34,7 +42,46 @@ class ClientEvidenceTests(unittest.TestCase):
             "observed_render_types": [0, 1, 2, 3, 4], "family_native_casts":list(client.GALLERY),
             "family_gameplay":{key:{"mana_before":1000,"mana_after":900,"evolution_eligible":True,"base_scale":1} for key in client.GALLERY},
             "family_native_models":{key:[s["entity"] for s in a["operators"] if s["type"]=="summon"] for key,a in client.GALLERY.items()},
-            "family_render_audit":{key:[a["family"]+":effect_4",a["family"]+":beam_firing"] for key,a in client.GALLERY.items()}, "screenshots": {}, "checks": [
+            "family_render_audit":{key:[a["family"]+":effect_4",a["family"]+":beam_firing"] for key,a in client.GALLERY.items()},
+            "society_visible_textures":{"society_art_original":6,"society_art_active":6},
+            "shader_environment":{"iris_loaded":False,"oculus_loaded":False,"mode":"baseline-no-shader"},
+            "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
+            "city_resource_packs": {"loaded_textures": 89, "loaded_models": 4, "baked_road_facings": 16, "baked_interior_faces": 12, "baked_dungeon_faces": 40, "restored": True, "restored_resources": 93, "protected_computer_images":3, "restored_society_art":3,
+                "society_dimensions":{"assets/hunter_society/textures/block/computer/"+stem+".png":"16x16" for stem in ("bras","supp","connect")},
+                "society_baked_bindings":{"assets/hunter_society/textures/block/computer/"+stem+".png":"hunter_society:guild_computer" for stem in ("bras","supp","connect")}, "restored_slr_art":6, "restored_forgeworks_art":4, "restored_combat_art":10,
+                "combat_art_dimensions":{path:"32x32" for path in ("assets/epicfight/textures/gui/skills/dodge/roll.png","assets/epicfight/textures/gui/skills/dodge/step.png","assets/epicfight/textures/gui/skills/guard/guard.png","assets/epicfight/textures/gui/skills/guard/impact_guard.png","assets/epicfight/textures/gui/skills/guard/parrying.png","assets/wom/textures/gui/skills/dodge/precise_roll.png","assets/wom/textures/gui/skills/dodge/ender_step.png","assets/wom/textures/gui/skills/guard/counter_attack.png","assets/wom/textures/gui/skills/guard/perfect_bulwark.png","assets/wom/textures/gui/skills/guard/vengeful_parry.png")},
+                "forgeworks_dimensions":{"assets/slrforge/textures/block/"+stem+".png":"32x32" for stem in ("forge_side","gem_cutting_station_side","mana_anvil_side","mana_pylon_base_side")},
+                "forgeworks_baked_bindings":{"assets/slrforge/textures/block/"+stem+".png":"slrforge:fixture" for stem in ("forge_side","gem_cutting_station_side","mana_anvil_side","mana_pylon_base_side")},
+                "slr_art_dimensions": {"assets/sololeveling/textures/screens/"+stem+".png":"64x64" for stem in ("icon_magicmissiles","icon_shadowstep","icon_telekinesis","icon_swordbeam","icon_slashfury","icon_groundslam")}, "active_pack_ids": ["file/HG-City-Architecture.zip","file/HG-City-Roads.zip","file/HG-Dungeon-Environments.zip","file/HG-SLR-Skill-Art.zip","file/HG-Forgeworks-Materials.zip","file/HG-EpicFight-Skill-Art.zip","file/HG-WoM-Skill-Art.zip","file/HG-HunterSociety-Office-Materials.zip"]},
+            "icon_visible_cells": {"system_icon_atlas":25,"system_skill_textures":7},
+            "native_sls_icons":{"version":"1.2.0","release":"1.2.2","jar_sha256":"04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b","resolved_skills":7,"donor_preserved":True,"unknown_fallback_preserved":True,
+                "textures":["huntersgates:textures/appearance/skills/"+name+".png" for name in ("bone_barrage","shortcut","gaster_blaster","lightning_mantle","arc_lightning","spirit_arsenal","kinetic_release")]},
+            "native_sls_window":{"window":"com.nexs.sls.client.hud.SkillsWindow","native_access":True,
+                "renderer_textures":["huntersgates:textures/appearance/skills/"+name+".png" for name in ("bone_barrage","shortcut","gaster_blaster")]},
+            "observed_render_types": [0, 1, 2, 3, 4], "screenshots": {}, "checks": [
+                "six original computer textures drawn", "society_art_original screenshot saved", "original computer fixture closed", "six replacement computer textures drawn", "society_art_active screenshot saved", "replacement computer fixture closed",
+                "verify actual SLS resolver and native fallback",
+                "five original Epic Fight textures drawn",
+                "epicfight_art_original screenshot saved",
+                "original Epic Fight artwork fixture closed",
+                "five replacement Epic Fight textures drawn",
+                "epicfight_art_active screenshot saved",
+                "replacement Epic Fight artwork fixture closed",
+                "five original Weapons of Miracles textures drawn",
+                "wom_art_original screenshot saved",
+                "original Weapons of Miracles artwork fixture closed",
+                "five replacement Weapons of Miracles textures drawn",
+                "wom_art_active screenshot saved",
+                "replacement Weapons of Miracles artwork fixture closed",
+                "four original Forgeworks textures drawn", "forgeworks_art_original screenshot saved", "original Forgeworks fixture closed",
+                "four replacement Forgeworks textures drawn", "forgeworks_art_active screenshot saved", "replacement Forgeworks fixture closed",
+                "six original SLR textures drawn", "slr_art_original screenshot saved", "original artwork fixture closed",
+                "six replacement SLR textures drawn", "slr_art_active screenshot saved", "replacement artwork fixture closed",
+                "native System remains locked before fixture grant", "temporary native System access and slots synchronized",
+                "open actual native equipped skills window", "native equipped skills window draws three original icons",
+                "native_sls_skills screenshot saved", "native equipped skills window closed", "original native System access restored",
+                "all original System icon cells rendered", "system_icon_atlas screenshot saved", "all 25 icon cells contain visible artwork", "System icon fixture returns to gameplay",
+                "all standalone skill textures rendered", "system_skill_textures screenshot saved", "all seven standalone skill textures contain visible artwork",
                 "unawakened command rejects assignment", "native skills synchronize before System unlock",
                 "combat off cannot cast", "survival cast consumes native mana", "cooldown repeat does not spend twice",
                 "insufficient mana cannot create a cast", "second skill page synchronized", "shortcut moves to supported ground",
@@ -53,7 +100,43 @@ class ClientEvidenceTests(unittest.TestCase):
                 "world power settings survive actual reconnect",
                 "actual native NPC guard earns Kinetic energy", "native NPC Kinetic AI spends charge and native fatigue",
                 "native NPC Kinetic wave rendered screenshot", "native Kinetic state saved without transient charge",
-                "native Kinetic family and cooldown survive actual reconnect"],
+                "native Kinetic family and cooldown survive actual reconnect",
+                "appearance editor opens via owner payload", "appearance editor saves Crimson via owner payload",
+                "appearance editor receives authoritative save acknowledgment", "appearance palette survives actual reconnect",
+                "fx_gallery_low screenshot saved", "fx_gallery_cinematic screenshot saved",
+                "restore local visual quality and clear gallery",
+                "fx_animation_early screenshot saved", "fx_animation_late screenshot saved",
+                "animated gallery has different frame samples",
+                "actual bone_barrage synchronized Crimson palette", "actual gaster_blaster synchronized Crimson palette",
+                "actual gaster_beam synchronized Crimson palette", "actual Crimson beam framebuffer contains red pixels",
+                "actual Shortcut receives Crimson endpoint appearance",
+                "actual blaster eye cue selected from synchronized owner", "expired cast removes player eye cue",
+                "actual player head layer submits Crimson eye vertices",
+                "gate_gallery_stable screenshot saved", "gate_gallery_break screenshot saved",
+                "Low quality retains dungeon break markers", "stable Red Gate has no break warning", "clear isolated gate gallery",
+                "Omega emblem retained at Low quality", "Omega break retains warnings", "Explicit stabilization overlay renders",
+                "gate_gallery_omega_low screenshot saved", "gate_gallery_omega_break screenshot saved", "gate_gallery_omega_stabilizing screenshot saved",
+                "near gate labels render and far labels are culled", "gate_gallery_labels screenshot saved",
+                "gate inspector exposes exact reported snapshot", "gate_inspection screenshot saved",
+                "update inspector from explicit provider snapshot", "gate_inspection_break screenshot saved", "gate inspector returns to gameplay",
+                "Low equipment ornament cores retained", "Cinematic equipment budget verified",
+                "equipment_gallery_low screenshot saved", "equipment_gallery_cinematic screenshot saved",
+                "equipment gallery displays fire sample", "select same-rarity shadow sample",
+                "equipment_preview_fire screenshot saved", "equipment_preview_shadow screenshot saved", "equipment preview returns to gameplay",
+                "equipment_uv_sweep screenshot saved", "UV material and emission layers remain independent", "weapon sweep uses sampled base and tip",
+                "city fixture blocks synchronized", "city_vanilla screenshot saved",
+                "office interior synchronized", "city_interior_vanilla screenshot saved",
+                "active office viewpoint synchronized", "city_interior_active screenshot saved",
+                "Omega environment fixture synchronized", "dungeon_omega_vanilla screenshot saved",
+                "demon environment viewpoint synchronized", "dungeon_demon_active screenshot saved",
+                "Omega environment viewpoint synchronized", "dungeon_omega_active screenshot saved",
+                "volcanic environment viewpoint synchronized", "dungeon_volcanic_active screenshot saved",
+                "forest environment viewpoint synchronized", "dungeon_forest_active screenshot saved",
+                "celestial environment viewpoint synchronized", "dungeon_celestial_active screenshot saved",
+                "corrupted environment viewpoint synchronized", "dungeon_corrupted_active screenshot saved",
+                "city resource reload completed", "verify loaded city textures and all sixteen road facings",
+                "city_packs_active screenshot saved", "original resource reload completed",
+                "verify all prior resources restored", "city_packs_restored screenshot saved"],
             "world_settings": {"creation_handoff": True, "owner_authorized": True, "implemented_editable": True,
                 "stale_rejected": True, "draft_preserved": True, "owner_packet_apply": True, "save_rejoin_verified": True,
                 "selected_start_applied": True, "unique_owner_claim": True, "unique_competitor_rejected": True,
@@ -77,10 +160,11 @@ class ClientEvidenceTests(unittest.TestCase):
                 "native_fatigue_before": 0, "native_fatigue_after": 10, "native_skill_uses": 1,
                 "target_health_before": 200, "target_health_after": 193.1, "ability_ready_at": 201, "global_ready_at": 211}}
         for name in client.REQUIRED:
-            (self.evidence / (name + ".png")).write_bytes(data)
+            frame = png_fixture_variant() if name in {"fx_animation_late","city_packs_active","city_interior_active","dungeon_omega_active","slr_art_active","forgeworks_art_active","epicfight_art_active","wom_art_active","society_art_active"} else data
+            (self.evidence / (name + ".png")).write_bytes(frame)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
                 "client_actor_scale":2 if name in {"family_titan_1","family_titan_authority"} else 1,
-                "sampled_colors": 120, "sha256": hashlib.sha256(data).hexdigest()}
+                "sampled_colors": 120, "sha256": hashlib.sha256(frame).hexdigest()}
         self.result["screenshots"]["npc_gaster_blaster"].update({"actor": "managed_native_npc",
             "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 24,
             "construct_uuid": self.result["npc_combat"]["construct_uuid"]})
@@ -122,6 +206,275 @@ class ClientEvidenceTests(unittest.TestCase):
         del self.result["screenshots"]["gaster_beam"]
         self.save()
         with self.assertRaisesRegex(ValueError, "beam"):
+            client.verify(self.evidence, "abc123")
+
+    def test_appearance_editor_evidence_is_mandatory(self):
+        self.result["checks"].remove("appearance editor receives authoritative save acknowledgment")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "behavior check"):
+            client.verify(self.evidence, "abc123")
+        self.result["checks"].append("appearance editor receives authoritative save acknowledgment")
+        del self.result["screenshots"]["appearance_studio"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            client.verify(self.evidence, "abc123")
+
+    def test_effect_gallery_frames_are_required(self):
+        del self.result["screenshots"]["fx_gallery_low"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            client.verify(self.evidence, "abc123")
+
+    def test_identical_animation_frames_are_rejected(self):
+        early = (self.evidence / "fx_animation_early.png").read_bytes()
+        (self.evidence / "fx_animation_late.png").write_bytes(early)
+        self.result["screenshots"]["fx_animation_late"]["sha256"] = hashlib.sha256(early).hexdigest()
+        self.save()
+        with self.assertRaisesRegex(ValueError, "frames must differ"):
+            client.verify(self.evidence, "abc123")
+
+    def test_gate_warning_evidence_is_mandatory(self):
+        self.result["checks"].remove("Low quality retains dungeon break markers")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "behavior check"):
+            client.verify(self.evidence, "abc123")
+        self.result["checks"].append("Low quality retains dungeon break markers")
+        del self.result["screenshots"]["gate_gallery_break"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            client.verify(self.evidence, "abc123")
+
+    def test_omega_evidence_is_mandatory(self):
+        self.result["checks"].remove("Omega emblem retained at Low quality")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "behavior check"):
+            client.verify(self.evidence, "abc123")
+        self.result["checks"].append("Omega emblem retained at Low quality")
+        del self.result["screenshots"]["gate_gallery_omega_break"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            client.verify(self.evidence, "abc123")
+
+    def test_gate_inspection_evidence_is_mandatory(self):
+        self.result["checks"].remove("gate inspector exposes exact reported snapshot")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "behavior check"):
+            client.verify(self.evidence, "abc123")
+        self.result["checks"].append("gate inspector exposes exact reported snapshot")
+        del self.result["screenshots"]["gate_inspection_break"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            client.verify(self.evidence, "abc123")
+
+    def test_equipment_evidence_is_mandatory(self):
+        self.result["checks"].remove("Low equipment ornament cores retained")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "behavior check"):
+            client.verify(self.evidence, "abc123")
+        self.result["checks"].append("Low equipment ornament cores retained")
+        del self.result["screenshots"]["equipment_preview_shadow"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            client.verify(self.evidence, "abc123")
+
+    def test_equipment_layer_and_sweep_evidence_is_mandatory(self):
+        self.result["checks"].remove("weapon sweep uses sampled base and tip")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "behavior check"):
+            client.verify(self.evidence, "abc123")
+        self.result["checks"].append("weapon sweep uses sampled base and tip")
+        del self.result["screenshots"]["equipment_uv_sweep"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            client.verify(self.evidence, "abc123")
+
+    def test_city_resource_reload_evidence_is_mandatory(self):
+        self.result["city_resource_packs"]["baked_road_facings"]=15
+        self.save()
+        with self.assertRaisesRegex(ValueError, "native city resource"):
+            client.verify(self.evidence, "abc123")
+        self.result["city_resource_packs"]["baked_road_facings"]=16
+        self.result["city_resource_packs"]["baked_interior_faces"]=11
+        self.save()
+        with self.assertRaisesRegex(ValueError, "native city resource"):
+            client.verify(self.evidence, "abc123")
+        self.result["city_resource_packs"]["baked_interior_faces"]=12
+        self.result["city_resource_packs"]["baked_dungeon_faces"]=39
+        self.save()
+        with self.assertRaisesRegex(ValueError, "native city resource"):
+            client.verify(self.evidence, "abc123")
+        self.result["city_resource_packs"]["baked_dungeon_faces"]=40
+        self.result["city_resource_packs"]["restored"]=False
+        self.save()
+        with self.assertRaisesRegex(ValueError, "native city resource"):
+            client.verify(self.evidence, "abc123")
+
+    def test_flat_palette_requires_spatial_artwork_and_actual_resolver_evidence(self):
+        self.result["screenshots"]["system_icon_atlas"]["sampled_colors"]=8
+        self.save()
+        self.assertEqual(client.verify(self.evidence,"abc123")["status"],"passed")
+        self.result["icon_visible_cells"]["system_icon_atlas"]=24
+        self.save()
+        with self.assertRaisesRegex(ValueError,"per-cell"):
+            client.verify(self.evidence,"abc123")
+        self.result["icon_visible_cells"]["system_icon_atlas"]=25
+        self.result["native_sls_icons"]["donor_preserved"]=False
+        self.save()
+        with self.assertRaisesRegex(ValueError,"native SLS resolver"):
+            client.verify(self.evidence,"abc123")
+        self.result["native_sls_icons"]["donor_preserved"]=True
+        self.result["screenshots"]["city_vanilla"]["sampled_colors"]=8
+        self.save()
+        with self.assertRaisesRegex(ValueError,"Blank"):
+            client.verify(self.evidence,"abc123")
+
+    def test_native_window_and_exact_sls_file_pin_are_mandatory(self):
+        self.result["native_sls_icons"]["jar_sha256"]="0"*64
+        self.save()
+        with self.assertRaisesRegex(ValueError,"native SLS resolver"):
+            client.verify(self.evidence,"abc123")
+        self.result["native_sls_icons"]["jar_sha256"]="04bbce31305aa29ee806eb88ebfa2f7c4a031f44a95ba824ddf366af50fa8d0b"
+        self.result["native_sls_window"]["renderer_textures"].pop()
+        self.save()
+        with self.assertRaisesRegex(ValueError,"native equipped-window"):
+            client.verify(self.evidence,"abc123")
+
+    def test_society_flat_color_gallery_requires_six_actual_texture_matches(self):
+        self.result["screenshots"]["society_art_original"]["sampled_colors"]=8
+        self.save()
+        self.assertEqual(client.verify(self.evidence,"abc123")["status"],"passed")
+        self.result["society_visible_textures"]["society_art_active"]=5
+        self.save()
+        with self.assertRaisesRegex(ValueError,"computer texture pixels"):
+            client.verify(self.evidence,"abc123")
+
+    def test_iris_off_requires_real_runtime_identity_and_all_checkpoints(self):
+        with self.assertRaisesRegex(ValueError,"shader-off checkpoint"):
+            client.verify(self.evidence,"abc123",shader_mode="iris-off")
+        shader={"mode":"iris-off","iris_loaded":True,"sodium_loaded":True,"oculus_loaded":False,
+                "iris_version":"1.8.12-snapshot+mc1.21.1-local","sodium_version":"0.6.13+mc1.21.1",
+                "shaders_enabled":False,"shader_pack_in_use":False,"runtime_pins_verified":True}
+        self.result["shader_environment"]=dict(shader)
+        self.result["shader_checkpoints"]={stage:dict(shader) for stage in ["title","joined","reconnected","packs-active","packs-restored","completed"]}
+        self.result["checks"]+=["verify actual renderer environment at title","verify actual renderer environment after join",
+                "verify actual renderer environment after reconnect","verify actual renderer environment after resource activation",
+                "verify actual renderer environment after resource restoration","verify actual renderer environment at completion"]
+        self.save()
+        self.assertEqual(client.verify(self.evidence,"abc123",shader_mode="iris-off")["status"],"passed")
+        for stage in ("joined","packs-active","completed"):
+            self.result["shader_checkpoints"][stage]["shader_pack_in_use"]=True
+            self.save()
+            with self.assertRaisesRegex(ValueError,"shader-off checkpoint"):
+                client.verify(self.evidence,"abc123",shader_mode="iris-off")
+            self.result["shader_checkpoints"][stage]["shader_pack_in_use"]=False
+        self.result["shader_environment"]["runtime_pins_verified"]=False
+        self.save()
+        with self.assertRaisesRegex(ValueError,"shader-off checkpoint"):
+            client.verify(self.evidence,"abc123",shader_mode="iris-off")
+
+    def test_active_shader_modes_require_exact_pack_pipeline_and_rendered_frames(self):
+        lock=json.loads((client.ROOT/"addon/shader-test.lock.json").read_text())
+        mods={item["role"]:item for item in lock["artifacts"]}
+        stages=["title","joined","reconnected","packs-active","packs-restored","completed"]
+        frames=["frame/"+name for name in ("gaster_blaster","gaster_beam","shortcut","reconnected",
+                "fx_gallery_cinematic","fx_animation_early","gate_gallery_omega_break","city_packs_active","city_packs_restored")]
+        self.result["checks"]+=["verify actual renderer environment at title","verify actual renderer environment after join",
+                "verify actual renderer environment after reconnect","verify actual renderer environment after resource activation",
+                "verify actual renderer environment after resource restoration","verify actual renderer environment at completion"]
+        for mode in ("complementary","photon"):
+            with self.subTest(mode=mode):
+                shader={"mode":mode,"iris_loaded":True,"sodium_loaded":True,"oculus_loaded":False,
+                        "iris_version":mods["iris"]["declared_version"],"sodium_version":mods["sodium"]["declared_version"],
+                        "shaders_enabled":True,"shader_pack_in_use":True,"runtime_pins_verified":True,
+                        "shader_pack_name":mods[mode]["filename"],"shader_pack_sha256":mods[mode]["sha256"],"fallback":False}
+                self.result["shader_environment"]=dict(shader)
+                receipts={stage:dict(shader) for stage in stages+frames}
+                receipts["title"]["shader_pack_in_use"]=False
+                self.result["shader_checkpoints"]=receipts
+                self.save()
+                self.assertEqual(client.verify(self.evidence,"abc123",shader_mode=mode)["status"],"passed")
+                for stage,field,value in (
+                        ("title","fallback",True),("joined","shader_pack_in_use",False),
+                        ("reconnected","shader_pack_name","other.zip"),
+                        ("packs-restored","shader_pack_sha256","0"*64),
+                        ("frame/gaster_beam","shader_pack_in_use",False),
+                        ("frame/gate_gallery_omega_break","fallback",True)):
+                    original=receipts[stage][field]
+                    receipts[stage][field]=value
+                    self.save()
+                    with self.assertRaisesRegex(ValueError,"shader-active checkpoint"):
+                        client.verify(self.evidence,"abc123",shader_mode=mode)
+                    receipts[stage][field]=original
+                missing=receipts.pop("frame/shortcut")
+                self.save()
+                with self.assertRaisesRegex(ValueError,"shader-active checkpoint"):
+                    client.verify(self.evidence,"abc123",shader_mode=mode)
+                receipts["frame/shortcut"]=missing
+
+    def test_society_material_and_shader_baseline_are_mandatory(self):
+        self.result["city_resource_packs"]["protected_computer_images"]=2
+        self.save()
+        with self.assertRaisesRegex(ValueError,"Hunter Society"):
+            client.verify(self.evidence,"abc123")
+        self.result["city_resource_packs"]["protected_computer_images"]=3
+        self.result["shader_environment"]["iris_loaded"]=True
+        self.save()
+        with self.assertRaisesRegex(ValueError,"no-shader baseline"):
+            client.verify(self.evidence,"abc123")
+
+    def test_combat_art_evidence_is_mandatory(self):
+        self.result["city_resource_packs"]["restored_combat_art"]=9
+        self.save()
+        with self.assertRaisesRegex(ValueError,"combat artwork"):
+            client.verify(self.evidence,"abc123")
+        self.result["city_resource_packs"]["restored_combat_art"]=10
+        self.result["city_resource_packs"]["combat_art_dimensions"].pop("assets/epicfight/textures/gui/skills/dodge/roll.png")
+        self.save()
+        with self.assertRaisesRegex(ValueError,"combat artwork"):
+            client.verify(self.evidence,"abc123")
+
+    def test_forgeworks_material_evidence_is_mandatory(self):
+        self.result["city_resource_packs"]["restored_forgeworks_art"]=3
+        self.save()
+        with self.assertRaisesRegex(ValueError,"Forgeworks material"):
+            client.verify(self.evidence,"abc123")
+        self.result["city_resource_packs"]["restored_forgeworks_art"]=4
+        self.result["city_resource_packs"]["forgeworks_baked_bindings"].pop("assets/slrforge/textures/block/forge_side.png")
+        self.save()
+        with self.assertRaisesRegex(ValueError,"Forgeworks material"):
+            client.verify(self.evidence,"abc123")
+
+    def test_slr_compatibility_art_evidence_is_mandatory(self):
+        self.result["city_resource_packs"]["restored_slr_art"]=5
+        self.save()
+        with self.assertRaisesRegex(ValueError,"SLR artwork"):
+            client.verify(self.evidence,"abc123")
+        self.result["city_resource_packs"]["restored_slr_art"]=6
+        self.result["city_resource_packs"]["slr_art_dimensions"]["assets/sololeveling/textures/screens/icon_magicmissiles.png"]="0x0"
+        self.save()
+        with self.assertRaisesRegex(ValueError,"SLR artwork"):
+            client.verify(self.evidence,"abc123")
+
+    def test_standalone_skill_texture_evidence_is_mandatory(self):
+        self.result["checks"].remove("all seven standalone skill textures contain visible artwork")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "behavior check"):
+            client.verify(self.evidence, "abc123")
+        self.result["checks"].append("all seven standalone skill textures contain visible artwork")
+        del self.result["screenshots"]["system_skill_textures"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            client.verify(self.evidence, "abc123")
+
+    def test_system_icon_atlas_evidence_is_mandatory(self):
+        self.result["checks"].remove("all 25 icon cells contain visible artwork")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "behavior check"):
+            client.verify(self.evidence, "abc123")
+        self.result["checks"].append("all 25 icon cells contain visible artwork")
+        del self.result["screenshots"]["system_icon_atlas"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "missing"):
             client.verify(self.evidence, "abc123")
 
     def test_altered_image_and_unexpected_path_are_rejected(self):

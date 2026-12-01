@@ -199,6 +199,14 @@ public final class PowerPolicyServer {
         return owner == null || owner.getId() == null || owner.getId().equals(holder.id());
     }
 
+    /** Temporary use is still acquisition policy: a unique power is not lent to a second holder. */
+    public static boolean mayBorrow(MinecraftServer server,PowerHolder holder,String family){
+        requireThread(server);var saved=data(server);
+        if(!saved.healthy()||!allowed(server,saved,holder,family))return false;
+        return saved.policy().family(family).availability()!=PowerPolicy.Availability.UNIQUE
+                ||saved.ownership().families(holder).contains(family);
+    }
+
     private static boolean isOwner(MinecraftServer server, PowerHolder holder) {
         var owner = server.getSingleplayerProfile();
         return holder.kind() == PowerHolder.Kind.PLAYER && owner != null && owner.getId() != null && owner.getId().equals(holder.id());

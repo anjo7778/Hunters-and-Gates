@@ -20,6 +20,13 @@ on:
       - 'tools/verify_asset_library.py'
       - 'tools/convert_spirit_mesh.py'
       - 'asset-library/**'
+      - 'visuals/generate_city_packs.py'
+      - 'visuals/generate_dungeon_pack.py'
+      - 'visuals/generate_slr_compat_pack.py'
+      - 'visuals/generate_forgeworks_pack.py'
+      - 'visuals/generate_combat_compat_packs.py'
+      - 'visuals/generate_hunter_society_pack.py'
+      - 'tools/inspect_sls_icons.py'
   workflow_dispatch:
 
 permissions:

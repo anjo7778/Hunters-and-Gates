@@ -68,14 +68,21 @@ public record PowerPolicy(Map<String, FamilyRule> families,
 
     public static PowerPolicy defaults(PowerCatalog.Snapshot catalog) {
         var families = new LinkedHashMap<String, FamilyRule>();
+        var playerPools=new EnumMap<Rarity,Integer>(Rarity.class);
+        var npcPools=new EnumMap<Rarity,Integer>(Rarity.class);
+        for(var rarity:Rarity.values()){playerPools.put(rarity,0);npcPools.put(rarity,0);}
         for (var family : catalog.families().values()) {
-            boolean npcDefault = family.npcUse() && !family.restricted()
+            boolean initial=family.enabled()&&family.automaticAwakening();
+            boolean npcDefault = initial && family.npcUse() && !family.restricted()
                     && family.defaultAvailability() != Availability.PLAYER_EXCLUSIVE;
+            int playerWeight=initial&&family.playerUse()?family.weight():0;
+            int npcWeight=npcDefault?family.weight():0;
             families.put(family.id(), new FamilyRule(family.defaultAvailability(), family.rarity(),
-                    family.weight(), npcDefault ? family.weight() : 0, false, false, null));
+                    playerWeight,npcWeight,false,false,null));
+            playerPools.merge(family.rarity(),playerWeight,(a,b)->Math.min(MAX_WEIGHT,a+b));
+            npcPools.merge(family.rarity(),npcWeight,(a,b)->Math.min(MAX_WEIGHT,a+b));
         }
-        return new PowerPolicy(families, pools(6000, 2500, 1000, 400, 100),
-                pools(7000, 2400, 500, 95, 5),
+        return new PowerPolicy(families, playerPools,npcPools,
                 new MasteryRule(MasteryMode.BALANCED, PowerMastery.MASTER),
                 new PlayerStart(StartMode.RANDOM, Rarity.COMMON, ""));
     }

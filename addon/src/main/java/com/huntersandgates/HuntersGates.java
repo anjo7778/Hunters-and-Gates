@@ -1,5 +1,8 @@
 package com.huntersandgates;
 
+import com.huntersandgates.appearance.AppearanceCommands;
+import com.huntersandgates.appearance.AppearanceProfiles;
+import com.huntersandgates.appearance.AppearanceNetwork;
 import com.huntersandgates.command.PowerCommands;
 import com.huntersandgates.entity.PowerEntities;
 import com.huntersandgates.integration.EpicFightGuardBridge;
@@ -19,14 +22,17 @@ public final class HuntersGates {
 
     public HuntersGates(IEventBus modBus) {
         PowerProfiles.ATTACHMENTS.register(modBus);
+        AppearanceProfiles.ATTACHMENTS.register(modBus);
         PowerEntities.TYPES.register(modBus);
         com.huntersandgates.entity.PowerSounds.SOUNDS.register(modBus);
+        modBus.addListener(AppearanceNetwork::register);
         modBus.addListener(this::commonSetup);
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event)->event.put(PowerEntities.DECOY.get(),com.huntersandgates.entity.PowerDecoyEntity.attributes().build()));
         modBus.addListener(com.huntersandgates.policy.network.PowerPolicyNetwork::register);
         NeoForge.EVENT_BUS.register(PowerProfiles.class);
         NeoForge.EVENT_BUS.register(PowerCombat.class);
         NeoForge.EVENT_BUS.register(PowerCommands.class);
+        NeoForge.EVENT_BUS.register(AppearanceCommands.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.platform.PowerRuntime.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.platform.NpcPowerProfiles.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.platform.PowerOperations.class);

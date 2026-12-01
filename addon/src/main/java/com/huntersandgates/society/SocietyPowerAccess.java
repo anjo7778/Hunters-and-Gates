@@ -33,6 +33,13 @@ public final class SocietyPowerAccess {
     public static Optional<PowerMastery> mastery(HunterEntity hunter) {
         return loaded() ? NativeSocietyPowerBridge.mastery(hunter) : Optional.empty();
     }
+    public static Optional<PowerMastery> masteryForBorrow(HunterEntity hunter,String family){
+        return loaded()?NativeSocietyPowerBridge.masteryForBorrow(hunter,family):Optional.empty();
+    }
+    public static com.huntersandgates.policy.PowerHolder holder(HunterEntity hunter){
+        return isManaged(hunter)?NativePowerStorage.state(hunter).map(s->com.huntersandgates.policy.PowerHolder.nativeHunter(s.hunterId())).orElse(null)
+                :com.huntersandgates.policy.PowerHolder.entityHunter(hunter.getUUID());
+    }
     public static boolean canUseAbility(HunterEntity hunter, PowerCatalog.Ability ability) {
         return loaded() && NativeSocietyPowerBridge.canUseAbility(hunter, ability);
     }
@@ -45,6 +52,7 @@ public final class SocietyPowerAccess {
     public static boolean tryCast(HunterEntity hunter, PowerCatalog.Ability ability) {
         return loaded() && NativeSocietyPowerBridge.tryCast(hunter, ability);
     }
+    public static void tickRecovery(HunterEntity hunter){if(loaded())NativeSocietyPowerBridge.tickRecovery(hunter);}
     public static boolean observeNativeBlock(ICancellableEvent event, LivingEntity defender, Entity attacker,
                                              int rank, boolean tanker, Operation<Boolean> original) {
         return loaded() ? NativeSocietyGuardBridge.observeBlock(event, defender, attacker, rank, tanker, original)

@@ -40,7 +40,7 @@ weapon meshes. Its source, tests and promotion gates are described below.
 Automated rendered-client evidence is kept separate from human physical-input
 playtesting and acceptance of camera/combat feel.
 
-## All-family platform — current 0.4 development
+## All-family platform — released 0.4 starter milestone
 
 All 74 requested families now have authored development kits: 149 starters and
 74 player-only Authorities, registered through native SLR skills. All 74 kits
@@ -80,6 +80,11 @@ claim that 200 simultaneous families run smoothly.
 Power-specific Transcendent mastery is distinct from player-only progression
 beyond the NPC X Hunter-rank ceiling; its six-stage policy remains Phase 2.5 work.
 
+The immutable 0.4 starter release is activated through PR #10. Its final-source
+tests and released-byte hashes are recorded in [VERIFICATION_0_4_0.md](VERIFICATION_0_4_0.md).
+Its 74 historically named Authority skills are preserved legacy abilities, not
+the eligibility policy for the complete expansion below.
+
 ## 2. Combat, appearance and movement baseline — planned
 
 The full-pack development fixture now includes hash-pinned WoM 2.0.178 with
@@ -89,7 +94,28 @@ walking, running, turning, weapon transitions, spell use, narrow interiors and
 camera behavior. Integrate the standalone 8K skin and custom torso/chest geometry
 against the selected Epic Fight skeleton before adding unrelated graphics mods.
 
-## 2.5. Power catalogue, mastery and awakening policy — partial implementation candidate
+## 2.5. Complete families, individual mastery and awakening policy — in progress
+
+The [complete-family specification](COMPLETE_FAMILY_EXPANSION.md) and
+[integration contracts](POWER_EXPANSION_CONTRACTS.md) govern this phase. They
+supersede universal Authority eligibility and player-exclusive fragment possession.
+All 74 families receive individual mastery and unique Transcendence; true
+Authority is selective. Preserve all legacy Authority skill IDs and earned
+abilities by reclassifying noneligible skills as signatures. Authority,
+Transcendence, awakening rarity and Hunter rank remain independent.
+
+NPC fragment ownership/discovery/trading and extremely rare Partial Authority
+default enabled; Complete NPC Authority defaults disabled. An explicit Complete
+exception grants neither the unique player System nor an automatic beyond-X rank.
+Fragment compatibility never creates eligibility or bypasses world acquisition,
+mastery, native resources, reservations or uniqueness.
+
+Integrate existing native society/policy and appearance work while preserving
+their tests. Prove persistent family mastery and shared controllers with Sans,
+Fire, Spirit Arsenal, Gravity, Limitless, Ten Shadows, Regeneration, Saiyan and
+Time, then expand the remaining families in waves. Start with 24 independently
+animated blasters under one server controller. No family is complete before its
+full moveset, mechanical Transcendence and actual Minecraft visuals are tested.
 
 This phase extends the existing data-driven [power platform](POWER_PLATFORM.md);
 it does not introduce a second System, mana/cooldown owner, XP economy or custom
@@ -113,6 +139,9 @@ boundaries and the older-world unique-ownership safeguard.
 | 2.5.7 | Bounded autonomous summons, attacks, defense, targeting and player overrides where appropriate |
 | 2.5.8 | Licensed/reused animations and resource-pack effects, family-specific visuals and configurable colors |
 | 2.5.9 | World-creation and in-game settings, persistence, balance and compatibility tests |
+| 2.5.10 | Selective Authority, stable legacy-skill reclassification, family trials and distinct Partial/Complete states |
+| 2.5.11 | Persistent Authority Fragments, anti-duplication, NPC ownership/trading and existing economy hooks |
+| 2.5.12 | Shared large formations, family-specific autonomy and progressive 1–64-node native/render/performance tests |
 
 ### Power availability and awakening probabilities
 
@@ -958,3 +987,44 @@ Compilation, rule tests, native GameTests, pack startup and client playtesting a
 different checks. Report each honestly. Never replace missing visual/gameplay
 evidence with a successful server boot. Keep test worlds and third-party binaries
 out of source control, and preserve existing player progress in Studio updates.
+
+## V. Resource packs and visual identity — parallel development track
+
+This track runs alongside gameplay and power development, not after the entire
+world is complete. The visuals branch is `development/visuals`. See
+[Visuals workspace and integration contract](../visuals/README.md).
+
+| Stage | Scope | Initial status |
+| --- | --- | --- |
+| V1 | Shared emissive/tintable material and effect profile contract | Data, cast snapshot API and shared renderer; native Sans integration verified |
+| V2 | Power Appearance Studio: presets, independent colors, per-player saved cosmetics | Standalone preview + native editor/save protocol verified in rendered client |
+| V3 | Power-specific beams, particles, trails and impact effects | Static/animated galleries and actual Sans beam/charge hookup verified |
+| V4 | Match ability effects to Codex's models, native animations and licensed sounds | FxUndertale model tint, Crimson beam, bone emission and Shortcut sync tests passed; soul echo and native player-eye rendering checks passed (V13) |
+| V5 | Gate visuals by rank and type, readable threat telegraphs | Base/Omega/stabilization galleries and read-only inspection verified; native gate hook pending |
+| V6 | Equipment materials, rarity effects and accessories | Catalog, UV material/emission, weapon sweep and preview automated tests passed; equipped hooks pending |
+| V7 | Modern-world roads, architecture, shops and interiors | Expanded city/interior pack native checks passed; managed delivery and city-provider integration pending |
+| V8 | Gate-world and dungeon environmental textures | Ten original material palettes (40 textures), combined native resource and fixture checks passed; actual gate-world mapping pending |
+| V9 | Visual polish and icons for the native SLR/SLS UI | Original atlas, exact-JAR native resolver, packaging and actual equipped-window rendering tests passed; full skill-list navigation/human acceptance pending |
+| V10 | Verified third-party resource overrides | All eight optional packs passed native reload/restoration; Hunter Society mounting/protected resource checks verified; Dungeon Expansion entity atlases deliberately excluded |
+| V11 | Iris/shader/no-shader compatibility and optional lighting/bloom | Shader-free and isolated pinned Iris/Sodium shader-off client tests passed; Complementary and Photon active-pipeline matrix added; active tests, toggling and colored lighting pending |
+| V12 | Low, Balanced, High and Cinematic presets; client/performance regression evidence; indexed optional pack bundle | Local quality preference and indexed nine-pack artifact generation verified; hardware performance and managed delivery pending |
+| V13 | Finish Sans cosmetic channels and owner-specific presentation | Soul/eye build, unit and GameTests passed; Epic Fight Head-joint adapter and rendered retest passed (46590024505); custom HD alignment and front-facing human acceptance pending |
+
+Sans is the reference implementation: classic, crimson/black, void, divine,
+frost and free custom colors. Independent skull material, eye, charge, beam
+core, beam glow, aura, bone material/glow, soul aura and shortcut trail colors.
+Changing colors is cosmetic only: native mana, cooldown, rank, skills, damage,
+awakening, and mechanical warning colors are unchanged. Dark materials use
+contrasting emissive accents, not an assumption that black emits light. No
+grinding or rank prerequisite for cosmetic colors. Preserve the existing
+SLR/SLS status and skill interfaces, and reuse the approved HD skin renderer.
+
+Core visual assets needed by abilities belong in the addon at integration time.
+Optional environment/compatibility packs remain separately installable.
+No third-party models, textures, sounds or binaries may be copied without an
+asset-level license/attribution check. Codex owns combat and animated assets;
+this track owns visual profile data, original effect textures, appearance UI,
+and client presentation. The main gameplay track owns simulation and progression.
+Use pull requests and a shared appearance adapter contract rather than
+concurrent edits to combat files. Compilation or a successful server boot does
+not prove effect rendering, shader compatibility or physical-input playability.

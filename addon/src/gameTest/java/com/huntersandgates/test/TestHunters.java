@@ -30,6 +30,9 @@ import net.solocraft.network.compat.LegacyNetworkChannel;
 final class TestHunters implements AutoCloseable {
     final ServerPlayer player;
     private final EmbeddedChannel channel;
+    private final Connection transport;
+    private final CommonListenerCookie loginCookie;
+    private boolean observing;
 
     private TestHunters(GameTestHelper helper) {
         var level = helper.getLevel();
@@ -37,8 +40,10 @@ final class TestHunters implements AutoCloseable {
         var initial = CommonListenerCookie.createInitial(profile, false);
         var cookie = new CommonListenerCookie(profile, 0, initial.clientInformation(), false,
                 ConnectionType.NEOFORGE);
+        loginCookie=cookie;
         player = new ServerPlayer(level.getServer(), level, profile, cookie.clientInformation());
         var connection = new Connection(PacketFlow.SERVERBOUND);
+        transport=connection;
         channel = new EmbeddedChannel(connection);
         // NeoForge's supported GameTest transport negotiates the registered mod
         // channels, including Epic Fight's real expanded-entity synchronization.
@@ -71,8 +76,16 @@ final class TestHunters implements AutoCloseable {
                 .orElseThrow(() -> new AssertionError("Native capability unexpectedly disappeared"));
     }
 
+    /** Public vanilla login lifecycle supplies the observer required by native presence management. */
+    void observeNativePresences(){
+        if(observing)return;
+        player.server.getPlayerList().placeNewPlayer(transport,player,loginCookie);
+        observing=true;
+    }
+
     @Override
     public void close() {
+        if(observing){player.server.getPlayerList().remove(player);observing=false;}
         player.discard();
         channel.finishAndReleaseAll();
     }

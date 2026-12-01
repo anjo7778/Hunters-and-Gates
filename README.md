@@ -1,5 +1,13 @@
 # Hunters & Gates
 
+The `0.5.0-alpha.1` source branch is expanding the verified starter milestone into
+complete family systems. It reconciles the native society/policy and appearance
+branches and begins independent family mastery storage. Full movesets,
+Transcendence, selective Authority, fragments and formations remain in progress.
+See the [accepted expansion](docs/COMPLETE_FAMILY_EXPANSION.md) and
+[shared contracts](docs/POWER_EXPANSION_CONTRACTS.md). The active pack pin below
+remains the verified 0.4 release until the new source passes all promotion gates.
+
 The **0.4.0-alpha.1 starter-kit alpha** implements starter kits for all **74 requested families** (223 native skills, including 74 progression-gated Authorities). See the [per-family implementation/evidence table](docs/FAMILY_STATUS.md) and [engine contract](docs/POWER_PLATFORM.md). The installed pack follows its verified release pin; the pack is activated only after distributable-package verification. Natural awakenings temporarily retain the original four; all 74 kits support explicit assignment pending shared world-policy settings.
 
 ## Managed hunter powers alpha

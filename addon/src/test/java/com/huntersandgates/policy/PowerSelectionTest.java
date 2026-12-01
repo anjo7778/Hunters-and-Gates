@@ -15,11 +15,18 @@ final class PowerSelectionTest {
     private static final PlayerStart RANDOM = new PlayerStart(StartMode.RANDOM, Rarity.COMMON, "");
     private static final PowerHolder PLAYER = PowerHolder.player(new UUID(17, 29));
 
-    @Test void defaultsProtectRestrictedFamiliesAndCannotEnablePlannedKits() {
+    @Test void defaultsProtectRestrictedFamiliesAndPreserveTheFourFamilyAcquisitionPool() {
         var policy = PowerPolicy.defaults();
         var catalog = PowerCatalog.get();
         assertEquals(74, policy.families().size());
-        assertEquals(4, catalog.enabledFamilies().size());
+        assertEquals(74, catalog.enabledFamilies().size());
+        assertEquals(4, catalog.awakeningFamilies().size());
+        assertEquals(Map.of("sans",1/12.0,"lightning",4/12.0,"spirit_arsenal",3/12.0,"kinetic",4/12.0),
+                PowerSelection.probabilities(policy,catalog,false,id->true));
+        for(var family:catalog.families().values())if(!family.automaticAwakening()){
+            assertEquals(0,policy.family(family.id()).playerWeight());
+            assertEquals(0,policy.family(family.id()).npcWeight());
+        }
         assertEquals(Availability.PLAYER_EXCLUSIVE, policy.family("sans").availability());
         assertEquals(0, policy.family("sans").npcWeight());
         assertTrue(PowerSelection.baseEligible(policy, catalog, "sans", false));

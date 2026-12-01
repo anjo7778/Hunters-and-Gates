@@ -94,7 +94,15 @@ public final class NativeSocietyPowerBridge {
     public static boolean canUseAbility(HunterEntity hunter, PowerCatalog.Ability ability) {
         if (ability == null || PowerCatalog.get().abilities().get(ability.id()) != ability || !eligible(hunter)) return false;
         return NativePowerStorage.state(hunter).filter(state -> state.familyId().equals(ability.family())).isPresent()
+                && com.huntersandgates.platform.PowerEvolution.canUse(hunter,ability)
                 && mastery(hunter).filter(stage -> stage.ordinal() >= ability.requiredMastery().ordinal()).isPresent();
+    }
+
+    public static Optional<PowerMastery> masteryForBorrow(HunterEntity hunter,String family){
+        var profile=profile(hunter);if(profile==null||!eligible(hunter)||!PowerPolicyServer.healthy(hunter.getServer()))return Optional.empty();
+        var carrier=(NativeGrowthCarrier)(Object)profile;
+        return mastery(hunter).map(own->PowerMastery.min(own,PowerPolicyServer.policy(hunter.getServer()).npcMasteryFor(family)
+                .effective(carrier.hg$getPowers().earnedMastery(),carrier.hg$getGrowth().nativeMasteryPotential())));
     }
 
     /** A persisted checkpoint of native progress, never an award or another XP balance. */
@@ -149,12 +157,32 @@ public final class NativeSocietyPowerBridge {
         // Least recently used first prevents a cheap first catalog entry starving a beam.
         List<PowerCatalog.Ability> choices = ABILITIES.getOrDefault(state.familyId(), List.of())
                 .stream().filter(ability -> state.ready(ability.id(), now) && canUseAbility(hunter, ability))
-                .sorted(Comparator.comparingLong((PowerCatalog.Ability ability) ->
-                        lastUse(state, ability)).thenComparing(PowerCatalog.Ability::id)).toList();
+                .sorted(Comparator.comparingInt((PowerCatalog.Ability ability)->tacticalPriority(hunter,ability)).reversed()
+                        .thenComparingLong(ability -> lastUse(state, ability)).thenComparing(PowerCatalog.Ability::id)).toList();
         for (PowerCatalog.Ability ability : choices) {
             if (tryCast(hunter, ability)) return true;
         }
         return false;
+    }
+
+    private static int tacticalPriority(HunterEntity hunter,PowerCatalog.Ability ability){
+        if(ability.steps().stream().anyMatch(step->step.type()==PowerCatalog.Operator.KINETIC_RELEASE)
+                &&PowerCombat.kineticEnergy(hunter)>=1)return 100;
+        if(hunter.getHealth()<hunter.getMaxHealth()*.5&&recoveryAbility(ability))return 200;
+        return 0;
+    }
+
+    private static boolean recoveryAbility(PowerCatalog.Ability ability){
+        return ability.steps().stream().anyMatch(step->step.type()==PowerCatalog.Operator.HEAL
+                ||(step.type()==PowerCatalog.Operator.AURA||step.type()==PowerCatalog.Operator.TRANSFORMATION)
+                    &&step.number("heal",0)>0);
+    }
+
+    /** Existing per-second entity hook, same native fatigue/deadlines; no independent combat scheduler. */
+    public static void tickRecovery(HunterEntity hunter){
+        if(!eligible(hunter)||hunter.getTarget()!=null||hunter.getHealth()>=hunter.getMaxHealth()*.65)return;
+        var family=family(hunter).orElse(null);if(family==null)return;
+        for(var ability:ABILITIES.getOrDefault(family.id(),List.of()))if(recoveryAbility(ability)&&tryCast(hunter,ability))return;
     }
 
     /** Only a completed world operation spends native fatigue and advances checkpoints. */
@@ -178,10 +206,10 @@ public final class NativeSocietyPowerBridge {
         var level = (ServerLevel) hunter.level();
         SocietyHunterProfile profile = profile(hunter);
         NativePowerState state = NativePowerStorage.state(hunter).orElseThrow();
+        boolean recovery=hunter.getTarget()==null&&hunter.getHealth()<hunter.getMaxHealth()*.65&&recoveryAbility(ability);
         if (!canUseAbility(hunter, ability) || !supported(hunter, ability)
-                || !validTarget(hunter, hunter.getTarget())
-                || !PowerCombat.hasLoadedLineOfSight(hunter, hunter.getTarget())
-                || !useful(hunter, ability)) return false;
+                ||!recovery&&(!validTarget(hunter,hunter.getTarget())
+                    ||!PowerCombat.hasLoadedLineOfSight(hunter,hunter.getTarget())||!useful(hunter,ability))) return false;
         var tag = hunter.getPersistentData();
         // Native applyProfile initializes this resource before the decision seam.
         if (!tag.getBoolean(HunterCombatAIManager.TAG_AI_INITIALIZED)) return false;
@@ -214,7 +242,7 @@ public final class NativeSocietyPowerBridge {
         // Keep synchronous native progression/counter expenditure instead of overwriting it
         // with the snapshot taken before the outgoing world operation.
         next = new NativePowerState(next.hunterId(), next.familyId(), next.globalReadyAt(), next.readyAt(),
-                PowerMastery.max(next.earnedMastery(), latest.earnedMastery())).observeMastery(currentProfile.level);
+                latest.portfolio().families().isEmpty()?PowerMastery.max(next.earnedMastery(),latest.earnedMastery()):latest.earnedMastery(),latest.portfolio()).observeMastery(currentProfile.level);
         int committedFatigue = Math.min(100, nativeFatigue(tag, fatigue) + cost);
         long committedReadyAt = Math.max(nativeReadyAt(tag, 0), saturatingAdd(nativeNow, delay));
 

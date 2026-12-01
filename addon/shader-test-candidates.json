@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.259",
+  "artifacts": [
+    {
+      "role": "iris",
+      "project_id": "YL57xq9U",
+      "version_id": "t3ruzodq",
+      "version": "1.8.12+1.21.1-neoforge",
+      "loader": "neoforge",
+      "type": "jar",
+      "source": "https://modrinth.com/mod/iris/version/1.8.12%2B1.21.1-neoforge"
+    },
+    {
+      "role": "sodium",
+      "project_id": "AANobbMI",
+      "version_id": "Pb3OXVqC",
+      "version": "mc1.21.1-0.6.13-neoforge",
+      "loader": "neoforge",
+      "type": "jar",
+      "source": "https://modrinth.com/mod/sodium/version/mc1.21.1-0.6.13-neoforge"
+    },
+    {
+      "role": "complementary",
+      "project_id": "R6NEzAwj",
+      "version_id": "LXrX6oqm",
+      "version": "r5.6.1",
+      "loader": "iris",
+      "type": "zip",
+      "source": "https://modrinth.com/shader/complementary-unbound/version/r5.6.1"
+    },
+    {
+      "role": "photon",
+      "project_id": "lLqFfGNs",
+      "version_id": "rz2vlXVm",
+      "version": "v1.2a",
+      "loader": "iris",
+      "type": "zip",
+      "source": "https://modrinth.com/shader/photon-shader/version/v1.2a"
+    }
+  ]
+}

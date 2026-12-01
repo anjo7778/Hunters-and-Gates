@@ -1,0 +1,35 @@
+package com.huntersandgates.appearance;
+
+/** Bounded, deterministic presentation of an already active Sans cast. */
+public final class SansEyePulse {
+    private SansEyePulse() {}
+    public enum Kind { BONE, SHORTCUT, BLASTER }
+
+    /** Ages are synchronized by the actual cast entity, not a new client timer. */
+    public record Cue(Kind kind,int argb,int age,int lifetime,int sourceId) {
+        public boolean valid() {
+            return kind!=null&&(argb>>>24)>0&&age>=0&&lifetime>0
+                    &&lifetime<=200&&age<lifetime&&sourceId>0;
+        }
+    }
+
+    /** Prefer the blaster, then shortcut, then bone; stable tie-break on entity id. */
+    public static Cue preferred(Cue a,Cue b) {
+        if(a==null||!a.valid())return b!=null&&b.valid()?b:null;
+        if(b==null||!b.valid())return a;
+        if(a.kind()!=b.kind())return a.kind().ordinal()>b.kind().ordinal()?a:b;
+        if(a.age()!=b.age())return a.age()<b.age()?a:b;
+        return a.sourceId()>=b.sourceId()?a:b;
+    }
+
+    public static double opacity(Cue cue,double partialTick) {
+        if(cue==null||!cue.valid()||!Double.isFinite(partialTick)
+                ||partialTick<0||partialTick>1)return 0;
+        double age=cue.age()+partialTick;
+        if(age>=cue.lifetime())return 0;
+        double fadeIn=Math.min(1,age/2);
+        double fadeOut=Math.min(1,(cue.lifetime()-age)/4);
+        double shimmer=.90+.10*Math.cos(age*.65);
+        return fadeIn*fadeOut*shimmer;
+    }
+}

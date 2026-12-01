@@ -1,12 +1,109 @@
 {
   "schema": 1,
   "family": "gravity",
-  "status": "pending",
+  "status": "in_progress",
   "gaps": [
-    "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-    "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+    "Source/mod-first selection is recorded; actual Minecraft comparisons, charge/active/impact captures, native NPC parity and crowded performance remain unverified.",
+    "Distinct finite anchor axes, a multi-anchor transfer display, actual trajectory indicators and a core exposure lens require family-authored synchronized geometry; an inventory arrow or generic recolored ring is insufficient.",
+    "No new external model, animation or audio has been imported. General interception/orbit and Authority execution remain shared-interface dependencies."
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "gravity_changer_legacy",
+      "source_type": "minecraft_mod",
+      "source_url": "https://github.com/Gaider10/GravityChanger/tree/551785ab0246416860b7511fc74fff65b7752b7d",
+      "author": "Gaider10",
+      "source_version": "551785ab0246416860b7511fc74fff65b7752b7d",
+      "source_files": [
+        "LICENSE",
+        "README.md",
+        "src/main/resources/assets/gravitychanger/models/item/gravity_changer_up.json",
+        "src/main/resources/assets/gravitychanger/textures/item/gravity_changer_up.png"
+      ],
+      "license": "MIT",
+      "license_verified": true,
+      "license_evidence": [
+        "https://github.com/Gaider10/GravityChanger/blob/551785ab0246416860b7511fc74fff65b7752b7d/LICENSE"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Inspected the exact source tree, MIT notice and item/model inventory. The six direction items are relevant gravity UI references but provide no multi-anchor field, singularity model, authored motion trails, rig or reusable temporal animation. No code or art was copied.",
+      "comparison": {
+        "online_vs_mod": "Compared its inventory-arrow assets with the already approved Kenney soft vortex/light masks and the need for world-space axis geometry.",
+        "visible_improvement": "No in-game superiority claim: a new comparative capture is pending.",
+        "technical_suitability": "Adding a Fabric gameplay dependency or copying gravity/camera mixins solely for inventory art would not supply the required standalone field visuals."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kenney_vortex_mask_reuse",
+      "source_type": "online_library",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "author": "Kenney",
+      "source_version": "Particle Pack 1.0; archive SHA256 b631d4b07f7002549fdcf155f01141ad482f79f3440e4e301eed49ce5f1d8958",
+      "source_files": [
+        "PNG (Transparent)/twirl_01.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://kenney.nl/assets/particle-pack"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:kenney/twirl_01"
+      ],
+      "reason": "Preserve the existing hash-verified shared vortex mask; visually inspected the actual 512x512 soft broken ring. It can support an accretion layer, while server-defined axis arrows and boundaries must carry the mechanic. This is reuse, not a new import.",
+      "comparison": {
+        "online_vs_mod": "The researched gravity mod supplies item arrows, not a translucent field mask. Reuse the approved mask for this component only.",
+        "visible_improvement": "No newly selected online replacement; actual comparative Minecraft frames remain pending.",
+        "technical_suitability": "Existing emissive billboard path, no rig, no added model loader/dependency and no copied player animation."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "gravity_anchor_geometry",
+      "source_type": "original",
+      "source_url": null,
+      "author": "Hunters-and-Gates spatial lane",
+      "source_version": "planned SPI port of the preserved experimental Gravity draft",
+      "source_files": [],
+      "license": "project source",
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "original",
+      "asset_refs": [],
+      "reason": "Remaining art gap: implement distinct attraction/repulsion/lift/slam arrows, finite anchor volumes, animated accretion geometry and synchronized role exchange through the scoped production renderer. Preserve the draft's incomplete evidence status. No new raster art is needed for these runtime-dependent shapes.",
+      "comparison": {
+        "online_vs_mod": "The mod item art and a static online sprite cannot encode actual finite axes, field role exchange and measured exposure. Original runtime geometry supplies those missing components.",
+        "visible_improvement": "Planned readability benefit only; visual quality and performance require real client review.",
+        "technical_suitability": "At most three anchors on one leased controller, bounded tessellation and native skeleton/weapon animations; no donor gameplay or independent node entities."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "native_gravity_audio",
+      "source_type": "native",
+      "source_url": "https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-1",
+      "author": "Mojang / existing licensed runtime",
+      "source_version": "Minecraft Java 1.21.1",
+      "source_files": [
+        "minecraft:entity.enderman.teleport"
+      ],
+      "license": "runtime reference only",
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "native_reference",
+      "asset_refs": [],
+      "reason": "Retain the existing FamilySounds spatial cast cue through the installed Minecraft sound bank. No sound bytes are extracted or redistributed; bespoke layered field audio remains a later visual/audio review item.",
+      "comparison": {
+        "online_vs_mod": "No sound is selected from the researched gravity mod. Use the already supported runtime cue until an actually auditioned improvement is cleared.",
+        "visible_improvement": "No audition or in-game sound comparison is claimed.",
+        "technical_suitability": "Existing runtime reference and native cast timing; no additional audio files or decoder path."
+      },
+      "rendered_artifacts": []
+    }
+  ],
   "existing_asset_refs": [
     "assets:kenney/dirt_01",
     "assets:kenney/flame_01",

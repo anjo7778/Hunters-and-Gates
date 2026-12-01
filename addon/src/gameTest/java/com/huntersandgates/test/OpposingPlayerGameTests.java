@@ -46,7 +46,6 @@ public final class OpposingPlayerGameTests {
                         "Both real logged-in players are natively awakened survival participants");
                 PowerProfiles.assignForTest(caster.player,PowerFamily.fromId("soul_manipulation").orElseThrow());
                 PowerProfiles.assignForTest(patient.player,PowerFamily.fromId("fire").orElseThrow());
-                caster.state().Intelligence=100;caster.state().MP=HunterMana.maximum(caster.player);patient.state().MP=HunterMana.maximum(patient.player);
                 CooldownManager.set(caster.player,"mana_refresh",12000);CooldownManager.set(patient.player,"mana_refresh",12000);
                 var at=h.absolutePos(new BlockPos(8,2,6));caster.player.setPos(at.getX()+.5,at.getY(),at.getZ()+.5);
                 patient.player.setPos(caster.player.position().add(0,0,3));caster.player.setYRot(0);caster.player.setXRot(0);
@@ -63,11 +62,21 @@ public final class OpposingPlayerGameTests {
                 h.assertTrue(NativeHunterAccess.isValidTarget(caster.player,patient.player)==enabled
                         &&NativeHunterAccess.isValidTarget(patient.player,caster.player)==enabled,
                         "Native PvP admission changes through the actual server policy for both awakened opponents");
+                // Initial scenario reserves are established only after native
+                // login/startup stats settle. No prerequisite has run yet.
+                caster.state().Intelligence=100;caster.state().MP=HunterMana.maximum(caster.player);
+                patient.state().MP=HunterMana.maximum(patient.player);
                 double before=HunterMana.current(caster.player),other=HunterMana.current(patient.player);float health=patient.player.getHealth();
+                h.assertTrue(before>=HunterMana.cost(caster.player,PowerAbilities.byId(TETHER).cost()),"The positive and denial cases begin with actual affordable native reserves");
                 var ability=PowerCatalog.get().abilities().get(TETHER);
                 var opponentContext=new FamilyGameTestProbe.Context(h,caster.player,patient.player,ability,false);
                 if(enabled){
-                    FamilyPrerequisiteRunner.castPaid(opponentContext,ability);
+                    h.assertTrue(FamilyPrerequisiteRunner.nativeReady(opponentContext,ability)&&NativeHunterAccess.hasLearned(caster.player,PowerAbilities.byId(TETHER).name()),"The real opponent enters a learned native-ready action");
+                    boolean cast=HunterAbilityRegistry.cast(caster.player,PowerAbilities.byId(TETHER).name());
+                    h.assertTrue(HunterMana.current(caster.player)<before&&AbilityCooldowns.isOnCooldown(caster.player,"huntersgates",TETHER),
+                            "Real PvP tether paid once: returned="+cast+" hp="+health+"->"+patient.player.getHealth()+" mana="+before+"->"+HunterMana.current(caster.player)
+                            +" cooldown="+AbilityCooldowns.remainingTicks(caster.player,"huntersgates",TETHER)+" target="+NativeHunterAccess.isValidTarget(caster.player,patient.player)
+                            +" range="+caster.player.distanceTo(patient.player)+" los="+PowerCombat.hasLoadedLineOfSight(caster.player,patient.player));
                     h.assertTrue(patient.player.getHealth()<health&&HunterMana.current(caster.player)==before-HunterMana.cost(caster.player,PowerAbilities.byId(TETHER).cost())
                             &&HunterMana.current(patient.player)==other,"A genuine opponent cast produces native damage and spends only its own real mana once");
                 }else{

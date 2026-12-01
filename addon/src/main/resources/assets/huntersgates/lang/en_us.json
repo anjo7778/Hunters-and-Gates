@@ -4,5 +4,13 @@
   "item.huntersgates.argentite_ingot": "Argentite Ingot",
   "item.huntersgates.resonance_crystal": "Resonance Crystal",
   "item.huntersgates.argentite_sword": "Argentite Sword",
-  "item.huntersgates.argentite_dagger": "Argentite Dagger"
+  "item.huntersgates.argentite_dagger": "Argentite Dagger",
+  "block.huntersgates.mithril_ore": "Mithril Ore",
+  "item.huntersgates.raw_mithril": "Raw Mithril",
+  "item.huntersgates.mithril_ingot": "Mithril Ingot",
+  "item.huntersgates.mithril_sword": "Mithril Sword",
+  "item.huntersgates.flame_crystal": "Flame Crystal",
+  "item.huntersgates.frost_crystal": "Frost Crystal",
+  "item.huntersgates.corrupted_crystal": "Corrupted Crystal",
+  "entity.huntersgates.green_slime": "Green Slime"
 }

@@ -29,12 +29,17 @@ public final class EquipmentContentGameTests {
         var dagger = EquipmentContent.ARGENTITE_DAGGER.get();
         helper.assertTrue(dagger.getTier() == sword.getTier(), "Dagger uses the same material tier");
         helper.assertTrue(dagger.getTier().getRepairIngredient().test(new ItemStack(EquipmentContent.ARGENTITE_INGOT.get())), "Dagger repairs with argentite");
+        var mithril = EquipmentContent.MITHRIL_SWORD.get();
+        helper.assertTrue(mithril.getTier().getUses() > sword.getTier().getUses(), "Mithril has distinct durability");
+        helper.assertTrue(mithril.getTier().getRepairIngredient().test(new ItemStack(EquipmentContent.MITHRIL_INGOT.get())), "Mithril has its own repair material");
+        helper.assertTrue(EquipmentContent.MITHRIL_ORE_ITEM.get().getBlock() == EquipmentContent.MITHRIL_ORE.get(), "Mithril ore block item");
         var crystal = ResourceLocation.fromNamespaceAndPath("sololeveling", "mana_crystal_c");
         helper.assertTrue(BuiltInRegistries.ITEM.containsKey(crystal), "Existing native crystal remains registered");
-        for (String id : new String[]{"argentite_ingot", "argentite_ingot_blasting", "argentite_sword", "argentite_dagger", "resonance_crystal"}) {
+        for (String id : new String[]{"argentite_ingot", "argentite_ingot_blasting", "argentite_sword", "argentite_dagger", "resonance_crystal", "mithril_ingot", "mithril_ingot_blasting", "mithril_sword", "flame_crystal", "frost_crystal"}) {
             helper.assertTrue(helper.getLevel().getRecipeManager().byKey(
                 ResourceLocation.fromNamespaceAndPath("huntersgates", id)).isPresent(), "Missing prototype recipe: " + id);
         }
+        helper.assertTrue(helper.getLevel().getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath("huntersgates", "corrupted_crystal")).isEmpty(), "Corrupted crystal is not a renewable crafting recipe");
         helper.succeed();
     }
 }

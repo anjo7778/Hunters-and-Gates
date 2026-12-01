@@ -32,7 +32,7 @@
       "id": "green_slime",
       "name": "Green Slime",
       "threat_class": "E",
-      "status": "design_candidate",
+      "status": "prototype_registered",
       "native_equivalent_review": true,
       "encounter_enabled": false,
       "repeatable": true,
@@ -50,7 +50,9 @@
         "combat_design": "contact melee",
         "loot_candidate": "slime_residue",
         "verification": "source_clip_names_checked_runtime_unverified"
-      }
+      },
+      "runtime_entity": "huntersgates:green_slime",
+      "renderer": "temporary_vanilla_texture_squash"
     },
     {
       "id": "pink_slime",

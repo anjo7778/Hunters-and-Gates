@@ -62,8 +62,12 @@
         "C",
         "B"
       ],
-      "status": "planned",
-      "role": "agility"
+      "status": "prototype_registered",
+      "role": "agility",
+      "ore": "huntersgates:mithril_ore",
+      "raw": "huntersgates:raw_mithril",
+      "refined": "huntersgates:mithril_ingot",
+      "acquisition": "creative_or_command_only"
     },
     {
       "id": "adamantite",
@@ -163,6 +167,42 @@
       "status": "prototype_registered",
       "moveset": "vanilla_sword_pending_epic_fight_dagger_validation",
       "effects": []
+    },
+    {
+      "id": "huntersgates:mithril_sword",
+      "kind": "weapon",
+      "grade": "C",
+      "rarity": "COMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "moveset": "vanilla_sword_pending_epic_fight_validation"
+    },
+    {
+      "id": "huntersgates:flame_crystal",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "prototype_recipe"
+    },
+    {
+      "id": "huntersgates:frost_crystal",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "prototype_recipe"
+    },
+    {
+      "id": "huntersgates:corrupted_crystal",
+      "kind": "component",
+      "grade": "A",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "creative_or_command_only"
     }
   ],
   "worldgen_enabled": false,

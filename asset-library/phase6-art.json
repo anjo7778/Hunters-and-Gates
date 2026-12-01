@@ -129,6 +129,78 @@
         "One thin single-face Minecraft element per source quad, palette UV inset",
         "Provisional native display transforms"
       ]
+    },
+    {
+      "id": "phase6/mithril_ingot",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Mithril_Ingot_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "d1cd1e9c5ef0d91acb8f2a82403cf5e3d9031f4c0c55b148e9ab5652cd279b2f",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/mithril_ingot.png",
+      "sha256": "a5983bb1715056e0c7d950525cb8164a61533c26c6cfc9f6be96160320a90a70",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain bundled source notice in addon; adapted from user-provided licensed archive.",
+      "purpose": "Phase 6 material or component icon",
+      "modifications": [
+        "Crop 48px frame at (48,0,96,48)",
+        "Trim alpha, resize to fit 28px within 32px transparent canvas, quantize to 32 colors"
+      ]
+    },
+    {
+      "id": "phase6/flame_crystal",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Fire_Opal_Cluster_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "aac050922a63409bb0e7c411ece29802067ca48f99804c7f15c689a4500378e3",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/flame_crystal.png",
+      "sha256": "df760d93d2de940ecb8de1b53988cb41c1cfaa93ed6c15a94c0a21c4f413424b",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain bundled source notice in addon; adapted from user-provided licensed archive.",
+      "purpose": "Phase 6 material or component icon",
+      "modifications": [
+        "Crop 48px frame at (48,0,96,48)",
+        "Trim alpha, resize to fit 28px within 32px transparent canvas, quantize to 32 colors"
+      ]
+    },
+    {
+      "id": "phase6/frost_crystal",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Frost_Crystal_Cluster_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "02859699542c0f7e1c58b29b7dcc9e70610888fdfa08901cc0e2fb343afc140a",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/frost_crystal.png",
+      "sha256": "bb96b44f41beb8fb15438db4c99784eeecc184670361511233d2c132ff0939b3",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain bundled source notice in addon; adapted from user-provided licensed archive.",
+      "purpose": "Phase 6 material or component icon",
+      "modifications": [
+        "Crop 48px frame at (48,0,96,48)",
+        "Trim alpha, resize to fit 28px within 32px transparent canvas, quantize to 32 colors"
+      ]
+    },
+    {
+      "id": "phase6/corrupted_crystal",
+      "source": "Polyy Crystal and Ore Sprites",
+      "author": "Polyy",
+      "source_path": "crystal_and_ore_sprites_25_pack/sprite/48px_studio/Corrupted_Crystal_nopalette.png",
+      "source_archive_sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "original_sha256": "97f5c47de1d545c935a02c3792a8ddf9833dc3dc2b75d4979146978a292c948e",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/phase6/corrupted_crystal.png",
+      "sha256": "7881d5678531b3cdc79fa4f6114364ed24cfcc152212caf075e3bf4cd4e19cfd",
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "attribution": "Retain bundled source notice in addon; adapted from user-provided licensed archive.",
+      "purpose": "Phase 6 material or component icon",
+      "modifications": [
+        "Crop 48px frame at (48,0,96,48)",
+        "Trim alpha, resize to fit 28px within 32px transparent canvas, quantize to 32 colors"
+      ]
     }
   ],
   "generated_definitions": [
@@ -170,9 +242,63 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "87e758cd6ef6b26bc01aa318d5a03818d1538dd7bfb50916e4a7a6e54da23102",
+      "sha256": "f675a8e544ca85fc5f795ee1946d7ad38b0da58f2400cc0efde04891be35fe0c",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_ingot.json",
+      "sha256": "fa00b4e6be8bdd23f3bf9d987232a2654fc6bc11788dc904b82b660bd63ffd93",
+      "provenance": "First-party Phase 6 Minecraft resource definition",
+      "purpose": "Registered prototype resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/flame_crystal.json",
+      "sha256": "4f1a1bfa7496029e7d479ffa19655bc4ae76ce58812ec7a27052530c1ce9e17f",
+      "provenance": "First-party Phase 6 Minecraft resource definition",
+      "purpose": "Registered prototype resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/frost_crystal.json",
+      "sha256": "7bdc14cf92ce0ff9a51bf39649aedebe5f29d556cab4949d8d4424e6a99bc6ca",
+      "provenance": "First-party Phase 6 Minecraft resource definition",
+      "purpose": "Registered prototype resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/corrupted_crystal.json",
+      "sha256": "6880e634678f7e6816a4232e4abb8438a6670f5553aacf32a2ec5430eed9e6de",
+      "provenance": "First-party Phase 6 Minecraft resource definition",
+      "purpose": "Registered prototype resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/blockstates/mithril_ore.json",
+      "sha256": "e9cfb1e59ab865b983ecdea05f6a19c7b899476f0de4beabfffb50c31c18df8a",
+      "provenance": "First-party Phase 6 Minecraft resource definition",
+      "purpose": "Registered prototype resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/block/mithril_ore.json",
+      "sha256": "5e3914c2324d424e65442d989358b4ec1fcdb4cee1c1cfe21544ffe2e9bb1ad5",
+      "provenance": "First-party Phase 6 Minecraft resource definition",
+      "purpose": "Registered prototype resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_ore.json",
+      "sha256": "22491ce0292c68ccf12408707acdb6fdbf94de2e02a3fe67003d4d192f918c2c",
+      "provenance": "First-party Phase 6 Minecraft resource definition",
+      "purpose": "Registered prototype resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/raw_mithril.json",
+      "sha256": "d5d103e3ec2fc3397b0426db1fc86e12c7fcc85257dd4d446f3425e3d7c8fc31",
+      "provenance": "First-party Phase 6 Minecraft resource definition",
+      "purpose": "Registered prototype resource mapping"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_sword.json",
+      "sha256": "6157566fa016e41b59acde4535311bd5bdb87fa43bd7c12f2fd95ec5029f5f19",
+      "provenance": "First-party Phase 6 Minecraft resource definition",
+      "purpose": "Registered prototype resource mapping"
     }
   ]
 }

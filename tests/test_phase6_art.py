@@ -12,7 +12,7 @@ spec.loader.exec_module(voxel)
 class Phase6ArtTests(unittest.TestCase):
     def test_actual_imports_and_resource_models(self):
         manifest=json.loads((ROOT/"asset-library/phase6-art.json").read_text())
-        self.assertEqual(len(manifest["assets"]),7)
+        self.assertEqual(len(manifest["assets"]),11)
         for item in manifest["assets"]:
             p=ROOT/item["path"]
             raw=p.read_bytes()

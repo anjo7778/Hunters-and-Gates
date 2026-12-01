@@ -59,7 +59,7 @@ def verify(root=ROOT, jar=None):
     for item in phase6["generated_definitions"]:
         path = item["path"]
         relative = path.removeprefix(PREFIX + "assets/huntersgates/")
-        if not path.startswith(PREFIX + "assets/huntersgates/") or not re.fullmatch(r"(?:blockstates/argentite_ore|models/block/argentite_ore|models/item/(?:argentite_ore|raw_argentite|argentite_ingot|argentite_sword|resonance_crystal)|lang/en_us)\.json", relative) or path.lower() in tracked:
+        if not path.startswith(PREFIX + "assets/huntersgates/") or not re.fullmatch(r"(?:blockstates/(?:argentite_ore|mithril_ore)|models/block/(?:argentite_ore|mithril_ore)|models/item/(?:argentite_ore|raw_argentite|argentite_ingot|argentite_sword|resonance_crystal|mithril_ore|raw_mithril|mithril_ingot|mithril_sword|flame_crystal|frost_crystal|corrupted_crystal)|lang/en_us)\.json", relative) or path.lower() in tracked:
             raise ValueError("Unsafe or duplicate Phase 6 definition")
         if any(not isinstance(item.get(k), str) or not item[k].strip() for k in ("provenance", "purpose")):
             raise ValueError("Incomplete Phase 6 definition provenance")

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "huntersgates:argentite_ore"
+    "huntersgates:argentite_ore",
+    "huntersgates:mithril_ore"
   ]
 }

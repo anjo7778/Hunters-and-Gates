@@ -25,6 +25,15 @@ public final class EffectMotion {
         return new Frame(.16+.84*eased,Math.pow(1-progress,1.4));
     }
 
+    /** Short, smooth cosmetic soul echo. Both ends are hidden; no looping state. */
+    public static Frame soulEcho(double progress) {
+        if(!valid(progress)||progress==0||progress==1)return Frame.HIDDEN;
+        double envelope=Math.sin(Math.PI*progress);
+        // Quick emergence, gentle expansion and collapse into transparency.
+        double scale=.35+.45*(1-Math.pow(1-progress,2))+.12*envelope;
+        return new Frame(scale,envelope*envelope);
+    }
+
     public static double trailFade(double age,double lifetime) {
         if(!Double.isFinite(age)||!Double.isFinite(lifetime)||age<0
                 ||lifetime<=0||lifetime>100||age>=lifetime)return 0;

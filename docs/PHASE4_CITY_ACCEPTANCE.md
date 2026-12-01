@@ -194,8 +194,13 @@ For each seed, the two head worlds and two PR worlds also had identical complete
 98-chunk dictionaries and identical physical-output reports. Seed 3 completed
 domains with 81 / 90 original FEATURES operations and 625 / 650 CARVERS terrain
 prerequisites. Seed 23 completed two domains of 81 writers and 625 prerequisites
-each. Failed domains and retained final tickets were zero. These prerequisite
-counts are separate from the explicit FULL request manifest.
+each. Failed domains and final fixture-retention tickets were zero. Coordinator
+snapshots are earlier observations: seed 3's head reverse snapshot still records
+four held FEATURES futures and four owned tickets after both selected writer
+batches completed; the PR forward/reverse snapshots retain three and two
+respectively. Later normal save/close and plan removal passed; this record does
+not relabel those earlier coordinator snapshots as zero. The prerequisite and
+coordinator counts are separate from the explicit FULL request manifest.
 
 The seed-3 representatives were city 5 building `(0,-165)` / street `(4,-165)`
 and city 7 building `(-172,-10)` / street `(-166,-10)`. Seed 23 used city 4 building

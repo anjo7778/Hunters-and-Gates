@@ -213,6 +213,81 @@ Phase 3 implements the persistent ownership, eligible awakening draws and NPC
 mastery-policy enforcement specified in Phase 2.5 through the native NPC bridge;
 no parallel progression or resource owner.
 
+### Hunter careers, relationships and organizations — planned
+
+| Subphase | Accepted scope |
+|---|---|
+| 3.1 | Persistent Hunter identities, personalities, ambitions and personal history |
+| 3.2 | Awakening career decisions, licensing, registration, evaluation and reassessment |
+| 3.3 | Autonomous training, specializations, instructors, mentors and Hunter academies |
+| 3.4 | Careers, daily routines, finances, retirement and generational replacement |
+| 3.5 | Relationships, memories, families, friendship, romance and rivalries |
+| 3.6 | National Hunter Association departments, laws and international licenses |
+| 3.7 | Autonomous guilds, recruitment, contracts, leadership, politics and independent careers |
+| 3.8 | Reputation, titles, public rankings, fame, media and information secrecy |
+| 3.9 | Rogue Hunters, criminal groups, intelligence brokers, investigations and warrants |
+| 3.10 | Autonomous parties, raid preparation, teamwork, rescue and solo authorization |
+| 3.11 | Hunter economy, specialist professions, commissions, auctions and sponsorships |
+| 3.12 | Society events, elite councils, private security, managers, insurance and memorials |
+| 3.13 | Persistent offscreen Hunter and organizational simulation (shared with Phase 8) |
+| 3.14 | Countries, governments, diplomatic relationships and national policies |
+| 3.15 | International recruitment, migration, cooperation and regional progression |
+
+Maintain the native SLR/SLHS Hunter identity and progression contracts; reuse
+verified native systems where possible. An awakened civilian need not become
+a combat Hunter. Registered Hunters may pursue solo or guild careers,
+instruction, research, professional noncombat work, Association service or
+retirement. Personalities may combine ambition, caution, heroism, greed,
+loyalty, independence, competitiveness and other traits, influencing risk,
+career goals, training and party compatibility. Persistent relationships and
+memories arise from actual interactions, rescues, betrayals, competitions,
+shared missions and daily life. NPCs pursue their own objectives independently
+of the player. Families and generational replacement must be bounded, persistent
+and consistent with existing NPC identities.
+
+National Hunter Associations handle registration, rank evaluation, research,
+gate administration, investigations, emergency response, medical recovery,
+training and intelligence. Support international license recognition,
+configurable national rules for public power use and property damage, and
+cooperative emergency response. Preserve optional guild membership and solo
+raiding; career progress, purchases and travel cannot require guild membership
+as a blanket rule. Guilds autonomously recruit, negotiate contracts, pay members,
+develop raid teams, secure access to gates, buy equipment, open regional
+branches, compete, merge or disband, and replace leaders. Add internal
+promotions, leadership disputes and succession without duplicate guild owners.
+
+Official rank, actual strength, demonstrated ability, public reputation and
+private information must remain distinct. Public records may include registered
+rank, affiliation, disclosed achievements, titles and verified discoveries.
+Actual strength and undisclosed abilities are estimates derived from witnessed
+or reported events, never omniscient reads of private player state. Preserve
+the secrecy of the unique System and hidden potential. Support concealment,
+anonymous activities, rumors, investigative follow-up and national/international
+leaderboards for recorded Hunter, guild, raid, rescue, solo and competition
+achievements. News reflects actual world events rather than automatically
+revealing private discoveries.
+
+Support ordinary and high-end Hunter markets, rare-item auctions with real
+NPC bidding and ownership transfers, sponsorship offers from companies,
+optional personal managers for contracts/appointments, insurance, commissions,
+private security and intelligence brokers. Specialists include blacksmiths,
+enchanters, alchemists, equipment engineers and artifact/dimensional researchers;
+their expertise, materials, reputation and actual work determine the equipment
+they can produce. Master specialists may make exceptional commissions or
+discover rare designs, but not automatically generate unlimited legendary
+equipment. Countries may specialize in particular industries. Use the shared
+economy and item ownership records.
+
+Rogue Hunters, illegal guilds, black markets, corruption, secret research
+organizations, bounty contracts and investigations are optional simulated
+society activities, with coherent consequences and configurable intensity.
+Maintain regional and international warrants, elite Hunter councils, memorials
+and records of retired/deceased Hunters. Dynamic events include important
+awakenings, re-evaluations, guild recruitment competition, leadership losses,
+failed raids, rescue missions, public discoveries, rivalries, migration and
+national emergencies. Use persistent event histories and bounded probabilities,
+not artificial constant crises or world-wide scaling to the player.
+
 ### Countries and regional simulation — planned
 
 Generate persistent fictional countries with configurable numbers, territorial
@@ -263,6 +338,11 @@ must let society continue without making individual lives meaningless.
 | 4.11 | Automated railway operations: native rail registration, stations, depots, fleets, routes and timetables |
 | 4.12 | Buses, taxis, metro, ferries, passenger flights and emergency/private transport |
 | 4.13 | Passenger demand, ticketing, transfers, travel UI and public transport economy |
+| 4.14 | Civilian identities, households, employment, daily routines and businesses |
+| 4.15 | Automatically generated furnished residences, luxury estates and purchasable properties |
+| 4.16 | Private and public training facilities, functional equipment and automatic installation |
+| 4.17 | Gate ecology, civilian disasters, evacuation, emergency services and reconstruction |
+| 4.18 | Street addresses, freight and additional modern transport services |
 
 Use The Lost Cities as the primary modern physical city generator, subject to
 verified Minecraft 1.21.1 / NeoForge 21.1.259 integration. Discover its actual
@@ -497,6 +577,104 @@ solo clearance is based on demonstrated capability, not party size alone.
 Preserve native SLR dungeon and access contracts where possible; test the
 integration rather than introduce competing gate owners.
 
+### Civilian life, property and private training facilities — planned
+
+Civilian society must exist independently of Hunter society. Provide apartments,
+houses, hotels, employment, shops, restaurants, supermarkets, schools,
+universities, gyms, cinemas, parks, clinics, hospitals, government services and
+other modern facilities according to city scale and demand. NPCs commute, work,
+earn and spend money, maintain households, visit businesses and use available
+transport. Businesses and institutions use persistent records; do not physically
+tick every worker in distant cities. Provide ordinary healthcare and post-raid
+recovery through medical facilities, including ambulances and emergency dispatch.
+
+#### Generated private properties
+
+Extend the existing infrastructure asset library and placement pipeline to
+reviewed, suitably licensed, furnished residential and specialty builds.
+Zero manual construction, schematic pasting or furnishing is required for
+the normal player experience. Use compatible Lost Cities building styles,
+multi-chunk templates and the dedicated site planner for larger complexes.
+Validate interiors, foundations, clearances, connection anchors and access.
+
+| Property | Placement and features |
+|---|---|
+| Luxury penthouse | Selected upper skyscraper floors in affluent districts; furnished interiors and building access |
+| Private mansion | Affluent neighborhoods, suburbs or suitable countryside; optional gardens and pool |
+| Private training facility | Dedicated building or reinforced underground rooms attached to a residence or estate |
+| Private garage | Standalone, mansion-attached or underground vehicle storage with driveable access |
+| Private hangar | Appropriate airport or private airfield site, with aircraft-compatible access |
+| Private helipad | Suitable rooftops or estates with verified clearance |
+| Private island estate | Optional rare coastal site with safe dock/boat or helicopter access |
+
+Generate properties as part of the city/region plan before affected chunks
+are built. Reserve footprints and underground volumes together to prevent
+collisions with foundations, basements, metro lines, utilities, roads or
+other structures. Luxury estates may combine a residence, pool, helipad,
+garage, laboratory, elevator/stairs and underground combat arena. Include
+multiple layouts and price tiers; not every house needs every amenity.
+Buildings exist before purchase, can be owned by NPCs or listed by real estate
+services, and can be purchased fully constructed. Support multiple properties,
+rentals/hotel stays, storage, access permissions, keys/keycards and optional
+private security. Prefabricated upgrades and professional installations may
+expand eligible reserved spaces automatically; never overwrite player
+construction, belongings or another owner's property. Handle purchase,
+sale, ownership and migration atomically through the shared world/economy
+records. Connect property listings to Phase 7's services.
+
+#### Private and public training facilities
+
+Offer prebuilt public training centers, academy/guild facilities and private
+facilities that independent Hunters can buy without guild membership.
+Facility grades E through X determine the supported training scenarios,
+containment and equipment. Provide automatic equipment upgrades and NPC
+installation services rather than mandatory player construction.
+
+| Room or equipment | Intended function |
+|---|---|
+| Combat arena / adjustable training dummy | Configurable opponent rank, health, resistances and repeatable combat scenarios |
+| Destruction chamber / barrier generator | Contain bounded large attacks and evaluate facility capacity |
+| Gravity chamber / regulator | Adjustable training gravity with safe exit and cleanup |
+| Reflex chamber / testing system | Reaction, dodge, guard and interception practice |
+| Endurance chamber / mana analyzer | Evaluate stamina, energy output, efficiency and recovery |
+| Precision range | Target practice for ranged techniques and summons |
+| Research/fusion laboratory | Physical workspace and equipment for compatible experiments via the power team's contracts |
+| Simulation chamber / hologram projector / monster simulation core | Replay discovered enemy and boss scenarios with selectable difficulty |
+| Recovery room / recovery capsule | Controlled recovery between sessions |
+| Observation room / measurement terminal | Display test results and practice performance |
+| Power testing terminal | Safe evaluation of ability ranges and effects using the native power interfaces |
+
+Facilities must support the existing families through shared integration
+points rather than a separate facility engine for every power. Coordinate
+actual power progression, unlock rewards and analytics with the power team.
+Training can provide appropriate earned progression through those contracts,
+but simulated enemies cannot produce real gate loot, valuable drops, unlimited
+healing or exploitable repeatable raid rewards. Bound entity/construct usage,
+protect nearby civilians and property, provide emergency stops and reject
+unsafe simulations for the facility's grade. Verify ownership, equipment,
+containment, entry/exit and persistence. Phase 6 may provide a private training
+dimension for exceptional endgame scenarios.
+
+#### Gate ecology and civilian disasters
+
+Preserve verified native SLR dungeon content and access contracts. Expand
+gate events where compatible: lifespans/deadlines, dungeon breaks, mistaken
+rank evaluations, red gates, hidden double dungeons, escaped monster migration
+and persistent threats. National emergencies may trigger joint rescue/raid
+operations, evacuations, hospital care and transport interruptions. Gate
+resources and recovered monster materials enter the shared economy. Simulate
+damage and reconstruction with bounded event records; do not overwrite
+protected player property or silently erase possessions. Emergency response
+and recovery need to work without player intervention. Avoid puzzle-dependent
+dungeons and arbitrary unavoidable disasters in the player's property.
+
+Add functional traffic lights/signals, road signs, street names and addresses,
+destination navigation, delivery services, freight trucks/trains/ships/air
+cargo where supported, towing, road closures and detours. Optional passports
+and border rules use national policies without blocking ordinary gameplay by
+default. Integrate with existing road/rail/service registries instead of
+adding competing transportation networks.
+
 ### Transportation acceptance gates
 
 Before enabling the new pack features, verify exact mod versions and pinned
@@ -537,6 +715,178 @@ can enter the latter with enforced effective-power limits. Suppression must cove
 damage, health, mana, speed, defenses, equipment, summons and lingering effects,
 and cannot create healing/mana by toggling. Concealment is a separate information
 effect. Releasing the limiter during an eligible event disqualifies the entrant.
+
+### Hunter evaluations and international competitions
+
+Add official rank assessments/reassessments, competitive training, academy
+events and national/international tournaments. Allow independent Hunters to
+enter without guild membership. Use actual recorded results for rankings,
+titles, sponsorship eligibility and prizes. Match entrants by event rules,
+not by automatically scaling the entire world to the player. Account for
+equipment eligibility, summons and all existing suppression rules. Provide
+safe arenas, spectators, medical recovery and configurable competition
+frequency. Simulated competitions and repeatable training cannot mint
+unbounded rare items or bypass normal progression.
+
+## 6. Advanced gates, equipment, endgame and System services — planned
+
+This phase covers world-facing endgame content and the general item economy.
+Individual power-family expansion and related evolution policy remain owned by
+the separate power-development work; use its reviewed shared contracts.
+
+| Subphase | Accepted scope |
+|---|---|
+| 6.1 | Advanced gates, rare encounters, hidden bosses and dimensional expeditions |
+| 6.2 | Data-driven general item catalogue, materials, consumables and artifact rules |
+| 6.3 | Equipment grades, rarity, unique ownership, upgrades and evolving equipment |
+| 6.4 | Specialist crafting, commissions, research and rare-item economy integration |
+| 6.5 | World-class threats, independent exceptional entities and meaningful endgame consequences |
+| 6.6 | Native System feature expansion and progression-linked private dimensional space |
+| 6.7 | Endgame balance, acquisition, persistence and compatibility testing |
+
+### Item catalogue, equipment and world economy
+
+Reuse compatible existing weapons, armor, licensed assets and native Epic Fight /
+Weapons of Miracles movesets before creating new models. Add a data-driven
+catalogue with stable item identifiers, acquisition, rarity, grade, effects,
+ownership, compatibility and lifecycle rules. Integrate native SLR items and
+economy rather than duplicate equivalent mechanics. Separate effective
+equipment grade (E through X and Omega/God where appropriate) from rarity
+(Common, Uncommon, Rare, Epic, Legendary, Mythical, Unique, Divine); these
+are initial balancing categories, not a requirement to make a rare item
+overpowered. Truly Unique items have one persistent identity/worldwide
+ownership record and can be found, owned, traded, inherited or auctioned by
+NPCs before the player finds them. Validate transfers and acquisition on the
+authoritative server; avoid duplicate drops, rewards, copies and trade exploits.
+
+General item candidates (review native equivalents before adding):
+
+| Category | Examples / intended use |
+|---|---|
+| General Hunter artifacts | Mana Core, Dimensional Ring, Guardian Pendant, Regeneration Ring, Phantom Cloak, Suppression Bracelet, Soul Anchor, Spatial Compass, Emergency Recall Crystal, Mana Battery and Temporal Amulet |
+| Monster materials | Scales, fangs, bones, organs, enchanted hides and other appropriate drops |
+| Gate materials | Mana crystals, dimensional fragments, unstable minerals and research samples |
+| Medical consumables | Healing supplies, antidotes and emergency recovery kits |
+| Refinement materials | Reinforcement stones and refinement catalysts |
+| Rare consumables | Bounded resistance elixirs and recovery items |
+| Research items | Unidentified artifacts, ancient inscriptions and recoverable records |
+| General System rewards | Personal dungeon keys, upgrade fragments, dimensional keys, eligible technique imprints and simulation archives, subject to native compatibility |
+
+Favor meaningful artifact properties (storage, protection, sensing, recovery
+or eligible extraction) rather than only percentage bonuses. Items cannot
+invalidate gate restrictions, ownership, resource costs or progression
+requirements. Emergency extraction respects red gates and other applicable
+native access/exit rules. Ordinary dungeon and raid rewards feed a shared
+market with actual demand; rare items must not be endlessly farmable through
+simulated encounters or repeated reward claims.
+
+Some exceptional equipment can evolve through use, discoveries, commissions
+or compatibility with its owner. Proposed equipment stages are Dormant,
+Awakened, Resonant, Ascended and Transcendent; these are equipment states,
+not a second player mastery system. Not all items evolve. Preserve signature
+equipment across upgrades, implement bounded mechanics and safe ownership
+transfer, and prevent infinite enhancement loops. Specialists and industries
+can craft, repair, research, refine and commission equipment from real
+materials and capabilities. Add trade, shops, auctions and NPC purchases
+using Phase 3 and Phase 7 services. Test the economy against supply inflation
+and duplicate transactions.
+
+### Endgame world and private System services
+
+Provide advanced gates and hidden encounters, distinctive boss mechanics,
+dimensional expeditions, independent Monarch-like or other exceptional
+entities with their own objectives, and world-class threats that challenge
+strong Hunters without artificially scaling all ordinary enemies. Decisions
+may influence regions, guilds, emergencies and society through actual
+persistent consequences. Preserve the ordinary human Hunter-rank policy and
+native player progression. Use optional discoveries and world events to
+create meaningful late-game objectives instead of forcing every major
+event to revolve around the player.
+
+Extend the existing native SLR System rather than replace it or create
+another stat, XP, mana or quest owner. World-facing features include optional
+emergency/hidden quests, a private achievement and encounter archive,
+discoveries and expandable System storage where compatible. Unlock additional
+System services progressively through native progression; exact thresholds
+and UI ownership need native integration review. The System observes eligible
+world events, optionally presents objectives and records accomplishments,
+but does not manufacture every gate or know everything about every NPC.
+Keep private information separate from the public Hunter network.
+
+At exceptional player progression, evaluate an optional personal dimension
+with prebuilt residence, safe training grounds, storage/display and trophy
+rooms, laboratory and simulated encounters, plus eligible summon storage
+where supported by the relevant native contracts. Access is controlled by
+the player's System, with explicit invitations if supported and safe return
+paths/registered property portals. This is not a second progression world
+or source of unbounded resources. Validate dimension creation, containment,
+terrain templates, ownership, travel, exit on death/disconnect, save/reload
+and cleanup. Preserve existing world saves and normal solo gameplay.
+
+## 7. Smartphones, communications and modern services — planned
+
+Add a functional modern smartphone as a public-world interface distinct
+from the private SLR System. Provide contact lists, messages, guild and
+Association notices, gate alerts based on known public reports, news,
+rankings, map/navigation, public transport schedules/booking, real estate
+listings, marketplace, banking and emergency contacts. NPCs may contact the
+player about recruitment, appointments, contracts, rescue requests or
+relationships through actual world events. Keep notifications configurable
+and avoid repetitive interruptions; information obeys the Phase 3
+knowledge/secrecy rules. No public smartphone application exposes the
+player's private System, undisclosed strength or hidden powers.
+
+Integrate banking, payment accounts, savings, merchant transactions,
+international payments and optional currency policy with the chosen shared
+economy (Lightman's Currency remains a candidate pending native compatibility
+verification). Reuse any verified existing features rather than duplicate
+balances. Support safe transactions for rent, property purchase, transport
+tickets, vehicle purchases, equipment and services. Provide ordinary modern
+items where not already supplied by a compatible mod: smartphone,
+Hunter license, passport, bank card, property keycard, vehicle keys,
+smartwatch, Hunter scanner, gate detector, security terminal and vehicle
+locator/controller. Identity and access credentials must use persistent
+server-side ownership and permissions; scanners return reasonable estimates,
+not hidden potential or omniscient private data. Vehicle location or recall
+is limited to supported safe behavior, never arbitrary teleportation of
+other owners' vehicles.
+
+## 8. Large-scale simulation, optimization and integration — planned
+
+Performance and lifecycle correctness are cross-cutting acceptance
+requirements from the first implementation, not deferred until Phase 8.
+Use the shared regional scheduler and persistent entity/organization
+identities across Hunter society, civilians, economy, gates, property,
+transport and emergencies. Use distance- and activity-aware simulation:
+
+| Scope | Simulation level |
+|---|---|
+| Near the player / active combat | Physical NPC AI, combat, vehicles, animations and actual game events |
+| Surrounding loaded region | Reduced-frequency background decisions where safe; preserve active gameplay |
+| Unloaded cities | Abstract work, training, trips, contracts, raids and business transactions |
+| Distant countries | Bounded population, economy, political and Hunter activity records |
+| Singleplayer world closed | Simulation paused; no wall-clock catch-up |
+
+Persist checkpoints and transactional outcomes; materialize/dematerialize
+entities idempotently without duplicated Hunters, vehicles, inventory, loot,
+money, training rewards or quests. Preserve stable identity, ownership,
+health, cooldown/progression state and trip/event progress where applicable.
+Avoid unbounded chunk loading, forced pregeneration, pathfinding, NPC counts,
+summons, event queues and simultaneous expensive updates. Provide world
+settings for population, traffic, simulation distances/budgets and event
+frequency, with safe defaults. Time-budget long operations and report
+backlogs and degraded behavior instead of silently skipping important state.
+
+Test long-running simulations across multiple countries, populated cities,
+repeated raids, transport journeys, emergencies, property ownership, auctions,
+economy transactions, save/reload, migration and game restarts. Compare
+server tick time, client frame intervals/FPS, memory, entity counts, save size
+and queue budgets on representative hardware. Verify actual rendered gameplay
+and ordinary user-input playtests; no claim that thousands of physical NPCs
+or all high-level powers can run simultaneously without measured evidence.
+Require reproducible acceptance gates, compatibility checks, immutable
+release artifacts and safe Test Studio deployment/rollback. Preserve all
+existing development lanes and coordinate shared interfaces before changes.
 
 ## Further family expansion
 

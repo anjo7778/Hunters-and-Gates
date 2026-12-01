@@ -25,11 +25,13 @@ import mcjty.lostcities.api.ILostCityInformation;
 import mcjty.lostcities.api.LostCityEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.biome.FeatureSorter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
@@ -52,6 +54,9 @@ final class CityGenerationOrderProbe {
     private CitySitePlan plan;
     private String surveyFingerprint;
     private String profile;
+    private Long actualLevelSeed;
+    private Map<String, Object> featurePipeline = Map.of();
+    private Map<String, Object> featurePipelineAtFinish = Map.of();
     private Map<String, Object> survey = Map.of();
     private volatile Map<Long, Target> watched = Map.of();
     private List<Target> manifest = List.of();
@@ -94,6 +99,8 @@ final class CityGenerationOrderProbe {
     /** Called at LOWEST Level.Load, after the production survey/plan and before spawn generation. */
     void bind(ServerLevel candidate) {
         check(level == null && belongsTo(candidate), "City audit attached to the wrong or repeated world");
+        actualLevelSeed = candidate.getSeed();
+        publish();
         check(candidate.getSeed() == seed, "The fresh world's actual seed differs from the requested seed");
         plan = WorldCityServer.planFor(candidate).orElseThrow(() -> new IllegalStateException("No active country city plan at Level.Load"));
         var result = WorldCityServer.terrainFor(candidate).orElseThrow(() -> new IllegalStateException("No persisted terrain survey at Level.Load"));
@@ -162,6 +169,8 @@ final class CityGenerationOrderProbe {
         check(CountryServer.data(player.server).state().config().equals(COUNTRIES), "Creation did not persist the requested country configuration");
         check(CitySitePlan.of(seed, CountryServer.data(player.server).state().countries()).fingerprint().equals(plan.fingerprint()),
                 "Published city plan and actual saved country geometry disagree");
+        featurePipeline = featurePipeline(level);
+        publish();
         profile = LostCitiesIntegration.selectedProfile(level);
         check(LostCitiesIntegration.PROFILE.equals(profile), "Actual native profile is not the country-city profile");
         coldNativeEvents = observations.size();
@@ -249,6 +258,11 @@ final class CityGenerationOrderProbe {
 
     void finish(ServerPlayer player) {
         requireLevel(player);
+        featurePipelineAtFinish = featurePipeline(level);
+        // Retain the raw ordered identities as well as their digests before a
+        // failed comparison reports; this lookup does not request chunks.
+        publish();
+        check(featurePipeline.equals(featurePipelineAtFinish), "Public biome/feature index inputs changed during the city audit");
         check(requested.size() == MANIFEST_SIZE && snapshots.size() == MANIFEST_SIZE, "Comparison manifest was not completely generated and scanned");
         check(observations.keySet().equals(watched.keySet()) && duplicates.get() == 0, "Actual native generation set differs from the exact watched manifest");
         var expectedOrder = new ArrayList<>(selectedSiteIds);
@@ -308,6 +322,9 @@ final class CityGenerationOrderProbe {
     static Map<String, Object> compare(CityGenerationOrderProbe first, CityGenerationOrderProbe second) {
         check(first.scanned && second.scanned && first.stopped, "Both complete independent-world scans are required");
         check(first.seed == second.seed && !first.folder.equals(second.folder) && first.level != second.level, "The comparison did not use two fresh same-seed worlds");
+        check(!first.featurePipeline.isEmpty() && first.featurePipeline.equals(second.featurePipeline)
+                        && first.featurePipelineAtFinish.equals(second.featurePipelineAtFinish),
+                "Public biome/placed-feature identities or indices differ between the independent city worlds");
         check(first.profile.equals(second.profile) && first.plan.sites().equals(second.plan.sites())
                         && first.plan.fingerprint().equals(second.plan.fingerprint())
                         && first.surveyFingerprint.equals(second.surveyFingerprint), "Fresh world geometry, profile or survey changed");
@@ -329,7 +346,7 @@ final class CityGenerationOrderProbe {
         result.put("scope", "two fresh normal worlds with opposite regional discovery and FULL request orders; not every internal scheduler order");
         for (String flag : List.of("worlds_distinct", "profile_equal", "geometry_equal", "survey_equal", "manifest_equal",
                 "request_order_reversed", "native_site_order_reversed", "native_event_sets_complete", "all_block_hashes_equal",
-                "all_native_metadata_equal", "all_block_counts_equal", "representatives_equal")) result.put(flag, true);
+                "all_native_metadata_equal", "all_block_counts_equal", "representatives_equal", "feature_pipeline_equal")) result.put(flag, true);
         result.put("matched_chunks", MANIFEST_SIZE); result.put("explicit_full_requests", 196);
         return Map.copyOf(result);
     }
@@ -389,6 +406,33 @@ final class CityGenerationOrderProbe {
         });
     }
 
+    @SuppressWarnings("deprecation")
+    private static Map<String, Object> featurePipeline(ServerLevel level) {
+        var generator = level.getChunkSource().getGenerator();
+        var biomes = List.copyOf(generator.getBiomeSource().possibleBiomes());
+        var registry = level.registryAccess().registryOrThrow(Registries.PLACED_FEATURE);
+        var steps = FeatureSorter.buildFeaturesPerStep(biomes, biome -> generator.getBiomeGenerationSettings(biome).features(), true);
+        var biomeIds = biomes.stream().map(biome -> biome.unwrapKey().orElseThrow().location().toString()).toList();
+        var stepIds = new ArrayList<List<String>>();
+        StringBuilder canonical = new StringBuilder("public-feature-inputs-v1\n");
+        for (String biome : biomeIds) canonical.append("biome:").append(biome).append('\n');
+        for (int step = 0; step < steps.size(); step++) {
+            var ids = new ArrayList<String>();
+            for (var feature : steps.get(step).features()) {
+                var key = registry.getKey(feature);
+                check(key != null, "Public feature sorting produced an unregistered placed feature");
+                ids.add(key.toString());
+                canonical.append(step).append(':').append(ids.size() - 1).append(':').append(key).append('\n');
+            }
+            stepIds.add(List.copyOf(ids));
+        }
+        try {
+            String hash = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(canonical.toString().getBytes(StandardCharsets.UTF_8)));
+            return Map.of("source", "Public FeatureSorter reconstruction from the actual generator's possibleBiomes and getBiomeGenerationSettings; no private supplier access",
+                    "possible_biomes", biomeIds, "placed_features_by_step_and_index", List.copyOf(stepIds), "sha256", hash);
+        } catch (java.security.NoSuchAlgorithmException impossible) { throw new IllegalStateException(impossible); }
+    }
+
     private int distanceToManifest(ChunkPos position) {
         return manifest.stream().mapToInt(target -> distance(target, position)).min().orElseThrow();
     }
@@ -407,6 +451,10 @@ final class CityGenerationOrderProbe {
     private void publish() {
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("label", label); data.put("folder", folder); data.put("seed", seed); data.put("fresh_save_path", true);
+        if (actualLevelSeed != null) data.put("actual_level_seed", actualLevelSeed);
+        data.put("feature_pipeline", featurePipeline);
+        data.put("feature_pipeline_at_finish", featurePipelineAtFinish);
+        data.put("feature_pipeline_sha256_at_finish", featurePipelineAtFinish.getOrDefault("sha256", ""));
         data.put("profile", profile == null ? "" : profile);
         data.put("geometry_fingerprint", plan == null ? "" : plan.fingerprint()); data.put("survey", survey);
         data.put("saved_geometry", plan == null ? List.of() : plan.sites().stream().map(site -> Map.of(

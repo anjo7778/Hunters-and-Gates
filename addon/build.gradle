@@ -133,6 +133,19 @@ neoForge {
             systemProperty 'huntersgates.cityAuditSeed', providers.gradleProperty('cityAuditSeed').getOrElse('3')
             programArguments.addAll('--username', 'HG_City_Audit', '--width', '960', '--height', '540')
         }
+        ['forward', 'reverse'].each { direction ->
+            register('cityOrderControl' + direction.capitalize()) {
+                server()
+                sourceSet = sourceSets.gameTest
+                loadedMods = [mods.huntersgates, mods.huntersgates_test]
+                programArgument '--nogui'
+                gameDirectory = layout.buildDirectory.dir('city-order-control-' + direction).get().asFile
+                systemProperty 'huntersgates.cityOrderControl', 'true'
+                systemProperty 'huntersgates.cityOrderControlDirection', direction
+                systemProperty 'huntersgates.cityOrderControlSource', providers.gradleProperty('cityOrderControlSource')
+                        .getOrElse(providers.environmentVariable('GITHUB_SHA').getOrElse('local'))
+            }
+        }
         configureEach {
             logLevel = org.slf4j.event.Level.INFO
         }
@@ -281,6 +294,35 @@ def prepareCityTerrainAuditEnvironment = tasks.register('prepareCityTerrainAudit
 }
 
 tasks.named('runCityTerrainAudit').configure { dependsOn prepareCityTerrainAuditEnvironment }
+
+['forward', 'reverse'].each { direction ->
+    def prepareControl = tasks.register('prepareCityOrderControl' + direction.capitalize()) {
+        group = 'verification'
+        description = 'Prepares only the disposable normal-world city-disabled order control (' + direction + ').'
+        doLast {
+            if (!fullPackRuntime || !cityRuntime) throw new GradleException('Order control requires -PfullPackRuntime=true -PcityRuntime=true.')
+            def directory = layout.buildDirectory.dir('city-order-control-' + direction).get().asFile
+            delete directory
+            directory.mkdirs()
+            new File(directory, 'eula.txt').text = 'eula=true\n'
+            new File(directory, 'server.properties').text =
+                    'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nenable-query=false\nenable-rcon=false\n' +
+                    'level-name=city-order-control-' + direction + '\nlevel-seed=3\nlevel-type=minecraft:normal\n' +
+                    'generate-structures=true\nview-distance=2\nsimulation-distance=3\nmax-tick-time=-1\n'
+            lockedPack.overrides.each { name, expectedHash ->
+                if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')
+                def source = file('../' + name)
+                def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+                if (actualHash != expectedHash) throw new GradleException("Pack override integrity check failed: ${name}")
+                def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+                if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes order control directory.')
+                target.parent.toFile().mkdirs()
+                target.toFile().bytes = source.bytes
+            }
+        }
+    }
+    tasks.named('runCityOrderControl' + direction.capitalize()).configure { dependsOn prepareControl }
+}
 
 tasks.withType(JavaCompile).configureEach {
     dependsOn verifyPinnedDependencies

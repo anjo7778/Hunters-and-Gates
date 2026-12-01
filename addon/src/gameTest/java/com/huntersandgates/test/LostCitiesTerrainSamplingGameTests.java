@@ -155,7 +155,8 @@ public final class LostCitiesTerrainSamplingGameTests {
         if (explore) for (long seed = 0; seed < 64; seed++) smallCountrySeeds.add(seed);
         for (long seed : smallCountrySeeds)
             cases.add(calibrationCase(helper, level, seed, new CountryConfig(1, 1024, 1)));
-        var eightRegionalSeeds = new LinkedHashSet<Long>(); eightRegionalSeeds.add(3L); eightRegionalSeeds.add(19L);
+        var eightRegionalSeeds = new LinkedHashSet<Long>();
+        eightRegionalSeeds.add(3L); eightRegionalSeeds.add(19L); eightRegionalSeeds.add(23L);
         if (explore) for (long seed = 0; seed < 64; seed++) eightRegionalSeeds.add(seed);
         for (long seed : eightRegionalSeeds)
             cases.add(calibrationCase(helper, level, seed, new CountryConfig(1, 8192, 8)));
@@ -210,6 +211,7 @@ public final class LostCitiesTerrainSamplingGameTests {
         if (seed == 9 && config.equals(new CountryConfig(1, 1024, 1))) pinnedAdmittedIds = List.of(0, 1);
         if (seed == 3 && config.equals(new CountryConfig(1, 8192, 8))) pinnedAdmittedIds = List.of(5, 7);
         if (seed == 19 && config.equals(new CountryConfig(1, 8192, 8))) pinnedAdmittedIds = List.of(1, 3, 8);
+        if (seed == 23 && config.equals(new CountryConfig(1, 8192, 8))) pinnedAdmittedIds = List.of(4, 5);
         if (pinnedAdmittedIds != null) {
             var admittedIds = survey.decisions().stream().filter(CityTerrainSurvey.Decision::admitted)
                     .map(CityTerrainSurvey.Decision::cityId).toList();

@@ -177,6 +177,34 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result["screenshots"]["native_registered_roster"].update({"screen": "hunter_society_hub", "construct_kind": -2,
             "page": "hunters", "registered_ranks": ["SS", "SSS", "EX", "X"]})
         self.result["screenshots"]["countries_registered_rankings"].update({"country_id": 4, "displayed_registered_rank": "X"})
+        # Synthetic protocol inputs for verifier rejection tests; these counters
+        # and health values are not actual rendered-gameplay evidence.
+        diagnostics = self.result["capture_diagnostics"] = {}
+        for name, capture in self.result["screenshots"].items():
+            capture.setdefault("construct_kind", -1)
+            capture.setdefault("construct_age", 0)
+            capture.setdefault("world_frame", 100)
+            diagnostics[name] = {"construct_kind": capture["construct_kind"], "frames_considered": 3,
+                "frame_limit": 20_000, "saturated": False, "captured": True,
+                "first_rejection_counts": {"WORLD_SETTLING": 2}, "last_rejection": "WORLD_SETTLING",
+                "minimum_construct_age": 0, "max_construct_age": capture["construct_age"],
+                "max_source_client_age": -1, "max_source_server_age": -1,
+                "max_visible_source_client_age": -1, "source_draw_frames": 0, "source_visible_frames": 0}
+        for index, key in enumerate(sorted(client.PROJECTILES), 1):
+            self.result["family_gameplay"][key].update({
+                "projectile_target_uuid": f"40000000-0000-4000-8000-{index:012d}",
+                "projectile_target_distance": 16, "target_health_before": 200, "target_health_after": 190,
+                "target_damaged": True})
+            self.result["checks"] += [prefix + key for prefix in (
+                "gallery native cast ", "gallery real render ", "gallery real projectile damages target ")]
+            name = "family_" + key
+            kind = 0 if client.GALLERY[key]["family"] == "sans" else 3
+            self.result["screenshots"][name].update({"construct_kind": kind, "construct_age": 3})
+            diagnostics[name].update({"construct_kind": kind, "source_ability": key,
+                "frames_considered": 5, "first_rejection_counts": {"KIND_NOT_VISIBLE": 2, "CONSTRUCT_TOO_YOUNG": 2},
+                "last_rejection": "CONSTRUCT_TOO_YOUNG", "minimum_construct_age": 2, "max_construct_age": 3,
+                "max_source_client_age": 3, "max_source_server_age": 5, "max_visible_source_client_age": 3,
+                "source_draw_frames": 3, "source_visible_frames": 3})
         self.save()
 
     def save(self):
@@ -246,6 +274,77 @@ class ClientEvidenceTests(unittest.TestCase):
         summon=next(key for key,a in client.GALLERY.items() if any(s["type"]=="summon" for s in a["operators"]))
         del self.result["family_native_models"][summon];self.save()
         with self.assertRaisesRegex(ValueError,"summon model"):client.verify(self.evidence,"abc123")
+
+    def reject_projectile_change(self, mutation, message):
+        original = deepcopy(self.result)
+        try:
+            mutation(self.result)
+            self.save()
+            with self.assertRaisesRegex(ValueError, message):
+                client.verify(self.evidence, "abc123")
+        finally:
+            self.result = original
+
+    def test_every_projectile_requires_actual_target_health_measurement(self):
+        for key in client.PROJECTILES:
+            with self.subTest(ability=key):
+                self.reject_projectile_change(lambda result: result["family_gameplay"][key].pop("target_health_after"),
+                                              "target-health loss: " + key)
+
+    def test_projectile_cast_flags_cannot_replace_finite_health_loss(self):
+        for field, value in (("target_health_after", 200), ("target_health_after", -1),
+                             ("target_health_after", float("nan")), ("target_health_before", float("inf")),
+                             ("target_health_after", False), ("target_damaged", False), ("target_damaged", 1)):
+            with self.subTest(field=field, value=value):
+                self.reject_projectile_change(lambda result: result["family_gameplay"]["fire_1"].update({field: value}),
+                                              "target-health loss")
+
+    def test_projectile_target_uuid_cannot_be_missing_malformed_or_reused(self):
+        repeated = self.result["family_gameplay"]["ice_1"]["projectile_target_uuid"]
+        for value in (None, "invented-target", "00000000-0000-0000-0000-000000000000", repeated):
+            with self.subTest(uuid=value):
+                self.reject_projectile_change(lambda result: result["family_gameplay"]["fire_1"].update({"projectile_target_uuid": value}),
+                                              "Projectile target identity")
+
+    def test_projectile_target_distance_must_match_the_real_fixture(self):
+        for value in (None, 5, "16", True):
+            with self.subTest(distance=value):
+                self.reject_projectile_change(lambda result: result["family_gameplay"]["fire_1"].update({"projectile_target_distance": value}),
+                                              "16-block fixture target")
+
+    def test_projectile_damage_check_must_complete_once_after_cast_and_render(self):
+        name = "gallery real projectile damages target fire_1"
+        self.reject_projectile_change(lambda result: result["checks"].remove(name), "completed cast/render/damage check")
+        self.reject_projectile_change(lambda result: result["checks"].append(name), "completed cast/render/damage check")
+        def before_render(result):
+            result["checks"].remove(name)
+            result["checks"].insert(result["checks"].index("gallery real render fire_1"), name)
+        self.reject_projectile_change(before_render, "actual cast/render/damage sequence")
+
+    def test_projectile_impact_cannot_replace_matching_live_render_and_age(self):
+        for field, value in (("construct_age", 1), ("world_frame", 0)):
+            with self.subTest(capture_field=field):
+                self.reject_projectile_change(lambda result: result["screenshots"]["family_fire_1"].update({field: value}),
+                                              "matching live source, renderer or age")
+        self.reject_projectile_change(lambda result: result["capture_diagnostics"].pop("family_fire_1"),
+                                      "matching live source, renderer or age")
+        for field, value in (("source_ability", "ice_1"), ("captured", False), ("minimum_construct_age", 0),
+                             ("source_draw_frames", 0)):
+            with self.subTest(diagnostic_field=field):
+                self.reject_projectile_change(lambda result: result["capture_diagnostics"]["family_fire_1"].update({field: value}),
+                                              "matching live source, renderer or age")
+
+    def test_capture_diagnostics_cannot_invent_unbounded_or_extra_frame_records(self):
+        self.reject_projectile_change(lambda result: result["capture_diagnostics"]["family_fire_1"].update({"frames_considered": 20_001}),
+                                      "unbounded measurements")
+        self.reject_projectile_change(lambda result: result["capture_diagnostics"]["family_fire_1"].update({"per_frame_events": ["invented"]}),
+                                      "unbounded measurements")
+        self.reject_projectile_change(lambda result: result["capture_diagnostics"]["family_fire_1"]["first_rejection_counts"].update({"INVENTED_REASON": 1}),
+                                      "bounded frame observations")
+        self.reject_projectile_change(lambda result: result["capture_diagnostics"]["family_fire_1"]["first_rejection_counts"].update({"KIND_NOT_VISIBLE": 20}),
+                                      "bounded frame observations")
+        self.reject_projectile_change(lambda result: result.update({"capture_diagnostics": {str(index): {} for index in range(513)}}),
+                                      "512-capture map")
 
     def test_transformation_requires_actual_client_scale(self):
         self.result["screenshots"]["family_titan_1"]["client_actor_scale"]=1;self.save()

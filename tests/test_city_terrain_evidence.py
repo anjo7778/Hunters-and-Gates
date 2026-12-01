@@ -22,6 +22,24 @@ SOURCE = "a" * 40
 SEED = 3
 
 
+def pipeline_hash(pipeline):
+    """Test encoder for the public ordered registry checkpoint format."""
+    text = "public-feature-inputs-v1\n"
+    text += "".join("biome:" + identity + "\n" for identity in pipeline["possible_biomes"])
+    for step, identities in enumerate(pipeline["placed_features_by_step_and_index"]):
+        for index, identity in enumerate(identities):
+            text += f"{step}:{index}:{identity}\n"
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def synthetic_pipeline():
+    pipeline = {"source": audit.FEATURE_SOURCE, "possible_biomes": ["minecraft:plains", "minecraft:forest"],
+                "placed_features_by_step_and_index": [[], ["minecraft:ore_dirt", "minecraft:ore_gravel"],
+                                                       ["minecraft:patch_grass_plain"]]}
+    pipeline["sha256"] = pipeline_hash(pipeline)
+    return pipeline
+
+
 def synthetic_survey():
     countries, decisions = [], []
     originals = terrain.original_countries(SEED, audit.CONFIG)
@@ -73,6 +91,7 @@ def synthetic_chunk(target, building=False):
 
 def synthetic_world(label, survey):
     facts = terrain.validate_terrain(survey, SEED, audit.CONFIG)
+    pipeline = synthetic_pipeline()
     manifest = []
     for city_id in (1, 2):
         site = next(site for site in facts["sites"] if site["city_id"] == city_id)
@@ -88,7 +107,9 @@ def synthetic_world(label, survey):
                         "building": keys[(ordinal - 1) * 49], "street": keys[(ordinal - 1) * 49 + 1]}
                        for ordinal in (1, 2)}
     return {"label": label, "folder": f"hunters-gates-city-audit-{SEED}-{label}-synthetic",
-            "seed": SEED, "fresh_save_path": True, "profile": audit.PROFILE,
+            "seed": SEED, "actual_level_seed": SEED, "fresh_save_path": True, "profile": audit.PROFILE,
+            "feature_pipeline": pipeline, "feature_pipeline_at_finish": deepcopy(pipeline),
+            "feature_pipeline_sha256_at_finish": pipeline["sha256"],
             "geometry_fingerprint": facts["geometry_fingerprint"], "survey": deepcopy(survey),
             "saved_geometry": facts["sites"], "selected_site_ids": [1, 2], "manifest": manifest,
             "request_order": [[target["chunk_x"], target["chunk_z"]] for target in ordered],
@@ -123,7 +144,8 @@ def synthetic_report(png, colors):
               "checks": audit._required_checks(), "screenshots": {}}
     result["comparison"].update(dict.fromkeys(("worlds_distinct", "profile_equal", "geometry_equal", "survey_equal",
         "manifest_equal", "request_order_reversed", "native_site_order_reversed", "native_event_sets_complete",
-        "all_block_hashes_equal", "all_native_metadata_equal", "all_block_counts_equal", "representatives_equal"), True))
+        "all_block_hashes_equal", "all_native_metadata_equal", "all_block_counts_equal", "representatives_equal",
+        "feature_pipeline_equal"), True))
     for index, world in enumerate(worlds):
         label = world["label"]
         for ordinal, suffix in enumerate(("creation", "regional_1", "regional_2")):
@@ -188,6 +210,61 @@ class CityTerrainEvidenceTests(unittest.TestCase):
     def test_rejects_seed_mismatch(self):
         self.report["seed"] = 19
         self.reject("explicit seed")
+
+    def test_requires_actual_runtime_level_seed(self):
+        for value in (None, True, 19):
+            with self.subTest(actual_seed=value):
+                self.report["worlds"][0]["actual_level_seed"] = value
+                self.reject("Actual ServerLevel seed")
+
+    def test_rejects_changed_feature_order_with_stale_digest(self):
+        self.report["worlds"][0]["feature_pipeline"]["placed_features_by_step_and_index"][1].reverse()
+        self.reject("exact ordered registry IDs")
+
+    def test_rejects_different_valid_pipeline_between_worlds(self):
+        world = self.report["worlds"][1]
+        pipeline = world["feature_pipeline"]
+        pipeline["possible_biomes"].reverse()
+        pipeline["sha256"] = pipeline_hash(pipeline)
+        world["feature_pipeline_at_finish"] = deepcopy(pipeline)
+        world["feature_pipeline_sha256_at_finish"] = pipeline["sha256"]
+        self.reject("different ordered public feature pipeline inputs")
+
+    def test_rejects_finish_raw_change_even_when_hash_is_unchanged(self):
+        world = self.report["worlds"][0]
+        finished = world["feature_pipeline_at_finish"]
+        # The native format does not encode trailing empty steps. Comparing only
+        # its digest would therefore miss this real raw-input change.
+        finished["placed_features_by_step_and_index"].append([])
+        self.assertEqual(pipeline_hash(finished), world["feature_pipeline"]["sha256"])
+        self.reject("changed within the actual world")
+
+    def test_rejects_missing_or_detached_finish_pipeline_evidence(self):
+        original = deepcopy(self.report)
+        for field, value in (("feature_pipeline_at_finish", None), ("feature_pipeline_sha256_at_finish", "f" * 64)):
+            with self.subTest(field=field):
+                self.report = deepcopy(original)
+                self.report["worlds"][0][field] = value
+                self.reject("[Pp]ublic feature pipeline")
+        self.report = deepcopy(original)
+        self.report["comparison"]["feature_pipeline_equal"] = False
+        self.reject("feature_pipeline_equal")
+
+    def test_rejects_unbounded_duplicate_or_injected_registry_inputs(self):
+        original = deepcopy(self.report)
+        invalid = (
+            ("possible_biomes", ["minecraft:plains\nbiome:minecraft:forest"]),
+            ("possible_biomes", ["minecraft:plains"] * 1025),
+            ("possible_biomes", ["minecraft:plains", "minecraft:plains"]),
+            ("placed_features_by_step_and_index", [["minecraft:ore_dirt", "minecraft:ore_dirt"]]),
+            ("placed_features_by_step_and_index", [["minecraft:ore_dirt"]] * 33),
+            ("placed_features_by_step_and_index", [["minecraft:ore_dirt"] * 4097]),
+        )
+        for field, value in invalid:
+            with self.subTest(field=field, entries=len(value)):
+                self.report = deepcopy(original)
+                self.report["worlds"][0]["feature_pipeline"][field] = value
+                self.reject("Public feature pipeline")
 
     def test_rejects_missing_apply_checkpoint(self):
         self.report["checks"].remove("reverse Apply country and city creation choices")

@@ -8,8 +8,9 @@ for fresh worlds. Earlier saved schema-1 worlds retain their original placement.
 The first optional Phase 4.1 integration has passed actual Minecraft generation
 and same-world save/rejoin. This is a bounded development result for one normal
 world, not completion of the wider country terrain and transport requirements.
-The active pack remains `0.5.0-alpha.1`; Lost Cities is not added to its manifest
-or release lock by this change. Hunter Society and the completed Phase 3 services
+The active pack at this historical run was `0.5.0-alpha.1`; the subsequent settings
+release is tracked separately. Lost Cities was not added to its manifest or
+release lock by this change. Hunter Society and the completed Phase 3 services
 remain regression requirements.
 
 ## Reproducible source and first successful evidence

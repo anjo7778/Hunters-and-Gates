@@ -7,6 +7,7 @@ This gate cannot establish arbitrary scheduler order, transport, or human approv
 from pathlib import Path
 import argparse
 from datetime import datetime
+import hashlib
 import json
 import math
 import os
@@ -23,7 +24,33 @@ HASH_SCOPE = "all block registry IDs in the complete build-height 16x16 chunk, o
 ACTUAL_SOURCE = "native NoiseBasedChunkGenerator base heights through CityTerrainSampler; no target chunk generation"
 SELECTION = "lowest two naturally admitted regional IDs from the full nine-site survey; no production reroll or admission override"
 ORDER_SCOPE = "two fresh normal worlds with opposite regional discovery and FULL request orders; not every internal scheduler order"
+FEATURE_SOURCE = "Public FeatureSorter reconstruction from the actual generator's possibleBiomes and getBiomeGenerationSettings; no private supplier access"
 BLOCK = re.compile(r"[a-z0-9_.-]+:[a-z0-9_./-]+\Z")
+
+
+def validate_feature_pipeline(value):
+    """Validate public registry inputs in their observed order; never sort them."""
+    pipeline = mapping(value, "Public feature pipeline")
+    require(set(pipeline) == {"source", "possible_biomes", "placed_features_by_step_and_index", "sha256"}
+            and pipeline.get("source") == FEATURE_SOURCE, "Public feature pipeline source or fields changed.")
+    biomes = pipeline["possible_biomes"]
+    steps = pipeline["placed_features_by_step_and_index"]
+    require(type(biomes) is list and 1 <= len(biomes) <= 1024, "Public feature pipeline biome list is empty or unbounded.")
+    require(type(steps) is list and 1 <= len(steps) <= 32
+            and all(type(step) is list and len(step) <= 4096 for step in steps)
+            and 1 <= sum(len(step) for step in steps) <= 16384,
+            "Public feature pipeline step/index lists are empty or unbounded.")
+    for ids in [biomes, *steps]:
+        require(all(type(identity) is str and len(identity) <= 256 and BLOCK.fullmatch(identity) is not None for identity in ids),
+                "Public feature pipeline contains an invalid registry ID.")
+        require(len(ids) == len(set(ids)), "Public feature pipeline repeats a biome or a placed feature within one step.")
+    canonical = ["public-feature-inputs-v1"]
+    canonical.extend("biome:" + identity for identity in biomes)
+    canonical.extend(f"{step}:{index}:{identity}" for step, ids in enumerate(steps) for index, identity in enumerate(ids))
+    calculated = hashlib.sha256(("\n".join(canonical) + "\n").encode("utf-8")).hexdigest()
+    require(digest(pipeline["sha256"], "Public feature pipeline hash") == calculated,
+            "Public feature pipeline hash does not match its exact ordered registry IDs.")
+    return pipeline
 
 
 def _counts(value, volume, name):
@@ -106,6 +133,13 @@ def _world(value, label, seed):
     world = mapping(value, label + " world")
     require(world.get("label") == label and type(world.get("seed")) is int and world["seed"] == seed
             and world.get("fresh_save_path") is True and world.get("profile") == PROFILE, "Wrong fresh-world identity, seed or native profile.")
+    require(integer(world.get("actual_level_seed"), -(1 << 63), (1 << 63) - 1, "Actual ServerLevel seed") == seed,
+            "Actual ServerLevel seed differs from the explicit requested seed.")
+    pipeline = validate_feature_pipeline(world.get("feature_pipeline"))
+    finished_pipeline = validate_feature_pipeline(world.get("feature_pipeline_at_finish"))
+    require(digest(world.get("feature_pipeline_sha256_at_finish"), "Finished public feature pipeline hash") == finished_pipeline["sha256"],
+            "Finished public feature pipeline hash differs from its complete recorded inputs.")
+    require(pipeline == finished_pipeline, "Public feature pipeline changed within the actual world.")
     folder = world.get("folder")
     require(type(folder) is str and folder.startswith(f"hunters-gates-city-audit-{seed}-{label}")
             and 0 < len(folder) <= 160 and not any(c in folder for c in "/\\\x00") and all(ord(c) >= 32 for c in folder),
@@ -323,6 +357,10 @@ def verify(evidence=EVIDENCE, expected_source=None, expected_seed=None):
     facts = [_world(world, label, expected_seed) for world, label in zip(worlds, ("forward", "reverse"))]
     first, second = worlds
     require(first["folder"] != second["folder"], "Two order runs reused one saved world.")
+    require(first["feature_pipeline"] == second["feature_pipeline"]
+            and first["feature_pipeline_at_finish"] == second["feature_pipeline_at_finish"]
+            and first["feature_pipeline_sha256_at_finish"] == second["feature_pipeline_sha256_at_finish"],
+            "Independent worlds used different ordered public feature pipeline inputs.")
     require(first["manifest"] == second["manifest"] and first["request_order"] == list(reversed(second["request_order"])),
             "Independent worlds did not compare the same manifest under opposite requests.")
     require(first["chunks"] == second["chunks"] and first["representatives"] == second["representatives"],
@@ -341,7 +379,8 @@ def verify(evidence=EVIDENCE, expected_source=None, expected_seed=None):
     comparison = mapping(result.get("comparison"), "Independent order comparison")
     for field in ("worlds_distinct", "profile_equal", "geometry_equal", "survey_equal", "manifest_equal",
                   "request_order_reversed", "native_site_order_reversed", "native_event_sets_complete",
-                  "all_block_hashes_equal", "all_native_metadata_equal", "all_block_counts_equal", "representatives_equal"):
+                  "all_block_hashes_equal", "all_native_metadata_equal", "all_block_counts_equal", "representatives_equal",
+                  "feature_pipeline_equal"):
         require(comparison.get(field) is True, "Missing independently verified comparison: " + field)
     require(comparison.get("scope") == ORDER_SCOPE and type(comparison.get("matched_chunks")) is int and comparison["matched_chunks"] == 98
             and type(comparison.get("explicit_full_requests")) is int and comparison["explicit_full_requests"] == 196,

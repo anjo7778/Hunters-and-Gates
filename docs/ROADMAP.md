@@ -2,7 +2,8 @@
 
 This records the accepted direction separately from implementation status.
 The first implementation is the player-power alpha described in POWERS_ALPHA.md.
-The repository manifest/lock pin the verified `0.5.0-alpha.1` society release.
+The repository manifest/lock pin the verified `0.5.0-alpha.2` settings update,
+which retains the completed society release.
 Expanded Phase 3.1–3.15 is complete within the published alpha acceptance boundaries;
 [PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md) records the exact source, runtime
 evidence, artifact and active-pack compatibility. Further Phase 2.5 depth and Phase 4
@@ -11,7 +12,7 @@ The first country-linked Phase 4.1 city adapter is implemented as an optional,
 default-off development integration. Its first fixed-seed rendered generation
 and save/rejoin run passed; the source-specific evidence and remaining
 terrain/infrastructure requirements are recorded below. It does not change the
-active `0.5.0-alpha.1` pack.
+active pack's optional-mod selection.
 A published addon tag does not itself change the installed pack pin.
 
 ## Project boundaries
@@ -454,14 +455,18 @@ handling, representative native structure conflicts, broader city/style
 acceptance, multiple seeds and independent generation-order checks open.
 Connected roads, vehicle trials and rail/public transport retain the subphases
 and acceptance gates below. Hunter Society and completed Phase 3 remain in the
-active eight-mod `0.5.0-alpha.1` pack; this development integration changes no
+active eight-mod `0.5.0-alpha.2` pack; this development integration changes no
 release or installed-pack pin.
 
 The next development increment implements a [bounded initial terrain survey](CITY_TERRAIN_POLICY.md),
 saved per-site admission and nearby relocation. Existing city worlds retain
 their saved geometry and are never surveyed again. Its native calibration and
 separate independent-world audit cover selected seeds, and the save/rejoin
-fixture now checks that terrain decisions are not recomputed. The historical
+fixture now checks that terrain decisions are not recomputed. Its first save/rejoin
+run passed, while the first independent-world comparison found differing final
+blocks despite equal city plans/native building metadata. That strict acceptance
+remains unresolved; the linked policy document retains the exact failed evidence.
+The historical
 first-generation proof above remains tied to its own source. Complete terrain
 construction, foundations, coast/river handling and broad city acceptance still
 remain Phase 4.1 requirements; the conservative survey does not guarantee a

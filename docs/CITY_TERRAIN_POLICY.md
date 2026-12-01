@@ -4,7 +4,9 @@ Fresh worlds that explicitly enable physical cities now survey raw terrain befor
 publishing their country city plan. A site can retain its original position, move
 to a nearby suitable position, or remain a logical country site without physical
 city admission. This is an optional development addition to the Phase 4.1 adapter.
-The active `0.5.0-alpha.1` pack and completed Hunter Society services remain unchanged.
+The terrain work does not activate the optional city runtime in the managed pack.
+The separately released settings update and completed Hunter Society services are
+preserved when this development branch incorporates main.
 
 ## Placement policy
 
@@ -107,18 +109,18 @@ and seeds 0–63 in the three configurations below, with duplicates removed.
 | 8,192 / 8 | 64 | 34 | 24 | 4 | 2 |
 
 Counts include the capital. Six eight-regional-site seeds admitted at least two
-regional sites: 3, 19, 23, 32, 41 and 50. The first two are the pinned rendered
-fixtures: seed 3 selects city IDs 5 and 7; seed 19 selects IDs 1 and 3 while also
-admitting ID 8. The policy is deliberately conservative: these results do not
+regional sites: 3, 19, 23, 32, 41 and 50. Seed 3 selects city IDs 5 and 7; seed 19
+selects IDs 1 and 3 while also admitting ID 8; seed 23 selects IDs 4 and 5. The
+policy is deliberately conservative: these results do not
 support a claim that most planned sites become physical cities. A broader land
 search and terrain construction remain future Phase 4.1 work.
 
-Normal CI retains ten native calibration cases: the original seven plus the
-three selected rendered fixtures. The complete fixed exploration is repeatable
+Normal CI retains eleven native calibration cases: the original seven plus
+seeds 9, 3, 19 and 23 in their rendered configurations. The complete fixed exploration is repeatable
 with `-PcityTerrainExplore=true`; it is test-only and never rerolls a real world.
 
 A separate rendered audit creates two genuinely fresh worlds for each explicitly
-pinned seed, 3 and 19. It selects the lowest two admitted regional IDs from a country with
+pinned seed, 3 and 23. It selects the lowest two admitted regional IDs from a country with
 eight logical regional sites and compares fixed seven-by-seven chunk manifests.
 The player remains at spawn until generation and comparison scans finish. The
 second world reverses every explicit FULL request, while native generation events
@@ -137,6 +139,72 @@ These checks cover two reversed regional discovery/request orders, not every
 possible internal scheduler order. Hashes include block registry IDs and exclude
 mutable block-state properties. Automated spectator captures are not human
 physical-input playtests or final visual approval.
+
+### First rendered results and unresolved acceptance
+
+The first run tested merge `79e5952ee65f46b978418dd3ccd30df3e40ec9c6`
+([workflow 46678874392](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46678874392)).
+Seed 9 passed all 50 save/rejoin checks, with four original client PNGs and 15 of
+104 allowed explicit FULL requests. The five sampled block hashes, selected
+profile, country geometry and persisted terrain decisions survived rejoin, and
+no terrain sampler ran on rejoin. This proves the recorded samples and lifecycle;
+it does not certify every generated shoreline, foundation or street.
+
+Seed 3 completed both fresh worlds and all 196 explicit FULL requests and scans.
+Both city plans, terrain decisions and native building metadata matched, and the
+actual first regional generation order reversed. However, all 98 full-height
+block-ID hashes/count maps differed; 55 above-ground count maps differed. Some
+street-clearance and manufactured-block measurements also differed. The exact
+block-comparison gate failed and remains unchanged while this cause is investigated.
+The evidence does not establish order-independent final world blocks.
+
+Seed 19 completed its forward world's 98 requests and scans but failed the
+physical-street representative requirement before creating a reverse world.
+Its second sampled region contained native buildings and paved streets; 7,268
+above-ground snow blocks in the street chunks prevented every street from
+passing the existing three-air-block/full-line clearance rule. This is a
+post-decoration clearance failure, not evidence that streets are absent or that
+vehicle behavior was tested. Seed 19 stays in native calibration and this failed
+result is retained. Seed 23 replaces only that positive rendered fixture; its
+rendered acceptance is pending, and seed 3 is not replaced.
+
+A separate diagnostic uses ordinary dedicated-server worlds with seed 3 and
+city generation disabled, the same pinned production mods, the exact same 98 coordinates,
+and opposite explicit FULL request orders. It hashes every block only after all
+requests finish and keeps chunks retained without pregenerating the manifest.
+This control is intended to separate base game/mod feature-order effects from
+the country-city adapter. Its results are diagnostic and cannot turn a failed
+city block-comparison result into a pass.
+
+The first local control pair on source `fde6c6ff12c667186f64d8d6c248887c6ff85330`
+completed both normal server lifecycles, 196 total FULL requests/scans, and actual
+world saves. Both began with no FULL target chunks, no target load events, no
+players, and no city profile/plan; both released all 98 retention tickets. The
+same 98 raw-noise center samples and ordered public biome/feature definitions
+matched, but 96 of 98 final block hashes and count maps differed. Differences
+spanned 62 block IDs, including ores, stone variants, vegetation and some
+mineshaft materials. This establishes block differences in this pinned runtime
+without the country-city adapter being active. It does not assign every city
+building-material difference to one cause or prove that explicit request order
+is the only scheduling difference between fresh runs.
+
+The control is reproducible without a display:
+
+```bash
+cd addon
+./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true \
+  -PcityOrderControlSource=EXACT_SOURCE_SHA runCityOrderControlForward
+./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true \
+  -PcityOrderControlSource=EXACT_SOURCE_SHA runCityOrderControlReverse
+cd ..
+python tools/compare_city_order_control.py --expected-source EXACT_SOURCE_SHA \
+  --output addon/build/city-order-control-comparison.json
+```
+
+The comparator validates evidence completeness and reports equality or
+differences. Its successful exit means the diagnostic was captured and compared;
+it never grants city-audit acceptance. Hosted control evidence is collected
+separately from the unchanged strict rendered city gate.
 
 Nine sampled points can miss narrow rivers, ridges and caves. Raw-noise cut/fill
 estimates do not measure actual earthwork volumes. Complete foundation support,

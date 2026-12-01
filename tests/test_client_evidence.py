@@ -19,6 +19,14 @@ def png_fixture():
     return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 640, 360, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b"")
 
 
+def png_fixture_variant():
+    # A genuinely different valid PNG, not trailing bytes appended to the image.
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    pixels = b"".join(b"\0" + bytes((x * 23 + y * 11) % 256 for x in range(640 * 3)) for y in range(360))
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 640, 360, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b"")
+
+
 class ClientEvidenceTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -38,11 +46,14 @@ class ClientEvidenceTests(unittest.TestCase):
                 "appearance editor opens via owner payload", "appearance editor saves Crimson via owner payload",
                 "appearance editor receives authoritative save acknowledgment", "appearance palette survives actual reconnect",
                 "fx_gallery_low screenshot saved", "fx_gallery_cinematic screenshot saved",
-                "restore local visual quality and clear gallery"]}
+                "restore local visual quality and clear gallery",
+                "fx_animation_early screenshot saved", "fx_animation_late screenshot saved",
+                "animated gallery has different frame samples"]}
         for name in client.REQUIRED:
-            (self.evidence / (name + ".png")).write_bytes(data)
+            frame = data if name != "fx_animation_late" else png_fixture_variant()
+            (self.evidence / (name + ".png")).write_bytes(frame)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
-                "sampled_colors": 120, "sha256": hashlib.sha256(data).hexdigest()}
+                "sampled_colors": 120, "sha256": hashlib.sha256(frame).hexdigest()}
         self.save()
 
     def save(self):
@@ -91,6 +102,14 @@ class ClientEvidenceTests(unittest.TestCase):
         del self.result["screenshots"]["fx_gallery_low"]
         self.save()
         with self.assertRaisesRegex(ValueError, "missing"):
+            client.verify(self.evidence, "abc123")
+
+    def test_identical_animation_frames_are_rejected(self):
+        early = (self.evidence / "fx_animation_early.png").read_bytes()
+        (self.evidence / "fx_animation_late.png").write_bytes(early)
+        self.result["screenshots"]["fx_animation_late"]["sha256"] = hashlib.sha256(early).hexdigest()
+        self.save()
+        with self.assertRaisesRegex(ValueError, "frames must differ"):
             client.verify(self.evidence, "abc123")
 
     def test_altered_image_and_unexpected_path_are_rejected(self):

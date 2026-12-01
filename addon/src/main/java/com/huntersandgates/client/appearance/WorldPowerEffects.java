@@ -74,6 +74,30 @@ public final class WorldPowerEffects {
                 halfWidth,halfHeight),argb,emissive,packedLight);
     }
 
+    /**
+     * Continuous UV ribbon with per-vertex fading; samples must be local-space,
+     * oldest-to-newest and explicitly broken at teleport/obstruction boundaries.
+     * No hidden world history or retained GPU allocations.
+     */
+    public static int trail(PoseStack pose,MultiBufferSource buffers,ResourceLocation texture,
+                            java.util.List<com.huntersandgates.appearance.TrailMesh.Sample> samples,
+                            Vec3 observer,double radius,double lifetime,int argb,VisualQuality quality) {
+        var segments=com.huntersandgates.appearance.TrailMesh.build(samples,point(observer),radius,lifetime,quality);
+        if(segments.isEmpty()||(argb>>>24)==0)return 0;
+        VertexConsumer out=buffers.getBuffer(RenderType.entityTranslucentEmissive(texture,false));
+        PoseStack.Pose transform=pose.last();
+        for(var segment:segments) {
+            var q=segment.quad();
+            int oldColor=com.huntersandgates.appearance.EffectMotion.opacity(argb,segment.opacityOld());
+            int newColor=com.huntersandgates.appearance.EffectMotion.opacity(argb,segment.opacityNew());
+            vertex(out,transform,q.a(),q.normal(),segment.uOld(),0,oldColor,LightTexture.FULL_BRIGHT);
+            vertex(out,transform,q.b(),q.normal(),segment.uNew(),0,newColor,LightTexture.FULL_BRIGHT);
+            vertex(out,transform,q.c(),q.normal(),segment.uNew(),1,newColor,LightTexture.FULL_BRIGHT);
+            vertex(out,transform,q.d(),q.normal(),segment.uOld(),1,oldColor,LightTexture.FULL_BRIGHT);
+        }
+        return segments.size();
+    }
+
     /** Generic core contrast fallback, independent of optional bloom and intensity. */
     private static int readableCore(int argb) {
         int r=argb>>16&255,g=argb>>8&255,b=argb&255;

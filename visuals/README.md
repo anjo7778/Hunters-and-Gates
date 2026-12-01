@@ -224,11 +224,59 @@ are test-only, not real casts or evidence of FxUndertale integration.
 No final model, synced cast snapshot, shader-pack verification or mass-battle
 FPS claim is implied.
 
+## V3 animation and family profiles
+
+The previous V3 shared 3D renderer and Low/Cinematic framebuffer gallery
+passed native build, unit tests, GameTests and rendered-client verification
+at commit 845b196e487fde0fdce6626335cd379e2bc1e7eb (Actions run 46564401234).
+
+`PowerEffectStyle` defines distinct RGB defaults and cosmetic pulse curves
+for Lightning, Spirit Arsenal and Kinetic. Sans derives a style from the
+player's immutable palette; Fire is only a future style example, not a
+new ability. These style defaults are independent of native power stats.
+
+`EffectMotion` accepts normalized progress in [0,1] supplied by the actual
+animation/cast integration. It never owns attack durations, triggers,
+damage or world time. `AnimatedPowerEffects.charge` draws a pulsing core
+plus optional glow; `impact` expands a ring and fades it completely by
+progress 1. Calls outside the valid interval fail closed. The real attack's
+mandatory warning indicator remains independently owned by the combat code.
+
+`TrailMesh` builds continuous, tapered ribbon UVs with per-vertex fading.
+Supply observed/collision-approved local samples oldest to newest, with
+ages in ticks and an explicit connection flag. Set the flag false at any
+teleport, obstruction, missing history or discontinuity. The renderer
+rejects invalid data and caps raw history at 65 samples and each connected
+segment at 4 blocks. It does not query blocks or certify path clearance.
+The newest contiguous region is rendered with a local quality cap:
+4/8/12/16 segments. No cross-gap interpolation, world state, new effect
+entities, or network history is introduced. Trail lifetime is at most
+100 ticks. Do not connect an arbitrary teleport destination to its origin.
+
+Example:
+
+```java
+var style = PowerEffectStyle.sans(snapshot);
+AnimatedPowerEffects.charge(pose, buffers, localMouth, localRight, localUp,
+    visualRadius, authoritativeChargeProgress, snapshot.intensity(), style, quality);
+WorldPowerEffects.trail(pose, buffers, SansEffectTexture.BEAM_PROFILE.location(),
+    observedLocalSamples, localObserver, trailRadius, trailLifetime, style.trailArgb(), quality);
+```
+
+Actual ability rendering, synchronizing the cast snapshot, sampling the
+real animated jaw/mouth transform, shader-pack testing and FPS tests
+remain separate. The test-only gallery exercises these new helpers at
+two fixed animation progress samples, checks geometry and warm pixels,
+and requires two distinct framebuffer screenshots. It is not an
+in-game gameplay integration or physical-input acceptance test.
+
 ## Milestone gates
 
 - V1 data, starter masks and offline editor: implemented in this branch.
-- V1/V3 generic 3D mask beam and billboard renderer: source implementation;
-  gallery build/render verification pending. Actual ability-model tint pending.
+- V1/V3 generic 3D mask beam and billboard renderer: automated gallery,
+  native build and GameTests verified at 845b196e487fde0fdce6626335cd379e2bc1e7eb.
+- V3 animated trails, charge pulses, family-specific visual styles and impact
+  rings: source implementation; new tests and actual ability integration pending.
 - V2 saved server palette, validated commands and immutable cast snapshot API:
   verified in build and native GameTests at 6269a9418f007171a7c7fd5975a16ed60e64784c.
 - V2 in-game cosmetic editor and optional owner-only save/response protocol:

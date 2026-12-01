@@ -15,6 +15,8 @@ public enum VisualQuality {
     public int glowPlanes() { return glowPlanes; }
     public int auraPlanes() { return auraPlanes; }
     public int beamQuads() { return corePlanes() + glowPlanes + auraPlanes; }
+    public int trailSegments() { return switch(this) { case LOW -> 4; case BALANCED -> 8; case HIGH -> 12; case CINEMATIC -> 16; }; }
+    public int impactLayers() { return this==LOW?1:this==CINEMATIC?3:2; }
     public String id() { return name().toLowerCase(Locale.ROOT); }
     public String label() { return id().substring(0,1).toUpperCase(Locale.ROOT)+id().substring(1); }
     public VisualQuality next() { return values()[(ordinal()+1)%values().length]; }

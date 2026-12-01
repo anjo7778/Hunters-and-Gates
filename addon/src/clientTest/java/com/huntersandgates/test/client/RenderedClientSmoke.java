@@ -3,6 +3,10 @@ package com.huntersandgates.test.client;
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.appearance.AppearanceProfiles;
 import com.huntersandgates.appearance.SansAppearance;
+import com.huntersandgates.appearance.EffectMesh;
+import com.huntersandgates.appearance.TrailMesh;
+import com.huntersandgates.appearance.PowerEffectStyle;
+import com.huntersandgates.client.appearance.AnimatedPowerEffects;
 import com.huntersandgates.appearance.SansEffectTexture;
 import com.huntersandgates.appearance.VisualQuality;
 import com.huntersandgates.appearance.VisualQualityStore;
@@ -107,6 +111,8 @@ public final class RenderedClientSmoke {
     private int captureAfterFrames;
     private String captureName;
     private VisualQuality galleryQuality;
+    private double animationGalleryProgress=-1;
+    private int animationGalleryQuads;
     private WorldPowerEffects.Counts galleryCounts;
     private int captureKind = -1;
     private int captureMinimumAge;
@@ -342,8 +348,18 @@ public final class RenderedClientSmoke {
             galleryQuality = ClientVisualSettings.quality();
         });
         screenshot("fx_gallery_cinematic", -1);
+        action("sample early cosmetic animation", () -> animationGalleryProgress=.24);
+        screenshot("fx_animation_early", -1);
+        action("sample late cosmetic animation", () -> animationGalleryProgress=.72);
+        screenshot("fx_animation_late", -1);
+        action("animated gallery has different frame samples", () -> {
+            var early=(Map<?,?>)screenshots.get("fx_animation_early");
+            var late=(Map<?,?>)screenshots.get("fx_animation_late");
+            check(!early.get("sha256").equals(late.get("sha256")), "Animation samples are identical");
+        });
         action("restore local visual quality and clear gallery", () -> {
             galleryQuality = null;
+            animationGalleryProgress=-1;
             check(ClientVisualSettings.set(VisualQuality.BALANCED), "Could not restore Balanced quality");
         });
         action("render evidence complete", () -> {
@@ -642,6 +658,25 @@ public final class RenderedClientSmoke {
             if(galleryQuality.auraPlanes()>0)
                 WorldPowerEffects.billboard(pose,buffers,SansEffectTexture.AURA.location(),startBlue,right,up,
                         .45,.45,0xA0203559,false,LightTexture.FULL_BRIGHT);
+            if(animationGalleryProgress>=0) {
+                // Additional test-only fixture at different normalized animation times.
+                var kinetic=PowerEffectStyle.KINETIC;
+                var steel=PowerEffectStyle.SPIRIT_ARSENAL;
+                double progress=animationGalleryProgress;
+                Vec3 ring=center.add(right.scale(.8)).add(up.scale(.85));
+                Vec3 charge=center.subtract(right.scale(.85)).add(up.scale(.85));
+                animationGalleryQuads=AnimatedPowerEffects.charge(pose,buffers,charge,right,up,
+                        .48,progress,1,PowerEffectStyle.LIGHTNING,galleryQuality);
+                animationGalleryQuads+=AnimatedPowerEffects.impact(pose,buffers,ring,right,up,
+                        .65,progress,1,kinetic,galleryQuality);
+                var samples=new ArrayList<TrailMesh.Sample>();
+                for(int i=0;i<=12;i++) {
+                    Vec3 pos=center.add(right.scale(-.95+i*.15)).subtract(up.scale(.9+Math.sin(i*.4+progress*2)*.15));
+                    samples.add(new TrailMesh.Sample(new EffectMesh.Point(pos.x,pos.y,pos.z),12-i,i>0));
+                }
+                animationGalleryQuads+=WorldPowerEffects.trail(pose,buffers,SansEffectTexture.BEAM_PROFILE.location(),
+                        samples,Vec3.ZERO,.09,24,steel.trailArgb(),galleryQuality);
+            }
             buffers.endBatch();
         }
     }
@@ -676,6 +711,20 @@ public final class RenderedClientSmoke {
                             "Effect gallery missing red/cyan pixels: red="+redPixels+" cyan="+cyanPixels);
                     LOG.info("Effect gallery {}: {} quads, red pixels {}, cyan pixels {}",
                             galleryQuality,galleryCounts.total(),redPixels,cyanPixels);
+                }
+                if(name.startsWith("fx_animation_")) {
+                    check(animationGalleryProgress>=0 && animationGalleryQuads==17,
+                            "Animated renderer did not submit expected charge, ring and trail geometry: "+animationGalleryQuads);
+                    int goldPixels=0;
+                    for(int y=image.getHeight()/6;y<image.getHeight()*5/6;y+=2)
+                        for(int x=image.getWidth()/6;x<image.getWidth()*5/6;x+=2) {
+                            int rgba=image.getPixelRGBA(x,y);
+                            int r=rgba&255,g=rgba>>8&255,b=rgba>>16&255;
+                            if(r>150&&g>75&&r>b+45&&g>b+20)goldPixels++;
+                        }
+                    check(goldPixels>8,"Missing warm impact/trail pixels in animated fixture: "+goldPixels);
+                    LOG.info("Animated gallery progress {} submitted {} quads and {} warm pixels",
+                            animationGalleryProgress,animationGalleryQuads,goldPixels);
                 }
                 image.writeToFile(output.resolve(name + ".png"));
                 screenshots.put(name, Map.of("filename", name + ".png", "width", image.getWidth(), "height", image.getHeight(),

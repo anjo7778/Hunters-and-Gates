@@ -1,0 +1,52 @@
+package com.huntersandgates.client.appearance;
+
+import com.huntersandgates.appearance.EffectMotion;
+import com.huntersandgates.appearance.PowerEffectStyle;
+import com.huntersandgates.appearance.SansEffectTexture;
+import com.huntersandgates.appearance.VisualQuality;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.world.phys.Vec3;
+
+/** Composes the shared renderer and pure animation curves; never advances gameplay time. */
+public final class AnimatedPowerEffects {
+    private AnimatedPowerEffects() {}
+
+    public static int charge(PoseStack pose,MultiBufferSource buffers,Vec3 position,Vec3 right,Vec3 up,
+                             double radius,double progress,double intensity,PowerEffectStyle style,VisualQuality quality) {
+        if(!valid(radius,intensity,style,quality))return 0;
+        var frame=EffectMotion.charge(style,progress);
+        if(frame.scale()==0||frame.opacity()==0)return 0;
+        double size=radius*frame.scale();
+        int count=0;
+        if(quality.glowPlanes()>0)
+            count+=WorldPowerEffects.billboard(pose,buffers,SansEffectTexture.CHARGE.location(),position,right,up,
+                    size,size,EffectMotion.opacity(style.glowArgb(),frame.opacity()*intensity*.7),true,LightTexture.FULL_BRIGHT);
+        // Core remains present at Low; this is a cosmetic pulse, not the authoritative warning.
+        count+=WorldPowerEffects.billboard(pose,buffers,SansEffectTexture.CHARGE.location(),position,right,up,
+                size*.45,size*.45,EffectMotion.opacity(style.coreArgb(),Math.max(.18,frame.opacity())),true,LightTexture.FULL_BRIGHT);
+        return count;
+    }
+
+    public static int impact(PoseStack pose,MultiBufferSource buffers,Vec3 position,Vec3 right,Vec3 up,
+                             double maxRadius,double progress,double intensity,PowerEffectStyle style,VisualQuality quality) {
+        if(!valid(maxRadius,intensity,style,quality))return 0;
+        var frame=EffectMotion.impact(progress);
+        if(frame.scale()==0||frame.opacity()==0)return 0;
+        int count=0;
+        for(int i=0;i<quality.impactLayers();i++) {
+            double size=maxRadius*frame.scale()*(1-i*.19);
+            int color=i==0?style.impactArgb():style.glowArgb();
+            double alpha=frame.opacity()*(i==0?1:intensity*.55/(i+1));
+            count+=WorldPowerEffects.billboard(pose,buffers,SansEffectTexture.IMPACT_RING.location(),
+                    position,right,up,size,size,EffectMotion.opacity(color,alpha),true,LightTexture.FULL_BRIGHT);
+        }
+        return count;
+    }
+
+    private static boolean valid(double radius,double intensity,PowerEffectStyle style,VisualQuality quality) {
+        return Double.isFinite(radius)&&radius>0&&radius<=4&&Double.isFinite(intensity)
+                &&intensity>=0&&intensity<=1&&style!=null&&quality!=null;
+    }
+}

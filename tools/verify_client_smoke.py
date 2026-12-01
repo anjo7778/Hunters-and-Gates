@@ -303,7 +303,7 @@ def verify_squad(squad, screenshots):
     except (ValueError, TypeError, AttributeError) as error:
         raise ValueError("Native squad evidence requires actual group, actors and beam identities.") from error
     flags = ("normal_native_tick", "native_team_target_adopted", "custom_cooldown_untouched_at_heal",
-             "enemy_defeated", "no_manual_cast_or_resource_action")
+             "native_resource_commit_observed", "enemy_defeated", "no_manual_cast_or_resource_action")
     hp = [squad.get(key) for key in ("ally_health_before", "ally_health_after_heal", "ally_max_health",
                                     "target_health_before", "target_health_after")]
     ticks = [squad.get(key) for key in ("heal_game_tick", "native_ready_after_heal", "cast_game_tick",

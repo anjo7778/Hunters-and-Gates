@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.solocraft.entity.HunterEntity;
 
 /** Uses the pinned native utility, team and movement decisions; no second squad controller. */
 @GameTestHolder("huntersgates")
@@ -250,10 +251,21 @@ public final class NativeSocietySquadGameTests {
 
     @GameTest(template = "empty", batch = "huntersgates_squad", timeoutTicks = 40)
     public static void tankProtectionAndBacklineSpacingRejectOffensiveShortcut(GameTestHelper helper) {
-        try (var tank = fixture(helper, "Tanker"); var healer = fixture(helper, "Healer");
-             var lane = longRangeLane(helper, tank)) {
+        try (var tank = fixture(helper, "Tanker"); var healer = fixture(helper, "Healer")) {
             team(tank, healer);
-            healer.hunter().setPos(tank.target().position().add(0, 0, -2));
+            // Keep the actual team query inside the template's already tracked chunks.
+            // This diagonal still exceeds Shortcut's six-block range plus its two-block margin.
+            BlockPos origin = helper.absolutePos(BlockPos.ZERO);
+            Vec3 start = new Vec3(origin.getX() + 1.2, origin.getY() + 2, origin.getZ() + 1.2);
+            tank.hunter().setPos(start);
+            tank.target().setPos(start.add(6, 0, 6));
+            healer.hunter().setPos(start.add(5, 0, 5));
+            helper.assertTrue(tank.hunter().distanceTo(tank.target()) > 8
+                            && healer.hunter().distanceTo(tank.target()) < 6,
+                    "The protected backliner is genuinely threatened while the hostile remains beyond Shortcut's distance threshold");
+            helper.assertTrue(helper.getLevel().getEntitiesOfClass(HunterEntity.class, tank.hunter().getBoundingBox().inflate(30))
+                            .contains(healer.hunter()),
+                    "The threatened healer is visible to the real native team query before its movement decision");
             HunterCombatMovementManager.tick(tank.hunter());
             helper.assertTrue(intent(tank).equals(HunterCombatMovementManager.Intent.PROTECT.name()),
                     "The native tank chooses to protect its threatened backliner");

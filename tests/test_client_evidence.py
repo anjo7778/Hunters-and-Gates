@@ -105,7 +105,7 @@ class ClientEvidenceTests(unittest.TestCase):
                 "construct_uuid": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", "roles": ["Healer", "Tanker"],
                 "family": "sans", "ability": "gaster_blaster", "normal_native_tick": True,
                 "native_team_target_adopted": True, "native_heal_skill": "Heal Beam",
-                "custom_cooldown_untouched_at_heal": True, "enemy_defeated": True,
+                "custom_cooldown_untouched_at_heal": True, "native_resource_commit_observed": True, "enemy_defeated": True,
                 "no_manual_cast_or_resource_action": True, "native_skill_uses_after_heal": 1,
                 "native_skill_uses_after_custom": 2, "native_fatigue_before": 0,
                 "native_fatigue_after_heal": 8, "native_fatigue_after_custom": 24,
@@ -373,7 +373,7 @@ class ClientEvidenceTests(unittest.TestCase):
         for field, value in (("native_team_target_adopted", False), ("native_heal_skill", "test heal"),
                              ("ally_health_after_heal", 10), ("cast_game_tick", 129),
                              ("custom_cooldown_untouched_at_heal", False), ("native_skill_uses_after_custom", 3),
-                             ("native_skill_uses_after_heal", True),
+                             ("native_skill_uses_after_heal", True), ("native_resource_commit_observed", False),
                              ("native_fatigue_after_custom", 0), ("target_health_after", 1),
                              ("damage_owner_uuid", original["npc_squad"]["ally_entity_uuid"])):
             self.result = deepcopy(original)

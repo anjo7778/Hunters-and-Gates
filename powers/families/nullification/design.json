@@ -74,6 +74,38 @@
       "legacy_id": "nullification_authority",
       "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
     },
-    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks.",
+    "shared_api_requests": [
+      {
+        "id": "SC-002",
+        "families": [
+          "ability_theft",
+          "nullification"
+        ],
+        "status": "requested_from_shared_owner",
+        "capability": "Expression-scoped contested denial and category-selective suppression",
+        "baseline": "The shared COPY steal path applies generic suppress to the target. PowerOperations.suppressed has no expression/category selector. Family code must not replace the global casting or ownership gate.",
+        "inputs": [
+          "Canonical lease",
+          "Validated hostile observed-expression token or reviewed category enum",
+          "Finite duration, contest conditions, boundary and explicit ally exemption"
+        ],
+        "outputs": [
+          "Only the selected supported expression/category is denied while the lease and contest remain valid",
+          "Other native skills, equipment, movement and allowed expressions retain their owner",
+          "Source-owned revocation on boundary exit, cleanse, expiry, suppression, logout or cap change"
+        ],
+        "repro": [
+          "Steal an eligible hostile beam expression; another owned family remains usable.",
+          "Choose one Nullification category, change it, and verify the prior category resumes immediately.",
+          "An ally healing expression crosses the field without being stripped; hostile expression still observes finite denial."
+        ],
+        "invariants": [
+          "No deletion of learned skills, inventory or permanent owner records",
+          "Contested repeats cannot refresh permanent control",
+          "Player-exclusive/unique/Authority/source-cap restrictions apply continuously"
+        ]
+      }
+    ]
   }
 }

@@ -72,6 +72,38 @@
       "npc_partial": "extremely rare, policy/potential/mastery/resources required",
       "npc_complete": "disabled by default; never grants System or bypasses X"
     },
-    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks.",
+    "shared_api_requests": [
+      {
+        "id": "SC-001",
+        "families": [
+          "copy",
+          "ability_theft"
+        ],
+        "status": "requested_from_shared_owner",
+        "capability": "Server-observed technique receipts and bounded borrowing repertoire through the canonical owner",
+        "baseline": "PowerOperations.copy selects the first borrowAllowed awakening in the target primary family; it does not establish that the target cast or earned that specific technique. ECHOES holds a single slot and PowerEngine.replay requires a canonical COPY replay step.",
+        "inputs": [
+          "Canonical FamilyExecution/StepLease",
+          "Current source typed holder, exact original ability ID and server cast receipt",
+          "Finite slot count, expiry and one-use replay policy"
+        ],
+        "outputs": [
+          "Opaque source-bound receipt after actual admitted native use",
+          "Validated capture/replace/release and replay without granting ownership",
+          "Revalidation of source/recipient live policy, earned mastery/caps, availability, uniqueness/reservation, suppression and session"
+        ],
+        "repro": [
+          "Use two native source techniques; observe the second and require replay of exactly that second observed eligible technique.",
+          "Do not capture an unearned first starter merely because its family appears on a profile.",
+          "Change source policy or NPC cap after capture and before delayed replay; deny invalid replay without donor-family mastery credit."
+        ],
+        "invariants": [
+          "No recursive borrowed receipts, Authority, System, rank, fragments, trial or identity copying",
+          "No parallel resource/cooldown/progression owner; original weakness and native accounting remain enforced",
+          "No persistent acquisition or uniqueness transfer from an echo"
+        ]
+      }
+    ]
   }
 }

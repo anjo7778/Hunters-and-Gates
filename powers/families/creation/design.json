@@ -96,6 +96,39 @@
       "npc_partial": "extremely rare, policy/potential/mastery/resources required",
       "npc_complete": "disabled by default; never grants System or bypasses X"
     },
-    "asset_plan": "Current native summon models are baseline evidence. Select and inspect suitable licensed animated models for authored summons/constructs; candidate Quaternius CC0 sources are research only until files, licenses, conversion quality and in-game rendering are verified."
+    "asset_plan": "Current native summon models are baseline evidence. Select and inspect suitable licensed animated models for authored summons/constructs; candidate Quaternius CC0 sources are research only until files, licenses, conversion quality and in-game rendering are verified.",
+    "shared_api_requests": [
+      {
+        "id": "SC-003",
+        "families": [
+          "destruction",
+          "creation",
+          "soul_manipulation"
+        ],
+        "status": "requested_from_shared_owner",
+        "capability": "Typed counterable temporary expression/dependency interface",
+        "baseline": "LeasedFamilyController exposes source/lease/ownership but no reviewed cross-family counter operation. Arbitrary Entity.discard or scanning/deleting another family's state would bypass its lifecycle owner.",
+        "inputs": [
+          "Canonical hostile counter lease",
+          "Bounded loaded visible authored expression/dependency token",
+          "Reviewed category, finite allocation and current protection/counter rules"
+        ],
+        "outputs": [
+          "One owner-admitted sever, retire, repurpose or rejection result",
+          "Native owner performs all cleanup, allocation release and confirmed useful-outcome credit",
+          "Permanent entities, items, saves, protected participants and terrain never become counterable by accident"
+        ],
+        "repro": [
+          "Sever one eligible hostile temporary dependency while another source and a protected ally construct survive.",
+          "Creation repurposes one allocated blueprint by retiring the previous function without material or allocation duplication.",
+          "Soul boundary severs only its permitted hostile link and preserves character identity and allied consent."
+        ],
+        "invariants": [
+          "No arbitrary entity deletion, inventory writes or crafting/economy bypass",
+          "No double cleanup/reward/refund from repeated sever requests",
+          "No cross-lane implementation edits"
+        ]
+      }
+    ]
   }
 }

@@ -1,12 +1,137 @@
 {
   "schema": 1,
   "family": "shrine",
-  "status": "pending",
+  "status": "in_progress",
   "gaps": [
-    "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-    "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+    "Implement and inspect family-specific production geometry for exposed surface cut lattice, narrow cutting line and structural exclusion gaps.",
+    "Capture actual native player and NPC rendering, aiming, timing, collision and crowded performance before visual acceptance.",
+    "No donor JAR, model, texture, animation or audio has been newly imported in this research pass.",
+    "Online assets are preserved approved sprites; no unsupported claim of visual superiority or completed rendered comparison is made."
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "jujutsu_craft_orca",
+      "source_type": "minecraft_mod",
+      "source_url": "https://www.curseforge.com/minecraft/mc-mods/sorceryfight",
+      "author": "Orca_san_",
+      "source_version": "JujutsuCraft-ver51-forge-1.20.1.jar; official file 9146690",
+      "source_files": [],
+      "license": "All Rights Reserved",
+      "license_verified": false,
+      "license_evidence": [
+        "https://www.curseforge.com/minecraft/mc-mods/sorceryfight/license"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Recognizable Shrine/domain/cursed-expression candidate; official project 471288 is All Rights Reserved. No standalone art permission was established; no extraction. The separately named MIT Jujutsu Craft project is not Orca's mod.",
+      "comparison": {
+        "online_vs_mod": "Permission excludes import before a production comparison.",
+        "visible_improvement": "",
+        "technical_suitability": "Would need standalone conversion and separate asset permission. Gallery fetch unavailable; no inspection of source files or rendered quality is claimed."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "mahou_tsukai",
+      "source_type": "minecraft_mod",
+      "source_url": "https://www.curseforge.com/minecraft/mc-mods/mahou-tsukai",
+      "author": "stepcros",
+      "source_version": "mahoutsukai-1.21.1-v1.36.31.jar; official project 342543",
+      "source_files": [],
+      "license": "All Rights Reserved",
+      "license_verified": false,
+      "license_evidence": [
+        "https://www.curseforge.com/minecraft/mc-mods/mahou-tsukai/license"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Circle, projection and boundary-effect research for exposed surface cut lattice, narrow cutting line and structural exclusion gaps. Official license reserves rights; no matching standalone art permission was found and nothing was extracted.",
+      "comparison": {
+        "online_vs_mod": "Excluded by asset permission rather than presumed inferior appearance.",
+        "visible_improvement": "",
+        "technical_suitability": "No donor dependency or copied files; actual source asset and performance inspection remains unavailable."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kenney_preserved_0",
+      "source_type": "online_library",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "author": "Kenney",
+      "source_version": "Particle Pack 1.0; admitted original SHA-256 cb4787978122bb863866a1681af22a7dec39a4566f08c400f233740eb1d3730c",
+      "source_files": [
+        "PNG (Transparent)/slash_01.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://kenney.nl/assets/particle-pack"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:kenney/slash_01"
+      ],
+      "reason": "Preserve the approved kenney/slash_01 sprite as a component of exposed surface cut lattice, narrow cutting line and structural exclusion gaps; existing bytes and notices are retained.",
+      "comparison": {
+        "online_vs_mod": "Existing approved shared art is retained after the matching mod candidates failed asset admission.",
+        "visible_improvement": "No completed in-game comparison is claimed. Readability must be established by the family renderer, not a recolor alone.",
+        "technical_suitability": "Shared sprite with verified canonical hashes; use bounded source-derived geometry and no additional entity per visible node."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kenney_preserved_1",
+      "source_type": "online_library",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "author": "Kenney",
+      "source_version": "Particle Pack 1.0; admitted original SHA-256 34de69bc3f665b23fe9bed15f388efd8e8e4dc1a99f2fc5db9ba8715c525711f",
+      "source_files": [
+        "PNG (Transparent)/trace_01.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://kenney.nl/assets/particle-pack"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:kenney/trace_01"
+      ],
+      "reason": "Preserve the approved kenney/trace_01 sprite as a component of exposed surface cut lattice, narrow cutting line and structural exclusion gaps; existing bytes and notices are retained.",
+      "comparison": {
+        "online_vs_mod": "Existing approved shared art is retained after the matching mod candidates failed asset admission.",
+        "visible_improvement": "No completed in-game comparison is claimed. Readability must be established by the family renderer, not a recolor alone.",
+        "technical_suitability": "Shared sprite with verified canonical hashes; use bounded source-derived geometry and no additional entity per visible node."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kenney_preserved_2",
+      "source_type": "online_library",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "author": "Kenney",
+      "source_version": "Particle Pack 1.0; admitted original SHA-256 5902da3a324cad0a4b5a88ce1e3c9cc18fee50922c358ce93d8c9f1ad7708f0a",
+      "source_files": [
+        "PNG (Transparent)/spark_01.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://kenney.nl/assets/particle-pack"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:kenney/particles/spark_01"
+      ],
+      "reason": "Preserve the approved kenney/particles/spark_01 sprite as a component of exposed surface cut lattice, narrow cutting line and structural exclusion gaps; existing bytes and notices are retained.",
+      "comparison": {
+        "online_vs_mod": "Existing approved shared art is retained after the matching mod candidates failed asset admission.",
+        "visible_improvement": "No completed in-game comparison is claimed. Readability must be established by the family renderer, not a recolor alone.",
+        "technical_suitability": "Shared sprite with verified canonical hashes; use bounded source-derived geometry and no additional entity per visible node."
+      },
+      "rendered_artifacts": []
+    }
+  ],
   "existing_asset_refs": [
     "assets:kenney/dirt_01",
     "assets:kenney/flame_01",

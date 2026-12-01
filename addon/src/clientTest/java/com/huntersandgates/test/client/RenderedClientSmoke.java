@@ -107,6 +107,8 @@ public final class RenderedClientSmoke {
     private boolean captureViewApplied;
     private boolean holdNativeUse;
     private boolean holdPhaseForward;
+    private String galleryInput;
+    private int galleryInputStart;
     private String captureSource;
     private final Set<String> galleryCasts=new HashSet<>();
     private final Map<String,Object> galleryGameplay=new LinkedHashMap<>();
@@ -130,11 +132,18 @@ public final class RenderedClientSmoke {
         }
         output = mc.gameDirectory.toPath().resolve("client-evidence");
         NeoForge.EVENT_BUS.addListener(this::tick);
-        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre event)->{if(mc.screen==null){if(holdNativeUse)mc.options.keyUse.setDown(true);if(holdPhaseForward)mc.options.keyUp.setDown(true);}});
+        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre event)->{if(mc.screen==null){if(holdNativeUse)mc.options.keyUse.setDown(true);if(holdPhaseForward)mc.options.keyUp.setDown(true);if(galleryInput!=null)mc.options.keyHotbarSlots[0].setDown((tick-galleryInputStart)%8<2);}});
         NeoForge.EVENT_BUS.addListener(this::worldRendered);
         NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->FamilyRenderAudit.beginFrame());
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
         NeoForge.EVENT_BUS.addListener(this::captureView);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Pre event)->{
+            // This mod exists only in the disposable test world. Society's normal
+            // background population must not attack/interfere with cast fixtures.
+            if(finished||playerId==null)return;
+            var player=event.getServer().getPlayerList().getPlayer(playerId);if(player==null)return;
+            player.serverLevel().getEntitiesOfClass(net.solocraft.entity.HunterEntity.class,player.getBoundingBox().inflate(96),h->!h.getUUID().equals(galleryOpponent)).forEach(net.minecraft.world.entity.Entity::discard);
+        });
         plan();
         report("running", null);
     }
@@ -372,7 +381,7 @@ public final class RenderedClientSmoke {
                 beginCapture("family_"+id,kind);captureSource=id;captureAfterFrames=worldFrames+(kind<0?3:0);
                 if(kind==PowerConstructEntity.SPELL||kind==PowerConstructEntity.BONE)captureMinimumAge=2;
             });
-            pressSlot(1,"gallery native input "+id);
+            action("gallery native input "+id,()->{galleryInput=id;galleryInputStart=tick;mc.options.keyHotbarSlots[0].setDown(true);});
             serverAwait("gallery native cast "+id,p->{
                 if(!cooldown(p,id))return false;
                 var evidence=new LinkedHashMap<String,Object>();evidence.put("mana_before",galleryMana);evidence.put("mana_after",HunterMana.current(p));evidence.put("action_locked",com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(p));evidence.put("evolution_eligible",PowerEvolution.canUse(p,skill));evidence.put("runtime_states",PowerRuntime.activeCount(p));evidence.put("operation_states",PowerOperations.activeCount(p));
@@ -380,6 +389,7 @@ public final class RenderedClientSmoke {
                 check(HunterMana.current(p)<galleryMana,"Native gallery cast had no gameplay effect: "+id+" "+evidence);
                 galleryCasts.add(id);return true;
             });
+            action("gallery native input released "+id,()->{galleryInput=null;mc.options.keyHotbarSlots[0].setDown(false);});
             waitFor("gallery real render "+id,()->screenshots.containsKey("family_"+id)&&FamilyRenderAudit.saw(id));
             if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BEAM)){
                 action("gallery beam arm "+id,()->{beginCapture("firing_"+id,skill.family().equals("sans")?PowerConstructEntity.BLASTER:PowerConstructEntity.SPELL_BEAM);captureSource=id;captureMinimumAge=skill.steps().stream().filter(s->s.type()==PowerCatalog.Operator.BEAM).findFirst().orElseThrow().integer("charge_ticks",16);});
@@ -687,6 +697,7 @@ public final class RenderedClientSmoke {
     private void fail(Throwable error) {
         if (finished) return;
         finished = true;
+        galleryInput=null;holdNativeUse=false;holdPhaseForward=false;mc.options.keyHotbarSlots[0].setDown(false);mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);
         LOG.error("HUNTERS_GATES_CLIENT_SMOKE_FAILED at {}", current == null ? "startup" : current.name(), error);
         report("failed", error.toString());
         mc.stop();

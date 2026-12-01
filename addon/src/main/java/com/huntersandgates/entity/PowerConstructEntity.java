@@ -204,19 +204,19 @@ public final class PowerConstructEntity extends Entity implements software.berni
         setPos(end);
         face(getDeltaMovement());
         if (end.distanceToSqr(fullEnd) > .0001) { discard(); return; }
-        if (age % 2 == 0) level.sendParticles(kind() == SWORD ? ParticleTypes.ENCHANT : ParticleTypes.END_ROD,
-                getX(), getY(), getZ(), 1, .02, .02, .02, 0);
+        if (age % 2 == 0) level.sendParticles(kind()==SPELL?com.huntersandgates.platform.FamilyParticles.ambient(family()):kind() == SWORD ? ParticleTypes.ENCHANT : ParticleTypes.END_ROD,
+                getX(), getY(), getZ(), kind()==SPELL?3:1, .04, .04, .04, .01);
     }
 
     private void tickBlaster(ServerLevel level, LivingEntity player) {
         if(age==1)level.playSound(null,blockPosition(),kind()==BLASTER?PowerSounds.CHARGE.get():SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.PLAYERS,.55f,1f);
         if (age < chargeTicks) {
-            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY(), getZ(), 2, .18, .18, .18, .01);
+            level.sendParticles(kind()==BLASTER?ParticleTypes.SOUL_FIRE_FLAME:com.huntersandgates.platform.FamilyParticles.ambient(family()), getX(), getY(), getZ(), 2, .18, .18, .18, .01);
         }
         if (age >= chargeTicks && age < chargeTicks+durationTicks) {
             Vec3 end = PowerCombat.blockedEnd(level, this, position(), position().add(aim.scale(beamRange)));
             entityData.set(BEAM_LENGTH,(float)position().distanceTo(end));
-            PowerCombat.particles(level, ParticleTypes.END_ROD, position(), end, 30);
+            PowerCombat.particles(level,kind()==BLASTER?ParticleTypes.END_ROD:com.huntersandgates.platform.FamilyParticles.tint(family()),position(),end,30);
             if (age == chargeTicks) {
                 level.playSound(null, blockPosition(), kind()==BLASTER?PowerSounds.FIRE.get():SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, .6f, 1f);
                 level.getEntitiesOfClass(LivingEntity.class, new AABB(position(), end).inflate(.7),

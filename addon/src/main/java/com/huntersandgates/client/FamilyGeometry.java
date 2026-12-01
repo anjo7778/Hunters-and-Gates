@@ -34,6 +34,10 @@ public final class FamilyGeometry {
     }
     public static void orb(PoseStack pose,MultiBufferSource buffers,FamilyVisuals.Theme theme,double age,float size){
         String shape=theme.shape();
+        if(shape.equals("flame")){
+            sprite(pose,buffers,new Vec3(0,.1,0),"flame_01",theme.secondary(),1,size*1.8f,(float)age*5);
+            sprite(pose,buffers,new Vec3(0,.04,.01),"flame_01",theme.primary(),1,size*1.35f,-(float)age*7);
+        }
         if(shape.equals("rock")){
             pose.pushPose();pose.mulPose(Axis.YP.rotationDegrees((float)age*13));pose.mulPose(Axis.XP.rotationDegrees(35));pose.scale(size,size,size);pose.translate(-.5,-.5,-.5);
             Minecraft.getInstance().getBlockRenderer().renderSingleBlock(Blocks.COBBLESTONE.defaultBlockState(),pose,buffers,15728880,OverlayTexture.NO_OVERLAY);pose.popPose();

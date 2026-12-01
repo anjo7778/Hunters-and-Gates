@@ -334,6 +334,21 @@ unknown/not-reported fields explicitly, never infer a countdown or safety,
 and do not create a new SLR menu or gate interaction. Test-only snapshots
 exercise the native screen, label culling and a reported state update.
 
+## V6 Equipment visual foundation
+
+See [equipment visual contract](../docs/EQUIPMENT_VISUALS.md). A separate
+appearance snapshot records provider-reported equipment kind, rarity,
+material and element. Rarity text and colors never assign power or change
+elemental effects. Original rune and socket masks are shared between
+client-local attached ornaments and a native sample gallery. The actual
+equipment metadata provider, item/armor render hooks, UV maps, accessory
+integration and equipped Epic Fight/Weapons of Miracles playtests remain
+pending. No item properties, loot rules or gameplay stats are changed.
+
+V5's base and Omega galleries, label culling and read-only gate inspector
+passed all automated checks at 4419ce6b51ca75f2e3794b504aa759aef99f96c4
+(run 46570236071). Native gate provider integration is still outstanding.
+
 ## Milestone gates
 
 - V1 data, starter masks and offline editor: implemented in this branch.

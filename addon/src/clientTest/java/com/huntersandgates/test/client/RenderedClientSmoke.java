@@ -4,6 +4,9 @@ import com.google.gson.GsonBuilder;
 import com.huntersandgates.appearance.AppearanceProfiles;
 import com.huntersandgates.appearance.SansAppearance;
 import com.huntersandgates.appearance.GateAppearance;
+import com.huntersandgates.appearance.EquipmentAppearance;
+import com.huntersandgates.client.appearance.EquipmentVisualRenderer;
+import com.huntersandgates.client.appearance.EquipmentPreviewScreen;
 import com.huntersandgates.appearance.GateInspection;
 import com.huntersandgates.client.appearance.GateLabelRenderer;
 import com.huntersandgates.client.appearance.GateInspectionScreen;
@@ -125,6 +128,8 @@ public final class RenderedClientSmoke {
     private GateVisualRenderer.Counts stableGateCounts,otherGateCounts;
     private int stabilizationQuads;
     private int gateLabelLines;
+    private int equipmentGallery=-1;
+    private EquipmentVisualRenderer.Counts fireEquipment,shadowEquipment,socketEquipment;
     private double animationGalleryProgress=-1;
     private int animationGalleryQuads;
     private WorldPowerEffects.Counts galleryCounts;
@@ -413,6 +418,28 @@ public final class RenderedClientSmoke {
         screenshot("gate_inspection_break", -1);
         action("close read-only inspector", () -> mc.screen.onClose());
         waitFor("gate inspector returns to gameplay", () -> mc.screen==null);
+        action("start Low equipment effect gallery", () -> equipmentGallery=0);
+        screenshot("equipment_gallery_low", -1);
+        action("switch equipment effect gallery to Cinematic", () -> equipmentGallery=1);
+        screenshot("equipment_gallery_cinematic", -1);
+        action("clear equipment effect gallery", () -> equipmentGallery=-1);
+        action("open native equipment preview", () -> mc.setScreen(new EquipmentPreviewScreen()));
+        waitFor("equipment gallery displays fire sample", () -> mc.screen instanceof EquipmentPreviewScreen s
+                &&s.sample().appearance().element()==EquipmentAppearance.Element.FIRE);
+        screenshot("equipment_preview_fire", -1);
+        action("select same-rarity shadow sample", () -> {
+            var s=(EquipmentPreviewScreen)mc.screen;
+            var button=s.children().stream().filter(Button.class::isInstance).map(Button.class::cast)
+                    .filter(b->b.getMessage().getString().equals("Next")).findFirst().orElseThrow();
+            check(s.mouseClicked(button.getX()+button.getWidth()/2.0,button.getY()+button.getHeight()/2.0,0),
+                    "Equipment preview next did not respond");
+            check(s.sample().appearance().rarity()==EquipmentAppearance.Rarity.LEGENDARY
+                    &&s.sample().appearance().element()==EquipmentAppearance.Element.SHADOW,
+                    "Rarity and element are not independent in preview");
+        });
+        screenshot("equipment_preview_shadow", -1);
+        action("close equipment preview", () -> mc.screen.onClose());
+        waitFor("equipment preview returns to gameplay", () -> mc.screen==null);
         action("render evidence complete", () -> {
             check(renderKinds.containsAll(Set.of(PowerConstructEntity.BONE, PowerConstructEntity.SWORD, PowerConstructEntity.BLASTER)),
                     "Missing a synchronized construct renderer in actual world frames");
@@ -679,6 +706,9 @@ public final class RenderedClientSmoke {
             try {renderGateGallery(event);}
             catch(Throwable error){fail(error);return;}
         }
+        if(equipmentGallery>=0){
+            try{renderEquipmentGallery(event);}catch(Throwable error){fail(error);return;}
+        }
         frameKinds = 0;
         frameConstructAge = 0;
         frameCrimsonBlaster=false;frameCrimsonBone=false;
@@ -786,12 +816,48 @@ public final class RenderedClientSmoke {
         }
     }
 
+    /** Isolated display of explicit local ornament masks; not equipped item gameplay. */
+    private void renderEquipmentGallery(RenderLevelStageEvent event){
+        Vec3 forward=mc.player.getLookAngle().normalize();
+        Vec3 right=forward.cross(new Vec3(0,1,0)).normalize();
+        if(right.lengthSqr()<.5)right=new Vec3(1,0,0);
+        Vec3 up=right.cross(forward).normalize();
+        Vec3 center=forward.scale(3.3);
+        var quality=equipmentGallery==0?VisualQuality.LOW:VisualQuality.CINEMATIC;
+        var fire=EquipmentAppearance.of("weapon","legendary","steel","fire");
+        var shadow=EquipmentAppearance.of("weapon","legendary","obsidian","shadow");
+        var socket=EquipmentAppearance.of("armor","epic","crystal","frost");
+        try(var storage=new ByteBufferBuilder(16384)){
+            var buffers=MultiBufferSource.immediate(storage);
+            var pose=event.getPoseStack();
+            // The existing CC0 mesh runs along local Z. Rotate Z upward,
+            // with the explicit decorative mask placed just in front of the mesh.
+            for(int i=0;i<2;i++){
+                Vec3 origin=center.add(right.scale(i==0?-.65:.65));
+                pose.pushPose();
+                try{
+                    pose.translate(origin.x,origin.y,origin.z);
+                    pose.mulPose(new org.joml.Quaternionf().rotationTo(0,0,1,(float)up.x,(float)up.y,(float)up.z));
+                    com.huntersandgates.client.PowerMeshRenderer.render(0,pose,buffers);
+                }finally{pose.popPose();}
+                var count=EquipmentVisualRenderer.render(pose,buffers,origin.subtract(forward.scale(.13)),
+                        right,up,.14,.66,worldFrames,i==0?fire:shadow,quality,LightTexture.FULL_BRIGHT);
+                if(i==0)fireEquipment=count;else shadowEquipment=count;
+            }
+            socketEquipment=EquipmentVisualRenderer.render(pose,buffers,center.subtract(up.scale(.88)),right,up,
+                    .20,.20,worldFrames,socket,quality,LightTexture.FULL_BRIGHT);
+            buffers.endBatch();
+        }
+    }
+
     private void frameRendered(RenderFrameEvent.Post event) {
         if (finished || captureName == null || mc.level == null || worldFrames < captureAfterFrames) return;
         boolean appearanceCapture = captureName.equals("appearance_studio");
         boolean inspectionCapture=captureName.equals("gate_inspection")||captureName.equals("gate_inspection_break");
+        boolean equipmentCapture=captureName.startsWith("equipment_preview_");
         if(appearanceCapture ? !(mc.screen instanceof AppearanceScreen) :
-                inspectionCapture ? !(mc.screen instanceof GateInspectionScreen) : mc.screen!=null)return;
+                inspectionCapture ? !(mc.screen instanceof GateInspectionScreen) :
+                equipmentCapture ? !(mc.screen instanceof EquipmentPreviewScreen) : mc.screen!=null)return;
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
         if (captureKind >= 0 && !captureViewApplied) return;
         if (captureMinimumAge > frameConstructAge) return;
@@ -905,10 +971,32 @@ public final class RenderedClientSmoke {
                                 &&snapshot.countdownText().equals("Not applicable"),"Inspector retained stale break countdown");
                     else check(snapshot.countdownText().equals("01:59"),"Inspector locally changed reported countdown");
                 }
+                if(name.startsWith("equipment_gallery_")){
+                    int optional=name.endsWith("low")?0:3;
+                    check(fireEquipment!=null&&shadowEquipment!=null&&socketEquipment!=null
+                                    &&fireEquipment.core()==1&&shadowEquipment.core()==1&&socketEquipment.core()==1
+                                    &&fireEquipment.extra()==optional&&shadowEquipment.extra()==optional&&socketEquipment.extra()==optional,
+                            "Equipment core or optional geometry budget is wrong");
+                    int warm=0,violet=0;
+                    for(int y=image.getHeight()/8;y<image.getHeight()*7/8;y+=2)
+                        for(int x=image.getWidth()/8;x<image.getWidth()*7/8;x+=2){
+                            int rgba=image.getPixelRGBA(x,y),r=rgba&255,g=rgba>>8&255,b=rgba>>16&255;
+                            if(r>145&&r>g+40&&g>b+15)warm++;
+                            if(b>130&&r>g+25&&b>g+35)violet++;
+                        }
+                    check(warm>8&&violet>8,"Missing equipment fire/shadow effect pixels: "+warm+"/"+violet);
+                    passed.add(optional==0?"Low equipment ornament cores retained":"Cinematic equipment budget verified");
+                }
+                if(equipmentCapture){
+                    var a=((EquipmentPreviewScreen)mc.screen).sample().appearance();
+                    check(a.rarity()==EquipmentAppearance.Rarity.LEGENDARY&&a.element()==
+                            (name.endsWith("fire")?EquipmentAppearance.Element.FIRE:EquipmentAppearance.Element.SHADOW),
+                            "Equipment preview sample mismatch");
+                }
                 image.writeToFile(output.resolve(name + ".png"));
                 screenshots.put(name, Map.of("filename", name + ".png", "width", image.getWidth(), "height", image.getHeight(),
                         "sampled_colors", colors.size(), "world_frame", worldFrames, "construct_kind", captureKind,
-                        "construct_age", frameConstructAge, "viewpoint", appearanceCapture ? "native appearance screen" : inspectionCapture ? "read-only gate inspection fixture" : captureKind >= 0 ? "test-only oblique viewport; player aim unchanged" : "normal third-person",
+                        "construct_age", frameConstructAge, "viewpoint", appearanceCapture ? "native appearance screen" : inspectionCapture ? "read-only gate inspection fixture" : equipmentCapture ? "equipment sample gallery" : captureKind >= 0 ? "test-only oblique viewport; player aim unchanged" : "normal third-person",
                         "sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png"))))));
             }
             captureName = null;

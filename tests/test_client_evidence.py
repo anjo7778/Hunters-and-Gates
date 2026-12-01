@@ -59,7 +59,11 @@ class ClientEvidenceTests(unittest.TestCase):
                 "gate_gallery_omega_low screenshot saved", "gate_gallery_omega_break screenshot saved", "gate_gallery_omega_stabilizing screenshot saved",
                 "near gate labels render and far labels are culled", "gate_gallery_labels screenshot saved",
                 "gate inspector exposes exact reported snapshot", "gate_inspection screenshot saved",
-                "update inspector from explicit provider snapshot", "gate_inspection_break screenshot saved", "gate inspector returns to gameplay"]}
+                "update inspector from explicit provider snapshot", "gate_inspection_break screenshot saved", "gate inspector returns to gameplay",
+                "Low equipment ornament cores retained", "Cinematic equipment budget verified",
+                "equipment_gallery_low screenshot saved", "equipment_gallery_cinematic screenshot saved",
+                "equipment gallery displays fire sample", "select same-rarity shadow sample",
+                "equipment_preview_fire screenshot saved", "equipment_preview_shadow screenshot saved", "equipment preview returns to gameplay"]}
         for name in client.REQUIRED:
             frame = data if name != "fx_animation_late" else png_fixture_variant()
             (self.evidence / (name + ".png")).write_bytes(frame)
@@ -152,6 +156,17 @@ class ClientEvidenceTests(unittest.TestCase):
             client.verify(self.evidence, "abc123")
         self.result["checks"].append("gate inspector exposes exact reported snapshot")
         del self.result["screenshots"]["gate_inspection_break"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            client.verify(self.evidence, "abc123")
+
+    def test_equipment_evidence_is_mandatory(self):
+        self.result["checks"].remove("Low equipment ornament cores retained")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "behavior check"):
+            client.verify(self.evidence, "abc123")
+        self.result["checks"].append("Low equipment ornament cores retained")
+        del self.result["screenshots"]["equipment_preview_shadow"]
         self.save()
         with self.assertRaisesRegex(ValueError, "missing"):
             client.verify(self.evidence, "abc123")

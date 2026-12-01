@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import struct
@@ -28,7 +29,8 @@ def collect(client=CLIENT, evidence=EVIDENCE):
             text = stream.read(256 * 1024).decode("utf-8", errors="replace")
         text = scrub(text)
         text = re.sub(r"(?i)((?:--)?(?:access[_-]?token|refresh[_-]?token)(?:[\s,=:]+))[^\s,]+", r"\1[REDACTED]", text)
-        (evidence / ("diagnostic-" + source.name + ".txt")).write_text(text, encoding="utf-8")
+        text = text.replace("\r\n", "\n").replace("\r", "\n")
+        (evidence / ("diagnostic-" + source.name + ".txt")).write_text(text, encoding="utf-8", newline="\n")
 
 
 def verify(evidence=EVIDENCE, expected=None):
@@ -65,6 +67,14 @@ def verify(evidence=EVIDENCE, expected=None):
     }
     if not required_checks.issubset(result.get("checks", [])):
         raise ValueError("Rendered client evidence is missing a required behavior check.")
+    if result.get("compatibility_mods") != {"epicfight": True, "wom": True}:
+        raise ValueError("Compatibility evidence requires Epic Fight and Weapons of Miracles loaded together.")
+    beam=result.get("observed_beam_geometry", {})
+    direction=beam.get("direction", [])
+    if (not 0 < beam.get("length", 0) <= 64 or len(direction) != 3
+            or any(type(v) not in (int, float) or not math.isfinite(v) for v in direction)
+            or abs(sum(v*v for v in direction)-1) > .001):
+        raise ValueError("Missing bounded synchronized beam geometry.")
     return result
 
 

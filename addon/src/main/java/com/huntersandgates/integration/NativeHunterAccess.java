@@ -186,9 +186,10 @@ public final class NativeHunterAccess {
 
     /** Keeps native party, pet, shadow-ownership, team and PvP protections. */
     public static boolean isValidTarget(Entity caster, Entity target) {
-        return caster instanceof ServerPlayer player && player.isAlive()
-                && !player.isSpectator() && isAwakened(player)
-                && MageCombatHelper.isValidTarget(player, target);
+        return caster instanceof net.minecraft.world.entity.LivingEntity living && living.isAlive()
+                && !living.isSpectator() && ((caster instanceof ServerPlayer&&isAwakened(caster))
+                ||(caster instanceof net.solocraft.entity.HunterEntity hunter&&com.huntersandgates.platform.NpcPowerProfiles.family(hunter).isPresent()))
+                && MageCombatHelper.isValidTarget(caster, target);
     }
 
     /** Uses SLR's attributed magic damage, preserving its damage event pipeline. */

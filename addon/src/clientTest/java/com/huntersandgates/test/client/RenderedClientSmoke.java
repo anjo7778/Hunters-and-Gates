@@ -91,6 +91,9 @@ public final class RenderedClientSmoke {
     private long totalStart = System.nanoTime();
     private int tick;
     private int worldFrames;
+    private long previousFrame;
+    private final List<Double> frameIntervals=new ArrayList<>();
+    private final Map<String,Object> beamGeometry=new LinkedHashMap<>();
     private int frameKinds;
     private int frameConstructAge;
     private int captureAfterFrames;
@@ -537,6 +540,9 @@ public final class RenderedClientSmoke {
     private void worldRendered(RenderLevelStageEvent event) {
         if (finished || event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || mc.level == null || mc.player == null) return;
         worldFrames++;
+        long now=System.nanoTime();
+        if(previousFrame!=0&&frameIntervals.size()<20000)frameIntervals.add((now-previousFrame)/1e6);
+        previousFrame=now;
         frameKinds = 0;
         frameConstructAge = 0;
         for (var entity : mc.level.entitiesForRendering()) {
@@ -546,6 +552,10 @@ public final class RenderedClientSmoke {
                 renderKinds.add(construct.kind());
                 frameKinds |= 1 << construct.kind();
                 if (construct.kind() == captureKind) frameConstructAge = Math.max(frameConstructAge, construct.tickCount);
+                if(construct.kind()==PowerConstructEntity.BLASTER&&construct.beamLength()>0){
+                    beamGeometry.put("length",construct.beamLength());beamGeometry.put("direction",List.of(construct.visualDirection().x,construct.visualDirection().y,construct.visualDirection().z));
+                    beamGeometry.put("yaw",construct.getYRot());beamGeometry.put("pitch",construct.getXRot());
+                }
             }
         }
     }
@@ -593,9 +603,15 @@ public final class RenderedClientSmoke {
             evidence.put("human_visual_acceptance", "not_claimed");
             evidence.put("physical_keyboard_and_epic_fight_guard", "not_claimed");
             evidence.put("world_frames", worldFrames);
+            if(!frameIntervals.isEmpty()){
+                var samples=frameIntervals.stream().sorted().toList();
+                evidence.put("frame_intervals_ms",Map.of("samples",samples.size(),"mean",samples.stream().mapToDouble(Double::doubleValue).average().orElse(0),"p95",samples.get((int)((samples.size()-1)*.95)),"p99",samples.get((int)((samples.size()-1)*.99)),"max",samples.getLast(),"scope","30 FPS capped integrated-client smoke including setup/reconnect; diagnostic, not steady-state FPS"));
+            }
+            evidence.put("compatibility_mods",Map.of("epicfight",net.neoforged.fml.ModList.get().isLoaded("epicfight"),"wom",net.neoforged.fml.ModList.get().isLoaded("wom")));
             evidence.put("observed_render_types", renderKinds.stream().sorted().toList());
             evidence.put("checks", passed);
             evidence.put("screenshots", screenshots);
+            evidence.put("observed_beam_geometry",beamGeometry);
             if (current != null) evidence.put("current_step", current.name());
             if (error != null) evidence.put("error", error);
             Files.writeString(output.resolve("result.json"), new GsonBuilder().setPrettyPrinting().create().toJson(evidence));

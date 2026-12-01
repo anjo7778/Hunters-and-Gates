@@ -121,8 +121,6 @@ public final class RenderedClientSmoke {
     private UUID lightingShortcutSource;
     private Map<String,Object> nativeSlsIcons=Map.of();
     private Map<String,Object> nativeSlsWindowEvidence=Map.of();
-    private Map<String,Object> nativeSlsIcons=Map.of();
-    private Map<String,Object> nativeSlsWindowEvidence=Map.of();
     private final NativeSlsWindowSmoke nativeSlsWindow=new NativeSlsWindowSmoke(mc);
     private final Map<String,Integer> iconCellEvidence=new LinkedHashMap<>();
     private final Map<String,Integer> societyFrameEvidence=new LinkedHashMap<>();

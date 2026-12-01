@@ -51,3 +51,29 @@ diplomacy, policy, Society purchase/escrow, registration, conflict and
 save/rejoin checks remain. Review actual captures against the concepts before
 calling the visuals complete. Do not promote a source candidate as a published
 Test Studio build; preserve the active 0.5.0-alpha.2 pin until release gates.
+
+## Dashboard refinement (revision 2)
+
+The earlier wide Countries frame (PR #24 initial asset-registration revision,
+source 77fa9c63c80a9af8016f849bf0cd84bf4195dfbf) proved that the native directory
+and recorded-boundary schematic render, but its center duplicated the country
+list and its title was too small relative to the approved concept. That artifact
+was partial, not a completed native-client acceptance.
+
+The updated wide Overview displays the selected nation's real government and
+association, citizens, residents, guilds, emergencies, capital and regional sites,
+and up to five publicly recorded hunter rankings. Direct city/ranking/law links
+remain native widgets. The map inspector also shows recorded diplomatic relations.
+Smaller viewports preserve the paged country list. Society displays its existing
+publicly projected Hunter, guild, academy and case counts as metric cards and
+omits them if their source rows are absent or malformed. The tablet uses the
+actual local player's skin, health, armor, food and XP, a four-column app grid,
+and network shortcuts rather than fabricated alerts or unsupported native stats.
+Headers and metric values have larger, clipped typography; app titles can wrap.
+
+The release archive explicitly allows the recorded Civic-Original.txt notice;
+unknown bundled license files remain rejected. Both asset provenance and release
+packaging retain independent checks. Require fresh screenshots and actual game
+regression tests for this revision. The full reference fidelity, real native Hub
+subpage redesign, custom high-resolution frames and dynamic NPC portraits remain
+open; do not claim these are delivered by the dashboard refinement.

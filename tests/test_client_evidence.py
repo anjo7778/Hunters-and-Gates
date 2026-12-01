@@ -165,6 +165,8 @@ class ClientEvidenceTests(unittest.TestCase):
                            ("society_overview_wide", "desktop_sidebar"),
                            ("hunter_tablet_home_wide", "desktop_apps")):
             self.result["screenshots"][name].update({flag: True, "gui_width": 960, "gui_height": 540})
+        self.result["screenshots"]["countries_overview_wide"]["national_dashboard"] = True
+        self.result["screenshots"]["society_overview_wide"]["dashboard_metrics"] = True
         for name, desktop in (("hunter_tablet_home", False), ("hunter_tablet_home_wide", True)):
             self.result["screenshots"][name].update({"screen": "huntersgates_tablet", "page": "HOME",
                 "construct_kind": -2, "desktop_apps": desktop,

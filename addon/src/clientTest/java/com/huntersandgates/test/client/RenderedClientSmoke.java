@@ -642,7 +642,8 @@ public final class RenderedClientSmoke {
         screenCapture("society_overview");
         action("resize Society to desktop layout", () -> {
             mc.options.guiScale().set(1); mc.resizeDisplay();
-            check(societyScreen().hasDesktopSidebar(), "Society desktop layout missing");
+            check(societyScreen().hasDesktopSidebar() && societyScreen().hasDashboardMetrics(),
+                    "Society desktop layout or public metrics missing");
         });
         screenCapture("society_overview_wide");
         action("restore ordinary Society scale", () -> { mc.options.guiScale().set(2); mc.resizeDisplay(); });
@@ -926,7 +927,8 @@ public final class RenderedClientSmoke {
         screenCapture("countries_overview");
         action("resize Countries to desktop layout", () -> {
             mc.options.guiScale().set(1); mc.resizeDisplay();
-            check(countryScreen().hasDesktopDirectory(), "Country desktop directory missing");
+            check(countryScreen().hasDesktopDirectory() && countryScreen().hasNationalDashboard(),
+                    "Country desktop directory or national dashboard missing");
             var search=editWidget("Search countries");
             search.setValue("no-country-matches-this-search");
             search.setValue("");
@@ -1669,6 +1671,7 @@ public final class RenderedClientSmoke {
                         capture.put("creation", screen.isCreationDraft());
                         capture.put("result_status", screen.resultStatus());
                         capture.put("desktop_directory", screen.hasDesktopDirectory());
+                        capture.put("national_dashboard", screen.hasNationalDashboard());
                         capture.put("gui_width", screen.width);
                         capture.put("gui_height", screen.height);
                         if (name.equals("countries_registered_rankings")) {
@@ -1682,6 +1685,7 @@ public final class RenderedClientSmoke {
                         capture.put("owner_authorized", screen.snapshot().canEdit());
                         capture.put("rows", screen.snapshot().rows().size());
                         capture.put("desktop_sidebar", screen.hasDesktopSidebar());
+                        capture.put("dashboard_metrics", screen.hasDashboardMetrics());
                         capture.put("gui_width", screen.width);
                         capture.put("gui_height", screen.height);
                     } else if (mc.screen instanceof HunterTabletScreen tablet) {

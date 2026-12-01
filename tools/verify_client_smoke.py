@@ -288,6 +288,10 @@ def verify_civic_layouts(screenshots):
                 or frame["gui_width"] < 640 or frame["gui_height"] < 340
                 or frame.get("construct_kind") != -2):
             raise ValueError("Missing wide civic layout evidence: " + name)
+    for name, flag in (("countries_overview_wide", "national_dashboard"),
+                       ("society_overview_wide", "dashboard_metrics")):
+        if screenshots[name].get(flag) is not True:
+            raise ValueError("Missing live civic dashboard evidence: " + name)
     for name, desktop in (("hunter_tablet_home", False), ("hunter_tablet_home_wide", True)):
         frame = screenshots[name]
         if (frame.get("screen") != "huntersgates_tablet" or frame.get("page") != "HOME"

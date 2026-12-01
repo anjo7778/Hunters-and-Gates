@@ -101,3 +101,22 @@ counts are component evidence; the 12 inherited formation cases are not a
 dedicated workload acceptance for this family. New Chakra/Poison probe frames
 were inspected and are linked through their research records. No complete
 family, physical keyboard/guard or release-promotion claim is made.
+
+## Inspected existing NPC release at combined 065cc64
+
+The already green hosted source `065cc64c2fa8df668c937846837d457ae77886e1`
+contains the shared `NativeKineticClientProbe` component. Its actual managed
+NPC makes a real native block of 12 damage (fixture seed4096); HP is unchanged,
+charge rises from zero to six, and a normal native tick releases it two ticks
+later. Charge becomes zero, fatigue/skill count/both native cooldowns commit,
+and the actual hostile loses HP. The exact captured short ground-wave frame
+was extracted from the checksum-verified artifact, inspected and hash-linked.
+Gold wave marks and actual NPC bodies are visible; native smoke partly obscures
+the caster. The stale player hotbar label is not used as source evidence.
+
+The shared rendered probe also checks its native profile after actual save/
+reconnect: a fresh profile object retains fatigue, skill count and saved power
+state; a replacement presence retains cooldowns and has no transient charge.
+This is preserved existing component evidence, with explicit reproducible guard
+fixture setup. It is not a new earned NPC/player mastery journey, a new advanced
+Kinetic move, a new reaction framework or complete family/Transcendence proof.

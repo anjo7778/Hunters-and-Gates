@@ -80,7 +80,13 @@
         "visible_improvement": "Not claimed: actual side-by-side in-game comparison and family rendering are pending.",
         "technical_suitability": "Existing transparent sprites fit the native VFX material path and bounded batching. Distinct family geometry, timing, sound, readability and crowded workload still require implementation and Minecraft captures."
       },
-      "rendered_artifacts": []
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/physical-energy/rendered-065cc64/npc_kinetic_release.png",
+          "source_commit": "065cc64c2fa8df668c937846837d457ae77886e1",
+          "sha256": "8b8bc99dbdfc823de5c1f9dba4c4b9160d27fdafd2f14ad191192abc8b472da8"
+        }
+      ]
     }
   ],
   "existing_asset_refs": [

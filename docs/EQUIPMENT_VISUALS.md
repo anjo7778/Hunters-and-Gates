@@ -272,3 +272,51 @@ renderer checkpoints. The original full regression verifier is
 not replaced. The matrix is a candidate until its jobs pass; WoM
 special weapons and the separate Epic Fight skinned armor bridge
 are not included in this test source.
+
+## Epic Fight skinned armor candidate
+
+The combined four-pack source 1c97c7b0 passed native and static
+verification in run 46700454539. This isolated branch adds the
+optional native Epic Fight WearableItemLayer bridge. It uses the
+existing skinned mesh, live armature and pose matrices in the same
+render call as the ordinary material layer. Only the twelve exact
+vanilla equipment IDs and their known vanilla-model baked meshes
+qualify. The bridge excludes a custom animmodels resource, a
+substituted armor model, unknown preexisting mesh cache entries,
+invisible entities and non-visible passes. A weak bounded cache
+records mesh identities as observed during native baking, and no
+mesh is mutated or owned by this addon.
+
+The common armor overlay budget and exact base/mask resource owner
+checks still apply. Low disables glow. A distance check prevents the
+offscreen armor visibility bake from being mistaken for a visible
+native draw. The original native mesh draw, trims, glint, part
+visibility and attack animations are not replaced.
+
+Native acceptance equips actual full netherite armor on the local
+Epic Fight player, verifies all four animated base/glow calls with
+both mask addresses, records a changed joint-pose signature during
+the real SWORD_AUTO1 moving trail capture, tests Low and resource
+opt-out while the animated base layers remain present, restores the
+original four armor stacks, hand stack and day time, and retains all
+existing combined equipment and restoration checks. The new source
+is not yet verified. Slim and wide skin-specific appearance,
+first-person armor, other player renderers and active shader
+combinations require further dedicated visual checks. No release or
+managed profile is changed.
+
+## Animated player equipment shader integration
+
+The animated armor source f351f6e passed static and native
+verification in run 46706601919. This two-parent integration combines
+that exact native adapter and its acceptance fixture with the dedicated
+gear shader matrix (d5d2e9ce). No art, native pose math or shader binary
+is changed. The dedicated scope is retained and requires the three extra
+animated armor frames and real Epic Fight idle/attack base and mask
+submissions, changed joint pose, Low suppression, opt-out and original
+armor restoration. All prior four-pack resource, model, shader, pixel
+and native attack checks remain in place. Both active shader profiles
+and Iris-off are exercised on an isolated client. The original matrix
+continues independently. This is an exact-source candidate, not a claim
+that the combined shader run has passed or a release approval. WoM
+weapon-specific effects remain outside this matrix.

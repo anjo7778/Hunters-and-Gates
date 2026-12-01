@@ -13,6 +13,7 @@ FRAMES={
     "equipment_glow_dark_base","equipment_glow_dark_active","equipment_glow_dark_low",
     "equipment_glow_dark_restored","weapon_glow_dark_base","weapon_glow_dark_active",
     "weapon_glow_dark_restored","equipment_all_effects_active","epic_trail_crimson",
+    "epic_armor_idle_high","epic_armor_idle_low","epic_armor_optout",
 }
 STAGES={"title","joined","equipment-ready","completed"}|{"frame/"+f for f in FRAMES}
 
@@ -94,6 +95,18 @@ def verify(root,mode):
               "equipment_glow_dark_base","equipment_glow_dark_active","equipment_glow_dark_low",
               "equipment_glow_dark_restored","equipment_all_effects_active"):
         assert r["screenshots"][n]["sha256"]==hashlib.sha256((root/(n+".png")).read_bytes()).hexdigest()
+    a=r["epic_animated_armor"]
+    assert a["idle_base_layers"]>=4 and a["idle_glow_layers"]>=4
+    assert a["attack_base_layers"]>=4 and a["attack_glow_layers"]>=4
+    assert a["idle_pose_signature"]!=a["attack_pose_signature"]
+    for state in ("idle_masks","attack_masks"):
+        assert a[state]["huntersgates:textures/appearance/equipment/pilot/netherite_layer_1.png"]>=3
+        assert a[state]["huntersgates:textures/appearance/equipment/pilot/netherite_layer_2.png"]>=1
+    assert a["low_disabled"] is True and a["optout_disabled"] is True
+    assert a["optout_base_layers"]>=4 and a["original_armor_restored"] is True
+    for name in ("epic_armor_idle_high","epic_armor_idle_low","epic_armor_optout"):
+        assert r["screenshots"][name]["sha256"]==hashlib.sha256((root/(name+".png")).read_bytes()).hexdigest()
+    assert r["screenshots"]["epic_armor_idle_high"]["sha256"]!=r["screenshots"]["epic_armor_idle_low"]["sha256"]
     return r
 
 

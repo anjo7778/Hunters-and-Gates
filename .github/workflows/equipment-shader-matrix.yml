@@ -1,14 +1,14 @@
-name: Combined equipment shader matrix
+name: Animated player armor and equipment shader matrix
 on:
   push:
-    branches: [development/visual-gear-shaders]
+    branches: [development/visual-animated-shaders]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: gear-shaders-${{ github.ref }}
+  group: animated-gear-shaders-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -65,7 +65,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: hg-equipment-shader-${{ matrix.mode }}-${{ github.sha }}
+          name: hg-animated-gear-shader-${{ matrix.mode }}-${{ github.sha }}
           path: addon/build/${{ matrix.directory }}/client-evidence/
           if-no-files-found: warn
           retention-days: 7

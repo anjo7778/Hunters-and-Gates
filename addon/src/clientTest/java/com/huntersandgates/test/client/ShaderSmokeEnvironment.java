@@ -24,7 +24,8 @@ final class ShaderSmokeEnvironment {
             "equipment_pilot_before","equipment_pilot_active","equipment_pilot_restored",
             "equipment_glow_dark_base","equipment_glow_dark_active","equipment_glow_dark_low",
             "equipment_glow_dark_restored","weapon_glow_dark_base","weapon_glow_dark_active",
-            "weapon_glow_dark_restored","equipment_all_effects_active","epic_trail_crimson");
+            "weapon_glow_dark_restored","equipment_all_effects_active","epic_trail_crimson",
+            "epic_armor_idle_high","epic_armor_idle_low","epic_armor_optout");
     static boolean equipmentRequested(){
         check(!EQUIPMENT||(!TOGGLE&&!MODE.equals("baseline")&&!VeilLightingProbe.requested()),
                 "Dedicated gear smoke requires one pinned Iris profile");

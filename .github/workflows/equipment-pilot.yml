@@ -1,7 +1,7 @@
-name: Combined native equipment visual candidate
+name: Epic Fight skinned armor glow
 on:
   push:
-    branches: [development/visual-gear-integration]
+    branches: [development/visual-epic-armor]
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,7 +29,7 @@ jobs:
       - run: python visuals/index_equipment_bundle.py dist/pilot/
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: hg-combined-equipment-static
+          name: hg-epic-armor-static
           path: dist/pilot/
           if-no-files-found: error
           retention-days: 7
@@ -94,7 +94,17 @@ jobs:
           assert p["combined_equipment_resources"]==36 and p["combined_equipment_resources"]+t["loaded_resources"]==42
           assert p["combined_armor_overlays"]>=12 and len(p["combined_mask_bindings"])==6
           assert p["combined_equipped_renderers"]==3 and p["combined_optout_restored"] is True
-          assert r["screenshots"]["epic_trail_crimson"]["sha256"]==hashlib.sha256((root/"epic_trail_crimson.png").read_bytes()).hexdigest()
+          a=r["epic_animated_armor"]
+          assert a["idle_base_layers"]>=4 and a["idle_glow_layers"]>=4
+          assert a["attack_base_layers"]>=4 and a["attack_glow_layers"]>=4
+          assert a["idle_pose_signature"]!=a["attack_pose_signature"]
+          for state in ("idle_masks","attack_masks"):
+              assert a[state]["huntersgates:textures/appearance/equipment/pilot/netherite_layer_1.png"]>=3
+              assert a[state]["huntersgates:textures/appearance/equipment/pilot/netherite_layer_2.png"]>=1
+          assert a["low_disabled"] is True and a["optout_disabled"] is True
+          assert a["optout_base_layers"]>=4 and a["original_armor_restored"] is True
+          for n in ("epic_trail_crimson","epic_armor_idle_high","epic_armor_idle_low","epic_armor_optout"):
+              assert r["screenshots"][n]["sha256"]==hashlib.sha256((root/(n+".png")).read_bytes()).hexdigest()
           for n in ("equipment_pilot_before","equipment_pilot_active","equipment_pilot_restored",
                     "weapon_glow_dark_base","weapon_glow_dark_active","weapon_glow_dark_restored",
                     "equipment_glow_dark_base","equipment_glow_dark_active","equipment_glow_dark_low",
@@ -108,7 +118,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: hg-combined-equipment-native
+          name: hg-epic-armor-native
           path: addon/build/client-test-world/client-evidence/
           if-no-files-found: warn
           retention-days: 7

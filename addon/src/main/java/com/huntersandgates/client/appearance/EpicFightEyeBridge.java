@@ -67,7 +67,7 @@ public final class EpicFightEyeBridge {
                     // matrices. Convert its head-local axes to vanilla head space.
                     MathUtils.mulStack(pose,poses[head.getId()]);
                     pose.scale(-1,-1,1);
-                    SansPlayerEyeLayer.renderEye(pose,buffers,cue,partialTick,ClientVisualSettings.quality());
+                    SansPlayerEyeLayer.renderPlayerEye(player,pose,buffers,cue,partialTick,ClientVisualSettings.quality());
                 }finally{pose.popPose();}
             }
         }

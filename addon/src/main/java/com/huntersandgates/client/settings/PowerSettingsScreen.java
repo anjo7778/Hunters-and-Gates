@@ -212,6 +212,7 @@ public final class PowerSettingsScreen extends Screen {
         private final int anchorX, anchorY, anchorWidth, anchorHeight, originWidth, originHeight;
         private String filter = "";
         private int offset, x, y, panelWidth, panelHeight, perPage, count;
+        private ChoiceLayout geometry;
         private final boolean searchable;
         private final List<ChromeButton> optionButtons = new ArrayList<>();
         private List<Choice> matches = List.of();
@@ -227,21 +228,16 @@ public final class PowerSettingsScreen extends Screen {
         }
 
         @Override protected void init() {
-            panelWidth = Math.min(width - 16, Math.max(184, anchorWidth));
-            int reserved = searchable ? 84 : 60;
-            perPage = Math.max(1, Math.min(12, (height - reserved - 16) / 21));
-            int rows = Math.min(perPage, choices.size());
-            panelHeight = reserved + rows * 21;
-            int below = anchorY + anchorHeight + 3;
-            x = Math.max(8, Math.min(width - panelWidth - 8, anchorX));
-            y = below + panelHeight <= height - 8 ? below : Math.max(8, anchorY - panelHeight - 3);
-            if (y + panelHeight > height - 8) y = Math.max(8, height - panelHeight - 8);
-            if (width != originWidth || height != originHeight) { x = (width - panelWidth) / 2; y = (height - panelHeight) / 2; }
+            geometry=new ChoiceLayout(width,height,anchorX,anchorY,anchorWidth,anchorHeight,choices.size(),searchable,
+                    width!=originWidth||height!=originHeight);
+            x=geometry.x; y=geometry.y; panelWidth=geometry.width; panelHeight=geometry.height;
+            perPage=geometry.rows;
+            int rows=geometry.rows;
 
             optionButtons.clear();
             EditBox search = null;
             if (searchable) {
-                search = new EditBox(font, x + 8, y + 24, panelWidth - 16, 18, Component.literal("Search choices"));
+                search = new EditBox(font, x + 8, geometry.searchY, panelWidth - 16, 18, Component.literal("Search choices"));
                 search.setMaxLength(80);
                 search.setHint(Component.literal("Search choices"));
                 // Vanilla EditBox can notify its responder during cursor/focus
@@ -250,20 +246,21 @@ public final class PowerSettingsScreen extends Screen {
                 search.moveCursorToEnd(false);
                 addRenderableWidget(search);
             }
-            int top = y + (searchable ? 48 : 24);
-            for (int i = 0; i < rows; i++) {
-                final int slot = i;
-                ChromeButton option = new ChromeButton("", () -> chooseSlot(slot),
-                        x + 8, top + slot * 21, panelWidth - 16, 19);
+            for(int i=0;i<rows;i++){
+                final int slot=i;
+                ChromeButton option=new ChromeButton("",()->chooseSlot(slot),
+                        x+8,geometry.optionY(slot),panelWidth-16,geometry.optionHeight);
+                option.choiceOption=true;
                 optionButtons.add(addRenderableWidget(option));
             }
-            int footer = y + panelHeight - 27;
-            int small = 29;
-            previousPage = addRenderableWidget(new ChromeButton("<", () -> turnPage(-1),
-                    x + 8, footer, small, 19));
-            nextPage = addRenderableWidget(new ChromeButton(">", () -> turnPage(1),
-                    x + 8 + small + 4, footer, small, 19));
-            addRenderableWidget(new ChromeButton("Cancel", this::onClose, x + panelWidth - 65, footer, 57, 19));
+            int footer=geometry.footerY;
+            int small=geometry.pagerWidth;
+            previousPage=addRenderableWidget(new ChromeButton("<",()->turnPage(-1),
+                    x+8,footer,small,19));
+            nextPage=addRenderableWidget(new ChromeButton(">",()->turnPage(1),
+                    x+8+small+4,footer,small,19));
+            addRenderableWidget(new ChromeButton("Cancel",this::onClose,
+                    x+panelWidth-geometry.cancelWidth-8,footer,geometry.cancelWidth,19));
             refreshChoices();
             if (search != null) {
                 setInitialFocus(search);
@@ -312,15 +309,19 @@ public final class PowerSettingsScreen extends Screen {
         }
 
         @Override public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-            if (width == originWidth && height == originHeight)
-                PowerSettingsScreen.this.render(g, -10000, -10000, partialTick);
-            else super.renderBackground(g, mouseX, mouseY, partialTick);
-            g.fill(0, 0, width, height, 0x66000000);
-            frame(g, x, y, panelWidth, panelHeight, 0xFF30445A, 0xFF131F30, BLUE, true);
-            line(g, heading, x + 9, y + 9, panelWidth - 18, TEXT);
-            if (count == 0) line(g, "No matching choices", x + 9, y + (searchable ? 52 : 28), panelWidth - 18, MUTED);
-            line(g, count == 0 ? "0" : (offset + 1) + "–" + Math.min(offset + perPage, count) + "/" + count,
-                    x + 76, y + panelHeight - 22, panelWidth - 145, MUTED);
+            if(width==originWidth&&height==originHeight)
+                PowerSettingsScreen.this.render(g,-10000,-10000,partialTick);
+            else CivicTheme.background(g,width,height);
+            g.fill(0,0,width,height,0x99000000);
+            CivicTheme.surface(g,x,y,panelWidth,panelHeight,CivicStyle.PANEL,BLUE);
+            g.fill(x+1,y+1,x+panelWidth-1,y+21,CivicStyle.HEADER);
+            line(g,heading,x+9,y+7,panelWidth-18,TEXT);
+            if(count==0)line(g,"No matching choices",x+9,geometry.optionY(0)+5,panelWidth-18,MUTED);
+            g.fill(x+8,geometry.footerY-4,x+panelWidth-8,geometry.footerY-3,EDGE);
+            int countX=x+8+geometry.pagerWidth*2+8;
+            int countW=x+panelWidth-geometry.cancelWidth-12-countX;
+            line(g,count==0?"0":(offset+1)+"–"+Math.min(offset+perPage,count)+"/"+count,
+                    countX,geometry.footerY+5,countW,MUTED);
         }
 
         @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
@@ -704,7 +705,7 @@ public final class PowerSettingsScreen extends Screen {
 
     /** Native input, focus and narration retained; only paint changes. */
     private final class ChromeButton extends Button {
-        boolean selected, navigation, titleButton, dropdown;
+        boolean selected, navigation, titleButton, dropdown, choiceOption;
         int navIcon = -1;
         ChromeButton(String label, Runnable action, int x, int y, int w, int h) {
             super(x, y, w, h, Component.literal(label), button -> action.run(), DEFAULT_NARRATION);
@@ -715,7 +716,12 @@ public final class PowerSettingsScreen extends Screen {
             int color = active || selected ? TEXT : MUTED;
             if (!titleButton || lit) CivicTheme.action(g,x,y,w,h,active,selected,isHoveredOrFocused()||this==apply,navigation);
             if (titleButton) line(g, getMessage().getString(), x + 3, y + (h - 9) / 2, w - 6, color);
-            else if (navigation) {
+            else if(choiceOption){
+                int markX=x+7,markY=y+(h-9)/2;
+                CivicTheme.surface(g,markX,markY,9,9,CivicStyle.PANEL,selected?BLUE:EDGE);
+                if(selected)g.fill(markX+2,markY+2,markX+7,markY+7,BLUE);
+                line(g,getMessage().getString(),x+22,y+(h-9)/2,w-28,color);
+            }else if (navigation) {
                 int inset = 0;
                 if (inset > 0) navigationIcon(g, navIcon, x + 5, y + (h - 16) / 2, selected ? 0xFFBCE6FF : 0xFFBAC9DA);
                 var lines = font.split(getMessage(), Math.max(1, w - 10 - inset));

@@ -44,7 +44,6 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -98,7 +97,6 @@ public final class RenderedClientSmoke {
     private String captureName;
     private int captureKind = -1;
     private int captureMinimumAge;
-    private ArmorStand evidenceCamera;
     private boolean captureViewApplied;
     private boolean inTick;
     private boolean finished;
@@ -364,20 +362,12 @@ public final class RenderedClientSmoke {
 
     private void captureView(ViewportEvent.ComputeCameraAngles event) {
         if (finished || captureName == null || captureKind < 0 || mc.level == null || mc.player == null) return;
-        // Change only the render viewport, never the real camera/input entity or
-        // player aim. A side view exposes projectiles and the beam that a camera
-        // directly behind the player's head otherwise hides.
-        if (evidenceCamera == null || evidenceCamera.level() != mc.level) {
-            evidenceCamera = EntityType.ARMOR_STAND.create(mc.level);
-            check(evidenceCamera != null, "Cannot create the test-only render viewpoint");
-        }
-        Vec3 p = mc.player.position();
-        float yaw = -40.6f;
-        float pitch = 13.0f;
-        evidenceCamera.absMoveTo(p.x - 6, p.y + 2, p.z - 3, yaw, pitch);
-        event.getCamera().setup(mc.level, evidenceCamera, false, false, (float) event.getPartialTick());
-        event.setYaw(yaw);
-        event.setPitch(pitch);
+        // NeoForge fires this event BEFORE Camera.setup applies its third-person
+        // offset. Changing only the render angles naturally orbits that camera;
+        // the real camera/input entity and player aim remain unchanged. Never
+        // call Camera.setup here: it would recursively fire this same event.
+        event.setYaw(-40.6f);
+        event.setPitch(13.0f);
         event.setRoll(0);
         captureViewApplied = true;
     }

@@ -1,20 +1,23 @@
 # All-family starter-kit verification — 0.4.0-alpha.1
 
-The complete family-kit implementation passed [hosted run 46584131175](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46584131175)
-at source `d28585b42c1df881c928b3bbb78ed72a888ed4f0`. The subsequent test-harness
-revision explicitly fixes its camera perspective before captures and waits for
-the actual client scale on scale-changing transformations. Release publication
-still requires all checks for its exact final source, including those assertions.
+The immutable [0.4.0-alpha.1 starter release](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.4.0-alpha.1)
+passed [final-source run 46591574597](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46591574597)
+at source `1caa512db286d7907229f634a3b3f99b92d09163`. Publication completed only
+after the build, native tests and rendered client passed for that source.
 
-The subsequent integration with the updated main roadmap separates implemented
-kits from automatic acquisition. Natural draws retain the original four families
-and weights; every other kit remains assignable. An additional unit regression
-checks that boundary. The final-source pipeline must reverify the updated catalog
-hash before publication; the earlier run below remains historical evidence.
+Catalog SHA-256: `113292698e721723c1c85b486eaaf3b3da62c9ed40a7e0f7c1e7aebae2365897`.
+Released JAR: 1,154,092 bytes, SHA-256
+`697b960ec7ca08fffae9a3df952d61cfc3e3944a1996148b8c525265404a7dd4`.
+The downloaded published bytes, checksum asset, mod identity/version, packaged
+contents and all 35 asset records were independently verified before pinning.
+
+Natural draws retain the original four families and weights; every other kit
+remains assignable. The tests include that acquisition boundary, fixed camera
+perspective and actual client scale for scale-changing transformations.
 
 | Evidence | Result |
 |---|---|
-| JVM unit tests | 24 passed |
+| JVM unit tests | 25 passed |
 | Native Minecraft GameTests | 199 passed, none skipped |
 | Full player matrix | All 223 skills across all 74 families |
 | Full NPC matrix | All 149 starters across all 74 families |
@@ -42,8 +45,8 @@ Test evidence is bound to the exact source SHA and catalog-byte SHA-256. Changed
 images, stale kit definitions and incomplete family coverage fail closed. The
 release bundle excludes all test mods/classes and third-party runtime classes.
 
-The hosted client was capped at 30 FPS: 4,476 measured in-world frame intervals,
-mean 36.37 ms, p95 52.65 ms and p99 70.26 ms. These include setup, skill changes
+The hosted client was capped at 30 FPS: 4,323 measured in-world frame intervals,
+mean 37.73 ms, p95 62.16 ms and p99 80.35 ms. These include setup, skill changes
 and reconnect; they are diagnostic samples, not a steady-state FPS promise or
 proof of 200 simultaneous families. Allocation-spam safety is tested separately.
 

@@ -1,6 +1,6 @@
 # Hunters & Gates
 
-The **0.4.0-alpha.1 development branch** implements starter kits for all **74 requested families** (223 native skills, including 74 progression-gated Authorities). See the [per-family implementation/evidence table](docs/FAMILY_STATUS.md) and [engine contract](docs/POWER_PLATFORM.md). The installed pack follows its verified release pin; development coverage is not an activation claim. Natural awakenings temporarily retain the original four; all 74 kits support explicit assignment pending shared world-policy settings.
+The **0.4.0-alpha.1 starter-kit alpha** implements starter kits for all **74 requested families** (223 native skills, including 74 progression-gated Authorities). See the [per-family implementation/evidence table](docs/FAMILY_STATUS.md) and [engine contract](docs/POWER_PLATFORM.md). The installed pack follows its verified release pin; the pack is activated only after distributable-package verification. Natural awakenings temporarily retain the original four; all 74 kits support explicit assignment pending shared world-policy settings.
 
 ## Managed hunter powers alpha
 
@@ -31,8 +31,8 @@ addon is pinned to a permanent GitHub prerelease, including its size and SHA-256
 Studio also verifies the JAR's mod identity and version before installation.
 
 Use Studio's **Hunters & Gates → Get latest build**, then **Launch test instance**.
-The details should show **Pack 0.3.0-alpha.1** and **Powers 0.3.0-alpha.1**.
-The [published addon](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.3.0-alpha.1)
+The details should show **Pack 0.4.0-alpha.1** and **Powers 0.4.0-alpha.1**.
+The [published addon](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.4.0-alpha.1)
 passed hosted build, native GameTests and rendered-client gates before activation.
 Studio installs the addon and its dependencies together in `MTS-Hunters-and-Gates`
 under the approved shared test Prism instances folder; updates and rollback cover

@@ -1,4 +1,4 @@
-# Data-driven power platform — 0.4.0-alpha.1 development
+# Data-driven power platform — 0.4.0-alpha.1
 
 All 74 requested families now have authored starter kits and player-only Authority
 definitions: 223 native skills (149 starters, 74 Authorities). The installed pack

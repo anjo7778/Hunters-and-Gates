@@ -157,11 +157,13 @@ throws. Cleanup is synchronous and must not schedule new work. Existing delayed
 probe callbacks must honor their own closed state and declared observation budget;
 this hook is not a new callback scheduler or blanket cancellation API.
 
-`OpposingPlayerGameTests` adds unrun enabled/disabled real-login Soul Tether
-sources plus incompatible-scope/cleanup checks. They exercise ordinary native
-admission and opponent-specific payment, with no raw damage or target override.
-Lead compilation, full/absent-Society native execution and the Forms worker's real
-Sealing-array repro remain required before declaring this contract verified.
+`OpposingPlayerGameTests` passes enabled/disabled real-login Soul Tether
+and incompatible-scope/cleanup cases at `d1f310f`. The native startup can clamp
+an early reserve to its still-uninitialized cache; initial scenario reserves
+therefore start after the actual login grace, before any paid action. The
+generic shared fixture passes 438 full / 238 absent-Society cases and all-source
+compilation. No raw damage or target override is used. The Forms worker's real
+Sealing-array scenario still requires its own source-specific native acceptance.
 
 ## Explicitly unfinished capabilities
 

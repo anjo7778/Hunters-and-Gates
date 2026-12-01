@@ -1,0 +1,157 @@
+package com.huntersandgates.test.client;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.HexFormat;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.zip.ZipFile;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+
+/** Native resource-pack round trip in the disposable client only. */
+final class CityResourceSmoke {
+    private static final List<String> FILENAMES=List.of("HG-City-Architecture.zip","HG-City-Roads.zip");
+    private final Minecraft mc;
+    private List<String> previousSelection;
+    private CompletableFuture<Void> reload;
+    private final Map<String,String> before=new LinkedHashMap<>();
+    private final Map<String,String> expected=new LinkedHashMap<>();
+    private final Map<String,String> owners=new LinkedHashMap<>();
+    private final Map<String,Object> evidence=new LinkedHashMap<>();
+    CityResourceSmoke(Minecraft mc){this.mc=mc;}
+    Map<String,Object> evidence(){return Map.copyOf(evidence);}
+    private static void check(boolean ok,String message){if(!ok)throw new IllegalStateException(message);}
+
+    void enable(){
+        var repo=mc.getResourcePackRepository();
+        repo.reload();
+        previousSelection=List.copyOf(repo.getSelectedIds());
+        var selected=new ArrayList<>(previousSelection);
+        for(String name:FILENAMES){
+            String packId="file/"+name;
+            check(repo.getAvailableIds().contains(packId),"City pack missing from native repository: "+packId);
+            check(!selected.contains(packId),"City fixture requires a previously inactive pack");
+            selected.add(packId);
+            Path file=mc.gameDirectory.toPath().resolve("resourcepacks").resolve(name);
+            try(var archive=new ZipFile(file.toFile())){
+                var entries=archive.entries();
+                while(entries.hasMoreElements()){
+                    var entry=entries.nextElement();
+                    String path=entry.getName();
+                    if(entry.isDirectory()||!path.startsWith("assets/"))continue;
+                    check(!expected.containsKey(path),"Overlapping city assets: "+path);
+                    try(var stream=archive.getInputStream(entry)){
+                        expected.put(path,hash(stream.readAllBytes()));
+                    }
+                    owners.put(path,packId);
+                    before.put(path,resourceHash(path));
+                }
+            }catch(IOException error){throw new IllegalStateException("Cannot read generated city ZIP",error);}
+        }
+        check(expected.size()>=18,"City pack fixture is incomplete");
+        repo.setSelected(selected);
+        reload=mc.reloadResourcePacks();
+    }
+    boolean reloadComplete(){
+        if(reload==null||!reload.isDone()||mc.getOverlay()!=null)return false;
+        reload.join();
+        return true;
+    }
+    void verifyEnabled(){
+        var repo=mc.getResourcePackRepository();
+        for(String name:FILENAMES)check(repo.getSelectedIds().contains("file/"+name),"City pack not selected");
+        int textures=0,models=0;
+        for(var item:expected.entrySet()){
+            var resource=mc.getResourceManager().getResource(id(item.getKey())).orElseThrow(
+                    ()->new IllegalStateException("Loaded city resource missing: "+item.getKey()));
+            check(resource.sourcePackId().equals(owners.get(item.getKey())),"Unexpected city resource provider: "+item.getKey());
+            check(resourceHash(item.getKey()).equals(item.getValue()),"Loaded city resource differs from generated ZIP: "+item.getKey());
+            if(item.getKey().endsWith(".png"))textures++;
+            if(item.getKey().endsWith(".json"))models++;
+        }
+        // Validate the actual baked top-face sprite for each directional road
+        // state, rather than merely checking that model JSON is present.
+        int facings=0;
+        facings+=road(Blocks.WHITE_GLAZED_TERRACOTTA,"white_line");
+        facings+=road(Blocks.YELLOW_GLAZED_TERRACOTTA,"yellow_dash");
+        facings+=road(Blocks.LIGHT_GRAY_GLAZED_TERRACOTTA,"crosswalk");
+        facings+=road(Blocks.ORANGE_GLAZED_TERRACOTTA,"parking_corner");
+        evidence.put("loaded_textures",textures);
+        evidence.put("loaded_models",models);
+        evidence.put("baked_road_facings",facings);
+        evidence.put("active_pack_ids",FILENAMES.stream().map(n->"file/"+n).toList());
+    }
+
+    private int road(Block block,String name){
+        var expectedSprite=ResourceLocation.fromNamespaceAndPath("huntersgates_city","block/"+name);
+        var signatures=new HashSet<String>();
+        int facings=0;
+        for(Direction direction:Direction.Plane.HORIZONTAL){
+            var state=block.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,direction);
+            var model=mc.getBlockRenderer().getBlockModel(state);
+            var top=model.getQuads(state,Direction.UP,RandomSource.create(42));
+            check(!top.isEmpty(),"Missing baked road top: "+name+"/"+direction);
+            var signature=new ArrayList<String>();
+            for(var quad:top){
+                var sprite=quad.getSprite();
+                check(sprite.contents().name().equals(expectedSprite),"Wrong baked road sprite: "+name+"/"+direction);
+                check(sprite.contents().width()==64&&sprite.contents().height()==64,"Wrong road sprite resolution");
+                int[] data=quad.getVertices();int stride=data.length/4;
+                check(stride>=6&&data.length==stride*4,"Invalid baked vertex format");
+                for(int i=0;i<4;i++){
+                    int k=i*stride;
+                    // Compare position-to-UV mappings, not baked vertex order.
+                    signature.add(Arrays.toString(new int[]{data[k],data[k+1],data[k+2],data[k+4],data[k+5]}));
+                }
+            }
+            signature.sort(String::compareTo);
+            signatures.add(signature.toString());
+            var sides=model.getQuads(state,Direction.NORTH,RandomSource.create(42));
+            check(!sides.isEmpty()&&sides.stream().allMatch(q->q.getSprite().contents().name()
+                    .equals(ResourceLocation.withDefaultNamespace("block/black_concrete"))),"Road side is not asphalt: "+name);
+            facings++;
+        }
+        check(signatures.size()==4,"Road UV does not rotate through four facings: "+name);
+        return facings;
+    }
+
+    void disable(){
+        mc.getResourcePackRepository().setSelected(previousSelection);
+        reload=mc.reloadResourcePacks();
+    }
+    void verifyRestored(){
+        check(List.copyOf(mc.getResourcePackRepository().getSelectedIds()).equals(previousSelection),
+                "Original resource-pack selection was not restored");
+        for(var item:before.entrySet())
+            check(resourceHash(item.getKey()).equals(item.getValue()),"Resource did not restore after disable: "+item.getKey());
+        evidence.put("restored_resources",before.size());
+        evidence.put("restored",true);
+    }
+
+    private static ResourceLocation id(String path){
+        String[] parts=path.split("/",3);
+        return ResourceLocation.fromNamespaceAndPath(parts[1],parts[2]);
+    }
+    private String resourceHash(String path){
+        var result=mc.getResourceManager().getResource(id(path));
+        if(result.isEmpty())return "missing";
+        try(var stream=result.get().open()){return hash(stream.readAllBytes());}
+        catch(IOException error){throw new IllegalStateException("Cannot read resource "+path,error);}
+    }
+    private static String hash(byte[] bytes){
+        try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));}
+        catch(java.security.NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
+    }
+}

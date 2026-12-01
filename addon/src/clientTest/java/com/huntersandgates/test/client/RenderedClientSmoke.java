@@ -64,6 +64,8 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.BackupConfirmScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -109,6 +111,7 @@ public final class RenderedClientSmoke {
     private static final String WORLD = "hunters-gates-client-smoke";
     private static final ResourceLocation MANTLE = ResourceLocation.fromNamespaceAndPath("huntersgates", "lightning_mantle");
     private final Minecraft mc = Minecraft.getInstance();
+    private final CityResourceSmoke cityPacks=new CityResourceSmoke(mc);
     private final Queue<Step> steps = new ArrayDeque<>();
     private final List<String> passed = new ArrayList<>();
     private final Map<String, Object> screenshots = new LinkedHashMap<>();
@@ -455,6 +458,45 @@ public final class RenderedClientSmoke {
         screenshot("equipment_preview_shadow", -1);
         action("close equipment preview", () -> mc.screen.onClose());
         waitFor("equipment preview returns to gameplay", () -> mc.screen==null);
+        serverAction("prepare actual city block fixture", p -> {
+            clearTargets(p);
+            var level=p.serverLevel();
+            for(int x=-6;x<=6;x++)for(int z=2;z<=9;z++)
+                level.setBlockAndUpdate(new BlockPos(x,80,z),
+                        (Math.abs(x)>=5?Blocks.LIGHT_GRAY_CONCRETE:Blocks.BLACK_CONCRETE).defaultBlockState());
+            for(int z=2;z<=7;z++){
+                level.setBlockAndUpdate(new BlockPos(-3,80,z),Blocks.WHITE_GLAZED_TERRACOTTA.defaultBlockState()
+                        .setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH));
+                level.setBlockAndUpdate(new BlockPos(0,80,z),Blocks.YELLOW_GLAZED_TERRACOTTA.defaultBlockState()
+                        .setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH));
+            }
+            for(int x=-4;x<=4;x++){
+                level.setBlockAndUpdate(new BlockPos(x,80,8),Blocks.LIGHT_GRAY_GLAZED_TERRACOTTA.defaultBlockState()
+                        .setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.EAST));
+                for(int y=81;y<=84;y++)
+                    level.setBlockAndUpdate(new BlockPos(x,y,10),
+                            (y==84?Blocks.CYAN_CONCRETE:Math.abs(x)%3==0?Blocks.GRAY_CONCRETE:
+                                    y==81?Blocks.WHITE_CONCRETE:Blocks.GLASS).defaultBlockState());
+            }
+            level.setBlockAndUpdate(new BlockPos(4,80,4),Blocks.ORANGE_GLAZED_TERRACOTTA.defaultBlockState()
+                    .setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.WEST));
+            p.connection.teleport(.5,81,.5,0,14);
+            p.setDeltaMovement(Vec3.ZERO);
+        });
+        action("choose city fixture viewpoint", () -> mc.options.setCameraType(CameraType.FIRST_PERSON));
+        waitFor("city fixture blocks synchronized", () ->
+                mc.level.getBlockState(new BlockPos(0,80,3)).is(Blocks.YELLOW_GLAZED_TERRACOTTA)
+                &&mc.level.getBlockState(new BlockPos(1,82,10)).is(Blocks.GLASS)
+                &&Math.abs(mc.player.getZ()-.5)<.2);
+        screenshot("city_vanilla", -1);
+        action("enable generated city ZIPs through native resource repository",cityPacks::enable);
+        waitFor("city resource reload completed",cityPacks::reloadComplete);
+        action("verify loaded city textures and all sixteen road facings",cityPacks::verifyEnabled);
+        screenshot("city_packs_active", -1);
+        action("disable city packs and restore original selection",cityPacks::disable);
+        waitFor("original resource reload completed",cityPacks::reloadComplete);
+        action("verify all prior resources restored",cityPacks::verifyRestored);
+        screenshot("city_packs_restored", -1);
         action("render evidence complete", () -> {
             check(renderKinds.containsAll(Set.of(PowerConstructEntity.BONE, PowerConstructEntity.SWORD, PowerConstructEntity.BLASTER)),
                     "Missing a synchronized construct renderer in actual world frames");
@@ -901,7 +943,7 @@ public final class RenderedClientSmoke {
     }
 
     private void frameRendered(RenderFrameEvent.Post event) {
-        if (finished || captureName == null || mc.level == null || worldFrames < captureAfterFrames) return;
+        if (finished || captureName == null || mc.level == null || mc.getOverlay()!=null || worldFrames < captureAfterFrames) return;
         boolean appearanceCapture = captureName.equals("appearance_studio");
         boolean inspectionCapture=captureName.equals("gate_inspection")||captureName.equals("gate_inspection_break");
         boolean equipmentCapture=captureName.startsWith("equipment_preview_");
@@ -1090,6 +1132,7 @@ public final class RenderedClientSmoke {
             evidence.put("checks", passed);
             evidence.put("screenshots", screenshots);
             evidence.put("observed_beam_geometry",beamGeometry);
+            evidence.put("city_resource_packs",cityPacks.evidence());
             if (current != null) evidence.put("current_step", current.name());
             if (error != null) evidence.put("error", error);
             Files.writeString(output.resolve("result.json"), new GsonBuilder().setPrettyPrinting().create().toJson(evidence));

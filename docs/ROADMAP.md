@@ -251,8 +251,8 @@ world is complete. The visuals branch is `development/visuals`. See
 | V3 | Power-specific beams, particles, trails and impact effects | Static/animated galleries and actual Sans beam/charge hookup verified |
 | V4 | Match ability effects to Codex's models, native animations and licensed sounds | FxUndertale model tint, Crimson beam, bone emission and Shortcut sync tests passed; Soul/eye pending |
 | V5 | Gate visuals by rank and type, readable threat telegraphs | Base/Omega/stabilization galleries and read-only inspection verified; native gate hook pending |
-| V6 | Equipment materials, rarity effects and accessories | Appearance catalog, rune/socket masks, preview, UV material/emission sample and weapon sweep candidate; equipped hooks pending |
-| V7 | Modern-world roads, architecture, shops and interiors | Optional original 64px architecture/road packs and material gallery implemented in source; native city integration pending |
+| V6 | Equipment materials, rarity effects and accessories | Catalog, UV material/emission, weapon sweep and preview automated tests passed; equipped hooks pending |
+| V7 | Modern-world roads, architecture, shops and interiors | Optional original 64px city packs validated; native resource reload/orientation fixture candidate; managed delivery and city-provider integration pending |
 | V8 | Gate-world and dungeon environmental textures | Planned |
 | V9 | Visual polish and icons for the native SLR/SLS UI | Planned |
 | V10 | Verified third-party resource overrides | Planned |

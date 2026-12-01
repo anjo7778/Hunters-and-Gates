@@ -20,6 +20,7 @@ on:
       - 'tools/verify_asset_library.py'
       - 'tools/convert_spirit_mesh.py'
       - 'asset-library/**'
+      - 'visuals/generate_city_packs.py'
   workflow_dispatch:
 
 permissions:

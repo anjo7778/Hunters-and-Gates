@@ -173,13 +173,31 @@ tasks.named('runGameTestServer').configure {
     dependsOn prepareGameTestEnvironment
 }
 
+// The environment packs are generated outside the real Prism profile. Only
+// the isolated run receives these files; the client test enables/disables them.
+def generateClientCityPacks = tasks.register('generateClientCityPacks', Exec) {
+    group = 'verification'
+    workingDir rootProject.projectDir.parentFile
+    inputs.file file('../visuals/generate_city_packs.py')
+    outputs.dir layout.buildDirectory.dir('city-pack-fixture')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_city_packs.py', '--output',
+            layout.buildDirectory.dir('city-pack-fixture').get().asFile.absolutePath
+}
+
 def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironment') {
+    dependsOn generateClientCityPacks
     group = 'verification'
     description = 'Prepares the isolated rendered client test; never touches a launcher profile.'
     doLast {
         def directory = layout.buildDirectory.dir('client-test-world').get().asFile
         delete directory
         directory.mkdirs()
+        copy {
+            from layout.buildDirectory.dir('city-pack-fixture')
+            include 'HG-City-Architecture.zip', 'HG-City-Roads.zip'
+            into new File(directory, 'resourcepacks')
+        }
         // Avoid first-launch accessibility prompts and retain the simulated input
         // when the CI virtual display has no window manager assigning focus.
         new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'

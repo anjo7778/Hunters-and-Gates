@@ -73,6 +73,20 @@ world blocks. No city-specific override can be guaranteed until those
 actual block IDs and models are known. Future V10 can add a provider-specific
 adapter without changing these optional vanilla packs.
 
+## Managed delivery handoff
+
+The current Studio 0.5.1 schema-2 library manages JARs and configuration
+overrides only. Do not put a ZIP in the existing config override map or
+overwrite options.txt to enable a pack. The city ZIPs are not automatically
+installed by the current release. The next delivery protocol must support
+an explicitly pinned ZIP (permanent release URL, SHA-256, byte size, format 34,
+validated ZIP paths), resourcepacks ownership within the existing transaction,
+and rollback/repair with unchanged world saves and unrelated packs. Preserve
+user options and custom pack priority; automatic enablement should be an
+explicit per-pack policy, with a user opt-out. A compatible Studio update must
+be published before a new lock schema is activated. See docs/RELEASING.md.
+The generated Actions artifacts are temporary test builds, not release pins.
+
 ## Evidence
 
 Unit tests check exact pack paths, no overlap, PNG CRCs and alpha,
@@ -80,3 +94,17 @@ matching asphalt underneath lane paint, valid relative model textures,
 and byte-identical ZIPs with SHA-256 manifests. Visual inspection in the
 offline gallery and static validation do not certify native resource reload,
 all block facings, lighting, shaders, or generated-city compatibility.
+
+### Native client resource round trip
+
+The client test task now generates both ZIPs, installs them only into its
+fresh disposable resourcepacks directory, creates an actual vanilla street
+and storefront, captures the original appearance, activates the ZIPs via the
+native resource repository and waits for the reload. It verifies every loaded
+asset against its generated ZIP bytes and originating pack ID, checks the
+64px baked top sprite and asphalt side sprite on all 16 road facings, and
+requires a changed UV signature for each orientation. It captures the active
+frame, restores the initial pack selection, reloads and checks every prior
+resource hash. Three mandatory frame captures and structured evidence guard
+against claiming success from static ZIP validation. The new native checks
+are pending; no claim of city-provider integration or shader compatibility.

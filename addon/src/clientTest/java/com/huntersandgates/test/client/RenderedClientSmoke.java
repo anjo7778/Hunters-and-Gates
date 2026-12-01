@@ -587,23 +587,24 @@ public final class RenderedClientSmoke {
         try {
             tick++;
             if (System.nanoTime() - totalStart > 1_200_000_000_000L) throw new IllegalStateException("Rendered all-family verification exceeded twenty minutes");
-            if (mc.screen != null && mc.screen.getClass().getName()
-                    .equals("com.nexshey.huntersociety.client.HunterSocietyTutorialWelcomeScreen")) {
-                // Pinned SLHS 1.0.11 draws its own buttons rather than Button
-                // widgets. Invoke its exact LATER click handler, which postpones
-                // only this disposable session and resumes the integrated server.
+            String screenClass=mc.screen==null?"":mc.screen.getClass().getName();
+            boolean societyTutorial=screenClass.equals("com.nexshey.huntersociety.client.HunterSocietyTutorialWelcomeScreen");
+            boolean systemTutorial=screenClass.equals("com.nexs.sls.client.SLSTutorialWelcomeScreen");
+            if (societyTutorial||systemTutorial) {
+                // Both pinned welcome screens draw their own LATER buttons.
+                // Use the exact session-only handler; never disable real prompts.
                 var screen = mc.screen;
-                int width = Math.min(560, screen.width - 36);
-                int height = Math.min(300, screen.height - 36);
+                int width = Math.min(societyTutorial?560:590, screen.width - 36);
+                int height = Math.min(societyTutorial?300:318, screen.height - 36);
                 int left = (screen.width - width) / 2;
                 int top = (screen.height - height) / 2;
                 int buttonWidth = (width - 44 - 16) / 3;
                 double x = left + 14 + buttonWidth + 8 + buttonWidth / 2.0;
                 double y = top + height - 42 + 13;
                 check(screen.mouseClicked(x, y, 0) && mc.screen != screen,
-                        "Pinned Hunter Society tutorial LATER handler did not close its welcome screen");
-                passed.add("postponed known Hunter Society tutorial in disposable session");
-                LOG.info("Client verification: postponed known Hunter Society tutorial through its LATER handler");
+                        "Pinned native tutorial LATER handler did not close its welcome screen: "+screenClass);
+                passed.add("postponed known "+(societyTutorial?"Hunter Society":"System")+" tutorial in disposable session");
+                LOG.info("Client verification: postponed known {} tutorial through its LATER handler",societyTutorial?"Hunter Society":"System");
                 return;
             }
             if (reloading && mc.screen instanceof BackupConfirmScreen screen) {

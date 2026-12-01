@@ -208,6 +208,14 @@ public final class PowerRuntime {
         }
     }
     @SubscribeEvent public static void drops(net.neoforged.neoforge.event.entity.living.LivingDropsEvent event){if(event.getEntity().getPersistentData().getBoolean("huntersgates_temporary_summon"))event.setCanceled(true);}
+    @SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.HIGHEST)
+    public static void defeatedSummon(net.neoforged.neoforge.event.entity.living.LivingDeathEvent event){
+        if(!event.getEntity().level().isClientSide&&event.getEntity().getPersistentData().getBoolean("huntersgates_temporary_summon")){
+            // Defeated constructs disappear before native/addon death rewards.
+            // Cancelling only vanilla XP drops would leave custom progression payouts.
+            event.setCanceled(true);event.getEntity().discard();
+        }
+    }
     @SubscribeEvent public static void experience(net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent event){if(event.getEntity().getPersistentData().getBoolean("huntersgates_temporary_summon"))event.setDroppedExperience(0);}
     public static void clear(LivingEntity actor){var states=ACTIVE.remove(actor);if(states!=null)states.forEach(state->cleanup(actor,state));PowerOperations.clear(actor);}
     private static void cleanup(LivingEntity actor,Active state){

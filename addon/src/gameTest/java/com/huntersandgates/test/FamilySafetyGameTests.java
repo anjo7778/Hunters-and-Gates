@@ -81,4 +81,16 @@ public final class FamilySafetyGameTests {
         var hunter=(HunterEntity)actor(h);hunter.getPersistentData().putString("huntersgates_family_v1","healing");hunter.setNoAi(false);hunter.setTarget(null);hunter.setHealth(4);
         h.runAfterDelay(45,()->{h.assertTrue(AbilityCooldowns.isOnCooldown(hunter,"huntersgates","healing_1")&&hunter.getHealth()>4,"Injured support hunter must use its real healing kit outside combat");PowerRuntime.clear(hunter);hunter.discard();h.succeed();});
     }
+    @GameTest(template="empty") public static void defeatedSummonCannotFarmNativeProgression(GameTestHelper h){
+        try(var fixture=TestHunters.awakened(h)){
+            fixture.state().Player=true;double xp=fixture.state().Xp,level=fixture.state().Level;int vanillaXp=fixture.player.totalExperience;
+            var pos=h.absolutePos(new BlockPos(3,2,2));fixture.player.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
+            h.assertTrue(PowerRuntime.activate(fixture.player,"reward_safe_summon",spec(PowerCatalog.Operator.SUMMON,"entity","minecraft:skeleton","count",1,"duration_ticks",100)),"Actual native skeleton summon created");
+            var summoned=h.getLevel().getEntitiesOfClass(LivingEntity.class,fixture.player.getBoundingBox().inflate(10),e->e.getPersistentData().getBoolean("huntersgates_temporary_summon")).getFirst();
+            summoned.hurt(fixture.player.damageSources().playerAttack(fixture.player),10000);
+            h.assertTrue(summoned.isRemoved()&&fixture.state().Xp==xp&&fixture.state().Level==level&&fixture.player.totalExperience==vanillaXp,"A defeated temporary construct must disappear without native XP or level rewards");
+            var real=h.spawnWithNoFreeWill(EntityType.SKELETON,new BlockPos(3,2,5));real.hurt(fixture.player.damageSources().playerAttack(fixture.player),10000);
+            h.assertTrue(real.isDeadOrDying()&&!real.isRemoved(),"Ordinary native mobs must retain their normal death pipeline");PowerRuntime.clear(fixture.player);
+        }h.succeed();
+    }
 }

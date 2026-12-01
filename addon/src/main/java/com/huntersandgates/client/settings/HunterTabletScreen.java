@@ -40,7 +40,7 @@ public final class HunterTabletScreen extends Screen {
             new App("Guild roster","Open the original authorized guild Hunter roster",0,this::openGuildRoster),
             new App("Market","Actual auctions and escrow",3,()->SocietyClient.open(this,Page.MARKET)),
             new App("News","Reported events from the running world",6,()->SocietyClient.open(this,Page.NEWS)),
-            new App("Native Hunter Hub","Guilds, teams, gates, raids and original Hunter profile",9,()->minecraft.setScreen(nativeHub)),
+            new App("Native Hunter Hub","Guilds, teams, gates, raids and original Hunter profile",9,this::openNativeHub),
             new App("Hunter Society","Public society dashboard",10,()->SocietyClient.open(this,Page.OVERVIEW)),
             new App("Services","Native quotes, contracts and commissions",4,()->SocietyClient.open(this,Page.SERVICES)),
             new App("Academies","Training, students and instructors",2,()->SocietyClient.open(this,Page.ACADEMY)),
@@ -182,9 +182,12 @@ public final class HunterTabletScreen extends Screen {
         }
         CivicTheme.line(g,font,"News app • full public records",x+7,layout.bottom-13,w-14,CivicTheme.MUTED);
     }
+    private void openNativeHub(){
+        NativeTabletShell.open(this,nativeHub);
+    }
     private void openGuildRoster(){
-        minecraft.setScreen(nativeHub);
-        com.nexshey.huntersociety.network.HunterSocietyNetwork.request("hunters",1,"");
+        if(NativeTabletShell.open(this,nativeHub))
+            com.nexshey.huntersociety.network.HunterSocietyNetwork.request("hunters",1,"");
     }
     @Override public boolean isPauseScreen(){return false;}
     @Override public void onClose(){minecraft.setScreen(null);}

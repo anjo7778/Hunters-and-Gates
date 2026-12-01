@@ -16,7 +16,16 @@ public final class FamilyConstructs {
     private FamilyConstructs(){}
     public static int count(LivingEntity owner){var set=OWNED.get(owner);if(set==null)return 0;set.removeIf(Entity::isRemoved);return set.size();}
     static boolean spawn(FamilyExecution execution,LeasedFamilyController controller){
-        if(controller==null||!controller.unbound()||!execution.valid()||controller.level()!=execution.level()||execution.limits().controllers()<1)return false;
+        // Root funded handlers cannot bypass the dormant path using ordinary or child spawn.
+        if(FamilyModules.funded(execution.family(),execution.step()))return false;
+        return admit(execution,controller,null);
+    }
+    static boolean spawnFunded(FamilyExecution execution,LeasedFamilyController controller){
+        var token=com.huntersandgates.power.NativeCastCommits.stageFunded(execution,controller);
+        return token!=null&&admit(execution,controller,token);
+    }
+    private static boolean admit(FamilyExecution execution,LeasedFamilyController controller,com.huntersandgates.power.NativeCastCommits.Funding token){
+        if(controller==null||!controller.unbound()||!(token==null?execution.valid():execution.planningValid())||controller.level()!=execution.level()||execution.limits().controllers()<1)return false;
         var id=BuiltInRegistries.ENTITY_TYPE.getKey(controller.getType());
         if(!id.getNamespace().equals(HuntersGates.ID)||!id.getPath().startsWith("families/"+execution.family()+"/"))return false;
         var owned=OWNED.computeIfAbsent(execution.actor(),key->Collections.newSetFromMap(new WeakHashMap<>()));owned.removeIf(Entity::isRemoved);
@@ -26,13 +35,13 @@ public final class FamilyConstructs {
         // Reserve before any initialization/join callback can reenter admission.
         owned.add(controller);PowerCombat.trackSharedConstruct(controller);
         try{
-            if(!controller.bind(execution)||!controller.leaseValid()){controller.discard();return false;}
-            if(!execution.level().addFreshEntity(controller)||!controller.leaseValid()){controller.discard();return false;}
+            if(!controller.bind(execution,token)||!(token==null?controller.leaseValid():controller.fundedPlanValid(token))){controller.discard();return false;}
+            if(!execution.level().addFreshEntity(controller)||!(token==null?controller.leaseValid():controller.fundedPlanValid(token))){controller.discard();return false;}
             return true;
         }catch(RuntimeException|Error failure){controller.discard();throw failure;}
     }
     public static void clear(LivingEntity actor){var owned=OWNED.remove(actor);if(owned!=null)List.copyOf(owned).forEach(Entity::discard);}
-    public static void refresh(LivingEntity actor){var owned=OWNED.get(actor);if(owned==null)return;List.copyOf(owned).stream().filter(c->!c.leaseValid()).forEach(Entity::discard);owned.removeIf(Entity::isRemoved);}
+    public static void refresh(LivingEntity actor){var owned=OWNED.get(actor);if(owned==null)return;List.copyOf(owned).stream().filter(c->!c.retainedSourceValid()).forEach(Entity::discard);owned.removeIf(Entity::isRemoved);}
     static void removed(LeasedFamilyController controller){OWNED.values().forEach(set->set.remove(controller));}
     @SubscribeEvent public static void joined(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event){
         if(!event.getLevel().isClientSide&&event.getEntity()instanceof BoundedFamilyConstruct)PowerCombat.trackSharedConstruct(event.getEntity());

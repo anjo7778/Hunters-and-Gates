@@ -6,6 +6,18 @@ Full-family acceptance: **pending**. Preserved registration, starter or componen
 evidence does not establish complete moveset, mastery, Transcendence, Authority,
 fusion, balance or performance acceptance. Keep unverified content explicit.
 
+## Osteoforge request and updated staff choice
+
+The lead is investigating Osteoforge (Bone Arsenal) under
+[`docs/SANS_OSTEOFORGE.md`](../../../docs/SANS_OSTEOFORGE.md). The requested forms
+are native WoM Agony, preferred original Wukong JinGuBang with native WoM Staff
+fallback, and native WoM Moonless with independent Recto/Verso. This feature is
+not yet implemented or in-game accepted. Native equipped-item custody, safe
+switching without charge/cooldown resets, and the actual 1.21.1 Wukong API port
+remain required before registration/shipping. No original combat animation is
+to be recreated. The new HD skull conversion is separate work and supplies no
+proof of this equipped-weapon feature.
+
 ## Preserved checkpoint row
 
 | Sans | Bone Barrage; Shortcut; Gaster Blaster; Blaster Wall; Twin Blasters; Quad Blasters; Crossfire; Blaster Barrage; Tracking Blasters; Blaster Shield; Counter Blaster; Orbital Blasters; Blaster Formation; Concentrated Judgment; Blaster Dome; Blaster Tunnel; Judgment Rain; Bone Spikes; Bone Wall; Bone Prison; Bone Wave; Bone Armor; Blue Bones; Bone Storm; Autonomous Bone Manipulation; Blue Soul; Soul Slam; Gravity Reversal; Soul Immobilization; Chain Shortcut; Emergency Shortcut; Instinctive Dodge; Karmic Retribution; Judgment Domain; Absolute Judgment | sans_authority — authority | Passed locally | Passed locally | Pending |

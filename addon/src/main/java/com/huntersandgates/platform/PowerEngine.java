@@ -66,21 +66,34 @@ public final class PowerEngine {
         private final PowerFamily family;
         private final PowerCatalog.Step step;
         private final java.util.function.BooleanSupplier scope;
+        private final java.util.function.BooleanSupplier funding;
         private StepLease(LivingEntity actor,String abilityId,PowerFamily family,PowerCatalog.Step step){
             owner=actor.getUUID();level=(ServerLevel)actor.level();session=PowerCombat.castSession(actor);
             nativeHunterId=actor instanceof net.solocraft.entity.HunterEntity hunter?SocietyPowerAccess.identity(hunter).orElse(null):null;
             this.abilityId=abilityId;this.family=family;this.step=step;
             var invocation=CURRENT.get();borrowedDefinition=invocation!=null&&invocation.actor==actor&&invocation.definition!=invocation.authorization?invocation.definition.id():"";
             scope=null;
+            funding=NativeCastCommits.effectPermission(actor,abilityId,step);
         }
         private StepLease(StepLease source,java.util.function.BooleanSupplier guard){
             owner=source.owner;session=source.session;nativeHunterId=source.nativeHunterId;level=source.level;
             abilityId=source.abilityId;borrowedDefinition=source.borrowedDefinition;family=source.family;step=source.step;
             var parent=source.scope;scope=()->(parent==null||parent.getAsBoolean())&&guard.getAsBoolean();
+            funding=source.funding;
+        }
+        private StepLease(StepLease source,java.util.function.BooleanSupplier guard,NativeCastCommits.Funding token){
+            owner=source.owner;session=source.session;nativeHunterId=source.nativeHunterId;level=source.level;
+            abilityId=source.abilityId;borrowedDefinition=source.borrowedDefinition;family=source.family;step=source.step;
+            var parent=source.scope;scope=()->(parent==null||parent.getAsBoolean())&&guard.getAsBoolean();
+            funding=token::active;
+        }
+        /** Only an opaque exact-native-admission token can create a controller's dormant effect lease. */
+        public StepLease narrowFunded(LivingEntity actor,java.util.function.BooleanSupplier guard,NativeCastCommits.Funding token){
+            return guard!=null&&planningValid(actor)&&token!=null&&token.authorizes(actor,this)?new StepLease(this,guard,token):null;
         }
         /** A private-copy source may only add a lifecycle restriction, never widen permission. */
         public StepLease narrow(LivingEntity actor,java.util.function.BooleanSupplier guard){
-            return guard!=null&&valid(actor)?new StepLease(this,guard):null;
+            return guard!=null&&planningValid(actor)?new StepLease(this,guard):null;
         }
         public String abilityId(){return abilityId;}
         public PowerCatalog.Step step(){return step;}
@@ -89,12 +102,14 @@ public final class PowerEngine {
                     &&!actor.isRemoved()&&PowerCombat.isCurrentSession(actor,session)&&(scope==null||scope.getAsBoolean())
                     &&(!(actor instanceof net.solocraft.entity.HunterEntity hunter)||java.util.Objects.equals(nativeHunterId,SocietyPowerAccess.identity(hunter).orElse(null)));
         }
-        public boolean valid(LivingEntity actor){
+        /** Read-only admission authorization; never accepted by effect/mutation owners. */
+        public boolean planningValid(LivingEntity actor){
             var ability=abilityId==null?null:PowerCatalog.get().abilities().get(abilityId);
             return identity(actor)&&PowerCombat.eligible(actor,family)&&PowerCombat.canUseAbility(actor,abilityId)
                     &&(borrowedDefinition.isBlank()||borrowAllowed(actor,borrowedDefinition,abilityId))
                     &&(ability==null||PowerEvolution.canUse(actor,ability));
         }
+        public boolean valid(LivingEntity actor){return planningValid(actor)&&funding.getAsBoolean();}
         public boolean validAtDeath(LivingEntity actor){
             return step.type()==PowerCatalog.Operator.REVIVE&&identity(actor)
                     &&PowerCombat.canUseAbilityAtDeath(actor,abilityId,family);
@@ -112,6 +127,7 @@ public final class PowerEngine {
     }
     public static boolean execute(LivingEntity caster,PowerCatalog.Ability ability) {
         if(caster==null||ability==null||!PowerCombat.canUseAbility(caster,ability.id())
+                ||!NativeCastCommits.allowsFundedExecution(caster,ability)
                 ||(caster instanceof net.solocraft.entity.HunterEntity&&PowerCatalog.get().abilities().get(ability.id())!=ability))return false;
         var family=PowerFamily.fromId(ability.family()).orElse(null);
         if(!(caster.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
@@ -127,8 +143,9 @@ public final class PowerEngine {
                 boolean performed=executeStep(caster,family,operationId,step);changed|=performed;
                 if(performed&&step.type()==PowerCatalog.Operator.DASH)pendingDash=true;
             }
-            if(changed&&!LEGACY.contains(ability.id())&&!ability.family().equals("sans"))FamilySounds.cast(caster,ability.family());
-            if(changed)com.huntersandgates.platform.extensions.FamilyModules.afterExecution(caster,ability);
+            boolean funded=com.huntersandgates.platform.extensions.FamilyModules.requiresFunding(ability);
+            if(changed&&!funded&&!LEGACY.contains(ability.id())&&!ability.family().equals("sans"))FamilySounds.cast(caster,ability.family());
+            if(changed&&!funded)com.huntersandgates.platform.extensions.FamilyModules.afterExecution(caster,ability);
             return changed;
         }finally{if(previous==null)CURRENT.remove();else CURRENT.set(previous);}
     }

@@ -502,6 +502,36 @@ trusted receipt and every downloaded ZIP before transactional installation,
 preserve unrelated pack selection/order and support explicit opt-in/rollback.
 No automatic enablement or managed Prism profile modification occurs here.
 
+## V13 Cast-scoped soul and player-eye effects
+
+A successful styled Shortcut now snapshots the independent soul color and
+draws a short-lived soul echo at its existing validated endpoints. This
+is cosmetic only, not the mechanical Blue Soul indicator. Sans constructs
+and styled player Shortcuts also carry an optional presentation-only
+owner association and a bounded eye pulse using the captured eye color.
+The client samples already-tracked entities once per tick, chooses one
+stable active cue per player, and clears expired or removed sources. No
+new persistent profile, tick packet, skin PNG modification or gameplay
+state is introduced.
+
+The standard/slim player render layer uses the animated head transform
+and a depth-tested full-bright mask at a conventional eye location.
+It skips hidden heads, invisibility, spectators, sleeping and head-slot
+equipment. Low retains one eye quad; higher quality adds a soft accent.
+Outer-layer hair may occlude the effect. This is resolution-independent
+head geometry, not automatic eye detection or proof of compatibility
+with custom HD head meshes, nonstandard eye placement or Epic Fight's
+alternate player renderer. No surrounding block illumination is claimed.
+
+New unit and native GameTests cover the bounded pulse, independent
+owner/tint snapshot and expiry. The disposable rendered-client check
+requires an actual synchronized Crimson blaster cue, native player
+head-layer vertex submission (test-only observer), and cue removal
+after the cast. Vertex submission is not pixel-level alignment evidence.
+A dedicated front-facing capture, custom HD skin validation, alternate
+renderer integration, and successful current CI are still required.
+The main branch, managed modpack and user's Prism settings are unchanged.
+
 ## Milestone gates
 
 - V1 data, starter masks and offline editor: implemented in this branch.
@@ -522,7 +552,7 @@ No automatic enablement or managed Prism profile modification occurs here.
   combined native/client checks passed at 183f5cd462154c76f34348fb7add5c678957dfd9.
 - V4 optional bone emission and actual Shortcut endpoint effects: combined native/client
   checks passed at 6897bccb2c4d387d0611017bbc7e1fa69d7be496 (run 46567675536).
-  Soul aura and player-eye rendering remain pending.
+  V13 adds the soul echo and standard/slim eye layer; current native verification remains pending.
 - Client testing: check idle/charge/fire, two owners with different palettes,
   NPC/default fallback, save/reload/death, resource reload, walls and
   telegraphs, shader on/off, low/high graphics and multi-blaster frame times.

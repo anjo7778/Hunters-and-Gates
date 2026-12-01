@@ -133,7 +133,11 @@ public final class RenderedClientSmoke {
         }
         output = mc.gameDirectory.toPath().resolve("client-evidence");
         NeoForge.EVENT_BUS.addListener(this::tick);
-        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre event)->{if(mc.screen==null){if(holdNativeUse)mc.options.keyUse.setDown(true);if(holdPhaseForward)mc.options.keyUp.setDown(true);if(galleryInput!=null)mc.options.keyHotbarSlots[0].setDown((tick-galleryInputStart)%8<2);}});
+        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre event)->{if(mc.screen==null){
+            // Normal desktop mouse movement must not steer an unattended fixture.
+            mc.mouseHandler.releaseMouse();
+            if(holdNativeUse)mc.options.keyUse.setDown(true);if(holdPhaseForward)mc.options.keyUp.setDown(true);if(galleryInput!=null)mc.options.keyHotbarSlots[0].setDown((tick-galleryInputStart)%8<2);
+        }});
         NeoForge.EVENT_BUS.addListener(this::worldRendered);
         NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->FamilyRenderAudit.beginFrame());
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
@@ -477,8 +481,8 @@ public final class RenderedClientSmoke {
         // offset. Changing only the render angles naturally orbits that camera;
         // the real camera/input entity and player aim remain unchanged. Never
         // call Camera.setup here: it would recursively fire this same event.
-        event.setYaw(-40.6f);
-        event.setPitch(13.0f);
+        event.setYaw(mc.player.getYRot()-40.6f);
+        event.setPitch(net.minecraft.util.Mth.clamp(mc.player.getXRot()+13,-70,70));
         event.setRoll(0);
         captureViewApplied = true;
     }
@@ -723,6 +727,7 @@ public final class RenderedClientSmoke {
             evidence.put("physical_keyboard_and_epic_fight_guard", "not_claimed");
             evidence.put("world_frames", worldFrames);
             evidence.put("camera_type",mc.options.getCameraType().name());
+            if(mc.player!=null)evidence.put("player_aim",List.of(mc.player.getYRot(),mc.player.getXRot()));
             if(!frameIntervals.isEmpty()){
                 var samples=frameIntervals.stream().sorted().toList();
                 evidence.put("frame_intervals_ms",Map.of("samples",samples.size(),"mean",samples.stream().mapToDouble(Double::doubleValue).average().orElse(0),"p95",samples.get((int)((samples.size()-1)*.95)),"p99",samples.get((int)((samples.size()-1)*.99)),"max",samples.getLast(),"scope","30 FPS capped integrated-client smoke including setup/reconnect; diagnostic, not steady-state FPS"));

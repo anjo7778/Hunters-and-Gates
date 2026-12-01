@@ -11,10 +11,13 @@ import net.solocraft.entity.HunterEntity;
 /** Finite corrosive delivery, independent of the pending learned toxin library. */
 public final class PoisonModule implements FamilyModule {
     public static DeferredHolder<EntityType<?>, EntityType<CorrosiveGlob>> GLOB;
+    public static DeferredHolder<EntityType<?>, EntityType<AdhesiveGlob>> ADHESIVE;
     public String familyId() { return "poison"; }
     public void register(Registrar registrar) {
         GLOB = registrar.controller("corrosive_glob", CorrosiveGlob::new, .2f, .2f);
         registrar.handler("corrosive_spit", new SpitHandler());
+        ADHESIVE=registrar.controller("adhesive_glob",AdhesiveGlob::new,.2f,.2f);
+        registrar.handler("adhesive_venom",new AdhesiveHandler());
     }
     public static final class SpitHandler implements Handler {
         public Set<String> parameters() { return Set.of("range", "damage", "duration_ticks", "node_count"); }

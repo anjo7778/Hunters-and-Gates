@@ -162,3 +162,57 @@ lead's exact confirmed-hit/controller/image fixes. They show real native sword
 contact and source-aligned control geometry on actual player models; they do
 not certify a new family-specific NPC visual or crowded workload. Whole-family
 acceptance and the remaining shared contracts stay pending.
+
+## Adhesive Venom — implementation under test
+
+`poison_adhesive_venom` introduces one paid ballistic delivery and a maximum
+40-tick, one-target floor bond through the existing native `root` control.
+Terrain and protected bodies stop the pellet. Actual footing, body size,
+resistance and existing controls reject unsuitable contact; jumping, water,
+separation, cover and source loss sever the exact owned control.
+The controller does no damage, raw actor/target movement, attribute mutation,
+terrain editing or permanent poison. Native costs/cadence and ordinary combat
+remain authoritative. A fixed procedural pellet/pool/ankle lattice reuses
+existing admitted materials and native impact audio; no new donor bytes.
+
+Native, client, cleanup, protected-body and counter proofs are pending. General
+native interception/reactive-defense admission remains a lead contract and is
+not claimed by this component. Full Poison and the learned toxin library remain
+pending; no mastery thresholds, old IDs or profile owner is changed.
+
+Native cleanse acceptance is explicitly pending under PHY-004. The first469-case development run passed all other cases but failed the executable cleanse repro: a real paid adhesive root remained after PowerTargets.cleanse(target) and the next controller tick. Shared cleanse removes potion effects/fire/frost/retribution, not generic root/tether controls. The source/XML/hash receipt is preserved, the lead has the contract, and no fake potion marker or parallel status manager was added. The active counter suite now tests actual world-water wash-off; it does not replace the missing cleanse acceptance with a claimed pass.
+
+The shared-owner repro, after the existing native component fixture has delivered
+and asserted an actual adhesive root, is:
+
+```java
+PowerTargets.cleanse(target);
+glob.tick();
+// Required future contract; this currently fails and is not an active passing test.
+h.assertTrue(glob.isRemoved() && !PowerOperations.controlled(target, "root"),
+        "An admitted native cleanse retires the applicable source-owned bond");
+```
+
+The corrected local suite passes all 469 native cases, including real world
+water wash-off, jump/footing escape, protected-body interception, resistance,
+another caster's real paid tether and native timed cleanup. This verifies the
+implemented counters; the explicitly pending native cleanse route remains
+separate. Optional absence passes all 267 native cases. Actual rendered adhesive
+frames and exact hosted combined verification remain pending.
+
+## Verified Ki and Nen NPC cohort at 03010e7
+
+Authored `03010e7676f980b716793c8039e326df8aff8b8c` / exact hosted combined
+`57809cc62f12121a2f73be6bfaa4ac49022706a6` passes every
+[gate](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46731388599):
+200 JVM, 466 full native, 264 absent-Society, 3,531 rendered checks /441 frames.
+The integration base is `951af1206b70b69f204370cc2a6fa2ec649546c0`; these are
+the actual XML counts, not an assumed local-test count. Both Ki and Nen E-rank,
+level-1 NPCs earn all five milestones through Transcendent with native fatigue,
+cadence, actual useful outcomes and save/identity/rank/level checks. Their
+aptitude100 is initial fixture setup; neither earned stage is seeded. Both NPC
+generators are omitted without Society; all twelve player journeys pass both
+reports. Both archives are checksum-verified. Current player Gyo/grapple/thread
+frames are source/hash-linked; NPC journey proof is native server evidence,
+not a new family-specific NPC visual claim. Later Adhesive Venom work and all
+remaining full-family/Transcendence/Authority acceptance are outside this cohort.

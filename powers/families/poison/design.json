@@ -24,7 +24,9 @@
         "name": "Adhesive Venom",
         "mastery": "advanced",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_verification_pending",
+        "runtime_id": "poison_adhesive_venom",
+        "mechanics": "One bounded ballistic delivery and one source-owned floor bond. Actual footing, size/resistance and prior control are checked at contact. Water, jumping, cover, separation, or lease loss removes only this source. A protected body intercepts delivery safely. General native reaction/interception integration remains a lead dependency. Native cleansing/dispel integration remains pending under shared PHY-004: PowerTargets.cleanse currently leaves generic native roots/tethers intact."
       },
       {
         "name": "Corrosive Spit",
@@ -66,7 +68,8 @@
     "registered_ids": [
       "poison_1",
       "poison_2",
-      "poison_authority"
+      "poison_authority",
+      "poison_adhesive_venom"
     ],
     "authority_eligible": false,
     "fusion_paths": [],

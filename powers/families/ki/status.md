@@ -213,3 +213,20 @@ lead's exact confirmed-hit/controller/image fixes. They show real native sword
 contact and source-aligned control geometry on actual player models; they do
 not certify a new family-specific NPC visual or crowded workload. Whole-family
 acceptance and the remaining shared contracts stay pending.
+
+## Verified Ki and Nen NPC cohort at 03010e7
+
+Authored `03010e7676f980b716793c8039e326df8aff8b8c` / exact hosted combined
+`57809cc62f12121a2f73be6bfaa4ac49022706a6` passes every
+[gate](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46731388599):
+200 JVM, 466 full native, 264 absent-Society, 3,531 rendered checks /441 frames.
+The integration base is `951af1206b70b69f204370cc2a6fa2ec649546c0`; these are
+the actual XML counts, not an assumed local-test count. Both Ki and Nen E-rank,
+level-1 NPCs earn all five milestones through Transcendent with native fatigue,
+cadence, actual useful outcomes and save/identity/rank/level checks. Their
+aptitude100 is initial fixture setup; neither earned stage is seeded. Both NPC
+generators are omitted without Society; all twelve player journeys pass both
+reports. Both archives are checksum-verified. Current player Gyo/grapple/thread
+frames are source/hash-linked; NPC journey proof is native server evidence,
+not a new family-specific NPC visual claim. Later Adhesive Venom work and all
+remaining full-family/Transcendence/Authority acceptance are outside this cohort.

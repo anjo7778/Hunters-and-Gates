@@ -92,6 +92,11 @@
           "reference": "test-results/physical-energy/rendered-99d630a/probe_super_strength_ground_grapple_close.png",
           "source_commit": "99d630ad5e10dc104a201d9156ec0a3aac364ab5",
           "sha256": "36a802e9cdcd0a03c6cefa737b35a7a2eed19450bba8cd9a00a499b7f8c58056"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-57809cc/probe_super_strength_ground_grapple_close.png",
+          "source_commit": "57809cc62f12121a2f73be6bfaa4ac49022706a6",
+          "sha256": "71f08f93eb9354f0eff00104150d2635a2a237f96e343b50e3de67bf568e3cd0"
         }
       ]
     },

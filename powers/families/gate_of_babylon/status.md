@@ -62,7 +62,12 @@ Local candidate checks on 2026-12-01:
   verifier passing. Human inspection of the real treasury frames found rear
   aperture visibility and additive shutter washout defects. The next renderer
   revision uses cached-circle, two-sided opaque bronze/gold apertures and
-  shutters; a fresh rendered run is required before accepting that revision.
+  shutters. A fresh actual client on implementation commit
+  `abd38a9098901afcf325e70985eee7614f77615c` again passed 3,440 checks / 430
+  captures and the independent verifier for all 287 skills. The corrected
+  32-portal wall, vault and 64-portal overhead captures were visually inspected;
+  their gold apertures now remain visible from the rear camera angle. This
+  closes those two component defects, not the pending full-family acceptance.
 
 All local runtime dependencies, test worlds, logs and screenshots are isolated
 ignored outputs of this worktree. Generated global JSON/provider indexes are

@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = (1003429, 1673957, 1679201, 1686831)
 MAX_RECIPE_BYTES = 128_000
 MAX_SIGNATURE_CLASSES = 20
-MAX_REPORTED_RECIPES = 120
+MAX_REPORTED_RECIPES = 400
+MAX_EXTRA_SIGNATURE_CLASSES = 40
 CLASS_PATTERNS = (
     "DungeonMobLevelAdapter", "DungeonInstanceManager", "DungeonInstance",
     "DungeonManager", "DungeonInstanceSavedData", "GateInstance",
@@ -49,6 +50,73 @@ def names_for(value) -> list[str]:
     walk(value)
     return sorted(result)
 
+# Exact runtime classes selected from the first hash-pinned audit, not guessed hooks.
+NATIVE_DETAIL_PREFIXES = {
+    1003429: (
+        "net.solocraft.dungeon.runtime.DungeonRuntimeGenerator",
+        "net.solocraft.dungeon.runtime.DungeonInstanceSavedData",
+        "net.solocraft.dungeon.runtime.DungeonMobLevelAdapter",
+        "net.solocraft.dungeon.runtime.DungeonEncounterRuntime",
+        "net.solocraft.dungeon.runtime.DungeonSiteAllocator",
+        "net.solocraft.dungeon.runtime.DungeonTemplatePlacer",
+        "net.solocraft.dungeon.runtime.DungeonShellBuilder",
+        "net.solocraft.dungeon.runtime.layout.DungeonLayoutPlan",
+        "net.solocraft.dungeon.runtime.layout.DungeonRoomGeometry",
+        "net.solocraft.dungeon.data.DungeonDefinition",
+        "net.solocraft.dungeon.data.DungeonRoomDefinition",
+        "net.solocraft.dungeon.DatapackDungeonGateHandler",
+    ),
+    1673957: (
+        "net.slrforge.block.entity.ForgeTileEntity",
+        "net.slrforge.block.entity.AbstractStationTileEntity",
+        "net.slrforge.world.inventory.AbstractStationMenu",
+        "net.slrforge.init.SlrForgeModItems",
+        "net.slrforge.data.MaterialDropChances",
+        "net.slrforge.procedures.MonsterMaterialDropProcedure",
+    ),
+}
+
+def detailed_classes(members, project):
+    """Include existing nested records and lifecycle enums; no arbitrary class execution."""
+    classes = set()
+    for member in members:
+        if not re.fullmatch(r"[a-zA-Z0-9_/$]+\.class", member):
+            continue
+        name = member[:-6].replace("/", ".")
+        # Omit compiler-generated anonymous classes.
+        if any(not part or part[0].isdigit() for part in name.split("$")[1:]):
+            continue
+        if any(name == p or name.startswith(p + "$") for p in NATIVE_DETAIL_PREFIXES.get(project, ())):
+            classes.add(name)
+    prefixes = NATIVE_DETAIL_PREFIXES.get(project, ())
+    # Prioritize all selected top-level classes, then the nested API records.
+    return sorted(classes, key=lambda name: (
+        "$" in name, next(i for i,p in enumerate(prefixes) if name==p or name.startswith(p+"$")), name
+    ))[:MAX_EXTRA_SIGNATURE_CLASSES]
+
+def summarize_shape(value, depth=0):
+    """Record codec shapes without reproducing native recipe content."""
+    if depth > 5:
+        return "nested"
+    if isinstance(value, dict):
+        return {k: summarize_shape(v, depth+1) for k,v in sorted(value.items())}
+    if isinstance(value, list):
+        types = []
+        for item in value[:16]:
+            shape = summarize_shape(item, depth+1)
+            if shape not in types:
+                types.append(shape)
+        return {"kind": "array", "length": len(value), "element_shapes": types}
+    if type(value) is bool:
+        return "boolean"
+    if type(value) is int:
+        return "integer"
+    if isinstance(value, float):
+        return "number"
+    if isinstance(value, str):
+        return "resource_id" if re.fullmatch(r"[#]?[a-z0-9_.-]+:[a-z0-9_./-]+", value) else "string"
+    return "null"
+
 def inspect(path: Path, pin: dict) -> dict:
     verify_pin(path, pin)
     with zipfile.ZipFile(path) as jar:
@@ -59,6 +127,8 @@ def inspect(path: Path, pin: dict) -> dict:
         mods = tomllib.loads(jar.read(meta).decode("utf-8")).get("mods", []) if meta else []
         recipes = []
         recipe_types = {}
+        recipe_shapes = {}
+        all_recipe_resource_ids = set()
         candidate_classes = []
         classes = []
         for name in sorted(members):
@@ -74,8 +144,16 @@ def inspect(path: Path, pin: dict) -> dict:
                 recipe_types[kind] = recipe_types.get(kind, 0) + 1
                 if pin["projectID"] == 1673957:
                     fields = {k: v for k, v in recipe.items() if k not in ("type", "group", "category", "show_notification")}
-                    recipes.append({"resource": name, "type": kind, "resource_ids": names_for(fields),
+                    resource_ids = names_for(fields)
+                    all_recipe_resource_ids.update(resource_ids)
+                    recipes.append({"resource": name, "type": kind, "resource_ids": resource_ids,
                                     "fields": sorted(fields)})
+                    shape = summarize_shape(fields)
+                    samples = recipe_shapes.setdefault(kind, [])
+                    numeric = {key: fields[key] for key in ("tier", "mana", "time")
+                               if type(fields.get(key)) is int}
+                    if len(samples) < 6 and not any(x["shape"] == shape and x["numeric"] == numeric for x in samples):
+                        samples.append({"resource": name, "shape": shape, "numeric": numeric})
             if name.endswith(".class") and "$" not in name and re.fullmatch(r"[a-zA-Z0-9_/$]+\.class", name):
                 qualified = name[:-6].replace("/", ".")
                 simple = qualified.rsplit(".", 1)[-1]
@@ -85,14 +163,16 @@ def inspect(path: Path, pin: dict) -> dict:
                     classes.append(qualified)
                 elif re.search(r"instance|dungeon|gate|storage|mining|spawn", simple, re.I):
                     classes.append(qualified)
+        extra_classes = detailed_classes(members, pin["projectID"])
         classes = sorted(set(classes))
         candidate_classes = sorted(set(candidate_classes), key=lambda c: (
             next((i for i, name in enumerate(CLASS_PATTERNS) if name.lower() in c.rsplit(".",1)[-1].lower()), 999), c))
         if pin["projectID"] == 1673957:
             candidate_classes += [c for c in classes if c not in candidate_classes and re.search(r"recipe|blockentity|registry", c, re.I)]
     signatures = {}
-    for cls in candidate_classes[:MAX_SIGNATURE_CLASSES]:
-        proc = subprocess.run(["javap", "-public", "-s", "-classpath", str(path), cls],
+    primary = candidate_classes[:MAX_SIGNATURE_CLASSES]
+    for cls in dict.fromkeys(primary + extra_classes):
+        proc = subprocess.run(["javap", "-public", "-s", "-constants", "-classpath", str(path), cls],
                               capture_output=True, text=True, timeout=15)
         if proc.returncode:
             signatures[cls] = {"available": False}
@@ -102,6 +182,9 @@ def inspect(path: Path, pin: dict) -> dict:
             "mods": [{"mod_id": m.get("modId"), "version": m.get("version")} for m in mods],
             "recipe_types": recipe_types, "forgeworks_recipe_count": len(recipes),
             "forgeworks_recipes": recipes[:MAX_REPORTED_RECIPES],
+            "forgeworks_recipe_shapes": recipe_shapes,
+            "forgeworks_recipe_resource_ids": sorted(all_recipe_resource_ids)[:2000],
+            "detailed_lifecycle_classes": extra_classes,
             "forgeworks_recipe_list_truncated": len(recipes) > MAX_REPORTED_RECIPES,
             "relevant_class_count": len(classes), "relevant_classes": classes[:250],
             "public_api_candidates": signatures}

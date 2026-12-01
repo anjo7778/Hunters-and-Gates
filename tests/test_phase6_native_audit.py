@@ -27,3 +27,20 @@ class Phase6NativeAuditTests(unittest.TestCase):
             self.assertEqual(result["public_api_candidates"], {})
             with self.assertRaisesRegex(ValueError, "hash mismatch"):
                 audit.inspect(p, {**pin, "sha256": "0" * 64})
+
+    def test_lifecycle_classes_and_codec_shapes(self):
+        classes = [
+            "net/solocraft/dungeon/runtime/DungeonInstanceSavedData.class",
+            "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.class",
+            "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$1.class",
+            "net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.class",
+            "net/solocraft/dungeon/runtime/Unrelated.class",
+        ]
+        found = audit.detailed_classes(classes, 1003429)
+        self.assertEqual(len(found), 3)
+        self.assertIn("net.solocraft.dungeon.runtime.DungeonInstanceSavedData$Instance", found)
+        self.assertNotIn("net.solocraft.dungeon.runtime.DungeonInstanceSavedData$1", found)
+        shape = audit.summarize_shape({"ingredients": [{"item": "fixture:raw"}], "tier": 2})
+        self.assertEqual(shape["ingredients"]["length"], 1)
+        self.assertEqual(shape["ingredients"]["element_shapes"], [{"item": "resource_id"}])
+        self.assertEqual(shape["tier"], "integer")

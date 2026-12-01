@@ -154,6 +154,8 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result["screenshots"][name].update({"screen": "huntersgates_settings", "page": page,
                 "creation": name == "settings_creation", "construct_kind": -2,
                 "result_status": "draft_applied" if name == "settings_creation" else "conflict" if name == "settings_conflict" else "loaded"})
+        self.result["screenshots"]["settings_mastery_wide"].update({
+            "desktop_inspector": True, "dense_rows": True, "gui_width": 960, "gui_height": 540})
         for name, page in client.COUNTRY_PAGES.items():
             self.result["screenshots"][name].update({"screen": "huntersgates_countries", "page": page,
                 "creation": name == "countries_creation", "construct_kind": -2,

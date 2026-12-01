@@ -8,6 +8,7 @@ import com.huntersandgates.client.settings.PowerSettingsScreen;
 import com.huntersandgates.client.settings.CountryClient;
 import com.huntersandgates.client.settings.CountryScreen;
 import com.huntersandgates.client.settings.SocietyScreen;
+import com.huntersandgates.client.settings.HunterTabletScreen;
 import com.huntersandgates.society.network.SocietyView;
 import com.huntersandgates.country.CountryConfig;
 import com.huntersandgates.country.CountryModel;
@@ -466,6 +467,15 @@ public final class RenderedClientSmoke {
             action("observe synchronized public native nameplates", NativePresentationClientProbe::observeClientNames);
             screenshot("native_registered_nameplates", -1);
             serverAction("open actual native tablet for public roster", NativePresentationClientProbe::openTablet);
+            waitFor("actual native tablet opens redesigned home", () -> mc.screen instanceof HunterTabletScreen);
+            screenCapture("hunter_tablet_home");
+            action("resize tablet to wide layout", () -> {
+                mc.options.guiScale().set(1); mc.resizeDisplay();
+                check(mc.screen instanceof HunterTabletScreen tablet && tablet.hasDesktopApps(), "Tablet desktop layout did not open");
+            });
+            screenCapture("hunter_tablet_home_wide");
+            action("restore ordinary tablet GUI scale", () -> { mc.options.guiScale().set(2); mc.resizeDisplay(); });
+            action("open native Hunter Hub from tablet app", () -> clickWidget("Native Hunter Hub"));
             waitFor("actual native tablet viewer opens", this::isNativeHubScreen);
             action("request authorized native guild roster payload", NativePresentationClientProbe::requestRoster);
             waitFor("native guild roster receives four registered ranks", NativePresentationClientProbe::rosterReady);
@@ -630,6 +640,12 @@ public final class RenderedClientSmoke {
         serverAction("prepare funded society UI fixture", NativeSocietyServicesClientProbe::prepare);
         openSocietyPlan("initial");
         screenCapture("society_overview");
+        action("resize Society to desktop layout", () -> {
+            mc.options.guiScale().set(1); mc.resizeDisplay();
+            check(societyScreen().hasDesktopSidebar(), "Society desktop layout missing");
+        });
+        screenCapture("society_overview_wide");
+        action("restore ordinary Society scale", () -> { mc.options.guiScale().set(2); mc.resizeDisplay(); });
         for (var page : List.of(SocietyView.Page.HUNTERS, SocietyView.Page.ACADEMY)) {
             societyPage(page); screenCapture("society_" + page.name().toLowerCase(java.util.Locale.ROOT));
         }
@@ -908,6 +924,16 @@ public final class RenderedClientSmoke {
         waitFor("country records receive authenticated snapshot", () -> mc.screen instanceof CountryScreen screen
                 && !screen.pending() && screen.resultStatus().equals("loaded") && screen.snapshot().healthy());
         screenCapture("countries_overview");
+        action("resize Countries to desktop layout", () -> {
+            mc.options.guiScale().set(1); mc.resizeDisplay();
+            check(countryScreen().hasDesktopDirectory(), "Country desktop directory missing");
+            var search=editWidget("Search countries");
+            search.setValue("no-country-matches-this-search");
+            search.setValue("");
+            check(countryScreen().pageIndex()==0, "Directory search changed country page");
+        });
+        screenCapture("countries_overview_wide");
+        action("restore ordinary country scale", () -> { mc.options.guiScale().set(2); mc.resizeDisplay(); });
         action("page national overview through native control", () -> clickRightmostWidget(">"));
         action("verify paged overview retains authoritative countries", () -> {
             check(countryScreen().pageIndex() == 1 && countryScreen().snapshot().countries().size() == 7,
@@ -1545,7 +1571,7 @@ public final class RenderedClientSmoke {
         if (finished || captureName == null) return;
         if (guiCapture) {
             if (!(mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
-                    || isNativeHubScreen()) || renderedFrames < captureAfterFrames) return;
+                    || mc.screen instanceof HunterTabletScreen || isNativeHubScreen()) || renderedFrames < captureAfterFrames) return;
         } else if (mc.level == null || mc.screen != null || worldFrames < captureAfterFrames) return;
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
         if (captureKind >= 0 && !captureViewApplied) return;
@@ -1642,6 +1668,9 @@ public final class RenderedClientSmoke {
                         capture.put("page_index", screen.pageIndex());
                         capture.put("creation", screen.isCreationDraft());
                         capture.put("result_status", screen.resultStatus());
+                        capture.put("desktop_directory", screen.hasDesktopDirectory());
+                        capture.put("gui_width", screen.width);
+                        capture.put("gui_height", screen.height);
                         if (name.equals("countries_registered_rankings")) {
                             capture.put("country_id", screen.selectedCountryId());
                             capture.put("displayed_registered_rank", "X");
@@ -1652,6 +1681,15 @@ public final class RenderedClientSmoke {
                         capture.put("result_status", screen.snapshot().status());
                         capture.put("owner_authorized", screen.snapshot().canEdit());
                         capture.put("rows", screen.snapshot().rows().size());
+                        capture.put("desktop_sidebar", screen.hasDesktopSidebar());
+                        capture.put("gui_width", screen.width);
+                        capture.put("gui_height", screen.height);
+                    } else if (mc.screen instanceof HunterTabletScreen tablet) {
+                        capture.put("screen", "huntersgates_tablet");
+                        capture.put("page", "HOME");
+                        capture.put("desktop_apps", tablet.hasDesktopApps());
+                        capture.put("gui_width", tablet.width);
+                        capture.put("gui_height", tablet.height);
                     } else {
                         capture.put("screen", "hunter_society_hub");
                         capture.put("page", "hunters");

@@ -80,3 +80,13 @@ All other captures retain the original 33-color minimum. The test records
 seven actual SLS resolver returns, a real donor skill and unchanged unknown
 fallback, then renders the returned standalone textures. Full interactive
 SLS window/HUD opening and human visual acceptance remain separate tests.
+
+### Packaging boundary
+
+The first native adapter candidate passed Java compilation and GameTests but
+its production archive was rejected because the release allowlist did not yet
+recognize the new client-only Mixin config. The packager now accepts only the
+exact reviewed filename, structure and optional client Mixin class together
+with its sole matching NeoForge declaration. Additional mixins, plugins,
+server hooks, duplicate keys, unexpected root files, and incomplete declarations
+remain rejected. Legacy published JARs without the adapter remain valid.

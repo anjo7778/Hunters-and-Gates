@@ -175,6 +175,32 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(name=name), self.assertRaises(release.ReleaseError):
                 release.inspect_jar(make_jar({name: CLASS}), VERSION)
 
+    def test_only_reviewed_optional_client_mixin_configuration_is_permitted(self):
+        metadata=METADATA+'\n[[mixins]]\nconfig="'+release.SLS_MIXIN_CONFIG+'"\n'
+        config=deepcopy(release.SLS_MIXIN_DEFINITION)
+        files={release.SLS_MIXIN_CONFIG:json.dumps(config),release.SLS_MIXIN_CLASS:CLASS}
+        release.inspect_jar(make_jar(files,metadata),VERSION)
+        for bad in (dict(config,required=True),
+                    dict(config,mixins=["server.OtherMixin"]),
+                    dict(config,client=["client.OtherMixin"]),
+                    dict(config,plugin="unexpected.Plugin"),
+                    dict(config,injectors={"defaultRequire":True}),
+                    dict(config,injectors={"defaultRequire":0.0})):
+            with self.subTest(config=bad),self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar(dict(files,**{release.SLS_MIXIN_CONFIG:json.dumps(bad)}),metadata),VERSION)
+        for incomplete,descriptor in (
+                ({release.SLS_MIXIN_CONFIG:files[release.SLS_MIXIN_CONFIG]},metadata),
+                ({release.SLS_MIXIN_CLASS:CLASS},metadata),
+                (files,METADATA),
+                ({},metadata),
+                (dict(files,**{"unexpected.mixins.json":"{}"}),metadata),
+                (files,metadata+'\n[[mixins]]\nconfig="unexpected.mixins.json"\n')):
+            with self.subTest(files=incomplete,metadata=descriptor),self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar(incomplete,descriptor),VERSION)
+        duplicate=json.dumps(config).replace('"required": false','"required": true, "required": false')
+        with self.assertRaises(release.ReleaseError):
+            release.inspect_jar(make_jar(dict(files,**{release.SLS_MIXIN_CONFIG:duplicate}),metadata),VERSION)
+
     def test_archive_rejects_wrong_version_mod_dependency_and_bytecode(self):
         for metadata in (METADATA.replace(VERSION, "9.9.9"),
                          METADATA.replace('modId="huntersgates"', 'modId="foreign"', 1),

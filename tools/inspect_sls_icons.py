@@ -41,8 +41,7 @@ def inspect(root=ROOT):
             or ("skill" in n.lower() and (b"icon" in z.read(n).lower() or b"ResourceLocation" in z.read(n))))]
     print("Selected resolver inspection classes:", classes[:32])
     if not classes:
-        print("No matching SLS resolver class yet; native integration remains unresolved.")
-        return 0
+        raise ValueError("Pinned SLS resolver class missing")
     classes=classes[:32]
     found_resolver=False
     callers=set()

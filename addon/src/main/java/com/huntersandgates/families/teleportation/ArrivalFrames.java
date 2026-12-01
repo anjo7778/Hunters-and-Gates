@@ -21,6 +21,7 @@ public final class ArrivalFrames extends LeasedFamilyController {
     private record Admission(PowerEngine.StepLease lease,int index) {}
     private Admission admission;
     private int arrivals,lastArrival=-100;
+    private float bodyWidth=.6f,bodyHeight=1.8f;
     private String arrivalSource="";
     public ArrivalFrames(EntityType<? extends ArrivalFrames> type,Level level) { super(type,level); }
     @Override protected void defineFamilyData(SynchedEntityData.Builder builder) { builder.define(FRAME,new CompoundTag()); }
@@ -36,15 +37,19 @@ public final class ArrivalFrames extends LeasedFamilyController {
             if(!safe(execution,candidate)) return false;
             frames.add(new ArrivalBook.Pose(candidate.x,candidate.y,candidate.z,actor.getYRot(),actor.getXRot()));
         }
-        book=new ArrivalBook(frames); setPos(actor.position()); publish(); return true;
+        book=new ArrivalBook(frames); bodyWidth=actor.getBbWidth(); bodyHeight=actor.getBbHeight(); setPos(actor.position()); publish(); return true;
     }
     @Override protected void serverTick(FamilyExecution execution,int age) {
         for(int i=0;i<book.frames().size();i++) if(book.available(i)&&!safe(execution,point(book.frames().get(i)))) book.invalidate(i);
+        if(Float.isFinite(execution.actor().getBbWidth())&&Float.isFinite(execution.actor().getBbHeight())
+                &&execution.actor().getBbWidth()>0&&execution.actor().getBbWidth()<=8&&execution.actor().getBbHeight()>0&&execution.actor().getBbHeight()<=8) {
+            bodyWidth=execution.actor().getBbWidth(); bodyHeight=execution.actor().getBbHeight();
+        }
         if(age%2==0) publish();
     }
     private boolean admissible(FamilyExecution execution) {
         var actor=execution.actor(); return !isRemoved()&&execution.valid()&&!PowerOperations.externalMotionBlocked(actor)
-                && !actor.noPhysics&&!actor.isPassenger()&&!actor.isVehicle()&&finite(actor.position());
+                && !actor.noPhysics&&!actor.isPassenger()&&!actor.isVehicle()&&finite(actor.position())&&validFacing(actor);
     }
     private boolean safe(FamilyExecution execution,Vec3 feet) {
         if(!admissible(execution)||!finite(feet)) return false;
@@ -63,7 +68,7 @@ public final class ArrivalFrames extends LeasedFamilyController {
         return execution.level().getEntitiesOfClass(LivingEntity.class,body.inflate(.05),other->other!=actor&&other.isAlive()&&other.getBoundingBox().intersects(body.inflate(.05))).isEmpty();
     }
     public int candidate(LivingEntity actor,boolean originOnly) {
-        if(isRemoved()||book==null||!leaseValid()||!ownedBy(actor)) return -1;
+        if(isRemoved()||book==null||!leaseValid()||!ownedBy(actor)||!validFacing(actor)) return -1;
         int index=originOnly?book.available(0)&&book.frames().getFirst().distanceSquared(pose(actor))>=4?0:-1:book.next(pose(actor));
         return index;
     }
@@ -96,12 +101,14 @@ public final class ArrivalFrames extends LeasedFamilyController {
      * It cannot authorize a fresh action or reselect a later pose. */
     public Vec3 inFlightDestination(LivingEntity actor,PowerCatalog.Step step) {
         if(isRemoved()||!ownedBy(actor)||!leaseValid()||admission==null||admission.lease().step()!=step
-                ||!admission.lease().valid(actor)||!PowerEngine.currentAbility(actor).equals(admission.lease().abilityId())) return null;
+                ||!admission.lease().valid(actor)||!admission.lease().abilityId().equals(PowerEngine.currentAbility(actor))) return null;
         return point(book.frames().get(admission.index()));
     }
     public int arrivals() { return arrivals; }
     public String arrivalSource() { return entityData.get(FRAME).getString("arrival_source"); }
     public boolean arrivalActive() { return entityData.get(FRAME).getBoolean("arrival_active"); }
+    public float bodyWidth() { float value=entityData.get(FRAME).getFloat("width"); return Float.isFinite(value)&&value>0&&value<=8?value:.6f; }
+    public float bodyHeight() { float value=entityData.get(FRAME).getFloat("height"); return Float.isFinite(value)&&value>0&&value<=8?value:1.8f; }
     public List<Frame> frames() {
         int[] data=entityData.get(FRAME).getIntArray("poses"); if(data.length<6||data.length>18||data.length%6!=0) return List.of();
         var result=new ArrayList<Frame>(3);
@@ -119,7 +126,9 @@ public final class ArrivalFrames extends LeasedFamilyController {
             data[at+3]=Math.round(frame.yaw()*100); data[at+4]=Math.round(frame.pitch()*100); data[at+5]=book.available(i)?0:book.consumed(i)?confirmed.contains(i)?1:3:2;
         }
         var frame=new CompoundTag(); frame.putIntArray("poses",data); frame.putString("arrival_source",arrivalSource);
+        frame.putFloat("width",bodyWidth); frame.putFloat("height",bodyHeight);
         frame.putBoolean("arrival_active",!arrivalSource.isEmpty()&&controllerAge()-lastArrival<=18); entityData.set(FRAME,frame);
     }
     private static boolean finite(Vec3 value) { return Double.isFinite(value.x)&&Double.isFinite(value.y)&&Double.isFinite(value.z); }
+    private static boolean validFacing(LivingEntity actor) { return Float.isFinite(actor.getYRot())&&Float.isFinite(actor.getXRot())&&Math.abs(actor.getXRot())<=90; }
 }

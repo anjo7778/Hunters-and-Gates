@@ -83,4 +83,19 @@ public final class TimeWindowGameTests {
             PowerCombat.clear(f.player); target.discard(); h.succeed();
         }});
     }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=235)
+    public static void breakingTheClockClosesItsOwnStasisLeaseAndEveryPendingMoment(GameTestHelper h) {
+        var f=prepare(h); var target=FamilyTestFixture.enemy(h); ((Mob)target).setNoAi(false);
+        var field=cast(h,f,"time_temporal_sovereignty"); float health=target.getHealth(); double paid=HunterMana.current(f.player);
+        h.runAfterDelay(25,()-> {
+            h.assertTrue(field.controls()==1&&((Mob)target).isNoAi(),"The live clock admitted actual native stasis before source revocation"); field.discard();
+        });
+        h.runAfterDelay(28,()->h.assertTrue(field.isRemoved()&&!field.leaseValid()&&!((Mob)target).isNoAi()
+                &&!com.huntersandgates.platform.PowerOperations.controlled(target,"stasis")&&HunterMana.current(f.player)==paid,
+                "Closing only this controller invalidates its narrowed native lease, restores owned AI and keeps its original cost"));
+        h.runAfterDelay(195,()-> { try(f) {
+            h.assertTrue(field.resolved()==1&&field.hits()==0&&target.getHealth()==health,"No pending moment or delayed strike can execute after the clock source closes");
+            PowerCombat.clear(f.player); target.discard(); h.succeed();
+        }});
+    }
 }

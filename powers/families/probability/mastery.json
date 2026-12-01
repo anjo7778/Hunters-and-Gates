@@ -4,8 +4,8 @@
   "challenges": [
     {
       "id": "probability_intermediate",
-      "name": "Survive Genuine Risk",
-      "objective": "Use Hunter Fortune Ward for 3 confirmed useful outcomes across at least 2 distinct targets and 1 separate encounters.",
+      "name": "Fortune Ward Under Pressure",
+      "objective": "Confirm actual prevented native damage with Fortune Ward. Earn 3 useful outcomes across 2 targets and 1 encounters.",
       "unlocks": "intermediate",
       "kinds": [
         "guard"
@@ -23,8 +23,8 @@
     },
     {
       "id": "probability_advanced",
-      "name": "Measured Misfortune",
-      "objective": "Use Hunter Misfortune Field for 4 confirmed useful outcomes across at least 3 distinct targets and 2 separate encounters.",
+      "name": "Admitted Misfortune",
+      "objective": "Inflict actual native Misfortune Field damage on separate opponents. Earn 4 useful outcomes across 3 targets and 2 encounters.",
       "unlocks": "advanced",
       "kinds": [
         "domain"
@@ -42,14 +42,14 @@
     },
     {
       "id": "probability_expert",
-      "name": "Under Pressure",
-      "objective": "Use Hunter Fortune Ward for 6 confirmed useful outcomes across at least 3 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "name": "Contested Risk Reading",
+      "objective": "Confirm useful native threat markers under hostile pressure. Earn 6 useful outcomes across 3 targets and 3 encounters.",
       "unlocks": "expert",
       "kinds": [
-        "guard"
+        "control"
       ],
       "abilities": [
-        "probability_1"
+        "probability_risk_reading"
       ],
       "outcomes": 6,
       "targets": 3,
@@ -63,14 +63,14 @@
     },
     {
       "id": "probability_master",
-      "name": "Fortune and Consequence",
-      "objective": "Use Hunter Misfortune Field for 8 confirmed useful outcomes across at least 4 distinct targets and 4 separate encounters. Alternate this technique with a different owned technique in the same family.",
+      "name": "Read and Commit",
+      "objective": "Follow a useful Risk Reading with an actual Declared Outcome hit in the combination window; failed draws grant nothing. Earn 8 useful outcomes across 4 targets and 4 encounters.",
       "unlocks": "master",
       "kinds": [
-        "domain"
+        "hit"
       ],
       "abilities": [
-        "probability_2"
+        "probability_declared_outcome"
       ],
       "outcomes": 8,
       "targets": 4,
@@ -84,14 +84,14 @@
     },
     {
       "id": "probability_transcendent",
-      "name": "Causal Accounting",
-      "objective": "Use Hunter Fortune Ward for 12 confirmed useful outcomes across at least 5 distinct targets and 5 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "name": "Possibility Conservation",
+      "objective": "Confirm actual Field of Possibilities hits under hostile pressure without reopening any settled target. Earn 12 useful outcomes across 5 targets and 5 encounters.",
       "unlocks": "transcendent",
       "kinds": [
-        "guard"
+        "hit"
       ],
       "abilities": [
-        "probability_1"
+        "probability_field_of_possibilities"
       ],
       "outcomes": 12,
       "targets": 5,

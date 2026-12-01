@@ -55,12 +55,6 @@
         "mastery": "transcendent",
         "role": "passive",
         "status": "prototype_source_native_and_rendered_acceptance_pending"
-      },
-      {
-        "name": "Return Step",
-        "mastery": "advanced",
-        "role": "movement",
-        "status": "prototype_source_native_and_rendered_acceptance_pending"
       }
     ],
     "weaknesses_and_limits": "Anchor limits, unloaded areas, hostile seals and blocked destinations prevent universal escape; no forced ally teleport or dimension bypass.",
@@ -76,7 +70,6 @@
       "teleportation_safe_anchor",
       "teleportation_blink_guard",
       "teleportation_linked_blink",
-      "teleportation_return_step",
       "teleportation_displaced_strike",
       "teleportation_instant_circuit",
       "teleportation_perfect_arrival"

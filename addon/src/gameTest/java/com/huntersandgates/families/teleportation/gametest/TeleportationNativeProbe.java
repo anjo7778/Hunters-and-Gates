@@ -18,21 +18,20 @@ public final class TeleportationNativeProbe implements FamilyGameTestProbe {
             ||ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.CONTROL&&s.text("mode","").equals("blink_strike"))); }
     @Override public List<Prerequisite> prerequisites(PowerCatalog.Ability ability) {
         if(!ability.steps().getFirst().text("handler","").equals("teleportation:arrive")) return List.of();
-        return List.of(new Prerequisite(ability.id().equals("teleportation_return_step")?"teleportation_safe_anchor":"teleportation_instant_circuit",30));
+        return List.of(new Prerequisite("teleportation_instant_circuit",30));
     }
     @Override public void beforePreparation(Context c) {
         for(int x=4;x<=25;x++) for(int z=4;z<=13;z++) {
             c.helper().setBlock(new BlockPos(x,1,z),Blocks.STONE);
             for(int y=2;y<=5;y++) c.helper().setBlock(new BlockPos(x,y,z),Blocks.AIR);
         }
-        place(c,c.actor(),8.5); place(c,c.target(),!extension(c.ability())?28.5:c.ability().id().equals("teleportation_return_step")?2.5:20.5);
+        place(c,c.actor(),8.5); place(c,c.target(),!extension(c.ability())?28.5:20.5);
         c.actor().setYRot(-90); c.actor().setXRot(0); c.actor().setYHeadRot(-90);
     }
     @Override public void beforeCast(Context c) {
         if(!extension(c.ability())) { place(c,c.actor(),8.5); place(c,c.target(),20.5); return; }
         if(c.ability().steps().getFirst().text("handler","").equals("teleportation:arrive")) {
-            boolean returning=c.ability().id().equals("teleportation_return_step");
-            place(c,c.actor(),returning?14.5:8.5); place(c,c.target(),returning?2.5:20.5);
+            place(c,c.actor(),8.5); place(c,c.target(),20.5);
         }
     }
     private void place(Context c,LivingEntity entity,double x) {

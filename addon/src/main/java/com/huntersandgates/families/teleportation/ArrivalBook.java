@@ -8,6 +8,7 @@ public final class ArrivalBook {
         public Pose {
             if(!Double.isFinite(x)||!Double.isFinite(y)||!Double.isFinite(z)||!Float.isFinite(yaw)||!Float.isFinite(pitch)||Math.abs(pitch)>90)
                 throw new IllegalArgumentException("Non-finite arrival pose");
+            yaw=(float)Math.IEEEremainder(yaw,360);
         }
         public double distanceSquared(Pose other) { return Math.pow(x-other.x,2)+Math.pow(y-other.y,2)+Math.pow(z-other.z,2); }
     }

@@ -27,3 +27,13 @@ Saved yaw/pitch are guidance only; actual server+client facing restoration await
 The current implementation tree passes 222 JVM, 454 full native and 254 absent-Society native cases, with no XML failures/errors and both native processes exiting 0. Its new rendered verification remains pending. Tests use actual native paid player/NPC actions, supported world positions and live native intent. No actor AI/gravity/collision flags are changed by the family controllers.
 
 Actual managed-NPC arrival admission uses a transient exact signed lease/slot only around its canonical teleport call, cleared in finally. Slots are consumed before transport callbacks, nested arrival is denied, current native intent is rechecked and a selected invalid pose cannot fall through to another pose. Native cases prove three separately paid arrivals without resource/deadline reset, spent-slot denial after real cooldown expiry, fresh head obstruction/protected-body rejection, hazardous setup, cancellation and missing-preparation denial. Saved facing remains guidance only.
+
+## Return selector consolidation
+
+The unpublished extra Return Step button is removed: Linked Blink already returns from a single Safe Anchor and completes a finite two/three-pose circuit. Its NPC-specific preparation produced repeated tactical-readiness fixture failures and was not promoted as accepted. The catalogue Return Counter remains explicitly pending confirmed defensive-event support; no registered capability, native intent rule or required test was weakened to label that counter complete. Six new position-only techniques remain.
+
+## Narrowed-source API compatibility checkpoint
+
+Using exact lead API `dbf6e1c9dc45f8b7da6e7c64f02e26e927f88630`, the current implementation tree passes all four source-set compilations, 222 JVM, 473 full native and 273 absent-Society native cases (zero failures/errors, both processes exit 0). Sorted path/byte source fingerprint: `75512c6147e4fbb66bc534691c823d98ad4da0b43caf2932c81b479546f2df6b`. The updated 315-skill actual client remains pending; the 364220e/3683-check historical rendered receipt is separate.
+
+A dedicated native case proves Safe Anchor→ordinary six-block body movement→separately paid Linked Blink return to the exact original supported position, preserving the capability after consolidating the unpublished duplicate selector. Current body width/height are synced for volume guides and finite yaw is normalized before compact metadata; actual facing restoration remains pending the shared atomic transport API.

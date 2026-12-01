@@ -22,6 +22,8 @@ class ArrivalBookTest {
         assertEquals(-1,three.next(at(0)),"An invalid selected frame cannot silently redirect to another unused pose");
     }
     @Test void malformedAndUnboundedPosesCannotCreateAnArrivalAllocation() {
+        var normalized=new ArrivalBook.Pose(0,64,0,Float.MAX_VALUE,0);
+        assertTrue(Float.isFinite(normalized.yaw())&&Math.abs(normalized.yaw())<=180,"Native facing guidance is normalized before compact network encoding");
         assertThrows(IllegalArgumentException.class,()->at(Double.NaN));
         assertThrows(IllegalArgumentException.class,()->new ArrivalBook.Pose(0,0,0,Float.POSITIVE_INFINITY,0));
         assertThrows(IllegalArgumentException.class,()->new ArrivalBook.Pose(0,0,0,0,91));

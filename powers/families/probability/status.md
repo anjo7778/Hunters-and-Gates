@@ -65,3 +65,9 @@ The first current client run at e51b5c6 failed on the legacy Unlucky Opening deb
 ## Rendered component checkpoint 364220e
 
 The actual full-pack client run at `364220e1d1609a4be5c438efb009e13b3429f1a0` passes 3683 checks and 453 captures, exits 0, and passes the independent 307-ability frame verifier. All 67 licensed asset records and packaged notices verify. Actual assigned-family captures were inspected, including suspended Singularity, consumed Probability branches/admitted weakness, paired/relinked portals and pending/resolved/reordered Time clocks. This accepts the bounded components at that exact source, not the complete family, all mastery journeys, final art/balance, family-specific save/rejoin or crowded performance.
+
+## Narrowed-source API compatibility checkpoint
+
+Using exact lead API `dbf6e1c9dc45f8b7da6e7c64f02e26e927f88630`, the current implementation tree passes all four source-set compilations, 222 JVM, 473 full native and 273 absent-Society native cases (zero failures/errors, both processes exit 0). Sorted path/byte source fingerprint: `75512c6147e4fbb66bc534691c823d98ad4da0b43caf2932c81b479546f2df6b`. The updated 315-skill actual client remains pending; the 364220e/3683-check historical rendered receipt is separate.
+
+The unseeded Beginner→Transcendent journey now earns all five stable milestones through actual Fortune Ward prevention, Misfortune Field damage, useful Risk Reading, a resource-preserving Reading→Declared Outcome combination and Field of Possibilities hits. Failed settled draws retain paid cost and grant no evidence; each independent declaration uses a new eligible opponent and native RNG is never seeded or forced. Ordinary profile learning/codec round-trips pass with native rank/level/System unchanged. Independent fixture placement removes preceding incoming-hit knockback; it is never credited as an ability. Expert consequence transfer and owned backlash remain pending.

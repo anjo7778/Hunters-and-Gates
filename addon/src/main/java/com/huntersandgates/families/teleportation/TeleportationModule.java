@@ -24,6 +24,9 @@ public final class TeleportationModule implements FamilyModule {
         var target=hunter.getTarget(); return target!=null&&NativeHunterAccess.isValidTarget(hunter,target)&&hunter.distanceToSqr(target)<=24*24&&PowerCombat.hasLoadedLineOfSight(hunter,target);
     }
     private static final class FramesHandler implements Handler {
+        // A paid arrival preparation also needs the managed movement fixture's
+        // healthy approach context. This grants no runtime movement permission.
+        @Override public boolean nativeMovement() { return true; }
         @Override public Set<String> parameters() { return Set.of("node_count","duration_ticks","range"); }
         @Override public Limits limits() { return new Limits(1,3,400,24); }
         @Override public void validate(PowerCatalog.Step step) { number(step,"node_count",1,3); number(step,"duration_ticks",80,400); number(step,"range",24,24); }

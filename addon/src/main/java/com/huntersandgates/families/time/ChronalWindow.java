@@ -11,7 +11,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-/** At most three pending paid interactions; an applied short stasis is already a settled native event. */
+/** At most three pending paid interactions; scoped native stasis ends when this clock closes. */
 public final class ChronalWindow extends LeasedFamilyController {
     private static final EntityDataAccessor<CompoundTag> FRAME=SynchedEntityData.defineId(ChronalWindow.class,EntityDataSerializers.COMPOUND_TAG);
     public record Moment(Vec3 lastSeen,int due,TemporalSchedule.Kind kind,boolean consumed,boolean confirmed) {}

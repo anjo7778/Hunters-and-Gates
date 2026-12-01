@@ -76,7 +76,7 @@
       "family": "teleportation",
       "name": "Hunter Safe Anchor",
       "summary": "Safe Anchor — Teleportation",
-      "detail": "Save your supported position for a later Return Step. A changed or occupied return point becomes unusable.",
+      "detail": "Save your supported position for a later Linked Blink. A changed or occupied return point becomes unusable.",
       "color": "AQUA",
       "cost": "MEDIUM",
       "cooldown_ticks": 240,
@@ -129,27 +129,6 @@
           "handler": "teleportation:arrive",
           "range": 24,
           "selection": "next",
-          "damage": 0
-        }
-      ]
-    },
-    {
-      "id": "teleportation_return_step",
-      "family": "teleportation",
-      "name": "Hunter Return Step",
-      "summary": "Return Step — Teleportation",
-      "detail": "Return to the first stored position if its full body volume and support remain clear. The return can be used once.",
-      "color": "AQUA",
-      "cost": "LOW",
-      "cooldown_ticks": 80,
-      "tier": "mastery",
-      "npc_mastery": "advanced",
-      "operators": [
-        {
-          "type": "extension",
-          "handler": "teleportation:arrive",
-          "range": 24,
-          "selection": "origin",
           "damage": 0
         }
       ]

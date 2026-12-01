@@ -189,7 +189,7 @@
       "family": "time",
       "name": "Hunter Localized Chronosphere",
       "summary": "Localized Chronosphere — Time",
-      "detail": "Schedule three brief stasis pulses on visible opponents. Breaking the clock cancels pending moments; already applied pulses finish normally.",
+      "detail": "Schedule three brief stasis pulses on visible opponents. Breaking the clock cancels its pending moments and ends the pulses it owns.",
       "color": "AQUA",
       "cost": "HIGH",
       "cooldown_ticks": 320,

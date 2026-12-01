@@ -97,4 +97,20 @@ public final class ArrivalFrameGameTests {
                     &&h.getBlockState(new BlockPos(14,1,8)).is(Blocks.MAGMA_BLOCK),"Partial geometry cannot leak a usable book, charge a failed preparation or repair its rejected world destination"); h.succeed();
         }
     }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=85)
+    public static void linkedBlinkReturnsToASingleSafeAnchorThroughTheSamePaidNativeAction(GameTestHelper h) {
+        var f=prepare(h);var origin=f.player.position();double initial=HunterMana.current(f.player);
+        HunterAbilityRegistry.cast(f.player,PowerAbilities.byId("teleportation_safe_anchor").name());var books=TeleportationModule.books(f.player);
+        h.assertTrue(books.size()==1&&books.getFirst().frames().size()==1&&HunterMana.current(f.player)<initial,"The actual native anchor preparation pays for one original supported return pose");var book=books.getFirst();
+        h.runAfterDelay(12,()->{
+            f.player.move(net.minecraft.world.entity.MoverType.SELF,new net.minecraft.world.phys.Vec3(6,0,0));
+            h.assertTrue(f.player.position().distanceToSqr(origin)>=35.9,"Ordinary clipped native fixture walking leaves the original anchor before any ability return");
+        });
+        h.runAfterDelay(30,()->{try(f){
+            double before=HunterMana.current(f.player);HunterAbilityRegistry.cast(f.player,PowerAbilities.byId(ACTION).name());
+            h.assertTrue(f.player.position().distanceToSqr(origin)<.001&&book.arrivals()==1&&HunterMana.current(f.player)<before
+                    &&AbilityCooldowns.isOnCooldown(f.player,"huntersgates",ACTION),"Linked Blink itself performs and pays for the actual single-anchor return without resource reset or a duplicate selector");
+            PowerCombat.clear(f.player);h.succeed();
+        }});
+    }
 }

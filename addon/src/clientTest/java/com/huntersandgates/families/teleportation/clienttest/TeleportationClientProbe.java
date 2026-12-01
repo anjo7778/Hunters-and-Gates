@@ -21,8 +21,7 @@ public final class TeleportationClientProbe implements FamilyClientProbe {
         host.action("reset real arrival-volume observation",()->rendered=false);
         boolean action=ability.steps().getFirst().text("handler","").equals("teleportation:arrive");
         if(action) {
-            boolean returning=ability.id().equals("teleportation_return_step");
-            String preparation=returning?"teleportation_safe_anchor":"teleportation_instant_circuit";
+            String preparation="teleportation_instant_circuit";
             host.serverAction("prepare actual paid native arrival frames",player->{
                 AbilityCooldowns.clear(player,"huntersgates",preparation);
                 HunterAbilityRegistry.cast(player,PowerAbilities.byId(preparation).name());
@@ -31,11 +30,6 @@ public final class TeleportationClientProbe implements FamilyClientProbe {
             });
             host.serverAwait("retain stored frames and ordinary native action readiness",player->player.serverLevel().getEntity(prepared) instanceof ArrivalFrames book&&book.leaseValid()
                     &&!com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(player));
-            if(returning) host.serverAction("place the controlled gallery fixture away from its saved return pose",player->{
-                // Fixture placement supplies geometry only. This raw placement is
-                // never evidence of an ability, payment or mastery outcome.
-                player.connection.teleport(player.getX()+6,player.getY(),player.getZ(),player.getYRot(),player.getXRot());
-            });
             host.serverAction("observe the actual dependent arrival departure",player->departure=player.position());
         }
         host.observeFrames(event->{

@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionfc;
+import org.joml.Quaternionf;
 
 /**
  * Depth-tested world-space labels. Call only for visible, authorized gates.
@@ -25,8 +26,11 @@ public final class GateLabelRenderer {
         pose.pushPose();
         try{
             pose.translate(anchor.x,anchor.y,anchor.z);
-            pose.mulPose(cameraRotation);
-            pose.scale(.018f,-.018f,.018f);
+            pose.mulPose(new Quaternionf(cameraRotation));
+            int widest=1;
+            for(var line:lines)widest=Math.max(widest,font.width(line.text()));
+            float scale=Math.min(.018f,1.35f/widest);
+            pose.scale(scale,-scale,scale);
             int y=0;
             for(var line:lines){
                 font.drawInBatch(line.text(),-font.width(line.text())/2f,y,line.argb(),false,

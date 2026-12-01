@@ -129,7 +129,7 @@ world is complete. The visuals branch is `development/visuals`. See
 | V2 | Power Appearance Studio: presets, independent colors, per-player saved cosmetics | Standalone preview + native editor/save protocol verified in rendered client |
 | V3 | Power-specific beams, particles, trails and impact effects | Static/animated galleries and actual Sans beam/charge hookup verified |
 | V4 | Match ability effects to Codex's models, native animations and licensed sounds | FxUndertale model tint, Crimson beam, bone emission and Shortcut sync tests passed; Soul/eye pending |
-| V5 | Gate visuals by rank and type, readable threat telegraphs | Base gate gallery verified; Omega, stabilization, labels and read-only inspection implemented in source; native hook pending |
+| V5 | Gate visuals by rank and type, readable threat telegraphs | Base/Omega/stabilization galleries verified; labels and read-only inspection candidate; native hook pending |
 | V6 | Equipment materials, rarity effects and accessories | Planned |
 | V7 | Modern-world roads, architecture, shops and interiors | Planned |
 | V8 | Gate-world and dungeon environmental textures | Planned |

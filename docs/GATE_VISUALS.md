@@ -96,7 +96,8 @@ Stale snapshots are explicitly labeled reported, not a live clock.
 
 `GateLabelRenderer.render` draws two readable world-space lines (rank/type,
 status), using depth-tested font rendering and the supplied camera rotation.
-It rejects invalid or >24-block distances, does not use see-through labels,
+It caps the label width at 1.35 world units to reduce nearby overlap,
+rejects invalid or >24-block distances, does not use see-through labels,
 and does not locate or disclose hidden gates. The native renderer must pass
 a suitable anchor above the gate and its existing warnings. `GateInspectionScreen`
 is a read-only panel; the only action is Close. The future native adapter
@@ -110,8 +111,9 @@ motion. The rendered-client fixture draws a stable B standard gate and stable
 S Red Gate, then switches only the Red Gate to a break-warning state at Low
 quality. It checks expected surface/rim/pip/warning counts and blue/red pixels
 and captures both frames. Those checks passed at ec3cbdacf2bd2719aa1f45c048d05c79386fd2a1.
-The expanded gallery requires Omega Low, Omega break Cinematic, and an explicit
-stabilization overlay frame with geometry counts and violet pixels.
+The expanded Omega gallery (Low, break Cinematic, stabilization overlay)
+also passed the combined native and rendered-client tests at
+7b4bd1f7c06715bca8a878702ef8d8d9ad1394f9 (run 46569791847).
 The next isolated fixture also checks nearby label submissions, far-label
 culling, a real read-only inspection screen and an explicit provider update
 from unstable to break, with mandatory framebuffer captures. These checks do

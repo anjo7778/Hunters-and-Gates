@@ -326,7 +326,9 @@ The isolated rendered client passed stable and break gallery checks at
 ec3cbdacf2bd2719aa1f45c048d05c79386fd2a1 (run 46568759822).
 The expanded source adds an explicit Omega rank, dark eclipse mask and Ω
 rank glyph, mandatory type ring, optional orbital sparks and a caller-driven
-stabilization overlay. New gallery checks are not functional gate gameplay.
+stabilization overlay. The Omega gallery passed combined native/client tests
+at 7b4bd1f7c06715bca8a878702ef8d8d9ad1394f9 (run 46569791847).
+Gallery checks are not functional gate gameplay.
 The inspection helpers accept only caller-provided, authorized data, show
 unknown/not-reported fields explicitly, never infer a countdown or safety,
 and do not create a new SLR menu or gate interaction. Test-only snapshots

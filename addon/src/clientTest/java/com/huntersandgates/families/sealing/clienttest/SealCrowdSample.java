@@ -26,6 +26,7 @@ final class SealCrowdSample {
 
     SealCrowdSample(SealClientFixture scene,String id) {
         this.scene=scene;this.id=id;start=scene.hero.serverLevel().getGameTime();
+        lastTick=scene.hero.server.getTickCount()-1;
         if(!Set.of("sealing_seal_reading","sealing_counter_sigil").contains(id))throw new IllegalArgumentException("Unknown crowd scenario");
         sources=Set.copyOf(scene.arrays.stream().map(SealArrayController::getUUID).toList());
         SealClientFixture.require(sources.size()==4,"Crowd sampling requires four actual independently paid arrays");
@@ -51,17 +52,24 @@ final class SealCrowdSample {
         SealClientFixture.require(player==scene.hero&&active,"Crowd poll retains its exact native scene");
         SealClientFixture.require(scene.arrays.size()==4&&scene.arrays.stream().allMatch(array->array.leaseValid()&&array.nodes().size()==6),
             "Every sampled native tick retains four real leased six-node arrays");
-        long tick=player.server.getTickCount();
-        if(tick!=lastTick) {
-            lastTick=tick;long nanos=player.server.getTickTimesNanos()[(int)((tick-1+100)%100)];
+        long completed=player.server.getTickCount()-1;var nativeTimes=player.server.getTickTimesNanos();
+        if(completed-lastTick>nativeTimes.length)throw new AssertionError("Crowd poll missed the native timing ring");
+        // The asynchronous host can poll every two or three server ticks. Read
+        // every newly completed native slot, rather than treating polls as ticks.
+        for(long tick=lastTick+1;tick<=completed;tick++) {
+            long nanos=nativeTimes[(int)(tick%nativeTimes.length)];
             if(nanos>0&&ticks.size()<128)ticks.add(nanos/1e6);
         }
-        return player.serverLevel().getGameTime()-start>=40;
+        lastTick=completed;
+        long elapsed=player.serverLevel().getGameTime()-start;
+        boolean enough=frames.size()>=30&&ticks.size()>=20&&maxControllers==4&&maxNodes==24;
+        if(elapsed>100&&!enough)throw new AssertionError("Insufficient bounded crowd evidence; "+sampleCounts());
+        return elapsed>=40&&enough;
     }
     synchronized void finish() {
         active=false;
         SealClientFixture.require(frames.size()>=30&&ticks.size()>=20&&maxControllers==4&&maxNodes==24,
-            "Crowded render acceptance requires real production frames and completed native tick samples");
+            "Crowded sampling requires real production frames and completed native ticks; "+sampleCounts());
         result=new LinkedHashMap<>();result.put("native_preparation_casts",4);result.put("controllers",maxControllers);
         result.put("native_preparation_mana_spent",scene.preparationManaSpent);
         result.put("logical_nodes_submitted",maxNodes);result.put("observed_game_ticks",scene.hero.serverLevel().getGameTime()-start);
@@ -75,7 +83,8 @@ final class SealCrowdSample {
         if(RESULTS.size()>=2&&!RESULTS.containsKey(id))throw new AssertionError("Unbounded crowd evidence");
         RESULTS.put(id,Map.copyOf(result));
         var document=Map.of("schema",1,"source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"),
-            "status",RESULTS.size()==2?"passed":"partial","scenarios",Map.copyOf(RESULTS));
+            "sampling_status",RESULTS.size()==2?"complete":"partial","scenarios",Map.copyOf(RESULTS),
+            "full_family_acceptance",false,"performance_budget_acceptance","Diagnostic only; final reviewed workload/budget acceptance remains pending");
         try {
             var output=Minecraft.getInstance().gameDirectory.toPath().resolve("client-evidence/sealing-crowd-performance.json");
             Files.createDirectories(output.getParent());Files.writeString(output,new GsonBuilder().setPrettyPrinting().create().toJson(document));
@@ -86,6 +95,7 @@ final class SealCrowdSample {
         for(var entity:level.entitiesForRendering())if(sources.contains(entity.getUUID()))return false;
         return true;
     }
+    private String sampleCounts() {return "frames="+frames.size()+" completed_ticks="+ticks.size()+" controllers="+maxControllers+" nodes="+maxNodes;}
     private static Map<String,Object> stats(List<Double> samples) {
         var sorted=samples.stream().sorted().toList();
         return Map.of("samples",sorted.size(),"mean",sorted.stream().mapToDouble(Double::doubleValue).average().orElseThrow(),

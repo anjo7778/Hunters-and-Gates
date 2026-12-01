@@ -4,6 +4,8 @@ The next family-local test revision adds two forty-tick four-caster rendered wor
 
 Following the verified Titan fixture diagnostic, these client-only peers now drive their actual native packet-listener/body tick once per elapsed server tick only when the native connection list does not already own that transport. They wait 65 real startup ticks before initial scenario reserves and paid arrays; the previous tight loop of 61 spawn-grace ticks is removed. The normal body path is included in crowd sampling. Source-matched rendering of this refined fixture remains pending; no shared test fixture or production owner is modified.
 
+Source `ba0948dec7c38b7f0ea76a17eddc53f5a2bc9c93` actually runs the refined peers. Its Counter scene records four paid controllers/24 submitted nodes, 3,960 native preparation mana, 61 frames and 20 completed-tick observations over 43 game ticks; source controllers and registered peers both return to zero and client removal is observed. These are diagnostic samples (frame p95 47.34 ms at the gallery cap; native tick p95 8.57 ms), not final performance-budget acceptance. The later Reading scene stops at the sample-count assertion, so the complete gate fails and the separate crowd receipt is correctly partial. Evidence is retained under `test-results/forms-support/ba0948d-client-crowd-short-sample/`. The revised sampler reads every newly completed native timing-ring slot and waits within a 100-tick bound for the unchanged minimum 30 real frames/20 completed ticks; it never changes production lifetimes. Its next actual client receipt is pending.
+
 Owner: `forms-support`. Stable family ID: `sealing`.
 
 Full-family acceptance: **pending**. Preserved registration, starter or component

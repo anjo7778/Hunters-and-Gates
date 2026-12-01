@@ -158,7 +158,7 @@ restored/edited files are not certified by the checkpoint logic alone.
 
 ## Evidence and remaining work
 
-Local verification before publishing this revision passed 48 Python checks,
+Local verification before publishing this revision passed 49 Python checks,
 39 JUnit tests, 41 full-pack native GameTests and 33 native regression tests
 with optional Hunter Society absent. CI repeats the full and absent-mod runs in
 separate disposable worlds. Native dependency absence is a real runtime test,
@@ -173,9 +173,14 @@ writes actual native SavedData, waits for IO, reads it through fresh vanilla sto
 and restores the character with the native profile loader. The separate rendered
 client probe saves one native fixture through the real singleplayer world lifecycle,
 stops and reopens its integrated server, then checks a newly loaded character object,
-the complete private state and duplicate-outcome protection. The rendered-client
-job must pass before that save/rejoin check is reported as verified; compilation
-of its probe alone does not establish success. Neither test certifies crash recovery.
+the complete private state and duplicate-outcome protection. The
+[rendered-client job on revision e99842e](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46565422970)
+passed 119 checkpoints and captured 10 frames, including the native save/rejoin
+probe. That revision's separate packaging step rejected our new first-party
+mixin configuration; the exact filename is now allowed and covered by a regression
+test, while unknown root JSON and bundled third-party code remain rejected.
+Neither persistence test certifies crash recovery. CI repeats these checks for
+the final PR revision; consult that revision's result before publishing a build.
 
 Existing native role, equipment, resource and combat-AI behavior is retained.
 NPC casting of new custom families from the parallel power-engine work is not yet

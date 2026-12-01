@@ -167,9 +167,14 @@ class ReleaseTests(unittest.TestCase):
     def test_archive_rejects_vendor_code_test_mod_and_embedded_dependency(self):
         for name in ("net/solocraft/Foreign.class", "com/huntersandgates/test/Fixture.class",
                      "META-INF/jarjar/dependency.jar", "assets/huntersgates/dependency.jar",
-                     "../escape.class", "com\\huntersandgates\\Other.class"):
+                     "../escape.class", "com\\huntersandgates\\Other.class", "foreign.mixins.json"):
             with self.subTest(name=name), self.assertRaises(release.ReleaseError):
                 release.inspect_jar(make_jar({name: CLASS}), VERSION)
+
+    def test_archive_accepts_our_native_society_mixin_configuration(self):
+        name = "huntersgates.society.mixins.json"
+        config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
+        release.inspect_jar(make_jar({name: config.read_bytes()}), VERSION)
 
     def test_archive_rejects_wrong_version_mod_dependency_and_bytecode(self):
         for metadata in (METADATA.replace(VERSION, "9.9.9"),

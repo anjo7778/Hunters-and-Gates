@@ -43,13 +43,13 @@
     {
       "id": "spirit_arsenal_expert",
       "name": "Convergent Edges",
-      "objective": "Use Hunter Arsenal Guard for 6 confirmed useful outcomes across at least 3 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "objective": "Pin 6 eligible hostile witnesses across 3 targets and 3 encounters with actual source-owned lance contacts while under pressure.",
       "unlocks": "expert",
       "kinds": [
-        "guard"
+        "control"
       ],
       "abilities": [
-        "arsenal_guard"
+        "arsenal_pinning_lances"
       ],
       "outcomes": 6,
       "targets": 3,
@@ -64,13 +64,13 @@
     {
       "id": "spirit_arsenal_master",
       "name": "Phalanx Coordination",
-      "objective": "Use Hunter Spirit Arsenal for 8 confirmed useful outcomes across at least 4 distinct targets and 4 separate encounters. Alternate this technique with a different owned technique in the same family.",
+      "objective": "Intercept 8 real hostile threats across 4 targets and 4 encounters while combining a different owned Arsenal technique.",
       "unlocks": "master",
       "kinds": [
-        "hit"
+        "intercept"
       ],
       "abilities": [
-        "spirit_arsenal"
+        "arsenal_parrying_constellation"
       ],
       "outcomes": 8,
       "targets": 4,
@@ -85,13 +85,13 @@
     {
       "id": "spirit_arsenal_transcendent",
       "name": "Blade Dominion",
-      "objective": "Use Hunter Arsenal Guard for 12 confirmed useful outcomes across at least 5 distinct targets and 5 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "objective": "Land 12 actual weapon-formation impacts across 5 targets and 5 encounters with the 32-blade phalanx. Idle blades, allies and temporary summons do not earn mastery.",
       "unlocks": "transcendent",
       "kinds": [
-        "guard"
+        "hit"
       ],
       "abilities": [
-        "arsenal_guard"
+        "arsenal_thousandfold_phalanx"
       ],
       "outcomes": 12,
       "targets": 5,
@@ -100,6 +100,7 @@
       "minimum_magnitude": 0.5,
       "allows_training": false,
       "tactics": [
+        "formation",
         "under_pressure"
       ]
     }

@@ -1,26 +1,65 @@
-# Spirit Arsenal — implementation status
+# Spirit Arsenal implementation status
 
-Owner: `summons-weapons`. Stable family ID: `spirit_arsenal`.
+Owner: `summons-weapons`. Full-family acceptance: **pending**.
 
-Full-family acceptance: **pending**. Preserved registration, starter or component
-evidence does not establish complete moveset, mastery, Transcendence, Authority,
-fusion, balance or performance acceptance. Keep unverified content explicit.
+All transferred techniques, original IDs, native names/costs/cooldowns,
+licensed meshes, native equipment integration and allocation limits remain.
+This component adds earned mastery evidence and hardens the existing controller
+against source cancellation; the detailed source-specific proof is below.
 
-## Preserved checkpoint row
+All five stable challenge IDs remain. Higher milestones require actual Pinning
+Lances bindings under pressure, a Parrying Constellation interception combined
+with another owned technique, and confirmed Thousandfold Phalanx hits. The
+player journey earns all six stages through 33 actual useful combat outcomes
+and real quiet encounter windows. Earned Infinite Blade Dominion returns
+surviving weapons into later volleys, intercepts a real threat and pays native
+useful-operation upkeep. Native rank, level and System remain unchanged; the
+portfolio codec retains every earned transition.
 
-| Spirit Arsenal | Spirit Arsenal; Arsenal Guard; Spirit Arsenal Authority | spirit_arsenal_authority — signature | Passed locally | Passed locally | Pending |
+The embedded player follows the actual tick/doTick lifecycle. Fixture reserves
+and recentering occur only between encounters; native motion and normal
+formation admission remain active during combat. No cooldown, clock, mastery
+receipt or earned stage is injected. Combinations and autonomous observation
+receive no refill.
 
-## Lane evidence
+Runtime `e8e567bbe663088053905b40afc16bb60a7ba975` passed 209 JVM tests, all
+four Java source sets, 454 full native tests and 254 without Hunter Society.
+Tree-identical history join `dc8de4f6bb07ced9f15acd9653b3037448bc3c3e` passed
+the actual full client: 3,708 checks / 450 captures / 297 skills and the
+independent verifier. Existing Arsenal 4/8/16/32/64 allocation cases and native
+skill rendering remain in that run. Historical failed combined auditions are
+retained separately and are not counted as passing receipts.
 
-The preserved Arsenal component checkpoint is `822e35b` (277 aggregate skills).
-It passed 148 JVM tests, 343 native GameTests and 112 repository checks. The
-eleven new Arsenal techniques and the original IDs/native names are retained.
-Its rendered client and weapon-allocation performance acceptance remain
-pending; catalogue entries and native tests do not complete the family.
+Commands: generate/write/check and `python tools/verify_asset_library.py` from
+the repository root; Java 21 `gradlew.bat --no-daemon -PfullPackRuntime=true
+build compileClientTestJava`, `runGameTestServer`, the latter with
+`-PwithoutSociety=true`, and `runClientSmoke` in `addon`; then root
+`python tools/verify_client_smoke.py`. Local receipt prefixes are
+`work/receipts/morphing-e8e567b/` and `work/receipts/morphing-dc8de4f/`.
 
-The published Society baseline is 0.5; this parallel source baseline is 0.6
-development. Its release/runtime pins are lead-owned.
+Final sound/balance, persisted automation UI, combined integration/fusion,
+Arsenal-specific crowded multi-owner client performance and an autonomous NPC
+campaign remain pending. Gate's separate treasury crowd samples do not certify
+Arsenal performance. No Authority, summon, preference or progression substitute
+is introduced.
 
-Record source SHA, commands, native outcomes, rendered artifact links, counters,
-cleanup/save checks and remaining shared-interface requests here. Do not commit
-runtime worlds, private logs, credentials or third-party mod JARs.
+## Source-cancellation hardening follow-up
+
+Preserved source `296e9b5` reproduces two real native callback defects: exact
+formation removal can create a late pin after cleanup, and full owner/session
+cleanup can be followed by a new allocation frame. Corrected source `55e3fb4`
+passes both cases and all existing Arsenal gameplay/journey checks in the
+464-case combined prototype (only its two separate Morph/Projection funding
+negatives remain). The original first hit and native cast cost remain; no late
+pin, hit or frame can resume, and independent potions survive. Full owner
+cleanup invalidates its actor/session by design; exact discard leaves it valid.
+
+This component narrows the existing canonical lease per source, closes before
+cleanup, rechecks after native callbacks and rejects removed-source admission.
+It preserves the existing moves, models, costs, equipment and shared budgets.
+Pure node iteration checks removal cheaply; full native validation occurs at
+entry and after mutation callbacks. This isolated component needs its own
+full/absent/build/client gates; historical combined receipts do not replace
+those exact-source checks. Native initial funding/nonspawn/old-allocation
+transaction contracts remain shared-owner acceptance dependencies and are not
+certified by these source-cancellation changes.

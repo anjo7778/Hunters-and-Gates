@@ -40,12 +40,10 @@ final class TestHunters implements AutoCloseable {
         player = new ServerPlayer(level.getServer(), level, profile, cookie.clientInformation());
         var connection = new Connection(PacketFlow.SERVERBOUND);
         channel = new EmbeddedChannel(connection);
-        // Declare the exact pinned SLR payload on the in-memory test transport.
-        // Gameplay still uses native state/casting/sync; this fixture has no visual client.
-        var nativePayload = LegacyNetworkChannel.LegacyPayload.TYPE.id();
-        ChannelAttributes.setConnectionType(connection, ConnectionType.NEOFORGE);
-        ChannelAttributes.setPayloadSetup(connection, new NetworkPayloadSetup(Map.of(
-                ConnectionProtocol.PLAY, Map.of(nativePayload, new NetworkChannel(nativePayload, "1.3.3")))));
+        // NeoForge's supported GameTest transport negotiates the registered mod
+        // channels, including Epic Fight's real expanded-entity synchronization.
+        // There is no visual client here; the separate rendered suite uses a real one.
+        net.neoforged.neoforge.network.registration.NetworkRegistry.configureMockConnection(connection);
         player.connection = new ServerGamePacketListenerImpl(level.getServer(), connection, player, cookie);
         player.setGameMode(GameType.SURVIVAL);
         player.getAbilities().instabuild = false;

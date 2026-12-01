@@ -38,44 +38,34 @@ weapon meshes. Its source, tests and promotion gates are described below.
 Automated rendered-client evidence is kept separate from human physical-input
 playtesting and acceptance of camera/combat feel.
 
-## Power platform waves — current implementation status
+## All-family platform — current 0.4 development
 
-The [platform contract](POWER_PLATFORM.md) and [asset library](../asset-library/)
-are the foundation for 100–200 families. Current capacity is 256. All 74 requested
-families have stable catalog entries and an Authority route. Only four are
-enabled for awakening; entries alone are not implemented powers.
+All 74 requested families now have authored development kits: 149 starters and
+74 player-only Authorities, registered through native SLR skills. All families
+are enabled in the isolated development build. The active installed pack remains
+the verified release pin until promotion; source definitions are not deployment.
 
-| Milestone | Implemented | Remaining gate |
+The [complete 74-row implementation table](FAMILY_STATUS.md) records each kit and
+its actual local gameplay/render evidence. The [engine contract](POWER_PLATFORM.md)
+covers all 26 operators, native ownership, progression, safety limits and cleanup.
+The [asset library](../asset-library/) contains 35 licensed records from FxUndertale,
+Kenney, Quaternius and Wings, with source hashes, authors and packaged notices.
+
+| Milestone | Current implementation | Required verification / continuing work |
 |---|---|---|
-| Shared engine | Immutable validated JSON catalog; 15 reusable operations; native player resources; lifecycle/allocation limits | Live definition sync/reload, wider operator-specific visual presets and large-battle profiling |
-| Sans | Existing bones/loaded-ground Shortcut/charged wall-clipped beam; extracted animated skull, bone, eyes and charge/fire audio; no donor mod/items; alignment reviewed in actual Minecraft captures | Human camera/audio/combat acceptance; no claim that every Undertale ability exists |
-| Lightning | Original attribute mantle and protected chain damage; emissive aura/arcs | Dedicated sound pass and human crowded-combat polish |
-| Spirit Arsenal | Original orbit/retract/release collision behavior; three CC0 3D blades | Weapon variety, family-specific formation upgrades, crowded-fight review |
-| Kinetic | Existing confirmed vanilla/Epic guard accumulation, deduplication, decay and discharge; expanding shockwave | Human Epic Fight/WoM weapon-and-guard playtest, broader NPC guard contract |
-| NPC foundation | Saved family/independent hidden ceiling; X maximum policy; native target/resource adapter fails closed when mana state is absent | Verified native NPC mana/cooldown/guard bridge, autonomous teamwork and actual expanded-rank progression |
-| Delivery | Existing immutable release, exact source gates, hashed pack pin and Studio rollback protocol retained; licensed notices verified in the JAR | Promote only after build, GameTests and rendered client pass for exact source, then test released pack/Studio sync |
+| Universal engine | Data-driven kits, reusable movement/control/defense/summon/form operators, source-specific production renderers | Complete native matrix, rendered gallery, safety/performance gates |
+| All family starters | Two or more starters per family; existing Sans/Lightning/Arsenal/Kinetic identities retained | Every player and NPC kit must pass actual native gameplay tests |
+| All Authorities | One real upgraded composition per family; native System + level 100 gate | Every player Authority tested; every NPC Authority denied; further unique moves/balance remain development |
+| Forms and visual library | Standalone Sans model/animation/audio, 3D blades, licensed textured wing rigs, distinct procedural family effects and native summons | Review actual captures, clipping/readability, sound and crowded-fight polish |
+| Native NPC use | Cooldown-only native NPC contract, target AI retained, bounded support recovery, stable hidden potential | NPC autonomy/copy/control tests; society growth/identity branch integration remains separately tracked |
+| Delivery | Immutable source/build gates, manifest pins, Studio synchronization/backups/rollback retained | Publish only verified artifact, test exact pack and Studio delivery, then activate pin |
 
-The current local regression suite comprises 24 JVM tests, 40 Minecraft GameTests
-and a rendered client with 116 behavioral steps/10 frame captures. Record the
-actual run and source before calling any release verified. Performance evidence
-is a bounded cast-spam check and capped-client frame intervals, not a claim that
-200 simultaneous families run smoothly.
-
-| Wave | Families / scope | Acceptance before enabling |
-|---|---|---|
-| 1 | Fire, Water, Earth, Wind, Ice, Nature, Healing, Barriers, Reinforcement | Distinct licensed visuals/sounds; native costs; target/ally/wall tests; rendered player and NPC fixtures |
-| 2 | Lava, Crystal, Weather, Super Strength, Super Speed, Regeneration, Poison, Ki, Chakra, Nen, Light, Darkness, Plasma, Absorption | Reuse verified operators, avoid native SLR duplicates, balance against all four initial families |
-| 3 | Teleportation, Portals, Gravity, Magnetism, Telekinesis, Spirit Contract, Beast Summoning, Puppet Master, Weapon Projection, Weapon Morphing, Gate of Babylon | Loaded-dimension/ownership/navigation budgets, summon lifecycle, distinct coherent meshes and effects |
-| 4 | Bloodcraft, Adaptation, Ultra Instinct, Predator, Soul Manipulation, Necromancy, Cursed Energy, Shrine, Illusions, Telepathy, Mind Manipulation, Ten Shadows | Native guard/target/AI contracts, resistances, agency/control limits, NPC resource parity |
-| 5 | Saiyan, Phoenix, Dragon, Devil, Angel, Titan, Elemental Body, Beast Transformation, Destruction, Creation, Divine Energy | Licensed rigs/forms, Epic Fight/WoM skeleton compatibility, transformation cleanup and no borrowed native progression |
-| 6 | Vector Manipulation, Limitless, Dimensional Manipulation, Time, Probability, Reality, Copy, Ability Theft, Sealing, Reflection, Intangibility, Purification, Nullification | Server-authoritative constraints, bounded interactions/copy rules, multiplayer and performance coverage |
-| Authority evolution | Every family, including all four initial families | Native progression/evolution contract; every family can reach God-class; player-only transcendence beyond NPC X ceiling; functional and rendered tests |
-
-Each enabled family needs: an ability kit and native progression mapping; a full
-licensed visual/sound set; player/NPC targeting/resources; lifecycle and failure
-tests; compilation/GameTests; rendered gameplay review; crowded-battle metrics;
-and an immutable verified release consumable by Studio. Acquisition research
-continues per wave and can mix high-quality assets from multiple sources.
+These are starter kits and evolution foundations. Broader fictional move sets,
+bespoke summon rigs where needed, full sound design, multiplayer adversarial
+coverage, large battles and human combat-feel acceptance remain explicit follow-up
+work for every family. No family is called visually complete from a catalog row,
+cooldown change or server boot alone. The original 0.3 verification remains in
+[its historical report](VERIFICATION_0_3_0.md).
 
 ## 2. Combat, appearance and movement baseline — planned
 
@@ -117,12 +107,12 @@ damage, health, mana, speed, defenses, equipment, summons and lingering effects,
 and cannot create healing/mana by toggling. Concealment is a separate information
 effect. Releasing the limiter during an eligible event disqualifies the entrant.
 
-## Later power candidates — not part of the initial build
+## Further family expansion
 
-Bloodcraft, spatial manipulation, marked teleportation, resonance, seals/wards and
-other selected coherent families. Rarity describes the kind of power; rank and
-potential determine its strength. New effects should plug into the same native
-System, not introduce another XP economy or skill tree.
+Expand the authored starter kits in the [family table](FAMILY_STATUS.md) while
+retaining native progression and the shared engine. Future families up to the
+100–200 long-term target need distinct kits, verified art and actual Minecraft
+evidence. Existing family rarity must not become a maximum-strength ceiling.
 
 ## Evidence standards
 

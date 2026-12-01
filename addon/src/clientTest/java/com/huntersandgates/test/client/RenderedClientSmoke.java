@@ -2,6 +2,10 @@ package com.huntersandgates.test.client;
 
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.client.PowerConstructRenderer;
+import com.huntersandgates.client.FamilyRenderAudit;
+import com.huntersandgates.platform.*;
+import com.huntersandgates.entity.PowerEffectEntity;
+import com.huntersandgates.entity.PowerDecoyEntity;
 import com.huntersandgates.entity.PowerConstructEntity;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.power.PowerAbilities;
@@ -101,6 +105,14 @@ public final class RenderedClientSmoke {
     private int captureKind = -1;
     private int captureMinimumAge;
     private boolean captureViewApplied;
+    private boolean holdNativeUse;
+    private boolean holdPhaseForward;
+    private String captureSource;
+    private final Set<String> galleryCasts=new HashSet<>();
+    private final Map<String,Object> galleryGameplay=new LinkedHashMap<>();
+    private final Map<String,Set<String>> galleryNativeModels=new LinkedHashMap<>();
+    private double galleryMana;
+    private UUID galleryOpponent;
     private boolean inTick;
     private boolean finished;
     private boolean reloading;
@@ -118,7 +130,9 @@ public final class RenderedClientSmoke {
         }
         output = mc.gameDirectory.toPath().resolve("client-evidence");
         NeoForge.EVENT_BUS.addListener(this::tick);
+        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre event)->{if(mc.screen==null){if(holdNativeUse)mc.options.keyUse.setDown(true);if(holdPhaseForward)mc.options.keyUp.setDown(true);}});
         NeoForge.EVENT_BUS.addListener(this::worldRendered);
+        NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->FamilyRenderAudit.beginFrame());
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
         NeoForge.EVENT_BUS.addListener(this::captureView);
         plan();
@@ -145,7 +159,8 @@ public final class RenderedClientSmoke {
                             .value().createWorldDimensions(), new TitleScreen());
         });
         waitFor("singleplayer joined", () -> mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null);
-        action("retain client identity", () -> playerId = mc.player.getUUID());
+        action("retain client identity", () -> {playerId = mc.player.getUUID();mc.getWindow().setTitle("Hunters & Gates automated verification - disposable");});
+        waitTicks("settle native startup and tutorial before short-lived casts",160);
         serverAction("unawakened command rejects assignment", p -> {
             check(!NativeHunterAccess.isAwakened(p), "Fresh survival fixture must be unawakened");
             check(!NativeHunterAccess.isSystemPlayer(p), "Fresh survival fixture must not own the System");
@@ -246,18 +261,19 @@ public final class RenderedClientSmoke {
         prepareFamily(PowerFamily.KINETIC);
         serverAction("prepare real shield block", p -> {
             spawnTarget(p, 3);
-            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.SHIELD));
             p.getInventory().selected = 0;
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.SHIELD));
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket(0));
             p.containerMenu.broadcastChanges();
         });
         waitFor("shield equipment synchronized", () -> mc.player != null && mc.player.getMainHandItem().is(Items.SHIELD));
-        action("hold native use key", () -> { mc.options.keyUse.setDown(true); KeyMapping.click(mc.options.keyUse.getKey()); });
-        serverAwait("native shield enters blocking state", ServerPlayer::isBlocking);
+        action("hold native use key", () -> { holdNativeUse=true;mc.options.keyUse.setDown(true); KeyMapping.click(mc.options.keyUse.getKey()); });
+        serverAwait("native shield enters blocking state", p->{check(p.getMainHandItem().is(Items.SHIELD),"Server fixture is not holding its synchronized shield");return p.isBlocking();});
         serverAction("real damage event credits guard energy", p -> {
             p.hurt(p.damageSources().mobAttack(target(p)), 12.0f);
             check(PowerCombat.kineticEnergy(p) > 0, "Actual shield block did not credit kinetic energy");
         });
-        action("release native use key", () -> mc.options.keyUse.setDown(false));
+        action("release native use key", () -> {holdNativeUse=false;mc.options.keyUse.setDown(false);});
         serverAwait("shield use stops", p -> !p.isUsingItem());
         serverAction("prepare kinetic release aim", p -> {
             // The verified real shield hit can knock back its participants.
@@ -275,6 +291,7 @@ public final class RenderedClientSmoke {
                 && PowerCombat.kineticEnergy(p) < 1 && target(p).getHealth() < target(p).getMaxHealth());
         screenshot("kinetic_release", -1);
 
+        planFamilyGallery();
         prepareFamily(PowerFamily.SANS);
         serverAction("save native progress before reconnect", p -> {
             clearTargets(p);
@@ -311,6 +328,82 @@ public final class RenderedClientSmoke {
         action("clean singleplayer shutdown", this::disconnectTestWorld);
     }
 
+    private void planFamilyGallery(){
+        Set<String> legacy=Set.of("bone_barrage","shortcut","gaster_blaster","lightning_mantle","arc_lightning","spirit_arsenal","kinetic_release");
+        for(var skill:PowerCatalog.get().abilities().values()){
+            if(legacy.contains(skill.id()))continue;
+            String id=skill.id();
+            serverAction("gallery setup "+id,p->{
+                PowerCombat.clear(p);clearConstructs(p);clearTargets(p);
+                p.serverLevel().getEntitiesOfClass(PowerDecoyEntity.class,p.getBoundingBox().inflate(96)).forEach(PowerDecoyEntity::discard);
+                p.serverLevel().getEntitiesOfClass(PowerEffectEntity.class,p.getBoundingBox().inflate(96)).forEach(PowerEffectEntity::discard);
+                if(galleryOpponent!=null){var old=p.serverLevel().getEntity(galleryOpponent);if(old!=null)old.discard();galleryOpponent=null;}
+                resetPosition(p);p.removeAllEffects();p.clearFire();p.setTicksFrozen(0);p.setHealth(p.getMaxHealth()*.5f);
+                vars(p).Player=skill.tier().equals("authority");vars(p).Level=vars(p).Player?100:1;vars(p).prevLevel=vars(p).Level;
+                vars(p).PskillPage=1;vars(p).combatmode=true;
+                PowerProfiles.assignForTest(p,PowerFamily.fromId(skill.family()).orElseThrow());
+                PowerProfiles.ensureAwakening(p);
+                check(NativeHunterAccess.equip(p,ability(id),1),"Cannot equip native gallery skill: "+id);
+                AbilityCooldowns.clear(p,"huntersgates",id);
+                var tool=new ItemStack(Items.IRON_SWORD);tool.setDamageValue(100);p.setItemInHand(InteractionHand.MAIN_HAND,tool);p.containerMenu.broadcastChanges();
+                if(skill.steps().stream().anyMatch(s->s.integer("cleanse",0)>0))p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON,200));
+                spawnTarget(p,5);target(p).setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));
+                if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.COPY)){
+                    clearTargets(p);
+                    var type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse("sololeveling:hunter"));
+                    var opponent=(net.solocraft.entity.HunterEntity)type.create(p.serverLevel());opponent.setNoAi(true);opponent.setNoGravity(true);opponent.setPos(.5,81,7);
+                    opponent.getPersistentData().putString("huntersgates_family_v1","fire");NpcPowerProfiles.ensure(opponent);p.serverLevel().addFreshEntity(opponent);galleryOpponent=opponent.getUUID();
+                    if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.COPY&&s.text("mode","").equals("replay")))check(PowerEngine.execute(p,PowerCatalog.get().abilities().get(skill.family()+"_1")),"Cannot prepare captured echo");
+                }
+                if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.KINETIC_RELEASE)){
+                    PowerRuntime.activate(p,"gallery_brace",new PowerCatalog.Step(PowerCatalog.Operator.BARRIER,Map.of("capacity",new com.google.gson.JsonPrimitive(4),"mode",new com.google.gson.JsonPrimitive("kinetic_guard"))));
+                    p.invulnerableTime=0;p.hurt(p.damageSources().mobAttack(target(p)),8);check(PowerCombat.kineticEnergy(p)>0,"Gallery kinetic charge must come from real mitigation");resetPosition(p);
+                }
+                refill(p);
+                galleryMana=HunterMana.current(p);
+            });
+            waitFor("gallery native sync "+id,()->mc.player!=null&&clientVars()!=null&&clientVars().combatmode&&clientVars().PskillPage==1&&ability(id).equals(NativeHunterAccess.equipped(mc.player,1))&&NativeHunterAccess.hasLearned(mc.player,ability(id)));
+            serverAwait("gallery native action ready "+id,p->!com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(p)&&PowerEvolution.canUse(p,skill));
+            action("gallery arm "+id,()->{
+                mc.gui.clear();mc.gui.getChat().clearMessages(false);mc.gui.setOverlayMessage(Component.empty(),false);FamilyRenderAudit.reset(id);
+                int kind=skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.PROJECTILE)?(skill.family().equals("sans")?PowerConstructEntity.BONE:PowerConstructEntity.SPELL)
+                        :skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FORMATION)?PowerConstructEntity.SWORD
+                        :skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BEAM)?(skill.family().equals("sans")?PowerConstructEntity.BLASTER:PowerConstructEntity.SPELL_BEAM):-1;
+                beginCapture("family_"+id,kind);captureSource=id;captureAfterFrames=worldFrames+(kind<0?3:0);
+                if(kind==PowerConstructEntity.SPELL||kind==PowerConstructEntity.BONE)captureMinimumAge=2;
+            });
+            pressSlot(1,"gallery native input "+id);
+            serverAwait("gallery native cast "+id,p->{
+                if(!cooldown(p,id))return false;
+                var evidence=new LinkedHashMap<String,Object>();evidence.put("mana_before",galleryMana);evidence.put("mana_after",HunterMana.current(p));evidence.put("action_locked",com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(p));evidence.put("evolution_eligible",PowerEvolution.canUse(p,skill));evidence.put("runtime_states",PowerRuntime.activeCount(p));evidence.put("operation_states",PowerOperations.activeCount(p));
+                evidence.put("source_fx",p.serverLevel().getEntitiesOfClass(PowerEffectEntity.class,p.getBoundingBox().inflate(96),e->e.sourceAbility().equals(id)).size());galleryGameplay.put(id,evidence);
+                check(HunterMana.current(p)<galleryMana,"Native gallery cast had no gameplay effect: "+id+" "+evidence);
+                galleryCasts.add(id);return true;
+            });
+            waitFor("gallery real render "+id,()->screenshots.containsKey("family_"+id)&&FamilyRenderAudit.saw(id));
+            if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BEAM)){
+                action("gallery beam arm "+id,()->{beginCapture("firing_"+id,skill.family().equals("sans")?PowerConstructEntity.BLASTER:PowerConstructEntity.SPELL_BEAM);captureSource=id;captureMinimumAge=skill.steps().stream().filter(s->s.type()==PowerCatalog.Operator.BEAM).findFirst().orElseThrow().integer("charge_ticks",16);});
+                waitFor("gallery beam firing "+id,()->screenshots.containsKey("firing_"+id));
+            }
+            if(id.equals("intangibility_1")){
+                serverAction("phase wall fixture",p->{for(int x=-1;x<=1;x++)for(int y=81;y<=83;y++)p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,2),Blocks.STONE.defaultBlockState());});
+                action("phase forward native input down",()->{holdPhaseForward=true;mc.options.keyUp.setDown(true);});
+                waitTicks("phase real movement through wall",25);
+                action("phase forward native input up",()->{holdPhaseForward=false;mc.options.keyUp.setDown(false);});
+                serverAction("phase native movement crosses solid wall",p->check(p.getZ()>3.3&&PowerOperations.phasing(p)&&p.gameMode.getGameModeForPlayer()==GameType.SURVIVAL,"Native movement did not phase through the test wall: z="+p.getZ()));
+                screenshot("phase_wall_passage",-1);
+                waitTicks("phase lease expires after native movement",65);
+                serverAction("phase restores native collision and gravity",p->{check(!p.noPhysics&&!p.isNoGravity()&&!PowerOperations.phasing(p)&&p.gameMode.getGameModeForPlayer()==GameType.SURVIVAL,"Phase leaked collision, gravity or game mode");for(int x=-1;x<=1;x++)for(int y=81;y<=83;y++)p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,2),Blocks.AIR.defaultBlockState());});
+                waitFor("phase client collision restores",()->mc.player!=null&&!mc.player.noPhysics&&!mc.player.isNoGravity());
+            }
+        }
+        serverAction("restore native test progression after Authority gallery",p->{
+            PowerCombat.clear(p);clearConstructs(p);clearTargets(p);p.removeAllEffects();p.setHealth(p.getMaxHealth());p.noPhysics=false;
+            if(galleryOpponent!=null){var old=p.serverLevel().getEntity(galleryOpponent);if(old!=null)old.discard();galleryOpponent=null;}
+            vars(p).Player=false;vars(p).Level=1;vars(p).prevLevel=1;vars(p).syncPlayerVariables(p);
+        });
+    }
+
     private void prepareFamily(PowerFamily family) {
         serverAction("prepare " + family.id() + " fixture", p -> {
             clearConstructs(p);
@@ -324,6 +417,7 @@ public final class RenderedClientSmoke {
         });
         waitFor(family.id() + " native skills synchronized", () -> clientVars() != null && clientVars().combatmode
                 && clientVars().PskillPage == 1 && PowerAbilities.forFamily(family).stream()
+                        .filter(a->!com.huntersandgates.platform.PowerCatalog.get().abilities().get(a.id()).tier().equals("authority"))
                         .allMatch(a -> NativeHunterAccess.hasLearned(mc.player, a.name())));
     }
 
@@ -356,6 +450,7 @@ public final class RenderedClientSmoke {
         waitFor(name + " screenshot saved", () -> screenshots.containsKey(name));
     }
     private void beginCapture(String name, int kind) {
+        captureSource=null;
         captureName = name;
         captureKind = kind;
         captureMinimumAge = kind == PowerConstructEntity.SWORD ? 6 : kind >= 0 ? 4 : 0;
@@ -364,7 +459,7 @@ public final class RenderedClientSmoke {
     }
 
     private void captureView(ViewportEvent.ComputeCameraAngles event) {
-        if (finished || captureName == null || captureKind < 0 || mc.level == null || mc.player == null) return;
+        if (finished || captureName == null || captureKind < 0&&captureSource==null || mc.level == null || mc.player == null) return;
         // NeoForge fires this event BEFORE Camera.setup applies its third-person
         // offset. Changing only the render angles naturally orbits that camera;
         // the real camera/input entity and player aim remain unchanged. Never
@@ -481,7 +576,7 @@ public final class RenderedClientSmoke {
         inTick = true;
         try {
             tick++;
-            if (System.nanoTime() - totalStart > 600_000_000_000L) throw new IllegalStateException("Rendered client verification exceeded ten minutes");
+            if (System.nanoTime() - totalStart > 1_200_000_000_000L) throw new IllegalStateException("Rendered all-family verification exceeded twenty minutes");
             if (mc.screen != null && mc.screen.getClass().getName()
                     .equals("com.nexshey.huntersociety.client.HunterSocietyTutorialWelcomeScreen")) {
                 // Pinned SLHS 1.0.11 draws its own buttons rather than Button
@@ -546,6 +641,11 @@ public final class RenderedClientSmoke {
         frameKinds = 0;
         frameConstructAge = 0;
         for (var entity : mc.level.entitiesForRendering()) {
+            if(captureSource!=null&&event.getFrustum().isVisible(entity.getBoundingBox())){
+                var skill=PowerCatalog.get().abilities().get(captureSource);
+                String type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString();
+                if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.SUMMON&&s.text("entity","").equals(type)))galleryNativeModels.computeIfAbsent(captureSource,k->new HashSet<>()).add(type);
+            }
             if (entity instanceof PowerConstructEntity construct && event.getFrustum().isVisible(construct.getBoundingBox().inflate(1))) {
                 check(mc.getEntityRenderDispatcher().getRenderer(construct) instanceof PowerConstructRenderer,
                         "Synchronized construct is missing its production renderer");
@@ -564,6 +664,8 @@ public final class RenderedClientSmoke {
         if (finished || captureName == null || mc.level == null || mc.screen != null || worldFrames < captureAfterFrames) return;
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
         if (captureKind >= 0 && !captureViewApplied) return;
+        if(captureSource!=null&&!FamilyRenderAudit.inFrame(captureSource))return;
+        if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity",""))))return;
         if (captureMinimumAge > frameConstructAge) return;
         try {
             Files.createDirectories(output);
@@ -575,7 +677,7 @@ public final class RenderedClientSmoke {
                 image.writeToFile(output.resolve(name + ".png"));
                 screenshots.put(name, Map.of("filename", name + ".png", "width", image.getWidth(), "height", image.getHeight(),
                         "sampled_colors", colors.size(), "world_frame", worldFrames, "construct_kind", captureKind,
-                        "construct_age", frameConstructAge, "viewpoint", captureKind >= 0 ? "test-only oblique viewport; player aim unchanged" : "normal third-person",
+                        "construct_age", frameConstructAge, "viewpoint", captureKind >= 0||captureSource!=null ? "test-only oblique viewport; player aim unchanged" : "normal third-person",
                         "sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png"))))));
             }
             captureName = null;
@@ -599,7 +701,7 @@ public final class RenderedClientSmoke {
             evidence.put("source_commit", System.getenv().getOrDefault("GITHUB_SHA", "local"));
             evidence.put("recorded_at", Instant.now().toString());
             evidence.put("input", "synthetic KeyMapping transitions through native SLR mixin and local network connection");
-            evidence.put("fixture", "isolated flat survival world; native class setup is test-only; no System flag granted");
+            evidence.put("fixture", "isolated flat survival world; native class setup is test-only; Authority gallery temporarily sets native System/level 100 on this disposable player and restores both before reconnect");
             evidence.put("human_visual_acceptance", "not_claimed");
             evidence.put("physical_keyboard_and_epic_fight_guard", "not_claimed");
             evidence.put("world_frames", worldFrames);
@@ -609,6 +711,10 @@ public final class RenderedClientSmoke {
             }
             evidence.put("compatibility_mods",Map.of("epicfight",net.neoforged.fml.ModList.get().isLoaded("epicfight"),"wom",net.neoforged.fml.ModList.get().isLoaded("wom")));
             evidence.put("observed_render_types", renderKinds.stream().sorted().toList());
+            evidence.put("family_render_audit",FamilyRenderAudit.snapshot());
+            evidence.put("family_native_casts",galleryCasts.stream().sorted().toList());
+            evidence.put("family_gameplay",galleryGameplay);
+            evidence.put("family_native_models",galleryNativeModels);
             evidence.put("checks", passed);
             evidence.put("screenshots", screenshots);
             evidence.put("observed_beam_geometry",beamGeometry);

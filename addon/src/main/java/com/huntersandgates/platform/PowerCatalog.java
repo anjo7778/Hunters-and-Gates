@@ -8,19 +8,19 @@ import java.util.regex.Pattern;
 
 /** Immutable bounded definitions. Family ids and effect compositions are data rather than enums. */
 public final class PowerCatalog {
-    public enum Operator { PROJECTILE,BEAM,SUMMON,BARRIER,TRANSFORMATION,TELEPORT,DOMAIN,AURA,BUFF,DEBUFF,AUTOMATIC_DEFENSE,AREA_ATTACK,CHAIN,FORMATION,KINETIC_RELEASE }
+    public enum Operator { PROJECTILE,BEAM,SUMMON,BARRIER,TRANSFORMATION,TELEPORT,DOMAIN,AURA,BUFF,DEBUFF,AUTOMATIC_DEFENSE,AREA_ATTACK,CHAIN,FORMATION,KINETIC_RELEASE,CONTROL,DASH,HEAL,REPAIR,ANCHOR,PORTAL,DECOY,COPY,COUNTER,REVIVE,PHASE }
     public record Family(String id,String name,String category,int weight,boolean enabled,String authority) {}
     public record Step(Operator type,Map<String,JsonElement> parameters) {
         public double number(String key,double fallback) {var v=parameters.get(key);return v==null?fallback:v.getAsDouble();}
         public int integer(String key,int fallback) {return (int)number(key,fallback);}
         public String text(String key,String fallback) {var v=parameters.get(key);return v==null?fallback:v.getAsString();}
     }
-    public record Ability(String id,String family,String name,String summary,String detail,String color,String cost,int cooldown,List<Step> steps) {}
+    public record Ability(String id,String family,String name,String summary,String detail,String color,String cost,int cooldown,String tier,List<Step> steps) {}
     public record Snapshot(Map<String,Family> families,Map<String,Ability> abilities) {
         public List<Family> enabledFamilies() {return families.values().stream().filter(Family::enabled).toList();}
     }
     private static final Pattern ID=Pattern.compile("[a-z][a-z0-9_]{0,79}");
-    private static final Set<String> NUMBERS=Set.of("count","damage","speed","spread","lifetime","range","charge_ticks","duration_ticks","movement_speed","attack_damage","jumps","jump_range","falloff","interval_ticks","target_limit","damage_per_energy","radius","amplifier","capacity","pulse_ticks","health","reflection","heal","knockback");
+    private static final Set<String> NUMBERS=Set.of("count","damage","speed","spread","lifetime","range","charge_ticks","duration_ticks","movement_speed","attack_damage","jumps","jump_range","falloff","interval_ticks","target_limit","damage_per_energy","radius","amplifier","capacity","pulse_ticks","health","reflection","heal","knockback","chance","lifesteal","self_cost","execute_bonus","undead_bonus","armor","attack_speed","knockback_resistance","slow_falling","cleanse","resistance","scale","strength","drain","amount","pierce","fire_ticks","frost_ticks");
     private static final Snapshot BUNDLED=load();
     private PowerCatalog() {}
     public static Snapshot get() {return BUNDLED;}
@@ -44,7 +44,7 @@ public final class PowerCatalog {
         for(JsonElement e:as){
             JsonObject a=e.getAsJsonObject();String id=id(a,"id"),family=id(a,"family");
             if(!families.containsKey(family))throw new IllegalArgumentException("Missing family "+family);
-            String name=text(a,"name",100);if(!names.add(name))throw new IllegalArgumentException("Duplicate native skill name");
+            String name=text(a,"name",100);if(!names.add(name.toLowerCase(Locale.ROOT)))throw new IllegalArgumentException("Duplicate native skill name");
             String cost=text(a,"cost",16);if(!Set.of("NOMINAL","LOW","MEDIUM","HIGH","APEX").contains(cost))throw new IllegalArgumentException("Unknown native mana band");
             if(!Set.of("BLACK","DARK_BLUE","DARK_GREEN","DARK_AQUA","DARK_RED","DARK_PURPLE","GOLD","GRAY","DARK_GRAY","BLUE","GREEN","AQUA","RED","LIGHT_PURPLE","YELLOW","WHITE").contains(text(a,"color",24)))throw new IllegalArgumentException("Unknown native text color");
             int cooldown=a.get("cooldown_ticks").getAsInt();if(cooldown<1||cooldown>72000)throw new IllegalArgumentException("Invalid cooldown");
@@ -65,12 +65,20 @@ public final class PowerCatalog {
                         if(Set.of("damage","capacity","health").contains(param.getKey())&&n>1024)throw new IllegalArgumentException("Damage/health exceeds budget");
                         if(param.getKey().equals("heal")&&n>8)throw new IllegalArgumentException("Healing exceeds pulse budget");
                         if(param.getKey().equals("amplifier")&&(n>4||n!=Math.rint(n)))throw new IllegalArgumentException("Invalid effect amplifier");
-                    }else if(!Set.of("visual","entity","effect","attribute","target").contains(param.getKey()))throw new IllegalArgumentException("Unknown parameter "+param.getKey());
+                        if(Set.of("chance","lifesteal","execute_bonus","undead_bonus","knockback_resistance").contains(param.getKey())&&n>1)throw new IllegalArgumentException("Invalid combat ratio");
+                        if(Set.of("fire_ticks","frost_ticks").contains(param.getKey())&&(n>200||n!=Math.rint(n)))throw new IllegalArgumentException("Invalid elemental duration");
+                        if(param.getKey().equals("scale")&&(n<.5||n>3))throw new IllegalArgumentException("Invalid transformation scale");
+                        if(param.getKey().equals("pierce")&&(n<1||n>4||n!=Math.rint(n)))throw new IllegalArgumentException("Invalid pierce count");
+                        if(Set.of("strength","attack_speed").contains(param.getKey())&&n>2)throw new IllegalArgumentException("Invalid force/speed");
+                        if(param.getKey().equals("armor")&&n>12||param.getKey().equals("amount")&&n>160||param.getKey().equals("self_cost")&&n>4||param.getKey().equals("drain")&&n>100)throw new IllegalArgumentException("Effect exceeds budget");
+                    }else if(!Set.of("visual","entity","effect","attribute","target","mode").contains(param.getKey()))throw new IllegalArgumentException("Unknown parameter "+param.getKey());
                     params.put(param.getKey(),value.deepCopy());
                 }
                 steps.add(new Step(type,Collections.unmodifiableMap(params)));
             }
-            Ability def=new Ability(id,family,name,text(a,"summary",300),text(a,"detail",600),text(a,"color",24),cost,cooldown,List.copyOf(steps));
+            String tier=a.has("tier")?text(a,"tier",20):"awakening";
+            if(!Set.of("awakening","authority").contains(tier))throw new IllegalArgumentException("Unknown progression tier");
+            Ability def=new Ability(id,family,name,text(a,"summary",300),text(a,"detail",600),text(a,"color",24),cost,cooldown,tier,List.copyOf(steps));
             if(abilities.putIfAbsent(id,def)!=null)throw new IllegalArgumentException("Duplicate ability "+id);
         }
         if(families.values().stream().noneMatch(Family::enabled))throw new IllegalArgumentException("No enabled awakening families");

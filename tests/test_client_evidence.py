@@ -29,13 +29,17 @@ class ClientEvidenceTests(unittest.TestCase):
         data = png_fixture()
         self.result = {"schema": 1, "status": "passed", "source_commit": "abc123", "world_frames": 300,
             "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
-            "observed_render_types": [0, 1, 2], "screenshots": {}, "checks": [
+            "observed_render_types": [0, 1, 2, 3, 4], "family_native_casts":list(client.GALLERY),
+            "family_gameplay":{key:{"mana_before":1000,"mana_after":900,"evolution_eligible":True} for key in client.GALLERY},
+            "family_native_models":{key:[s["entity"] for s in a["operators"] if s["type"]=="summon"] for key,a in client.GALLERY.items()},
+            "family_render_audit":{key:[a["family"]+":effect_4",a["family"]+":beam_firing"] for key,a in client.GALLERY.items()}, "screenshots": {}, "checks": [
                 "unawakened command rejects assignment", "native skills synchronize before System unlock",
                 "combat off cannot cast", "survival cast consumes native mana", "cooldown repeat does not spend twice",
                 "insufficient mana cannot create a cast", "second skill page synchronized", "shortcut moves to supported ground",
                 "mantle buffs actual player attributes", "arc damages native-valid target", "family change clears mantle",
                 "real damage event credits guard energy", "kinetic release damages target and spends charge",
-                "family and native progress survive actual reconnect", "clean singleplayer shutdown"]}
+                "family and native progress survive actual reconnect", "clean singleplayer shutdown",
+                "phase native movement crosses solid wall", "phase restores native collision and gravity", "phase client collision restores"]}
         for name in client.REQUIRED:
             (self.evidence / (name + ".png")).write_bytes(data)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
@@ -67,7 +71,7 @@ class ClientEvidenceTests(unittest.TestCase):
         self.save()
         with self.assertRaisesRegex(ValueError, "construct models"):
             client.verify(self.evidence, "abc123")
-        self.result["observed_render_types"] = [0, 1, 2]
+        self.result["observed_render_types"] = [0, 1, 2, 3, 4]
         del self.result["screenshots"]["gaster_beam"]
         self.save()
         with self.assertRaisesRegex(ValueError, "beam"):
@@ -82,6 +86,22 @@ class ClientEvidenceTests(unittest.TestCase):
         self.save()
         with self.assertRaisesRegex(ValueError, "path"):
             client.verify(self.evidence, "abc123")
+
+    def test_catalogue_entries_and_cooldowns_are_not_render_evidence(self):
+        key=next(iter(client.GALLERY))
+        del self.result["family_render_audit"][key];self.save()
+        with self.assertRaisesRegex(ValueError,"production renderer"):client.verify(self.evidence,"abc123")
+        self.result["family_render_audit"][key]=[client.GALLERY[key]["family"]+":effect_4"]
+        self.result["family_native_casts"].remove(key);self.save()
+        with self.assertRaisesRegex(ValueError,"native skill"):client.verify(self.evidence,"abc123")
+
+    def test_no_effect_cast_and_sigil_without_summon_are_rejected(self):
+        key=next(iter(client.GALLERY));self.result["family_gameplay"][key]["mana_after"]=1000;self.save()
+        with self.assertRaisesRegex(ValueError,"accepted gameplay"):client.verify(self.evidence,"abc123")
+        self.result["family_gameplay"][key]["mana_after"]=900
+        summon=next(key for key,a in client.GALLERY.items() if any(s["type"]=="summon" for s in a["operators"]))
+        del self.result["family_native_models"][summon];self.save()
+        with self.assertRaisesRegex(ValueError,"summon model"):client.verify(self.evidence,"abc123")
 
     def test_diagnostics_are_bounded_and_scrubbed(self):
         logs = self.root / "logs"

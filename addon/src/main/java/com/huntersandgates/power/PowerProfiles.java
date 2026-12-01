@@ -44,6 +44,7 @@ public final class PowerProfiles {
                     + " Use /hunterpowers status for your abilities and /hunterpowers help for controls."), false);
         }
         family(player).ifPresent(family -> PowerAbilities.forFamily(family).forEach(ability -> {
+            if(!com.huntersandgates.platform.PowerEvolution.canUse(player,com.huntersandgates.platform.PowerCatalog.get().abilities().get(ability.id())))return;
             if (NativeHunterAccess.learn(player, ability.name())) {
                 NativeHunterAccess.equipFirstFree(player, ability.name());
             }

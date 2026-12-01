@@ -13,27 +13,35 @@ import net.solocraft.api.HunterMana;
 
 /** Shared bounded operations. Player mana/cooldowns are charged only by SLR's native registry. */
 public final class PowerEngine {
+    private static final ThreadLocal<String> CURRENT=ThreadLocal.withInitial(()->"");
+    public static String currentAbility(){return CURRENT.get();}
     private PowerEngine() {}
     public static boolean execute(LivingEntity caster,PowerCatalog.Ability ability) {
         var family=PowerFamily.fromId(ability.family()).orElse(null);
-        if(!(caster.level() instanceof ServerLevel level)||!PowerCombat.eligible(caster,family))return false;
+        if(!(caster.level() instanceof ServerLevel level)||!PowerCombat.eligible(caster,family)||!PowerEvolution.canUse(caster,ability)||PowerOperations.suppressed(caster))return false;
         int requested=ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.PROJECTILE||s.type()==PowerCatalog.Operator.FORMATION||s.type()==PowerCatalog.Operator.BEAM)
                 .mapToInt(s->s.type()==PowerCatalog.Operator.BEAM?1:s.integer("count",1)).sum();
         if(requested>0&&(PowerCombat.activeConstructs(caster)+requested>12
                 ||level.getEntitiesOfClass(PowerConstructEntity.class,caster.getBoundingBox().inflate(128)).size()+requested>256))return false;
-        boolean changed=false;
-        for(var step:ability.steps())changed|=executeStep(caster,family,ability.id(),step);
-        return changed;
+        String previous=CURRENT.get();CURRENT.set(ability.id());
+        try{boolean changed=false;int index=0;for(var step:ability.steps())changed|=executeStep(caster,family,index++==0?ability.id():ability.id()+"_"+index,step);
+            if(changed&&!SetHolder.LEGACY.contains(ability.id())&&!ability.family().equals("sans"))FamilySounds.cast(caster,ability.family());return changed;}
+        finally{CURRENT.set(previous);}
     }
-    /** NPCs use the same native resource helpers; missing native mana fails closed. */
+    private static final class SetHolder {private static final java.util.Set<String> LEGACY=java.util.Set.of("bone_barrage","shortcut","gaster_blaster","lightning_mantle","arc_lightning","spirit_arsenal","kinetic_release");}
+    public static boolean replay(LivingEntity caster,PowerCatalog.Ability source){
+        var family=caster instanceof ServerPlayer p?PowerProfiles.family(p).orElse(null):caster instanceof net.solocraft.entity.HunterEntity h?NpcPowerProfiles.family(h).orElse(null):null;
+        if(family==null||!PowerCombat.eligible(caster,family)||source.tier().equals("authority")||source.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.COPY))return false;
+        int requested=source.steps().stream().filter(s->s.type()==PowerCatalog.Operator.PROJECTILE||s.type()==PowerCatalog.Operator.BEAM||s.type()==PowerCatalog.Operator.FORMATION).mapToInt(s->s.type()==PowerCatalog.Operator.BEAM?1:s.integer("count",1)).sum();
+        if(PowerCombat.activeConstructs(caster)+requested>12||caster.level().getEntitiesOfClass(PowerConstructEntity.class,caster.getBoundingBox().inflate(128)).size()+requested>256)return false;
+        boolean result=false;int index=0;for(var step:source.steps())result|=executeStep(caster,family,"echo_"+source.id()+"_"+index++,step);return result;
+    }
+    /** SLR's castNpc paths use native cooldowns, not player capability mana. */
     public static boolean castNpc(net.solocraft.entity.HunterEntity caster,PowerCatalog.Ability ability) {
         if(!PowerCombat.eligible(caster,PowerFamily.fromId(ability.family()).orElse(null)))return false;
-        var nativeState=caster.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null);
-        if(nativeState==null||nativeState.isEmpty())return false;
-        int cost=HunterMana.cost(caster,AbilityCost.valueOf(ability.cost()));
-        if(AbilityCooldowns.isOnCooldown(caster,"huntersgates",ability.id())||!HunterMana.canAfford(caster,cost))return false;
+        if(AbilityCooldowns.isOnCooldown(caster,"huntersgates",ability.id())||AbilityCooldowns.isOnCooldown(caster,"huntersgates","npc_cast_interval"))return false;
         boolean performed=execute(caster,ability);
-        if(performed){HunterMana.spend(caster,cost);AbilityCooldowns.set(caster,"huntersgates",ability.id(),ability.cooldown());}
+        if(performed){AbilityCooldowns.set(caster,"huntersgates",ability.id(),ability.cooldown());AbilityCooldowns.set(caster,"huntersgates","npc_cast_interval",20);}
         return performed;
     }
     private static boolean executeStep(LivingEntity actor,PowerFamily family,String id,PowerCatalog.Step step) {
@@ -41,7 +49,8 @@ public final class PowerEngine {
                 ?mob.getTarget().getEyePosition().subtract(actor.getEyePosition()).normalize():actor.getLookAngle().normalize();
         return switch(step.type()) {
             case PROJECTILE,FORMATION -> {
-                int count=step.integer("count",1);int kind=step.type()==PowerCatalog.Operator.PROJECTILE?PowerConstructEntity.BONE:PowerConstructEntity.SWORD;
+                int count=step.integer("count",1);int kind=step.type()==PowerCatalog.Operator.PROJECTILE?(family==PowerFamily.SANS||step.text("visual","").equals("sans_bone")?PowerConstructEntity.BONE:PowerConstructEntity.SPELL):PowerConstructEntity.SWORD;
+                double selfCost=step.number("self_cost",0);if(selfCost>0){if(actor.getHealth()<=selfCost+1)yield false;actor.setHealth((float)(actor.getHealth()-selfCost));}
                 for(int i=0;i<count;i++){
                     Vec3 direction=aim.yRot((float)((i-(count-1)/2.0)*step.number("spread",0)));
                     level.addFreshEntity(PowerConstructEntity.create(actor,family,kind,actor.getEyePosition(),direction,damage(actor,step.number("damage",3)),i).configure(step));
@@ -52,7 +61,8 @@ public final class PowerEngine {
                 Vec3 side=new Vec3(-aim.z,0,aim.x).normalize().scale(.7);
                 Vec3 origin=actor.getEyePosition().add(side).add(0,.35,0);
                 if(PowerCombat.blockedEnd(level,actor,actor.getEyePosition(),origin).distanceToSqr(origin)>.001)origin=actor.getEyePosition();
-                level.addFreshEntity(PowerConstructEntity.create(actor,family,PowerConstructEntity.BLASTER,origin,aim,damage(actor,step.number("damage",12)),0).configure(step));
+                int kind=family==PowerFamily.SANS||step.text("visual","").equals("gaster_blaster")?PowerConstructEntity.BLASTER:PowerConstructEntity.SPELL_BEAM;
+                level.addFreshEntity(PowerConstructEntity.create(actor,family,kind,origin,aim,damage(actor,step.number("damage",12)),0).configure(step));
                 yield true;
             }
             case TELEPORT -> PowerRuntime.teleport(actor,step.number("range",6));
@@ -61,7 +71,8 @@ public final class PowerEngine {
                 yield PowerRuntime.buff(actor,id,step);
             }
             case CHAIN -> actor instanceof ServerPlayer player?PowerCombat.arcLightning(player,step):PowerRuntime.chain(actor,step);
-            case KINETIC_RELEASE -> actor instanceof ServerPlayer player&&PowerCombat.releaseKinetic(player,step);
+            case KINETIC_RELEASE -> PowerCombat.releaseKinetic(actor,step);
+            case CONTROL,DASH,HEAL,REPAIR,ANCHOR,PORTAL,DECOY,COPY,COUNTER,REVIVE,PHASE -> PowerOperations.execute(actor,id,step);
             default -> PowerRuntime.activate(actor,id,step);
         };
     }

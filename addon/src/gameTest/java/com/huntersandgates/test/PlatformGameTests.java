@@ -58,7 +58,7 @@ public final class PlatformGameTests {
         h.assertTrue(cap.orElseThrow().ceiling().ordinal()<=HumanPotential.Rank.X.ordinal(),"NPC cannot transcend X");
         var state=hunter.getCapability(net.solocraft.network.SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null);
         var matching=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family.orElseThrow().id())).findFirst().orElseThrow();
-        if(state==null||state.isEmpty())h.assertTrue(!PowerEngine.castNpc(hunter,matching),"Absent native NPC mana fails closed without a crash");hunter.discard();restored.discard();h.succeed();
+        h.assertTrue(!PowerEvolution.canUse(hunter,PowerCatalog.get().abilities().get(family.orElseThrow().id()+"_authority")),"Native hunters cannot use player-only Authorities");hunter.discard();restored.discard();h.succeed();
     }
     @GameTest(template="empty",timeoutTicks=40) public static void constructSpamHitsBudgetBeforeAllocatingMoreEntities(GameTestHelper h){
         try(var f=player(h)){var ability=PowerCatalog.get().abilities().get("bone_barrage");for(int i=0;i<4;i++)h.assertTrue(PowerEngine.execute(f.player,ability),"First twelve constructs allowed");long started=System.nanoTime();

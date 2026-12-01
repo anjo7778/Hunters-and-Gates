@@ -18,6 +18,8 @@ public final class PowerConstructRenderer extends EntityRenderer<PowerConstructE
     }
     @Override public void render(PowerConstructEntity entity, float yaw, float partialTick,
                                  PoseStack pose, MultiBufferSource buffers, int packedLight) {
+        if(entity.kind()==PowerConstructEntity.SPELL||entity.kind()==PowerConstructEntity.SPELL_BEAM){FamilySpellRenderer.construct(entity,partialTick,pose,buffers);return;}
+        FamilyRenderAudit.drawn(entity.sourceAbility(),entity.family(),"legacy_construct_"+entity.kind());
         if(entity.kind()!=PowerConstructEntity.SWORD){
             pose.pushPose();
             if(entity.kind()==PowerConstructEntity.BLASTER){
@@ -36,7 +38,7 @@ public final class PowerConstructRenderer extends EntityRenderer<PowerConstructE
         pose.mulPose(Axis.YP.rotationDegrees(entity.getYRot()));
         pose.mulPose(Axis.XP.rotationDegrees(entity.getXRot()));
         PowerMeshRenderer.render(entity.getId(),pose,buffers);
-        if(!entity.flying())PowerGeometry.ring(pose,buffers,.3,0,0xb88aff,.45f,0,Math.PI*2);
+        if(!entity.flying())PowerGeometry.ring(pose,buffers,.3,0,com.huntersandgates.platform.FamilyVisuals.get(entity.family()).primary(),.45f,0,Math.PI*2);
         pose.popPose();
         super.render(entity, yaw, partialTick, pose, buffers, packedLight);
     }

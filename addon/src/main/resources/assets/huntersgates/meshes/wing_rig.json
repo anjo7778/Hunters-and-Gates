@@ -1,0 +1,353 @@
+{
+  "schema": 1,
+  "texture_size": [
+    64,
+    64
+  ],
+  "parts": [
+    {
+      "name": "coracoidLeft",
+      "parent": "root",
+      "uv": [
+        0,
+        28
+      ],
+      "offset": [
+        1.5,
+        5.5,
+        2.5
+      ],
+      "cube": [
+        0.0,
+        -1.5,
+        -1.5,
+        5.0,
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "name": "coracoidRight",
+      "parent": "root",
+      "uv": [
+        0,
+        34
+      ],
+      "offset": [
+        -1.5,
+        5.5,
+        2.5
+      ],
+      "cube": [
+        -5.0,
+        -1.5,
+        -1.5,
+        5.0,
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "name": "humerusLeft",
+      "parent": "coracoidLeft",
+      "uv": [
+        0,
+        0
+      ],
+      "offset": [
+        4.7,
+        -0.6,
+        0.1
+      ],
+      "cube": [
+        -0.1,
+        -1.1,
+        -2.0,
+        7.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "name": "humerusRight",
+      "parent": "coracoidRight",
+      "uv": [
+        0,
+        7
+      ],
+      "offset": [
+        -4.7,
+        -0.6,
+        0.1
+      ],
+      "cube": [
+        -6.9,
+        -1.1,
+        -2.0,
+        7.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "name": "ulnaLeft",
+      "parent": "humerusLeft",
+      "uv": [
+        22,
+        0
+      ],
+      "offset": [
+        6.5,
+        0.2,
+        0.1
+      ],
+      "cube": [
+        0.0,
+        -1.5,
+        -1.5,
+        9.0,
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "name": "ulnaRight",
+      "parent": "humerusRight",
+      "uv": [
+        22,
+        6
+      ],
+      "offset": [
+        -6.5,
+        0.2,
+        0.1
+      ],
+      "cube": [
+        -9.0,
+        -1.5,
+        -1.5,
+        9.0,
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "name": "carpalsLeft",
+      "parent": "ulnaLeft",
+      "uv": [
+        46,
+        0
+      ],
+      "offset": [
+        8.5,
+        0.0,
+        0.0
+      ],
+      "cube": [
+        0.0,
+        -1.0,
+        -1.0,
+        5.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "name": "carpalsRight",
+      "parent": "ulnaRight",
+      "uv": [
+        46,
+        4
+      ],
+      "offset": [
+        -8.5,
+        0.0,
+        0.0
+      ],
+      "cube": [
+        -5.0,
+        -1.0,
+        -1.0,
+        5.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "name": "feathersCoracoidLeft",
+      "parent": "coracoidLeft",
+      "uv": [
+        0,
+        0
+      ],
+      "offset": [
+        0.4,
+        0.0,
+        1.0
+      ],
+      "sheet": [
+        6.0,
+        40.0,
+        0.0,
+        0.0,
+        -1.0,
+        6.0,
+        8.0
+      ]
+    },
+    {
+      "name": "feathersCoracoidRight",
+      "parent": "coracoidRight",
+      "uv": [
+        0,
+        0
+      ],
+      "offset": [
+        -0.4,
+        0.0,
+        1.0
+      ],
+      "sheet": [
+        0.0,
+        40.0,
+        -6.0,
+        0.0,
+        -1.0,
+        6.0,
+        8.0
+      ]
+    },
+    {
+      "name": "feathersTertiaryLeft",
+      "parent": "humerusLeft",
+      "uv": [
+        0,
+        0
+      ],
+      "offset": [
+        0.0,
+        1.5,
+        1.0
+      ],
+      "sheet": [
+        10.0,
+        14.0,
+        0.0,
+        0.0,
+        -0.5,
+        10.0,
+        14.0
+      ]
+    },
+    {
+      "name": "feathersTertiaryRight",
+      "parent": "humerusRight",
+      "uv": [
+        0,
+        0
+      ],
+      "offset": [
+        0.0,
+        1.5,
+        1.0
+      ],
+      "sheet": [
+        0.0,
+        14.0,
+        -10.0,
+        0.0,
+        -0.5,
+        10.0,
+        14.0
+      ]
+    },
+    {
+      "name": "feathersSecondaryLeft",
+      "parent": "ulnaLeft",
+      "uv": [
+        22,
+        12
+      ],
+      "offset": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "sheet": [
+        31.0,
+        14.0,
+        -2.0,
+        0.0,
+        -0.5,
+        11.0,
+        12.0
+      ]
+    },
+    {
+      "name": "feathersSecondaryRight",
+      "parent": "ulnaRight",
+      "uv": [
+        0,
+        0
+      ],
+      "offset": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "sheet": [
+        20.0,
+        14.0,
+        -9.0,
+        0.0,
+        -0.5,
+        11.0,
+        12.0
+      ]
+    },
+    {
+      "name": "feathersPrimaryLeft",
+      "parent": "carpalsLeft",
+      "uv": [
+        0,
+        0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheet": [
+        53.0,
+        14.0,
+        0.0,
+        -2.1,
+        -0.5,
+        11.0,
+        11.0
+      ]
+    },
+    {
+      "name": "feathersPrimaryRight",
+      "parent": "carpalsRight",
+      "uv": [
+        0,
+        0
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheet": [
+        42.0,
+        14.0,
+        -11.0,
+        -2.1,
+        -0.5,
+        11.0,
+        11.0
+      ]
+    }
+  ]
+}

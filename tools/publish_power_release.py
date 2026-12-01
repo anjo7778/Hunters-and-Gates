@@ -84,7 +84,7 @@ def inspect_jar(data: bytes, version: str) -> None:
                     header = jar.read(name)[:8]
                     if len(header) != 8 or header[:4] != b"\xca\xfe\xba\xbe" or int.from_bytes(header[6:8], "big") != 65:
                         raise ReleaseError("Expected Java 21 addon bytecode.")
-                elif name not in {"META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta", "META-INF/licenses/FxUndertale-MIT.txt", "META-INF/licenses/Kenney-CC0.txt", "META-INF/licenses/Quaternius-CC0.txt"}:
+                elif name not in {"META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta", "huntersgates.mixins.json", "META-INF/licenses/FxUndertale-MIT.txt", "META-INF/licenses/Kenney-CC0.txt", "META-INF/licenses/Quaternius-CC0.txt", "META-INF/licenses/Wings-MIT.txt"}:
                     if not name.startswith(("assets/huntersgates/", "data/huntersgates/")) or name.lower().endswith(".jar"):
                         raise ReleaseError("Production JAR contains an unexpected bundled file.")
             if "com/huntersandgates/huntersgates.class" not in seen:
@@ -124,6 +124,12 @@ def package(root: Path, output: Path, source_sha: str) -> dict:
     if (root / "asset-library/manifest.json").is_file():
         from verify_asset_library import verify
         verify(root, io.BytesIO(data))
+    if (root / "addon/src/main/resources/data/huntersgates/powers/catalog.json").is_file():
+        from family_evidence import catalog_at, verify_gameplay
+        try:
+            verify_gameplay(catalog_at(root),json.loads((root / "test-results/powers/family-evidence.json").read_text()),source_sha)
+        except (OSError,ValueError,KeyError,TypeError) as error:
+            raise ReleaseError("Every current family kit must pass native player/NPC coverage before packaging.") from error
     record = {"schema": 1, "repository": REPOSITORY, "source_sha": source_sha,
               "version": version, "tag": "huntersgates-v" + version, "filename": filename,
               "size": len(data), "sha256": digest(data),

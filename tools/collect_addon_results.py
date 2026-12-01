@@ -7,6 +7,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 from compatibility import scrub
+from family_evidence import catalog_at, verify_gameplay
 
 
 def counts(files: list[Path]) -> dict:
@@ -45,6 +46,13 @@ def collect(root: Path) -> dict:
         "client_visuals": "not_tested_in_this_job",
         "rendered_client_evidence": "Separate required rendered-client job and artifact; do not infer its outcome from this report.",
     }
+    family_path=build / "gametest-world/family-evidence.json"
+    try:
+        family=json.loads(family_path.read_text(encoding="utf-8"))
+        result["family_coverage"]=verify_gameplay(catalog_at(root),family,os.environ.get("GITHUB_SHA","local"))
+        (output / "family-evidence.json").write_text(json.dumps(family,indent=2)+"\n",encoding="utf-8")
+    except (OSError,ValueError,KeyError,TypeError) as error:
+        result["family_coverage"]={"status":"fail","error":str(error)}
     files = unit + native
     for directory, pattern in [("logs", "*.log"), ("crash-reports", "*.txt")]:
         files.extend((build / "gametest-world" / directory).glob(pattern))

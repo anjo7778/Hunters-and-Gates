@@ -81,7 +81,7 @@ public final class PowerCombat {
         return (float) Math.min(1024.0, base + Math.sqrt(NativeHunterAccess.intelligence(player)) * 0.65);
     }
 
-    public static void recordGuard(ServerPlayer player, float blockedDamage) {
+    public static void recordGuard(LivingEntity player, float blockedDamage) {
         if (!eligible(player, PowerFamily.KINETIC) || !Float.isFinite(blockedDamage) || blockedDamage <= 0) return;
         State state = state(player);
         long now = player.level().getGameTime();
@@ -90,24 +90,24 @@ public final class PowerCombat {
         if (state.lastGuardTick == now) return;
         state.lastGuardTick = now;
         state.charge.absorb(blockedDamage, true, now);
-        player.displayClientMessage(Component.literal("Kinetic energy: "
+        if(player instanceof ServerPlayer p)p.displayClientMessage(Component.literal("Kinetic energy: "
                 + Math.round(state.charge.amount(now)) + "/40"), true);
-        player.serverLevel().sendParticles(ParticleTypes.CRIT, player.getX(), player.getY() + 1,
+        ((ServerLevel)player.level()).sendParticles(ParticleTypes.CRIT, player.getX(), player.getY() + 1,
                 player.getZ(), 8, .35, .45, .35, .05);
     }
 
-    public static double kineticEnergy(ServerPlayer player) {
+    public static double kineticEnergy(LivingEntity player) {
         return state(player).charge.amount(player.level().getGameTime());
     }
 
-    public static boolean releaseKinetic(ServerPlayer player) {
+    public static boolean releaseKinetic(LivingEntity player) {
         return releaseKinetic(player,com.huntersandgates.platform.PowerCatalog.get().abilities().get("kinetic_release").steps().getFirst());
     }
-    public static boolean releaseKinetic(ServerPlayer player,com.huntersandgates.platform.PowerCatalog.Step spec) {
+    public static boolean releaseKinetic(LivingEntity player,com.huntersandgates.platform.PowerCatalog.Step spec) {
         double stored = kineticEnergy(player);
         if (stored < 1) return false;
-        Vec3 direction = player.getLookAngle().multiply(1, 0, 1).normalize();
-        List<LivingEntity> targets = player.serverLevel().getEntitiesOfClass(LivingEntity.class,
+        Vec3 direction = com.huntersandgates.platform.PowerTargets.aim(player).multiply(1, 0, 1).normalize();
+        List<LivingEntity> targets = ((ServerLevel)player.level()).getEntitiesOfClass(LivingEntity.class,
                 player.getBoundingBox().inflate(spec.number("range",5.5)), target -> NativeHunterAccess.isValidTarget(player, target)
                         && hasLoadedLineOfSight(player, target)
                         && target.position().subtract(player.position()).normalize().dot(direction) > .2);
@@ -120,7 +120,7 @@ public final class PowerCombat {
         }
         for (int i = -5; i <= 5; i++) {
             Vec3 edge = player.position().add(0, .7, 0).add(direction.yRot(i * .12f).scale(5));
-            particles(player.serverLevel(), ParticleTypes.CRIT, player.position().add(0, .7, 0), edge, 12);
+            particles((ServerLevel)player.level(), ParticleTypes.CRIT, player.position().add(0, .7, 0), edge, 12);
         }
         sound(player, SoundEvents.PLAYER_ATTACK_KNOCKBACK, .8f);
         com.huntersandgates.entity.PowerEffectEntity.spawn(player,com.huntersandgates.entity.PowerEffectEntity.WAVE,
@@ -243,14 +243,14 @@ public final class PowerCombat {
         }
     }
 
-    public static void sound(ServerPlayer player, net.minecraft.sounds.SoundEvent sound, float volume) {
-        player.serverLevel().playSound(null, player.blockPosition(), sound, SoundSource.PLAYERS, volume, 1.1f);
+    public static void sound(LivingEntity player, net.minecraft.sounds.SoundEvent sound, float volume) {
+        ((ServerLevel)player.level()).playSound(null, player.blockPosition(), sound, SoundSource.PLAYERS, volume, 1.1f);
     }
 
-    public static void clear(ServerPlayer player) {
-        com.huntersandgates.platform.PowerRuntime.clear(player);
-        clearMantle(player);
-        STATES.remove(player);
+    public static void clear(LivingEntity actor) {
+        com.huntersandgates.platform.PowerRuntime.clear(actor);
+        if(actor instanceof ServerPlayer player)clearMantle(player);
+        STATES.remove(actor);
     }
 
     private static void clearMantle(ServerPlayer player) {
@@ -262,8 +262,8 @@ public final class PowerCombat {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void shieldBlock(LivingShieldBlockEvent event) {
-        if (!event.isCanceled() && event.getBlocked() && event.getEntity() instanceof ServerPlayer player) {
-            recordGuard(player, event.getBlockedDamage());
+        if (!event.isCanceled() && event.getBlocked() && !event.getEntity().level().isClientSide) {
+            recordGuard(event.getEntity(), event.getBlockedDamage());
         }
     }
 

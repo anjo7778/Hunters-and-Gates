@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["PlayerPhaseMixin"],
+  "injectors": {"defaultRequire": 1}
+}

@@ -1,5 +1,7 @@
 # Hunters & Gates
 
+The **0.4.0-alpha.1 development branch** implements starter kits for all **74 requested families** (223 native skills, including 74 progression-gated Authorities). See the [per-family implementation/evidence table](docs/FAMILY_STATUS.md) and [engine contract](docs/POWER_PLATFORM.md). The installed pack follows its verified release pin; development coverage is not an activation claim.
+
 ## Managed hunter powers alpha
 
 The gameplay addon is in [`addon/`](addon/): **0.3.0-alpha.1**, for the exact

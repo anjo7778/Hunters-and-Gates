@@ -37,7 +37,7 @@ build compileClientTestJava`, `runGameTestServer`, the latter with
 `python tools/verify_client_smoke.py`. Local receipt prefixes are
 `work/receipts/morphing-e8e567b/` and `work/receipts/morphing-dc8de4f/`.
 
-Final sound/balance, persisted automation UI, combined integration/fusion,
+Final sound/balance, existing-control archive/rejoin evidence, combined integration/fusion,
 Arsenal-specific crowded multi-owner client performance and an autonomous NPC
 campaign remain pending. Gate's separate treasury crowd samples do not certify
 Arsenal performance. No Authority, summon, preference or progression substitute

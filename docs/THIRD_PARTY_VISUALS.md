@@ -148,3 +148,9 @@ opaque texel probes against the actual six displayed source textures on a
 contrasting backing, requires all six matches before and after, and keeps the
 original byte/hash/dimension/model and protected-texture checks. Other world
 screenshot color thresholds remain unchanged. Retest required.
+
+The corrected six-texture probe checks, native baked guild-computer
+bindings, protected-resource hashes and combined eight-pack restoration
+passed at 4ebc00d5a7d3670dc021f59f07140b0966e18164 (run 46585433584).
+V10's reviewed resource replacement scope is verified; interactive manual
+acceptance and managed ZIP delivery remain separate gates.

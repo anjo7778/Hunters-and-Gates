@@ -366,8 +366,8 @@ world is complete. The visuals branch is `development/visuals`. See
 | V7 | Modern-world roads, architecture, shops and interiors | Expanded city/interior pack native checks passed; managed delivery and city-provider integration pending |
 | V8 | Gate-world and dungeon environmental textures | Ten original material palettes (40 textures), combined native resource and fixture checks passed; actual gate-world mapping pending |
 | V9 | Visual polish and icons for the native SLR/SLS UI | Original atlas, exact-JAR native resolver, packaging and actual equipped-window rendering tests passed; full skill-list navigation/human acceptance pending |
-| V10 | Verified third-party resource overrides | SLR, Forgeworks and ten Epic Fight/WoM skill icons verified; three Hunter Society mount resources candidate; Dungeon Expansion entity atlases deliberately excluded |
-| V11 | Iris/shader/no-shader compatibility and optional lighting/bloom | Complementary Unbound primary, Photon alternative; exact-version audit and shader-free baseline retest; real Iris/shader runs pending |
+| V10 | Verified third-party resource overrides | All eight optional packs passed native reload/restoration; Hunter Society mounting/protected resource checks verified; Dungeon Expansion entity atlases deliberately excluded |
+| V11 | Iris/shader/no-shader compatibility and optional lighting/bloom | Complementary/Photon immutable test pins audited; eight-pack shader-free baseline verified; isolated unmodified Iris/Sodium shader-off experiment added; shader-active tests pending |
 | V12 | Low, Balanced, High and Cinematic presets; client/performance regression evidence | Local shared-renderer quality preference implemented; performance tests pending |
 
 Sans is the reference implementation: classic, crimson/black, void, divine,

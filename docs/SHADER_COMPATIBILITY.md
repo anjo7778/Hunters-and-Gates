@@ -16,8 +16,7 @@ and shader bloom is not guaranteed by a bright texture.
 | Optional pinned Iris, compatible shader enabled | Actual selected shader identity and active state; red/black Sans, beams, bone/eye materials, Shortcut, gate warnings, world labels and icons |
 | Shader toggled off/on, reload, reconnect | Restored resources, no missing textures, no stale effect or user-settings mutation |
 
-The first row is the explicit new evidence field in the existing disposable
-client; the other rows are not yet implemented or verified. Do not install
+The first row passed the combined eight-pack baseline at 4ebc00d5a7d3670dc021f59f07140b0966e18164 (run 46585433584). The second row now has an isolated experimental test; the shader-enabled and toggle rows remain unverified. Do not install
 Iris or shader dependencies into the managed profile without resolving exact
 NeoForge-compatible versions, artifact hashes and permissions. Shader packs
 are optional user-provided or independently verified test resources, not
@@ -75,5 +74,29 @@ That range excludes the exact target, so file identity is not treated as
 proof of compatibility. The read-only alternate release audit now inspects
 Iris 1.8.8, 1.8.7 and 1.8.6, their exact required Sodium version IDs and
 actual JAR descriptors/API signatures. No modified mod descriptors or
-loader dependency bypasses are used. The final launch pin will require
-compatible metadata and an actual standard NeoForge startup result.
+loader dependency bypasses are used. The recorded numeric range is a metadata discrepancy, not by itself an observed runtime failure. The experimental launch uses the original bytes and normal NeoForge dependency validation. Do not claim compatibility unless startup and the full runtime check succeed.
+
+## Isolated shader-off experiment
+
+The reviewed audit receipt from run 46585428562 is now recorded as
+`addon/shader-test.lock.json`, independent of the managed pack lock.
+The first launch experiment retains Iris 1.8.12 and its exact required
+Sodium 0.6.13. The source metadata conflict is recorded rather than
+edited. `tools/prepare_shader_test.py --mode iris-off` stages only the two
+reviewed JARs into ignored addon/.shader-test-libs, validates SHA-1,
+SHA-256, SHA-512, size and original metadata, and never modifies a player
+profile or installs the shader ZIPs. Both shader ZIPs have reviewed hashes
+for later experiments.
+
+Run `./gradlew -PfullPackRuntime=true -PshaderSmokeMode=iris-off runClientSmoke`
+from addon after preparing the usual full pack and test-only artifacts.
+The opt-in mode adds these JARs only to the client-test runtime classpath,
+uses a separate build/client-iris-test-world, and sets enableShaders=false
+only in that disposable profile. It does not bypass dependency or GPU checks.
+The actual loaded JAR identities and Iris API configuration/active state must
+be verified at six checkpoints: title, join, reconnect, resource activation,
+resource restoration and completion. All existing gameplay, rendering and
+pack checks remain mandatory. A loader error, wrong bytes, silent fallback
+without the expected mods, or missing API evidence fails the experimental job.
+The ordinary baseline workflow remains independent. Shader-enabled and
+colored-lighting functionality are not claimed by this test.

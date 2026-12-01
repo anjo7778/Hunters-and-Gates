@@ -112,6 +112,7 @@ public final class RenderedClientSmoke {
     private static final ResourceLocation MANTLE = ResourceLocation.fromNamespaceAndPath("huntersgates", "lightning_mantle");
     private final Minecraft mc = Minecraft.getInstance();
     private final CityResourceSmoke cityPacks=new CityResourceSmoke(mc);
+    private final ShaderSmokeEnvironment shaderEnvironment=new ShaderSmokeEnvironment();
     private Map<String,Object> nativeSlsIcons=Map.of();
     private Map<String,Object> nativeSlsWindowEvidence=Map.of();
     private final NativeSlsWindowSmoke nativeSlsWindow=new NativeSlsWindowSmoke(mc);
@@ -176,6 +177,7 @@ public final class RenderedClientSmoke {
 
     private void plan() {
         waitFor("title screen ready", () -> mc.screen instanceof TitleScreen && mc.getOverlay() == null);
+        action("verify actual renderer environment at title",()->shaderEnvironment.sample("title"));
         action("create isolated flat survival world", () -> {
             mc.options.pauseOnLostFocus = false;
             mc.options.renderDistance().set(4);
@@ -194,6 +196,7 @@ public final class RenderedClientSmoke {
                             .value().createWorldDimensions(), new TitleScreen());
         });
         waitFor("singleplayer joined", () -> mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null);
+        action("verify actual renderer environment after join",()->shaderEnvironment.sample("joined"));
         action("retain client identity", () -> playerId = mc.player.getUUID());
         serverAction("unawakened command rejects assignment", p -> {
             check(!NativeHunterAccess.isAwakened(p), "Fresh survival fixture must be unawakened");
@@ -377,6 +380,7 @@ public final class RenderedClientSmoke {
             check(AppearanceProfiles.saved(p).equals(SansAppearance.preset("crimson")), "Crimson did not survive actual save/reconnect");
         });
         waitFor("saved native skills synchronize again", () -> NativeHunterAccess.hasLearned(mc.player, ability("gaster_blaster")));
+        action("verify actual renderer environment after reconnect",()->shaderEnvironment.sample("reconnected"));
         screenshot("reconnected", -1);
         action("select local Low visual quality", () -> {
             check(ClientVisualSettings.set(VisualQuality.LOW), "Could not save Low quality");
@@ -605,6 +609,7 @@ public final class RenderedClientSmoke {
         action("enable generated city ZIPs through native resource repository",cityPacks::enable);
         waitFor("city resource reload completed",cityPacks::reloadComplete);
         action("verify loaded city textures and all sixteen road facings",cityPacks::verifyEnabled);
+        action("verify actual renderer environment after resource activation",()->shaderEnvironment.sample("packs-active"));
         screenshot("city_packs_active", -1);
         action("open optional replacement SLR artwork fixture",()->mc.setScreen(new SlrArtSmokeScreen()));
         waitFor("six replacement SLR textures drawn",()->mc.screen instanceof SlrArtSmokeScreen screen&&screen.drawn()==6);
@@ -671,6 +676,7 @@ public final class RenderedClientSmoke {
         action("disable city packs and restore original selection",cityPacks::disable);
         waitFor("original resource reload completed",cityPacks::reloadComplete);
         action("verify all prior resources restored",cityPacks::verifyRestored);
+        action("verify actual renderer environment after resource restoration",()->shaderEnvironment.sample("packs-restored"));
         screenshot("city_packs_restored", -1);
         action("verify actual SLS resolver and native fallback",()->nativeSlsIcons=NativeSlsIconSmoke.verify());
         action("open isolated System icon atlas fixture", () -> mc.setScreen(new SystemIconSmokeScreen()));
@@ -704,6 +710,7 @@ public final class RenderedClientSmoke {
         waitFor("native equipped skills window closed",nativeSlsWindow::closed);
         serverAction("restore original native System access",p->{vars(p).Player=false;vars(p).syncPlayerVariables(p);});
         waitFor("original native System access restored",()->clientVars()!=null&&!clientVars().Player&&!nativeSlsWindow.allowed());
+        action("verify actual renderer environment at completion",()->shaderEnvironment.sample("completed"));
         action("render evidence complete", () -> {
             check(renderKinds.containsAll(Set.of(PowerConstructEntity.BONE, PowerConstructEntity.SWORD, PowerConstructEntity.BLASTER)),
                     "Missing a synchronized construct renderer in actual world frames");
@@ -1403,8 +1410,8 @@ public final class RenderedClientSmoke {
                 var samples=frameIntervals.stream().sorted().toList();
                 evidence.put("frame_intervals_ms",Map.of("samples",samples.size(),"mean",samples.stream().mapToDouble(Double::doubleValue).average().orElse(0),"p95",samples.get((int)((samples.size()-1)*.95)),"p99",samples.get((int)((samples.size()-1)*.99)),"max",samples.getLast(),"scope","30 FPS capped integrated-client smoke including setup/reconnect; diagnostic, not steady-state FPS"));
             }
-            evidence.put("shader_environment",Map.of("iris_loaded",net.neoforged.fml.ModList.get().isLoaded("iris"),
-                    "oculus_loaded",net.neoforged.fml.ModList.get().isLoaded("oculus"),"mode","baseline-no-shader"));
+            evidence.put("shader_environment",shaderEnvironment.environment());
+            evidence.put("shader_checkpoints",shaderEnvironment.checkpoints());
             evidence.put("compatibility_mods",Map.of("epicfight",net.neoforged.fml.ModList.get().isLoaded("epicfight"),"wom",net.neoforged.fml.ModList.get().isLoaded("wom")));
             evidence.put("observed_render_types", renderKinds.stream().sorted().toList());
             evidence.put("checks", passed);

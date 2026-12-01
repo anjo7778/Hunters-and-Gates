@@ -293,6 +293,30 @@ class ClientEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"computer texture pixels"):
             client.verify(self.evidence,"abc123")
 
+    def test_iris_off_requires_real_runtime_identity_and_all_checkpoints(self):
+        with self.assertRaisesRegex(ValueError,"shader-off checkpoint"):
+            client.verify(self.evidence,"abc123",shader_mode="iris-off")
+        shader={"mode":"iris-off","iris_loaded":True,"sodium_loaded":True,"oculus_loaded":False,
+                "iris_version":"1.8.12-snapshot+mc1.21.1-local","sodium_version":"0.6.13+mc1.21.1",
+                "shaders_enabled":False,"shader_pack_in_use":False,"runtime_pins_verified":True}
+        self.result["shader_environment"]=dict(shader)
+        self.result["shader_checkpoints"]={stage:dict(shader) for stage in ["title","joined","reconnected","packs-active","packs-restored","completed"]}
+        self.result["checks"]+=["verify actual renderer environment at title","verify actual renderer environment after join",
+                "verify actual renderer environment after reconnect","verify actual renderer environment after resource activation",
+                "verify actual renderer environment after resource restoration","verify actual renderer environment at completion"]
+        self.save()
+        self.assertEqual(client.verify(self.evidence,"abc123",shader_mode="iris-off")["status"],"passed")
+        for stage in ("joined","packs-active","completed"):
+            self.result["shader_checkpoints"][stage]["shader_pack_in_use"]=True
+            self.save()
+            with self.assertRaisesRegex(ValueError,"shader-off checkpoint"):
+                client.verify(self.evidence,"abc123",shader_mode="iris-off")
+            self.result["shader_checkpoints"][stage]["shader_pack_in_use"]=False
+        self.result["shader_environment"]["runtime_pins_verified"]=False
+        self.save()
+        with self.assertRaisesRegex(ValueError,"shader-off checkpoint"):
+            client.verify(self.evidence,"abc123",shader_mode="iris-off")
+
     def test_society_material_and_shader_baseline_are_mandatory(self):
         self.result["city_resource_packs"]["protected_computer_images"]=2
         self.save()

@@ -453,8 +453,8 @@ b17c6e459fd3097910cb4b0dc3e60d75c34b4153 (run 46583407101).
 The audited Hunter Society guild computer has three identical opaque mount
 textures, now a shared graphite replacement candidate. The screen, keyboard
 and mouse remain original and their resource hashes are protected. Dungeon
-Expansion entity atlases are deliberately not overridden. The eight-pack
-combined native tests are pending.
+Expansion entity atlases are deliberately not overridden. The eight-pack combined native tests passed at
+4ebc00d5a7d3670dc021f59f07140b0966e18164 (run 46585433584).
 
 ## V11 Shader and lighting verification
 
@@ -466,8 +466,12 @@ Complementary Unbound is the primary shader and Photon the alternative.
 Exact Iris/Sodium/shader version candidates and a metadata-only audit workflow
 are added. The audit verifies publisher digests and reports SHA-256/metadata
 for a reviewed isolated test lock. Nothing is installed or executed by that
-workflow. Actual optional shader startup and selected-shader rendering are
-still pending; production pack and user settings remain unchanged.
+workflow. The audit receipt is committed as a test-only lock. A separate shader-off
+experiment verifies actual Iris/Sodium file identity and public API state at
+six runtime checkpoints. The upstream Iris metadata discrepancy is preserved;
+normal NeoForge startup determines whether the candidate works. Shader-active
+rendering and colored lighting remain pending; production pack and user
+settings remain unchanged.
 
 ## Milestone gates
 

@@ -33,7 +33,7 @@ def collect(client=CLIENT, evidence=EVIDENCE):
         (evidence / ("diagnostic-" + source.name + ".txt")).write_text(text, encoding="utf-8", newline="\n")
 
 
-def verify(evidence=EVIDENCE, expected=None):
+def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline"):
     expected = expected if expected is not None else os.environ.get("GITHUB_SHA", "local")
     result = json.loads((evidence / "result.json").read_text(encoding="utf-8"))
     if result.get("schema") != 1 or result.get("status") != "passed" or result.get("source_commit") != expected:
@@ -127,8 +127,25 @@ def verify(evidence=EVIDENCE, expected=None):
     }
     if not required_checks.issubset(result.get("checks", [])):
         raise ValueError("Rendered client evidence is missing a required behavior check.")
-    if result.get("shader_environment")!={"iris_loaded":False,"oculus_loaded":False,"mode":"baseline-no-shader"}:
-        raise ValueError("Missing explicit no-shader baseline evidence.")
+    if shader_mode=="baseline":
+        if result.get("shader_environment")!={"iris_loaded":False,"oculus_loaded":False,"mode":"baseline-no-shader"}:
+            raise ValueError("Missing explicit no-shader baseline evidence.")
+    elif shader_mode=="iris-off":
+        locked=json.loads((ROOT/"addon/shader-test.lock.json").read_text(encoding="utf-8"))
+        mods={a["role"]:a for a in locked["artifacts"]}
+        shader={"mode":"iris-off","iris_loaded":True,"sodium_loaded":True,"oculus_loaded":False,
+                "iris_version":mods["iris"]["declared_version"],"sodium_version":mods["sodium"]["declared_version"],
+                "shaders_enabled":False,"shader_pack_in_use":False,"runtime_pins_verified":True}
+        if (result.get("shader_environment")!=shader or
+                result.get("shader_checkpoints")!={stage:shader for stage in ["title","joined","reconnected","packs-active","packs-restored","completed"]}):
+            raise ValueError("Missing actual pinned Iris/Sodium shader-off checkpoint evidence.")
+        required_shader_checks={"verify actual renderer environment at title","verify actual renderer environment after join",
+                "verify actual renderer environment after reconnect","verify actual renderer environment after resource activation",
+                "verify actual renderer environment after resource restoration","verify actual renderer environment at completion"}
+        if not required_shader_checks.issubset(result.get("checks",[])):
+            raise ValueError("Missing actual shader-off runtime behavior check.")
+    else:
+        raise ValueError("Unknown shader test mode.")
     if result.get("compatibility_mods") != {"epicfight": True, "wom": True}:
         raise ValueError("Compatibility evidence requires Epic Fight and Weapons of Miracles loaded together.")
     beam=result.get("observed_beam_geometry", {})
@@ -225,10 +242,13 @@ def verify(evidence=EVIDENCE, expected=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--collect-only", action="store_true")
+    parser.add_argument("--shader-mode", choices=("baseline","iris-off"), default="baseline")
     args = parser.parse_args()
-    collect()
+    client=CLIENT if args.shader_mode=="baseline" else ROOT/"addon/build/client-iris-test-world"
+    evidence=client/"client-evidence"
+    collect(client,evidence)
     if not args.collect_only:
-        result = verify()
+        result = verify(evidence,shader_mode=args.shader_mode)
         print(f"Rendered client passed {len(result['checks'])} steps; all 7 abilities, the beam, appearance editor, static/animated effect galleries and reconnect have current frame evidence.")
 
 

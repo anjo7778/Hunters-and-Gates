@@ -32,6 +32,25 @@ addonDependencies.mods.each { mod ->
     if (existing == null) allMods.add(mod)
 }
 def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoolean() }.getOrElse(false)
+// Optional experimental shader jars are client-test-only, not localRuntime.
+def shaderSmokeMode = providers.gradleProperty('shaderSmokeMode').getOrElse('baseline')
+if (!(shaderSmokeMode in ['baseline','iris-off'])) {
+    throw new GradleException('Only the unmodified Iris shader-off experiment is currently supported.')
+}
+def shaderTestRuntime = shaderSmokeMode == 'iris-off'
+if (shaderTestRuntime && !fullPackRuntime) {
+    throw new GradleException('Shader experiment requires -PfullPackRuntime=true.')
+}
+def shaderLock = new JsonSlurper().parse(file('shader-test.lock.json'))
+if (shaderLock.schema != 1 || shaderLock.minecraft != minecraft_version
+        || shaderLock.neoforge != neo_version || shaderLock.scope != 'disposable client test only; not managed delivery') {
+    throw new GradleException('Unsupported shader test lock.')
+}
+def shaderTestMods = shaderTestRuntime ? shaderLock.artifacts.findAll { it.role in ['iris','sodium'] } : []
+if (shaderTestRuntime && (shaderTestMods.collect { it.role } as Set) != (['iris','sodium'] as Set)) {
+    throw new GradleException('Incomplete shader test mod pair.')
+}
+def smokeDirectory = shaderTestRuntime ? 'client-iris-test-world' : 'client-test-world'
 def requiredProjects = [1003429, 388172, 405076] as Set
 def runtimeMods = allMods.findAll { fullPackRuntime || requiredProjects.contains(it.projectID as Integer) }
 def slr = lockedPack.mods.find { it.projectID == 1003429 }
@@ -100,8 +119,9 @@ neoForge {
             client()
             sourceSet = sourceSets.clientTest
             loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
-            gameDirectory = layout.buildDirectory.dir('client-test-world').get().asFile
+            gameDirectory = layout.buildDirectory.dir(smokeDirectory).get().asFile
             systemProperty 'huntersgates.clientSmoke', 'true'
+            systemProperty 'huntersgates.shaderSmokeMode', shaderSmokeMode
             programArguments.addAll('--username', 'HG_Client_Test', '--width', '960', '--height', '540')
         }
         configureEach {
@@ -115,6 +135,7 @@ dependencies {
     compileOnly files(".runtime-libs/${epicFight.filename}")
     compileOnly files(".runtime-libs/${lockedPack.mods.find { it.projectID == 388172 }.filename}")
     runtimeMods.each { mod -> localRuntime files(".runtime-libs/${mod.filename}") }
+    shaderTestMods.each { mod -> clientTestRuntimeOnly files(".shader-test-libs/${mod.filename}") }
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'com.google.code.gson:gson:2.10.1'
@@ -140,6 +161,25 @@ def verifyPinnedDependencies = tasks.register('verifyPinnedDependencies') {
             if (artifact.length() != mod.size || digest.digest().encodeHex().toString() != mod.sha256) {
                 throw new GradleException("Pinned dependency integrity check failed: ${mod.filename}")
             }
+        }
+    }
+}
+
+def verifyShaderTestPins = tasks.register('verifyShaderTestPins') {
+    group = 'verification'
+    description = 'Checks reviewed test-only shader mod bytes without changing dependency metadata.'
+    doLast {
+        shaderTestMods.each { mod ->
+            if (!(mod.filename ==~ /[A-Za-z0-9_.+ -]+\.jar/) || !(mod.sha256 ==~ /[a-f0-9]{64}/)) {
+                throw new GradleException('Unsafe shader test mod lock.')
+            }
+            def artifact = file(".shader-test-libs/${mod.filename}")
+            if (!artifact.isFile() || java.nio.file.Files.isSymbolicLink(artifact.toPath())
+                    || artifact.length() != mod.size) {
+                throw new GradleException("Missing or changed test-only ${mod.filename}. Run tools/prepare_shader_test.py first.")
+            }
+            def hash = MessageDigest.getInstance('SHA-256').digest(artifact.bytes).encodeHex().toString()
+            if (hash != mod.sha256) throw new GradleException("Shader test pin mismatch: ${mod.filename}")
         }
     }
 }
@@ -248,11 +288,11 @@ def generateClientSocietyPack = tasks.register('generateClientSocietyPack', Exec
 }
 
 def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironment') {
-    dependsOn generateClientCityPacks, generateClientDungeonPack, generateClientSlrArtPack, generateClientForgeworksPack, generateClientCombatArtPacks, generateClientSocietyPack
+    dependsOn generateClientCityPacks, generateClientDungeonPack, generateClientSlrArtPack, generateClientForgeworksPack, generateClientCombatArtPacks, generateClientSocietyPack, verifyShaderTestPins
     group = 'verification'
     description = 'Prepares the isolated rendered client test; never touches a launcher profile.'
     doLast {
-        def directory = layout.buildDirectory.dir('client-test-world').get().asFile
+        def directory = layout.buildDirectory.dir(smokeDirectory).get().asFile
         delete directory
         directory.mkdirs()
         copy {
@@ -284,6 +324,13 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
             from layout.buildDirectory.dir('society-art-fixture')
             include 'HG-HunterSociety-Office-Materials.zip'
             into new File(directory, 'resourcepacks')
+        }
+        if (shaderTestRuntime) {
+            // Only the isolated test profile receives this explicit off setting.
+            // Do not modify a JAR descriptor or bypass NeoForge dependency checks.
+            def configDir = new File(directory, 'config')
+            configDir.mkdirs()
+            new File(configDir, 'iris.properties').text = 'enableShaders=false\n'
         }
         // Avoid first-launch accessibility prompts and retain the simulated input
         // when the CI virtual display has no window manager assigning focus.

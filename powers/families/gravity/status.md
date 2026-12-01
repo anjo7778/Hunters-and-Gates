@@ -119,3 +119,9 @@ The actual full-pack client run at `364220e1d1609a4be5c438efb009e13b3429f1a0` pa
 ## Narrowed-source API compatibility checkpoint
 
 Using exact lead API `dbf6e1c9dc45f8b7da6e7c64f02e26e927f88630`, the current implementation tree passes all four source-set compilations, 222 JVM, 473 full native and 273 absent-Society native cases (zero failures/errors, both processes exit 0). Sorted path/byte source fingerprint: `75512c6147e4fbb66bc534691c823d98ad4da0b43caf2932c81b479546f2df6b`. The updated 315-skill actual client remains pending; the 364220e/3683-check historical rendered receipt is separate.
+
+## Rendered component checkpoint e926956
+
+Exact runtime `e92695619a8f6d851e568f8ef6fb5b6cec21eb48` passes 3812 actual-client checks with 468 screenshots, process exit 0, and the independent 315-skill frame verifier. All 67 licensed asset records and packaged JAR notices verify. The same source passes all four source-set compilations, 222 JVM, 473 full native, 273 absent-Society native and 178 repository tests (one skip). Native XML reports contain zero failures/errors. Sorted source path/byte SHA256 is `75512c6147e4fbb66bc534691c823d98ad4da0b43caf2932c81b479546f2df6b`. New actual Teleportation Perfect Arrival and Displaced Strike arrival-volume frames were inspected.
+
+These exact-source component receipts do not establish complete families, final art/balance, family-specific save/rejoin or crowded performance. The lead subsequently identified shared funded-admission gaps: a controller must not survive a native cast that fails settlement, and dependent actions must not mutate a paid old allocation before their own new payment commits. Dormant counted activation and a reviewed dependent-action admission contract are pending; these negative cases are not claimed as passing. Existing cleanup/source-cancellation evidence remains separate.

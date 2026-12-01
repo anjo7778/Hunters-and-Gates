@@ -2,7 +2,7 @@
 
 ## Managed hunter powers alpha
 
-The first gameplay addon is in [`addon/`](addon/): **0.2.0-alpha.1**, for the exact
+The gameplay addon is in [`addon/`](addon/): **0.2.0-alpha.2 source candidate**, for the exact
 Minecraft / NeoForge / SLR versions below. It adds saved awakening families and
 seven contributed skills through SLR's existing skill, mana and cooldown APIs.
 It includes an optional Epic Fight guard adapter and keeps native weapon movesets.
@@ -11,7 +11,9 @@ See [the alpha guide](docs/POWERS_ALPHA.md) for abilities, building, controls an
 the current testing boundary, [native integration notes](docs/SLR_INTEGRATION.md)
 for the exact upstream APIs, and [the project roadmap](docs/ROADMAP.md) for the
 accepted systems that are still planned. The [powers workflow](.github/workflows/powers.yml)
-builds the addon and runs real Minecraft GameTests with the pinned pack.
+builds the addon, runs real Minecraft GameTests, and requires a separate rendered
+singleplayer client job with the pinned pack before publication. Source version
+and the currently published pack pin are distinct until release activation.
 
 This pack definition adds **Epic Fight 21.17.3.1 and the hunter powers addon** to
 the six-mod baseline. It requires **Minecraft Test Studio 0.5.1 or newer**. The
@@ -25,7 +27,7 @@ under the approved shared test Prism instances folder; updates and rollback cove
 the same managed files. Open test Prism shows the same instance list as SAO.
 The original isolated profile is moved only on explicit synchronization after
 closing Minecraft and Prism. Direct Prism launches use the last synchronized build. See [the release procedure](docs/RELEASING.md)
-for the Studio-version gate before this definition is promoted to `main`.
+for release activation and recovery details.
 
 ## Core pack and Test Studio
 
@@ -43,4 +45,6 @@ Run `python -m unittest discover -s tests -v` for definition/transaction tests. 
 
 To change the pack, edit the manifest, lock and overrides together, regenerate their SHA-256 values, and inspect the workflow result. Studio follows `main` by full commit SHA and syncs an initialized profile every 15 minutes while open and before launch. It detects edited managed files and unmanaged mod conflicts, retains backups, and supports rollback. After rollback automatic sync is paused until re-enabled. The source checkout and runtime directories remain separate.
 
-ChatGPT can read this repository through the connected GitHub app. The companion private repository requires that same app's repository access. No GitHub token belongs in either repository.
+ChatGPT can read this repository and the companion Minecraft Test Studio
+repository through the connected GitHub app. No GitHub token belongs in either
+repository.

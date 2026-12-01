@@ -40,7 +40,8 @@ public final class PowerProfiles {
             PowerFamily family = AwakeningRules.assign(player.getUUID(), player.server.overworld().getSeed());
             player.setData(FAMILY, "1:" + family.id());
             player.displayClientMessage(Component.literal("Awakened power: " + family.displayName()
-                    + ". New abilities use your native hunter skill slots."), false);
+                    + ". New abilities use your native hunter skill slots."
+                    + " Use /hunterpowers status for your abilities and /hunterpowers help for controls."), false);
         }
         family(player).ifPresent(family -> PowerAbilities.forFamily(family).forEach(ability -> {
             if (NativeHunterAccess.learn(player, ability.name())) {

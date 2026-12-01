@@ -9,6 +9,7 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -17,13 +18,24 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.CollisionGetter;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.border.WorldBorder;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
@@ -85,7 +97,7 @@ public final class PowerCombat {
         Vec3 direction = player.getLookAngle().multiply(1, 0, 1).normalize();
         List<LivingEntity> targets = player.serverLevel().getEntitiesOfClass(LivingEntity.class,
                 player.getBoundingBox().inflate(5.5), target -> NativeHunterAccess.isValidTarget(player, target)
-                        && player.hasLineOfSight(target)
+                        && hasLoadedLineOfSight(player, target)
                         && target.position().subtract(player.position()).normalize().dot(direction) > .2);
         if (targets.isEmpty()) return false;
         double spent = state(player).charge.discharge(player.level().getGameTime());
@@ -126,7 +138,7 @@ public final class PowerCombat {
             previous = current.getEyePosition();
             current = player.serverLevel().getEntitiesOfClass(LivingEntity.class,
                             current.getBoundingBox().inflate(4), target -> !hit.contains(target.getUUID())
-                                    && NativeHunterAccess.isValidTarget(player, target) && origin.hasLineOfSight(target))
+                                    && NativeHunterAccess.isValidTarget(player, target) && hasLoadedLineOfSight(origin, target))
                     .stream().min(Comparator.comparingDouble(origin::distanceToSqr)).orElse(null);
         }
         sound(player, SoundEvents.LIGHTNING_BOLT_IMPACT, .5f);
@@ -138,22 +150,33 @@ public final class PowerCombat {
         Vec3 end = blockedEnd(player.serverLevel(), player, start, start.add(player.getLookAngle().scale(range)));
         return player.serverLevel().getEntitiesOfClass(LivingEntity.class,
                         new AABB(start, end).inflate(.8), target -> NativeHunterAccess.isValidTarget(player, target)
-                                && player.hasLineOfSight(target)
+                                && hasLoadedLineOfSight(player, target)
                                 && target.getBoundingBox().inflate(.4).clip(start, end).isPresent())
                 .stream().min(Comparator.comparingDouble(player::distanceToSqr)).orElse(null);
     }
 
-    public static Vec3 blockedEnd(ServerLevel level, net.minecraft.world.entity.Entity context, Vec3 start, Vec3 end) {
-        Vec3 safeEnd = start;
-        int steps = Math.max(1, (int) Math.ceil(start.distanceTo(end) * 2));
-        for (int step = 0; step <= steps; step++) {
-            Vec3 point = start.lerp(end, step / (double) steps);
-            if (!level.hasChunkAt(BlockPos.containing(point)) || point.y < level.getMinBuildHeight()
-                    || point.y >= level.getMaxBuildHeight() || !level.getWorldBorder().isWithinBounds(BlockPos.containing(point))) break;
-            safeEnd = point;
-        }
-        var hit = level.clip(new ClipContext(start, safeEnd, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, context));
-        return hit.getType() == HitResult.Type.MISS ? safeEnd : hit.getLocation();
+    public static Vec3 blockedEnd(ServerLevel level, Entity context, Vec3 start, Vec3 end) {
+        // Vanilla visits every crossed block, including a tiny diagonal sliver at
+        // a chunk corner. Every lookup (including shape-neighbor queries) goes
+        // through the loaded-only view, never Level.getBlockState/getChunk.
+        return new LoadedTerrain(level).clip(new ClipContext(start, end,
+                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, context)).getLocation();
+    }
+
+    /** Exact native collision shapes, with unavailable terrain treated as solid. */
+    public static boolean hasLoadedLineOfSight(LivingEntity source, LivingEntity target) {
+        if (!(source.level() instanceof ServerLevel level) || target.level() != level) return false;
+        Vec3 start = source.getEyePosition();
+        Vec3 end = target.getEyePosition();
+        return start.distanceToSqr(end) <= 128 * 128
+                && new LoadedTerrain(level).clip(new ClipContext(start, end,
+                        ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, source)).getType() == HitResult.Type.MISS;
+    }
+
+    /** Whole-volume availability check for a temporary construct or destination. */
+    public static boolean isLoadedAndUnobstructed(ServerLevel level, Entity context, AABB box) {
+        LoadedTerrain terrain = new LoadedTerrain(level);
+        return terrain.areaAvailable(box) && terrain.noCollision(context, box);
     }
 
     /** Finds a loaded, supported, unobstructed destination; never generates chunks. */
@@ -164,16 +187,16 @@ public final class PowerCombat {
         Vec3 eye = player.getEyePosition();
         Vec3 allowed = blockedEnd(player.serverLevel(), player, eye, eye.add(forward.scale(6)));
         double maxDistance = Math.min(6, eye.distanceTo(allowed) - .4);
+        LoadedTerrain terrain = new LoadedTerrain(player.serverLevel());
         for (double distance = maxDistance; distance >= 1; distance -= .5) {
             Vec3 destination = player.position().add(forward.scale(distance));
             BlockPos feet = BlockPos.containing(destination);
-            AABB box = player.getBoundingBox().move(destination.subtract(player.position())).deflate(.01);
-            if (player.serverLevel().hasChunkAt(feet) && player.serverLevel().hasChunkAt(feet.above())
-                    && player.serverLevel().getWorldBorder().isWithinBounds(box)
-                    && player.serverLevel().noCollision(player, box)
-                    && !player.serverLevel().containsAnyLiquid(box)
-                    && player.serverLevel().getBlockState(feet.below()).isFaceSturdy(
-                            player.serverLevel(), feet.below(), Direction.UP)) {
+            AABB body = player.getBoundingBox().move(destination.subtract(player.position()));
+            AABB box = body.deflate(.01);
+            if (terrain.areaAvailable(body) && terrain.available(feet.below())
+                    && terrain.noCollision(player, box)
+                    && !terrain.containsLiquid(box)
+                    && terrain.getBlockState(feet.below()).isFaceSturdy(terrain, feet.below(), Direction.UP)) {
                 return destination;
             }
         }
@@ -249,6 +272,73 @@ public final class PowerCombat {
         if (event.getEntity() instanceof ServerPlayer replacement) clear(replacement);
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event) { STATES.clear(); }
+
+    /**
+     * A read-only terrain view. Collision shapes may inspect neighboring blocks,
+     * fluids or block entities, so guarding only the initial ray/feet positions
+     * is insufficient. Missing cells are solid and never request generation.
+     */
+    private static final class LoadedTerrain implements CollisionGetter {
+        private final ServerLevel level;
+
+        LoadedTerrain(ServerLevel level) { this.level = level; }
+
+        private LevelChunk chunk(BlockPos position) {
+            if (level.isOutsideBuildHeight(position) || !level.getWorldBorder().isWithinBounds(position)) return null;
+            return level.getChunkSource().getChunkNow(
+                    SectionPos.blockToSectionCoord(position.getX()), SectionPos.blockToSectionCoord(position.getZ()));
+        }
+
+        boolean available(BlockPos position) { return chunk(position) != null; }
+
+        boolean areaAvailable(AABB box) {
+            if (box.minY < level.getMinBuildHeight() || box.maxY > level.getMaxBuildHeight()
+                    || !level.getWorldBorder().isWithinBounds(box)) return false;
+            int minX = SectionPos.blockToSectionCoord((int) Math.floor(box.minX));
+            int maxX = SectionPos.blockToSectionCoord((int) Math.floor(Math.nextDown(box.maxX)));
+            int minZ = SectionPos.blockToSectionCoord((int) Math.floor(box.minZ));
+            int maxZ = SectionPos.blockToSectionCoord((int) Math.floor(Math.nextDown(box.maxZ)));
+            for (int x = minX; x <= maxX; x++) {
+                for (int z = minZ; z <= maxZ; z++) {
+                    if (level.getChunkSource().getChunkNow(x, z) == null) return false;
+                }
+            }
+            return true;
+        }
+
+        boolean containsLiquid(AABB box) {
+            BlockPos min = BlockPos.containing(box.minX, box.minY, box.minZ);
+            BlockPos max = BlockPos.containing(Math.nextDown(box.maxX), Math.nextDown(box.maxY), Math.nextDown(box.maxZ));
+            for (BlockPos position : BlockPos.betweenClosed(min, max)) {
+                if (!getFluidState(position).isEmpty()) return true;
+            }
+            return false;
+        }
+
+        @Override public BlockState getBlockState(BlockPos position) {
+            LevelChunk chunk = chunk(position);
+            return chunk == null ? Blocks.BARRIER.defaultBlockState() : chunk.getBlockState(position);
+        }
+        @Override public FluidState getFluidState(BlockPos position) {
+            LevelChunk chunk = chunk(position);
+            return chunk == null ? Fluids.EMPTY.defaultFluidState() : chunk.getFluidState(position);
+        }
+        @Override public BlockEntity getBlockEntity(BlockPos position) {
+            LevelChunk chunk = chunk(position);
+            return chunk == null ? null : chunk.getBlockEntity(position);
+        }
+        @Override public int getHeight() { return level.getHeight(); }
+        @Override public int getMinBuildHeight() { return level.getMinBuildHeight(); }
+        @Override public WorldBorder getWorldBorder() { return level.getWorldBorder(); }
+        @Override public BlockGetter getChunkForCollisions(int chunkX, int chunkZ) {
+            // Keep shape-neighbor reads inside this view. Returning a raw chunk
+            // would let shapes query Level again at its unloaded boundary.
+            return this;
+        }
+        @Override public List<VoxelShape> getEntityCollisions(Entity context, AABB box) {
+            return level.getEntityCollisions(context, box);
+        }
+    }
 
     private static final class State {
         final UUID session = UUID.randomUUID();

@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="huntersgates_client_test"
+version="${version}"
+displayName="Hunters and Gates Rendered Client Tests"
+description='''Development-only client verification. Excluded from the production addon JAR.'''
+
+[[dependencies.huntersgates_client_test]]
+modId="huntersgates"
+type="required"
+versionRange="[0.2.0-alpha.1,)"
+ordering="AFTER"
+side="CLIENT"

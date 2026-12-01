@@ -1,20 +1,20 @@
 # Publishing powers to Test Studio
 
 Hunters & Gates uses two update paths. Studio's launcher updates the Windows
-application from its private releases. Studio's **Get latest build** synchronizes
+application from its published releases. Studio's **Get latest build** synchronizes
 the public pack definition at one exact `main` commit. Ordinary addon releases do
 not require a new Studio executable once the installed Studio understands the
 pack's lock schema.
 
-## Produce an immutable addon release
+## Publish a verified addon version
 
 1. Change `addon/gradle.properties` to a new addon version whenever production
    code changes. Never replace the bytes of an existing published version.
-2. Run the pack tests and the full addon build/GameTests. Review the source change
+2. Run the pack tests, full addon build/GameTests and rendered-client check. Review the source change
    and merge it to `main` while the pack can still reference its previous release.
 3. Create `release/huntersgates-v<mod_version>` from that reviewed source. The
    powers workflow validates the branch name, builds the addon, and requires
-   successful unit and native test evidence for the exact source commit.
+   successful unit, native and rendered-client jobs for the exact source commit.
 4. The publication job checks that its source tree matches current `main`, verifies
    the exact build artifact, and creates a draft prerelease on its source commit.
    It uploads only the addon JAR and `SHA256SUMS`, checks GitHub's uploaded asset
@@ -24,6 +24,10 @@ Only the publication job receives repository write permission. Pull-request and
 ordinary build jobs cannot publish. An existing published release or differently
 targeted tag is never overwritten. A matching draft interrupted during upload can
 resume after its existing assets are verified.
+
+The workflow refuses to replace an existing version. This is a publication rule;
+it does not depend on GitHub marking a prerelease as immutable. The pack verifies
+the pinned download's exact bytes independently.
 
 ## Activate the tested pack
 
@@ -46,6 +50,13 @@ Studio **0.5.1 or newer** is required for schema 2. Publish that Studio applicat
 update before activating a schema-2 pack. Older Studio versions reject the new
 schema without partially installing it.
 
+Studio 0.5.1 has been released. It installs `MTS-Hunters-and-Gates` under the
+approved shared Prism instances folder, such as `E:\Minecraft`. Its project
+cache and backups remain under `<Studio data>/modpacks/hunters-and-gates/`.
+An older isolated profile is migrated only by an explicit synchronization after
+Minecraft and Prism are closed. Pack releases do not require another Studio
+executable when its delivery protocol remains compatible.
+
 ## Installation, updates and recovery
 
 The first-party JAR comes from the fixed `anjo7778/Hunters-and-Gates` release path.
@@ -63,6 +74,10 @@ managed-file set. Manually changed managed files and unmanaged mod conflicts are
 reported instead of being overwritten. A successful rollback pauses Studio's
 automatic synchronization until it is re-enabled.
 
+The four loader-owned settings (`fml.toml` and the three `neoforge-*.toml`
+files in `config/`) are initial defaults. NeoForge's subsequent rewrites are
+preserved during updates and rollback; other managed configurations stay strict.
+
 The canonical pack implementation is `tools/packlib.py`; Studio ships the same
 library as `packlib.py`. Changes to the delivery protocol require both copies and
 their tests to agree. Adding a new compatible power release only changes the
@@ -70,8 +85,10 @@ published addon and the pack pin.
 
 ## Verification boundaries
 
-The powers workflow tests rules and native Minecraft behavior. The compatibility
+The powers workflow tests rules, native Minecraft behavior and a disposable
+rendered singleplayer client. The compatibility
 workflow tests the actual distributed pack's server boot, tick, save and shutdown.
 Studio's Windows workflow tests its controls and builds/health-checks the packaged
-application. Client graphics, camera, physical combat input and custom player
-appearance remain separate Minecraft playtests; publication does not certify them.
+application. Captured frames and synthetic native keybinding checks establish
+specific rendering and networking behavior. Camera quality, physical combat input
+and custom player appearance remain separate Minecraft playtests.

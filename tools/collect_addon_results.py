@@ -42,7 +42,8 @@ def collect(root: Path) -> dict:
         "commit": os.environ.get("GITHUB_SHA"),
         "unit_tests": counts(unit),
         "native_integration": counts(native),
-        "client_visuals": "not_tested",
+        "client_visuals": "not_tested_in_this_job",
+        "rendered_client_evidence": "Separate required rendered-client job and artifact; do not infer its outcome from this report.",
     }
     files = unit + native
     for directory, pattern in [("logs", "*.log"), ("crash-reports", "*.txt")]:
@@ -58,7 +59,7 @@ def collect(root: Path) -> dict:
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(summary, "a", encoding="utf-8") as stream:
             stream.write("### Hunter powers verification\n```json\n" + text + "```\n")
-            stream.write("Client visuals and the Windows Test Studio profile require a separate client test.\n")
+            stream.write("Rendered-client evidence is in the separate required job. Physical input, subjective visuals and the user's Windows graphics remain separate playtests.\n")
     print(text)
     return result
 

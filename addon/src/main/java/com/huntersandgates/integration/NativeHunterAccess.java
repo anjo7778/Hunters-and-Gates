@@ -40,6 +40,15 @@ public final class NativeHunterAccess {
         return variables(entity).map(value -> value.Player).orElse(false);
     }
 
+    /** Native hunter controls have a separate mode from Epic Fight's battle mode. */
+    public static boolean isCombatMode(Entity entity) {
+        return variables(entity).map(value -> value.combatmode).orElse(false);
+    }
+
+    public static int skillPage(Entity entity) {
+        return variables(entity).map(value -> value.PskillPage >= 2 ? 2 : 1).orElse(1);
+    }
+
     public static ResourceLocation hunterClass(Entity entity) {
         return isAvailable(entity)
                 ? HunterClassRegistry.of(entity).id()

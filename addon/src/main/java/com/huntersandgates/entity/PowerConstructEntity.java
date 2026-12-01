@@ -106,7 +106,7 @@ public final class PowerConstructEntity extends Entity {
             Vec3 safeOrbit = null;
             for (int step = 0; step <= 8; step++) {
                 Vec3 candidate = clipped.lerp(eye, step / 8.0);
-                if (level.noCollision(player,
+                if (PowerCombat.isLoadedAndUnobstructed(level, player,
                         new AABB(candidate.subtract(.1, .1, .1), candidate.add(.1, .1, .1)))) {
                     safeOrbit = candidate;
                     break;

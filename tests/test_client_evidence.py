@@ -154,6 +154,13 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
                 "client_actor_scale":2 if name in {"family_titan_1","family_titan_authority"} else 1,
                 "sampled_colors": 120, "sha256": hashlib.sha256(data).hexdigest()}
+        for key in client.BEAMS:
+            ability=client.GALLERY[key]
+            step=next(s for s in ability["operators"] if s["type"]=="beam")
+            sans=ability["family"]=="sans"
+            self.result["screenshots"]["firing_"+key].update({"source_ability":key,
+                "construct_kind":2 if sans else 4,"construct_age":step.get("charge_ticks",16),
+                "beam_length":step.get("range",24),"render_component":"legacy_construct_2" if sans else "beam_firing"})
         for name, page in client.SOCIETY_PAGES.items():
             self.result["screenshots"][name].update({"screen": "huntersgates_society", "page": page,
                 "construct_kind": -2, "owner_authorized": True, "rows": 4,
@@ -270,6 +277,16 @@ class ClientEvidenceTests(unittest.TestCase):
         self.save()
         with self.assertRaisesRegex(ValueError, "beam"):
             client.verify(self.evidence, "abc123")
+
+    def test_gallery_beam_screenshot_requires_actual_firing_stage(self):
+        original=deepcopy(self.result)
+        key="shrine_authority"
+        for field,bad in (("beam_length",0),("source_ability","fire_1"),("render_component","beam_charging"),("construct_age",0)):
+            self.result=deepcopy(original)
+            self.result["screenshots"]["firing_"+key][field]=bad
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError,"firing-stage beam frame"):
+                client.verify(self.evidence,"abc123")
 
     def test_altered_image_and_unexpected_path_are_rejected(self):
         path = self.evidence / "gaster_blaster.png"

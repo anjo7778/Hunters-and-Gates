@@ -149,6 +149,7 @@ public final class RenderedClientSmoke {
     private String nativeTabBefore;
     private int captureKind = -1;
     private int captureMinimumAge;
+    private float frameGalleryBeamLength;
     private boolean captureViewApplied;
     private boolean holdNativeUse;
     private boolean holdPhaseForward;
@@ -1245,7 +1246,10 @@ public final class RenderedClientSmoke {
                 AbilityCooldowns.clear(p,"huntersgates",id);
                 var tool=new ItemStack(Items.IRON_SWORD);tool.setDamageValue(100);p.setItemInHand(InteractionHand.MAIN_HAND,tool);p.containerMenu.broadcastChanges();
                 if(skill.steps().stream().anyMatch(s->s.integer("cleanse",0)>0))p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON,200));
-                spawnTarget(p,5);target(p).setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));
+                // Projectile gallery fixtures need a real in-flight render window before hitting the dummy.
+                // Do not lengthen projectile lifetime or modify the live ability.
+                boolean projectile=skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.PROJECTILE);
+                spawnTarget(p,projectile?16:5);target(p).setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.COPY)){
                     clearTargets(p);
                     var type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse("sololeveling:hunter"));
@@ -1282,7 +1286,7 @@ public final class RenderedClientSmoke {
             action("gallery native input released "+id,()->{galleryInput=null;mc.options.keyHotbarSlots[0].setDown(false);});
             waitFor("gallery real render "+id,()->screenshots.containsKey("family_"+id)&&FamilyRenderAudit.saw(id));
             if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BEAM)){
-                action("gallery beam arm "+id,()->{beginCapture("firing_"+id,skill.family().equals("sans")?PowerConstructEntity.BLASTER:PowerConstructEntity.SPELL_BEAM);captureSource=id;captureMinimumAge=skill.steps().stream().filter(s->s.type()==PowerCatalog.Operator.BEAM).findFirst().orElseThrow().integer("charge_ticks",16);});
+                action("gallery beam arm "+id,()->check(screenshots.containsKey("firing_"+id)||("firing_"+id).equals(captureName),"Firing capture was not armed after the first gallery frame: "+id));
                 waitFor("gallery beam firing "+id,()->screenshots.containsKey("firing_"+id));
             }
             if(id.equals("intangibility_1")){
@@ -1383,8 +1387,9 @@ public final class RenderedClientSmoke {
         // offset. Changing only the render angles naturally orbits that camera;
         // the real camera/input entity and player aim remain unchanged. Never
         // call Camera.setup here: it would recursively fire this same event.
-        event.setYaw(mc.player.getYRot()-40.6f);
-        event.setPitch(net.minecraft.util.Mth.clamp(mc.player.getXRot()+13,-70,70));
+        boolean projectileGallery=captureSource!=null&&(captureKind==PowerConstructEntity.SPELL||captureKind==PowerConstructEntity.BONE);
+        event.setYaw(mc.player.getYRot()-(projectileGallery?12f:40.6f));
+        event.setPitch(net.minecraft.util.Mth.clamp(mc.player.getXRot()+(projectileGallery?6:13),-70,70));
         event.setRoll(0);
         captureViewApplied = true;
     }
@@ -1581,6 +1586,7 @@ public final class RenderedClientSmoke {
         previousFrame=now;
         frameKinds = 0;
         frameConstructAge = 0;
+        frameGalleryBeamLength = 0;
         frameNpcConstructAge = 0;
         frameNpcBeamLength = 0;
         frameNpcWaveId = null;
@@ -1610,7 +1616,7 @@ public final class RenderedClientSmoke {
                 String type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString();
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.SUMMON&&s.text("entity","").equals(type)))galleryNativeModels.computeIfAbsent(captureSource,k->new HashSet<>()).add(type);
             }
-            if (entity instanceof PowerConstructEntity construct && event.getFrustum().isVisible(construct.getBoundingBox().inflate(1))) {
+            if (entity instanceof PowerConstructEntity construct && event.getFrustum().isVisible(construct.getBoundingBoxForCulling().inflate(1))) {
                 // Correlate the native NPC capture with the exact construct
                 // observed on the server, not any player cast in the same scene.
                 if (isNpcBeamCapture(captureName) && !construct.getUUID().equals(npcBeamId(captureName))) continue;
@@ -1622,7 +1628,13 @@ public final class RenderedClientSmoke {
                         "Synchronized construct is missing its production renderer");
                 renderKinds.add(construct.kind());
                 frameKinds |= 1 << construct.kind();
-                if (construct.kind() == captureKind) frameConstructAge = Math.max(frameConstructAge, construct.tickCount);
+                if (construct.kind() == captureKind && (captureSource==null||captureSource.equals(construct.sourceAbility()))) {
+                    if (captureSource==null) frameConstructAge = Math.max(frameConstructAge, construct.tickCount);
+                    else if (!captureName.startsWith("firing_") || construct.beamLength()>0) {
+                        frameConstructAge=Math.max(frameConstructAge,construct.visualAge());
+                        frameGalleryBeamLength=Math.max(frameGalleryBeamLength,construct.beamLength());
+                    }
+                }
                 if(construct.kind()==PowerConstructEntity.BLASTER&&construct.beamLength()>0){
                     beamGeometry.put("length",construct.beamLength());beamGeometry.put("direction",List.of(construct.visualDirection().x,construct.visualDirection().y,construct.visualDirection().z));
                     beamGeometry.put("yaw",construct.getYRot());beamGeometry.put("pitch",construct.getXRot());
@@ -1651,6 +1663,12 @@ public final class RenderedClientSmoke {
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
         if (captureKind >= 0 && !captureViewApplied) return;
         if(captureSource!=null&&!FamilyRenderAudit.inFrame(captureSource))return;
+        if(captureSource!=null){
+            var skill=PowerCatalog.get().abilities().get(captureSource);
+            if(captureKind==PowerConstructEntity.SPELL&&!FamilyRenderAudit.inFrame(captureSource,skill.family(),"projectile"))return;
+            if(captureKind==PowerConstructEntity.SPELL_BEAM&&!FamilyRenderAudit.inFrame(captureSource,skill.family(),"beam_charging")&&!FamilyRenderAudit.inFrame(captureSource,skill.family(),"beam_firing"))return;
+            if(captureName.startsWith("firing_")&&(frameGalleryBeamLength<=0||!FamilyRenderAudit.inFrame(captureSource,skill.family(),skill.family().equals("sans")?"legacy_construct_2":"beam_firing")))return;
+        }
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.parameters().containsKey("scale")).anyMatch(s->Math.abs(mc.player.getAttributeValue(Attributes.SCALE)-galleryBaseScale*s.number("scale",1))>.01))return;
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity",""))))return;
         if (captureMinimumAge > frameConstructAge) return;
@@ -1684,6 +1702,11 @@ public final class RenderedClientSmoke {
                 capture.put("world_frame", worldFrames);
                 capture.put("construct_kind", captureKind);
                 capture.put("construct_age", isNpcBeamCapture(name) ? frameNpcConstructAge : frameConstructAge);
+                if(captureSource!=null&&name.startsWith("firing_")){
+                    capture.put("source_ability",captureSource);
+                    capture.put("beam_length",frameGalleryBeamLength);
+                    capture.put("render_component",PowerCatalog.get().abilities().get(captureSource).family().equals("sans")?"legacy_construct_2":"beam_firing");
+                }
                 capture.put("viewpoint", guiCapture ? "native game screen" : captureKind == NATIVE_LOOT_CAPTURE
                         ? "test-only close first-person item view; reward unchanged"
                         : captureKind >= 0 || captureKind == KINETIC_EFFECT_CAPTURE || captureSource != null
@@ -1784,7 +1807,20 @@ public final class RenderedClientSmoke {
                 }
                 screenshots.put(name, Map.copyOf(capture));
             }
+            // Arm the second frame immediately rather than spending several game ticks
+            // advancing the scripted steps while a short beam is already firing.
+            if(captureSource!=null&&name.equals("family_"+captureSource)){
+                String source=captureSource;
+                var skill=PowerCatalog.get().abilities().get(source);
+                var beam=skill.steps().stream().filter(s->s.type()==PowerCatalog.Operator.BEAM).findFirst();
+                if(beam.isPresent()){
+                    beginCapture("firing_"+source,skill.family().equals("sans")?PowerConstructEntity.BLASTER:PowerConstructEntity.SPELL_BEAM);
+                    captureSource=source;captureMinimumAge=beam.get().integer("charge_ticks",16);
+                    return;
+                }
+            }
             captureName = null;
+            captureSource = null;
             restoreLootCamera();
         } catch (Throwable error) { fail(error); }
     }

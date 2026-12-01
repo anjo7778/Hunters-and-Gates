@@ -81,8 +81,19 @@ def verify(evidence=EVIDENCE, expected=None):
             raise ValueError("Native gallery ability had no accepted gameplay effect: "+key)
         if not audit.get(key) or any(not value.startswith(a["family"]+":") for value in audit[key]):
             raise ValueError("Missing the actual production renderer for "+key)
-        if key in BEAMS and a["family"]+":beam_firing" not in audit[key] and a["family"]!="sans":
-            raise ValueError("Family beam never rendered its firing stage: "+key)
+        if key in BEAMS:
+            if a["family"]+":beam_firing" not in audit[key] and a["family"]!="sans":
+                raise ValueError("Family beam never rendered its firing stage: "+key)
+            firing=screenshots["firing_"+key]
+            step=next(s for s in a["operators"] if s["type"]=="beam")
+            component="legacy_construct_2" if a["family"]=="sans" else "beam_firing"
+            length=firing.get("beam_length")
+            age=firing.get("construct_age")
+            if (firing.get("source_ability")!=key or firing.get("render_component")!=component
+                    or firing.get("construct_kind")!=(2 if a["family"]=="sans" else 4)
+                    or type(length) not in (int,float) or not math.isfinite(length) or not 0<length<=step.get("range",24)+.01
+                    or type(age) is not int or age<step.get("charge_ticks",16)):
+                raise ValueError("Missing source-matched firing-stage beam frame: "+key)
         expected_models={s["entity"] for s in a["operators"] if s["type"]=="summon"}
         if not expected_models.issubset(result.get("family_native_models",{}).get(key,[])):
             raise ValueError("Missing rendered native summon model: "+key)

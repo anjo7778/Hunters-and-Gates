@@ -216,3 +216,10 @@ the scope, alpha preservation and low-opacity surface preservation. Lifecycle
 and representative semantic-color assertions passed too. This is supplementary
 pure-Java evidence, not a substitute for the repository's full unit, native
 and rendered-client gates. No gameplay or release pin changes are included.
+
+### Revision 6 release-gate correction: gallery capture synchronization
+
+The palette-scope correction passed both build-and-test jobs and compatibility.
+The [branch rendered run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46706709018) timed out capturing `fire_1`; the [PR rendered run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46706728977) completed the client run but the evidence validator rejected `shrine_authority` because its firing-stage audit was missing. The latter demonstrates that the previous screenshot gate could accept a charging or barrier render instead of a firing beam. The close projectile dummy also left only a short in-flight capture window.
+
+The revised gallery keeps native casts, actual production render audits, and all release checks. Projectile fixtures move the dummy farther away and use a less oblique test-only camera. The firing capture is armed immediately after the first gallery frame, and accepts only a source-matched beam with positive synchronized length, synchronized age and the correct renderer component in that frame. The audit tracks frame-local components only when smoke testing is enabled. The validator additionally requires source, component, kind, age and bounded positive beam length in each firing screenshot record, with negative regression cases. No gameplay balance, ability timing, save format, UI or active pack pin changes are made. Fresh exact-source CI is required.

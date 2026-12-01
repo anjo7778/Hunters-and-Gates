@@ -152,3 +152,32 @@ The palm close frame shows preparation, not impact. The 12 inherited formation
 diagnostics do not certify new-family crowded acceptance. Source-specific native
 tests prove the associated outcomes separately. This immutable cohort excludes
 later Nen work and probe refinements; full-family acceptance remains pending.
+
+## Earned native NPC journey — local component proof
+
+`KiNpcMasteryGameTests` starts an actual managed E-rank, level-1 native NPC at
+Beginner with no completed milestones. Initial native aptitude 100 is explicit
+fixture setup, matching the approved native matrix pattern; the existing policy
+must admit Transcendent. All five stable milestones are then earned from real
+native casts, hostile damage and useful defensive combinations. Every cast must
+commit native fatigue and cooldowns. Real quiet 650-tick intervals provide
+natural recovery and distinct encounters. No resource/deadline resets, fabricated
+mastery events, seeded earned stages or world-clock changes occur in the journey.
+
+An E-rank NPC's native 110-tick cadence prevents two immediate skills from fitting
+the 80-tick combination window. The journey instead pays for the existing
+80-tick Ki Screen and observes a late real guarded hit, then the actual wave.
+Bounded real incoming attacks preserve ordinary native defenses. The saved
+progress record must still advance from the useful source; the observer cannot
+award an outcome. Native codec, identity, rank and level invariants pass at each
+earned stage and completion. The event observer is removed on cleanup.
+
+The new Ki NPC case passes in the local 446-case development run. That complete
+run remains failed because the lead-owned `family_npc_sans` fixture rejects
+`sans_chain_shortcut` at approximately 3.45 blocks despite readiness/ownership.
+The lead received the bounded diagnostic; no Sans/shared edits were made. The
+source, XML and log hashes are preserved independently before any shared merge.
+Exact published combined verification and optional-Society absence remain
+pending for this new test. Earlier a91f9d0 hosted evidence remains immutable and
+does not include this later NPC journey. Unique Living Ki and full Ki acceptance
+remain separate work.

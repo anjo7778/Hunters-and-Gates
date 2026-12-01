@@ -127,3 +127,18 @@ damage/refund. The absent-Society suite also passes all 245 native cases. All
 twelve earned player milestone paths still pass in both configurations. The
 new real Epic Fight input/framebuffer probe remains pending; the earlier
 443-test hosted cohort does not verify this addition.
+
+## Verified real native melee cohort at a91f9d0
+
+Authored `a91f9d07baa1cfb0086f41a2a4ff5c60200611bb` / tested combined
+`892d76b0529990bdf09a76841a61dbf6b63e64db` passes every
+[hosted gate](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46719297933):
+200 JVM, 445 full native, 245 absent-Society, 3,497 rendered checks and 437 frames.
+Both dedicated Gyo native tests and all twelve player milestone paths pass in
+both XML reports. The client presses the real Epic Fight attack binding,
+observes actual hostile HP loss and aura consumption, then captures the
+production source-owned slash. The inspected close frame shows the real native
+sword attack pose/contact and hostile hurt rendering. Individual frame hash and
+source are in research.json; both complete artifact hashes were verified.
+This proves Gyo's component/native animation path, not physical hardware input,
+an earned NPC journey, complete Nen or personal Hatsu/Transcendence.

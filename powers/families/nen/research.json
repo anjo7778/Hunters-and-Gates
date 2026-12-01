@@ -83,7 +83,13 @@
         "visible_improvement": "Not claimed: actual side-by-side in-game comparison and family rendering are pending.",
         "technical_suitability": "Existing transparent sprites fit the native VFX material path and bounded batching. Distinct family geometry, timing, sound, readability and crowded workload still require implementation and Minecraft captures."
       },
-      "rendered_artifacts": []
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/physical-energy/rendered-892d76b/probe_nen_gyo_strike_weapon.png",
+          "source_commit": "892d76b0529990bdf09a76841a61dbf6b63e64db",
+          "sha256": "e54651051cc97a6a008f08da185f19b842e16a9f809c3e274e8127ce150d89a7"
+        }
+      ]
     }
   ],
   "existing_asset_refs": [

@@ -118,6 +118,7 @@ public final class RenderedClientSmoke {
     private final VeilLightingProbe veilProbe=new VeilLightingProbe();
     private UUID lightingSource;
     private Vec3 lightingDeparture,lightingArrival;
+    private UUID lightingShortcutSource;
     private Map<String,Object> nativeSlsIcons=Map.of();
     private Map<String,Object> nativeSlsWindowEvidence=Map.of();
     private final NativeSlsWindowSmoke nativeSlsWindow=new NativeSlsWindowSmoke(mc);
@@ -948,13 +949,29 @@ public final class RenderedClientSmoke {
     }
 
     private PowerEffectEntity currentLightShortcut(){
-        if(mc.level==null)return null;
+        if(mc.level==null||lightingShortcutSource==null)return null;
         for(var entity:mc.level.entitiesForRendering())
-            if(entity instanceof PowerEffectEntity effect&&effect.style()==PowerEffectEntity.SHORTCUT
-                    &&effect.visualOwner().filter(playerId::equals).isPresent()
-                    &&effect.position().distanceToSqr(lightingDeparture)<.001
-                    &&effect.position().add(effect.end()).distanceToSqr(lightingArrival)<.001)return effect;
+            if(entity instanceof PowerEffectEntity effect&&effect.getUUID().equals(lightingShortcutSource))return effect;
         return null;
+    }
+
+    private Map<String,Object> shortcutLightingDiagnostic(){
+        var info=new LinkedHashMap<String,Object>();
+        info.put("source",lightingShortcutSource==null?"unassigned":lightingShortcutSource.toString());
+        info.put("expected_departure",String.valueOf(lightingDeparture));
+        info.put("expected_arrival",String.valueOf(lightingArrival));
+        info.put("client_player",mc.player==null?"absent":mc.player.position().toString());
+        var observed=new ArrayList<Map<String,Object>>();
+        if(mc.level!=null)for(var entity:mc.level.entitiesForRendering()){
+            if(!(entity instanceof PowerEffectEntity fx))continue;
+            observed.add(Map.of("source",fx.getUUID().toString(),"style",fx.style(),
+                    "age",fx.age(),"lifetime",fx.lifetime(),"soul_argb",fx.soulArgb(),
+                    "position",fx.position().toString(),"endpoint",fx.position().add(fx.end()).toString(),
+                    "owner_matches",fx.visualOwner().filter(playerId::equals).isPresent()));
+            if(observed.size()>=16)break;
+        }
+        info.put("client_effects",observed);
+        return info;
     }
 
     private void planVeilLivePaths(){
@@ -1000,22 +1017,55 @@ public final class RenderedClientSmoke {
                 currentLightConstruct()==null&&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==0);
         action("inspect renderer after natural beam expiry",()->veilProbe.recordPath("beam-expired",List.of()));
 
-        serverAction("perform validated native Shortcut in the chamber",p->{
+        // Separate the setup teleport from the actual ability. In a frozen
+        // integrated world, do not combine two position corrections in one
+        // server task or require the tracker to publish a new entity at age 0.
+        serverAction("reset Shortcut fixture position and palette",p->{
             resetPosition(p);
             AppearanceProfiles.change(p,old->SansAppearance.preset("crimson"));
+        });
+        waitFor("Shortcut departure position synchronized",()->mc.player!=null
+                &&mc.player.position().distanceToSqr(new Vec3(.5,81,.5))<.04);
+        serverAction("perform validated native Shortcut in the chamber",p->{
             lightingDeparture=p.position().add(0,1,0);
+            var destination=PowerCombat.shortcutDestination(p);
+            check(destination!=null,"No supported native Shortcut destination");
             check(PowerCombat.shortcut(p),"Native supported Shortcut fixture failed");
-            lightingArrival=p.position().add(0,1,0);
+            lightingArrival=destination.add(0,1,0);
             double distance=lightingDeparture.distanceTo(lightingArrival);
-            check(distance>1&&distance<=6&&lightingArrival.z<6,"Shortcut did not stop at supported chamber destination");
+            check(distance>1&&distance<=6&&lightingArrival.z<6
+                    &&p.position().add(0,1,0).distanceToSqr(lightingArrival)<.001,
+                    "Shortcut did not stop at supported chamber destination");
+            var effects=p.serverLevel().getEntitiesOfClass(PowerEffectEntity.class,p.getBoundingBox().inflate(16),
+                    fx->fx.style()==PowerEffectEntity.SHORTCUT&&fx.ownedBy(p));
+            check(effects.size()==1,"Native Shortcut did not spawn exactly one authoritative endpoint effect");
+            var effect=effects.getFirst();
+            check(effect.position().distanceToSqr(lightingDeparture)<.001
+                    &&effect.position().add(effect.end()).distanceToSqr(lightingArrival)<.001
+                    &&effect.soulArgb()==SansAppearance.preset("crimson").glowArgb(SansAppearance.Channel.SOUL)
+                    &&effect.visualOwner().filter(p.getUUID()::equals).isPresent(),
+                    "Server Shortcut effect disagrees with validated geometry or original palette");
+            lightingShortcutSource=effect.getUUID();
             AppearanceProfiles.change(p,old->SansAppearance.CLASSIC);
         });
-        waitFor("actual Shortcut endpoints and immutable soul color synchronize",()->{
-            var fx=currentLightShortcut();
-            return fx!=null&&fx.age()==0&&fx.soulArgb()==SansAppearance.preset("crimson").glowArgb(SansAppearance.Channel.SOUL)
-                    &&mc.player.position().add(0,1,0).distanceToSqr(lightingArrival)<.04;
+        serverAction("advance native tracker by one actual Shortcut tick",p->stepLightingWorld(p,1));
+        serverAwait("authoritative Shortcut reaches first simulation tick",p->{
+            var fx=p.serverLevel().getEntity(lightingShortcutSource);
+            return fx instanceof PowerEffectEntity effect&&effect.age()==1;
         });
-        serverAction("advance real Shortcut to peak soul fade",p->stepLightingWorld(p,8));
+        waitFor("Shortcut arrival position synchronized",()->mc.player!=null
+                &&mc.player.position().add(0,1,0).distanceToSqr(lightingArrival)<.04);
+        waitFor("actual Shortcut entity reaches client",()->currentLightShortcut()!=null);
+        action("actual Shortcut endpoints and immutable soul color synchronize",()->{
+            var fx=currentLightShortcut();
+            check(fx!=null&&fx.age()==1&&fx.style()==PowerEffectEntity.SHORTCUT
+                    &&fx.visualOwner().filter(playerId::equals).isPresent()
+                    &&fx.position().distanceToSqr(lightingDeparture)<.001
+                    &&fx.position().add(fx.end()).distanceToSqr(lightingArrival)<.001
+                    &&fx.soulArgb()==SansAppearance.preset("crimson").glowArgb(SansAppearance.Channel.SOUL),
+                    "Native client Shortcut synchronization disagrees: "+shortcutLightingDiagnostic());
+        });
+        serverAction("advance real Shortcut to peak soul fade",p->stepLightingWorld(p,7));
         waitFor("two actual native Shortcut light handles",()->{
             var fx=currentLightShortcut();
             return fx!=null&&fx.age()==8&&com.huntersandgates.client.appearance.ClientPowerLights.validHandleCount()==2;
@@ -1792,6 +1842,7 @@ public final class RenderedClientSmoke {
                 evidence.put("veil_wall_samples",veilProbe.samples());
                 evidence.put("veil_budget_receipts",veilProbe.budgetReceipts());
                 evidence.put("veil_path_receipts",veilProbe.pathReceipts());
+                evidence.put("veil_shortcut_diagnostic",shortcutLightingDiagnostic());
             }else evidence.put("shader_environment",shaderEnvironment.environment());
             evidence.put("shader_checkpoints",shaderEnvironment.checkpoints());
             evidence.put("shader_toggle_checkpoints",shaderEnvironment.toggleCheckpoints());

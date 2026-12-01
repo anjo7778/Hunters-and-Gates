@@ -47,7 +47,7 @@ public final class SealingModule implements FamilyModule {
         public boolean npcUseful(HunterEntity hunter, PowerCatalog.Step step) {
             var target = hunter == null ? null : hunter.getTarget();
             String control = step.text("mode", "").equals("living") ? "suppress" : "root";
-            return target != null && target.isAlive() && hunter.distanceToSqr(target) <= 64
+            return target != null && target.isAlive() && hunter.distanceToSqr(target) <= (step.text("mode", "").equals("prepared") ? 36 : 64)
                     && PowerCombat.hasLoadedLineOfSight(hunter, target) && !PowerOperations.controlled(target, control);
         }
     }

@@ -133,7 +133,7 @@ public final class SealArrayGameTests {
     public static void livingAttentionReleasesRecoversAndNeverSuppressesTheSameVictimTwice(GameTestHelper helper) {
         var fixture = prepare(helper);
         var targets = java.util.stream.IntStream.range(0, 3).mapToObj(i -> {
-            var target = FamilyTestFixture.enemy(helper); target.setPos(fixture.player.position().add(0, 0, 4 + i * .25)); return target;
+            var target = FamilyTestFixture.enemy(helper); target.setPos(fixture.player.position().add((i - 1) * 1.2, 0, 3)); return target;
         }).toList();
         var array = cast(helper, fixture, "sealing_living_seal_script");
         helper.runAfterDelay(30, () -> {
@@ -149,7 +149,8 @@ public final class SealArrayGameTests {
                 "Expired focus frees attention for a distinct hostile after recovery"));
         helper.runAfterDelay(190, () -> helper.assertTrue(array.confirmedBindings() == 3
                 && targets.stream().filter(t -> PowerOperations.controlled(t, "suppress")).count() == 1,
-                "The third distinct hostile uses one remaining leaf expression"));
+                "The third distinct hostile uses one remaining leaf expression: confirmed=" + array.confirmedBindings()
+                        + ", positions=" + targets.stream().map(t -> t.position().subtract(fixture.player.position())).toList()));
         helper.runAfterDelay(260, () -> {
             try {
                 helper.assertTrue(!array.isRemoved() && array.confirmedBindings() == 3 && Integer.bitCount(array.spentMask()) == 3
@@ -158,5 +159,25 @@ public final class SealArrayGameTests {
                 helper.succeed();
             } finally { PowerCombat.clear(fixture.player); targets.forEach(net.minecraft.world.entity.Entity::discard); fixture.close(); }
         });
+    }
+    @GameTest(template="formation_arena", setupTicks=4, timeoutTicks=80)
+    public static void preparedScriptWaitsForAnActualCrossingAndSpendsOnlyOneTripSeal(GameTestHelper helper) {
+        try (var fixture = prepare(helper)) {
+            var target = FamilyTestFixture.enemy(helper); target.setPos(fixture.player.position().add(0, 0, 7));
+            var second = FamilyTestFixture.enemy(helper); second.setPos(fixture.player.position().add(0, 0, 8));
+            float health = target.getHealth(); var array = cast(helper, fixture, "sealing_prepared_script");
+            for (int i = 0; i < 5; i++) array.tick();
+            helper.assertTrue(array.confirmedBindings() == 0 && !PowerOperations.controlled(target, "root"),
+                    "Preparation waits for a real local crossing instead of binding every visible hostile");
+            target.setPos(array.nodes().get(2));
+            for (int i = 0; i < 5; i++) array.tick();
+            helper.assertTrue(array.confirmedBindings() == 1 && PowerOperations.controlled(target, "root") && target.getHealth() == health,
+                    "Crossing a supported leaf spends one real short native binding without fabricated damage");
+            second.setPos(array.nodes().get(1));
+            for (int i = 0; i < 5; i++) array.tick();
+            helper.assertTrue(array.confirmedBindings() == 1 && Integer.bitCount(array.spentMask()) == 1 && !PowerOperations.controlled(second, "root"),
+                    "The other leaf cannot multiply the single paid trip-seal budget");
+            PowerCombat.clear(fixture.player); target.discard(); second.discard();
+        } helper.succeed();
     }
 }

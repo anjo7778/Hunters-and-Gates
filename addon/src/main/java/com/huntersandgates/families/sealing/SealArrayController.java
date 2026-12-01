@@ -98,14 +98,14 @@ public final class SealArrayController extends LeasedFamilyController {
             return !retained;
         });
         if (script.activeMask() == 0) { discard(); return; }
-        if (mode().equals("prepared")) { sync(); return; }
         boolean living = mode().equals("living");
-        int limit = mode().equals("binding") ? 1 : 3;
+        boolean prepared = mode().equals("prepared");
+        int limit = living || mode().equals("array") ? 3 : 1;
         if (claimed.size() >= limit || living && (!bindings.isEmpty() || execution.level().getGameTime() < nextFocusTick)) { sync(); return; }
         for (var target : execution.hostiles(8, 8)) {
             if (execution.actor() instanceof HunterEntity hunter && hunter.getTarget() != target || claimed.contains(target.getUUID())) continue;
             for (int i = script.size() - 1; i >= 0; i--) {
-                if (!script.expression(i) || !script.available(i) || target.position().distanceToSqr(points.get(i)) > 16) continue;
+                if (!script.expression(i) || !script.available(i) || target.position().distanceToSqr(points.get(i)) > (prepared ? 6.25 : 16)) continue;
                 int ticks = execution.step().integer("bind_ticks", 40);
                 if (execution.control(target, living ? "suppress" : "root", ticks)) {
                     script.spend(i); bindings.put(i, target); claimed.add(target.getUUID()); confirmed++;

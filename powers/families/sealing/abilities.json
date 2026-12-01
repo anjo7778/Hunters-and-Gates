@@ -77,7 +77,7 @@
       "family": "sealing",
       "name": "Hunter Prepared Script",
       "summary": "Prepared Script \u2014 Sealing",
-      "detail": "Prepare three visible ground-anchored seal prerequisites. No cast-count mastery. When a living script exists, a paid preparation instead repairs one supported broken node without restoring spent expressions or extending expiry.",
+      "detail": "Plant three visible ground-anchored prerequisites as a short trip seal. One hostile entering within 2.5 blocks of a leaf is rooted once for 30 ticks; the cast never multiplies its target budget. When a living script exists, a paid preparation instead repairs one supported broken node without restoring spent expressions or extending expiry.",
       "color": "LIGHT_PURPLE",
       "cost": "LOW",
       "cooldown_ticks": 120,

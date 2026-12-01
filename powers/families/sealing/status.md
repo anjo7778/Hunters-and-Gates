@@ -1,4 +1,4 @@
-# Sealing â€” implementation status
+# Sealing — implementation status
 
 Owner: `forms-support`. Stable family ID: `sealing`.
 
@@ -8,7 +8,7 @@ fusion, balance or performance acceptance. Keep unverified content explicit.
 
 ## Preserved checkpoint row
 
-| Sealing | Binding Sigil; Hex Lock; Sealing Authority | sealing_authority â€” signature | Passed locally | Passed locally | Pending |
+| Sealing | Binding Sigil; Hex Lock; Sealing Authority | sealing_authority — signature | Passed locally | Passed locally | Pending |
 
 ## Lane evidence
 
@@ -16,7 +16,7 @@ Record source SHA, commands, native outcomes, rendered artifact links, counters,
 cleanup/save checks and remaining shared-interface requests here. Do not commit
 runtime worlds, private logs, credentials or third-party mod JARs.
 
-## Forms/support lane intake â€” 2026-12-01
+## Forms/support lane intake — 2026-12-01
 
 Branch `power/forms-support` starts at verified READY `09715a8d83e702d53210b8a11a768352b99ec642`. Family-local asset research now records primary project links, permission decisions and preserved reusable resources. Research remains `in_progress`: no new donor art was imported, no comparative rendering is claimed and the complete moveset/Transcendence is not yet accepted. Native costs, stable skill IDs/names and existing gameplay remain unchanged by this research checkpoint.
 
@@ -50,3 +50,5 @@ Remaining: four catalogue techniques, complete six-stage playthrough, final Seal
 Expired or replaced native controls now release their local attention entry using the exact source lease. Living Script can then spend a different leaf after its original suppression duration plus a 20-tick recovery gap; it never re-suppresses a previous victim and admits at most three distinct victims during the unchanged lifetime. Breaking a focus early cannot shorten recovery. Routing anchors cannot act as fallback expressions when leaves are broken. New JVM and real-time native regression coverage is pending execution for this revision.
 
 The preceding exact-head rendered retry at `ae497bf9c4fc0cd67b284779cbf77c9766459cab` passed the unchanged independent verifier (3,285 steps, 407 captures, all firing beams). The earlier failed `7564e06` attempt is preserved separately. The corrected repository suite passed 175 tests with one skip, and the production build passed 202 JVM cases before this algorithm revision. These results do not verify the new changes above or complete the family.
+
+Prepared Script now plants a functional short trip seal before Transcendence: one eligible hostile crossing within 2.5 blocks of an active leaf receives one 30-tick native binding, under the original finite lease. It retains its paid repair interaction with Living Script. A new native case covers waiting, actual crossing and the one-target budget. The first attention-revision native run at `ac9ab13` passed 403/404 cases; the third-focus timing assertion failed and is preserved under `test-results/forms-support/native-ac9ab13-failed/`. Its revised fixture spaces the stationary hostiles apart to avoid overlapping collision pushes and adds target-position diagnostics. A fresh exact-source gate remains required.

@@ -45,8 +45,9 @@ Unknown rank labels are preserved in gameplay; the visual adapter shows '?'.
 | UNKNOWN | Question marker and dimmed surface; not marked safe |
 
 Warning geometry is independent of the portal's type/color and local detail.
-Use `GateAppearance.caption()` for accessible text in the real gate UI and map
-adapter. The initial gallery has no native label renderer or interaction.
+Use `GateInspection` for accessible text in the gate UI and map adapter.
+Native labels and a read-only inspection screen are source candidates; the
+real gate provider must explicitly invoke them with an authorized snapshot.
 Never translate a missing countdown into BREAK, or treat any RED type as BREAK.
 
 ## API
@@ -78,6 +79,30 @@ calls draw nothing. It must not suppress mandatory warning shapes.
 Rotating masks and sparks simulate dimensional turbulence, not shader
 refraction or screen-space distortion.
 
+## Read-only gate information and inspection
+
+The provider supplies an immutable `GateInspection` with a `GateAppearance`
+and optional nonnegative reported break ticks. It is responsible for filtering
+information the particular viewer may know; unknown or concealed values must
+be passed as unknown/not reported. There is no scanning, packet handler,
+prediction, local countdown clock or client state mutation here.
+
+The report displays rank (including Omega spelled out), gate type, current
+status, and the reported countdown rounded up to whole seconds. Unknown
+timers are not reported; breaking/closed gates display not applicable.
+A reported zero timer never implies a break or automatically changes the
+state. The consumer may update the screen with a fresh provider snapshot.
+Stale snapshots are explicitly labeled reported, not a live clock.
+
+`GateLabelRenderer.render` draws two readable world-space lines (rank/type,
+status), using depth-tested font rendering and the supplied camera rotation.
+It rejects invalid or >24-block distances, does not use see-through labels,
+and does not locate or disclose hidden gates. The native renderer must pass
+a suitable anchor above the gate and its existing warnings. `GateInspectionScreen`
+is a read-only panel; the only action is Close. The future native adapter
+owns targeting, interaction, authorization, lifecycle, and server updates.
+No additional progression interface replaces the existing SLR UI.
+
 ## Testing
 
 Pure JVM tests check independence, unknown/closed states and bounded periodic
@@ -87,6 +112,10 @@ quality. It checks expected surface/rim/pip/warning counts and blue/red pixels
 and captures both frames. Those checks passed at ec3cbdacf2bd2719aa1f45c048d05c79386fd2a1.
 The expanded gallery requires Omega Low, Omega break Cinematic, and an explicit
 stabilization overlay frame with geometry counts and violet pixels.
+The next isolated fixture also checks nearby label submissions, far-label
+culling, a real read-only inspection screen and an explicit provider update
+from unstable to break, with mandatory framebuffer captures. These checks do
+not establish native provider authorization or visibility.
 The fixture is not a live dungeon; native gate mapping,
 visual alignment, human readability, shader compatibility and many-gate frame
 times must still be tested when gameplay integration is ready.

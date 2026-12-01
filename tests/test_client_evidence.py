@@ -56,7 +56,10 @@ class ClientEvidenceTests(unittest.TestCase):
                 "gate_gallery_stable screenshot saved", "gate_gallery_break screenshot saved",
                 "Low quality retains dungeon break markers", "stable Red Gate has no break warning", "clear isolated gate gallery",
                 "Omega emblem retained at Low quality", "Omega break retains warnings", "Explicit stabilization overlay renders",
-                "gate_gallery_omega_low screenshot saved", "gate_gallery_omega_break screenshot saved", "gate_gallery_omega_stabilizing screenshot saved"]}
+                "gate_gallery_omega_low screenshot saved", "gate_gallery_omega_break screenshot saved", "gate_gallery_omega_stabilizing screenshot saved",
+                "near gate labels render and far labels are culled", "gate_gallery_labels screenshot saved",
+                "gate inspector exposes exact reported snapshot", "gate_inspection screenshot saved",
+                "update inspector from explicit provider snapshot", "gate_inspection_break screenshot saved", "gate inspector returns to gameplay"]}
         for name in client.REQUIRED:
             frame = data if name != "fx_animation_late" else png_fixture_variant()
             (self.evidence / (name + ".png")).write_bytes(frame)
@@ -138,6 +141,17 @@ class ClientEvidenceTests(unittest.TestCase):
             client.verify(self.evidence, "abc123")
         self.result["checks"].append("Omega emblem retained at Low quality")
         del self.result["screenshots"]["gate_gallery_omega_break"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            client.verify(self.evidence, "abc123")
+
+    def test_gate_inspection_evidence_is_mandatory(self):
+        self.result["checks"].remove("gate inspector exposes exact reported snapshot")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "behavior check"):
+            client.verify(self.evidence, "abc123")
+        self.result["checks"].append("gate inspector exposes exact reported snapshot")
+        del self.result["screenshots"]["gate_inspection_break"]
         self.save()
         with self.assertRaisesRegex(ValueError, "missing"):
             client.verify(self.evidence, "abc123")

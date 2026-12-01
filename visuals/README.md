@@ -319,13 +319,18 @@ surface, rim, warning triangle and unknown-state question masks, layered
 world-space animation, independent rank/type/state inputs, and a Low-quality
 mandatory warning path. Stable Red Gates and actual dungeon breaks are
 visually distinguished. The renderer is stateless, not a new portal entity,
-gate spawn system, dungeon or teleport operator. The actual gate-state adapter,
-in-world labels and full shader/performance testing remain unimplemented.
+gate spawn system, dungeon or teleport operator. The actual gate-state adapter and full shader/performance testing remain
+unimplemented. A read-only inspection snapshot, depth-tested world labels and
+inspection panel are implemented as integration candidates.
 The isolated rendered client passed stable and break gallery checks at
 ec3cbdacf2bd2719aa1f45c048d05c79386fd2a1 (run 46568759822).
 The expanded source adds an explicit Omega rank, dark eclipse mask and Ω
 rank glyph, mandatory type ring, optional orbital sparks and a caller-driven
 stabilization overlay. New gallery checks are not functional gate gameplay.
+The inspection helpers accept only caller-provided, authorized data, show
+unknown/not-reported fields explicitly, never infer a countdown or safety,
+and do not create a new SLR menu or gate interaction. Test-only snapshots
+exercise the native screen, label culling and a reported state update.
 
 ## Milestone gates
 

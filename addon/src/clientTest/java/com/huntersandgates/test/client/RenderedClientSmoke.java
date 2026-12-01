@@ -4,6 +4,9 @@ import com.google.gson.GsonBuilder;
 import com.huntersandgates.appearance.AppearanceProfiles;
 import com.huntersandgates.appearance.SansAppearance;
 import com.huntersandgates.appearance.GateAppearance;
+import com.huntersandgates.appearance.GateInspection;
+import com.huntersandgates.client.appearance.GateLabelRenderer;
+import com.huntersandgates.client.appearance.GateInspectionScreen;
 import com.huntersandgates.client.appearance.GateVisualRenderer;
 import com.huntersandgates.appearance.EffectMesh;
 import com.huntersandgates.appearance.TrailMesh;
@@ -121,6 +124,7 @@ public final class RenderedClientSmoke {
     private int gateGallery=-1;
     private GateVisualRenderer.Counts stableGateCounts,otherGateCounts;
     private int stabilizationQuads;
+    private int gateLabelLines;
     private double animationGalleryProgress=-1;
     private int animationGalleryQuads;
     private WorldPowerEffects.Counts galleryCounts;
@@ -391,7 +395,24 @@ public final class RenderedClientSmoke {
         screenshot("gate_gallery_omega_break", -1);
         action("sample explicit gate stabilization overlay", () -> gateGallery=4);
         screenshot("gate_gallery_omega_stabilizing", -1);
+        action("enable test-only gate labels", () -> gateGallery=5);
+        screenshot("gate_gallery_labels", -1);
         action("clear isolated gate gallery", () -> gateGallery=-1);
+        action("open read-only gate inspection fixture", () -> mc.setScreen(new GateInspectionScreen(
+                GateInspection.reported(GateAppearance.of("OMEGA","RED","UNSTABLE"),2380))));
+        waitFor("gate inspector exposes exact reported snapshot", () -> mc.screen instanceof GateInspectionScreen screen
+                &&screen.snapshot().rankText().equals("Omega (\u03A9)")
+                &&screen.snapshot().countdownText().equals("01:59")
+                &&screen.snapshot().appearance().state()==GateAppearance.State.UNSTABLE);
+        screenshot("gate_inspection", -1);
+        action("update inspector from explicit provider snapshot", () -> {
+            var screen=(GateInspectionScreen)mc.screen;
+            screen.updateSnapshot(GateInspection.unreported(GateAppearance.of("OMEGA","RED","BREAK")));
+            check(screen.snapshot().countdownText().equals("Not applicable"),"Breaking gate must not show stale timer");
+        });
+        screenshot("gate_inspection_break", -1);
+        action("close read-only inspector", () -> mc.screen.onClose());
+        waitFor("gate inspector returns to gameplay", () -> mc.screen==null);
         action("render evidence complete", () -> {
             check(renderKinds.containsAll(Set.of(PowerConstructEntity.BONE, PowerConstructEntity.SWORD, PowerConstructEntity.BLASTER)),
                     "Missing a synchronized construct renderer in actual world frames");
@@ -738,7 +759,7 @@ public final class RenderedClientSmoke {
                 gateGallery==3?VisualQuality.CINEMATIC:VisualQuality.LOW;
         var normal=GateAppearance.of("B","STANDARD","STABLE");
         boolean omega=gateGallery>=2;
-        var other=omega?GateAppearance.of("OMEGA","RED",gateGallery==3?"BREAK":"STABLE"):
+        var other=omega?GateAppearance.of("OMEGA","RED",gateGallery==3?"BREAK":gateGallery==5?"UNSTABLE":"STABLE"):
                 GateAppearance.of("S","RED",gateGallery==0?"STABLE":"BREAK");
         try(var storage=new ByteBufferBuilder(8192)){
             var buffers=MultiBufferSource.immediate(storage);
@@ -748,6 +769,19 @@ public final class RenderedClientSmoke {
                     center.add(right.scale(.83)),right,up,.68,1.03,worldFrames,other,quality,LightTexture.FULL_BRIGHT);
             stabilizationQuads=gateGallery==4?GateVisualRenderer.stabilization(event.getPoseStack(),buffers,
                     center.add(right.scale(.83)),right,up,.68,1.03,.55,other,LightTexture.FULL_BRIGHT):0;
+            gateLabelLines=0;
+            if(gateGallery==5){
+                // Anchor beyond the existing warning glyphs, in the same local camera space.
+                var rotation=mc.gameRenderer.getMainCamera().rotation();
+                gateLabelLines+=GateLabelRenderer.render(event.getPoseStack(),buffers,mc.font,
+                        center.subtract(right.scale(.83)).add(up.scale(1.60)),rotation,16,
+                        GateInspection.unreported(normal));
+                gateLabelLines+=GateLabelRenderer.render(event.getPoseStack(),buffers,mc.font,
+                        center.add(right.scale(.83)).add(up.scale(1.60)),rotation,16,
+                        GateInspection.reported(other,2380));
+                check(GateLabelRenderer.render(event.getPoseStack(),buffers,mc.font,center,rotation,625,
+                        GateInspection.unreported(other))==0,"Far gate label not culled");
+            }
             buffers.endBatch();
         }
     }
@@ -755,7 +789,9 @@ public final class RenderedClientSmoke {
     private void frameRendered(RenderFrameEvent.Post event) {
         if (finished || captureName == null || mc.level == null || worldFrames < captureAfterFrames) return;
         boolean appearanceCapture = captureName.equals("appearance_studio");
-        if (appearanceCapture ? !(mc.screen instanceof AppearanceScreen) : mc.screen != null) return;
+        boolean inspectionCapture=captureName.equals("gate_inspection")||captureName.equals("gate_inspection_break");
+        if(appearanceCapture ? !(mc.screen instanceof AppearanceScreen) :
+                inspectionCapture ? !(mc.screen instanceof GateInspectionScreen) : mc.screen!=null)return;
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
         if (captureKind >= 0 && !captureViewApplied) return;
         if (captureMinimumAge > frameConstructAge) return;
@@ -855,10 +891,24 @@ public final class RenderedClientSmoke {
                     LOG.info("Omega gate {}: {} / violet pixels {} / stabilization {}",name,otherGateCounts,violet,stabilizationQuads);
                     passed.add(breaking?"Omega break retains warnings":stabilizing?"Explicit stabilization overlay renders":"Omega emblem retained at Low quality");
                 }
+                if(name.equals("gate_gallery_labels")){
+                    check(gateLabelLines==4&&otherGateCounts.warnings()==1&&otherGateCounts.rank()==1,
+                            "Gate labels missing or obscuring mandatory warning geometry");
+                    passed.add("near gate labels render and far labels are culled");
+                }
+                if(inspectionCapture){
+                    var snapshot=((GateInspectionScreen)mc.screen).snapshot();
+                    check(snapshot.appearance().rank()==GateAppearance.Rank.OMEGA,
+                            "Inspector lost Omega rank");
+                    if(name.equals("gate_inspection_break"))
+                        check(snapshot.appearance().state()==GateAppearance.State.BREAK
+                                &&snapshot.countdownText().equals("Not applicable"),"Inspector retained stale break countdown");
+                    else check(snapshot.countdownText().equals("01:59"),"Inspector locally changed reported countdown");
+                }
                 image.writeToFile(output.resolve(name + ".png"));
                 screenshots.put(name, Map.of("filename", name + ".png", "width", image.getWidth(), "height", image.getHeight(),
                         "sampled_colors", colors.size(), "world_frame", worldFrames, "construct_kind", captureKind,
-                        "construct_age", frameConstructAge, "viewpoint", appearanceCapture ? "native appearance screen" : captureKind >= 0 ? "test-only oblique viewport; player aim unchanged" : "normal third-person",
+                        "construct_age", frameConstructAge, "viewpoint", appearanceCapture ? "native appearance screen" : inspectionCapture ? "read-only gate inspection fixture" : captureKind >= 0 ? "test-only oblique viewport; player aim unchanged" : "normal third-person",
                         "sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png"))))));
             }
             captureName = null;

@@ -135,7 +135,7 @@ public final class RenderedClientSmoke {
     private final Map<String,Object> beamGeometry=new LinkedHashMap<>();
     private int frameKinds;
     private int frameConstructAge;
-    private boolean frameCrimsonBlaster,frameCrimsonBone;
+    private boolean frameCrimsonBlaster,frameCrimsonBone,frameFiringBlaster;
     private boolean observedCrimsonEyeCue;
     private int captureAfterFrames;
     private String captureName;
@@ -290,18 +290,27 @@ public final class RenderedClientSmoke {
         waitFor("page two slot synchronizes", () -> ability("gaster_blaster").equals(NativeHunterAccess.equipped(mc.player, 16)));
         pressMapping("native skill page toggle", () -> SololevelingModKeyMappings.USE_SKILL);
         waitFor("second skill page synchronized", () -> clientVars() != null && clientVars().PskillPage == 2);
+        // Software OpenGL can miss a seven-tick beam while reading a prior
+        // screenshot. Slow only the disposable shader fixture's simulation
+        // clock; do not change the ability's actual tick durations or cooldowns.
+        if(shaderEnvironment.usesActiveShaders())
+            serverAction("slow isolated shader fixture for transient captures",p->fixtureTickRate(p,5));
         castWithCapture("gaster_blaster", 8, PowerConstructEntity.BLASTER);
         action("actual blaster eye cue selected from synchronized owner",()->check(observedCrimsonEyeCue,
                 "The real client cast did not resolve the player's Crimson eye cue"));
         action("actual player head layer submits Crimson eye vertices",()->check(NativeEyeLayerSmoke.crimsonBlasterSubmitted(),
                 "No actual native player-head layer eye vertex submission was observed"));
-        action("arm blaster beam capture", () -> {
-            beginCapture("gaster_beam", PowerConstructEntity.BLASTER);
-            captureMinimumAge = 26;
+        // A second real native cast is armed before input, independently of
+        // the first screenshot's readback delay. Require a synchronized firing
+        // construct in the actual capture frame, not an estimated local age.
+        serverAwait("first blaster expires normally",p->constructs(p)==0);
+        waitFor("first blaster eye cue expires",()->ClientEyeCues.current(mc.player)==null);
+        serverAction("prepare independent blaster firing capture",p->{
+            AbilityCooldowns.clear(p,"huntersgates","gaster_blaster");
+            refill(p);
         });
-        waitFor("blaster firing frame captured", () -> screenshots.containsKey("gaster_beam"));
-        waitTicks("blaster charge and beam render interval", 32);
-        serverAction("blaster expires normally", p -> check(constructs(p) == 0, "Blaster outlived its bounded cast"));
+        castWithCapture("gaster_blaster",8,PowerConstructEntity.BLASTER,"gaster_beam");
+        serverAwait("blaster expires normally",p->constructs(p)==0);
         waitFor("expired cast removes player eye cue",()->ClientEyeCues.current(mc.player)==null);
         pressMapping("return to first skill page", () -> SololevelingModKeyMappings.USE_SKILL);
         waitFor("first skill page synchronized", () -> clientVars() != null && clientVars().PskillPage == 1);
@@ -322,6 +331,8 @@ public final class RenderedClientSmoke {
             return false;
         });
         screenshot("shortcut", -1);
+        if(shaderEnvironment.usesActiveShaders())
+            serverAction("restore normal isolated simulation rate",p->fixtureTickRate(p,20));
 
         prepareFamily(PowerFamily.LIGHTNING);
         castWithCapture("lightning_mantle", 1, -1);
@@ -784,6 +795,16 @@ public final class RenderedClientSmoke {
         action("verify restored shader retains world pack order quality and expired effects",unchanged);
     }
 
+    /** Vanilla tick-rate command, restricted to this disposable integrated server. */
+    private static void fixtureTickRate(ServerPlayer p,int rate){
+        check(rate==5||rate==20,"Invalid disposable fixture tick rate");
+        try{
+            int result=p.server.getCommands().getDispatcher().execute("tick rate "+rate,
+                    p.createCommandSourceStack().withPermission(4).withSuppressedOutput());
+            check(result>0,"Native tick-rate command failed");
+        }catch(Exception error){throw new IllegalStateException("Cannot set disposable fixture tick rate",error);}
+    }
+
     private void prepareFamily(PowerFamily family) {
         serverAction("prepare " + family.id() + " fixture", p -> {
             clearConstructs(p);
@@ -1051,14 +1072,17 @@ public final class RenderedClientSmoke {
             observedCrimsonEyeCue=true;
         frameKinds = 0;
         frameConstructAge = 0;
-        frameCrimsonBlaster=false;frameCrimsonBone=false;
+        frameCrimsonBlaster=false;frameCrimsonBone=false;frameFiringBlaster=false;
         for (var entity : mc.level.entitiesForRendering()) {
             if (entity instanceof PowerConstructEntity construct && event.getFrustum().isVisible(construct.getBoundingBox().inflate(1))) {
                 check(mc.getEntityRenderDispatcher().getRenderer(construct) instanceof PowerConstructRenderer,
                         "Synchronized construct is missing its production renderer");
                 renderKinds.add(construct.kind());
                 if(construct.visualAppearance().equals(SansAppearance.preset("crimson"))){
-                    if(construct.kind()==PowerConstructEntity.BLASTER)frameCrimsonBlaster=true;
+                    if(construct.kind()==PowerConstructEntity.BLASTER){
+                        frameCrimsonBlaster=true;
+                        if(construct.beamLength()>0)frameFiringBlaster=true;
+                    }
                     if(construct.kind()==PowerConstructEntity.BONE)frameCrimsonBone=true;
                 }
                 frameKinds |= 1 << construct.kind();
@@ -1248,6 +1272,7 @@ public final class RenderedClientSmoke {
         if (captureKind >= 0 && !captureViewApplied) return;
         if (captureMinimumAge > frameConstructAge) return;
         if (captureName.equals("gaster_blaster")&&(!observedCrimsonEyeCue||!NativeEyeLayerSmoke.crimsonBlasterSubmitted()))return;
+        if (captureName.equals("gaster_beam")&&!frameFiringBlaster)return;
         try {
             Files.createDirectories(output);
             String name = captureName;

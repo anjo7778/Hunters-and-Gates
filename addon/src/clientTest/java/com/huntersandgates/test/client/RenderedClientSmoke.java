@@ -710,6 +710,29 @@ public final class RenderedClientSmoke {
         waitFor("world settings receive server snapshot", () -> mc.screen instanceof PowerSettingsScreen screen
                 && !screen.pending() && screen.resultStatus().equals("loaded") && screen.revision() >= 0);
         screenCapture("settings_availability");
+        action("family search filters live settings without changing the policy", () -> {
+            var screen = settingsScreen();
+            var original = screen.draft();
+            int all = screen.visibleFamilyCount();
+            check(all > 0, "The redesigned catalogue has no visible family rows");
+            var search = editWidget("Find family or category");
+            search.setValue("no_such_power_family_abcdef");
+            check(screen.visibleFamilyCount() == 0 && screen.selectedFamily().isEmpty(), "Empty search retained a stale inspector selection");
+            search.setValue("Sans");
+            check(screen.visibleFamilyCount() == 1 && screen.selectedFamily().equals("sans"), "Search did not bind the Sans inspector");
+            search.setValue("");
+            check(screen.visibleFamilyCount() == all && screen.draft().equals(original), "Search altered the draft or failed to restore the catalogue");
+        });
+        action("family category filter narrows the catalogue and preserves the draft", () -> {
+            var screen = settingsScreen();
+            var original = screen.draft();
+            int all = screen.visibleFamilyCount();
+            clickWidget("All categories");
+            check(screen.visibleFamilyCount() > 0 && screen.visibleFamilyCount() < all, "Category filter failed to narrow the catalogue");
+            clickWidget("NPC mastery");
+            clickWidget("Power availability");
+            check(screen.visibleFamilyCount() == all && screen.draft().equals(original), "Changing categories or pages mutated the settings draft");
+        });
         action("planned power settings remain locked", () -> {
             var catalog = PowerCatalog.get();
             var planned = catalog.families().values().stream().filter(family -> !family.enabled()).toList();

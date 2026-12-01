@@ -18,7 +18,7 @@ import net.minecraft.util.FormattedCharSequence;
 
 /** A public Hunter network. Every operation returns an authoritative fresh view. */
 public final class SocietyScreen extends Screen {
-    private static final int MIN_ROW_HEIGHT = 88;
+    private static final int MIN_ROW_HEIGHT = 48;
     private static final int DESCRIPTION_TOP = 18;
     private static final int ACTION_HEIGHT = 18;
     private final Screen parent;
@@ -35,8 +35,15 @@ public final class SocietyScreen extends Screen {
     private Rows rows;
     private EditBox input;
     private Component hoveredRowTitle;
+    private CivicLayout layout;
+    private String query = "";
+    private Row inspected;
+    public boolean hasDesktopSidebar() { return layout != null && layout.wide; }
 
-    public SocietyScreen(Screen parent) { super(Component.literal("Hunter society")); this.parent = parent; }
+    public SocietyScreen(Screen parent) { this(parent, Page.OVERVIEW); }
+    public SocietyScreen(Screen parent, Page initialPage) {
+        super(Component.literal("Hunter society")); this.parent=parent; this.page=initialPage;
+    }
     public Page page() { return page; }
     public int offset() { return offset; }
     public long revision() { return revision; }
@@ -45,55 +52,63 @@ public final class SocietyScreen extends Screen {
     public int rowItemHeight() { return rows == null ? MIN_ROW_HEIGHT : rows.rowItemHeight(); }
 
     @Override protected void init() {
-        int contentWidth = Math.min(720, width - 24), left = (width - contentWidth) / 2;
-        int tabWidth = (contentWidth - 12) / 4;
+        layout = new CivicLayout(width,height,true,79);
+        int contentWidth=layout.width,left=layout.left;
+        int tabWidth=(contentWidth-12)/4;
+        int navStep=Math.min(28, Math.max(22,(layout.bottom-56)/8));
         for (Page choice : Page.values()) {
-            var button = addRenderableWidget(Button.builder(Component.literal(choice.label()), ignored -> {
-                page = choice; offset = 0; snapshot = null; rebuildWidgets(); SocietyClient.request(this, "read", "", "");
-            }).bounds(left + (choice.ordinal() % 4) * (tabWidth + 4), 32 + (choice.ordinal() / 4) * 23, tabWidth, 20).build());
-            button.active = choice != page && !pending;
+            int navX=layout.wide?left+5:left+(choice.ordinal()%4)*(tabWidth+4);
+            int navY=layout.wide?53+choice.ordinal()*navStep:40+(choice.ordinal()/4)*23;
+            int navW=layout.wide?layout.railWidth-10:tabWidth;
+            var button=addRenderableWidget(CivicTheme.button(Component.literal(choice.label()), ignored -> {
+                page=choice;offset=0;snapshot=null;query="";inspected=null;rebuildWidgets();SocietyClient.request(this,"read","","");
+            }).bounds(navX,navY,navW,layout.wide?navStep-3:20).icon(choice.ordinal()).selected(choice==page).build());
+            button.active=choice!=page&&!pending;
         }
-        int textWidth = Math.max(1, contentWidth - 18 - 14);
-        var entries = new ArrayList<SocietyEntry>();
-        if (snapshot != null) for (Row row : snapshot.rows()) entries.add(new SocietyEntry(row, textWidth));
-        int descriptionLines = entries.stream().mapToInt(entry -> entry.description.size()).max().orElse(0);
-        int itemHeight = Math.max(MIN_ROW_HEIGHT,
-                DESCRIPTION_TOP + Math.max(5, descriptionLines) * (font.lineHeight + 1) + 4 + ACTION_HEIGHT + 4);
-        rows = addRenderableWidget(new Rows(contentWidth, Math.max(28, height - 164), 84, itemHeight));
-        rows.setX(left);
-        entries.forEach(rows::add);
-        input = new EditBox(font, left, height - 72, Math.max(100, contentWidth - 194), 20, Component.literal("Amount or selection"));
-        input.setMaxLength(128); input.setHint(Component.literal("Amount / choice for the selected action"));
-        input.setValue(value); input.setResponder(text -> value = text); addRenderableWidget(input);
-        if (page == Page.MARKET) {
-            var auction = addRenderableWidget(Button.builder(Component.literal("Auction held item"), ignored -> SocietyClient.request(this, "auction_open", "", value))
-                    .bounds(left + contentWidth - 188, height - 72, 126, 20).build());
+        int filterY=layout.wide?43:88;
+        int listTop=filterY+24;
+        int bodyWidth=layout.bodyWidth-6,bodyX=layout.bodyX+3;
+        int textWidth=Math.max(1,bodyWidth-18-14);
+        int actionColumns=Math.max(1,Math.min(4,textWidth/88));
+        var entries=new ArrayList<SocietyEntry>();
+        if(snapshot!=null)for(Row row:snapshot.rows())entries.add(new SocietyEntry(row,textWidth,actionColumns));
+        int itemHeight=Math.max(MIN_ROW_HEIGHT,entries.stream().mapToInt(SocietyEntry::requiredHeight).max().orElse(MIN_ROW_HEIGHT));
+        rows=addRenderableWidget(new Rows(bodyWidth,Math.max(28,layout.bottom-listTop),listTop,itemHeight));
+        rows.setX(bodyX);entries.forEach(rows::add);
+        int filterWidth=Math.max(44,Math.min(62,bodyWidth/4));
+        var search=new EditBox(font,bodyX+5,filterY,bodyWidth-filterWidth-14,18,Component.literal("Search society records"));
+        search.setMaxLength(128);search.setHint(Component.literal("Search "+page.label().toLowerCase(java.util.Locale.ROOT)+" records"));
+        search.setValue(query);search.setResponder(text->query=text);addRenderableWidget(search);
+        var filter=addRenderableWidget(CivicTheme.button(Component.literal("Filter"),ignored->{
+            offset=0;SocietyClient.request(this,"filter","",query);
+        }).bounds(bodyX+bodyWidth-filterWidth-5,filterY,filterWidth,18).build());
+        filter.setTooltip(Tooltip.create(Component.literal("Search this page by name or public record. Clear the search field to show all records.")));
+        filter.active=!pending&&snapshot!=null&&snapshot.healthy();
+        int utilityWidth=Math.min(160,Math.max(108,contentWidth/3));
+        input=new EditBox(font,left,height-72,contentWidth-utilityWidth-4,20,Component.literal("Amount or selection"));
+        input.setMaxLength(128);input.setHint(Component.literal(page==Page.MARKET?"Amount in gold / action choice":"Action amount or choice (see action tooltip)"));
+        input.setValue(value);input.setResponder(text->value=text);addRenderableWidget(input);
+        if(page==Page.MARKET){
+            var auction=addRenderableWidget(CivicTheme.button(Component.literal("Auction held item"),ignored->SocietyClient.request(this,"auction_open","",value))
+                    .bounds(left+contentWidth-utilityWidth,height-72,utilityWidth,20).icon(3).build());
             auction.setTooltip(Tooltip.create(Component.literal("Enter a starting price. The item in your main hand goes into escrow.")));
-            auction.active = !pending && snapshot != null && snapshot.healthy();
+            auction.active=!pending&&snapshot!=null&&snapshot.healthy();
         } else {
-            var help = addRenderableWidget(Button.builder(Component.literal("Native Society Hub"), ignored -> {
-                if (minecraft != null && minecraft.player != null && net.neoforged.fml.ModList.get().isLoaded("hunter_society")) {
+            var help=addRenderableWidget(CivicTheme.button(Component.literal("Native Society Hub"),ignored->{
+                if(minecraft!=null&&minecraft.player!=null&&net.neoforged.fml.ModList.get().isLoaded("hunter_society"))
                     com.nexshey.huntersociety.client.HunterSocietyClient.openHub();
-                }
-            }).bounds(left + contentWidth - 188, height - 72, 126, 20).build());
+            }).bounds(left+contentWidth-utilityWidth,height-72,utilityWidth,20).icon(0).build());
             help.setTooltip(Tooltip.create(Component.literal("Open the installed Hunter Society's guild, raid and native market controls.")));
+            help.active=net.neoforged.fml.ModList.get().isLoaded("hunter_society")&&!pending;
         }
-        var filter = addRenderableWidget(Button.builder(Component.literal("Filter"), ignored -> {
-            offset = 0; SocietyClient.request(this, "filter", "", value);
-        }).bounds(left + contentWidth - 58, height - 72, 58, 20).build());
-        filter.setTooltip(Tooltip.create(Component.literal("Filter this page by the input text. Leave the input empty to show all records.")));
-        filter.active = !pending && snapshot != null && snapshot.healthy();
-        int w = (contentWidth - 12) / 4;
-        var previous = addRenderableWidget(Button.builder(Component.literal("Previous"), ignored -> changeOffset(-SocietyView.PAGE_SIZE))
-                .bounds(left, height - 25, w, 20).build());
-        previous.active = !pending && offset > 0;
-        var next = addRenderableWidget(Button.builder(Component.literal("Next"), ignored -> changeOffset(SocietyView.PAGE_SIZE))
-                .bounds(left + w + 4, height - 25, w, 20).build());
-        next.active = !pending && snapshot != null && offset + SocietyView.PAGE_SIZE < snapshot.total();
-        var refresh = addRenderableWidget(Button.builder(Component.literal("Refresh"), ignored -> SocietyClient.request(this, "read", "", ""))
-                .bounds(left + 2 * (w + 4), height - 25, w, 20).build());
-        refresh.active = !pending;
-        addRenderableWidget(Button.builder(Component.literal("Done"), ignored -> onClose()).bounds(left + 3 * (w + 4), height - 25, w, 20).build());
+        int w=(contentWidth-12)/4;
+        var previous=addRenderableWidget(CivicTheme.button(Component.literal("Previous"),ignored->changeOffset(-SocietyView.PAGE_SIZE))
+                .bounds(left,height-25,w,20).build());previous.active=!pending&&offset>0;
+        var next=addRenderableWidget(CivicTheme.button(Component.literal("Next"),ignored->changeOffset(SocietyView.PAGE_SIZE))
+                .bounds(left+w+4,height-25,w,20).build());next.active=!pending&&snapshot!=null&&offset+SocietyView.PAGE_SIZE<snapshot.total();
+        var refresh=addRenderableWidget(CivicTheme.button(Component.literal("Refresh"),ignored->SocietyClient.request(this,"read","",""))
+                .bounds(left+2*(w+4),height-25,w,20).build());refresh.active=!pending;
+        addRenderableWidget(CivicTheme.button(Component.literal("Done"),ignored->onClose()).bounds(left+3*(w+4),height-25,w,20).build());
         if (!requested) { requested = true; SocietyClient.request(this, "read", "", ""); }
     }
 
@@ -107,6 +122,9 @@ public final class SocietyScreen extends Screen {
     void receive(SocietyNetwork.Reply reply) {
         if (!pending || reply.requestId() != requestId) return;
         pending = false; snapshot = reply.snapshot(); page = snapshot.page(); offset = snapshot.offset();
+        if(inspected!=null) {
+            String id=inspected.id();inspected=snapshot.rows().stream().filter(r->r.id().equals(id)).findFirst().orElse(null);
+        }
         revision = snapshot.revision(); message = snapshot.message(); rebuildWidgets();
     }
     @Override public void tick() {
@@ -115,10 +133,49 @@ public final class SocietyScreen extends Screen {
             pending = false; message = "No response yet. Refresh to reload the current records."; rebuildWidgets();
         }
     }
+    @Override public void renderBackground(GuiGraphics graphics,int mouseX,int mouseY,float partialTick) {
+        super.renderBackground(graphics,mouseX,mouseY,partialTick);
+        String subtitle=snapshot==null?"Loading authenticated records":page.label()+"  •  Society day "+snapshot.cycle()
+                +"  •  "+(snapshot.healthy()?"Connected":"Unavailable");
+        CivicTheme.header(graphics,font,layout.left,4,layout.width,"HUNTER SOCIETY • HUNTERS & GATES",subtitle);
+        int top=layout.wide?39:84;
+        CivicTheme.panel(graphics,layout.bodyX,top,layout.bodyWidth,layout.bottom-top,false);
+        if(layout.wide){
+            CivicTheme.panel(graphics,layout.left,39,layout.railWidth,layout.bottom-39,false);
+            CivicTheme.line(graphics,font,"SOCIETY NETWORK",layout.left+6,43,layout.railWidth-12,CivicTheme.BLUE);
+            int navStep=Math.min(28,Math.max(22,(layout.bottom-56)/8));
+            int free=layout.bottom-(53+8*navStep);
+            if(free>38)CivicTheme.art(graphics,layout.left+(layout.railWidth-24)/2,layout.bottom-37,24,32,0,24,24,32);
+            renderInspector(graphics);
+        }
+    }
+    private void renderInspector(GuiGraphics g){
+        int x=layout.detailX,y=39,w=layout.detailWidth,h=layout.bottom-y;
+        CivicTheme.panel(g,x,y,w,h,false);
+        CivicTheme.line(g,font,"PUBLIC RECORDS",x+7,y+7,w-14,CivicTheme.BLUE);
+        CivicTheme.art(g,x+7,y+22,w-14,36,0,0,128,24);
+        if(snapshot==null){CivicTheme.line(g,font,"Requesting records...",x+7,y+65,w-14,CivicTheme.MUTED);return;}
+        CivicTheme.line(g,font,page.label()+"  •  "+snapshot.total()+" records",x+7,y+65,w-14,CivicTheme.TEXT);
+        CivicTheme.line(g,font,snapshot.canEdit()?"World-owner access":"Public access",x+7,y+78,w-14,CivicTheme.GOLD);
+        CivicTheme.line(g,font,"Revision "+snapshot.revision(),x+7,y+91,w-14,CivicTheme.MUTED);
+        Row row=inspected!=null?inspected:snapshot.rows().stream().findFirst().orElse(null);
+        if(row==null)return;
+        int yy=y+108;
+        if(yy+22>=layout.bottom)return;
+        CivicTheme.line(g,font,"RECORD DETAILS",x+7,yy,w-14,CivicTheme.BLUE);yy+=13;
+        var titleLines=font.split(Component.literal(row.title()),w-14);
+        for(var line:titleLines){if(yy+12>=layout.bottom)return;g.drawString(font,line,x+7,yy,CivicTheme.TEXT,false);yy+=11;}
+        yy+=4;
+        for(String value:row.lines()){
+            for(var line:font.split(Component.literal(value),w-14)){
+                if(yy+12>=layout.bottom)return;g.drawString(font,line,x+7,yy,CivicTheme.MUTED,false);yy+=11;
+            }
+            yy+=3;
+        }
+    }
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         hoveredRowTitle = null;
         super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(font, title, width / 2, 12, 0xffe4efff);
         graphics.drawString(font, font.plainSubstrByWidth(message, width - 24), 12, height - 45,
                 snapshot != null && !snapshot.healthy() ? 0xffff9999 : 0xffb7d1e8, false);
         if (snapshot != null) graphics.drawString(font, "Items " + (snapshot.total() == 0 ? 0 : offset + 1) + "–"
@@ -147,22 +204,29 @@ public final class SocietyScreen extends Screen {
         private final Row row;
         private final List<FormattedCharSequence> description;
         private final List<Button> actions = new ArrayList<>();
-        SocietyEntry(Row row, int textWidth) {
-            this.row = row;
+        private final int actionColumns;
+        SocietyEntry(Row row, int textWidth,int actionColumns) {
+            this.row = row;this.actionColumns=actionColumns;
             var wrapped = new ArrayList<FormattedCharSequence>();
             for (String line : row.lines()) wrapped.addAll(font.split(Component.literal(line), textWidth));
             description = List.copyOf(wrapped);
             for (Action action : row.actions()) {
-                Button button = Button.builder(Component.literal(action.label()), ignored -> SocietyClient.request(SocietyScreen.this, action.verb(), row.id(), value))
+                Button button = CivicTheme.button(Component.literal(action.label()), ignored -> SocietyClient.request(SocietyScreen.this, action.verb(), row.id(), value))
                         .bounds(0, 0, 104, ACTION_HEIGHT).build();
                 if (!action.valueHint().isBlank()) button.setTooltip(Tooltip.create(Component.literal(action.valueHint())));
                 button.active = !pending; actions.add(button);
             }
         }
+        int requiredHeight(){
+            int buttonRows=(actions.size()+actionColumns-1)/actionColumns;
+            return DESCRIPTION_TOP+Math.max(1,description.size())*(font.lineHeight+1)+buttonRows*(ACTION_HEIGHT+4)+12;
+        }
         @Override public void render(GuiGraphics graphics, int index, int y, int x, int rowWidth, int rowHeight,
                                      int mouseX, int mouseY, boolean hovered, float partialTick) {
-            graphics.fill(x, y, x + rowWidth, y + rowHeight, hovered ? 0xb5243549 : 0x9d132235);
-            graphics.drawString(font, font.plainSubstrByWidth(row.title(), rowWidth - 14), x + 7, y + 5, 0xffe3efff, false);
+            CivicTheme.panel(graphics,x,y,rowWidth,rowHeight,hovered);
+            if(hovered)inspected=row;
+            CivicTheme.icon(graphics,page.ordinal(),x+6,y+3,12);
+            CivicTheme.line(graphics,font,row.title(),x+22,y+5,rowWidth-29,CivicTheme.TEXT);
             if (hovered && mouseY >= y + 5 && mouseY < y + 5 + font.lineHeight && font.width(row.title()) > rowWidth - 14)
                 hoveredRowTitle = Component.literal(row.title());
             int lineY = y + DESCRIPTION_TOP;
@@ -170,13 +234,14 @@ public final class SocietyScreen extends Screen {
                 graphics.drawString(font, line, x + 7, lineY, 0xffa9c1da, false);
                 lineY += font.lineHeight + 1;
             }
-            int buttonWidth = Math.min(120, (rowWidth - 12 - 4 * Math.max(0, actions.size() - 1)) / Math.max(1, actions.size()));
-            for (int i = 0; i < actions.size(); i++) {
-                // AbstractSelectionList passes itemHeight - 4 as rowHeight; keep its
-                // inter-row gap and anchor every action below the complete description.
-                var action = actions.get(i); action.setX(x + 6 + i * (buttonWidth + 4));
-                action.setY(y + rowHeight - ACTION_HEIGHT); action.setWidth(buttonWidth);
-                action.render(graphics, mouseX, mouseY, partialTick);
+            int cols=Math.min(actionColumns,Math.max(1,actions.size()));
+            int buttonWidth=Math.min(142,(rowWidth-14-4*(cols-1))/cols);
+            int buttonRows=(actions.size()+cols-1)/cols;
+            for(int i=0;i<actions.size();i++){
+                var action=actions.get(i);
+                action.setX(x+7+(i%cols)*(buttonWidth+4));
+                action.setY(y+rowHeight-4-buttonRows*(ACTION_HEIGHT+4)+(i/cols)*(ACTION_HEIGHT+4));
+                action.setWidth(buttonWidth);action.render(graphics,mouseX,mouseY,partialTick);
             }
         }
         @Override public List<? extends GuiEventListener> children() { return actions; }

@@ -467,17 +467,16 @@ public final class RenderedClientSmoke {
             action("observe synchronized public native nameplates", NativePresentationClientProbe::observeClientNames);
             screenshot("native_registered_nameplates", -1);
             serverAction("open actual native tablet for public roster", NativePresentationClientProbe::openTablet);
-            waitFor("actual native tablet opens redesigned home", () -> mc.screen instanceof HunterTabletScreen);
+            waitFor("actual native tablet opens redesigned home", () -> mc.screen instanceof HunterTabletScreen tablet && tablet.hasFramedAppGrid());
             screenCapture("hunter_tablet_home");
             action("resize tablet to wide layout", () -> {
                 mc.options.guiScale().set(1); mc.resizeDisplay();
-                check(mc.screen instanceof HunterTabletScreen tablet && tablet.hasDesktopApps(), "Tablet desktop layout did not open");
+                check(mc.screen instanceof HunterTabletScreen tablet && tablet.hasDesktopApps() && tablet.hasFramedAppGrid(), "Tablet desktop framed app grid did not open");
             });
             screenCapture("hunter_tablet_home_wide");
             action("restore ordinary tablet GUI scale", () -> { mc.options.guiScale().set(2); mc.resizeDisplay(); });
-            action("open native Hunter Hub from tablet app", () -> clickWidget("Native Hunter Hub"));
+            action("open authorized native guild roster through tablet app", () -> clickWidget("Guild roster"));
             waitFor("actual native tablet viewer opens", this::isNativeHubScreen);
-            action("request authorized native guild roster payload", NativePresentationClientProbe::requestRoster);
             waitFor("native guild roster receives four registered ranks", NativePresentationClientProbe::rosterReady);
             action("observe registered ranks in native roster", NativePresentationClientProbe::observeRoster);
             screenCapture("native_registered_roster");
@@ -1692,6 +1691,7 @@ public final class RenderedClientSmoke {
                         capture.put("screen", "huntersgates_tablet");
                         capture.put("page", "HOME");
                         capture.put("desktop_apps", tablet.hasDesktopApps());
+                        capture.put("framed_app_grid", tablet.hasFramedAppGrid());
                         capture.put("gui_width", tablet.width);
                         capture.put("gui_height", tablet.height);
                     } else {

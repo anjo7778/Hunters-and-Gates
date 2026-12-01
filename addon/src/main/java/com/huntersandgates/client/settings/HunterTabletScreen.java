@@ -19,7 +19,7 @@ public final class HunterTabletScreen extends Screen {
     }
     public boolean hasDesktopApps(){return layout!=null&&layout.wide;}
     @Override protected void init(){
-        layout=new CivicLayout(width,height,true,37);
+        layout=new CivicLayout(width,height,true,37,40);
         var apps=List.of(
             new App("Hunters","Public Hunter identities and careers",1,()->SocietyClient.open(this,Page.HUNTERS)),
             new App("Guild roster","Open the original authorized guild Hunter roster",0,this::openGuildRoster),
@@ -47,7 +47,7 @@ public final class HunterTabletScreen extends Screen {
     }
     @Override public void renderBackground(GuiGraphics g,int mouseX,int mouseY,float delta){
         super.renderBackground(g,mouseX,mouseY,delta);
-        CivicTheme.bezel(g,layout.left-6,1,layout.width+12,height-2);
+        CivicTheme.bezel(g,layout.left-18,1,layout.width+36,height-2);
         CivicTheme.header(g,font,layout.left+5,11,layout.width-10,"HUNTER TABLET • HUNTERS & GATES","Home  /  Hunter network");
         CivicTheme.panel(g,layout.bodyX,45,layout.bodyWidth,layout.bottom-45,false);
         if(layout.wide){

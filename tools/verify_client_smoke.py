@@ -295,7 +295,8 @@ def verify_civic_layouts(screenshots):
     for name, desktop in (("hunter_tablet_home", False), ("hunter_tablet_home_wide", True)):
         frame = screenshots[name]
         if (frame.get("screen") != "huntersgates_tablet" or frame.get("page") != "HOME"
-                or frame.get("desktop_apps") is not desktop or frame.get("construct_kind") != -2):
+                or frame.get("desktop_apps") is not desktop or frame.get("framed_app_grid") is not True
+                or frame.get("construct_kind") != -2):
             raise ValueError("Missing authentic redesigned tablet home: " + name)
 
 

@@ -169,7 +169,7 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result["screenshots"]["society_overview_wide"]["dashboard_metrics"] = True
         for name, desktop in (("hunter_tablet_home", False), ("hunter_tablet_home_wide", True)):
             self.result["screenshots"][name].update({"screen": "huntersgates_tablet", "page": "HOME",
-                "construct_kind": -2, "desktop_apps": desktop,
+                "construct_kind": -2, "desktop_apps": desktop, "framed_app_grid": True,
                 "gui_width": 960 if desktop else 480, "gui_height": 540 if desktop else 270})
         self.result["screenshots"]["npc_squad_beam"].update({"actor": "managed_native_npc",
             "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 16,

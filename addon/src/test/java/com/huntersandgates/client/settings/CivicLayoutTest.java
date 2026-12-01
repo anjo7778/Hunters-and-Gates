@@ -37,7 +37,7 @@ final class CivicLayoutTest {
             assertNotNull(image);assertEquals(192,image.getWidth());assertEquals(96,image.getHeight());
         }
         for(int w=320;w<=1920;w+=8)for(int h=240;h<=1080;h+=8){
-            var l=new CivicLayout(w,h,true,37);
+            var l=new CivicLayout(w,h,true,37,40);
             var grid=new TabletGrid(l.bodyX+8,49,l.bodyWidth-16,l.bottom-56,l.wide);
             assertTrue(grid.fits(),"Tablet grid overflow at "+w+"x"+h);
             for(int i=0;i<12;i++)for(int j=i+1;j<12;j++)

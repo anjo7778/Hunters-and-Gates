@@ -28,7 +28,7 @@ public final class AppearanceProfiles {
     public static boolean canCustomize(ServerPlayer player) {
         return player.isAlive() && !player.isRemoved() && !player.isSpectator()
                 && NativeHunterAccess.isAwakened(player)
-                && PowerProfiles.family(player).orElse(null) == PowerFamily.SANS;
+                && PowerProfiles.family(player).filter(PowerFamily.SANS::equals).isPresent();
     }
 
     public static boolean hasUnreadableData(Player player) {

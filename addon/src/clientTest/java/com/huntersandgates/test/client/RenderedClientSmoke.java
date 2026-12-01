@@ -111,6 +111,7 @@ public final class RenderedClientSmoke {
     private final Map<String,Object> beamGeometry=new LinkedHashMap<>();
     private int frameKinds;
     private int frameConstructAge;
+    private boolean frameCrimsonBlaster,frameCrimsonBone;
     private int captureAfterFrames;
     private String captureName;
     private VisualQuality galleryQuality;
@@ -629,11 +630,16 @@ public final class RenderedClientSmoke {
         }
         frameKinds = 0;
         frameConstructAge = 0;
+        frameCrimsonBlaster=false;frameCrimsonBone=false;
         for (var entity : mc.level.entitiesForRendering()) {
             if (entity instanceof PowerConstructEntity construct && event.getFrustum().isVisible(construct.getBoundingBox().inflate(1))) {
                 check(mc.getEntityRenderDispatcher().getRenderer(construct) instanceof PowerConstructRenderer,
                         "Synchronized construct is missing its production renderer");
                 renderKinds.add(construct.kind());
+                if(construct.visualAppearance().equals(SansAppearance.preset("crimson"))){
+                    if(construct.kind()==PowerConstructEntity.BLASTER)frameCrimsonBlaster=true;
+                    if(construct.kind()==PowerConstructEntity.BONE)frameCrimsonBone=true;
+                }
                 frameKinds |= 1 << construct.kind();
                 if (construct.kind() == captureKind) frameConstructAge = Math.max(frameConstructAge, construct.tickCount);
                 if(construct.kind()==PowerConstructEntity.BLASTER&&construct.beamLength()>0){
@@ -705,6 +711,23 @@ public final class RenderedClientSmoke {
                 Set<Integer> colors = new HashSet<>();
                 for (int y = 0; y < image.getHeight(); y += 11) for (int x = 0; x < image.getWidth(); x += 11) colors.add(image.getPixelRGBA(x, y));
                 check(image.getWidth() >= 640 && image.getHeight() >= 360 && colors.size() > 32, "Framebuffer is too small or blank");
+                if(name.equals("bone_barrage")||name.equals("gaster_blaster")||name.equals("gaster_beam")){
+                    check(name.equals("bone_barrage")?frameCrimsonBone:frameCrimsonBlaster,
+                            "Actual cast did not synchronize the saved Crimson palette");
+                    if(name.equals("gaster_beam")){
+                        int redPixels=0;
+                        for(int y=image.getHeight()/8;y<image.getHeight()*7/8;y+=2)
+                            for(int x=image.getWidth()/8;x<image.getWidth()*7/8;x+=2){
+                                int rgba=image.getPixelRGBA(x,y);
+                                int r=rgba&255,g=rgba>>8&255,b=rgba>>16&255;
+                                if(r>140&&r>g+40&&r>b+40)redPixels++;
+                            }
+                        check(redPixels>12,"Rendered Crimson blaster lacks red beam pixels: "+redPixels);
+                        LOG.info("Actual Crimson blaster firing frame: {} red pixels",redPixels);
+                        passed.add("actual Crimson beam framebuffer contains red pixels");
+                    }
+                    passed.add("actual "+name+" synchronized Crimson palette");
+                }
                 if (name.startsWith("fx_gallery_")) {
                     check(galleryCounts != null && galleryCounts.core()==4
                                     && galleryCounts.total()==2*galleryQuality.beamQuads(),

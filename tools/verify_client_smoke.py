@@ -72,6 +72,8 @@ def verify(evidence=EVIDENCE, expected=None):
         "restore local visual quality and clear gallery",
         "fx_animation_early screenshot saved", "fx_animation_late screenshot saved",
         "animated gallery has different frame samples",
+        "actual bone_barrage synchronized Crimson palette", "actual gaster_blaster synchronized Crimson palette",
+        "actual gaster_beam synchronized Crimson palette", "actual Crimson beam framebuffer contains red pixels",
     }
     if not required_checks.issubset(result.get("checks", [])):
         raise ValueError("Rendered client evidence is missing a required behavior check.")

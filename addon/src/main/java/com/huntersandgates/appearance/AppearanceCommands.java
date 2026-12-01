@@ -51,7 +51,7 @@ public final class AppearanceCommands {
         success(source, "/hunterappearance color <channel> <RRGGBB> (or quoted \"#RRGGBB\")");
         success(source, "/hunterappearance intensity <10-100> | /hunterappearance reset");
         success(source, "/hunterappearance edit opens the cosmetic editor on a compatible client.");
-        success(source, "Saved settings persist; actual ability-model tinting is still pending.");
+        success(source, "Saved settings apply to newly summoned Sans bones and blasters.");
         return 1;
     }
 
@@ -91,7 +91,7 @@ public final class AppearanceCommands {
         try {
             SansAppearance next = AppearanceProfiles.change(player, edit);
             success(source, "Saved Sans appearance: " + next.presetId()
-                    + ". Render integration pending; combat is unchanged.");
+                    + ". New Sans constructs use this palette; combat is unchanged.");
             return 1;
         } catch (IllegalArgumentException | IllegalStateException invalid) {
             return fail(source, invalid.getMessage());

@@ -49,7 +49,9 @@ class ClientEvidenceTests(unittest.TestCase):
                 "fx_gallery_low screenshot saved", "fx_gallery_cinematic screenshot saved",
                 "restore local visual quality and clear gallery",
                 "fx_animation_early screenshot saved", "fx_animation_late screenshot saved",
-                "animated gallery has different frame samples"]}
+                "animated gallery has different frame samples",
+                "actual bone_barrage synchronized Crimson palette", "actual gaster_blaster synchronized Crimson palette",
+                "actual gaster_beam synchronized Crimson palette", "actual Crimson beam framebuffer contains red pixels"]}
         for name in client.REQUIRED:
             frame = data if name != "fx_animation_late" else png_fixture_variant()
             (self.evidence / (name + ".png")).write_bytes(frame)

@@ -96,7 +96,7 @@ validate living/awakened Sans ownership, exact hex RGB, bounded encoded length,
 finite intensity and known version. Malformed edits preserve the prior selection;
 unknown stored versions fall back to Classic without overwriting original data.
 **Network:** owner-only editor open/save/ack implemented in source;
-construct snapshot delivery is still the next integration step.
+construct snapshot delivery uses tracked entity data in the V4 source candidate.
 Use existing server-authoritative cast behavior and replicate cosmetics to
 tracking clients only when needed. Reuse the native SLR UI or a separate
 cosmetic-only screen; no change to skill activation. NPCs use deterministic
@@ -270,13 +270,43 @@ two fixed animation progress samples, checks geometry and warm pixels,
 and requires two distinct framebuffer screenshots. It is not an
 in-game gameplay integration or physical-input acceptance test.
 
+## V4 actual Sans construct integration
+
+The universal power platform and its licensed FxUndertale model, animation and
+audio assets were merged from main (a0d82cb629e9e1473fdb6c034ef6f5902cdbded2).
+The existing animation controller, geometry, mouth alignment, sounds, native
+skill activation and authoritative clipped beam length are retained. The new
+tracked SANS_VISUAL string captures the owning player's validated palette at
+construct creation. NPC/unknown data falls back to Classic. It is decoded and
+cached on demand, not per tick or per vertex. Existing constructs do not change
+when the owner edits their palette, and every new construct uses the current
+saved appearance. No new custom tracking packet is required.
+
+The existing GeckoLib renderer now applies the bone/skull material tint and
+separate eye emissive tint. The existing construct renderer uses the shared
+charge and beam helpers with the authoritative synchronized age, charge ticks
+and clipped direction/length. The charge and beam start at the prior visual
+origin (the existing mouth-alignment convention), not an independently derived
+target. The baseline vanilla particles still run, preserving the old visible
+cast cues. This is not a full all-channel implementation yet: optional bone
+glow, shortcut effects, Blue Soul and model bone-locator alignment polish
+require their own future integration; no ability mechanics were added.
+
+The combined tests retain all core platform checks and earlier visual tests.
+New native tests check two actual constructs with independent owner palettes
+and immutable cast snapshots. The rendered client must observe the saved
+Crimson palette on actual bone/blaster entities and red pixels during an actual
+blaster firing capture. Neither a gallery render nor the editor alone can
+satisfy that check. Actual shader and human Windows playtesting remain pending.
+
 ## Milestone gates
 
 - V1 data, starter masks and offline editor: implemented in this branch.
 - V1/V3 generic 3D mask beam and billboard renderer: automated gallery,
   native build and GameTests verified at 845b196e487fde0fdce6626335cd379e2bc1e7eb.
 - V3 animated trails, charge pulses, family-specific visual styles and impact
-  rings: source implementation; new tests and actual ability integration pending.
+  rings: automated build, GameTests and animated gallery verified at
+  6df4341afcfab017551f84a6401448cc129c4581 (Actions 46564955996).
 - V2 saved server palette, validated commands and immutable cast snapshot API:
   verified in build and native GameTests at 6269a9418f007171a7c7fd5975a16ed60e64784c.
 - V2 in-game cosmetic editor and optional owner-only save/response protocol:
@@ -285,7 +315,8 @@ in-game gameplay integration or physical-input acceptance test.
   command, clicks Crimson/Apply, verifies the server acknowledgment, captures
   the rendered menu, closes it and verifies the palette after actual reconnect.
   It uses synthetic input and does not certify Windows/physical input.
-- V2 synchronized construct appearance and actual model/beam renderer: pending.
+- V4 actual construct palette sync, skull/bone/eye tint and beam/charge rendering:
+  integrated source candidate, combined native/client tests pending.
 - Client testing: check idle/charge/fire, two owners with different palettes,
   NPC/default fallback, save/reload/death, resource reload, walls and
   telegraphs, shader on/off, low/high graphics and multi-blaster frame times.

@@ -1,5 +1,7 @@
 package com.huntersandgates.entity;
 
+import com.huntersandgates.appearance.AppearanceProfiles;
+import com.huntersandgates.appearance.SansAppearance;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
@@ -35,6 +37,10 @@ public final class PowerConstructEntity extends Entity implements software.berni
     private static final EntityDataAccessor<Float> BEAM_LENGTH = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> CHARGE = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> AIM_X=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT),AIM_Y=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT),AIM_Z=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT);
+    // Immutable appearance snapshot, sent as ordinary tracked entity data once.
+    private static final EntityDataAccessor<String> SANS_VISUAL = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.STRING);
+    private String cachedVisualEncoding = "";
+    private SansAppearance cachedVisual = SansAppearance.CLASSIC;
     private final software.bernie.geckolib.animatable.instance.AnimatableInstanceCache animations=software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
     private UUID ownerId;
     private UUID castSession;
@@ -61,6 +67,9 @@ public final class PowerConstructEntity extends Entity implements software.berni
         entity.castSession = PowerCombat.castSession(owner);
         PowerCombat.trackConstruct(owner,entity);
         entity.entityData.set(KIND, kind);
+        if(PowerFamily.SANS.equals(family)&&kind!=SWORD) {
+            entity.entityData.set(SANS_VISUAL,AppearanceProfiles.snapshotForCast(owner).encode());
+        }
         entity.damage = damage;
         entity.slot = slot;
         entity.aim = aim.normalize();
@@ -86,6 +95,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
         builder.define(FLYING, false);
         builder.define(AGE,0);builder.define(BEAM_LENGTH,0f);
         builder.define(CHARGE,24);
+        builder.define(SANS_VISUAL,SansAppearance.CLASSIC.encode());
         builder.define(AIM_X,0f);builder.define(AIM_Y,0f);builder.define(AIM_Z,1f);
     }
 
@@ -94,6 +104,15 @@ public final class PowerConstructEntity extends Entity implements software.berni
     public boolean ownedBy(LivingEntity player) { return player.getUUID().equals(ownerId); }
     public int visualAge(){return entityData.get(AGE);}
     public float beamLength(){return entityData.get(BEAM_LENGTH);}
+    public int visualChargeTicks(){return Math.max(1,entityData.get(CHARGE));}
+    public SansAppearance visualAppearance(){
+        String raw=entityData.get(SANS_VISUAL);
+        if(!raw.equals(cachedVisualEncoding)){
+            cachedVisualEncoding=raw;
+            cachedVisual=SansAppearance.decode(raw).orElse(SansAppearance.CLASSIC);
+        }
+        return cachedVisual;
+    }
     public Vec3 visualDirection(){if(kind()==BLASTER)return new Vec3(entityData.get(AIM_X),entityData.get(AIM_Y),entityData.get(AIM_Z)).normalize();double y=Math.toRadians(getYRot()),p=Math.toRadians(getXRot());return new Vec3(Math.sin(y)*Math.cos(p),-Math.sin(p),Math.cos(y)*Math.cos(p));}
     @Override public software.bernie.geckolib.animatable.instance.AnimatableInstanceCache getAnimatableInstanceCache(){return animations;}
     @Override public void registerControllers(software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar controllers){

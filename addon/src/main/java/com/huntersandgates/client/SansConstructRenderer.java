@@ -1,6 +1,8 @@
 package com.huntersandgates.client;
 
 import com.huntersandgates.entity.PowerConstructEntity;
+import com.huntersandgates.appearance.SansAppearance;
+import software.bernie.geckolib.util.Color;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.*;
@@ -25,9 +27,13 @@ public final class SansConstructRenderer extends GeoEntityRenderer<PowerConstruc
             @Override public void render(PoseStack pose,PowerConstructEntity e,BakedGeoModel model,RenderType type,MultiBufferSource buffers,VertexConsumer vertices,float partial,int light,int overlay){
                 if(e.kind()!=PowerConstructEntity.BLASTER)return;
                 RenderType eyes=RenderType.eyes(resource("textures/entity/sans/gaster_blaster_eyes.png"));
-                getRenderer().reRender(model,pose,buffers,e,eyes,buffers.getBuffer(eyes),partial,15728880,overlay,-1);
+                getRenderer().reRender(model,pose,buffers,e,eyes,buffers.getBuffer(eyes),partial,15728880,overlay,e.visualAppearance().glowArgb(SansAppearance.Channel.EYE));
             }
         });
+    }
+    @Override public Color getRenderColor(PowerConstructEntity e,float partialTick,int packedLight){
+        var channel=e.kind()==PowerConstructEntity.BLASTER?SansAppearance.Channel.SKULL:SansAppearance.Channel.BONE;
+        return new Color(e.visualAppearance().opaqueArgb(channel));
     }
     @Override protected void applyRotations(PowerConstructEntity e,PoseStack pose,float age,float yaw,float partial){
         pose.mulPose(Axis.YP.rotationDegrees(180-e.getYRot()));pose.mulPose(Axis.XP.rotationDegrees(e.getXRot()));

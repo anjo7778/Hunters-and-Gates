@@ -3,6 +3,8 @@ package com.huntersandgates.test;
 import com.huntersandgates.appearance.AppearanceProfiles;
 import com.huntersandgates.appearance.SansAppearance;
 import com.huntersandgates.integration.NativeHunterAccess;
+import com.huntersandgates.entity.PowerConstructEntity;
+import net.minecraft.world.phys.Vec3;
 import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.power.PowerProfiles;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -109,6 +111,37 @@ public final class AppearanceGameTests {
             catch (IllegalArgumentException expected) { malformed=true; }
             helper.assertTrue(stale && malformed && AppearanceProfiles.saved(player).equals(crimson),
                     "Stale/malformed drafts must not overwrite the authoritative palette");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void actualConstructsCaptureIndependentOwnerPalettes(GameTestHelper helper) {
+        try (var first = TestHunters.awakened(helper);
+             var second = TestHunters.awakened(helper)) {
+            PowerProfiles.assignForTest(first.player,PowerFamily.SANS);
+            PowerProfiles.assignForTest(second.player,PowerFamily.SANS);
+            var crimson=SansAppearance.preset("crimson");
+            var frost=SansAppearance.preset("frost");
+            AppearanceProfiles.change(first.player,old->crimson);
+            AppearanceProfiles.change(second.player,old->frost);
+            var a=PowerConstructEntity.create(first.player,PowerConstructEntity.BLASTER,
+                    first.player.position(),new Vec3(0,0,1),0,0);
+            var b=PowerConstructEntity.create(second.player,PowerConstructEntity.BONE,
+                    second.player.position(),new Vec3(0,0,1),0,0);
+            try {
+                helper.assertTrue(a.visualAppearance().equals(crimson)&&b.visualAppearance().equals(frost),
+                        "Actual constructs must capture their individual owner palette");
+                AppearanceProfiles.change(first.player,old->SansAppearance.CLASSIC);
+                helper.assertTrue(a.visualAppearance().equals(crimson),
+                        "An existing construct keeps its immutable visual snapshot");
+                var c=PowerConstructEntity.create(first.player,PowerConstructEntity.BLASTER,
+                        first.player.position(),new Vec3(0,0,1),0,0);
+                try {
+                    helper.assertTrue(c.visualAppearance().equals(SansAppearance.CLASSIC),
+                            "A new construct reflects the newly saved palette");
+                } finally { c.discard(); }
+            } finally { a.discard(); b.discard(); }
         }
         helper.succeed();
     }

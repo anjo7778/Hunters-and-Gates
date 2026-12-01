@@ -1,0 +1,18 @@
+package com.huntersandgates.platform;
+
+import com.huntersandgates.integration.NativeHunterAccess;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+import net.solocraft.network.SololevelingModVariables;
+
+/** Family evolution follows native System levels. It never grants levels, System or native rank. */
+public final class PowerEvolution {
+    public static final int AUTHORITY_NATIVE_LEVEL=100;
+    private PowerEvolution() {}
+    public static boolean canUse(LivingEntity actor,PowerCatalog.Ability ability){
+        if(!ability.tier().equals("authority"))return true;
+        if(!(actor instanceof ServerPlayer player)||!NativeHunterAccess.isSystemPlayer(player))return false;
+        var state=player.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null);
+        return state!=null&&state.isPresent()&&Double.isFinite(state.get().Level)&&state.get().Level>=AUTHORITY_NATIVE_LEVEL;
+    }
+}

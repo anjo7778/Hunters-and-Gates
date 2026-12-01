@@ -9,6 +9,8 @@ import net.minecraft.world.phys.Vec3;
 public final class PowerEffectRenderer extends EntityRenderer<PowerEffectEntity>{
     public PowerEffectRenderer(EntityRendererProvider.Context context){super(context);}
     @Override public void render(PowerEffectEntity e,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
+        if(e.style()>=PowerEffectEntity.DOME){FamilySpellRenderer.effect(e,partial,pose,buffers);return;}
+        FamilyRenderAudit.drawn(e.sourceAbility(),e.family(),"legacy_effect_"+e.style());
         float progress=Math.min(1,(e.age()+partial)/(float)e.lifetime()),alpha=1-progress;
         switch(e.style()){
             case PowerEffectEntity.ARC -> PowerGeometry.arc(pose,buffers,Vec3.ZERO,e.end(),e.radius()*.3,e.getId()+(e.age()/2),alpha);

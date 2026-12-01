@@ -1,145 +1,100 @@
-# Data-driven power platform — 0.3.0-alpha.1
+# Data-driven power platform — 0.4.0-alpha.1 development
 
-The seven existing player skills now execute definitions from
-`addon/src/main/resources/data/huntersgates/powers/catalog.json`. Stable family,
-ability and native skill names preserve existing saved attachments, learned skills,
-equipped slots and cooldown keys. The four awakening weights remain 1/4/3/4 in the
-same order, preserving previous deterministic assignments.
+All 74 requested families now have authored starter kits and player-only Authority
+definitions: 223 native skills (149 starters, 74 Authorities). The installed pack
+still follows `pack.lock.json`; development definitions are promoted only after
+verification. [Every family and its evidence](FAMILY_STATUS.md) is tracked separately.
 
-## Authoring contract
+The seven original native skill names, ids, saved family ids, slot integration and
+cooldown keys remain stable. Saved families are never rerolled. Natural awakenings retain the original four-family pool and weights. All 74 kits
+remain available for explicit assignment/testing. The separate automatic_awakening
+flag is temporary acquisition eligibility, not a runtime implementation switch;
+shared world-policy settings remain planned. Rarity changes frequency, never the
+maximum strength.
 
-Schema 1 permits 256 families, 2,048 abilities and eight operators per ability.
-The catalog includes all 74 requested families; four are enabled, 70 are planned.
-Definitions are validated on startup. Change JSON and rebuild/restart both sides;
-live datapack reload and server-to-client catalog negotiation are not implemented.
-Do not enable a planned family until it has balanced native skills and tested art.
+## Authoring
 
-A family specifies a stable `id`, display `name`, `category`, `awakening_weight`,
-`enabled`, `authority`, `authority_eligible: true`, and
-`maximum_strength_determined_by_rarity: false`. Weight changes frequency only.
-An ability specifies its family, stable id/name, native text descriptions/color,
-native mana band (`NOMINAL`, `LOW`, `MEDIUM`, `HIGH`, `APEX`), cooldown ticks and
-ordered operators. No commands, scripts, nested executable objects, file paths or
-third-party Java classes are accepted. Unknown operators/parameters fail startup.
+`data/huntersgates/powers/catalog.json` defines families, native text/cost/cooldown,
+progression tier and ordered operations. `visuals.json` assigns each family its
+palette, silhouette, licensed sprite and form. `tools/build_family_kits.py` is the
+reviewable source for the new kits; it preserves the original seven definitions.
+Definitions are immutable after startup: rebuild/restart both sides after edits.
+Live datapack skill registration/reload and catalog negotiation are not implemented.
 
-Numeric parameters are finite and nonnegative. Range/radius are at most 64 blocks,
-counts/jumps/target limits at most 16, speed at most four blocks/tick, duration and
-lifetimes at most 1,200 ticks, damage/capacity at most 1,024, attribute bonuses at
-most four, reflection/falloff at most one, healing at most eight per pulse and
-effect amplifiers at most four. Runtime summon limits are tighter: four mobs.
-These are safety limits, not balance targets.
+Schema 1 supports 256 families, 2,048 skills and eight operations per composition.
+Unknown parameters/operators and unsafe numeric bounds fail startup. Range/radius
+are at most 64 blocks, duration/lifetime 1,200 ticks, per-cast count/targets 16,
+damage/capacity 1,024, healing eight per pulse and effect amplifiers four. Narrower
+runtime limits apply to summons, movement, repairs and resource transfer. Text
+metadata cannot execute commands, scripts, paths or arbitrary Java classes.
 
-| Operator | Runtime behavior | Current visual boundary |
-|---|---|---|
-| PROJECTILE | Loaded collision sweep, native target protection, finite lifetime | Standalone animated Sans bone preset |
-| BEAM | Charged, wall-clipped ray; one damage application, finite visible duration | Animated FxUndertale skull, emissive eyes, layered beam and charge/fire sounds |
-| FORMATION | Bounded orbit/retract/release sequence | Three licensed Quaternius blade meshes; no items equipped |
-| TELEPORT | Loaded, clear, supported ground; no fluid destination | Existing Shortcut particles/sound |
-| BUFF | Temporary movement/attack modifiers; original mantle preserves its native behavior | Lightning aura preset |
-| TRANSFORMATION | Temporary scale, movement and attack modifiers, reversible cleanup | Mechanical operator only; unique forms/skins/rigs remain planned |
-| DEBUFF | Native registered potion effect on nearest valid visible target | Native effect appearance; family art still required |
-| CHAIN | Native valid targets, wall checks, bounded jumps and damage falloff | Jagged emissive electrical arcs |
-| AREA_ATTACK | Loaded visible native-valid targets with a hit limit | Expanding geometry preset |
-| DOMAIN | Timed repeated bounded area operation | Generic geometry; unique domains remain planned |
-| AURA | Timed self-healing pulses with bounded interval | Generic electrical aura; party-support selection remains planned |
-| SUMMON | Reviewed wolf/iron-golem allowlist; ownership and expiry cleanup | Native mob models; bespoke summons remain planned |
-| BARRIER | Bounded damage reduction per hit while active; optional guarded reflection | Generic dome; damage is still routed through native events |
-| AUTOMATIC_DEFENSE | Same bounded incoming-hit operator | Generic aura; Ultra Instinct targeting/dodges remain planned |
-| KINETIC_RELEASE | Existing player guard store, aimed release and one discharge | Expanding orange shockwave plus impact particles |
+| Operation | Real behavior and visuals |
+|---|---|
+| PROJECTILE | Loaded-world sweep, native targets, finite life, bounded piercing and on-hit effects; Sans bone or family-shaped spell geometry/trails |
+| BEAM | Native charged, wall-clipped one-hit ray; standalone Gaster model/audio for Sans, family charge/firing geometry and slash/crosscut presets otherwise |
+| FORMATION | Native attributed weapon projectiles, bounded safe orbit/retraction, convergence at release; three CC0 Quaternius blades, treasury portal volley |
+| CHAIN / AREA_ATTACK | Native protected targets, wall checks, finite jumps/targets, cone/knockback/status options; actual arcs and burst effects |
+| TELEPORT / DASH | Loaded bounded movement, safe supported teleport destinations and collision checks; portals/trails. Dash stops at its configured distance |
+| ANCHOR / PORTAL | Same-level return marker or temporary two-endpoint return gate; existing marker/gate state is finite and cleared on lifecycle changes |
+| BUFF / TRANSFORMATION | Reversible native attributes, scale, slow falling/resistance and optional healing. Attached licensed Wings art, Saiyan aura/hair, native beast mantle and weapon form preserve the real player skeleton |
+| DOMAIN / AURA | Timed bounded damage/control or allied healing/cleanse; family sigils/vortices and an original Shrine structure effect |
+| SUMMON | Wolf, golem, skeleton, phantom, allay or puppet only; temporary native models, owner-attributed attacks, healing, following and cleanup |
+| BARRIER | Per-hit mitigation while active, bounded guarded reflection, repeated-type adaptation, kinetic or native-player mana absorption; themed dome |
+| AUTOMATIC_DEFENSE | Probability/dodge lease, hostile-projectile reversal or finite projectile-slowing Infinity. No general infinite invulnerability |
+| CONTROL / DEBUFF | Root, lift, pull, magnetic gear, stasis, confusion, interruption, suppression, sensing, blink strike, drain and native potion effects; target tether/sigil |
+| HEAL / REPAIR | Actual allied HP/negative-effect changes or bounded durability repair, with burst/sigil cues |
+| DECOY | Finite attackable native-owner images with copied appearance; no saved clones or drops |
+| COPY | Temporary reviewed starter capture and replay. Theft adds finite suppression. No permanent skill deletion, Authorities or recursive copying |
+| COUNTER / REVIVE / PHASE | One real melee augmentation, one real lethal-hit rescue, or temporary collision lease with safe-position recovery. No game-mode or permanent flight changes |
+| KINETIC_RELEASE | Actual confirmed shield/Epic Fight/brace mitigation stores bounded energy and discharges it once; player and NPC actors |
 
-`visual` is descriptive preset metadata in this schema; it does not load arbitrary
-art or select unimplemented models. `entity` selects only reviewed summon types;
-`effect` selects native potion effects. `attribute` and `target` are reserved
-metadata, not implemented custom targeting/attribute expressions. Compositions
-execute in order: a successful earlier operator is not rolled back if a later
-operator has no target. Native SLR handles the player cost/cooldown once for the
-whole skill. SLR's existing no-effect cooldown semantics are preserved.
+Native runtime sounds supplement the imported Gaster sounds. No Mojang sound or
+texture files are copied into the distribution. [Asset provenance](../asset-library/)
+records every imported/derived file and its notices. No donor power mod, equippable
+donor item or donor Java class is required.
 
-## Ownership, lifecycle and budgets
+## Native ownership and evolution
 
-SLR owns player awakening, class, current rank, stats, mana, cooldowns, learned
-skills and interface. No extra mana/XP system, System unlock or equippable donor
-item is introduced. Native party, team, pet, shadow and PvP filtering remains
-authoritative. Epic Fight's action lock and confirmed guard observer are retained;
-the addon does not replace skeletons, attack animations or weapon movesets.
+SLR owns awakening, class, current rank/stats, player mana/cooldowns, learned skills
+and UI. Its registry prechecks and spends the player cost once. Failed effects use
+SLR's existing no-effect semantics. Successful earlier composition steps are not
+rolled back if a later step has no target. Native party/team/pet/shadow/PvP and
+damage-event protections remain authoritative. Epic Fight action locks and guard
+observers remain; the addon does not replace weapon movesets or the player skeleton.
 
-Construct allocation rejects more than 12 per actor and 256 within the queried
-128-block area. The original three native construct skills retain their earlier,
-stricter concurrent-cast guard. Timed state allows four entries per actor and
-512 server-wide. Duplicate timed ids are rejected. Visual effect entities are
-limited to 128 in the queried area and 40 ticks. These spatial limits are not a
-global cap across infinitely separated loaded regions. Meshes are cached until
-resource reload, at most 4,096 triangles per mesh; arcs have at most 20 segments.
+An Authority requires native System ownership and native level 100. Every family
+has one. Learning/casting never grants the System or changes XP, class or rank.
+This is the initial evolution milestone, not a claim that the full fictional
+God-class move set or final encounter balance is complete.
 
-Player logout, family changes, death/respawn and dimension changes invalidate
-temporary combat state. Generic timed effects also check their original level,
-death/removal and expiry. Constructs/effects are unsaved. Temporary native summons
-are discarded on cleanup and any disk-loaded copy is rejected, so shutdown cannot
-turn them into permanent pets. Barriers reduce up to `capacity` **per hit**, not a
-finite shield-health pool. Reflection recursion is guarded.
+Pinned SLR NPC cast paths use native cooldowns without player-capability mana.
+The NPC adapter follows that contract and keeps the native target/navigation.
+Healing/recovery can run when an injured hunter has no combat target. No separate
+NPC mana pool is invented. Saved hidden potential is assigned independently from
+rarity and remains at or below X; NPC Authorities are denied. Expanded society
+growth/training remains a separate integration, tracked in the roadmap.
 
-## NPCs and potential
+## Lifecycle, bounds and verification
 
-Native SLR `HunterEntity` receives persistent family and hidden-potential tags.
-They are assigned once from identity/world seed and survive entity save/load.
-Potential uses a separate deterministic draw from family rarity. E through X are
-legal human ceilings; NPC God ceilings are rejected. `HumanPotential.permits`
-allows only players to exceed an individual human ceiling.
+At most 12 constructs per actor and 256 in the queried 128-block area are allowed,
+including borrowed casts. Timed states share a four-entry per-actor budget;
+runtime states are limited to 512 server-wide, operations to 256 actors and controls
+to 256 targets. FX are limited to 128 in the queried area, with finite life up to
+1,200 ticks. This is not a global cap across infinitely separated regions.
+Summons are limited to four per summon; decoys to three per cast/six nearby per owner.
 
-This is a policy/model foundation. Expanded ranks, training, reawakening and
-Authority progression do not yet replace or alter native SLR's rank system.
-Every family has an Authority route in data; Authority abilities are not delivered.
+Logout, death/respawn, family changes, dimension changes, expiry and shutdown clear
+transient state. Saved controlled AI restores its original flag on disk load;
+temporary summons cannot return from saves. Phase retains and restores collision/
+gravity, forbids attacking while phased and returns from solid/unsupported space.
+Reflection recursion, repeated hit credit and over-budget movement are guarded.
 
-The autonomous adapter uses the native NPC's existing target and resource helpers.
-It never replaces navigation, class, rank or target selection. Missing native mana
-capability fails closed; no parallel NPC mana pool is invented. SLR 1.3.3's public
-mana API reads player capability state, so normal hunters without that capability
-cannot cast through this adapter yet. NPC targeting/resource support remains an
-explicit integration task; shared effects accept living actors, but autonomous
-NPC power families are **not reported complete**. Kinetic's confirmed guard store
-remains player-specific pending a verified native NPC guard/resource contract.
-
-## Verification and promotion
-
-Run the root Python tests, `tools/verify_asset_library.py`, then Java 21:
-
-```text
-python tools/fetch_addon_dependencies.py --full-pack
-cd addon
-./gradlew --no-daemon -PfullPackRuntime=true build runGameTestServer runClientSmoke
-cd ..
-python tools/verify_client_smoke.py
-python tools/verify_asset_library.py --jar addon/build/libs/huntersgates-0.3.0-alpha.1.jar
-```
-
-The development full-pack profile includes hash-pinned WoM 2.0.178 as an extra
-compatibility dependency alongside Epic Fight 21.17.3.1. This does not silently
-add WoM to an existing installed pack. Third-party JARs remain ignored downloads.
-Free standard public GitHub runners execute the same build/GameTests and an
-Xvfb-rendered client. A new published addon must pass both jobs before Test Studio
-can consume a new immutable release pin. Pack activation is a separate tested
-change; the source version may be newer than the active runtime pin.
-
-The stress GameTest measures 1,000 rejected casts with 12 live constructs and a
-five-second safety bound. It tests allocation-budget behavior, not full-combat TPS.
-Client evidence includes capped frame interval samples, mean, p95, p99 and max
-across setup/reconnect; this is diagnostic data, not a steady-state FPS claim.
-Large battles, 100–200 simultaneous families, low-end GPUs and human physical-input
-combat remain performance/playtest milestones. No new family is complete merely
-because its catalog entry or generic operator compiles.
-
-## Parallel-work integration
-
-At this candidate's baseline, [NPC growth PR #5](https://github.com/anjo7778/Hunters-and-Gates/pull/5)
-and [appearance/effect PR #6](https://github.com/anjo7778/Hunters-and-Gates/pull/6)
-are separate unmerged work. Their files and branches are preserved. Do not treat
-their features as included in this addon release. Reconcile the hidden-potential
-policy with the identity ledger before installing two NPC progression owners;
-the entity tags here are not a second training/reward economy.
-
-For appearance integration, preserve Fx's licensed UVs/animation and the server's
-synchronized aim/charge/beam endpoint. Take a single immutable appearance snapshot
-per cast and synchronize it before enabling tinting. The future shared renderer
-may consume these endpoints, but must not recalculate damage/range. Register any
-new original art and its provenance in the asset gate. Merge the client fixtures
-and their verifier requirements together; neither set of regressions may be lost.
+JUnit and native GameTests are separate from the rendered client. The family
+matrix exercises all 223 player skills, all 149 NPC starters and all 74 Authority
+denials. Additional safety tests cover real projectile reflection, binding/AI
+recovery, wall-phase expiry, single-use resurrection, shared limits and autonomous
+NPC casting. The rendered suite uses native SLR hotbar input, production renderer
+callbacks and frame captures for every new skill, including beam firing stages.
+Release packaging requires exact current-source matrix coverage; publishing also
+requires the rendered job. Frame intervals and bounded allocation benchmarks are
+diagnostic evidence, not a claim of 200 simultaneous families at steady-state FPS.

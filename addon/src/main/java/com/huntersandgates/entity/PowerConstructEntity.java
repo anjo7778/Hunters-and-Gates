@@ -29,6 +29,10 @@ public final class PowerConstructEntity extends Entity implements software.berni
     public static final int BONE = 0;
     public static final int SWORD = 1;
     public static final int BLASTER = 2;
+    public static final int SPELL=3,SPELL_BEAM=4;
+    private static final EntityDataAccessor<String> FAMILY=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> SOURCE=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<String> MODE=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> FLYING = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> AGE = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.INT);
@@ -45,6 +49,10 @@ public final class PowerConstructEntity extends Entity implements software.berni
     private String familyId;
     private int lifetime=70,chargeTicks=24,durationTicks=7,intervalTicks=7;
     private double beamRange=24,projectileSpeed=1.25;
+    private com.huntersandgates.platform.PowerCatalog.Step specification;
+    private int formationCount=3,pierce=1;
+    private String formationMode="";
+    private final java.util.Set<UUID> struck=new java.util.HashSet<>();
 
     public PowerConstructEntity(EntityType<? extends PowerConstructEntity> type, Level level) {
         super(type, level);
@@ -57,6 +65,8 @@ public final class PowerConstructEntity extends Entity implements software.berni
     public static PowerConstructEntity create(LivingEntity owner,PowerFamily family,int kind,Vec3 position,Vec3 aim,float damage,int slot) {
         PowerConstructEntity entity = new PowerConstructEntity(PowerEntities.CONSTRUCT.get(), owner.level());
         entity.familyId=family.id();
+        entity.entityData.set(FAMILY,family.id());
+        entity.entityData.set(SOURCE,com.huntersandgates.platform.PowerEngine.currentAbility());
         entity.ownerId = owner.getUUID();
         entity.castSession = PowerCombat.castSession(owner);
         PowerCombat.trackConstruct(owner,entity);
@@ -67,18 +77,20 @@ public final class PowerConstructEntity extends Entity implements software.berni
         entity.entityData.set(AIM_X,(float)entity.aim.x);entity.entityData.set(AIM_Y,(float)entity.aim.y);entity.entityData.set(AIM_Z,(float)entity.aim.z);
         entity.setPos(position);
         entity.face(entity.aim);
-        if (kind == BONE) {
+        if (kind == BONE||kind==SPELL) {
             entity.entityData.set(FLYING, true);
             entity.setDeltaMovement(entity.aim.scale(1.1));
         }
         return entity;
     }
     public PowerConstructEntity configure(com.huntersandgates.platform.PowerCatalog.Step spec) {
+        specification=spec;formationCount=spec.integer("count",3);formationMode=spec.text("mode","");pierce=spec.integer("pierce",1);
+        entityData.set(MODE,formationMode);
         lifetime=spec.integer("lifetime",70);chargeTicks=spec.integer("charge_ticks",kind()==SWORD?16:24);
         durationTicks=spec.integer("duration_ticks",7);intervalTicks=spec.integer("interval_ticks",7);
         beamRange=spec.number("range",24);projectileSpeed=spec.number("speed",kind()==BONE?1.1:1.25);
         entityData.set(CHARGE,chargeTicks);
-        if(kind()==BONE)setDeltaMovement(aim.scale(projectileSpeed));return this;
+        if(kind()==BONE||kind()==SPELL)setDeltaMovement(aim.scale(projectileSpeed));return this;
     }
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
@@ -87,14 +99,22 @@ public final class PowerConstructEntity extends Entity implements software.berni
         builder.define(AGE,0);builder.define(BEAM_LENGTH,0f);
         builder.define(CHARGE,24);
         builder.define(AIM_X,0f);builder.define(AIM_Y,0f);builder.define(AIM_Z,1f);
+        builder.define(FAMILY,"sans");
+        builder.define(SOURCE,"");
+        builder.define(MODE,"");
     }
 
     public int kind() { return entityData.get(KIND); }
     public boolean flying() { return entityData.get(FLYING); }
+    public String family(){return entityData.get(FAMILY);}
+    public String sourceAbility(){return entityData.get(SOURCE);}
+    public String mode(){return entityData.get(MODE);}
+    public boolean beam(){return kind()==BLASTER||kind()==SPELL_BEAM;}
+    public int chargeTicks(){return entityData.get(CHARGE);}
     public boolean ownedBy(LivingEntity player) { return player.getUUID().equals(ownerId); }
     public int visualAge(){return entityData.get(AGE);}
     public float beamLength(){return entityData.get(BEAM_LENGTH);}
-    public Vec3 visualDirection(){if(kind()==BLASTER)return new Vec3(entityData.get(AIM_X),entityData.get(AIM_Y),entityData.get(AIM_Z)).normalize();double y=Math.toRadians(getYRot()),p=Math.toRadians(getXRot());return new Vec3(Math.sin(y)*Math.cos(p),-Math.sin(p),Math.cos(y)*Math.cos(p));}
+    public Vec3 visualDirection(){if(beam())return new Vec3(entityData.get(AIM_X),entityData.get(AIM_Y),entityData.get(AIM_Z)).normalize();double y=Math.toRadians(getYRot()),p=Math.toRadians(getXRot());return new Vec3(Math.sin(y)*Math.cos(p),-Math.sin(p),Math.cos(y)*Math.cos(p));}
     @Override public software.bernie.geckolib.animatable.instance.AnimatableInstanceCache getAnimatableInstanceCache(){return animations;}
     @Override public void registerControllers(software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar controllers){
         controllers.add(new software.bernie.geckolib.animation.AnimationController<>(this,"cast",0,state->{
@@ -104,8 +124,9 @@ public final class PowerConstructEntity extends Entity implements software.berni
         }));
     }
     @Override public AABB getBoundingBoxForCulling(){
-        return kind()==BLASTER?getBoundingBox().inflate(2).minmax(new AABB(position(),position().add(visualDirection().scale(beamLength()))).inflate(.3)):super.getBoundingBoxForCulling();
+        return beam()?getBoundingBox().inflate(2).minmax(new AABB(position(),position().add(visualDirection().scale(beamLength()))).inflate(.3)):super.getBoundingBoxForCulling().inflate(.6);
     }
+    @Override public boolean shouldRenderAtSqrDistance(double distance){return distance<96*96;}
 
     @Override public void tick() {
         super.tick();
@@ -118,13 +139,17 @@ public final class PowerConstructEntity extends Entity implements software.berni
             discard();
             return;
         }
-        if (kind() == BLASTER) {
+        if (beam()) {
             tickBlaster(level, player);
         } else if (kind() == SWORD && !flying()) {
-            double angle = age * .10 + slot * Math.PI * 2 / 3;
+            double angle = age * .10 + slot * Math.PI * 2 / Math.max(1,formationCount);
             Vec3 eye = player.getEyePosition();
             Vec3 proposed = player.position().add(Math.cos(angle) * 1.15,
                     1.45 + Math.sin(age * .1) * .08, Math.sin(angle) * 1.15);
+            if(formationMode.equals("portal_volley")){
+                Vec3 direction=com.huntersandgates.platform.PowerTargets.aim(player).multiply(1,0,1).normalize();Vec3 side=new Vec3(-direction.z,0,direction.x);
+                proposed=player.position().subtract(direction.scale(1)).add(side.scale((slot%3-1)*.9)).add(0,1.7+slot/3*.8,0);
+            }
             Vec3 clipped = PowerCombat.blockedEnd(level, player, eye, proposed);
             if (clipped.distanceToSqr(proposed) > .0001) {
                 clipped = clipped.add(eye.subtract(clipped).normalize().scale(.25));
@@ -145,10 +170,13 @@ public final class PowerConstructEntity extends Entity implements software.berni
                 return;
             }
             setPos(safeOrbit);
-            face(player.getLookAngle());
+            face(com.huntersandgates.platform.PowerTargets.aim(player));
             if (age >= chargeTicks + slot * intervalTicks) {
                 // Aim is taken at release, so the player can direct the formation.
-                aim = player.getLookAngle().normalize();
+                aim = com.huntersandgates.platform.PowerTargets.aim(player);
+                var aimedTarget=com.huntersandgates.platform.PowerTargets.aimed(player,32);
+                Vec3 aimPoint=aimedTarget!=null?aimedTarget.getEyePosition():player.getEyePosition().add(aim.scale(24));
+                aim=aimPoint.subtract(position()).normalize();
                 setDeltaMovement(aim.scale(projectileSpeed));
                 entityData.set(FLYING, true);
             }
@@ -161,42 +189,43 @@ public final class PowerConstructEntity extends Entity implements software.berni
         Vec3 start = position();
         Vec3 fullEnd = start.add(getDeltaMovement());
         Vec3 end = PowerCombat.blockedEnd(level, this, start, fullEnd);
-        LivingEntity hit = level.getEntitiesOfClass(LivingEntity.class, new AABB(start, end).inflate(.4),
+        java.util.List<LivingEntity> hits = level.getEntitiesOfClass(LivingEntity.class, new AABB(start, end).inflate(.4),
                         target -> NativeHunterAccess.isValidTarget(player, target)
+                                && !struck.contains(target.getUUID())
                                 && target.getBoundingBox().inflate(.18).clip(start, end).isPresent()
                                 && clearLineTo(level, start, target))
-                .stream().min(Comparator.comparingDouble(target -> target.getBoundingBox().inflate(.18)
-                        .clip(start, end).orElse(end).distanceToSqr(start))).orElse(null);
-        if (hit != null) {
-            NativeHunterAccess.hurt(player, hit, damage);
+                .stream().sorted(Comparator.comparingDouble(target -> target.getBoundingBox().inflate(.18)
+                        .clip(start, end).orElse(end).distanceToSqr(start))).limit(pierce).toList();
+        for(LivingEntity hit:hits){
+            struck.add(hit.getUUID());
+            if(specification==null)NativeHunterAccess.hurt(player,hit,damage);else com.huntersandgates.platform.PowerTargets.hit(player,hit,damage,specification);
             level.sendParticles(ParticleTypes.CRIT, hit.getX(), hit.getY() + .8, hit.getZ(), 6, .2, .3, .2, .03);
-            discard();
-            return;
+            if(--pierce<=0){discard();return;}
         }
         setPos(end);
         face(getDeltaMovement());
         if (end.distanceToSqr(fullEnd) > .0001) { discard(); return; }
-        if (age % 2 == 0) level.sendParticles(kind() == SWORD ? ParticleTypes.ENCHANT : ParticleTypes.END_ROD,
-                getX(), getY(), getZ(), 1, .02, .02, .02, 0);
+        if (age % 2 == 0) level.sendParticles(kind()==SPELL?com.huntersandgates.platform.FamilyParticles.ambient(family()):kind() == SWORD ? ParticleTypes.ENCHANT : ParticleTypes.END_ROD,
+                getX(), getY(), getZ(), kind()==SPELL?3:1, .04, .04, .04, .01);
     }
 
     private void tickBlaster(ServerLevel level, LivingEntity player) {
-        if(age==1)level.playSound(null,blockPosition(),PowerSounds.CHARGE.get(),SoundSource.PLAYERS,.55f,1f);
+        if(age==1)level.playSound(null,blockPosition(),kind()==BLASTER?PowerSounds.CHARGE.get():SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.PLAYERS,.55f,1f);
         if (age < chargeTicks) {
-            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY(), getZ(), 2, .18, .18, .18, .01);
+            level.sendParticles(kind()==BLASTER?ParticleTypes.SOUL_FIRE_FLAME:com.huntersandgates.platform.FamilyParticles.ambient(family()), getX(), getY(), getZ(), 2, .18, .18, .18, .01);
         }
         if (age >= chargeTicks && age < chargeTicks+durationTicks) {
             Vec3 end = PowerCombat.blockedEnd(level, this, position(), position().add(aim.scale(beamRange)));
             entityData.set(BEAM_LENGTH,(float)position().distanceTo(end));
-            PowerCombat.particles(level, ParticleTypes.END_ROD, position(), end, 30);
+            PowerCombat.particles(level,kind()==BLASTER?ParticleTypes.END_ROD:com.huntersandgates.platform.FamilyParticles.tint(family()),position(),end,30);
             if (age == chargeTicks) {
-                level.playSound(null, blockPosition(), PowerSounds.FIRE.get(), SoundSource.PLAYERS, .6f, 1f);
+                level.playSound(null, blockPosition(), kind()==BLASTER?PowerSounds.FIRE.get():SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, .6f, 1f);
                 level.getEntitiesOfClass(LivingEntity.class, new AABB(position(), end).inflate(.7),
                                 target -> NativeHunterAccess.isValidTarget(player, target)
                                         && target.getBoundingBox().inflate(.45).clip(position(), end).isPresent()
                                         && clearLineTo(level, position(), target))
                         .stream().sorted(Comparator.comparingDouble(this::distanceToSqr)).limit(5)
-                        .forEach(target -> NativeHunterAccess.hurt(player, target, damage));
+                        .forEach(target -> {if(specification==null)NativeHunterAccess.hurt(player,target,damage);else com.huntersandgates.platform.PowerTargets.hit(player,target,damage,specification);});
             }
         }
         if (age >= chargeTicks+durationTicks) discard();

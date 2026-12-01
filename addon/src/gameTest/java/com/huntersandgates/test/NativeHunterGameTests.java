@@ -138,7 +138,7 @@ public final class NativeHunterGameTests {
             helper.assertTrue(!PowerProfiles.ensureAwakening(player), "Repeated evaluation cannot reroll the family");
             helper.assertTrue(PowerProfiles.family(player).orElseThrow() == assigned, "Assigned family must persist");
             for (var ability : PowerAbilities.all()) {
-                helper.assertTrue(NativeHunterAccess.hasLearned(player, ability.name()) == (ability.family() == assigned),
+                helper.assertTrue(NativeHunterAccess.hasLearned(player, ability.name()) == (ability.family() == assigned&&com.huntersandgates.platform.PowerEvolution.canUse(player,com.huntersandgates.platform.PowerCatalog.get().abilities().get(ability.id()))),
                         "Native list contains exactly the assigned family's skills: " + ability.name());
             }
             helper.assertTrue(NativeHunterAccess.hunterClass(player).equals(nativeClass), "Native hunter class must remain unchanged");
@@ -171,7 +171,7 @@ public final class NativeHunterGameTests {
             PowerProfiles.assignForTest(fixture.player, PowerFamily.KINETIC);
             for (var ability : PowerAbilities.all()) {
                 helper.assertTrue(SkillListHelper.skills(fixture.player).contains(ability.name())
-                                == (ability.family() == PowerFamily.KINETIC),
+                                == (ability.family() == PowerFamily.KINETIC&&com.huntersandgates.platform.PowerEvolution.canUse(fixture.player,com.huntersandgates.platform.PowerCatalog.get().abilities().get(ability.id()))),
                         "Operator family switch must update the existing native skill list: " + ability.name());
             }
         }

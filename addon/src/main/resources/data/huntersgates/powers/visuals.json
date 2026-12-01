@@ -1,0 +1,597 @@
+{
+  "schema": 1,
+  "families": [
+    {
+      "family": "sans",
+      "primary": "#9eeaff",
+      "secondary": "#ffffff",
+      "shape": "soul",
+      "glyph": "magic_01",
+      "form": "none"
+    },
+    {
+      "family": "lightning",
+      "primary": "#53bfff",
+      "secondary": "#e9fbff",
+      "shape": "storm",
+      "glyph": "spark_01",
+      "form": "none"
+    },
+    {
+      "family": "spirit_arsenal",
+      "primary": "#a874ff",
+      "secondary": "#f5dd9a",
+      "shape": "metal",
+      "glyph": "circle_03",
+      "form": "none"
+    },
+    {
+      "family": "kinetic",
+      "primary": "#ffad42",
+      "secondary": "#fff0c7",
+      "shape": "energy",
+      "glyph": "trace_01",
+      "form": "none"
+    },
+    {
+      "family": "fire",
+      "primary": "#ff661c",
+      "secondary": "#ffe699",
+      "shape": "flame",
+      "glyph": "flame_01",
+      "form": "none"
+    },
+    {
+      "family": "water",
+      "primary": "#248eff",
+      "secondary": "#b0fff2",
+      "shape": "water",
+      "glyph": "twirl_01",
+      "form": "none"
+    },
+    {
+      "family": "earth",
+      "primary": "#b8874e",
+      "secondary": "#f1d39b",
+      "shape": "rock",
+      "glyph": "dirt_01",
+      "form": "none"
+    },
+    {
+      "family": "wind",
+      "primary": "#70eadb",
+      "secondary": "#eaffff",
+      "shape": "wind",
+      "glyph": "trace_01",
+      "form": "none"
+    },
+    {
+      "family": "ice",
+      "primary": "#63d7ff",
+      "secondary": "#e9ffff",
+      "shape": "crystal",
+      "glyph": "star_01",
+      "form": "none"
+    },
+    {
+      "family": "lava",
+      "primary": "#e33e12",
+      "secondary": "#ffa62f",
+      "shape": "flame",
+      "glyph": "flame_01",
+      "form": "none"
+    },
+    {
+      "family": "crystal",
+      "primary": "#aa9fff",
+      "secondary": "#f1edff",
+      "shape": "crystal",
+      "glyph": "star_01",
+      "form": "none"
+    },
+    {
+      "family": "nature",
+      "primary": "#4bc65b",
+      "secondary": "#c7ff98",
+      "shape": "leaf",
+      "glyph": "magic_02",
+      "form": "none"
+    },
+    {
+      "family": "weather",
+      "primary": "#809bc7",
+      "secondary": "#edfaff",
+      "shape": "storm",
+      "glyph": "smoke_07",
+      "form": "none"
+    },
+    {
+      "family": "super_strength",
+      "primary": "#ed9a55",
+      "secondary": "#ffe3b0",
+      "shape": "rock",
+      "glyph": "dirt_01",
+      "form": "none"
+    },
+    {
+      "family": "super_speed",
+      "primary": "#6beaff",
+      "secondary": "#f3ffff",
+      "shape": "wind",
+      "glyph": "trace_01",
+      "form": "none"
+    },
+    {
+      "family": "regeneration",
+      "primary": "#e97d93",
+      "secondary": "#ffe7de",
+      "shape": "leaf",
+      "glyph": "light_01",
+      "form": "none"
+    },
+    {
+      "family": "bloodcraft",
+      "primary": "#af123b",
+      "secondary": "#ff8fa0",
+      "shape": "blood",
+      "glyph": "twirl_01",
+      "form": "none"
+    },
+    {
+      "family": "poison",
+      "primary": "#76c529",
+      "secondary": "#d2ff6d",
+      "shape": "venom",
+      "glyph": "smoke_07",
+      "form": "none"
+    },
+    {
+      "family": "adaptation",
+      "primary": "#99a89a",
+      "secondary": "#f2e9bd",
+      "shape": "crystal",
+      "glyph": "magic_02",
+      "form": "none"
+    },
+    {
+      "family": "ultra_instinct",
+      "primary": "#c8dcff",
+      "secondary": "#ffffff",
+      "shape": "wind",
+      "glyph": "trace_01",
+      "form": "none"
+    },
+    {
+      "family": "predator",
+      "primary": "#d6a33e",
+      "secondary": "#fff3aa",
+      "shape": "slash",
+      "glyph": "slash_01",
+      "form": "none"
+    },
+    {
+      "family": "vector_manipulation",
+      "primary": "#dfeeff",
+      "secondary": "#ff6b70",
+      "shape": "spatial",
+      "glyph": "trace_01",
+      "form": "none"
+    },
+    {
+      "family": "ki",
+      "primary": "#ffcf38",
+      "secondary": "#fffae3",
+      "shape": "energy",
+      "glyph": "light_01",
+      "form": "none"
+    },
+    {
+      "family": "chakra",
+      "primary": "#52b8ef",
+      "secondary": "#d3f8ff",
+      "shape": "energy",
+      "glyph": "twirl_01",
+      "form": "none"
+    },
+    {
+      "family": "nen",
+      "primary": "#e3e4e4",
+      "secondary": "#ffffff",
+      "shape": "soul",
+      "glyph": "magic_01",
+      "form": "none"
+    },
+    {
+      "family": "light",
+      "primary": "#ffeb84",
+      "secondary": "#ffffff",
+      "shape": "energy",
+      "glyph": "light_01",
+      "form": "none"
+    },
+    {
+      "family": "darkness",
+      "primary": "#51286f",
+      "secondary": "#b48bf0",
+      "shape": "void",
+      "glyph": "smoke_07",
+      "form": "none"
+    },
+    {
+      "family": "plasma",
+      "primary": "#b451fc",
+      "secondary": "#ffe5ff",
+      "shape": "storm",
+      "glyph": "spark_01",
+      "form": "none"
+    },
+    {
+      "family": "absorption",
+      "primary": "#379d9d",
+      "secondary": "#a6f4ef",
+      "shape": "spatial",
+      "glyph": "twirl_01",
+      "form": "none"
+    },
+    {
+      "family": "destruction",
+      "primary": "#8e38bc",
+      "secondary": "#f9adff",
+      "shape": "void",
+      "glyph": "star_01",
+      "form": "none"
+    },
+    {
+      "family": "creation",
+      "primary": "#55ddcd",
+      "secondary": "#f8ffbc",
+      "shape": "rune",
+      "glyph": "magic_02",
+      "form": "none"
+    },
+    {
+      "family": "divine_energy",
+      "primary": "#f5d17e",
+      "secondary": "#fffff5",
+      "shape": "soul",
+      "glyph": "magic_01",
+      "form": "none"
+    },
+    {
+      "family": "teleportation",
+      "primary": "#6899ff",
+      "secondary": "#dbedff",
+      "shape": "spatial",
+      "glyph": "magic_02",
+      "form": "none"
+    },
+    {
+      "family": "portals",
+      "primary": "#716bdb",
+      "secondary": "#d7d3ff",
+      "shape": "spatial",
+      "glyph": "circle_03",
+      "form": "none"
+    },
+    {
+      "family": "gravity",
+      "primary": "#7957b5",
+      "secondary": "#d8b4ff",
+      "shape": "spatial",
+      "glyph": "twirl_01",
+      "form": "none"
+    },
+    {
+      "family": "magnetism",
+      "primary": "#61a7cc",
+      "secondary": "#ff7777",
+      "shape": "metal",
+      "glyph": "spark_01",
+      "form": "none"
+    },
+    {
+      "family": "telekinesis",
+      "primary": "#cb8cef",
+      "secondary": "#fbe8ff",
+      "shape": "spatial",
+      "glyph": "magic_01",
+      "form": "none"
+    },
+    {
+      "family": "limitless",
+      "primary": "#635dff",
+      "secondary": "#ff779e",
+      "shape": "void",
+      "glyph": "twirl_01",
+      "form": "none"
+    },
+    {
+      "family": "dimensional_manipulation",
+      "primary": "#9563df",
+      "secondary": "#b9ffff",
+      "shape": "spatial",
+      "glyph": "magic_02",
+      "form": "none"
+    },
+    {
+      "family": "time",
+      "primary": "#48c8b8",
+      "secondary": "#e5ffde",
+      "shape": "rune",
+      "glyph": "circle_03",
+      "form": "none"
+    },
+    {
+      "family": "probability",
+      "primary": "#e9bd50",
+      "secondary": "#ffffda",
+      "shape": "rune",
+      "glyph": "star_01",
+      "form": "none"
+    },
+    {
+      "family": "reality",
+      "primary": "#de7dcf",
+      "secondary": "#e9ffff",
+      "shape": "rune",
+      "glyph": "magic_02",
+      "form": "none"
+    },
+    {
+      "family": "necromancy",
+      "primary": "#88bda2",
+      "secondary": "#dcf6c6",
+      "shape": "soul",
+      "glyph": "smoke_07",
+      "form": "none"
+    },
+    {
+      "family": "soul_manipulation",
+      "primary": "#5ae1dd",
+      "secondary": "#eaffff",
+      "shape": "soul",
+      "glyph": "light_01",
+      "form": "none"
+    },
+    {
+      "family": "cursed_energy",
+      "primary": "#d552a2",
+      "secondary": "#65c9dd",
+      "shape": "storm",
+      "glyph": "spark_01",
+      "form": "none"
+    },
+    {
+      "family": "shrine",
+      "primary": "#b8272c",
+      "secondary": "#ffe0b4",
+      "shape": "slash",
+      "glyph": "slash_01",
+      "form": "none"
+    },
+    {
+      "family": "illusions",
+      "primary": "#af83d0",
+      "secondary": "#edddff",
+      "shape": "spatial",
+      "glyph": "magic_01",
+      "form": "none"
+    },
+    {
+      "family": "telepathy",
+      "primary": "#a9a2f4",
+      "secondary": "#e7e3ff",
+      "shape": "soul",
+      "glyph": "magic_02",
+      "form": "none"
+    },
+    {
+      "family": "mind_manipulation",
+      "primary": "#b865ba",
+      "secondary": "#ffdcf5",
+      "shape": "rune",
+      "glyph": "magic_01",
+      "form": "none"
+    },
+    {
+      "family": "copy",
+      "primary": "#a7c5dc",
+      "secondary": "#ffffff",
+      "shape": "rune",
+      "glyph": "magic_02",
+      "form": "none"
+    },
+    {
+      "family": "ability_theft",
+      "primary": "#844b92",
+      "secondary": "#e8b3f7",
+      "shape": "void",
+      "glyph": "magic_02",
+      "form": "none"
+    },
+    {
+      "family": "gate_of_babylon",
+      "primary": "#e2aa32",
+      "secondary": "#fff2b0",
+      "shape": "metal",
+      "glyph": "circle_03",
+      "form": "none"
+    },
+    {
+      "family": "weapon_projection",
+      "primary": "#8ac9e2",
+      "secondary": "#e9faff",
+      "shape": "metal",
+      "glyph": "trace_01",
+      "form": "none"
+    },
+    {
+      "family": "ten_shadows",
+      "primary": "#29354b",
+      "secondary": "#9aaacf",
+      "shape": "void",
+      "glyph": "smoke_07",
+      "form": "none"
+    },
+    {
+      "family": "beast_summoning",
+      "primary": "#b78c51",
+      "secondary": "#eaffb9",
+      "shape": "leaf",
+      "glyph": "magic_02",
+      "form": "none"
+    },
+    {
+      "family": "puppet_master",
+      "primary": "#bd966d",
+      "secondary": "#e7daf6",
+      "shape": "metal",
+      "glyph": "trace_01",
+      "form": "none"
+    },
+    {
+      "family": "spirit_contract",
+      "primary": "#a6a4f4",
+      "secondary": "#eeecff",
+      "shape": "soul",
+      "glyph": "magic_01",
+      "form": "none"
+    },
+    {
+      "family": "weapon_morphing",
+      "primary": "#9eb7c9",
+      "secondary": "#f0f4ff",
+      "shape": "metal",
+      "glyph": "slash_01",
+      "form": "none"
+    },
+    {
+      "family": "saiyan",
+      "primary": "#ffcd26",
+      "secondary": "#ffffac",
+      "shape": "flame",
+      "glyph": "flame_01",
+      "form": "saiyan"
+    },
+    {
+      "family": "phoenix",
+      "primary": "#ff772b",
+      "secondary": "#ffe89d",
+      "shape": "flame",
+      "glyph": "flame_01",
+      "form": "phoenix"
+    },
+    {
+      "family": "dragon",
+      "primary": "#47b8a5",
+      "secondary": "#e3ffd1",
+      "shape": "crystal",
+      "glyph": "magic_02",
+      "form": "dragon"
+    },
+    {
+      "family": "devil",
+      "primary": "#c93154",
+      "secondary": "#f2b2dd",
+      "shape": "void",
+      "glyph": "flame_01",
+      "form": "devil"
+    },
+    {
+      "family": "angel",
+      "primary": "#fff0bc",
+      "secondary": "#ffffff",
+      "shape": "soul",
+      "glyph": "light_01",
+      "form": "angel"
+    },
+    {
+      "family": "titan",
+      "primary": "#aa8c70",
+      "secondary": "#f6caa5",
+      "shape": "rock",
+      "glyph": "dirt_01",
+      "form": "titan"
+    },
+    {
+      "family": "elemental_body",
+      "primary": "#62d3e6",
+      "secondary": "#fff8b0",
+      "shape": "storm",
+      "glyph": "spark_01",
+      "form": "elemental"
+    },
+    {
+      "family": "beast_transformation",
+      "primary": "#c59b57",
+      "secondary": "#e6f4b8",
+      "shape": "slash",
+      "glyph": "slash_01",
+      "form": "beast"
+    },
+    {
+      "family": "healing",
+      "primary": "#66dca3",
+      "secondary": "#ecfff2",
+      "shape": "leaf",
+      "glyph": "light_01",
+      "form": "none"
+    },
+    {
+      "family": "barriers",
+      "primary": "#81bde3",
+      "secondary": "#eafaff",
+      "shape": "crystal",
+      "glyph": "circle_03",
+      "form": "none"
+    },
+    {
+      "family": "reinforcement",
+      "primary": "#c6b388",
+      "secondary": "#fff1d3",
+      "shape": "metal",
+      "glyph": "magic_01",
+      "form": "none"
+    },
+    {
+      "family": "sealing",
+      "primary": "#bd7364",
+      "secondary": "#ffe3bc",
+      "shape": "rune",
+      "glyph": "magic_02",
+      "form": "none"
+    },
+    {
+      "family": "reflection",
+      "primary": "#a8d3ed",
+      "secondary": "#ffffff",
+      "shape": "crystal",
+      "glyph": "star_01",
+      "form": "none"
+    },
+    {
+      "family": "intangibility",
+      "primary": "#9fbed6",
+      "secondary": "#eefaff",
+      "shape": "soul",
+      "glyph": "smoke_07",
+      "form": "none"
+    },
+    {
+      "family": "purification",
+      "primary": "#ffecb6",
+      "secondary": "#ffffff",
+      "shape": "soul",
+      "glyph": "light_01",
+      "form": "none"
+    },
+    {
+      "family": "nullification",
+      "primary": "#818b9c",
+      "secondary": "#e1e7ef",
+      "shape": "void",
+      "glyph": "magic_02",
+      "form": "none"
+    }
+  ]
+}

@@ -17,4 +17,5 @@ public final class PowerEntities {
     public static final DeferredHolder<EntityType<?>,EntityType<PowerEffectEntity>> EFFECT=TYPES.register(
             "power_effect",()->EntityType.Builder.<PowerEffectEntity>of(PowerEffectEntity::new,MobCategory.MISC)
             .sized(.1f,.1f).clientTrackingRange(8).updateInterval(1).noSave().noSummon().build(HuntersGates.ID+":power_effect"));
+    public static final DeferredHolder<EntityType<?>,EntityType<PowerDecoyEntity>> DECOY=TYPES.register("power_decoy",()->EntityType.Builder.<PowerDecoyEntity>of(PowerDecoyEntity::new,MobCategory.MISC).sized(.6f,1.8f).clientTrackingRange(8).updateInterval(1).noSave().noSummon().build(HuntersGates.ID+":power_decoy"));
 }

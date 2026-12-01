@@ -10,9 +10,11 @@ class PowerCatalogTest {
     private JsonObject catalog(){return JsonParser.parseReader(new InputStreamReader(getClass().getResourceAsStream("/data/huntersgates/powers/catalog.json"))).getAsJsonObject();}
     private JsonObject firstOperator(JsonObject data){return data.getAsJsonArray("abilities").get(0).getAsJsonObject().getAsJsonArray("operators").get(0).getAsJsonObject();}
     @Test void requestedFamiliesHaveAuthorityRoutesWithoutRarityCeilings(){
-        var data=PowerCatalog.get();assertEquals(74,data.families().size());assertEquals(4,data.enabledFamilies().size());
+        var data=PowerCatalog.get();assertEquals(74,data.families().size());assertEquals(74,data.enabledFamilies().size());
         assertTrue(data.families().values().stream().allMatch(f->f.authority().endsWith("_authority")));
-        assertEquals(7,data.abilities().size());assertEquals(15,PowerCatalog.Operator.values().length);
+        assertEquals(223,data.abilities().size());assertEquals(74,data.abilities().values().stream().filter(a->a.tier().equals("authority")).count());
+        for(var family:data.enabledFamilies())assertTrue(data.abilities().values().stream().filter(a->a.family().equals(family.id())&&a.tier().equals("awakening")).count()>=2);
+        assertEquals(data.families().keySet(),FamilyVisuals.all().keySet());
     }
     @Test void supportsTwoHundredFamiliesWithoutJavaEnums(){
         var data=catalog();var families=data.getAsJsonArray("families");

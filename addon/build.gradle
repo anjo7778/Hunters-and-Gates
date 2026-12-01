@@ -152,6 +152,7 @@ def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
         directory.mkdirs()
         // A prior successful report must never be mistaken for a crashed rerun.
         new File(directory, 'gametest-results.xml').delete()
+        new File(directory, 'family-evidence.json').delete()
         new File(directory, 'server.properties').text =
                 'server-ip=127.0.0.1\nonline-mode=false\nenable-query=false\nenable-rcon=false\n'
         if (fullPackRuntime) {

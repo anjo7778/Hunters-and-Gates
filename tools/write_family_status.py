@@ -1,17 +1,23 @@
 """Regenerate the human-readable roadmap from authored kits and actual test receipts."""
 from pathlib import Path
 import json
+import argparse
 from family_evidence import catalog_at, catalog_hash_at
 
 ROOT=Path(__file__).resolve().parents[1]
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--native',type=Path,default=ROOT/'addon/build/gametest-world/family-evidence.json')
+    parser.add_argument('--client',type=Path,default=ROOT/'addon/build/client-test-world/client-evidence/result.json')
+    parser.add_argument('--evidence-label',default='locally')
+    args=parser.parse_args()
     catalog=catalog_at(ROOT)
     fingerprint=catalog_hash_at(ROOT)
     native={};client={}
-    native_path=ROOT/'addon/build/gametest-world/family-evidence.json'
-    client_path=ROOT/'addon/build/client-test-world/client-evidence/result.json'
+    native_path=args.native
+    client_path=args.client
     if native_path.is_file():native=json.loads(native_path.read_text(encoding='utf-8'))
     if client_path.is_file():client=json.loads(client_path.read_text(encoding='utf-8'))
     lines=['# All-family implementation status — 0.4.0-alpha.1','',
@@ -34,7 +40,7 @@ def main():
         authority=next(a for a in kit if a.get('tier')=='authority')
         server=native.get('catalog_sha256')==fingerprint and set(native.get('players',{}).get(f['id'],[]))=={a['id'] for a in kit} and set(native.get('npcs',{}).get(f['id'],[]))=={a['id'] for a in starters} and f['id'] in native.get('npc_authority_denied',[])
         rendered=client.get('catalog_sha256')==fingerprint and client.get('status')=='passed' and all(a['id'] in legacy or a['id'] in client.get('family_render_audit',{}) and 'family_'+a['id'] in client.get('screenshots',{}) for a in kit)
-        lines.append('| '+f['name']+' | '+'; '.join(a['name'].removeprefix('Hunter ') for a in starters)+' | '+authority['name'].removeprefix('Hunter ')+' | '+('Passed locally' if server else 'Pending')+' | '+('Passed locally' if rendered else 'Pending')+' |')
+        lines.append('| '+f['name']+' | '+'; '.join(a['name'].removeprefix('Hunter ') for a in starters)+' | '+authority['name'].removeprefix('Hunter ')+' | '+('Passed '+args.evidence_label if server else 'Pending')+' | '+('Passed '+args.evidence_label if rendered else 'Pending')+' |')
     lines+=['','## Remaining development after starter-kit verification','',
         '1. Review rendered captures and fix readability, clipping and transformation alignment before release.',
         '2. Promote the verified artifact, exercise hashed Studio synchronization and rollback, and preserve existing saved skills/settings.',

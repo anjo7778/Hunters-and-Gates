@@ -64,6 +64,12 @@ def verify(evidence=EVIDENCE, expected=None):
         expected_models={s["entity"] for s in a["operators"] if s["type"]=="summon"}
         if not expected_models.issubset(result.get("family_native_models",{}).get(key,[])):
             raise ValueError("Missing rendered native summon model: "+key)
+        scales=[s["scale"] for s in a["operators"] if s["type"]=="transformation" and "scale" in s]
+        if scales:
+            actual=screenshots["family_"+key].get("client_actor_scale",0)
+            baseline=gameplay.get("base_scale",0)
+            if not math.isfinite(actual) or baseline<=0 or abs(actual-baseline*scales[0])>.01:
+                raise ValueError("Missing synchronized client transformation scale: "+key)
     for name in REQUIRED:
         entry = screenshots[name]
         if entry.get("filename") != name + ".png":

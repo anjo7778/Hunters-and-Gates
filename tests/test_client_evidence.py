@@ -31,7 +31,7 @@ class ClientEvidenceTests(unittest.TestCase):
             "catalog_sha256":client.CATALOG_SHA,
             "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
             "observed_render_types": [0, 1, 2, 3, 4], "family_native_casts":list(client.GALLERY),
-            "family_gameplay":{key:{"mana_before":1000,"mana_after":900,"evolution_eligible":True} for key in client.GALLERY},
+            "family_gameplay":{key:{"mana_before":1000,"mana_after":900,"evolution_eligible":True,"base_scale":1} for key in client.GALLERY},
             "family_native_models":{key:[s["entity"] for s in a["operators"] if s["type"]=="summon"] for key,a in client.GALLERY.items()},
             "family_render_audit":{key:[a["family"]+":effect_4",a["family"]+":beam_firing"] for key,a in client.GALLERY.items()}, "screenshots": {}, "checks": [
                 "unawakened command rejects assignment", "native skills synchronize before System unlock",
@@ -44,6 +44,7 @@ class ClientEvidenceTests(unittest.TestCase):
         for name in client.REQUIRED:
             (self.evidence / (name + ".png")).write_bytes(data)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
+                "client_actor_scale":2 if name in {"family_titan_1","family_titan_authority"} else 1,
                 "sampled_colors": 120, "sha256": hashlib.sha256(data).hexdigest()}
         self.save()
 
@@ -103,6 +104,10 @@ class ClientEvidenceTests(unittest.TestCase):
         summon=next(key for key,a in client.GALLERY.items() if any(s["type"]=="summon" for s in a["operators"]))
         del self.result["family_native_models"][summon];self.save()
         with self.assertRaisesRegex(ValueError,"summon model"):client.verify(self.evidence,"abc123")
+
+    def test_transformation_requires_actual_client_scale(self):
+        self.result["screenshots"]["family_titan_1"]["client_actor_scale"]=1;self.save()
+        with self.assertRaisesRegex(ValueError,"transformation scale"):client.verify(self.evidence,"abc123")
 
     def test_diagnostics_are_bounded_and_scrubbed(self):
         logs = self.root / "logs"

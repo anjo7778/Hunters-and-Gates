@@ -114,6 +114,7 @@ public final class RenderedClientSmoke {
     private final Map<String,Object> galleryGameplay=new LinkedHashMap<>();
     private final Map<String,Set<String>> galleryNativeModels=new LinkedHashMap<>();
     private double galleryMana;
+    private double galleryBaseScale=1;
     private UUID galleryOpponent;
     private boolean inTick;
     private boolean finished;
@@ -348,6 +349,7 @@ public final class RenderedClientSmoke {
                 p.serverLevel().getEntitiesOfClass(PowerEffectEntity.class,p.getBoundingBox().inflate(96)).forEach(PowerEffectEntity::discard);
                 if(galleryOpponent!=null){var old=p.serverLevel().getEntity(galleryOpponent);if(old!=null)old.discard();galleryOpponent=null;}
                 resetPosition(p);p.removeAllEffects();p.clearFire();p.setTicksFrozen(0);p.setHealth(p.getMaxHealth()*.5f);
+                galleryBaseScale=p.getAttributeValue(Attributes.SCALE);
                 vars(p).Player=skill.tier().equals("authority");vars(p).Level=vars(p).Player?100:1;vars(p).prevLevel=vars(p).Level;
                 vars(p).PskillPage=1;vars(p).combatmode=true;
                 PowerProfiles.assignForTest(p,PowerFamily.fromId(skill.family()).orElseThrow());
@@ -385,7 +387,7 @@ public final class RenderedClientSmoke {
             serverAwait("gallery native cast "+id,p->{
                 if(!cooldown(p,id))return false;
                 var evidence=new LinkedHashMap<String,Object>();evidence.put("mana_before",galleryMana);evidence.put("mana_after",HunterMana.current(p));evidence.put("action_locked",com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(p));evidence.put("evolution_eligible",PowerEvolution.canUse(p,skill));evidence.put("runtime_states",PowerRuntime.activeCount(p));evidence.put("operation_states",PowerOperations.activeCount(p));
-                evidence.put("source_fx",p.serverLevel().getEntitiesOfClass(PowerEffectEntity.class,p.getBoundingBox().inflate(96),e->e.sourceAbility().equals(id)).size());galleryGameplay.put(id,evidence);
+                evidence.put("base_scale",galleryBaseScale);evidence.put("source_fx",p.serverLevel().getEntitiesOfClass(PowerEffectEntity.class,p.getBoundingBox().inflate(96),e->e.sourceAbility().equals(id)).size());galleryGameplay.put(id,evidence);
                 check(HunterMana.current(p)<galleryMana,"Native gallery cast had no gameplay effect: "+id+" "+evidence);
                 galleryCasts.add(id);return true;
             });
@@ -460,6 +462,7 @@ public final class RenderedClientSmoke {
         waitFor(name + " screenshot saved", () -> screenshots.containsKey(name));
     }
     private void beginCapture(String name, int kind) {
+        mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         captureSource=null;
         captureName = name;
         captureKind = kind;
@@ -676,6 +679,7 @@ public final class RenderedClientSmoke {
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
         if (captureKind >= 0 && !captureViewApplied) return;
         if(captureSource!=null&&!FamilyRenderAudit.inFrame(captureSource))return;
+        if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.parameters().containsKey("scale")).anyMatch(s->Math.abs(mc.player.getAttributeValue(Attributes.SCALE)-galleryBaseScale*s.number("scale",1))>.01))return;
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity",""))))return;
         if (captureMinimumAge > frameConstructAge) return;
         try {
@@ -688,7 +692,7 @@ public final class RenderedClientSmoke {
                 image.writeToFile(output.resolve(name + ".png"));
                 screenshots.put(name, Map.of("filename", name + ".png", "width", image.getWidth(), "height", image.getHeight(),
                         "sampled_colors", colors.size(), "world_frame", worldFrames, "construct_kind", captureKind,
-                        "construct_age", frameConstructAge, "viewpoint", captureKind >= 0||captureSource!=null ? "test-only oblique viewport; player aim unchanged" : "normal third-person",
+                        "construct_age", frameConstructAge, "client_actor_scale",mc.player.getAttributeValue(Attributes.SCALE),"viewpoint", captureKind >= 0||captureSource!=null ? "test-only oblique viewport; player aim unchanged" : "normal third-person",
                         "sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png"))))));
             }
             captureName = null;
@@ -718,6 +722,7 @@ public final class RenderedClientSmoke {
             evidence.put("human_visual_acceptance", "not_claimed");
             evidence.put("physical_keyboard_and_epic_fight_guard", "not_claimed");
             evidence.put("world_frames", worldFrames);
+            evidence.put("camera_type",mc.options.getCameraType().name());
             if(!frameIntervals.isEmpty()){
                 var samples=frameIntervals.stream().sorted().toList();
                 evidence.put("frame_intervals_ms",Map.of("samples",samples.size(),"mean",samples.stream().mapToDouble(Double::doubleValue).average().orElse(0),"p95",samples.get((int)((samples.size()-1)*.95)),"p99",samples.get((int)((samples.size()-1)*.99)),"max",samples.getLast(),"scope","30 FPS capped integrated-client smoke including setup/reconnect; diagnostic, not steady-state FPS"));

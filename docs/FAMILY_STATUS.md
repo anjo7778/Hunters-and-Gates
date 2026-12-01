@@ -18,80 +18,80 @@ The installed pack follows its verified release pin. A development branch is not
 
 | Family | Starter skills | Authority | Server | Rendered |
 |---|---|---|---|---|
-| Sans | Bone Barrage; Shortcut; Gaster Blaster | Sans Authority | Passed locally | Pending |
-| Lightning | Lightning Mantle; Arc Lightning | Lightning Authority | Passed locally | Pending |
-| Spirit Arsenal | Spirit Arsenal; Arsenal Guard | Spirit Arsenal Authority | Passed locally | Pending |
-| Kinetic | Kinetic Release; Impact Brace | Kinetic Authority | Passed locally | Pending |
-| Crystal | Prism Lance; Prism Aegis | Crystal Authority | Passed locally | Pending |
-| Earth | Stone Spear; Earth Bastion | Earth Authority | Passed locally | Pending |
-| Fire | Cinder Lance; Flame Front | Fire Authority | Passed locally | Pending |
-| Ice | Frost Lance; Frozen Ground | Ice Authority | Passed locally | Pending |
-| Lava | Molten Spear; Magma Crucible | Lava Authority | Passed locally | Pending |
-| Nature | Thorn Bind; Verdant Sanctuary | Nature Authority | Passed locally | Pending |
-| Water | Undertow; Tidal Break | Water Authority | Passed locally | Pending |
-| Weather | Storm Front; Pressure Squall | Weather Authority | Passed locally | Pending |
-| Wind | Wind Cutter; Slipstream | Wind Authority | Passed locally | Pending |
-| Adaptation | Adaptive Carapace; Adaptive Recovery | Adaptation Authority | Passed locally | Pending |
-| Bloodcraft | Crimson Lance; Sanguine Tether | Bloodcraft Authority | Passed locally | Pending |
-| Poison | Venom Fang; Toxic Miasma | Poison Authority | Passed locally | Pending |
-| Predator | Prey Mark; Predatory Rush | Predator Authority | Passed locally | Pending |
-| Regeneration | Accelerated Recovery; Second Wind | Regeneration Authority | Passed locally | Pending |
-| Super Speed | Velocity Burst; Afterimage Rush | Super Speed Authority | Passed locally | Pending |
-| Super Strength | Seismic Blow; Overpower | Super Strength Authority | Passed locally | Pending |
-| Ultra Instinct | Autonomous Evasion; Reflex Counter | Ultra Instinct Authority | Passed locally | Pending |
-| Vector Manipulation | Vector Reversal; Vector Impulse | Vector Manipulation Authority | Passed locally | Pending |
-| Absorption | Absorption Mantle; Siphon Pulse | Absorption Authority | Passed locally | Pending |
-| Chakra | Chakra Threads; Chakra Spiral | Chakra Authority | Passed locally | Pending |
-| Creation | Guardian Fabrication; Mend Matter | Creation Authority | Passed locally | Pending |
-| Darkness | Umbral Bind; Nightfall | Darkness Authority | Passed locally | Pending |
-| Destruction | Erasure Ray; Annihilation Pulse | Destruction Authority | Passed locally | Pending |
-| Divine Energy | Sanctified Ray; Divine Grace | Divine Energy Authority | Passed locally | Pending |
-| Ki | Ki Volley; Focused Wave | Ki Authority | Passed locally | Pending |
-| Light | Radiant Lance; Radiant Flash | Light Authority | Passed locally | Pending |
-| Nen | Ren; En | Nen Authority | Passed locally | Pending |
-| Plasma | Plasma Lance; Ionized Burst | Plasma Authority | Passed locally | Pending |
-| Dimensional Manipulation | Rift Lattice; Folded Refuge | Dimensional Manipulation Authority | Passed locally | Pending |
-| Gravity | Gravitic Well; Repulsion | Gravity Authority | Passed locally | Pending |
-| Limitless | Infinity Veil; Convergence | Limitless Authority | Passed locally | Pending |
-| Magnetism | Magnetic Grip; Rail Spike | Magnetism Authority | Passed locally | Pending |
-| Portals | Gate Step; Rift Crosscut | Portals Authority | Passed locally | Pending |
-| Probability | Fortune Ward; Misfortune Field | Probability Authority | Passed locally | Pending |
-| Reality | Rule of Stillness; Restorative Rewrite | Reality Authority | Passed locally | Pending |
-| Telekinesis | Psychic Grip; Psychic Throw | Telekinesis Authority | Passed locally | Pending |
-| Teleportation | Blink Strike; Return Anchor | Teleportation Authority | Passed locally | Pending |
-| Time | Temporal Lock; Borrowed Moment | Time Authority | Passed locally | Pending |
-| Ability Theft | Seize Technique; Stolen Echo | Ability Theft Authority | Passed locally | Pending |
-| Copy | Observe Technique; Replay Technique | Copy Authority | Passed locally | Pending |
-| Cursed Energy | Black Flash; Cursed Reinforcement | Cursed Energy Authority | Passed locally | Pending |
-| Illusions | Mirror Images; False Horizon | Illusions Authority | Passed locally | Pending |
-| Mind Manipulation | Discord Command; Psychic Interdiction | Mind Manipulation Authority | Passed locally | Pending |
-| Necromancy | Skeletal Retainer; Grave Grasp | Necromancy Authority | Passed locally | Pending |
-| Shrine | Dismantle; Malevolent Shrine | Shrine Authority | Passed locally | Pending |
-| Soul Manipulation | Soul Tether; Soul Ward | Soul Manipulation Authority | Passed locally | Pending |
-| Telepathy | Hunter Sense; Mind Lance | Telepathy Authority | Passed locally | Pending |
-| Beast Summoning | Hunting Pack; Beast Bond | Beast Summoning Authority | Passed locally | Pending |
-| Gate of Babylon | Royal Treasury; Golden Bulwark | Gate of Babylon Authority | Passed locally | Pending |
-| Puppet Master | Marionette; Binding Strings | Puppet Master Authority | Passed locally | Pending |
-| Spirit Contract | Bound Guardian; Pact Blessing | Spirit Contract Authority | Passed locally | Pending |
-| Ten Shadows | Divine Dogs; Nue | Ten Shadows Authority | Passed locally | Pending |
-| Weapon Morphing | Morphing Edge; Elastic Slash | Weapon Morphing Authority | Passed locally | Pending |
-| Weapon Projection | Traced Blade; Traced Guard | Weapon Projection Authority | Passed locally | Pending |
-| Angel | Seraphic Mantle; Judgment Lance | Angel Authority | Passed locally | Pending |
-| Beast Transformation | Primal Form; Rending Pounce | Beast Transformation Authority | Passed locally | Pending |
-| Devil | Devil Trigger; Infernal Rend | Devil Authority | Passed locally | Pending |
-| Dragon | Draconic Ascension; Dragon Breath | Dragon Authority | Passed locally | Pending |
-| Elemental Body | Elemental Body; Elemental Discharge | Elemental Body Authority | Passed locally | Pending |
-| Phoenix | Phoenix Mantle; Rebirth Covenant | Phoenix Authority | Passed locally | Pending |
-| Saiyan | Super Saiyan; Meteor Rush | Saiyan Authority | Passed locally | Pending |
-| Titan | Titan Form; Titan Stomp | Titan Authority | Passed locally | Pending |
-| Barriers | Aegis Dome; Bulwark Pulse | Barriers Authority | Passed locally | Pending |
-| Healing | Restoring Touch; Sanctuary | Healing Authority | Passed locally | Pending |
-| Intangibility | Phase Walk; Spectral Passage | Intangibility Authority | Passed locally | Pending |
-| Nullification | Disrupt; Null Field | Nullification Authority | Passed locally | Pending |
-| Purification | Purifying Light; Consecration | Purification Authority | Passed locally | Pending |
-| Reflection | Mirror Ward; Reversal Field | Reflection Authority | Passed locally | Pending |
-| Reinforcement | Body Reinforcement; Impact Fortification | Reinforcement Authority | Passed locally | Pending |
-| Sealing | Binding Sigil; Hex Lock | Sealing Authority | Passed locally | Pending |
+| Sans | Bone Barrage; Shortcut; Gaster Blaster | Sans Authority | Passed CI | Passed CI |
+| Lightning | Lightning Mantle; Arc Lightning | Lightning Authority | Passed CI | Passed CI |
+| Spirit Arsenal | Spirit Arsenal; Arsenal Guard | Spirit Arsenal Authority | Passed CI | Passed CI |
+| Kinetic | Kinetic Release; Impact Brace | Kinetic Authority | Passed CI | Passed CI |
+| Crystal | Prism Lance; Prism Aegis | Crystal Authority | Passed CI | Passed CI |
+| Earth | Stone Spear; Earth Bastion | Earth Authority | Passed CI | Passed CI |
+| Fire | Cinder Lance; Flame Front | Fire Authority | Passed CI | Passed CI |
+| Ice | Frost Lance; Frozen Ground | Ice Authority | Passed CI | Passed CI |
+| Lava | Molten Spear; Magma Crucible | Lava Authority | Passed CI | Passed CI |
+| Nature | Thorn Bind; Verdant Sanctuary | Nature Authority | Passed CI | Passed CI |
+| Water | Undertow; Tidal Break | Water Authority | Passed CI | Passed CI |
+| Weather | Storm Front; Pressure Squall | Weather Authority | Passed CI | Passed CI |
+| Wind | Wind Cutter; Slipstream | Wind Authority | Passed CI | Passed CI |
+| Adaptation | Adaptive Carapace; Adaptive Recovery | Adaptation Authority | Passed CI | Passed CI |
+| Bloodcraft | Crimson Lance; Sanguine Tether | Bloodcraft Authority | Passed CI | Passed CI |
+| Poison | Venom Fang; Toxic Miasma | Poison Authority | Passed CI | Passed CI |
+| Predator | Prey Mark; Predatory Rush | Predator Authority | Passed CI | Passed CI |
+| Regeneration | Accelerated Recovery; Second Wind | Regeneration Authority | Passed CI | Passed CI |
+| Super Speed | Velocity Burst; Afterimage Rush | Super Speed Authority | Passed CI | Passed CI |
+| Super Strength | Seismic Blow; Overpower | Super Strength Authority | Passed CI | Passed CI |
+| Ultra Instinct | Autonomous Evasion; Reflex Counter | Ultra Instinct Authority | Passed CI | Passed CI |
+| Vector Manipulation | Vector Reversal; Vector Impulse | Vector Manipulation Authority | Passed CI | Passed CI |
+| Absorption | Absorption Mantle; Siphon Pulse | Absorption Authority | Passed CI | Passed CI |
+| Chakra | Chakra Threads; Chakra Spiral | Chakra Authority | Passed CI | Passed CI |
+| Creation | Guardian Fabrication; Mend Matter | Creation Authority | Passed CI | Passed CI |
+| Darkness | Umbral Bind; Nightfall | Darkness Authority | Passed CI | Passed CI |
+| Destruction | Erasure Ray; Annihilation Pulse | Destruction Authority | Passed CI | Passed CI |
+| Divine Energy | Sanctified Ray; Divine Grace | Divine Energy Authority | Passed CI | Passed CI |
+| Ki | Ki Volley; Focused Wave | Ki Authority | Passed CI | Passed CI |
+| Light | Radiant Lance; Radiant Flash | Light Authority | Passed CI | Passed CI |
+| Nen | Ren; En | Nen Authority | Passed CI | Passed CI |
+| Plasma | Plasma Lance; Ionized Burst | Plasma Authority | Passed CI | Passed CI |
+| Dimensional Manipulation | Rift Lattice; Folded Refuge | Dimensional Manipulation Authority | Passed CI | Passed CI |
+| Gravity | Gravitic Well; Repulsion | Gravity Authority | Passed CI | Passed CI |
+| Limitless | Infinity Veil; Convergence | Limitless Authority | Passed CI | Passed CI |
+| Magnetism | Magnetic Grip; Rail Spike | Magnetism Authority | Passed CI | Passed CI |
+| Portals | Gate Step; Rift Crosscut | Portals Authority | Passed CI | Passed CI |
+| Probability | Fortune Ward; Misfortune Field | Probability Authority | Passed CI | Passed CI |
+| Reality | Rule of Stillness; Restorative Rewrite | Reality Authority | Passed CI | Passed CI |
+| Telekinesis | Psychic Grip; Psychic Throw | Telekinesis Authority | Passed CI | Passed CI |
+| Teleportation | Blink Strike; Return Anchor | Teleportation Authority | Passed CI | Passed CI |
+| Time | Temporal Lock; Borrowed Moment | Time Authority | Passed CI | Passed CI |
+| Ability Theft | Seize Technique; Stolen Echo | Ability Theft Authority | Passed CI | Passed CI |
+| Copy | Observe Technique; Replay Technique | Copy Authority | Passed CI | Passed CI |
+| Cursed Energy | Black Flash; Cursed Reinforcement | Cursed Energy Authority | Passed CI | Passed CI |
+| Illusions | Mirror Images; False Horizon | Illusions Authority | Passed CI | Passed CI |
+| Mind Manipulation | Discord Command; Psychic Interdiction | Mind Manipulation Authority | Passed CI | Passed CI |
+| Necromancy | Skeletal Retainer; Grave Grasp | Necromancy Authority | Passed CI | Passed CI |
+| Shrine | Dismantle; Malevolent Shrine | Shrine Authority | Passed CI | Passed CI |
+| Soul Manipulation | Soul Tether; Soul Ward | Soul Manipulation Authority | Passed CI | Passed CI |
+| Telepathy | Hunter Sense; Mind Lance | Telepathy Authority | Passed CI | Passed CI |
+| Beast Summoning | Hunting Pack; Beast Bond | Beast Summoning Authority | Passed CI | Passed CI |
+| Gate of Babylon | Royal Treasury; Golden Bulwark | Gate of Babylon Authority | Passed CI | Passed CI |
+| Puppet Master | Marionette; Binding Strings | Puppet Master Authority | Passed CI | Passed CI |
+| Spirit Contract | Bound Guardian; Pact Blessing | Spirit Contract Authority | Passed CI | Passed CI |
+| Ten Shadows | Divine Dogs; Nue | Ten Shadows Authority | Passed CI | Passed CI |
+| Weapon Morphing | Morphing Edge; Elastic Slash | Weapon Morphing Authority | Passed CI | Passed CI |
+| Weapon Projection | Traced Blade; Traced Guard | Weapon Projection Authority | Passed CI | Passed CI |
+| Angel | Seraphic Mantle; Judgment Lance | Angel Authority | Passed CI | Passed CI |
+| Beast Transformation | Primal Form; Rending Pounce | Beast Transformation Authority | Passed CI | Passed CI |
+| Devil | Devil Trigger; Infernal Rend | Devil Authority | Passed CI | Passed CI |
+| Dragon | Draconic Ascension; Dragon Breath | Dragon Authority | Passed CI | Passed CI |
+| Elemental Body | Elemental Body; Elemental Discharge | Elemental Body Authority | Passed CI | Passed CI |
+| Phoenix | Phoenix Mantle; Rebirth Covenant | Phoenix Authority | Passed CI | Passed CI |
+| Saiyan | Super Saiyan; Meteor Rush | Saiyan Authority | Passed CI | Passed CI |
+| Titan | Titan Form; Titan Stomp | Titan Authority | Passed CI | Passed CI |
+| Barriers | Aegis Dome; Bulwark Pulse | Barriers Authority | Passed CI | Passed CI |
+| Healing | Restoring Touch; Sanctuary | Healing Authority | Passed CI | Passed CI |
+| Intangibility | Phase Walk; Spectral Passage | Intangibility Authority | Passed CI | Passed CI |
+| Nullification | Disrupt; Null Field | Nullification Authority | Passed CI | Passed CI |
+| Purification | Purifying Light; Consecration | Purification Authority | Passed CI | Passed CI |
+| Reflection | Mirror Ward; Reversal Field | Reflection Authority | Passed CI | Passed CI |
+| Reinforcement | Body Reinforcement; Impact Fortification | Reinforcement Authority | Passed CI | Passed CI |
+| Sealing | Binding Sigil; Hex Lock | Sealing Authority | Passed CI | Passed CI |
 
 ## Remaining development after starter-kit verification
 

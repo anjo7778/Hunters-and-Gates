@@ -3,6 +3,7 @@ package com.huntersandgates.families.sealing.clienttest;
 import com.huntersandgates.families.sealing.*;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.platform.*;
+import com.huntersandgates.platform.extensions.FamilyConstructs;
 import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.power.*;
 import com.huntersandgates.progression.PowerProgression;
@@ -18,6 +19,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.neoforged.neoforge.network.registration.NetworkRegistry;
 import net.solocraft.api.*;
@@ -36,6 +38,9 @@ final class SealClientFixture implements AutoCloseable {
                 else if (!scene.arrays.isEmpty()) scene.observeCounter();
             }
         });
+        NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class,event -> {
+            for(var scene:List.copyOf(LIVE))if(scene.hero.server==event.getServer())scene.close();
+        });
     }
     private record Peer(ServerPlayer player, EmbeddedChannel channel) {}
     final ServerPlayer hero;
@@ -43,6 +48,7 @@ final class SealClientFixture implements AutoCloseable {
     final List<Peer> peers = new ArrayList<>();
     final long deadline;
     double mainManaBefore;
+    double preparationManaSpent;
     int mainCost;
     volatile boolean counterObserved;
     private boolean closed;
@@ -56,7 +62,9 @@ final class SealClientFixture implements AutoCloseable {
             // Background opponents keep actual independent arrays in the frame.
             for (var offset : offsets) {
                 var peer = create(hero.position().add(offset)); peers.add(peer);
+                double before=HunterMana.current(peer.player());
                 paid(peer.player(), "sealing_interlocking_seal_array");
+                preparationManaSpent+=before-HunterMana.current(peer.player());
                 var found = hero.serverLevel().getEntitiesOfClass(SealArrayController.class,
                         peer.player().getBoundingBox().inflate(12), a -> a.ownedBy(peer.player()));
                 require(found.size() == 1 && found.getFirst().nodes().size() == 6, "Independent paid source has six real nodes");
@@ -105,11 +113,18 @@ final class SealClientFixture implements AutoCloseable {
         if (arrays.getFirst().isRemoved() && PowerOperations.suppressed(source())
                 && hero.serverLevel().getEntitiesOfClass(SealReadingController.class, hero.getBoundingBox().inflate(12), r -> r.ownedBy(hero)).isEmpty()) counterObserved = true;
     }
+    boolean sourcesClosed() {
+        return closed&&arrays.stream().allMatch(SealArrayController::isRemoved)
+                &&peers.stream().allMatch(peer->FamilyConstructs.count(peer.player())==0
+                    &&hero.server.getPlayerList().getPlayer(peer.player().getUUID())==null);
+    }
     @Override public void close() {
         if (closed) return; closed = true; LIVE.remove(this);
-        for (var peer : peers) {
-            PowerCombat.clear(peer.player()); hero.server.getPlayerList().remove(peer.player());
-            peer.player().discard(); peer.channel().finishAndReleaseAll();
-        }
+        Throwable failure=null;
+        for (var peer : peers)for(Runnable cleanup:List.<Runnable>of(()->PowerCombat.clear(peer.player()),
+                ()->hero.server.getPlayerList().remove(peer.player()),peer.player()::discard,()->peer.channel().finishAndReleaseAll()))
+            try{cleanup.run();}catch(RuntimeException|Error error){if(failure==null)failure=error;else failure.addSuppressed(error);}
+        if(failure instanceof RuntimeException error)throw error;
+        if(failure instanceof Error error)throw error;
     }
 }

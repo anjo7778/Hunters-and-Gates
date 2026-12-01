@@ -1,5 +1,7 @@
 # Sealing — implementation status
 
+The next family-local test revision adds two forty-tick four-caster rendered workload samples, one before each real Reading/Counter input. Samples observe the existing production arrays, completed server ticks and actual frame intervals; they create no synthetic effects and reset no resources or deadlines. A separate bounded receipt will include the exact source, actual preparation debit and zero remaining source controllers/registered peers after cleanup. Client removal is awaited before continuing. This is unexecuted test code until a new source-matched client receipt is recorded, and does not replace the existing three-cycle native duel workload.
+
 Owner: `forms-support`. Stable family ID: `sealing`.
 
 Full-family acceptance: **pending**. Preserved registration, starter or component

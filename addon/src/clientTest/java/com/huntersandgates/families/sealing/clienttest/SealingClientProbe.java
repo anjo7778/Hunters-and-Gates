@@ -15,6 +15,7 @@ import net.solocraft.api.HunterMana;
 public final class SealingClientProbe implements FamilyClientProbe {
     private boolean rendered;
     private SealClientFixture scene;
+    private volatile SealCrowdSample crowd;
     public String familyId() { return "sealing"; }
     public boolean supports(PowerCatalog.Ability ability) { return ability.steps().stream().anyMatch(s -> s.text("handler", "").startsWith("sealing:")); }
     public void beforeCast(Host host, PowerCatalog.Ability ability) {
@@ -50,6 +51,12 @@ public final class SealingClientProbe implements FamilyClientProbe {
             if (counter) SealClientFixture.paid(player, "sealing_seal_reading");
             scene.mainManaBefore = HunterMana.current(player);
             scene.mainCost = HunterMana.cost(player, com.huntersandgates.power.PowerAbilities.byId(ability.id()).cost());
+            crowd = new SealCrowdSample(scene,ability.id());
+        });
+        host.observeFrames(event -> { var sample=crowd;if(sample!=null)sample.rendered(event); });
+        host.serverAwait("sample actual four-source Sealing frames and native ticks",player -> crowd.poll(player));
+        host.serverAction("verify bounded Sealing crowd sample",player -> {
+            crowd.finish();host.check(true,"Four paid six-node sources supply actual crowded render frames and completed native tick samples");
         });
         host.action("reset actual seal reveal observation", () -> rendered = false);
         host.observeFrames(event -> {
@@ -79,6 +86,10 @@ public final class SealingClientProbe implements FamilyClientProbe {
             host.check(scene.mainManaBefore - HunterMana.current(player) == scene.mainCost, "The main cast pays its exact native cost separately from preparation");
         });
         if (!counter) host.capture("probe_" + ability.id() + "_exposed_anchor", ability.id(), -1, 0);
-        host.serverAction("close captured independent Sealing scene", player -> { scene.close(); scene = null; });
+        host.serverAction("close captured independent Sealing scene", player -> {
+            scene.close();crowd.afterCleanup();scene = null;
+            host.check(true,"Independent source controllers and registered players are gone before later performance workloads");
+        });
+        host.await("actual client crowd sources are removed",()->crowd.clientSourcesGone());
     }
 }

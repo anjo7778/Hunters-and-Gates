@@ -1,5 +1,7 @@
 # Angel — implementation status
 
+Family-local native compatibility cases now freeze the forty-five historical native skill names across all fifteen assigned forms/support families. Each models an old family/learned-skill save before shared migration, retains both native slot pages and selection, and exercises actual entity NBT load plus the NeoForge death-clone event. Assertions distinguish preserved legacy signatures from new mastery or true Authority. These cases still require compilation and native execution; they do not establish completed transformations or full progression journeys.
+
 Owner: `forms-support`. Stable family ID: `angel`.
 
 Full-family acceptance: **pending**. Preserved registration, starter or component

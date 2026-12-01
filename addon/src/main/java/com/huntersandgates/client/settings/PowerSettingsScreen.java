@@ -70,6 +70,7 @@ public final class PowerSettingsScreen extends Screen {
     private String category = "";
     private String selectedFamily = "sans";
     private int visibleFamilies;
+    private double returnScroll = -1;
     private Button categoryButton, inspectorAccess, inspectorMastery, inspectorCap, inspectorNpc;
     private PowerPolicy oddsPolicy;
     private Map<String, Double> playerOdds = Map.of(), npcOdds = Map.of();
@@ -130,9 +131,10 @@ public final class PowerSettingsScreen extends Screen {
             rebuildWidgets();
         }, x, layout.filterY, filterWidth, 20));
         categoryButton = addRenderableWidget(new ChromeButton(category.isEmpty() ? "All categories" : wordsCategory(category),
-                this::cycleCategory, x + inner - filterWidth, layout.filterY, filterWidth, 20));
-        categoryButton.active = browsing();
-        categoryButton.setTooltip(Tooltip.create(Component.literal("Click to cycle categories. Search also matches category names.")));
+                this::pickCategory, x + inner - filterWidth, layout.filterY, filterWidth, 20));
+        ((ChromeButton) categoryButton).dropdown = true;
+        categoryButton.active = browsing() && !pending;
+        categoryButton.setTooltip(Tooltip.create(Component.literal("Choose a category. Search also matches category names.")));
         var search = new EditBox(font, x + filterWidth + 4, layout.filterY + 1,
                 Math.max(1, inner - 2 * filterWidth - 8), 18, Component.literal("Find family or category"));
         search.setMaxLength(80);
@@ -149,6 +151,7 @@ public final class PowerSettingsScreen extends Screen {
             inspectorAccess = addRenderableWidget(new ChromeButton("Access", this::editAccess, ix, y, w, 20));
             inspectorMastery = addRenderableWidget(new ChromeButton("Mastery", () -> editMastery(false), ix, y + 24, w, 20));
             inspectorCap = addRenderableWidget(new ChromeButton("Stage", () -> editMastery(true), ix, y + 48, w, 20));
+            for (Button b : List.of(inspectorAccess, inspectorMastery, inspectorCap)) ((ChromeButton) b).dropdown = true;
             inspectorNpc = addRenderableWidget(new ChromeButton("NPC opt-in", this::editNpc, ix, y + 72, w, 20));
         }
         int footerWidth = Math.min(530, width - 24), footerLeft = (width - footerWidth) / 2;
@@ -160,7 +163,9 @@ public final class PowerSettingsScreen extends Screen {
             else PowerSettingsClient.read(this);
         }, footerLeft + buttonWidth + 4, layout.footerY, buttonWidth, 20));
         addRenderableWidget(new ChromeButton("Done", this::onClose, footerLeft + (buttonWidth + 4) * 2, layout.footerY, buttonWidth, 20));
-        repopulate(); updateButtons();
+        repopulate();
+        if (returnScroll >= 0) { list.setScrollAmount(returnScroll); returnScroll = -1; }
+        updateButtons();
         if (!isCreationDraft() && !requested) { requested = true; PowerSettingsClient.read(this); }
     }
 
@@ -177,13 +182,115 @@ public final class PowerSettingsScreen extends Screen {
     private FamilyInfo selectedInfo() {
         return catalog.stream().filter(info -> info.id().equals(selectedFamily)).findFirst().orElse(null);
     }
-    private void cycleCategory() {
-        var choices = new ArrayList<String>();
-        choices.add("");
-        catalog.stream().map(FamilyInfo::category).distinct().sorted().forEach(choices::add);
-        category = choices.get((choices.indexOf(category) + 1) % choices.size());
-        categoryButton.setMessage(Component.literal(category.isEmpty() ? "All categories" : wordsCategory(category)));
-        list.setScrollAmount(0); repopulate();
+    private void pickCategory() {
+        if (!browsing() || pending) return;
+        var choices = new ArrayList<Choice>();
+        choices.add(new Choice("All categories", "", category.isEmpty(), () -> category = ""));
+        catalog.stream().map(FamilyInfo::category).distinct().sorted().forEach(value ->
+                choices.add(new Choice(wordsCategory(value), value, category.equals(value), () -> category = value)));
+        openChoices("Power category", categoryButton, choices, true);
+    }
+
+    private record Choice(String label, String keywords, boolean selected, Runnable action) {}
+
+    /**
+     * Choice menus own only the client-side draft. No packet is sent until the
+     * existing Apply action. A modal cannot open during an in-flight request.
+     */
+    private void openChoices(String heading, AbstractWidget anchor, List<Choice> choices, boolean resetScroll) {
+        if (pending || anchor == null || !anchor.active || choices.isEmpty()) return;
+        returnScroll = list == null || resetScroll ? 0 : list.getScrollAmount();
+        minecraft.setScreen(new ChoiceScreen(heading, anchor, choices));
+    }
+
+    private final class ChoiceScreen extends Screen {
+        private final String heading;
+        private final List<Choice> choices;
+        private final int anchorX, anchorY, anchorWidth, anchorHeight, originWidth, originHeight;
+        private String filter = "";
+        private int offset, x, y, panelWidth, panelHeight, perPage, count;
+        private final boolean searchable;
+
+        ChoiceScreen(String heading, AbstractWidget anchor, List<Choice> choices) {
+            super(Component.literal(heading));
+            this.heading = heading; this.choices = List.copyOf(choices);
+            anchorX = anchor.getX(); anchorY = anchor.getY();
+            anchorWidth = anchor.getWidth(); anchorHeight = anchor.getHeight();
+            originWidth = PowerSettingsScreen.this.width; originHeight = PowerSettingsScreen.this.height;
+            searchable = choices.size() > 12;
+        }
+
+        @Override protected void init() {
+            panelWidth = Math.min(width - 16, Math.max(184, anchorWidth));
+            int reserved = searchable ? 84 : 60;
+            perPage = Math.max(1, Math.min(12, (height - reserved - 16) / 21));
+            int rows = Math.min(perPage, choices.size());
+            panelHeight = reserved + rows * 21;
+            int below = anchorY + anchorHeight + 3;
+            x = Math.max(8, Math.min(width - panelWidth - 8, anchorX));
+            y = below + panelHeight <= height - 8 ? below : Math.max(8, anchorY - panelHeight - 3);
+            if (y + panelHeight > height - 8) y = Math.max(8, height - panelHeight - 8);
+            if (width != originWidth || height != originHeight) { x = (width - panelWidth) / 2; y = (height - panelHeight) / 2; }
+
+            if (searchable) {
+                EditBox search = new EditBox(font, x + 8, y + 24, panelWidth - 16, 18, Component.literal("Search choices"));
+                search.setMaxLength(80); search.setHint(Component.literal("Search choices")); search.setValue(filter);
+                search.setResponder(value -> { filter = value; offset = 0; rebuildWidgets(); });
+                addRenderableWidget(search);
+                setInitialFocus(search);
+                search.moveCursorToEnd(false);
+            }
+            String query = filter.trim().toLowerCase(Locale.ROOT);
+            List<Choice> matches = choices.stream().filter(choice -> query.isEmpty()
+                    || (choice.label() + " " + choice.keywords()).toLowerCase(Locale.ROOT).contains(query)).toList();
+            count = matches.size();
+            offset = Math.max(0, Math.min(offset, Math.max(0, (count - 1) / perPage) * perPage));
+            int top = y + (searchable ? 48 : 24);
+            for (int i = offset; i < Math.min(count, offset + perPage); i++) {
+                Choice choice = matches.get(i);
+                ChromeButton option = new ChromeButton(choice.label(), () -> {
+                    // No other settings screen action can mutate the draft while this modal is active.
+                    choice.action().run();
+                    onClose();
+                }, x + 8, top + (i - offset) * 21, panelWidth - 16, 19);
+                option.selected = choice.selected();
+                option.setTooltip(Tooltip.create(Component.literal(choice.label())));
+                addRenderableWidget(option);
+            }
+            int footer = y + panelHeight - 27;
+            int small = 29;
+            var previous = addRenderableWidget(new ChromeButton("<", () -> { offset -= perPage; rebuildWidgets(); },
+                    x + 8, footer, small, 19));
+            previous.active = offset > 0;
+            var nextPage = addRenderableWidget(new ChromeButton(">", () -> { offset += perPage; rebuildWidgets(); },
+                    x + 8 + small + 4, footer, small, 19));
+            nextPage.active = offset + perPage < count;
+            addRenderableWidget(new ChromeButton("Cancel", this::onClose, x + panelWidth - 65, footer, 57, 19));
+        }
+
+        @Override public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+            if (width == originWidth && height == originHeight)
+                PowerSettingsScreen.this.render(g, -10000, -10000, partialTick);
+            g.fill(0, 0, width, height, 0x66000000);
+            frame(g, x, y, panelWidth, panelHeight, 0xFF30445A, 0xFF131F30, BLUE, true);
+            line(g, heading, x + 9, y + 9, panelWidth - 18, TEXT);
+            if (count == 0) line(g, "No matching choices", x + 9, y + (searchable ? 52 : 28), panelWidth - 18, MUTED);
+            line(g, count == 0 ? "0" : (offset + 1) + "–" + Math.min(offset + perPage, count) + "/" + count,
+                    x + 76, y + panelHeight - 22, panelWidth - 145, MUTED);
+            super.render(g, mouseX, mouseY, partialTick);
+        }
+
+        @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
+            if (mouseX < x || mouseX >= x + panelWidth || mouseY < y || mouseY >= y + panelHeight) {
+                onClose(); return true;
+            }
+            return super.mouseClicked(mouseX, mouseY, button);
+        }
+        @Override public boolean mouseScrolled(double mouseX, double mouseY, double deltaX, double deltaY) {
+            if (deltaY != 0) { offset += deltaY > 0 ? -perPage : perPage; rebuildWidgets(); return true; }
+            return false;
+        }
+        @Override public void onClose() { minecraft.setScreen(PowerSettingsScreen.this); }
     }
 
     void waiting(long id, String text) {
@@ -242,6 +349,7 @@ public final class PowerSettingsScreen extends Screen {
         if (apply != null) apply.active = editable() && !conflict && !draft.equals(baseline);
         if (reload != null) reload.active = !pending && (isCreationDraft() ? draft != null && !draft.equals(baseline) : true);
         if (countries != null) countries.active = !pending;
+        if (categoryButton != null) categoryButton.active = browsing() && !pending;
         updateInspector();
     }
 
@@ -356,10 +464,10 @@ public final class PowerSettingsScreen extends Screen {
         MasteryRule override = rule.npcMastery(), effective = draft.npcMasteryFor(info.id());
         inspectorAccess.setMessage(Component.literal("Access: " + availability(rule.availability())));
         inspectorAccess.active = edit;
-        inspectorAccess.setTooltip(Tooltip.create(Component.literal("Cycle access. Existing holders keep their powers.")));
+        inspectorAccess.setTooltip(Tooltip.create(Component.literal("Choose access. Existing holders keep their powers.")));
         inspectorMastery.setMessage(Component.literal("Mastery: " + (override == null ? "World default" : words(override.mode()))));
         inspectorMastery.active = npc;
-        inspectorMastery.setTooltip(Tooltip.create(Component.literal("Cycle this family's NPC mastery override.")));
+        inspectorMastery.setTooltip(Tooltip.create(Component.literal("Choose this family's NPC mastery override.")));
         inspectorCap.setMessage(Component.literal(effective.mode() == MasteryMode.RESTRICTED ? "Stage: " + effective.cap().displayName()
                 : effective.mode() == MasteryMode.BALANCED ? "Native aptitude" : "All earned stages"));
         inspectorCap.active = npc && override != null && override.mode() == MasteryMode.RESTRICTED;
@@ -378,27 +486,59 @@ public final class PowerSettingsScreen extends Screen {
     }
 
     private void editAccess() {
-        FamilyInfo info = editableSelected(); if (info == null) return;
+        FamilyInfo info = editableSelected();
+        if (info != null) pickAvailability(info, inspectorAccess);
+    }
+
+    private void pickAvailability(FamilyInfo info, AbstractWidget anchor) {
         FamilyRule old = draft.family(info.id());
-        Availability value = next(old.availability(), Availability.values());
-        family(info.id(), new FamilyRule(value, old.rarity(), old.playerWeight(), old.npcWeight(), old.npcOptIn(),
-                value == Availability.UNIQUE && old.reservePlayer(), old.npcMastery()));
-        repopulate();
+        var choices = new ArrayList<Choice>();
+        for (Availability value : Availability.values()) choices.add(new Choice(availability(value), "", old.availability() == value, () -> {
+            FamilyRule current = draft.family(info.id());
+            family(info.id(), new FamilyRule(value, current.rarity(), current.playerWeight(), current.npcWeight(), current.npcOptIn(),
+                    value == Availability.UNIQUE && current.reservePlayer(), current.npcMastery()));
+        }));
+        openChoices(info.name() + " • Availability", anchor, choices, false);
     }
 
     private void editMastery(boolean cap) {
-        FamilyInfo info = editableSelected(); if (info == null || !info.npcUse()) return;
-        FamilyRule old = draft.family(info.id());
-        MasteryRule rule = old.npcMastery(), value;
+        FamilyInfo info = editableSelected();
+        if (info != null && info.npcUse()) pickMastery(info, cap ? inspectorCap : inspectorMastery, cap);
+    }
+
+    private void setMastery(FamilyInfo info, MasteryRule value) {
+        if (info == null) draft = new PowerPolicy(draft.families(), draft.playerPools(), draft.npcPools(), value, draft.playerStart());
+        else {
+            FamilyRule old = draft.family(info.id());
+            family(info.id(), new FamilyRule(old.availability(), old.rarity(), old.playerWeight(), old.npcWeight(),
+                    old.npcOptIn(), old.reservePlayer(), value));
+        }
+    }
+
+    private void pickMastery(FamilyInfo info, AbstractWidget anchor, boolean cap) {
+        MasteryRule current = info == null ? draft.npcMastery() : draft.family(info.id()).npcMastery();
+        var choices = new ArrayList<Choice>();
         if (cap) {
-            if (rule == null || rule.mode() != MasteryMode.RESTRICTED) return;
-            var caps = Arrays.stream(PowerMastery.values()).filter(stage -> stage != PowerMastery.TRANSCENDENT).toArray(PowerMastery[]::new);
-            value = new MasteryRule(rule.mode(), next(rule.cap(), caps));
-        } else if (rule == null) value = new MasteryRule(MasteryMode.RESTRICTED, PowerMastery.MASTER);
-        else if (rule.mode() == MasteryMode.UNRESTRICTED) value = null;
-        else value = new MasteryRule(next(rule.mode(), MasteryMode.values()), PowerMastery.MASTER);
-        family(info.id(), new FamilyRule(old.availability(), old.rarity(), old.playerWeight(), old.npcWeight(),
-                old.npcOptIn(), old.reservePlayer(), value)); repopulate();
+            if (current == null || current.mode() != MasteryMode.RESTRICTED) return;
+            for (PowerMastery stage : PowerMastery.values()) if (stage != PowerMastery.TRANSCENDENT)
+                choices.add(new Choice(stage.displayName(), "", stage == current.cap(), () -> setMastery(info, new MasteryRule(MasteryMode.RESTRICTED, stage))));
+        } else {
+            if (info != null) choices.add(new Choice("World default", "", current == null, () -> setMastery(info, null)));
+            for (MasteryMode mode : MasteryMode.values()) choices.add(new Choice(words(mode), "", current != null && current.mode() == mode,
+                    () -> setMastery(info, new MasteryRule(mode, current == null ? PowerMastery.MASTER : current.cap()))));
+        }
+        openChoices((info == null ? "World" : info.name()) + (cap ? " • Stage limit" : " • NPC mastery"), anchor, choices, false);
+    }
+
+    private void pickRarity(FamilyInfo info, AbstractWidget anchor) {
+        FamilyRule old = draft.family(info.id());
+        var choices = new ArrayList<Choice>();
+        for (Rarity rarity : Rarity.values()) choices.add(new Choice(words(rarity), "", old.rarity() == rarity, () -> {
+            FamilyRule current = draft.family(info.id());
+            family(info.id(), new FamilyRule(current.availability(), rarity, current.playerWeight(), current.npcWeight(),
+                    current.npcOptIn(), current.reservePlayer(), current.npcMastery()));
+        }));
+        openChoices(info.name() + " • Rarity", anchor, choices, false);
     }
 
     private void editNpc() {
@@ -502,7 +642,7 @@ public final class PowerSettingsScreen extends Screen {
 
     /** Native input, focus and narration retained; only paint changes. */
     private final class ChromeButton extends Button {
-        boolean selected, navigation, titleButton;
+        boolean selected, navigation, titleButton, dropdown;
         ChromeButton(String label, Runnable action, int x, int y, int w, int h) {
             super(x, y, w, h, Component.literal(label), button -> action.run(), DEFAULT_NARRATION);
         }
@@ -522,8 +662,11 @@ public final class PowerSettingsScreen extends Screen {
                 for (int i = 0; i < n; i++) g.drawString(font, lines.get(i), x + (w - font.width(lines.get(i))) / 2,
                         y0 + 10 * i, color, false);
             } else {
-                String label = clipped(getMessage().getString(), Math.max(1, w - 8));
-                g.drawString(font, label, x + (w - font.width(label)) / 2, y + (h - 8) / 2, color, false);
+                String label = clipped(getMessage().getString(), Math.max(1, w - (dropdown ? 19 : 8)));
+                int textX = dropdown ? x + 5 : x + (w - font.width(label)) / 2;
+                g.drawString(font, label, textX, y + (h - 8) / 2, color, false);
+                if (dropdown && w >= 25) for (int i = 0; i < 4; i++)
+                    g.fill(x + w - 12 + i, y + h / 2 - 1 + i, x + w - 5 - i, y + h / 2 + i, color);
             }
         }
     }
@@ -633,6 +776,14 @@ public final class PowerSettingsScreen extends Screen {
             widgets.add(button);
             return button;
         }
+        Button dropdown(String text, String hint, Consumer<AbstractWidget> action, boolean active) {
+            ChromeButton[] self = new ChromeButton[1];
+            self[0] = new ChromeButton(text, () -> { choose(); action.accept(self[0]); }, 0, 0, 100, 20);
+            self[0].dropdown = true; self[0].active = active;
+            self[0].setTooltip(Tooltip.create(Component.literal(name + ": " + hint)));
+            widgets.add(self[0]);
+            return self[0];
+        }
         EditBox number(String label, int value, IntConsumer change, boolean active) {
             var field = new EditBox(font, 0, 0, 100, 20, Component.literal(name + " " + label));
             field.setMaxLength(6);
@@ -689,13 +840,7 @@ public final class PowerSettingsScreen extends Screen {
             FamilyRule rule = draft.family(info.id());
             boolean edit = editable() && info.implemented();
             if (page == Page.AVAILABILITY) {
-                button(availability(rule.availability()), "Who may acquire this family", () -> {
-                    FamilyRule old = draft.family(info.id());
-                    Availability value = next(old.availability(), Availability.values());
-                    family(info.id(), new FamilyRule(value, old.rarity(), old.playerWeight(), old.npcWeight(), old.npcOptIn(),
-                            value == Availability.UNIQUE && old.reservePlayer(), old.npcMastery()));
-                    repopulate();
-                }, edit);
+                dropdown(availability(rule.availability()), "Who may acquire this family", anchor -> pickAvailability(info, anchor), edit);
                 button(rule.reservePlayer() ? "Reserved for owner" : "Reserve for owner", "Reserve an unclaimed unique family for the world owner", () -> {
                     FamilyRule old = draft.family(info.id());
                     family(info.id(), new FamilyRule(old.availability(), old.rarity(), old.playerWeight(), old.npcWeight(),
@@ -708,11 +853,7 @@ public final class PowerSettingsScreen extends Screen {
                             !old.npcOptIn(), old.reservePlayer(), old.npcMastery())); repopulate();
                 }, edit && restricted && info.npcUse() && rule.availability() != Availability.DISABLED && rule.availability() != Availability.PLAYER_EXCLUSIVE);
             } else {
-                button(words(rule.rarity()), "Rarity pool; this never caps strength", () -> {
-                    FamilyRule old = draft.family(info.id());
-                    family(info.id(), new FamilyRule(old.availability(), next(old.rarity(), Rarity.values()), old.playerWeight(), old.npcWeight(),
-                            old.npcOptIn(), old.reservePlayer(), old.npcMastery())); repopulate();
-                }, edit);
+                dropdown(words(rule.rarity()), "Rarity pool; this never caps strength", anchor -> pickRarity(info, anchor), edit);
                 number("player weight", rule.playerWeight(), value -> {
                     FamilyRule old = draft.family(info.id()); family(info.id(), new FamilyRule(old.availability(), old.rarity(), value,
                             old.npcWeight(), old.npcOptIn(), old.reservePlayer(), old.npcMastery()));
@@ -750,23 +891,40 @@ public final class PowerSettingsScreen extends Screen {
         StartRow() {
             super("World owner's first awakening");
             var choice = draft.playerStart();
-            button(switch (choice.mode()) { case RANDOM -> "Random family"; case RARITY -> "Choose rarity"; case FAMILY -> "Choose family"; },
-                    "Only the owner's first assignment; existing family is preserved", () -> {
-                StartMode next = next(draft.playerStart().mode(), StartMode.values());
-                String family = next == StartMode.FAMILY ? startFamilies().stream().findFirst().map(FamilyInfo::id).orElse("") : "";
-                if (next == StartMode.FAMILY && family.isEmpty()) return;
-                start(new PlayerStart(next, draft.playerStart().rarity(), family));
+            dropdown(startLabel(choice.mode()), "Only the owner's first assignment; existing family is preserved", anchor -> {
+                var options = new ArrayList<Choice>();
+                for (StartMode mode : StartMode.values()) {
+                    String family = mode == StartMode.FAMILY ? startFamilies().stream().findFirst().map(FamilyInfo::id).orElse("") : "";
+                    if (mode == StartMode.FAMILY && family.isEmpty()) continue;
+                    options.add(new Choice(startLabel(mode), "", choice.mode() == mode, () -> {
+                        if (mode == choice.mode()) return;
+                        draft = new PowerPolicy(draft.families(), draft.playerPools(), draft.npcPools(), draft.npcMastery(),
+                                new PlayerStart(mode, choice.rarity(), family));
+                    }));
+                }
+                openChoices("First awakening", anchor, options, false);
             }, editable());
             String value = choice.mode() == StartMode.FAMILY ? catalog.stream().filter(info -> info.id().equals(choice.familyId())).findFirst().map(FamilyInfo::name).orElse(choice.familyId())
                     : choice.mode() == StartMode.RARITY ? words(choice.rarity()) : "Uses player odds";
-            button(value, "Availability and unique ownership still apply", () -> {
+            dropdown(value, "Availability and unique ownership still apply", anchor -> {
                 var current = draft.playerStart();
-                if (current.mode() == StartMode.RARITY) start(new PlayerStart(current.mode(), next(current.rarity(), Rarity.values()), ""));
-                else if (current.mode() == StartMode.FAMILY) {
-                    var ids = startFamilies().stream().map(FamilyInfo::id).toArray(String[]::new);
-                    if (ids.length > 0) start(new PlayerStart(current.mode(), current.rarity(), next(current.familyId(), ids)));
+                var options = new ArrayList<Choice>();
+                if (current.mode() == StartMode.RARITY) {
+                    for (Rarity rarity : Rarity.values()) options.add(new Choice(words(rarity), "", current.rarity() == rarity,
+                            () -> setStartChoice(new PlayerStart(current.mode(), rarity, ""))));
+                } else if (current.mode() == StartMode.FAMILY) {
+                    startFamilies().stream().sorted(java.util.Comparator.comparing(FamilyInfo::name)).forEach(info ->
+                            options.add(new Choice(info.name(), info.id() + " " + info.category(), current.familyId().equals(info.id()),
+                                    () -> setStartChoice(new PlayerStart(current.mode(), current.rarity(), info.id())))));
                 }
+                openChoices(current.mode() == StartMode.FAMILY ? "Choose starting power" : "Choose starting rarity", anchor, options, false);
             }, editable() && choice.mode() != StartMode.RANDOM);
+        }
+        private String startLabel(StartMode mode) {
+            return switch (mode) { case RANDOM -> "Random family"; case RARITY -> "Choose rarity"; case FAMILY -> "Choose family"; };
+        }
+        private void setStartChoice(PlayerStart value) {
+            draft = new PowerPolicy(draft.families(), draft.playerPools(), draft.npcPools(), draft.npcMastery(), value);
         }
         private List<FamilyInfo> startFamilies() { return catalog.stream().filter(info -> info.implemented() && info.playerUse()).toList(); }
         @Override String detail() {
@@ -782,30 +940,13 @@ public final class PowerSettingsScreen extends Screen {
             super(info == null ? "World NPC mastery rule" : info.name() + (info.implemented() ? "" : " — Planned"), info); this.info = info;
             MasteryRule rule = current();
             boolean edit = editable() && (info == null || info.implemented() && info.npcUse());
-            button(rule == null ? "World default" : words(rule.mode()), "Controls effective ability stage, not hunter rank", () -> {
-                MasteryRule old = current();
-                MasteryRule value;
-                if (old == null) value = new MasteryRule(MasteryMode.RESTRICTED, PowerMastery.MASTER);
-                else if (old.mode() == MasteryMode.UNRESTRICTED && info != null) value = null;
-                else value = new MasteryRule(next(old.mode(), MasteryMode.values()), PowerMastery.MASTER);
-                change(value); repopulate();
-            }, edit);
-            button(rule == null ? "Inherits world rule" : rule.mode() == MasteryMode.RESTRICTED ? "Cap: " + rule.cap().displayName()
-                    : rule.mode() == MasteryMode.BALANCED ? "Native aptitude" : "All earned stages", "Restricted mode may cap Beginner through Master", () -> {
-                MasteryRule old = current();
-                var caps = Arrays.stream(PowerMastery.values()).filter(stage -> stage != PowerMastery.TRANSCENDENT).toArray(PowerMastery[]::new);
-                change(new MasteryRule(old.mode(), next(old.cap(), caps))); repopulate();
-            }, edit && rule != null && rule.mode() == MasteryMode.RESTRICTED);
+            dropdown(rule == null ? "World default" : words(rule.mode()), "Controls effective ability stage, not hunter rank",
+                    anchor -> pickMastery(info, anchor, false), edit);
+            dropdown(rule == null ? "Inherits world rule" : rule.mode() == MasteryMode.RESTRICTED ? "Cap: " + rule.cap().displayName()
+                    : rule.mode() == MasteryMode.BALANCED ? "Native aptitude" : "All earned stages", "Restricted mode may cap Beginner through Master",
+                    anchor -> pickMastery(info, anchor, true), edit && rule != null && rule.mode() == MasteryMode.RESTRICTED);
         }
         private MasteryRule current() { return info == null ? draft.npcMastery() : draft.family(info.id()).npcMastery(); }
-        private void change(MasteryRule mastery) {
-            if (info == null) draft = new PowerPolicy(draft.families(), draft.playerPools(), draft.npcPools(), mastery, draft.playerStart());
-            else {
-                FamilyRule old = draft.family(info.id());
-                family(info.id(), new FamilyRule(old.availability(), old.rarity(), old.playerWeight(), old.npcWeight(), old.npcOptIn(), old.reservePlayer(), mastery));
-            }
-            updateButtons();
-        }
         @Override String detail() {
             if (info != null && !info.implemented()) return "Planned family — no NPC ability kit to configure yet.";
             if (info != null && !info.npcUse()) return "NPC use is not implemented for this family.";

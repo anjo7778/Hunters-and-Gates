@@ -133,7 +133,9 @@ def verify(evidence=EVIDENCE, expected=None):
         "native squad corpse removal synchronizes before loot capture",
         "view actual native enemy loot after squad defeat", "npc_squad_loot screenshot saved",
         "extended registered nameplates and native skins synchronize", "observe synchronized public native nameplates",
-        "request authorized native guild roster payload", "native guild roster receives four registered ranks",
+        "open authorized native guild roster through tablet app", "native guild roster receives four registered ranks",
+        "tablet receives authenticated home records", "refresh tablet home through native control",
+        "tablet refresh receives authenticated home records",
         "national rankings observe registered native identities", "registered native rank and skin survive actual reconnect",
         "phase native movement crosses solid wall", "phase restores native collision and gravity", "phase client collision restores",
     }
@@ -296,6 +298,8 @@ def verify_civic_layouts(screenshots):
         frame = screenshots[name]
         if (frame.get("screen") != "huntersgates_tablet" or frame.get("page") != "HOME"
                 or frame.get("desktop_apps") is not desktop or frame.get("framed_app_grid") is not True
+                or frame.get("home_records_loaded") is not True
+                or type(frame.get("public_report_count")) is not int or not 0 <= frame["public_report_count"] <= 3
                 or frame.get("construct_kind") != -2):
             raise ValueError("Missing authentic redesigned tablet home: " + name)
 

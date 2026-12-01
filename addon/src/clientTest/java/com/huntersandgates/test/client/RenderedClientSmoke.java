@@ -468,6 +468,9 @@ public final class RenderedClientSmoke {
             screenshot("native_registered_nameplates", -1);
             serverAction("open actual native tablet for public roster", NativePresentationClientProbe::openTablet);
             waitFor("actual native tablet opens redesigned home", () -> mc.screen instanceof HunterTabletScreen tablet && tablet.hasFramedAppGrid());
+            waitFor("tablet receives authenticated home records", () -> mc.screen instanceof HunterTabletScreen tablet && tablet.hasLiveHomeRecords());
+            action("refresh tablet home through native control", () -> clickWidget("Refresh home"));
+            waitFor("tablet refresh receives authenticated home records", () -> mc.screen instanceof HunterTabletScreen tablet && tablet.hasLiveHomeRecords());
             screenCapture("hunter_tablet_home");
             action("resize tablet to wide layout", () -> {
                 mc.options.guiScale().set(1); mc.resizeDisplay();
@@ -1692,6 +1695,8 @@ public final class RenderedClientSmoke {
                         capture.put("page", "HOME");
                         capture.put("desktop_apps", tablet.hasDesktopApps());
                         capture.put("framed_app_grid", tablet.hasFramedAppGrid());
+                        capture.put("home_records_loaded", tablet.hasLiveHomeRecords());
+                        capture.put("public_report_count", tablet.publicReportCount());
                         capture.put("gui_width", tablet.width);
                         capture.put("gui_height", tablet.height);
                     } else {

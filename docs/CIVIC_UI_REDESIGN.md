@@ -100,3 +100,33 @@ the earlier oversized grid. All other apps retain their prior authorized routes.
 The native roster is still the original implementation, not a rewritten roster.
 The shared icon artwork and panorama also improve Countries and Society.
 Exact-source testing and visual review remain required before publication.
+
+## Revision 4 — authenticated tablet home and corrected evidence contract
+
+Revision 3's PR integration `0a2124272cbef2dc4ab0b643df02863d0daee981`
+built and passed native tests, packaging and compatibility. Its actual Minecraft
+client result recorded 2,194 successful checks and 280 screenshots, including
+the direct guild-roster app and receipt of all four registered ranks. The
+[rendered job](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46695518530)
+nevertheless failed its evidence validator: the verifier still required the
+old "request authorized native guild roster payload" action name after that
+action was replaced with the real app click. This was a validator mismatch, not
+a passing release gate. The current verifier requires the actual replacement
+action and still requires the independent authorized-roster receipt check.
+
+The new home refreshes through the existing authenticated country and Society
+News read packets, sharing their normal monotonic client request counters and
+server budgets. Replies are accepted only by the matching current screen and
+request; returning from a child screen requests fresh records, while resizing
+does not resend. The identity card displays the recorded nationality, residence
+and city, and the report panel shows up to three actual public event reports
+from the current News page. Non-news rows and private service actions are not
+presented as notifications. A filtered or empty first page is labeled accurately;
+the News app retains access to the full native page. Timeout/unavailable states
+and manual refresh are explicit. No notification, country, rank or account
+information is fabricated, and no save schema or authority rules changed.
+
+Fresh unit, native and rendered evidence remains required. The revised client
+fixture waits for both server responses, exercises Refresh home, and records
+the loaded home and bounded report count in both captured tablet layouts.
+The native Hub subpages remain the original UI.

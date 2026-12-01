@@ -63,7 +63,9 @@ class ClientEvidenceTests(unittest.TestCase):
                 "native squad corpse removal synchronizes before loot capture",
                 "view actual native enemy loot after squad defeat", "npc_squad_loot screenshot saved",
                 "extended registered nameplates and native skins synchronize", "observe synchronized public native nameplates",
-                "request authorized native guild roster payload", "native guild roster receives four registered ranks",
+                "open authorized native guild roster through tablet app", "native guild roster receives four registered ranks",
+                "tablet receives authenticated home records", "refresh tablet home through native control",
+                "tablet refresh receives authenticated home records",
                 "national rankings observe registered native identities", "registered native rank and skin survive actual reconnect",
                 "phase native movement crosses solid wall", "phase restores native collision and gravity", "phase client collision restores"],
             "world_settings": {"creation_handoff": True, "owner_authorized": True, "planned_locked": True,
@@ -170,6 +172,7 @@ class ClientEvidenceTests(unittest.TestCase):
         for name, desktop in (("hunter_tablet_home", False), ("hunter_tablet_home_wide", True)):
             self.result["screenshots"][name].update({"screen": "huntersgates_tablet", "page": "HOME",
                 "construct_kind": -2, "desktop_apps": desktop, "framed_app_grid": True,
+                "home_records_loaded": True, "public_report_count": 0,
                 "gui_width": 960 if desktop else 480, "gui_height": 540 if desktop else 270})
         self.result["screenshots"]["npc_squad_beam"].update({"actor": "managed_native_npc",
             "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 16,

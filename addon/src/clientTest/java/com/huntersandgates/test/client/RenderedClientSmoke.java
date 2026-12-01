@@ -159,6 +159,8 @@ public final class RenderedClientSmoke {
     private final Map<String, Object> screenshots = new LinkedHashMap<>();
     private final List<Consumer<RenderLevelStageEvent>> familyFrameObservers=new ArrayList<>();
     private final Map<String,Set<String>> familyProbeChecks=new LinkedHashMap<>();
+    private record ArmedFamilyFrame(String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details){}
+    private final Map<String,ArmedFamilyFrame> armedFamilyFrames=new LinkedHashMap<>();
     private final Set<Integer> renderKinds = new HashSet<>();
     private final Path output;
     private Step current;
@@ -568,10 +570,16 @@ public final class RenderedClientSmoke {
             serverAwait("national rankings observe registered native identities", NativePresentationClientProbe::observeCountryRankings);
             registeredCountryPlan();
             serverFixture("prepare managed native NPC combat fixture", NativeSocietyClientProbe::prepareCombat);
+            action("arm actual native hunter caster motion",()->armedFamilyFrames.put("probe_gaster_blaster_native_hunter_cast",new ArmedFamilyFrame("gaster_blaster",()->{
+                var id=NativeSocietyClientProbe.casterEntityId();var draw=id==null?null:com.huntersandgates.families.sans.client.SansCastClient.lastDraw(id).orElse(null);
+                return draw!=null&&draw.source().equals("gaster_blaster")&&draw.renderer().equals("native_humanoid")
+                        &&draw.frame()==com.huntersandgates.families.sans.client.SansCastClient.frame()&&Math.abs(draw.armX())>.1&&draw.otherPartsUntouched();
+            },()->com.huntersandgates.families.sans.clienttest.SansCastClientProbe.details(com.huntersandgates.families.sans.client.SansCastClient.lastDraw(NativeSocietyClientProbe.casterEntityId()).orElseThrow(),"managed_native_hunter"))));
             action("arm native NPC blaster framebuffer capture", () -> beginCapture("npc_gaster_blaster", PowerConstructEntity.BLASTER));
             serverAction("give native NPC its hostile target", NativeSocietyClientProbe::startCombat);
             serverAwait("native NPC casts through existing combat AI", NativeSocietyClientProbe::observeCast);
             waitFor("native NPC blaster rendered screenshot", () -> screenshots.containsKey("npc_gaster_blaster"));
+            waitFor("actual native NPC caster gesture screenshot",()->screenshots.containsKey("probe_gaster_blaster_native_hunter_cast"));
             serverAwait("native NPC beam damages target with native fatigue cost", NativeSocietyClientProbe::observeDamage);
             serverAction("native NPC growth saved with native profile", NativeSocietyClientProbe::beforeSave);
             serverFixture("prepare managed native Kinetic fixture", NativeKineticClientProbe::prepare);
@@ -1221,6 +1229,10 @@ public final class RenderedClientSmoke {
                 waitFor("family probe frame saved "+name,()->screenshots.containsKey(name));
             }
             @Override public void observeFrames(Consumer<RenderLevelStageEvent> observer){action("install family frame observation",()->familyFrameObservers.add(observer));}
+            @Override public void armFrameCapture(String name,String source,BooleanSupplier ready,java.util.function.Supplier<Map<String,Object>> details){
+                if(!source.equals(skill.id())||!name.startsWith("probe_"+skill.id()+"_"))throw new IllegalArgumentException("Short frame capture must belong to its family ability");
+                action("arm actual short family phase "+name,()->{check(armedFamilyFrames.size()<4,"Too many simultaneous family frame captures");armedFamilyFrames.put(name,new ArmedFamilyFrame(source,ready,details));});
+            }
             @Override public void check(boolean condition,String message){
                 RenderedClientSmoke.this.check(condition,message);
                 var checks=familyProbeChecks.computeIfAbsent(skill.id(),key->new java.util.LinkedHashSet<>());
@@ -2365,6 +2377,7 @@ public final class RenderedClientSmoke {
 
     private void frameRendered(RenderFrameEvent.Post event) {
         renderedFrames++;
+        try{captureArmedFamilyFrames();}catch(Throwable error){fail(error);return;}
         boolean guiCapture=captureKind==-2;
         if (finished || captureName == null || !guiCapture&&mc.level==null || mc.getOverlay()!=null || (guiCapture?renderedFrames:worldFrames) < captureAfterFrames) return;
         boolean appearanceCapture = captureName.equals("appearance_studio");
@@ -2379,6 +2392,9 @@ public final class RenderedClientSmoke {
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
         if (captureKind >= 0 && !captureViewApplied) return;
         if(captureSource!=null&&!FamilyRenderAudit.inFrame(captureSource))return;
+        if(captureSource!=null&&captureKind==PowerConstructEntity.SPELL_BEAM&&captureName.startsWith("family_")
+                &&PowerCatalog.get().abilities().get(captureSource).steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BEAM&&s.integer("node_count",0)==0)
+                &&!FamilyRenderAudit.inFrame(captureSource,"beam_firing"))return;
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream()
                 .anyMatch(s->s.type()==PowerCatalog.Operator.CONTROL&&Set.of("blue_soul","soul_slam","gravity_reverse","soul_lock","karma").contains(s.text("mode","")))
                 &&!FamilyRenderAudit.inFrame(captureSource,"mechanical_soul_state"))return;
@@ -2760,6 +2776,25 @@ public final class RenderedClientSmoke {
         if (cameraBeforeLootCapture != null) {
             mc.options.setCameraType(cameraBeforeLootCapture);
             cameraBeforeLootCapture = null;
+        }
+    }
+
+    private void captureArmedFamilyFrames()throws Exception{
+        if(finished||mc.level==null||mc.player==null||mc.screen!=null||mc.getOverlay()!=null)return;
+        for(var entry:List.copyOf(armedFamilyFrames.entrySet())){
+            var request=entry.getValue();if(!request.ready().getAsBoolean())continue;
+            Files.createDirectories(output);String name=entry.getKey();
+            try(NativeImage image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
+                var colors=new HashSet<Integer>();for(int y=0;y<image.getHeight();y+=11)for(int x=0;x<image.getWidth();x+=11)colors.add(image.getPixelRGBA(x,y));
+                check(image.getWidth()>=640&&image.getHeight()>=360&&colors.size()>32,"Short production phase framebuffer is blank or too small");
+                image.writeToFile(output.resolve(name+".png"));var capture=new LinkedHashMap<String,Object>();
+                capture.put("filename",name+".png");capture.put("width",image.getWidth());capture.put("height",image.getHeight());capture.put("sampled_colors",colors.size());
+                capture.put("world_frame",worldFrames);capture.put("source_ability",request.source());capture.put("construct_kind",-1);capture.put("construct_age",0);
+                capture.put("viewpoint","test-only native third-person viewport; actual production caster model");
+                capture.put("sha256",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name+".png")))));
+                var details=request.details().get();check(details!=null&&details.size()<=16,"Unbounded short-phase metadata");capture.put("family_phase",Map.copyOf(details));
+                screenshots.put(name,Map.copyOf(capture));armedFamilyFrames.remove(name);
+            }
         }
     }
 

@@ -10,6 +10,13 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 public interface FamilyModule {
     String familyId();
     void register(Registrar registrar);
+    /** Family-local native/network listener registration during the common mod bootstrap. */
+    default void bootstrap(net.neoforged.bus.api.IEventBus modBus) {}
+    /** Optional cosmetics after a useful canonical execution, before native resource commit.
+     * Never change damage, progression, native resources or action commitments here. */
+    default void afterExecution(net.minecraft.world.entity.LivingEntity actor,PowerCatalog.Ability ability) {}
+    /** Revoke only this module's temporary cosmetic cues. */
+    default void clearFeedback(net.minecraft.world.entity.LivingEntity actor) {}
 
     interface Registrar {
         void handler(String localId,Handler handler);

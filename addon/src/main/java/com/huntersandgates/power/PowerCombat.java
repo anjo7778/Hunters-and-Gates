@@ -427,6 +427,7 @@ public final class PowerCombat {
 
     /** Invalidate a non-player cast session and promptly remove its temporary combat effects. */
     public static void clear(LivingEntity actor) {
+        com.huntersandgates.platform.extensions.FamilyModules.clearFeedback(actor);
         com.huntersandgates.platform.extensions.FamilyConstructs.clear(actor);
         com.huntersandgates.entity.PowerFormationEntity.clearDefenses(actor);
         com.huntersandgates.families.fire.PowerFieldEntity.clear(actor);

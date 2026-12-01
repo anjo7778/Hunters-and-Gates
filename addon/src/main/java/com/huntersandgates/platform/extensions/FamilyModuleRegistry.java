@@ -21,12 +21,14 @@ public final class FamilyModuleRegistry {
         DeferredHolder<EntityType<?>,?> register(String family,String local,EntityType.EntityFactory<?> factory,float width,float height);
     }
     private final Map<String,Entry> handlers;
-    private FamilyModuleRegistry(Map<String,Entry> handlers){this.handlers=Collections.unmodifiableMap(new TreeMap<>(handlers));}
+    private final Map<String,FamilyModule> modules;
+    private FamilyModuleRegistry(Map<String,Entry> handlers,Map<String,FamilyModule> modules){this.handlers=Collections.unmodifiableMap(new TreeMap<>(handlers));this.modules=Collections.unmodifiableMap(new TreeMap<>(modules));}
     public static FamilyModuleRegistry create(Collection<? extends FamilyModule> modules,ControllerRegistration entities){
-        var handlers=new TreeMap<String,Entry>();var families=new HashSet<String>();
+        var handlers=new TreeMap<String,Entry>();var families=new HashSet<String>();var providers=new TreeMap<String,FamilyModule>();
         for(var module:modules.stream().sorted(Comparator.comparing(FamilyModule::familyId)).toList()){
             String family=module.familyId();requireId(family);
             if(!families.add(family))throw new IllegalArgumentException("Duplicate family module: "+family);
+            providers.put(family,module);
             module.register(new FamilyModule.Registrar(){
                 @Override public void handler(String localId,FamilyModule.Handler handler){
                     requireId(localId);Objects.requireNonNull(handler);Objects.requireNonNull(handler.limits());
@@ -42,10 +44,12 @@ public final class FamilyModuleRegistry {
                 }
             });
         }
-        return new FamilyModuleRegistry(handlers);
+        return new FamilyModuleRegistry(handlers,providers);
     }
     public static FamilyModuleRegistry create(Collection<? extends FamilyModule> modules){return create(modules,(f,l,c,w,h)->{throw new IllegalStateException("Entity registration requires the common mod bootstrap");});}
     public Map<String,Entry> entries(){return handlers;}
+    public Optional<FamilyModule> module(String family){return Optional.ofNullable(modules.get(family));}
+    public Collection<FamilyModule> modules(){return modules.values();}
     public Optional<Entry> find(String family,PowerCatalog.Step step){
         var entry=handlers.get(step.text("handler",""));return entry!=null&&entry.family().equals(family)?Optional.of(entry):Optional.empty();
     }

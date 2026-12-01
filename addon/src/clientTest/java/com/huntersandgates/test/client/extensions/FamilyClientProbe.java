@@ -20,6 +20,8 @@ public interface FamilyClientProbe {
         void await(String name,BooleanSupplier condition);
         /** Native input, resource reset and known test fixture setup remain explicit named actions. */
         void capture(String name,String abilityId,int constructKind,int minimumAge);
+        /** Arm before native input to capture a short actual production-rendered phase. */
+        default void armFrameCapture(String name,String abilityId,BooleanSupplier ready,Supplier<java.util.Map<String,Object>> details){throw new UnsupportedOperationException("This host does not support short-phase captures");}
         /** Frame callbacks must observe real production-rendered geometry; no proxy drawing. */
         void observeFrames(Consumer<RenderLevelStageEvent> observer);
         void check(boolean condition,String message);

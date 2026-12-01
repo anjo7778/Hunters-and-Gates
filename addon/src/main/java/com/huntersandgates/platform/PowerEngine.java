@@ -117,6 +117,7 @@ public final class PowerEngine {
                 if(performed&&step.type()==PowerCatalog.Operator.DASH)pendingDash=true;
             }
             if(changed&&!LEGACY.contains(ability.id())&&!ability.family().equals("sans"))FamilySounds.cast(caster,ability.family());
+            if(changed)com.huntersandgates.platform.extensions.FamilyModules.afterExecution(caster,ability);
             return changed;
         }finally{if(previous==null)CURRENT.remove();else CURRENT.set(previous);}
     }

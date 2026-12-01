@@ -8,12 +8,13 @@ The terrain work does not activate the optional city runtime in the managed pack
 The separately released settings update and completed Hunter Society services are
 preserved when this development branch incorporates main.
 
-**Current verification:** the [Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md)
-documents successful strict seed-3/23 comparisons, seed-9 save/rejoin and complete
-original-anchor support on source `f850c51b658d1b273120e8f1888d1b00a6d98e7c`.
-The construction policy and physical evidence close the earlier city-order and
-foundation gaps. Historical results below retain their original failures and
-source-specific conclusions; they are not the current acceptance status.
+**Current verification:** shutdown acceptance is reopened. The
+[Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) preserves the historical
+strict seed-3/23, seed-9 save/rejoin and original-anchor support pass on source
+`f850c51b658d1b273120e8f1888d1b00a6d98e7c`, together with two later shutdown
+failures on unchanged implementation. Corrected cleanup/drain behavior must pass
+all original gates before closure. Historical results below retain their own
+source-specific conclusions.
 
 ## Placement policy
 

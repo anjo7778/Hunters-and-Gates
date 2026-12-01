@@ -14,7 +14,9 @@
     "CityConstructionVolumeMixin",
     "CityPlacedFeatureMixin",
     "CityFeatureWriteProtectionMixin",
-    "LostCitiesConfigAccessor"
+    "LostCitiesConfigAccessor",
+    "LostCitiesServerStoppingMixin",
+    "MinecraftServerCityCleanupMixin"
   ],
   "injectors": {
     "defaultRequire": 1

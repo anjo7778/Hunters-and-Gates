@@ -190,6 +190,28 @@ set: submitted callbacks can run inline on the submitting worker.
 Normal shutdown retains active coordinator status tickets until native batches
 finish. Held generation claims prevent ordinary autosave and unload from saving a
 partial batch. Completed domains release tickets, operations and chunk references.
+
+The pinned Lost Cities stopping listener normally clears planner caches before
+Minecraft drains active generation. For an actual published schema-3 server the
+adapter retains that complete original cleanup/reset callback until successful
+native `stopServer` return, after drain, save and level close. This avoids the
+observed native `City.class` / cache-reservation lock inversion. The exceptional
+`ServerStopped` finally path only discards a still-pending callback; it never
+performs unsafe cleanup. Original startup and legacy/no-plan timing are retained.
+
+While a coordinator session is draining, each native unload pass receives at
+most 512 true budget checks, still respecting any earlier native false result.
+This prevents shutdown's unlimited budget from starving the chunk main executor
+when an unload callback immediately reschedules against a completed save future
+with outstanding generation claims. Native callbacks, claims and queue contents
+are retained. At native `waitUntilNextTick` entry, after all chunk-source ticks
+and unload iterators have returned, the adapter polls each live draining session's
+actual chunk main executor up to 64 times. This guarantees a polling opportunity
+even if unloading consumed native shutdown's one-millisecond tick deadline; an
+expired deadline otherwise skips the ordinary server's chunk-source polls. No
+callbacks or claims are completed manually. The native finite initial excess-queue
+allowance remains intact. Ordinary ticks and levels without a live draining
+session retain their original supplier and polling behavior.
 Forced-unload cancellation uses a private marker to cancel pending native holder
 statuses without false FEATURES success or a fatal flag in the next integrated
 server. Other failures retain native fatal-error handling.
@@ -216,11 +238,11 @@ does not claim to repair an interrupted multi-file save.
 
 ## Validation
 
-The [Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) records the completed
-native and rendered verification of source
-`f850c51b658d1b273120e8f1888d1b00a6d98e7c`, including both strict independent-world
-seeds and real save/rejoin. The mechanisms below describe how those results are
-established and bounded.
+The [Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) records historical
+native and rendered verification of `f850c51b658d1b273120e8f1888d1b00a6d98e7c`
+and two later shutdown failures on unchanged implementation. Shutdown acceptance
+is reopened pending full validation of the corrections above. The mechanisms
+below describe how the original terrain/order results are established and bounded.
 
 Tests cover dependency closure, bounds, strict policy and legacy roundtrips,
 transformed native avoidance, real feature-write permissions, outside approaches,

@@ -9,12 +9,12 @@ Phase 3.16 (Advanced Hunter Society Simulation) is accepted future work, not imp
 [PHASE3_VERIFICATION.md](PHASE3_VERIFICATION.md) records the exact source, runtime
 evidence, artifact and active-pack compatibility. Further Phase 2.5 depth and Phase 4
 physical infrastructure retain their accepted scope.
-Phase 4.1's country-linked city foundation is implemented and verified as an
-optional, default-off development integration. Its exact-source acceptance covers
-native construction, original-terrain foundations, strict independent-world
-comparisons and real save/rejoin; later infrastructure retains the subphases below.
-The [acceptance record](PHASE4_CITY_ACCEPTANCE.md) binds that result to its tested
-source. It does not change the active pack's optional-mod selection.
+Phase 4.1's country-linked city foundation is implemented as an optional,
+default-off development integration. Shutdown acceptance is reopened after two
+failures in repeated final checks; corrections must pass the complete original
+native and rendered gates before closure. The [acceptance record](PHASE4_CITY_ACCEPTANCE.md)
+binds both historical successes and later failures to their tested sources.
+Later infrastructure retains the subphases below. The active pack is unchanged.
 A published addon tag does not itself change the installed pack pin.
 
 ## Project boundaries
@@ -345,7 +345,7 @@ no Folkhold binary, medieval population or copied source/assets are installed.
 Planned city footprints are contained and non-overlapping. The Phase 4.1
 adapter uses these saved footprints for optional new-world Lost Cities generation.
 Physical terrain and city construction have their own
-[verified acceptance](PHASE4_CITY_ACCEPTANCE.md); connected infrastructure retains
+[acceptance record](PHASE4_CITY_ACCEPTANCE.md), currently reopened for shutdown; connected infrastructure retains
 the later Phase 4 subphases. Country tests alone do not certify generated cities.
 
 ### Expanded Hunter careers, relationships and organizations — completed 0.5 scope
@@ -622,7 +622,7 @@ through the existing exact-source, native, rendered-client, compatibility
 and release gates; no roadmap entry alone counts as implementation.
 
 
-## 4. Living world and gates — city foundation verified; later subphases planned
+## 4. Living world and gates — city foundation validation; later subphases planned
 
 Modern cities, hunter registration, guilds, contracts, raids, rescue/extraction,
 gate breaks, emergency response and reconstruction. Use existing structures and
@@ -633,7 +633,7 @@ Keep native dungeon content and identify overlapping campaign/skill/guild system
 before integration. Death/injury, replacement hunters, recruitment and recovery
 must let society continue without making individual lives meaningless.
 
-### Phase 4.1 city foundation — verified development implementation
+### Phase 4.1 city foundation — shutdown validation reopened
 
 The optional adapter for pinned Lost Cities `1.21-8.4.8` connects native city
 generation to the existing country, capital and regional-site records. Its
@@ -650,7 +650,7 @@ streets inside eligible city chunks. Those local streets do not establish a
 connected road graph or transport service. The implementation and exact dependency
 boundary are described in [LOST_CITIES_ADAPTER.md](LOST_CITIES_ADAPTER.md).
 
-The completed implementation combines the [bounded initial terrain survey](CITY_TERRAIN_POLICY.md)
+The implementation combines the [bounded initial terrain survey](CITY_TERRAIN_POLICY.md)
 with the [coordinated native construction policy](CITY_GENERATION_POLICY.md).
 New opt-in worlds save schema 3: complete native structure decisions and original
 terrain anchors precede canonically ordered native FEATURES operations. Foundations
@@ -667,12 +667,16 @@ The evidence includes 227 Python tests, 203 Java unit tests, 392 city-enabled na
 tests, 366 native tests without Lost Cities, 242 tests without Hunter Society,
 the ordinary rendered client, and the active-pack compatibility check.
 
-Seed 9 passes real creation, city generation and save/close/rejoin, including actual
+In those historical runs, seed 9 passed real creation, city generation and save/close/rejoin, including actual
 original-ground water, complete floor-to-anchor checks and the unchanged outside
-sample. Seeds 3 and 23 each pass all 98 full-height block-ID hash/count/native-metadata
+sample. Seeds 3 and 23 each passed all 98 full-height block-ID hash/count/native-metadata
 comparisons across two independently created worlds with reversed request/discovery
 orders and exactly 196 explicit FULL requests. Complete selected city footprints
 and their one-chunk rims are physically audited without extra fixture requests.
+Repeated final runs on unchanged implementation later exposed a native cache-lock
+inversion during early cleanup and a native unload queue that did not yield.
+The corrected cleanup/drain behavior awaits the complete unchanged gates; the
+historical passing runs do not waive either failure.
 The [Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) contains exact sources,
 artifact digests, measured support/grade/water/structure results, screenshot review
 and reproduction commands. Earlier failures remain in the terrain policy's

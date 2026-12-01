@@ -1,12 +1,11 @@
 # Phase 4.1 city acceptance record
 
-**Status: accepted for the implemented Phase 4.1 country-city terrain,
-construction and saved-world policy at the source below.** On December 1, 2026,
-the original seed-9 save/rejoin gate and both strict seed-3/23 independent-world
-gates passed in the branch-head and PR workflows. Downloaded archives were
-checked against their published SHA-256 digests and independently validated with
-the matching source validators. No required seed, request manifest, block
-comparison or representative threshold was relaxed.
+**Status: shutdown acceptance reopened; the corrected implementation awaits
+complete native and rendered validation.** The earlier source below passed all
+original gates once, but repeated final checks found two real shutdown failures.
+Those failures supersede the earlier closure decision. No required seed, request
+manifest, block comparison, watchdog deadline or representative threshold is
+relaxed. Historical successful evidence remains attributable to its exact source.
 
 This record concerns optional development, not pack activation or a city release.
 The active `0.5.0-alpha.3` civic UI pack remains unchanged. Earlier failures remain
@@ -21,7 +20,50 @@ schema 3 and `canonical_native_city_v1`, while the saved terrain survey remains
 `21.1.259`, Java 21 and Lost Cities `1.21-8.4.8`, with the other dependencies and
 overrides verified from the tested repository's lock file.
 
-## Exact-source evidence ledger
+## Reopened shutdown gates
+
+Final documentation head `6f3c795f30bffc667a3f2e74a4423186fe95a596` and PR merge
+`8c4bfb2363bc0e649e1b42e33d07f65e4b7e7e9b` have identical tree
+`e515d0b4db6e2e5741a7d20f0bf4bf4c8f5bb9b3`. Their implementation and production
+JAR are unchanged from the earlier passing source. The [head run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46730902688)
+and [PR run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46730920446)
+retained the following failures:
+
+| Gate | Failure | Original artifact / archive SHA-256 |
+| --- | --- | --- |
+| PR seed 3 | Watchdog during forward-world save/close after all 98 requests; native cache-cleanup lock inversion | `15533209133` / `b373e189e9347db64bf5bb34de155962f665894648e44942d7566dc91ef37dc2` |
+| Head seed 9 | Watchdog during initial save/close, before rejoin; native unload queue did not yield | `15531624811` / `46be7a179903ab783430b0779de02e3bc0c8f6e427c295e2bc6a258f75c8dbbe` |
+| PR seed 9 | Same failing step and native unload-loop signature | `15534001399` / `1d6dd63fdb84e39c048c216f22be36e68a7693f34bccc16952b193fe279ce0b7` |
+
+The seed-3 dump proves a two-lock cycle: the server holds `City.class` while
+clearing a cache entry whose native generation thread holds a reservation and
+waits for `City.class`. The complete original Lost Cities stopping callback,
+including `Config.reset`, is therefore deferred for the actual schema-3 server
+until native `stopServer` returns successfully after drain, save and level close.
+`ServerStopped` alone cannot prove success because it also fires from `finally`
+after an exception; it only discards an unexecuted callback. Startup, legacy and
+no-plan timing stay native.
+
+The seed-9 dumps show a RUNNABLE server inside native `scheduleUnload` /
+`processUnloads`, with idle world-generation workers. Native source permits a
+completed save future with remaining generation references to immediately
+requeue indefinitely under shutdown's always-true budget, starving queued
+reference-release callbacks. The exact holder was not captured, so that
+mechanism is source-supported rather than observed object state. The correction
+bounds each unload pass only while this addon's city session is draining,
+retaining native callbacks and claims. After all native unload iterators return,
+a bounded native chunk-main poll at `waitUntilNextTick` entry gives queued work
+progress even when the native one-millisecond deadline already expired.
+Deterministic native regressions exercise both real cache reservations and real
+native holder/unload queues, including that expired-deadline boundary.
+
+Head seeds 3 and 23, PR seed 23, ordinary rendered clients, build and compatibility
+passed at this final source; they do not waive the failed shutdown gates. All
+metrics and success decisions in the remaining historical sections below belong
+to the earlier `f850` source until a new complete exact-source ledger supersedes
+them.
+
+## Historical exact-source evidence ledger — f850
 
 | Record | Value |
 | --- | --- |
@@ -345,7 +387,7 @@ waterfront showcase. Conservative sampled-water rejection, real native fluid/cav
 regressions and these final physical scans jointly close the implemented contract
 without changing either required independent-order seed.
 
-## Closure of earlier failures
+## Historical closure decision — superseded by the shutdown failures above
 
 Earlier seed-23 metadata/order mismatches and rendered shutdown failures remain
 failed evidence for their historical sources. The new policy resolves the

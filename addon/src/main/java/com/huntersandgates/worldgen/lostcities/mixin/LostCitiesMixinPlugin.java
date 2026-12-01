@@ -45,6 +45,10 @@ public final class LostCitiesMixinPlugin implements IMixinConfigPlugin {
                     "com.huntersandgates.worldgen.lostcities.mixin.CityFeatureWriteProtectionMixin".equals(mixinClassName);
             case "mcjty.lostcities.setup.Config" ->
                     "com.huntersandgates.worldgen.lostcities.mixin.LostCitiesConfigAccessor".equals(mixinClassName);
+            case "mcjty.lostcities.setup.ForgeEventHandlers" ->
+                    "com.huntersandgates.worldgen.lostcities.mixin.LostCitiesServerStoppingMixin".equals(mixinClassName);
+            case "net.minecraft.server.MinecraftServer" ->
+                    "com.huntersandgates.worldgen.lostcities.mixin.MinecraftServerCityCleanupMixin".equals(mixinClassName);
             default -> false;
         };
     }

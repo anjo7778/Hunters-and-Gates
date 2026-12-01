@@ -10,7 +10,9 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ChunkLevel;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ChunkResult;
@@ -47,6 +49,8 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 @EventBusSubscriber(modid = HuntersGates.ID)
 public final class CityGenerationCoordinator {
     private static final int ADMISSION_BATCH = 64;
+    private static final int SHUTDOWN_UNLOAD_PASS_BUDGET = 512;
+    private static final int SHUTDOWN_MAIN_TASK_BUDGET = 64;
     private static final int DIAGNOSTIC_DOMAINS = 8;
     private static final TicketType<String> TICKET = TicketType.create("huntersgates_city_generation", Comparator.<String>naturalOrder());
     private static final Map<ServerLevel, CityGenerationCoordinator> SESSIONS = new ConcurrentHashMap<>();
@@ -134,6 +138,47 @@ public final class CityGenerationCoordinator {
         coordinator.draining = true;
         for (HeldTicket ticket : coordinator.tickets.values()) coordinator.addNativeTicket(ticket);
         coordinator.publish();
+    }
+
+    /**
+     * Give native shutdown a chance to poll the chunk main executor between
+     * unload passes. Its otherwise-unlimited queue can immediately reschedule
+     * a holder with a completed save future but outstanding generation claims;
+     * their release is itself queued on that executor. Keep every native unload
+     * callback and claim intact, and let the next native drain iteration resume.
+     * Ordinary ticks and levels without our draining session keep their budget.
+     */
+    public static BooleanSupplier limitUnloadPass(ServerLevel level, BooleanSupplier nativeBudget) {
+        CityGenerationCoordinator coordinator = SESSIONS.get(level);
+        if (coordinator == null || !coordinator.draining || coordinator.stopped) return nativeBudget;
+        coordinator.requireMain();
+        return new BooleanSupplier() {
+            private int remaining = SHUTDOWN_UNLOAD_PASS_BUDGET;
+
+            @Override public boolean getAsBoolean() {
+                if (remaining == 0) return false;
+                remaining--;
+                return nativeBudget.getAsBoolean();
+            }
+        };
+    }
+
+    /**
+     * Called at the native wait boundary after every chunk-source tick returns.
+     * A finite unload pass can exhaust shutdown's one-millisecond tick deadline,
+     * so the ordinary server poll can skip chunk executors entirely. Poll our
+     * draining executor here with a finite budget independent of that deadline,
+     * outside native unload iterators and without completing any work ourselves.
+     */
+    public static void pollDrainingTasks(MinecraftServer server) {
+        for (ServerLevel level : server.getAllLevels()) {
+            CityGenerationCoordinator coordinator = SESSIONS.get(level);
+            if (coordinator == null || !coordinator.draining || coordinator.stopped) continue;
+            coordinator.requireMain();
+            for (int i = 0; i < SHUTDOWN_MAIN_TASK_BUDGET; i++) {
+                if (!coordinator.main.pollTask()) break;
+            }
+        }
     }
 
     /** Emergency unload cancellation; ordinary server stop drains batches first. */

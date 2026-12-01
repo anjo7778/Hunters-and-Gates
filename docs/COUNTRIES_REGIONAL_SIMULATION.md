@@ -75,9 +75,11 @@ See [LOST_CITIES_ADAPTER.md](LOST_CITIES_ADAPTER.md) for the reviewed dependency
 native lifecycle, generation hook and profile limits.
 
 The [Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) identifies the tested
-source and downloaded evidence for completed terrain admission, original-anchor
+source and downloaded evidence for terrain admission, original-anchor
 foundations, native structure avoidance, strict seed-3/23 independent-world
-comparisons and seed-9 real save/rejoin. The saved survey does not run again on
+comparisons and historical seed-9 save/rejoin. Repeated final checks reopened
+shutdown acceptance, pending full validation of cleanup/drain corrections.
+The saved survey does not run again on
 rejoin. Existing schema-1/2 city worlds retain their prior policies; new opt-in
 schema-3 worlds use coordinated native construction and refuse reuse of failed
 partial generation. The active pack remains unchanged, and later roads, furnishing

@@ -4,6 +4,7 @@ import com.huntersandgates.worldgen.CityGenerationCoordinator;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.BooleanSupplier;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ChunkTaskPriorityQueueSorter;
 import net.minecraft.server.level.GenerationChunkHolder;
@@ -17,6 +18,8 @@ import net.minecraft.world.level.chunk.status.ChunkStep;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 /** Hooks native asynchronous and synchronous chunk requests at their shared FEATURES stage. */
 @Mixin(ChunkMap.class)
@@ -24,6 +27,11 @@ public abstract class ChunkMapCityGenerationMixin {
     @Shadow @Final private ServerLevel level;
     @Shadow @Final private BlockableEventLoop<Runnable> mainThreadExecutor;
     @Shadow @Final private ProcessorHandle<ChunkTaskPriorityQueueSorter.Message<Runnable>> worldgenMailbox;
+
+    @ModifyVariable(method = "processUnloads", at = @At("HEAD"), argsOnly = true, require = 1, allow = 1)
+    private BooleanSupplier huntersgates$yieldDrainingUnloads(BooleanSupplier nativeBudget) {
+        return CityGenerationCoordinator.limitUnloadPass(level, nativeBudget);
+    }
 
     @WrapMethod(method = "applyStep", require = 1)
     private CompletableFuture<ChunkAccess> huntersgates$coordinateFeatures(GenerationChunkHolder holder,

@@ -10,7 +10,7 @@ Phase 3.1–3.15 is complete within its alpha acceptance boundaries; see
 evidence and active-pack checks. The candidate research below retains its
 November 30 snapshot. None of these additions is activated by this document;
 version availability does not prove pack compatibility. Lost Cities now has the
-verified optional Phase 4.1 development adapter described below; it remains outside
+optional Phase 4.1 development adapter under renewed shutdown validation; it remains outside
 the active pack.
 
 ## Workstream boundaries
@@ -36,7 +36,7 @@ SLR remains the owner of player progression and native skills. Human NPC growth
 ends at X; rarity, power family and hidden potential remain different concepts.
 See [ROADMAP.md](ROADMAP.md) and [NPC_GROWTH_FOUNDATION.md](NPC_GROWTH_FOUNDATION.md).
 
-## Verified country-linked city foundation — development only
+## Country-linked city foundation — shutdown validation reopened
 
 Lost Cities `1.21-8.4.8` is now hash-pinned for the optional city runtime, used with
 the full-pack development fixture. The adapter connects its native city generator
@@ -49,9 +49,11 @@ interiors and civilian services retain their separate acceptance requirements.
 
 The [adapter record](LOST_CITIES_ADAPTER.md) documents the precise JAR, license,
 profile, optional-class loading boundary and native generation lifecycle. The
-[Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) records the completed
+[Phase 4.1 acceptance record](PHASE4_CITY_ACCEPTANCE.md) records the historical
 source/native/absence/compatibility gates, baseline rendered client, seed-9 real
-save/rejoin and strict seed-3/23 independent-world comparisons. Complete selected
+save/rejoin and strict seed-3/23 independent-world comparisons. Repeated final
+checks reopened shutdown acceptance; the cleanup/drain corrections must pass the
+complete original gates before closure. Complete selected
 city footprints and their one-chunk rims passed original-terrain support scans,
 with actual water, native grades and structure exclusions recorded. The conservative
 terrain survey can reject unsuitable logical sites; this is not a guarantee of
@@ -72,7 +74,7 @@ rows remain the original research register.
 
 | Mod | Verified candidate | Intended stage and integration decision |
 | --- | --- | --- |
-| The Lost Cities | [8.4.8, CurseForge file 9730707](https://www.curseforge.com/minecraft/mc-mods/the-lost-cities/files/9730707) | Optional Phase 4.1 country-city foundation verified; [exact pin/profile](LOST_CITIES_ADAPTER.md) and [native, terrain, order and rejoin acceptance](PHASE4_CITY_ACCEPTANCE.md). Default-off, new-world-only. Active pack unchanged. |
+| The Lost Cities | [8.4.8, CurseForge file 9730707](https://www.curseforge.com/minecraft/mc-mods/the-lost-cities/files/9730707) | Optional Phase 4.1 country-city foundation; shutdown acceptance reopened; [exact pin/profile](LOST_CITIES_ADAPTER.md) and [native, terrain, order and rejoin acceptance](PHASE4_CITY_ACCEPTANCE.md). Default-off, new-world-only. Active pack unchanged. |
 | Refurbished Furniture | [1.0.22, file 7473565](https://www.curseforge.com/minecraft/mc-mods/refurbished-furniture/files/7473565) | Phase 4 interiors. Requires Framework. Furniture blocks need to be placed in our city templates; the mod does not furnish Lost Cities automatically. |
 | Automobility | [0.5.0.c alpha, Modrinth LFSvs1OB](https://modrinth.com/mod/automobility/version/LFSvs1OB) | Phase 4 transport trial after roads exist. Upstream NeoForge build provides vehicles and path-following autopilot; city traffic routes, collision behavior and population limits still need design/testing. |
 | Without Honor: NPCs | [1.0.2, file 9621002](https://www.curseforge.com/minecraft/mc-mods/without-honor-npcs/files/9621002) | Phase 4 civilians, authored dialogue, shops and routines. Keep its roles separate from SLR hunters; verify any chosen Epic Fight integration rather than assuming common NPC behavior. |
@@ -169,7 +171,7 @@ No frame-rate, memory-saving or supported-population figure is promised for this
    navigation additions. Keep shader-enabled results separate from the baseline.
 3. Complete the Phase 2 combat/renderer combination before expanding weapon packs
    or adopting Photon-dependent effects. Coordinate identifiers with the visual branch.
-4. Preserve the verified Phase 4.1 native, terrain, support, independent-order and
+4. Complete and preserve the Phase 4.1 native, terrain, support, independent-order and
    rendered save/rejoin gates when changing city implementation or dependencies.
    Add interiors, civilians and commerce around verified generation; trial vehicles
    after the required road graph and actual surfaces can be evaluated.

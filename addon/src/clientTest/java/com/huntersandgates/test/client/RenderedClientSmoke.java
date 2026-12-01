@@ -420,21 +420,25 @@ public final class RenderedClientSmoke {
         waitFor("saved native skills synchronize again", () -> NativeHunterAccess.hasLearned(mc.player, ability("gaster_blaster")));
         action("verify actual renderer environment after reconnect",()->shaderEnvironment.sample("reconnected"));
         screenshot("reconnected", -1);
-        // Isolated neutral backdrop; neither player body nor sky/HUD may
-        // substitute for the actual upper red and lower cyan effect pixels.
-        serverAction("prepare neutral gallery backdrop",p->{
-            resetPosition(p);
-            for(int x=-10;x<=10;x++)for(int y=81;y<=91;y++)
-                p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,7),Blocks.GRAY_CONCRETE.defaultBlockState());
-        });
-        action("select fixed first person gallery viewpoint",()->{
-            mc.options.setCameraType(CameraType.FIRST_PERSON);
-            mc.options.hideGui=true;
-            mc.gui.getChat().clearMessages(false);
-        });
-        waitFor("neutral gallery backdrop synchronized",()->mc.level.getBlockState(new BlockPos(0,83,7)).is(Blocks.GRAY_CONCRETE)
-                &&mc.player.position().distanceToSqr(new Vec3(.5,81,.5))<.04
-                &&galleryBasis().forward().z>.99);
+        // Shader-free rendering already had a verified gallery viewpoint.
+        // Do not change its background/exposure to solve a shader-only issue.
+        if(shaderEnvironment.usesActiveShaders()){
+            // Isolated neutral backdrop; neither player body nor sky/HUD may
+            // substitute for the actual upper red and lower cyan effect pixels.
+            serverAction("prepare neutral gallery backdrop",p->{
+                resetPosition(p);
+                for(int x=-10;x<=10;x++)for(int y=81;y<=91;y++)
+                    p.serverLevel().setBlockAndUpdate(new BlockPos(x,y,7),Blocks.GRAY_CONCRETE.defaultBlockState());
+            });
+            action("select fixed first person gallery viewpoint",()->{
+                mc.options.setCameraType(CameraType.FIRST_PERSON);
+                mc.options.hideGui=true;
+                mc.gui.getChat().clearMessages(false);
+            });
+            waitFor("neutral gallery backdrop synchronized",()->mc.level.getBlockState(new BlockPos(0,83,7)).is(Blocks.GRAY_CONCRETE)
+                    &&mc.player.position().distanceToSqr(new Vec3(.5,81,.5))<.04
+                    &&galleryBasis().forward().z>.99);
+        }
         screenshot("fx_color_reference",-1);
         action("select local Low visual quality", () -> {
             check(ClientVisualSettings.set(VisualQuality.LOW), "Could not save Low quality");
@@ -526,8 +530,9 @@ public final class RenderedClientSmoke {
             clearTargets(p);
             var level=p.serverLevel();
             // Remove the test-only gallery wall before provider/road fixtures.
-            for(int x=-10;x<=10;x++)for(int y=81;y<=91;y++)
-                level.setBlockAndUpdate(new BlockPos(x,y,7),Blocks.AIR.defaultBlockState());
+            if(shaderEnvironment.usesActiveShaders())
+                for(int x=-10;x<=10;x++)for(int y=81;y<=91;y++)
+                    level.setBlockAndUpdate(new BlockPos(x,y,7),Blocks.AIR.defaultBlockState());
             for(int x=-6;x<=6;x++)for(int z=2;z<=9;z++)
                 level.setBlockAndUpdate(new BlockPos(x,80,z),
                         (Math.abs(x)>=5?Blocks.LIGHT_GRAY_CONCRETE:Blocks.BLACK_CONCRETE).defaultBlockState());
@@ -1380,6 +1385,7 @@ public final class RenderedClientSmoke {
                     Files.deleteIfExists(output.resolve("diagnostic-"+name+".png"));
                 }
                 if(name.startsWith("fx_animation_")) {
+                    image.writeToFile(output.resolve("diagnostic-"+name+".png"));
                     check(animationGalleryProgress>=0 && animationGalleryQuads==17,
                             "Animated renderer did not submit expected charge, ring and trail geometry: "+animationGalleryQuads);
                     check(soulEchoGalleryQuads==4,"Expected two independent tinted soul echoes and optional aura layers: "+soulEchoGalleryQuads);
@@ -1393,6 +1399,7 @@ public final class RenderedClientSmoke {
                     check(goldPixels>8,"Missing warm impact/trail pixels in animated fixture: "+goldPixels);
                     LOG.info("Animated gallery progress {} submitted {} quads and {} warm pixels",
                             animationGalleryProgress,animationGalleryQuads,goldPixels);
+                    Files.deleteIfExists(output.resolve("diagnostic-"+name+".png"));
                 }
                 if(name.equals("gate_gallery_stable")||name.equals("gate_gallery_break")){
                     boolean breaking=name.equals("gate_gallery_break");
@@ -1417,6 +1424,7 @@ public final class RenderedClientSmoke {
                     passed.add(breaking?"Low quality retains dungeon break markers":"stable Red Gate has no break warning");
                 }
                 if(name.startsWith("gate_gallery_omega_")){
+                    image.writeToFile(output.resolve("diagnostic-"+name+".png"));
                     boolean breaking=name.equals("gate_gallery_omega_break");
                     boolean stabilizing=name.equals("gate_gallery_omega_stabilizing");
                     check(otherGateCounts!=null&&otherGateCounts.surface()==2&&otherGateCounts.rim()==1
@@ -1433,6 +1441,7 @@ public final class RenderedClientSmoke {
                         }
                     check(violet>12,"Omega renderer missing luminous violet pixels: "+violet);
                     LOG.info("Omega gate {}: {} / violet pixels {} / stabilization {}",name,otherGateCounts,violet,stabilizationQuads);
+                    Files.deleteIfExists(output.resolve("diagnostic-"+name+".png"));
                     passed.add(breaking?"Omega break retains warnings":stabilizing?"Explicit stabilization overlay renders":"Omega emblem retained at Low quality");
                 }
                 if(name.equals("gate_gallery_labels")){

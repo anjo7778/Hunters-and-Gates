@@ -42,8 +42,13 @@ class GateAppearanceTest {
         var early=GateAppearance.stabilization(.2);
         var late=GateAppearance.stabilization(.8);
         assertTrue(early.radiusMultiplier()>late.radiusMultiplier());
-        assertTrue(late.radiusMultiplier()>1);
-        assertTrue(early.opacity()>0&&early.opacity()<=.78);
+        assertTrue(late.radiusMultiplier()>1.32);
+        assertTrue(early.opacity()>0&&early.opacity()<=.64);
+        for(int i=1;i<100;i++){
+            var pulse=GateAppearance.stabilization(i/100.0);
+            assertTrue(pulse.radiusMultiplier()>=1.32&&pulse.radiusMultiplier()<=1.56);
+            assertTrue(pulse.opacity()>0&&pulse.opacity()<=.64);
+        }
         for(double invalid:new double[]{-1,0,1,2,Double.NaN,Double.POSITIVE_INFINITY})
             assertEquals(0,GateAppearance.stabilization(invalid).opacity());
     }

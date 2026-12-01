@@ -220,3 +220,23 @@ in the upper and lower bands. The original strict absolute tests remain for
 shader-free and toggle-disabled frames. Geometry budgets are unchanged.
 No production palettes, shaders, or attack parameters are modified. Native
 shader-active results remain pending.
+
+### First complete active shader regression
+
+Run 46656027681 at a1b12674 passed the entire Complementary Unbound
+original-settings client regression. This includes all previously required
+actual casts, localized gallery colors, reload/restoration and reconnect
+receipts. The isolated Iris-disabled row failed its warm animation pixel
+check after the new first-person neutral backdrop was introduced. The
+Photon SH Skylight-off row reached Omega stabilization but failed its
+absolute violet check. Both had successful previous actual blaster captures.
+
+The neutral backdrop is now restricted to shader-active tests, restoring
+the earlier native shader-free fixture. Failed animated and Omega frames
+are retained for diagnosis. The decorative stabilization pulse is moved to
+an outer band (radius 1.32–1.56 times the gate rim, peak opacity .64), so it
+does not directly blend over the mandatory violet rank rim. This is a
+production cosmetic change, not a change to gate state or a relaxed pixel
+gate. New tests retain the existing color and geometry requirements.
+The complete current matrix and the optional off/on round trip still need
+successful native results; no hardware FPS or combined Veil support is claimed.

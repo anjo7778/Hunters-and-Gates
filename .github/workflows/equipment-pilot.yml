@@ -1,7 +1,7 @@
-name: Experimental native sword glow
+name: Native Epic Fight weapon trails
 on:
   push:
-    branches: [development/visual-weapon-glow]
+    branches: [development/visual-trails]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,9 +20,12 @@ jobs:
       - run: python visuals/generate_equipment_pilot.py --output dist/pilot/
       - run: python -m unittest discover -s visuals -p 'test_weapon_glow.py' -v
       - run: python visuals/generate_weapon_glow.py --output dist/pilot/
+      - run: python -m unittest discover -s visuals -p 'test_epic_trails.py' -v
+      - run: python tools/fetch_addon_dependencies.py
+      - run: python visuals/generate_epic_trails.py --output dist/pilot/
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: hg-weapon-glow-static
+          name: hg-epic-trails-static
           path: dist/pilot/
           if-no-files-found: error
           retention-days: 7
@@ -70,6 +73,12 @@ jobs:
           assert p["weapon_glow_renderers"]==3
           assert p["weapon_glow_brighter_pixels"]>=15
           assert p["weapon_glow_reverted_pixels"]>=p["weapon_glow_brighter_pixels"]*.5
+          t=r["epic_trail_pilot"]
+          assert t["loaded_resources"]==6 and t["restored_resources"]==6 and t["native_skins_restored"] is True
+          assert set(t["native_skins"])=={"iron","diamond","netherite"}
+          assert t["native_render_calls"]>=1 and t["native_edges"]>=2 and t["observed_motion_blocks"]>=.04
+          assert t["native_fullbright"] is True and t["native_joint"] in ("Tool_R","Tool_L")
+          assert r["screenshots"]["epic_trail_crimson"]["sha256"]==hashlib.sha256((root/"epic_trail_crimson.png").read_bytes()).hexdigest()
           for n in ("equipment_pilot_before","equipment_pilot_active","equipment_pilot_restored",
                     "weapon_glow_dark_base","weapon_glow_dark_active","weapon_glow_dark_restored"):
               assert r["screenshots"][n]["sha256"]==hashlib.sha256((root/(n+".png")).read_bytes()).hexdigest()
@@ -81,7 +90,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: hg-weapon-glow-native
+          name: hg-epic-trails-native
           path: addon/build/client-test-world/client-evidence/
           if-no-files-found: warn
           retention-days: 7

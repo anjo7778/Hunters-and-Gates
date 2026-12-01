@@ -115,6 +115,8 @@ public final class RenderedClientSmoke {
     private final Minecraft mc = Minecraft.getInstance();
     private final CityResourceSmoke cityPacks=new CityResourceSmoke(mc);
     private final EquipmentResourceSmoke equipmentPilot=new EquipmentResourceSmoke(mc);
+    private final NativeEpicTrailSmoke epicTrails=new NativeEpicTrailSmoke(mc);
+    private int nextTrailAttack;
     private final ShaderSmokeEnvironment shaderEnvironment=new ShaderSmokeEnvironment();
     private final VeilLightingProbe veilProbe=new VeilLightingProbe();
     private UUID lightingSource;
@@ -185,6 +187,7 @@ public final class RenderedClientSmoke {
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
         NeoForge.EVENT_BUS.addListener(this::captureView);
         NeoForge.EVENT_BUS.addListener(equipmentPilot::observed);
+        NeoForge.EVENT_BUS.addListener(NativeEpicTrailSmoke::startFrame);
         plan();
         report("running", null);
     }
@@ -841,7 +844,7 @@ public final class RenderedClientSmoke {
         action("verify all prior resources restored",cityPacks::verifyRestored);
         action("verify actual renderer environment after resource restoration",()->shaderEnvironment.sample("packs-restored"));
         screenshot("city_packs_restored", -1);
-        if(!shaderEnvironment.usesActiveShaders()&&!VeilLightingProbe.requested())planEquipmentPilot();
+        if(!shaderEnvironment.usesActiveShaders()&&!VeilLightingProbe.requested()){planEquipmentPilot();planEpicTrails();}
         action("verify actual SLS resolver and native fallback",()->nativeSlsIcons=NativeSlsIconSmoke.verify());
         action("open isolated System icon atlas fixture", () -> mc.setScreen(new SystemIconSmokeScreen()));
         waitFor("all original System icon cells rendered",()->mc.screen instanceof SystemIconSmokeScreen screen&&screen.count()==25);
@@ -1266,6 +1269,32 @@ public final class RenderedClientSmoke {
     }
 
     /** Real native entity/renderer fixture; never activates a gate or finalizes a natural spawn. */
+    private void planEpicTrails(){
+        action("enable independent native Epic Fight trail pack",epicTrails::enable);
+        waitFor("native Epic Fight skin resource reload",epicTrails::reloadComplete);
+        action("verify three native Epic Fight renderer trail skins",epicTrails::verifyActive);
+        serverAction("equip actual native crimson sword on local hunter",epicTrails::equip);
+        waitFor("native sword synchronized",epicTrails::equipped);
+        action("arm actual Epic Fight attack animation observer",epicTrails::arm);
+        waitTicks("ensure idle native sword is not drawing custom trails",10);
+        action("idle native trail remains absent",()->check(epicTrails.quiet(),"Idle weapon drew native trail"));
+        action("request native animated crimson trail screenshot",()->{
+            beginCapture("epic_trail_crimson",-1);nextTrailAttack=tick;
+        });
+        waitFor("capture actual Epic Fight animated trail vertex submission",()->{
+            if(screenshots.containsKey("epic_trail_crimson"))return true;
+            if(tick>=nextTrailAttack){epicTrails.attack();nextTrailAttack=tick+35;}
+            return false;
+        });
+        waitTicks("let actual attack trail finish naturally",60);
+        action("native attack particle stops submitting after completion",()->check(epicTrails.quiet(),"Trail did not expire"));
+        action("restore prior Epic Fight mode and camera",epicTrails::finish);
+        serverAction("restore original held equipment",epicTrails::restoreHand);
+        action("disable independent Epic Fight trail pack",epicTrails::disable);
+        waitFor("native Epic Fight item skin opt-out reload",epicTrails::reloadComplete);
+        action("verify original native skins and resource selection restored",epicTrails::verifyRestored);
+    }
+
     private void planEquipmentPilot(){
         action("select fixed native equipment pilot viewpoint",()->{
             mc.options.setCameraType(CameraType.FIRST_PERSON);mc.options.hideGui=true;
@@ -2008,6 +2037,8 @@ public final class RenderedClientSmoke {
 
     private void frameRendered(RenderFrameEvent.Post event) {
         if (finished || captureName == null || mc.level == null || mc.getOverlay()!=null || worldFrames < captureAfterFrames) return;
+        if(captureName.equals("epic_trail_crimson")&&!NativeEpicTrailSmoke.visibleFrame())return;
+        if(captureName.equals("epic_trail_crimson"))epicTrails.recordFrame();
         boolean appearanceCapture = captureName.equals("appearance_studio");
         boolean inspectionCapture=captureName.equals("gate_inspection")||captureName.equals("gate_inspection_break");
         boolean equipmentCapture=captureName.startsWith("equipment_preview_");
@@ -2361,6 +2392,7 @@ public final class RenderedClientSmoke {
             evidence.put("observed_beam_geometry",beamGeometry);
             evidence.put("city_resource_packs",cityPacks.evidence());
             evidence.put("equipment_pilot",equipmentPilot.evidence());
+            evidence.put("epic_trail_pilot",epicTrails.evidence());
             evidence.put("native_sls_icons",nativeSlsIcons);
             evidence.put("native_sls_window",nativeSlsWindowEvidence);
             evidence.put("icon_visible_cells",iconCellEvidence);

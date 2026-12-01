@@ -347,8 +347,22 @@ def generateClientWeaponGlow = tasks.register('generateClientWeaponGlow', Exec) 
             layout.buildDirectory.dir('weapon-glow-fixture').get().asFile.absolutePath
 }
 
+def generateClientEpicTrails = tasks.register('generateClientEpicTrails', Exec) {
+    group = 'verification'
+    dependsOn verifyPinnedDependencies
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
+            file('../visuals/generate_combat_compat_packs.py'), file('../visuals/generate_epic_trails.py'),
+            file('../pack.lock.json'), file('dependencies.lock.json')
+    inputs.files fileTree('.runtime-libs')
+    outputs.dir layout.buildDirectory.dir('epic-trails-fixture')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_epic_trails.py', '--output',
+            layout.buildDirectory.dir('epic-trails-fixture').get().asFile.absolutePath
+}
+
 def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironment') {
-    dependsOn generateClientCityPacks, generateClientDungeonPack, generateClientSlrArtPack, generateClientForgeworksPack, generateClientCombatArtPacks, generateClientSocietyPack, generateClientEquipmentPilot, generateClientWeaponGlow, verifyShaderTestPins
+    dependsOn generateClientCityPacks, generateClientDungeonPack, generateClientSlrArtPack, generateClientForgeworksPack, generateClientCombatArtPacks, generateClientSocietyPack, generateClientEquipmentPilot, generateClientWeaponGlow, generateClientEpicTrails, verifyShaderTestPins
     group = 'verification'
     description = 'Prepares the isolated rendered client test; never touches a launcher profile.'
     doLast {
@@ -393,6 +407,11 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
         copy {
             from layout.buildDirectory.dir('weapon-glow-fixture')
             include 'HG-Weapon-Glow-Pilot.zip'
+            into new File(directory, 'resourcepacks')
+        }
+        copy {
+            from layout.buildDirectory.dir('epic-trails-fixture')
+            include 'HG-EpicFight-Weapon-Trails.zip'
             into new File(directory, 'resourcepacks')
         }
         // Avoid first-launch accessibility prompts and retain the simulated input

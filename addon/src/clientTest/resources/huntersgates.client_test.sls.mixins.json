@@ -5,7 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "SlsQuadObservationMixin",
-    "EyeLayerObservationMixin"
+    "EyeLayerObservationMixin",
+    "EpicTrailObservationMixin"
   ],
   "injectors": {
     "defaultRequire": 0

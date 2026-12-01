@@ -157,3 +157,30 @@ for each sword, independent base/fullbright light values, all original
 handheld transform matrices, actual equipped armor stand renders, a visible
 nighttime framebuffer difference, and exact resource/selection restoration.
 Both the static and native gates for this new source are pending.
+
+## Native Epic Fight trail artwork pilot
+
+The native sword glow candidate b27c0a66 passed static and rendered
+verification (46694858419); the separate armor glow source 70ae6650
+passed run 46693926289. This branch adds an independent optional
+HG-EpicFight-Weapon-Trails.zip outside the managed bundle.
+
+Use Epic Fight's documented item_skins resource contract and exact locked
+21.17.3.1 JAR, not a second animation or sweep system. The generator
+requires three native skin records with only the reviewed trail fields,
+identical native joint-space begin/end coordinates, 4-tick lifetime,
+five interpolations and native swing_trail particle. Changed donor data
+fails closed. Only color, texture and minimum light change; native
+animation timing, joint selection, attack, collision, particle lifecycle
+and interpolation remain Epic Fight's. Original 128x64 neutral masks
+provide froststeel, mana-crystal and crimson ribbons. No donor PNG or
+animation is redistributed. This pack does not replace the sword models.
+
+The new fixture requires native item renderer selection/restoration for
+three materials and the actual local hunter playing SWORD_AUTO1 with
+netherite. A disposable test-only observer records native moving trail
+edges and the real vertex call. The screenshot is gated on that call.
+Idle and natural expiry are checked. These gates are not yet passed.
+Blade alignment to redesigned silhouettes, other attack variants,
+WoM, shaders, physical input and crowded performance remain separate.
+No production renderer, gameplay code, main branch or managed pin changes.

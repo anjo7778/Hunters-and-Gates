@@ -15,7 +15,10 @@ public final class AppearanceClient {
     private AppearanceClient() {}
 
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> AppearanceNetwork.installClientReceiver(AppearanceClient::receive));
+        event.enqueueWork(() -> {
+            AppearanceNetwork.installClientReceiver(AppearanceClient::receive);
+            EpicFightEyeBridge.register();
+        });
     }
 
     private static void receive(AppearanceNetwork.State state) {

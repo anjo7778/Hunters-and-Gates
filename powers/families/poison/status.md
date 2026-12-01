@@ -144,3 +144,21 @@ The palm close frame shows preparation, not impact. The 12 inherited formation
 diagnostics do not certify new-family crowded acceptance. Source-specific native
 tests prove the associated outcomes separately. This immutable cohort excludes
 later Nen work and probe refinements; full-family acceptance remains pending.
+
+## Verified shared integration cohort at 92abfb0
+
+Authored `92abfb0b45b1eeccde73ed096651c838a39aee32` / tested combined
+`99d630ad5e10dc104a201d9156ec0a3aac364ab5` passes every
+[hosted gate](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46727070549):
+200 JVM, 462 full native, 261 absent-Society, 3,531 rendered checks and 441 frames.
+All twelve earned player paths pass in both native reports. Ki's actual E-rank,
+level-1 NPC earns all five milestones through Transcendent and is correctly
+omitted without Society. Its initial aptitude100 is fixture setup, not seeded
+earned mastery. Later Nen NPC work is outside this immutable cohort.
+
+Both published archives were downloaded and SHA-256 verified. Current Gyo,
+grapple and Chakra thread close frames were inspected after consuming the
+lead's exact confirmed-hit/controller/image fixes. They show real native sword
+contact and source-aligned control geometry on actual player models; they do
+not certify a new family-specific NPC visual or crowded workload. Whole-family
+acceptance and the remaining shared contracts stay pending.

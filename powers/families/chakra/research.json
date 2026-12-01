@@ -105,6 +105,11 @@
           "reference": "test-results/physical-energy/rendered-3930832/probe_chakra_spiral_palm_close.png",
           "source_commit": "39308323025b2eec507568f87947bade3fc00301",
           "sha256": "44d71e875b633680ddcac2961c6e33dc38356d57a689e39a2e28e3de49879941"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-99d630a/probe_chakra_thread_net_close.png",
+          "source_commit": "99d630ad5e10dc104a201d9156ec0a3aac364ab5",
+          "sha256": "48812bfb6d4a7c8c6b75ec53fb6670563c9501930d7cb0c30b106bbc3a5701b3"
         }
       ]
     },

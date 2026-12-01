@@ -195,3 +195,21 @@ this lane did not author or modify Earth/Sans/shared files. Local generation is
 74 families / 294 abilities, with aggregates unstaged. New combined verification
 is in progress. Recovery/status, general interception, channels/profiles and
 Authority remain separate pending lead contracts.
+
+## Verified shared integration cohort at 92abfb0
+
+Authored `92abfb0b45b1eeccde73ed096651c838a39aee32` / tested combined
+`99d630ad5e10dc104a201d9156ec0a3aac364ab5` passes every
+[hosted gate](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46727070549):
+200 JVM, 462 full native, 261 absent-Society, 3,531 rendered checks and 441 frames.
+All twelve earned player paths pass in both native reports. Ki's actual E-rank,
+level-1 NPC earns all five milestones through Transcendent and is correctly
+omitted without Society. Its initial aptitude100 is fixture setup, not seeded
+earned mastery. Later Nen NPC work is outside this immutable cohort.
+
+Both published archives were downloaded and SHA-256 verified. Current Gyo,
+grapple and Chakra thread close frames were inspected after consuming the
+lead's exact confirmed-hit/controller/image fixes. They show real native sword
+contact and source-aligned control geometry on actual player models; they do
+not certify a new family-specific NPC visual or crowded workload. Whole-family
+acceptance and the remaining shared contracts stay pending.

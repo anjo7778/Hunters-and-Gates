@@ -142,3 +142,41 @@ sword attack pose/contact and hostile hurt rendering. Individual frame hash and
 source are in research.json; both complete artifact hashes were verified.
 This proves Gyo's component/native animation path, not physical hardware input,
 an earned NPC journey, complete Nen or personal Hatsu/Transcendence.
+
+## Earned native NPC journey — local verification
+
+`NenNpcMasteryGameTests` starts a real E-rank, level-1 managed NPC at Beginner
+with empty completed milestones. Native aptitude 100 is explicit fixture setup;
+the configured native policy still must permit Transcendent. Ren must actually
+guard an admitted hostile hit, and En must change an eligible hostile through
+native sensing. The Master combination uses a late real Ren guard followed by
+En, preserving both the 110-tick native cadence and 80-tick combination window.
+
+Every cast pays real native fatigue/cooldowns. Quiet 650-tick intervals provide
+natural recovery and distinct encounters; no resource/deadline resets, seeded
+earned stages, world-clock changes or direct mastery events occur. Real outcome
+records must advance all five stable milestones. Native codec, identity, rank
+and level invariants pass through Transcendent; observers and fixture entities
+are cleaned up. The local full run passes all 463 tests, including both Ki and
+Nen earned NPC journeys. Optional-Society absence passes all 261 cases and omits
+both NPC generators correctly. Exact hosted combined verification is pending
+for this new test. This is the authored milestone path,
+not full Nen moveset, personal Hatsu or complete-family acceptance.
+
+## Verified shared integration cohort at 92abfb0
+
+Authored `92abfb0b45b1eeccde73ed096651c838a39aee32` / tested combined
+`99d630ad5e10dc104a201d9156ec0a3aac364ab5` passes every
+[hosted gate](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46727070549):
+200 JVM, 462 full native, 261 absent-Society, 3,531 rendered checks and 441 frames.
+All twelve earned player paths pass in both native reports. Ki's actual E-rank,
+level-1 NPC earns all five milestones through Transcendent and is correctly
+omitted without Society. Its initial aptitude100 is fixture setup, not seeded
+earned mastery. Later Nen NPC work is outside this immutable cohort.
+
+Both published archives were downloaded and SHA-256 verified. Current Gyo,
+grapple and Chakra thread close frames were inspected after consuming the
+lead's exact confirmed-hit/controller/image fixes. They show real native sword
+contact and source-aligned control geometry on actual player models; they do
+not certify a new family-specific NPC visual or crowded workload. Whole-family
+acceptance and the remaining shared contracts stay pending.

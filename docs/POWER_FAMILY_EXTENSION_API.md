@@ -8,6 +8,8 @@ Ordinary workers own `powers/families/<family>/{family,abilities,mastery,visuals
 
 The family envelope may name `module_provider`, `client_module_provider`, `game_test_provider` and `client_test_provider`. Provider classes must live below the same family package. The lead-owned `python tools/family_content.py generate --write` emits sorted Java indexes and legacy-schema runtime content. `generate --check` detects drift. Existing abilities can continue to use old operators with no provider.
 
+Keep Java module packages disjoint: production uses `families.<family>` and optional `.client`; native GameTests use `.gametest`; client acceptance probes use `.clienttest`. NeoForge loads these source sets as separate Java modules, so reusing the exact production package in a test module causes a startup split-package error that Java compilation alone does not detect.
+
 ## Common module and handler
 
 Implement `FamilyModule.familyId()` and `register(Registrar)`. `registrar.handler("local_id", handler)` creates the exact `family:local_id` key. `registrar.controller("local_id", Factory, width, height)` registers a finite, unsaved, unsummonable entity at `huntersgates:families/<family>/<local_id>`. Do not access the power catalogue while registering; registration precedes catalogue validation. Keep common provider code free of client imports.
@@ -15,6 +17,12 @@ Implement `FamilyModule.familyId()` and `register(Registrar)`. `registrar.handle
 An ability operator uses `type: "extension"` and the exact `handler` key. A handler declares an exact parameter allowlist, validated `Limits`, typed `validate(Step)` and `execute(FamilyExecution)`. Unknown keys, unknown handlers, foreign family keys, unsupported modes, excessive nested graphs and non-finite or fractional common integer bounds fail before execution. Custom parameter semantics remain the handler's responsibility. Default limits permit no controller; controller handlers explicitly declare 1–4 controllers, at most 64 logical nodes, 1–1200 ticks and finite range 1–48. Common node/duration/range parameters cannot exceed those declared bounds.
 
 The `EXTENSION` discriminator is appended after all legacy enum values. It does not add a progression tier, power family, resource pool or native skill interface.
+
+Catalogue parsing performs pure bounded JSON/namespace validation without
+starting Minecraft registries. Actual mod bootstrap then binds every extension
+to its registered handler and validates its reviewed parameters and modes before
+entity registration or world operations. This keeps ordinary JVM policy/save
+tests usable when family extensions are present; no test-only bypass is used.
 
 ## Existing owner and delayed effects
 

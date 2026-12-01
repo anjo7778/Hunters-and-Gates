@@ -48,6 +48,15 @@ class PowerCatalogTest {
         assertThrows(IllegalArgumentException.class,()->PowerCatalog.parse(data));
     }
     @Test void immutableDefinitions(){assertThrows(UnsupportedOperationException.class,()->PowerCatalog.get().families().clear());assertThrows(UnsupportedOperationException.class,()->PowerCatalog.get().abilities().get("bone_barrage").steps().getFirst().parameters().clear());}
+    @Test void familyExtensionSchemaParsesWithoutBootingMinecraftButRejectsForeignAndUnboundedData(){
+        var data=catalog();var ability=data.getAsJsonArray("abilities").get(0).getAsJsonObject();
+        String family=ability.get("family").getAsString();
+        var ops=JsonParser.parseString("[{\"type\":\"extension\",\"handler\":\""+family+":reviewed_fixture\",\"data\":{\"edges\":[[0,1],[1,2]]}}]").getAsJsonArray();
+        ability.add("operators",ops);assertDoesNotThrow(()->PowerCatalog.parse(data));
+        ops.get(0).getAsJsonObject().addProperty("handler","foreign:fixture");assertThrows(IllegalArgumentException.class,()->PowerCatalog.parse(data));
+        ops.get(0).getAsJsonObject().addProperty("handler",family+":reviewed_fixture");
+        ops.get(0).getAsJsonObject().add("data",JsonParser.parseString("[[[[[[1]]]]]]"));assertThrows(IllegalArgumentException.class,()->PowerCatalog.parse(data));
+    }
     @Test void hiddenNpcPotentialIsStableAndNeverExceedsX(){
         for(int i=0;i<10000;i++){var id=new UUID(i,~i);var p=HumanPotential.predetermined(id,731L);assertEquals(p,HumanPotential.predetermined(id,731L));assertTrue(p.ceiling().ordinal()<=HumanPotential.Rank.X.ordinal());assertFalse(p.permits(HumanPotential.Rank.GOD,false));assertTrue(p.permits(HumanPotential.Rank.GOD,true));}
     }

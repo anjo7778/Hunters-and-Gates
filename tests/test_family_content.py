@@ -120,16 +120,20 @@ class FamilyContentTests(unittest.TestCase):
         providers={
             'module_provider':('com.huntersandgates.families.fire.FireModule','main'),
             'client_module_provider':('com.huntersandgates.families.fire.client.FireClient','main'),
-            'client_test_provider':('com.huntersandgates.families.fire.client.FireProbe','clientTest'),
-            'game_test_provider':('com.huntersandgates.families.fire.FireGameProbe','gameTest'),
+            'client_test_provider':('com.huntersandgates.families.fire.clienttest.FireProbe','clientTest'),
+            'game_test_provider':('com.huntersandgates.families.fire.gametest.FireGameProbe','gameTest'),
         }
         for key,(name,source_set)in providers.items():
             self.change('fire','family',lambda value,key=key,name=name:value.update({key:name}))
-            path=self.root/('addon/src/'+source_set+'/java/'+name.replace('.','/')+'.java');path.parent.mkdir(parents=True,exist_ok=True);path.write_text('// test source presence',encoding='utf-8')
+            path=self.root/('addon/src/'+source_set+'/java/'+name.replace('.','/')+'.java');path.parent.mkdir(parents=True,exist_ok=True);path.write_text('package '+name.rsplit('.',1)[0]+'; // test source presence',encoding='utf-8')
         generated=content.assemble(self.root)
         for key,(name,_)in providers.items():
             self.assertIn(('scoped("fire", new '+name+'())').encode(),generated[content.PROVIDERS[key][0]])
             self.assertIn(b'family.equals(provider.familyId())',generated[content.PROVIDERS[key][0]])
+        test_source=self.root/'addon/src/gameTest/java/com/huntersandgates/families/fire/gametest/FireGameProbe.java'
+        original=test_source.read_text();test_source.write_text('package com.huntersandgates.families.fire;',encoding='utf-8')
+        with self.assertRaisesRegex(content.ContentError,'production module collisions'):content.assemble(self.root)
+        test_source.write_text(original,encoding='utf-8')
         self.change('fire','family',lambda value:value.update(module_provider='com.huntersandgates.families.ice.IceModule'))
         with self.assertRaisesRegex(content.ContentError,'family implementation package'):content.assemble(self.root)
 

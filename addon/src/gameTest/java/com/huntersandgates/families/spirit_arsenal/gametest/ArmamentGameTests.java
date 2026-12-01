@@ -1,4 +1,6 @@
-package com.huntersandgates.families.spirit_arsenal;
+package com.huntersandgates.families.spirit_arsenal.gametest;
+
+import com.huntersandgates.families.spirit_arsenal.PowerArmamentEntity;
 
 import com.huntersandgates.test.FamilyTestFixture;
 

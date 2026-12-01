@@ -29,8 +29,8 @@ For an assigned `<id>`, ordinary worker changes are restricted to:
 | `powers/families/<id>/status.md` | Implemented/tested/pending status, commands and evidence links |
 | `addon/src/main/java/com/huntersandgates/families/<id>/**` | Family providers, controllers and client renderers |
 | `addon/src/test/java/com/huntersandgates/families/<id>/**` | Family JVM tests |
-| `addon/src/gameTest/java/com/huntersandgates/families/<id>/**` | Independently discovered native GameTests |
-| `addon/src/clientTest/java/com/huntersandgates/families/<id>/**` | Family client acceptance probes |
+| `addon/src/gameTest/java/com/huntersandgates/families/<id>/gametest/**` | Independently discovered native GameTests |
+| `addon/src/clientTest/java/com/huntersandgates/families/<id>/clienttest/**` | Family client acceptance probes |
 | `addon/src/main/resources/assets/huntersgates/families/<id>/**` | Licensed new family models, textures, animations and sounds |
 | `asset-library/families/<id>/**` | Family license evidence and attribution documents |
 
@@ -41,6 +41,9 @@ licensed weapon meshes and generic summon services stay shared. Family
 provenance references them rather than duplicating or moving the bytes.
 The only legacy art path exceptions are the exact family-owned paths listed in
 `powers/baseline.json` under `legacy_asset_paths`; do not expand that list.
+Production, GameTest and client-test mods are separate Java modules. Keep
+their packages disjoint: test packages must use the `gametest` and `clienttest`
+suffixes above. Generation rejects collisions before native launch.
 
 ## Generate and validate
 

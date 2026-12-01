@@ -159,7 +159,7 @@ public final class PowerCatalog {
                         ||!params.getOrDefault("entity",new JsonPrimitive("")).getAsString().equals("huntersgates:power_summon")))throw new IllegalArgumentException("Creature model requires a reviewed leased summon");
                 if(type==Operator.SUMMON&&params.getOrDefault("entity",new JsonPrimitive("")).getAsString().equals("huntersgates:power_summon")&&!params.containsKey("model"))throw new IllegalArgumentException("Custom summon needs a reviewed model");
                 var step=new Step(type,Collections.unmodifiableMap(params));
-                if(type==Operator.EXTENSION)com.huntersandgates.platform.extensions.FamilyModules.validate(family,step);
+                if(type==Operator.EXTENSION)com.huntersandgates.platform.extensions.FamilyExtensionData.validate(family,step);
                 else if(params.containsKey("handler"))throw new IllegalArgumentException("Handler key requires a typed family extension");
                 steps.add(step);
             }

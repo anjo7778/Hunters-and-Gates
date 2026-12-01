@@ -1,4 +1,4 @@
-package com.huntersandgates.families.water.client;
+package com.huntersandgates.families.water.clienttest;
 
 import com.huntersandgates.client.FamilyRenderAudit;
 import com.huntersandgates.families.water.*;

@@ -1,4 +1,6 @@
-package com.huntersandgates.families.water;
+package com.huntersandgates.families.water.gametest;
+
+import com.huntersandgates.families.water.*;
 
 import com.google.gson.JsonPrimitive;
 import com.huntersandgates.platform.*;

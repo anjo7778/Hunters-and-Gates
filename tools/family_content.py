@@ -229,12 +229,22 @@ def assemble(root):
         for kind in PROVIDERS:
             value=sources[family]['family'].get(kind)
             if value is not None:
-                prefix='com.huntersandgates.families.'+family+('.client.'if kind in {'client_module_provider','client_test_provider'}else'.')
+                suffix={'module_provider':'.','client_module_provider':'.client.','game_test_provider':'.gametest.','client_test_provider':'.clienttest.'}[kind]
+                prefix='com.huntersandgates.families.'+family+suffix
                 if not isinstance(value,str)or not value.startswith(prefix)or not re.fullmatch(r'[a-zA-Z_$][\w$]*(?:\.[a-zA-Z_$][\w$]*)+',value):fail('Provider must stay in its family implementation package: '+family)
-                if kind in {'module_provider','game_test_provider'}and'.client.'in value:fail('A server provider cannot load a client module: '+family)
+                if kind=='module_provider'and any(part in value for part in('.client.','.clienttest.','.gametest.')):fail('A server provider cannot load a client/test module: '+family)
                 class_path='addon/src/'+SOURCE_SETS[kind]+'/java/'+value.replace('.','/')+'.java'
                 if not safe_path(root,class_path).is_file():fail('Declared family module provider is missing: '+value)
                 providers[kind].append((family,value))
+        # NeoForge loads each source set as a separate Java module. Sharing a
+        # package between the production and test mods prevents native boot.
+        for source_set,suffix in(('gameTest','gametest'),('clientTest','clienttest')):
+            expected='com.huntersandgates.families.'+family+'.'+suffix
+            directory=root/('addon/src/'+source_set+'/java/com/huntersandgates/families/'+family)
+            for path in directory.rglob('*.java'):
+                package=re.search(r'^\s*package\s+([\w.]+)\s*;',path.read_text(encoding='utf-8'),re.M)
+                if package is None or not(package[1]==expected or package[1].startswith(expected+'.')):
+                    fail('Family test package must avoid production module collisions: '+str(path))
         for ability in sources[family]['abilities']['abilities']:
             key=identifier(ability.get('id'),'ability ID');name=ability.get('name')
             if key in abilities:fail('Duplicate ability ID: '+key)

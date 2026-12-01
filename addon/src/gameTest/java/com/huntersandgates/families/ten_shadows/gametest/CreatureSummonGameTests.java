@@ -1,4 +1,4 @@
-package com.huntersandgates.families.ten_shadows;
+package com.huntersandgates.families.ten_shadows.gametest;
 
 import com.huntersandgates.test.FamilyTestFixture;
 

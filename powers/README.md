@@ -58,8 +58,8 @@ Provider names are optional top-level keys in `family.json`:
 |---|---|---|---|
 | `module_provider` | main | `platform.extensions.FamilyModule` | `com.huntersandgates.families.<id>.*` |
 | `client_module_provider` | main/client | `client.extensions.FamilyClientModule` | `com.huntersandgates.families.<id>.client.*` |
-| `client_test_provider` | clientTest | `test.client.extensions.FamilyClientProbe` | `com.huntersandgates.families.<id>.client.*` |
-| `game_test_provider` | gameTest | `test.extensions.FamilyGameTestProbe` | `com.huntersandgates.families.<id>.*` |
+| `client_test_provider` | clientTest | `test.client.extensions.FamilyClientProbe` | `com.huntersandgates.families.<id>.clienttest.*` |
+| `game_test_provider` | gameTest | `test.extensions.FamilyGameTestProbe` | `com.huntersandgates.families.<id>.gametest.*` |
 
 Provider indexes are generated in the corresponding shared `extensions/`
 packages. A server provider cannot reference a client package. Shared interfaces,

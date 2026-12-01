@@ -23,7 +23,15 @@ public final class FamilyModules {
         return TYPES.register(id,()->EntityType.Builder.of((EntityType.EntityFactory)factory,MobCategory.MISC).sized(width,height)
                 .clientTrackingRange(10).updateInterval(2).noSave().noSummon().build(HuntersGates.ID+":"+id));
     }
-    public static void bootstrap(IEventBus bus){if(bootstrapped)throw new IllegalStateException("Family modules already bootstrapped");registry();TYPES.register(bus);bootstrapped=true;}
+    public static void bootstrap(IEventBus bus){
+        if(bootstrapped)throw new IllegalStateException("Family modules already bootstrapped");
+        var registry=registry();
+        // Pure catalogue parsing is also used by JVM policy/save tests. Bind
+        // reviewed Java handlers at real mod bootstrap, before world admission.
+        for(var ability:PowerCatalog.get().abilities().values())for(var step:ability.steps())
+            if(step.type()==PowerCatalog.Operator.EXTENSION)registry.validate(ability.family(),step);
+        TYPES.register(bus);bootstrapped=true;
+    }
     public static FamilyModuleRegistry registry(){return Holder.REGISTRY;}
     public static void validate(String family,PowerCatalog.Step step){registry().validate(family,step);}
     public static boolean execute(LivingEntity actor,String id,PowerCatalog.Step step){

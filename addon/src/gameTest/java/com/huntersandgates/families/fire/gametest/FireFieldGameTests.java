@@ -1,4 +1,7 @@
-package com.huntersandgates.families.fire;
+package com.huntersandgates.families.fire.gametest;
+
+import com.huntersandgates.families.fire.PowerFieldEntity;
+import com.huntersandgates.families.fire.PowerMarks;
 
 import com.huntersandgates.test.FamilyTestFixture;
 

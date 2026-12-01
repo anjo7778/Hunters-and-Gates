@@ -12,7 +12,8 @@
         "name": "Soul Reading",
         "mastery": "intermediate",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "soul_manipulation_soul_reading"
       },
       {
         "name": "Soul Boundary",
@@ -24,7 +25,8 @@
         "name": "Soul Pin",
         "mastery": "advanced",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "soul_manipulation_soul_pin"
       },
       {
         "name": "Spirit Stabilization",
@@ -36,7 +38,8 @@
         "name": "Echo Trace",
         "mastery": "advanced",
         "role": "utility",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "soul_manipulation_echo_trace"
       },
       {
         "name": "Soul Reversal",
@@ -48,7 +51,8 @@
         "name": "Soul Constellation",
         "mastery": "master",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "soul_manipulation_soul_constellation"
       },
       {
         "name": "Shared Soul Ward",
@@ -192,6 +196,11 @@
         "No client, item-possession, idle-cast or test-fixture claim can grant Authority"
       ],
       "grant_api_implemented": false
-    }
+    },
+    "implementation_limits": [
+      "Identity links and positional traces never spawn a character copy, produce resources or alter native progression.",
+      "Allied wards, stabilization and hostile link severing await tested SC-003/SC-005 shared APIs; Sovereign Soul Boundary and true Authority remain pending.",
+      "Full six-stage natural progression, save/rejoin, workload and rendered acceptance remain pending."
+    ]
   }
 }

@@ -5,62 +5,72 @@
     "transcendence": {
       "name": "Refined Cursed Expression",
       "mechanics": "Choose an authored cursed expression and coordinate timed melee, reinforcement and limited reverse recovery. A domain changes that expression's interactions within a visible boundary instead of granting every cursed technique.",
-      "status": "planned"
+      "status": "implemented_pending_native_and_rendered_verification",
+      "registered_id": "cursed_energy_refined_cursed_expression"
     },
     "additional_techniques": [
       {
         "name": "Cursed Flow",
         "mastery": "intermediate",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "cursed_energy_cursed_flow"
       },
       {
         "name": "Residual Sense",
         "mastery": "intermediate",
         "role": "utility",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "cursed_energy_residual_sense"
       },
       {
         "name": "Divergent Strike",
         "mastery": "advanced",
         "role": "offense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "cursed_energy_divergent_strike"
       },
       {
         "name": "Focused Reinforcement",
         "mastery": "advanced",
         "role": "defense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "cursed_energy_focused_reinforcement"
       },
       {
         "name": "Binding Residue",
         "mastery": "advanced",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "cursed_energy_binding_residue"
       },
       {
         "name": "Precision Black Flash",
         "mastery": "expert",
         "role": "counter",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "cursed_energy_precision_black_flash"
       },
       {
         "name": "Reverse Recovery",
         "mastery": "expert",
         "role": "support",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "cursed_energy_reverse_recovery"
       },
       {
         "name": "Personal Domain",
         "mastery": "master",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "cursed_energy_personal_domain"
       },
       {
         "name": "Refined Cursed Expression",
         "mastery": "transcendent",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "cursed_energy_refined_cursed_expression"
       }
     ],
     "weaknesses_and_limits": "Timing, finite reserves, broken domains and suppression matter; no automatic Black Flash, universal healing or copying native progression systems.",
@@ -80,6 +90,11 @@
       "legacy_id": "cursed_energy_authority",
       "classification": "high-mastery signature/ultimate; no true Authority route without an explicitly authored exceptional evolution or fusion"
     },
-    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
+    "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks.",
+    "implementation_limits": [
+      "Prepared nodes are transient construct allocations; only original native owners charge mana/cooldowns.",
+      "No cast or observation alone awards mastery, no source is recursively copied and no Authority is granted.",
+      "Timing, NPC calibration, actual Epic Fight client melee, native counters, save/rejoin, full mastery playthrough and workload acceptance remain pending verification."
+    ]
   }
 }

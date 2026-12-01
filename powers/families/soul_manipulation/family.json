@@ -17,5 +17,9 @@
     "restricted": false,
     "default_availability": "shared",
     "rarity": "epic"
-  }
+  },
+  "module_provider": "com.huntersandgates.families.soul_manipulation.SoulModule",
+  "client_module_provider": "com.huntersandgates.families.soul_manipulation.client.SoulClientModule",
+  "game_test_provider": "com.huntersandgates.families.soul_manipulation.gametest.SoulNativeProbe",
+  "client_test_provider": "com.huntersandgates.families.soul_manipulation.clienttest.SoulClientProbe"
 }

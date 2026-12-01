@@ -17,5 +17,9 @@
     "restricted": true,
     "default_availability": "player_exclusive",
     "rarity": "restricted"
-  }
+  },
+  "module_provider": "com.huntersandgates.families.cursed_energy.CursedEnergyModule",
+  "client_module_provider": "com.huntersandgates.families.cursed_energy.client.CursedClientModule",
+  "game_test_provider": "com.huntersandgates.families.cursed_energy.gametest.CursedNativeProbe",
+  "client_test_provider": "com.huntersandgates.families.cursed_energy.clienttest.CursedClientProbe"
 }

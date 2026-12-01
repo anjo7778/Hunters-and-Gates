@@ -25,3 +25,11 @@ Validation: `python tools/family_content.py generate --write` and `python tools/
 Shared requests: `SC-003` in this family's design.json. Shared reaction/trial work also retains the lead's existing SPAT-005/SPAT-006 boundary; no replacement engine is introduced.
 
 Complete moveset, individual mastery playthrough, mechanical Transcendence, signature rendering, NPC tactics/counters, native costs, save/rejoin and workloads remain pending implementation and actual acceptance. The six eligible families have no new Authority grant runtime; fragment/trial and fusion owners remain with the lead.
+
+## Native identity-link implementation checkpoint
+
+Four additions are authored: Soul Reading, Soul Pin, Echo Trace and Soul Constellation. One leased controller retains at most three original native identities and six visible observation nodes. A pin has eight real ticks of visible preparation, a three-block escape boundary, independent short native restraint and no repeat capture. Traces retain only actually visible positions and terminate at occlusion. Cleanup releases the exact source lease, preserving a later control.
+
+All 424 full native GameTests pass on the combined Cursed Energy/Soul runtime checkpoint, including paid player/managed-NPC matrix casts, preparation escape, bounded movement restoration, preservation of a later control and a real wall ending a positional trace. Production/native/client code compiles; the preceding JVM build passes 199 tests. No-Society and rendered gates for this wave are pending. Existing three IDs/names and five saved mastery challenge IDs are preserved.
+
+This is four of nine planned additions. Allied wards/stabilization, reversal, hostile dependency severing and Sovereign Soul Boundary await tested shared SC-003/SC-005 capabilities. Six-stage natural progression, full signature/Transcendence acceptance, balance, native save/rejoin, workload and final visuals remain pending. Authored Authority of Souls trial content remains pending the lead-owned tested fragment/trial/Authority runtime; no grant or eligibility bypass is introduced.

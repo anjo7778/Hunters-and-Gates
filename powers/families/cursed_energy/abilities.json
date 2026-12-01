@@ -6,7 +6,7 @@
       "id": "cursed_energy_1",
       "family": "cursed_energy",
       "name": "Hunter Black Flash",
-      "summary": "Black Flash \u2014 Cursed Energy",
+      "summary": "Black Flash — Cursed Energy",
       "detail": "Uses native hunter mana and cooldowns. counter.",
       "color": "AQUA",
       "cost": "MEDIUM",
@@ -26,7 +26,7 @@
       "id": "cursed_energy_2",
       "family": "cursed_energy",
       "name": "Hunter Cursed Reinforcement",
-      "summary": "Cursed Reinforcement \u2014 Cursed Energy",
+      "summary": "Cursed Reinforcement — Cursed Energy",
       "detail": "Uses native hunter mana and cooldowns. buff, barrier.",
       "color": "LIGHT_PURPLE",
       "cost": "MEDIUM",
@@ -71,6 +71,205 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "cursed_energy_cursed_flow",
+      "family": "cursed_energy",
+      "name": "Hunter Cursed Flow",
+      "summary": "Cursed Flow — Cursed Energy",
+      "detail": "Prepare two to four finite visible flow nodes at native mana cost. Later authored expressions consume those nodes only after world admission; nodes expire without refund and never become items, XP or a second mana pool.",
+      "color": "DARK_RED",
+      "cost": "LOW",
+      "cooldown_ticks": 100,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "cursed_energy:expression",
+          "mode": "flow",
+          "node_count": 4,
+          "range": 16,
+          "duration_ticks": 240,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "id": "cursed_energy_residual_sense",
+      "family": "cursed_energy",
+      "name": "Hunter Residual Sense",
+      "summary": "Residual Sense — Cursed Energy",
+      "detail": "Observe the residue of an actual loaded, visible hostile native melee strike against a native ally. No private memories, hidden potential or fabricated cast receipt is revealed.",
+      "color": "DARK_RED",
+      "cost": "LOW",
+      "cooldown_ticks": 120,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "cursed_energy:expression",
+          "mode": "sense",
+          "node_count": 4,
+          "range": 16,
+          "duration_ticks": 160,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "id": "cursed_energy_divergent_strike",
+      "family": "cursed_energy",
+      "name": "Hunter Divergent Strike",
+      "summary": "Divergent Strike — Cursed Energy",
+      "detail": "Consume one prepared flow node. A confirmed close native weapon hit leaves one delayed impact; the impact rechecks live policy, loaded sight, protection and native damage admission rather than ignoring invulnerability.",
+      "color": "DARK_RED",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 150,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "cursed_energy:expression",
+          "mode": "divergent",
+          "node_count": 4,
+          "range": 16,
+          "duration_ticks": 160,
+          "damage": 3.5
+        }
+      ]
+    },
+    {
+      "id": "cursed_energy_binding_residue",
+      "family": "cursed_energy",
+      "name": "Hunter Binding Residue",
+      "summary": "Binding Residue — Cursed Energy",
+      "detail": "Consume one prepared node to leave a finite source-owned binding after a real native melee hit. Existing controls are preserved, and ending this expression releases only its own binding.",
+      "color": "DARK_RED",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "cursed_energy:expression",
+          "mode": "residue",
+          "node_count": 4,
+          "range": 16,
+          "duration_ticks": 160,
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "id": "cursed_energy_precision_black_flash",
+      "family": "cursed_energy",
+      "name": "Hunter Precision Black Flash",
+      "summary": "Precision Black Flash — Cursed Energy",
+      "detail": "Manually arm one prepared node, then land an actual close native melee hit during the visible server-tick 8–14 timing window. Early or late contact spends the attempt without a flash; no automatic crit, free hit or recursive reaction is granted.",
+      "color": "DARK_RED",
+      "cost": "HIGH",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "cursed_energy:expression",
+          "mode": "black_flash",
+          "node_count": 4,
+          "range": 16,
+          "duration_ticks": 120,
+          "damage": 6
+        }
+      ]
+    },
+    {
+      "id": "cursed_energy_personal_domain",
+      "family": "cursed_energy",
+      "name": "Hunter Personal Domain",
+      "summary": "Personal Domain — Cursed Energy",
+      "detail": "Allocate two prepared nodes to a visible five-block native-contact domain. It applies the prepared binding or delayed expression only after real melee contact inside the boundary; leaving the domain ends it and returns no allocation.",
+      "color": "DARK_RED",
+      "cost": "HIGH",
+      "cooldown_ticks": 300,
+      "tier": "mastery",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "cursed_energy:expression",
+          "mode": "domain",
+          "node_count": 4,
+          "range": 16,
+          "duration_ticks": 180,
+          "damage": 2.5
+        }
+      ]
+    },
+    {
+      "id": "cursed_energy_refined_cursed_expression",
+      "family": "cursed_energy",
+      "name": "Hunter Refined Cursed Expression",
+      "summary": "Refined Cursed Expression — Cursed Energy",
+      "detail": "Reassign two conserved nodes between the authored binding and delayed expressions on actual native contact. Hold sneak for binding; native hunters bind a moving foe and otherwise release a delayed impact. Source policy, contact, expiry and explicit finite allocation remain controlling.",
+      "color": "DARK_RED",
+      "cost": "APEX",
+      "cooldown_ticks": 380,
+      "tier": "mastery",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "cursed_energy:expression",
+          "mode": "refined",
+          "node_count": 4,
+          "range": 16,
+          "duration_ticks": 200,
+          "damage": 3
+        }
+      ]
+    },
+    {
+      "id": "cursed_energy_focused_reinforcement",
+      "family": "cursed_energy",
+      "name": "Hunter Focused Reinforcement",
+      "summary": "Focused Reinforcement — Cursed Energy",
+      "detail": "A finite native reinforcement guard absorbs three eligible incoming interactions and expires. It changes no permanent attributes, native resource pool or progression.",
+      "color": "DARK_RED",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 170,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 3,
+          "duration_ticks": 100
+        }
+      ]
+    },
+    {
+      "id": "cursed_energy_reverse_recovery",
+      "family": "cursed_energy",
+      "name": "Hunter Reverse Recovery",
+      "summary": "Reverse Recovery — Cursed Energy",
+      "detail": "Spend existing native mana on limited recovery of a real wound. Useful-outcome mastery requires recent actual hostile injury; this grants no resurrection, free energy or rank.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 190,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "heal",
+          "heal": 4,
+          "radius": 0
+        }
+      ]
     }
   ]
 }

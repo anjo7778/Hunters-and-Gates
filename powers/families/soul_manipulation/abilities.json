@@ -6,7 +6,7 @@
       "id": "soul_manipulation_1",
       "family": "soul_manipulation",
       "name": "Hunter Soul Tether",
-      "summary": "Soul Tether \u2014 Soul Manipulation",
+      "summary": "Soul Tether — Soul Manipulation",
       "detail": "Uses native hunter mana and cooldowns. control.",
       "color": "AQUA",
       "cost": "MEDIUM",
@@ -29,7 +29,7 @@
       "id": "soul_manipulation_2",
       "family": "soul_manipulation",
       "name": "Hunter Soul Ward",
-      "summary": "Soul Ward \u2014 Soul Manipulation",
+      "summary": "Soul Ward — Soul Manipulation",
       "detail": "Uses native hunter mana and cooldowns. barrier, heal.",
       "color": "LIGHT_PURPLE",
       "cost": "MEDIUM",
@@ -76,6 +76,94 @@
         }
       ],
       "npc_mastery": "transcendent"
+    },
+    {
+      "id": "soul_manipulation_soul_reading",
+      "family": "soul_manipulation",
+      "name": "Hunter Soul Reading",
+      "summary": "Soul Reading — Soul Manipulation",
+      "detail": "Read the publicly visible location of one actual hostile soul. The link retains that original native identity and ends on broken sight, range, policy, suppression or source loss; no private thoughts or hidden potential are exposed.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 100,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "soul_manipulation:soul_links",
+          "mode": "reading",
+          "node_count": 6,
+          "range": 16,
+          "duration_ticks": 100
+        }
+      ]
+    },
+    {
+      "id": "soul_manipulation_soul_pin",
+      "family": "soul_manipulation",
+      "name": "Hunter Soul Pin",
+      "summary": "Soul Pin — Soul Manipulation",
+      "detail": "Prepare one visible identity link for eight real ticks. Escaping three blocks from its observed anchor breaks the attempt. A successful source-owned pin briefly restricts native movement, expires without recapture, and preserves existing controls and all native identity/inventory/progression.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 170,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "soul_manipulation:soul_links",
+          "mode": "pin",
+          "node_count": 6,
+          "range": 16,
+          "duration_ticks": 100
+        }
+      ]
+    },
+    {
+      "id": "soul_manipulation_echo_trace",
+      "family": "soul_manipulation",
+      "name": "Hunter Echo Trace",
+      "summary": "Echo Trace — Soul Manipulation",
+      "detail": "Keep only two actual visible positional observations of a linked soul, sampled ten native ticks apart. This short movement trace breaks at occlusion and cannot reveal a remote character, produce a soul copy or fabricate mastery outcomes.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 150,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "soul_manipulation:soul_links",
+          "mode": "trace",
+          "node_count": 6,
+          "range": 16,
+          "duration_ticks": 160
+        }
+      ]
+    },
+    {
+      "id": "soul_manipulation_soul_constellation",
+      "family": "soul_manipulation",
+      "name": "Hunter Soul Constellation",
+      "summary": "Soul Constellation — Soul Manipulation",
+      "detail": "Commit up to three finite native soul links at once. Each target has an independent visible preparation, escape boundary, brief source-owned pin and cleanup. Broken or resisted links are retired without refund, repeat capture or spillover into another identity.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 280,
+      "tier": "mastery",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "soul_manipulation:soul_links",
+          "mode": "constellation",
+          "node_count": 6,
+          "range": 16,
+          "duration_ticks": 120
+        }
+      ]
     }
   ]
 }

@@ -130,6 +130,26 @@
         "technical_suitability": "Shared sprite with verified canonical hashes; use bounded source-derived geometry and no additional entity per visible node."
       },
       "rendered_artifacts": []
+    },
+    {
+      "id": "original_bounded_geometry",
+      "source_type": "original",
+      "source_url": null,
+      "author": "Hunters & Gates contributors",
+      "source_version": "Family-scoped Java implementation; exact native source recorded in status and Git history",
+      "source_files": [],
+      "license": null,
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "original",
+      "asset_refs": [],
+      "reason": "Finite orbiting prepared nodes, a visible timing cue and fixed native-contact boundary directly reflect conserved server state. No donor effects or audio bytes are copied.",
+      "comparison": {
+        "online_vs_mod": "Preserve approved shared sprites and the existing renderer helpers; no reserved donor files are copied.",
+        "visible_improvement": "No completed rendered comparison or visual-quality acceptance is claimed.",
+        "technical_suitability": "One leased controller, bounded synchronized logical geometry and no custom player rig or per-node entity army."
+      },
+      "rendered_artifacts": []
     }
   ],
   "existing_asset_refs": [

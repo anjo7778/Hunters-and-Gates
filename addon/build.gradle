@@ -32,6 +32,29 @@ addonDependencies.mods.each { mod ->
     if (existing == null) allMods.add(mod)
 }
 def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoolean() }.getOrElse(false)
+def equipmentPortSmoke = providers.gradleProperty('equipmentPortSmoke').map { it.toBoolean() }.getOrElse(false)
+if (equipmentPortSmoke && !fullPackRuntime) throw new GradleException('Equipment port smoke requires full pinned runtime.')
+def shaderSmokeMode = providers.gradleProperty('shaderSmokeMode').getOrElse('baseline')
+if (!(shaderSmokeMode in ['baseline','iris-off','complementary','photon']))
+    throw new GradleException('Unknown isolated equipment shader mode.')
+def shaderTestRuntime = shaderSmokeMode != 'baseline'
+if (shaderTestRuntime && !equipmentPortSmoke)
+    throw new GradleException('Shader smoke is restricted to the isolated equipment port.')
+def activeShaderRole = shaderSmokeMode in ['complementary','photon'] ? shaderSmokeMode : null
+def shaderLock = new JsonSlurper().parse(file('shader-test.lock.json'))
+if (shaderLock.schema != 1 || shaderLock.minecraft != minecraft_version
+        || shaderLock.neoforge != neo_version || shaderLock.scope != 'disposable client test only; not managed delivery') {
+    throw new GradleException('Unsupported shader test lock.')
+}
+def shaderRoles = ['iris','sodium'] + (activeShaderRole == null ? [] : [activeShaderRole])
+def shaderTestArtifacts = shaderTestRuntime ? shaderLock.artifacts.findAll { it.role in shaderRoles } : []
+if (shaderTestRuntime && (shaderTestArtifacts.size() != shaderRoles.size()
+        || (shaderTestArtifacts.collect { it.role } as Set) != (shaderRoles as Set))) {
+    throw new GradleException('Incomplete or ambiguous shader test artifacts.')
+}
+def shaderTestMods = shaderTestArtifacts.findAll { it.role in ['iris','sodium'] }
+def selectedShader = activeShaderRole == null ? null : shaderTestArtifacts.find { it.role == activeShaderRole }
+def equipmentSmokeDirectory = equipmentPortSmoke ? (shaderTestRuntime ? "client-equipment-port-${shaderSmokeMode}-world" : 'client-equipment-port-world') : 'client-test-world'
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
 def requiredProjects = [1003429, 388172, 405076, 1686831] as Set
 def runtimeMods = allMods.findAll {
@@ -107,8 +130,15 @@ neoForge {
             client()
             sourceSet = sourceSets.clientTest
             loadedMods = [mods.huntersgates, mods.huntersgates_client_test]
-            gameDirectory = layout.buildDirectory.dir('client-test-world').get().asFile
+            gameDirectory = layout.buildDirectory.dir(equipmentSmokeDirectory).get().asFile
             systemProperty 'huntersgates.clientSmoke', 'true'
+            systemProperty 'huntersgates.equipmentPortSmoke', equipmentPortSmoke.toString()
+            systemProperty 'huntersgates.shaderSmokeMode', shaderSmokeMode
+            if (selectedShader != null) {
+                systemProperty 'huntersgates.shaderSmokeName', selectedShader.filename
+                systemProperty 'huntersgates.shaderSmokeSha256', selectedShader.sha256
+                systemProperty 'huntersgates.shaderSmokeSize', selectedShader.size.toString()
+            }
             programArguments.addAll('--username', 'HG_Client_Test', '--width', '960', '--height', '540')
         }
         configureEach {
@@ -123,6 +153,7 @@ dependencies {
     compileOnly files(".runtime-libs/${hunterSociety.filename}")
     compileOnly files(".runtime-libs/${lockedPack.mods.find { it.projectID == 388172 }.filename}")
     runtimeMods.each { mod -> localRuntime files(".runtime-libs/${mod.filename}") }
+    shaderTestMods.each { mod -> clientTestRuntimeOnly files(".shader-test-libs/${mod.filename}") }
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'com.google.code.gson:gson:2.10.1'
@@ -148,6 +179,27 @@ def verifyPinnedDependencies = tasks.register('verifyPinnedDependencies') {
             if (artifact.length() != mod.size || digest.digest().encodeHex().toString() != mod.sha256) {
                 throw new GradleException("Pinned dependency integrity check failed: ${mod.filename}")
             }
+        }
+    }
+}
+
+def verifyShaderTestPins = tasks.register('verifyShaderTestPins') {
+    group = 'verification'
+    description = 'Checks reviewed test-only shader mod bytes without changing dependency metadata.'
+    doLast {
+        shaderTestArtifacts.each { mod ->
+            def extension = mod.role in ['iris','sodium'] ? '.jar' : '.zip'
+            if (!(mod.filename ==~ /[A-Za-z0-9_.+ -]+/) || mod.filename.startsWith('.')
+                    || !mod.filename.endsWith(extension) || !(mod.sha256 ==~ /[a-f0-9]{64}/)) {
+                throw new GradleException('Unsafe shader test mod lock.')
+            }
+            def artifact = file(".shader-test-libs/${mod.filename}")
+            if (!artifact.isFile() || java.nio.file.Files.isSymbolicLink(artifact.toPath())
+                    || artifact.length() != mod.size) {
+                throw new GradleException("Missing or changed test-only ${mod.filename}. Run tools/prepare_shader_test.py first.")
+            }
+            def hash = MessageDigest.getInstance('SHA-256').digest(artifact.bytes).encodeHex().toString()
+            if (hash != mod.sha256) throw new GradleException("Shader test pin mismatch: ${mod.filename}")
         }
     }
 }
@@ -182,13 +234,127 @@ tasks.named('runGameTestServer').configure {
     dependsOn prepareGameTestEnvironment
 }
 
+def generateClientEquipmentPilot = tasks.register('generateClientEquipmentPilot', Exec) {
+    group = 'verification'
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_equipment_pilot.py')
+    outputs.dir layout.buildDirectory.dir('equipment-pilot-fixture')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_equipment_pilot.py', '--output',
+            layout.buildDirectory.dir('equipment-pilot-fixture').get().asFile.absolutePath
+}
+
+def generateClientWeaponGlow = tasks.register('generateClientWeaponGlow', Exec) {
+    group = 'verification'
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_equipment_pilot.py'),
+            file('../visuals/generate_weapon_glow.py')
+    outputs.dir layout.buildDirectory.dir('weapon-glow-fixture')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_weapon_glow.py', '--output',
+            layout.buildDirectory.dir('weapon-glow-fixture').get().asFile.absolutePath
+}
+
+def generateClientEpicTrails = tasks.register('generateClientEpicTrails', Exec) {
+    group = 'verification'
+    dependsOn verifyPinnedDependencies
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
+            file('../visuals/generate_combat_compat_packs.py'), file('../visuals/generate_epic_trails.py'),
+            file('../pack.lock.json'), file('dependencies.lock.json')
+    inputs.files fileTree('.runtime-libs')
+    outputs.dir layout.buildDirectory.dir('epic-trails-fixture')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_epic_trails.py', '--output',
+            layout.buildDirectory.dir('epic-trails-fixture').get().asFile.absolutePath
+}
+
+def generateClientEquipmentGlow = tasks.register('generateClientEquipmentGlow', Exec) {
+    group = 'verification'
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_equipment_pilot.py'),
+            file('../visuals/generate_equipment_glow.py')
+    outputs.dir layout.buildDirectory.dir('equipment-glow-fixture')
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_equipment_glow.py', '--output',
+            layout.buildDirectory.dir('equipment-glow-fixture').get().asFile.absolutePath
+}
+
+// Gradle 9 removed the old Project.exec method. Keep each generator in a
+// typed Exec task; give them distinct outputs so parallel/up-to-date checks
+// cannot retain or overwrite stale artifacts from the other generator.
+def generateClientWomGenericTrails = tasks.register('generateClientWomGenericTrails', Exec) {
+    group = 'verification'
+    dependsOn verifyPinnedDependencies
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
+            file('../visuals/generate_combat_compat_packs.py'), file('../visuals/audit_wom_visuals.py'),
+            file('../pack.lock.json'), file('dependencies.lock.json')
+    inputs.files fileTree('.runtime-libs')
+    outputs.dir layout.buildDirectory.dir('wom-generic-trails-fixture')
+    doFirst { delete layout.buildDirectory.dir('wom-generic-trails-fixture').get().asFile }
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/audit_wom_visuals.py', '--output',
+            layout.buildDirectory.dir('wom-generic-trails-fixture').get().asFile.absolutePath
+}
+def generateClientWomSignatureTrails = tasks.register('generateClientWomSignatureTrails', Exec) {
+    group = 'verification'
+    dependsOn verifyPinnedDependencies
+    workingDir rootProject.projectDir.parentFile
+    inputs.files file('../visuals/generate_city_packs.py'), file('../visuals/generate_slr_compat_pack.py'),
+            file('../visuals/generate_combat_compat_packs.py'), file('../visuals/audit_wom_visuals.py'),
+            file('../visuals/generate_wom_signature_trails.py'), file('../pack.lock.json'), file('dependencies.lock.json')
+    inputs.files fileTree('.runtime-libs')
+    outputs.dir layout.buildDirectory.dir('wom-signature-trails-fixture')
+    doFirst { delete layout.buildDirectory.dir('wom-signature-trails-fixture').get().asFile }
+    commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+            'visuals/generate_wom_signature_trails.py', '--output',
+            layout.buildDirectory.dir('wom-signature-trails-fixture').get().asFile.absolutePath
+}
+
 def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironment') {
+    if (shaderTestRuntime) dependsOn verifyShaderTestPins
+    if (equipmentPortSmoke) dependsOn generateClientEquipmentPilot, generateClientEquipmentGlow,
+            generateClientWeaponGlow, generateClientEpicTrails, generateClientWomGenericTrails,
+            generateClientWomSignatureTrails
     group = 'verification'
     description = 'Prepares the isolated rendered client test; never touches a launcher profile.'
     doLast {
-        def directory = layout.buildDirectory.dir('client-test-world').get().asFile
+        def directory = layout.buildDirectory.dir(equipmentSmokeDirectory).get().asFile
         delete directory
         directory.mkdirs()
+        if (equipmentPortSmoke) {
+            copy {
+                from layout.buildDirectory.dir('equipment-pilot-fixture')
+                include 'HG-Equipment-Pilot.zip'
+                into new File(directory, 'resourcepacks')
+            }
+            copy {
+                from layout.buildDirectory.dir('weapon-glow-fixture')
+                include 'HG-Weapon-Glow-Pilot.zip'
+                into new File(directory, 'resourcepacks')
+            }
+            copy {
+                from layout.buildDirectory.dir('epic-trails-fixture')
+                include 'HG-EpicFight-Weapon-Trails.zip'
+                into new File(directory, 'resourcepacks')
+            }
+            copy {
+                from layout.buildDirectory.dir('equipment-glow-fixture')
+                include 'HG-Equipment-Glow-Pilot.zip'
+                into new File(directory, 'resourcepacks')
+            }
+            copy {
+                from layout.buildDirectory.dir('wom-generic-trails-fixture')
+                include 'HG-WoM-Weapon-Trails-Pilot.zip'
+                into new File(directory, 'resourcepacks')
+            }
+            copy {
+                from layout.buildDirectory.dir('wom-signature-trails-fixture')
+                include 'HG-WoM-Signature-Trails-Pilot.zip'
+                into new File(directory, 'resourcepacks')
+            }
+        }
         // Avoid first-launch accessibility prompts and retain the simulated input
         // when the CI virtual display has no window manager assigning focus.
         new File(directory, 'options.txt').text = 'version:3955\nonboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:5\nmaxFps:30\nenableVsync:false\nguiScale:2\ntutorialStep:none\n'
@@ -202,6 +368,40 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
             if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes client test directory.')
             target.parent.toFile().mkdirs()
             target.toFile().bytes = source.bytes
+        }
+        if (shaderTestRuntime) {
+            // These files exist only inside the disposable test directory.
+            // Use the original reviewed shader ZIP and its default settings;
+            // never add shader binaries to managed delivery or runtime JARs.
+            def configDir = new File(directory, 'config')
+            configDir.mkdirs()
+            def irisConfig = new File(configDir, 'iris.properties')
+            if (irisConfig.exists()) throw new GradleException('Locked override conflicts with isolated shader configuration.')
+            if (selectedShader == null) {
+                irisConfig.text = 'enableShaders=false\n'
+            } else {
+                def shaderDir = new File(directory, 'shaderpacks')
+                shaderDir.mkdirs()
+                def shaderFile = new File(shaderDir, selectedShader.filename)
+                if (shaderFile.exists()) throw new GradleException('Locked override conflicts with isolated shader artifact.')
+                shaderFile.bytes = file(".shader-test-libs/${selectedShader.filename}").bytes
+                irisConfig.text = "enableShaders=true\nshaderPack=${selectedShader.filename}\n"
+                if (activeShaderRole == 'photon') {
+                    // Upstream issue 357: SH Skylight exceeds the CI GPU's shared memory.
+                    // Verify the actual option exists; never rewrite the donor ZIP.
+                    new java.util.zip.ZipFile(shaderFile).withCloseable { archive ->
+                        def entry = archive.getEntry('shaders/settings.glsl')
+                        if (entry == null || entry.size <= 0 || entry.size > 1048576) {
+                            throw new GradleException('Pinned Photon settings not found or oversized.')
+                        }
+                        def settings = archive.getInputStream(entry).withCloseable { it.getText('UTF-8') }
+                        if (!(settings =~ /(?m)^\s*#define\s+SH_SKYLIGHT(?:\s|$)/).find()) {
+                            throw new GradleException('Pinned Photon SH_SKYLIGHT setting not found.')
+                        }
+                    }
+                    new File(shaderDir, selectedShader.filename + '.txt').text = 'SH_SKYLIGHT=false\n'
+                }
+            }
         }
     }
 }

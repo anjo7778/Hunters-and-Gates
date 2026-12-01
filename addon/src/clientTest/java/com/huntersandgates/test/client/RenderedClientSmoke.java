@@ -114,6 +114,13 @@ public final class RenderedClientSmoke {
     private static final int NATIVE_LOOT_CAPTURE = -4;
     private static final ResourceLocation MANTLE = ResourceLocation.fromNamespaceAndPath("huntersgates", "lightning_mantle");
     private final Minecraft mc = Minecraft.getInstance();
+    private final boolean equipmentPort=EquipmentPortSmoke.requested();
+    private final EquipmentResourceSmoke equipmentPilot=new EquipmentResourceSmoke(mc);
+    private final NativeEpicTrailSmoke epicTrails=new NativeEpicTrailSmoke(mc);
+    private final AnimatedArmorSmoke animatedArmor=new AnimatedArmorSmoke(mc);
+    private final NativeWomTrailSmoke womTrails=new NativeWomTrailSmoke(mc);
+    private int nextTrailAttack;
+
     private final Queue<Step> steps = new ArrayDeque<>();
     private final List<String> passed = new ArrayList<>();
     private final Map<String, Object> screenshots = new LinkedHashMap<>();
@@ -209,6 +216,11 @@ public final class RenderedClientSmoke {
         NeoForge.EVENT_BUS.addListener(this::worldRendered);
         NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->FamilyRenderAudit.beginFrame());
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
+        if(equipmentPort){
+            NeoForge.EVENT_BUS.addListener(equipmentPilot::observed);
+            NeoForge.EVENT_BUS.addListener(NativeEpicTrailSmoke::startFrame);
+            NeoForge.EVENT_BUS.addListener(NativeWomTrailSmoke::startFrame);
+        }
         NeoForge.EVENT_BUS.addListener(this::captureView);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Pre event)->{
             // This mod exists only in the disposable test world. Society's normal
@@ -224,6 +236,7 @@ public final class RenderedClientSmoke {
     }
 
     private void plan() {
+        if(equipmentPort){planEquipmentPortOnly();return;}
         waitFor("title screen ready", () -> mc.screen instanceof TitleScreen && mc.getOverlay() == null);
         action("open native creation screen for isolated flat world", () -> {
             mc.options.pauseOnLostFocus = false;
@@ -664,6 +677,208 @@ public final class RenderedClientSmoke {
             check(screenshots.size() >= 8, "Missing client frame evidence");
         });
         action("clean singleplayer shutdown", this::disconnectTestWorld);
+    }
+
+    /** Separate current-main equipment run, never a replacement for the normal all-family smoke. */
+    private void planEquipmentPortOnly(){
+        waitFor("title screen ready",()->mc.screen instanceof TitleScreen&&mc.getOverlay()==null);
+        action("verify ordinary full-pack equipment port runtime",()->EquipmentPortSmoke.verifyEnvironment("title"));
+        action("create isolated equipment port flat survival world",()->{
+            mc.options.pauseOnLostFocus=false;
+            mc.options.renderDistance().set(4);mc.options.simulationDistance().set(5);
+            mc.options.framerateLimit().set(30);mc.options.enableVsync().set(false);
+            mc.options.guiScale().set(2);mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            var rules=new GameRules();
+            rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
+            rules.getRule(GameRules.RULE_DAYLIGHT).set(false,null);
+            var settings=new LevelSettings("Equipment port verification",GameType.SURVIVAL,false,
+                    Difficulty.NORMAL,true,rules,WorldDataConfiguration.DEFAULT);
+            mc.createWorldOpenFlows().createFreshLevel(WORLD,settings,new WorldOptions(4781901L,false,false),
+                    access->access.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT)
+                            .value().createWorldDimensions(),new TitleScreen());
+        });
+        waitFor("singleplayer joined",()->mc.player!=null&&mc.level!=null&&mc.getSingleplayerServer()!=null&&mc.screen==null);
+        action("verify actual renderer environment after join",()->EquipmentPortSmoke.verifyEnvironment("joined"));
+        action("retain client identity",()->playerId=mc.player.getUUID());
+        serverAction("prepare isolated equipment port arena",this::prepareArena);
+        waitFor("equipment port arena synchronized",()->mc.player!=null&&mc.level!=null
+                &&mc.player.position().distanceToSqr(new Vec3(.5,81,.5))<.04
+                &&mc.level.getBlockState(new BlockPos(0,80,0)).is(Blocks.SMOOTH_STONE));
+        action("verify exact renderer environment at equipment fixture",()->EquipmentPortSmoke.verifyEnvironment("equipment-ready"));
+        planEquipmentPilot();
+        action("verify full six-pack restoration on current gameplay addon",()->{
+            check(equipmentPilot.evidence().get("combined_optout_restored")==Boolean.TRUE
+                    &&epicTrails.evidence().get("native_skins_restored")==Boolean.TRUE
+                    &&animatedArmor.evidence().get("original_armor_restored")==Boolean.TRUE
+                    &&womTrails.evidence().get("native_skins_restored")==Boolean.TRUE,
+                    "Current-main equipment port did not restore all native resources");
+            EquipmentPortSmoke.verifyEnvironment("completed");
+        });
+        action("clean singleplayer shutdown",this::disconnectTestWorld);
+    }
+
+    private void planEpicTrails(){
+        serverAction("equip actual native crimson sword and complete netherite armor on local hunter",p->{epicTrails.equip(p);animatedArmor.equip(p);});
+        waitFor("native sword and armor synchronized",()->epicTrails.equipped()&&animatedArmor.equipped());
+        action("arm actual Epic Fight attack animation observer",epicTrails::arm);
+        waitFor("night synchronized for animated armor",()->mc.level!=null&&mc.level.getDayTime()%24000>=17990);
+        waitTicks("settle local animated armor at night",40);
+        waitFor("actual local skinned armor layers submit four glow masks",animatedArmor::active);
+        action("record actual native Epic Fight idle armor pose",animatedArmor::recordIdle);
+        screenshot("epic_armor_idle_high",-1);
+        action("select Low while Epic Fight armor is visible",animatedArmor::low);
+        waitFor("Low preserves actual skinned armor but suppresses optional masks",animatedArmor::absent);
+        action("record animated armor Low quality refusal",animatedArmor::recordLow);
+        screenshot("epic_armor_idle_low",-1);
+        action("restore High skinned armor glow",animatedArmor::high);
+        waitFor("actual Epic Fight skinned glow resumes",animatedArmor::active);
+        waitTicks("ensure idle native sword is not drawing custom trails",10);
+        action("idle native trail remains absent",()->check(epicTrails.quiet(),"Idle weapon drew native trail"));
+        action("request native animated crimson trail screenshot",()->{
+            beginCapture("epic_trail_crimson",-1);nextTrailAttack=tick;
+        });
+        waitFor("capture actual Epic Fight animated trail vertex submission",()->{
+            if(screenshots.containsKey("epic_trail_crimson"))return true;
+            if(tick>=nextTrailAttack){epicTrails.attack();nextTrailAttack=tick+35;}
+            return false;
+        });
+        waitTicks("let actual attack trail finish naturally",60);
+        action("native attack particle stops submitting after completion",()->check(epicTrails.quiet(),"Trail did not expire"));
+        planWomTrails();
+        serverAction("restore original held weapon and fixture position; retain armor for opt-out",p->{epicTrails.restoreHand(p);resetPosition(p);});
+        action("disable all three combined effect packs while retaining base art",epicTrails::disable);
+        waitFor("native combined effects opt-out reload",epicTrails::reloadComplete);
+        action("verify original native skins and resource selection restored",epicTrails::verifyRestored);
+        action("verify both equipment glow packs restored",equipmentPilot::verifyCombinedRestored);
+        waitFor("pack opt-out preserves actual animated armor but suppresses optional masks",animatedArmor::absent);
+        action("record actual animated armor resource opt-out",animatedArmor::recordOptOut);
+        screenshot("epic_armor_optout",-1);
+        action("restore prior Epic Fight mode and camera",epicTrails::finish);
+        serverAction("restore original four armor stacks and daytime",animatedArmor::restore);
+        waitFor("original armor synchronized",animatedArmor::restored);
+        waitFor("original daylight synchronized",()->mc.level!=null&&mc.level.getDayTime()%24000<6100);
+        waitTicks("settle restored native daylight",40);
+        action("restore fixed equipped fixture view after actual native attack",()->{
+            mc.options.setCameraType(CameraType.FIRST_PERSON);mc.options.hideGui=true;
+        });
+        waitFor("equipped fixture viewpoint restored",equipmentPilot::visible);
+        waitFor("combined opt-out stops native armor glow",equipmentPilot::glowAbsent);
+        action("record combined opt-out and restore prior visual quality",equipmentPilot::recordCombinedRestored);
+    }
+
+    private void planWomTrails(){
+        action("enable exact WoM generic and signature trail candidates",womTrails::enable);
+        waitFor("WoM native item skin reload completed",womTrails::reloadComplete);
+        action("verify seven actual WoM renderers and all native skin fields",womTrails::verifyActive);
+        waitFor("actual local animated armor remains active with all six packs",animatedArmor::active);
+        serverAction("save both original held stacks for WoM attack fixture",womTrails::saveHands);
+        action("prepare actual native Epic Fight player for WoM attacks",womTrails::begin);
+        for(String m:NativeWomTrailSmoke.ATTACKS){
+            serverAction("equip actual native WoM "+m,p->womTrails.equip(p,m));
+            waitFor("actual WoM "+m+" equipment synchronized",()->womTrails.equipped(m));
+            action("resolve native "+m+" combo animation and trail",()->womTrails.arm(m));
+            waitTicks("confirm no idle "+m+" native trail",10);
+            action("require idle "+m+" trail absent",()->check(womTrails.quiet(),"Idle native WoM weapon drew trail"));
+            String capture="wom_trail_attack_"+m;
+            action("request actual native "+m+" attack screenshot",()->{beginCapture(capture,-1);nextTrailAttack=tick;});
+            waitFor("capture actual native "+m+" moving trail vertices",()->{
+                if(screenshots.containsKey(capture))return true;
+                if(tick>=nextTrailAttack){womTrails.attack();nextTrailAttack=tick+80;}
+                return false;
+            });
+            waitTicks("let native "+m+" trail expire normally",100);
+            action("require natural "+m+" trail expiry",womTrails::disarm);
+        }
+        action("restore original camera and combat mode",womTrails::finish);
+        serverAction("restore original both hand stacks and fixture position",p->{womTrails.restoreHands(p);resetPosition(p);});
+        action("remove both optional WoM trail packs",womTrails::disable);
+        waitFor("WoM original native skin reload",womTrails::reloadComplete);
+        action("verify all seven original native WoM skins and resources restored",womTrails::verifyRestored);
+        waitFor("animated armor remains active after WoM pack opt-out",animatedArmor::active);
+    }
+
+    private void planEquipmentPilot(){
+        action("select fixed native equipment pilot viewpoint",()->{
+            mc.options.setCameraType(CameraType.FIRST_PERSON);mc.options.hideGui=true;
+        });
+        serverAction("spawn three actually equipped native armor stands",equipmentPilot::spawn);
+        waitFor("all native equipment fixtures synchronized",equipmentPilot::visible);
+        action("clear initial armor stand render observation",equipmentPilot::resetRenderObservation);
+        waitFor("all equipped stands rendered before pilot",equipmentPilot::renderedAll);
+        action("record native baseline armor renderers",()->equipmentPilot.recordRendered("baseline_renderers"));
+        screenshot("equipment_pilot_before",-1);
+        action("enable independent equipment pilot ZIP",equipmentPilot::enable);
+        waitFor("equipment pilot native resource reload",equipmentPilot::reloadComplete);
+        action("verify all equipment resources and baked sprites",equipmentPilot::verifyActive);
+        waitFor("all equipped stands rendered with pilot",equipmentPilot::renderedAll);
+        action("record actual pilot armor renderers",()->equipmentPilot.recordRendered("active_renderers"));
+        screenshot("equipment_pilot_active",-1);
+        serverAction("darken equipped native fixture without changing armor",equipmentPilot::darken);
+        waitFor("night synchronized at equipment fixture",()->mc.level!=null&&mc.level.getDayTime()%24000>=17990);
+        waitTicks("allow native night lighting to settle",40);
+        screenshot("equipment_glow_dark_base",-1);
+        action("enable independent opt-in glow mask pack",equipmentPilot::beginGlow);
+        waitFor("native glow resource reload completed",equipmentPilot::reloadComplete);
+        action("verify six mask hashes and unchanged base layers",equipmentPilot::verifyGlowResources);
+        waitFor("actual native armor glow overlays in low block light",equipmentPilot::glowRendered);
+        action("record six native fullbright armor mask bindings",equipmentPilot::recordGlow);
+        screenshot("equipment_glow_dark_active",-1);
+        action("select Low optional equipment quality",equipmentPilot::setGlowLow);
+        waitFor("Low quality stops native glow",equipmentPilot::glowAbsent);
+        action("record Low quality glow refusal",equipmentPilot::recordGlowLow);
+        screenshot("equipment_glow_dark_low",-1);
+        action("remove glow pack but retain base armor art",equipmentPilot::removeGlow);
+        waitFor("native glow opt-out reload completed",equipmentPilot::reloadComplete);
+        action("verify base pack retained and all glow masks absent",equipmentPilot::verifyGlowRemoved);
+        waitFor("native overlay absent after opt-out at High",equipmentPilot::glowAbsent);
+        action("record opt-out and restore original visual quality",equipmentPilot::recordGlowRemoved);
+        screenshot("equipment_glow_dark_restored",-1);
+        action("require brighter engraved pixels and reversible native glow",()->equipmentPilot.compareGlowFrames(output));
+        serverAction("restore equipment fixture daytime",equipmentPilot::restoreDay);
+        waitFor("equipment fixture daytime synchronized",()->mc.level!=null&&mc.level.getDayTime()%24000<6100);
+        waitTicks("allow native daylight to settle",40);
+        serverAction("darken native weapon fixture",equipmentPilot::darkenWeaponFixture);
+        waitFor("native weapon fixture night synchronized",()->mc.level!=null&&mc.level.getDayTime()%24000>=17990);
+        waitTicks("settle weapon fixture night light",40);
+        screenshot("weapon_glow_dark_base",-1);
+        action("enable independent native sword glow pack",equipmentPilot::beginWeaponGlow);
+        waitFor("weapon glow native reload completed",equipmentPilot::reloadComplete);
+        action("verify native baked ordinary and fullbright sword layers",equipmentPilot::verifyWeaponGlow);
+        waitFor("equipped stands render with native sword layer models",equipmentPilot::renderedAll);
+        action("record native held weapon glow fixtures",()->equipmentPilot.recordRendered("weapon_glow_renderers"));
+        screenshot("weapon_glow_dark_active",-1);
+        action("disable sword glow without changing base art",equipmentPilot::removeWeaponGlow);
+        waitFor("native sword glow opt-out reload completed",equipmentPilot::reloadComplete);
+        action("verify native weapon models and original transforms restored",equipmentPilot::verifyWeaponRestored);
+        waitFor("equipped stands rendered after sword opt-out",equipmentPilot::renderedAll);
+        screenshot("weapon_glow_dark_restored",-1);
+        action("require brighter reversible native weapon pixels",()->equipmentPilot.compareWeaponFrames(output));
+        // Independently tested effects must also work when all three
+        // effect packs share a real native reload with the base art.
+        action("prepare High quality for combined native gear effects",equipmentPilot::prepareCombinedQuality);
+        action("enable combined armor glow, sword glow and Epic Fight trail packs",epicTrails::enableCombined);
+        waitFor("combined equipment resource reload completed",epicTrails::reloadComplete);
+        action("verify combined native equipment sources and baked model layers",equipmentPilot::verifyCombinedResources);
+        action("verify all three native trail renderer skins while both glow packs active",epicTrails::verifyActive);
+        waitFor("combined actual worn fullbright armor and equipped sword renderers",()->equipmentPilot.glowRendered()&&equipmentPilot.renderedAll());
+        action("record simultaneous native equipment rendering",equipmentPilot::recordCombined);
+        screenshot("equipment_all_effects_active",-1);
+        serverAction("restore weapon fixture daylight",equipmentPilot::restoreWeaponDay);
+        waitFor("weapon fixture daylight synchronized",()->mc.level!=null&&mc.level.getDayTime()%24000<6100);
+        waitTicks("settle restored native daylight",40);
+        planEpicTrails();
+        action("restore exact prior equipment pack selection",equipmentPilot::disable);
+        waitFor("native equipment resource restoration",equipmentPilot::reloadComplete);
+        action("verify original equipment textures restored",equipmentPilot::verifyRestored);
+        waitFor("all equipped stands rendered after restoration",equipmentPilot::renderedAll);
+        action("record restored native armor renderers",()->equipmentPilot.recordRendered("restored_renderers"));
+        screenshot("equipment_pilot_restored",-1);
+        action("require localized equipped artwork difference and restoration",()->equipmentPilot.compareFrames(output));
+        serverAction("discard only equipment fixture stands",equipmentPilot::discard);
+        waitFor("equipment fixture entities removed",equipmentPilot::removed);
+        action("restore ordinary fixture camera and HUD",()->{
+            mc.options.hideGui=false;mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        });
     }
 
     private void acquireSelectedUniqueStart(ServerPlayer player) {
@@ -1357,7 +1572,7 @@ public final class RenderedClientSmoke {
         if (kind == NATIVE_LOOT_CAPTURE) {
             cameraBeforeLootCapture = mc.options.getCameraType();
             mc.options.setCameraType(CameraType.FIRST_PERSON);
-        } else mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        } else if(!equipmentPort)mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         captureSource=null;
         captureName = name;
         captureKind = kind;
@@ -1656,6 +1871,16 @@ public final class RenderedClientSmoke {
         renderedFrames++;
         boolean guiCapture = captureKind == -2;
         if (finished || captureName == null) return;
+        if(equipmentPort){
+            if(mc.level==null||mc.screen!=null||mc.getOverlay()!=null||worldFrames<captureAfterFrames)return;
+            if(captureName.equals("epic_trail_crimson")&&(!NativeEpicTrailSmoke.visibleFrame()||!animatedArmor.attackReady()))return;
+            if(captureName.equals("epic_trail_crimson")){epicTrails.recordFrame();animatedArmor.recordAttack();}
+            if(captureName.equals("epic_armor_idle_high")&&!animatedArmor.active())return;
+            if((captureName.equals("epic_armor_idle_low")||captureName.equals("epic_armor_optout"))&&!animatedArmor.absent())return;
+    
+            if(captureName.startsWith("wom_trail_attack_")&&(!NativeWomTrailSmoke.visibleFrame()||!animatedArmor.active()))return;
+            if(captureName.startsWith("wom_trail_attack_"))womTrails.recordFrame(captureName);
+        }
         if (guiCapture) {
             if (!(mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
                     || mc.screen instanceof HunterTabletScreen || isNativeHubScreen()) || renderedFrames < captureAfterFrames) return;
@@ -1688,6 +1913,7 @@ public final class RenderedClientSmoke {
         try {
             Files.createDirectories(output);
             String name = captureName;
+            if(equipmentPort)EquipmentPortSmoke.sampleFrame(name);
             try (NativeImage image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
                 Set<Integer> colors = new HashSet<>();
                 for (int y = 0; y < image.getHeight(); y += 11) for (int x = 0; x < image.getWidth(); x += 11) colors.add(image.getPixelRGBA(x, y));
@@ -1864,6 +2090,15 @@ public final class RenderedClientSmoke {
             Files.createDirectories(output);
             Map<String, Object> evidence = new LinkedHashMap<>();
             evidence.put("schema", 1);
+            if(equipmentPort){
+                evidence.put("verification_scope","main-equipment-port-only");
+                evidence.put("equipment_pilot",equipmentPilot.evidence());
+                evidence.put("epic_trail_pilot",epicTrails.evidence());
+                evidence.put("epic_animated_armor",animatedArmor.evidence());
+                evidence.put("wom_trail_pilot",womTrails.evidence());
+                evidence.put("shader_environment",EquipmentPortSmoke.environment());
+                evidence.put("shader_checkpoints",EquipmentPortSmoke.checkpoints());
+            }
             evidence.put("status", status);
             evidence.put("source_commit", System.getenv().getOrDefault("GITHUB_SHA", "local"));
             evidence.put("catalog_sha256",PowerCatalog.fingerprint());

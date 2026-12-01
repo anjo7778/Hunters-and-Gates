@@ -23,3 +23,6 @@ options.txt
 command_history.txt
 cache/
 runtime/
+
+# Isolated shader verification downloads, not managed pack assets
+/addon/.shader-test-libs/

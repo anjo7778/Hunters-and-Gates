@@ -1,0 +1,106 @@
+name: Current-main equipment source port
+on:
+  push:
+    branches: [development/visual-equipment-main-alpha3]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s visuals -p 'test_*.py' -v
+      - run: python tools/fetch_addon_dependencies.py --full-pack
+      - run: |
+          for generator in generate_equipment_pilot generate_equipment_glow generate_weapon_glow generate_epic_trails audit_wom_visuals generate_wom_signature_trails; do
+            python "visuals/$generator.py" --output dist/pilot/
+          done
+          python visuals/index_combat_visual_bundle.py dist/pilot/
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: hg-main-port-resource-candidate
+          path: dist/pilot/
+          if-no-files-found: error
+          retention-days: 7
+  native-port:
+    needs: static
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - run: python tools/fetch_addon_dependencies.py --full-pack
+      - working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 24m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PequipmentPortSmoke=true runClientSmoke
+      - run: python tools/verify_equipment_port_smoke.py
+      - if: always()
+        run: python tools/verify_equipment_port_smoke.py --collect-only
+      - if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: hg-main-port-native
+          path: addon/build/client-equipment-port-world/client-evidence/
+          if-no-files-found: warn
+          retention-days: 7
+  gameplay-regression:
+    needs: static
+    uses: ./.github/workflows/client.yml
+  shader-port:
+    needs: static
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        mode: [iris-off,complementary,photon]
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+      SHADER_MODE: '${{ matrix.mode }}'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: python -m unittest discover -s tests -p 'test_shader_test_lock.py' -v
+      - run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
+      - run: python tools/fetch_addon_dependencies.py --full-pack
+      - run: python tools/prepare_shader_test.py --mode "$SHADER_MODE"
+      - working-directory: addon
+        run: timeout --signal=TERM --kill-after=30s 24m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PequipmentPortSmoke=true "-PshaderSmokeMode=$SHADER_MODE" runClientSmoke
+      - run: python tools/verify_equipment_port_smoke.py --shader-mode "$SHADER_MODE"
+      - if: always()
+        run: python tools/verify_equipment_port_smoke.py --shader-mode "$SHADER_MODE" --collect-only
+      - if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: hg-main-port-shader-${{ matrix.mode }}
+          path: addon/build/client-equipment-port-${{ matrix.mode }}-world/client-evidence/
+          if-no-files-found: warn
+          retention-days: 7

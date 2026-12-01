@@ -182,9 +182,11 @@ public final class AppearanceGameTests {
                         "Visual endpoints must match the validated teleport");
                 helper.assertTrue(effect.colorArgb()==crimson.glowArgb(SansAppearance.Channel.SHORTCUT)
                                 &&effect.auraArgb()==crimson.opaqueArgb(SansAppearance.Channel.AURA)
+                                &&effect.soulArgb()==crimson.glowArgb(SansAppearance.Channel.SOUL)
                                 &&effect.lifetime()==16,"Shortcut must use saved tint and finite lifetime");
                 AppearanceProfiles.change(player,old->SansAppearance.CLASSIC);
-                helper.assertTrue(effect.colorArgb()==crimson.glowArgb(SansAppearance.Channel.SHORTCUT),
+                helper.assertTrue(effect.colorArgb()==crimson.glowArgb(SansAppearance.Channel.SHORTCUT)
+                                &&effect.soulArgb()==crimson.glowArgb(SansAppearance.Channel.SOUL),
                         "Active endpoint effect must retain its original palette");
                 helper.assertTrue(!PowerEffectEntity.spawnShortcut(player,departure,departure,crimson)
                         &&!PowerEffectEntity.spawnShortcut(player,departure,departure.add(0,0,100),crimson),

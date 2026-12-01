@@ -56,6 +56,23 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
     }
 
     /**
+     * One-time migration before any earned growth: adopt a published entity's
+     * previous hidden ceiling, floored by its real native starting strength.
+     * The power profile records completion of this binding. Later entity tags
+     * can never replace an already persisted character's ceiling.
+     */
+    public NativeGrowthState inheritInitialPotential(HumanRank previous) {
+        Objects.requireNonNull(previous, "previous");
+        if (sequence != 0 || growth.currentRank() != growth.awakeningRank()
+                || growth.trainingProgress() != 0) return this;
+        HumanRank start = growth.awakeningRank();
+        HumanRank absolute = previous.ordinal() < start.ordinal() ? start : previous;
+        HumanRank unlocked = HumanRank.values()[Math.min(start.ordinal() + 1, absolute.ordinal())];
+        return with(NpcGrowthProfile.awaken(start, unlocked, absolute), trainingSessions,
+                raids, wins, lastEvaluationCycle, sequence);
+    }
+
+    /**
      * Observe native totals on their owning server thread. A rollback is ignored;
      * inconsistent totals fail before any state changes. Up to 64 outcomes earn
      * growth per call. When several outcomes were missed, their historical order

@@ -6,7 +6,8 @@
   "mixins": [
     "SocietyHunterProfileMixin",
     "HunterSocietySavedDataMixin",
-    "HunterProgressionRulesMixin"
+    "HunterProgressionRulesMixin",
+    "HunterCombatAIManagerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

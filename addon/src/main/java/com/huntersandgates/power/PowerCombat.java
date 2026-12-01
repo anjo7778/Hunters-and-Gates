@@ -5,6 +5,7 @@ import com.huntersandgates.integration.NativeHunterAccess;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
@@ -40,36 +41,67 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.solocraft.entity.HunterEntity;
+import com.huntersandgates.platform.NpcPowerProfiles;
+import com.huntersandgates.society.SocietyPowerAccess;
 
 /** Server-owned temporary combat state. No second mana pool or XP progression. */
 public final class PowerCombat {
-    private static final Map<ServerPlayer, State> STATES = new WeakHashMap<>();
+    private static final Map<LivingEntity, State> STATES = new WeakHashMap<>();
     private static final ResourceLocation MANTLE = ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "lightning_mantle");
 
     private PowerCombat() {}
 
-    private static State state(ServerPlayer player) {
-        return STATES.computeIfAbsent(player, p -> new State(p.level().getGameTime()));
+    private static State state(LivingEntity player) {
+        State existing=STATES.get(player);
+        if(existing!=null&&player instanceof HunterEntity hunter
+                &&!Objects.equals(existing.npcFamily,NpcPowerProfiles.family(hunter).map(PowerFamily::id).orElse(null)))clear(player);
+        return STATES.computeIfAbsent(player, State::new);
     }
 
-    public static UUID castSession(ServerPlayer player) { return state(player).session; }
+    public static UUID castSession(LivingEntity player) { return state(player).session; }
+    public static void trackConstruct(LivingEntity owner,com.huntersandgates.entity.PowerConstructEntity construct){state(owner).constructs.add(construct);}
+    public static int activeConstructs(LivingEntity owner){
+        var constructs=state(owner).constructs;
+        constructs.removeIf(Entity::isRemoved);
+        return (int)constructs.stream().filter(Entity::isAddedToLevel).count();
+    }
 
-    public static boolean isCurrentSession(ServerPlayer player, UUID session) {
+    public static boolean isCurrentSession(LivingEntity player, UUID session) {
         State state = STATES.get(player);
         return state != null && state.session.equals(session);
     }
 
-    public static boolean eligible(ServerPlayer player, PowerFamily family) {
+    public static boolean eligible(LivingEntity player, PowerFamily family) {
+        if(family==null)return false;
+        if(!(player instanceof ServerPlayer serverPlayer))return player instanceof net.solocraft.entity.HunterEntity hunter
+                && player.isAlive()&&!player.isRemoved()
+                &&(!SocietyPowerAccess.isManaged(hunter)||SocietyPowerAccess.eligible(hunter))
+                &&NpcPowerProfiles.family(hunter).filter(family::equals).isPresent();
         return player.isAlive() && !player.isSpectator() && !player.isRemoved()
                 && NativeHunterAccess.isAwakened(player)
-                && PowerProfiles.family(player).filter(family::equals).isPresent();
+                && PowerProfiles.family(serverPlayer).filter(family::equals).isPresent();
     }
 
     public static float damage(ServerPlayer player, float base) {
         // Uses SLR's effective stats, including its temporary stat adjustments.
         return (float) Math.min(1024.0, base + Math.sqrt(NativeHunterAccess.intelligence(player)) * 0.65);
+    }
+
+    /** NPC constructs follow their validated combat target; player constructs retain live look aim. */
+    public static Vec3 aim(LivingEntity actor) {
+        if(actor instanceof HunterEntity hunter&&SocietyPowerAccess.isManaged(hunter)){
+            LivingEntity target=hunter.getTarget();
+            return target!=null&&NativeHunterAccess.isValidTarget(hunter,target)&&hasLoadedLineOfSight(hunter,target)
+                    ?target.getEyePosition().subtract(hunter.getEyePosition()).normalize():Vec3.ZERO;
+        }
+        if(actor instanceof net.minecraft.world.entity.Mob mob&&mob.getTarget()!=null)
+            return mob.getTarget().getEyePosition().subtract(actor.getEyePosition()).normalize();
+        return actor.getLookAngle().normalize();
     }
 
     public static void recordGuard(ServerPlayer player, float blockedDamage) {
@@ -92,17 +124,20 @@ public final class PowerCombat {
     }
 
     public static boolean releaseKinetic(ServerPlayer player) {
+        return releaseKinetic(player,com.huntersandgates.platform.PowerCatalog.get().abilities().get("kinetic_release").steps().getFirst());
+    }
+    public static boolean releaseKinetic(ServerPlayer player,com.huntersandgates.platform.PowerCatalog.Step spec) {
         double stored = kineticEnergy(player);
         if (stored < 1) return false;
         Vec3 direction = player.getLookAngle().multiply(1, 0, 1).normalize();
         List<LivingEntity> targets = player.serverLevel().getEntitiesOfClass(LivingEntity.class,
-                player.getBoundingBox().inflate(5.5), target -> NativeHunterAccess.isValidTarget(player, target)
+                player.getBoundingBox().inflate(spec.number("range",5.5)), target -> NativeHunterAccess.isValidTarget(player, target)
                         && hasLoadedLineOfSight(player, target)
                         && target.position().subtract(player.position()).normalize().dot(direction) > .2);
         if (targets.isEmpty()) return false;
         double spent = state(player).charge.discharge(player.level().getGameTime());
-        for (LivingEntity target : targets.stream().limit(8).toList()) {
-            if (NativeHunterAccess.hurt(player, target, (float) (3 + spent * .65))) {
+        for (LivingEntity target : targets.stream().limit(spec.integer("target_limit",8)).toList()) {
+            if (NativeHunterAccess.hurt(player, target, (float) (3 + spent * spec.number("damage_per_energy",.65)))) {
                 target.knockback(.7, player.getX() - target.getX(), player.getZ() - target.getZ());
             }
         }
@@ -111,33 +146,42 @@ public final class PowerCombat {
             particles(player.serverLevel(), ParticleTypes.CRIT, player.position().add(0, .7, 0), edge, 12);
         }
         sound(player, SoundEvents.PLAYER_ATTACK_KNOCKBACK, .8f);
+        com.huntersandgates.entity.PowerEffectEntity.spawn(player,com.huntersandgates.entity.PowerEffectEntity.WAVE,
+                player.position().add(0,.7,0),player.position().add(direction), (float)spec.number("range",5.5),12);
         return true;
     }
 
     public static void lightningMantle(ServerPlayer player) {
+        lightningMantle(player,com.huntersandgates.platform.PowerCatalog.get().abilities().get("lightning_mantle").steps().getFirst());
+    }
+    public static void lightningMantle(ServerPlayer player,com.huntersandgates.platform.PowerCatalog.Step spec) {
         clearMantle(player);
         player.getAttribute(Attributes.MOVEMENT_SPEED).addTransientModifier(
-                new AttributeModifier(MANTLE, .15, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+                new AttributeModifier(MANTLE, spec.number("movement_speed",.15), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         player.getAttribute(Attributes.ATTACK_DAMAGE).addTransientModifier(
-                new AttributeModifier(MANTLE, .20, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-        state(player).mantleUntil = player.level().getGameTime() + 160;
+                new AttributeModifier(MANTLE, spec.number("attack_damage",.20), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        state(player).mantleUntil = player.level().getGameTime() + spec.integer("duration_ticks",160);
         sound(player, SoundEvents.LIGHTNING_BOLT_IMPACT, .45f);
     }
 
     public static boolean arcLightning(ServerPlayer player) {
-        LivingEntity first = targetAlongLook(player, 18);
+        return arcLightning(player,com.huntersandgates.platform.PowerCatalog.get().abilities().get("arc_lightning").steps().getFirst());
+    }
+    public static boolean arcLightning(ServerPlayer player,com.huntersandgates.platform.PowerCatalog.Step spec) {
+        LivingEntity first = targetAlongLook(player, spec.number("range",18));
         if (first == null) return false;
         LivingEntity current = first;
         var hit = new java.util.HashSet<java.util.UUID>();
         Vec3 previous = player.getEyePosition();
-        for (int chain = 0; chain < 3 && current != null; chain++) {
+        for (int chain = 0; chain < spec.integer("jumps",3) && current != null; chain++) {
             hit.add(current.getUUID());
             particles(player.serverLevel(), ParticleTypes.ELECTRIC_SPARK, previous, current.getEyePosition(), 22);
-            NativeHunterAccess.hurt(player, current, damage(player, 5) * (1f - chain * .2f));
+            com.huntersandgates.entity.PowerEffectEntity.spawn(player,com.huntersandgates.entity.PowerEffectEntity.ARC,previous,current.getEyePosition(),.08f,8);
+            NativeHunterAccess.hurt(player, current, damage(player, (float)spec.number("damage",5)) * (float)Math.max(0,1-chain*spec.number("falloff",.2)));
             LivingEntity origin = current;
             previous = current.getEyePosition();
             current = player.serverLevel().getEntitiesOfClass(LivingEntity.class,
-                            current.getBoundingBox().inflate(4), target -> !hit.contains(target.getUUID())
+                            current.getBoundingBox().inflate(spec.number("jump_range",4)), target -> !hit.contains(target.getUUID())
                                     && NativeHunterAccess.isValidTarget(player, target) && hasLoadedLineOfSight(origin, target))
                     .stream().min(Comparator.comparingDouble(origin::distanceToSqr)).orElse(null);
         }
@@ -227,8 +271,27 @@ public final class PowerCombat {
     }
 
     public static void clear(ServerPlayer player) {
+        com.huntersandgates.platform.PowerRuntime.clear(player);
         clearMantle(player);
         STATES.remove(player);
+    }
+
+    /** Invalidate a non-player cast session and promptly remove its temporary combat effects. */
+    public static void clear(LivingEntity actor) {
+        if(actor instanceof ServerPlayer player){clear(player);return;}
+        com.huntersandgates.platform.PowerRuntime.clear(actor);
+        State state=STATES.remove(actor);
+        if(state!=null)List.copyOf(state.constructs).forEach(Entity::discard);
+    }
+
+    @SubscribeEvent public static void npcTick(EntityTickEvent.Post event) {
+        if(!(event.getEntity() instanceof HunterEntity hunter)||hunter.level().isClientSide)return;
+        State state=STATES.get(hunter);
+        if(state!=null&&!eligible(hunter,PowerFamily.fromId(state.npcFamily).orElse(null)))clear(hunter);
+    }
+
+    @SubscribeEvent public static void npcLeaves(EntityLeaveLevelEvent event) {
+        if(!event.getLevel().isClientSide&&event.getEntity() instanceof HunterEntity hunter)clear(hunter);
     }
 
     private static void clearMantle(ServerPlayer player) {
@@ -255,6 +318,7 @@ public final class PowerCombat {
             if (state.mantleUntil <= player.level().getGameTime() || !eligible(player, PowerFamily.LIGHTNING)) {
                 clearMantle(player);
             } else if (player.tickCount % 8 == 0) {
+                com.huntersandgates.entity.PowerEffectEntity.spawn(player,com.huntersandgates.entity.PowerEffectEntity.AURA,player.position().add(0,1,0),player.getEyePosition(),1,10);
                 player.serverLevel().sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1,
                         player.getZ(), 5, .3, .65, .3, .02);
             }
@@ -342,9 +406,14 @@ public final class PowerCombat {
 
     private static final class State {
         final UUID session = UUID.randomUUID();
+        final java.util.Set<com.huntersandgates.entity.PowerConstructEntity> constructs=java.util.Collections.newSetFromMap(new WeakHashMap<>());
         final KineticCharge charge;
+        final String npcFamily;
         long mantleUntil;
         long lastGuardTick = Long.MIN_VALUE;
-        State(long now) { charge = KineticCharge.standard(now); }
+        State(LivingEntity actor) {
+            charge = KineticCharge.standard(actor.level().getGameTime());
+            npcFamily=actor instanceof HunterEntity hunter?NpcPowerProfiles.family(hunter).map(PowerFamily::id).orElse(null):null;
+        }
     }
 }

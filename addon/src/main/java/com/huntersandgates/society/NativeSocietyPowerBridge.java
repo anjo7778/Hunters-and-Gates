@@ -1,0 +1,225 @@
+package com.huntersandgates.society;
+
+import com.huntersandgates.platform.HumanPotential;
+import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.platform.PowerEngine;
+import com.huntersandgates.power.PowerCombat;
+import com.huntersandgates.power.PowerFamily;
+import com.nexshey.huntersociety.combat.HunterCombatAIManager;
+import com.nexshey.huntersociety.combat.HunterThreatRules;
+import com.nexshey.huntersociety.combat.HunterVisibilityManager;
+import com.nexshey.huntersociety.data.HunterLifeStatus;
+import com.nexshey.huntersociety.data.HunterOperationalState;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import com.nexshey.huntersociety.equipment.HunterEquipmentManager;
+import com.nexshey.huntersociety.gate.GateEntryManager;
+import com.nexshey.huntersociety.gate.GuildSupportManager;
+import com.nexshey.huntersociety.hunter.HunterProgressionRules;
+import com.nexshey.huntersociety.presence.HunterPresenceManager;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.LivingEntity;
+import net.solocraft.entity.HunterEntity;
+import net.solocraft.util.MageCombatHelper;
+
+/** Optional native adapter: one character, one native fatigue pool and shared action pacing. */
+public final class NativeSocietyPowerBridge {
+    private static final String CUSTOM_SKILL_PREFIX = "huntersgates:";
+    private static final int MAX_ABILITIES_PER_FAMILY = 32;
+    private static final Map<String, List<PowerCatalog.Ability>> ABILITIES =
+            PowerCatalog.get().abilities().values().stream()
+                    .collect(Collectors.groupingBy(PowerCatalog.Ability::family,
+                            Collectors.collectingAndThen(Collectors.toList(), list -> list.stream()
+                                    .sorted(Comparator.comparing(PowerCatalog.Ability::id))
+                                    .limit(MAX_ABILITIES_PER_FAMILY).toList())));
+
+    private NativeSocietyPowerBridge() {}
+
+    public static boolean isManaged(HunterEntity hunter) {
+        return hunter != null && HunterPresenceManager.isSocietyCombatant(hunter);
+    }
+
+    /** Queries never assign a family or potential. Enrollment is an explicit mutation. */
+    public static Optional<PowerFamily> family(HunterEntity hunter) {
+        return isManaged(hunter) ? NativePowerStorage.state(hunter)
+                .flatMap(state -> PowerFamily.fromId(state.familyId())) : Optional.empty();
+    }
+
+    public static Optional<HumanPotential> potential(HunterEntity hunter) {
+        SocietyHunterProfile profile = profile(hunter);
+        if ((Object) profile instanceof NativeGrowthCarrier carrier && carrier.hg$getGrowth() != null) {
+            return Optional.of(new HumanPotential(HumanPotential.Rank.valueOf(
+                    carrier.hg$getGrowth().growth().potentialCeiling().name())));
+        }
+        return Optional.empty();
+    }
+
+    public static boolean eligible(HunterEntity hunter) {
+        if (!isManaged(hunter) || !(hunter.level() instanceof ServerLevel level)
+                || !level.getServer().isSameThread() || !hunter.isAlive() || hunter.isRemoved()
+                || hunter.isNoAi() || hunter.getPersistentData().getBoolean("hs_gate_staging_helper")
+                || !NativePowerStorage.eligible(hunter)) return false;
+        SocietyHunterProfile profile = profile(hunter);
+        return profile != null && profile.status == HunterLifeStatus.ACTIVE
+                && !profile.retirementRequested && profile.injuryDaysRemaining <= 0
+                && profile.operationalState != HunterOperationalState.RECOVERING;
+    }
+
+    /** Used for primary and secondary effects, including effects which do not deal damage. */
+    public static boolean validTarget(HunterEntity hunter, LivingEntity target) {
+        return eligible(hunter) && target != null && target != hunter && target.isAlive()
+                && !target.isRemoved() && target.level() == hunter.level()
+                && !GateEntryManager.areRaidAllies(hunter, target)
+                && !GuildSupportManager.isSupportFriendlyFire(target, hunter.damageSources().mobAttack(hunter))
+                && HunterThreatRules.isHostile(hunter, target)
+                && HunterVisibilityManager.canDetect(hunter, target)
+                && MageCombatHelper.isValidTarget(hunter, target);
+    }
+
+    /** A tamed hunter must not inherit the player's intelligence through owner resolution. */
+    public static double intelligence(HunterEntity hunter) {
+        if (!eligible(hunter)) return 0;
+        double value = hunter.getPersistentData().getDouble("int");
+        return Double.isFinite(value) ? Math.max(0, value) : 0;
+    }
+
+    /**
+     * Called inside the native decision window, after canonical-vessel priority.
+     * A successful custom action yields the next decision window to native class
+     * skills; if no native action is useful, custom actions resume one delay later.
+     */
+    public static boolean tickCombat(HunterEntity hunter) {
+        NativePowerStorage.ensure(hunter);
+        if (!eligible(hunter)) return false;
+        SocietyHunterProfile profile = profile(hunter);
+        NativePowerState state = NativePowerStorage.state(hunter).orElseThrow();
+        long now = ((ServerLevel) hunter.level()).getServer().overworld().getGameTime();
+        if (hunter.getPersistentData().getString(HunterCombatAIManager.TAG_LAST_SKILL)
+                .startsWith(CUSTOM_SKILL_PREFIX)
+                && now < saturatingAdd(state.globalReadyAt(), globalDelay(profile))) return false;
+        // Least recently used first prevents a cheap first catalog entry starving a beam.
+        List<PowerCatalog.Ability> choices = ABILITIES.getOrDefault(state.familyId(), List.of())
+                .stream().filter(ability -> state.ready(ability.id(), now))
+                .sorted(Comparator.comparingLong((PowerCatalog.Ability ability) ->
+                        lastUse(state, ability)).thenComparing(PowerCatalog.Ability::id)).toList();
+        for (PowerCatalog.Ability ability : choices) {
+            if (tryCast(hunter, ability)) return true;
+        }
+        return false;
+    }
+
+    /** Only a completed world operation spends native fatigue and advances checkpoints. */
+    public static boolean tryCast(HunterEntity hunter, PowerCatalog.Ability ability) {
+        if (hunter == null || ability == null
+                || PowerCatalog.get().abilities().get(ability.id()) != ability) return false;
+        NativePowerStorage.ensure(hunter);
+        if (!eligible(hunter)) return false;
+        var level = (ServerLevel) hunter.level();
+        SocietyHunterProfile profile = profile(hunter);
+        NativePowerState state = NativePowerStorage.state(hunter).orElseThrow();
+        if (!ability.family().equals(state.familyId()) || !supported(ability)
+                || !validTarget(hunter, hunter.getTarget())
+                || !PowerCombat.hasLoadedLineOfSight(hunter, hunter.getTarget())
+                || !useful(hunter, ability)) return false;
+        var tag = hunter.getPersistentData();
+        // Native applyProfile initializes this resource before the decision seam.
+        if (!tag.getBoolean(HunterCombatAIManager.TAG_AI_INITIALIZED)) return false;
+        long now = level.getServer().overworld().getGameTime();
+        long nativeNow = level.getGameTime();
+        if (!state.ready(ability.id(), now)
+                || nativeNow < tag.getLong(HunterCombatAIManager.TAG_GLOBAL_READY)) return false;
+        int fatigue = tag.getInt(HunterCombatAIManager.TAG_FATIGUE);
+        int cost = fatigueCost(profile, ability.cost());
+        if (fatigue < 0 || fatigue > 100 || cost <= 0 || cost > 100 - fatigue) return false;
+        int delay = globalDelay(profile);
+        NativePowerState next = state.afterCast(ability.id(), now, cooldown(ability), delay);
+        if (!PowerEngine.execute(hunter, ability)) return false;
+
+        tag.putInt(HunterCombatAIManager.TAG_FATIGUE, fatigue + cost);
+        tag.putLong(HunterCombatAIManager.TAG_GLOBAL_READY, saturatingAdd(nativeNow, delay));
+        tag.putString(HunterCombatAIManager.TAG_LAST_SKILL, CUSTOM_SKILL_PREFIX + ability.id());
+        profile.combatFatigue = fatigue + cost;
+        profile.combatSkillsUsed = saturatingAdd(profile.combatSkillsUsed, 1);
+        if (ability.cost().equals("HIGH") || ability.cost().equals("APEX")) {
+            profile.combatMajorSkillsUsed = saturatingAdd(profile.combatMajorSkillsUsed, 1);
+        }
+        NativePowerStorage.setState(hunter, next);
+        HunterEquipmentManager.triggerCombat(hunter);
+        return true;
+    }
+
+    private static boolean supported(PowerCatalog.Ability ability) {
+        // A real native guard-energy source is required before NPC kinetic release is enabled.
+        return ability.steps().stream().noneMatch(step ->
+                step.type() == PowerCatalog.Operator.KINETIC_RELEASE);
+    }
+
+    private static boolean useful(HunterEntity hunter, PowerCatalog.Ability ability) {
+        double distance = hunter.distanceTo(hunter.getTarget());
+        for (PowerCatalog.Step step : ability.steps()) {
+            double range = switch (step.type()) {
+                case PROJECTILE, FORMATION -> Math.min(32,
+                        step.number("speed", 1) * step.number("lifetime", 60));
+                case BEAM -> step.number("range", 24);
+                case CHAIN -> step.number("range", 18);
+                case DEBUFF -> step.number("range", 12);
+                case AREA_ATTACK, DOMAIN -> step.number("radius", 5);
+                case TELEPORT -> 32;
+                default -> 16;
+            };
+            if (distance > Math.max(1, Math.min(32, range))) return false;
+            if (step.type() == PowerCatalog.Operator.TELEPORT
+                    && (hunter.isPassenger() || distance <= step.number("range", 6) + 2)) return false;
+        }
+        return true;
+    }
+
+    /** Provisional v1 weights map catalog cost bands to the native 0..100 fatigue scale. */
+    private static int fatigueCost(SocietyHunterProfile profile, String band) {
+        int base = switch (band) {
+            case "NOMINAL" -> 4;
+            case "LOW" -> 8;
+            case "MEDIUM" -> 16;
+            case "HIGH" -> 28;
+            case "APEX" -> 44;
+            default -> 0;
+        };
+        if (base == 0) return 0;
+        int rank = Math.max(1, Math.min(6, HunterProgressionRules.rankScore(profile.rank)));
+        int mastery = Math.max(1, Math.min(100, profile.level));
+        return Math.max(2, (int) Math.ceil(base * (1.20 - .08 * (rank - 1))
+                * (1 - .001 * (mastery - 1))));
+    }
+
+    private static int globalDelay(SocietyHunterProfile profile) {
+        int rank = Math.max(1, Math.min(6, HunterProgressionRules.rankScore(profile.rank)));
+        int[] delays = {110, 90, 75, 60, 45, 30};
+        int mastery = Math.max(1, Math.min(100, profile.level));
+        return Math.max(20, (int) Math.ceil(delays[rank - 1] * (1 - (mastery - 1) / 800.0)));
+    }
+
+    private static int cooldown(PowerCatalog.Ability ability) {
+        return Math.max(50, ability.cooldown());
+    }
+
+    private static long lastUse(NativePowerState state, PowerCatalog.Ability ability) {
+        Long ready = state.readyAt().get(ability.id());
+        return ready == null ? Long.MIN_VALUE : Math.max(0, ready - cooldown(ability));
+    }
+
+    private static long saturatingAdd(long value, int amount) {
+        return value > Long.MAX_VALUE - amount ? Long.MAX_VALUE : value + amount;
+    }
+
+    private static SocietyHunterProfile profile(HunterEntity hunter) {
+        if (!isManaged(hunter) || !(hunter.level() instanceof ServerLevel level)
+                || !level.getServer().isSameThread()) return null;
+        HunterSocietySavedData data = HunterSocietySavedData.get(level.getServer().overworld());
+        return HunterPresenceManager.profileFor(data, hunter);
+    }
+}

@@ -3,16 +3,18 @@ from pathlib import Path
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import struct
+from uuid import UUID
 
 from compatibility import scrub
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/client-test-world"
 EVIDENCE = CLIENT / "client-evidence"
-REQUIRED = {"bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
+REQUIRED = {"bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected", "npc_gaster_blaster"}
 
 
 def collect(client=CLIENT, evidence=EVIDENCE):
@@ -28,7 +30,8 @@ def collect(client=CLIENT, evidence=EVIDENCE):
             text = stream.read(256 * 1024).decode("utf-8", errors="replace")
         text = scrub(text)
         text = re.sub(r"(?i)((?:--)?(?:access[_-]?token|refresh[_-]?token)(?:[\s,=:]+))[^\s,]+", r"\1[REDACTED]", text)
-        (evidence / ("diagnostic-" + source.name + ".txt")).write_text(text, encoding="utf-8")
+        text = text.replace("\r\n", "\n").replace("\r", "\n")
+        (evidence / ("diagnostic-" + source.name + ".txt")).write_text(text, encoding="utf-8", newline="\n")
 
 
 def verify(evidence=EVIDENCE, expected=None):
@@ -63,9 +66,43 @@ def verify(evidence=EVIDENCE, expected=None):
         "kinetic release damages target and spends charge",
         "family and native progress survive actual reconnect", "clean singleplayer shutdown",
         "native NPC growth saved with native profile", "native NPC growth survives actual reconnect",
+        "native NPC casts through existing combat AI", "native NPC beam damages target with native fatigue cost",
+        "native NPC family and cooldown survive actual reconnect",
     }
     if not required_checks.issubset(result.get("checks", [])):
         raise ValueError("Rendered client evidence is missing a required behavior check.")
+    if result.get("compatibility_mods") != {"epicfight": True, "wom": True}:
+        raise ValueError("Compatibility evidence requires Epic Fight and Weapons of Miracles loaded together.")
+    beam=result.get("observed_beam_geometry", {})
+    direction=beam.get("direction", [])
+    if (not 0 < beam.get("length", 0) <= 64 or len(direction) != 3
+            or any(type(v) not in (int, float) or not math.isfinite(v) for v in direction)
+            or abs(sum(v*v for v in direction)-1) > .001):
+        raise ValueError("Missing bounded synchronized beam geometry.")
+    npc = result.get("npc_combat", {})
+    capture = screenshots["npc_gaster_blaster"]
+    try:
+        caster_id, construct_id = (str(UUID(npc.get(key, "")))
+                                   for key in ("caster_entity_uuid", "construct_uuid"))
+    except (ValueError, TypeError, AttributeError) as error:
+        raise ValueError("Missing actual native NPC cast identity.") from error
+    before, after = npc.get("target_health_before"), npc.get("target_health_after")
+    fatigue_before, fatigue_after = npc.get("native_fatigue_before"), npc.get("native_fatigue_after")
+    beam_length, charge_ticks = capture.get("beam_length"), capture.get("charge_ticks")
+    if (npc.get("family") != "sans" or npc.get("ability") != "gaster_blaster"
+            or npc.get("normal_native_tick") is not True or caster_id == construct_id
+            or type(npc.get("native_skill_uses")) is not int or npc["native_skill_uses"] != 1
+            or type(fatigue_before) is not int or type(fatigue_after) is not int
+            or not 0 <= fatigue_before < fatigue_after <= 100
+            or any(type(value) not in (int, float) or not math.isfinite(value) for value in (before, after))
+            or not 0 <= after < before
+            or capture.get("actor") != "managed_native_npc"
+            or capture.get("construct_kind") != 2 or type(charge_ticks) is not int
+            or not 1 <= charge_ticks <= 1200 or capture.get("construct_age", 0) < charge_ticks
+            or type(beam_length) not in (int, float) or not math.isfinite(beam_length)
+            or not 0 < beam_length <= 64
+            or capture.get("construct_uuid") != construct_id):
+        raise ValueError("Missing native NPC damage, resource cost, or matching rendered cast evidence.")
     return result
 
 
@@ -76,7 +113,7 @@ def main():
     collect()
     if not args.collect_only:
         result = verify()
-        print(f"Rendered client passed {len(result['checks'])} steps; all 7 abilities, the beam, and reconnect have current frame evidence.")
+        print(f"Rendered client passed {len(result['checks'])} steps; player powers, a native NPC cast, and reconnect have current frame evidence.")
 
 
 if __name__ == "__main__":

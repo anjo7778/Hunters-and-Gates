@@ -1,5 +1,6 @@
 """The client gate must reject stale evidence, incomplete runs, and changed images."""
 from pathlib import Path
+from copy import deepcopy
 import hashlib
 import json
 import struct
@@ -28,6 +29,7 @@ class ClientEvidenceTests(unittest.TestCase):
         self.evidence.mkdir()
         data = png_fixture()
         self.result = {"schema": 1, "status": "passed", "source_commit": "abc123", "world_frames": 300,
+            "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
             "observed_render_types": [0, 1, 2], "screenshots": {}, "checks": [
                 "unawakened command rejects assignment", "native skills synchronize before System unlock",
                 "combat off cannot cast", "survival cast consumes native mana", "cooldown repeat does not spend twice",
@@ -35,11 +37,21 @@ class ClientEvidenceTests(unittest.TestCase):
                 "mantle buffs actual player attributes", "arc damages native-valid target", "family change clears mantle",
                 "real damage event credits guard energy", "kinetic release damages target and spends charge",
                 "family and native progress survive actual reconnect", "clean singleplayer shutdown",
-                "native NPC growth saved with native profile", "native NPC growth survives actual reconnect"]}
+                "native NPC growth saved with native profile", "native NPC growth survives actual reconnect",
+                "native NPC casts through existing combat AI", "native NPC beam damages target with native fatigue cost",
+                "native NPC family and cooldown survive actual reconnect"],
+            "npc_combat": {"family": "sans", "ability": "gaster_blaster", "normal_native_tick": True,
+                "caster_entity_uuid": "11111111-1111-4111-8111-111111111111",
+                "construct_uuid": "22222222-2222-4222-8222-222222222222",
+                "native_fatigue_before": 0, "native_fatigue_after": 18, "native_skill_uses": 1,
+                "target_health_before": 200, "target_health_after": 180}}
         for name in client.REQUIRED:
             (self.evidence / (name + ".png")).write_bytes(data)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
                 "sampled_colors": 120, "sha256": hashlib.sha256(data).hexdigest()}
+        self.result["screenshots"]["npc_gaster_blaster"].update({"actor": "managed_native_npc",
+            "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 24,
+            "construct_uuid": self.result["npc_combat"]["construct_uuid"]})
         self.save()
 
     def save(self):
@@ -97,6 +109,34 @@ class ClientEvidenceTests(unittest.TestCase):
         self.assertNotIn("admin@example.com", text)
         self.assertNotIn("127.0.0.1", text)
         self.assertFalse((self.evidence / "accounts.json").exists())
+
+    def test_missing_compatibility_mod_or_invalid_beam_cannot_pass(self):
+        self.result["compatibility_mods"]["wom"]=False;self.save()
+        with self.assertRaisesRegex(ValueError,"Weapons of Miracles"):client.verify(self.evidence,"abc123")
+        self.result["compatibility_mods"]["wom"]=True
+        self.result["observed_beam_geometry"]["direction"]=[float("nan"),0,1];self.save()
+        with self.assertRaisesRegex(ValueError,"beam geometry"):client.verify(self.evidence,"abc123")
+
+    def test_npc_capture_requires_damage_cost_and_matching_server_construct(self):
+        original = deepcopy(self.result)
+        for field, value in (("native_fatigue_after", 0), ("native_skill_uses", 2),
+                             ("target_health_after", 200), ("normal_native_tick", False)):
+            self.result = deepcopy(original)
+            self.result["npc_combat"][field] = value
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "NPC"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(original)
+        self.result["screenshots"]["npc_gaster_blaster"]["construct_uuid"] = original["npc_combat"]["caster_entity_uuid"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "NPC"):
+            client.verify(self.evidence, "abc123")
+        for field, value in (("construct_age", 8), ("beam_length", 0)):
+            self.result = deepcopy(original)
+            self.result["screenshots"]["npc_gaster_blaster"][field] = value
+            self.save()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "NPC"):
+                client.verify(self.evidence, "abc123")
 
 
 if __name__ == "__main__":

@@ -18,28 +18,33 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Short-lived server-authoritative magical constructs. Native item models supply
- * prototype visuals; no player skeleton or weapon animation is replaced.
+ * Short-lived server-authoritative magical constructs with standalone visual assets.
  */
-public final class PowerConstructEntity extends Entity {
+public final class PowerConstructEntity extends Entity implements software.bernie.geckolib.animatable.GeoEntity {
     public static final int BONE = 0;
     public static final int SWORD = 1;
     public static final int BLASTER = 2;
     private static final EntityDataAccessor<Integer> KIND = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> FLYING = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> AGE = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Float> BEAM_LENGTH = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Integer> CHARGE = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Float> AIM_X=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT),AIM_Y=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT),AIM_Z=SynchedEntityData.defineId(PowerConstructEntity.class,EntityDataSerializers.FLOAT);
+    private final software.bernie.geckolib.animatable.instance.AnimatableInstanceCache animations=software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
     private UUID ownerId;
     private UUID castSession;
     private float damage;
     private int age;
     private int slot;
     private Vec3 aim = new Vec3(0, 0, 1);
+    private String familyId;
+    private int lifetime=70,chargeTicks=24,durationTicks=7,intervalTicks=7;
+    private double beamRange=24,projectileSpeed=1.25;
 
     public PowerConstructEntity(EntityType<? extends PowerConstructEntity> type, Level level) {
         super(type, level);
@@ -47,13 +52,19 @@ public final class PowerConstructEntity extends Entity {
     }
 
     public static PowerConstructEntity create(ServerPlayer owner, int kind, Vec3 position, Vec3 aim, float damage, int slot) {
-        PowerConstructEntity entity = new PowerConstructEntity(PowerEntities.CONSTRUCT.get(), owner.serverLevel());
+        return create(owner,kind==SWORD?PowerFamily.SPIRIT_ARSENAL:PowerFamily.SANS,kind,position,aim,damage,slot);
+    }
+    public static PowerConstructEntity create(LivingEntity owner,PowerFamily family,int kind,Vec3 position,Vec3 aim,float damage,int slot) {
+        PowerConstructEntity entity = new PowerConstructEntity(PowerEntities.CONSTRUCT.get(), owner.level());
+        entity.familyId=family.id();
         entity.ownerId = owner.getUUID();
         entity.castSession = PowerCombat.castSession(owner);
+        PowerCombat.trackConstruct(owner,entity);
         entity.entityData.set(KIND, kind);
         entity.damage = damage;
         entity.slot = slot;
         entity.aim = aim.normalize();
+        entity.entityData.set(AIM_X,(float)entity.aim.x);entity.entityData.set(AIM_Y,(float)entity.aim.y);entity.entityData.set(AIM_Z,(float)entity.aim.z);
         entity.setPos(position);
         entity.face(entity.aim);
         if (kind == BONE) {
@@ -62,31 +73,48 @@ public final class PowerConstructEntity extends Entity {
         }
         return entity;
     }
+    public PowerConstructEntity configure(com.huntersandgates.platform.PowerCatalog.Step spec) {
+        lifetime=spec.integer("lifetime",70);chargeTicks=spec.integer("charge_ticks",kind()==SWORD?16:24);
+        durationTicks=spec.integer("duration_ticks",7);intervalTicks=spec.integer("interval_ticks",7);
+        beamRange=spec.number("range",24);projectileSpeed=spec.number("speed",kind()==BONE?1.1:1.25);
+        entityData.set(CHARGE,chargeTicks);
+        if(kind()==BONE)setDeltaMovement(aim.scale(projectileSpeed));return this;
+    }
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(KIND, BONE);
         builder.define(FLYING, false);
+        builder.define(AGE,0);builder.define(BEAM_LENGTH,0f);
+        builder.define(CHARGE,24);
+        builder.define(AIM_X,0f);builder.define(AIM_Y,0f);builder.define(AIM_Z,1f);
     }
 
     public int kind() { return entityData.get(KIND); }
     public boolean flying() { return entityData.get(FLYING); }
-    public boolean ownedBy(ServerPlayer player) { return player.getUUID().equals(ownerId); }
-    public ItemStack visualItem() {
-        return new ItemStack(switch (kind()) {
-            case SWORD -> Items.IRON_SWORD;
-            case BLASTER -> Items.SKELETON_SKULL;
-            default -> Items.BONE;
-        });
+    public boolean ownedBy(LivingEntity player) { return player.getUUID().equals(ownerId); }
+    public int visualAge(){return entityData.get(AGE);}
+    public float beamLength(){return entityData.get(BEAM_LENGTH);}
+    public Vec3 visualDirection(){if(kind()==BLASTER)return new Vec3(entityData.get(AIM_X),entityData.get(AIM_Y),entityData.get(AIM_Z)).normalize();double y=Math.toRadians(getYRot()),p=Math.toRadians(getXRot());return new Vec3(Math.sin(y)*Math.cos(p),-Math.sin(p),Math.cos(y)*Math.cos(p));}
+    @Override public software.bernie.geckolib.animatable.instance.AnimatableInstanceCache getAnimatableInstanceCache(){return animations;}
+    @Override public void registerControllers(software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar controllers){
+        controllers.add(new software.bernie.geckolib.animation.AnimationController<>(this,"cast",0,state->{
+            state.getController().setAnimationSpeed(20.0/Math.max(1,entityData.get(CHARGE)));
+            if(kind()!=BLASTER)return state.setAndContinue(software.bernie.geckolib.animation.RawAnimation.begin().thenPlayAndHold("fadeIn"));
+            return state.setAndContinue(software.bernie.geckolib.animation.RawAnimation.begin().thenPlay("charge").thenPlayAndHold("fire"));
+        }));
+    }
+    @Override public AABB getBoundingBoxForCulling(){
+        return kind()==BLASTER?getBoundingBox().inflate(2).minmax(new AABB(position(),position().add(visualDirection().scale(beamLength()))).inflate(.3)):super.getBoundingBoxForCulling();
     }
 
     @Override public void tick() {
         super.tick();
         if (!(level() instanceof ServerLevel level)) return;
         age++;
+        entityData.set(AGE,age);
         Entity owner = ownerId == null ? null : level.getEntity(ownerId);
-        if (!(owner instanceof ServerPlayer player) || !PowerCombat.eligible(player,
-                kind() == SWORD ? PowerFamily.SPIRIT_ARSENAL : PowerFamily.SANS)
-                || !PowerCombat.isCurrentSession(player, castSession) || age > 70) {
+        if (!(owner instanceof LivingEntity player) || !PowerCombat.eligible(player,PowerFamily.fromId(familyId).orElse(null))
+                || !PowerCombat.isCurrentSession(player, castSession) || age > lifetime) {
             discard();
             return;
         }
@@ -117,11 +145,12 @@ public final class PowerConstructEntity extends Entity {
                 return;
             }
             setPos(safeOrbit);
-            face(player.getLookAngle());
-            if (age >= 16 + slot * 7) {
-                // Aim is taken at release, so the player can direct the formation.
-                aim = player.getLookAngle().normalize();
-                setDeltaMovement(aim.scale(1.25));
+            face(player instanceof ServerPlayer?player.getLookAngle():PowerCombat.aim(player));
+            if (age >= chargeTicks + slot * intervalTicks) {
+                // Preserve player live aim; NPC blades require a still-valid visible native target.
+                aim = PowerCombat.aim(player);
+                if(aim.lengthSqr()<.001){discard();return;}
+                setDeltaMovement(aim.scale(projectileSpeed));
                 entityData.set(FLYING, true);
             }
         } else {
@@ -129,7 +158,7 @@ public final class PowerConstructEntity extends Entity {
         }
     }
 
-    private void tickProjectile(ServerLevel level, ServerPlayer player) {
+    private void tickProjectile(ServerLevel level, LivingEntity player) {
         Vec3 start = position();
         Vec3 fullEnd = start.add(getDeltaMovement());
         Vec3 end = PowerCombat.blockedEnd(level, this, start, fullEnd);
@@ -152,15 +181,17 @@ public final class PowerConstructEntity extends Entity {
                 getX(), getY(), getZ(), 1, .02, .02, .02, 0);
     }
 
-    private void tickBlaster(ServerLevel level, ServerPlayer player) {
-        if (age < 24) {
+    private void tickBlaster(ServerLevel level, LivingEntity player) {
+        if(age==1)level.playSound(null,blockPosition(),PowerSounds.CHARGE.get(),SoundSource.PLAYERS,.55f,1f);
+        if (age < chargeTicks) {
             level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX(), getY(), getZ(), 2, .18, .18, .18, .01);
         }
-        if (age >= 24 && age <= 30) {
-            Vec3 end = PowerCombat.blockedEnd(level, this, position(), position().add(aim.scale(24)));
+        if (age >= chargeTicks && age < chargeTicks+durationTicks) {
+            Vec3 end = PowerCombat.blockedEnd(level, this, position(), position().add(aim.scale(beamRange)));
+            entityData.set(BEAM_LENGTH,(float)position().distanceTo(end));
             PowerCombat.particles(level, ParticleTypes.END_ROD, position(), end, 30);
-            if (age == 24) {
-                level.playSound(null, blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, .6f, 1.8f);
+            if (age == chargeTicks) {
+                level.playSound(null, blockPosition(), PowerSounds.FIRE.get(), SoundSource.PLAYERS, .6f, 1f);
                 level.getEntitiesOfClass(LivingEntity.class, new AABB(position(), end).inflate(.7),
                                 target -> NativeHunterAccess.isValidTarget(player, target)
                                         && target.getBoundingBox().inflate(.45).clip(position(), end).isPresent()
@@ -169,7 +200,7 @@ public final class PowerConstructEntity extends Entity {
                         .forEach(target -> NativeHunterAccess.hurt(player, target, damage));
             }
         }
-        if (age > 30) discard();
+        if (age >= chargeTicks+durationTicks) discard();
     }
 
     private void face(Vec3 direction) {

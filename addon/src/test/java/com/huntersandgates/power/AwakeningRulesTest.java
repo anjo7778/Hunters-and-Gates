@@ -2,8 +2,9 @@ package com.huntersandgates.power;
 
 import org.junit.jupiter.api.Test;
 
-import java.util.EnumMap;
-import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -42,22 +43,22 @@ class AwakeningRulesTest {
 
     @Test
     void bothIdentityHalvesAndTheWorldSeedAffectTheAssignment() {
-        var mostSignificantChanges = EnumSet.noneOf(PowerFamily.class);
-        var leastSignificantChanges = EnumSet.noneOf(PowerFamily.class);
-        var seedChanges = EnumSet.noneOf(PowerFamily.class);
+        var mostSignificantChanges = new HashSet<PowerFamily>();
+        var leastSignificantChanges = new HashSet<PowerFamily>();
+        var seedChanges = new HashSet<PowerFamily>();
         for (long value = 0; value < 256; value++) {
             mostSignificantChanges.add(AwakeningRules.assign(new UUID(value, 42), 99));
             leastSignificantChanges.add(AwakeningRules.assign(new UUID(42, value), 99));
             seedChanges.add(AwakeningRules.assign(new UUID(42, 99), value));
         }
-        assertEquals(EnumSet.allOf(PowerFamily.class), mostSignificantChanges);
-        assertEquals(EnumSet.allOf(PowerFamily.class), leastSignificantChanges);
-        assertEquals(EnumSet.allOf(PowerFamily.class), seedChanges);
+        assertEquals(Set.of(PowerFamily.values()), mostSignificantChanges);
+        assertEquals(Set.of(PowerFamily.values()), leastSignificantChanges);
+        assertEquals(Set.of(PowerFamily.values()), seedChanges);
     }
 
     @Test
     void fixedPopulationReflectsRareSansAndTheConfiguredFamilyWeights() {
-        var counts = new EnumMap<PowerFamily, Integer>(PowerFamily.class);
+        var counts = new HashMap<PowerFamily, Integer>();
         for (int index = 0; index < 24_000; index++) {
             PowerFamily family = AwakeningRules.assign(new UUID(0x12345678L, index), -20261130L);
             counts.merge(family, 1, Integer::sum);

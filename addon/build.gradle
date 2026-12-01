@@ -48,7 +48,7 @@ if (slr == null || epicFight == null || hunterSociety == null || lockedPack.mine
 sourceSets {
     gameTest {
         // This separate smoke exercises the real optional-dependency contract.
-        if (withoutSociety) java.exclude '**/NativeSocietyGrowthGameTests.java'
+        if (withoutSociety) java.exclude '**/NativeSociety*GameTests.java'
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
@@ -121,9 +121,11 @@ dependencies {
     compileOnly files(".runtime-libs/${slr.filename}")
     compileOnly files(".runtime-libs/${epicFight.filename}")
     compileOnly files(".runtime-libs/${hunterSociety.filename}")
+    compileOnly files(".runtime-libs/${lockedPack.mods.find { it.projectID == 388172 }.filename}")
     runtimeMods.each { mod -> localRuntime files(".runtime-libs/${mod.filename}") }
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'com.google.code.gson:gson:2.10.1'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 

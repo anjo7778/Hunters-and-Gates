@@ -92,8 +92,13 @@ public final class RenderedClientSmoke {
     private long totalStart = System.nanoTime();
     private int tick;
     private int worldFrames;
+    private long previousFrame;
+    private final List<Double> frameIntervals=new ArrayList<>();
+    private final Map<String,Object> beamGeometry=new LinkedHashMap<>();
     private int frameKinds;
     private int frameConstructAge;
+    private int frameNpcConstructAge;
+    private float frameNpcBeamLength;
     private int captureAfterFrames;
     private String captureName;
     private int captureKind = -1;
@@ -276,6 +281,12 @@ public final class RenderedClientSmoke {
         prepareFamily(PowerFamily.SANS);
         if (ModList.get().isLoaded("hunter_society")) {
             serverAwait("native society initialization completes", NativeSocietyClientProbe::ready);
+            serverAction("prepare managed native NPC combat fixture", NativeSocietyClientProbe::prepareCombat);
+            action("arm native NPC blaster framebuffer capture", () -> beginCapture("npc_gaster_blaster", PowerConstructEntity.BLASTER));
+            serverAction("give native NPC its hostile target", NativeSocietyClientProbe::startCombat);
+            serverAwait("native NPC casts through existing combat AI", NativeSocietyClientProbe::observeCast);
+            waitFor("native NPC blaster rendered screenshot", () -> screenshots.containsKey("npc_gaster_blaster"));
+            serverAwait("native NPC beam damages target with native fatigue cost", NativeSocietyClientProbe::observeDamage);
             serverAction("native NPC growth saved with native profile", NativeSocietyClientProbe::beforeSave);
         }
         serverAction("save native progress before reconnect", p -> {
@@ -305,6 +316,7 @@ public final class RenderedClientSmoke {
         });
         if (ModList.get().isLoaded("hunter_society")) {
             serverAction("native NPC growth survives actual reconnect", NativeSocietyClientProbe::afterReconnect);
+            serverAction("native NPC family and cooldown survive actual reconnect", NativeSocietyClientProbe::afterPowerReconnect);
         }
         waitFor("saved native skills synchronize again", () -> NativeHunterAccess.hasLearned(mc.player, ability("gaster_blaster")));
         screenshot("reconnected", -1);
@@ -363,7 +375,8 @@ public final class RenderedClientSmoke {
     private void beginCapture(String name, int kind) {
         captureName = name;
         captureKind = kind;
-        captureMinimumAge = kind == PowerConstructEntity.SWORD ? 6 : kind >= 0 ? 4 : 0;
+        captureMinimumAge = name.equals("npc_gaster_blaster") ? 0
+                : kind == PowerConstructEntity.SWORD ? 6 : kind >= 0 ? 4 : 0;
         captureAfterFrames = worldFrames + (kind < 0 ? 4 : 0);
         captureViewApplied = false;
     }
@@ -545,15 +558,32 @@ public final class RenderedClientSmoke {
     private void worldRendered(RenderLevelStageEvent event) {
         if (finished || event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || mc.level == null || mc.player == null) return;
         worldFrames++;
+        long now=System.nanoTime();
+        if(previousFrame!=0&&frameIntervals.size()<20000)frameIntervals.add((now-previousFrame)/1e6);
+        previousFrame=now;
         frameKinds = 0;
         frameConstructAge = 0;
+        frameNpcConstructAge = 0;
+        frameNpcBeamLength = 0;
         for (var entity : mc.level.entitiesForRendering()) {
             if (entity instanceof PowerConstructEntity construct && event.getFrustum().isVisible(construct.getBoundingBox().inflate(1))) {
+                // Correlate the native NPC capture with the exact construct
+                // observed on the server, not any player cast in the same scene.
+                if ("npc_gaster_blaster".equals(captureName)
+                        && !construct.getUUID().equals(NativeSocietyClientProbe.observedConstructId())) continue;
+                if ("npc_gaster_blaster".equals(captureName)) {
+                    frameNpcConstructAge = construct.visualAge();
+                    frameNpcBeamLength = construct.beamLength();
+                }
                 check(mc.getEntityRenderDispatcher().getRenderer(construct) instanceof PowerConstructRenderer,
                         "Synchronized construct is missing its production renderer");
                 renderKinds.add(construct.kind());
                 frameKinds |= 1 << construct.kind();
                 if (construct.kind() == captureKind) frameConstructAge = Math.max(frameConstructAge, construct.tickCount);
+                if(construct.kind()==PowerConstructEntity.BLASTER&&construct.beamLength()>0){
+                    beamGeometry.put("length",construct.beamLength());beamGeometry.put("direction",List.of(construct.visualDirection().x,construct.visualDirection().y,construct.visualDirection().z));
+                    beamGeometry.put("yaw",construct.getYRot());beamGeometry.put("pitch",construct.getXRot());
+                }
             }
         }
     }
@@ -563,6 +593,8 @@ public final class RenderedClientSmoke {
         if (captureKind >= 0 && (frameKinds & (1 << captureKind)) == 0) return;
         if (captureKind >= 0 && !captureViewApplied) return;
         if (captureMinimumAge > frameConstructAge) return;
+        if ("npc_gaster_blaster".equals(captureName)
+                && (frameNpcConstructAge < npcBeamChargeTicks() || frameNpcBeamLength <= 0)) return;
         try {
             Files.createDirectories(output);
             String name = captureName;
@@ -571,13 +603,31 @@ public final class RenderedClientSmoke {
                 for (int y = 0; y < image.getHeight(); y += 11) for (int x = 0; x < image.getWidth(); x += 11) colors.add(image.getPixelRGBA(x, y));
                 check(image.getWidth() >= 640 && image.getHeight() >= 360 && colors.size() > 32, "Framebuffer is too small or blank");
                 image.writeToFile(output.resolve(name + ".png"));
-                screenshots.put(name, Map.of("filename", name + ".png", "width", image.getWidth(), "height", image.getHeight(),
-                        "sampled_colors", colors.size(), "world_frame", worldFrames, "construct_kind", captureKind,
-                        "construct_age", frameConstructAge, "viewpoint", captureKind >= 0 ? "test-only oblique viewport; player aim unchanged" : "normal third-person",
-                        "sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png"))))));
+                Map<String, Object> capture = new LinkedHashMap<>();
+                capture.put("filename", name + ".png");
+                capture.put("width", image.getWidth());
+                capture.put("height", image.getHeight());
+                capture.put("sampled_colors", colors.size());
+                capture.put("world_frame", worldFrames);
+                capture.put("construct_kind", captureKind);
+                capture.put("construct_age", name.equals("npc_gaster_blaster") ? frameNpcConstructAge : frameConstructAge);
+                capture.put("viewpoint", captureKind >= 0 ? "test-only oblique viewport; player aim unchanged" : "normal third-person");
+                capture.put("sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png")))));
+                if (name.equals("npc_gaster_blaster")) {
+                    capture.put("actor", "managed_native_npc");
+                    capture.put("construct_uuid", NativeSocietyClientProbe.observedConstructId().toString());
+                    capture.put("charge_ticks", npcBeamChargeTicks());
+                    capture.put("beam_length", frameNpcBeamLength);
+                }
+                screenshots.put(name, Map.copyOf(capture));
             }
             captureName = null;
         } catch (Throwable error) { fail(error); }
+    }
+
+    private static int npcBeamChargeTicks() {
+        return com.huntersandgates.platform.PowerCatalog.get().abilities().get("gaster_blaster")
+                .steps().getFirst().integer("charge_ticks", 24);
     }
 
     private void fail(Throwable error) {
@@ -601,9 +651,16 @@ public final class RenderedClientSmoke {
             evidence.put("human_visual_acceptance", "not_claimed");
             evidence.put("physical_keyboard_and_epic_fight_guard", "not_claimed");
             evidence.put("world_frames", worldFrames);
+            if(!frameIntervals.isEmpty()){
+                var samples=frameIntervals.stream().sorted().toList();
+                evidence.put("frame_intervals_ms",Map.of("samples",samples.size(),"mean",samples.stream().mapToDouble(Double::doubleValue).average().orElse(0),"p95",samples.get((int)((samples.size()-1)*.95)),"p99",samples.get((int)((samples.size()-1)*.99)),"max",samples.getLast(),"scope","30 FPS capped integrated-client smoke including setup/reconnect; diagnostic, not steady-state FPS"));
+            }
+            evidence.put("compatibility_mods",Map.of("epicfight",net.neoforged.fml.ModList.get().isLoaded("epicfight"),"wom",net.neoforged.fml.ModList.get().isLoaded("wom")));
             evidence.put("observed_render_types", renderKinds.stream().sorted().toList());
             evidence.put("checks", passed);
             evidence.put("screenshots", screenshots);
+            evidence.put("observed_beam_geometry",beamGeometry);
+            if (ModList.get().isLoaded("hunter_society")) evidence.put("npc_combat", NativeSocietyClientProbe.combatEvidence());
             if (current != null) evidence.put("current_step", current.name());
             if (error != null) evidence.put("error", error);
             Files.writeString(output.resolve("result.json"), new GsonBuilder().setPrettyPrinting().create().toJson(evidence));

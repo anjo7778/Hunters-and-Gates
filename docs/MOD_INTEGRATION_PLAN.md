@@ -3,8 +3,10 @@
 Research snapshot: 2026-11-30. Target: Minecraft 1.21.1, NeoForge 21.1.259, Java 21.
 This is a candidate register and integration order, not an installation manifest.
 The existing eight-mod baseline in `pack.lock.json` remains unchanged: seven
-third-party mods plus Hunters & Gates 0.2.0-alpha.2. None of the additions below
-is made active by this document. Version availability does not prove pack compatibility.
+third-party mods plus published Hunters & Gates `0.3.0-alpha.1`. The combined
+native growth/combat source candidate is `0.4.0-alpha.1`, not an active pack update.
+None of the additions below is made active by this document. Version availability
+does not prove pack compatibility.
 
 ## Workstream boundaries
 
@@ -100,13 +102,16 @@ dungeons before adopting an encounter. The candidate was released November 28, 2
 
 ## Small additions with a defined purpose
 
-The original Phase 2 combat/movement plan also still needs its separate trials:
 [Weapons of Miracles 2.0.178](https://www.curseforge.com/minecraft/mc-mods/weapons-of-miracles-epicfight/files/8829395)
-lists our Epic Fight 21.17.3.1 as its target. [ParCool](https://www.curseforge.com/minecraft/mc-mods/parcool)
+targets our Epic Fight 21.17.3.1 and is now hash-pinned in the full-pack development
+test profile. It remains outside the active eight-mod pack; that fixture does not
+establish complete weapon/guard/movement compatibility or activate it for players.
+
+The Phase 2 movement plan still needs its separate trials.
+[ParCool](https://www.curseforge.com/minecraft/mc-mods/parcool)
 and the [official Epic ParCool bridge](https://www.curseforge.com/minecraft/mc-mods/official-epic-fight-x-parcool)
 have 1.21.1 NeoForge builds, but their exact compatible combination still needs
-inspection and movement/camera testing. These are planned integrations, not
-newly installed parts of this NPC change.
+inspection and movement/camera testing. Those movement integrations remain planned.
 
 Evaluate [FerriteCore 7.0.3](https://www.curseforge.com/minecraft/mc-mods/ferritecore/files/all?page=1&pageSize=20&version=1.21.1)
 for memory use and [spark 1.10.124](https://www.curseforge.com/minecraft/mc-mods/spark/files/6225208)

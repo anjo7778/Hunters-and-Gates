@@ -2,10 +2,12 @@
 
 ## Ownership and implementation status
 
-This Phase 3 branch connects immutable human growth rules to existing Hunter
-Society character records and native earned activity. It implements persistent
-identity, potential, training/reawakening, delayed registration and numeric power
-projection. It does not complete every Phase 3 goal or activate a new pack release.
+The `0.4.0-alpha.1` Phase 3 source candidate connects immutable human growth rules
+to existing Hunter Society character records and native earned activity. It
+implements persistent identity, potential, training/reawakening, delayed
+registration and numeric power projection. The combined branch also adds
+[native custom-power combat](NPC_COMBAT_INTEGRATION.md). The published active pack
+remains `0.3.0-alpha.1`; this candidate does not complete every Phase 3 goal.
 SLR remains the owner of player progression. Native Hunter Society retains NPC
 mastery XP, classes, equipment, injuries, guilds, activity scheduling and combat AI.
 
@@ -44,6 +46,13 @@ The adopted starting rank is a lower bound on potential, preserving existing
 strong hunters. Consequently the effective distribution depends on the native
 starting population. Initial unlocked capacity is one band above the starting
 rank, limited by the selected potential. Neither value is rerolled on reload.
+
+At the first native power binding, a valid ceiling from the published platform's
+legacy entity tag can be adopted before any earned extension outcomes or growth.
+It is floored at the initialized native awakening rank. Thereafter this native
+growth record is the sole managed-NPC potential authority; presence replacement
+and later entity tags cannot reroll it. See the combat integration's migration
+contract for family and cooldown adoption.
 
 The initial stored rule ID is `native-society-v1`. Its exact threshold table is:
 
@@ -147,6 +156,8 @@ character NBT. Stable UUID, named ranks, partial progress, exact curve, numeric
 baseline and activity checkpoints therefore save with the same native character.
 The earlier standalone `NpcGrowthSavedData` prototype was not released or wired
 into gameplay and is superseded by this inline path; no parallel growth file is used.
+The combined combat adapter stores stable family and cooldown state beside it
+under `huntersgates_powers`; that record does not own another hidden ceiling.
 
 Unknown schemas/rule IDs, wrong NBT types, invalid values and mismatched identities
 disable only that extension. Its original encoded tag is preserved on subsequent
@@ -158,12 +169,6 @@ restored/edited files are not certified by the checkpoint logic alone.
 
 ## Evidence and remaining work
 
-Local verification before publishing this revision passed 49 Python checks,
-39 JUnit tests, 41 full-pack native GameTests and 33 native regression tests
-with optional Hunter Society absent. CI repeats the full and absent-mod runs in
-separate disposable worlds. Native dependency absence is a real runtime test,
-not just a compile-only classpath check.
-
 Included unit tests cover domain invariants, frozen curves, ordered events,
 deterministic enrollment, duplicate/counter regression handling, bounded backlog,
 latest-raid eligibility, caps, evaluation and saturation. Native GameTests exercise
@@ -173,20 +178,20 @@ writes actual native SavedData, waits for IO, reads it through fresh vanilla sto
 and restores the character with the native profile loader. The separate rendered
 client probe saves one native fixture through the real singleplayer world lifecycle,
 stops and reopens its integrated server, then checks a newly loaded character object,
-the complete private state and duplicate-outcome protection. The
-[rendered-client job on revision e99842e](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46565422970)
-passed 119 checkpoints and captured 10 frames, including the native save/rejoin
-probe. That revision's separate packaging step rejected our new first-party
-mixin configuration; the exact filename is now allowed and covered by a regression
-test, while unknown root JSON and bundled third-party code remain rejected.
-Neither persistence test certifies crash recovery. CI repeats these checks for
-the final PR revision; consult that revision's result before publishing a build.
+the complete private state and duplicate-outcome protection. The extended probe
+also observes a normal native NPC cast, damage/fatigue and a firing beam frame,
+then checks saved family/cooldowns through a replacement presence.
 
-Existing native role, equipment, resource and combat-AI behavior is retained.
-NPC casting of new custom families from the parallel power-engine work is not yet
-implemented. Shared family identifiers, targeting/resource/teamwork integration,
-expanded encounter/loot mappings and visible rank presentation remain follow-up work.
-Physical client play, crash recovery and real population performance still require
-their own evidence. Phase 3 is not declared fully complete here.
-Pack pins remain unchanged and no new release is implied. See
+The local integration checkpoint passed compilation/JUnit, the full combined
+native GameTest suite and a separate disposable run with Hunter Society absent.
+Exact counts and remaining rendered-client evidence are recorded in
+[NPC_COMBAT_INTEGRATION.md](NPC_COMBAT_INTEGRATION.md). Neither disk persistence
+nor save/rejoin fixtures certify crash recovery.
+
+Sans, Lightning and Spirit Arsenal now have a native fatigue/action adapter in
+source. Kinetic still needs a verified native guard-energy contract. Broader squad
+tactics, expanded encounter/loot mappings and visible extended-rank presentation
+remain follow-up work. Physical client play, crash recovery and real population
+performance require their own evidence. Phase 3 is not declared fully complete.
+See [NPC_COMBAT_INTEGRATION.md](NPC_COMBAT_INTEGRATION.md) for the combat contract and
 [MOD_INTEGRATION_PLAN.md](MOD_INTEGRATION_PLAN.md) for staged additional mods.

@@ -44,7 +44,11 @@ def make_jar(extra=None, metadata=METADATA, bytecode=CLASS):
     stream = io.BytesIO()
     with zipfile.ZipFile(stream, "w") as jar:
         for name, data in contents.items():
-            jar.writestr(name, data)
+            # Preserve intentionally unsafe names on Windows too: passing a plain
+            # filename normalizes its backslashes before the validator sees it.
+            entry=zipfile.ZipInfo(name)
+            entry.filename=entry.orig_filename=name
+            jar.writestr(entry, data)
     return stream.getvalue()
 
 

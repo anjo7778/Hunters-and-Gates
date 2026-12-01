@@ -20,10 +20,13 @@ public final class HuntersGates {
     public HuntersGates(IEventBus modBus) {
         PowerProfiles.ATTACHMENTS.register(modBus);
         PowerEntities.TYPES.register(modBus);
+        com.huntersandgates.entity.PowerSounds.SOUNDS.register(modBus);
         modBus.addListener(this::commonSetup);
         NeoForge.EVENT_BUS.register(PowerProfiles.class);
         NeoForge.EVENT_BUS.register(PowerCombat.class);
         NeoForge.EVENT_BUS.register(PowerCommands.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.platform.PowerRuntime.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.platform.NpcPowerProfiles.class);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

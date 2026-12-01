@@ -3,6 +3,8 @@ package com.huntersandgates.society.mixin;
 import com.huntersandgates.society.NativeGrowthCarrier;
 import com.huntersandgates.society.NativeGrowthState;
 import com.huntersandgates.society.NativeSocietyGrowthBridge;
+import com.huntersandgates.society.NativePowerState;
+import com.huntersandgates.society.NativePowerStorage;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -22,6 +24,12 @@ public abstract class SocietyHunterProfileMixin implements NativeGrowthCarrier {
 
     @Unique
     private Tag huntersgates$quarantinedGrowth;
+
+    @Unique
+    private NativePowerState huntersgates$powers;
+
+    @Unique
+    private Tag huntersgates$quarantinedPowers;
 
     @Override
     public NativeGrowthState hg$getGrowth() {
@@ -43,11 +51,24 @@ public abstract class SocietyHunterProfileMixin implements NativeGrowthCarrier {
         huntersgates$quarantinedGrowth = tag;
     }
 
+    @Override
+    public NativePowerState hg$getPowers() { return huntersgates$powers; }
+
+    @Override
+    public void hg$setPowers(NativePowerState powers) { huntersgates$powers = powers; }
+
+    @Override
+    public Tag hg$getQuarantinedPowers() { return huntersgates$quarantinedPowers; }
+
+    @Override
+    public void hg$setQuarantinedPowers(Tag tag) { huntersgates$quarantinedPowers = tag; }
+
     @Inject(method = "save()Lnet/minecraft/nbt/CompoundTag;", at = @At("RETURN"))
     private void huntersgates$saveGrowth(CallbackInfoReturnable<CompoundTag> callback) {
         CompoundTag saved = callback.getReturnValue();
         if (saved != null) {
             NativeSocietyGrowthBridge.writeProfile((SocietyHunterProfile) (Object) this, saved);
+            NativePowerStorage.writeProfile((SocietyHunterProfile) (Object) this, saved);
         }
     }
 
@@ -59,6 +80,7 @@ public abstract class SocietyHunterProfileMixin implements NativeGrowthCarrier {
         SocietyHunterProfile profile = callback.getReturnValue();
         if (profile != null && saved != null) {
             NativeSocietyGrowthBridge.readProfile(profile, saved);
+            NativePowerStorage.readProfile(profile, saved);
         }
     }
 }

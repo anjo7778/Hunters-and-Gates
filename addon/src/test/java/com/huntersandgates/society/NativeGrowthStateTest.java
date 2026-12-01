@@ -9,6 +9,25 @@ import static org.junit.jupiter.api.Assertions.*;
 final class NativeGrowthStateTest {
     private static final UUID ID = UUID.fromString("ae3def6b-5139-47e7-baf8-4cf415351212");
 
+    @Test void initialLegacyPotentialIsPreservedButCannotLowerNativeStartingStrength() {
+        var initial = NativeGrowthState.enroll(ID, E, 100, 1_000, 64, 0, 0, 0, 10);
+        var inherited = initial.inheritInitialPotential(A);
+        assertEquals(A, inherited.growth().potentialCeiling());
+        assertEquals(D, inherited.growth().unlockedCeiling());
+        assertEquals(initial.baseAwakeningPower(), inherited.baseAwakeningPower());
+        var strong = NativeGrowthState.enroll(ID, S, 4000, 8000, 64, 0, 0, 0, 10)
+                .inheritInitialPotential(D);
+        assertEquals(S, strong.growth().potentialCeiling());
+        assertEquals(S, strong.growth().currentRank());
+    }
+
+    @Test void earnedGrowthRemainsAuthoritativeOverLegacyEntityPotential() {
+        var earned = state(NpcGrowthProfile.awaken(E, D, X)).observe(1, 0, 0, 0, true);
+        assertSame(earned, earned.inheritInitialPotential(E));
+        assertEquals(X, earned.growth().potentialCeiling());
+        assertEquals(4, earned.growth().trainingProgress());
+    }
+
     private static NativeGrowthState state(NpcGrowthProfile growth) {
         var enrolled = NativeGrowthState.enroll(ID, E, 100, 1_000, 64, 0, 0, 0, 10);
         return new NativeGrowthState(ID, growth, enrolled.curve(), 100, 1_000, 64, 0, 0, 0, 10, 0);

@@ -30,6 +30,7 @@ public final class PowerFormationEntity extends Entity {
     public record Node(Vec3 position,Vec3 direction,float length,int age) {public boolean enabled(){return age>=0;}}
     private UUID ownerId,session;
     private PowerCatalog.Step spec;
+    private PowerEngine.StepLease lease;
     private int count,columns,charge,duration,gap,age;
     private Shape shape;
     private Mode mode;
@@ -60,6 +61,7 @@ public final class PowerFormationEntity extends Entity {
         Vec3 aim=PowerTargets.aim(actor);if(aim.lengthSqr()<.5)return reject(actor,"no aim");
         var entity=new PowerFormationEntity(PowerEntities.FORMATION.get(),level);
         entity.ownerId=actor.getUUID();entity.session=PowerCombat.castSession(actor);entity.spec=step;
+        entity.lease=PowerEngine.lease(actor,abilityId,step);if(entity.lease==null)return reject(actor,"no canonical step lease");
         entity.count=requested;entity.columns=step.integer("columns",6);entity.spacing=step.number("spacing",1.25);
         entity.shape=Shape.valueOf(step.text("formation","wall").toUpperCase(Locale.ROOT));
         entity.mode=Mode.valueOf(step.text("mode","parallel").toUpperCase(Locale.ROOT));
@@ -108,7 +110,7 @@ public final class PowerFormationEntity extends Entity {
         age++;var owner=ownerId==null?null:level.getEntity(ownerId);
         var ability=PowerCatalog.get().abilities().get(sourceAbility());
         if(!(owner instanceof LivingEntity actor)||ability==null||!PowerCombat.eligible(actor,PowerFamily.fromId(family()).orElse(null))
-                ||!PowerCombat.canUseAbility(actor,sourceAbility())||!PowerEvolution.canUse(actor,ability)||!PowerPolicyServer.healthy(actor.getServer())
+                ||lease==null||!lease.valid(actor)||!PowerCombat.canUseAbility(actor,sourceAbility())||!PowerEvolution.canUse(actor,ability)||!PowerPolicyServer.healthy(actor.getServer())
                 ||PowerOperations.suppressed(actor)||!PowerCombat.isCurrentSession(actor,session)||actor.distanceToSqr(this)>96*96
                 ||count>FormationLayout.capacity(PowerProgression.effective(actor,family()).ordinal())
                 ||age>charge+duration+FormationLayout.offsetTicks(mode,count-1,gap)+2){discard();return;}
@@ -149,7 +151,7 @@ public final class PowerFormationEntity extends Entity {
         // Shared exposure budget: convergence never multiplies damage by the visible skull count.
         if(damageEnabled)for(var target:targets){
             if(!exposed.contains(target.getUUID())||age-damagedAt.getOrDefault(target.getUUID(),-100)<10)continue;
-            if(PowerTargets.hit(actor,target,damage,spec,sourceAbility()))damagedAt.put(target.getUUID(),age);
+            if(PowerTargets.hit(actor,target,damage,spec,lease))damagedAt.put(target.getUUID(),age);
         }
         damagedAt.entrySet().removeIf(e->age-e.getValue()>100);
         var frame=new CompoundTag();frame.putIntArray("nodes",packed);entityData.set(FRAME,frame);

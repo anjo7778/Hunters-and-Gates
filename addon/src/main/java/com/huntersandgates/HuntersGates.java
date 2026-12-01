@@ -29,6 +29,7 @@ public final class HuntersGates {
         modBus.addListener(this::commonSetup);
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event)->event.put(PowerEntities.DECOY.get(),com.huntersandgates.entity.PowerDecoyEntity.attributes().build()));
         modBus.addListener(com.huntersandgates.policy.network.PowerPolicyNetwork::register);
+        modBus.addListener(com.huntersandgates.country.network.CountryNetwork::register);
         NeoForge.EVENT_BUS.register(PowerProfiles.class);
         NeoForge.EVENT_BUS.register(PowerCombat.class);
         NeoForge.EVENT_BUS.register(PowerCommands.class);

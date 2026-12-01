@@ -57,6 +57,14 @@ def verify_toggle(result, shader):
     if frames[1]["sha256"] in {frames[0]["sha256"],frames[2]["sha256"]}:
         raise ValueError("Shader toggle disabled frame did not differ from enabled captures.")
 
+COUNTRY_PAGES = {"countries_creation": "CREATION", "countries_overview": "OVERVIEW",
+                 "countries_cities": "CITIES", "countries_rankings": "RANKINGS",
+                 "countries_relations": "RELATIONS", "countries_policy": "POLICY", "countries_conflict": "POLICY",
+                 "countries_registered_rankings": "RANKINGS"}
+REQUIRED |= COUNTRY_PAGES.keys()
+REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
+             "native_registered_nameplates", "native_registered_roster"}
+
 
 def collect(client=CLIENT, evidence=EVIDENCE):
     """Copy just recent log tails and crash text, never worlds/accounts/options."""
@@ -207,6 +215,20 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         "city resource reload completed", "verify loaded city textures and all sixteen road facings",
         "city_packs_active screenshot saved", "original resource reload completed",
         "verify all prior resources restored", "city_packs_restored screenshot saved",
+        "creation country draft reaches the real server", "open country records through native settings entry",
+        "verify paged overview retains authoritative countries", "residence changes without teleport or nationality change",
+        "unapplied country names never change world records", "stale country response preserves local name draft",
+        "country owner payload commits names laws and fixed geometry", "countries and player residence survive actual reconnect",
+        "native squad heals ally before custom offense", "native squad healing synchronizes to client",
+        "native squad custom offense waits for native heal cooldown", "native squad blaster rendered screenshot",
+        "native squad defeats adopted hostile with attributed beam",
+        "native squad corpse clears naturally before loot capture",
+        "native squad corpse removal synchronizes before loot capture",
+        "view actual native enemy loot after squad defeat", "npc_squad_loot screenshot saved",
+        "extended registered nameplates and native skins synchronize", "observe synchronized public native nameplates",
+        "request authorized native guild roster payload", "native guild roster receives four registered ranks",
+        "national rankings observe registered native identities", "registered native rank and skin survive actual reconnect",
+        "phase native movement crosses solid wall", "phase restores native collision and gravity", "phase client collision restores",
     }
     if not required_checks.issubset(result.get("checks", [])):
         raise ValueError("Rendered client evidence is missing a required behavior check.")
@@ -325,11 +347,15 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
              "draft_preserved", "owner_packet_apply", "save_rejoin_verified",
              "selected_start_applied", "unique_owner_claim", "unique_competitor_rejected")
     revisions = [settings.get(name) for name in ("base_revision", "conflict_revision", "applied_revision", "saved_revision", "reconnected_revision")]
+    planned_count = sum(not family.get("enabled", False) for family in CATALOG["families"])
     if (any(settings.get(flag) is not True for flag in flags)
             or settings.get("pages") != ["AVAILABILITY", "AWAKENING", "MASTERY"]
             or settings.get("creation_mastery_mode") != "RESTRICTED"
             or settings.get("applied_mastery_mode") != "BALANCED"
             or settings.get("creation_start_family") != "sans"
+            or settings.get("catalog_family_count") != len(CATALOG["families"])
+            or settings.get("planned_family_count") != planned_count
+            or settings.get("planned_rows_checked") != (1 if planned_count else 0)
             or any(type(value) is not int or value < 0 for value in revisions)
             or not revisions[0] < revisions[1] < revisions[2] <= revisions[3] <= revisions[4]):
         raise ValueError("Missing authoritative world settings, conflict, or save/rejoin evidence.")
@@ -424,7 +450,139 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         raise ValueError("City interior resource capture did not change.")
     if screenshots["dungeon_omega_vanilla"]["sha256"]==screenshots["dungeon_omega_active"]["sha256"]:
         raise ValueError("Omega environment resource capture did not change.")
+    verify_countries(result.get("countries", {}), screenshots)
+    verify_squad(result.get("npc_squad", {}), screenshots)
+    verify_presentation(result.get("native_presentation", {}), screenshots)
     return result
+
+
+def verify_countries(countries, screenshots):
+    flags = ("creation_handoff", "owner_authorized", "overview_paged", "own_migration_packet",
+             "nationality_preserved", "no_migration_teleport", "stale_rejected", "draft_preserved",
+             "owner_packet_apply", "diplomacy_packet_apply", "geometry_preserved", "save_rejoin_verified")
+    revisions = [countries.get(key) for key in ("base_revision", "conflict_revision", "applied_revision",
+                                               "saved_revision", "reconnected_revision")]
+    nationality, residence = countries.get("nationality"), countries.get("residence")
+    if (any(countries.get(flag) is not True for flag in flags)
+            or countries.get("pages") != ["OVERVIEW", "CITIES", "RANKINGS", "RELATIONS", "POLICY"]
+            or [countries.get(key) for key in ("country_count", "country_size", "regional_cities")] != [7, 2048, 2]
+            or type(nationality) is not int or type(residence) is not int
+            or not 0 <= nationality < 7 or not 0 <= residence < 7 or nationality == residence
+            or any(type(value) is not int or value < 0 for value in revisions)
+            or not revisions[0] < revisions[1] < revisions[2] <= revisions[3] == revisions[4]):
+        raise ValueError("Country evidence requires creation, native owner/migration payloads, fixed geometry, conflict and persistence.")
+    for name, page in COUNTRY_PAGES.items():
+        capture = screenshots[name]
+        if (capture.get("screen") != "huntersgates_countries" or capture.get("page") != page
+                or capture.get("creation") is not (name == "countries_creation") or capture.get("construct_kind") != -2):
+            raise ValueError("Country evidence must show each actual native screen page.")
+    if (screenshots["countries_creation"].get("result_status") != "draft_applied"
+            or screenshots["countries_conflict"].get("result_status") != "conflict"
+            or screenshots["countries_policy"].get("result_status") != "applied"):
+        raise ValueError("Country frames must show committed creation, stale rejection and acknowledged policy changes.")
+
+
+def verify_squad(squad, screenshots):
+    try:
+        group, caster, ally, target, construct = [str(UUID(squad.get(key, ""))) for key in
+                ("group_id", "caster_entity_uuid", "ally_entity_uuid", "target_entity_uuid", "construct_uuid")]
+    except (ValueError, TypeError, AttributeError) as error:
+        raise ValueError("Native squad evidence requires actual group, actors and beam identities.") from error
+    flags = ("normal_native_tick", "native_team_target_adopted", "custom_cooldown_untouched_at_heal",
+             "enemy_defeated", "no_manual_cast_or_resource_action")
+    hp = [squad.get(key) for key in ("ally_health_before", "ally_health_after_heal", "ally_max_health",
+                                    "target_health_before", "target_health_after")]
+    ticks = [squad.get(key) for key in ("heal_game_tick", "native_ready_after_heal", "cast_game_tick",
+                                      "defeat_game_tick", "ability_ready_at", "custom_global_ready_at")]
+    fatigue = [squad.get(key) for key in ("native_fatigue_before", "native_fatigue_after_heal", "native_fatigue_after_custom")]
+    if (len({group, caster, ally, target, construct}) != 5 or any(squad.get(flag) is not True for flag in flags)
+            or squad.get("roles") != ["Healer", "Tanker"] or squad.get("family") != "sans"
+            or squad.get("ability") != "gaster_blaster" or squad.get("native_heal_skill") != "Heal Beam"
+            or type(squad.get("native_skill_uses_after_heal")) is not int
+            or type(squad.get("native_skill_uses_after_custom")) is not int
+            or squad.get("native_skill_uses_after_heal") != 1 or squad.get("native_skill_uses_after_custom") != 2
+            or squad.get("damage_owner_uuid") != caster
+            or any(type(value) not in (int, float) or not math.isfinite(value) for value in hp)
+            or any(type(value) is not int or value < 0 for value in ticks)
+            or any(type(value) is not int or not 0 <= value <= 100 for value in fatigue)):
+        raise ValueError("Native squad evidence is missing actual heal, shared timing, custom cost or attributed defeat.")
+    before, healed, maximum, target_before, target_after = hp
+    heal_tick, native_ready, cast_tick, defeat_tick, ability_ready, custom_ready = ticks
+    if (not 0 < before < healed <= maximum or not target_before > target_after == 0
+            or not heal_tick < native_ready <= cast_tick <= defeat_tick
+            or not cast_tick < min(ability_ready, custom_ready)
+            or not fatigue[0] < min(fatigue[1], fatigue[2])):
+        raise ValueError("Native squad must heal, respect the native delay, pay custom cost and defeat its target.")
+    beam = screenshots["npc_squad_beam"]
+    length, charge, age = (beam.get(key) for key in ("beam_length", "charge_ticks", "construct_age"))
+    if (beam.get("actor") != "managed_native_npc" or beam.get("construct_kind") != 2
+            or beam.get("construct_uuid") != construct or type(charge) is not int or not 1 <= charge <= 1200
+            or type(age) is not int or age < charge or type(length) not in (int, float)
+            or not math.isfinite(length) or not 0 < length <= 64):
+        raise ValueError("Native squad beam frame must match the live owned construct after charge.")
+    for name in ("npc_squad_heal", "npc_squad_defeat"):
+        capture = screenshots[name]
+        if (capture.get("actor") != "managed_native_squad" or capture.get("construct_kind") != -1
+                or capture.get("caster_entity_uuid") != caster or capture.get("ally_entity_uuid") != ally
+                or capture.get("target_entity_uuid") != target):
+            raise ValueError("Native squad world frames must match the actual group actors.")
+    client_health = screenshots["npc_squad_heal"].get("ally_health")
+    if type(client_health) not in (int, float) or not math.isfinite(client_health) or not healed <= client_health <= maximum:
+        raise ValueError("Native squad healing frame requires the synchronized recovered ally health.")
+    try:
+        loot_id = str(UUID(squad.get("loot_entity_uuid", "")))
+    except (ValueError, TypeError, AttributeError) as error:
+        raise ValueError("Native squad loot requires its actual new item entity identity.") from error
+    loot = screenshots["npc_squad_loot"]
+    if (squad.get("target_type") != "sololeveling:goblin_king" or squad.get("native_loot_drop") is not True
+            or squad.get("no_manual_reward_action") is not True or loot_id in {group, caster, ally, target, construct}
+            or squad.get("loot_item_id") != "sololeveling:mana_crystal_a" or type(squad.get("loot_count")) is not int
+            or squad.get("loot_count") != 1 or loot.get("actor") != "native_enemy_loot"
+            or loot.get("construct_kind") != -4 or loot.get("item_entity_uuid") != loot_id
+            or loot.get("item_id") != squad["loot_item_id"] or loot.get("item_count") != squad["loot_count"]):
+        raise ValueError("Native squad loot frame must match the real enemy's automatically produced native crystal.")
+    cleared = squad.get("corpse_clear_game_tick")
+    distances = [loot.get(key) for key in ("item_camera_distance", "item_player_distance", "item_center_dot")]
+    if (squad.get("corpse_cleared_naturally") is not True or squad.get("corpse_removal_reason") != "KILLED"
+            or squad.get("loot_same_entity_after_corpse") is not True
+            or type(cleared) is not int or cleared <= defeat_tick
+            or loot.get("client_corpse_absent") is not True or loot.get("camera_type") != "FIRST_PERSON"
+            or any(type(value) not in (int, float) or not math.isfinite(value) for value in distances)):
+        raise ValueError("Native squad loot needs natural corpse removal and a clear close view of the unchanged item.")
+    camera_distance, player_distance, center_dot = distances
+    if not (0 < camera_distance <= 3.5 and 1.8 <= player_distance <= 2.7 and .995 <= center_dot <= 1.000001):
+        raise ValueError("Native squad loot must be centered and visible while its observer stays outside pickup range.")
+
+
+def verify_presentation(presentation, screenshots):
+    ranks = ["SS", "SSS", "EX", "X"]
+    flags = ("client_nameplates_synced", "packaged_skin_identity_preserved", "functional_rank_preserved",
+             "hidden_state_not_published", "native_tablet_authorized", "native_roster_payload_received",
+             "national_rankings_observed", "save_rejoin_verified", "restored_public_projection_verified")
+    try:
+        profiles = [str(UUID(value)) for value in presentation.get("profile_ids", [])]
+        entities = [str(UUID(value)) for value in presentation.get("entity_ids", [])]
+    except (ValueError, TypeError, AttributeError) as error:
+        raise ValueError("Native presentation requires stable profiles and actual rendered entity identities.") from error
+    national_ranks = presentation.get("national_registered_ranks")
+    country = presentation.get("country_id")
+    if (any(presentation.get(flag) is not True for flag in flags)
+            or presentation.get("registered_ranks") != ranks or presentation.get("roster_registered_ranks") != ranks
+            or presentation.get("native_functional_ranks") != ["S"] * 4 or presentation.get("native_roster_tab") != "hunters"
+            or len(profiles) != 4 or len(entities) != 4 or len(set(profiles + entities)) != 8
+            or type(country) is not int or not 0 <= country < 7 or not isinstance(national_ranks, list)
+            or "X" not in national_ranks or any(rank not in ranks for rank in national_ranks)
+            or any(key in presentation for key in ("currentRank", "potentialCeiling", "unlockedCeiling", "huntersgates_growth"))):
+        raise ValueError("Native presentation must publish registered ranks, retain native skin/rank state and survive save/rejoin.")
+    nameplates, roster, national = (screenshots[name] for name in
+            ("native_registered_nameplates", "native_registered_roster", "countries_registered_rankings"))
+    if (nameplates.get("actor") != "managed_native_npcs" or nameplates.get("construct_kind") != -1
+            or type(nameplates.get("visible_actor_count")) is not int or nameplates["visible_actor_count"] != 4
+            or nameplates.get("entity_ids") != entities or nameplates.get("registered_ranks") != ranks
+            or roster.get("screen") != "hunter_society_hub" or roster.get("construct_kind") != -2
+            or roster.get("page") != "hunters" or roster.get("registered_ranks") != ranks
+            or national.get("country_id") != country or national.get("displayed_registered_rank") != "X"):
+        raise ValueError("Native presentation frames require four synchronized nameplates, real native roster and public national ranking.")
 
 
 def main():

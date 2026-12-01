@@ -2,8 +2,8 @@
 
 ## Status and ownership
 
-The `0.4.0-alpha.1` source candidate connects the shared power engine to existing
-Hunter Society combatants. The published active pack remains `0.3.0-alpha.1`.
+The combined source candidate connects the shared power engine to existing
+Hunter Society combatants. The repository manifest/lock now pin the starter-kit pack to `0.4.0-alpha.1`.
 This work extends native character records and native action selection; it does
 not add another NPC population, progression system or resource pool.
 
@@ -68,18 +68,32 @@ these rules do not establish crash recovery or arbitrary edited-save recovery.
 
 ## Native decision window and resources
 
-The optional `HunterCombatAIManagerMixin` offers a custom ability immediately
-**before `HunterSkillLibrary.skillsFor`**, after native canonical-vessel priority.
-Native threat/detection checks, fatigue recovery, global action readiness and its
-decision interval run first. A successful custom action occupies that native
-action window. The adapter yields the following window to native class skills;
-if none acts, custom selection can resume after another shared delay.
+The optional `HunterCombatAIManagerMixin` opens an invocation-local action window
+at `HunterSkillLibrary.skillsFor`, after native canonical-vessel priority,
+threat/detection checks, fatigue recovery, global readiness and decision cadence.
+It lets the native utility selector choose first. Heal/group heal, support,
+taunt, defense, stealth and escape execute through their existing native paths.
+An eligible offensive `execute` slot may instead cast the assigned custom power;
+that successful replacement prevents the displaced native skill from charging
+again. If the native selector finds no useful action (including an empty native
+loadout), a fallback may use that same proven action window. Earlier native
+returns never open a custom fallback.
+
+After a custom action, the adapter still yields the following window to native
+class skills. A native support action is never preempted merely because a custom
+offensive cooldown is ready. Shortcut additionally requires a fresh native
+CHASE/ENGAGE intent for the same target and an appropriate frontline class; it
+does not overwrite retreat, protect or backline navigation. Existing native team
+target adoption, support selection and cover planning keep their own owner.
 
 Only an active, alive, initialized managed hunter with valid growth and powers
 can cast. NoAI, staging helpers, retirement requests, retirement, injuries and
 recovery exclude casting. Eligibility is also checked by ongoing effects. Optional
-native classes stay behind `SocietyPowerAccess`; unmanaged hunters retain the
-existing fail-closed resource fallback when they lack native player mana state.
+native classes stay behind `SocietyPowerAccess`. Unmanaged SLR hunters use the
+new power lane's native cooldown-only contract and their own intelligence; they
+do not borrow a player capability or invent mana. Without a verified Society
+progression record they retain Beginner mastery admission. Managed hunters never
+enter that independent scheduler.
 
 Managed casts use the native **0–100 fatigue** pool. The adapter checks affordability
 before executing and commits costs only if the shared operation succeeds. It
@@ -116,9 +130,10 @@ unsuccessful choices leave the native skill path available.
 
 New Kinetic acquisition is enabled for managed native Tanker, Fighter and Assassin
 classes in this source candidate. Those are the exact pinned SLR classes with a
-real block branch; Ranger dodges, Mage/Healer use wards, and unmanaged hunters have
-no verified guard producer. This is a current runtime capability check, not a
-permanent lore restriction. The filter runs before rarity/family selection and
+real native block branch; Ranger dodges and Mage/Healer use native wards.
+Unmanaged hunters do not use this Society block observer. The additional canonical
+Impact Brace source is described below; fresh automatic acquisition conservatively
+retains the verified native-class filter. This is not a permanent lore restriction. The filter runs before rarity/family selection and
 before an ownership claim, including unassigned pending migrations. Existing,
 assigned legacy and ledger-recovered families remain preserved even when the
 current class cannot block. Other families retain their existing rules.
@@ -163,6 +178,18 @@ physical entity per server tick. It does not run suppressed SLR AI, touch unrela
 skill/backline timers, add a scheduler or fabricate a successful guard. The native
 block still chooses and sets its own cooldown.
 
+### Impact Brace integration
+
+The all-family lane also contributes the canonical `kinetic_brace` starter.
+Its admitted barrier can earn charge from the finite damage it actually reduces
+on a hostile, uncanceled incoming hit. This is a separate authored charge source
+from the native block observer; ordinary wards, dodge and passive resistance do
+not become generic guard-credit sources. A paid brace does not manufacture
+energy before an impact. The original block/guard probes remain required.
+Fresh automatic managed acquisition retains the conservative verified native
+class filter; already assigned kits are preserved. Broader class acquisition can
+be evaluated separately against the new brace's actual integrated behavior.
+
 ## Targets, aim and lifecycle
 
 Primary and secondary effects use native hostility and visibility rules, raid
@@ -191,7 +218,7 @@ construct, effect, summon and timed-state budgets still apply. Selection adds no
 offscreen combat, chunk loading or parallel scheduler. These bounds do not prove
 a safe population size or large-battle frame rate.
 
-## Supported families and remaining Phase 3 work
+## Supported families and Phase 3 integration
 
 | Family | Managed NPC behavior in this candidate |
 | --- | --- |
@@ -200,10 +227,20 @@ a safe population size or large-battle frame rate.
 | Spirit Arsenal | Bounded floating-weapon formation with validated target aim on release |
 | Kinetic | Confirmed native blocks earn bounded transient energy; normal native AI releases a protected forward shockwave using native fatigue and pacing |
 
-The adapter does not equip donor items. Other catalog families, Authority abilities
-and their distinct kits remain planned. Further Phase 3 work includes broader
-squad tactics, extended public-rank presentation, encounter/loot mappings, balance
-and population workloads.
+The table describes the original managed-NPC probes, not the entire implemented
+catalogue. The merged source preserves all 74 authored starter kits and player-only
+Authorities from the parallel lane. Combined-source tests must validate supported
+starter execution through native eligibility, mastery, fatigue and lifecycle
+contracts; they cannot grant higher mastery to unmanaged Beginner fixtures or
+permit an NPC Authority. The adapter does not equip donor items.
+
+The original Phase 3 baseline candidate includes native squad utility priorities and movement intent, public
+registered-rank presentation, native encounter/reward and item-drop contracts,
+and the sustained population workload. Countries use the same native character
+identities and emergency manager; they do not create another combat scheduler.
+See [PHASE3_ACCEPTANCE.md](PHASE3_ACCEPTANCE.md) for the original baseline's
+required exact-source gates. The subsequently added Phase 3.1–3.15 career,
+relationship and organization requirements remain planned/unmet in full.
 The candidate now applies Phase 2.5 availability/ownership and NPC mastery
 policies to new assignment and existing custom effects. Human NPCs remain capped
 at X Hunter rank. Earned Transcendent power mastery does not confer the player's
@@ -216,8 +253,9 @@ The preceding settings/mastery checkpoint passed compilation, 80 JUnit tests,
 Python tests. Its rendered client passed 179 checks with 16 screenshots. The
 Kinetic checkpoint adds actual native block/release, repeated defense, reentrancy,
 lifecycle and owned-wave evidence; completed counts must be read from its matching
-source run. Production JAR checks retain all 23 licensed
-asset records and required notices.
+source run. The merged asset manifest contains 35 licensed records; final JAR
+checks must retain every required file and notice. Earlier 23-asset and four-kit
+checkpoints do not certify the merged package.
 CI and rendered-client run references are recorded against their source revisions
 in [PR #5](https://github.com/anjo7778/Hunters-and-Gates/pull/5). Both native and
 rendered-client gates must pass for the release source before promotion.

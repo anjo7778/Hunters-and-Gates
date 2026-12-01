@@ -49,15 +49,17 @@ Sans moveset require their own native and rendered acceptance. Counts through
 
 - Local combined baseline: 119 JVM and 268 native GameTests before progression
   runtime changes.
-- Current native checkpoint: 273 passing GameTests, including actual native
+- Current native checkpoint: 308 passing GameTests, including the newly integrated
+  country, squad, presentation, encounter and population workload contracts; actual native
   projectile hits advancing the authored Sans milestone while misses and
   temporary victims grant nothing; actual save/load and death-clone retention;
   stale native resource writers cannot erase an initialized portfolio.
 - Current rendered development run: all 224 registered skills reached their
-  gallery checks. The full combined client is still under verification: its
-  generic population cleanup incorrectly removed its managed NPC fixture. The
-  fixture exclusion is fixed and is being rerun. The wall capture additionally
-  requires a clear overview, not a camera inside its front skulls.
+  gallery checks, with a clear 24-skull wall overview. Native NPC beam and Kinetic
+  probes also passed. The full combined client is still under verification: a
+  cosmetic-gallery camera-basis failure prompted integration of the visual
+  branch's newer fix. Country, squad, presentation and shader evidence gates are
+  retained together and require another complete combined-source client run.
 - Existing 0.4 release/Studio upgrade/rollback evidence remains historical and
   valid for that immutable release. No 0.5 candidate is released or activated.
 
@@ -73,7 +75,8 @@ family automation controls and the full verification/performance matrix remain
 in progress. Current catalogue Authority metadata is still legacy and must be
 reclassified before this lane is accepted. No family is marked fully expanded.
 
-The source integrates society `af19aea` and visual `4fd49d7`. Newer society
-`7462a8c` (countries, squads, encounter/presentation/workload evidence) and visual
-`6b4f17b` (shader/camera verification) have been fetched for integration. Their
-original branches and unrelated roadmap additions remain intact.
+The source now integrates society `7462a8c` (countries, squads,
+encounter/presentation/workload evidence) and visual `6b4f17b` (shader/camera
+verification). Their original branches and unrelated roadmap additions remain
+intact. Native delayed operations use the shared step leases, including borrowed
+source policy/cap rechecks and per-family mastery credit.

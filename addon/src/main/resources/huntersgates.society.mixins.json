@@ -9,7 +9,11 @@
     "HunterProgressionRulesMixin",
     "HunterAIHelperMixin",
     "HunterCombatAIManagerMixin",
-    "HunterPresenceManagerMixin"
+    "HunterPresenceManagerMixin",
+    "HunterPresentationMixin",
+    "HunterSocietyHubPresentationMixin",
+    "HunterCountryOperationMixin",
+    "HunterCountryEmergencyMixin"
   ],
   "injectors": {
     "defaultRequire": 1

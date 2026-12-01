@@ -10,6 +10,7 @@ import com.huntersandgates.society.NativePowerStorage;
 import com.huntersandgates.society.NativeSocietyPowerBridge;
 import com.huntersandgates.society.SocietyPowerAccess;
 import com.nexshey.huntersociety.combat.HunterCombatAIManager;
+import com.nexshey.huntersociety.combat.HunterSkillLibrary;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import java.util.function.Consumer;
@@ -418,6 +419,17 @@ public final class NativeSocietyKineticGameTests {
         fixture.hunter().getPersistentData().putString(HunterPresenceManager.TAG_CLASS, nativeClass);
         fixture.hunter().getEntityData().set(HunterEntity.DATA_HunterClass, nativeClass);
         fixture.hunter().getEntityData().set(HunterEntity.DATA_Rank, "E");
+        // Set up an offensive/unused native slot before the actual incoming hit.
+        // Native support priority is covered separately; never reset guard timers,
+        // charge or fatigue to force this release demonstration.
+        for (var skill : HunterSkillLibrary.skillsFor(fixture.profile())) {
+            switch (skill.kind()) {
+                case HEAL, GROUP_HEAL, DEFENSE, TAUNT, BUFF, STEALTH, ESCAPE ->
+                        fixture.hunter().getPersistentData().putLong("hs_ai_cd_" + skill.name()
+                                .toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]+", "_"), Long.MAX_VALUE);
+                default -> { }
+            }
+        }
     }
 
     /** Seed at the actual incoming-event boundary, immediately before SLR's normal-priority reaction. */

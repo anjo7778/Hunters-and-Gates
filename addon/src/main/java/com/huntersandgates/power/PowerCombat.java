@@ -63,7 +63,8 @@ public final class PowerCombat {
     private static State state(LivingEntity player) {
         State existing=STATES.get(player);
         if(existing!=null&&player instanceof HunterEntity hunter
-                &&!Objects.equals(existing.npcFamily,NpcPowerProfiles.family(hunter).map(PowerFamily::id).orElse(null)))clear(player);
+                &&(!Objects.equals(existing.npcFamily,NpcPowerProfiles.family(hunter).map(PowerFamily::id).orElse(null))
+                    ||!Objects.equals(existing.nativeHunterId,SocietyPowerAccess.identity(hunter).orElse(null))))clear(player);
         return STATES.computeIfAbsent(player, State::new);
     }
 
@@ -71,6 +72,7 @@ public final class PowerCombat {
     public static void trackConstruct(LivingEntity owner,com.huntersandgates.entity.PowerConstructEntity construct){state(owner).constructs.add(construct);}
     public static void trackEffect(LivingEntity owner,com.huntersandgates.entity.PowerEffectEntity effect){state(owner).effects.add(effect);}
     public static void trackFormation(LivingEntity owner,com.huntersandgates.entity.PowerFormationEntity formation){state(owner).formations.add(formation);}
+    public static void trackDecoy(LivingEntity owner,com.huntersandgates.entity.PowerDecoyEntity decoy){state(owner).decoys.add(decoy);}
     public static int activeConstructs(LivingEntity owner){
         var constructs=state(owner).constructs;
         constructs.removeIf(Entity::isRemoved);
@@ -80,7 +82,8 @@ public final class PowerCombat {
 
     public static boolean isCurrentSession(LivingEntity player, UUID session) {
         State state = STATES.get(player);
-        return state != null && state.session.equals(session);
+        return state != null && state.session.equals(session)
+                &&(!(player instanceof HunterEntity hunter)||Objects.equals(state.nativeHunterId,SocietyPowerAccess.identity(hunter).orElse(null)));
     }
 
     public static boolean eligible(LivingEntity player, PowerFamily family) {
@@ -99,7 +102,8 @@ public final class PowerCombat {
         if (!(actor instanceof HunterEntity hunter)) return true;
         if (!(hunter.level() instanceof ServerLevel level) || !level.getServer().isSameThread()) return false;
         var ability = operationAbility(abilityId);
-        if (ability == null || !eligible(hunter, PowerFamily.fromId(ability.family()).orElse(null))) return false;
+        if (ability == null || !eligible(hunter, PowerFamily.fromId(ability.family()).orElse(null))
+                || !com.huntersandgates.platform.PowerEvolution.canUse(hunter,ability)) return false;
         if (SocietyPowerAccess.isManaged(hunter)) return SocietyPowerAccess.canUseAbility(hunter, ability);
         // Unmanaged SLR hunters have no verified progression authority beyond this initial stage.
         return PowerPolicyServer.healthy(level.getServer())
@@ -107,13 +111,29 @@ public final class PowerCombat {
                     .npcMasteryFor(ability.family()).effective(PowerMastery.BEGINNER, 1).ordinal();
     }
 
+    /** Only an already-issued REVIVE lease uses this during the native lethal-damage event. */
+    public static boolean canUseAbilityAtDeath(LivingEntity actor,String abilityId,PowerFamily family){
+        if(actor==null||family==null||actor.isRemoved()||!(actor.level() instanceof ServerLevel level)
+                ||!level.getServer().isSameThread())return false;
+        var ability=abilityId==null?null:PowerCatalog.get().abilities().get(abilityId);
+        if(actor instanceof HunterEntity hunter){
+            if(ability==null||!com.huntersandgates.progression.PowerProgression.owns(hunter,family.id())
+                    ||!ability.family().equals(family.id())||!com.huntersandgates.platform.PowerEvolution.canUse(hunter,ability))return false;
+            if(SocietyPowerAccess.isManaged(hunter))return SocietyPowerAccess.canUseAbilityAtDeath(hunter,ability);
+            return PowerPolicyServer.healthy(level.getServer())&&ability.requiredMastery().ordinal()<=PowerPolicyServer.policy(level.getServer())
+                    .npcMasteryFor(family.id()).effective(PowerMastery.BEGINNER,1).ordinal();
+        }
+        return actor instanceof ServerPlayer player&&!player.isSpectator()&&NativeHunterAccess.isAwakened(player)
+                &&com.huntersandgates.progression.PowerProgression.owns(player,family.id())
+                &&(ability==null||com.huntersandgates.platform.PowerEvolution.canUse(player,ability));
+    }
+
     /** Public operation helpers cannot attach an unrelated operation to a permitted low-stage ability. */
     public static boolean canUseStep(LivingEntity actor, String abilityId, PowerCatalog.Step step) {
         if (!(actor instanceof HunterEntity)) return true;
-        var ability = operationAbility(abilityId);
-        return ability != null && (ability.steps().stream().anyMatch(candidate -> candidate == step)
-                ||com.huntersandgates.platform.PowerEngine.permitsBorrow(actor,step))
-                && canUseAbility(actor, abilityId);
+        String parent=com.huntersandgates.platform.PowerEngine.authorizationId(actor,abilityId,step);
+        return com.huntersandgates.platform.PowerEngine.definesStep(actor,parent,step)
+                && canUseAbility(actor,parent);
     }
 
     /** Composition state IDs retain their own leases while sharing the original skill's policy. */
@@ -127,6 +147,8 @@ public final class PowerCombat {
     }
 
     public static String abilityForStep(LivingEntity actor, PowerCatalog.Step step) {
+        String current=com.huntersandgates.platform.PowerEngine.currentAbility(actor);
+        if(current!=null&&com.huntersandgates.platform.PowerEngine.definesStep(actor,current,step))return current;
         if (!(actor instanceof HunterEntity hunter)) return null;
         var family = NpcPowerProfiles.family(hunter).orElse(null);
         if (family == null) return null;
@@ -179,8 +201,7 @@ public final class PowerCombat {
     private static boolean kineticActor(LivingEntity actor) {
         return actor != null && actor.level() instanceof ServerLevel level
                 && level.getServer().isSameThread() && eligible(actor, PowerFamily.KINETIC)
-                && (!(actor instanceof HunterEntity hunter) || SocietyPowerAccess.isManaged(hunter)
-                    && canUseAbility(hunter, "kinetic_release"));
+                && (!(actor instanceof HunterEntity hunter) || canUseAbility(hunter, "kinetic_release"));
     }
 
     public static double kineticEnergy(ServerPlayer player) {
@@ -206,7 +227,6 @@ public final class PowerCombat {
     public static boolean releaseKinetic(ServerPlayer player, PowerCatalog.Step spec) {
         return releaseKinetic(player, "kinetic_release", spec);
     }
-
     public static boolean releaseKinetic(LivingEntity actor) {
         return releaseKinetic(actor,"kinetic_release",PowerCatalog.get().abilities().get("kinetic_release").steps().getFirst());
     }
@@ -247,6 +267,7 @@ public final class PowerCombat {
             // keep that new charge, while denying a recursive release before this action completes.
             double spent = state.charge.discharge(now);
             for (LivingEntity target : targets) {
+                if(!kineticActor(actor)||!canUseAbility(actor,abilityId)||!isCurrentSession(actor,state.session))break;
                 if (com.huntersandgates.platform.PowerTargets.hit(actor,target,(float)(3+spent*spec.number("damage_per_energy",.65)),spec,abilityId)) {
                     target.knockback(.7, actor.getX() - target.getX(), actor.getZ() - target.getZ());
                 }
@@ -396,7 +417,7 @@ public final class PowerCombat {
         com.huntersandgates.platform.PowerRuntime.clear(actor);
         if(actor instanceof ServerPlayer player)clearMantle(player);
         State state=STATES.remove(actor);
-        if(state!=null){List.copyOf(state.constructs).forEach(Entity::discard);List.copyOf(state.effects).forEach(Entity::discard);List.copyOf(state.formations).forEach(Entity::discard);}
+        if(state!=null){List.copyOf(state.constructs).forEach(Entity::discard);List.copyOf(state.effects).forEach(Entity::discard);List.copyOf(state.formations).forEach(Entity::discard);List.copyOf(state.decoys).forEach(Entity::discard);}
     }
 
     /** Called after a committed world-policy update; retain lower-stage effects from the same family. */
@@ -411,7 +432,8 @@ public final class PowerCombat {
     private static void refreshNpc(HunterEntity hunter) {
         State state = STATES.get(hunter);
         if (state == null) return;
-        if (!eligible(hunter, PowerFamily.fromId(state.npcFamily).orElse(null))
+        if (!Objects.equals(state.nativeHunterId,SocietyPowerAccess.identity(hunter).orElse(null))
+                || !eligible(hunter, PowerFamily.fromId(state.npcFamily).orElse(null))
                 || PowerFamily.KINETIC.id().equals(state.npcFamily) && !canUseAbility(hunter, "kinetic_release")) {
             clear(hunter);
             return;
@@ -424,6 +446,9 @@ public final class PowerCombat {
         state.constructs.removeIf(Entity::isRemoved);
         state.effects.removeIf(Entity::isRemoved);
         state.formations.removeIf(Entity::isRemoved);
+        List.copyOf(state.decoys).stream().filter(decoy -> !canUseAbility(hunter, decoy.sourceAbility()))
+                .forEach(Entity::discard);
+        state.decoys.removeIf(Entity::isRemoved);
     }
 
     @SubscribeEvent public static void npcTick(EntityTickEvent.Post event) {
@@ -445,8 +470,8 @@ public final class PowerCombat {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void shieldBlock(LivingShieldBlockEvent event) {
-        if (!event.isCanceled() && event.getBlocked() && !event.getEntity().level().isClientSide) {
-            recordGuard(event.getEntity(), event.getBlockedDamage());
+        if (!event.isCanceled() && event.getBlocked() && event.getEntity() instanceof ServerPlayer player) {
+            recordGuard(player, event.getBlockedDamage());
         }
     }
 
@@ -551,14 +576,17 @@ public final class PowerCombat {
         final java.util.Set<com.huntersandgates.entity.PowerConstructEntity> constructs=java.util.Collections.newSetFromMap(new WeakHashMap<>());
         final java.util.Set<com.huntersandgates.entity.PowerEffectEntity> effects=java.util.Collections.newSetFromMap(new WeakHashMap<>());
         final java.util.Set<com.huntersandgates.entity.PowerFormationEntity> formations=java.util.Collections.newSetFromMap(new WeakHashMap<>());
+        final java.util.Set<com.huntersandgates.entity.PowerDecoyEntity> decoys=java.util.Collections.newSetFromMap(new WeakHashMap<>());
         final KineticCharge charge;
         final String npcFamily;
+        final UUID nativeHunterId;
         long mantleUntil;
         long lastGuardTick = Long.MIN_VALUE;
         boolean kineticReleasing;
         State(LivingEntity actor) {
             charge = KineticCharge.standard(actor.level().getGameTime());
             npcFamily=actor instanceof HunterEntity hunter?NpcPowerProfiles.family(hunter).map(PowerFamily::id).orElse(null):null;
+            nativeHunterId=actor instanceof HunterEntity hunter?SocietyPowerAccess.identity(hunter).orElse(null):null;
         }
     }
 }

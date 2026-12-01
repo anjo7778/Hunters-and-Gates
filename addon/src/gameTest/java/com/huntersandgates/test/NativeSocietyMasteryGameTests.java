@@ -222,6 +222,33 @@ public final class NativeSocietyMasteryGameTests {
         var state=NativePowerStorage.state(hunter).orElseThrow();var portfolio=state.portfolio();var old=portfolio.families().get(state.familyId());
         NativePowerStorage.setState(hunter,state.withPortfolio(portfolio.progress(state.familyId(),old.preserveLegacy(stage,Set.of()))));
     }
+    @GameTest(template="empty",batch="huntersgates_mastery",timeoutTicks=40)
+    public static void earnedTranscendentMasteryNeverGrantsPlayerAuthority(GameTestHelper helper) {
+        try(var policy=new PolicyScope(helper);var fixture=NativeSocietyCombatGameTests.fixture(helper,PowerFamily.SANS)) {
+            fixture.profile().level=100;
+            NativeSocietyPowerBridge.observeMastery(fixture.profile());
+            grantEarned(fixture.hunter(),PowerMastery.TRANSCENDENT);
+            policy.set("sans",PowerPolicy.MasteryMode.UNRESTRICTED,PowerMastery.MASTER);
+            var authority=PowerCatalog.get().abilities().get("sans_authority");
+            var before=NativePowerStorage.state(fixture.hunter()).orElseThrow();
+            int fatigue=fixture.profile().combatFatigue;
+            long skills=fixture.profile().combatSkillsUsed;
+            helper.assertTrue(authority!=null&&authority.tier().equals("authority")
+                            &&NativeSocietyPowerBridge.mastery(fixture.hunter()).orElseThrow()==PowerMastery.TRANSCENDENT,
+                    "The real native hunter has earned the unrestricted highest NPC mastery stage");
+            helper.assertTrue(!NativeSocietyPowerBridge.canUseAbility(fixture.hunter(),authority)
+                            &&!PowerEngine.castNpc(fixture.hunter(),authority)
+                            &&!PowerEngine.execute(fixture.hunter(),authority)
+                            &&!PowerCombat.canUseAbility(fixture.hunter(),authority.id()),
+                    "NPC Transcendent mastery cannot enter any player-only Authority execution route");
+            helper.assertTrue(before.equals(NativePowerStorage.state(fixture.hunter()).orElseThrow())
+                            &&fatigue==fixture.profile().combatFatigue&&skills==fixture.profile().combatSkillsUsed
+                            &&NativeSocietyCombatGameTests.constructs(fixture.hunter()).isEmpty(),
+                    "Rejected Authority attempts preserve native resources, progression and effects");
+        }
+        helper.succeed();
+    }
+
     private static final class PolicyScope implements AutoCloseable {
         private final MinecraftServer server;
         private final PowerPolicy original;

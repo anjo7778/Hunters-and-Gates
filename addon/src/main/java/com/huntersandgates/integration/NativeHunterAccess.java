@@ -187,6 +187,10 @@ public final class NativeHunterAccess {
     /** Keeps native party, pet, shadow-ownership, team and PvP protections. */
     public static boolean isValidTarget(Entity caster, Entity target) {
         if(caster==null||target==null)return false;
+        if(caster instanceof net.solocraft.entity.HunterEntity hunter
+                && com.huntersandgates.society.SocietyPowerAccess.isManaged(hunter)
+                && (!(target instanceof net.minecraft.world.entity.LivingEntity livingTarget)
+                    || !com.huntersandgates.society.SocietyPowerAccess.validTarget(hunter,livingTarget)))return false;
         String summonedBy=target.getPersistentData().getString("huntersgates_summoner");
         java.util.UUID imageOwner=target instanceof com.huntersandgates.entity.PowerDecoyEntity image?image.ownerId():null;
         if(caster.getUUID().toString().equals(summonedBy)||caster.getUUID().equals(imageOwner))return false;

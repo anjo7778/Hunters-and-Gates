@@ -1,0 +1,84 @@
+package com.huntersandgates.client.settings;
+
+import com.huntersandgates.HuntersGates;
+import com.huntersandgates.country.CountryConfig;
+import com.huntersandgates.country.CountryModel.Relation;
+import com.huntersandgates.country.CountryServer.Edit;
+import com.huntersandgates.country.NewWorldCountryHandoff;
+import com.huntersandgates.country.network.CountryNetwork;
+import java.util.Map;
+import java.util.WeakHashMap;
+import java.util.concurrent.atomic.AtomicLong;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
+import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.level.storage.LevelStorageSource;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+/** Connection-scoped country responses and exact-world creation drafts. */
+@EventBusSubscriber(modid = HuntersGates.ID, value = Dist.CLIENT)
+public final class CountryClient {
+    public static final String ENTRY_LABEL = "Countries";
+    private static final Map<CreateWorldScreen, CountryConfig> CREATION = new WeakHashMap<>();
+    private static final AtomicLong REQUESTS = new AtomicLong();
+
+    private CountryClient() {}
+
+    public static void openWorld(Screen parent) {
+        CountryNetwork.setClientReceiver(reply -> {
+            if (Minecraft.getInstance().screen instanceof CountryScreen screen) screen.receive(reply);
+        });
+        Minecraft.getInstance().setScreen(CountryScreen.forWorld(parent));
+    }
+
+    public static void openCreation(Screen parent, CreateWorldScreen world) {
+        var config = CREATION.computeIfAbsent(world, ignored -> CountryConfig.defaults());
+        Minecraft.getInstance().setScreen(CountryScreen.forCreation(parent, config, value -> CREATION.put(world, value)));
+    }
+
+    public static void stageCreation(CreateWorldScreen world, LevelStorageSource.LevelStorageAccess access) {
+        CountryConfig config = CREATION.remove(world);
+        if (config != null) NewWorldCountryHandoff.stage(access.getLevelPath(LevelResource.ROOT),
+                Minecraft.getInstance().getGameProfile().getId(), config);
+    }
+
+    public static void cancelCreation(CreateWorldScreen world) {
+        CREATION.remove(world);
+        NewWorldCountryHandoff.cancel();
+    }
+
+    static void read(CountryScreen screen) {
+        long request = REQUESTS.incrementAndGet();
+        screen.waiting(request, "Loading countries...", "read", -1);
+        PacketDistributor.sendToServer(new CountryNetwork.Read(request));
+    }
+
+    static void apply(CountryScreen screen, long revision, Edit edit) {
+        long request = REQUESTS.incrementAndGet();
+        screen.waiting(request, "Applying country changes...", "edit", edit.countryId());
+        PacketDistributor.sendToServer(new CountryNetwork.Apply(request, revision, edit));
+    }
+
+    static void diplomacy(CountryScreen screen, long revision, int first, int second, Relation relation) {
+        long request = REQUESTS.incrementAndGet();
+        screen.waiting(request, "Updating international relations...", "relation", first);
+        PacketDistributor.sendToServer(new CountryNetwork.Diplomacy(request, revision, first, second, relation));
+    }
+
+    static void migrate(CountryScreen screen, long revision, int country, int city) {
+        long request = REQUESTS.incrementAndGet();
+        screen.waiting(request, "Checking residence and border rules...", "migration", country);
+        PacketDistributor.sendToServer(new CountryNetwork.Migrate(request, revision, country, city));
+    }
+
+    @SubscribeEvent
+    public static void disconnected(ClientPlayerNetworkEvent.LoggingOut event) {
+        CountryNetwork.setClientReceiver(null);
+        // The creation handoff survives the old connection closing before the new server starts.
+    }
+}

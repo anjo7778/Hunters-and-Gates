@@ -1,15 +1,27 @@
 # All-family implementation status — 0.4.0-alpha.1
 
+**Evidence provenance:** the pass rows below retain the separate family lane's
+historical results described in [VERIFICATION_0_4_0.md](VERIFICATION_0_4_0.md).
+They are not pass claims for the newly merged Society/settings/country tree.
+That candidate must rerun the all-family matrix and complete rendered gallery
+alongside the [original society baseline gates](PHASE3_ACCEPTANCE.md). The later
+planned Phase 3.1–3.15 additions are not covered by either historical result.
+
 All 74 requested families have authored, enabled development kits: 149 starter skills and 74 player-only Authorities (223 skills total). The seven original native skill names/ids stay stable. This document distinguishes an implemented starter kit from a complete fictional power set or finished long-term balance.
 
 The installed pack follows its verified release pin. A development branch is not automatically installed in a Minecraft instance. Promotion requires all current source tests, licensed asset checks, rendered client evidence and Studio delivery verification.
 
-Natural awakening retains Sans, Lightning, Spirit Arsenal and Kinetic at the original weights. The other 70 kits are registered and available for explicit assignment/testing; shared availability/mastery settings remain Phase 2.5 work. This preserves existing acquisition defaults as requested for 0.4.
+Natural awakening temporarily retains Sans, Lightning, Spirit Arsenal and Kinetic
+as the default pool, with availability restrictions. All 74 kits are registered
+and support explicit selection subject to the now-implemented world policy.
+New default random weights are zero for `automatic_awakening=false` families;
+owners can configure them, and existing saved rules are preserved. Availability,
+worldwide ownership and NPC mastery controls are part of the merged candidate.
 
 ## Progression and boundaries
 
 - Rarity changes awakening frequency only. Every family has an Authority, gated by native System ownership and native level 100. This initial milestone uses SLR state and creates no extra XP, skill window or mana pool.
-- NPC starters use native target AI and native cooldowns. The pinned SLR NPC cast paths do not spend player-capability mana. NPCs cannot receive player-only Authorities. Hidden identity-based human potential remains at or below X; expanded society growth remains a separate tracked integration.
+- Managed Society starters use stable native profile identity, earned mastery, native fatigue/global pacing and native target AI. Unmanaged Beginner fixtures cannot stand in for higher managed mastery. NPCs cannot receive player-only Authorities. Human growth remains capped at X; the complete merged matrix must verify these contracts without changing native resource or progression ownership.
 - Copy/Theft borrow one reviewed starter technique temporarily; theft suppresses temporarily. They do not erase another hunter’s permanent skills or copy Authorities. Time, reality and other broad families have bounded combat interpretations, not arbitrary world rewrites.
 - Forms add reversible effects/scale and attached art while retaining the real player skeleton. Wings provide a visual mantle and slow falling where configured; powered flight is not claimed. Summons use reviewed native models with temporary ownership/cleanup.
 - Native team, party, pet, shadow, PvP and wall protections remain authoritative. Original SAO and MineColonies instances are outside this work.

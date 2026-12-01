@@ -2,12 +2,14 @@
 
 ## Ownership and implementation status
 
-The `0.4.0-alpha.1` Phase 3 source candidate connects immutable human growth rules
+The combined source candidate for the original Phase 3 baseline connects immutable human growth rules
 to existing Hunter Society character records and native earned activity. It
 implements persistent identity, potential, training/reawakening, delayed
 registration and numeric power projection. The combined branch also adds
-[native custom-power combat](NPC_COMBAT_INTEGRATION.md). The published active pack
-remains `0.3.0-alpha.1`; this candidate does not complete every Phase 3 goal.
+[native custom-power combat](NPC_COMBAT_INTEGRATION.md). The repository's managed pack now pins the verified `0.4.0-alpha.1` starter-kit
+release. This additional society integration remains a separate draft candidate. Original Phase 3 baseline
+implementation and acceptance are tracked in
+[PHASE3_ACCEPTANCE.md](PHASE3_ACCEPTANCE.md).
 SLR remains the owner of player progression. Native Hunter Society retains NPC
 mastery XP, classes, equipment, injuries, guilds, activity scheduling and combat AI.
 
@@ -144,8 +146,10 @@ to S there while the extension retains SS..X and uses native numeric power.
 Loaded native presences can be refreshed through the native identity/stat path;
 the bridge's refresh does not heal them by increasing their current health.
 
-The public adapter returns only registered rank. It adds no packet, UI, command
-or hidden-potential inspection view. The pinned binary's inspected profile
+The public adapter returns only registered rank. The presentation bridge uses
+that value for native nameplates, authorized Society Hub snapshots and the
+Countries screen rankings. It never sends the extension's hidden potential or
+current-strength record. Native functional/admin rank values remain E–S. The pinned binary's inspected profile
 `save/load` callers were native SavedData and two native self-tests, not a payload
 serializer; this finding must be revisited when upgrading Hunter Society.
 
@@ -167,7 +171,7 @@ native enrollment baselines receive a quarantine marker instead of guessed value
 Saving follows the native world-save lifecycle; crash recovery and externally
 restored/edited files are not certified by the checkpoint logic alone.
 
-## Evidence and remaining work
+## Evidence and acceptance
 
 Included unit tests cover domain invariants, frozen curves, ordered events,
 deterministic enrollment, duplicate/counter regression handling, bounded backlog,
@@ -190,9 +194,19 @@ nor save/rejoin fixtures certify crash recovery.
 
 Sans, Lightning, Spirit Arsenal and Kinetic now have a native fatigue/action
 adapter in source. Kinetic observes confirmed native blocks and restores the
-suppressed native defensive countdown. Broader squad tactics, expanded
-encounter/loot mappings and visible extended-rank presentation
-remain follow-up work. Physical client play, crash recovery and real population
-performance require their own evidence. Phase 3 is not declared fully complete.
+suppressed native defensive countdown. The candidate also integrates native
+mixed-squad priorities, public registered-rank presentation, existing encounter
+and loot contracts, and persistent country records with native emergency policy.
+The sustained population workload measures 48 loaded and 1,024 added offscreen
+profiles; rendered checks exercise the actual client, squad attack/native boss
+loot, native rank displays and normal save/rejoin. See the acceptance matrix for
+the exact required gates. These fixtures do not certify arbitrary hardware FPS,
+unbounded populations or atomic recovery across several Minecraft save files.
 See [NPC_COMBAT_INTEGRATION.md](NPC_COMBAT_INTEGRATION.md) for the combat contract and
 [MOD_INTEGRATION_PLAN.md](MOD_INTEGRATION_PLAN.md) for staged additional mods.
+
+The merged source also contains all 74 authored starter kits and player-only
+Authorities. Their historical family-lane tests do not certify the combined
+managed-NPC growth/mastery integration; the full merged matrix and client suite
+must pass. The later planned Phase 3.1–3.15 career, relationship and organizational
+extensions remain distinct from this native growth baseline.

@@ -1,7 +1,7 @@
 # World power settings and NPC mastery candidate
 
-This is part of the `0.4.0-alpha.1` source candidate on PR #5. The active pack
-remains `0.3.0-alpha.1`; merging, release publication and pack activation are
+This is part of the combined source candidate on PR #5. The repository manifest
+and lock now pin the starter-kit pack to `0.4.0-alpha.1`; merging, release publication and pack activation are
 separate gates. This document describes implemented contracts. Exact completed
 validation is recorded on the PR, not inferred from a successful compilation.
 
@@ -17,10 +17,14 @@ ESC > Hunters & Gates Settings opens the same three-page editor:
 | NPC mastery | Global Restricted/Balanced/Unrestricted mode and per-family overrides | Earned stages remain saved; newly disallowed NPC abilities and their ongoing effects are suspended. Player powers are unaffected. |
 
 The editor follows the catalog. It shows all 74 family entries and identifies
-planned entries, whose controls are disabled. Only Sans, Lightning, Spirit
-Arsenal and Kinetic have executable kits. Managed NPC Kinetic now uses confirmed
-native blocks and the native fatigue/action adapter; saved ownership is preserved.
-Adding a settings row does not implement an ability or enable a planned kit.
+unimplemented entries, whose controls are disabled if later added. All current
+74 families have authored executable kits. New default rules give zero random
+weight to families marked `automatic_awakening=false`, preserving the original
+four-family random pool with its availability restrictions. The owner can select
+an implemented family explicitly or configure positive weights, subject to
+availability/ownership and NPC capability; existing saved rules are preserved.
+Managed NPC Kinetic uses confirmed native blocks and the fatigue/action adapter.
+Adding a settings row alone never implements an ability.
 
 Creation drafts are associated with their exact screen, confirmed save directory
 and player UUID. The integrated server consumes a draft before initializing a
@@ -98,8 +102,8 @@ Default raw rarity weights are:
 
 The corresponding full-pool proposals are player 60/25/10/4/1 percent and an
 NPC restricted pool of 0.05 percent. **Actual odds renormalize over eligible,
-nonempty pools.** With today's four implemented kits and each actor's capability
-limits, those proposals are not exact observed percentages. The editor displays
+nonempty pools.** With the original default random pool, configured family weights and actor
+capability limits, those proposals are not exact observed percentages. The editor displays
 base eligible odds, including claimed/reserved unique families, and states that
 native class eligibility further filters NPC draws. Zero is a valid weight, and
 zero across the eligible pools means no random assignment.
@@ -179,7 +183,8 @@ but still requires an earned stage. A per-family rule overrides the world
 setting; otherwise it inherits the global default, Balanced. Unmanaged entities
 without authoritative managed training remain at Beginner.
 
-Current ability requirements are:
+The original seven abilities retain these NPC requirements; other authored
+starters declare their required stage in the catalogue:
 
 | Ability | Required NPC stage |
 |---|---|

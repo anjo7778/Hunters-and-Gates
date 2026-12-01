@@ -3,24 +3,19 @@ package com.huntersandgates.test;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.mojang.authlib.GameProfile;
 import io.netty.channel.embedded.EmbeddedChannel;
-import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
-import net.minecraft.network.ConnectionProtocol;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.network.connection.ConnectionType;
-import net.neoforged.neoforge.network.registration.ChannelAttributes;
-import net.neoforged.neoforge.network.registration.NetworkChannel;
-import net.neoforged.neoforge.network.registration.NetworkPayloadSetup;
+import net.neoforged.neoforge.network.registration.NetworkRegistry;
 import net.solocraft.api.hunter.HunterClassRegistry;
 import net.solocraft.network.SololevelingModVariables;
-import net.solocraft.network.compat.LegacyNetworkChannel;
 
 /**
  * A real survival ServerPlayer with an in-memory transport. SLR deliberately
@@ -45,10 +40,9 @@ final class TestHunters implements AutoCloseable {
         var connection = new Connection(PacketFlow.SERVERBOUND);
         transport=connection;
         channel = new EmbeddedChannel(connection);
-        // NeoForge's supported GameTest transport negotiates the registered mod
-        // channels, including Epic Fight's real expanded-entity synchronization.
-        // There is no visual client here; the separate rendered suite uses a real one.
-        net.neoforged.neoforge.network.registration.NetworkRegistry.configureMockConnection(connection);
+        // NeoForge's official GameTest transport negotiates every registered pinned
+        // payload, including Epic Fight entity tracking when a fixture joins a level.
+        NetworkRegistry.configureMockConnection(connection);
         player.connection = new ServerGamePacketListenerImpl(level.getServer(), connection, player, cookie);
         player.setGameMode(GameType.SURVIVAL);
         player.getAbilities().instabuild = false;

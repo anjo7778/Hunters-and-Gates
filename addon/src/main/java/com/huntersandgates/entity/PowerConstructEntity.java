@@ -58,10 +58,10 @@ public final class PowerConstructEntity extends Entity implements software.berni
     private String familyId;
     private String abilityId;
     private boolean npcOwner;
-    private String borrowedSource="";
     private int lifetime=70,chargeTicks=24,durationTicks=7,intervalTicks=7;
     private double beamRange=24,projectileSpeed=1.25;
     private com.huntersandgates.platform.PowerCatalog.Step specification;
+    private com.huntersandgates.platform.PowerEngine.StepLease lease;
     private int formationCount=3,pierce=1;
     private String formationMode="";
     private final java.util.Set<UUID> struck=new java.util.HashSet<>();
@@ -75,24 +75,23 @@ public final class PowerConstructEntity extends Entity implements software.berni
         return create(owner,kind==SWORD?PowerFamily.SPIRIT_ARSENAL:PowerFamily.SANS,kind,position,aim,damage,slot);
     }
     public static PowerConstructEntity create(LivingEntity owner,PowerFamily family,int kind,Vec3 position,Vec3 aim,float damage,int slot) {
-        return create(owner,family,null,kind,position,aim,damage,slot);
+        return create(owner,family,com.huntersandgates.platform.PowerEngine.currentAbility(owner),kind,position,aim,damage,slot);
     }
     public static PowerConstructEntity create(LivingEntity owner,PowerFamily family,String abilityId,int kind,Vec3 position,Vec3 aim,float damage,int slot) {
         PowerConstructEntity entity = new PowerConstructEntity(PowerEntities.CONSTRUCT.get(), owner.level());
         entity.familyId=family.id();
-        entity.entityData.set(FAMILY,family.id());
-        entity.entityData.set(SOURCE,com.huntersandgates.platform.PowerEngine.currentAbility());
         entity.abilityId=abilityId;
-        entity.borrowedSource=com.huntersandgates.platform.PowerEngine.borrowedSource(owner);
         entity.npcOwner=owner instanceof net.solocraft.entity.HunterEntity;
+        entity.entityData.set(FAMILY,family.id());
+        entity.entityData.set(SOURCE,abilityId==null?"":abilityId);
         entity.ownerId = owner.getUUID();
         if(owner instanceof net.solocraft.entity.HunterEntity){
-            var ability=PowerCombat.operationAbility(abilityId);
+            var ability=abilityId==null?null:com.huntersandgates.platform.PowerCatalog.get().abilities().get(abilityId);
             var operator=kind==BONE||kind==SPELL?com.huntersandgates.platform.PowerCatalog.Operator.PROJECTILE
                     :kind==SWORD?com.huntersandgates.platform.PowerCatalog.Operator.FORMATION
                     :com.huntersandgates.platform.PowerCatalog.Operator.BEAM;
             if(!PowerCombat.canUseAbility(owner,abilityId)||ability==null||!ability.family().equals(family.id())
-                     ||ability.steps().stream().noneMatch(step->step.type()==operator)&&!com.huntersandgates.platform.PowerEngine.borrowedOperator(owner,operator)){
+                    ||!com.huntersandgates.platform.PowerEngine.definesOperator(owner,abilityId,operator)){
                 entity.discard();return entity;
             }
         }
@@ -126,6 +125,9 @@ public final class PowerConstructEntity extends Entity implements software.berni
                 discard();return this;
             }
         }
+        Entity owner=level() instanceof ServerLevel level&&ownerId!=null?level.getEntity(ownerId):null;
+        if(owner instanceof LivingEntity actor)lease=com.huntersandgates.platform.PowerEngine.lease(actor,abilityId,spec);
+        if(npcOwner&&lease==null){discard();return this;}
         specification=spec;formationCount=spec.integer("count",3);formationMode=spec.text("mode","");pierce=spec.integer("pierce",1);
         entityData.set(MODE,formationMode);
         lifetime=spec.integer("lifetime",70);chargeTicks=spec.integer("charge_ticks",kind()==SWORD?16:24);
@@ -212,7 +214,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
         Entity owner = ownerId == null ? null : level.getEntity(ownerId);
         if (!(owner instanceof LivingEntity player) || !PowerCombat.eligible(player,PowerFamily.fromId(familyId).orElse(null))
                 || !PowerCombat.canUseAbility(player,abilityId)
-                ||!borrowedSource.isBlank()&&!com.huntersandgates.platform.PowerEngine.borrowAllowed(player,borrowedSource)
+                || lease!=null&&!lease.valid(player)
                 || !PowerCombat.isCurrentSession(player, castSession) || age > lifetime) {
             discard();
             return;
@@ -248,9 +250,9 @@ public final class PowerConstructEntity extends Entity implements software.berni
                 return;
             }
             setPos(safeOrbit);
-            face(com.huntersandgates.platform.PowerTargets.aim(player));
+            face(player instanceof ServerPlayer?player.getLookAngle():PowerCombat.aim(player));
             if (age >= chargeTicks + slot * intervalTicks) {
-                // Aim is taken at release, so the player can direct the formation.
+                // Preserve player live aim; NPC blades require a still-valid visible native target.
                 aim = PowerCombat.aim(player);
                 if(aim.lengthSqr()<.001){discard();return;}
                 var aimedTarget=com.huntersandgates.platform.PowerTargets.aimed(player,32);
@@ -277,7 +279,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
                         .clip(start, end).orElse(end).distanceToSqr(start))).limit(pierce).toList();
         for(LivingEntity hit:hits){
             struck.add(hit.getUUID());
-            if(specification==null)NativeHunterAccess.hurt(player,hit,damage);else com.huntersandgates.platform.PowerTargets.hit(player,hit,damage,specification,sourceAbility());
+            if(specification==null)NativeHunterAccess.hurt(player,hit,damage);else com.huntersandgates.platform.PowerTargets.hit(player,hit,damage,specification,lease);
             level.sendParticles(ParticleTypes.CRIT, hit.getX(), hit.getY() + .8, hit.getZ(), 6, .2, .3, .2, .03);
             if(--pierce<=0){discard();return;}
         }
@@ -304,7 +306,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
                                         && target.getBoundingBox().inflate(.45).clip(position(), end).isPresent()
                                         && clearLineTo(level, position(), target))
                         .stream().sorted(Comparator.comparingDouble(this::distanceToSqr)).limit(5)
-                        .forEach(target -> {if(specification==null)NativeHunterAccess.hurt(player,target,damage);else com.huntersandgates.platform.PowerTargets.hit(player,target,damage,specification,sourceAbility());});
+                        .forEach(target -> {if(specification==null)NativeHunterAccess.hurt(player,target,damage);else com.huntersandgates.platform.PowerTargets.hit(player,target,damage,specification,lease);});
             }
         }
         if (age >= chargeTicks+durationTicks) discard();

@@ -8,6 +8,8 @@ import com.huntersandgates.policy.PowerPolicyServer;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
 import com.nexshey.huntersociety.combat.HunterCombatAIManager;
+import com.nexshey.huntersociety.combat.HunterCombatMovementManager;
+import com.nexshey.huntersociety.combat.HunterSkillLibrary;
 import com.nexshey.huntersociety.combat.HunterThreatRules;
 import com.nexshey.huntersociety.combat.HunterVisibilityManager;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
@@ -23,6 +25,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -52,6 +55,9 @@ public final class NativeSocietyPowerBridge {
     public static boolean isManaged(HunterEntity hunter) {
         return hunter != null && HunterPresenceManager.isSocietyCombatant(hunter);
     }
+    public static Optional<java.util.UUID> identity(HunterEntity hunter){
+        var profile=profile(hunter);return profile==null?Optional.empty():Optional.of(profile.hunterId);
+    }
 
     /** Queries never assign a family or potential. Enrollment is an explicit mutation. */
     public static Optional<PowerFamily> family(HunterEntity hunter) {
@@ -69,8 +75,11 @@ public final class NativeSocietyPowerBridge {
     }
 
     public static boolean eligible(HunterEntity hunter) {
+        return lifecycleEligible(hunter,false);
+    }
+    private static boolean lifecycleEligible(HunterEntity hunter,boolean duringDeath) {
         if (!isManaged(hunter) || !(hunter.level() instanceof ServerLevel level)
-                || !level.getServer().isSameThread() || !hunter.isAlive() || hunter.isRemoved()
+                || !level.getServer().isSameThread() || (!duringDeath&&!hunter.isAlive()) || hunter.isRemoved()
                 || hunter.isNoAi() || hunter.getPersistentData().getBoolean("hs_gate_staging_helper")
                 || !NativePowerStorage.eligible(hunter)) return false;
         SocietyHunterProfile profile = profile(hunter);
@@ -140,6 +149,34 @@ public final class NativeSocietyPowerBridge {
         return mastery(hunter).map(own->PowerMastery.min(own,PowerPolicyServer.policy(hunter.getServer()).npcMasteryFor(family)
                 .effective(carrier.hg$getPowers().earnedMastery(),carrier.hg$getGrowth().nativeMasteryPotential())));
     }
+    public static boolean canUseAbilityAtDeath(HunterEntity hunter,PowerCatalog.Ability ability){
+        if(ability==null||PowerCatalog.get().abilities().get(ability.id())!=ability||!lifecycleEligible(hunter,true)
+                ||!com.huntersandgates.platform.PowerEvolution.canUse(hunter,ability))return false;
+        var progress=portfolio(hunter).map(p->p.families().get(ability.family())).orElse(null);if(progress==null)return false;
+        return effectiveMastery(hunter,ability.family()).filter(stage->stage.ordinal()>=ability.requiredMastery().ordinal()).isPresent()
+                ||progress.legacyAbilities().contains(ability.id())&&maximumMastery(hunter,ability.family()).filter(stage->stage.ordinal()>=ability.requiredMastery().ordinal()).isPresent();
+    }
+
+    /** Native raid, support-owner and squad/guild membership also apply to family healing and summons. */
+    public static boolean allied(HunterEntity hunter,LivingEntity target){
+        if(!isManaged(hunter)||target==null||target.level()!=hunter.level()||!target.isAlive())return false;
+        if(target==hunter||GateEntryManager.areRaidAllies(hunter,target)
+                ||GuildSupportManager.isSupportFriendlyFire(target,hunter.damageSources().mobAttack(hunter)))return true;
+        if(target instanceof HunterEntity other&&isManaged(other)){
+            var a=profile(hunter);var b=profile(other);
+            if(a==null||b==null)return false;
+            if(a.presenceGroupId!=null&&a.presenceGroupId.equals(b.presenceGroupId))return true;
+            if(a.slrGuildId!=null&&a.slrGuildId.equals(b.slrGuildId))return true;
+            var at=hunter.getPersistentData();var bt=other.getPersistentData();
+            return at.hasUUID("hs_party_owner")&&bt.hasUUID("hs_party_owner")&&at.getUUID("hs_party_owner").equals(bt.getUUID("hs_party_owner"));
+        }
+        if(target instanceof net.minecraft.server.level.ServerPlayer player&&hunter.level() instanceof ServerLevel level){
+            var data=HunterSocietySavedData.get(level.getServer().overworld());
+            return data.getPlayerProfile(player.getUUID())!=null
+                    &&com.nexshey.huntersociety.combat.HunterCombatRelationManager.isGameplayAlly(player,hunter);
+        }
+        return false;
+    }
 
     /** A persisted checkpoint of native progress, never an award or another XP balance. */
     public static boolean observeMastery(SocietyHunterProfile profile) {
@@ -176,8 +213,18 @@ public final class NativeSocietyPowerBridge {
         return Double.isFinite(value) ? Math.max(0, value) : 0;
     }
 
+    /** The native utility result retains all support, protection and escape decisions. */
+    public static boolean replaceNativeOffense(HunterEntity hunter, HunterSkillLibrary.Skill skill) {
+        if (skill == null) return false;
+        return switch (skill.kind()) {
+            case STRIKE, HEAVY_STRIKE, DASH_STRIKE, RANGED, AOE, CONTROL, ULTIMATE -> tickCombat(hunter);
+            case HEAL, GROUP_HEAL, DEFENSE, TAUNT, BUFF, STEALTH, ESCAPE -> false;
+        };
+    }
+
     /**
-     * Called inside the native decision window, after canonical-vessel priority.
+     * Called for a native offensive slot or an unused native decision window,
+     * after canonical-vessel and native support priorities.
      * A successful custom action yields the next decision window to native class
      * skills; if no native action is useful, custom actions resume one delay later.
      */
@@ -325,16 +372,41 @@ public final class NativeSocietyPowerBridge {
                 case CHAIN -> step.number("range", 18);
                 case KINETIC_RELEASE -> step.number("range", 5.5);
                 case DEBUFF -> step.number("range", 12);
+                case CONTROL -> step.text("mode","").equals("sense")?step.number("radius",16):step.number("range",14);
                 case AREA_ATTACK, DOMAIN -> step.number("radius", 5);
-                case TELEPORT -> 32;
+                case TELEPORT, DASH, PORTAL -> 32;
                 default -> 16;
             };
             if (distance > Math.max(1, Math.min(32, range))) return false;
             if (step.type() == PowerCatalog.Operator.TELEPORT
-                    && (hunter.isPassenger() || distance <= step.number("range", 6) + 2)) return false;
+                    && (hunter.isPassenger() || distance <= step.number("range", 6) + 2
+                    || !nativeIntentAllowsAdvance(hunter))) return false;
+            if((step.type()==PowerCatalog.Operator.DASH||step.type()==PowerCatalog.Operator.PORTAL
+                    ||step.type()==PowerCatalog.Operator.CONTROL&&step.text("mode","").equals("blink_strike"))
+                    &&(hunter.isPassenger()||!nativeIntentAllowsAdvance(hunter)))return false;
         }
         return true;
     }
+
+    /**
+     * Shortcut currently advances toward the enemy. It may help only a native frontline
+     * approach, never replace native cover, healer spacing, retreat or evasive navigation.
+     * A stale/missing intent waits for the existing tactical goal to choose a fresh one.
+     */
+    private static boolean nativeIntentAllowsAdvance(HunterEntity hunter) {
+        SocietyHunterProfile profile = profile(hunter);
+        if (profile == null || hunter.getTarget() == null) return false;
+        String role = profile.hunterClass == null ? "fighter" : profile.hunterClass.toLowerCase(Locale.ROOT);
+        if (!role.equals("fighter") && !role.equals("assassin") && !role.equals("tanker")) return false;
+        CompoundTag tag = hunter.getPersistentData();
+        if (!tag.getString(HunterCombatMovementManager.TAG_TARGET_ID).equals(hunter.getTarget().getUUID().toString())
+                || !tag.contains(HunterCombatMovementManager.TAG_INTENT_UNTIL, Tag.TAG_LONG)
+                || tag.getLong(HunterCombatMovementManager.TAG_INTENT_UNTIL) <= hunter.level().getGameTime()) return false;
+        String intent = tag.getString(HunterCombatMovementManager.TAG_INTENT);
+        return intent.equals(HunterCombatMovementManager.Intent.CHASE.name())
+                || intent.equals(HunterCombatMovementManager.Intent.ENGAGE.name());
+    }
+    public static boolean mayAdvance(HunterEntity hunter){return eligible(hunter)&&nativeIntentAllowsAdvance(hunter);}
 
     /** Provisional v1 weights map catalog cost bands to the native 0..100 fatigue scale. */
     private static int fatigueCost(SocietyHunterProfile profile, String band) {

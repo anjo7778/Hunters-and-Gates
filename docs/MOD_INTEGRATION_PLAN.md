@@ -14,11 +14,16 @@ does not prove pack compatibility.
   movement, weapon mappings and renderer compatibility. Power visuals can proceed
   in the separate resource-pack workstream with stable effect identifiers.
 - **Phase 3 — hunter society:** stable hunter identities, coherent power profiles,
-  hidden potential, training/reawakening, persistence and actual ability AI.
-  Integrate the existing SLR/Hunter Society entities before adding another hunter system.
+  hidden potential, training/reawakening, persistence, actual ability AI, native
+  squad coordination, public registered ranks and abstract countries. Existing
+  Hunter Society guilds, careers, contracts, raids, native equipment/economy and
+  emergency operations are retained and tested here. See
+  [PHASE3_ACCEPTANCE.md](PHASE3_ACCEPTANCE.md).
 - **Phase 4 — living world and gates:** cities, civilians, commerce, transport,
-  guilds/contracts and gate encounters. Installing content does not implement
-  NPC schedules, rewards, economy conversion or our gate lifecycle automatically.
+  physical Association/guild facilities, expanded contracts and new gate
+  encounters. This adds city/content integration around the retained native
+  operations. Installing content does not automatically connect NPC schedules,
+  rewards, economy conversion or gate lifecycles.
 
 SLR remains the owner of player progression and native skills. Human NPC growth
 ends at X; rarity, power family and hidden potential remain different concepts.

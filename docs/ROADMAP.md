@@ -2,8 +2,10 @@
 
 This records the accepted direction separately from implementation status.
 The first implementation is the player-power alpha described in POWERS_ALPHA.md.
-The published active pack is `0.3.0-alpha.1`; the combined native hunter growth
-and combat/settings source candidate is `0.4.0-alpha.1` and has separate promotion gates.
+The repository manifest/lock now pin the verified starter-kit pack to `0.4.0-alpha.1`.
+The combined 0.4 development candidate merges all-family kits, native society and
+world policy; its exact-source verification and pack promotion remain separate.
+A published addon tag does not itself change the installed pack pin.
 
 ## Project boundaries
 
@@ -17,7 +19,7 @@ and combat/settings source candidate is `0.4.0-alpha.1` and has separate promoti
 - The approved shared appearance work is the standalone 8K skin/custom-body
   renderer. Its extraction and Epic Fight validation are still pending here.
 
-## 1. First playable power slice — shipped 0.2.0-alpha.2 baseline
+## 1. First playable power slice â€” shipped 0.2.0-alpha.2 baseline
 
 - Native skill registration, mana/cooldown ownership and saved player family.
 - Sans: bones, manual short teleport and one charged blaster.
@@ -40,14 +42,16 @@ weapon meshes. Its source, tests and promotion gates are described below.
 Automated rendered-client evidence is kept separate from human physical-input
 playtesting and acceptance of camera/combat feel.
 
-## All-family platform — released 0.4 starter milestone
+## All-family platform â€” released 0.4 starter milestone
 
 All 74 requested families now have authored development kits: 149 starters and
 74 player-only Authorities, registered through native SLR skills. All 74 kits
-are registered and available for explicit assignment. The automatic awakening
-pool stays Sans/Lightning/Spirit Arsenal/Kinetic until shared policy settings are
-implemented, as confirmed by the user for this release. The active installed pack remains
-the verified release pin until promotion; source definitions are not deployment.
+are registered and available for explicit selection subject to the implemented
+world availability/ownership policy. Default random weights retain the original
+four-family pool with its restrictions; newly added families with
+`automatic_awakening=false` start at zero random weight. Owners can configure them
+through the shared settings, and existing saved rules are preserved. The managed
+pack still follows its lock pin; source definitions are not deployment.
 
 The [complete 74-row implementation table](FAMILY_STATUS.md) records each kit and
 its actual local gameplay/render evidence. The [engine contract](POWER_PLATFORM.md)
@@ -61,7 +65,8 @@ Kenney, Quaternius and Wings, with source hashes, authors and packaged notices.
 | All family starters | Two or more starters per family; existing Sans/Lightning/Arsenal/Kinetic identities retained | Every player and NPC kit must pass actual native gameplay tests |
 | All Authorities | One real upgraded composition per family; native System + level 100 gate | Every player Authority tested; every NPC Authority denied; further unique moves/balance remain development |
 | Forms and visual library | Standalone Sans model/animation/audio, 3D blades, licensed textured wing rigs, distinct procedural family effects and native summons | Review actual captures, clipping/readability, sound and crowded-fight polish |
-| Native NPC use | Cooldown-only native NPC contract, target AI retained, bounded support recovery, stable hidden potential | NPC autonomy/copy/control tests; society growth/identity branch integration remains separately tracked |
+| Native NPC integration | Stable profile growth/family/mastery, native fatigue/global pacing and utility priorities, protected targets, four-family sustained Society probes | All-family starter/Authority-denial matrix and lifecycle tests must pass again on the merged source |
+| World settings | World-creation/ESC availability, ownership, eligible odds and NPC mastery controls | Exact-source authority, stale-edit, acquisition and save/rejoin evidence |
 | Delivery | Immutable source/build gates, manifest pins, Studio synchronization/backups/rollback retained | Publish only verified artifact, test exact pack and Studio delivery, then activate pin |
 
 These are starter kits and evolution foundations. Broader fictional move sets,
@@ -78,14 +83,18 @@ evidence is a bounded cast-spam check and capped-client frame intervals, not a
 claim that 200 simultaneous families run smoothly.
 
 Power-specific Transcendent mastery is distinct from player-only progression
-beyond the NPC X Hunter-rank ceiling; its six-stage policy remains Phase 2.5 work.
+beyond the NPC X Hunter-rank ceiling. The six-stage NPC policy is implemented in
+the merged candidate; further family-specific Transcendent mechanics and fusion
+remain Phase 2.5 work. The historical family-kit report and the original society
+baseline report retain their source identities; the combined tree needs new
+verification before promotion.
 
 The immutable 0.4 starter release is activated through PR #10. Its final-source
 tests and released-byte hashes are recorded in [VERIFICATION_0_4_0.md](VERIFICATION_0_4_0.md).
 Its 74 historically named Authority skills are preserved legacy abilities, not
 the eligibility policy for the complete expansion below.
 
-## 2. Combat, appearance and movement baseline — planned
+## 2. Combat, appearance and movement baseline â€” planned
 
 The full-pack development fixture now includes hash-pinned WoM 2.0.178 with
 Epic Fight 21.17.3.1; WoM is not in the active eight-mod pack. Finish testing the
@@ -94,7 +103,7 @@ walking, running, turning, weapon transitions, spell use, narrow interiors and
 camera behavior. Integrate the standalone 8K skin and custom torso/chest geometry
 against the selected Epic Fight skeleton before adding unrelated graphics mods.
 
-## 2.5. Complete families, individual mastery and awakening policy — in progress
+## 2.5. Complete families, individual mastery and awakening policy â€” in progress
 
 The [complete-family specification](COMPLETE_FAMILY_EXPANSION.md) and
 [integration contracts](POWER_EXPANSION_CONTRACTS.md) govern this phase. They
@@ -123,8 +132,9 @@ player combat-animation pipeline. The existing family IDs, native skills and
 saved progression must remain compatible. The source candidate now implements
 availability, eligible player/NPC draws, persistent typed ownership, six earned
 NPC mastery stages and world-creation/ESC settings. The four existing kits remain
-the only enabled families; managed NPC Kinetic now has confirmed native guards
-and native AI release, with new assignments limited to native classes that can block. The active pack retains its published behavior until
+the original default random pool; all 74 authored kits are implemented and can
+be selected explicitly subject to policy. Managed NPC Kinetic has confirmed
+native guards and AI release, with new assignments limited to blocking classes. The active pack retains its published behavior until
 promotion. See [POWER_POLICY.md](POWER_POLICY.md) for implemented rules, validation
 boundaries and the older-world unique-ownership safeguard.
 
@@ -141,7 +151,7 @@ boundaries and the older-world unique-ownership safeguard.
 | 2.5.9 | World-creation and in-game settings, persistence, balance and compatibility tests |
 | 2.5.10 | Selective Authority, stable legacy-skill reclassification, family trials and distinct Partial/Complete states |
 | 2.5.11 | Persistent Authority Fragments, anti-duplication, NPC ownership/trading and existing economy hooks |
-| 2.5.12 | Shared large formations, family-specific autonomy and progressive 1–64-node native/render/performance tests |
+| 2.5.12 | Shared large formations, family-specific autonomy and progressive 1â€“64-node native/render/performance tests |
 
 ### Power availability and awakening probabilities
 
@@ -243,7 +253,15 @@ contracts to every enabled family. Keep the existing asset-license, native
 GameTest, rendered-client and release promotion gates. No catalogue-only entry
 counts as a finished power.
 
-## 3. Hunter society — native growth and combat integration candidate
+## 3. Hunter society â€” original baseline candidate; expanded subphases planned
+
+The original baseline requested for completion covers native identity/growth,
+power integration, mixed squad behavior, public assessment, existing encounter
+and loot contracts, abstract countries and the measured population workload.
+The later accepted Phase 3.1â€“3.15 additions below expand that foundation and remain
+planned/unmet. A verified baseline is not completion of the entire expanded
+Phase 3 roadmap. Native systems retained from Hunter Society provide integration
+owners, not evidence that every new career, relationship or service exists.
 
 The branch now extends existing Hunter Society character records with stable
 hidden potential, earned training, rare capacity unlocks and delayed public rank
@@ -259,7 +277,9 @@ AI retain their ownership; the extension projects earned numeric power through
 native recalculation. These changes are not yet a new active pack release.
 
 The optional combat adapter now offers Sans, Lightning, Spirit Arsenal and Kinetic powers
-inside the native decision window, after canonical-vessel priority. It uses
+inside the native decision window, after canonical-vessel and native emergency
+heal/defense/escape priority. Offensive powers share the existing native action
+choice, and Shortcut respects the native retreat/protect/backline intent. It uses
 native fatigue and global-action pacing, protected native targets and shared
 effects with validated aim, own-stat damage and lifecycle cleanup. First binding
 adopts valid legacy family/cooldown data and reconciles initial potential into
@@ -277,13 +297,20 @@ Only the player has the planned path beyond the human ceiling to God.
 See [NPC_GROWTH_FOUNDATION.md](NPC_GROWTH_FOUNDATION.md) for provisional balance,
 native growth and validation boundaries, and
 [NPC_COMBAT_INTEGRATION.md](NPC_COMBAT_INTEGRATION.md) for the implemented combat
-contract. Compilation/JUnit, the combined native runtime and the separate run with
-Hunter Society absent passed locally. The rendered fixture checks a normal native
-NPC cast, damage and save/rejoin; CI evidence is recorded per source revision in
+contract. The pre-merge society checkpoint passed local compilation/rule/native
+and optional-dependency gates. The all-family lane has separate historical
+verification. The merged tree must repeat the combined gates, including native
+NPC casts, damage and save/rejoin; CI evidence is recorded per source revision in
 [PR #5](https://github.com/anjo7778/Hunters-and-Gates/pull/5).
-Broader squad tactics, additional family kits, expanded encounter/loot mappings,
-visible extended ranks, balance and physical client/population testing remain.
-The current candidate does not declare all of Phase 3 complete.
+The candidate now includes native mixed-squad priority/target coordination,
+registered SSâ€“X nameplates and authorized Society Hub displays, existing threat
+1â€“9 team/reward contracts, native boss drops, persistent countries and regional
+simulation, and a sustained 48-loaded/1,024-offscreen population workload.
+[PHASE3_ACCEPTANCE.md](PHASE3_ACCEPTANCE.md) maps this scope to its required unit,
+native, optional-dependency and rendered-client gates. Verification of this
+baseline requires successful evidence on the PR's exact merged source tree.
+The 74 authored starter kits from the parallel power lane are retained; further
+kit depth remains Phase 2.5 work. New Phase 3.1â€“3.15 acceptance is separate.
 
 Additional combat, visual, city, economy and gate mods are tracked separately in
 [MOD_INTEGRATION_PLAN.md](MOD_INTEGRATION_PLAN.md), with their Phase 2/4 placement,
@@ -296,10 +323,42 @@ complete ownership index block new unique grants; corrupt saves are preserved
 in quarantine. Normal save/rejoin is covered, not crash-atomic transactions
 across native/player/chunk files. Power-mastery stages remain distinct from
 Hunter rank and do not introduce another progression or resource owner.
-Family-specific Transcendence, fusion, the remaining power kits and broader
-society behavior remain planned.
+Further family-specific Transcendence, fusion and starter-kit expansion retain the
+accepted parallel Phase 2.5 work. Physical world/infrastructure and transport
+remain Phase 4.
 
-### Hunter careers, relationships and organizations — planned
+### Countries and regional simulation â€” baseline implementation candidate
+
+The candidate generates persistent fictional country records with configurable
+count, bounded territorial extent, names, capital and regional city sites.
+Governments, national Hunter Associations, native guild affiliations, public
+national rankings, laws and diplomatic relations are separate from native hunter
+origin, guild-controlled gate rights and local settlement ownership. Nationality
+is stable; residence can change without requiring guild membership. Defaults
+remain neutral/open and never assign player-hostile faction behavior.
+
+International emergency response filters the existing native responder selection
+through country policy, preserving the native team/reward owner. Seeded offscreen
+migration follows the committed native simulation cycle and observes active/busy/
+retiring state. Country and city records, pending citizen work/cursor, diplomacy,
+response IDs and totals persist together. Native operation attribution supports
+idempotent reconciliation after save/load; corrupt/future data is preserved and
+unreadable policy defers open emergencies until recovery.
+
+[COUNTRIES_REGIONAL_SIMULATION.md](COUNTRIES_REGIONAL_SIMULATION.md) documents the
+world-creation and ESC controls, record/policy contracts, bounded per-profile work,
+whole-population costs, persistence limits and the Folkhold source assessment.
+The implementation uses first-party code after evaluating its MIT algorithms;
+no Folkhold binary, medieval population or copied source/assets are installed.
+Planned city footprints are contained and non-overlapping. Physical terrain
+survey, Lost Cities placements and connected infrastructure use these records in
+Phase 4; country tests do not certify those future generation integrations.
+
+### Expanded Hunter careers, relationships and organizations â€” planned
+
+These later accepted additions remain planned. The baseline national records,
+public rank projection and retained native activities are foundations for them;
+they do not complete the full subphases, including 3.14 and 3.15.
 
 | Subphase | Accepted scope |
 |---|---|
@@ -374,29 +433,8 @@ failed raids, rescue missions, public discoveries, rivalries, migration and
 national emergencies. Use persistent event histories and bounded probabilities,
 not artificial constant crises or world-wide scaling to the player.
 
-### Countries and regional simulation — planned
 
-Generate persistent fictional countries with configurable numbers, territorial
-extent, names, capitals and regional cities. Countries maintain independent
-governments, national Hunter Associations, guilds, rankings, laws, emergency
-response and diplomatic relationships. Nationality, migration, international
-cooperation and optional border controls must not require guild membership or
-make the player the center of the simulation. Keep political borders separate
-from guild-controlled gate rights and local settlement ownership.
-
-Evaluate selective reuse/adaptation of MIT-licensed Folkhold Core algorithms
-(seed-based faction generation, coordinate ownership and time-budgeted abstract
-simulation), retaining license notices and provenance. Do not install the full
-medieval Folkhold World module or introduce duplicate settlement/NPC progression
-owners. Adapt territory logic to real city footprints, terrain and bounded
-national geography; do not inherit default player-hostile faction attitudes.
-Persist simulation checkpoints and reconcile loaded NPCs with offscreen records
-without duplicate progress or lost outcomes after interruption. Treat the prior
-standalone algorithm investigation as preliminary only: real Minecraft, SLR and
-Lost Cities integration and performance remain unverified. Phase 4 consumes
-the authoritative country and city records for physical infrastructure.
-
-## 4. Living world and gates — planned
+## 4. Living world and gates â€” planned
 
 Modern cities, hunter registration, guilds, contracts, raids, rescue/extraction,
 gate breaks, emergency response and reconstruction. Use existing structures and
@@ -407,7 +445,7 @@ Keep native dungeon content and identify overlapping campaign/skill/guild system
 before integration. Death/injury, replacement hunters, recruitment and recovery
 must let society continue without making individual lives meaningless.
 
-### Modern countries, cities and transportation — planned
+### Modern countries, cities and transportation â€” planned
 
 | Subphase | Accepted scope |
 |---|---|
@@ -607,8 +645,8 @@ impossible rail routes.
   traffic, pedestrians, trams and signals; verify rather than duplicate
   the selected engine's functionality.
 - Illustrative service speeds (not tested vehicle guarantees): metro
-  60–100 km/h, regional 100–160, intercity express 160–200, international
-  high-speed 250–300, freight 60–100. Tune to actual track geometry, selected
+  60â€“100 km/h, regional 100â€“160, intercity express 160â€“200, international
+  high-speed 250â€“300, freight 60â€“100. Tune to actual track geometry, selected
   vehicle capabilities, world distances, stopping safety and performance.
 
 ### Other public transportation and passenger services
@@ -663,7 +701,7 @@ solo clearance is based on demonstrated capability, not party size alone.
 Preserve native SLR dungeon and access contracts where possible; test the
 integration rather than introduce competing gate owners.
 
-### Civilian life, property and private training facilities — planned
+### Civilian life, property and private training facilities â€” planned
 
 Civilian society must exist independently of Hunter society. Provide apartments,
 houses, hotels, employment, shops, restaurants, supermarkets, schools,
@@ -793,7 +831,7 @@ that a new world provides usable facilities and services without manual
 construction or configuration. Mod declarations, downloaded schematics,
 algorithm tests and server boot alone do not pass these gates.
 
-## 5. Tournaments and suppression — planned
+## 5. Tournaments and suppression â€” planned
 
 Official tournaments use knockout/surrender/ring-out rules and effect cleanup.
 Separate genuine newcomer events from rank-limited open events. A powerful player
@@ -814,7 +852,7 @@ safe arenas, spectators, medical recovery and configurable competition
 frequency. Simulated competitions and repeatable training cannot mint
 unbounded rare items or bypass normal progression.
 
-## 6. Advanced gates, equipment, endgame and System services — planned
+## 6. Advanced gates, equipment, endgame and System services â€” planned
 
 This phase covers world-facing endgame content and the general item economy.
 Individual power-family expansion and related evolution policy remain owned by
@@ -909,7 +947,7 @@ or source of unbounded resources. Validate dimension creation, containment,
 terrain templates, ownership, travel, exit on death/disconnect, save/reload
 and cleanup. Preserve existing world saves and normal solo gameplay.
 
-## 7. Smartphones, communications and modern services — planned
+## 7. Smartphones, communications and modern services â€” planned
 
 Add a functional modern smartphone as a public-world interface distinct
 from the private SLR System. Provide contact lists, messages, guild and
@@ -937,7 +975,7 @@ not hidden potential or omniscient private data. Vehicle location or recall
 is limited to supported safe behavior, never arbitrary teleportation of
 other owners' vehicles.
 
-## 8. Large-scale simulation, optimization and integration — planned
+## 8. Large-scale simulation, optimization and integration â€” planned
 
 Performance and lifecycle correctness are cross-cutting acceptance
 requirements from the first implementation, not deferred until Phase 8.
@@ -978,7 +1016,7 @@ existing development lanes and coordinate shared interfaces before changes.
 
 Expand the authored starter kits in the [family table](FAMILY_STATUS.md) while
 retaining native progression and the shared engine. Future families up to the
-100–200 long-term target need distinct kits, verified art and actual Minecraft
+100â€“200 long-term target need distinct kits, verified art and actual Minecraft
 evidence. Existing family rarity must not become a maximum-strength ceiling.
 
 ## Evidence standards
@@ -988,7 +1026,7 @@ different checks. Report each honestly. Never replace missing visual/gameplay
 evidence with a successful server boot. Keep test worlds and third-party binaries
 out of source control, and preserve existing player progress in Studio updates.
 
-## V. Resource packs and visual identity — parallel development track
+## V. Resource packs and visual identity â€” parallel development track
 
 This track runs alongside gameplay and power development, not after the entire
 world is complete. The visuals branch is `development/visuals`. See

@@ -68,7 +68,7 @@ public final class PowerCatalog {
         for(JsonElement e:fs){
             JsonObject f=e.getAsJsonObject();String id=id(f,"id");int weight=f.get("awakening_weight").getAsInt();
             if(weight<1||weight>100000||!f.get("authority_eligible").getAsBoolean()||f.get("maximum_strength_determined_by_rarity").getAsBoolean())throw new IllegalArgumentException("Rarity is frequency, never a strength ceiling");
-            boolean enabled=f.get("enabled").getAsBoolean();
+            boolean enabled=flag(f,"enabled",false);
             Family def=new Family(id,text(f,"name",100),id(f,"category"),weight,enabled,flag(f,"automatic_awakening",enabled),id(f,"authority"),
                     f.has("rarity")?PowerPolicy.Rarity.valueOf(text(f,"rarity",24).toUpperCase(Locale.ROOT)):PowerPolicy.Rarity.COMMON,
                     f.has("default_availability")?PowerPolicy.Availability.valueOf(text(f,"default_availability",32).toUpperCase(Locale.ROOT)):PowerPolicy.Availability.SHARED,

@@ -28,18 +28,20 @@ public final class PowerEffectEntity extends Entity {
     private String abilityId;
     public PowerEffectEntity(EntityType<? extends PowerEffectEntity> type,Level level){super(type,level);noPhysics=true;}
     public static PowerEffectEntity spawn(LivingEntity actor,int style,Vec3 from,Vec3 to,float radius,int life){
-        return spawn(actor,com.huntersandgates.platform.PowerEngine.currentAbility(),style,from,to,radius,life);
+        return spawn(actor,com.huntersandgates.platform.PowerEngine.currentAbility(actor),style,from,to,radius,life);
     }
     public static PowerEffectEntity spawn(LivingEntity actor,String abilityId,int style,Vec3 from,Vec3 to,float radius,int life){
-        if(!PowerCombat.canUseAbility(actor,abilityId))return null;
-        if(!(actor.level() instanceof ServerLevel level)||level.getEntitiesOfClass(PowerEffectEntity.class,actor.getBoundingBox().inflate(128)).size()>=128)return null;
-        PowerEffectEntity e=new PowerEffectEntity(PowerEntities.EFFECT.get(),level);e.owner=actor.getUUID();e.abilityId=abilityId;e.session=PowerCombat.castSession(actor);e.setPos(from);
+        if(actor==null||!PowerCombat.canUseAbility(actor,abilityId))return null;
+        if(!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
+                ||level.getEntitiesOfClass(PowerEffectEntity.class,actor.getBoundingBox().inflate(128)).size()>=128)return null;
+        PowerEffectEntity e=new PowerEffectEntity(PowerEntities.EFFECT.get(),level);
+        e.owner=actor.getUUID();e.abilityId=abilityId;e.session=PowerCombat.castSession(actor);e.setPos(from);
         var source=PowerCombat.operationAbility(abilityId);
         e.entityData.set(FAMILY,source!=null?source.family():actor instanceof net.minecraft.server.level.ServerPlayer p?com.huntersandgates.power.PowerProfiles.family(p).map(f->f.id()).orElse("sans"):actor instanceof net.solocraft.entity.HunterEntity h?com.huntersandgates.platform.NpcPowerProfiles.family(h).map(f->f.id()).orElse("sans"):"sans");
-        e.entityData.set(ACTOR,actor.getId());
-        e.entityData.set(SOURCE,com.huntersandgates.platform.PowerEngine.currentAbility());
+        e.entityData.set(ACTOR,actor.getId());e.entityData.set(SOURCE,abilityId==null?"":abilityId);
         e.entityData.set(STYLE,style);e.entityData.set(LIFE,Math.max(1,Math.min(style>=DOME?1200:40,life)));e.entityData.set(RADIUS,Math.min(64,Math.max(.01f,radius)));
-        Vec3 d=to.subtract(from);e.entityData.set(X,(float)d.x);e.entityData.set(Y,(float)d.y);e.entityData.set(Z,(float)d.z);if(!level.addFreshEntity(e)){e.discard();return null;}PowerCombat.trackEffect(actor,e);return e;
+        Vec3 d=to.subtract(from);e.entityData.set(X,(float)d.x);e.entityData.set(Y,(float)d.y);e.entityData.set(Z,(float)d.z);
+        if(!level.addFreshEntity(e)){e.discard();return null;}PowerCombat.trackEffect(actor,e);return e;
     }
     public PowerEffectEntity follow(){entityData.set(FOLLOW,true);return this;}
     public PowerEffectEntity mode(String mode){entityData.set(MODE,mode);return this;}
@@ -76,9 +78,6 @@ public final class PowerEffectEntity extends Entity {
     @Override protected void addAdditionalSaveData(CompoundTag tag){}
     @Override public boolean isPickable(){return false;}
     @Override public boolean shouldRenderAtSqrDistance(double distance){
-        // The network entity is deliberately tiny, while its art can surround a
-        // scaled hunter or cover a whole domain. Vanilla's .1-sized distance
-        // heuristic otherwise hides Titan's effects from its own third-person camera.
         double range=Math.min(128,Math.max(32,radius()*4+end().length()));return distance<range*range;
     }
     @Override public AABB getBoundingBoxForCulling(){return super.getBoundingBoxForCulling().expandTowards(end()).inflate(radius()+1);}

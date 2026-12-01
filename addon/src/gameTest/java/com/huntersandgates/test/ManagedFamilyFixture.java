@@ -52,6 +52,18 @@ final class ManagedFamilyFixture implements AutoCloseable {
         try{profile.getClass().getField("combatFatigue").setInt(profile,0);}catch(ReflectiveOperationException e){throw new IllegalStateException(e);}
     }
     void allowNativeDecisions(){nativeTag("TAG_LAST_DECISION",hunter.level().getGameTime()-20);}
+    void prepareForAbility(com.huntersandgates.platform.PowerCatalog.Ability ability){
+        if(ability.steps().stream().noneMatch(s->s.type()==com.huntersandgates.platform.PowerCatalog.Operator.TELEPORT
+                ||s.type()==com.huntersandgates.platform.PowerCatalog.Operator.DASH||s.type()==com.huntersandgates.platform.PowerCatalog.Operator.PORTAL
+                ||s.type()==com.huntersandgates.platform.PowerCatalog.Operator.CONTROL&&s.text("mode","").equals("blink_strike")))return;
+        try{
+            profile.getClass().getField("hunterClass").set(profile,"Fighter");profile.getClass().getField("combatPersonality").set(profile,"AGGRESSIVE");profile.getClass().getField("combatStrategy").set(profile,"PRESSURE");
+            hunter.getEntityData().set(HunterEntity.DATA_HunterClass,"Fighter");hunter.setHealth(hunter.getMaxHealth());
+            var movement=Class.forName("com.nexshey.huntersociety.combat.HunterCombatMovementManager");
+            movement.getMethod("begin",HunterEntity.class).invoke(null,hunter);movement.getMethod("tick",HunterEntity.class).invoke(null,hunter);
+            helper.assertTrue(SocietyPowerAccess.mayAdvance(hunter),"Movement technique must receive an actual native frontline intent");
+        }catch(ReflectiveOperationException e){throw new IllegalStateException("Cannot prepare the native movement fixture",e);}
+    }
     boolean cooldown(String id){return !NativePowerStorage.state(hunter).orElseThrow().ready(id,hunter.getServer().overworld().getGameTime());}
     int fatigue(){try{return profile.getClass().getField("combatFatigue").getInt(profile);}catch(ReflectiveOperationException e){throw new IllegalStateException(e);}}
     String diagnostic(String id){return " eligible="+SocietyPowerAccess.eligible(hunter)+" admitted="+PowerCombat.canUseAbility(hunter,id)

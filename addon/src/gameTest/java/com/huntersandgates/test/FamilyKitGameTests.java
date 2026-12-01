@@ -29,6 +29,10 @@ import net.solocraft.entity.HunterEntity;
 /** Every kit is exercised against real native damage, attributes, targeting and persistence. */
 @GameTestHolder("huntersgates")
 public final class FamilyKitGameTests {
+    /** Optional native adapter boundary retained for the society branch's focused fixtures. */
+    public interface ManagedFixture extends AutoCloseable {
+        HunterEntity hunter();LivingEntity target();void reset();void beforeCast(PowerCatalog.Ability ability);void verifyPayment(PowerCatalog.Ability ability);void close();
+    }
     private static final Map<String,Set<String>> PLAYERS=new LinkedHashMap<>(),NPCS=new LinkedHashMap<>();
     private static final Map<LivingEntity,Float> DAMAGE=new WeakHashMap<>();
     private static final Set<String> NPC_AUTHORITY_DENIED=new LinkedHashSet<>();
@@ -132,6 +136,7 @@ public final class FamilyKitGameTests {
                 start=actor.position();beforeHealth=actor.getHealth();beforeTarget=target.getHealth();beforeRepair=actor.getMainHandItem().getDamageValue();
                 beforeAttack=value(Attributes.ATTACK_DAMAGE);beforeSpeed=value(Attributes.MOVEMENT_SPEED);beforeArmor=value(Attributes.ARMOR);beforeScale=value(Attributes.SCALE);beforeAttackSpeed=value(Attributes.ATTACK_SPEED);
                 double mana=npc?0:HunterMana.current(actor);
+                if(npc)managed.prepareForAbility(ability);
                 boolean performed;
                 if(npc)performed=PowerEngine.castNpc((HunterEntity)actor,ability);
                 else{h.assertTrue(NativeHunterAccess.hasLearned(actor,PowerAbilities.byId(ability.id()).name()),"Native skill must be learned before cast: "+ability.id());HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(ability.id()).name());performed=AbilityCooldowns.isOnCooldown(actor,"huntersgates",ability.id());}

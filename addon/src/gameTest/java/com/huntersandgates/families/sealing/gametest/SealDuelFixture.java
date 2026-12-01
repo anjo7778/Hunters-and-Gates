@@ -71,6 +71,8 @@ final class SealDuelFixture implements AutoCloseable {
                     + " raw_target=" + net.solocraft.util.MageCombatHelper.isValidTarget(actor, source.player)
                     + " allied=" + actor.isAlliedTo(source.player) + "/" + source.player.isAlliedTo(actor)
                     + " team=" + actor.getTeam() + "/" + source.player.getTeam()
+                    + " pvp=" + source.player.server.isPvpAllowed()
+                    + " can_harm=" + (actor instanceof net.minecraft.server.level.ServerPlayer player ? player.canHarmPlayer(source.player) : "npc")
                     + " source_party=" + source.state().party + " source_position=" + source.player.position());
             prepare(); LIVE.add(this);
         } catch (RuntimeException | Error error) { close(); throw error; }

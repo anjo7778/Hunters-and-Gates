@@ -2,15 +2,24 @@ package com.huntersandgates.families.sealing.clienttest;
 
 import com.huntersandgates.client.FamilyRenderAudit;
 import com.huntersandgates.families.sealing.SealArrayController;
+import com.huntersandgates.families.sealing.SealReadingController;
+import com.huntersandgates.entity.PowerEffectEntity;
+import com.huntersandgates.platform.PowerOperations;
 import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.test.client.extensions.FamilyClientProbe;
+import java.util.Map;
 import net.minecraft.client.Minecraft;
+import net.solocraft.api.AbilityCooldowns;
+import net.solocraft.api.HunterMana;
 
 public final class SealingClientProbe implements FamilyClientProbe {
     private boolean rendered;
+    private SealClientFixture scene;
     public String familyId() { return "sealing"; }
-    public boolean supports(PowerCatalog.Ability ability) { return ability.steps().stream().anyMatch(s -> s.text("handler", "").equals("sealing:script")); }
+    public boolean supports(PowerCatalog.Ability ability) { return ability.steps().stream().anyMatch(s -> s.text("handler", "").startsWith("sealing:")); }
     public void beforeCast(Host host, PowerCatalog.Ability ability) {
+        host.serverAction("close previous independent Sealing scene", player -> { if (scene != null) { scene.close(); scene = null; } });
+        if (!ability.steps().getFirst().text("handler", "").equals("sealing:script")) { beforeDuel(host, ability); return; }
         String mode = ability.steps().getFirst().text("mode", "");
         host.action("reset Sealing graph observation", () -> rendered = false);
         host.observeFrames(event -> {
@@ -21,6 +30,7 @@ public final class SealingClientProbe implements FamilyClientProbe {
         });
     }
     public void plan(Host host, PowerCatalog.Ability ability) {
+        if (!ability.steps().getFirst().text("handler", "").equals("sealing:script")) { planDuel(host, ability); return; }
         host.await("observe production Sealing graph", () -> rendered);
         host.action("assert actual Sealing renderer", () -> host.check(rendered, "Source-attributed dependency glyphs were drawn by the production renderer"));
         host.serverAction("assert synchronized Sealing lease", player -> {
@@ -28,5 +38,47 @@ public final class SealingClientProbe implements FamilyClientProbe {
             host.check(arrays.size() == 1 && arrays.getFirst().leaseValid() && arrays.getFirst().nodes().size() == ability.steps().getFirst().integer("node_count", 0), "One server controller supplies every visible seal node");
         });
         host.capture("probe_" + ability.id() + "_dependency_graph", ability.id(), -1, 0);
+    }
+    private void beforeDuel(Host host, PowerCatalog.Ability ability) {
+        boolean counter = ability.id().equals("sealing_counter_sigil");
+        if (counter) host.serverAwait("prior real seal reading cooldown ends", player -> !AbilityCooldowns.isOnCooldown(player, "huntersgates", "sealing_seal_reading")
+                && !com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(player));
+        host.serverAction("prepare four independently paid hostile seal arrays", player -> {
+            player.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Husk.class, player.getBoundingBox().inflate(32))
+                    .forEach(target -> { target.setPos(target.position().add(0, 8, 0)); target.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO); });
+            scene = new SealClientFixture(player);
+            if (counter) SealClientFixture.paid(player, "sealing_seal_reading");
+            scene.mainManaBefore = HunterMana.current(player);
+            scene.mainCost = HunterMana.cost(player, com.huntersandgates.power.PowerAbilities.byId(ability.id()).cost());
+        });
+        host.action("reset actual seal reveal observation", () -> rendered = false);
+        host.observeFrames(event -> {
+            var level = Minecraft.getInstance().level; if (level == null) return;
+            for (var entity : level.entitiesForRendering()) {
+                if (!counter && entity instanceof SealReadingController reading && reading.sourceAbility().equals(ability.id()) && reading.hasRoot()
+                        && FamilyRenderAudit.inFrame(ability.id(), "seal_reading")) rendered = true;
+                if (counter && entity instanceof PowerEffectEntity effect && effect.sourceAbility().equals(ability.id()) && effect.style() == PowerEffectEntity.SIGIL
+                        && FamilyRenderAudit.inFrame(ability.id(), "legacy_effect_4")) rendered = true;
+            }
+        });
+        if (counter) host.armFrameCapture("probe_" + ability.id() + "_paid_counter", ability.id(), () -> rendered,
+                () -> Map.of("production_renderer", "legacy_effect_4", "native_paid_observation", true));
+    }
+    private void planDuel(Host host, PowerCatalog.Ability ability) {
+        boolean counter = ability.id().equals("sealing_counter_sigil");
+        host.await("actual source matched Sealing reveal is drawn", () -> rendered);
+        host.action("assert source matched Sealing reveal renderer", () -> host.check(rendered, "The production renderer drew the actual paid seal reveal or counter"));
+        host.serverAction("verify actual opposing Sealing source interaction", player -> {
+            var reads = player.serverLevel().getEntitiesOfClass(SealReadingController.class, player.getBoundingBox().inflate(12), r -> r.ownedBy(player));
+            if (counter) {
+                scene.observeCounter();
+                host.check(scene.counterObserved && reads.isEmpty(), "A real counter consumes its exact observation and suppresses that independent source");
+                host.check(scene.arrays.subList(1, 4).stream().allMatch(a -> !a.isRemoved() && a.leaseValid()), "Other independently paid arrays retain their leases");
+            } else host.check(reads.size() == 1 && reads.getFirst().observedArray() == scene.arrays.getFirst()
+                    && reads.getFirst().root().equals(scene.arrays.getFirst().nodes().getFirst()), "The visible reveal identifies the actual hostile array root");
+            host.check(scene.mainManaBefore - HunterMana.current(player) == scene.mainCost, "The main cast pays its exact native cost separately from preparation");
+        });
+        if (!counter) host.capture("probe_" + ability.id() + "_exposed_anchor", ability.id(), -1, 0);
+        else host.serverAction("close completed native counter scene", player -> { scene.close(); scene = null; });
     }
 }

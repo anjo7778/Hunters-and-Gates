@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "source_commit": "dc319f69e308323183e1562c0f0c0cdbdc7f48f1",
+  "integration_branch": "feature/complete-power-families",
+  "contracts": [
+    "Bounded server-only native committed-use observations fixed before native entry and qualified again at delivery",
+    "Exact canonical same-invocation afterCommit callbacks only after actual native payment and cooldown/storage commit",
+    "Public FamilyTestFixture.opposing facade reuses unique-name Survival native login and existing transport/cleanup"
+  ],
+  "verification": {
+    "all_four_source_sets": "compiled",
+    "jvm_tests": 202,
+    "full_native": {
+      "tests": 450,
+      "failures": 0,
+      "errors": 0,
+      "xml_sha256": "1ffd16042fd553e445177cfdac10c588a1b2c76344785f5382c845c23c4b6aff"
+    },
+    "absent_society_native": {
+      "tests": 248,
+      "failures": 0,
+      "errors": 0,
+      "xml_sha256": "fef4a7b9cffbcb5d93032471bb373c5cdef73b61dbc0797bd6dea28287050d86"
+    },
+    "native_observation_regressions_full": 12,
+    "native_observation_regressions_absent": 10
+  },
+  "limits": [
+    "This is observation, not funded dormant admission. A legacy controller can still be admitted before a failed final native spend; unchanged behavior is deliberately tested and no receipt/deferred action is emitted.",
+    "A receipt is neither an HP/mana budget nor entitlement to Copy/Theft/Authority. Resource, progression and custody owners must admit later operations.",
+    "afterCommit cannot make old-allocation consumption or new-source admission transactional. Required Summons and Forms unpaid-sacrifice/delayed-hit repros remain unresolved.",
+    "Observer audience is pre-armed, bounded8 per source/256 per server, expires within200ticks and cannot inspect a recent-use cache. Source identity/world/session/policy/ownership are revalidated.",
+    "No new combined rendered claim: the full facing follow-up passed3361checks/414captures at483b50d before this native-observation foundation.",
+    "No release pin or installed instance is changed by this integration checkpoint."
+  ]
+}

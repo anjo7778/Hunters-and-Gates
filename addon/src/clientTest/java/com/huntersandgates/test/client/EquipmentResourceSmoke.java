@@ -472,13 +472,27 @@ final class EquipmentResourceSmoke {
             var restored=com.mojang.blaze3d.platform.NativeImage.read(Files.newInputStream(output.resolve("equipment_pilot_restored.png")))){
             int w=before.getWidth(),h=before.getHeight();
             check(w==active.getWidth()&&h==active.getHeight()&&w==restored.getWidth()&&h==restored.getHeight(),"Fixture viewport changed");
+            // Fixed 960x540 test viewport, camera at (.5,81,.5), three
+            // armor stands at z=5.5, spacing 1.55. Measure the actual head,
+            // chest and leggings interiors, not changing clouds, shadows
+            // or ground reflections outside those projected regions.
+            check(w*9==h*16,"Unexpected equipment fixture aspect ratio");
             int change=0,revert=0;
-            // Static equipped stands occupy the central world region. Exclude HUD.
-            for(int y=h/5;y<4*h/5;y+=2)for(int x=w/5;x<4*w/5;x+=2){
-                int a=before.getPixelRGBA(x,y),b=active.getPixelRGBA(x,y),c=restored.getPixelRGBA(x,y);
-                if(delta(a,b)>=24){change++;if(delta(a,c)<12)revert++;}
+            var localized=new LinkedHashMap<String,Object>();
+            for(int i=0;i<MATERIALS.size();i++){
+                double cx=.375+.125*i;
+                int changed=0,restoredCount=0;
+                for(int y=(int)(h*.45);y<(int)(h*.715);y+=2)
+                    for(int x=(int)(w*(cx-.035));x<(int)(w*(cx+.035));x+=2){
+                        int a=before.getPixelRGBA(x,y),b=active.getPixelRGBA(x,y),c=restored.getPixelRGBA(x,y);
+                        if(delta(a,b)>=24){changed++;if(delta(a,c)<12)restoredCount++;}
+                    }
+                check(changed>=120&&restoredCount>=changed*.50,
+                        "Equipped "+MATERIALS.get(i)+" artwork pixel change/restore not proven: "+changed+"/"+restoredCount);
+                localized.put(MATERIALS.get(i),Map.of("changed",changed,"restored",restoredCount));
+                change+=changed;revert+=restoredCount;
             }
-            check(change>=120&&revert>=change*.50,"Equipped artwork pixel change/restore not proven: "+change+"/"+revert);
+            evidence.put("equipment_pixel_regions",localized);
             evidence.put("changed_world_pixels",change);evidence.put("restored_world_pixels",revert);
         }catch(IOException error){throw new IllegalStateException(error);}
     }

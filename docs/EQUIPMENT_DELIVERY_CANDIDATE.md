@@ -57,3 +57,18 @@ the exact current pack selection and original addon, and test both
 activation and rollback. Physical input, shader bloom preferences,
 human visual quality and every WoM special attack are not established
 by these automation checks.
+
+## Photon restoration fixture correction
+
+Run 46709692075 passed Iris-off and Complementary. Photon completed
+all 19 captures and native resource restoration, including each WoM
+attack and animated armor, but failed the final broad image restoration
+threshold (20,725 changed, 5,785 reverted). Inspection of the actual
+artifact 15522957482 showed that cloud/sky lighting changed between
+captures, while the three equipped models restored. Re-evaluating the
+three fixed armor interior regions produced 999/938, 1719/1536 and
+2052/1903 changed/reverted samples respectively. The comparator now
+measures those fixed fixture regions and requires each material to
+independently meet the existing thresholds. Retain exact resource
+hashes, native render observations and every other pixel/attack test.
+The corrected source must rerun; no retroactive green result.

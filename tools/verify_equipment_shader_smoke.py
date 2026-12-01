@@ -73,6 +73,8 @@ def verify(root,mode):
     assert all(p[k]==3 for k in ("baseline_renderers","active_renderers","restored_renderers"))
     assert p["selection_restored"] is True and p["fixture_removed"] is True
     assert p["changed_world_pixels"]>=120 and p["restored_world_pixels"]>=p["changed_world_pixels"]*.5
+    assert set(p["equipment_pixel_regions"])=={"iron","diamond","netherite"}
+    assert all(v["changed"]>=120 and v["restored"]>=v["changed"]*.5 for v in p["equipment_pixel_regions"].values())
     assert p["glow_masks"]==6 and p["glow_native_overlays"]>=12
     assert len(p["glow_native_masks"])==6 and p["glow_base_block_light"]<=7
     assert p["glow_low_disabled"] is True and p["glow_optout_disabled"] is True

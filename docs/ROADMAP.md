@@ -2,8 +2,10 @@
 
 This records the accepted direction separately from implementation status.
 The first implementation is the player-power alpha described in POWERS_ALPHA.md.
-The published active pack is `0.3.0-alpha.1`; the combined native hunter growth
-and combat/settings source candidate is `0.4.0-alpha.1` and has separate promotion gates.
+The repository manifest/lock now pin the verified starter-kit pack to `0.4.0-alpha.1`.
+The combined 0.4 development candidate merges all-family kits, native society and
+world policy; its exact-source verification and pack promotion remain separate.
+A published addon tag does not itself change the installed pack pin.
 
 ## Project boundaries
 
@@ -40,45 +42,46 @@ weapon meshes. Its source, tests and promotion gates are described below.
 Automated rendered-client evidence is kept separate from human physical-input
 playtesting and acceptance of camera/combat feel.
 
-## Power platform waves — current implementation status
+## All-family platform — current 0.4 development
 
-The [platform contract](POWER_PLATFORM.md) and [asset library](../asset-library/)
-are the foundation for 100–200 families. Current capacity is 256. All 74 requested
-families have stable catalog entries and an Authority route. Only four are
-enabled for awakening; entries alone are not implemented powers.
+All 74 requested families now have authored development kits: 149 starters and
+74 player-only Authorities, registered through native SLR skills. All 74 kits
+are registered and available for explicit selection subject to the implemented
+world availability/ownership policy. Default random weights retain the original
+four-family pool with its restrictions; newly added families with
+`automatic_awakening=false` start at zero random weight. Owners can configure them
+through the shared settings, and existing saved rules are preserved. The managed
+pack still follows its lock pin; source definitions are not deployment.
 
-| Milestone | Implemented | Remaining gate |
+The [complete 74-row implementation table](FAMILY_STATUS.md) records each kit and
+its actual local gameplay/render evidence. The [engine contract](POWER_PLATFORM.md)
+covers all 26 operators, native ownership, progression, safety limits and cleanup.
+The [asset library](../asset-library/) contains 35 licensed records from FxUndertale,
+Kenney, Quaternius and Wings, with source hashes, authors and packaged notices.
+
+| Milestone | Current implementation | Required verification / continuing work |
 |---|---|---|
-| Shared engine | Immutable validated JSON catalog; 15 reusable operations; native player resources; lifecycle/allocation limits | Live definition sync/reload, wider operator-specific visual presets and large-battle profiling |
-| Sans | Existing bones/loaded-ground Shortcut/charged wall-clipped beam; extracted animated skull, bone, eyes and charge/fire audio; no donor mod/items; alignment reviewed in actual Minecraft captures | Human camera/audio/combat acceptance; no claim that every Undertale ability exists |
-| Lightning | Original attribute mantle and protected chain damage; emissive aura/arcs | Dedicated sound pass and human crowded-combat polish |
-| Spirit Arsenal | Original orbit/retract/release collision behavior; three CC0 3D blades | Weapon variety, family-specific formation upgrades, crowded-fight review |
-| Kinetic | Confirmed player guards and native NPC block reactions; bounded charge, decay and target-directed release; native defense countdown restored; expanding shockwave | Human Epic Fight/WoM weapon-and-guard playtest and natural NPC encounter balance |
-| NPC integration candidate | Stable native profile family/cooldowns and earned mastery; capture before presence removal; growth-owned hidden ceiling and progression to X; native fatigue/action hook for all four implemented families; selective cap enforcement and target/team protection | Broader squad tactics, encounter balance and release promotion |
-| World settings candidate | Creation/ESC editor; separate availability, eligible odds and NPC mastery; typed saved ownership and owner-only revisioned edits; legacy preservation | Full old-world ownership reconciliation, crash recovery, fusion controls, physical playtesting and release promotion |
-| Delivery | Existing immutable release, exact source gates, hashed pack pin and Studio rollback protocol retained; licensed notices verified in the JAR | Promote only after build, GameTests and rendered client pass for exact source, then test released pack/Studio sync |
+| Universal engine | Data-driven kits, reusable movement/control/defense/summon/form operators, source-specific production renderers | Complete native matrix, rendered gallery, safety/performance gates |
+| All family starters | Two or more starters per family; existing Sans/Lightning/Arsenal/Kinetic identities retained | Every player and NPC kit must pass actual native gameplay tests |
+| All Authorities | One real upgraded composition per family; native System + level 100 gate | Every player Authority tested; every NPC Authority denied; further unique moves/balance remain development |
+| Forms and visual library | Standalone Sans model/animation/audio, 3D blades, licensed textured wing rigs, distinct procedural family effects and native summons | Review actual captures, clipping/readability, sound and crowded-fight polish |
+| Native NPC integration | Stable profile growth/family/mastery, native fatigue/global pacing and utility priorities, protected targets, four-family sustained Society probes | All-family starter/Authority-denial matrix and lifecycle tests must pass again on the merged source |
+| World settings | World-creation/ESC availability, ownership, eligible odds and NPC mastery controls | Exact-source authority, stale-edit, acquisition and save/rejoin evidence |
+| Delivery | Immutable source/build gates, manifest pins, Studio synchronization/backups/rollback retained | Publish only verified artifact, test exact pack and Studio delivery, then activate pin |
 
-The suite includes JVM rule tests, native GameTests with and without optional
-Hunter Society, and rendered player/NPC fixtures with save/rejoin. Record the
-actual completed run and source before calling any release verified. Performance
-evidence is a bounded cast-spam check and capped-client frame intervals, not a
-claim that 200 simultaneous families run smoothly.
+These are starter kits and evolution foundations. Broader fictional move sets,
+bespoke summon rigs where needed, full sound design, multiplayer adversarial
+coverage, large battles and human combat-feel acceptance remain explicit follow-up
+work for every family. No family is called visually complete from a catalog row,
+cooldown change or server boot alone. The original 0.3 verification remains in
+[its historical report](VERIFICATION_0_3_0.md).
 
-| Wave | Families / scope | Acceptance before enabling |
-|---|---|---|
-| 1 | Fire, Water, Earth, Wind, Ice, Nature, Healing, Barriers, Reinforcement | Distinct licensed visuals/sounds; native costs; target/ally/wall tests; rendered player and NPC fixtures |
-| 2 | Lava, Crystal, Weather, Super Strength, Super Speed, Regeneration, Poison, Ki, Chakra, Nen, Light, Darkness, Plasma, Absorption | Reuse verified operators, avoid native SLR duplicates, balance against all four initial families |
-| 3 | Teleportation, Portals, Gravity, Magnetism, Telekinesis, Spirit Contract, Beast Summoning, Puppet Master, Weapon Projection, Weapon Morphing, Gate of Babylon | Loaded-dimension/ownership/navigation budgets, summon lifecycle, distinct coherent meshes and effects |
-| 4 | Bloodcraft, Adaptation, Ultra Instinct, Predator, Soul Manipulation, Necromancy, Cursed Energy, Shrine, Illusions, Telepathy, Mind Manipulation, Ten Shadows | Native guard/target/AI contracts, resistances, agency/control limits, NPC resource parity |
-| 5 | Saiyan, Phoenix, Dragon, Devil, Angel, Titan, Elemental Body, Beast Transformation, Destruction, Creation, Divine Energy | Licensed rigs/forms, Epic Fight/WoM skeleton compatibility, transformation cleanup and no borrowed native progression |
-| 6 | Vector Manipulation, Limitless, Dimensional Manipulation, Time, Probability, Reality, Copy, Ability Theft, Sealing, Reflection, Intangibility, Purification, Nullification | Server-authoritative constraints, bounded interactions/copy rules, multiplayer and performance coverage |
-| Authority evolution | Every family, including all four initial families | Native progression/evolution contract; every family has a player God-class route; power-specific Transcendent mastery is distinct from player-only progression beyond the NPC X rank ceiling; functional and rendered tests |
-
-Each enabled family needs: an ability kit and native progression mapping; a full
-licensed visual/sound set; player/NPC targeting/resources; lifecycle and failure
-tests; compilation/GameTests; rendered gameplay review; crowded-battle metrics;
-and an immutable verified release consumable by Studio. Acquisition research
-continues per wave and can mix high-quality assets from multiple sources.
+Power-specific Transcendent mastery is distinct from player-only progression
+beyond the NPC X Hunter-rank ceiling. The six-stage NPC policy is implemented in
+the merged candidate; further family-specific Transcendent mechanics and fusion
+remain Phase 2.5 work. The historical family-kit report and the original society
+baseline report retain their source identities; the combined tree needs new
+verification before promotion.
 
 ## 2. Combat, appearance and movement baseline — planned
 
@@ -97,8 +100,9 @@ player combat-animation pipeline. The existing family IDs, native skills and
 saved progression must remain compatible. The source candidate now implements
 availability, eligible player/NPC draws, persistent typed ownership, six earned
 NPC mastery stages and world-creation/ESC settings. The four existing kits remain
-the only enabled families; managed NPC Kinetic now has confirmed native guards
-and native AI release, with new assignments limited to native classes that can block. The active pack retains its published behavior until
+the original default random pool; all 74 authored kits are implemented and can
+be selected explicitly subject to policy. Managed NPC Kinetic has confirmed
+native guards and AI release, with new assignments limited to blocking classes. The active pack retains its published behavior until
 promotion. See [POWER_POLICY.md](POWER_POLICY.md) for implemented rules, validation
 boundaries and the older-world unique-ownership safeguard.
 
@@ -214,7 +218,15 @@ contracts to every enabled family. Keep the existing asset-license, native
 GameTest, rendered-client and release promotion gates. No catalogue-only entry
 counts as a finished power.
 
-## 3. Hunter society — native growth and combat integration candidate
+## 3. Hunter society — original baseline candidate; expanded subphases planned
+
+The original baseline requested for completion covers native identity/growth,
+power integration, mixed squad behavior, public assessment, existing encounter
+and loot contracts, abstract countries and the measured population workload.
+The later accepted Phase 3.1–3.15 additions below expand that foundation and remain
+planned/unmet. A verified baseline is not completion of the entire expanded
+Phase 3 roadmap. Native systems retained from Hunter Society provide integration
+owners, not evidence that every new career, relationship or service exists.
 
 The branch now extends existing Hunter Society character records with stable
 hidden potential, earned training, rare capacity unlocks and delayed public rank
@@ -230,7 +242,9 @@ AI retain their ownership; the extension projects earned numeric power through
 native recalculation. These changes are not yet a new active pack release.
 
 The optional combat adapter now offers Sans, Lightning, Spirit Arsenal and Kinetic powers
-inside the native decision window, after canonical-vessel priority. It uses
+inside the native decision window, after canonical-vessel and native emergency
+heal/defense/escape priority. Offensive powers share the existing native action
+choice, and Shortcut respects the native retreat/protect/backline intent. It uses
 native fatigue and global-action pacing, protected native targets and shared
 effects with validated aim, own-stat damage and lifecycle cleanup. First binding
 adopts valid legacy family/cooldown data and reconciles initial potential into
@@ -248,13 +262,20 @@ Only the player has the planned path beyond the human ceiling to God.
 See [NPC_GROWTH_FOUNDATION.md](NPC_GROWTH_FOUNDATION.md) for provisional balance,
 native growth and validation boundaries, and
 [NPC_COMBAT_INTEGRATION.md](NPC_COMBAT_INTEGRATION.md) for the implemented combat
-contract. Compilation/JUnit, the combined native runtime and the separate run with
-Hunter Society absent passed locally. The rendered fixture checks a normal native
-NPC cast, damage and save/rejoin; CI evidence is recorded per source revision in
+contract. The pre-merge society checkpoint passed local compilation/rule/native
+and optional-dependency gates. The all-family lane has separate historical
+verification. The merged tree must repeat the combined gates, including native
+NPC casts, damage and save/rejoin; CI evidence is recorded per source revision in
 [PR #5](https://github.com/anjo7778/Hunters-and-Gates/pull/5).
-Broader squad tactics, additional family kits, expanded encounter/loot mappings,
-visible extended ranks, balance and physical client/population testing remain.
-The current candidate does not declare all of Phase 3 complete.
+The candidate now includes native mixed-squad priority/target coordination,
+registered SS–X nameplates and authorized Society Hub displays, existing threat
+1–9 team/reward contracts, native boss drops, persistent countries and regional
+simulation, and a sustained 48-loaded/1,024-offscreen population workload.
+[PHASE3_ACCEPTANCE.md](PHASE3_ACCEPTANCE.md) maps this scope to its required unit,
+native, optional-dependency and rendered-client gates. Verification of this
+baseline requires successful evidence on the PR's exact merged source tree.
+The 74 authored starter kits from the parallel power lane are retained; further
+kit depth remains Phase 2.5 work. New Phase 3.1–3.15 acceptance is separate.
 
 Additional combat, visual, city, economy and gate mods are tracked separately in
 [MOD_INTEGRATION_PLAN.md](MOD_INTEGRATION_PLAN.md), with their Phase 2/4 placement,
@@ -267,8 +288,116 @@ complete ownership index block new unique grants; corrupt saves are preserved
 in quarantine. Normal save/rejoin is covered, not crash-atomic transactions
 across native/player/chunk files. Power-mastery stages remain distinct from
 Hunter rank and do not introduce another progression or resource owner.
-Family-specific Transcendence, fusion, the remaining power kits and broader
-society behavior remain planned.
+Further family-specific Transcendence, fusion and starter-kit expansion retain the
+accepted parallel Phase 2.5 work. Physical world/infrastructure and transport
+remain Phase 4.
+
+### Countries and regional simulation — baseline implementation candidate
+
+The candidate generates persistent fictional country records with configurable
+count, bounded territorial extent, names, capital and regional city sites.
+Governments, national Hunter Associations, native guild affiliations, public
+national rankings, laws and diplomatic relations are separate from native hunter
+origin, guild-controlled gate rights and local settlement ownership. Nationality
+is stable; residence can change without requiring guild membership. Defaults
+remain neutral/open and never assign player-hostile faction behavior.
+
+International emergency response filters the existing native responder selection
+through country policy, preserving the native team/reward owner. Seeded offscreen
+migration follows the committed native simulation cycle and observes active/busy/
+retiring state. Country and city records, pending citizen work/cursor, diplomacy,
+response IDs and totals persist together. Native operation attribution supports
+idempotent reconciliation after save/load; corrupt/future data is preserved and
+unreadable policy defers open emergencies until recovery.
+
+[COUNTRIES_REGIONAL_SIMULATION.md](COUNTRIES_REGIONAL_SIMULATION.md) documents the
+world-creation and ESC controls, record/policy contracts, bounded per-profile work,
+whole-population costs, persistence limits and the Folkhold source assessment.
+The implementation uses first-party code after evaluating its MIT algorithms;
+no Folkhold binary, medieval population or copied source/assets are installed.
+Planned city footprints are contained and non-overlapping. Physical terrain
+survey, Lost Cities placements and connected infrastructure use these records in
+Phase 4; country tests do not certify those future generation integrations.
+
+### Expanded Hunter careers, relationships and organizations — planned
+
+These later accepted additions remain planned. The baseline national records,
+public rank projection and retained native activities are foundations for them;
+they do not complete the full subphases, including 3.14 and 3.15.
+
+| Subphase | Accepted scope |
+|---|---|
+| 3.1 | Persistent Hunter identities, personalities, ambitions and personal history |
+| 3.2 | Awakening career decisions, licensing, registration, evaluation and reassessment |
+| 3.3 | Autonomous training, specializations, instructors, mentors and Hunter academies |
+| 3.4 | Careers, daily routines, finances, retirement and generational replacement |
+| 3.5 | Relationships, memories, families, friendship, romance and rivalries |
+| 3.6 | National Hunter Association departments, laws and international licenses |
+| 3.7 | Autonomous guilds, recruitment, contracts, leadership, politics and independent careers |
+| 3.8 | Reputation, titles, public rankings, fame, media and information secrecy |
+| 3.9 | Rogue Hunters, criminal groups, intelligence brokers, investigations and warrants |
+| 3.10 | Autonomous parties, raid preparation, teamwork, rescue and solo authorization |
+| 3.11 | Hunter economy, specialist professions, commissions, auctions and sponsorships |
+| 3.12 | Society events, elite councils, private security, managers, insurance and memorials |
+| 3.13 | Persistent offscreen Hunter and organizational simulation (shared with Phase 8) |
+| 3.14 | Countries, governments, diplomatic relationships and national policies |
+| 3.15 | International recruitment, migration, cooperation and regional progression |
+
+Maintain the native SLR/SLHS Hunter identity and progression contracts; reuse
+verified native systems where possible. An awakened civilian need not become
+a combat Hunter. Registered Hunters may pursue solo or guild careers,
+instruction, research, professional noncombat work, Association service or
+retirement. Personalities may combine ambition, caution, heroism, greed,
+loyalty, independence, competitiveness and other traits, influencing risk,
+career goals, training and party compatibility. Persistent relationships and
+memories arise from actual interactions, rescues, betrayals, competitions,
+shared missions and daily life. NPCs pursue their own objectives independently
+of the player. Families and generational replacement must be bounded, persistent
+and consistent with existing NPC identities.
+
+National Hunter Associations handle registration, rank evaluation, research,
+gate administration, investigations, emergency response, medical recovery,
+training and intelligence. Support international license recognition,
+configurable national rules for public power use and property damage, and
+cooperative emergency response. Preserve optional guild membership and solo
+raiding; career progress, purchases and travel cannot require guild membership
+as a blanket rule. Guilds autonomously recruit, negotiate contracts, pay members,
+develop raid teams, secure access to gates, buy equipment, open regional
+branches, compete, merge or disband, and replace leaders. Add internal
+promotions, leadership disputes and succession without duplicate guild owners.
+
+Official rank, actual strength, demonstrated ability, public reputation and
+private information must remain distinct. Public records may include registered
+rank, affiliation, disclosed achievements, titles and verified discoveries.
+Actual strength and undisclosed abilities are estimates derived from witnessed
+or reported events, never omniscient reads of private player state. Preserve
+the secrecy of the unique System and hidden potential. Support concealment,
+anonymous activities, rumors, investigative follow-up and national/international
+leaderboards for recorded Hunter, guild, raid, rescue, solo and competition
+achievements. News reflects actual world events rather than automatically
+revealing private discoveries.
+
+Support ordinary and high-end Hunter markets, rare-item auctions with real
+NPC bidding and ownership transfers, sponsorship offers from companies,
+optional personal managers for contracts/appointments, insurance, commissions,
+private security and intelligence brokers. Specialists include blacksmiths,
+enchanters, alchemists, equipment engineers and artifact/dimensional researchers;
+their expertise, materials, reputation and actual work determine the equipment
+they can produce. Master specialists may make exceptional commissions or
+discover rare designs, but not automatically generate unlimited legendary
+equipment. Countries may specialize in particular industries. Use the shared
+economy and item ownership records.
+
+Rogue Hunters, illegal guilds, black markets, corruption, secret research
+organizations, bounty contracts and investigations are optional simulated
+society activities, with coherent consequences and configurable intensity.
+Maintain regional and international warrants, elite Hunter councils, memorials
+and records of retired/deceased Hunters. Dynamic events include important
+awakenings, re-evaluations, guild recruitment competition, leadership losses,
+failed raids, rescue missions, public discoveries, rivalries, migration and
+national emergencies. Use persistent event histories and bounded probabilities,
+not artificial constant crises or world-wide scaling to the player.
+
 
 ## 4. Living world and gates — planned
 
@@ -281,6 +410,392 @@ Keep native dungeon content and identify overlapping campaign/skill/guild system
 before integration. Death/injury, replacement hunters, recruitment and recovery
 must let society continue without making individual lives meaningless.
 
+### Modern countries, cities and transportation — planned
+
+| Subphase | Accepted scope |
+|---|---|
+| 4.1 | Country territories, capital and regional city placement; Lost Cities profile/style integration |
+| 4.2 | Gate ownership, raid rights, Association permits and independent solo access |
+| 4.3 | Connected city street, regional, national and international road graph |
+| 4.4 | Vehicle-friendly road construction, bridges, tunnels, intersections and border crossings |
+| 4.5 | Vehicle engine evaluation (Automobility baseline; Immersive Vehicles alternative), ownership, dealerships, garages and parking |
+| 4.6 | Road navigation, route planning and optional JourneyMap integration |
+| 4.7 | Autonomous civilian/Hunter traffic, emergency transport and offscreen travel |
+| 4.8 | Shared transportation acceptance gates: world generation, connectivity, operation, persistence and performance (applies to all following subphases too) |
+| 4.9 | Licensed infrastructure asset library and automatic station, airport, port and terminal placement |
+| 4.10 | Connected regional, intercity, international and urban railway infrastructure |
+| 4.11 | Automated railway operations: native rail registration, stations, depots, fleets, routes and timetables |
+| 4.12 | Buses, taxis, metro, ferries, passenger flights and emergency/private transport |
+| 4.13 | Passenger demand, ticketing, transfers, travel UI and public transport economy |
+| 4.14 | Civilian identities, households, employment, daily routines and businesses |
+| 4.15 | Automatically generated furnished residences, luxury estates and purchasable properties |
+| 4.16 | Private and public training facilities, functional equipment and automatic installation |
+| 4.17 | Gate ecology, civilian disasters, evacuation, emergency services and reconstruction |
+| 4.18 | Street addresses, freight and additional modern transport services |
+
+Use The Lost Cities as the primary modern physical city generator, subject to
+verified Minecraft 1.21.1 / NeoForge 21.1.259 integration. Discover its actual
+city and road placement capabilities for the pinned version before relying on
+them; do not assume that existing highways form a connected network. Reuse its
+roads, styles and templates wherever feasible, and add a bounded custom planner
+and missing-link generator where needed. Keep cities and national borders
+consistent with Phase 3's country records. Avoid medieval structures, damaged
+or obstructed roads by default, and unintended duplicate structures.
+
+### Connected road network and vehicle integration
+
+**Every generated mainland city must have a continuous driveable road route to
+its capital and to other mainland cities through the national/international
+network.** This is network reachability, not a direct highway between every
+pair. Connect separate landmasses where appropriate using driveable bridges,
+tunnels or vehicle-compatible ferry transport; clearly distinguish any
+intentional isolated locations or restricted/temporarily closed routes.
+
+- Plan an authoritative, seed-stable road graph before affected chunks generate:
+  international highways between countries/capitals, national highways,
+  regional connectors, local city streets, and access routes to major gates,
+  Hunter Association offices, guild headquarters, hospitals and emergency
+  facilities. Add junctions, exits and sensible alternate routes; place
+  checkpoints where roads cross national boundaries.
+- Validate road-to-road joins at chunk boundaries, city entrances and
+  intersections. Use physically traversable road surfaces, gradients, turning
+  radii, clearances, bridge/tunnel entrances and parking access suited to
+  the selected vehicle engine's collision and handling. Choose dimensions from actual
+  representative vehicle tests, not arbitrary assumptions about the mod.
+  Avoid sudden cliffs, missing segments, blocked lanes, excessive slopes,
+  impassable water crossings and roads ending in buildings. Use terrain-aware
+  routing and bounded generation; never destroy existing player builds to
+  repair a route. Persist generated routes and safe migration policy.
+- Automobility remains the planned baseline until an exact-version comparison
+  with Immersive Vehicles is completed (see vehicle selection below). Pin and
+  test the selected engine on the exact loader/pack before activating it.
+  Reuse compatible slope/road blocks if appropriate; support ordinary player
+  driving throughout the network. Plan dealerships, garages, parking lots,
+  roadside service areas/rest stops and other vehicle infrastructure; integrate
+  actual fuel/maintenance mechanics only if supported or intentionally added.
+- Use the same graph for optional JourneyMap road/navigation integration
+  (verify the API before selecting the implementation), travel distances,
+  gate dispatch, route planning, border rules and emergency detours.
+  Border controls must be configurable; countries' political access policies
+  do not invalidate physical connectivity.
+- NPC driving and civilian traffic require separate verified AI/vehicle
+  integration; neither a vehicle engine nor its content packs alone establish
+  autonomous drivers.
+  Hunters and guilds travel to gates, civilians commute, and police,
+  ambulances and evacuation vehicles respond to incidents. Simulate distant
+  trips as lightweight records on the shared Phase 3 scheduler and materialize
+  vehicles only near loaded areas. Prevent duplicate travelers, stuck traffic
+  and unbounded entity/chunk-loading costs. Close the game to pause simulation.
+
+### Vehicle selection, variety and ownership
+
+Automobility is the baseline; evaluate Immersive Vehicles (Minecraft Transport
+Simulator) as a potentially broader alternative for cars, commercial and
+emergency vehicles, aircraft and customizable vehicle content. Candidate packs
+include the Immersive Vehicles Official Content Pack, UNU Civilian Vehicles,
+its required parts pack, and the Official Automobile Pack. Verify the exact
+1.21.1 NeoForge artifacts, required dependencies, content coverage, native
+APIs, licensing, renderer/SLR/Epic Fight compatibility and performance.
+Do not assume all candidate versions or vehicle types are supported. Prefer
+one primary vehicle engine rather than duplicate ownership/physics systems;
+switch the baseline only after a documented comparison and successful testing.
+Minecraft Transit Railway (MTR) and Public Transport Mod are separately
+evaluated public-transport candidates, not automatic additions to the live pack.
+
+Aim for compact cars, sedans, luxury cars, SUVs, sports cars, motorcycles and
+scooters, pickups, vans, trucks, buses, taxis, police/medical/fire vehicles,
+guild equipment and raid transport, helicopters, private/passenger aircraft,
+boats, ferries and rail vehicles where supported. Reuse suitable existing
+models and content packs before commissioning new assets. Integrate vehicle
+registration/ownership, keys and locks, dealerships (including used vehicles),
+rental, garages, repairs, supported customization, NPC purchases and guild
+fleets with the shared economy. Evaluate configurable fuel consumption,
+damage, maintenance, insurance, theft, driving-license requirements and traffic
+violations; avoid mandatory excessive maintenance or duplicate native mechanics.
+Traffic density must be configurable, including disabled. NPC transport choices
+depend on income, profession, location and travel needs rather than player rank.
+
+### Infrastructure asset library and placement
+
+**Zero player construction or manual transportation configuration is required
+for the normal generated world.** Reuse finished, suitably licensed Minecraft
+builds and schematics rather than requiring the player to design or place
+stations, terminals, airports or tracks. Build a reusable infrastructure asset
+library with reviewed provenance, redistribution/adaptation permissions,
+attribution, version/block-palette compatibility, validated interiors and
+metadata. Download availability alone is not permission to redistribute.
+
+Candidate references for asset review, not preapproved bundled assets:
+[Modern American Airport](https://www.planetminecraft.com/project/modern-american-airport-schematic-1-20-1/),
+[mextremel airport](https://www.planetminecraft.com/project/minecraft-airport/),
+[Gare de Minecraft](https://www.planetminecraft.com/project/gare-de-minecraft-minecraft-train-station-map-download-schematic/),
+and [regional railway station](https://www.planetminecraft.com/project/train-station-5571490/).
+Use WorldEdit or equivalent conversion tooling in development only; convert
+reviewed schematic/world assets to reusable Lost Cities custom building assets
+or Minecraft structure templates (split into bounded multi-chunk sections for
+large complexes). No manual schematic pasting or mandatory editing tools for
+the player. Use original or openly licensed alternatives when permission or
+compatibility is insufficient.
+
+Each asset defines its footprint, rotation, terrain/foundation needs,
+clearance, entrances, road/rail/platform/terminal connection anchors and
+functional integration points. Plan site reservation before affected chunks
+generate, with deterministic placement and nonoverlapping footprints; use
+Lost Cities styles/assets for compatible structures and a dedicated large-site
+planner when necessary. Large airports require flat or appropriately graded
+land, runway approach clearance and road access, not random placement inside
+a downtown grid. Avoid cutting through occupied buildings or altering
+existing player construction.
+
+| Facility | Small town | Regional city | Capital/major metropolitan area |
+|---|---|---|---|
+| Bus stops | Yes | Yes | Yes |
+| Bus terminal | Where demand warrants | Yes | Yes |
+| Railway station | On the regional network | Yes | Central station and regional services |
+| Metro/subway | Not required | Optional | Where city scale warrants |
+| Regional airport | Not required | Where geography/demand warrants | As appropriate |
+| International airport | Not required | Optional major hub | Planned national/international hub |
+| Helipads | Where needed | Yes | Including hospitals and suitable rooftops |
+| Parking/garages | Local | Yes | Multi-level where appropriate |
+| Port/ferry terminal | Coastal demand | Coastal demand | Coastal demand |
+
+Provide terminals, runways, taxiways, stands, hangars and control towers as
+appropriate to airports; platforms, entrances, concourses and depots for
+railway stations; bus bays, stops, shelters, ferry docks, helipads and parking.
+Provide functional entrances, safe passenger access and road connections.
+The same asset pipeline may supply other approved city facilities (Hunter
+Association and guild headquarters, hospitals, police stations, dealerships,
+hotels, shops, restaurants and emergency facilities).
+
+### Connected railway network and automatic operation
+
+Use a seed-stable multimodal transportation graph derived from the country,
+city and facility registry. Reuse the Lost Cities railway corridors, surface
+and underground station assets, tunnels and bridges where compatible; inspect
+the pinned version rather than assume its rail generation is complete or
+compatible with the operational train engine. Plan local metro loops/lines,
+regional services connecting towns to cities, intercity express links between
+major cities, international links between capitals and suitable freight
+corridors. Provide transfers between services and cross-border connectivity
+where geography permits; islands may use ferries or flights instead of
+impossible rail routes.
+
+- Reserve railway rights-of-way and station footprints before chunk
+  generation; route around terrain/building conflicts with terrain-aware
+  curves, grade, clearance, tunnels, bridges, junctions and passing or
+  turnback tracks. Coordinate with the road graph at crossings and
+  interchanges. Generate physical segments lazily and consistently at chunk
+  boundaries regardless of exploration direction, without pregenerating a
+  whole country. Preserve generated route identities across saves.
+- Register operational rails, rail endpoints/nodes, platform track sections,
+  stations, sidings and depots through the selected train engine's verified
+  native integration. Vanilla rails or decorative railway meshes alone do
+  not establish a functioning MTR route. Adapt station schematic anchors
+  to the real rail geometry and platform lengths; validate rail directions,
+  slopes, curves, clearance, junctions, depot access and return paths.
+- Automatically provision train fleets, service routes, route directions,
+  stopping patterns, depot assignments, departure boards and timetables
+  once the relevant infrastructure is ready. Resolve partially generated
+  routes safely, prevent duplicate registration on chunk reload, and
+  handle service startup, closure, rerouting and recovery after save/load.
+  Use an authoritative persistent route registry; do not require player
+  use of creative dashboards, rail tools or manual timetable setup.
+- MTR is a candidate for automated trains/metro and possibly other modes.
+  Its exact 1.21.1 NeoForge version, native Java/server data contracts,
+  route registration and synchronization need proof of concept. Do not
+  rely on the removed older HTTP management API or assume a stable public
+  API. If supported integration is unavailable, evaluate another maintained
+  train engine or a bounded custom adapter, retaining the zero-manual-setup
+  requirement. Public Transport Mod is a separate candidate for buses,
+  traffic, pedestrians, trams and signals; verify rather than duplicate
+  the selected engine's functionality.
+- Illustrative service speeds (not tested vehicle guarantees): metro
+  60–100 km/h, regional 100–160, intercity express 160–200, international
+  high-speed 250–300, freight 60–100. Tune to actual track geometry, selected
+  vehicle capabilities, world distances, stopping safety and performance.
+
+### Other public transportation and passenger services
+
+Provide public travel without private vehicle ownership: city buses and
+scheduled bus routes, on-demand taxis, metro, intercity/international trains,
+coastal ferries and scheduled flights between appropriate airport hubs.
+Private aircraft, helicopters and emergency transport supplement ordinary
+services. Allow physical travel as a passenger; optional safe travel skipping
+for long journeys must preserve time, fares, destinations and NPC outcomes
+without duplicating travelers. Use separate configurable options for
+simulation complexity and traffic density.
+
+Automatically construct compatible stop locations, terminals, depots, routes
+and schedules from the city and country plan. Buses/taxis follow driveable
+roads; boats/ferries connect navigable water routes and accessible docks;
+airports use aircraft-appropriate runways, approach and departure paths or
+helipads. A generated building is not proof that a transport mode works.
+Verify the actual flight, ferry and ground transport support of MTR, Public
+Transport Mod or the selected vehicle engine before committing to an adapter.
+Where a candidate cannot operate a planned mode, retain the requirement and
+record the missing integration rather than claiming it is implemented.
+
+NPCs commute, shop, travel to work and gates, visit other regions and respond
+to emergencies using the available modes, based on demand, travel cost,
+schedules and availability. Keep vehicles and travelers physical near the
+player; use lightweight trip records and the existing Phase 3 scheduler for
+distant travel without keeping entire routes loaded. Preserve identities,
+tickets, cargo/ownership, transfer state and trip progress on materialization,
+unloading, save/reload, interruptions and gate-break detours. Avoid two
+competing schedulers for the same vehicle; integrate with native transit
+simulation where available. Trips stop progressing when the singleplayer
+world closes.
+
+Use the shared economy (evaluate the planned Lightman's Currency integration)
+for fares, tickets, rental and travel expenses without duplicate currency.
+Support station/airport information boards, departure/arrival times,
+destinations, routes/transfers, ticket purchase/validation, cancellation or
+service disruption, passenger boarding/alighting, configurable international
+travel and border policies, and optional map/GPS navigation. A player should
+be able to enter a naturally generated station or airport, purchase a ticket,
+board a working service and reach another city or country without constructing
+or configuring transport first.
+
+### Gate access and independent Hunters
+
+Guild membership is optional throughout progression. Public, Association,
+unclaimed and other eligible gates may support independent parties or authorized
+solo raids. Guild-owned and government-restricted gates use permits or owner
+authorization rather than a blanket guild-membership requirement. Exceptional
+solo clearance is based on demonstrated capability, not party size alone.
+Preserve native SLR dungeon and access contracts where possible; test the
+integration rather than introduce competing gate owners.
+
+### Civilian life, property and private training facilities — planned
+
+Civilian society must exist independently of Hunter society. Provide apartments,
+houses, hotels, employment, shops, restaurants, supermarkets, schools,
+universities, gyms, cinemas, parks, clinics, hospitals, government services and
+other modern facilities according to city scale and demand. NPCs commute, work,
+earn and spend money, maintain households, visit businesses and use available
+transport. Businesses and institutions use persistent records; do not physically
+tick every worker in distant cities. Provide ordinary healthcare and post-raid
+recovery through medical facilities, including ambulances and emergency dispatch.
+
+#### Generated private properties
+
+Extend the existing infrastructure asset library and placement pipeline to
+reviewed, suitably licensed, furnished residential and specialty builds.
+Zero manual construction, schematic pasting or furnishing is required for
+the normal player experience. Use compatible Lost Cities building styles,
+multi-chunk templates and the dedicated site planner for larger complexes.
+Validate interiors, foundations, clearances, connection anchors and access.
+
+| Property | Placement and features |
+|---|---|
+| Luxury penthouse | Selected upper skyscraper floors in affluent districts; furnished interiors and building access |
+| Private mansion | Affluent neighborhoods, suburbs or suitable countryside; optional gardens and pool |
+| Private training facility | Dedicated building or reinforced underground rooms attached to a residence or estate |
+| Private garage | Standalone, mansion-attached or underground vehicle storage with driveable access |
+| Private hangar | Appropriate airport or private airfield site, with aircraft-compatible access |
+| Private helipad | Suitable rooftops or estates with verified clearance |
+| Private island estate | Optional rare coastal site with safe dock/boat or helicopter access |
+
+Generate properties as part of the city/region plan before affected chunks
+are built. Reserve footprints and underground volumes together to prevent
+collisions with foundations, basements, metro lines, utilities, roads or
+other structures. Luxury estates may combine a residence, pool, helipad,
+garage, laboratory, elevator/stairs and underground combat arena. Include
+multiple layouts and price tiers; not every house needs every amenity.
+Buildings exist before purchase, can be owned by NPCs or listed by real estate
+services, and can be purchased fully constructed. Support multiple properties,
+rentals/hotel stays, storage, access permissions, keys/keycards and optional
+private security. Prefabricated upgrades and professional installations may
+expand eligible reserved spaces automatically; never overwrite player
+construction, belongings or another owner's property. Handle purchase,
+sale, ownership and migration atomically through the shared world/economy
+records. Connect property listings to Phase 7's services.
+
+#### Private and public training facilities
+
+Offer prebuilt public training centers, academy/guild facilities and private
+facilities that independent Hunters can buy without guild membership.
+Facility grades E through X determine the supported training scenarios,
+containment and equipment. Provide automatic equipment upgrades and NPC
+installation services rather than mandatory player construction.
+
+| Room or equipment | Intended function |
+|---|---|
+| Combat arena / adjustable training dummy | Configurable opponent rank, health, resistances and repeatable combat scenarios |
+| Destruction chamber / barrier generator | Contain bounded large attacks and evaluate facility capacity |
+| Gravity chamber / regulator | Adjustable training gravity with safe exit and cleanup |
+| Reflex chamber / testing system | Reaction, dodge, guard and interception practice |
+| Endurance chamber / mana analyzer | Evaluate stamina, energy output, efficiency and recovery |
+| Precision range | Target practice for ranged techniques and summons |
+| Research/fusion laboratory | Physical workspace and equipment for compatible experiments via the power team's contracts |
+| Simulation chamber / hologram projector / monster simulation core | Replay discovered enemy and boss scenarios with selectable difficulty |
+| Recovery room / recovery capsule | Controlled recovery between sessions |
+| Observation room / measurement terminal | Display test results and practice performance |
+| Power testing terminal | Safe evaluation of ability ranges and effects using the native power interfaces |
+
+Facilities must support the existing families through shared integration
+points rather than a separate facility engine for every power. Coordinate
+actual power progression, unlock rewards and analytics with the power team.
+Training can provide appropriate earned progression through those contracts,
+but simulated enemies cannot produce real gate loot, valuable drops, unlimited
+healing or exploitable repeatable raid rewards. Bound entity/construct usage,
+protect nearby civilians and property, provide emergency stops and reject
+unsafe simulations for the facility's grade. Verify ownership, equipment,
+containment, entry/exit and persistence. Phase 6 may provide a private training
+dimension for exceptional endgame scenarios.
+
+#### Gate ecology and civilian disasters
+
+Preserve verified native SLR dungeon content and access contracts. Expand
+gate events where compatible: lifespans/deadlines, dungeon breaks, mistaken
+rank evaluations, red gates, hidden double dungeons, escaped monster migration
+and persistent threats. National emergencies may trigger joint rescue/raid
+operations, evacuations, hospital care and transport interruptions. Gate
+resources and recovered monster materials enter the shared economy. Simulate
+damage and reconstruction with bounded event records; do not overwrite
+protected player property or silently erase possessions. Emergency response
+and recovery need to work without player intervention. Avoid puzzle-dependent
+dungeons and arbitrary unavoidable disasters in the player's property.
+
+Add functional traffic lights/signals, road signs, street names and addresses,
+destination navigation, delivery services, freight trucks/trains/ships/air
+cargo where supported, towing, road closures and detours. Optional passports
+and border rules use national policies without blocking ordinary gameplay by
+default. Integrate with existing road/rail/service registries instead of
+adding competing transportation networks.
+
+### Transportation acceptance gates
+
+Before enabling the new pack features, verify exact mod versions and pinned
+dependencies in disposable test worlds. Test multiple seeds and both chunk
+generation orders; prove graph reachability for every planned mainland city,
+verify real generated road segments and road joins, and drive representative
+vehicles from the selected engine between cities and across a national border. Include
+mountain slopes, bridges/tunnels, urban junctions, off/on ramps, parking and
+water crossings where present. Verify save/reload, safe handling of existing
+chunks, gate access, SLR/SLHS compatibility, rendered client gameplay and
+bounded road generation/offscreen traffic costs. Report actual evidence
+separately for topology, world generation, vehicle playtesting and performance.
+Do not change the live pack or claim in-game compatibility solely from a source
+review or standalone algorithm test.
+
+Extend the same gates to the infrastructure and public-transport subphases:
+verify asset permissions and block palettes; generate representative towns,
+cities, capitals and coastal/airport sites in multiple seeds and exploration
+orders; validate all reserved footprints and connection anchors. Verify
+physical rail continuity and native operational graph reachability, platform
+and depot connectivity, automatic route/fleet/timetable registration and
+idempotent reload. Demonstrate a train journey from a generated station to a
+different city (and across a border), including return/depot operation.
+Test each additional service independently: bus/taxi boarding and arrival,
+metro transfer, ferry/water connectivity and airport/flight boarding and
+arrival where supported. Test ticket purchase, NPC trips, emergency detours,
+save/reload, missing/partially generated segments, no duplicate vehicles and
+bounded chunk/entity/tick costs. Record real rendered singleplayer evidence
+that a new world provides usable facilities and services without manual
+construction or configuration. Mod declarations, downloaded schematics,
+algorithm tests and server boot alone do not pass these gates.
+
 ## 5. Tournaments and suppression — planned
 
 Official tournaments use knockout/surrender/ring-out rules and effect cleanup.
@@ -290,12 +805,184 @@ damage, health, mana, speed, defenses, equipment, summons and lingering effects,
 and cannot create healing/mana by toggling. Concealment is a separate information
 effect. Releasing the limiter during an eligible event disqualifies the entrant.
 
-## Later power candidates — not part of the initial build
+### Hunter evaluations and international competitions
 
-Bloodcraft, spatial manipulation, marked teleportation, resonance, seals/wards and
-other selected coherent families. Rarity describes the kind of power; rank and
-potential determine its strength. New effects should plug into the same native
-System, not introduce another XP economy or skill tree.
+Add official rank assessments/reassessments, competitive training, academy
+events and national/international tournaments. Allow independent Hunters to
+enter without guild membership. Use actual recorded results for rankings,
+titles, sponsorship eligibility and prizes. Match entrants by event rules,
+not by automatically scaling the entire world to the player. Account for
+equipment eligibility, summons and all existing suppression rules. Provide
+safe arenas, spectators, medical recovery and configurable competition
+frequency. Simulated competitions and repeatable training cannot mint
+unbounded rare items or bypass normal progression.
+
+## 6. Advanced gates, equipment, endgame and System services — planned
+
+This phase covers world-facing endgame content and the general item economy.
+Individual power-family expansion and related evolution policy remain owned by
+the separate power-development work; use its reviewed shared contracts.
+
+| Subphase | Accepted scope |
+|---|---|
+| 6.1 | Advanced gates, rare encounters, hidden bosses and dimensional expeditions |
+| 6.2 | Data-driven general item catalogue, materials, consumables and artifact rules |
+| 6.3 | Equipment grades, rarity, unique ownership, upgrades and evolving equipment |
+| 6.4 | Specialist crafting, commissions, research and rare-item economy integration |
+| 6.5 | World-class threats, independent exceptional entities and meaningful endgame consequences |
+| 6.6 | Native System feature expansion and progression-linked private dimensional space |
+| 6.7 | Endgame balance, acquisition, persistence and compatibility testing |
+
+### Item catalogue, equipment and world economy
+
+Reuse compatible existing weapons, armor, licensed assets and native Epic Fight /
+Weapons of Miracles movesets before creating new models. Add a data-driven
+catalogue with stable item identifiers, acquisition, rarity, grade, effects,
+ownership, compatibility and lifecycle rules. Integrate native SLR items and
+economy rather than duplicate equivalent mechanics. Separate effective
+equipment grade (E through X and Omega/God where appropriate) from rarity
+(Common, Uncommon, Rare, Epic, Legendary, Mythical, Unique, Divine); these
+are initial balancing categories, not a requirement to make a rare item
+overpowered. Truly Unique items have one persistent identity/worldwide
+ownership record and can be found, owned, traded, inherited or auctioned by
+NPCs before the player finds them. Validate transfers and acquisition on the
+authoritative server; avoid duplicate drops, rewards, copies and trade exploits.
+
+General item candidates (review native equivalents before adding):
+
+| Category | Examples / intended use |
+|---|---|
+| General Hunter artifacts | Mana Core, Dimensional Ring, Guardian Pendant, Regeneration Ring, Phantom Cloak, Suppression Bracelet, Soul Anchor, Spatial Compass, Emergency Recall Crystal, Mana Battery and Temporal Amulet |
+| Monster materials | Scales, fangs, bones, organs, enchanted hides and other appropriate drops |
+| Gate materials | Mana crystals, dimensional fragments, unstable minerals and research samples |
+| Medical consumables | Healing supplies, antidotes and emergency recovery kits |
+| Refinement materials | Reinforcement stones and refinement catalysts |
+| Rare consumables | Bounded resistance elixirs and recovery items |
+| Research items | Unidentified artifacts, ancient inscriptions and recoverable records |
+| General System rewards | Personal dungeon keys, upgrade fragments, dimensional keys, eligible technique imprints and simulation archives, subject to native compatibility |
+
+Favor meaningful artifact properties (storage, protection, sensing, recovery
+or eligible extraction) rather than only percentage bonuses. Items cannot
+invalidate gate restrictions, ownership, resource costs or progression
+requirements. Emergency extraction respects red gates and other applicable
+native access/exit rules. Ordinary dungeon and raid rewards feed a shared
+market with actual demand; rare items must not be endlessly farmable through
+simulated encounters or repeated reward claims.
+
+Some exceptional equipment can evolve through use, discoveries, commissions
+or compatibility with its owner. Proposed equipment stages are Dormant,
+Awakened, Resonant, Ascended and Transcendent; these are equipment states,
+not a second player mastery system. Not all items evolve. Preserve signature
+equipment across upgrades, implement bounded mechanics and safe ownership
+transfer, and prevent infinite enhancement loops. Specialists and industries
+can craft, repair, research, refine and commission equipment from real
+materials and capabilities. Add trade, shops, auctions and NPC purchases
+using Phase 3 and Phase 7 services. Test the economy against supply inflation
+and duplicate transactions.
+
+### Endgame world and private System services
+
+Provide advanced gates and hidden encounters, distinctive boss mechanics,
+dimensional expeditions, independent Monarch-like or other exceptional
+entities with their own objectives, and world-class threats that challenge
+strong Hunters without artificially scaling all ordinary enemies. Decisions
+may influence regions, guilds, emergencies and society through actual
+persistent consequences. Preserve the ordinary human Hunter-rank policy and
+native player progression. Use optional discoveries and world events to
+create meaningful late-game objectives instead of forcing every major
+event to revolve around the player.
+
+Extend the existing native SLR System rather than replace it or create
+another stat, XP, mana or quest owner. World-facing features include optional
+emergency/hidden quests, a private achievement and encounter archive,
+discoveries and expandable System storage where compatible. Unlock additional
+System services progressively through native progression; exact thresholds
+and UI ownership need native integration review. The System observes eligible
+world events, optionally presents objectives and records accomplishments,
+but does not manufacture every gate or know everything about every NPC.
+Keep private information separate from the public Hunter network.
+
+At exceptional player progression, evaluate an optional personal dimension
+with prebuilt residence, safe training grounds, storage/display and trophy
+rooms, laboratory and simulated encounters, plus eligible summon storage
+where supported by the relevant native contracts. Access is controlled by
+the player's System, with explicit invitations if supported and safe return
+paths/registered property portals. This is not a second progression world
+or source of unbounded resources. Validate dimension creation, containment,
+terrain templates, ownership, travel, exit on death/disconnect, save/reload
+and cleanup. Preserve existing world saves and normal solo gameplay.
+
+## 7. Smartphones, communications and modern services — planned
+
+Add a functional modern smartphone as a public-world interface distinct
+from the private SLR System. Provide contact lists, messages, guild and
+Association notices, gate alerts based on known public reports, news,
+rankings, map/navigation, public transport schedules/booking, real estate
+listings, marketplace, banking and emergency contacts. NPCs may contact the
+player about recruitment, appointments, contracts, rescue requests or
+relationships through actual world events. Keep notifications configurable
+and avoid repetitive interruptions; information obeys the Phase 3
+knowledge/secrecy rules. No public smartphone application exposes the
+player's private System, undisclosed strength or hidden powers.
+
+Integrate banking, payment accounts, savings, merchant transactions,
+international payments and optional currency policy with the chosen shared
+economy (Lightman's Currency remains a candidate pending native compatibility
+verification). Reuse any verified existing features rather than duplicate
+balances. Support safe transactions for rent, property purchase, transport
+tickets, vehicle purchases, equipment and services. Provide ordinary modern
+items where not already supplied by a compatible mod: smartphone,
+Hunter license, passport, bank card, property keycard, vehicle keys,
+smartwatch, Hunter scanner, gate detector, security terminal and vehicle
+locator/controller. Identity and access credentials must use persistent
+server-side ownership and permissions; scanners return reasonable estimates,
+not hidden potential or omniscient private data. Vehicle location or recall
+is limited to supported safe behavior, never arbitrary teleportation of
+other owners' vehicles.
+
+## 8. Large-scale simulation, optimization and integration — planned
+
+Performance and lifecycle correctness are cross-cutting acceptance
+requirements from the first implementation, not deferred until Phase 8.
+Use the shared regional scheduler and persistent entity/organization
+identities across Hunter society, civilians, economy, gates, property,
+transport and emergencies. Use distance- and activity-aware simulation:
+
+| Scope | Simulation level |
+|---|---|
+| Near the player / active combat | Physical NPC AI, combat, vehicles, animations and actual game events |
+| Surrounding loaded region | Reduced-frequency background decisions where safe; preserve active gameplay |
+| Unloaded cities | Abstract work, training, trips, contracts, raids and business transactions |
+| Distant countries | Bounded population, economy, political and Hunter activity records |
+| Singleplayer world closed | Simulation paused; no wall-clock catch-up |
+
+Persist checkpoints and transactional outcomes; materialize/dematerialize
+entities idempotently without duplicated Hunters, vehicles, inventory, loot,
+money, training rewards or quests. Preserve stable identity, ownership,
+health, cooldown/progression state and trip/event progress where applicable.
+Avoid unbounded chunk loading, forced pregeneration, pathfinding, NPC counts,
+summons, event queues and simultaneous expensive updates. Provide world
+settings for population, traffic, simulation distances/budgets and event
+frequency, with safe defaults. Time-budget long operations and report
+backlogs and degraded behavior instead of silently skipping important state.
+
+Test long-running simulations across multiple countries, populated cities,
+repeated raids, transport journeys, emergencies, property ownership, auctions,
+economy transactions, save/reload, migration and game restarts. Compare
+server tick time, client frame intervals/FPS, memory, entity counts, save size
+and queue budgets on representative hardware. Verify actual rendered gameplay
+and ordinary user-input playtests; no claim that thousands of physical NPCs
+or all high-level powers can run simultaneously without measured evidence.
+Require reproducible acceptance gates, compatibility checks, immutable
+release artifacts and safe Test Studio deployment/rollback. Preserve all
+existing development lanes and coordinate shared interfaces before changes.
+
+## Further family expansion
+
+Expand the authored starter kits in the [family table](FAMILY_STATUS.md) while
+retaining native progression and the shared engine. Future families up to the
+100–200 long-term target need distinct kits, verified art and actual Minecraft
+evidence. Existing family rarity must not become a maximum-strength ceiling.
 
 ## Evidence standards
 

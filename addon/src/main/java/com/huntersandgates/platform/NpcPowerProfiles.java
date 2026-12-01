@@ -40,15 +40,18 @@ public final class NpcPowerProfiles {
         catch(IllegalArgumentException error){return Optional.empty();}
     }
     @SubscribeEvent public static void tick(EntityTickEvent.Post event) {
-        if(!(event.getEntity() instanceof HunterEntity hunter)||hunter.level().isClientSide||hunter.tickCount%20!=0||!hunter.isAlive())return;
+        if(!(event.getEntity() instanceof HunterEntity hunter)||hunter.level().isClientSide||hunter.tickCount%20!=0||!hunter.isAlive()||hunter.isNoAi())return;
         ensure(hunter);
         // Managed characters cast inside their native decision window, using its shared fatigue and pacing.
         if(SocietyPowerAccess.isManaged(hunter))return;
-        if(!com.huntersandgates.integration.NativeHunterAccess.isAvailable(hunter))return;
         var target=hunter.getTarget();
-        if(target==null||!com.huntersandgates.integration.NativeHunterAccess.isValidTarget(hunter,target)||!PowerCombat.hasLoadedLineOfSight(hunter,target))return;
+        boolean combat=target!=null&&com.huntersandgates.integration.NativeHunterAccess.isValidTarget(hunter,target)&&PowerCombat.hasLoadedLineOfSight(hunter,target);
+        boolean recovery=hunter.getHealth()<hunter.getMaxHealth()*.65||PowerTargets.allies(hunter,8).stream().anyMatch(a->a.getHealth()<a.getMaxHealth()*.5);
+        if(!combat&&!recovery)return;
         var assigned=family(hunter);if(assigned.isEmpty())return;
         // Keep the native target, navigation, class and resource state. No invented NPC mana pool.
-        for(var ability:PowerCatalog.get().abilities().values())if(ability.family().equals(assigned.get().id())&&PowerEngine.castNpc(hunter,ability))break;
+        for(var ability:PowerCatalog.get().abilities().values())if(ability.family().equals(assigned.get().id())
+                &&(combat||ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.HEAL||s.type()==PowerCatalog.Operator.AURA||s.type()==PowerCatalog.Operator.REVIVE||s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.number("heal",0)>0||s.type()==PowerCatalog.Operator.SUMMON&&s.text("mode","").equals("healer")))
+                &&PowerEngine.castNpc(hunter,ability))break;
     }
 }

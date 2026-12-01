@@ -1,29 +1,35 @@
 # Hunters & Gates
 
-The `0.4.0-alpha.1` source candidate retains Hunter Society and connects all four implemented power families to its managed hunters. Kinetic now uses confirmed native blocks and normal native AI releases; see the [native combat contract](docs/NPC_COMBAT_INTEGRATION.md). World creation/ESC controls, ownership, awakening odds and earned NPC mastery are covered by the [policy/settings contract](docs/POWER_POLICY.md). The active pack remains `0.3.0-alpha.1` until release promotion.
+The combined source candidate contains starter kits for all **74 requested families** (149 starters and 74 player-only Authorities), persistent world power settings, and the original Hunter Society integration baseline. See the [family table](docs/FAMILY_STATUS.md), [native combat contract](docs/NPC_COMBAT_INTEGRATION.md), and [baseline acceptance matrix](docs/PHASE3_ACCEPTANCE.md). The newly expanded **Phase 3.1–3.15 society roadmap remains planned**; completing the earlier baseline does not complete those additions.
+
+The repository's [manifest](manifest.json) and [lock](pack.lock.json) now pin the verified **0.4.0-alpha.1 starter-kit release** for managed installation. The Phase 3 society/settings/country integration in this draft candidate is additional development and requires its own exact-source tests and a later release promotion.
 
 ## Managed hunter powers alpha
 
-The gameplay addon is in [`addon/`](addon/): **0.3.0-alpha.1**, for the exact
-Minecraft / NeoForge / SLR versions below. It adds saved awakening families and
-seven contributed skills through SLR's existing skill, mana and cooldown APIs.
+The gameplay addon source is in [`addon/`](addon/), on the combined **0.4 development** line for the exact
+Minecraft / NeoForge / SLR versions below. It adds 74 saved awakening families and
+223 contributed skills through SLR's existing skill, mana and cooldown APIs.
 It includes an optional Epic Fight guard adapter and keeps native weapon movesets.
 
 The [power platform](docs/POWER_PLATFORM.md) moves the existing skills into a
-bounded JSON engine with 15 effect operators, 74 family definitions (four active),
+bounded JSON engine with 26 effect operators, 74 enabled family kits,
 and room for 256 families. The [licensed asset library](asset-library/) adds
-standalone animated FxUndertale Sans visuals and Quaternius Spirit Arsenal meshes.
+standalone animated FxUndertale Sans visuals, Quaternius Spirit Arsenal meshes,
+Kenney effects and licensed Wings art.
 [Research decisions](docs/ASSET_RESEARCH.md) record licenses and rejected sources.
-Expanded NPC progression and 70 additional families remain planned; see the
-explicit implementation boundaries in the platform guide.
+Native profile growth, mixed-squad power integration, registered-rank presentation
+and abstract country policies are implemented in the baseline candidate. The
+expanded careers, relationships, organizations and services in the later roadmap,
+plus broader family move sets, remain planned. Existing native Society behavior
+keeps its original owners.
 
 See [the alpha guide](docs/POWERS_ALPHA.md) for abilities, building, controls and
 the current testing boundary, [native integration notes](docs/SLR_INTEGRATION.md)
 for the exact upstream APIs, and [the project roadmap](docs/ROADMAP.md) for the
 accepted systems that are still planned. The [powers workflow](.github/workflows/powers.yml)
 builds the addon, runs real Minecraft GameTests, and requires a separate rendered
-singleplayer client job with the pinned pack before publication. Source version
-and the currently published pack pin are distinct until release activation.
+singleplayer client job with the pinned pack before publication. This branch's
+additional source changes are distinct from the currently published artifact.
 
 This pack definition adds **Epic Fight 21.17.3.1 and the hunter powers addon** to
 the six-mod baseline. It requires **Minecraft Test Studio 0.5.1 or newer**. The
@@ -31,8 +37,8 @@ addon is pinned to a permanent GitHub prerelease, including its size and SHA-256
 Studio also verifies the JAR's mod identity and version before installation.
 
 Use Studio's **Hunters & Gates → Get latest build**, then **Launch test instance**.
-The details should show **Pack 0.3.0-alpha.1** and **Powers 0.3.0-alpha.1**.
-The [published addon](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.3.0-alpha.1)
+The details should show **Pack 0.4.0-alpha.1** and **Powers 0.4.0-alpha.1**.
+The [published addon](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.4.0-alpha.1)
 passed hosted build, native GameTests and rendered-client gates before activation.
 Studio installs the addon and its dependencies together in `MTS-Hunters-and-Gates`
 under the approved shared test Prism instances folder; updates and rollback cover

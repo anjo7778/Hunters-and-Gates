@@ -6,6 +6,7 @@ import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.power.PowerFamily;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import java.util.Optional;
+import java.util.UUID;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.ICancellableEvent;
@@ -19,6 +20,9 @@ public final class SocietyPowerAccess {
     private static boolean loaded() { return ModList.get().isLoaded("hunter_society"); }
     public static boolean isManaged(HunterEntity hunter) {
         return loaded() && NativeSocietyPowerBridge.isManaged(hunter);
+    }
+    public static Optional<UUID> identity(HunterEntity hunter){
+        return loaded()?NativeSocietyPowerBridge.identity(hunter):Optional.empty();
     }
     public static void ensure(HunterEntity hunter) { if (loaded()) NativePowerStorage.ensure(hunter); }
     public static Optional<PowerFamily> family(HunterEntity hunter) {
@@ -36,6 +40,13 @@ public final class SocietyPowerAccess {
     public static boolean canUseAbility(HunterEntity hunter, PowerCatalog.Ability ability) {
         return loaded() && NativeSocietyPowerBridge.canUseAbility(hunter, ability);
     }
+    public static boolean canUseAbilityAtDeath(HunterEntity hunter,PowerCatalog.Ability ability){
+        return loaded()&&NativeSocietyPowerBridge.canUseAbilityAtDeath(hunter,ability);
+    }
+    public static boolean allied(HunterEntity hunter,LivingEntity target){
+        return loaded()&&NativeSocietyPowerBridge.allied(hunter,target);
+    }
+    public static boolean mayAdvance(HunterEntity hunter){return loaded()&&NativeSocietyPowerBridge.mayAdvance(hunter);}
     public static boolean validTarget(HunterEntity hunter, LivingEntity target) {
         return loaded() && NativeSocietyPowerBridge.validTarget(hunter, target);
     }

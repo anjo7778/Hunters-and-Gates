@@ -6,6 +6,7 @@ import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.platform.PowerEngine;
 import com.huntersandgates.platform.PowerRuntime;
+import com.huntersandgates.platform.PowerTargets;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.society.NativeGrowthCarrier;
@@ -120,9 +121,14 @@ public final class NativeSocietyPowerRuntimeGameTests {
     public static void formationReleasesTowardValidatedTargetInsteadOfBodyGaze(GameTestHelper helper) {
         try (Fixture fixture = fixture(helper, PowerFamily.SPIRIT_ARSENAL)) {
             LivingEntity target = fixture.track(helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(6, 2, 2)));
+            LivingEntity nearerEnemy = fixture.track(helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(4, 2, 2)));
             fixture.hunter.setTarget(target);
             fixture.hunter.setYRot(0);
             fixture.hunter.setXRot(0);
+            helper.assertTrue(NativeHunterAccess.isValidTarget(fixture.hunter, nearerEnemy)
+                            && fixture.hunter.distanceToSqr(nearerEnemy) < fixture.hunter.distanceToSqr(target)
+                            && PowerTargets.aimed(fixture.hunter, 32) == target,
+                    "The native selected target stays authoritative despite a nearer hostile on the same bearing");
             helper.assertTrue(PowerEngine.execute(fixture.hunter, PowerCatalog.get().abilities().get("spirit_arsenal")),
                     "Managed formation allocates its bounded native-target constructs");
             var blades = constructs(helper, fixture.hunter);
@@ -130,8 +136,11 @@ public final class NativeSocietyPowerRuntimeGameTests {
             // Advance only these constructs so unrelated native AI cannot rotate the fixture's body.
             for (int tick = 0; tick < 16; tick++) blades.forEach(PowerConstructEntity::tick);
             var first = blades.stream().filter(PowerConstructEntity::flying).findFirst().orElseThrow();
-            helper.assertTrue(first.getDeltaMovement().x > .9 && Math.abs(first.getDeltaMovement().z) < .3,
-                    "The first blade aims east at the native target despite the hunter looking south");
+            var expectedDirection = target.getEyePosition().subtract(first.position()).normalize();
+            var releasedDirection = first.getDeltaMovement().normalize();
+            helper.assertTrue(releasedDirection.dot(expectedDirection) > .999999
+                            && releasedDirection.dot(fixture.hunter.getLookAngle()) < .5,
+                    "The first blade converges from its actual orbit position on the native target while the hunter looks south");
             fixture.hunter.setTarget(null);
             for (int tick = 0; tick < 15; tick++) {
                 blades.stream().filter(blade -> !blade.flying() && !blade.isRemoved()).forEach(PowerConstructEntity::tick);

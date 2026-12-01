@@ -68,11 +68,13 @@ public final class PowerSettingsClient {
         PowerPolicy policy = CREATION.remove(screen);
         if (policy != null) NewWorldPolicyHandoff.stage(access.getLevelPath(LevelResource.ROOT),
                 Minecraft.getInstance().getGameProfile().getId(), policy);
+        CountryClient.stageCreation(screen, access);
     }
 
     public static void cancelCreation(CreateWorldScreen screen) {
         CREATION.remove(screen);
         NewWorldPolicyHandoff.cancel();
+        CountryClient.cancelCreation(screen);
     }
 
     static void read(PowerSettingsScreen screen) {

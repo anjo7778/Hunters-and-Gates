@@ -9,10 +9,11 @@
       "enabled": true,
       "authority": "sans_authority",
       "authority_eligible": true,
-      "status": "candidate",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": true,
       "restricted": true,
       "default_availability": "player_exclusive",
       "rarity": "restricted"
@@ -25,10 +26,11 @@
       "enabled": true,
       "authority": "lightning_authority",
       "authority_eligible": true,
-      "status": "candidate",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": true,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "common"
@@ -41,10 +43,11 @@
       "enabled": true,
       "authority": "spirit_arsenal_authority",
       "authority_eligible": true,
-      "status": "candidate",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": true,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -57,10 +60,11 @@
       "enabled": true,
       "authority": "kinetic_authority",
       "authority_eligible": true,
-      "status": "candidate",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": true,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "uncommon"
@@ -70,13 +74,14 @@
       "name": "Crystal",
       "category": "elemental",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "crystal_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "common"
@@ -86,13 +91,14 @@
       "name": "Earth",
       "category": "elemental",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "earth_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "common"
@@ -102,13 +108,14 @@
       "name": "Fire",
       "category": "elemental",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "fire_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "common"
@@ -118,13 +125,14 @@
       "name": "Ice",
       "category": "elemental",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "ice_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "common"
@@ -134,13 +142,14 @@
       "name": "Lava",
       "category": "elemental",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "lava_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "common"
@@ -150,13 +159,14 @@
       "name": "Nature",
       "category": "elemental",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "nature_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "common"
@@ -166,13 +176,14 @@
       "name": "Water",
       "category": "elemental",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "water_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "common"
@@ -182,13 +193,14 @@
       "name": "Weather",
       "category": "elemental",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "weather_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "common"
@@ -198,13 +210,14 @@
       "name": "Wind",
       "category": "elemental",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "wind_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "common"
@@ -214,13 +227,14 @@
       "name": "Adaptation",
       "category": "physical",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "adaptation_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "uncommon"
@@ -230,13 +244,14 @@
       "name": "Bloodcraft",
       "category": "physical",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "bloodcraft_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "uncommon"
@@ -246,13 +261,14 @@
       "name": "Poison",
       "category": "physical",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "poison_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "uncommon"
@@ -262,13 +278,14 @@
       "name": "Predator",
       "category": "physical",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "predator_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": true,
       "default_availability": "player_exclusive",
       "rarity": "restricted"
@@ -278,13 +295,14 @@
       "name": "Regeneration",
       "category": "physical",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "regeneration_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "uncommon"
@@ -294,13 +312,14 @@
       "name": "Super Speed",
       "category": "physical",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "super_speed_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "uncommon"
@@ -310,13 +329,14 @@
       "name": "Super Strength",
       "category": "physical",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "super_strength_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "uncommon"
@@ -326,13 +346,14 @@
       "name": "Ultra Instinct",
       "category": "physical",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "ultra_instinct_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": true,
       "default_availability": "player_exclusive",
       "rarity": "restricted"
@@ -342,13 +363,14 @@
       "name": "Vector Manipulation",
       "category": "physical",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "vector_manipulation_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "uncommon"
@@ -358,13 +380,14 @@
       "name": "Absorption",
       "category": "energy",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "absorption_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -374,13 +397,14 @@
       "name": "Chakra",
       "category": "energy",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "chakra_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -390,13 +414,14 @@
       "name": "Creation",
       "category": "energy",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "creation_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -406,13 +431,14 @@
       "name": "Darkness",
       "category": "energy",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "darkness_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -422,13 +448,14 @@
       "name": "Destruction",
       "category": "energy",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "destruction_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -438,13 +465,14 @@
       "name": "Divine Energy",
       "category": "energy",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "divine_energy_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -454,13 +482,14 @@
       "name": "Ki",
       "category": "energy",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "ki_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -470,13 +499,14 @@
       "name": "Light",
       "category": "energy",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "light_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -486,13 +516,14 @@
       "name": "Nen",
       "category": "energy",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "nen_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -502,13 +533,14 @@
       "name": "Plasma",
       "category": "energy",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "plasma_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -518,13 +550,14 @@
       "name": "Dimensional Manipulation",
       "category": "spatial",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "dimensional_manipulation_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -534,13 +567,14 @@
       "name": "Gravity",
       "category": "spatial",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "gravity_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -550,13 +584,14 @@
       "name": "Limitless",
       "category": "spatial",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "limitless_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": true,
       "default_availability": "player_exclusive",
       "rarity": "restricted"
@@ -566,13 +601,14 @@
       "name": "Magnetism",
       "category": "spatial",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "magnetism_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -582,13 +618,14 @@
       "name": "Portals",
       "category": "spatial",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "portals_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -598,13 +635,14 @@
       "name": "Probability",
       "category": "spatial",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "probability_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": true,
       "default_availability": "player_exclusive",
       "rarity": "restricted"
@@ -614,13 +652,14 @@
       "name": "Reality",
       "category": "spatial",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "reality_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": true,
       "default_availability": "player_exclusive",
       "rarity": "restricted"
@@ -630,13 +669,14 @@
       "name": "Telekinesis",
       "category": "spatial",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "telekinesis_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -646,13 +686,14 @@
       "name": "Teleportation",
       "category": "spatial",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "teleportation_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -662,13 +703,14 @@
       "name": "Time",
       "category": "spatial",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "time_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": true,
       "default_availability": "player_exclusive",
       "rarity": "restricted"
@@ -678,13 +720,14 @@
       "name": "Ability Theft",
       "category": "supernatural",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "ability_theft_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": true,
       "default_availability": "player_exclusive",
       "rarity": "restricted"
@@ -694,13 +737,14 @@
       "name": "Copy",
       "category": "supernatural",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "copy_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": true,
       "default_availability": "player_exclusive",
       "rarity": "restricted"
@@ -710,13 +754,14 @@
       "name": "Cursed Energy",
       "category": "supernatural",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "cursed_energy_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": true,
       "default_availability": "player_exclusive",
       "rarity": "restricted"
@@ -726,13 +771,14 @@
       "name": "Illusions",
       "category": "supernatural",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "illusions_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "epic"
@@ -742,13 +788,14 @@
       "name": "Mind Manipulation",
       "category": "supernatural",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "mind_manipulation_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "epic"
@@ -758,13 +805,14 @@
       "name": "Necromancy",
       "category": "supernatural",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "necromancy_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "epic"
@@ -774,13 +822,14 @@
       "name": "Shrine",
       "category": "supernatural",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "shrine_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": true,
       "default_availability": "player_exclusive",
       "rarity": "restricted"
@@ -790,13 +839,14 @@
       "name": "Soul Manipulation",
       "category": "supernatural",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "soul_manipulation_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "epic"
@@ -806,13 +856,14 @@
       "name": "Telepathy",
       "category": "supernatural",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "telepathy_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "epic"
@@ -822,13 +873,14 @@
       "name": "Beast Summoning",
       "category": "weapons_and_summons",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "beast_summoning_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -838,13 +890,14 @@
       "name": "Gate of Babylon",
       "category": "weapons_and_summons",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "gate_of_babylon_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -854,13 +907,14 @@
       "name": "Puppet Master",
       "category": "weapons_and_summons",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "puppet_master_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -870,13 +924,14 @@
       "name": "Spirit Contract",
       "category": "weapons_and_summons",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "spirit_contract_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -886,13 +941,14 @@
       "name": "Ten Shadows",
       "category": "weapons_and_summons",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "ten_shadows_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": true,
       "default_availability": "player_exclusive",
       "rarity": "restricted"
@@ -902,13 +958,14 @@
       "name": "Weapon Morphing",
       "category": "weapons_and_summons",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "weapon_morphing_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -918,13 +975,14 @@
       "name": "Weapon Projection",
       "category": "weapons_and_summons",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "weapon_projection_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -934,13 +992,14 @@
       "name": "Angel",
       "category": "transformations",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "angel_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -950,13 +1009,14 @@
       "name": "Beast Transformation",
       "category": "transformations",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "beast_transformation_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -966,13 +1026,14 @@
       "name": "Devil",
       "category": "transformations",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "devil_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -982,13 +1043,14 @@
       "name": "Dragon",
       "category": "transformations",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "dragon_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -998,13 +1060,14 @@
       "name": "Elemental Body",
       "category": "transformations",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "elemental_body_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -1014,13 +1077,14 @@
       "name": "Phoenix",
       "category": "transformations",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "phoenix_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -1030,13 +1094,14 @@
       "name": "Saiyan",
       "category": "transformations",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "saiyan_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": true,
       "default_availability": "player_exclusive",
       "rarity": "restricted"
@@ -1046,13 +1111,14 @@
       "name": "Titan",
       "category": "transformations",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "titan_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -1062,13 +1128,14 @@
       "name": "Barriers",
       "category": "support",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "barriers_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -1078,13 +1145,14 @@
       "name": "Healing",
       "category": "support",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "healing_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -1094,13 +1162,14 @@
       "name": "Intangibility",
       "category": "support",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "intangibility_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -1110,13 +1179,14 @@
       "name": "Nullification",
       "category": "support",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "nullification_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -1126,13 +1196,14 @@
       "name": "Purification",
       "category": "support",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "purification_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -1142,13 +1213,14 @@
       "name": "Reflection",
       "category": "support",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "reflection_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -1158,13 +1230,14 @@
       "name": "Reinforcement",
       "category": "support",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "reinforcement_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -1174,13 +1247,14 @@
       "name": "Sealing",
       "category": "support",
       "awakening_weight": 1,
-      "enabled": false,
+      "enabled": true,
       "authority": "sealing_authority",
       "authority_eligible": true,
-      "status": "planned",
+      "status": "development_kit",
       "player_use": true,
       "npc_use": true,
       "maximum_strength_determined_by_rarity": false,
+      "automatic_awakening": false,
       "restricted": false,
       "default_availability": "shared",
       "rarity": "rare"
@@ -1332,6 +1406,4997 @@
         }
       ],
       "npc_mastery": "beginner"
+    },
+    {
+      "id": "fire_1",
+      "family": "fire",
+      "name": "Hunter Cinder Lance",
+      "summary": "Cinder Lance \u2014 Fire",
+      "detail": "Uses native hunter mana and cooldowns. projectile.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 6,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "fire_ticks": 80
+        }
+      ]
+    },
+    {
+      "id": "fire_2",
+      "family": "fire",
+      "name": "Hunter Flame Front",
+      "summary": "Flame Front \u2014 Fire",
+      "detail": "Uses native hunter mana and cooldowns. domain.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "damage",
+          "radius": 5,
+          "damage": 2,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "fire_ticks": 40
+        }
+      ]
+    },
+    {
+      "id": "water_1",
+      "family": "water",
+      "name": "Hunter Undertow",
+      "summary": "Undertow \u2014 Water",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "pull",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "strength": 0.3
+        }
+      ]
+    },
+    {
+      "id": "water_2",
+      "family": "water",
+      "name": "Hunter Tidal Break",
+      "summary": "Tidal Break \u2014 Water",
+      "detail": "Uses native hunter mana and cooldowns. area attack.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 5,
+          "radius": 5,
+          "target_limit": 8,
+          "knockback": 1.2,
+          "effect": "minecraft:slowness",
+          "amplifier": 1,
+          "duration_ticks": 60
+        }
+      ]
+    },
+    {
+      "id": "earth_1",
+      "family": "earth",
+      "name": "Hunter Stone Spear",
+      "summary": "Stone Spear \u2014 Earth",
+      "detail": "Uses native hunter mana and cooldowns. projectile.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 7,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "knockback": 0.5
+        }
+      ]
+    },
+    {
+      "id": "earth_2",
+      "family": "earth",
+      "name": "Hunter Earth Bastion",
+      "summary": "Earth Bastion \u2014 Earth",
+      "detail": "Uses native hunter mana and cooldowns. barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 7,
+          "duration_ticks": 160,
+          "movement_speed": 0,
+          "mode": "earth"
+        }
+      ]
+    },
+    {
+      "id": "wind_1",
+      "family": "wind",
+      "name": "Hunter Wind Cutter",
+      "summary": "Wind Cutter \u2014 Wind",
+      "detail": "Uses native hunter mana and cooldowns. projectile.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 5,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "knockback": 1
+        }
+      ]
+    },
+    {
+      "id": "wind_2",
+      "family": "wind",
+      "name": "Hunter Slipstream",
+      "summary": "Slipstream \u2014 Wind",
+      "detail": "Uses native hunter mana and cooldowns. dash, buff.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "dash",
+          "range": 7,
+          "speed": 1.4,
+          "duration_ticks": 6
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "movement_speed": 0.25,
+          "slow_falling": 1
+        }
+      ]
+    },
+    {
+      "id": "ice_1",
+      "family": "ice",
+      "name": "Hunter Frost Lance",
+      "summary": "Frost Lance \u2014 Ice",
+      "detail": "Uses native hunter mana and cooldowns. projectile.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 5,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "effect": "minecraft:slowness",
+          "amplifier": 2,
+          "duration_ticks": 80,
+          "frost_ticks": 100
+        }
+      ]
+    },
+    {
+      "id": "ice_2",
+      "family": "ice",
+      "name": "Hunter Frozen Ground",
+      "summary": "Frozen Ground \u2014 Ice",
+      "detail": "Uses native hunter mana and cooldowns. domain.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "root",
+          "radius": 5,
+          "damage": 2,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "effect": "minecraft:slowness",
+          "amplifier": 3
+        }
+      ]
+    },
+    {
+      "id": "lava_1",
+      "family": "lava",
+      "name": "Hunter Molten Spear",
+      "summary": "Molten Spear \u2014 Lava",
+      "detail": "Uses native hunter mana and cooldowns. projectile.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 8,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "fire_ticks": 100
+        }
+      ]
+    },
+    {
+      "id": "lava_2",
+      "family": "lava",
+      "name": "Hunter Magma Crucible",
+      "summary": "Magma Crucible \u2014 Lava",
+      "detail": "Uses native hunter mana and cooldowns. domain, barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "damage",
+          "radius": 5,
+          "damage": 2,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "fire_ticks": 60
+        },
+        {
+          "type": "barrier",
+          "capacity": 3,
+          "duration_ticks": 160
+        }
+      ]
+    },
+    {
+      "id": "crystal_1",
+      "family": "crystal",
+      "name": "Hunter Prism Lance",
+      "summary": "Prism Lance \u2014 Crystal",
+      "detail": "Uses native hunter mana and cooldowns. projectile.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 7,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "pierce": 2
+        }
+      ]
+    },
+    {
+      "id": "crystal_2",
+      "family": "crystal",
+      "name": "Hunter Prism Aegis",
+      "summary": "Prism Aegis \u2014 Crystal",
+      "detail": "Uses native hunter mana and cooldowns. barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 5,
+          "duration_ticks": 160,
+          "reflection": 0.35,
+          "mode": "crystal"
+        }
+      ]
+    },
+    {
+      "id": "nature_1",
+      "family": "nature",
+      "name": "Hunter Thorn Bind",
+      "summary": "Thorn Bind \u2014 Nature",
+      "detail": "Uses native hunter mana and cooldowns. projectile.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 4,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "effect": "minecraft:slowness",
+          "amplifier": 2,
+          "duration_ticks": 80
+        }
+      ]
+    },
+    {
+      "id": "nature_2",
+      "family": "nature",
+      "name": "Hunter Verdant Sanctuary",
+      "summary": "Verdant Sanctuary \u2014 Nature",
+      "detail": "Uses native hunter mana and cooldowns. aura.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "aura",
+          "radius": 5,
+          "duration_ticks": 160,
+          "pulse_ticks": 20,
+          "heal": 2,
+          "cleanse": 1
+        }
+      ]
+    },
+    {
+      "id": "weather_1",
+      "family": "weather",
+      "name": "Hunter Storm Front",
+      "summary": "Storm Front \u2014 Weather",
+      "detail": "Uses native hunter mana and cooldowns. domain.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "storm",
+          "radius": 5,
+          "damage": 2,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "knockback": 0.35
+        }
+      ]
+    },
+    {
+      "id": "weather_2",
+      "family": "weather",
+      "name": "Hunter Pressure Squall",
+      "summary": "Pressure Squall \u2014 Weather",
+      "detail": "Uses native hunter mana and cooldowns. area attack.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 6,
+          "radius": 5,
+          "target_limit": 8,
+          "knockback": 1.2
+        }
+      ]
+    },
+    {
+      "id": "super_strength_1",
+      "family": "super_strength",
+      "name": "Hunter Seismic Blow",
+      "summary": "Seismic Blow \u2014 Super Strength",
+      "detail": "Uses native hunter mana and cooldowns. area attack.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 10,
+          "radius": 5,
+          "target_limit": 8,
+          "knockback": 1.1,
+          "range": 4,
+          "mode": "cone"
+        }
+      ]
+    },
+    {
+      "id": "super_strength_2",
+      "family": "super_strength",
+      "name": "Hunter Overpower",
+      "summary": "Overpower \u2014 Super Strength",
+      "detail": "Uses native hunter mana and cooldowns. buff.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "attack_damage": 0.5,
+          "knockback_resistance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "super_speed_1",
+      "family": "super_speed",
+      "name": "Hunter Velocity Burst",
+      "summary": "Velocity Burst \u2014 Super Speed",
+      "detail": "Uses native hunter mana and cooldowns. dash, buff.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "dash",
+          "range": 7,
+          "speed": 1.4,
+          "duration_ticks": 6
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "movement_speed": 0.45
+        }
+      ]
+    },
+    {
+      "id": "super_speed_2",
+      "family": "super_speed",
+      "name": "Hunter Afterimage Rush",
+      "summary": "Afterimage Rush \u2014 Super Speed",
+      "detail": "Uses native hunter mana and cooldowns. decoy, dash.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "decoy",
+          "count": 2,
+          "duration_ticks": 70
+        },
+        {
+          "type": "dash",
+          "range": 7,
+          "speed": 1.4,
+          "duration_ticks": 6,
+          "damage": 5
+        }
+      ]
+    },
+    {
+      "id": "regeneration_1",
+      "family": "regeneration",
+      "name": "Hunter Accelerated Recovery",
+      "summary": "Accelerated Recovery \u2014 Regeneration",
+      "detail": "Uses native hunter mana and cooldowns. aura.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "aura",
+          "radius": 5,
+          "duration_ticks": 160,
+          "pulse_ticks": 20,
+          "heal": 2,
+          "cleanse": 1
+        }
+      ]
+    },
+    {
+      "id": "regeneration_2",
+      "family": "regeneration",
+      "name": "Hunter Second Wind",
+      "summary": "Second Wind \u2014 Regeneration",
+      "detail": "Uses native hunter mana and cooldowns. heal.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "heal",
+          "heal": 8,
+          "cleanse": 1
+        }
+      ]
+    },
+    {
+      "id": "bloodcraft_1",
+      "family": "bloodcraft",
+      "name": "Hunter Crimson Lance",
+      "summary": "Crimson Lance \u2014 Bloodcraft",
+      "detail": "Uses native hunter mana and cooldowns. projectile.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 8,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "lifesteal": 0.3,
+          "self_cost": 2
+        }
+      ]
+    },
+    {
+      "id": "bloodcraft_2",
+      "family": "bloodcraft",
+      "name": "Hunter Sanguine Tether",
+      "summary": "Sanguine Tether \u2014 Bloodcraft",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "drain",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "damage": 3,
+          "lifesteal": 0.5
+        }
+      ]
+    },
+    {
+      "id": "poison_1",
+      "family": "poison",
+      "name": "Hunter Venom Fang",
+      "summary": "Venom Fang \u2014 Poison",
+      "detail": "Uses native hunter mana and cooldowns. projectile.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 3,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "effect": "minecraft:poison",
+          "amplifier": 0,
+          "duration_ticks": 100
+        }
+      ]
+    },
+    {
+      "id": "poison_2",
+      "family": "poison",
+      "name": "Hunter Toxic Miasma",
+      "summary": "Toxic Miasma \u2014 Poison",
+      "detail": "Uses native hunter mana and cooldowns. domain.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "poison",
+          "radius": 5,
+          "damage": 2,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "effect": "minecraft:poison",
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "id": "adaptation_1",
+      "family": "adaptation",
+      "name": "Hunter Adaptive Carapace",
+      "summary": "Adaptive Carapace \u2014 Adaptation",
+      "detail": "Uses native hunter mana and cooldowns. barrier.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 2,
+          "duration_ticks": 160,
+          "mode": "adaptation",
+          "chance": 0.1
+        }
+      ]
+    },
+    {
+      "id": "adaptation_2",
+      "family": "adaptation",
+      "name": "Hunter Adaptive Recovery",
+      "summary": "Adaptive Recovery \u2014 Adaptation",
+      "detail": "Uses native hunter mana and cooldowns. heal, buff.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "heal",
+          "heal": 4,
+          "cleanse": 1
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "armor": 4
+        }
+      ]
+    },
+    {
+      "id": "ultra_instinct_1",
+      "family": "ultra_instinct",
+      "name": "Hunter Autonomous Evasion",
+      "summary": "Autonomous Evasion \u2014 Ultra Instinct",
+      "detail": "Uses native hunter mana and cooldowns. automatic defense.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "dodge",
+          "chance": 0.75,
+          "duration_ticks": 160,
+          "capacity": 4
+        }
+      ]
+    },
+    {
+      "id": "ultra_instinct_2",
+      "family": "ultra_instinct",
+      "name": "Hunter Reflex Counter",
+      "summary": "Reflex Counter \u2014 Ultra Instinct",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "blink_strike",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "damage": 9
+        }
+      ]
+    },
+    {
+      "id": "predator_1",
+      "family": "predator",
+      "name": "Hunter Prey Mark",
+      "summary": "Prey Mark \u2014 Predator",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "mark",
+          "range": 14,
+          "duration_ticks": 100,
+          "target_limit": 4,
+          "effect": "minecraft:glowing",
+          "execute_bonus": 0.4
+        }
+      ]
+    },
+    {
+      "id": "predator_2",
+      "family": "predator",
+      "name": "Hunter Predatory Rush",
+      "summary": "Predatory Rush \u2014 Predator",
+      "detail": "Uses native hunter mana and cooldowns. dash.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "dash",
+          "range": 7,
+          "speed": 1.4,
+          "duration_ticks": 6,
+          "damage": 7,
+          "execute_bonus": 0.5
+        }
+      ]
+    },
+    {
+      "id": "vector_manipulation_1",
+      "family": "vector_manipulation",
+      "name": "Hunter Vector Reversal",
+      "summary": "Vector Reversal \u2014 Vector Manipulation",
+      "detail": "Uses native hunter mana and cooldowns. automatic defense.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "reflect_projectiles",
+          "capacity": 5,
+          "duration_ticks": 140
+        }
+      ]
+    },
+    {
+      "id": "vector_manipulation_2",
+      "family": "vector_manipulation",
+      "name": "Hunter Vector Impulse",
+      "summary": "Vector Impulse \u2014 Vector Manipulation",
+      "detail": "Uses native hunter mana and cooldowns. area attack.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 7,
+          "radius": 5,
+          "target_limit": 8,
+          "knockback": 1.5
+        }
+      ]
+    },
+    {
+      "id": "ki_1",
+      "family": "ki",
+      "name": "Hunter Ki Volley",
+      "summary": "Ki Volley \u2014 Ki",
+      "detail": "Uses native hunter mana and cooldowns. projectile.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "projectile",
+          "count": 3,
+          "spread": 0.07,
+          "damage": 4,
+          "speed": 1.25,
+          "lifetime": 70
+        }
+      ]
+    },
+    {
+      "id": "ki_2",
+      "family": "ki",
+      "name": "Hunter Focused Wave",
+      "summary": "Focused Wave \u2014 Ki",
+      "detail": "Uses native hunter mana and cooldowns. beam.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 11,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 10
+        }
+      ]
+    },
+    {
+      "id": "chakra_1",
+      "family": "chakra",
+      "name": "Hunter Chakra Threads",
+      "summary": "Chakra Threads \u2014 Chakra",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "tether",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "strength": 0.15
+        }
+      ]
+    },
+    {
+      "id": "chakra_2",
+      "family": "chakra",
+      "name": "Hunter Chakra Spiral",
+      "summary": "Chakra Spiral \u2014 Chakra",
+      "detail": "Uses native hunter mana and cooldowns. projectile.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 8,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "knockback": 0.7
+        }
+      ]
+    },
+    {
+      "id": "nen_1",
+      "family": "nen",
+      "name": "Hunter Ren",
+      "summary": "Ren \u2014 Nen",
+      "detail": "Uses native hunter mana and cooldowns. barrier, buff.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 4,
+          "duration_ticks": 160
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "attack_damage": 0.2
+        }
+      ]
+    },
+    {
+      "id": "nen_2",
+      "family": "nen",
+      "name": "Hunter En",
+      "summary": "En \u2014 Nen",
+      "detail": "Uses native hunter mana and cooldowns. control, buff.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "sense",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "radius": 12
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "attack_speed": 0.2
+        }
+      ]
+    },
+    {
+      "id": "light_1",
+      "family": "light",
+      "name": "Hunter Radiant Lance",
+      "summary": "Radiant Lance \u2014 Light",
+      "detail": "Uses native hunter mana and cooldowns. projectile.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 7,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "effect": "minecraft:glowing",
+          "duration_ticks": 100
+        }
+      ]
+    },
+    {
+      "id": "light_2",
+      "family": "light",
+      "name": "Hunter Radiant Flash",
+      "summary": "Radiant Flash \u2014 Light",
+      "detail": "Uses native hunter mana and cooldowns. area attack.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 4,
+          "radius": 5,
+          "target_limit": 8,
+          "effect": "minecraft:blindness",
+          "duration_ticks": 60
+        }
+      ]
+    },
+    {
+      "id": "darkness_1",
+      "family": "darkness",
+      "name": "Hunter Umbral Bind",
+      "summary": "Umbral Bind \u2014 Darkness",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "root",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "effect": "minecraft:weakness",
+          "amplifier": 1
+        }
+      ]
+    },
+    {
+      "id": "darkness_2",
+      "family": "darkness",
+      "name": "Hunter Nightfall",
+      "summary": "Nightfall \u2014 Darkness",
+      "detail": "Uses native hunter mana and cooldowns. domain.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "confuse",
+          "radius": 5,
+          "damage": 2,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8
+        }
+      ]
+    },
+    {
+      "id": "plasma_1",
+      "family": "plasma",
+      "name": "Hunter Plasma Lance",
+      "summary": "Plasma Lance \u2014 Plasma",
+      "detail": "Uses native hunter mana and cooldowns. beam.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 13,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 10
+        }
+      ]
+    },
+    {
+      "id": "plasma_2",
+      "family": "plasma",
+      "name": "Hunter Ionized Burst",
+      "summary": "Ionized Burst \u2014 Plasma",
+      "detail": "Uses native hunter mana and cooldowns. area attack.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 8,
+          "radius": 5,
+          "target_limit": 8,
+          "fire_ticks": 40,
+          "knockback": 0.5
+        }
+      ]
+    },
+    {
+      "id": "absorption_1",
+      "family": "absorption",
+      "name": "Hunter Absorption Mantle",
+      "summary": "Absorption Mantle \u2014 Absorption",
+      "detail": "Uses native hunter mana and cooldowns. barrier.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 5,
+          "duration_ticks": 160,
+          "mode": "mana_absorption"
+        }
+      ]
+    },
+    {
+      "id": "absorption_2",
+      "family": "absorption",
+      "name": "Hunter Siphon Pulse",
+      "summary": "Siphon Pulse \u2014 Absorption",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "mana_drain",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "damage": 4,
+          "drain": 20
+        }
+      ]
+    },
+    {
+      "id": "destruction_1",
+      "family": "destruction",
+      "name": "Hunter Erasure Ray",
+      "summary": "Erasure Ray \u2014 Destruction",
+      "detail": "Uses native hunter mana and cooldowns. beam.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 15,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 10
+        }
+      ]
+    },
+    {
+      "id": "destruction_2",
+      "family": "destruction",
+      "name": "Hunter Annihilation Pulse",
+      "summary": "Annihilation Pulse \u2014 Destruction",
+      "detail": "Uses native hunter mana and cooldowns. area attack.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 12,
+          "radius": 6,
+          "target_limit": 8
+        }
+      ]
+    },
+    {
+      "id": "creation_1",
+      "family": "creation",
+      "name": "Hunter Guardian Fabrication",
+      "summary": "Guardian Fabrication \u2014 Creation",
+      "detail": "Uses native hunter mana and cooldowns. summon.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:iron_golem",
+          "count": 1,
+          "duration_ticks": 200,
+          "damage": 5
+        }
+      ]
+    },
+    {
+      "id": "creation_2",
+      "family": "creation",
+      "name": "Hunter Mend Matter",
+      "summary": "Mend Matter \u2014 Creation",
+      "detail": "Uses native hunter mana and cooldowns. repair, barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "repair",
+          "amount": 80
+        },
+        {
+          "type": "barrier",
+          "capacity": 3,
+          "duration_ticks": 160
+        }
+      ]
+    },
+    {
+      "id": "divine_energy_1",
+      "family": "divine_energy",
+      "name": "Hunter Sanctified Ray",
+      "summary": "Sanctified Ray \u2014 Divine Energy",
+      "detail": "Uses native hunter mana and cooldowns. beam.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 10,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 10,
+          "undead_bonus": 0.5
+        }
+      ]
+    },
+    {
+      "id": "divine_energy_2",
+      "family": "divine_energy",
+      "name": "Hunter Divine Grace",
+      "summary": "Divine Grace \u2014 Divine Energy",
+      "detail": "Uses native hunter mana and cooldowns. aura, barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "aura",
+          "radius": 5,
+          "duration_ticks": 160,
+          "pulse_ticks": 20,
+          "heal": 2,
+          "cleanse": 1
+        },
+        {
+          "type": "barrier",
+          "capacity": 3,
+          "duration_ticks": 160
+        }
+      ]
+    },
+    {
+      "id": "teleportation_1",
+      "family": "teleportation",
+      "name": "Hunter Blink Strike",
+      "summary": "Blink Strike \u2014 Teleportation",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "blink_strike",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "damage": 7
+        }
+      ]
+    },
+    {
+      "id": "teleportation_2",
+      "family": "teleportation",
+      "name": "Hunter Return Anchor",
+      "summary": "Return Anchor \u2014 Teleportation",
+      "detail": "Uses native hunter mana and cooldowns. anchor.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "anchor",
+          "duration_ticks": 300,
+          "range": 16
+        }
+      ]
+    },
+    {
+      "id": "portals_1",
+      "family": "portals",
+      "name": "Hunter Gate Step",
+      "summary": "Gate Step \u2014 Portals",
+      "detail": "Uses native hunter mana and cooldowns. portal.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "portal",
+          "range": 12,
+          "duration_ticks": 140
+        }
+      ]
+    },
+    {
+      "id": "portals_2",
+      "family": "portals",
+      "name": "Hunter Rift Crosscut",
+      "summary": "Rift Crosscut \u2014 Portals",
+      "detail": "Uses native hunter mana and cooldowns. beam.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 8,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 10,
+          "mode": "crosscut"
+        }
+      ]
+    },
+    {
+      "id": "gravity_1",
+      "family": "gravity",
+      "name": "Hunter Gravitic Well",
+      "summary": "Gravitic Well \u2014 Gravity",
+      "detail": "Uses native hunter mana and cooldowns. domain.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "pull",
+          "radius": 5,
+          "damage": 2,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "strength": 0.2
+        }
+      ]
+    },
+    {
+      "id": "gravity_2",
+      "family": "gravity",
+      "name": "Hunter Repulsion",
+      "summary": "Repulsion \u2014 Gravity",
+      "detail": "Uses native hunter mana and cooldowns. area attack.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 7,
+          "radius": 5,
+          "target_limit": 8,
+          "knockback": 1.5
+        }
+      ]
+    },
+    {
+      "id": "magnetism_1",
+      "family": "magnetism",
+      "name": "Hunter Magnetic Grip",
+      "summary": "Magnetic Grip \u2014 Magnetism",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "metal_pull",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "strength": 0.35
+        }
+      ]
+    },
+    {
+      "id": "magnetism_2",
+      "family": "magnetism",
+      "name": "Hunter Rail Spike",
+      "summary": "Rail Spike \u2014 Magnetism",
+      "detail": "Uses native hunter mana and cooldowns. projectile.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 10,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "pierce": 2
+        }
+      ]
+    },
+    {
+      "id": "telekinesis_1",
+      "family": "telekinesis",
+      "name": "Hunter Psychic Grip",
+      "summary": "Psychic Grip \u2014 Telekinesis",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "lift",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "strength": 0.12
+        }
+      ]
+    },
+    {
+      "id": "telekinesis_2",
+      "family": "telekinesis",
+      "name": "Hunter Psychic Throw",
+      "summary": "Psychic Throw \u2014 Telekinesis",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "throw",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "damage": 8,
+          "strength": 1.2
+        }
+      ]
+    },
+    {
+      "id": "limitless_1",
+      "family": "limitless",
+      "name": "Hunter Infinity Veil",
+      "summary": "Infinity Veil \u2014 Limitless",
+      "detail": "Uses native hunter mana and cooldowns. automatic defense.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "infinity",
+          "capacity": 5,
+          "duration_ticks": 120
+        }
+      ]
+    },
+    {
+      "id": "limitless_2",
+      "family": "limitless",
+      "name": "Hunter Convergence",
+      "summary": "Convergence \u2014 Limitless",
+      "detail": "Uses native hunter mana and cooldowns. domain, beam.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "pull",
+          "radius": 5,
+          "damage": 2,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "strength": 0.2
+        },
+        {
+          "type": "beam",
+          "damage": 12,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 10
+        }
+      ]
+    },
+    {
+      "id": "dimensional_manipulation_1",
+      "family": "dimensional_manipulation",
+      "name": "Hunter Rift Lattice",
+      "summary": "Rift Lattice \u2014 Dimensional Manipulation",
+      "detail": "Uses native hunter mana and cooldowns. beam.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 9,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 10,
+          "mode": "crosscut"
+        }
+      ]
+    },
+    {
+      "id": "dimensional_manipulation_2",
+      "family": "dimensional_manipulation",
+      "name": "Hunter Folded Refuge",
+      "summary": "Folded Refuge \u2014 Dimensional Manipulation",
+      "detail": "Uses native hunter mana and cooldowns. barrier, teleport.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 7,
+          "duration_ticks": 160
+        },
+        {
+          "type": "teleport",
+          "range": 10
+        }
+      ]
+    },
+    {
+      "id": "time_1",
+      "family": "time",
+      "name": "Hunter Temporal Lock",
+      "summary": "Temporal Lock \u2014 Time",
+      "detail": "Uses native hunter mana and cooldowns. domain.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "stasis",
+          "radius": 5,
+          "damage": 0,
+          "duration_ticks": 80,
+          "pulse_ticks": 20,
+          "target_limit": 6
+        }
+      ]
+    },
+    {
+      "id": "time_2",
+      "family": "time",
+      "name": "Hunter Borrowed Moment",
+      "summary": "Borrowed Moment \u2014 Time",
+      "detail": "Uses native hunter mana and cooldowns. buff.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "movement_speed": 0.4,
+          "attack_speed": 0.5
+        }
+      ]
+    },
+    {
+      "id": "probability_1",
+      "family": "probability",
+      "name": "Hunter Fortune Ward",
+      "summary": "Fortune Ward \u2014 Probability",
+      "detail": "Uses native hunter mana and cooldowns. automatic defense.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "chance",
+          "chance": 0.6,
+          "capacity": 8,
+          "duration_ticks": 160
+        }
+      ]
+    },
+    {
+      "id": "probability_2",
+      "family": "probability",
+      "name": "Hunter Misfortune Field",
+      "summary": "Misfortune Field \u2014 Probability",
+      "detail": "Uses native hunter mana and cooldowns. domain.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "weakness",
+          "radius": 5,
+          "damage": 2,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "effect": "minecraft:weakness",
+          "amplifier": 1
+        }
+      ]
+    },
+    {
+      "id": "reality_1",
+      "family": "reality",
+      "name": "Hunter Rule of Stillness",
+      "summary": "Rule of Stillness \u2014 Reality",
+      "detail": "Uses native hunter mana and cooldowns. domain.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "suppress",
+          "radius": 5,
+          "damage": 2,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "strength": 0.1
+        }
+      ]
+    },
+    {
+      "id": "reality_2",
+      "family": "reality",
+      "name": "Hunter Restorative Rewrite",
+      "summary": "Restorative Rewrite \u2014 Reality",
+      "detail": "Uses native hunter mana and cooldowns. heal, barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "heal",
+          "heal": 8,
+          "cleanse": 1
+        },
+        {
+          "type": "barrier",
+          "capacity": 4,
+          "duration_ticks": 160
+        }
+      ]
+    },
+    {
+      "id": "necromancy_1",
+      "family": "necromancy",
+      "name": "Hunter Skeletal Retainer",
+      "summary": "Skeletal Retainer \u2014 Necromancy",
+      "detail": "Uses native hunter mana and cooldowns. summon.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:skeleton",
+          "count": 2,
+          "duration_ticks": 200,
+          "damage": 3,
+          "mode": "ranged"
+        }
+      ]
+    },
+    {
+      "id": "necromancy_2",
+      "family": "necromancy",
+      "name": "Hunter Grave Grasp",
+      "summary": "Grave Grasp \u2014 Necromancy",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "root",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "damage": 5
+        }
+      ]
+    },
+    {
+      "id": "soul_manipulation_1",
+      "family": "soul_manipulation",
+      "name": "Hunter Soul Tether",
+      "summary": "Soul Tether \u2014 Soul Manipulation",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "drain",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "damage": 4,
+          "lifesteal": 0.4
+        }
+      ]
+    },
+    {
+      "id": "soul_manipulation_2",
+      "family": "soul_manipulation",
+      "name": "Hunter Soul Ward",
+      "summary": "Soul Ward \u2014 Soul Manipulation",
+      "detail": "Uses native hunter mana and cooldowns. barrier, heal.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 6,
+          "duration_ticks": 160
+        },
+        {
+          "type": "heal",
+          "heal": 3
+        }
+      ]
+    },
+    {
+      "id": "cursed_energy_1",
+      "family": "cursed_energy",
+      "name": "Hunter Black Flash",
+      "summary": "Black Flash \u2014 Cursed Energy",
+      "detail": "Uses native hunter mana and cooldowns. counter.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "counter",
+          "mode": "melee_charge",
+          "damage": 12,
+          "duration_ticks": 120
+        }
+      ]
+    },
+    {
+      "id": "cursed_energy_2",
+      "family": "cursed_energy",
+      "name": "Hunter Cursed Reinforcement",
+      "summary": "Cursed Reinforcement \u2014 Cursed Energy",
+      "detail": "Uses native hunter mana and cooldowns. buff, barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "attack_damage": 0.3
+        },
+        {
+          "type": "barrier",
+          "capacity": 4,
+          "duration_ticks": 160
+        }
+      ]
+    },
+    {
+      "id": "shrine_1",
+      "family": "shrine",
+      "name": "Hunter Dismantle",
+      "summary": "Dismantle \u2014 Shrine",
+      "detail": "Uses native hunter mana and cooldowns. beam.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 9,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 10,
+          "mode": "slash"
+        }
+      ]
+    },
+    {
+      "id": "shrine_2",
+      "family": "shrine",
+      "name": "Hunter Malevolent Shrine",
+      "summary": "Malevolent Shrine \u2014 Shrine",
+      "detail": "Uses native hunter mana and cooldowns. domain.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "shrine",
+          "radius": 6,
+          "damage": 3,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8
+        }
+      ]
+    },
+    {
+      "id": "illusions_1",
+      "family": "illusions",
+      "name": "Hunter Mirror Images",
+      "summary": "Mirror Images \u2014 Illusions",
+      "detail": "Uses native hunter mana and cooldowns. decoy.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "decoy",
+          "count": 3,
+          "duration_ticks": 120
+        }
+      ]
+    },
+    {
+      "id": "illusions_2",
+      "family": "illusions",
+      "name": "Hunter False Horizon",
+      "summary": "False Horizon \u2014 Illusions",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "confuse",
+          "range": 14,
+          "duration_ticks": 70,
+          "target_limit": 4,
+          "effect": "minecraft:blindness"
+        }
+      ]
+    },
+    {
+      "id": "telepathy_1",
+      "family": "telepathy",
+      "name": "Hunter Hunter Sense",
+      "summary": "Hunter Sense \u2014 Telepathy",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "sense",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "radius": 16
+        }
+      ]
+    },
+    {
+      "id": "telepathy_2",
+      "family": "telepathy",
+      "name": "Hunter Mind Lance",
+      "summary": "Mind Lance \u2014 Telepathy",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "interrupt",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "damage": 7
+        }
+      ]
+    },
+    {
+      "id": "mind_manipulation_1",
+      "family": "mind_manipulation",
+      "name": "Hunter Discord Command",
+      "summary": "Discord Command \u2014 Mind Manipulation",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "confuse",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4
+        }
+      ]
+    },
+    {
+      "id": "mind_manipulation_2",
+      "family": "mind_manipulation",
+      "name": "Hunter Psychic Interdiction",
+      "summary": "Psychic Interdiction \u2014 Mind Manipulation",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "suppress",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "damage": 3
+        }
+      ]
+    },
+    {
+      "id": "copy_1",
+      "family": "copy",
+      "name": "Hunter Observe Technique",
+      "summary": "Observe Technique \u2014 Copy",
+      "detail": "Uses native hunter mana and cooldowns. copy.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "copy",
+          "mode": "copy",
+          "range": 16,
+          "duration_ticks": 300
+        }
+      ]
+    },
+    {
+      "id": "copy_2",
+      "family": "copy",
+      "name": "Hunter Replay Technique",
+      "summary": "Replay Technique \u2014 Copy",
+      "detail": "Uses native hunter mana and cooldowns. copy.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "copy",
+          "mode": "replay"
+        }
+      ]
+    },
+    {
+      "id": "ability_theft_1",
+      "family": "ability_theft",
+      "name": "Hunter Seize Technique",
+      "summary": "Seize Technique \u2014 Ability Theft",
+      "detail": "Uses native hunter mana and cooldowns. copy.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "copy",
+          "mode": "steal",
+          "range": 14,
+          "duration_ticks": 180
+        }
+      ]
+    },
+    {
+      "id": "ability_theft_2",
+      "family": "ability_theft",
+      "name": "Hunter Stolen Echo",
+      "summary": "Stolen Echo \u2014 Ability Theft",
+      "detail": "Uses native hunter mana and cooldowns. copy.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "copy",
+          "mode": "replay"
+        }
+      ]
+    },
+    {
+      "id": "gate_of_babylon_1",
+      "family": "gate_of_babylon",
+      "name": "Hunter Royal Treasury",
+      "summary": "Royal Treasury \u2014 Gate of Babylon",
+      "detail": "Uses native hunter mana and cooldowns. formation.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "formation",
+          "count": 6,
+          "damage": 5,
+          "speed": 1.4,
+          "lifetime": 80,
+          "charge_ticks": 16,
+          "interval_ticks": 4,
+          "mode": "portal_volley"
+        }
+      ]
+    },
+    {
+      "id": "gate_of_babylon_2",
+      "family": "gate_of_babylon",
+      "name": "Hunter Golden Bulwark",
+      "summary": "Golden Bulwark \u2014 Gate of Babylon",
+      "detail": "Uses native hunter mana and cooldowns. barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 7,
+          "duration_ticks": 160,
+          "reflection": 0.25
+        }
+      ]
+    },
+    {
+      "id": "weapon_projection_1",
+      "family": "weapon_projection",
+      "name": "Hunter Traced Blade",
+      "summary": "Traced Blade \u2014 Weapon Projection",
+      "detail": "Uses native hunter mana and cooldowns. formation.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "formation",
+          "count": 1,
+          "damage": 11,
+          "speed": 1.6,
+          "lifetime": 70,
+          "charge_ticks": 8,
+          "interval_ticks": 1
+        }
+      ]
+    },
+    {
+      "id": "weapon_projection_2",
+      "family": "weapon_projection",
+      "name": "Hunter Traced Guard",
+      "summary": "Traced Guard \u2014 Weapon Projection",
+      "detail": "Uses native hunter mana and cooldowns. barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 5,
+          "duration_ticks": 160,
+          "reflection": 0.35
+        }
+      ]
+    },
+    {
+      "id": "ten_shadows_1",
+      "family": "ten_shadows",
+      "name": "Hunter Divine Dogs",
+      "summary": "Divine Dogs \u2014 Ten Shadows",
+      "detail": "Uses native hunter mana and cooldowns. summon.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:wolf",
+          "count": 2,
+          "duration_ticks": 200,
+          "damage": 3,
+          "mode": "shadow_dogs"
+        }
+      ]
+    },
+    {
+      "id": "ten_shadows_2",
+      "family": "ten_shadows",
+      "name": "Hunter Nue",
+      "summary": "Nue \u2014 Ten Shadows",
+      "detail": "Uses native hunter mana and cooldowns. summon.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:phantom",
+          "count": 1,
+          "duration_ticks": 200,
+          "damage": 5,
+          "mode": "ranged"
+        }
+      ]
+    },
+    {
+      "id": "beast_summoning_1",
+      "family": "beast_summoning",
+      "name": "Hunter Hunting Pack",
+      "summary": "Hunting Pack \u2014 Beast Summoning",
+      "detail": "Uses native hunter mana and cooldowns. summon.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:wolf",
+          "count": 3,
+          "duration_ticks": 200,
+          "damage": 3
+        }
+      ]
+    },
+    {
+      "id": "beast_summoning_2",
+      "family": "beast_summoning",
+      "name": "Hunter Beast Bond",
+      "summary": "Beast Bond \u2014 Beast Summoning",
+      "detail": "Uses native hunter mana and cooldowns. aura, buff.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "aura",
+          "radius": 5,
+          "duration_ticks": 160,
+          "pulse_ticks": 20,
+          "heal": 2
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "attack_damage": 0.2
+        }
+      ]
+    },
+    {
+      "id": "puppet_master_1",
+      "family": "puppet_master",
+      "name": "Hunter Marionette",
+      "summary": "Marionette \u2014 Puppet Master",
+      "detail": "Uses native hunter mana and cooldowns. summon.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:armor_stand",
+          "count": 2,
+          "duration_ticks": 200,
+          "damage": 3,
+          "mode": "puppet"
+        }
+      ]
+    },
+    {
+      "id": "puppet_master_2",
+      "family": "puppet_master",
+      "name": "Hunter Binding Strings",
+      "summary": "Binding Strings \u2014 Puppet Master",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "tether",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "strength": 0.1
+        }
+      ]
+    },
+    {
+      "id": "spirit_contract_1",
+      "family": "spirit_contract",
+      "name": "Hunter Bound Guardian",
+      "summary": "Bound Guardian \u2014 Spirit Contract",
+      "detail": "Uses native hunter mana and cooldowns. summon.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:allay",
+          "count": 1,
+          "duration_ticks": 200,
+          "damage": 3,
+          "mode": "healer"
+        }
+      ]
+    },
+    {
+      "id": "spirit_contract_2",
+      "family": "spirit_contract",
+      "name": "Hunter Pact Blessing",
+      "summary": "Pact Blessing \u2014 Spirit Contract",
+      "detail": "Uses native hunter mana and cooldowns. aura, buff, barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "aura",
+          "radius": 5,
+          "duration_ticks": 160,
+          "pulse_ticks": 20,
+          "heal": 1
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "attack_damage": 0.15
+        },
+        {
+          "type": "barrier",
+          "capacity": 3,
+          "duration_ticks": 160
+        }
+      ]
+    },
+    {
+      "id": "weapon_morphing_1",
+      "family": "weapon_morphing",
+      "name": "Hunter Morphing Edge",
+      "summary": "Morphing Edge \u2014 Weapon Morphing",
+      "detail": "Uses native hunter mana and cooldowns. buff.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "attack_damage": 0.35,
+          "attack_speed": 0.15,
+          "mode": "weapon_form"
+        }
+      ]
+    },
+    {
+      "id": "weapon_morphing_2",
+      "family": "weapon_morphing",
+      "name": "Hunter Elastic Slash",
+      "summary": "Elastic Slash \u2014 Weapon Morphing",
+      "detail": "Uses native hunter mana and cooldowns. beam.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 8,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 10,
+          "mode": "slash"
+        }
+      ]
+    },
+    {
+      "id": "saiyan_1",
+      "family": "saiyan",
+      "name": "Hunter Super Saiyan",
+      "summary": "Super Saiyan \u2014 Saiyan",
+      "detail": "Uses native hunter mana and cooldowns. transformation.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "saiyan",
+          "duration_ticks": 180,
+          "movement_speed": 0.3,
+          "attack_damage": 0.5
+        }
+      ]
+    },
+    {
+      "id": "saiyan_2",
+      "family": "saiyan",
+      "name": "Hunter Meteor Rush",
+      "summary": "Meteor Rush \u2014 Saiyan",
+      "detail": "Uses native hunter mana and cooldowns. dash, area attack.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "dash",
+          "range": 7,
+          "speed": 1.4,
+          "duration_ticks": 6,
+          "damage": 8
+        },
+        {
+          "type": "area_attack",
+          "damage": 5,
+          "radius": 5,
+          "target_limit": 8
+        }
+      ]
+    },
+    {
+      "id": "phoenix_1",
+      "family": "phoenix",
+      "name": "Hunter Phoenix Mantle",
+      "summary": "Phoenix Mantle \u2014 Phoenix",
+      "detail": "Uses native hunter mana and cooldowns. transformation.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "phoenix",
+          "duration_ticks": 180,
+          "movement_speed": 0.15,
+          "attack_damage": 0.25,
+          "heal": 1,
+          "slow_falling": 1
+        }
+      ]
+    },
+    {
+      "id": "phoenix_2",
+      "family": "phoenix",
+      "name": "Hunter Rebirth Covenant",
+      "summary": "Rebirth Covenant \u2014 Phoenix",
+      "detail": "Uses native hunter mana and cooldowns. revive.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "revive",
+          "duration_ticks": 400,
+          "heal": 8
+        }
+      ]
+    },
+    {
+      "id": "dragon_1",
+      "family": "dragon",
+      "name": "Hunter Draconic Ascension",
+      "summary": "Draconic Ascension \u2014 Dragon",
+      "detail": "Uses native hunter mana and cooldowns. transformation.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "dragon",
+          "duration_ticks": 180,
+          "movement_speed": 0.15,
+          "attack_damage": 0.4,
+          "armor": 5,
+          "slow_falling": 1
+        }
+      ]
+    },
+    {
+      "id": "dragon_2",
+      "family": "dragon",
+      "name": "Hunter Dragon Breath",
+      "summary": "Dragon Breath \u2014 Dragon",
+      "detail": "Uses native hunter mana and cooldowns. beam.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 13,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 10,
+          "fire_ticks": 60
+        }
+      ]
+    },
+    {
+      "id": "devil_1",
+      "family": "devil",
+      "name": "Hunter Devil Trigger",
+      "summary": "Devil Trigger \u2014 Devil",
+      "detail": "Uses native hunter mana and cooldowns. transformation.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "devil",
+          "duration_ticks": 180,
+          "movement_speed": 0.15,
+          "attack_damage": 0.4
+        }
+      ]
+    },
+    {
+      "id": "devil_2",
+      "family": "devil",
+      "name": "Hunter Infernal Rend",
+      "summary": "Infernal Rend \u2014 Devil",
+      "detail": "Uses native hunter mana and cooldowns. area attack.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 9,
+          "radius": 5,
+          "target_limit": 8,
+          "fire_ticks": 60,
+          "lifesteal": 0.15,
+          "mode": "cone"
+        }
+      ]
+    },
+    {
+      "id": "angel_1",
+      "family": "angel",
+      "name": "Hunter Seraphic Mantle",
+      "summary": "Seraphic Mantle \u2014 Angel",
+      "detail": "Uses native hunter mana and cooldowns. transformation.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "angel",
+          "duration_ticks": 180,
+          "movement_speed": 0.15,
+          "attack_damage": 0.25,
+          "heal": 1,
+          "slow_falling": 1
+        }
+      ]
+    },
+    {
+      "id": "angel_2",
+      "family": "angel",
+      "name": "Hunter Judgment Lance",
+      "summary": "Judgment Lance \u2014 Angel",
+      "detail": "Uses native hunter mana and cooldowns. beam.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 10,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 10,
+          "undead_bonus": 0.5
+        }
+      ]
+    },
+    {
+      "id": "titan_1",
+      "family": "titan",
+      "name": "Hunter Titan Form",
+      "summary": "Titan Form \u2014 Titan",
+      "detail": "Uses native hunter mana and cooldowns. transformation.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "titan",
+          "duration_ticks": 180,
+          "movement_speed": 0.15,
+          "attack_damage": 0.6,
+          "scale": 2,
+          "armor": 6
+        }
+      ]
+    },
+    {
+      "id": "titan_2",
+      "family": "titan",
+      "name": "Hunter Titan Stomp",
+      "summary": "Titan Stomp \u2014 Titan",
+      "detail": "Uses native hunter mana and cooldowns. area attack.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 11,
+          "radius": 5,
+          "target_limit": 8,
+          "knockback": 1.2
+        }
+      ]
+    },
+    {
+      "id": "elemental_body_1",
+      "family": "elemental_body",
+      "name": "Hunter Elemental Body",
+      "summary": "Elemental Body \u2014 Elemental Body",
+      "detail": "Uses native hunter mana and cooldowns. transformation.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "elemental",
+          "duration_ticks": 180,
+          "movement_speed": 0.15,
+          "attack_damage": 0.25,
+          "resistance": 1
+        }
+      ]
+    },
+    {
+      "id": "elemental_body_2",
+      "family": "elemental_body",
+      "name": "Hunter Elemental Discharge",
+      "summary": "Elemental Discharge \u2014 Elemental Body",
+      "detail": "Uses native hunter mana and cooldowns. area attack.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 9,
+          "radius": 5,
+          "target_limit": 8,
+          "knockback": 0.5
+        }
+      ]
+    },
+    {
+      "id": "beast_transformation_1",
+      "family": "beast_transformation",
+      "name": "Hunter Primal Form",
+      "summary": "Primal Form \u2014 Beast Transformation",
+      "detail": "Uses native hunter mana and cooldowns. transformation.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "beast",
+          "duration_ticks": 180,
+          "movement_speed": 0.3,
+          "attack_damage": 0.4
+        }
+      ]
+    },
+    {
+      "id": "beast_transformation_2",
+      "family": "beast_transformation",
+      "name": "Hunter Rending Pounce",
+      "summary": "Rending Pounce \u2014 Beast Transformation",
+      "detail": "Uses native hunter mana and cooldowns. dash.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "dash",
+          "range": 7,
+          "speed": 1.4,
+          "duration_ticks": 6,
+          "damage": 10,
+          "execute_bonus": 0.25
+        }
+      ]
+    },
+    {
+      "id": "healing_1",
+      "family": "healing",
+      "name": "Hunter Restoring Touch",
+      "summary": "Restoring Touch \u2014 Healing",
+      "detail": "Uses native hunter mana and cooldowns. heal.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "heal",
+          "heal": 8
+        }
+      ]
+    },
+    {
+      "id": "healing_2",
+      "family": "healing",
+      "name": "Hunter Sanctuary",
+      "summary": "Sanctuary \u2014 Healing",
+      "detail": "Uses native hunter mana and cooldowns. aura.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "aura",
+          "radius": 5,
+          "duration_ticks": 160,
+          "pulse_ticks": 20,
+          "heal": 2,
+          "cleanse": 1
+        }
+      ]
+    },
+    {
+      "id": "barriers_1",
+      "family": "barriers",
+      "name": "Hunter Aegis Dome",
+      "summary": "Aegis Dome \u2014 Barriers",
+      "detail": "Uses native hunter mana and cooldowns. barrier.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160
+        }
+      ]
+    },
+    {
+      "id": "barriers_2",
+      "family": "barriers",
+      "name": "Hunter Bulwark Pulse",
+      "summary": "Bulwark Pulse \u2014 Barriers",
+      "detail": "Uses native hunter mana and cooldowns. area attack, barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 3,
+          "radius": 5,
+          "target_limit": 8,
+          "knockback": 1
+        },
+        {
+          "type": "barrier",
+          "capacity": 4,
+          "duration_ticks": 160
+        }
+      ]
+    },
+    {
+      "id": "reinforcement_1",
+      "family": "reinforcement",
+      "name": "Hunter Body Reinforcement",
+      "summary": "Body Reinforcement \u2014 Reinforcement",
+      "detail": "Uses native hunter mana and cooldowns. buff.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "attack_damage": 0.25,
+          "armor": 5
+        }
+      ]
+    },
+    {
+      "id": "reinforcement_2",
+      "family": "reinforcement",
+      "name": "Hunter Impact Fortification",
+      "summary": "Impact Fortification \u2014 Reinforcement",
+      "detail": "Uses native hunter mana and cooldowns. barrier, buff.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 6,
+          "duration_ticks": 160
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 160,
+          "knockback_resistance": 0.7
+        }
+      ]
+    },
+    {
+      "id": "sealing_1",
+      "family": "sealing",
+      "name": "Hunter Binding Sigil",
+      "summary": "Binding Sigil \u2014 Sealing",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "root",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4
+        }
+      ]
+    },
+    {
+      "id": "sealing_2",
+      "family": "sealing",
+      "name": "Hunter Hex Lock",
+      "summary": "Hex Lock \u2014 Sealing",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "suppress",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4,
+          "damage": 3
+        }
+      ]
+    },
+    {
+      "id": "reflection_1",
+      "family": "reflection",
+      "name": "Hunter Mirror Ward",
+      "summary": "Mirror Ward \u2014 Reflection",
+      "detail": "Uses native hunter mana and cooldowns. barrier.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 7,
+          "duration_ticks": 160,
+          "reflection": 0.8
+        }
+      ]
+    },
+    {
+      "id": "reflection_2",
+      "family": "reflection",
+      "name": "Hunter Reversal Field",
+      "summary": "Reversal Field \u2014 Reflection",
+      "detail": "Uses native hunter mana and cooldowns. automatic defense.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "reflect_projectiles",
+          "capacity": 4,
+          "duration_ticks": 140
+        }
+      ]
+    },
+    {
+      "id": "intangibility_1",
+      "family": "intangibility",
+      "name": "Hunter Phase Walk",
+      "summary": "Phase Walk \u2014 Intangibility",
+      "detail": "Uses native hunter mana and cooldowns. phase.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "phase",
+          "duration_ticks": 60
+        }
+      ]
+    },
+    {
+      "id": "intangibility_2",
+      "family": "intangibility",
+      "name": "Hunter Spectral Passage",
+      "summary": "Spectral Passage \u2014 Intangibility",
+      "detail": "Uses native hunter mana and cooldowns. teleport, barrier.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "teleport",
+          "range": 10
+        },
+        {
+          "type": "barrier",
+          "capacity": 4,
+          "duration_ticks": 160
+        }
+      ]
+    },
+    {
+      "id": "purification_1",
+      "family": "purification",
+      "name": "Hunter Purifying Light",
+      "summary": "Purifying Light \u2014 Purification",
+      "detail": "Uses native hunter mana and cooldowns. heal.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "heal",
+          "heal": 4,
+          "cleanse": 1
+        }
+      ]
+    },
+    {
+      "id": "purification_2",
+      "family": "purification",
+      "name": "Hunter Consecration",
+      "summary": "Consecration \u2014 Purification",
+      "detail": "Uses native hunter mana and cooldowns. domain.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "purify",
+          "radius": 5,
+          "damage": 4,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "undead_bonus": 0.75
+        }
+      ]
+    },
+    {
+      "id": "nullification_1",
+      "family": "nullification",
+      "name": "Hunter Disrupt",
+      "summary": "Disrupt \u2014 Nullification",
+      "detail": "Uses native hunter mana and cooldowns. control.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 100,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "suppress",
+          "range": 14,
+          "duration_ticks": 80,
+          "target_limit": 4
+        }
+      ]
+    },
+    {
+      "id": "nullification_2",
+      "family": "nullification",
+      "name": "Hunter Null Field",
+      "summary": "Null Field \u2014 Nullification",
+      "detail": "Uses native hunter mana and cooldowns. domain.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "suppress",
+          "radius": 5,
+          "damage": 0,
+          "duration_ticks": 120,
+          "pulse_ticks": 20,
+          "target_limit": 8
+        }
+      ]
+    },
+    {
+      "id": "kinetic_brace",
+      "family": "kinetic",
+      "name": "Impact Brace",
+      "summary": "Catch real impacts in a kinetic guard.",
+      "detail": "Stores energy only when an incoming hit is actually reduced.",
+      "color": "GOLD",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 240,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 4,
+          "duration_ticks": 160,
+          "mode": "kinetic_guard"
+        }
+      ]
+    },
+    {
+      "id": "arsenal_guard",
+      "family": "spirit_arsenal",
+      "name": "Hunter Arsenal Guard",
+      "summary": "A defensive spirit-weapon formation.",
+      "detail": "A temporary ward reflects a bounded portion of a real incoming hit.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 240,
+      "tier": "awakening",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 5,
+          "duration_ticks": 160,
+          "reflection": 0.25,
+          "mode": "weapon_form"
+        }
+      ]
+    },
+    {
+      "id": "sans_authority",
+      "family": "sans",
+      "name": "Hunter Sans Authority",
+      "summary": "God-class expression of Sans.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "projectile",
+          "count": 3,
+          "damage": 6,
+          "speed": 1.1,
+          "spread": 0.055,
+          "visual": "sans_bone",
+          "lifetime": 70
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "lightning_authority",
+      "family": "lightning",
+      "name": "Hunter Lightning Authority",
+      "summary": "God-class expression of Lightning.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "buff",
+          "duration_ticks": 320,
+          "movement_speed": 0.15,
+          "attack_damage": 0.2,
+          "visual": "lightning_aura"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "spirit_arsenal_authority",
+      "family": "spirit_arsenal",
+      "name": "Hunter Spirit Arsenal Authority",
+      "summary": "God-class expression of Spirit Arsenal.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 10,
+          "duration_ticks": 320,
+          "reflection": 0.25,
+          "mode": "weapon_form"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "kinetic_authority",
+      "family": "kinetic",
+      "name": "Hunter Kinetic Authority",
+      "summary": "God-class expression of Kinetic.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 320,
+          "mode": "kinetic_guard"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "crystal_authority",
+      "family": "crystal",
+      "name": "Hunter Crystal Authority",
+      "summary": "God-class expression of Crystal.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 14,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "pierce": 2
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "earth_authority",
+      "family": "earth",
+      "name": "Hunter Earth Authority",
+      "summary": "God-class expression of Earth.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 14,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "knockback": 0.5
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "fire_authority",
+      "family": "fire",
+      "name": "Hunter Fire Authority",
+      "summary": "God-class expression of Fire.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 12,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "fire_ticks": 80
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "ice_authority",
+      "family": "ice",
+      "name": "Hunter Ice Authority",
+      "summary": "God-class expression of Ice.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 10,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "effect": "minecraft:slowness",
+          "amplifier": 2,
+          "duration_ticks": 160,
+          "frost_ticks": 100
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "lava_authority",
+      "family": "lava",
+      "name": "Hunter Lava Authority",
+      "summary": "God-class expression of Lava.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 16,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "fire_ticks": 100
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "nature_authority",
+      "family": "nature",
+      "name": "Hunter Nature Authority",
+      "summary": "God-class expression of Nature.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 8,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "effect": "minecraft:slowness",
+          "amplifier": 2,
+          "duration_ticks": 160
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "water_authority",
+      "family": "water",
+      "name": "Hunter Water Authority",
+      "summary": "God-class expression of Water.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "pull",
+          "range": 14,
+          "duration_ticks": 160,
+          "target_limit": 4,
+          "strength": 0.3
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "weather_authority",
+      "family": "weather",
+      "name": "Hunter Weather Authority",
+      "summary": "God-class expression of Weather.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "storm",
+          "radius": 5,
+          "damage": 4,
+          "duration_ticks": 240,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "knockback": 0.35
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "wind_authority",
+      "family": "wind",
+      "name": "Hunter Wind Authority",
+      "summary": "God-class expression of Wind.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 10,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "knockback": 1
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "adaptation_authority",
+      "family": "adaptation",
+      "name": "Hunter Adaptation Authority",
+      "summary": "God-class expression of Adaptation.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 4,
+          "duration_ticks": 320,
+          "mode": "adaptation",
+          "chance": 0.1
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "bloodcraft_authority",
+      "family": "bloodcraft",
+      "name": "Hunter Bloodcraft Authority",
+      "summary": "God-class expression of Bloodcraft.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 16,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "lifesteal": 0.3,
+          "self_cost": 2
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "poison_authority",
+      "family": "poison",
+      "name": "Hunter Poison Authority",
+      "summary": "God-class expression of Poison.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 6,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "effect": "minecraft:poison",
+          "amplifier": 0,
+          "duration_ticks": 200
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "predator_authority",
+      "family": "predator",
+      "name": "Hunter Predator Authority",
+      "summary": "God-class expression of Predator.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "mark",
+          "range": 14,
+          "duration_ticks": 200,
+          "target_limit": 4,
+          "effect": "minecraft:glowing",
+          "execute_bonus": 0.4
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "regeneration_authority",
+      "family": "regeneration",
+      "name": "Hunter Regeneration Authority",
+      "summary": "God-class expression of Regeneration.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "aura",
+          "radius": 5,
+          "duration_ticks": 320,
+          "pulse_ticks": 20,
+          "heal": 4,
+          "cleanse": 1
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "super_speed_authority",
+      "family": "super_speed",
+      "name": "Hunter Super Speed Authority",
+      "summary": "God-class expression of Super Speed.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "dash",
+          "range": 7,
+          "speed": 1.4,
+          "duration_ticks": 12
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 320,
+          "movement_speed": 0.45
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "super_strength_authority",
+      "family": "super_strength",
+      "name": "Hunter Super Strength Authority",
+      "summary": "God-class expression of Super Strength.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "area_attack",
+          "damage": 20,
+          "radius": 5,
+          "target_limit": 8,
+          "knockback": 1.1,
+          "range": 4,
+          "mode": "cone"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "ultra_instinct_authority",
+      "family": "ultra_instinct",
+      "name": "Hunter Ultra Instinct Authority",
+      "summary": "God-class expression of Ultra Instinct.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "dodge",
+          "chance": 0.75,
+          "duration_ticks": 320,
+          "capacity": 8
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "vector_manipulation_authority",
+      "family": "vector_manipulation",
+      "name": "Hunter Vector Manipulation Authority",
+      "summary": "God-class expression of Vector Manipulation.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "reflect_projectiles",
+          "capacity": 10,
+          "duration_ticks": 280
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "absorption_authority",
+      "family": "absorption",
+      "name": "Hunter Absorption Authority",
+      "summary": "God-class expression of Absorption.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 10,
+          "duration_ticks": 320,
+          "mode": "mana_absorption"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "chakra_authority",
+      "family": "chakra",
+      "name": "Hunter Chakra Authority",
+      "summary": "God-class expression of Chakra.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "tether",
+          "range": 14,
+          "duration_ticks": 160,
+          "target_limit": 4,
+          "strength": 0.15
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "creation_authority",
+      "family": "creation",
+      "name": "Hunter Creation Authority",
+      "summary": "God-class expression of Creation.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:iron_golem",
+          "count": 1,
+          "duration_ticks": 400,
+          "damage": 10
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "darkness_authority",
+      "family": "darkness",
+      "name": "Hunter Darkness Authority",
+      "summary": "God-class expression of Darkness.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "root",
+          "range": 14,
+          "duration_ticks": 160,
+          "target_limit": 4,
+          "effect": "minecraft:weakness",
+          "amplifier": 1
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "destruction_authority",
+      "family": "destruction",
+      "name": "Hunter Destruction Authority",
+      "summary": "God-class expression of Destruction.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 30,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 20
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "divine_energy_authority",
+      "family": "divine_energy",
+      "name": "Hunter Divine Energy Authority",
+      "summary": "God-class expression of Divine Energy.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 20,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 20,
+          "undead_bonus": 0.5
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "ki_authority",
+      "family": "ki",
+      "name": "Hunter Ki Authority",
+      "summary": "God-class expression of Ki.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "projectile",
+          "count": 3,
+          "spread": 0.07,
+          "damage": 8,
+          "speed": 1.25,
+          "lifetime": 70
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "light_authority",
+      "family": "light",
+      "name": "Hunter Light Authority",
+      "summary": "God-class expression of Light.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "projectile",
+          "damage": 14,
+          "count": 1,
+          "speed": 1.1,
+          "lifetime": 70,
+          "effect": "minecraft:glowing",
+          "duration_ticks": 200
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "nen_authority",
+      "family": "nen",
+      "name": "Hunter Nen Authority",
+      "summary": "God-class expression of Nen.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 320
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 320,
+          "attack_damage": 0.2
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "plasma_authority",
+      "family": "plasma",
+      "name": "Hunter Plasma Authority",
+      "summary": "God-class expression of Plasma.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 26,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 20
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "dimensional_manipulation_authority",
+      "family": "dimensional_manipulation",
+      "name": "Hunter Dimensional Manipulation Authority",
+      "summary": "God-class expression of Dimensional Manipulation.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 18,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 20,
+          "mode": "crosscut"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "gravity_authority",
+      "family": "gravity",
+      "name": "Hunter Gravity Authority",
+      "summary": "God-class expression of Gravity.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "pull",
+          "radius": 5,
+          "damage": 4,
+          "duration_ticks": 240,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "strength": 0.2
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "limitless_authority",
+      "family": "limitless",
+      "name": "Hunter Limitless Authority",
+      "summary": "God-class expression of Limitless.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "infinity",
+          "capacity": 10,
+          "duration_ticks": 240
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "magnetism_authority",
+      "family": "magnetism",
+      "name": "Hunter Magnetism Authority",
+      "summary": "God-class expression of Magnetism.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "metal_pull",
+          "range": 14,
+          "duration_ticks": 160,
+          "target_limit": 4,
+          "strength": 0.35
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "portals_authority",
+      "family": "portals",
+      "name": "Hunter Portals Authority",
+      "summary": "God-class expression of Portals.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "portal",
+          "range": 12,
+          "duration_ticks": 280
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "probability_authority",
+      "family": "probability",
+      "name": "Hunter Probability Authority",
+      "summary": "God-class expression of Probability.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "automatic_defense",
+          "mode": "chance",
+          "chance": 0.6,
+          "capacity": 16,
+          "duration_ticks": 320
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "reality_authority",
+      "family": "reality",
+      "name": "Hunter Reality Authority",
+      "summary": "God-class expression of Reality.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "suppress",
+          "radius": 5,
+          "damage": 4,
+          "duration_ticks": 240,
+          "pulse_ticks": 20,
+          "target_limit": 8,
+          "strength": 0.1
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "telekinesis_authority",
+      "family": "telekinesis",
+      "name": "Hunter Telekinesis Authority",
+      "summary": "God-class expression of Telekinesis.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "lift",
+          "range": 14,
+          "duration_ticks": 160,
+          "target_limit": 4,
+          "strength": 0.12
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "teleportation_authority",
+      "family": "teleportation",
+      "name": "Hunter Teleportation Authority",
+      "summary": "God-class expression of Teleportation.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "blink_strike",
+          "range": 14,
+          "duration_ticks": 160,
+          "target_limit": 4,
+          "damage": 14
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "time_authority",
+      "family": "time",
+      "name": "Hunter Time Authority",
+      "summary": "God-class expression of Time.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "stasis",
+          "radius": 5,
+          "damage": 0,
+          "duration_ticks": 160,
+          "pulse_ticks": 20,
+          "target_limit": 6
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "ability_theft_authority",
+      "family": "ability_theft",
+      "name": "Hunter Ability Theft Authority",
+      "summary": "God-class expression of Ability Theft.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "copy",
+          "mode": "steal",
+          "range": 14,
+          "duration_ticks": 360
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "copy_authority",
+      "family": "copy",
+      "name": "Hunter Copy Authority",
+      "summary": "God-class expression of Copy.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "copy",
+          "mode": "copy",
+          "range": 16,
+          "duration_ticks": 400
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "cursed_energy_authority",
+      "family": "cursed_energy",
+      "name": "Hunter Cursed Energy Authority",
+      "summary": "God-class expression of Cursed Energy.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "counter",
+          "mode": "melee_charge",
+          "damage": 24,
+          "duration_ticks": 240
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "illusions_authority",
+      "family": "illusions",
+      "name": "Hunter Illusions Authority",
+      "summary": "God-class expression of Illusions.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "decoy",
+          "count": 3,
+          "duration_ticks": 240
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "mind_manipulation_authority",
+      "family": "mind_manipulation",
+      "name": "Hunter Mind Manipulation Authority",
+      "summary": "God-class expression of Mind Manipulation.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "confuse",
+          "range": 14,
+          "duration_ticks": 160,
+          "target_limit": 4
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "necromancy_authority",
+      "family": "necromancy",
+      "name": "Hunter Necromancy Authority",
+      "summary": "God-class expression of Necromancy.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:skeleton",
+          "count": 2,
+          "duration_ticks": 400,
+          "damage": 6,
+          "mode": "ranged"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "shrine_authority",
+      "family": "shrine",
+      "name": "Hunter Shrine Authority",
+      "summary": "God-class expression of Shrine.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "beam",
+          "damage": 18,
+          "range": 20,
+          "charge_ticks": 16,
+          "duration_ticks": 20,
+          "mode": "slash"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "soul_manipulation_authority",
+      "family": "soul_manipulation",
+      "name": "Hunter Soul Manipulation Authority",
+      "summary": "God-class expression of Soul Manipulation.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "drain",
+          "range": 14,
+          "duration_ticks": 160,
+          "target_limit": 4,
+          "damage": 8,
+          "lifesteal": 0.4
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "telepathy_authority",
+      "family": "telepathy",
+      "name": "Hunter Telepathy Authority",
+      "summary": "God-class expression of Telepathy.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "sense",
+          "range": 14,
+          "duration_ticks": 160,
+          "target_limit": 4,
+          "radius": 16
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "beast_summoning_authority",
+      "family": "beast_summoning",
+      "name": "Hunter Beast Summoning Authority",
+      "summary": "God-class expression of Beast Summoning.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:wolf",
+          "count": 3,
+          "duration_ticks": 400,
+          "damage": 6
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "gate_of_babylon_authority",
+      "family": "gate_of_babylon",
+      "name": "Hunter Gate of Babylon Authority",
+      "summary": "God-class expression of Gate of Babylon.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "formation",
+          "count": 6,
+          "damage": 10,
+          "speed": 1.4,
+          "lifetime": 80,
+          "charge_ticks": 16,
+          "interval_ticks": 4,
+          "mode": "portal_volley"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "puppet_master_authority",
+      "family": "puppet_master",
+      "name": "Hunter Puppet Master Authority",
+      "summary": "God-class expression of Puppet Master.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:armor_stand",
+          "count": 2,
+          "duration_ticks": 400,
+          "damage": 6,
+          "mode": "puppet"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "spirit_contract_authority",
+      "family": "spirit_contract",
+      "name": "Hunter Spirit Contract Authority",
+      "summary": "God-class expression of Spirit Contract.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:allay",
+          "count": 1,
+          "duration_ticks": 400,
+          "damage": 6,
+          "mode": "healer"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "ten_shadows_authority",
+      "family": "ten_shadows",
+      "name": "Hunter Ten Shadows Authority",
+      "summary": "God-class expression of Ten Shadows.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "summon",
+          "entity": "minecraft:wolf",
+          "count": 2,
+          "duration_ticks": 400,
+          "damage": 6,
+          "mode": "shadow_dogs"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "weapon_morphing_authority",
+      "family": "weapon_morphing",
+      "name": "Hunter Weapon Morphing Authority",
+      "summary": "God-class expression of Weapon Morphing.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "buff",
+          "duration_ticks": 320,
+          "attack_damage": 0.35,
+          "attack_speed": 0.15,
+          "mode": "weapon_form"
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "weapon_projection_authority",
+      "family": "weapon_projection",
+      "name": "Hunter Weapon Projection Authority",
+      "summary": "God-class expression of Weapon Projection.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "formation",
+          "count": 1,
+          "damage": 22,
+          "speed": 1.6,
+          "lifetime": 70,
+          "charge_ticks": 8,
+          "interval_ticks": 1
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "angel_authority",
+      "family": "angel",
+      "name": "Hunter Angel Authority",
+      "summary": "God-class expression of Angel.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "angel",
+          "duration_ticks": 360,
+          "movement_speed": 0.15,
+          "attack_damage": 0.25,
+          "heal": 2,
+          "slow_falling": 1
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "beast_transformation_authority",
+      "family": "beast_transformation",
+      "name": "Hunter Beast Transformation Authority",
+      "summary": "God-class expression of Beast Transformation.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "beast",
+          "duration_ticks": 360,
+          "movement_speed": 0.3,
+          "attack_damage": 0.4
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "devil_authority",
+      "family": "devil",
+      "name": "Hunter Devil Authority",
+      "summary": "God-class expression of Devil.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "devil",
+          "duration_ticks": 360,
+          "movement_speed": 0.15,
+          "attack_damage": 0.4
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "dragon_authority",
+      "family": "dragon",
+      "name": "Hunter Dragon Authority",
+      "summary": "God-class expression of Dragon.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "dragon",
+          "duration_ticks": 360,
+          "movement_speed": 0.15,
+          "attack_damage": 0.4,
+          "armor": 5,
+          "slow_falling": 1
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "elemental_body_authority",
+      "family": "elemental_body",
+      "name": "Hunter Elemental Body Authority",
+      "summary": "God-class expression of Elemental Body.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "elemental",
+          "duration_ticks": 360,
+          "movement_speed": 0.15,
+          "attack_damage": 0.25,
+          "resistance": 1
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "phoenix_authority",
+      "family": "phoenix",
+      "name": "Hunter Phoenix Authority",
+      "summary": "God-class expression of Phoenix.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "phoenix",
+          "duration_ticks": 360,
+          "movement_speed": 0.15,
+          "attack_damage": 0.25,
+          "heal": 2,
+          "slow_falling": 1
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "saiyan_authority",
+      "family": "saiyan",
+      "name": "Hunter Saiyan Authority",
+      "summary": "God-class expression of Saiyan.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "saiyan",
+          "duration_ticks": 360,
+          "movement_speed": 0.3,
+          "attack_damage": 0.5
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "titan_authority",
+      "family": "titan",
+      "name": "Hunter Titan Authority",
+      "summary": "God-class expression of Titan.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "transformation",
+          "mode": "titan",
+          "duration_ticks": 360,
+          "movement_speed": 0.15,
+          "attack_damage": 0.6,
+          "scale": 2,
+          "armor": 6
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "barriers_authority",
+      "family": "barriers",
+      "name": "Hunter Barriers Authority",
+      "summary": "God-class expression of Barriers.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 16,
+          "duration_ticks": 320
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "healing_authority",
+      "family": "healing",
+      "name": "Hunter Healing Authority",
+      "summary": "God-class expression of Healing.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "heal",
+          "heal": 8
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "intangibility_authority",
+      "family": "intangibility",
+      "name": "Hunter Intangibility Authority",
+      "summary": "God-class expression of Intangibility.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "phase",
+          "duration_ticks": 120
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "nullification_authority",
+      "family": "nullification",
+      "name": "Hunter Nullification Authority",
+      "summary": "God-class expression of Nullification.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "suppress",
+          "range": 14,
+          "duration_ticks": 160,
+          "target_limit": 4
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "purification_authority",
+      "family": "purification",
+      "name": "Hunter Purification Authority",
+      "summary": "God-class expression of Purification.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "heal",
+          "heal": 8,
+          "cleanse": 1
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "reflection_authority",
+      "family": "reflection",
+      "name": "Hunter Reflection Authority",
+      "summary": "God-class expression of Reflection.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 14,
+          "duration_ticks": 320,
+          "reflection": 0.8
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "reinforcement_authority",
+      "family": "reinforcement",
+      "name": "Hunter Reinforcement Authority",
+      "summary": "God-class expression of Reinforcement.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "buff",
+          "duration_ticks": 320,
+          "attack_damage": 0.25,
+          "armor": 5
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
+    },
+    {
+      "id": "sealing_authority",
+      "family": "sealing",
+      "name": "Hunter Sealing Authority",
+      "summary": "God-class expression of Sealing.",
+      "detail": "Player-only evolution earned through native System progression; no separate XP or mana pool.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "authority",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "root",
+          "range": 14,
+          "duration_ticks": 160,
+          "target_limit": 4
+        },
+        {
+          "type": "barrier",
+          "capacity": 8,
+          "duration_ticks": 160,
+          "mode": "authority"
+        }
+      ]
     }
   ]
 }

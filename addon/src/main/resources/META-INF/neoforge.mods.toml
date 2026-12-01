@@ -3,6 +3,9 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 issueTrackerURL="https://github.com/anjo7778/Hunters-and-Gates/issues"
 
+[[mixins]]
+config="huntersgates.mixins.json"
+
 [[mods]]
 modId="huntersgates"
 version="${version}"

@@ -1,0 +1,261 @@
+package com.huntersandgates.test;
+
+import com.google.gson.*;
+import com.huntersandgates.platform.*;
+import com.huntersandgates.integration.NativeHunterAccess;
+import com.huntersandgates.power.PowerCombat;
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.gametest.*;
+import net.solocraft.api.AbilityCooldowns;
+import net.solocraft.entity.HunterEntity;
+
+@GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
+public final class FamilySafetyGameTests {
+    private static PowerCatalog.Step spec(PowerCatalog.Operator type,Object... pairs){
+        Map<String,JsonElement> values=new HashMap<>();for(int i=0;i<pairs.length;i+=2)values.put((String)pairs[i],pairs[i+1] instanceof Number n?new JsonPrimitive(n):new JsonPrimitive(pairs[i+1].toString()));return new PowerCatalog.Step(type,Map.copyOf(values));
+    }
+    /** Complete cleanup also runs after a failed assertion or an asynchronous timeout. */
+    private static void afterTest(GameTestHelper helper,Runnable cleanup) {
+        helper.testInfo.addListener(new GameTestListener() {
+            private boolean closed;
+            private void close(){if(!closed){closed=true;cleanup.run();}}
+            @Override public void testStructureLoaded(GameTestInfo test) {}
+            @Override public void testPassed(GameTestInfo test,GameTestRunner runner){close();}
+            @Override public void testFailed(GameTestInfo test,GameTestRunner runner){close();}
+            @Override public void testAddedForRerun(GameTestInfo oldTest,GameTestInfo newTest,GameTestRunner runner){close();}
+        });
+    }
+    private static HunterEntity npcActor(GameTestHelper h) {
+        var type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation.parse("sololeveling:hunter"));
+        var actor=(HunterEntity)type.create(h.getLevel());
+        afterTest(h,()->{PowerCombat.clear(actor);actor.discard();});
+        var pos=h.absolutePos(new BlockPos(3,2,2));
+        actor.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
+        actor.setNoAi(true);actor.setNoGravity(true);
+        actor.getPersistentData().putString("huntersgates_family_v1","vector_manipulation");
+        NpcPowerProfiles.ensure(actor);h.getLevel().addFreshEntity(actor);
+        actor.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20);actor.setHealth(20);
+        return actor;
+    }
+    // Synthetic durations/limits belong to the trusted server-side player helper
+    // API. Separate tests below verify that NPCs cannot use that generic path.
+    private static TestHunters helperActor(GameTestHelper h) {
+        var fixture=TestHunters.awakened(h);
+        var actor=fixture.player;
+        afterTest(h,()->{try{PowerCombat.clear(actor);}finally{fixture.close();}});
+        var pos=h.absolutePos(new BlockPos(3,2,2));
+        actor.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
+        actor.setNoGravity(true);h.getLevel().addNewPlayer(actor);
+        // Expire vanilla's actual spawn grace; never grant creative/invulnerable abilities.
+        for(int i=0;i<61;i++)actor.tick();
+        com.huntersandgates.power.PowerProfiles.assignForTest(actor,com.huntersandgates.power.PowerFamily.fromId("vector_manipulation").orElseThrow());
+        actor.removeAllEffects();actor.setAbsorptionAmount(0);actor.clearFire();
+        actor.getAttribute(Attributes.MAX_HEALTH).setBaseValue(20);actor.setHealth(20);
+        actor.invulnerableTime=0;actor.setDeltaMovement(Vec3.ZERO);
+        actor.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
+        return fixture;
+    }
+    private static net.minecraft.world.entity.monster.Husk controlTarget(GameTestHelper h,BlockPos pos) {
+        var target=h.spawnWithNoFreeWill(EntityType.HUSK,pos);
+        target.setNoGravity(true);target.setNoAi(false);
+        // Preserve a real NoAI=false baseline without unrelated attacks or wandering
+        // obscuring restoration of the target's movement/AI state.
+        target.goalSelector.removeAllGoals(goal->true);
+        target.targetSelector.removeAllGoals(goal->true);
+        afterTest(h,target::discard);
+        return target;
+    }
+    @GameTest(template="empty",timeoutTicks=50)
+    public static void bindingAndStasisRestoreRealMovementAndAi(GameTestHelper h) {
+        var fixture=helperActor(h);var owner=fixture.player;
+        var target=controlTarget(h,new BlockPos(3,2,5));
+        double base=target.getAttributeValue(Attributes.MOVEMENT_SPEED);
+        h.assertTrue(base>0&&NativeHunterAccess.isValidTarget(owner,target),"Fixture has native-valid movable target");
+        PowerOperations.applyControl(owner,target,"root",10);
+        h.assertTrue(target.getAttributeValue(Attributes.MOVEMENT_SPEED)==0,"Root binds the actual movement attribute");
+        h.runAfterDelay(12,()->{
+            h.assertTrue(target.getAttributeValue(Attributes.MOVEMENT_SPEED)==base,"Expired root restores native movement");
+            PowerOperations.applyControl(owner,target,"stasis",10);
+            h.assertTrue(target.isNoAi(),"Stasis suspends native AI");
+        });
+        h.runAfterDelay(25,()->{
+            h.assertTrue(!target.isNoAi()&&target.getAttributeValue(Attributes.MOVEMENT_SPEED)==base,
+                    "Expired stasis restores both original AI and movement");
+            h.succeed();
+        });
+    }
+    @GameTest(template="empty")
+    public static void savedStasisCannotLeavePermanentNoAi(GameTestHelper h) {
+        var fixture=helperActor(h);var owner=fixture.player;
+        var target=controlTarget(h,new BlockPos(3,2,5));
+        PowerOperations.applyControl(owner,target,"stasis",100);
+        var loaded=EntityType.HUSK.create(h.getLevel());afterTest(h,loaded::discard);
+        loaded.load(target.saveWithoutId(new CompoundTag()));
+        h.assertTrue(loaded.isNoAi(),"Fixture retains the actual saved NoAI state");
+        PowerOperations.joined(new EntityJoinLevelEvent(loaded,h.getLevel(),true));
+        h.assertTrue(!loaded.isNoAi(),"Disk load recovers original AI before joining");
+        PowerRuntime.clear(owner);
+        h.assertTrue(!target.isNoAi(),"Explicit cleanup also restores the original live target");
+        h.succeed();
+    }
+    @GameTest(template="empty",timeoutTicks=70)
+    public static void temporalFieldBindsMultipleTargetsAndRestoresThem(GameTestHelper h) {
+        var fixture=helperActor(h);var owner=fixture.player;
+        var a=controlTarget(h,new BlockPos(3,2,4));var b=controlTarget(h,new BlockPos(4,2,4));
+        h.assertTrue(PowerRuntime.activate(owner,"temporal_field",spec(PowerCatalog.Operator.DOMAIN,
+                "mode","stasis","radius",6,"damage",0,"pulse_ticks",10,"duration_ticks",20,"target_limit",2)),
+                "Temporal field must actually allocate");
+        h.runAfterDelay(12,()->h.assertTrue(a.isNoAi()&&b.isNoAi()
+                &&a.getAttributeValue(Attributes.MOVEMENT_SPEED)==0&&b.getAttributeValue(Attributes.MOVEMENT_SPEED)==0,
+                "The real field freezes multiple native targets"));
+        h.runAfterDelay(45,()->{
+            h.assertTrue(!a.isNoAi()&&!b.isNoAi()&&a.getAttributeValue(Attributes.MOVEMENT_SPEED)>0
+                    &&b.getAttributeValue(Attributes.MOVEMENT_SPEED)>0,"Expired field restores both native targets");
+            h.succeed();
+        });
+    }
+    @GameTest(template="empty",timeoutTicks=30)
+    public static void reversalReflectsAnActualHostileArrow(GameTestHelper h) {
+        var fixture=helperActor(h);var owner=fixture.player;
+        var enemy=controlTarget(h,new BlockPos(3,2,6));
+        h.assertTrue(PowerOperations.reactive(owner,"arrow_reversal",spec(PowerCatalog.Operator.AUTOMATIC_DEFENSE,
+                "mode","reflect_projectiles","duration_ticks",20)),"Reversal allocates its live reaction");
+        Arrow arrow=EntityType.ARROW.create(h.getLevel());afterTest(h,arrow::discard);
+        arrow.setOwner(enemy);arrow.setNoGravity(true);arrow.setPos(owner.getEyePosition().add(0,0,2.8));
+        arrow.setDeltaMovement(0,0,-.3);h.getLevel().addFreshEntity(arrow);
+        h.runAfterDelay(5,()->{
+            h.assertTrue(arrow.getOwner()==owner&&arrow.getDeltaMovement().z>0,"Real arrow owner and velocity must reverse");
+            h.succeed();
+        });
+    }
+    @GameTest(template="empty")
+    public static void infinityStopsProjectileDamageButAllowsMelee(GameTestHelper h) {
+        var fixture=helperActor(h);var owner=fixture.player;
+        var enemy=controlTarget(h,new BlockPos(3,2,6));
+        Arrow arrow=EntityType.ARROW.create(h.getLevel());afterTest(h,arrow::discard);arrow.setOwner(enemy);
+        float health=owner.getHealth();
+        h.assertTrue(owner.hurt(owner.damageSources().arrow(arrow,enemy),8)&&owner.getHealth()<health,
+                "The real survival player takes an unprotected projectile hit after native spawn grace");
+        owner.setHealth(health);owner.invulnerableTime=0;owner.setDeltaMovement(Vec3.ZERO);
+        h.assertTrue(PowerOperations.reactive(owner,"infinity",spec(PowerCatalog.Operator.AUTOMATIC_DEFENSE,
+                "mode","infinity","duration_ticks",20)),"Infinity allocates its live reaction");
+        owner.hurt(owner.damageSources().arrow(arrow,enemy),8);
+        h.assertTrue(owner.getHealth()==health,"Infinity cancels the same real projectile damage event");
+        owner.invulnerableTime=0;owner.hurt(owner.damageSources().mobAttack(enemy),8);
+        h.assertTrue(owner.getHealth()<health,"Infinity still permits actual melee damage");
+        h.succeed();
+    }
+    @GameTest(template="empty")
+    public static void phoenixRebirthIsSingleUse(GameTestHelper h) {
+        var fixture=helperActor(h);var owner=fixture.player;
+        h.assertTrue(PowerOperations.execute(owner,"rebirth",spec(PowerCatalog.Operator.REVIVE,
+                "duration_ticks",100,"heal",8)),"Rebirth allocates its single-use covenant");
+        owner.hurt(owner.damageSources().genericKill(),10000);
+        h.assertTrue(owner.isAlive()&&owner.getHealth()==8,"First real lethal hit triggers rebirth");
+        owner.invulnerableTime=0;owner.hurt(owner.damageSources().genericKill(),10000);
+        h.assertTrue(!owner.isAlive(),"The same covenant cannot repeatedly resurrect");
+        h.succeed();
+    }
+    @GameTest(template="empty",timeoutTicks=40)
+    public static void phaseExpiryEscapesWallAndRestoresCollision(GameTestHelper h) {
+        h.setBlock(new BlockPos(3,1,2),Blocks.STONE);
+        var fixture=helperActor(h);var owner=fixture.player;Vec3 safe=owner.position();
+        owner.setNoGravity(false);
+        h.setBlock(new BlockPos(4,2,2),Blocks.STONE);h.setBlock(new BlockPos(4,3,2),Blocks.STONE);
+        h.assertTrue(!owner.noPhysics&&PowerTargets.standable(owner,safe),"Fixture starts collidable on actual support");
+        h.assertTrue(PowerOperations.execute(owner,"phase",spec(PowerCatalog.Operator.PHASE,"duration_ticks",10))
+                &&owner.noPhysics&&owner.isNoGravity(),"Phase temporarily changes collision and gravity");
+        owner.move(MoverType.SELF,new Vec3(1,0,0));
+        h.assertTrue(owner.position().distanceToSqr(safe.add(1,0,0))<.01,
+                "The real phased player moves through the solid wall");
+        h.runAfterDelay(15,()->{
+            h.assertTrue(!owner.noPhysics&&!owner.isNoGravity()&&owner.position().distanceToSqr(safe)<.01,
+                    "Expiry restores collision/gravity and returns from solid blocks to the last safe position");
+            h.succeed();
+        });
+    }
+    @GameTest(template="empty")
+    public static void sharedEffectBudgetRejectsPortalBeforeMoving(GameTestHelper h) {
+        var fixture=helperActor(h);var owner=fixture.player;
+        for(int i=0;i<3;i++)h.assertTrue(PowerRuntime.activate(owner,"ward_"+i,
+                spec(PowerCatalog.Operator.BARRIER,"duration_ticks",100)),"Ward fits shared budget");
+        h.assertTrue(PowerOperations.reactive(owner,"reactive",spec(PowerCatalog.Operator.AUTOMATIC_DEFENSE,
+                "mode","chance","duration_ticks",100)),"Fourth state fits");
+        Vec3 start=owner.position();
+        h.assertTrue(!PowerOperations.execute(owner,"portal_over_budget",spec(PowerCatalog.Operator.PORTAL,
+                "range",5,"duration_ticks",100))&&start.equals(owner.position()),"Rejected portal cannot move the actor for free");
+        PowerRuntime.clear(owner);
+        h.assertTrue(PowerRuntime.activeCount(owner)+PowerOperations.activeCount(owner)==0,"Cleanup clears both state stores");
+        h.succeed();
+    }
+    @GameTest(template="empty")
+    public static void npcOperationHelpersRejectFabricatedForeignAndAuthoritySteps(GameTestHelper h) {
+        var actor=npcActor(h);var target=controlTarget(h,new BlockPos(3,2,5));actor.setTarget(target);
+        h.assertTrue(NativeHunterAccess.isValidTarget(actor,target),"Rejection fixture has an actual native-valid target");
+        var ability=PowerCatalog.get().abilities().get("vector_manipulation_1");var original=ability.steps().getFirst();
+        var clone=new PowerCatalog.Step(original.type(),original.parameters());
+        var foreign=PowerCatalog.get().abilities().get("limitless_1");
+        var authority=PowerCatalog.get().abilities().get("vector_manipulation_authority");
+        actor.setHealth(4);float health=actor.getHealth(),targetHealth=target.getHealth();
+        Vec3 position=actor.position();double speed=target.getAttributeValue(Attributes.MOVEMENT_SPEED);
+        h.assertTrue(clone.equals(original)&&clone!=original,"Fixture uses an equal-valued fabricated definition");
+        h.assertTrue(!PowerOperations.reactive(actor,ability.id(),clone),"A copied step is not the canonical owned definition");
+        h.assertTrue(!PowerOperations.reactive(actor,"fabricated_reversal",original),"An arbitrary ID cannot authorize a real step");
+        h.assertTrue(!PowerOperations.reactive(actor,"vector_manipulation_2",original),"A same-family sibling cannot authorize another step");
+        h.assertTrue(!PowerOperations.reactive(actor,foreign.id(),foreign.steps().getFirst()),"A canonical foreign-family reaction is denied");
+        h.assertTrue(!PowerOperations.reactive(actor,authority.id(),authority.steps().getFirst()),"NPC helpers cannot activate player-only Authority");
+        h.assertTrue(!PowerRuntime.activate(actor,authority.id(),authority.steps().get(1)),"Authority's secondary operation cannot bypass admission");
+        h.assertTrue(!PowerOperations.execute(actor,ability.id(),spec(PowerCatalog.Operator.HEAL,"heal",8)),
+                "An owned ability ID cannot authorize an invented heal operation");
+        var phase=PowerCatalog.get().abilities().get("intangibility_1");
+        h.assertTrue(!PowerOperations.execute(actor,phase.id(),phase.steps().getFirst()),"Foreign collision-changing operations are denied");
+        var control=PowerCatalog.get().abilities().get("teleportation_1").steps().getFirst();
+        h.assertTrue(!PowerOperations.control(actor,control),"The ID-free helper still rejects a foreign canonical control");
+        h.assertTrue(!PowerOperations.control(actor,spec(PowerCatalog.Operator.CONTROL,"mode","stasis","duration_ticks",100)),
+                "The ID-free helper rejects an invented stasis definition");
+        PowerOperations.applyControl(actor,target,"stasis",100);
+        h.assertTrue(PowerOperations.activeCount(actor)==0&&PowerRuntime.activeCount(actor)==0
+                        &&actor.getHealth()==health&&target.getHealth()==targetHealth&&actor.position().equals(position)
+                        &&!actor.noPhysics&&!target.isNoAi()&&target.getAttributeValue(Attributes.MOVEMENT_SPEED)==speed,
+                "Rejected helpers allocate no state and change neither health, movement, collision nor target AI");
+        h.assertTrue(PowerOperations.reactive(actor,ability.id(),original)&&PowerOperations.activeCount(actor)==1,
+                "The same eligible NPC can use its genuine admitted catalog reaction");
+        PowerRuntime.clear(actor);
+        h.assertTrue(PowerOperations.activeCount(actor)==0,"Unified cleanup removes the admitted native reaction");
+        h.succeed();
+    }
+    @GameTest(template="empty",timeoutTicks=100) public static void nativeNpcAutonomouslyCastsWithoutPlayerMana(GameTestHelper h){
+        var type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation.parse("sololeveling:hunter"));var hunter=(HunterEntity)type.create(h.getLevel());
+        afterTest(h,()->{PowerCombat.clear(hunter);hunter.discard();});
+        var pos=h.absolutePos(new BlockPos(3,2,2));hunter.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);hunter.setNoGravity(true);hunter.getPersistentData().putString("huntersgates_family_v1","fire");hunter.getPersistentData().putDouble("int",10);h.getLevel().addFreshEntity(hunter);
+        var enemy=h.spawnWithNoFreeWill(EntityType.HUSK,new BlockPos(3,2,6));enemy.setNoGravity(true);enemy.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500);enemy.setHealth(500);hunter.setTarget(enemy);
+        h.runAfterDelay(50,()->{h.assertTrue(AbilityCooldowns.isOnCooldown(hunter,"huntersgates","fire_1")&&enemy.getHealth()<500,"Native target AI must drive an actual family cast with native cooldowns");PowerRuntime.clear(hunter);hunter.discard();h.succeed();});
+    }
+    @GameTest(template="empty",timeoutTicks=100) public static void injuredNativeNpcRecoversWithoutAnEnemy(GameTestHelper h){
+        var hunter=(HunterEntity)npcActor(h);hunter.getPersistentData().putString("huntersgates_family_v1","healing");hunter.setNoAi(false);hunter.setTarget(null);hunter.setHealth(4);
+        h.runAfterDelay(45,()->{h.assertTrue(AbilityCooldowns.isOnCooldown(hunter,"huntersgates","healing_1")&&hunter.getHealth()>4,"Injured support hunter must use its real healing kit outside combat");PowerRuntime.clear(hunter);hunter.discard();h.succeed();});
+    }
+    @GameTest(template="empty") public static void defeatedSummonCannotFarmNativeProgression(GameTestHelper h){
+        try(var fixture=TestHunters.awakened(h)){
+            com.huntersandgates.power.PowerProfiles.assignForTest(fixture.player,com.huntersandgates.power.PowerFamily.SANS);
+            afterTest(h,()->PowerCombat.clear(fixture.player));
+            fixture.state().Player=true;double xp=fixture.state().Xp,level=fixture.state().Level;int vanillaXp=fixture.player.totalExperience;
+            var pos=h.absolutePos(new BlockPos(3,2,2));fixture.player.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
+            h.assertTrue(PowerRuntime.activate(fixture.player,"reward_safe_summon",spec(PowerCatalog.Operator.SUMMON,"entity","minecraft:skeleton","count",1,"duration_ticks",100)),"Actual native skeleton summon created");
+            var summoned=h.getLevel().getEntitiesOfClass(LivingEntity.class,fixture.player.getBoundingBox().inflate(10),e->e.getPersistentData().getBoolean("huntersgates_temporary_summon")).getFirst();
+            summoned.hurt(fixture.player.damageSources().playerAttack(fixture.player),10000);
+            h.assertTrue(summoned.isRemoved()&&fixture.state().Xp==xp&&fixture.state().Level==level&&fixture.player.totalExperience==vanillaXp,"A defeated temporary construct must disappear without native XP or level rewards");
+            var real=h.spawnWithNoFreeWill(EntityType.SKELETON,new BlockPos(3,2,5));real.hurt(fixture.player.damageSources().playerAttack(fixture.player),10000);
+            h.assertTrue(real.isDeadOrDying()&&!real.isRemoved(),"Ordinary native mobs must retain their normal death pipeline");PowerRuntime.clear(fixture.player);
+        }h.succeed();
+    }
+}

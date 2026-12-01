@@ -15,24 +15,42 @@ final class PowerSelectionTest {
     private static final PlayerStart RANDOM = new PlayerStart(StartMode.RANDOM, Rarity.COMMON, "");
     private static final PowerHolder PLAYER = PowerHolder.player(new UUID(17, 29));
 
-    @Test void defaultsProtectRestrictedFamiliesAndCannotEnablePlannedKits() {
+    @Test void defaultsProtectRestrictedFamiliesAndPreserveTheAutomaticPool() {
         var policy = PowerPolicy.defaults();
         var catalog = PowerCatalog.get();
         assertEquals(74, policy.families().size());
-        assertEquals(4, catalog.enabledFamilies().size());
+        assertEquals(74, catalog.enabledFamilies().size());
+        assertEquals(4, catalog.awakeningFamilies().size());
         assertEquals(Availability.PLAYER_EXCLUSIVE, policy.family("sans").availability());
         assertEquals(0, policy.family("sans").npcWeight());
         assertTrue(PowerSelection.baseEligible(policy, catalog, "sans", false));
         assertFalse(PowerSelection.baseEligible(policy, catalog, "sans", true));
+        var chances = PowerSelection.probabilities(policy, catalog, false, id -> true);
+        assertEquals(java.util.Set.of("sans", "lightning", "spirit_arsenal", "kinetic"), chances.keySet());
         for (var family : catalog.families().values()) {
-            if (!family.enabled()) {
-                var rules = new LinkedHashMap<>(policy.families());
-                rules.put(family.id(), new FamilyRule(Availability.SHARED, Rarity.COMMON, 1, 1, true, false, null));
-                var customized = copy(policy, rules, policy.playerPools(), RANDOM);
-                assertFalse(PowerSelection.baseEligible(customized, catalog, family.id(), false));
-                assertFalse(PowerSelection.baseEligible(customized, catalog, family.id(), true));
+            if (!family.automaticAwakening()) {
+                assertEquals(0, policy.family(family.id()).playerWeight());
+                assertEquals(0, policy.family(family.id()).npcWeight());
             }
         }
+        var fire = new PlayerStart(StartMode.FAMILY, Rarity.COMMON, "fire");
+        assertEquals("fire", PowerSelection.choose(policy, catalog, PLAYER, 1, fire, id -> true).orElseThrow());
+    }
+
+    @Test void settingsCannotActivateAnUnimplementedCatalogEntry() {
+        var json = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(
+                getClass().getResourceAsStream("/data/huntersgates/powers/catalog.json"))).getAsJsonObject();
+        for (var item : json.getAsJsonArray("families")) {
+            var family = item.getAsJsonObject();
+            if (family.get("id").getAsString().equals("fire")) family.addProperty("enabled", false);
+        }
+        var catalog = PowerCatalog.parse(json);
+        var policy = PowerPolicy.defaults(catalog);
+        var rules = new LinkedHashMap<>(policy.families());
+        rules.put("fire", new FamilyRule(Availability.SHARED, Rarity.COMMON, 1, 1, true, false, null));
+        var customized = copy(policy, rules, policy.playerPools(), RANDOM);
+        assertFalse(PowerSelection.baseEligible(customized, catalog, "fire", false));
+        assertFalse(PowerSelection.baseEligible(customized, catalog, "fire", true));
     }
 
     @Test void probabilitiesUseTwoStagesAndRenormalizeOnlyEligibleBuckets() {

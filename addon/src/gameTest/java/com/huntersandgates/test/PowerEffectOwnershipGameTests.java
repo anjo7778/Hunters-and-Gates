@@ -76,6 +76,7 @@ public final class PowerEffectOwnershipGameTests {
         fixture.player.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
         fixture.player.setNoGravity(true);
         helper.getLevel().addNewPlayer(fixture.player);
+        com.huntersandgates.power.PowerProfiles.assignForTest(fixture.player,com.huntersandgates.power.PowerFamily.SANS);
         return fixture;
     }
 }

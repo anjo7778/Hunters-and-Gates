@@ -7,6 +7,7 @@ import com.huntersandgates.society.NativePowerState;
 import com.huntersandgates.society.NativePowerStorage;
 import com.huntersandgates.society.NativeSocietyGrowthBridge;
 import com.nexshey.huntersociety.combat.HunterCombatAIManager;
+import com.nexshey.huntersociety.combat.HunterSkillLibrary;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
@@ -43,7 +44,7 @@ public final class NativeKineticClientProbe {
 
     private NativeKineticClientProbe() {}
 
-    /** No damage, charge, cooldown or resource grant occurs during fixture setup. */
+    /** Setup holds native support skills; it never deals damage or grants charge/resources. */
     public static void prepare(ServerPlayer player) {
         require(player.server.isSameThread() && hunterId == null, "Kinetic probe requires a fresh server-thread fixture");
         require(NativeSocietyClientProbe.ready(player), "Native society initialization must finish before Kinetic proof");
@@ -79,6 +80,17 @@ public final class NativeKineticClientProbe {
                 "Kinetic fixture must resolve its native character's stable family");
         require(PowerCombat.kineticEnergy(hunter) == 0 && hunter.getPersistentData().getInt(DEFENSE_COOLDOWN) == 0,
                 "Fresh Kinetic fixture already had guard energy or a defense cooldown");
+        // The squad probe separately proves emergency native support priority.
+        // Hold those class skills once, before combat, so this guard demonstration
+        // reaches an offensive/unused native slot without changing its defense timer.
+        for (var skill : HunterSkillLibrary.skillsFor(profile)) {
+            switch (skill.kind()) {
+                case HEAL, GROUP_HEAL, DEFENSE, TAUNT, BUFF, STEALTH, ESCAPE ->
+                        hunter.getPersistentData().putLong("hs_ai_cd_" + skill.name()
+                                .toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]+", "_"), Long.MAX_VALUE);
+                default -> { }
+            }
+        }
 
         Husk target = EntityType.HUSK.create(player.serverLevel());
         require(target != null, "Native Kinetic hostile target could not be created");

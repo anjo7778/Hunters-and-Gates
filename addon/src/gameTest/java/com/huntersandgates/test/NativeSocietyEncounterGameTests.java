@@ -1,0 +1,405 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.integration.NativeHunterAccess;
+import com.huntersandgates.power.PowerFamily;
+import com.huntersandgates.society.NativeGrowthCarrier;
+import com.huntersandgates.society.NativeGrowthState;
+import com.huntersandgates.society.NativeSocietyGrowthBridge;
+import com.huntersandgates.society.NpcGrowthProfile;
+import com.nexshey.huntersociety.compat.DungeonExpansionCompatibility;
+import com.nexshey.huntersociety.data.GuildStrategy;
+import com.nexshey.huntersociety.data.HunterLifeStatus;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.data.SocietyGuildProfile;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import com.nexshey.huntersociety.economy.EconomyBalance;
+import com.nexshey.huntersociety.equipment.HunterEquipmentManager;
+import com.nexshey.huntersociety.gate.GateOperationsManager;
+import com.nexshey.huntersociety.guild.GuildStorageManager;
+import com.nexshey.huntersociety.guild.NpcGuildBootstrap;
+import com.nexshey.huntersociety.hunter.HunterLifeSimulation;
+import com.nexshey.huntersociety.hunter.HunterProgressionRules;
+import com.nexshey.huntersociety.presence.HunterPresenceManager;
+import com.nexshey.huntersociety.simulation.HunterSocietySimulation;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import java.util.UUID;
+import java.util.function.Consumer;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Items;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.solocraft.entity.HunterEntity;
+import net.solocraft.guild.GuildData;
+import net.solocraft.guild.GuildDeployment;
+import net.solocraft.guild.GuildHunter;
+import net.solocraft.guild.GuildSavedData;
+import net.solocraft.init.SololevelingModEntities;
+import net.solocraft.init.SololevelingModItems;
+
+import static com.huntersandgates.society.NpcGrowthProfile.HumanRank.*;
+
+/** Contracts against the pinned native encounter/economy owners, not a second reward system. */
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class NativeSocietyEncounterGameTests {
+    private static final String BATCH = "huntersgates_native_encounters";
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void nativeThreatTablesKeepTheirOwnVocabularyAndExistingCrystalItems(GameTestHelper helper) {
+        String[] labels = {"E", "D", "C", "B", "A", "S", "SS", "NATIONAL", "GOD"};
+        long[] teamPower = {1100, 2100, 3800, 6800, 12000, 21000, 34000, 55000, 90000};
+        long[] raidXp = {90, 160, 300, 560, 1000, 1700, 2600, 4000, 6500};
+        int[] reserves = {32, 48, 72, 110, 160, 240, 300, 380, 480};
+        int[] yields = {1, 1, 2, 2, 3, 4, 5, 6, 8};
+        long previousValue = 0;
+        for (int rank = 1; rank <= 9; rank++) {
+            int index = rank - 1;
+            helper.assertTrue(DungeonExpansionCompatibility.rankLabel(rank).equals(labels[index])
+                            && HunterProgressionRules.gateTeamPower(rank) == teamPower[index]
+                            && HunterProgressionRules.raidXp(rank, true) == raidXp[index],
+                    "The native threat/encounter table is preserved at rank " + rank);
+            helper.assertTrue(HunterProgressionRules.raidXp(rank, false)
+                            == Math.max(20L, Math.round(raidXp[index] * .35)),
+                    "Native unsuccessful raids retain their reduced native mastery award");
+            helper.assertTrue(EconomyBalance.reserveForRank(rank) == reserves[index]
+                            && EconomyBalance.baseMiningYield(rank) == yields[index]
+                            && GateOperationsManager.reserveForRank(rank) == reserves[index],
+                    "Mining consumes the same native threat mapping as existing gate operations");
+            String crystalTier = labels[Math.min(rank, 6) - 1].toLowerCase(java.util.Locale.ROOT);
+            var crystal = GuildStorageManager.crystalForRank(rank);
+            helper.assertTrue(crystal != Items.AIR && BuiltInRegistries.ITEM.getKey(crystal).toString()
+                            .equals("sololeveling:mana_crystal_" + crystalTier),
+                    "Higher threats use registered native S crystals, not invented SS/God items");
+            long value = EconomyBalance.estimatedResourceValue(rank);
+            helper.assertTrue(value == (long) reserves[index] * EconomyBalance.minedCrystalValue(rank)
+                            && value > previousValue,
+                    "Native total resource value rises with threat without duplicating crystal currency");
+            previousValue = value;
+        }
+        helper.assertTrue(NpcGrowthProfile.HumanRank.values().length == 10
+                        && NpcGrowthProfile.HumanRank.values()[9] == X,
+                "Gate threat GOD does not add God to the capped human rank vocabulary");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void nativeHighThreatTeamSelectionUsesAllMembersAndEarnedNumericPower(GameTestHelper helper) {
+        try (var fixture = fixture(helper)) {
+            String[] roles = {"Tanker", "Healer", "Fighter", "Mage", "Ranger", "Assassin", "Tanker", "Fighter", "Mage"};
+            for (int i = 0; i < roles.length; i++) fixture.add("S", roles[i], 12000, 100);
+            var promoted = fixture.hunters.getFirst();
+            var initial = growth(promoted);
+            carrier(promoted).hg$setGrowth(withGrowth(initial,
+                    new NpcGrowthProfile(S, S, SS, X, S, initial.curve().thresholds().get(S) - 4)));
+            long powerBefore = promoted.power;
+            promoted.trainingSessions++;
+            HunterProgressionRules.awardXp(promoted, 20);
+            helper.assertTrue(growth(promoted).growth().currentRank() == SS
+                            && growth(promoted).growth().registeredRank() == S
+                            && promoted.power > powerBefore,
+                    "A real native training outcome projects earned power before public reassessment");
+            for (int threat = 6; threat <= 9; threat++) {
+                var team = HunterLifeSimulation.selectHighRankRaidTeam(fixture.guild, fixture.society, threat, new Random(17));
+                long sum = team.members.stream().mapToLong(member -> fixture.society.getHunterProfile(member.id).power).sum();
+                helper.assertTrue(team.members.size() >= threat && team.members.size() <= 12
+                                && team.power == sum && team.compositionBonus > 0,
+                        "Native high-threat selection counts every available member and native class composition");
+            }
+            promoted.status = HunterLifeStatus.INJURED;
+            promoted.injuryDaysRemaining = 2;
+            var available = HunterLifeSimulation.selectHighRankRaidTeam(fixture.guild, fixture.society, 9, new Random(17));
+            helper.assertTrue(available.members.stream().noneMatch(member -> member.id.equals(promoted.hunterId)),
+                    "The native selector excludes injured hunters instead of spending their projected power");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void nativeDeploymentCompletionPaysAndObservesOneOutcomeOnly(GameTestHelper helper) {
+        for (int threat : new int[]{1, 6, 7, 8, 9}) {
+            try (var fixture = fixture(helper)) {
+                for (String role : new String[]{"Tanker", "Healer", "Fighter"}) fixture.add("E", role, 100, 1);
+                var team = fixture.guild.teams.getFirst();
+                UUID gateId = UUID.randomUUID();
+                long guildXpReward = switch (threat) { case 1 -> 200; case 6 -> 20000; case 7 -> 35000; case 8 -> 55000; default -> 90000; };
+                fixture.guild.deployments.add(new GuildDeployment(UUID.randomUUID(), team.id, team.name,
+                        DungeonExpansionCompatibility.rankLabel(threat) + "-Rank Gate", threat,
+                        gateId.toString(), helper.getLevel().getGameTime(), guildXpReward));
+                long[] masteryBefore = fixture.hunters.stream().mapToLong(NativeSocietyEncounterGameTests::totalMasteryXp).toArray();
+                long[] nativeAward = fixture.hunters.stream().mapToLong(profile ->
+                        Math.max(1L, Math.round(HunterProgressionRules.adjustedRaidXp(profile, threat, true)
+                                * (.85 + profile.potential / 250.0)))).toArray();
+                long incomeBefore = fixture.guildProfile.totalRaidIncome;
+                // This is the native live-deployment completion fallback used when the gate
+                // entity has already been removed. It reaches the real result/award owner.
+                GateOperationsManager.completeDeploymentForGateFallback(gateId, threat, fixture.guild.id,
+                        team.memberIds, helper.getLevel().getGameTime(), fixture.guilds, fixture.society);
+                helper.assertTrue(fixture.guild.deployments.isEmpty() && fixture.guild.totalClears == 1
+                                && fixture.guildProfile.successfulRaids == 1
+                                && fixture.guildProfile.totalRaidIncome > incomeBefore,
+                        "The native completion path removes the deployment and pays the owning native guild once");
+                for (int i = 0; i < fixture.hunters.size(); i++) {
+                    var hunter = fixture.hunters.get(i);
+                    helper.assertTrue(hunter.raids == 1 && hunter.wins == 1 && hunter.losses == 0
+                                    && hunter.lastGateRank == threat
+                                    && totalMasteryXp(hunter) == masteryBefore[i] + nativeAward[i]
+                                    && growth(hunter).sequence() == 1 && growth(hunter).growth().trainingProgress() == 24,
+                            "One native clear gives one native mastery award and one extension outcome at threat " + threat);
+                }
+                var records = fixture.society.recentOperations(fixture.guild.id, 20);
+                helper.assertTrue(records.size() == 1 && records.getFirst().gateId.equals(gateId)
+                                && records.getFirst().gateRank == threat && records.getFirst().outcome.equals("SUCCESS"),
+                        "The existing native operation history owns the completed raid record");
+                long treasury = fixture.guildProfile.treasury;
+                long income = fixture.guildProfile.totalRaidIncome;
+                long xp = fixture.guild.xp;
+                int guildLevel = fixture.guild.level;
+                var snapshots = fixture.hunters.stream().map(SocietyHunterProfile::save).toList();
+                GateOperationsManager.completeDeploymentForGateFallback(gateId, threat, fixture.guild.id,
+                        team.memberIds, helper.getLevel().getGameTime(), fixture.guilds, fixture.society);
+                for (var hunter : fixture.hunters) NativeSocietyGrowthBridge.onNativeAward(hunter, 6500);
+                helper.assertTrue(fixture.guildProfile.treasury == treasury
+                                && fixture.guildProfile.totalRaidIncome == income
+                                && fixture.guild.xp == xp && fixture.guild.level == guildLevel
+                                && fixture.guild.totalClears == 1
+                                && fixture.society.recentOperations(fixture.guild.id, 20).size() == 1
+                                && fixture.hunters.stream().map(SocietyHunterProfile::save).toList().equals(snapshots),
+                        "A duplicate native completion/observation cannot replay guild money, XP, hunter growth or history");
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void nativeFailedRaidRetainsLossInjuryAndReducedEarnedProgress(GameTestHelper helper) {
+        try (var fixture = fixture(helper)) {
+            var hunter = fixture.add("E", "Fighter", 100, 1);
+            long incomeBefore = fixture.guildProfile.totalRaidIncome;
+            long nativeBefore = totalMasteryXp(hunter);
+            long expected = Math.max(1L, Math.round(HunterProgressionRules.adjustedRaidXp(hunter, 9, false)
+                    * (.85 + hunter.potential / 250.0)));
+            // Only the native random input is deterministic; the real failure/injury
+            // procedure chooses and applies its own result. Fatality is a separate path.
+            HunterLifeSimulation.recordRaidProfiles(List.of(hunter.hunterId), fixture.society, 9,
+                    false, new Random(0) {
+                        @Override public double nextDouble() { return 0; }
+                        @Override public int nextInt(int bound) { return 0; }
+                    }, false);
+            helper.assertTrue(hunter.raids == 1 && hunter.losses == 1 && hunter.wins == 0
+                            && hunter.injuryDaysRemaining > 0 && !hunter.isAvailable()
+                            && totalMasteryXp(hunter) == nativeBefore + expected
+                            && fixture.guildProfile.totalRaidIncome == incomeBefore,
+                    "A native failed high-threat raid records loss/injury, reduced mastery and no success payout");
+            var observed = growth(hunter);
+            helper.assertTrue(observed.sequence() == 1 && observed.growth().trainingProgress() == 16
+                            && observed.growth().potentialCeiling() == X,
+                    "The native loss is observed once without rerolling private capacity or granting God rank");
+            NativeSocietyGrowthBridge.onNativeAward(hunter, 1);
+            helper.assertTrue(growth(hunter).equals(observed), "Repeated loss observation does not duplicate earned progress");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void nativeEquipmentAndItsPowerBonusSurviveEarnedGrowthAndProfileReload(GameTestHelper helper) {
+        try (var fixture = fixture(helper)) {
+            var profile = fixture.add("E", "Fighter", 100, 1);
+            HunterEquipmentManager.ensureLoadout(profile);
+            var before = Equipment.of(profile);
+            helper.assertTrue(profile.weaponLoadoutAssigned && !profile.mainWeaponId.isBlank()
+                            && before.bonus > 0 && before.tier >= 1 && before.tier <= 6,
+                    "The pinned native equipment manager owns a registered class-appropriate starting loadout");
+            var start = growth(profile);
+            carrier(profile).hg$setGrowth(withGrowth(start,
+                    new NpcGrowthProfile(E, E, D, X, E, start.curve().thresholds().get(E) - 4)));
+            long nativeBefore = totalMasteryXp(profile);
+            profile.trainingSessions++;
+            HunterProgressionRules.awardXp(profile, 100);
+            helper.assertTrue(growth(profile).growth().currentRank() == D
+                            && totalMasteryXp(profile) > nativeBefore && Equipment.of(profile).equals(before)
+                            && !HunterEquipmentManager.ensureLoadout(profile),
+                    "Earned extension growth retains native mastery and does not reroll or overwrite the native loadout");
+            var restored = SocietyHunterProfile.load(profile.save());
+            helper.assertTrue(Equipment.of(restored).equals(before) && growth(restored).equals(growth(profile)),
+                    "Native equipment, bonus and earned growth round-trip through the same saved character");
+            HunterEntity presence = (HunterEntity) SololevelingModEntities.HUNTER.get().create(helper.getLevel());
+            helper.assertTrue(presence != null, "The native presence factory is available");
+            try {
+                HunterPresenceManager.syncIdentity(restored, presence, helper.getLevel().getGameTime());
+                HunterEquipmentManager.setRaidReady(presence, restored);
+                helper.assertTrue(!presence.getMainHandItem().isEmpty()
+                                && BuiltInRegistries.ITEM.getKey(presence.getMainHandItem().getItem()).toString().equals(before.main),
+                        "A replacement native presence draws the saved native weapon after growth");
+            } finally { presence.discard(); }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void extendedHumanPowerUsesFiniteNativeCombatCapsWithoutNpcGod(GameTestHelper helper) {
+        try (var fixture = fixture(helper)) {
+            long[] power = {100, 8500, 20000, 50000, 120000, 250000};
+            NpcGrowthProfile.HumanRank[] expected = {E, S, SS, SSS, EX, X};
+            double previousDamage = 0;
+            double previousHealth = 0;
+            for (int i = 0; i < power.length; i++) {
+                var profile = fixture.add(i == 0 ? "E" : "S", "Fighter", power[i], 100, false);
+                helper.assertTrue(growth(profile).growth().awakeningRank() == expected[i],
+                        "Native numeric strength maps to the documented human enrollment band");
+                HunterEntity presence = (HunterEntity) SololevelingModEntities.HUNTER.get().create(helper.getLevel());
+                helper.assertTrue(presence != null, "Native hunter factory exists");
+                try {
+                    HunterPresenceManager.syncIdentity(profile, presence, helper.getLevel().getGameTime());
+                    double health = presence.getMaxHealth();
+                    double damage = presence.getAttributeValue(Attributes.ATTACK_DAMAGE);
+                    helper.assertTrue(Double.isFinite(health) && Double.isFinite(damage)
+                                    && health > 0 && health <= 2048 && damage > 0 && damage <= 260
+                                    && health >= previousHealth && damage >= previousDamage,
+                            "E..X projected strength remains monotonic and within the native physical combat caps");
+                    helper.assertTrue(profile.rank.equals(i == 0 ? "E" : "S")
+                                    && growth(profile).growth().potentialCeiling().ordinal() <= X.ordinal(),
+                            "Higher native gate threats never add a human NPC God rank");
+                    previousHealth = health;
+                    previousDamage = damage;
+                } finally { presence.discard(); }
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void nativeNpcAttributedDeathUsesTheExistingSlrCrystalDropOwner(GameTestHelper helper) {
+        try (var fixture = NativeSocietyCombatGameTests.fixture(helper, PowerFamily.SANS)) {
+            var hunter = fixture.hunter();
+            var level = helper.getLevel();
+            var boss = SololevelingModEntities.GOBLIN_KING.get().create(level);
+            helper.assertTrue(boss != null && !hunter.isTame(),
+                    "The fixture uses an actual SLR Goblin King and an independent native Hunter");
+            boss.setPos(fixture.target().position());
+            boss.setNoAi(true); boss.setNoGravity(true); boss.setPersistenceRequired();
+            // A wounded native enemy keeps its real type, death event and item owner.
+            // The test inflicts real attributed damage; it never calls a loot procedure.
+            fixture.target().discard();
+            helper.assertTrue(level.addFreshEntity(boss), "The real SLR enemy enters the test world");
+            boss.setHealth(1);
+            hunter.setTarget(boss);
+            var area = boss.getBoundingBox().inflate(4);
+            var originalDrops = level.getEntitiesOfClass(ItemEntity.class, area).stream().map(ItemEntity::getUUID).toList();
+            LivingDeathEvent[] observed = new LivingDeathEvent[1];
+            Consumer<LivingDeathEvent> listener = event -> {
+                if (event.getEntity() == boss) observed[0] = event;
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, LivingDeathEvent.class, listener);
+            try {
+                helper.assertTrue(NativeHunterAccess.hurt(hunter, boss, 4),
+                        "The normal managed-NPC attributed damage path accepts the real hostile enemy");
+                helper.assertTrue(!boss.isAlive() && observed[0] != null && !observed[0].isCanceled()
+                                && observed[0].getSource().getEntity() == hunter,
+                        "A real native death event credits the independent NPC rather than an invented player owner");
+                var drops = level.getEntitiesOfClass(ItemEntity.class, area,
+                        item -> !originalDrops.contains(item.getUUID())
+                                && item.getItem().is(SololevelingModItems.MANA_CRYSTAL_A.get()));
+                helper.assertTrue(drops.size() == 1 && drops.getFirst().getItem().getCount() == 1,
+                        "SLR's existing LivingDeathEvent handler spawns exactly one real native A crystal for this enemy");
+                UUID dropId = drops.getFirst().getUUID();
+                helper.assertTrue(!NativeHunterAccess.hurt(hunter, boss, 4)
+                                && level.getEntitiesOfClass(ItemEntity.class, area,
+                                item -> !originalDrops.contains(item.getUUID())
+                                        && item.getItem().is(SololevelingModItems.MANA_CRYSTAL_A.get())).size() == 1
+                                && level.getEntity(dropId) == drops.getFirst(),
+                        "Rejected damage to the defeated enemy does not invoke a second native loot payout");
+            } finally {
+                NeoForge.EVENT_BUS.unregister(listener);
+                boss.discard();
+                for (var item : level.getEntitiesOfClass(ItemEntity.class, area))
+                    if (!originalDrops.contains(item.getUUID())) item.discard();
+            }
+        }
+        helper.succeed();
+    }
+
+    static void prepareNativeBridge(GameTestHelper helper) {
+        var server = helper.getLevel().getServer();
+        NpcGuildBootstrap.ensureNpcGuildsNow(server);
+        var data = HunterSocietySavedData.get(server.overworld());
+        for (int i = 0; i < 366 && !data.isWorldAgeInitialized(); i++) HunterSocietySimulation.tick(server);
+        helper.assertTrue(NpcGuildBootstrap.isComplete(server) && data.isWorldAgeInitialized(),
+                "Native population/history initialization completes before this fixture");
+        NativeSocietyGrowthBridge.start(server);
+    }
+
+    private static Fixture fixture(GameTestHelper helper) {
+        prepareNativeBridge(helper);
+        var level = helper.getLevel().getServer().overworld();
+        var guilds = GuildSavedData.get(level);
+        var society = HunterSocietySavedData.get(level);
+        var guild = guilds.createGuild("HG encounter " + UUID.randomUUID(), UUID.randomUUID(), "HG fixture");
+        var nativeProfile = new SocietyGuildProfile(guild.id, "hg_disposable_encounter", GuildStrategy.BALANCED, 1_000_000, 50);
+        society.putProfile(nativeProfile);
+        return new Fixture(helper, guilds, society, guild, nativeProfile);
+    }
+
+    private static NativeGrowthCarrier carrier(SocietyHunterProfile profile) { return (NativeGrowthCarrier) (Object) profile; }
+    private static NativeGrowthState growth(SocietyHunterProfile profile) { return carrier(profile).hg$getGrowth(); }
+    private static NativeGrowthState withGrowth(NativeGrowthState state, NpcGrowthProfile growth) {
+        return new NativeGrowthState(state.hunterId(), growth, state.curve(), state.baseAwakeningPower(),
+                state.basePowerCeiling(), state.nativeMasteryPotential(), state.trainingSessions(), state.raids(),
+                state.wins(), state.lastEvaluationCycle(), state.sequence());
+    }
+    private static long totalMasteryXp(SocietyHunterProfile profile) {
+        long sum = profile.xp;
+        for (int level = 1; level < profile.level; level++) sum += HunterProgressionRules.xpForNextLevel(level);
+        return sum;
+    }
+    private record Equipment(String main, String off, String style, int tier, int quality, long bonus) {
+        static Equipment of(SocietyHunterProfile p) { return new Equipment(p.mainWeaponId, p.offWeaponId,
+                p.weaponStyle, p.equipmentTier, p.equipmentQuality, p.equipmentPowerBonus); }
+    }
+    private static final class Fixture implements AutoCloseable {
+        final GameTestHelper helper;
+        final GuildSavedData guilds;
+        final HunterSocietySavedData society;
+        final GuildData guild;
+        final SocietyGuildProfile guildProfile;
+        final List<SocietyHunterProfile> hunters = new ArrayList<>();
+        Fixture(GameTestHelper helper, GuildSavedData guilds, HunterSocietySavedData society,
+                GuildData guild, SocietyGuildProfile guildProfile) {
+            this.helper = helper; this.guilds = guilds; this.society = society;
+            this.guild = guild; this.guildProfile = guildProfile;
+        }
+        SocietyHunterProfile add(String rank, String role, long innate, int level) { return add(rank, role, innate, level, true); }
+        SocietyHunterProfile add(String rank, String role, long innate, int level, boolean deterministicCapacity) {
+            var p = new SocietyHunterProfile(UUID.randomUUID(), guild.id, "HG encounter member", rank, role);
+            p.level = level; p.potential = 50; p.awakeningPower = innate; p.powerCeiling = innate * 2;
+            HunterProgressionRules.recalculatePower(p);
+            society.putHunterProfile(p); hunters.add(p);
+            NativeSocietyGrowthBridge.enroll(p);
+            helper.assertTrue(growth(p) != null, "Native registered fixture receives one stable growth record");
+            if (deterministicCapacity) {
+                var start = growth(p).growth().awakeningRank();
+                carrier(p).hg$setGrowth(withGrowth(growth(p), NpcGrowthProfile.awaken(start, X, X)));
+            }
+            var roster = new GuildHunter(p.hunterId, p.name, p.rank, p.hunterClass);
+            roster.status = "idle";
+            guild.hunters.add(roster); guild.teams.getFirst().memberIds.add(p.hunterId);
+            return p;
+        }
+        @Override public void close() {
+            for (var profile : hunters) {
+                var current = society.getHunterProfile(profile.hunterId);
+                if (current != null) society.allHunterProfiles().remove(current);
+            }
+            society.removeProfile(guild.id); society.removeGuildEconomyAccount(guild.id);
+            guilds.deleteGuild(guild.id); society.setDirty(); guilds.markDirty();
+        }
+    }
+}

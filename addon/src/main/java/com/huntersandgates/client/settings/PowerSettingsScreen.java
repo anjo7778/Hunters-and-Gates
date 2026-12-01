@@ -27,6 +27,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.fml.ModList;
 
@@ -64,6 +65,7 @@ public final class PowerSettingsScreen extends Screen {
     private RuleList list;
     private Button apply;
     private Button reload;
+    private Button countries;
 
     private PowerSettingsScreen(Screen parent, PowerPolicy initial, Consumer<PowerPolicy> creationCommit) {
         super(Component.literal(PowerSettingsClient.ENTRY_LABEL));
@@ -95,7 +97,7 @@ public final class PowerSettingsScreen extends Screen {
     @Override
     protected void init() {
         int contentWidth = Math.min(680, width - 24), left = (width - contentWidth) / 2;
-        int tabWidth = (contentWidth - 8) / 3;
+        int tabWidth = (contentWidth - 12) / 4;
         for (Page choice : Page.values()) {
             var button = Button.builder(Component.literal(choice.title), ignored -> {
                 page = choice;
@@ -105,6 +107,10 @@ public final class PowerSettingsScreen extends Screen {
             button.active = choice != page;
             addRenderableWidget(button);
         }
+        countries = addRenderableWidget(Button.builder(Component.literal(CountryClient.ENTRY_LABEL), ignored -> {
+            if (isCreationDraft() && parent instanceof CreateWorldScreen world) CountryClient.openCreation(this, world);
+            else CountryClient.openWorld(this);
+        }).bounds(left + 3 * (tabWidth + 4), 40, tabWidth, 20).build());
         String viewLabel = page == Page.AWAKENING ? (familyOdds ? "Family weights" : "Rarity pools")
                 : showPlanned ? "All families" : "Implemented only";
         addRenderableWidget(Button.builder(Component.literal(viewLabel), ignored -> {
@@ -195,6 +201,7 @@ public final class PowerSettingsScreen extends Screen {
     private void updateButtons() {
         if (apply != null) apply.active = editable() && !conflict && !draft.equals(baseline);
         if (reload != null) reload.active = !pending && (isCreationDraft() ? draft != null && !draft.equals(baseline) : true);
+        if (countries != null) countries.active = !pending;
     }
 
     @Override

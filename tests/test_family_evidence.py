@@ -1,0 +1,28 @@
+from pathlib import Path
+from copy import deepcopy
+import sys
+import unittest
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
+from family_evidence import catalog_at,verify_gameplay
+
+
+class FamilyEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        self.catalog=catalog_at(Path(__file__).resolve().parents[1])
+        families=[f["id"] for f in self.catalog["families"] if f["enabled"]]
+        self.evidence={"schema":1,"source_commit":"test","players":{},"npcs":{},"npc_authority_denied":families}
+        for family in families:
+            kit=[a for a in self.catalog["abilities"] if a["family"]==family]
+            self.evidence["players"][family]=[a["id"] for a in kit]
+            self.evidence["npcs"][family]=[a["id"] for a in kit if a.get("tier","awakening")!="authority"]
+
+    def test_complete_exact_kit_matrix_is_required(self):
+        self.assertEqual(verify_gameplay(self.catalog,self.evidence,"test")["families"],74)
+        for mutation in (lambda e:e["players"]["fire"].pop(),lambda e:e["npcs"].pop("fire"),lambda e:e["npc_authority_denied"].remove("fire"),lambda e:e["npcs"]["fire"].append("fire_authority")):
+            e=deepcopy(self.evidence);mutation(e)
+            with self.assertRaises(ValueError):verify_gameplay(self.catalog,e,"test")
+
+    def test_old_commit_evidence_is_rejected(self):
+        with self.assertRaisesRegex(ValueError,"current source"):verify_gameplay(self.catalog,self.evidence,"other")
+        with self.assertRaisesRegex(ValueError,"different kit definitions"):verify_gameplay(self.catalog,self.evidence,"test","changed-catalog")

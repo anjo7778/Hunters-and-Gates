@@ -72,7 +72,8 @@ public record PowerPolicy(Map<String, FamilyRule> families,
             boolean npcDefault = family.npcUse() && !family.restricted()
                     && family.defaultAvailability() != Availability.PLAYER_EXCLUSIVE;
             families.put(family.id(), new FamilyRule(family.defaultAvailability(), family.rarity(),
-                    family.weight(), npcDefault ? family.weight() : 0, false, false, null));
+                    family.automaticAwakening() ? family.weight() : 0,
+                    npcDefault && family.automaticAwakening() ? family.weight() : 0, false, false, null));
         }
         return new PowerPolicy(families, pools(6000, 2500, 1000, 400, 100),
                 pools(7000, 2400, 500, 95, 5),

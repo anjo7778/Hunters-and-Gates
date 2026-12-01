@@ -3,24 +3,19 @@ package com.huntersandgates.test;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.mojang.authlib.GameProfile;
 import io.netty.channel.embedded.EmbeddedChannel;
-import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
-import net.minecraft.network.ConnectionProtocol;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.network.connection.ConnectionType;
-import net.neoforged.neoforge.network.registration.ChannelAttributes;
-import net.neoforged.neoforge.network.registration.NetworkChannel;
-import net.neoforged.neoforge.network.registration.NetworkPayloadSetup;
+import net.neoforged.neoforge.network.registration.NetworkRegistry;
 import net.solocraft.api.hunter.HunterClassRegistry;
 import net.solocraft.network.SololevelingModVariables;
-import net.solocraft.network.compat.LegacyNetworkChannel;
 
 /**
  * A real survival ServerPlayer with an in-memory transport. SLR deliberately
@@ -40,12 +35,9 @@ final class TestHunters implements AutoCloseable {
         player = new ServerPlayer(level.getServer(), level, profile, cookie.clientInformation());
         var connection = new Connection(PacketFlow.SERVERBOUND);
         channel = new EmbeddedChannel(connection);
-        // Declare the exact pinned SLR payload on the in-memory test transport.
-        // Gameplay still uses native state/casting/sync; this fixture has no visual client.
-        var nativePayload = LegacyNetworkChannel.LegacyPayload.TYPE.id();
-        ChannelAttributes.setConnectionType(connection, ConnectionType.NEOFORGE);
-        ChannelAttributes.setPayloadSetup(connection, new NetworkPayloadSetup(Map.of(
-                ConnectionProtocol.PLAY, Map.of(nativePayload, new NetworkChannel(nativePayload, "1.3.3")))));
+        // NeoForge's official GameTest transport negotiates every registered pinned
+        // payload, including Epic Fight entity tracking when a fixture joins a level.
+        NetworkRegistry.configureMockConnection(connection);
         player.connection = new ServerGamePacketListenerImpl(level.getServer(), connection, player, cookie);
         player.setGameMode(GameType.SURVIVAL);
         player.getAbilities().instabuild = false;

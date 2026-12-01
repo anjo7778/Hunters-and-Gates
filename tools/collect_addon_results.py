@@ -7,6 +7,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 from compatibility import scrub
+from family_evidence import catalog_at, catalog_hash_at, verify_gameplay
 
 
 def counts(files: list[Path]) -> dict:
@@ -47,6 +48,13 @@ def collect(root: Path) -> dict:
         "client_visuals": "not_tested_in_this_job",
         "rendered_client_evidence": "Separate required rendered-client job and artifact; do not infer its outcome from this report.",
     }
+    family_path=build / "gametest-world/family-evidence.json"
+    try:
+        family=json.loads(family_path.read_text(encoding="utf-8"))
+        result["family_coverage"]=verify_gameplay(catalog_at(root),family,os.environ.get("GITHUB_SHA","local"),catalog_hash_at(root))
+        (output / "family-evidence.json").write_text(json.dumps(family,indent=2)+"\n",encoding="utf-8")
+    except (OSError,ValueError,KeyError,TypeError) as error:
+        result["family_coverage"]={"status":"fail","error":str(error)}
     files = unit + native + without_society
     for directory, pattern in [("logs", "*.log"), ("crash-reports", "*.txt")]:
         files.extend((build / "gametest-world" / directory).glob(pattern))
@@ -57,6 +65,21 @@ def collect(root: Path) -> dict:
             target = output / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(scrub(source.read_text(encoding="utf-8", errors="replace")), encoding="utf-8")
+    # Preserve the actual bounded population measurement as a small standalone
+    # artifact as well as in its scrubbed native log. Never infer it from counts.
+    native_log = build / "gametest-world" / "logs" / "latest.log"
+    if native_log.is_file() and native_log.stat().st_size <= 16 * 1024 * 1024:
+        for line in native_log.read_text(encoding="utf-8", errors="replace").splitlines():
+            if "HG_POPULATION_BENCH " not in line:
+                continue
+            try:
+                benchmark = json.loads(line.split("HG_POPULATION_BENCH ", 1)[1])
+            except (ValueError, IndexError):
+                continue
+            if benchmark.get("schema") == 1 and benchmark.get("fixture") == "native_phase3_population":
+                result["population_benchmark"] = benchmark
+                (output / "population-benchmark.json").write_text(
+                    json.dumps({"commit": result["commit"], **benchmark}, indent=2) + "\n", encoding="utf-8")
     text = json.dumps(result, indent=2) + "\n"
     (output / "result.json").write_text(text, encoding="utf-8")
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):

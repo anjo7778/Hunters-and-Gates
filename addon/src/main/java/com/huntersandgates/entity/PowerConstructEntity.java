@@ -41,6 +41,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
     private static final EntityDataAccessor<String> SANS_VISUAL = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.STRING);
     // Client-only presentation association. Never used for damage or ownership checks.
     private static final EntityDataAccessor<java.util.Optional<UUID>> VISUAL_OWNER = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.OPTIONAL_UUID);
+    private static final EntityDataAccessor<Integer> EYE_LIFE = SynchedEntityData.defineId(PowerConstructEntity.class, EntityDataSerializers.INT);
     private String cachedVisualEncoding = "";
     private SansAppearance cachedVisual = SansAppearance.CLASSIC;
     private final software.bernie.geckolib.animatable.instance.AnimatableInstanceCache animations=software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
@@ -71,7 +72,10 @@ public final class PowerConstructEntity extends Entity implements software.berni
         entity.entityData.set(KIND, kind);
         if(PowerFamily.SANS.equals(family)&&kind!=SWORD) {
             entity.entityData.set(SANS_VISUAL,AppearanceProfiles.snapshotForCast(owner).encode());
-            if(owner instanceof ServerPlayer)entity.entityData.set(VISUAL_OWNER,java.util.Optional.of(owner.getUUID()));
+            if(owner instanceof ServerPlayer){
+                entity.entityData.set(VISUAL_OWNER,java.util.Optional.of(owner.getUUID()));
+                entity.refreshEyeLifetime();
+            }
         }
         entity.damage = damage;
         entity.slot = slot;
@@ -90,7 +94,14 @@ public final class PowerConstructEntity extends Entity implements software.berni
         durationTicks=spec.integer("duration_ticks",7);intervalTicks=spec.integer("interval_ticks",7);
         beamRange=spec.number("range",24);projectileSpeed=spec.number("speed",kind()==BONE?1.1:1.25);
         entityData.set(CHARGE,chargeTicks);
+        refreshEyeLifetime();
         if(kind()==BONE)setDeltaMovement(aim.scale(projectileSpeed));return this;
+    }
+
+    private void refreshEyeLifetime(){
+        if(visualOwner().isEmpty())return;
+        long active=kind()==BLASTER?Math.min((long)lifetime+1,(long)chargeTicks+durationTicks):Math.min((long)lifetime+1,12L);
+        entityData.set(EYE_LIFE,(int)Math.max(0,Math.min(200L,active)));
     }
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) {
@@ -100,6 +111,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
         builder.define(CHARGE,24);
         builder.define(SANS_VISUAL,SansAppearance.CLASSIC.encode());
         builder.define(VISUAL_OWNER,java.util.Optional.empty());
+        builder.define(EYE_LIFE,0);
         builder.define(AIM_X,0f);builder.define(AIM_Y,0f);builder.define(AIM_Z,1f);
     }
 
@@ -109,6 +121,7 @@ public final class PowerConstructEntity extends Entity implements software.berni
     public int visualAge(){return entityData.get(AGE);}
     /** Only present on an actual player-owned Sans construct. */
     public java.util.Optional<UUID> visualOwner(){return entityData.get(VISUAL_OWNER);}
+    public int visualEyeLifetime(){return entityData.get(EYE_LIFE);}
     public float beamLength(){return entityData.get(BEAM_LENGTH);}
     public int visualChargeTicks(){return Math.max(1,entityData.get(CHARGE));}
     public SansAppearance visualAppearance(){

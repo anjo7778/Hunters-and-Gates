@@ -4,7 +4,9 @@ package com.huntersandgates.client.extensions;
 public final class GeneratedFamilyClientModules {
     private GeneratedFamilyClientModules() {}
     public static java.util.List<FamilyClientModule> create() {
-        return java.util.List.of();
+        return java.util.List.of(
+                scoped("earth", new com.huntersandgates.families.earth.client.EarthClientModule())
+        );
     }
     private static <T extends FamilyClientModule> T scoped(String family,T provider) {
         if (!family.equals(provider.familyId())) throw new IllegalArgumentException("Provider family differs from its authored namespace");

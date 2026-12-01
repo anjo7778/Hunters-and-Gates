@@ -1,21 +1,63 @@
 # Parallel power-family implementation handoff
 
-Status: **coordination plan; implementation lanes are BLOCKED until the lead
-publishes a verified READY baseline**. This document assigns ownership; it does
-not claim the refactor or branches already exist.
+Status: **READY for all six parallel implementation lanes**.
+
+Verified source SHA: `09715a8d83e702d53210b8a11a768352b99ec642`.
+Stable branch: `checkpoint/power-parallel-ready`.
+Checkpoint tag: `parallel-powers-ready-v1`.
+Integration branch / PR target: `feature/complete-power-families`.
+[Exact-source hosted gates](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46673219622) passed.
+
+All six sessions may start from this same SHA using separate clones/worktrees
+and their assigned branches below. The source SHA precedes this documentation
+attestation; its historical local handoff still contains the pre-verification
+BLOCKED marker. This published handoff is the authoritative READY decision.
+Do not branch from stale main or another session's checkout.
 
 Repository: anjo7778/Hunters-and-Gates.
 Lead integration lane: [PR #11](https://github.com/anjo7778/Hunters-and-Gates/pull/11),
 `feature/complete-power-families`.
-Assignment inventory checked against source commit `aab5133b67b2eee20b39b8e33df5b762daba3984`,
-catalogue blob `3c08f29b9739f97aca83f2d1fe5491bab6f04c8b`: **74 distinct families, 266 registered
+Assignment inventory preserved from power checkpoint `822e35b4b9eb7b8eb0bbbbb687d9e12d6109b0f9`,
+catalogue blob `cc74fcc074822786c6b967f39445b9a52863c5bc`: **74 distinct families, 277 registered
 abilities**. All 74 IDs are assigned exactly once (73 delegated, one lead).
-This checked source is NOT the READY branch point. The lead must reconcile
-latest main and publish the tested readiness SHA before workers branch.
+The inventory checkpoint above is historical; use the verified source SHA at
+the top of this published handoff as the implementation branch point.
+
+The lead reconciled main through `70427b8` and visuals through `be6e10d`,
+preserving Society 0.5 and the existing power/visual work. All 277 skills,
+370 mastery IDs, five legacy aggregate byte streams and 67 asset records are
+preserved. The original four awakening defaults and 16 Authority candidates
+are unchanged. Fire, Arsenal and Ten Shadows implementation/tests now live
+in their corresponding family paths.
+
+Read the [development contract](https://github.com/anjo7778/Hunters-and-Gates/blob/09715a8d83e702d53210b8a11a768352b99ec642/docs/POWER_FAMILY_DEVELOPMENT.md),
+[extension API](https://github.com/anjo7778/Hunters-and-Gates/blob/09715a8d83e702d53210b8a11a768352b99ec642/docs/POWER_FAMILY_EXTENSION_API.md),
+[source/generator guide](https://github.com/anjo7778/Hunters-and-Gates/blob/09715a8d83e702d53210b8a11a768352b99ec642/powers/README.md) and
+[verification record](POWER_READY_VERIFICATION.md).
+They define exact allowed paths, the seven family JSON sources, provider
+interfaces, disjoint test packages, generation/ownership/build/test commands,
+asset research/notice admission and remaining shared-engine blockers.
+
+The verified baseline is 0.6 development source. The installed Studio/pack
+release remains Society 0.5; this checkpoint creates no release or instance update.
+
+Start each lane with its assigned branch name:
+
+```text
+git fetch origin
+git switch -c <assigned-power-branch> 09715a8d83e702d53210b8a11a768352b99ec642
+python tools/family_content.py generate --check
+```
+
+Generate locally after source edits, stage only assigned authored files, run
+`python tools/family_content.py owners --lane <lane> --staged`, and target PRs
+at the lead integration branch. Workers do not commit global generated outputs.
+All 74 `research.json` files honestly start pending; perform the mandatory
+family-specific research before implementation and preserve existing approved work.
 
 ## Lane ownership
 
-| Lane | Proposed branch | Families | Exact catalogue IDs |
+| Lane | Assigned branch | Families | Exact catalogue IDs |
 |---|---|---:|---|
 | Lead | `feature/complete-power-families` | 1 | `sans` |
 | 1 — Elemental | `power/elemental` | 13 | `lightning`, `crystal`, `earth`, `fire`, `ice`, `lava`, `nature`, `water`, `weather`, `wind`, `darkness`, `light`, `plasma` |
@@ -26,8 +68,8 @@ latest main and publish the tested readiness SHA before workers branch.
 | 6 — Soul and conceptual | `power/soul-conceptual` | 12 | `ability_theft`, `copy`, `cursed_energy`, `illusions`, `mind_manipulation`, `shrine`, `soul_manipulation`, `telepathy`, `creation`, `destruction`, `divine_energy`, `nullification` |
 
 The assignment is by existing stable IDs, not new family definitions. Existing
-Fire and Ten Shadows work transfers to their corresponding lanes after the
-lead checkpoints it; preserve the completed implementations and evidence.
+Fire, Ten Shadows and Arsenal work is checkpointed and transferred to the
+corresponding lanes; preserve the implementations and source-specific evidence.
 The lead retains Sans. Each lane owns its assigned family content, not
 shared runtime authority. The visual lane and main world/society lane remain
 separate. No lane may replace the native SLR/SLHS progression, combat,

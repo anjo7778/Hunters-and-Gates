@@ -74,6 +74,7 @@ def verify(evidence=EVIDENCE, expected=None):
         "animated gallery has different frame samples",
         "actual bone_barrage synchronized Crimson palette", "actual gaster_blaster synchronized Crimson palette",
         "actual gaster_beam synchronized Crimson palette", "actual Crimson beam framebuffer contains red pixels",
+        "actual Shortcut receives Crimson endpoint appearance",
     }
     if not required_checks.issubset(result.get("checks", [])):
         raise ValueError("Rendered client evidence is missing a required behavior check.")

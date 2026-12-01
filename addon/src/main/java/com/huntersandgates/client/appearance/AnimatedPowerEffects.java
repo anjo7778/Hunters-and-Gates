@@ -45,6 +45,32 @@ public final class AnimatedPowerEffects {
         return count;
     }
 
+    /** An isolated blink at one endpoint. Never joins a teleport path with geometry. */
+    public static int shortcutEndpoint(PoseStack pose,MultiBufferSource buffers,Vec3 center,Vec3 observer,
+                                       double radius,double progress,int color,int aura,VisualQuality quality,int packedLight) {
+        if(!Double.isFinite(radius)||radius<=0||radius>4||quality==null||observer==null||center==null)return 0;
+        var frame=EffectMotion.impact(progress);
+        if(frame.scale()==0||frame.opacity()==0)return 0;
+        Vec3 facing=observer.subtract(center).normalize();
+        if(facing.lengthSqr()<.5)facing=new Vec3(0,0,1);
+        Vec3 right=facing.cross(new Vec3(0,1,0)).normalize();
+        if(right.lengthSqr()<.5)right=new Vec3(1,0,0);
+        Vec3 up=right.cross(facing).normalize();
+        double size=radius*frame.scale();
+        int count=0;
+        if(quality.auraPlanes()>0){
+            count+=WorldPowerEffects.billboard(pose,buffers,SansEffectTexture.AURA.location(),center,right,up,
+                    size*1.35,size*1.6,EffectMotion.opacity(aura,frame.opacity()*.55),false,packedLight);
+        }
+        count+=WorldPowerEffects.billboard(pose,buffers,SansEffectTexture.IMPACT_RING.location(),center,right,up,
+                size*.76,size,EffectMotion.opacity(color,frame.opacity()),true,LightTexture.FULL_BRIGHT);
+        if(quality.glowPlanes()>0){
+            count+=WorldPowerEffects.billboard(pose,buffers,SansEffectTexture.EYE_FLARE.location(),center,right,up,
+                    size*.65,size*.32,EffectMotion.opacity(color,frame.opacity()*.8),true,LightTexture.FULL_BRIGHT);
+        }
+        return count;
+    }
+
     private static boolean valid(double radius,double intensity,PowerEffectStyle style,VisualQuality quality) {
         return Double.isFinite(radius)&&radius>0&&radius<=4&&Double.isFinite(intensity)
                 &&intensity>=0&&intensity<=1&&style!=null&&quality!=null;

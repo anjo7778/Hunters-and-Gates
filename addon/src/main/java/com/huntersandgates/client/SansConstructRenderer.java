@@ -2,6 +2,8 @@ package com.huntersandgates.client;
 
 import com.huntersandgates.entity.PowerConstructEntity;
 import com.huntersandgates.appearance.SansAppearance;
+import com.huntersandgates.appearance.EffectMotion;
+import com.huntersandgates.client.appearance.ClientVisualSettings;
 import software.bernie.geckolib.util.Color;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
@@ -25,6 +27,16 @@ public final class SansConstructRenderer extends GeoEntityRenderer<PowerConstruc
         });
         addRenderLayer(new GeoRenderLayer<>(this){
             @Override public void render(PoseStack pose,PowerConstructEntity e,BakedGeoModel model,RenderType type,MultiBufferSource buffers,VertexConsumer vertices,float partial,int light,int overlay){
+                if(e.kind()==PowerConstructEntity.BONE){
+                    // Same animated model/UVs, independent translucent emission.
+                    // Keep the base dark material visible and omit only this optional layer on Low.
+                    if(ClientVisualSettings.quality().glowPlanes()>0){
+                        RenderType glow=RenderType.entityTranslucentEmissive(resource("textures/entity/sans/bone.png"),false);
+                        int tint=EffectMotion.opacity(e.visualAppearance().glowArgb(SansAppearance.Channel.BONE_GLOW),.35);
+                        getRenderer().reRender(model,pose,buffers,e,glow,buffers.getBuffer(glow),partial,15728880,overlay,tint);
+                    }
+                    return;
+                }
                 if(e.kind()!=PowerConstructEntity.BLASTER)return;
                 RenderType eyes=RenderType.eyes(resource("textures/entity/sans/gaster_blaster_eyes.png"));
                 getRenderer().reRender(model,pose,buffers,e,eyes,buffers.getBuffer(eyes),partial,15728880,overlay,e.visualAppearance().glowArgb(SansAppearance.Channel.EYE));

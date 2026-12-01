@@ -18,6 +18,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import com.huntersandgates.client.appearance.AppearanceScreen;
 import com.huntersandgates.client.PowerConstructRenderer;
 import com.huntersandgates.entity.PowerConstructEntity;
+import com.huntersandgates.entity.PowerEffectEntity;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.power.PowerAbilities;
 import com.huntersandgates.power.PowerCombat;
@@ -255,6 +256,15 @@ public final class RenderedClientSmoke {
         pressSlot(2, "shortcut input");
         serverAwait("shortcut moves to supported ground", p -> p.getZ() > zBefore + 1 && p.getZ() <= zBefore + 6.01);
         waitFor("shortcut reaches local client", () -> mc.player != null && mc.player.getZ() > zBefore + 1);
+        waitFor("actual Shortcut receives Crimson endpoint appearance", () -> {
+            for(var entity:mc.level.entitiesForRendering()){
+                if(entity instanceof PowerEffectEntity fx&&fx.style()==PowerEffectEntity.SHORTCUT
+                        &&fx.colorArgb()==SansAppearance.preset("crimson").glowArgb(SansAppearance.Channel.SHORTCUT)
+                        &&fx.auraArgb()==SansAppearance.preset("crimson").opaqueArgb(SansAppearance.Channel.AURA)
+                        &&fx.end().length()>1&&fx.end().length()<=6.01)return true;
+            }
+            return false;
+        });
         screenshot("shortcut", -1);
 
         prepareFamily(PowerFamily.LIGHTNING);

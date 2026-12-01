@@ -4,6 +4,10 @@ import com.huntersandgates.appearance.AppearanceProfiles;
 import com.huntersandgates.appearance.SansAppearance;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.entity.PowerConstructEntity;
+import com.huntersandgates.entity.PowerEffectEntity;
+import com.huntersandgates.power.PowerCombat;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import com.huntersandgates.power.PowerFamily;
 import com.huntersandgates.power.PowerProfiles;
@@ -142,6 +146,50 @@ public final class AppearanceGameTests {
                             "A new construct reflects the newly saved palette");
                 } finally { c.discard(); }
             } finally { a.discard(); b.discard(); }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void shortcutCosmeticUsesValidatedEndpointsAndCapturedColor(GameTestHelper helper) {
+        try (var fixture=TestHunters.awakened(helper)) {
+            var player=fixture.player;
+            PowerProfiles.assignForTest(player,PowerFamily.SANS);
+            var crimson=SansAppearance.preset("crimson");
+            AppearanceProfiles.change(player,old->crimson);
+            for(int x=0;x<8;x++)for(int z=0;z<8;z++){
+                helper.setBlock(new BlockPos(x,0,z),Blocks.STONE);
+                helper.setBlock(new BlockPos(x,1,z),Blocks.AIR);
+                helper.setBlock(new BlockPos(x,2,z),Blocks.AIR);
+                helper.setBlock(new BlockPos(x,3,z),Blocks.AIR);
+            }
+            BlockPos start=helper.absolutePos(new BlockPos(3,1,1));
+            player.setPos(start.getX()+.5,start.getY(),start.getZ()+.5);
+            player.setYRot(0);player.setXRot(0);
+            // First verify a valid, supported destination and the actual native path.
+            Vec3 departure=player.position().add(0,1,0);
+            Vec3 expected=PowerCombat.shortcutDestination(player);
+            helper.assertTrue(expected!=null,"Shortcut fixture has no valid destination");
+            helper.assertTrue(PowerCombat.shortcut(player),"Validated shortcut must succeed");
+            var effects=helper.getLevel().getEntitiesOfClass(PowerEffectEntity.class,
+                    player.getBoundingBox().inflate(16),e->e.ownedBy(player)&&e.style()==PowerEffectEntity.SHORTCUT);
+            try {
+                helper.assertTrue(effects.size()==1,"Exactly one bounded endpoint effect should be created");
+                var effect=effects.getFirst();
+                helper.assertTrue(effect.position().distanceToSqr(departure)<.0001
+                                &&effect.position().add(effect.end()).distanceToSqr(expected.add(0,1,0))<.0001
+                                &&player.position().distanceToSqr(expected)<.0001,
+                        "Visual endpoints must match the validated teleport");
+                helper.assertTrue(effect.colorArgb()==crimson.glowArgb(SansAppearance.Channel.SHORTCUT)
+                                &&effect.auraArgb()==crimson.opaqueArgb(SansAppearance.Channel.AURA)
+                                &&effect.lifetime()==16,"Shortcut must use saved tint and finite lifetime");
+                AppearanceProfiles.change(player,old->SansAppearance.CLASSIC);
+                helper.assertTrue(effect.colorArgb()==crimson.glowArgb(SansAppearance.Channel.SHORTCUT),
+                        "Active endpoint effect must retain its original palette");
+                helper.assertTrue(!PowerEffectEntity.spawnShortcut(player,departure,departure,crimson)
+                        &&!PowerEffectEntity.spawnShortcut(player,departure,departure.add(0,0,100),crimson),
+                        "Degenerate or oversized visual endpoints must fail closed");
+            } finally { effects.forEach(PowerEffectEntity::discard); }
         }
         helper.succeed();
     }

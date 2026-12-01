@@ -128,7 +128,7 @@ world is complete. The visuals branch is `development/visuals`. See
 | V1 | Shared emissive/tintable material and effect profile contract | Data, cast snapshot API and shared textured 3D renderer; native Sans integration candidate |
 | V2 | Power Appearance Studio: presets, independent colors, per-player saved cosmetics | Standalone preview + native editor/save protocol verified in rendered client |
 | V3 | Power-specific beams, particles, trails and impact effects | Static and animated 3D galleries verified; actual Sans beam/charge hookup candidate |
-| V4 | Match ability effects to Codex's models, native animations and licensed sounds | FxUndertale models and audio on main; merged visual tint/beam integration candidate |
+| V4 | Match ability effects to Codex's models, native animations and licensed sounds | FxUndertale model tint and Crimson beam verified; bone emission and Shortcut endpoints candidate |
 | V5 | Gate visuals by rank and type, readable threat telegraphs | Planned |
 | V6 | Equipment materials, rarity effects and accessories | Planned |
 | V7 | Modern-world roads, architecture, shops and interiors | Planned |

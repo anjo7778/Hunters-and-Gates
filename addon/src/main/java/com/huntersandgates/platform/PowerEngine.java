@@ -55,7 +55,19 @@ public final class PowerEngine {
                 level.addFreshEntity(PowerConstructEntity.create(actor,family,PowerConstructEntity.BLASTER,origin,aim,damage(actor,step.number("damage",12)),0).configure(step));
                 yield true;
             }
-            case TELEPORT -> PowerRuntime.teleport(actor,step.number("range",6));
+            case TELEPORT -> {
+                double range=step.number("range",6);
+                Vec3 departure=actor.position().add(0,1,0);
+                boolean moved=PowerRuntime.teleport(actor,range);
+                // The existing six-block player shortcut already emits its
+                // cosmetic. Other validated Sans Shortcut paths use endpoints too.
+                if(moved&&PowerFamily.SANS.equals(family)&&id.equals("shortcut")
+                        &&!(actor instanceof ServerPlayer&&range==6))
+                    com.huntersandgates.entity.PowerEffectEntity.spawnShortcut(actor,departure,
+                            actor.position().add(0,1,0),
+                            com.huntersandgates.appearance.AppearanceProfiles.snapshotForCast(actor));
+                yield moved;
+            }
             case BUFF -> {
                 if(actor instanceof ServerPlayer player&&id.equals("lightning_mantle")){PowerCombat.lightningMantle(player,step);yield true;}
                 yield PowerRuntime.buff(actor,id,step);

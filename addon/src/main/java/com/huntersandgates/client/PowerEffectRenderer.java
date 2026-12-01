@@ -1,5 +1,8 @@
 package com.huntersandgates.client;
 import com.huntersandgates.entity.PowerEffectEntity;
+import com.huntersandgates.client.appearance.AnimatedPowerEffects;
+import com.huntersandgates.client.appearance.ClientVisualSettings;
+import net.minecraft.client.Minecraft;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.*;
@@ -18,6 +21,16 @@ public final class PowerEffectRenderer extends EntityRenderer<PowerEffectEntity>
                     double a=i*Math.PI/2+e.age()*.12;Vec3 start=new Vec3(Math.cos(a)*.35,-.7,Math.sin(a)*.35);
                     PowerGeometry.arc(pose,buffers,start,new Vec3(-start.x,.9,-start.z),.013,e.getId()+i+e.age()/3,alpha*.65f);
                 }
+            }
+            case PowerEffectEntity.SHORTCUT -> {
+                // Two local-space endpoint pulses. No rendered line or inferred movement between them.
+                Vec3 observer=Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()
+                        .subtract(e.getPosition(partial));
+                var quality=ClientVisualSettings.quality();
+                AnimatedPowerEffects.shortcutEndpoint(pose,buffers,Vec3.ZERO,observer,e.radius(),progress,
+                        e.colorArgb(),e.auraArgb(),quality,light);
+                AnimatedPowerEffects.shortcutEndpoint(pose,buffers,e.end(),observer,e.radius(),progress,
+                        e.colorArgb(),e.auraArgb(),quality,light);
             }
             default -> {
                 for(int i=0;i<6;i++)PowerGeometry.ring(pose,buffers,e.radius()*Math.cos(i*Math.PI/12),e.radius()*Math.sin(i*Math.PI/12)-.7,0x9bdfff,alpha*.25f,0,Math.PI*2);

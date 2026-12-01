@@ -51,7 +51,8 @@ class ClientEvidenceTests(unittest.TestCase):
                 "fx_animation_early screenshot saved", "fx_animation_late screenshot saved",
                 "animated gallery has different frame samples",
                 "actual bone_barrage synchronized Crimson palette", "actual gaster_blaster synchronized Crimson palette",
-                "actual gaster_beam synchronized Crimson palette", "actual Crimson beam framebuffer contains red pixels"]}
+                "actual gaster_beam synchronized Crimson palette", "actual Crimson beam framebuffer contains red pixels",
+                "actual Shortcut receives Crimson endpoint appearance"]}
         for name in client.REQUIRED:
             frame = data if name != "fx_animation_late" else png_fixture_variant()
             (self.evidence / (name + ".png")).write_bytes(frame)

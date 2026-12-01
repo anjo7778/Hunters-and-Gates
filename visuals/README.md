@@ -287,10 +287,23 @@ separate eye emissive tint. The existing construct renderer uses the shared
 charge and beam helpers with the authoritative synchronized age, charge ticks
 and clipped direction/length. The charge and beam start at the prior visual
 origin (the existing mouth-alignment convention), not an independently derived
-target. The baseline vanilla particles still run, preserving the old visible
-cast cues. This is not a full all-channel implementation yet: optional bone
-glow, shortcut effects, Blue Soul and model bone-locator alignment polish
-require their own future integration; no ability mechanics were added.
+target. The baseline bone/blaster vanilla particles still run, preserving the old
+visible cast cues. A separate optional GeckoLib bone-emission layer tints
+the same animated bone mesh at reduced opacity, leaving its dark material
+visible. Low quality omits only the optional layer.
+
+The verified integration of the original model, tracked Crimson palette and
+red beam framebuffer passed combined run 46566963535 at 183f5cd462154c76f34348fb7add5c678957dfd9.
+The next source candidate adds synchronized Shortcut endpoint bursts. The
+actual validated native teleport supplies departure and arrival positions;
+the existing successful teleport, velocity cleanup and sound are unchanged.
+The player's original portal particles are the fallback if the cosmetic
+allocation is refused. The new effect uses the existing 128-local-entity
+budget, 16-tick lifetime and owner-session cleanup, with only two endpoint
+pulses (never a beam across the jump). It captures the chosen Shortcut RGB,
+glow intensity and optional dark aura once, and NPCs default to Classic.
+Blue Soul and model bone-locator alignment polish still require future work;
+no Blue Soul ability or player-eye layer is claimed here.
 
 The combined tests retain all core platform checks and earlier visual tests.
 New native tests check two actual constructs with independent owner palettes
@@ -316,7 +329,9 @@ satisfy that check. Actual shader and human Windows playtesting remain pending.
   the rendered menu, closes it and verifies the palette after actual reconnect.
   It uses synthetic input and does not certify Windows/physical input.
 - V4 actual construct palette sync, skull/bone/eye tint and beam/charge rendering:
-  integrated source candidate, combined native/client tests pending.
+  combined native/client checks passed at 183f5cd462154c76f34348fb7add5c678957dfd9.
+- V4 optional bone emission and actual Shortcut endpoint effects: source candidate;
+  new native/client verification pending. Soul aura awaits the gameplay ability.
 - Client testing: check idle/charge/fire, two owners with different palettes,
   NPC/default fallback, save/reload/death, resource reload, walls and
   telegraphs, shader on/off, low/high graphics and multi-blaster frame times.

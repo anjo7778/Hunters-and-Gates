@@ -227,11 +227,16 @@ public final class PowerCombat {
     public static boolean shortcut(ServerPlayer player) {
         Vec3 destination = shortcutDestination(player);
         if (destination == null) return false;
-        particles(player.serverLevel(), ParticleTypes.PORTAL, player.position().add(0, 1, 0),
-                destination.add(0, 1, 0), 18);
+        Vec3 departure=player.position().add(0,1,0);
         player.connection.teleport(destination.x, destination.y, destination.z, player.getYRot(), player.getXRot());
         player.setDeltaMovement(Vec3.ZERO);
         player.fallDistance = 0;
+        // Preserve the original destination, velocity and sound. Use the saved
+        // Sans cosmetic only after successful destination validation.
+        boolean styled=com.huntersandgates.appearance.AppearanceProfiles.canCustomize(player)
+                &&com.huntersandgates.entity.PowerEffectEntity.spawnShortcut(player,departure,
+                        destination.add(0,1,0),com.huntersandgates.appearance.AppearanceProfiles.snapshotForCast(player));
+        if(!styled)particles(player.serverLevel(),ParticleTypes.PORTAL,departure,destination.add(0,1,0),18);
         sound(player, SoundEvents.ENDERMAN_TELEPORT, .5f);
         return true;
     }

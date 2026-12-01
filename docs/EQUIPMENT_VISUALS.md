@@ -129,3 +129,31 @@ are candidate gates, not yet verified results. Player-specific Epic
 Fight armor and held renderers, native SLR/WoM custom-model gear,
 provider-reported materials/elements, actual emissive UV layers and
 animation-driven weapon sweeps are still separate acceptance steps.
+
+## Independent native sword glow candidate
+
+The ordinary 21-resource equipment source f2d19605 passed run 46691639511.
+This independent branch starts from that verified source, not the currently
+testing armor overlay. HG-Weapon-Glow-Pilot.zip supplies three original
+two-layer sword models and six matching textures. All three use the native
+NeoForge 1.21.1 item_layers loader and inherit minecraft:item/handheld.
+Only the engraving layer specifies both baked light channels at 15. The
+ordinary material layer is byte-identical to the existing pilot sprite;
+its copy lives in the addon namespace to make the new optional ZIP
+standalone and avoid shared asset addresses. No item attributes, rarity,
+element assignment, hitboxes, animation or renderer code is changed.
+
+The separate pack replaces exactly the three vanilla item model addresses
+while active, including ordinary GUI/drop display contexts. It may conflict
+with another resource pack replacing those models; this pilot is not included
+in the managed bundle. Removing it restores prior model selection. Unlike
+the independent native armor overlay, this pack has no quality-based switch;
+pack opt-out is its control. Baked fullbright light is not point lighting or
+guaranteed bloom. Epic Fight custom models and Weapons of Miracles are not
+claimed to use these native vanilla item models.
+
+The native fixture requires the actual baked model passes and sprite bindings
+for each sword, independent base/fullbright light values, all original
+handheld transform matrices, actual equipped armor stand renders, a visible
+nighttime framebuffer difference, and exact resource/selection restoration.
+Both the static and native gates for this new source are pending.

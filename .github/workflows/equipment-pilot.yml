@@ -1,7 +1,7 @@
-name: Experimental native equipment pilot
+name: Experimental native sword glow
 on:
   push:
-    branches: [development/visual-equipment]
+    branches: [development/visual-weapon-glow]
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,9 +18,11 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s visuals -p 'test_equipment_pilot.py' -v
       - run: python visuals/generate_equipment_pilot.py --output dist/pilot/
+      - run: python -m unittest discover -s visuals -p 'test_weapon_glow.py' -v
+      - run: python visuals/generate_weapon_glow.py --output dist/pilot/
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: hg-equipment-pilot-static
+          name: hg-weapon-glow-static
           path: dist/pilot/
           if-no-files-found: error
           retention-days: 7
@@ -62,7 +64,14 @@ jobs:
           assert all(p[k]==3 for k in ("baseline_renderers","active_renderers","restored_renderers"))
           assert p["selection_restored"] is True and p["fixture_removed"] is True
           assert p["changed_world_pixels"]>=120 and p["restored_world_pixels"]>=p["changed_world_pixels"]*.5
-          for n in ("equipment_pilot_before","equipment_pilot_active","equipment_pilot_restored"):
+          assert p["weapon_glow_resources"]==9 and p["weapon_glow_restored_resources"]==9
+          assert p["weapon_glow_base_quads"]>=6 and p["weapon_glow_fullbright_quads"]>=6
+          assert len(p["weapon_glow_per_sword"])==3 and p["weapon_glow_transform_count"]>=24
+          assert p["weapon_glow_renderers"]==3
+          assert p["weapon_glow_brighter_pixels"]>=15
+          assert p["weapon_glow_reverted_pixels"]>=p["weapon_glow_brighter_pixels"]*.5
+          for n in ("equipment_pilot_before","equipment_pilot_active","equipment_pilot_restored",
+                    "weapon_glow_dark_base","weapon_glow_dark_active","weapon_glow_dark_restored"):
               assert r["screenshots"][n]["sha256"]==hashlib.sha256((root/(n+".png")).read_bytes()).hexdigest()
           PY
       - name: Collect bounded client diagnostics
@@ -72,7 +81,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: hg-equipment-pilot-native
+          name: hg-weapon-glow-native
           path: addon/build/client-test-world/client-evidence/
           if-no-files-found: warn
           retention-days: 7

@@ -10,6 +10,10 @@ public interface FamilyGameTestProbe {
     record Context(GameTestHelper helper,LivingEntity actor,LivingEntity target,PowerCatalog.Ability ability,boolean npc) {}
     String familyId();
     boolean supports(PowerCatalog.Ability ability);
+    /** Opt into the isolated opposing-survival-player batch; never changes production target policy. */
+    default boolean opposingPlayers(PowerCatalog.Ability ability){return false;}
+    /** Release only this case's test fixtures/state. The shared matrix calls this once. */
+    default void cleanup(Context context) {}
     /** Synchronous independent fixture setup, once before prerequisite readiness/casts.
      * No tested-actor casts, synthetic allocation, resource refill or deadline changes.
      * An independent opponent scenario may use a real paid native cast through

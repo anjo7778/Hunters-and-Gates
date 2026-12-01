@@ -63,6 +63,41 @@ native routing regression rejects foreign/missing/non-extension metadata and
 proves the default NPC action/movement permissions remain denied.
 See the [source-specific receipt](verification/shared-api-beda457.json).
 
+## Verified opposing-player fixture follow-up
+
+`d1f310fce75fb7b3fd05280734c427ca1fca303a` delivers test-only
+`FamilyGameTestProbe.opposingPlayers(ability)` (default false) and
+`cleanup(Context)` (once per case). Opted-in player kits enter a serialized
+native PvP batch. Actual Survival login, 65 real startup ticks, enabled/disabled
+native targeting, real single-caster payment and exact policy restoration are
+covered. No production target override or server configuration file changes.
+All 438 full and 238 absent-Society native cases pass; all four source sets
+compile and the 200 existing JVM tests remain green. The Forms lane must still
+consume this source and verify its real two-caster Sealing scenarios.
+See [source-specific receipt](verification/shared-pvp-d1f310f.json) and the
+[fixture concurrency/lifecycle contract](POWER_FAMILY_EXTENSION_API.md).
+
+## Verified native committed-use observation
+
+`dc319f69e308323183e1562c0f0c0cdbdc7f48f1` delivers the bounded server-only
+`NativeCastCommits` observation foundation and public
+`FamilyTestFixture.opposing(GameTestHelper)` facade. The latter delegates to the
+existing tested unique-name Survival login/transport; callers still own real
+login grace, native PvP scope and initial scenario setup. Both real enabled and
+disabled payment/target tests now exercise this public facade.
+
+202JVM/all4source sets,450full/248absent native cases pass, including12/10
+applicable observation cases. See the [exact receipt](verification/native-commit-dc319f6.json)
+and [contracts/limits](NATIVE_CAST_COMMIT_OBSERVATION.md).
+
+**Observed payment is not funded admission.** Required Summons/Forms native
+reproductions show an admitted source or old-allocation sacrifice can precede a
+failed native spend. This checkpoint emits no receipt/deferred callback for that
+failure, but intentionally does not pretend to roll back the original execution.
+Opt-in dormant admission and later exact old-allocation reservation/claim are
+under implementation; no new source may infer funding from mana snapshots or
+cooldowns. Copy/Theft ownership, recovery budgets and Authority remain pending.
+
 ## Shared requests awaiting implementation and acceptance
 
 These are reviewed requirements and dependencies, not delivered capabilities.

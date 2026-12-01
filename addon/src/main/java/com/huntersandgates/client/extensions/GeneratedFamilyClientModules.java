@@ -5,7 +5,8 @@ public final class GeneratedFamilyClientModules {
     private GeneratedFamilyClientModules() {}
     public static java.util.List<FamilyClientModule> create() {
         return java.util.List.of(
-                scoped("earth", new com.huntersandgates.families.earth.client.EarthClientModule())
+                scoped("earth", new com.huntersandgates.families.earth.client.EarthClientModule()),
+                scoped("gate_of_babylon", new com.huntersandgates.families.gate_of_babylon.client.TreasuryClientModule())
         );
     }
     private static <T extends FamilyClientModule> T scoped(String family,T provider) {

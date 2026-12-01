@@ -24,3 +24,12 @@ lacks a compatible native auto-attack. No runtime success is claimed
 until the exact-source job passes. This is still not a human
 combat-feel test, a guarantee about animation-specific trail overrides,
 or verification of all special moves or shader combinations.
+
+## Gradle 9 preparation correction
+
+Run 46705513068 passed the exact archive audit and signature artwork
+checks but failed before launching the native client: the generator
+used the removed Project.exec API in a DefaultTask. Separate typed
+Exec tasks now own independent output directories and clean them before
+regeneration. The native acceptance gates are unchanged. A rerun is
+required; the failed build is not a native rendering result.

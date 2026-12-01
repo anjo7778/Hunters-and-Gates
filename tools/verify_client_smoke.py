@@ -113,7 +113,19 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
                 raise ValueError('Defensive formation lacks an actual hostile interception: '+key)
         for formation in formations:
             expected=formation['node_count'];charge=screenshots['family_'+key];firing=screenshots.get('firing_'+key,{})
-            if charge.get('formation_nodes')!=expected or key in BEAMS and (firing.get('formation_nodes')!=expected or firing.get('formation_firing_nodes')!=expected):
+            if formation.get('behavior')=='absolute_judgment':
+                plan=gameplay.get('autonomy',{});threats=plan.get('threats',0);maximum=plan.get('maximum_constructs',0)
+                if type(threats)is not int or not 1<=threats<=16 or type(maximum)is not int or not 3<=maximum<=16:
+                    raise ValueError('Autonomy lacks a bounded native threat/allocation receipt: '+key)
+                expected=min(maximum,16,1+min(6,threats)*2+(3 if plan.get('strongest_health',0)>80 else 0))
+                # Default defense priority assigns one bone and up to two guards;
+                # only the remaining skulls fire, with no fake beams on guards.
+                expected_firing=expected-1-(2 if expected>=4 else 1)
+                if plan.get('expected_nodes')!=expected or plan.get('expected_bones')!=1 or plan.get('expected_firing')!=expected_firing or not 0<=plan.get('reserve_percent',-1)<=90:
+                    raise ValueError('Autonomy receipt disagrees with its threat-scaled default allocation: '+key)
+                if any(frame.get('formation_nodes')!=expected or frame.get('formation_bone_nodes')!=1 for frame in (charge,firing)) or firing.get('formation_firing_nodes')!=expected_firing:
+                    raise ValueError('Autonomy did not render its mixed allocation and real firing skulls: '+key)
+            elif charge.get('formation_nodes')!=expected or key in BEAMS and (firing.get('formation_nodes')!=expected or firing.get('formation_firing_nodes')!=expected):
                 raise ValueError('Formation did not render every configured skull and aligned firing beam: '+key)
         if not audit.get(key) or any(not value.startswith(a["family"]+":") for value in audit[key]):
             raise ValueError("Missing the actual production renderer for "+key)

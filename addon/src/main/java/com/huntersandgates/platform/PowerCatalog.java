@@ -127,7 +127,10 @@ public final class PowerCatalog {
                         com.huntersandgates.formation.FormationLayout.Shape.valueOf(params.getOrDefault("formation",new JsonPrimitive("wall")).getAsString().toUpperCase(Locale.ROOT));
                         com.huntersandgates.formation.FormationLayout.Mode.valueOf(params.getOrDefault("mode",new JsonPrimitive("parallel")).getAsString().toUpperCase(Locale.ROOT));
                     }
-                    if(!Set.of("offense","shield","counter").contains(params.getOrDefault("behavior",new JsonPrimitive("offense")).getAsString()))throw new IllegalArgumentException("Unknown formation behavior");
+                    String behavior=params.getOrDefault("behavior",new JsonPrimitive("offense")).getAsString();
+                    if(!Set.of("offense","shield","counter","absolute_judgment").contains(behavior))throw new IllegalArgumentException("Unknown formation behavior");
+                    if(behavior.equals("absolute_judgment")&&(!family.equals("sans")||type!=Operator.BEAM||params.get("node_count").getAsInt()>16))
+                        throw new IllegalArgumentException("Coordinated autonomy requires reviewed Sans mechanics and a separate sixteen-node limit");
                 }
                 if(params.containsKey("behavior")&&!params.containsKey("node_count"))throw new IllegalArgumentException("Formation behavior requires a shared controller");
                 if(type==Operator.BONE_FIELD&&!params.containsKey("node_count")||params.containsKey("bone_pattern")&&type!=Operator.BONE_FIELD)throw new IllegalArgumentException("Bone field requires a bounded node allocation");

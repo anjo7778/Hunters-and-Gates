@@ -15,9 +15,12 @@ public final class FormationCombatBudget {
         return previous==null?entries.size()<64:now-previous>=10;
     }
     public static void hit(LivingEntity actor,UUID victim){HITS.computeIfAbsent(actor,k->new HashMap<>()).put(victim,actor.level().getGameTime());}
-    public static boolean react(LivingEntity actor){
+    public static boolean mayReact(LivingEntity actor){
         long now=actor.level().getGameTime();var previous=REACTIONS.get(actor);
-        if(previous!=null&&now-previous<5)return false;
+        return previous==null||now-previous>=5;
+    }
+    public static boolean react(LivingEntity actor){
+        if(!mayReact(actor))return false;long now=actor.level().getGameTime();
         REACTIONS.put(actor,now);return true;
     }
     public static void clear(LivingEntity actor){HITS.remove(actor);REACTIONS.remove(actor);}

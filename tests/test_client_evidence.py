@@ -224,6 +224,9 @@ class ClientEvidenceTests(unittest.TestCase):
                     for prefix in ('family_','firing_'):
                         if prefix+key not in self.result['screenshots']:continue
                         self.result['screenshots'][prefix+key].update({'formation_nodes':step['node_count'],'formation_firing_nodes':step['node_count']if prefix=='firing_'else 0})
+                        if step.get('behavior')=='absolute_judgment':
+                            self.result['family_gameplay'][key]['autonomy']={'threats':1,'strongest_health':200,'maximum_constructs':8,'reserve_percent':25,'expected_nodes':6,'expected_bones':1,'expected_firing':3}
+                            self.result['screenshots'][prefix+key].update({'formation_nodes':6,'formation_bone_nodes':1,'formation_firing_nodes':3 if prefix=='firing_'else 0})
         self.result["screenshots"]["npc_gaster_blaster"].update({"actor": "managed_native_npc",
             "construct_kind": 2, "construct_age": 26, "charge_ticks": 24, "beam_length": 24,
             "construct_uuid": self.result["npc_combat"]["construct_uuid"]})

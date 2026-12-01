@@ -152,6 +152,9 @@ def build():
             matched=registered.get(technique['name'].casefold())
             if matched:
                 technique['registered_id']=matched;technique['status']='registered_pending_full_family_acceptance'
+        evolved=next((a for a in existing if a['tier']=='transcendence'and a['name'].removeprefix('Hunter ').casefold()==plan['transcendence']['name'].casefold()),None)
+        if evolved:
+            plan['transcendence'].update({'registered_id':evolved['id'],'status':'registered_pending_full_family_acceptance'})
         plan.update({'id':fid,'name':family['name'],'category':family['category'],'registered_ids':[a['id']for a in existing],
                      'authority_eligible':fid in AUTHORITY,'fusion_paths':[key for key,value in FUSIONS.items()if fid in value['families']or fid==value.get('alternative_partner')]})
         if fid in AUTHORITY:

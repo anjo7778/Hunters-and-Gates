@@ -55,8 +55,8 @@ Every formation for one character shares its exposure and reaction pacing.
 Native tests cover allocations of 2/4/8/16/24/32/64, actual geometry, clipped
 damage, friendly-projectile protection and lease cleanup. The rendered client
 also demonstrates actual interceptions and all 64 firing Judgment Rain beams.
-Tactical autonomy, crowded performance acceptance
-and eventual Complete-Authority 128 remain unfinished.
+Crowded performance acceptance and eventual Complete-Authority 128 remain
+unfinished. Coordinated autonomy is described below.
 
 ## Bone fields
 
@@ -88,8 +88,7 @@ verified provenance. The actual client captures their above-head markers.
 Owned-family automation preferences persist in backward-compatible portfolio
 schema 2. The archive and self-owned `/hunterpowers automation` controls expose
 toggles, targeting, range, construct limits, resource reserves and dismissal.
-These preferences grant no mastery, skills or System ownership. Coordinated
-Absolute Judgment behavior remains in development.
+These preferences grant no mastery, skills or System ownership.
 
 This local checkpoint passes 143 JVM tests, 320 native GameTests and 104
 repository checks (one platform skip). The actual client passes 2,603 checks
@@ -97,6 +96,33 @@ with 352 screenshots and the independent evidence verifier accepts all 254
 registered skills. A composed dash now resolves its area impact at the actual
 destination, including native NPC reach estimation; cancellation prevents an
 orphan impact. Dedicated native tests cover timing, costs and cancellation.
+
+## Absolute Judgment checkpoint
+
+The Transcendent Sans stance now coordinates skulls and bones through one shared
+controller. A weak individual threat receives three nodes by default; stronger
+or grouped threats receive a larger bounded allocation, capped at 16 by its
+separate autonomous budget and the character's saved limit. Manual walls and
+rain are never automatically cast. Dormant guards, independent offensive target
+tracking, repositioning, paid nearby-ally protection, real interceptions and
+conditional counters use the same canonical lease and native friendship rules.
+Offense and reactions spend existing player mana or the native Hunter's fatigue
+while respecting saved reserves. Safe evasions are finite; emergency relocation
+can occur once per activation. Toggles apply immediately, and dismissal removes
+only the autonomous stance. Skull jaws can repeat charge/fire cycles; bones and
+skulls remain render-only instances with no individual server tick.
+
+This local checkpoint passes 144 JVM tests and 326 native GameTests. The actual
+full-pack client passes 2,616 checks with 354 screenshots; the independent
+verifier checks all 255 registered skills, the complete mixed autonomous
+allocation, its actual firing skulls and a real hostile interception. The
+rendered-evidence regression suite passes 47 cases. Native tests additionally
+cover insufficient-resource dormancy, no free immunity, ally ownership/cost,
+live toggles, emergency escape, dismissal beside a manual wall and NPC upkeep.
+This completes registration and initial functional/rendered verification of
+the requested Sans techniques, not full-family acceptance: selective Authority,
+fragments/trials, fusion, crowded performance and the full balance/mastery
+playthrough remain pending.
 
 The rendered test's squad resource observer now snapshots the existing native
 fatigue pools at the real decision return. This avoids comparing a delayed UI

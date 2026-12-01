@@ -183,6 +183,10 @@ public final class PowerConstructEntity extends Entity implements software.berni
         presentFormationNode(family,source,origin,new Vec3(0,0,1),0,age,charge,appearance,java.util.Optional.empty());
         entityData.set(KIND,BONE);entityData.set(EYE_LIFE,0);
     }
+    public void presentAutonomous(boolean autonomous){
+        if(!level().isClientSide)throw new IllegalStateException("Presentation is client-only");
+        entityData.set(MODE,autonomous?"absolute_judgment":"");
+    }
     /** Only present on an actual player-owned Sans construct. */
     public java.util.Optional<UUID> visualOwner(){return entityData.get(VISUAL_OWNER);}
     public int visualEyeLifetime(){return entityData.get(EYE_LIFE);}
@@ -202,6 +206,8 @@ public final class PowerConstructEntity extends Entity implements software.berni
         controllers.add(new software.bernie.geckolib.animation.AnimationController<>(this,"cast",0,state->{
             state.getController().setAnimationSpeed(20.0/Math.max(1,entityData.get(CHARGE)));
             if(kind()!=BLASTER)return state.setAndContinue(software.bernie.geckolib.animation.RawAnimation.begin().thenPlayAndHold("fadeIn"));
+            if(mode().equals("absolute_judgment"))return state.setAndContinue(software.bernie.geckolib.animation.RawAnimation.begin()
+                    .thenPlayAndHold(beamLength()>0?"fire":"charge"));
             return state.setAndContinue(software.bernie.geckolib.animation.RawAnimation.begin().thenPlay("charge").thenPlayAndHold("fire"));
         }));
     }

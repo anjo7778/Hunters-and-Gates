@@ -28,7 +28,7 @@ public final class FormationGameTests {
         try(var fixture=prepare(h,PowerMastery.TRANSCENDENT)){
             var player=fixture.player;var target=enemy(h);var counts=new HashSet<Integer>();
             for(var skill:PowerCatalog.get().abilities().values()){
-                if(!skill.family().equals("sans")||skill.steps().stream().noneMatch(s->s.type()==PowerCatalog.Operator.BEAM&&s.integer("node_count",0)>0))continue;
+                if(!skill.family().equals("sans")||PowerSustain.autonomous(skill)||skill.steps().stream().noneMatch(s->s.type()==PowerCatalog.Operator.BEAM&&s.integer("node_count",0)>0))continue;
                 PowerCombat.clear(player);fixture.state().MP=HunterMana.maximum(player);target.setHealth(target.getMaxHealth());target.invulnerableTime=0;
                 HunterAbilityRegistry.cast(player,PowerAbilities.byId(skill.id()).name());var controller=only(h,player);
                 int expected=skill.steps().getFirst().integer("node_count",0);counts.add(expected);

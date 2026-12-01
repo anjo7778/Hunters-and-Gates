@@ -258,6 +258,7 @@ public final class NativeSocietyPowerBridge {
 
     private static boolean recoveryAbility(PowerCatalog.Ability ability){
         return ability.steps().stream().anyMatch(step->step.type()==PowerCatalog.Operator.HEAL
+                ||step.type()==PowerCatalog.Operator.FIELD_ACTION&&step.text("mode","").equals("warmth_transfer")
                 ||step.type()==PowerCatalog.Operator.SUMMON&&step.text("mode","").equals("healer")
                 ||(step.type()==PowerCatalog.Operator.AURA||step.type()==PowerCatalog.Operator.TRANSFORMATION)
                     &&step.number("heal",0)>0);
@@ -417,7 +418,7 @@ public final class NativeSocietyPowerBridge {
     /** Upkeep belongs to an existing native action's construct, not another Hunter decision scheduler. */
     public static boolean sustain(HunterEntity hunter,String abilityId,int reserve){
         var ability=PowerCatalog.get().abilities().get(abilityId);
-        if(reserve<0||reserve>90||!com.huntersandgates.platform.PowerSustain.autonomous(ability)||!canUseAbility(hunter,ability))return false;
+        if(reserve<0||reserve>90||!com.huntersandgates.platform.PowerSustain.supportsUpkeep(ability)||!canUseAbility(hunter,ability))return false;
         var owner=profile(hunter);if(owner==null)return false;var tag=hunter.getPersistentData();int current=nativeFatigue(tag,-1),cost=fatigueCost(owner,"NOMINAL");
         if(current<0||cost<=0||current+cost>100-reserve)return false;
         tag.putInt(HunterCombatAIManager.TAG_FATIGUE,current+cost);owner.combatFatigue=current+cost;

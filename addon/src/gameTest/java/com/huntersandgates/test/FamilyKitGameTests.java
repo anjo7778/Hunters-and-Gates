@@ -57,6 +57,7 @@ public final class FamilyKitGameTests {
         ManagedFamilyFixture managed;
         int preparedTeleport=-1;
         int movementRetries;
+        int preparedField=-1;
         final boolean large;
         double nativeLevel;String nativeRank,nativeClass;Vec3 start,targetStart;float beforeHealth,beforeTarget;int beforeRepair;double beforeAttack,beforeSpeed,beforeArmor,beforeScale,beforeAttackSpeed;
         Trial(GameTestHelper h,String family,boolean npc){this.h=h;this.family=family;this.npc=npc;kit=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family)&&(!npc||!a.tier().equals("authority"))).toList();large=kit.stream().flatMap(a->a.steps().stream()).anyMatch(s->s.integer("node_count",0)>0);}
@@ -108,7 +109,14 @@ public final class FamilyKitGameTests {
         void run(int index){
             if(index>=kit.size()){close();writeEvidence();h.succeed();return;}
             try{
-                reset();var ability=kit.get(index);
+                if(preparedField!=index)reset();else{actor.setHealth(Math.max(1,actor.getMaxHealth()*.5f));target.setHealth(target.getMaxHealth());}
+                var ability=kit.get(index);
+                if(ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FIELD_ACTION&&s.text("mode","").equals("warmth_transfer"))&&preparedField!=index){
+                    var preparation=PowerCatalog.get().abilities().get("fire_crown_of_embers");
+                    if(npc)h.assertTrue(PowerEngine.castNpc((HunterEntity)actor,preparation),"A real paid native cast prepares an owned warm zone");
+                    else{fixture.state().MP=HunterMana.maximum(actor);HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(preparation.id()).name());}
+                    preparedField=index;h.runAfterDelay(110,()->run(index));return;
+                }
                 if(npc&&ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.TELEPORT||s.type()==PowerCatalog.Operator.PORTAL
                         ||s.type()==PowerCatalog.Operator.DASH||s.type()==PowerCatalog.Operator.CONTROL&&s.text("mode","").equals("blink_strike"))){
                     int distance=Math.max(14,(int)ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.TELEPORT||s.type()==PowerCatalog.Operator.PORTAL).mapToDouble(s->s.number("range",6)+4).max().orElse(14));
@@ -163,7 +171,7 @@ public final class FamilyKitGameTests {
                     int activation=ability.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+2).max().orElse(1);
                     h.runAfterDelay(activation,()->target.move(MoverType.SELF,new Vec3(.65,0,0)));
                 }
-                if(ability.steps().stream().anyMatch(s->!s.text("behavior","offense").equals("offense"))){
+                if(ability.steps().stream().anyMatch(s->!s.text("behavior","offense").equals("offense")||s.type()==PowerCatalog.Operator.FIELD&&s.text("mode","").equals("firebreak"))){
                     int activation=ability.steps().stream().mapToInt(s->s.integer("charge_ticks",0)+1).max().orElse(1);
                     h.runAfterDelay(activation,()->{
                         if(npc)actor.getPersistentData().putInt("slr_hunter_defense_cd",72000);
@@ -204,6 +212,8 @@ public final class FamilyKitGameTests {
                     case BONE_FIELD -> spec.text("behavior","offense").equals("shield")
                             ?!h.getLevel().getEntitiesOfClass(PowerFormationEntity.class,actor.getBoundingBox().inflate(24),f->f.ownedBy(actor)&&f.interceptions()>0).isEmpty()
                             :target.getHealth()<beforeTarget||target.getAttribute(Attributes.MOVEMENT_SPEED).getValue()<.001;
+                    case FIELD -> spec.text("mode","").equals("firebreak")?!h.getLevel().getEntitiesOfClass(PowerFieldEntity.class,actor.getBoundingBox().inflate(24),f->f.ownedBy(actor)&&f.interceptions()>0).isEmpty():target.getHealth()<beforeTarget;
+                    case FIELD_ACTION -> spec.text("mode","").equals("kindle")?PowerMarks.has(actor,target,"fire"):actor.getHealth()>beforeHealth;
                     case DOMAIN -> target.getHealth()<beforeTarget||PowerOperations.suppressed(target)||target.getActiveEffects().size()>0||target instanceof Mob mob&&mob.isNoAi();
                     case BUFF,TRANSFORMATION -> value(Attributes.ATTACK_DAMAGE)!=beforeAttack||value(Attributes.MOVEMENT_SPEED)!=beforeSpeed||value(Attributes.ARMOR)!=beforeArmor||value(Attributes.SCALE)!=beforeScale||value(Attributes.ATTACK_SPEED)!=beforeAttackSpeed;
                     case AURA,HEAL -> actor.getHealth()>beforeHealth||!actor.hasEffect(MobEffects.POISON);

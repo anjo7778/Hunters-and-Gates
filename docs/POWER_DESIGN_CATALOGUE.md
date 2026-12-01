@@ -234,20 +234,20 @@ True Authority is initially limited to the 16 routes below. All existing `_autho
 
 **Identity and unique Transcendence — Primordial Flame.** Separate marked hostile combustion from allied warmth. Recycle extinguished owned flame zones into short-lived firebreaks and redirect a storm's safe corridors without creating terrain fire or free mana.
 
-**Existing registered techniques (preserved):** Hunter Cinder Lance (`fire_1`, MEDIUM, 100 ticks); Hunter Flame Front (`fire_2`, MEDIUM, 160 ticks); Hunter Fire Authority (`fire_authority`, APEX, 600 ticks).
+**Existing registered techniques (preserved):** Hunter Cinder Lance (`fire_1`, MEDIUM, 100 ticks); Hunter Flame Front (`fire_2`, MEDIUM, 160 ticks); Hunter Fire Authority (`fire_authority`, APEX, 600 ticks); Hunter Firebreak (`fire_firebreak`, MEDIUM, 180 ticks); Hunter Flame Jet (`fire_flame_jet`, LOW, 140 ticks); Hunter Flame Pillar (`fire_flame_pillar`, MEDIUM, 180 ticks); Hunter Ash Veil (`fire_ash_veil`, MEDIUM, 200 ticks); Hunter Kindled Mark (`fire_kindled_mark`, LOW, 100 ticks); Hunter Backdraft Counter (`fire_backdraft_counter`, HIGH, 240 ticks); Hunter Warmth Transfer (`fire_warmth_transfer`, LOW, 140 ticks); Hunter Crown of Embers (`fire_crown_of_embers`, APEX, 320 ticks); Hunter Controlled Firestorm (`fire_controlled_firestorm`, APEX, 380 ticks); Hunter Primordial Flame (`fire_primordial_flame`, APEX, 500 ticks).
 
 | Stage | Intended additional technique | Role | Implementation |
 | --- | --- | --- | --- |
-| Intermediate | Firebreak | defense | Planned |
-| Intermediate | Flame Jet | movement | Planned |
-| Advanced | Flame Pillar | offense | Planned |
-| Advanced | Ash Veil | control | Planned |
-| Advanced | Kindled Mark | passive | Planned |
-| Expert | Backdraft Counter | counter | Planned |
-| Expert | Warmth Transfer | support | Planned |
-| Master | Crown of Embers | offense | Planned |
-| Master | Controlled Firestorm | control | Planned |
-| Transcendent | Primordial Flame | passive | Planned |
+| Intermediate | Firebreak | defense | Registered `fire_firebreak`; full family acceptance pending |
+| Intermediate | Flame Jet | movement | Registered `fire_flame_jet`; full family acceptance pending |
+| Advanced | Flame Pillar | offense | Registered `fire_flame_pillar`; full family acceptance pending |
+| Advanced | Ash Veil | control | Registered `fire_ash_veil`; full family acceptance pending |
+| Advanced | Kindled Mark | passive | Registered `fire_kindled_mark`; full family acceptance pending |
+| Expert | Backdraft Counter | counter | Registered `fire_backdraft_counter`; full family acceptance pending |
+| Expert | Warmth Transfer | support | Registered `fire_warmth_transfer`; full family acceptance pending |
+| Master | Crown of Embers | offense | Registered `fire_crown_of_embers`; full family acceptance pending |
+| Master | Controlled Firestorm | control | Registered `fire_controlled_firestorm`; full family acceptance pending |
+| Transcendent | Primordial Flame | passive | Registered `fire_primordial_flame`; full family acceptance pending |
 
 **Counters and resource limits.** Water/ice and missing line of sight disrupt ignition; wet targets resist marks; sustained fields spend native energy and cannot turn into permanent world fire.
 

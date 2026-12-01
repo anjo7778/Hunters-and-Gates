@@ -10,7 +10,9 @@ import net.minecraft.server.level.ServerPlayer;
 public final class PowerArchive {
     public record Technique(String id,String nativeName,String tier,PowerMastery required,boolean learned,boolean available,List<Integer> slots){}
     public record Milestone(String id,String name,String objective,PowerMastery unlocks,boolean completed,int outcomes,int requiredOutcomes){}
-    public record Family(String id,String name,boolean selected,PowerMastery earned,List<Technique> techniques,List<Milestone> milestones,AutomationControls controls){}
+    public record Family(String id,String name,boolean selected,PowerMastery earned,List<Technique> techniques,List<Milestone> milestones,AutomationControls controls){
+        public Set<String> controlFeatures(){return PowerPreferences.features(id);}
+    }
     private PowerArchive(){}
     public static List<Family> owned(ServerPlayer player){
         if(!player.server.isSameThread())throw new IllegalStateException("Power archive must be read on its owning server thread");

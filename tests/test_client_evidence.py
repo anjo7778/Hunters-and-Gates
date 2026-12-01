@@ -195,6 +195,7 @@ class ClientEvidenceTests(unittest.TestCase):
                 "no_manual_cast_or_resource_action": True, "native_resource_commit_observed":True, "native_skill_uses_after_heal": 1,
                 "native_skill_uses_after_custom": 2, "native_fatigue_before": 0,
                 "native_fatigue_after_heal": 8, "native_fatigue_after_custom": 24,
+                "custom_resource_commit_observed": True, "native_fatigue_before_custom_commit": 6,
                 "ally_health_before": 10, "ally_health_after_heal": 40, "ally_max_health": 100,
                 "target_health_before": 8, "target_health_after": 0,
                 "heal_game_tick": 100, "native_ready_after_heal": 130, "cast_game_tick": 132,
@@ -223,6 +224,13 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result['screenshots']['family_'+key]['licensed_creatures']=licensed
             self.result['family_render_audit'][key].extend(ability['family']+':licensed_creature_'+model for model in licensed)
             for step in ability['operators']:
+                if step['type']=='domain'and step.get('mode')=='ash':
+                    self.result['family_render_audit'][key].append(ability['family']+':ash_veil')
+                if step['type']=='field':
+                    for prefix in ('family_','active_'):
+                        self.result['screenshots'][prefix+key].update({'field_cells':step['node_count'],'active_field_cells':step['node_count']if prefix=='active_'else 0,'field_height':step.get('height',3)})
+                    self.result['family_render_audit'][key].append(ability['family']+':active_field_cells_'+str(step['node_count']))
+                    self.result['family_render_audit'][key].append(ability['family']+':animated_native_flame')
                 if step.get('node_count',0)>0:
                     for prefix in ('family_','firing_'):
                         if prefix+key not in self.result['screenshots']:continue
@@ -671,6 +679,19 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result['screenshots']['firing_sans_judgment_rain']['formation_firing_nodes']=32;self.save()
         with self.assertRaisesRegex(ValueError,'every configured skull'):client.verify(self.evidence,'abc123')
 
+    def test_field_height_accepts_network_quantization_but_rejects_a_wrong_column(self):
+        key='fire_firebreak'
+        for prefix in ('family_','active_'):
+            self.result['screenshots'][prefix+key]['field_height']=round(2.8*4096)/4096
+        self.save();self.assertEqual(client.verify(self.evidence,'abc123')['status'],'passed')
+        for invalid in (2.6,float('nan'),True):
+            self.result['screenshots']['active_'+key]['field_height']=invalid;self.save()
+            with self.subTest(height=invalid),self.assertRaisesRegex(ValueError,'column height'):client.verify(self.evidence,'abc123')
+
+    def test_ash_requires_its_authored_cloud_renderer(self):
+        self.result['family_render_audit']['fire_ash_veil'].remove('fire:ash_veil');self.save()
+        with self.assertRaisesRegex(ValueError,'ash-cloud'):client.verify(self.evidence,'abc123')
+
     def test_performance_requires_the_actual_full_capacity_and_finite_measurements(self):
         original=deepcopy(self.result)
         for mutate in (
@@ -816,7 +837,8 @@ class ClientEvidenceTests(unittest.TestCase):
                              ("ally_health_after_heal", 10), ("cast_game_tick", 129),
                              ("custom_cooldown_untouched_at_heal", False), ("native_skill_uses_after_custom", 3),
                              ("native_skill_uses_after_heal", True),
-                             ("native_fatigue_after_custom", 0), ("target_health_after", 1),
+                             ("native_fatigue_after_custom", 0), ("custom_resource_commit_observed",False),
+                             ("native_fatigue_before_custom_commit",24), ("target_health_after", 1),
                              ("damage_owner_uuid", original["npc_squad"]["ally_entity_uuid"])):
             self.result = deepcopy(original)
             self.result["npc_squad"][field] = value

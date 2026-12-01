@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "com.huntersandgates.test.client.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["HunterCombatResourceObservationMixin"],
+  "mixins": ["HunterCombatResourceObservationMixin", "CustomPowerResourceObservationMixin"],
   "client": [
     "SlsQuadObservationMixin",
     "EyeLayerObservationMixin"

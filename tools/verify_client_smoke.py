@@ -19,7 +19,9 @@ CATALOG=json.loads((ROOT / "addon/src/main/resources/data/huntersgates/powers/ca
 CATALOG_SHA=hashlib.sha256((ROOT / "addon/src/main/resources/data/huntersgates/powers/catalog.json").read_bytes()).hexdigest()
 GALLERY={a["id"]:a for a in CATALOG["abilities"] if a["id"] not in LEGACY}
 BEAMS={key for key,a in GALLERY.items() if any(s["type"]=="beam" for s in a["operators"])}
+FIELDS={key for key,a in GALLERY.items()if any(s['type']=='field'for s in a['operators'])}
 REQUIRED = LEGACY | {"gaster_beam","reconnected","phase_wall_passage"} | {"family_"+key for key in GALLERY} | {"firing_"+key for key in BEAMS}
+REQUIRED|={'active_'+key for key in FIELDS}
 SETTINGS_PAGES = {"settings_creation": "MASTERY", "settings_availability": "AVAILABILITY",
                   "settings_awakening": "AWAKENING", "settings_mastery": "MASTERY", "settings_conflict": "AWAKENING"}
 REQUIRED |= SETTINGS_PAGES.keys() | {"npc_gaster_blaster"}
@@ -130,8 +132,9 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         gameplay=result.get("family_gameplay",{}).get(key,{})
         if not gameplay.get("mana_after",0)<gameplay.get("mana_before",0) or gameplay.get("evolution_eligible") is not True:
             raise ValueError("Native gallery ability had no accepted gameplay effect: "+key)
-        formations=[s for s in a['operators']if s.get('node_count',0)>0]
-        if any(s.get('behavior','offense')!='offense'for s in formations):
+        formations=[s for s in a['operators']if s.get('node_count',0)>0 and s['type']!='field']
+        fields=[s for s in a['operators']if s['type']=='field']
+        if any(s.get('behavior','offense')!='offense'for s in formations)or any(s.get('mode')=='firebreak'for s in fields):
             if type(gameplay.get('real_hostile_interceptions'))is not int or gameplay['real_hostile_interceptions']<1:
                 raise ValueError('Defensive formation lacks an actual hostile interception: '+key)
         for formation in formations:
@@ -150,8 +153,20 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
                     raise ValueError('Autonomy did not render its mixed allocation and real firing skulls: '+key)
             elif charge.get('formation_nodes')!=expected or key in BEAMS and (firing.get('formation_nodes')!=expected or firing.get('formation_firing_nodes')!=expected):
                 raise ValueError('Formation did not render every configured skull and aligned firing beam: '+key)
+        for field in fields:
+            charge=screenshots['family_'+key];active=screenshots['active_'+key];expected=field['node_count']
+            if any(frame.get('field_cells')!=expected or type(frame.get('field_height'))not in (int,float)
+                   or not math.isfinite(frame['field_height']) or abs(frame['field_height']-field.get('height',3))>.001
+                   for frame in (charge,active))or not 1<=active.get('active_field_cells',0)<=expected:
+                raise ValueError('Field lacks its actual full allocation, configured column height or active rendered phase: '+key)
+            if a['family']+':active_field_cells_'+str(active['active_field_cells'])not in audit.get(key,[]):
+                raise ValueError('Field lacks actual production flame rendering: '+key)
+            if a['family']+':animated_native_flame'not in audit.get(key,[]):
+                raise ValueError('Field lacks its actual animated fire-atlas rendering: '+key)
         if not audit.get(key) or any(not value.startswith(a["family"]+":") for value in audit[key]):
             raise ValueError("Missing the actual production renderer for "+key)
+        if any(s['type']=='domain'and s.get('mode')=='ash'for s in a['operators'])and a['family']+':ash_veil'not in audit[key]:
+            raise ValueError('Missing the authored ash-cloud production renderer: '+key)
         if any(s['type']=='control'and s.get('mode')in {'blue_soul','soul_slam','gravity_reverse','soul_lock','karma'}for s in a['operators']):
             if a['family']+':mechanical_soul_state'not in audit[key]or screenshots['family_'+key].get('soul_state_marker')is not True:
                 raise ValueError('Missing an actual licensed mechanical soul-state marker: '+key)
@@ -538,12 +553,13 @@ def verify_squad(squad, screenshots):
     except (ValueError, TypeError, AttributeError) as error:
         raise ValueError("Native squad evidence requires actual group, actors and beam identities.") from error
     flags = ("normal_native_tick", "native_team_target_adopted", "custom_cooldown_untouched_at_heal",
-             "enemy_defeated", "no_manual_cast_or_resource_action", "native_resource_commit_observed")
+             "enemy_defeated", "no_manual_cast_or_resource_action", "native_resource_commit_observed", "custom_resource_commit_observed")
     hp = [squad.get(key) for key in ("ally_health_before", "ally_health_after_heal", "ally_max_health",
                                     "target_health_before", "target_health_after")]
     ticks = [squad.get(key) for key in ("heal_game_tick", "native_ready_after_heal", "cast_game_tick",
                                       "defeat_game_tick", "ability_ready_at", "custom_global_ready_at")]
     fatigue = [squad.get(key) for key in ("native_fatigue_before", "native_fatigue_after_heal", "native_fatigue_after_custom")]
+    before_custom = squad.get("native_fatigue_before_custom_commit")
     if (len({group, caster, ally, target, construct}) != 5 or any(squad.get(flag) is not True for flag in flags)
             or squad.get("roles") != ["Healer", "Tanker"] or squad.get("family") != "sans"
             or squad.get("ability") != "gaster_blaster" or squad.get("native_heal_skill") != "Heal Beam"
@@ -553,7 +569,8 @@ def verify_squad(squad, screenshots):
             or squad.get("damage_owner_uuid") != caster
             or any(type(value) not in (int, float) or not math.isfinite(value) for value in hp)
             or any(type(value) is not int or value < 0 for value in ticks)
-            or any(type(value) is not int or not 0 <= value <= 100 for value in fatigue)):
+            or any(type(value) is not int or not 0 <= value <= 100 for value in fatigue)
+            or type(before_custom) is not int or not 0 <= before_custom < fatigue[2]):
         raise ValueError("Native squad evidence is missing actual heal, shared timing, custom cost or attributed defeat.")
     before, healed, maximum, target_before, target_after = hp
     heal_tick, native_ready, cast_tick, defeat_tick, ability_ready, custom_ready = ticks

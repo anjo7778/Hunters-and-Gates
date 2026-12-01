@@ -11,7 +11,7 @@ import java.util.regex.Pattern;
 /** Immutable bounded definitions. Family ids and effect compositions are data rather than enums. */
 public final class PowerCatalog {
     public static final int MAX_ABILITIES_PER_FAMILY=64;
-    public enum Operator { PROJECTILE,BEAM,SUMMON,BARRIER,TRANSFORMATION,TELEPORT,DOMAIN,AURA,BUFF,DEBUFF,AUTOMATIC_DEFENSE,AREA_ATTACK,CHAIN,FORMATION,KINETIC_RELEASE,CONTROL,DASH,HEAL,REPAIR,ANCHOR,PORTAL,DECOY,COPY,COUNTER,REVIVE,PHASE,BONE_FIELD }
+    public enum Operator { PROJECTILE,BEAM,SUMMON,BARRIER,TRANSFORMATION,TELEPORT,DOMAIN,AURA,BUFF,DEBUFF,AUTOMATIC_DEFENSE,AREA_ATTACK,CHAIN,FORMATION,KINETIC_RELEASE,CONTROL,DASH,HEAL,REPAIR,ANCHOR,PORTAL,DECOY,COPY,COUNTER,REVIVE,PHASE,BONE_FIELD,FIELD,FIELD_ACTION }
     public record Family(String id,String name,String category,int weight,boolean enabled,boolean automaticAwakening,String authority,
                          PowerPolicy.Rarity rarity,PowerPolicy.Availability defaultAvailability,
                          boolean restricted,boolean playerUse,boolean npcUse,boolean authorityEligible) {
@@ -52,7 +52,7 @@ public final class PowerCatalog {
         public List<Family> awakeningFamilies(){return families.values().stream().filter(f->f.enabled()&&f.automaticAwakening()).toList();}
     }
     private static final Pattern ID=Pattern.compile("[a-z][a-z0-9_]{0,79}");
-    private static final Set<String> NUMBERS=Set.of("count","damage","speed","spread","lifetime","range","charge_ticks","duration_ticks","movement_speed","attack_damage","jumps","jump_range","falloff","interval_ticks","target_limit","damage_per_energy","radius","amplifier","capacity","pulse_ticks","health","reflection","heal","knockback","chance","lifesteal","self_cost","execute_bonus","undead_bonus","armor","attack_speed","knockback_resistance","slow_falling","cleanse","resistance","scale","strength","drain","amount","pierce","fire_ticks","frost_ticks","node_count","columns","spacing","firing_gap");
+    private static final Set<String> NUMBERS=Set.of("count","damage","speed","spread","lifetime","range","charge_ticks","duration_ticks","movement_speed","attack_damage","jumps","jump_range","falloff","interval_ticks","target_limit","damage_per_energy","radius","amplifier","capacity","pulse_ticks","health","reflection","heal","knockback","chance","lifesteal","self_cost","execute_bonus","undead_bonus","armor","attack_speed","knockback_resistance","slow_falling","cleanse","resistance","scale","strength","drain","amount","pierce","fire_ticks","frost_ticks","node_count","columns","spacing","firing_gap","height");
     private static String fingerprint;
     private static final Snapshot BUNDLED=load();
     private PowerCatalog() {}
@@ -112,12 +112,20 @@ public final class PowerCatalog {
                         if(param.getKey().equals("columns")&&(n<1||n>16||n!=Math.rint(n)))throw new IllegalArgumentException("Invalid formation columns");
                         if(param.getKey().equals("spacing")&&(n<.5||n>2.5))throw new IllegalArgumentException("Invalid formation spacing");
                         if(param.getKey().equals("firing_gap")&&(n<1||n>8||n!=Math.rint(n)))throw new IllegalArgumentException("Invalid sequential firing gap");
+                        if(param.getKey().equals("height")&&(n<1||n>8))throw new IllegalArgumentException("Invalid field height");
                         if(Set.of("strength","attack_speed").contains(param.getKey())&&n>2)throw new IllegalArgumentException("Invalid force/speed");
                         if(param.getKey().equals("armor")&&n>12||param.getKey().equals("amount")&&n>160||param.getKey().equals("self_cost")&&n>4||param.getKey().equals("drain")&&n>100)throw new IllegalArgumentException("Effect exceeds budget");
                     }else if(!Set.of("visual","entity","effect","attribute","target","mode","formation","behavior","bone_pattern","model").contains(param.getKey()))throw new IllegalArgumentException("Unknown parameter "+param.getKey());
                     params.put(param.getKey(),value.deepCopy());
                 }
-                if(params.containsKey("node_count")){
+                if(type==Operator.FIELD){
+                    if(!family.equals("fire")||!params.containsKey("node_count")||params.get("node_count").getAsInt()>16)throw new IllegalArgumentException("Field requires reviewed Fire mechanics and a bounded allocation");
+                    com.huntersandgates.formation.FieldLayout.Pattern.valueOf(params.getOrDefault("formation",new JsonPrimitive("pillar")).getAsString().toUpperCase(Locale.ROOT));
+                    if(!Set.of("pillar","firebreak","crown","firestorm","primordial").contains(params.getOrDefault("mode",new JsonPrimitive("pillar")).getAsString()))throw new IllegalArgumentException("Unknown Fire field mode");
+                    double radius=params.getOrDefault("radius",new JsonPrimitive(1.6)).getAsDouble();if(radius<.5||radius>4)throw new IllegalArgumentException("Field cell radius exceeds its collision budget");
+                }
+                if(type==Operator.FIELD_ACTION&&(!family.equals("fire")||!Set.of("kindle","warmth_transfer").contains(params.getOrDefault("mode",new JsonPrimitive("")).getAsString())))throw new IllegalArgumentException("Unreviewed field action");
+                if(params.containsKey("node_count")&&type!=Operator.FIELD){
                     if(type!=Operator.BEAM&&type!=Operator.BONE_FIELD)throw new IllegalArgumentException("Formation requires a shared controller");
                     if(type==Operator.BONE_FIELD){
                         if(!family.equals("sans"))throw new IllegalArgumentException("Bone fields require the reviewed Sans model and rules");

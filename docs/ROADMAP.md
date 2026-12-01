@@ -155,12 +155,15 @@ boundaries and the older-world unique-ownership safeguard.
 
 The current 0.5 development checkpoint has a complete authored design catalogue,
 independent acquired-family mastery, selective 16-family Authority metadata,
-58 preserved legacy capstones reclassified as Master signatures, all 14 Sans
-blaster formation skills and all eight bone techniques. It passes 312 native
-GameTests and a 2,531-check rendered client run, including 64 firing skulls,
-real defensive interceptions, native bone fields and immediate binding cleanup.
-These are verified components; unique Transcendence, fragments, trials, fusions,
-remaining expanded movesets and crowded performance remain incomplete. See
+58 preserved legacy capstones reclassified as Master signatures, 36 registered
+Sans techniques and 13 Fire techniques. It passes 336 native GameTests and a
+2,734-check rendered client run with 370 screenshots, including 64 firing
+skulls, coordinated Absolute Judgment, real defensive interceptions, bone/soul
+mechanics, licensed wolf/stag summons, Fire columns/storms and immediate lease
+cleanup. Progressive formation performance is measured through 64; crowded
+acceptance remains pending. These are verified components; 74-family unique
+Transcendence, fragments, trials, fusions and remaining full movesets are
+incomplete. No family is marked fully expanded. See
 [EXPANSION_STATUS.md](EXPANSION_STATUS.md) and [POWER_DESIGN_CATALOGUE.md](POWER_DESIGN_CATALOGUE.md).
 
 ### Power availability and awakening probabilities

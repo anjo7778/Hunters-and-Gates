@@ -722,68 +722,79 @@
       "transcendence": {
         "name": "Primordial Flame",
         "mechanics": "Separate marked hostile combustion from allied warmth. Recycle extinguished owned flame zones into short-lived firebreaks and redirect a storm's safe corridors without creating terrain fire or free mana.",
-        "status": "planned"
+        "status": "registered_pending_full_family_acceptance",
+        "registered_id": "fire_primordial_flame"
       },
       "additional_techniques": [
         {
           "name": "Firebreak",
           "mastery": "intermediate",
           "role": "defense",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "fire_firebreak"
         },
         {
           "name": "Flame Jet",
           "mastery": "intermediate",
           "role": "movement",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "fire_flame_jet"
         },
         {
           "name": "Flame Pillar",
           "mastery": "advanced",
           "role": "offense",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "fire_flame_pillar"
         },
         {
           "name": "Ash Veil",
           "mastery": "advanced",
           "role": "control",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "fire_ash_veil"
         },
         {
           "name": "Kindled Mark",
           "mastery": "advanced",
           "role": "passive",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "fire_kindled_mark"
         },
         {
           "name": "Backdraft Counter",
           "mastery": "expert",
           "role": "counter",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "fire_backdraft_counter"
         },
         {
           "name": "Warmth Transfer",
           "mastery": "expert",
           "role": "support",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "fire_warmth_transfer"
         },
         {
           "name": "Crown of Embers",
           "mastery": "master",
           "role": "offense",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "fire_crown_of_embers"
         },
         {
           "name": "Controlled Firestorm",
           "mastery": "master",
           "role": "control",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "fire_controlled_firestorm"
         },
         {
           "name": "Primordial Flame",
           "mastery": "transcendent",
           "role": "passive",
-          "status": "design_pending_implementation_and_gameplay_verification"
+          "status": "registered_pending_full_family_acceptance",
+          "registered_id": "fire_primordial_flame"
         }
       ],
       "weaknesses_and_limits": "Water/ice and missing line of sight disrupt ignition; wet targets resist marks; sustained fields spend native energy and cannot turn into permanent world fire.",
@@ -795,7 +806,17 @@
       "registered_ids": [
         "fire_1",
         "fire_2",
-        "fire_authority"
+        "fire_authority",
+        "fire_firebreak",
+        "fire_flame_jet",
+        "fire_flame_pillar",
+        "fire_ash_veil",
+        "fire_kindled_mark",
+        "fire_backdraft_counter",
+        "fire_warmth_transfer",
+        "fire_crown_of_embers",
+        "fire_controlled_firestorm",
+        "fire_primordial_flame"
       ],
       "authority_eligible": false,
       "fusion_paths": [

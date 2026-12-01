@@ -179,6 +179,12 @@ class ReleaseTests(unittest.TestCase):
         name = "huntersgates.society.mixins.json"
         config = Path(__file__).resolve().parents[1] / "addon/src/main/resources" / name
         release.inspect_jar(make_jar({name: config.read_bytes()}), VERSION)
+    def test_archive_accepts_only_the_reviewed_animal_notice(self):
+        name="META-INF/licenses/Quaternius-Animated-Animals-CC0.txt"
+        notice=Path(__file__).resolve().parents[1]/"asset-library/licenses/Quaternius-Animated-Animals-CC0.txt"
+        release.inspect_jar(make_jar({name:notice.read_bytes()}),VERSION)
+        with self.assertRaises(release.ReleaseError):
+            release.inspect_jar(make_jar({"META-INF/licenses/Unverified-Assets.txt":"unknown permission"}),VERSION)
     def test_only_reviewed_optional_client_mixin_configuration_is_permitted(self):
         metadata=METADATA+'\n[[mixins]]\nconfig="'+release.SLS_MIXIN_CONFIG+'"\n'
         config=deepcopy(release.SLS_MIXIN_DEFINITION)

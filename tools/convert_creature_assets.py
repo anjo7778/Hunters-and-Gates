@@ -12,6 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 ANIMATIONS={
     'wolf':{'idle':'Idle','walk':'Walk','attack':'Attack'},
     'stag':{'idle':'Idle','walk':'Walk','attack':'Attack_Headbutt'},
+    'bull':{'idle':'Idle','walk':'Gallop','attack':'Attack_Headbutt'},
     'frog':{'idle':'Idle','walk':'Run','attack':'Punch'},
     'dragon':{'idle':'Flying_Idle','walk':'Fast_Flying','attack':'Headbutt'},
     'goleling':{'idle':'Flying_Idle','walk':'Fast_Flying','attack':'Punch'},

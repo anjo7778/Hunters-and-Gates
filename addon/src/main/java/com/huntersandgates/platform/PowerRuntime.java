@@ -62,8 +62,9 @@ public final class PowerRuntime {
     /** NPC-applied statuses keep ownership so lowering a stage cannot leave an orphaned high-stage effect. */
     public static boolean applyStatus(LivingEntity actor,LivingEntity target,MobEffectInstance effect,PowerEngine.StepLease lease){
         if(lease==null||!lease.valid(actor)||target==null||target.level()!=actor.level())return false;
-        if(!(actor instanceof net.solocraft.entity.HunterEntity))return target.addEffect(effect,actor);
         var spec=lease.step();
+        boolean ownedDomain=spec.type()==PowerCatalog.Operator.DOMAIN&&spec.text("mode","").equals("ash");
+        if(!(actor instanceof net.solocraft.entity.HunterEntity)&&!ownedDomain)return target.addEffect(effect,actor);
         String effectId=BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect().value()).toString();
         boolean explicit=effectId.equals(spec.text("effect",""))&&effect.getAmplifier()<=spec.integer("amplifier",0);
         boolean marker=spec.type()==PowerCatalog.Operator.CONTROL&&Set.of("sense","mark").contains(spec.text("mode",""))
@@ -157,7 +158,7 @@ public final class PowerRuntime {
             if(spec.number("damage",3)>0&&PowerTargets.hit(actor,target,PowerEngine.damage(actor,spec.number("damage",3)),spec,lease))hits++;
             String mode=spec.text("mode","");
             if(Set.of("root","stasis","pull","suppress","confuse").contains(mode))PowerOperations.applyControl(actor,target,mode,Math.min(spec.integer("duration_ticks",100),Math.max(25,spec.integer("pulse_ticks",20)+5)),lease);
-            if(mode.equals("poison")||mode.equals("weakness"))PowerTargets.effects(actor,target,spec,lease);
+            if(spec.number("damage",3)<=0&&!spec.text("effect","").isBlank()||mode.equals("poison")||mode.equals("weakness"))PowerTargets.effects(actor,target,spec,lease);
             if(mode.equals("judgment"))PowerOperations.applyControl(actor,target,"blue_soul",Math.min(spec.integer("duration_ticks",100),spec.integer("pulse_ticks",20)+5),lease);
         }
         PowerEffectEntity.spawn(actor,lease.abilityId(),PowerEffectEntity.BURST,origin.add(0,.7,0),origin.add(PowerCombat.aim(actor)),(float)radius,18);
@@ -277,8 +278,9 @@ public final class PowerRuntime {
             if(state.spec.text("mode","").equals("mana_absorption")&&event.getSource().getEntity() instanceof LivingEntity enemy&&NativeHunterAccess.isValidTarget(actor,enemy))PowerOperations.restoreMana(actor,blocked*.25);
             if(state.spec.text("mode","").equals("kinetic_guard")&&blocked>0
                     &&event.getSource().getEntity() instanceof LivingEntity attacker&&NativeHunterAccess.isValidTarget(actor,attacker))PowerCombat.recordGuard(actor,blocked);
-            if(event.getSource().getEntity() instanceof LivingEntity attacker&&state.spec.number("reflection",0)>0){
+            if(event.getSource().getEntity() instanceof LivingEntity attacker&&state.spec.number("reflection",0)>0&&NativeHunterAccess.isValidTarget(actor,attacker)){
                 try{REFLECTING.set(true);NativeHunterAccess.hurt(actor,attacker,(float)(blocked*Math.min(1,state.spec.number("reflection",0))));}finally{REFLECTING.set(false);}
+                PowerTargets.effects(actor,attacker,state.spec,state.lease);
             }
             break;
         }
@@ -358,6 +360,11 @@ public final class PowerRuntime {
     }
     private static void cleanup(LivingEntity actor,Active state){
         PowerOperations.releaseControls(actor,state.lease);
+        var statuses=STATUSES.get(actor);
+        if(statuses!=null){
+            statuses.removeIf(status->{if(status.lease!=state.lease)return false;cleanupDebuff(status.effect);return true;});
+            if(statuses.isEmpty())STATUSES.remove(actor,statuses);
+        }
         ResourceLocation id=ResourceLocation.fromNamespaceAndPath("huntersgates",state.id);
         for(var attribute:List.of(Attributes.MOVEMENT_SPEED,Attributes.ATTACK_DAMAGE,Attributes.SCALE,Attributes.ARMOR,Attributes.ATTACK_SPEED,Attributes.KNOCKBACK_RESISTANCE))if(actor.getAttribute(attribute)!=null)actor.getAttribute(attribute).removeModifier(id);
         if(state.effect!=null)state.effect.discard();
@@ -387,7 +394,9 @@ public final class PowerRuntime {
             var actor=entry.getKey();var statuses=entry.getValue();
             if(server!=null&&actor.getServer()!=server)continue;
             statuses.removeIf(status->{
-                if(status.lease.valid(actor)&&actor.level().getGameTime()<status.until
+                boolean inside=status.lease.step().type()!=PowerCatalog.Operator.DOMAIN
+                        ||status.effect.target.distanceToSqr(actor)<=Math.pow(status.lease.step().number("radius",5),2);
+                if(inside&&status.lease.valid(actor)&&actor.level().getGameTime()<status.until
                         &&status.effect.target.getEffect(status.effect.owned.getEffect())==status.effect.owned)return false;
                 cleanupDebuff(status.effect);return true;
             });

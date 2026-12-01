@@ -7478,6 +7478,265 @@
           "health": 32
         }
       ]
+    },
+    {
+      "id": "fire_firebreak",
+      "family": "fire",
+      "name": "Hunter Firebreak",
+      "summary": "Firebreak \u2014 Fire",
+      "detail": "A charged forward arc of four low flame wards intercepts a finite number of real hostile trajectories or supported attacks. Wards consume their own cells and never place burning world blocks.",
+      "color": "GOLD",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "field",
+          "mode": "firebreak",
+          "node_count": 4,
+          "formation": "front",
+          "range": 16,
+          "radius": 1.7,
+          "height": 2.8,
+          "damage": 0,
+          "fire_ticks": 0,
+          "capacity": 8,
+          "charge_ticks": 10,
+          "duration_ticks": 120,
+          "pulse_ticks": 20
+        }
+      ]
+    },
+    {
+      "id": "fire_flame_jet",
+      "family": "fire",
+      "name": "Hunter Flame Jet",
+      "summary": "Flame Jet \u2014 Fire",
+      "detail": "A collision-safe burst closes a short gap and releases its flame impact only at the actual dash destination. One native payment covers both operations; cancellation removes the pending impact.",
+      "color": "GOLD",
+      "cost": "LOW",
+      "cooldown_ticks": 140,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "dash",
+          "range": 6,
+          "duration_ticks": 6,
+          "speed": 1.1
+        },
+        {
+          "type": "area_attack",
+          "radius": 3,
+          "damage": 4,
+          "fire_ticks": 40,
+          "target_limit": 6
+        }
+      ]
+    },
+    {
+      "id": "fire_flame_pillar",
+      "family": "fire",
+      "name": "Hunter Flame Pillar",
+      "summary": "Flame Pillar \u2014 Fire",
+      "detail": "Raise an anchored five-block column around an eligible visible hostile. Bounded pulses respect terrain, native friendship, wetness, freezing and fire immunity; the column never replaces terrain.",
+      "color": "GOLD",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "field",
+          "mode": "pillar",
+          "node_count": 1,
+          "formation": "pillar",
+          "range": 16,
+          "radius": 1.7,
+          "height": 5,
+          "damage": 6,
+          "fire_ticks": 60,
+          "capacity": 8,
+          "charge_ticks": 12,
+          "duration_ticks": 80,
+          "pulse_ticks": 20
+        }
+      ]
+    },
+    {
+      "id": "fire_ash_veil",
+      "family": "fire",
+      "name": "Hunter Ash Veil",
+      "summary": "Ash Veil \u2014 Fire",
+      "detail": "A short local ash cloud applies owned blindness to eligible hostile occupants. It deals no invented damage, protects native allies and ends its owned status leases on leaving the field, suppression or cleanup.",
+      "color": "GOLD",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 200,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "domain",
+          "mode": "ash",
+          "radius": 5,
+          "duration_ticks": 80,
+          "pulse_ticks": 20,
+          "damage": 0,
+          "effect": "minecraft:blindness",
+          "amplifier": 0,
+          "target_limit": 6
+        }
+      ]
+    },
+    {
+      "id": "fire_kindled_mark",
+      "family": "fire",
+      "name": "Hunter Kindled Mark",
+      "summary": "Kindled Mark \u2014 Fire",
+      "detail": "Place a finite owned ember imprint on an eligible visible hostile. A real column hit can consume it to ignite one nearby visible hostile; placing a mark alone earns no mastery. Wet targets disrupt ignition, and the imprint coexists with soul/gravity controls.",
+      "color": "GOLD",
+      "cost": "LOW",
+      "cooldown_ticks": 100,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "field_action",
+          "mode": "kindle",
+          "range": 14,
+          "duration_ticks": 140
+        }
+      ]
+    },
+    {
+      "id": "fire_backdraft_counter",
+      "family": "fire",
+      "name": "Hunter Backdraft Counter",
+      "summary": "Backdraft Counter \u2014 Fire",
+      "detail": "Prepare a finite heat guard that mitigates a real incoming blow and returns a bounded portion to a native-valid attacker, igniting that attacker. Existing native guard priorities and reflection-recursion protection remain active.",
+      "color": "GOLD",
+      "cost": "HIGH",
+      "cooldown_ticks": 240,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "barrier",
+          "mode": "backdraft",
+          "capacity": 6,
+          "reflection": 0.5,
+          "fire_ticks": 80,
+          "duration_ticks": 80
+        }
+      ]
+    },
+    {
+      "id": "fire_warmth_transfer",
+      "family": "fire",
+      "name": "Hunter Warmth Transfer",
+      "summary": "Warmth Transfer \u2014 Fire",
+      "detail": "Consume a charged owned offensive flame zone to recover the most wounded eligible nearby ally. No owned zone or no wounded ally means no payment. Under Primordial Flame, the extinguished zone becomes a short-lived finite firebreak instead of simply disappearing.",
+      "color": "GOLD",
+      "cost": "LOW",
+      "cooldown_ticks": 140,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "field_action",
+          "mode": "warmth_transfer",
+          "range": 16,
+          "heal": 3
+        }
+      ]
+    },
+    {
+      "id": "fire_crown_of_embers",
+      "family": "fire",
+      "name": "Hunter Crown of Embers",
+      "summary": "Crown of Embers \u2014 Fire",
+      "detail": "Eight separately positioned columns form a finite crown. All columns share one server controller and a per-victim exposure budget rather than multiplying overlapping damage.",
+      "color": "GOLD",
+      "cost": "APEX",
+      "cooldown_ticks": 320,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "field",
+          "mode": "crown",
+          "node_count": 8,
+          "formation": "ring",
+          "range": 16,
+          "radius": 1.7,
+          "height": 4,
+          "damage": 7,
+          "fire_ticks": 60,
+          "capacity": 8,
+          "charge_ticks": 24,
+          "duration_ticks": 180,
+          "pulse_ticks": 20
+        }
+      ]
+    },
+    {
+      "id": "fire_controlled_firestorm",
+      "family": "fire",
+      "name": "Hunter Controlled Firestorm",
+      "summary": "Controlled Firestorm \u2014 Fire",
+      "detail": "A nine-cell forward storm creates a large readable battlefield pattern. Loaded origins, walls, water, freezing, fire immunity and native resource/cooldown rules remain meaningful counters.",
+      "color": "GOLD",
+      "cost": "APEX",
+      "cooldown_ticks": 380,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "field",
+          "mode": "firestorm",
+          "node_count": 9,
+          "formation": "storm",
+          "range": 16,
+          "radius": 1.7,
+          "height": 5,
+          "damage": 8,
+          "fire_ticks": 60,
+          "capacity": 8,
+          "charge_ticks": 30,
+          "duration_ticks": 140,
+          "pulse_ticks": 20
+        }
+      ]
+    },
+    {
+      "id": "fire_primordial_flame",
+      "family": "fire",
+      "name": "Hunter Primordial Flame",
+      "summary": "Primordial Flame \u2014 Fire",
+      "detail": "A finite nine-cell dominion spends existing native energy on useful combustion. Steer its open retreat corridor through ordinary aim. Separate ember marks coexist with physical controls; transferring warmth recycles an offensive cell into a finite defensive ward. No terrain fire, free mana or Authority is created.",
+      "color": "GOLD",
+      "cost": "APEX",
+      "cooldown_ticks": 500,
+      "tier": "transcendence",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "field",
+          "mode": "primordial",
+          "node_count": 9,
+          "formation": "ring",
+          "range": 16,
+          "radius": 1.7,
+          "height": 4,
+          "damage": 8,
+          "fire_ticks": 60,
+          "capacity": 8,
+          "charge_ticks": 20,
+          "duration_ticks": 300,
+          "pulse_ticks": 20
+        }
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 # All-family implementation status — 0.5 development
 
-All 74 requested families retain their development kits (256 registered techniques). The complete expansion is specified in POWER_DESIGN_CATALOGUE.md; detailed remaining work is in EXPANSION_STATUS.md. Existing IDs and native learned/equipped skill names stay stable. A registered kit is not a fully expanded or balanced family.
+All 74 requested families retain their development kits (266 registered techniques). The complete expansion is specified in POWER_DESIGN_CATALOGUE.md; detailed remaining work is in EXPANSION_STATUS.md. Existing IDs and native learned/equipped skill names stay stable. A registered kit is not a fully expanded or balanced family.
 
 The installed pack follows its verified release pin. A development branch is not automatically installed in a Minecraft instance. Promotion requires all current source tests, licensed asset checks, rendered client evidence and Studio delivery verification.
 
@@ -26,7 +26,7 @@ Default random acquisition retains Sans, Lightning, Spirit Arsenal and Kinetic, 
 | Kinetic | Kinetic Release; Impact Brace; Kinetic Authority | kinetic_authority — signature | Passed locally | Passed locally | Pending |
 | Crystal | Prism Lance; Prism Aegis; Crystal Authority | crystal_authority — signature | Passed locally | Passed locally | Pending |
 | Earth | Stone Spear; Earth Bastion; Earth Authority | earth_authority — signature | Passed locally | Passed locally | Pending |
-| Fire | Cinder Lance; Flame Front; Fire Authority | fire_authority — signature | Passed locally | Passed locally | Pending |
+| Fire | Cinder Lance; Flame Front; Fire Authority; Firebreak; Flame Jet; Flame Pillar; Ash Veil; Kindled Mark; Backdraft Counter; Warmth Transfer; Crown of Embers; Controlled Firestorm; Primordial Flame | fire_authority — signature | Passed locally | Passed locally | Pending |
 | Ice | Frost Lance; Frozen Ground; Ice Authority | ice_authority — signature | Passed locally | Passed locally | Pending |
 | Lava | Molten Spear; Magma Crucible; Lava Authority | lava_authority — signature | Passed locally | Passed locally | Pending |
 | Nature | Thorn Bind; Verdant Sanctuary; Nature Authority | nature_authority — signature | Passed locally | Passed locally | Pending |

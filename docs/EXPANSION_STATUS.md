@@ -195,6 +195,50 @@ Hosted native and rendered checks also pass for the soul/preferences checkpoint
 (run `46640381245`). Later local changes require new exact-source hosted
 evidence before promotion.
 
+## Fire reference checkpoint
+
+Ten authored Fire techniques retain the original three IDs and native names:
+Firebreak, Flame Jet, Flame Pillar, Ash Veil, Kindled Mark, Backdraft Counter,
+Warmth Transfer, Crown of Embers, Controlled Firestorm and Primordial Flame.
+They introduce finite interception cells, destination-timed dash impacts,
+anchored columns, owned ash blindness, consumable ignition marks and conversion
+of a charged offensive zone into allied recovery. Primordial Flame steers a
+safe retreat corridor and recycles a consumed zone into a short-lived ward;
+useful autonomous combustion pays existing native upkeep and honors reserves.
+No operation edits terrain, creates a new energy pool or grants Authority.
+
+The shared field controller handles at most 16 cells, retaining the existing
+actor/world construct budgets and shared per-victim exposure limits. Native
+tests cover actual chained hits, finite guards, native costs, reserve denial
+with a positive control, fire immunity, native allies, coexistence with soul
+gravity, cleanup and preservation of separately applied potion effects. Ash
+blindness ends when its target leaves the field. Distance culling uses the
+visible effect's extent instead of the tiny controller body; field evidence
+accounts for the network's 1/4096-block position/size encoding.
+
+Family settings expose only implemented controls. Sans retains its coordinated
+controls; Fire exposes offense, defense, corridor steering, reserves and
+dismissal. The read-only archive also exposes supported control names for the
+shared System UI owner.
+
+The current native checkpoint passes 148 JVM tests and 336 Minecraft GameTests.
+The actual integrated client passes 2,734 checks with 370 screenshots and the
+independent evidence verifier accepts all 266 registered techniques, native
+squad resource commits and reconnect. Flame columns reference Minecraft's
+animated fire atlas without copying its textures; the denser authored ash cloud
+retains licensed particle art. The signature captures were visually reviewed.
+The production 0.5 development JAR passes the archive allowlist and all 67 asset
+records/notices verify against its actual bytes. These components do not
+complete Fire, its fusion path or the full 74-family target.
+
+Two integration gates were repaired without changing native resource recovery
+or production country-work budgets. The test observes custom fatigue payment at
+the actual cast commit, before native periodic regeneration can temporarily
+separate entity values from profile checkpoints. The sustained cohort waits for
+the existing bounded country/growth reconciliation before measuring its full
+1,200 active ticks. Packaging admits the exact reviewed animated-animal CC0
+notice while retaining the strict production archive allowlist.
+
 ## Unfinished acceptance
 
 The expanded movesets, unique mechanical

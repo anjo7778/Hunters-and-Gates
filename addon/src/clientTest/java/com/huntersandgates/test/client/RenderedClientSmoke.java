@@ -35,6 +35,7 @@ import com.huntersandgates.client.FamilyRenderAudit;
 import com.huntersandgates.platform.*;
 import com.huntersandgates.entity.PowerEffectEntity;
 import com.huntersandgates.entity.PowerFormationEntity;
+import com.huntersandgates.entity.PowerFieldEntity;
 import com.huntersandgates.entity.PowerDecoyEntity;
 import com.huntersandgates.client.PowerEffectRenderer;
 import com.huntersandgates.client.settings.PowerSettingsClient;
@@ -166,6 +167,7 @@ public final class RenderedClientSmoke {
     private int frameKinds;
     private int frameConstructAge;
     private int frameFormationNodes,frameFormationFiring,frameFormationBones;
+    private int frameFieldCells,frameFieldActive;private float frameFieldHeight;
     private int frameNpcConstructAge;
     private float frameNpcBeamLength;
     private UUID frameNpcWaveId;
@@ -1034,6 +1036,10 @@ public final class RenderedClientSmoke {
                 var tool=new ItemStack(Items.IRON_SWORD);tool.setDamageValue(100);p.setItemInHand(InteractionHand.MAIN_HAND,tool);p.containerMenu.broadcastChanges();
                 if(skill.steps().stream().anyMatch(s->s.integer("cleanse",0)>0))p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON,200));
                 spawnTarget(p,5);target(p).setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));
+                if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FIELD_ACTION&&s.text("mode","").equals("warmth_transfer"))){
+                    refill(p);AbilityCooldowns.clear(p,"huntersgates","fire_crown_of_embers");
+                    net.solocraft.api.skill.HunterAbilityRegistry.cast(p,ability("fire_crown_of_embers"));
+                }
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.COPY)){
                     clearTargets(p);
                     var type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse("sololeveling:hunter"));
@@ -1050,6 +1056,8 @@ public final class RenderedClientSmoke {
             });
             waitFor("gallery native sync "+id,()->mc.player!=null&&clientVars()!=null&&clientVars().combatmode&&clientVars().PskillPage==1&&ability(id).equals(NativeHunterAccess.equipped(mc.player,1))&&NativeHunterAccess.hasLearned(mc.player,ability(id)));
             serverAwait("gallery native action ready "+id,p->!com.huntersandgates.integration.EpicFightGuardBridge.isActionLocked(p)&&PowerEvolution.canUse(p,skill));
+            if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FIELD_ACTION&&s.text("mode","").equals("warmth_transfer")))
+                serverAwait("gallery actual owned warm zone charged "+id,p->p.serverLevel().getEntitiesOfClass(PowerFieldEntity.class,p.getBoundingBox().inflate(32),f->f.ownedBy(p)).stream().anyMatch(f->f.cells().stream().anyMatch(c->c.age()>=0&&c.role()==PowerFieldEntity.EMBER)));
             action("gallery arm "+id,()->{
                 mc.gui.clear();mc.gui.getChat().clearMessages(false);mc.gui.setOverlayMessage(Component.empty(),false);FamilyRenderAudit.reset(id);
                 int kind=skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BONE_FIELD)?PowerConstructEntity.BONE
@@ -1078,9 +1086,13 @@ public final class RenderedClientSmoke {
             });
             action("gallery native input released "+id,()->{galleryInput=null;mc.options.keyHotbarSlots[0].setDown(false);});
             waitFor("gallery real render "+id,()->screenshots.containsKey("family_"+id)&&FamilyRenderAudit.saw(id));
-            if(skill.steps().stream().anyMatch(s->!s.text("behavior","offense").equals("offense"))){
+            if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.FIELD)){
+                action("gallery active field arm "+id,()->{beginCapture("active_"+id,-1);captureSource=id;});
+                waitFor("gallery actual active field "+id,()->screenshots.containsKey("active_"+id));
+            }
+            if(skill.steps().stream().anyMatch(s->!s.text("behavior","offense").equals("offense")||s.type()==PowerCatalog.Operator.FIELD&&s.text("mode","").equals("firebreak"))){
                 serverAwait("gallery defensive charge ready "+id,p->p.serverLevel().getEntitiesOfClass(PowerFormationEntity.class,p.getBoundingBox().inflate(32),f->f.ownedBy(p)&&f.sourceAbility().equals(id))
-                        .stream().anyMatch(f->f.visualAge()>=f.chargeTicks()));
+                        .stream().anyMatch(f->f.visualAge()>=f.chargeTicks())||p.serverLevel().getEntitiesOfClass(PowerFieldEntity.class,p.getBoundingBox().inflate(32),f->f.ownedBy(p)&&f.sourceAbility().equals(id)).stream().anyMatch(f->f.cells().stream().anyMatch(c->c.age()>=0)));
                 serverAction("gallery real hostile defensive projectile "+id,p->{
                     var incoming=new net.minecraft.world.entity.projectile.Arrow(EntityType.ARROW,p.serverLevel());incoming.setOwner(target(p));incoming.setNoGravity(true);
                     var direction=target(p).getEyePosition().subtract(p.getEyePosition()).normalize();incoming.setPos(p.getEyePosition().add(direction.scale(3)));incoming.setDeltaMovement(direction.scale(-1));
@@ -1088,10 +1100,12 @@ public final class RenderedClientSmoke {
                 });
                 serverAwait("gallery actual defensive interception "+id,p->{
                     var formation=p.serverLevel().getEntitiesOfClass(PowerFormationEntity.class,p.getBoundingBox().inflate(32),f->f.ownedBy(p)&&f.sourceAbility().equals(id)).stream().findFirst().orElse(null);
-                    if(formation==null||formation.interceptions()<1)return false;
+                    var field=p.serverLevel().getEntitiesOfClass(PowerFieldEntity.class,p.getBoundingBox().inflate(32),f->f.ownedBy(p)&&f.sourceAbility().equals(id)).stream().findFirst().orElse(null);
+                    int interceptions=formation!=null?formation.interceptions():field!=null?field.interceptions():0;
+                    if(interceptions<1)return false;
                     var prior=galleryGameplay.get(id);check(prior instanceof Map<?,?>,"Missing native defensive cast receipt");
                     var receipt=new LinkedHashMap<String,Object>();((Map<?,?>)prior).forEach((key,value)->receipt.put(key.toString(),value));
-                    receipt.put("real_hostile_interceptions",formation.interceptions());galleryGameplay.put(id,receipt);return true;
+                    receipt.put("real_hostile_interceptions",interceptions);galleryGameplay.put(id,receipt);return true;
                 });
             }
             if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.BEAM)){
@@ -1882,6 +1896,7 @@ public final class RenderedClientSmoke {
         frameKinds = 0;
         frameConstructAge = 0;
         frameFormationNodes=frameFormationFiring=frameFormationBones=0;
+        frameFieldCells=frameFieldActive=0;frameFieldHeight=0;
         frameNpcConstructAge = 0;
         frameNpcBeamLength = 0;
         frameNpcWaveId = null;
@@ -1911,6 +1926,12 @@ public final class RenderedClientSmoke {
                 var skill=PowerCatalog.get().abilities().get(captureSource);
                 String type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString();
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.SUMMON&&s.text("entity","").equals(type)))galleryNativeModels.computeIfAbsent(captureSource,k->new HashSet<>()).add(type);
+            }
+            if(entity instanceof PowerFieldEntity field&&field.sourceAbility().equals(captureSource)&&event.getFrustum().isVisible(field.getBoundingBoxForCulling())){
+                check(mc.getEntityRenderDispatcher().getRenderer(field)instanceof com.huntersandgates.client.PowerFieldRenderer,"Field is missing its production renderer");
+                frameFieldCells=(int)field.cells().stream().filter(c->c.role()!=PowerFieldEntity.SPENT).count();
+                frameFieldActive=(int)field.cells().stream().filter(c->c.role()!=PowerFieldEntity.SPENT&&c.role()!=3&&c.age()>=0).count();
+                frameFieldHeight=(float)field.cells().stream().mapToDouble(PowerFieldEntity.Cell::height).max().orElse(0);
             }
             if(entity instanceof com.huntersandgates.entity.PowerFormationEntity formation
                     &&formation.sourceAbility().equals(captureSource)&&event.getFrustum().isVisible(formation.getBoundingBoxForCulling())){
@@ -2152,7 +2173,7 @@ public final class RenderedClientSmoke {
                 .anyMatch(s->s.type()==PowerCatalog.Operator.CONTROL&&Set.of("blue_soul","soul_slam","gravity_reverse","soul_lock","karma").contains(s.text("mode","")))
                 &&!FamilyRenderAudit.inFrame(captureSource,"mechanical_soul_state"))return;
         if(captureSource!=null){
-            var formation=PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.integer("node_count",0)>0).findFirst();
+            var formation=PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()!=PowerCatalog.Operator.FIELD&&s.integer("node_count",0)>0).findFirst();
             if(formation.isPresent()){
                 if(formation.get().text("behavior","").equals("absolute_judgment")){
                     var receipt=galleryGameplay.get(captureSource);
@@ -2163,6 +2184,11 @@ public final class RenderedClientSmoke {
                 }else if(frameFormationNodes!=formation.get().integer("node_count",0)
                         ||captureName.startsWith("firing_")&&frameFormationFiring!=frameFormationNodes)return;
             }
+        }
+        if(captureSource!=null){
+            var field=PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.FIELD).findFirst();
+            if(field.isPresent()&&(frameFieldCells!=field.get().integer("node_count",0)||Math.abs(frameFieldHeight-field.get().number("height",3))>.001
+                    ||captureName.startsWith("active_")&&(frameFieldActive<1||!FamilyRenderAudit.inFrame(captureSource,"active_field_cells_"+frameFieldActive))))return;
         }
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.parameters().containsKey("scale")).anyMatch(s->Math.abs(mc.player.getAttributeValue(Attributes.SCALE)-galleryBaseScale*s.number("scale",1))>.01))return;
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity",""))))return;
@@ -2415,6 +2441,7 @@ public final class RenderedClientSmoke {
                 capture.put("construct_age", isNpcBeamCapture(name) ? frameNpcConstructAge : frameConstructAge);
                 capture.put("client_actor_scale",mc.player==null?1:mc.player.getAttributeValue(Attributes.SCALE));
                 if(frameFormationNodes>0){capture.put("formation_nodes",frameFormationNodes);capture.put("formation_firing_nodes",frameFormationFiring);capture.put("formation_bone_nodes",frameFormationBones);}
+                if(frameFieldCells>0){capture.put("field_cells",frameFieldCells);capture.put("active_field_cells",frameFieldActive);capture.put("field_height",frameFieldHeight);}
                 capture.put("viewpoint", captureKind==NATIVE_LOOT_CAPTURE?"test-only close first-person item view; reward unchanged":guiCapture ? "native world settings screen" : appearanceCapture ? "native appearance screen" : inspectionCapture ? "read-only gate inspection fixture" : equipmentCapture ? "equipment sample gallery" : captureKind >= 0 || captureSource!=null || captureKind == KINETIC_EFFECT_CAPTURE
                         ? "test-only oblique viewport; player aim unchanged" : "normal third-person");
                 capture.put("sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(output.resolve(name + ".png")))));
@@ -2555,6 +2582,8 @@ public final class RenderedClientSmoke {
                     "capture_view_applied",captureViewApplied,
                     "local_player_present",mc.player!=null,
                     "local_eye_visibility_allowed",com.huntersandgates.client.appearance.SansPlayerEyeLayer.canRender(mc.player)));
+            evidence.put("field_render_diagnostic",Map.of("source",captureSource==null?"":captureSource,
+                    "cells",frameFieldCells,"active",frameFieldActive,"height",frameFieldHeight));
             evidence.put("observed_render_types", renderKinds.stream().sorted().toList());
             evidence.put("family_render_audit",FamilyRenderAudit.snapshot());
             evidence.put("family_native_casts",galleryCasts.stream().sorted().toList());

@@ -38,7 +38,14 @@ public final class PortalModule implements FamilyModule {
         }
         @Override public boolean execute(FamilyExecution execution) { return execution.spawn(new PortalGraph(GRAPH.get(),execution.level())); }
         @Override public boolean npcUseful(HunterEntity hunter,PowerCatalog.Step step) { return approach(hunter); }
-        @Override public boolean npcMayMove(HunterEntity hunter,PowerCatalog.Step step) { return approach(hunter); }
+        @Override public boolean npcMayMove(HunterEntity hunter,PowerCatalog.Step step) {
+            if(!approach(hunter))return false;
+            return hunter.level().getEntitiesOfClass(PortalGraph.class,hunter.getBoundingBox().inflate(24),
+                    graph->graph.ownedBy(hunter)&&graph.leaseValid()).stream().anyMatch(graph->{
+                var destination=graph.inFlightDestination(hunter,step);
+                return destination!=null&&destination.distanceToSqr(hunter.getTarget().position())+1<hunter.distanceToSqr(hunter.getTarget());
+            });
+        }
     }
     private static final class RelinkHandler implements Handler {
         @Override public Set<String> parameters() { return Set.of("range"); }

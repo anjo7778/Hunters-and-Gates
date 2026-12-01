@@ -4,7 +4,7 @@ import com.huntersandgates.HuntersGates;
 import com.huntersandgates.entity.PowerEffectEntity;
 import com.huntersandgates.platform.*;
 import com.huntersandgates.power.PowerCombat;
-import net.minecraft.server.TickTask;
+import com.huntersandgates.power.NativeCastCommits;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -27,12 +27,12 @@ public final class ProbabilityStatusCue {
         if(step==null || PowerTargets.aimed(actor,step.number("range",12))!=event.getEntity()) return;
         var lease=PowerEngine.lease(actor,SOURCE,step); if(lease==null) return;
         var target=event.getEntity(); var applied=event.getEffectInstance();
-        // Added notifications can precede the final vanilla admission. Defer observation;
-        // a native veto or cleanup must not receive a successful-status visual.
-        level.getServer().tell(new TickTask(level.getServer().getTickCount()+1,()-> {
+        // Observe the original native invocation only after real payment commits.
+        // This presentation callback grants no funded gameplay admission.
+        NativeCastCommits.afterCommit(actor,lease,receipt -> {
             if(!lease.valid(actor) || PowerOperations.suppressed(actor) || target.isRemoved() || target.level()!=level
                     || target.getEffect(MobEffects.WEAKNESS)!=applied || !PowerCombat.hasLoadedLineOfSight(actor,target)) return;
             PowerEffectEntity.spawn(actor,SOURCE,PowerEffectEntity.TETHER,actor.getEyePosition(),target.getEyePosition(),.12f,24);
-        }));
+        });
     }
 }

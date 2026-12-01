@@ -138,4 +138,27 @@ public final class ProbabilityLedgerGameTests {
             target.discard(); helper.succeed();
         }});
     }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=55)
+    public static void aNativeFailedSpendAfterActualStatusAdmissionCannotDisplayAPaidSuccess(GameTestHelper helper) {
+        var fixture=prepare(helper);var target=FamilyTestFixture.enemy(helper);boolean[] drained={false};
+        java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.MobEffectEvent.Added> drain=event->{
+            if(event.getEntity()==target&&event.getEffectSource()==fixture.player
+                    &&event.getEffectInstance().getEffect().equals(net.minecraft.world.effect.MobEffects.WEAKNESS)) {
+                drained[0]=true;fixture.state().MP=0;
+            }
+        };
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.entity.living.MobEffectEvent.Added.class,drain);
+        try {HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId("probability_unlucky_opening").name());}
+        finally {net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(drain);}
+        helper.runAfterDelay(3,()-> {try(fixture) {
+            helper.assertTrue(drained[0]&&HunterMana.current(fixture.player)==0
+                    &&AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates","probability_unlucky_opening"),
+                    "An actual native status callback drains the fixture resource before the original failed spend; native cooldown behavior is preserved");
+            helper.assertTrue(helper.getLevel().getEntitiesOfClass(com.huntersandgates.entity.PowerEffectEntity.class,
+                    fixture.player.getBoundingBox().inflate(20),effect->effect.ownedBy(fixture.player)
+                            &&effect.sourceAbility().equals("probability_unlucky_opening")).isEmpty(),
+                    "A failed native payment cannot publish the committed-status presentation cue; this does not claim to repair the shared unpaid gameplay admission gap");
+            PowerCombat.clear(fixture.player);target.discard();helper.succeed();
+        }});
+    }
 }

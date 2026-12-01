@@ -26,6 +26,8 @@ public final class PortalGraph extends LeasedFamilyController {
     private String firstBoundary="not charged";
     private Vec3 originalEntry;
     private int primingMoves;
+    private FamilyExecution inFlight;
+    private Vec3 admittedDestination;
     public PortalGraph(EntityType<? extends PortalGraph> type,Level level) { super(type,level); }
     @Override protected void defineFamilyData(SynchedEntityData.Builder builder) { builder.define(FRAME,new CompoundTag()); }
     @Override protected boolean initialize(FamilyExecution execution) {
@@ -52,6 +54,7 @@ public final class PortalGraph extends LeasedFamilyController {
         return null;
     }
     @Override protected void serverTick(FamilyExecution execution,int age) {
+        if(inFlight!=null)return;
         if(age<=charge && topology.destination(0)==1 && !PowerOperations.externalMotionBlocked(execution.actor())) {
             Vec3 entry=findFloor(execution,execution.actor().position());
             if(entry==null || entry.distanceToSqr(nodes.getFirst())>.5*.5 || entry.distanceToSqr(originalEntry)>4*4) {
@@ -78,9 +81,12 @@ public final class PortalGraph extends LeasedFamilyController {
             Vec3 destination=nodes.get(topology.destination(entry));
             Vec3 departure=actor.position();
             // The canonical transport seam repeats lease, safe body and NPC movement admission.
-            if(safeExit(execution,destination) && guard.traverse(execution.level().getGameTime(),()->execution.teleport(destination))) {
+            if(safeExit(execution,destination)) {
+                boolean moved;inFlight=execution;admittedDestination=destination;
+                try {moved=guard.traverse(execution.level().getGameTime(),()->execution.teleport(destination));}
+                finally {inFlight=null;admittedDestination=null;}
                 if(isRemoved() || !execution.valid() || !leaseValid()) return;
-                transits++; lastDeparture=departure; lastArrival=actor.position();
+                if(moved) {transits++; lastDeparture=departure; lastArrival=actor.position();}
             }
         }
         if(age%2==0) publish();
@@ -103,6 +109,10 @@ public final class PortalGraph extends LeasedFamilyController {
                 || state.is(Blocks.CAMPFIRE) || state.is(Blocks.SOUL_CAMPFIRE))) return false;
         return execution.level().getEntitiesOfClass(LivingEntity.class,body.inflate(.05),other -> other!=actor
                 && other.isAlive() && other.getBoundingBox().intersects(body.inflate(.05))).isEmpty();
+    }
+    /** A delayed graph grants movement only to its exact current leased traversal. */
+    public Vec3 inFlightDestination(LivingEntity actor,PowerCatalog.Step step) {
+        return !isRemoved()&&ownedBy(actor)&&leaseValid()&&inFlight!=null&&inFlight.valid()&&inFlight.step()==step?admittedDestination:null;
     }
     public boolean relinkReady() { return !isRemoved() && topology!=null && topology.nodes()==6 && leaseValid()
             && controllerAge()>=charge && controllerAge()-lastRelink>=20 && Arrays.stream(topology.links()).allMatch(link -> link>=0); }

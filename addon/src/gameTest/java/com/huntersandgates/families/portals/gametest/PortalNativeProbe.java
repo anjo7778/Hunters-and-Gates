@@ -68,6 +68,12 @@ public final class PortalNativeProbe implements FamilyGameTestProbe {
                     && graph.transits()==1 && graph.lastArrival().distanceToSqr(graph.lastDeparture())>=9
                     && context.actor().position().distanceToSqr(before.position())>=4,
                     "One real self traversal reaches a validated exit without same-tick recursion or automatic rebound: "+context.ability().id()+" "+graph.diagnostic()+", start="+before.position()+", now="+context.actor().position());
+            if(context.actor() instanceof net.solocraft.entity.HunterEntity hunter) {
+                context.helper().assertTrue(graph.lastArrival().distanceToSqr(context.target().position())+1<graph.lastDeparture().distanceToSqr(context.target().position()),
+                        "The exact real portal destination advances toward the current native threat");
+                context.helper().assertTrue(!new com.huntersandgates.families.portals.PortalModule.GraphHandler().npcMayMove(hunter,context.ability().steps().getFirst()),
+                        "Even a current approach intent cannot authorize transport outside the exact in-flight graph traversal");
+            }
             context.helper().assertTrue(context.actor().isNoGravity()==before.gravity() && context.actor().noPhysics==before.physics()
                     && (!(context.actor() instanceof Mob mob) || mob.isNoAi()==before.noAi()),"Transit preserves native AI, collision and gravity flags");
         }

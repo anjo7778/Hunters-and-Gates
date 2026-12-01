@@ -62,15 +62,28 @@ hunter/vanilla player model receives a single-arm offset only when appropriate.
 Source hints expire, cancel with their lease and do not stop a later foreign
 animation. Automatic Shortcut/dodge/passive actions acquire no caster gesture.
 
-Preliminary verification: all four Java source sets compile; 199 JVM and
-414 full native GameTests passed before the final client-evidence refinements.
-New native tests prove one real native payment, no-effect/foreign-family denial,
-expiry, cleanup, later-source generation, swing preservation and managed hunter
-fatigue/AI/physics preservation. Final exact-source native/absent and actual
-client gates remain pending. No complete visual or family acceptance is claimed.
+The gesture component is verified. Source
+`8a99f26be466469a971a1b008c3d837133213330` passed the complete actual-client
+run: **3,258 checks / 404 captures**, followed by the unchanged independent
+verifier for all 277 skills, firing beams, native NPCs, settings and reconnect.
+The native follow-up source `beda457872f5172efd45f3ff0b3fde0ff287a98b`
+passed all four source-set compilations, 200 JVM, 419 full native and 219
+absent-Society tests. Those native cases prove one actual payment,
+no-effect/foreign-family denial, expiry, cleanup, source generations, swing
+preservation and managed hunter fatigue/AI/physics preservation.
 
 The client probe arms short-phase screenshots before native input, samples the
 actual native draw matrices or original humanoid renderer, and checks motion
-across separate drawn frames. It covers native Epic Fight and vanilla players,
-plus an existing autonomous managed-hunter cast. Retain failure receipts and
-inspect the actual images before marking the gestures visually accepted.
+across separate drawn frames. All three motions are observed through the native
+Epic Fight player renderer, with unchanged standing root/thigh transforms. The
+vanilla player raise and autonomous managed-hunter flick have separate current
+frame evidence. The lead assistant inspected five close actual screenshots;
+this does not assert user/human style approval. Exact image hashes and source
+identities are in the [component receipt](../../../docs/verification/sans-casting-8a99f26/receipt.json).
+
+The earlier close-capture attempt `c3ad162` missed a short-lived Fire projectile
+frame before reaching Sans. Its failed result is retained. The later fixture
+uses a longer real single-projectile flight path while preserving production
+speed/lifetime and requiring the same actual draw evidence; the full gate passed.
+No donor casting motion was imported. Full family completion, moving/slim-player
+combinations, final balance and release/Test Studio promotion remain pending.

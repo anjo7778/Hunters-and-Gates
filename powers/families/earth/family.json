@@ -17,5 +17,9 @@
     "restricted": false,
     "default_availability": "shared",
     "rarity": "common"
-  }
+  },
+  "module_provider": "com.huntersandgates.families.earth.EarthModule",
+  "client_module_provider": "com.huntersandgates.families.earth.client.EarthClientModule",
+  "game_test_provider": "com.huntersandgates.families.earth.gametest.EarthNativeProbe",
+  "client_test_provider": "com.huntersandgates.families.earth.clienttest.EarthClientProbe"
 }

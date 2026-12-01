@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "source_commit": "beda457872f5172efd45f3ff0b3fde0ff287a98b",
+  "integration_branch": "feature/complete-power-families",
+  "immutable_ready_commit": "09715a8d83e702d53210b8a11a768352b99ec642",
+  "contracts": [
+    "FamilyGameTestProbe.beforePreparation: once before generic paid prerequisite plan",
+    "FamilyGameTestProbe.beforeCast: once after final readiness immediately before capture/action",
+    "FamilyModule.Handler.nativeMovement: default-denied fixture metadata only"
+  ],
+  "verification": {
+    "all_four_source_sets": "passed",
+    "jvm_tests": 200,
+    "full_native": {
+      "tests": 419,
+      "failures": 0,
+      "xml_sha256": "823a22831179c00bdebcbc3841be867ae7bd6e7eb444a71308b703906502cea7"
+    },
+    "absent_society_native": {
+      "tests": 219,
+      "failures": 0,
+      "xml_sha256": "7a5c46f6754100fff99de2b284dd0c81878449d20da3fc95d2be784e13cea330"
+    },
+    "families": 74,
+    "catalogue_abilities": 277,
+    "catalogue_sha256": "d5281787b9d8d52150920d919371fbc688b06340286495f9922c46bf37ceb1fe",
+    "asset_manifest_sha256": "5800506b9d00196b60c2ce6cbfe11195fea7a815a88ebc7e752cf547b5485a32"
+  },
+  "acceptance_boundaries": [
+    "Shared native proof uses real existing Arsenal casts; Cursed NPC race and new portal fixture acceptance remain worker verification.",
+    "Original Sans native-player gesture render proof exists at 173feddcbf884157eba3bf917cef8e39c3c7717b:3258 checks/404 captures.",
+    "Closer-view client c3ad16236a8378c3883df64ada8ad7512647ffad timed out at unrelated fire_1 before Sans; retained failed evidence.",
+    "The new longer single-projectile fixture flight path and close caster captures await the next full rendered gate.",
+    "No final family completion, gameplay release or Test Studio promotion is claimed."
+  ]
+}

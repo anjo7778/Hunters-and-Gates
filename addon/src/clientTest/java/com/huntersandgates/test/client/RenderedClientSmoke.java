@@ -253,7 +253,17 @@ public final class RenderedClientSmoke {
         });
         action("release native use key", () -> mc.options.keyUse.setDown(false));
         serverAwait("shield use stops", p -> !p.isUsingItem());
-        serverAction("prepare kinetic release aim", p -> { refill(p); target(p).setHealth(target(p).getMaxHealth()); });
+        serverAction("prepare kinetic release aim", p -> {
+            // The verified real shield hit can knock back its participants.
+            // Reset the aim fixture only after crediting the actual guard event.
+            resetPosition(p);
+            target(p).setPos(.5, 81, 3);
+            target(p).setDeltaMovement(Vec3.ZERO);
+            target(p).setHealth(target(p).getMaxHealth());
+            refill(p);
+        });
+        waitFor("kinetic aim position synchronized", () -> mc.player != null
+                && mc.player.position().distanceToSqr(new Vec3(.5, 81, .5)) < .01);
         pressSlot(1, "kinetic release input");
         serverAwait("kinetic release damages target and spends charge", p -> cooldown(p, "kinetic_release")
                 && PowerCombat.kineticEnergy(p) < 1 && target(p).getHealth() < target(p).getMaxHealth());
@@ -312,6 +322,12 @@ public final class RenderedClientSmoke {
     }
 
     private void castWithCapture(String id, int visibleSlot, int kind) {
+        action("clear completed fixture announcements before " + id, () -> {
+            // Keep the real HUD and anything emitted by the upcoming cast.
+            // Prior fixture titles/chat are already retained in the client log.
+            mc.gui.clear();
+            mc.gui.getChat().clearMessages(false);
+        });
         if (kind >= 0) action("arm " + id + " framebuffer capture", () -> beginCapture(id, kind));
         pressSlot(visibleSlot, id + " hotbar input");
         serverAwait(id + " reaches native server cast", p -> cooldown(p, id));
@@ -435,6 +451,25 @@ public final class RenderedClientSmoke {
         try {
             tick++;
             if (System.nanoTime() - totalStart > 600_000_000_000L) throw new IllegalStateException("Rendered client verification exceeded ten minutes");
+            if (mc.screen != null && mc.screen.getClass().getName()
+                    .equals("com.nexshey.huntersociety.client.HunterSocietyTutorialWelcomeScreen")) {
+                // Pinned SLHS 1.0.11 draws its own buttons rather than Button
+                // widgets. Invoke its exact LATER click handler, which postpones
+                // only this disposable session and resumes the integrated server.
+                var screen = mc.screen;
+                int width = Math.min(560, screen.width - 36);
+                int height = Math.min(300, screen.height - 36);
+                int left = (screen.width - width) / 2;
+                int top = (screen.height - height) / 2;
+                int buttonWidth = (width - 44 - 16) / 3;
+                double x = left + 14 + buttonWidth + 8 + buttonWidth / 2.0;
+                double y = top + height - 42 + 13;
+                check(screen.mouseClicked(x, y, 0) && mc.screen != screen,
+                        "Pinned Hunter Society tutorial LATER handler did not close its welcome screen");
+                passed.add("postponed known Hunter Society tutorial in disposable session");
+                LOG.info("Client verification: postponed known Hunter Society tutorial through its LATER handler");
+                return;
+            }
             if (reloading && mc.screen instanceof BackupConfirmScreen screen) {
                 // Only our just-saved disposable test world can reach this branch.
                 // Mods mark dimensions experimental; choose the explicit skip-backup button.

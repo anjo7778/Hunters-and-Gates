@@ -1,12 +1,135 @@
 {
   "schema": 1,
   "family": "devil",
-  "status": "pending",
+  "status": "in_progress",
   "gaps": [
-    "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-    "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+    "Source/licensing research is recorded; no new donor archive has been imported or visually accepted.",
+    "Exact asset-level inspection and rendered comparisons remain pending for unresolved candidates.",
+    "Family-specific transformation/field geometry, animation phases, audio and player/NPC visual acceptance remain pending.",
+    "Native GameTests, actual client captures and performance on the new family source have not yet run."
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "fantastic_wings",
+      "source_type": "minecraft_mod",
+      "source_url": "https://github.com/Fuzss/fantastic-wings",
+      "author": "Paul Fulham / Fuzss",
+      "source_version": "Main asset license inspected 2026-12-01; exact version not selected",
+      "source_files": [],
+      "license": "MIT (asset license)",
+      "license_verified": false,
+      "license_evidence": [
+        "https://github.com/Fuzss/fantastic-wings"
+      ],
+      "decision": "unresolved",
+      "asset_refs": [],
+      "reason": "The continuation supplies an explicit MIT asset license. Preserve our already pinned Wings rig; any replacement needs exact-commit file inspection and actual in-game comparison.",
+      "comparison": {
+        "online_vs_mod": "No donor content imported.",
+        "visible_improvement": "",
+        "technical_suitability": "Native skeleton, collision and combat compatibility must be demonstrated before selection."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "mahou_tsukai",
+      "source_type": "minecraft_mod",
+      "source_url": "https://www.curseforge.com/minecraft/mc-mods/mahou-tsukai/license",
+      "author": "stepcros",
+      "source_version": "Project license reviewed 2026-12-01; no archive selected",
+      "source_files": [],
+      "license": "All Rights Reserved",
+      "license_verified": false,
+      "license_evidence": [
+        "https://www.curseforge.com/minecraft/mc-mods/mahou-tsukai/license"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Circles and defensive/support effects match this family; the official license is reserved. No art, sound or donor implementation imported.",
+      "comparison": {
+        "online_vs_mod": "No donor content imported.",
+        "visible_improvement": "",
+        "technical_suitability": "Native skeleton, collision and combat compatibility must be demonstrated before selection."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kenney_existing_particles",
+      "source_type": "online_library",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "author": "Kenney",
+      "source_version": "Particle Pack 1.0 (2018); existing individual file hashes in canonical manifest",
+      "source_files": [
+        "PNG (Transparent)/circle_03.png",
+        "PNG (Transparent)/dirt_01.png",
+        "PNG (Transparent)/flame_01.png",
+        "PNG (Transparent)/light_01.png",
+        "PNG (Transparent)/magic_01.png",
+        "PNG (Transparent)/magic_02.png",
+        "PNG (Transparent)/slash_01.png",
+        "PNG (Transparent)/smoke_07.png",
+        "PNG (Transparent)/spark_01.png",
+        "PNG (Transparent)/star_01.png",
+        "PNG (Transparent)/trace_01.png",
+        "PNG (Transparent)/twirl_01.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://kenney.nl/assets/particle-pack"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:kenney/particles/magic_01",
+        "assets:kenney/particles/magic_02",
+        "assets:kenney/particles/star_01",
+        "assets:kenney/particles/spark_01",
+        "assets:kenney/particles/circle_03",
+        "assets:kenney/flame_01",
+        "assets:kenney/smoke_07",
+        "assets:kenney/slash_01",
+        "assets:kenney/twirl_01",
+        "assets:kenney/dirt_01",
+        "assets:kenney/light_01",
+        "assets:kenney/trace_01"
+      ],
+      "reason": "Reuse already reviewed assets with their existing byte hashes and notices; this is not a new import.",
+      "comparison": {
+        "online_vs_mod": "Relevant mod candidates were reviewed first; reserved or unresolved art was not imported. Preserve our already admitted CC0 effect textures.",
+        "visible_improvement": "No new visual superiority claim: existing sprites support legible technique-specific geometry. Runtime comparisons remain pending.",
+        "technical_suitability": "Existing shared renderer and texture cache already consume these sprites. No new rig or donor runtime dependency."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "wings_existing_mantle",
+      "source_type": "minecraft_mod",
+      "source_url": "https://github.com/pau101/Wings/tree/174929878d09490b012dbfa4e8d23d56f02b5add",
+      "author": "Paul Fulham (pau101)",
+      "source_version": "Pinned existing source archive SHA-256 8147df5fe15def72904e1712afb410f78dc24a41ae3353879f299de120c4213d",
+      "source_files": [
+        "src/main/java/me/paulf/wings/client/model/ModelWingsAvian.java",
+        "src/main/resources/assets/wings/textures/entity/evil_wings.png"
+      ],
+      "license": "MIT",
+      "license_verified": true,
+      "license_evidence": [
+        "https://github.com/pau101/Wings/blob/174929878d09490b012dbfa4e8d23d56f02b5add/LICENSE.md"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:wings/evil_wings.png",
+        "assets:wings/wing_rig.json"
+      ],
+      "reason": "Reuse already reviewed assets with their existing byte hashes and notices; this is not a new import.",
+      "comparison": {
+        "online_vs_mod": "Retain the approved mod rig on the native actor skeleton. No online replacement is selected.",
+        "visible_improvement": "Preserved existing licensed work; full transformation and flapping/attachment acceptance remain pending.",
+        "technical_suitability": "Sixteen-part attached mantle keeps Epic Fight and WoM actor combat animations. Flight mechanics are not copied from Wings."
+      },
+      "rendered_artifacts": []
+    }
+  ],
   "existing_asset_refs": [
     "assets:kenney/dirt_01",
     "assets:kenney/flame_01",

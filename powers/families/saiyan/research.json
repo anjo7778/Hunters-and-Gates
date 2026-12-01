@@ -1,12 +1,85 @@
 {
   "schema": 1,
   "family": "saiyan",
-  "status": "pending",
+  "status": "in_progress",
   "gaps": [
-    "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-    "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+    "Source/licensing research is recorded; no new donor archive has been imported or visually accepted.",
+    "Exact asset-level inspection and rendered comparisons remain pending for unresolved candidates.",
+    "Family-specific transformation/field geometry, animation phases, audio and player/NPC visual acceptance remain pending.",
+    "Native GameTests, actual client captures and performance on the new family source have not yet run."
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "dragon_block_c",
+      "source_type": "minecraft_mod",
+      "source_url": "https://www.curseforge.com/minecraft/mc-mods/jingames-dragon-block-c/license",
+      "author": "JinGames",
+      "source_version": "1.7.10 / 1.4.85",
+      "source_files": [],
+      "license": "All Rights Reserved",
+      "license_verified": false,
+      "license_evidence": [
+        "https://www.curseforge.com/minecraft/mc-mods/jingames-dragon-block-c/license"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Saiyan hair, aura and energy effects are relevant, but the official project reserves rights. No extraction or redistribution.",
+      "comparison": {
+        "online_vs_mod": "No donor content imported.",
+        "visible_improvement": "",
+        "technical_suitability": "Native skeleton, collision and combat compatibility must be demonstrated before selection."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kenney_existing_particles",
+      "source_type": "online_library",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "author": "Kenney",
+      "source_version": "Particle Pack 1.0 (2018); existing individual file hashes in canonical manifest",
+      "source_files": [
+        "PNG (Transparent)/circle_03.png",
+        "PNG (Transparent)/dirt_01.png",
+        "PNG (Transparent)/flame_01.png",
+        "PNG (Transparent)/light_01.png",
+        "PNG (Transparent)/magic_01.png",
+        "PNG (Transparent)/magic_02.png",
+        "PNG (Transparent)/slash_01.png",
+        "PNG (Transparent)/smoke_07.png",
+        "PNG (Transparent)/spark_01.png",
+        "PNG (Transparent)/star_01.png",
+        "PNG (Transparent)/trace_01.png",
+        "PNG (Transparent)/twirl_01.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://kenney.nl/assets/particle-pack"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:kenney/particles/magic_01",
+        "assets:kenney/particles/magic_02",
+        "assets:kenney/particles/star_01",
+        "assets:kenney/particles/spark_01",
+        "assets:kenney/particles/circle_03",
+        "assets:kenney/flame_01",
+        "assets:kenney/smoke_07",
+        "assets:kenney/slash_01",
+        "assets:kenney/twirl_01",
+        "assets:kenney/dirt_01",
+        "assets:kenney/light_01",
+        "assets:kenney/trace_01"
+      ],
+      "reason": "Reuse already reviewed assets with their existing byte hashes and notices; this is not a new import.",
+      "comparison": {
+        "online_vs_mod": "Relevant mod candidates were reviewed first; reserved or unresolved art was not imported. Preserve our already admitted CC0 effect textures.",
+        "visible_improvement": "No new visual superiority claim: existing sprites support legible technique-specific geometry. Runtime comparisons remain pending.",
+        "technical_suitability": "Existing shared renderer and texture cache already consume these sprites. No new rig or donor runtime dependency."
+      },
+      "rendered_artifacts": []
+    }
+  ],
   "existing_asset_refs": [
     "assets:kenney/dirt_01",
     "assets:kenney/flame_01",

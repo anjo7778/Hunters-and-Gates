@@ -15,3 +15,23 @@ fusion, balance or performance acceptance. Keep unverified content explicit.
 Record source SHA, commands, native outcomes, rendered artifact links, counters,
 cleanup/save checks and remaining shared-interface requests here. Do not commit
 runtime worlds, private logs, credentials or third-party mod JARs.
+
+## Forms/support shared contract request
+
+### FORMS-001 — attributed recovery and effect eligibility
+
+The READY `FamilyExecution` exposes hit/control/teleport/upkeep, but no recovery operation. Calling `LivingEntity.heal` bypasses the shared useful-wound receipt, while directly calling `PowerMasteryEvents` from a handler is explicitly forbidden. The legacy HEAL operator chooses its own area targets and cannot express this family's bounded urgent-patient queue.
+
+Requested contract: a canonical-lease operation accepting one eligible patient, finite requested HP (0 < amount <= 8), and an optional reviewed cleanse category. It returns actual admitted recovery/cleanse outcome and records useful hostile-wound credit once through the existing owner. Include a read-only bounded wound snapshot/category query, without exposing or duplicating progression ownership. No synthetic mana or new cooldown owner.
+
+Repro/acceptance: two allies at 3/20 and 12/20 HP with real recent hostile wounds; a triage pulse of 4 must heal only the 3/20 patient to 7/20, debit its useful wound exactly once and use the existing cast/upkeep payment. Full-health, friendly/self-farmed, dead, occluded, temporary, suppressed, policy-revoked and stale-lease cases produce no credit/effect. Preserve separately owned beneficial statuses and prove save/rejoin retains mastery without replaying recovery. Regeneration, Phoenix, Purification and Angel can consume this same reviewed contract.
+
+Request status: pending lead review. This is a dependency specification, not an implemented capability or passing test.
+
+## Forms/support lane intake — 2026-12-01
+
+Branch `power/forms-support` starts at verified READY `09715a8d83e702d53210b8a11a768352b99ec642`. Family-local asset research now records primary project links, permission decisions and preserved reusable resources. Research remains `in_progress`: no new donor art was imported, no comparative rendering is claimed and the complete moveset/Transcendence is not yet accepted. Native costs, stable skill IDs/names and existing gameplay remain unchanged by this research checkpoint.
+
+### FORMS-005 — research contribution regression fixture
+
+Repro: `python -m unittest discover -s tests -q` on this lane runs 174 cases: one failure and one pre-existing skip. `test_family_research.FamilyResearchTests.test_current_74_family_scaffolds_are_honestly_pending_and_pure` line 77 requires all 74 research records to remain `pending` with empty candidate lists. Any required, honest worker research invalidates that baseline-only assertion. The lead-owned test was left untouched. Please distinguish unchanged initial scaffolds from valid in-progress/reviewed worker contributions while preserving the existing schema, provenance, negative-case and side-effect checks. The actual research generator and `tools/verify_asset_library.py` pass. This request needs no runtime/schema change.

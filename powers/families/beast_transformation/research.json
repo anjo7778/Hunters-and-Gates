@@ -1,12 +1,130 @@
 {
   "schema": 1,
   "family": "beast_transformation",
-  "status": "pending",
+  "status": "in_progress",
   "gaps": [
-    "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-    "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+    "Source/licensing research is recorded; no new donor archive has been imported or visually accepted.",
+    "Exact asset-level inspection and rendered comparisons remain pending for unresolved candidates.",
+    "Family-specific transformation/field geometry, animation phases, audio and player/NPC visual acceptance remain pending.",
+    "Native GameTests, actual client captures and performance on the new family source have not yet run.",
+    "A full creature transformation model is not selected. Preserve the rejected Quaternius dragon and other historical exclusions; do not substitute a generic mantle as full-model acceptance."
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "werewolves",
+      "source_type": "minecraft_mod",
+      "source_url": "https://www.curseforge.com/minecraft/mc-mods/werewolves-become-a-beast/license",
+      "author": "Cheaterpaul",
+      "source_version": "1.21.1 / 2.0.3.3",
+      "source_files": [],
+      "license": "LGPL-3.0",
+      "license_verified": false,
+      "license_evidence": [
+        "https://www.curseforge.com/minecraft/mc-mods/werewolves-become-a-beast/license"
+      ],
+      "decision": "rejected",
+      "asset_refs": [],
+      "reason": "Relevant beast silhouettes. Outside the current MIT/CC0 admission policy; asset-specific scope and native skeleton compatibility are unverified. No import.",
+      "comparison": {
+        "online_vs_mod": "No donor content imported.",
+        "visible_improvement": "",
+        "technical_suitability": "Native skeleton, collision and combat compatibility must be demonstrated before selection."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "lycanthropes",
+      "source_type": "minecraft_mod",
+      "source_url": "https://modrinth.com/mod/lycanthropes/versions",
+      "author": "Unknown; attribution pending original archive inspection",
+      "source_version": "1.7.5 / version 6rPThx1b",
+      "source_files": [],
+      "license": "MIT (listing only; art scope unresolved)",
+      "license_verified": false,
+      "license_evidence": [
+        "https://modrinth.com/mod/lycanthropes/versions"
+      ],
+      "decision": "unresolved",
+      "asset_refs": [],
+      "reason": "Promising transformation candidate, but a project listing alone does not establish original model authorship, texture rights or rig compatibility. Exact archive inspection remains pending.",
+      "comparison": {
+        "online_vs_mod": "No donor content imported.",
+        "visible_improvement": "",
+        "technical_suitability": "Native skeleton, collision and combat compatibility must be demonstrated before selection."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kenney_existing_particles",
+      "source_type": "online_library",
+      "source_url": "https://kenney.nl/assets/particle-pack",
+      "author": "Kenney",
+      "source_version": "Particle Pack 1.0 (2018); existing individual file hashes in canonical manifest",
+      "source_files": [
+        "PNG (Transparent)/circle_03.png",
+        "PNG (Transparent)/dirt_01.png",
+        "PNG (Transparent)/flame_01.png",
+        "PNG (Transparent)/light_01.png",
+        "PNG (Transparent)/magic_01.png",
+        "PNG (Transparent)/magic_02.png",
+        "PNG (Transparent)/slash_01.png",
+        "PNG (Transparent)/smoke_07.png",
+        "PNG (Transparent)/spark_01.png",
+        "PNG (Transparent)/star_01.png",
+        "PNG (Transparent)/trace_01.png",
+        "PNG (Transparent)/twirl_01.png"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://kenney.nl/assets/particle-pack"
+      ],
+      "decision": "reused",
+      "asset_refs": [
+        "assets:kenney/particles/magic_01",
+        "assets:kenney/particles/magic_02",
+        "assets:kenney/particles/star_01",
+        "assets:kenney/particles/spark_01",
+        "assets:kenney/particles/circle_03",
+        "assets:kenney/flame_01",
+        "assets:kenney/smoke_07",
+        "assets:kenney/slash_01",
+        "assets:kenney/twirl_01",
+        "assets:kenney/dirt_01",
+        "assets:kenney/light_01",
+        "assets:kenney/trace_01"
+      ],
+      "reason": "Reuse already reviewed assets with their existing byte hashes and notices; this is not a new import.",
+      "comparison": {
+        "online_vs_mod": "Relevant mod candidates were reviewed first; reserved or unresolved art was not imported. Preserve our already admitted CC0 effect textures.",
+        "visible_improvement": "No new visual superiority claim: existing sprites support legible technique-specific geometry. Runtime comparisons remain pending.",
+        "technical_suitability": "Existing shared renderer and texture cache already consume these sprites. No new rig or donor runtime dependency."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "native_actor_reference",
+      "source_type": "native",
+      "source_url": "https://www.minecraft.net/en-us/usage-guidelines",
+      "author": "Mojang / runtime providers",
+      "source_version": "Minecraft Java 1.21.1; pinned native SLR/Epic Fight runtime",
+      "source_files": [
+        "minecraft:entity/wolf"
+      ],
+      "license": "Runtime reference only; no redistribution",
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "native_reference",
+      "asset_refs": [],
+      "reason": "Reference installed native resources through supported rendering; copy no Minecraft model, texture, sound or animation file.",
+      "comparison": {
+        "online_vs_mod": "Preserve existing native actor instead of selecting unresolved replacement art.",
+        "visible_improvement": "",
+        "technical_suitability": "Actual native combat, scale, collision and cleanup need family tests."
+      },
+      "rendered_artifacts": []
+    }
+  ],
   "existing_asset_refs": [
     "assets:kenney/dirt_01",
     "assets:kenney/flame_01",

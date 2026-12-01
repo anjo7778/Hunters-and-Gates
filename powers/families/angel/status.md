@@ -15,3 +15,19 @@ fusion, balance or performance acceptance. Keep unverified content explicit.
 Record source SHA, commands, native outcomes, rendered artifact links, counters,
 cleanup/save checks and remaining shared-interface requests here. Do not commit
 runtime worlds, private logs, credentials or third-party mod JARs.
+
+## Forms/support shared contract request
+
+### FORMS-004 — supported aerial movement and scale recovery
+
+Graceful Ascent and wing forms need bounded collision-tested aerial motion, not permanent player flight or teleport-to-air through an unrelated safety check. `FamilyExecution.teleport` currently requires a loaded standable destination and therefore is not a flight implementation. Existing DASH/slow-falling may remain useful lower-stage moves.
+
+Requested contract: reviewed finite movement commands with native action-lock/intent admission, swept full-body collision, finite vertical/range/energy budget, safe landing/recovery and no game-mode or permanent abilities changes. Titan scaling needs pre-admission full-size clearance and safe shrink/restoration without overwriting another source's scale. Coordinate phase reconstitution with existing SPAT-004 rather than introducing another noclip owner.
+
+Repro/acceptance: ascend under open sky, stop at a loaded ceiling/wall, refuse unloaded/hazardous terrain, then power down and land without leaving flight/no-gravity flags. Cramped Titan expansion is denied before altering scale/cost; allowed expansion changes real collision and restores exact prior attributes on expiry, suppression, logout, death and dimension change. Native walking/jumping and Epic Fight/WoM attacks stay usable when the selected form permits them.
+
+Request status: pending lead review. This is a dependency specification, not an implemented capability or passing test.
+
+## Forms/support lane intake — 2026-12-01
+
+Branch `power/forms-support` starts at verified READY `09715a8d83e702d53210b8a11a768352b99ec642`. Family-local asset research now records primary project links, permission decisions and preserved reusable resources. Research remains `in_progress`: no new donor art was imported, no comparative rendering is claimed and the complete moveset/Transcendence is not yet accepted. Native costs, stable skill IDs/names and existing gameplay remain unchanged by this research checkpoint.

@@ -14,6 +14,7 @@ import net.solocraft.entity.HunterEntity;
 public final class FamilyModules {
     private static final DeferredRegister<EntityType<?>> TYPES=DeferredRegister.create(Registries.ENTITY_TYPE,HuntersGates.ID);
     private static boolean bootstrapped;
+    private static final Set<String> REPORTED_FEEDBACK_FAILURES=new HashSet<>();
     private static final class Holder {
         static final FamilyModuleRegistry REGISTRY=FamilyModuleRegistry.create(GeneratedFamilyModules.create(),FamilyModules::registerController);
     }
@@ -30,9 +31,19 @@ public final class FamilyModules {
         // reviewed Java handlers at real mod bootstrap, before world admission.
         for(var ability:PowerCatalog.get().abilities().values())for(var step:ability.steps())
             if(step.type()==PowerCatalog.Operator.EXTENSION)registry.validate(ability.family(),step);
-        TYPES.register(bus);bootstrapped=true;
+        TYPES.register(bus);for(var module:registry.modules())module.bootstrap(bus);bootstrapped=true;
     }
     public static FamilyModuleRegistry registry(){return Holder.REGISTRY;}
+    public static void afterExecution(LivingEntity actor,PowerCatalog.Ability ability){
+        if(ability==null||PowerCatalog.get().abilities().get(ability.id())!=ability)return;
+        registry().module(ability.family()).ifPresent(module->{try{module.afterExecution(actor,ability);}catch(RuntimeException|LinkageError error){feedbackFailure(module,error);}});
+    }
+    public static void clearFeedback(LivingEntity actor){
+        for(var module:registry().modules())try{module.clearFeedback(actor);}catch(RuntimeException|LinkageError error){feedbackFailure(module,error);}
+    }
+    private static void feedbackFailure(FamilyModule module,Throwable error){
+        if(REPORTED_FEEDBACK_FAILURES.add(module.familyId()))com.mojang.logging.LogUtils.getLogger().warn("Optional family cast feedback failed for {}",module.familyId(),error);
+    }
     public static void validate(String family,PowerCatalog.Step step){registry().validate(family,step);}
     public static boolean execute(LivingEntity actor,String id,PowerCatalog.Step step){
         var lease=PowerEngine.lease(actor,id,step);var ability=PowerCombat.operationAbility(lease==null?id:lease.abilityId());
@@ -43,6 +54,8 @@ public final class FamilyModules {
     }
     public static int controllers(String family,PowerCatalog.Step step){return registry().find(family,step).map(e->e.handler().limits().controllers()).orElse(0);}
     public static boolean npcUseful(HunterEntity hunter,String family,PowerCatalog.Step step){return registry().find(family,step).map(e->e.handler().npcUseful(hunter,step)).orElse(false);}
+    /** Read-only fixture description; npcMayMove and native intent still admit every actual movement. */
+    public static boolean nativeMovement(String family,PowerCatalog.Step step){return registry().nativeMovement(family,step);}
     public static boolean supportsUpkeep(PowerCatalog.Ability ability){return ability!=null&&ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.EXTENSION
             &&registry().find(ability.family(),s).map(e->e.handler().nativeUpkeep()).orElse(false));}
     public static boolean permitsControl(PowerEngine.StepLease lease,String mode){

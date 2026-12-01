@@ -202,6 +202,7 @@ public final class NativeSocietyClientProbe {
     }
 
     public static UUID observedConstructId() { return observedConstructId; }
+    public static UUID casterEntityId(){return originalPresenceId;}
     public static Map<String, Object> combatEvidence() { return combatEvidence; }
 
     /** Freeze only this fixture before the real world save/reopen. */

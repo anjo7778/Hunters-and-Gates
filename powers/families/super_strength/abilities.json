@@ -73,6 +73,27 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "super_strength_ground_grapple",
+      "family": "super_strength",
+      "name": "Hunter Ground Grapple",
+      "summary": "Brace on solid footing and hold one nearby eligible hostile. Separation, resistance, losing support or a damaging hostile interruption breaks contact.",
+      "detail": "One short native source-owned restraint; no teleport, permanent strength increase or player animation replacement. Native mana, cooldowns and progression remain authoritative.",
+      "color": "GOLD",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "super_strength:ground_grapple",
+          "node_count": 1,
+          "range": 2.6,
+          "duration_ticks": 40
+        }
+      ]
     }
   ]
 }

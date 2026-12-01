@@ -92,7 +92,7 @@
       "source_type": "original",
       "source_url": null,
       "author": "Hunters and Gates contributors",
-      "source_version": "Family-owned implementation in progress; rendered acceptance pending",
+      "source_version": "94391e17d42006ef1fba9f2d33b6d49dd7c3a3ba (successful hosted render source)",
       "source_files": [
         "addon/src/main/java/com/huntersandgates/families/chakra/client/ChakraWeaveRenderer.java"
       ],
@@ -101,20 +101,36 @@
       "license_evidence": [],
       "decision": "original",
       "asset_refs": [],
-      "reason": "Matching Sekwah/AHZNB Naruto art was not admitted by the recorded permission review. Use original paired target-aligned strands, lattice knots and rotating palm curves; retain existing approved sprites and native player animation paths. No donor files copied.",
+      "reason": "Matching Sekwah/AHZNB Naruto art was not admitted by the recorded permission review. Use original paired target-aligned strands, lattice knots and rotating palm curves; retain existing approved sprites and native player animation paths. No donor files copied. Captures are exact unchanged mirrors of https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46705990647/artifacts/15518849158; status and research preserve source/hash association.",
       "comparison": {
         "online_vs_mod": "No suitable matching mod art with admitted asset-specific permissions was established in the recorded search.",
-        "visible_improvement": "Pending actual Minecraft captures; no visual superiority or complete-family acceptance claimed.",
+        "visible_improvement": "Actual native-world frames verify these source effects; five new keyframes were inspected. Wider framing leaves detailed close-view quality and full-family visual acceptance pending.",
         "technical_suitability": "One leased entity, at most four target nodes, fixed segment loops, no custom player rig. Severed nodes stop drawing after server synchronization."
       },
-      "rendered_artifacts": []
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/physical-energy/rendered-94391e1/probe_chakra_lattice_active.png",
+          "source_commit": "94391e17d42006ef1fba9f2d33b6d49dd7c3a3ba",
+          "sha256": "c867d9988626bdeda3691635a4ead29da5458b4d67384d024d90b1ec6ff320ec"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-94391e1/probe_chakra_spiral_palm_active.png",
+          "source_commit": "94391e17d42006ef1fba9f2d33b6d49dd7c3a3ba",
+          "sha256": "4e0560b1e1885f96205156a7055fbdb7e3475e26cba24f8ae0dd702088d918e8"
+        },
+        {
+          "reference": "test-results/physical-energy/rendered-94391e1/probe_chakra_thread_net_active.png",
+          "source_commit": "94391e17d42006ef1fba9f2d33b6d49dd7c3a3ba",
+          "sha256": "00e2e538c6cd2c336c3d8aecd258078a5b25f15daaf88905990072df320863bd"
+        }
+      ]
     },
     {
       "id": "existing_native_clone_reference",
       "source_type": "native",
       "source_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/09715a8d83e702d53210b8a11a768352b99ec642/addon/src/main/java/com/huntersandgates/client/PowerDecoyRenderer.java",
       "author": "Native owner renderer and Hunters and Gates integration contributors",
-      "source_version": "Existing READY native-owner renderer delegation; pinned pack runtime",
+      "source_version": "94391e17d42006ef1fba9f2d33b6d49dd7c3a3ba (successful hosted render source)",
       "source_files": [
         "addon/src/main/java/com/huntersandgates/client/PowerDecoyRenderer.java"
       ],
@@ -123,13 +139,19 @@
       "license_evidence": [],
       "decision": "native_reference",
       "asset_refs": [],
-      "reason": "Reference the already integrated runtime renderer of the actual player or native hunter. No native skin, skeleton, animation or donor art files are copied or redistributed.",
+      "reason": "Reference the already integrated runtime renderer of the actual player or native hunter. No native skin, skeleton, animation or donor art files are copied or redistributed. Captures are exact unchanged mirrors of https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46705990647/artifacts/15518849158; status and research preserve source/hash association.",
       "comparison": {
         "online_vs_mod": "Recorded Naruto donor art was not admitted. The actual actor renderer preserves native appearance and rig integration without extraction.",
-        "visible_improvement": "Real clone capture and player/NPC rendering acceptance are pending.",
+        "visible_improvement": "Actual native-world frames verify these source effects; five new keyframes were inspected. Wider framing leaves detailed close-view quality and full-family visual acceptance pending.",
         "technical_suitability": "One finite shared decoy entity delegates to the existing native owner renderer and source audit; no new skeleton or animation dependency."
       },
-      "rendered_artifacts": []
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/physical-energy/rendered-94391e1/probe_chakra_clone_active.png",
+          "source_commit": "94391e17d42006ef1fba9f2d33b6d49dd7c3a3ba",
+          "sha256": "88cf9c1cc60d934bf931a00f9f676ce6a111ae6efd4324b02f8ae1cea121208d"
+        }
+      ]
     }
   ],
   "existing_asset_refs": [

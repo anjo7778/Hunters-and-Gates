@@ -65,7 +65,8 @@ public final class NativeMasteryJourney {
         if(steps.stream().anyMatch(s->s.type()==PowerCatalog.Operator.BARRIER))return Effect.GUARD;
         if(steps.stream().anyMatch(s->s.type()==PowerCatalog.Operator.DECOY))return Effect.CONTROL;
         if(steps.stream().anyMatch(s->s.type()==PowerCatalog.Operator.DASH))return Effect.MOVEMENT;
-        if(steps.stream().anyMatch(s->s.type()==PowerCatalog.Operator.CONTROL)||id.equals("chakra_thread_net")||id.equals("chakra_lattice"))return Effect.CONTROL;
+        if(steps.stream().anyMatch(s->s.type()==PowerCatalog.Operator.CONTROL)||id.equals("chakra_thread_net")
+                ||id.equals("chakra_lattice")||id.equals("super_strength_ground_grapple"))return Effect.CONTROL;
         return Effect.DAMAGE;
     }
     private String opener() {
@@ -119,6 +120,7 @@ public final class NativeMasteryJourney {
             beforeHealing=fixture.player.getHealth();
             h.assertTrue(beforeHealing<fixture.player.getMaxHealth(),"Recovery needs an actual recent hostile wound");
         }
+        if(id.equals("super_strength_ground_grapple"))target.setPos(fixture.player.position().add(0,0,2));
         nativeCast(id);
         if(family.equals("super_speed")&&effect(id)==Effect.CONTROL)
             decoySelected=target instanceof Mob mob&&mob.getTarget() instanceof com.huntersandgates.entity.PowerDecoyEntity;
@@ -139,8 +141,8 @@ public final class NativeMasteryJourney {
         switch(effect(id)) {
             case DAMAGE -> h.assertTrue(target.getHealth()<500,"A native damage action must actually wound its hostile target: "+id);
             case CONTROL -> {
-                if(Set.of("chakra_1","chakra_thread_net","chakra_lattice").contains(id))
-                    h.assertTrue(PowerOperations.controlled(target,"tether"),"Chakra control needs a real native restraint");
+                if(Set.of("chakra_1","chakra_thread_net","chakra_lattice","super_strength_ground_grapple").contains(id))
+                    h.assertTrue(PowerOperations.controlled(target,"tether"),"Contact/thread control needs a real native restraint");
                 else if(family.equals("nen")||family.equals("predator"))
                     h.assertTrue(target.hasEffect(MobEffects.GLOWING),"Native sensing/marking must change an actual eligible hostile");
                 else if(family.equals("super_speed"))

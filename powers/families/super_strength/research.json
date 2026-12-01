@@ -83,6 +83,28 @@
         "technical_suitability": "Existing transparent sprites fit the native VFX material path and bounded batching. Distinct family geometry, timing, sound, readability and crowded workload still require implementation and Minecraft captures."
       },
       "rendered_artifacts": []
+    },
+    {
+      "id": "original_contact_brace",
+      "source_type": "original",
+      "source_url": null,
+      "author": "Hunters and Gates contributors",
+      "source_version": "Ground Grapple component before shared fixture migration; local native verification only",
+      "source_files": [
+        "addon/src/main/java/com/huntersandgates/families/super_strength/client/GroundGripRenderer.java"
+      ],
+      "license": null,
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "original",
+      "asset_refs": [],
+      "reason": "Recorded Lucraft/physical-mod art did not establish compatible admitted asset-specific permission. Original contact-brace geometry follows actual actor bodies; existing native combat animations and approved sprites remain in use. No donor art extracted.",
+      "comparison": {
+        "online_vs_mod": "No suitable matching mod art with admitted asset-specific permission was established by the recorded search.",
+        "visible_improvement": "Ground Grapple native rendered acceptance remains pending; no unsupported quality comparison or complete-family claim.",
+        "technical_suitability": "One finite unsaved controller and one target; fixed brace geometry; source-owned native control, contact, footing, resistance and interruption checks."
+      },
+      "rendered_artifacts": []
     }
   ],
   "existing_asset_refs": [

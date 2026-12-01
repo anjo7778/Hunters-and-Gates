@@ -17,5 +17,9 @@
     "restricted": false,
     "default_availability": "shared",
     "rarity": "uncommon"
-  }
+  },
+  "module_provider": "com.huntersandgates.families.super_strength.SuperStrengthModule",
+  "client_module_provider": "com.huntersandgates.families.super_strength.client.SuperStrengthClientModule",
+  "game_test_provider": "com.huntersandgates.families.super_strength.gametest.SuperStrengthNativeProbe",
+  "client_test_provider": "com.huntersandgates.families.super_strength.clienttest.SuperStrengthClientProbe"
 }

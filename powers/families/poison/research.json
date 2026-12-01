@@ -90,7 +90,7 @@
       "source_type": "original",
       "source_url": null,
       "author": "Hunters and Gates contributors",
-      "source_version": "Family-owned implementation in progress; rendered acceptance pending",
+      "source_version": "94391e17d42006ef1fba9f2d33b6d49dd7c3a3ba (successful hosted render source)",
       "source_files": [
         "addon/src/main/java/com/huntersandgates/families/poison/client/CorrosiveGlobRenderer.java"
       ],
@@ -99,13 +99,19 @@
       "license_evidence": [],
       "decision": "original",
       "asset_refs": [],
-      "reason": "Recorded Hexerei/Blood Magic candidates did not establish asset-specific permission admitted by current policy. Original droplet and impact geometry avoids donor extraction; existing approved sprites remain preserved.",
+      "reason": "Recorded Hexerei/Blood Magic candidates did not establish asset-specific permission admitted by current policy. Original droplet and impact geometry avoids donor extraction; existing approved sprites remain preserved. Captures are exact unchanged mirrors of https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46705990647/artifacts/15518849158; status and research preserve source/hash association.",
       "comparison": {
         "online_vs_mod": "No suitable permission-cleared matching mod asset was established by the recorded research.",
-        "visible_improvement": "Actual in-game rendering is pending; no unsupported superiority or complete visual acceptance claim.",
+        "visible_improvement": "Actual native-world frames verify these source effects; five new keyframes were inspected. Wider framing leaves detailed close-view quality and full-family visual acceptance pending.",
         "technical_suitability": "One unsaved leased entity, one logical node, fixed 36-segment irregular cage and finite 12-tick impact presentation. No separate animation rig or donor dependency."
       },
-      "rendered_artifacts": []
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/physical-energy/rendered-94391e1/probe_poison_corrosive_spit_impact.png",
+          "source_commit": "94391e17d42006ef1fba9f2d33b6d49dd7c3a3ba",
+          "sha256": "d77d0e02c9b99b56138ed0b13954b4d4406f8d9ccb5c2280d905aae80d1d3aee"
+        }
+      ]
     }
   ],
   "existing_asset_refs": [

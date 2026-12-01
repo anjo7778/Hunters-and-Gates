@@ -93,3 +93,20 @@ reuse of existing source-specific control release, and prioritized attributed
 recovery/status cleanup followed by confirmed reactions/interception and
 reversible channel owners. Exact delivery commits remain pending; research or
 an acknowledgement is not executable shared support.
+
+## Verified native player milestone paths at 84384f0
+
+The [exact-source hosted run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46705990647) passes 196 JVM, 430 full native
+and 231 absent-Society native tests. Authored source `84384f061830eb7fd6dea75ca67f89ab20cf6c47`;
+tested combined source `94391e17d42006ef1fba9f2d33b6d49dd7c3a3ba`. All twelve lane-specific player journeys
+pass in both XML reports, earning the five stable milestones in order from real
+native outcomes and preserving save-codec/rank/System invariants. Thresholds
+are unchanged. This verifies the authored milestone path, including Chakra's
+new technique references; full expanded moveset/Transcendence, earned NPC
+journeys and final balance are separate outstanding acceptance work.
+
+The rendered job passes 3,405 checks with 422 captured frames. Those global
+counts are component evidence; the 12 inherited formation cases are not a
+dedicated workload acceptance for this family. New Chakra/Poison probe frames
+were inspected and are linked through their research records. No complete
+family, physical keyboard/guard or release-promotion claim is made.

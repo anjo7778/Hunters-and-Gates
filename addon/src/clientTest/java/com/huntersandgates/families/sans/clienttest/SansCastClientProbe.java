@@ -10,13 +10,14 @@ import yesman.epicfight.world.capabilities.EpicFightCapabilities;
 
 /** Real native input, model draw matrices, framebuffer captures and source-owned expiry. */
 public final class SansCastClientProbe implements FamilyClientProbe {
-    private static final Set<String> SKILLS=Set.of("bone_barrage","gaster_blaster","sans_blue_soul","sans_soul_slam");
+    // Use non-legacy gallery entries so every native gesture is actually exercised.
+    private static final Set<String> SKILLS=Set.of("sans_twin_blasters","sans_bone_spikes","sans_blue_soul","sans_soul_slam");
     private static final class Sample {volatile boolean wasVanilla,captured;long previous;SansCastClient.Draw draw;}
     private final Map<String,Sample> samples=new HashMap<>();
     public String familyId(){return "sans";}
     public boolean supports(PowerCatalog.Ability ability){return SKILLS.contains(ability.id());}
     @Override public void beforeCast(Host host,PowerCatalog.Ability ability){
-        var sample=new Sample();samples.put(ability.id(),sample);boolean nativeRig=ability.id().equals("bone_barrage")||ability.id().equals("gaster_blaster");
+        var sample=new Sample();samples.put(ability.id(),sample);boolean nativeRig=!ability.id().equals("sans_blue_soul");
         host.serverAction("prepare native caster render mode "+ability.id(),player->{
             var patch=EpicFightCapabilities.getServerPlayerPatch(player);sample.wasVanilla=patch.isVanillaMode();
             if(nativeRig)patch.toEpicFightMode(true);else patch.toVanillaMode(true);

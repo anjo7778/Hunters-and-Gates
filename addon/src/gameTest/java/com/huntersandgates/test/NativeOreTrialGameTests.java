@@ -30,4 +30,21 @@ public final class NativeOreTrialGameTests {
         }
         helper.succeed();
     }
+    @GameTest(template="empty",batch="gate_deposit",timeoutTicks=40)
+    public static void actualDatapackGateBindsOnlyDTrialRank(GameTestHelper helper){
+        var gate=net.solocraft.init.SololevelingModEntities.DATAPACK_GATE.get().create(helper.getLevel());
+        helper.assertTrue(gate!=null,"Actual native datapack gate entity");
+        try{
+            helper.assertTrue(!DatapackDungeonGateHandler.bind(gate,NativeOreTrial.DUNGEON,ProceduralDungeonRank.E)
+                &&!DatapackDungeonGateHandler.bind(gate,NativeOreTrial.DUNGEON,ProceduralDungeonRank.C)
+                &&DatapackDungeonGateHandler.binding(gate).isEmpty(),"Unsupported native ranks cannot bind");
+            helper.assertTrue(DatapackDungeonGateHandler.bind(gate,NativeOreTrial.DUNGEON,ProceduralDungeonRank.D)
+                &&DatapackDungeonGateHandler.binding(gate).filter(NativeOreTrial.DUNGEON::equals).isPresent()
+                &&DatapackDungeonGateHandler.rank(gate).filter(r->r==ProceduralDungeonRank.D).isPresent()
+                &&!DatapackDungeonGateHandler.isGenerated(gate),"Real native D gate binding before generation");
+            helper.assertTrue(!DatapackDungeonGateHandler.bind(gate,NativeOreTrial.DUNGEON,ProceduralDungeonRank.D),
+                "An already bound native gate cannot be rebound");
+        }finally{gate.discard();}
+        helper.succeed();
+    }
 }

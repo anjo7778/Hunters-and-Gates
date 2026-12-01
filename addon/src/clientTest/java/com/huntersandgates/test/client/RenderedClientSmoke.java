@@ -684,6 +684,11 @@ public final class RenderedClientSmoke {
         if (ModList.get().isLoaded("hunter_society")) societyReconnectPlan();
         waitFor("saved native skills synchronize again", () -> NativeHunterAccess.hasLearned(mc.player, ability("gaster_blaster")));
         screenshot("reconnected", -1);
+        serverAction("enter generated native ore-trial fixture in survival", NativeOreTrialLiveProbe::begin);
+        serverAwait("native trigger independently spawns two slimes before boss", NativeOreTrialLiveProbe::awaitSlimes);
+        serverAction("real survival-player ore break and native first-wave deaths", NativeOreTrialLiveProbe::mineAndDefeatSlimes);
+        serverAwait("native delayed Orc wave and terminal completion", NativeOreTrialLiveProbe::awaitBoss);
+        serverAwait("native return portal and finite mined deposit", NativeOreTrialLiveProbe::finishWhenPortalReady);
         action("render evidence complete", () -> {
             check(renderKinds.containsAll(Set.of(PowerConstructEntity.BONE, PowerConstructEntity.SWORD, PowerConstructEntity.BLASTER,
                             PowerConstructEntity.SPELL, PowerConstructEntity.SPELL_BEAM)),
@@ -1919,6 +1924,7 @@ public final class RenderedClientSmoke {
             evidence.put("countries", countryEvidence);
             evidence.put("phase6_gate_deposit", NativeGateDepositClientProbe.evidence());
             evidence.put("phase6_native_ore_trial", NativeOreTrialClientProbe.evidence());
+            evidence.put("phase6_live_ore_trial", NativeOreTrialLiveProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) {
                 evidence.put("npc_combat", NativeSocietyClientProbe.combatEvidence());

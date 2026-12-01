@@ -3,10 +3,10 @@
   "family": "earth",
   "status": "in_progress",
   "gaps": [
-    "Stone ramparts, terraced ground eruptions and linked support sectors need solid readable silhouettes, not recolored flame cells. No terrain replacement.",
-    "No new art or audio imported. Additional permitted mod candidates and online comparisons may still be needed for the missing components.",
-    "Actual family-specific rendered comparisons, timings, sound audition, player/NPC parity, crowded workload and exact-source capture hashes remain pending.",
-    "The first Earth wave authors Fault Line and Terraced Battlefield only; all remaining techniques, unique Transcendence, balance and rendered acceptance remain pending."
+    "The remaining ramparts and linked support sectors need reviewed solid silhouettes; no terrain replacement.",
+    "No new art or audio imported. Additional permitted candidates and online comparisons remain pending for the missing components.",
+    "Fault Line and Terraced Battlefield production geometry, phase timing and native player/NPC outcome probes pass. Sound audition, crowded workload and physical-input playtests remain pending.",
+    "Only two expanded Earth techniques are locally verified. Remaining techniques, unique Transcendence and final balance are pending."
   ],
   "candidates": [
     {
@@ -83,14 +83,25 @@
         "visible_improvement": "",
         "technical_suitability": "Native atlas/model rendering retains Minecraft surface scale and lighting; family code supplies synchronized growth geometry."
       },
-      "rendered_artifacts": []
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/powers/elemental-earth/probe_earth_fault_line_stone_eruption.png",
+          "source_commit": "fd5ecb3d95b9f6dcac08b981ba51b2e727f68ce2",
+          "sha256": "5bf57305b932e39e902cb32d85315ca711a63ed9ee03770d34da08b938bb5121"
+        },
+        {
+          "reference": "test-results/powers/elemental-earth/probe_earth_terraced_battlefield_stone_eruption.png",
+          "source_commit": "fd5ecb3d95b9f6dcac08b981ba51b2e727f68ce2",
+          "sha256": "cf0013312f02afa038ab280fb2066450f91ddf36f5cf9d2448bb2ded2a5dd559"
+        }
+      ]
     },
     {
       "id": "earth_ground_extrusions",
       "source_type": "original",
       "source_url": null,
       "author": "Hunters and Gates contributors",
-      "source_version": "Elemental wave after READY 09715a8",
+      "source_version": "fd5ecb3d95b9f6dcac08b981ba51b2e727f68ce2",
       "source_files": [
         "addon/src/main/java/com/huntersandgates/families/earth/client/FaultRenderer.java"
       ],
@@ -102,10 +113,21 @@
       "reason": "Original finite layered extrusion animation and warning rings; no donor code or model conversion. Selected to make phase and terrain support readable instead of recoloring existing flame particles.",
       "comparison": {
         "online_vs_mod": "Kenney accents remain optional reused supporting sprites. No suitable permission-cleared donor stone eruption model was selected from the inspected sources.",
-        "visible_improvement": "Proposed solid stone silhouettes and phase-timed rise; actual rendered assessment remains pending.",
+        "visible_improvement": "Inspected actual production captures show distinct solid layered stone silhouettes: a sequential narrow fault and a wider terraced formation. Warning rings match the admitted 1.7-block hit radius. This is component evidence, not subjective full-family visual acceptance.",
         "technical_suitability": "At most nine logical nodes share one leased controller; the renderer references native blocks and adds no ticking stone entities."
       },
-      "rendered_artifacts": []
+      "rendered_artifacts": [
+        {
+          "reference": "test-results/powers/elemental-earth/probe_earth_fault_line_stone_eruption.png",
+          "source_commit": "fd5ecb3d95b9f6dcac08b981ba51b2e727f68ce2",
+          "sha256": "5bf57305b932e39e902cb32d85315ca711a63ed9ee03770d34da08b938bb5121"
+        },
+        {
+          "reference": "test-results/powers/elemental-earth/probe_earth_terraced_battlefield_stone_eruption.png",
+          "source_commit": "fd5ecb3d95b9f6dcac08b981ba51b2e727f68ce2",
+          "sha256": "cf0013312f02afa038ab280fb2066450f91ddf36f5cf9d2448bb2ded2a5dd559"
+        }
+      ]
     }
   ],
   "existing_asset_refs": [

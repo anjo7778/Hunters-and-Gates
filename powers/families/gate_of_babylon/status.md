@@ -51,8 +51,18 @@ Local candidate checks on 2026-12-01:
 - `python tools/verify_asset_library.py`: all 67 inherited records/notices
   passed. Matching FateUBW and Mahou donor art is excluded for lack of reuse
   permission. Existing approved CC0 weapon meshes/notices are reused.
-- Repository Python suite and source-matched rendered client: running at this
-  checkpoint; do not treat native success as rendered acceptance.
+- READY-based repository suite: 174 cases, one skip and one failure in the
+  shared `test_current_74_family_scaffolds_are_honestly_pending_and_pure`, which
+  freezes all research records at their initial empty scaffold. The lead has
+  corrected that test at integration commit `516617f44f3dc761f81119239452f297c2bb5a1c`;
+  no shared test is changed by this contribution. PR #21's hosted Minecraft
+  compatibility workflow passed against that integration fix.
+- First actual full-pack rendered run on the first contribution passed 3,440
+  checks and 430 captures, with all 287 skills and the independent evidence
+  verifier passing. Human inspection of the real treasury frames found rear
+  aperture visibility and additive shutter washout defects. The next renderer
+  revision uses cached-circle, two-sided opaque bronze/gold apertures and
+  shutters; a fresh rendered run is required before accepting that revision.
 
 All local runtime dependencies, test worlds, logs and screenshots are isolated
 ignored outputs of this worktree. Generated global JSON/provider indexes are

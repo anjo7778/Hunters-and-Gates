@@ -4,8 +4,8 @@
   "definition": {
     "transcendence": {
       "name": "Living Seal Script",
-      "mechanics": "Build a bounded dependency graph of authored seals with visible anchors and release conditions. Breaking a prerequisite releases its dependents; a strong suppression seal consumes the network's attention and cannot lock all powers indefinitely.",
-      "status": "planned"
+      "mechanics": "An eight-node authored dependency graph binds through leaf expressions only. Breaking a prerequisite releases its dependents. One suppression can run at a time, followed by a 20-tick recovery gap, with at most three distinct victims over the fixed 280-tick script. Paid Prepared Script can repair two supported nodes without restoring spent expressions or resetting expiry.",
+      "status": "native_and_rendered_component_verified_full_family_acceptance_pending"
     },
     "additional_techniques": [
       {

@@ -156,3 +156,21 @@ Full-family acceptance remains pending configurable automation admission,
 Gate-specific repeated/crowded workload measurements, final sound/balance and
 combined integration/fusion acceptance. The native player six-stage journey
 is now verified; it does not establish every remaining acceptance requirement.
+
+## Reviewed shared framework and armed phase capture
+
+Reviewed shared source `dbf6e1c` / attestation `318a39a` is adopted. Gate's
+source-cancel regression retains an independently obtained actor/session lease;
+removed controller leases now close under the shared source fence. Family
+callback guards remain. Native cover fixture setup uses beforePreparation and
+beforeCast; capture only observes the prepared ally.
+
+The `f14ab90` hosted build/native/absent job passed, but its client observed a
+flight and then missed the old later serialized flight photo. The revised
+family probe arms the actual phase before native input, matches the admitted
+UUID in AFTER_ENTITIES, places a real opponent twelve loaded blocks away and
+records native launch/hit/role/target diagnostics. Offensive openings use the
+ordinary gallery's existing photo, avoiding a second serialized readback over
+the short flight. The actual-flight assertion is retained. No proxy, production
+warmup/speed change or next-wave workload dependency enters this contribution.
+Fresh exact-head hosted and native gates for this revision remain pending.

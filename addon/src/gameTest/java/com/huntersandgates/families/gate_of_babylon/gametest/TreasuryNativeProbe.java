@@ -22,12 +22,22 @@ public final class TreasuryNativeProbe implements FamilyGameTestProbe {
     public boolean supports(PowerCatalog.Ability ability){return ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.EXTENSION);}
     public int maximumObservationTicks(PowerCatalog.Ability ability){return 85;}
     private static String mode(PowerCatalog.Ability ability){return ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.EXTENSION).findFirst().orElseThrow().text("mode","");}
-    public Object capture(Context context){
-        var before=new Before();before.targetHealth=context.target().getHealth();
+    public void beforePreparation(Context context){
         if(mode(context.ability()).equals("cover")){
             var wolf=EntityType.WOLF.create(context.helper().getLevel());wolf.setOwnerUUID(context.actor().getUUID());wolf.setTame(true,true);wolf.setNoAi(true);wolf.setNoGravity(true);
-            wolf.setPos(context.actor().position().add(1,0,0));wolf.setHealth(wolf.getMaxHealth()*.5f);context.helper().getLevel().addFreshEntity(wolf);before.ally=wolf;
+            wolf.setPos(context.actor().position().add(1,0,0));wolf.setHealth(wolf.getMaxHealth()*.5f);context.helper().getLevel().addFreshEntity(wolf);
         }
+    }
+    public void beforeCast(Context context){
+        if(mode(context.ability()).equals("cover"))coverAlly(context,64).setPos(context.actor().position().add(1,0,0));
+    }
+    private static Wolf coverAlly(Context context,int range){
+        var allies=context.helper().getLevel().getEntitiesOfClass(Wolf.class,context.actor().getBoundingBox().inflate(range),w->context.actor().getUUID().equals(w.getOwnerUUID()));
+        context.helper().assertTrue(allies.size()==1,"One independent native ally exists before the paid cover cast");return allies.getFirst();
+    }
+    public Object capture(Context context){
+        var before=new Before();before.targetHealth=context.target().getHealth();
+        if(mode(context.ability()).equals("cover"))before.ally=coverAlly(context,6);
         return before;
     }
     public void afterCast(Context context,Object snapshot){

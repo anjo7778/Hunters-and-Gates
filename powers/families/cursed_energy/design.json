@@ -95,6 +95,64 @@
       "Prepared nodes are transient construct allocations; only original native owners charge mana/cooldowns.",
       "No cast or observation alone awards mastery, no source is recursively copied and no Authority is granted.",
       "Timing, NPC calibration, actual Epic Fight client melee, native counters, save/rejoin, full mastery playthrough and workload acceptance remain pending verification."
+    ],
+    "shared_api_requests": [
+      {
+        "id": "SC-006",
+        "families": [
+          "cursed_energy"
+        ],
+        "status": "requested_from_shared_owner",
+        "capability": "Confirmed native charged-melee outcome attribution through the existing damage/mastery owner",
+        "baseline": "Source audit: PowerOperations.incoming consumes COUNTER/melee_charge and augments damage, while PowerMasteryEvents.wounded attributes active BUFF/TRANSFORMATION techniques only. No confirmed COUNTER outcome attribution was found. The Beginner Cursed milestone accepts only cursed_energy_1 HIT evidence. Native failing milestone reproduction is pending; no shared fix or completion is claimed.",
+        "inputs": [
+          "Canonical COUNTER source lease and its one actually consumed charge",
+          "Final positive native melee damage admitted against a non-temporary eligible hostile",
+          "Current native source/target/policy and exact damage attribution"
+        ],
+        "outputs": [
+          "Exactly one confirmed useful HIT outcome through the existing owner when the actual charged hit succeeds",
+          "No credit for canceled, immune, expired, suppressed or temporary-target hits",
+          "Existing native mana, cooldown, damage, XP and identity owners remain unchanged"
+        ],
+        "repro": [
+          "At independent Beginner mastery, pay for Hunter Black Flash and land three spaced actual native melee hits on distinct eligible non-temporary hostiles.",
+          "Verify the authored cursed_energy_intermediate milestone advances without inserting evidence, changing progress, rank, System, cooldown or mana.",
+          "Canceled native damage and already consumed charges cannot award a second receipt."
+        ],
+        "invariants": [
+          "No family-local mastery observer, direct progress edits or second damage owner",
+          "No extra credit for base damage, reflected recursion or unauthored source identity"
+        ]
+      },
+      {
+        "id": "SC-007",
+        "families": [
+          "cursed_energy"
+        ],
+        "status": "requested_from_shared_owner",
+        "capability": "One bounded native encounter-setup hook before paid prerequisite preparation",
+        "baseline": "The shared probe capture hook runs only after preparation. In actual native matrix runs, an eligible managed hunter can autonomously cast the planned dependent Binding Residue during the preserved prerequisite window, committing its cooldown before capture; the runner then correctly times out after120 ticks. Setting NoAI would invalidate the native source and is not a valid workaround.",
+        "inputs": [
+          "Canonical same-family prerequisite plan and existing native probe Context",
+          "Explicit test-only placement before the first paid prerequisite, without changing skills, resources, policy, clocks, cadence or prepared state"
+        ],
+        "outputs": [
+          "Default no-op beforePreparation(Context) and beforeCast(Context) fixture hooks, each invoked once by the shared lifecycle.",
+          "beforePreparation configures the actual controlled encounter before real paid preparation. beforeCast runs after actual dependent readiness succeeds, immediately before observational capture and native cast in the same server-thread callback.",
+          "No AI tick or early close placement is introduced between beforeCast/capture/cast; current native eligibility, payment, scheduler and cadence remain authoritative."
+        ],
+        "repro": [
+          "Observe native family_npc_cursed_energy prerequisite timeout for Binding Residue with readyAt already committed and one real CONTROL outcome before capture.",
+          "Prepare Flow with the actual opponent beyond four blocks; after the native ready window, move into contact range in capture and invoke the actual paid dependent action.",
+          "No refill/reset, native actor eligibility override, fake controller or family-local cooldown/AI switch is allowed."
+        ],
+        "invariants": [
+          "Test scheduling only; no production NPC system or forced player behavior",
+          "Capture does not cast or manufacture prerequisite state",
+          "Native controllers, resources, cadence and source-specific evidence remain intact"
+        ]
+      }
     ]
   }
 }

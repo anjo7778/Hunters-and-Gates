@@ -5,38 +5,44 @@
     "transcendence": {
       "name": "Manifested Illusion",
       "mechanics": "Give a limited set of authored illusions temporary interaction: one can draw a projectile or provide fragile cover, but interacting reveals its nature and consumes its allocation. Preserve actual entity identity and server targeting.",
-      "status": "planned"
+      "status": "implemented_pending_native_and_rendered_verification",
+      "registered_id": "illusions_manifested_illusion"
     },
     "additional_techniques": [
       {
         "name": "Perception Reading",
         "mastery": "intermediate",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "illusions_perception_reading"
       },
       {
         "name": "Illusory Marker",
         "mastery": "intermediate",
         "role": "utility",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "illusions_illusory_marker"
       },
       {
         "name": "False Cover",
         "mastery": "advanced",
         "role": "defense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "illusions_false_cover"
       },
       {
         "name": "Mirage Corridor",
         "mastery": "advanced",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "illusions_mirage_corridor"
       },
       {
         "name": "Displaced Silhouette",
         "mastery": "advanced",
         "role": "movement",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "illusions_displaced_silhouette"
       },
       {
         "name": "Mirror Counter",
@@ -48,13 +54,15 @@
         "name": "Theatre of Mirrors",
         "mastery": "master",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "illusions_theatre_of_mirrors"
       },
       {
         "name": "Manifested Illusion",
         "mastery": "transcendent",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "implemented_pending_native_and_rendered_verification",
+        "registered_id": "illusions_manifested_illusion"
       }
     ],
     "weaknesses_and_limits": "Sensing, contact, area attacks and suppression reveal illusions; no fake ownership, inventory items or irreversible client deception.",
@@ -112,7 +120,41 @@
           "No duplicate defense credit or recursive reflection",
           "No overwrite of native resource, consent/friendship, ownership or progression policy"
         ]
+      },
+      {
+        "id": "SC-008",
+        "families": [
+          "illusions"
+        ],
+        "status": "requested_from_shared_owner",
+        "capability": "Canonical native decoys participate in the existing shared construct accounting/admission owner",
+        "baseline": "PowerOperations.decoys enforces a nearby per-owner six-image count, but does not consult PowerCombat.constructBudget. PowerCombat.activeConstructs omits state.decoys and PowerDecoyEntity.create tracks only the owner decoy set, not SHARED_CONSTRUCTS. Thus the existing regional construct budget does not account for these native ticking images. No new family-local budget map is introduced. The source audit also finds no temporary-summon marker on native decoys, while PowerMasteryEvents.temporary checks only that marker/farm tag; real damage against an image therefore appears eligible for useful-outcome mastery. An actual native farm reproduction is pending.",
+        "inputs": [
+          "Canonical DECOY source lease, exact requested count, current owner/region and existing native construct limits",
+          "Actual world admission/cancellation and native decoy lifecycle"
+        ],
+        "outputs": [
+          "The existing shared owner atomically checks and tracks actual admitted decoy bodies in owner and region counts",
+          "Canceled admission discards the unpaid image and releases only its own accounting",
+          "Source expiry/revocation/logout/realm change releases actual images without touching another source",
+          "Existing temporary-victim/farm exclusions recognize every canonical decoy, without blocking legitimate attention changes on actual hostile mobs."
+        ],
+        "repro": [
+          "Native cast Illusory Marker/False Cover/Manifested Illusion and verify actual native decoys are included in existing owner/region construct counts.",
+          "At the shared owner or regional limit, another decoy request is denied without material, image or payment duplication.",
+          "Cancel world admission and verify no ghost tracked decoy, native payment or region accounting remains; remove one source while another survives.",
+          "One real player pays for Mirror Images; a hostile awakened Soul user pays for Soul Tether and damages an image. No image hit or image kill may create mastery evidence, XP or loot; ordinary hostile attention redirected to the image may still count through the native owner."
+        ],
+        "invariants": [
+          "No independent family/global budget owner or second native resource pool",
+          "No per-image items, XP, identity, recursive replacements or unrestricted entity creation",
+          "Existing native decoy renderer, attackable collision and source policy remain authoritative"
+        ]
       }
+    ],
+    "implementation_limits": [
+      "Actual native attackable decoys supply fragile body collision; the family adds no damage cancellation, fake inventory/identity, loot or reflection loop.",
+      "Mirror Counter still awaits SC-005 admitted interception/reaction; full natural mastery, autonomous tactics, workload, save/rejoin and rendered/balance acceptance remain pending."
     ]
   }
 }

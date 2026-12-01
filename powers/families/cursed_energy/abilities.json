@@ -238,7 +238,7 @@
       "family": "cursed_energy",
       "name": "Hunter Focused Reinforcement",
       "summary": "Focused Reinforcement — Cursed Energy",
-      "detail": "A finite native reinforcement guard absorbs three eligible incoming interactions and expires. It changes no permanent attributes, native resource pool or progression.",
+      "detail": "For one hundred ticks, the existing native reinforcement guard reduces each eligible incoming hit by up to three damage. Stronger hits, suppression and source expiry remain counters. It changes no permanent attributes, native resource pool or progression.",
       "color": "DARK_RED",
       "cost": "MEDIUM",
       "cooldown_ticks": 170,

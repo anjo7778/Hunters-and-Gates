@@ -43,3 +43,17 @@ At source `d6babb745c93bf1dc5dd0a5ef69ce8a0cbd86599`, all 208 native tests with 
 The same workflow's build job stopped at ownership before running tests: it compared the event's older integration SHA `516617f` to a synthetic merge containing subsequent lead-owned shared API files. This is reported to the lead with the exact rejected paths; workers have not edited the shared workflow or ownership checker. It is not a native gameplay pass.
 
 After preserving the above source-specific evidence, the lane merged the lead's exact tested prerequisite API `eb3bcc82dc226e1ca08dc924ee83a7847f151ec9`. New dependent tests use paid canonical native preparation and real waits. Later implementation requires fresh combined gates.
+
+## Hosted Cursed/Soul checkpoint
+
+Both required jobs in [run 46698625481](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46698625481) pass for worker head `215c6c404148aad02cd7b4dd8966536e0dbe5d71`, synthetic PR merge `d283835c5c0a7b0fd7631382dd9eb1caee09730a`: 178 Python checks, 201 JVM tests, 426 full native and 227 Society-absent native tests. The exact hosted count includes independently integrated lead/Fire tests. The rendered job passes with eleven Cursed/Soul and ten earlier Shrine/cognition production-renderer probes. Actual captures and native mouse-input reactions were inspected; the research record names a hashed original-geometry capture in the [artifact](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46698625481/artifacts/15516901020).
+
+This proves the observed hosted component gates, not physical-keyboard/Epic Fight guard acceptance, final human visual quality, autonomous family tactics, full native save/rejoin, workload or complete-family acceptance. Local source-specific receipts remain separate. Lead ownership fix `e887d40f3043b30474e3b40691b375d420ca19aa` checks the immutable source head; the worker consumes it unchanged.
+
+## Four-family earned mastery checkpoint
+
+The 307-skill working checkpoint passes all 435 full native and 236 Society-absent GameTests, 201 JVM tests, and production/native/client compilation. The full reports and hashes are retained separately from earlier hosted receipts. Shrine, Mind Manipulation, Soul Manipulation and Illusions each earn Beginner through Transcendent via their real native techniques, five stable authored milestones, distinct real targets and actual quiet encounter windows. Each transition survives the native save codec; native level/rank/System and other-family progress remain unchanged. Soul's earned Transcendence does not provision its Authority skill.
+
+The journey fixtures set mana reserves explicitly before each target scenario. They insert no progress/evidence and edit no cooldown or world clock; combinations receive no refill between their actual actions. Embedded transport provisioning calls the existing owner for actually earned skills. This verifies native outcome progression; it does not claim a live-client resource/rejoin playthrough. Shrine's separate first milestone also passes without post-setup mana refill.
+
+New-wave hosted rendered acceptance, autonomous NPC tactics, final workloads, balance and full native save/rejoin remain pending. SC-007's previously observed pre-capture NPC prerequisite race remains open until the lead's tested setup/readiness hook is consumed and its real Cursed reproduction passes; one successful combined run does not resolve it. No full family or new Authority grant is claimed.

@@ -17,5 +17,9 @@
     "restricted": false,
     "default_availability": "shared",
     "rarity": "epic"
-  }
+  },
+  "module_provider": "com.huntersandgates.families.illusions.IllusionModule",
+  "client_module_provider": "com.huntersandgates.families.illusions.client.IllusionClientModule",
+  "game_test_provider": "com.huntersandgates.families.illusions.gametest.IllusionNativeProbe",
+  "client_test_provider": "com.huntersandgates.families.illusions.clienttest.IllusionClientProbe"
 }

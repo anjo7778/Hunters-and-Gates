@@ -3,7 +3,7 @@
   "family": "shrine",
   "status": "in_progress",
   "gaps": [
-    "Family-specific production geometry is authored; actual Minecraft rendered inspection and acceptance remain pending.",
+    "Family-specific production geometry and native client input are observed in hosted captures; final readability and complete visual acceptance remain pending.",
     "Capture actual native player and NPC rendering, aiming, timing, collision and crowded performance before visual acceptance.",
     "No donor JAR, model, texture, animation or audio has been newly imported in this research pass.",
     "Online assets are preserved approved sprites; no unsupported claim of visual superiority or completed rendered comparison is made."
@@ -146,10 +146,16 @@
       "reason": "After the matching mod candidates failed permission admission, authored source-bound geometry expresses the actual finite mechanic rather than substituting a generic recolored projectile.",
       "comparison": {
         "online_vs_mod": "Preserve approved shared sprites and the existing renderer helpers; no reserved donor files are copied.",
-        "visible_improvement": "No completed rendered comparison or visual-quality acceptance is claimed.",
+        "visible_improvement": "Hosted production geometry and native input/outcome probes pass at d283835c5c0a7b0fd7631382dd9eb1caee09730a. Capture probe_shrine_surgical_shrine_surfaces.png is retained in the referenced archive with its image hash. Final readability, native NPC visual workload and comparative quality acceptance remain pending.",
         "technical_suitability": "One leased controller, bounded synchronized logical geometry and no custom player rig or per-node entity army."
       },
-      "rendered_artifacts": []
+      "rendered_artifacts": [
+        {
+          "reference": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46698625481/artifacts/15516901020",
+          "source_commit": "d283835c5c0a7b0fd7631382dd9eb1caee09730a",
+          "sha256": "3279dcbb4a8c1f2983ac118373db626bcfbaa0cf3fca00b8a4dfc61337e48486"
+        }
+      ]
     }
   ],
   "existing_asset_refs": [

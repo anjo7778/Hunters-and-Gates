@@ -35,3 +35,15 @@ On this runtime checkpoint, all 424 full native GameTests pass, including real p
 ## Society-absent follow-up
 
 All 225 native tests pass with optional Society absent for the 300-skill runtime checkpoint above. Both full424 and absent225 reports/hashes are preserved in lane scratch evidence. Exact-source hosted new-wave checks, final rendered input/quality, natural mastery, save/rejoin and workloads remain pending.
+
+## Hosted Cursed/Soul checkpoint
+
+Both required jobs in [run 46698625481](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46698625481) pass for worker head `215c6c404148aad02cd7b4dd8966536e0dbe5d71`, synthetic PR merge `d283835c5c0a7b0fd7631382dd9eb1caee09730a`: 178 Python checks, 201 JVM tests, 426 full native and 227 Society-absent native tests. The exact hosted count includes independently integrated lead/Fire tests. The rendered job passes with eleven Cursed/Soul and ten earlier Shrine/cognition production-renderer probes. Actual captures and native mouse-input reactions were inspected; the research record names a hashed original-geometry capture in the [artifact](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46698625481/artifacts/15516901020).
+
+This proves the observed hosted component gates, not physical-keyboard/Epic Fight guard acceptance, final human visual quality, autonomous family tactics, full native save/rejoin, workload or complete-family acceptance. Local source-specific receipts remain separate. Lead ownership fix `e887d40f3043b30474e3b40691b375d420ca19aa` checks the immutable source head; the worker consumes it unchanged.
+
+## Domain exit and shared follow-up checkpoint
+
+The 307-skill checkpoint passes 435 full native/236 Society-absent/201 JVM tests. A victim leaving Personal Domain now defeats a pending delayed release even while inside the general source range; its spent node is not refunded. Native timing fixtures preserve AI eligibility and real hurt immunity. Focused Reinforcement's description accurately states the shared guard's per-hit damage ceiling and duration, rather than claiming a charge count the native operator does not implement.
+
+SC-006 records the source-audited missing charged-melee useful-outcome attribution; a native failing milestone reproduction remains pending. SC-007 records an actual autonomous Binding Residue cast during the paid preparation window, before the old capture hook; the lead's tested setup/readiness API is pending. No shared fix or new progression observer is implemented by this lane. The full natural Cursed mastery journey remains pending those confirmed native outcomes and final acceptance.

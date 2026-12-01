@@ -105,4 +105,27 @@ public final class CursedEnergyGameTests {
             });
         });
     }
+
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=100)
+    public static void aVictimLeavingTheDomainCannotReceiveItsPendingRelease(GameTestHelper helper) {
+        var fixture=prepare(helper);var enemy=FamilyTestFixture.enemy(helper);
+        enemy.teleportTo(fixture.player.getX(),fixture.player.getY(),fixture.player.getZ()+2.2);
+        cast(fixture,"cursed_energy_cursed_flow");
+        helper.runAfterDelay(8,()->{
+            cast(fixture,"cursed_energy_personal_domain");
+            var domain=expression(helper,fixture,"cursed_energy_personal_domain");
+            helper.runAfterDelay(2,()->{
+                fixture.player.attack(enemy);float health=enemy.getHealth();
+                helper.assertTrue(health<enemy.getMaxHealth()&&domain.nodes()==1,"A real in-boundary contact spends one of the domain's two nodes");
+                enemy.teleportTo(fixture.player.getX(),fixture.player.getY(),fixture.player.getZ()+7);
+                helper.runAfterDelay(35,()->{
+                    try {
+                        helper.assertTrue(domain.confirmedReactions()==0&&domain.nodes()==1&&enemy.getHealth()==health,
+                                "Leaving the five-block domain defeats a pending release even inside the general source range");
+                    } finally { enemy.discard();fixture.close(); }
+                    helper.succeed();
+                });
+            });
+        });
+    }
 }

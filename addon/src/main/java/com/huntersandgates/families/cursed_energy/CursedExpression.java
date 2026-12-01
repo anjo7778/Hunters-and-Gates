@@ -115,6 +115,7 @@ public final class CursedExpression extends LeasedFamilyController {
             if(age<contact.due())continue;
             var entity=execution.level().getEntity(contact.target());
             if(age>contact.until()||!(entity instanceof LivingEntity victim)||!victim.isAlive()) { pending.remove(contact);continue; }
+            if(mode().equals("domain")&&victim.position().distanceToSqr(anchor)>25) { pending.remove(contact);continue; }
             // A timed release never clears or outranks the native melee hurt window.
             // Wait a bounded interval for the existing damage owner to admit a hit.
             if(!contact.binding()&&victim.invulnerableTime>0)continue;

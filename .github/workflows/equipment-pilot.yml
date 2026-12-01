@@ -1,7 +1,7 @@
-name: Native Epic Fight weapon trails
+name: Combined native equipment visual candidate
 on:
   push:
-    branches: [development/visual-trails]
+    branches: [development/visual-gear-integration]
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,14 +18,18 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s visuals -p 'test_equipment_pilot.py' -v
       - run: python visuals/generate_equipment_pilot.py --output dist/pilot/
+      - run: python -m unittest discover -s visuals -p 'test_equipment_glow.py' -v
+      - run: python visuals/generate_equipment_glow.py --output dist/pilot/
       - run: python -m unittest discover -s visuals -p 'test_weapon_glow.py' -v
       - run: python visuals/generate_weapon_glow.py --output dist/pilot/
       - run: python -m unittest discover -s visuals -p 'test_epic_trails.py' -v
       - run: python tools/fetch_addon_dependencies.py
       - run: python visuals/generate_epic_trails.py --output dist/pilot/
+      - run: python -m unittest discover -s visuals -p 'test_equipment_bundle.py' -v
+      - run: python visuals/index_equipment_bundle.py dist/pilot/
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: hg-epic-trails-static
+          name: hg-combined-equipment-static
           path: dist/pilot/
           if-no-files-found: error
           retention-days: 7
@@ -67,6 +71,12 @@ jobs:
           assert all(p[k]==3 for k in ("baseline_renderers","active_renderers","restored_renderers"))
           assert p["selection_restored"] is True and p["fixture_removed"] is True
           assert p["changed_world_pixels"]>=120 and p["restored_world_pixels"]>=p["changed_world_pixels"]*.5
+          assert p["glow_masks"]==6 and p["glow_native_overlays"]>=12
+          assert len(p["glow_native_masks"])==6 and p["glow_base_block_light"]<=7
+          assert p["glow_low_disabled"] is True and p["glow_optout_disabled"] is True
+          assert p["glow_brightened_pixels"]>=30
+          assert p["glow_low_reverted_pixels"]>=p["glow_brightened_pixels"]*.5
+          assert p["glow_removed_reverted_pixels"]>=p["glow_brightened_pixels"]*.5
           assert p["weapon_glow_resources"]==9 and p["weapon_glow_restored_resources"]==9
           assert p["weapon_glow_base_quads"]>=6 and p["weapon_glow_fullbright_quads"]>=6
           assert len(p["weapon_glow_per_sword"])==3 and p["weapon_glow_transform_count"]>=24
@@ -78,9 +88,17 @@ jobs:
           assert set(t["native_skins"])=={"iron","diamond","netherite"}
           assert t["native_render_calls"]>=1 and t["native_edges"]>=2 and t["observed_motion_blocks"]>=.04
           assert t["native_fullbright"] is True and t["native_joint"] in ("Tool_R","Tool_L")
+          assert set(t["combined_attack_packs"])=={
+              "file/HG-Equipment-Pilot.zip","file/HG-Equipment-Glow-Pilot.zip",
+              "file/HG-Weapon-Glow-Pilot.zip","file/HG-EpicFight-Weapon-Trails.zip"}
+          assert p["combined_equipment_resources"]==36 and p["combined_equipment_resources"]+t["loaded_resources"]==42
+          assert p["combined_armor_overlays"]>=12 and len(p["combined_mask_bindings"])==6
+          assert p["combined_equipped_renderers"]==3 and p["combined_optout_restored"] is True
           assert r["screenshots"]["epic_trail_crimson"]["sha256"]==hashlib.sha256((root/"epic_trail_crimson.png").read_bytes()).hexdigest()
           for n in ("equipment_pilot_before","equipment_pilot_active","equipment_pilot_restored",
-                    "weapon_glow_dark_base","weapon_glow_dark_active","weapon_glow_dark_restored"):
+                    "weapon_glow_dark_base","weapon_glow_dark_active","weapon_glow_dark_restored",
+                    "equipment_glow_dark_base","equipment_glow_dark_active","equipment_glow_dark_low",
+                    "equipment_glow_dark_restored","equipment_all_effects_active"):
               assert r["screenshots"][n]["sha256"]==hashlib.sha256((root/(n+".png")).read_bytes()).hexdigest()
           PY
       - name: Collect bounded client diagnostics
@@ -90,7 +108,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: hg-epic-trails-native
+          name: hg-combined-equipment-native
           path: addon/build/client-test-world/client-evidence/
           if-no-files-found: warn
           retention-days: 7

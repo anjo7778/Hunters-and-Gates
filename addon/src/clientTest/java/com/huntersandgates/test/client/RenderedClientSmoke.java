@@ -844,7 +844,7 @@ public final class RenderedClientSmoke {
         action("verify all prior resources restored",cityPacks::verifyRestored);
         action("verify actual renderer environment after resource restoration",()->shaderEnvironment.sample("packs-restored"));
         screenshot("city_packs_restored", -1);
-        if(!shaderEnvironment.usesActiveShaders()&&!VeilLightingProbe.requested()){planEquipmentPilot();planEpicTrails();}
+        if(!shaderEnvironment.usesActiveShaders()&&!VeilLightingProbe.requested())planEquipmentPilot();
         action("verify actual SLS resolver and native fallback",()->nativeSlsIcons=NativeSlsIconSmoke.verify());
         action("open isolated System icon atlas fixture", () -> mc.setScreen(new SystemIconSmokeScreen()));
         waitFor("all original System icon cells rendered",()->mc.screen instanceof SystemIconSmokeScreen screen&&screen.count()==25);
@@ -1270,9 +1270,6 @@ public final class RenderedClientSmoke {
 
     /** Real native entity/renderer fixture; never activates a gate or finalizes a natural spawn. */
     private void planEpicTrails(){
-        action("enable independent native Epic Fight trail pack",epicTrails::enable);
-        waitFor("native Epic Fight skin resource reload",epicTrails::reloadComplete);
-        action("verify three native Epic Fight renderer trail skins",epicTrails::verifyActive);
         serverAction("equip actual native crimson sword on local hunter",epicTrails::equip);
         waitFor("native sword synchronized",epicTrails::equipped);
         action("arm actual Epic Fight attack animation observer",epicTrails::arm);
@@ -1289,10 +1286,17 @@ public final class RenderedClientSmoke {
         waitTicks("let actual attack trail finish naturally",60);
         action("native attack particle stops submitting after completion",()->check(epicTrails.quiet(),"Trail did not expire"));
         action("restore prior Epic Fight mode and camera",epicTrails::finish);
-        serverAction("restore original held equipment",epicTrails::restoreHand);
-        action("disable independent Epic Fight trail pack",epicTrails::disable);
-        waitFor("native Epic Fight item skin opt-out reload",epicTrails::reloadComplete);
+        serverAction("restore original held equipment and fixture position",p->{epicTrails.restoreHand(p);resetPosition(p);});
+        action("restore fixed equipped fixture view after actual native attack",()->{
+            mc.options.setCameraType(CameraType.FIRST_PERSON);mc.options.hideGui=true;
+        });
+        waitFor("equipped fixture viewpoint restored",equipmentPilot::visible);
+        action("disable all three combined effect packs while retaining base art",epicTrails::disable);
+        waitFor("native combined effects opt-out reload",epicTrails::reloadComplete);
         action("verify original native skins and resource selection restored",epicTrails::verifyRestored);
+        action("verify both equipment glow packs restored",equipmentPilot::verifyCombinedRestored);
+        waitFor("combined opt-out stops native armor glow",equipmentPilot::glowAbsent);
+        action("record combined opt-out and restore prior visual quality",equipmentPilot::recordCombinedRestored);
     }
 
     private void planEquipmentPilot(){
@@ -1311,6 +1315,30 @@ public final class RenderedClientSmoke {
         waitFor("all equipped stands rendered with pilot",equipmentPilot::renderedAll);
         action("record actual pilot armor renderers",()->equipmentPilot.recordRendered("active_renderers"));
         screenshot("equipment_pilot_active",-1);
+        serverAction("darken equipped native fixture without changing armor",equipmentPilot::darken);
+        waitFor("night synchronized at equipment fixture",()->mc.level!=null&&mc.level.getDayTime()%24000>=17990);
+        waitTicks("allow native night lighting to settle",40);
+        screenshot("equipment_glow_dark_base",-1);
+        action("enable independent opt-in glow mask pack",equipmentPilot::beginGlow);
+        waitFor("native glow resource reload completed",equipmentPilot::reloadComplete);
+        action("verify six mask hashes and unchanged base layers",equipmentPilot::verifyGlowResources);
+        waitFor("actual native armor glow overlays in low block light",equipmentPilot::glowRendered);
+        action("record six native fullbright armor mask bindings",equipmentPilot::recordGlow);
+        screenshot("equipment_glow_dark_active",-1);
+        action("select Low optional equipment quality",equipmentPilot::setGlowLow);
+        waitFor("Low quality stops native glow",equipmentPilot::glowAbsent);
+        action("record Low quality glow refusal",equipmentPilot::recordGlowLow);
+        screenshot("equipment_glow_dark_low",-1);
+        action("remove glow pack but retain base armor art",equipmentPilot::removeGlow);
+        waitFor("native glow opt-out reload completed",equipmentPilot::reloadComplete);
+        action("verify base pack retained and all glow masks absent",equipmentPilot::verifyGlowRemoved);
+        waitFor("native overlay absent after opt-out at High",equipmentPilot::glowAbsent);
+        action("record opt-out and restore original visual quality",equipmentPilot::recordGlowRemoved);
+        screenshot("equipment_glow_dark_restored",-1);
+        action("require brighter engraved pixels and reversible native glow",()->equipmentPilot.compareGlowFrames(output));
+        serverAction("restore equipment fixture daytime",equipmentPilot::restoreDay);
+        waitFor("equipment fixture daytime synchronized",()->mc.level!=null&&mc.level.getDayTime()%24000<6100);
+        waitTicks("allow native daylight to settle",40);
         serverAction("darken native weapon fixture",equipmentPilot::darkenWeaponFixture);
         waitFor("native weapon fixture night synchronized",()->mc.level!=null&&mc.level.getDayTime()%24000>=17990);
         waitTicks("settle weapon fixture night light",40);
@@ -1327,9 +1355,20 @@ public final class RenderedClientSmoke {
         waitFor("equipped stands rendered after sword opt-out",equipmentPilot::renderedAll);
         screenshot("weapon_glow_dark_restored",-1);
         action("require brighter reversible native weapon pixels",()->equipmentPilot.compareWeaponFrames(output));
+        // Independently tested effects must also work when all three
+        // effect packs share a real native reload with the base art.
+        action("prepare High quality for combined native gear effects",equipmentPilot::prepareCombinedQuality);
+        action("enable combined armor glow, sword glow and Epic Fight trail packs",epicTrails::enableCombined);
+        waitFor("combined equipment resource reload completed",epicTrails::reloadComplete);
+        action("verify combined native equipment sources and baked model layers",equipmentPilot::verifyCombinedResources);
+        action("verify all three native trail renderer skins while both glow packs active",epicTrails::verifyActive);
+        waitFor("combined actual worn fullbright armor and equipped sword renderers",()->equipmentPilot.glowRendered()&&equipmentPilot.renderedAll());
+        action("record simultaneous native equipment rendering",equipmentPilot::recordCombined);
+        screenshot("equipment_all_effects_active",-1);
         serverAction("restore weapon fixture daylight",equipmentPilot::restoreWeaponDay);
         waitFor("weapon fixture daylight synchronized",()->mc.level!=null&&mc.level.getDayTime()%24000<6100);
         waitTicks("settle restored native daylight",40);
+        planEpicTrails();
         action("restore exact prior equipment pack selection",equipmentPilot::disable);
         waitFor("native equipment resource restoration",equipmentPilot::reloadComplete);
         action("verify original equipment textures restored",equipmentPilot::verifyRestored);

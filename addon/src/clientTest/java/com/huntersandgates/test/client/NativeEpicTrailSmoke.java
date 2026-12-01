@@ -62,10 +62,13 @@ public final class NativeEpicTrailSmoke {
         check(renderer!=null&&renderer.trailInfo()!=null,"Missing native Epic Fight sword skin "+m);
         return renderer.trailInfo();
     }
-    void enable(){
+    private List<String> combinedSelection=List.of();
+    void enableCombined(){
         var repo=mc.getResourcePackRepository();repo.reload();
         prior=List.copyOf(repo.getSelectedIds());
-        check(repo.getAvailableIds().contains(ID)&&!prior.contains(ID),"Trail pack absent or preselected");
+        var additions=List.of("file/HG-Weapon-Glow-Pilot.zip","file/HG-Equipment-Glow-Pilot.zip",ID);
+        check(prior.contains("file/HG-Equipment-Pilot.zip")&&repo.getAvailableIds().containsAll(additions)
+                &&additions.stream().noneMatch(prior::contains),"Combined equipment packs unavailable or preselected");
         try(var zip=new ZipFile(mc.gameDirectory.toPath().resolve("resourcepacks").resolve(FILE).toFile())){
             for(String m:COLORS.keySet()){
                 original.put(m,info(m));
@@ -77,7 +80,8 @@ public final class NativeEpicTrailSmoke {
             }
             check(zip.size()==8&&expected.size()==6,"Unexpected trail pack scope");
         }catch(IOException e){throw new IllegalStateException(e);}
-        var selected=new ArrayList<>(prior);selected.add(ID);repo.setSelected(selected);reload=mc.reloadResourcePacks();
+        var selected=new ArrayList<>(prior);selected.addAll(additions);
+        combinedSelection=List.copyOf(selected);repo.setSelected(selected);reload=mc.reloadResourcePacks();
     }
     boolean reloadComplete(){
         if(reload==null||!reload.isDone()||mc.getOverlay()!=null)return false;
@@ -103,6 +107,7 @@ public final class NativeEpicTrailSmoke {
             receipts.put(m,Map.of("texture",b.texturePath().toString(),"lifetime",b.trailLifetime(),
                     "interpolations",b.interpolateCount(),"light",b.blockLight()+"/"+b.skyLight()));
         }
+        check(List.copyOf(mc.getResourcePackRepository().getSelectedIds()).equals(combinedSelection),"Combined pack order changed");
         evidence.put("native_skins",receipts);evidence.put("loaded_resources",expected.size());
     }
     private LocalPlayerPatch patch(){
@@ -153,6 +158,12 @@ public final class NativeEpicTrailSmoke {
     static boolean visibleFrame(){return armed&&frameDraws>0&&frameEdges>=2&&frameMotion>=.04;}
     void recordFrame(){
         check(visibleFrame(),"No actual native animated trail vertex call");
+        check(List.copyOf(mc.getResourcePackRepository().getSelectedIds()).equals(combinedSelection),
+                "Native attack screenshot did not retain all four equipment packs");
+        var active=List.of("file/HG-Equipment-Pilot.zip","file/HG-Weapon-Glow-Pilot.zip",
+                "file/HG-Equipment-Glow-Pilot.zip",ID);
+        check(combinedSelection.containsAll(active),"Missing combined equipment pack in actual trail frame");
+        evidence.put("combined_attack_packs",active);
         evidence.put("native_render_calls",frameDraws);evidence.put("native_edges",frameEdges);
         evidence.put("native_joint",frameJoint);evidence.put("observed_motion_blocks",frameMotion);
         evidence.put("native_fullbright",true);

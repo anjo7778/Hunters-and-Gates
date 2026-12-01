@@ -184,3 +184,66 @@ Idle and natural expiry are checked. These gates are not yet passed.
 Blade alignment to redesigned silhouettes, other attack variants,
 WoM, shaders, physical input and crowded performance remain separate.
 No production renderer, gameplay code, main branch or managed pin changes.
+
+## Verified previous candidate and optional native glow
+
+The ordinary 21-resource equipment pilot at f2d19605 passed its static
+and native jobs in run 46691639511. All previous full integrated visual
+matrix jobs at 38855cc8 also passed (run 46689443949), including both
+active shader round trips and the isolated Veil test. These exact-source
+receipts do not prove the new glow candidate.
+
+The second, separately selectable HG-Equipment-Glow-Pilot.zip contains six
+original 128x64 masks. Each mask emits only the exact corresponding authored
+accent pixels of the already-reviewed armor UV artwork. Iron is cool blue,
+diamond turquoise, netherite crimson. The first ZIP and its 21 resources
+are unchanged. Both ZIPs must be active and own their exact resource paths
+before the adapter renders. If a different pack overrides either surface,
+the glow fails closed. Low quality disables the optional layer; other
+qualities use one additional fullbright cutout pass per native armor piece,
+bounded to 96 overlays per frame. No shader, dynamic point light, item
+component, equipment rarity/element inference, attribute or model mutation
+is introduced. The original layer, trims and glint continue through
+NeoForge's existing pipeline. Custom substituted armor models are excluded.
+
+The native adapter hooks the NeoForge 1.21.1 Model overload after the real
+armor layer draw, using the original layer's own inner/outer model, pose,
+slot visibility and matching depth state. The shader shadow pass is
+excluded. This is a fullbright cosmetic mask, not guaranteed bloom or
+physical lighting. The new fixture requires actual native mask draws in
+low block light, six exact source hashes, brighter world pixels and
+substantial pixel restoration both at Low and after pack opt-out. It
+retains the existing base-art restoration checks. The shader-free native
+test is pending; Epic Fight patched armor, mod-specific model UVs, held
+weapon glow, shader compatibility of this new layer and animation-driven
+sweeps remain separate work. No managed pack, main branch or published
+release is changed.
+
+## Combined equipment pilot candidate
+
+All four individual components have passed their separate gates:
+base equipment f2d19605 (46691639511), armor glow 70ae6650
+(46693926289), sword glow b27c0a66 (46694858419), and native Epic Fight
+trails eda09b63 (46697909815). This branch combines their existing
+source with both branch parents preserved. The production armor
+adapter and original resource generators are unchanged.
+
+The standalone base/armor/weapon reload, rendering, Low quality,
+pixel reversion and opt-out checks remain required. After those tests,
+a single combined resource reload selects the armor and sword glow
+packs plus the native trail pack while retaining base artwork. Require
+36 equipment resources, six trail resources, native baked ordinary and
+fullbright sword layers, matching armor glow callbacks from all six
+masks on the actual three equipped stands, and a new combined image.
+The existing real Epic Fight attack capture now also requires all four
+packs remain selected during native moving edge/vertex observation.
+All three effect packs are removed together, original native skins
+and item model/armor resources are verified restored, the base art
+is restored independently, and the temporary stands are removed.
+
+The independent equipment bundle index requires exactly 42 resources
+in four optional ZIPs with zero overlapping paths. It is not the
+managed nine-pack index or a release. A combined native pass is pending;
+previous separate green receipts do not prove this exact tree. Player
+Epic Fight patched armor, WoM custom weapons, combined active shader
+equipment rendering and human acceptance remain separate.

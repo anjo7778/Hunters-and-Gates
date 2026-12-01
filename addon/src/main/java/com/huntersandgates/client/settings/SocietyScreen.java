@@ -82,7 +82,7 @@ public final class SocietyScreen extends Screen {
         int filterWidth=directory.searchInBody?Math.max(44,Math.min(62,bodyWidth/4)):44;
         int searchX=directory.searchInBody?bodyX+5:left;
         int searchW=directory.searchInBody?bodyWidth-filterWidth-14:Math.max(70,contentWidth/4);
-        var search=new EditBox(font,searchX,filterY,searchW,18,Component.literal("Search society records"));
+        var search=new CivicEditBox(font,searchX,filterY,searchW,18,Component.literal("Search society records"));
         search.setMaxLength(128);search.setHint(Component.literal("Search "+page.label().toLowerCase(java.util.Locale.ROOT)+" records"));
         search.setValue(query);search.setResponder(text->query=text);addRenderableWidget(search);
         var filter=addRenderableWidget(CivicTheme.button(Component.literal("Filter"),ignored->{
@@ -91,7 +91,7 @@ public final class SocietyScreen extends Screen {
         filter.setTooltip(Tooltip.create(Component.literal("Search this page by name or public record. Clear the search field to show all records.")));
         filter.active=!pending&&snapshot!=null&&snapshot.healthy();
         int inputX=directory.searchInBody?left:searchX+searchW+filterWidth+8;
-        input=new EditBox(font,inputX,height-72,left+contentWidth-utilityWidth-4-inputX,20,Component.literal("Amount or selection"));
+        input=new CivicEditBox(font,inputX,height-72,left+contentWidth-utilityWidth-4-inputX,20,Component.literal("Amount or selection"));
         input.setMaxLength(128);input.setHint(Component.literal(page==Page.MARKET?"Amount in gold / action choice":"Action amount or choice (see action tooltip)"));
         input.setValue(value);input.setResponder(text->value=text);addRenderableWidget(input);
         if(page==Page.MARKET){

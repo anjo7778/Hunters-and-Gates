@@ -39,3 +39,12 @@ rig supply Angel/Phoenix/Devil/Dragon mantles. Source URLs, authors, exact archi
 members, raw/derived hashes, license scope and notices are in `manifest.json`.
 `tools/import_family_particles.py` and `tools/import_wing_art.py` reproduce these
 bounded imports. No donor mod JAR or donor gameplay class is distributed.
+
+## Original visual resource-pack handoff
+
+The existing 35 licensed external records, including Wings and family
+particles, remain unchanged. The visual handoff adds 27 separately
+tracked original PNG/JSON records with identical resource-pack source and
+bundled bytes, source-commit provenance and SHA-256. This does not assign
+a new license to original work or relax third-party permissions. The same
+verifier checks the full combined inventory, including the built JAR.

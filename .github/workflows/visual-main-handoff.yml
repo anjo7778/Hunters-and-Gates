@@ -1,0 +1,128 @@
+name: Main-compatible visual asset handoff
+on:
+  push:
+    branches: [development/visual-main-handoff]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Verify original and licensed assets and deterministic sources
+        run: |
+          python tools/verify_asset_library.py
+          python -m unittest discover -s tests -p 'test_assets.py' -v
+          python visuals/build_pack.py --check
+          node visuals/test_preview.cjs
+          node visuals/generate_system_icons.cjs --check
+          python -m unittest discover -s visuals -p 'test_*.py' -v
+      - name: Build both exact nine-pack collections from the unchanged main lock
+        run: |
+          python tools/fetch_addon_dependencies.py --full-pack
+          for out in dist/visual-a dist/visual-b; do
+            mkdir -p "$out"
+            python visuals/build_pack.py --output "$out/HG-Visual-Starter.zip"
+            python visuals/generate_city_packs.py --output "$out"
+            python visuals/generate_dungeon_pack.py --output "$out"
+            python visuals/generate_slr_compat_pack.py --output "$out"
+            python visuals/generate_forgeworks_pack.py --output "$out"
+            python visuals/generate_combat_compat_packs.py --output "$out"
+            python visuals/generate_hunter_society_pack.py --output "$out"
+            python visuals/index_packs.py "$out" --profile full
+          done
+          mkdir -p dist/visual-handoff
+          for file in dist/visual-a/HG-*.zip; do
+            name="$(basename "$file")"
+            cmp "$file" "dist/visual-b/$name"
+            cp "$file" dist/visual-handoff/
+          done
+          cmp dist/visual-a/visual-pack-index.json dist/visual-b/visual-pack-index.json
+          cp dist/visual-a/visual-pack-index.json dist/visual-handoff/
+          python visuals/index_packs.py dist/visual-handoff --profile full
+          cmp dist/visual-a/visual-pack-index.json dist/visual-handoff/visual-pack-index.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: hg-main-asset-handoff-${{ github.sha }}
+          path: dist/visual-handoff/
+          if-no-files-found: error
+          retention-days: 7
+  existing-main-client:
+    uses: ./.github/workflows/client.yml
+  existing-main-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: python -m unittest discover -s tests -v
+      - run: python tools/fetch_addon_dependencies.py --full-pack
+      - working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true build
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess, sys
+          jars=[p for p in Path('addon/build/libs').glob('huntersgates-*.jar')
+                if not p.name.endswith(('-sources.jar','-javadoc.jar'))]
+          if len(jars)!=1: raise SystemExit('Expected one built addon JAR')
+          subprocess.run([sys.executable,'tools/verify_asset_library.py','--jar',str(jars[0])],check=True)
+          PY
+  merge-inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Audit an actual disposable Git merge of the pinned snapshots
+        env:
+          MAIN_SHA: 'e115afbd828bc4453c1608c635f6610a1014b07f'
+          VISUAL_SHA: 'c345b9d5e3c30a6454885e77fcbfd23e4eb6806d'
+        run: |
+          mkdir -p "$RUNNER_TEMP/merge-inventory"
+          git checkout --detach "$MAIN_SHA"
+          git config user.name "Visual integration audit"
+          git config user.email "visual-audit@example.invalid"
+          set +e
+          git merge --no-commit --no-ff "$VISUAL_SHA" > "$RUNNER_TEMP/merge-inventory/merge.log" 2>&1
+          status=$?
+          set -e
+          if [ "$status" -gt 1 ]; then cat "$RUNNER_TEMP/merge-inventory/merge.log"; exit "$status"; fi
+          git diff --name-only --diff-filter=U > "$RUNNER_TEMP/merge-inventory/conflicts.txt"
+          git diff --cached --name-status > "$RUNNER_TEMP/merge-inventory/auto-merged.txt"
+          while IFS= read -r path; do
+            [ -n "$path" ] || continue
+            case "$path" in
+              /*|*../*) exit 1;;
+            esac
+            if [ -f "$path" ]; then
+              mkdir -p "$RUNNER_TEMP/merge-inventory/conflicted/$(dirname "$path")"
+              cp "$path" "$RUNNER_TEMP/merge-inventory/conflicted/$path"
+            fi
+          done < "$RUNNER_TEMP/merge-inventory/conflicts.txt"
+          cat "$RUNNER_TEMP/merge-inventory/merge.log"
+          echo "Conflict count: $(wc -l < "$RUNNER_TEMP/merge-inventory/conflicts.txt")"
+          git merge --abort
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: visual-main-merge-inventory-${{ github.sha }}
+          path: ${{ runner.temp }}/merge-inventory/
+          if-no-files-found: error
+          retention-days: 7

@@ -97,3 +97,20 @@ Full Earth acceptance remains **pending**: other moves, Worldbearing Foundation,
 six-stage native mastery, refined sound/assets, natural resource balance,
 crowded workloads and fusion. ELEM-002 and ELEM-003 remain lead-owned pending
 shared APIs. This wave adds no Authority route, progression owner or release pin.
+
+## Review correction — preserve surviving activation offsets
+
+Source `10c282b91f63d7898c2cbb55f240f099acff2b87` corrects the lead's sequencing finding:
+each logical stone cell retains its original ordinal. Both server activation and
+published renderer phase use that immutable offset after a silhouette is removed.
+A removed early cell can no longer advance a later cell's warning or damage.
+
+Two additional native regressions remove an early or middle wide silhouette
+outside the narrow center route while preserving the later connected cells.
+They require the original third cell to retain phase -4 and unchanged hostile HP
+at age 20, reach phase 0 only at its authored age 24, and still cause a real
+admitted native hit at age 30. Both regressions pass in the full 415-test native
+suite and the 216-test absent-Society suite, using the same commands above.
+No mastery follow-up, Wind content, shared code or asset change is included.
+Refreshed hosted build/rendered checks for the submitted correction remain
+pending; the previous hosted/rendered receipts above retain their original scope.

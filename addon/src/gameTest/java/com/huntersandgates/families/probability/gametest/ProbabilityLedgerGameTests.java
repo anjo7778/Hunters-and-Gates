@@ -101,4 +101,41 @@ public final class ProbabilityLedgerGameTests {
             PowerCombat.clear(fixture.player); targets.forEach(net.minecraft.world.entity.Entity::discard); helper.succeed();
         }});
     }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=55)
+    public static void unluckyOpeningCueRequiresTheActualOwnedNativeEffectAndKeepsSharedCleanup(GameTestHelper helper) {
+        var fixture=prepare(helper); var target=FamilyTestFixture.enemy(helper);
+        HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId("probability_unlucky_opening").name());
+        helper.runAfterDelay(3,()-> { try(fixture) {
+            var effects=helper.getLevel().getEntitiesOfClass(com.huntersandgates.entity.PowerEffectEntity.class,
+                    fixture.player.getBoundingBox().inflate(20),effect -> effect.ownedBy(fixture.player)
+                            && effect.sourceAbility().equals("probability_unlucky_opening"));
+            helper.assertTrue(target.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS) && effects.size()==1,
+                    "A real native weakness admission creates one actual source-attributed production cue");
+            PowerCombat.clear(fixture.player);
+            helper.assertTrue(!target.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS)
+                    && effects.getFirst().isRemoved(),"Shared source cleanup owns both the debuff and its presentation");
+            target.discard(); helper.succeed();
+        }});
+    }
+    private static final class WeaknessVetoHusk extends net.minecraft.world.entity.monster.Husk {
+        WeaknessVetoHusk(net.minecraft.server.level.ServerLevel level) { super(net.minecraft.world.entity.EntityType.HUSK,level); }
+        @Override public boolean canBeAffected(net.minecraft.world.effect.MobEffectInstance effect) {
+            return !effect.getEffect().equals(net.minecraft.world.effect.MobEffects.WEAKNESS) && super.canBeAffected(effect);
+        }
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=55)
+    public static void nativeDebuffVetoCannotCreateAPaidOrFakeSuccessfulCue(GameTestHelper helper) {
+        var fixture=prepare(helper); var target=new WeaknessVetoHusk(helper.getLevel());
+        target.setNoAi(true); target.setNoGravity(true); target.setPos(fixture.player.position().add(0,0,6)); helper.getLevel().addFreshEntity(target);
+        double mana=HunterMana.current(fixture.player);
+        HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId("probability_unlucky_opening").name());
+        helper.runAfterDelay(3,()-> { try(fixture) {
+            helper.assertTrue(!target.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS) && HunterMana.current(fixture.player)==mana
+                    && !AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates","probability_unlucky_opening")
+                    && helper.getLevel().getEntitiesOfClass(com.huntersandgates.entity.PowerEffectEntity.class,fixture.player.getBoundingBox().inflate(20),
+                        effect -> effect.ownedBy(fixture.player) && effect.sourceAbility().equals("probability_unlucky_opening")).isEmpty(),
+                    "A native-vetoed status produces no payment, cooldown, status mutation or fabricated success visual");
+            target.discard(); helper.succeed();
+        }});
+    }
 }

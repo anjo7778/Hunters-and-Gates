@@ -57,3 +57,7 @@ fusion, balance or performance acceptance. Keep unverified content explicit.
 Record source SHA, commands, native outcomes, rendered artifact links, counters,
 cleanup/save checks and remaining shared-interface requests here. Do not commit
 runtime worlds, private logs, credentials or third-party mod JARs.
+
+## Native status presentation follow-up
+
+The first current client run at e51b5c6 failed on the legacy Unlucky Opening debuff visual after 3010 checks and 358 captures; Gradle exit 0 did not establish acceptance. A presentation-only observer now emits a bounded, canonical source cue only after observing the exact native weakness instance admitted under a current lease. It owns no status, payment or progression. Native veto denies status/payment/cue; shared cancellation clears effect and cue. The follow-up passes 426 full-pack native cases. Current rendered retry and absent-Society acceptance for this source remain pending.

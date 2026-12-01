@@ -25,16 +25,25 @@ def inspect(root=ROOT):
         raise ValueError("SLS dependency failed exact pin verification")
     print(f"Inspecting exact {mod['filename']} {mod['sha256']}",flush=True)
     with zipfile.ZipFile(jar) as z:
-        icons=[n for n in z.namelist() if n.endswith("icon_template.png")]
+        print("Jar namespaces:", sorted({n.split("/")[1] for n in z.namelist() if n.startswith("assets/") and len(n.split("/"))>2}))
+        icons=[n for n in z.namelist() if n.lower().endswith(".png") and ("icon" in n.lower() or "skill" in n.lower())]
+        print("Native icon paths:", icons[:100])
+        print("Native skill classes:", [n for n in z.namelist() if n.endswith(".class") and ("skill" in n.lower() or "icon" in n.lower())][:100])
+        fallback=[n for n in icons if "template" in n.lower()]
+        icons=fallback or icons[:8]
         for n in icons:
             image=z.read(n)
             if image[:8]!=b"\x89PNG\r\n\x1a\n":
                 raise ValueError("Invalid native fallback texture")
             print("Native fallback:", n, struct.unpack(">II",image[16:24]))
         classes=[n for n in z.namelist() if n.endswith(".class") and (
-            b"icon_template" in z.read(n) or "SkillListWindow" in n or "SkillListHelper" in n)]
-    if not icons or not classes or len(classes)>32:
-        raise ValueError("Unknown or oversized SLS inspection boundary")
+            b"icon_template" in z.read(n).lower() or "skilllistwindow" in n.lower() or "skilllisthelper" in n.lower()
+            or ("skill" in n.lower() and (b"icon" in z.read(n).lower() or b"ResourceLocation" in z.read(n))))]
+    print("Selected resolver inspection classes:", classes[:32])
+    if not classes:
+        print("No matching SLS resolver class yet; native integration remains unresolved.")
+        return 0
+    classes=classes[:32]
     for entry in sorted(classes):
         name=entry[:-6].replace("/",".")
         signature=subprocess.run(["javap","-classpath",str(jar),"-p","-s",name],

@@ -47,3 +47,9 @@ own their backdrop explicitly and bypass that second blur. The strict
 The pinned SLS dependency inspection runs before the disposable client;
 no donor code is executed or copied by that inspection. Latest build and
 client evidence are still required; actual native SLS artwork remains pending.
+
+The first exact-JAR inspection reached the verified pinned dependency but its
+initial filename filter matched no fallback. The read-only diagnostic now
+reports bounded actual asset/class paths and candidates. An absent resolver
+is not claimed as successful integration, and it no longer blocks unrelated
+render checks. Exact dependency integrity errors remain fatal.

@@ -15,7 +15,8 @@ A published addon tag does not itself change the installed pack pin.
 - Keep SLR's System/status window and one authoritative progression model.
 - Use Epic Fight and native Weapons of Miracles combat; add compatible ParCool /
   Epic ParCool traversal after testing the exact versions together.
-- Reuse existing animations. No custom player combat animation pipeline.
+- Reuse existing/native-compatible animations, including visible active-cast
+  movement. No custom player combat animation pipeline.
 - This is independent from the SAO gameplay project. No SAO wheel, floor system,
   stance framework or separate mastery tree is part of this initial scope.
 - The approved shared appearance work is the standalone 8K skin/custom-body
@@ -195,9 +196,22 @@ Spatial Manipulation into advanced control of distance and portals. These are
 design targets, not implemented abilities. Define each family's final kit,
 including any optional automation controls, resource reserves, target filtering,
 summon limits and suppression compatibility, in the Power Design Catalogue.
-Preserve normal locomotion and native combat animations; reuse compatible
-animations, animate summons procedurally and add licensed entity art/effects
-only where necessary. No unnecessary custom player casting/locomotion animations.
+Preserve normal locomotion and native combat animations. Active power use must
+include appropriate visible player/NPC casting movement, using compatible
+existing/native animations or permission-cleared source-mod casting clips.
+Particles, beams and animated summons alone do not satisfy this requirement.
+Similar techniques may share a fitting clip; new clips fill documented gaps
+through the existing animation system without a separate player pipeline.
+
+Match charge/hold/release/recovery motion to the accepted ability lifecycle
+where applicable. Instant abilities may use brief gestures without added
+windup; passives and reactive actions need no artificial casting sequence.
+Preserve aim, native combat and locomotion unless the technique explicitly
+requires a restriction. Verify third-person caster movement, supported
+first-person hand/arm presentation, applicable NPC rigs, interruption and
+return to normal motion. Missing shared playback hooks remain lead-owned
+requests and caster animation stays pending until verified. See the
+[all-six casting-motion contract](POWER_PARALLEL_HANDOFF.md#player-and-npc-casting-motion--required-in-all-six-lanes).
 
 ### Settings and integration
 
@@ -213,8 +227,10 @@ singleplayer-first scope. Planned catalog rows are visible but inactive.
 
 Keep the existing parallel work split: main gameplay development owns shared
 engine contracts, progression, policy/settings and NPC integration; Codex power
-work owns individual family designs/abilities, models and entity animations;
-resource-pack work owns visual assets, glow/particle/beam presets and color
+work owns individual family designs/abilities, models, entity animations and
+per-technique caster-animation selection/mapping/timing; shared player-animation
+playback, synchronization and blending hooks belong to the power integration lead.
+Resource-pack work owns visual assets, glow/particle/beam presets and color
 customization. Validate Sans as a reference family before scaling the new
 contracts to every enabled family. Keep the existing asset-license, native
 GameTest, rendered-client and release promotion gates. No catalogue-only entry

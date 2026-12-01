@@ -16,7 +16,9 @@ public final class FamilyModuleRegistry {
             com.huntersandgates.progression.MasteryEvidence.Kind.CHAIN,com.huntersandgates.progression.MasteryEvidence.Kind.DOMAIN,
             com.huntersandgates.progression.MasteryEvidence.Kind.SUMMON_ASSIST,com.huntersandgates.progression.MasteryEvidence.Kind.CONTROL,
             com.huntersandgates.progression.MasteryEvidence.Kind.TRANSFORMATION);
-    public record Entry(String family,String key,FamilyModule.Handler handler){}
+    public record Entry(String family,String key,FamilyModule.Handler handler,Set<StatusRule> statusRules){
+        public Entry{statusRules=StatusRule.reviewed(statusRules,handler.limits().durationTicks());}
+    }
     @FunctionalInterface public interface ControllerRegistration {
         DeferredHolder<EntityType<?>,?> register(String family,String local,EntityType.EntityFactory<?> factory,float width,float height);
     }
@@ -35,7 +37,7 @@ public final class FamilyModuleRegistry {
                     if(!DAMAGE_KINDS.contains(handler.damageKind())||handler.parameters()==null||handler.parameters().size()>32||handler.parameters().contains("handler")
                             ||handler.controls()==null||!CONTROLS.containsAll(handler.controls()))throw new IllegalArgumentException("Invalid reviewed extension parameter/control contract");
                     String key=family+":"+localId;
-                    if(handlers.putIfAbsent(key,new Entry(family,key,handler))!=null)throw new IllegalArgumentException("Duplicate family handler: "+key);
+                    if(handlers.putIfAbsent(key,new Entry(family,key,handler,handler.statusRules()))!=null)throw new IllegalArgumentException("Duplicate family handler: "+key);
                 }
                 @SuppressWarnings("unchecked") @Override public <T extends LeasedFamilyController> DeferredHolder<EntityType<?>,EntityType<T>> controller(
                         String local,EntityType.EntityFactory<T> factory,float width,float height){

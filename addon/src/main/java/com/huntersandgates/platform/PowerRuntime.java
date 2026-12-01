@@ -32,8 +32,17 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 /** Shared world operations with bounded lifetimes, native damage/target rules and explicit cleanup. */
 public final class PowerRuntime {
     private static final Map<LivingEntity,List<Active>> ACTIVE=new WeakHashMap<>();
-    private record OwnedStatus(PowerEngine.StepLease lease,DebuffLease effect,long until) {}
-    private static final Map<LivingEntity,List<OwnedStatus>> STATUSES=new WeakHashMap<>();
+    public enum StatusRelease { NONE,RELEASED,PENDING }
+    private static final int MAX_STATUSES=512,MAX_STATUSES_PER_ACTOR=32,STATUS_RETRY_TICKS=10,MAX_STATUS_RESTORE_ADDS=8;
+    private static final class OwnedStatus {
+        final PowerEngine.StepLease lease;final DebuffLease effect;final MobEffectInstance admitted;final long until;
+        boolean granting=true,retired,removed;long retryAt;
+        OwnedStatus(PowerEngine.StepLease lease,DebuffLease effect,long until){
+            this.lease=lease;this.effect=effect;this.admitted=copyEffect(effect.owned);this.until=until;effect.tracked=true;effect.granting=true;
+        }
+    }
+    // Retain bounded pending settlement even after the source leaves the level.
+    private static final Map<LivingEntity,List<OwnedStatus>> STATUSES=new IdentityHashMap<>();
     private static final ThreadLocal<Boolean> REFLECTING=ThreadLocal.withInitial(()->false);
     private static final String SUMMON_SESSION=UUID.randomUUID().toString();
     private static final class Active {
@@ -50,11 +59,14 @@ public final class PowerRuntime {
     private static final class DebuffLease {
         final LivingEntity target;
         final MobEffectInstance owned;
+        MobEffectInstance carrier;
         MobEffectInstance external;
         Entity externalSource;
-        int externalAt;
-        boolean restoring;
-        DebuffLease(LivingEntity target,MobEffectInstance owned){this.target=target;this.owned=owned;}
+        int externalAt,externalRevision,restoreCursor=-1;
+        boolean restoring,tracked,granting,cleaning,awaitingRestore;
+        boolean grantObserved,contributed=true;
+        MobEffectInstance restoration;
+        DebuffLease(LivingEntity target,MobEffectInstance owned){this.target=target;this.owned=owned;this.carrier=owned;}
     }
     private PowerRuntime() {}
     /** Mark only a new, unadmitted temporary body with this runtime's cleanup session. */
@@ -70,10 +82,12 @@ public final class PowerRuntime {
     public static int activeCount(LivingEntity actor){return ACTIVE.getOrDefault(actor,List.of()).size();}
     /** NPC-applied statuses keep ownership so lowering a stage cannot leave an orphaned high-stage effect. */
     public static boolean applyStatus(LivingEntity actor,LivingEntity target,MobEffectInstance effect,PowerEngine.StepLease lease){
-        if(lease==null||!lease.valid(actor)||target==null||target.level()!=actor.level())return false;
+        if(actor==null||effect==null||lease==null||!lease.valid(actor)||target==null||target.level()!=actor.level())return false;
         var spec=lease.step();
+        boolean extension=spec.type()==PowerCatalog.Operator.EXTENSION;
+        if(extension&&!com.huntersandgates.platform.extensions.FamilyModules.permitsStatus(actor,target,effect,lease))return false;
         boolean ownedDomain=spec.type()==PowerCatalog.Operator.DOMAIN&&spec.text("mode","").equals("ash");
-        if(!(actor instanceof net.solocraft.entity.HunterEntity)&&!ownedDomain)return target.addEffect(effect,actor);
+        if(!(actor instanceof net.solocraft.entity.HunterEntity)&&!ownedDomain&&!extension)return target.addEffect(effect,actor);
         String effectId=BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect().value()).toString();
         boolean explicit=effectId.equals(spec.text("effect",""))&&effect.getAmplifier()<=spec.integer("amplifier",0);
         boolean marker=spec.type()==PowerCatalog.Operator.CONTROL&&Set.of("sense","mark").contains(spec.text("mode",""))
@@ -81,11 +95,63 @@ public final class PowerRuntime {
         boolean buff=(spec.type()==PowerCatalog.Operator.BUFF||spec.type()==PowerCatalog.Operator.TRANSFORMATION)&&actor==target
                 &&(spec.integer("slow_falling",0)>0&&effect.getEffect().equals(net.minecraft.world.effect.MobEffects.SLOW_FALLING)&&effect.getAmplifier()==0
                 ||spec.integer("resistance",0)>0&&effect.getEffect().equals(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE)&&effect.getAmplifier()<spec.integer("resistance",0));
-        if((!explicit&&!marker&&!buff)||effect.getDuration()<1||effect.getDuration()>spec.integer("duration_ticks",160))return false;
-        if(target.hasEffect(effect.getEffect())||STATUSES.values().stream().mapToInt(List::size).sum()>=512)return false;
-        if(!target.addEffect(effect,actor)||target.getEffect(effect.getEffect())!=effect)return false;
-        STATUSES.computeIfAbsent(actor,key->new ArrayList<>()).add(new OwnedStatus(lease,new DebuffLease(target,effect),
-                actor.level().getGameTime()+Math.min(1200,Math.max(1,effect.getDuration()))));
+        if((!extension&&!explicit&&!marker&&!buff)||effect.getDuration()<1||effect.getDuration()>spec.integer("duration_ticks",160))return false;
+        if(target.hasEffect(effect.getEffect())||STATUSES.values().stream().mapToInt(List::size).sum()>=MAX_STATUSES
+                ||STATUSES.getOrDefault(actor,List.of()).size()>=MAX_STATUSES_PER_ACTOR
+                ||STATUSES.values().stream().flatMap(List::stream).anyMatch(s->!s.removed&&s.effect.target==target&&s.effect.owned.getEffect().equals(effect.getEffect())))return false;
+        var status=new OwnedStatus(lease,new DebuffLease(target,effect),actor.level().getGameTime()+Math.min(1200,effect.getDuration()));
+        // Native add callbacks can cancel this source or add a foreign effect.
+        // Reserve ownership first; the outer add must never resurrect retirement.
+        STATUSES.computeIfAbsent(actor,key->new ArrayList<>()).add(status);
+        boolean completed=false;
+        try{target.addEffect(effect,actor);completed=true;}
+        finally{
+            var current=target.getEffect(effect.getEffect());
+            var foreign=ageEffect(status.effect.external,Math.max(0,target.tickCount-status.effect.externalAt));
+            // Native update can install a hidden contribution yet return false.
+            // Its Added event identifies the actual carrier selected after Applicable.
+            status.effect.contributed=status.effect.grantObserved&&current==status.effect.carrier
+                    &&(foreign==null||!current.save().equals(foreign.save()));
+            status.granting=false;status.effect.granting=false;
+            if(!completed||status.retired||!statusLive(actor,status))settleStatus(actor,status);
+        }
+        // A retired grant can still physically exist when native removal vetoes
+        // settlement. Report that real effect so its native cast is not made free.
+        return !status.removed&&status.effect.contributed&&target.getEffect(effect.getEffect())==status.effect.carrier;
+    }
+    /** Cleanup remains legal after lease revocation; object identity selects only this source. */
+    public static StatusRelease releaseStatuses(LivingEntity actor,PowerEngine.StepLease lease){
+        if(actor==null||lease==null||!(actor.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return StatusRelease.NONE;
+        return retireStatuses(actor,lease);
+    }
+    private static StatusRelease retireStatuses(LivingEntity actor,PowerEngine.StepLease exact){
+        boolean found=false,pending=false;
+        for(var status:List.copyOf(STATUSES.getOrDefault(actor,List.of())))if(exact==null||status.lease==exact){
+            found=true;if(!settleStatus(actor,status))pending=true;
+        }
+        return !found?StatusRelease.NONE:pending?StatusRelease.PENDING:StatusRelease.RELEASED;
+    }
+    private static boolean statusLive(LivingEntity actor,OwnedStatus status){
+        var target=status.effect.target;
+        if(status.retired||actor.isRemoved()||!actor.isAlive()||target.isRemoved()||!target.isAlive()||target.level()!=actor.level()
+                ||actor.level().getGameTime()>=status.until||!status.lease.valid(actor)||PowerOperations.suppressed(actor)
+                ||!status.effect.contributed||target.getEffect(status.effect.owned.getEffect())!=status.effect.carrier)return false;
+        if(status.lease.step().type()==PowerCatalog.Operator.EXTENSION)
+            return com.huntersandgates.platform.extensions.FamilyModules.permitsStatus(actor,target,status.admitted,status.lease);
+        return status.lease.step().type()!=PowerCatalog.Operator.DOMAIN||target.distanceToSqr(actor)<=Math.pow(status.lease.step().number("radius",5),2);
+    }
+    private static boolean settleStatus(LivingEntity actor,OwnedStatus status){
+        if(status.removed)return true;
+        boolean firstRetirement=!status.retired;
+        status.retired=true;
+        if(status.granting||status.effect.cleaning)return false;
+        long now=actor.level().getGameTime();
+        if(!firstRetirement&&now<status.retryAt)return false;
+        status.retryAt=now+STATUS_RETRY_TICKS;
+        if(!cleanupDebuff(status.effect))return false;
+        status.removed=true;
+        var statuses=STATUSES.get(actor);
+        if(statuses!=null){statuses.remove(status);if(statuses.isEmpty())STATUSES.remove(actor);}
         return true;
     }
     public static List<String> activeTechniques(LivingEntity actor,PowerCatalog.Operator... types){
@@ -351,7 +417,7 @@ public final class PowerRuntime {
         }
     }
     @SubscribeEvent public static void experience(net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent event){if(event.getEntity().getPersistentData().getBoolean("huntersgates_temporary_summon"))event.setDroppedExperience(0);}
-    public static void clear(LivingEntity actor){var states=ACTIVE.remove(actor);if(states!=null)states.forEach(state->cleanup(actor,state));var statuses=STATUSES.remove(actor);if(statuses!=null)statuses.forEach(status->cleanupDebuff(status.effect));PowerOperations.clear(actor);}
+    public static void clear(LivingEntity actor){var states=ACTIVE.remove(actor);if(states!=null)states.forEach(state->cleanup(actor,state));retireStatuses(actor,null);PowerOperations.clear(actor);}
     public static void refreshNpcPolicy(MinecraftServer server){
         for(var entry:List.copyOf(ACTIVE.entrySet())){
             var actor=entry.getKey();var states=entry.getValue();
@@ -367,11 +433,7 @@ public final class PowerRuntime {
     }
     private static void cleanup(LivingEntity actor,Active state){
         PowerOperations.releaseControls(actor,state.lease);
-        var statuses=STATUSES.get(actor);
-        if(statuses!=null){
-            statuses.removeIf(status->{if(status.lease!=state.lease)return false;cleanupDebuff(status.effect);return true;});
-            if(statuses.isEmpty())STATUSES.remove(actor,statuses);
-        }
+        retireStatuses(actor,state.lease);
         ResourceLocation id=ResourceLocation.fromNamespaceAndPath("huntersgates",state.id);
         for(var attribute:List.of(Attributes.MOVEMENT_SPEED,Attributes.ATTACK_DAMAGE,Attributes.SCALE,Attributes.ARMOR,Attributes.ATTACK_SPEED,Attributes.KNOCKBACK_RESISTANCE))if(actor.getAttribute(attribute)!=null)actor.getAttribute(attribute).removeModifier(id);
         if(state.effect!=null)state.effect.discard();
@@ -381,33 +443,42 @@ public final class PowerRuntime {
 
     /** Vanilla merges into the existing object. Preserve other sources without retaining our hidden contribution. */
     @SubscribeEvent public static void effectAdded(MobEffectEvent.Added event){
-        if(event.getEntity().level().isClientSide||event.getOldEffectInstance()==null)return;
+        if(event.getEntity().level().isClientSide)return;
         for(var states:ACTIVE.values())for(var state:states)for(var lease:state.debuffs){
             observeEffectAdded(lease,event);
         }
-        for(var statuses:STATUSES.values())for(var status:statuses)observeEffectAdded(status.effect,event);
+        for(var statuses:List.copyOf(STATUSES.values()))for(var status:List.copyOf(statuses))observeEffectAdded(status.effect,event);
     }
     private static void observeEffectAdded(DebuffLease lease,MobEffectEvent.Added event){
-            if(lease.restoring||lease.target!=event.getEntity()||lease.owned!=event.getOldEffectInstance())return;
+            var incomingEffect=event.getEffectInstance();
+            if(lease.target!=event.getEntity()||incomingEffect==lease.restoration
+                    ||!incomingEffect.getEffect().equals(lease.owned.getEffect()))return;
+            if(incomingEffect==lease.owned){
+                if(lease.tracked&&lease.granting){
+                    var old=event.getOldEffectInstance();
+                    lease.carrier=old==null?lease.owned:old;lease.grantObserved=true;
+                    // Applicable precedes native carrier selection. Its foreign
+                    // insertion is still entirely foreign at this boundary.
+                    if(old!=null){lease.external=copyEffect(old);lease.externalAt=lease.target.tickCount;lease.externalRevision++;lease.restoreCursor=-1;}
+                }
+                return;
+            }
+            if(lease.tracked){
+                if(!lease.granting&&!lease.cleaning&&!lease.awaitingRestore&&lease.carrier!=event.getOldEffectInstance())return;
+            }else if(lease.restoring||lease.owned!=event.getOldEffectInstance())return;
             int elapsed=Math.max(0,lease.target.tickCount-lease.externalAt);
             lease.external=ageEffect(lease.external,elapsed);
             MobEffectInstance incoming=copyEffect(event.getEffectInstance());
             if(lease.external==null)lease.external=incoming;else lease.external.update(incoming);
             lease.externalAt=lease.target.tickCount;
             lease.externalSource=event.getEffectSource();
+            lease.externalRevision++;lease.restoreCursor=-1;
     }
     private static void refreshStatuses(MinecraftServer server){
-        for(var entry:List.copyOf(STATUSES.entrySet())){
-            var actor=entry.getKey();var statuses=entry.getValue();
+        for(var actor:List.copyOf(STATUSES.keySet())){
+            var statuses=STATUSES.get(actor);if(statuses==null)continue;
             if(server!=null&&actor.getServer()!=server)continue;
-            statuses.removeIf(status->{
-                boolean inside=status.lease.step().type()!=PowerCatalog.Operator.DOMAIN
-                        ||status.effect.target.distanceToSqr(actor)<=Math.pow(status.lease.step().number("radius",5),2);
-                if(inside&&status.lease.valid(actor)&&actor.level().getGameTime()<status.until
-                        &&status.effect.target.getEffect(status.effect.owned.getEffect())==status.effect.owned)return false;
-                cleanupDebuff(status.effect);return true;
-            });
-            if(statuses.isEmpty())STATUSES.remove(actor,statuses);
+            for(var status:List.copyOf(statuses))if(!status.granting&&(status.retired||!statusLive(actor,status)))settleStatus(actor,status);
         }
     }
 
@@ -434,13 +505,70 @@ public final class PowerRuntime {
         if(hidden==null)aged.remove("hidden_effect");else aged.put("hidden_effect",hidden);
         return aged;
     }
-    private static void cleanupDebuff(DebuffLease lease){
-        if(lease.target.getEffect(lease.owned.getEffect())!=lease.owned)return;
-        lease.restoring=true;
+    private static boolean cleanupDebuff(DebuffLease lease){
+        if(lease.cleaning)return false;
+        var current=lease.target.getEffect(lease.owned.getEffect());
+        if(!lease.awaitingRestore&&(!lease.contributed||current!=lease.carrier))return true;
+        lease.cleaning=true;lease.restoring=true;
         try{
+            if(!lease.awaitingRestore&&current==lease.carrier){
+                if(!lease.target.removeEffect(lease.owned.getEffect()))return lease.target.getEffect(lease.owned.getEffect())!=lease.carrier;
+                lease.contributed=false;lease.awaitingRestore=true;lease.restoreCursor=-1;
+            }
+            // An unrelated replacement never authorizes removing it. While our
+            // foreign-only restoration is pending, merge through native add and
+            // keep the receipt if a veto still blocks an older contribution.
+            current=lease.target.getEffect(lease.owned.getEffect());
             var external=ageEffect(lease.external,Math.max(0,lease.target.tickCount-lease.externalAt));
-            if(lease.target.removeEffect(lease.owned.getEffect())&&external!=null)lease.target.addEffect(external,lease.externalSource);
-        }finally{lease.restoring=false;}
+            if(external==null){lease.awaitingRestore=false;return true;}
+            if(containsContribution(current,external)){lease.awaitingRestore=false;return true;}
+            if(current==null){
+                restoreEffect(lease,external); // An empty native slot accepts the full saved hidden chain.
+            }else{
+                // Native update ignores incoming hidden chains. Replay the saved
+                // foreign-only layers weak-to-strong with a bounded native budget.
+                var layers=effectLayers(external);
+                int cursor=lease.restoreCursor<0||lease.restoreCursor>=layers.size()?layers.size()-1:lease.restoreCursor;
+                int revision=lease.externalRevision;
+                for(int adds=0;cursor>=0&&adds<MAX_STATUS_RESTORE_ADDS;adds++,cursor--){
+                    restoreEffect(lease,layers.get(cursor));
+                    if(revision!=lease.externalRevision){lease.restoreCursor=-1;break;}
+                    lease.restoreCursor=cursor-1;
+                }
+            }
+            var latest=ageEffect(lease.external,Math.max(0,lease.target.tickCount-lease.externalAt));
+            boolean settled=latest==null||containsContribution(lease.target.getEffect(lease.owned.getEffect()),latest);
+            if(settled)lease.awaitingRestore=false;
+            return settled;
+        }finally{lease.restoring=false;lease.cleaning=false;}
     }
-    @SubscribeEvent public static void stopped(ServerStoppedEvent event){ACTIVE.forEach((actor,states)->states.forEach(state->cleanup(actor,state)));ACTIVE.clear();STATUSES.values().forEach(statuses->statuses.forEach(status->cleanupDebuff(status.effect)));STATUSES.clear();}
+    private static void restoreEffect(DebuffLease lease,MobEffectInstance effect){
+        lease.restoration=effect;
+        try{lease.target.addEffect(effect,lease.externalSource);}
+        finally{lease.restoration=null;}
+    }
+    private static List<MobEffectInstance> effectLayers(MobEffectInstance effect){
+        List<MobEffectInstance> layers=new ArrayList<>();
+        CompoundTag saved=(CompoundTag)effect.save();var id=saved.get("id");
+        while(true){
+            if(layers.size()>=256)throw new IllegalArgumentException("Effect stack exceeds native amplifier bounds");
+            var node=saved.copy();node.remove("hidden_effect");if(id!=null)node.put("id",id.copy());
+            var layer=MobEffectInstance.load(node);if(layer==null)throw new IllegalArgumentException("Invalid native effect layer");layers.add(layer);
+            if(!saved.contains("hidden_effect",Tag.TAG_COMPOUND))return layers;
+            saved=saved.getCompound("hidden_effect");
+        }
+    }
+    private static boolean containsContribution(MobEffectInstance current,MobEffectInstance expected){
+        if(current==null)return false;
+        var merged=copyEffect(current);var layers=effectLayers(expected);
+        for(int index=layers.size()-1;index>=0;index--)merged.update(layers.get(index));
+        return merged.save().equals(current.save());
+    }
+    @SubscribeEvent public static void stopped(ServerStoppedEvent event){
+        for(var entry:List.copyOf(ACTIVE.entrySet()))for(var state:List.copyOf(entry.getValue()))cleanup(entry.getKey(),state);
+        ACTIVE.clear();
+        for(var actor:List.copyOf(STATUSES.keySet()))retireStatuses(actor,null);
+        // A native veto cannot be force-removed or made durable by this transient owner.
+        STATUSES.clear();
+    }
 }

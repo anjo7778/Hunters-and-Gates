@@ -162,6 +162,11 @@ public final class RenderedClientSmoke {
     private double galleryMana;
     private double galleryBaseScale=1;
     private UUID galleryOpponent;
+    private volatile UUID directionalSkull;
+    private int directionalScenario;
+    private float directionalYaw,directionalPitch;
+    private double directionalMana;
+    private boolean directionalTarget;
     // Accessed only by the owning integrated server thread. Keep only the exact
     // native actors created by our explicit fixtures out of background cleanup.
     private final Set<UUID> protectedNativeHunters = new HashSet<>();
@@ -207,7 +212,7 @@ public final class RenderedClientSmoke {
             if(holdNativeUse)mc.options.keyUse.setDown(true);if(holdPhaseForward)mc.options.keyUp.setDown(true);if(galleryInput!=null)mc.options.keyHotbarSlots[0].setDown((tick-galleryInputStart)%8<2);
         }});
         NeoForge.EVENT_BUS.addListener(this::worldRendered);
-        NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->FamilyRenderAudit.beginFrame());
+        NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->{FamilyRenderAudit.beginFrame();SansFacingAudit.beginFrame();});
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
         NeoForge.EVENT_BUS.addListener(this::captureView);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Pre event)->{
@@ -402,6 +407,7 @@ public final class RenderedClientSmoke {
         waitFor("blaster firing frame captured", () -> screenshots.containsKey("gaster_beam"));
         waitTicks("blaster charge and beam render interval", 32);
         serverAction("blaster expires normally", p -> check(constructs(p) == 0, "Blaster outlived its bounded cast"));
+        planSansFacingDirections();
         pressMapping("return to first skill page", () -> SololevelingModKeyMappings.USE_SKILL);
         waitFor("first skill page synchronized", () -> clientVars() != null && clientVars().PskillPage == 1);
         serverAction("prepare shortcut", p -> { resetPosition(p); refill(p); zBefore = p.getZ(); });
@@ -1325,6 +1331,53 @@ public final class RenderedClientSmoke {
                         .allMatch(a -> NativeHunterAccess.hasLearned(mc.player, a.name())));
     }
 
+    private void planSansFacingDirections(){
+        float[][] cases={{0,0},{90,0},{180,0},{-90,0},{45,-35},{-135,35}};
+        for(int i=0;i<cases.length;i++){
+            final int index=i;final float yaw=cases[i][0],pitch=cases[i][1];final boolean rear=i==2;
+            String name="gaster_aim_"+i;
+            serverAction("independent native directional fixture setup "+name,p->{
+                PowerCombat.clear(p);clearConstructs(p);clearTargets(p);directionalSkull=null;
+                p.connection.teleport(.5,81,.5,yaw,pitch);p.yBodyRot=0;p.setDeltaMovement(Vec3.ZERO);p.fallDistance=0;
+                // Independent paid casts, not resource/cooldown mutation during a cast.
+                refill(p);AbilityCooldowns.clear(p,"huntersgates","gaster_blaster");directionalMana=HunterMana.current(p);
+                if(rear){
+                    spawnTarget(p,-8);var hostile=target(p);hostile.setPos(.5,p.getEyeY()-hostile.getEyeHeight(),-8);
+                    check(NativeHunterAccess.isValidTarget(p,hostile)&&PowerTargets.aimed(p,24)==hostile,"Rear scenario must use an actual native-valid hostile behind retained body heading");
+                }else check(PowerTargets.aimed(p,24)==null,"Directional scenario has no native hostile target");
+            });
+            waitFor("directional view and grounded position synchronize "+name,()->mc.player!=null
+                    &&Math.abs(mc.player.getY()-81)<.05&&Math.abs(net.minecraft.util.Mth.wrapDegrees(mc.player.getYRot()-yaw))<.1&&Math.abs(mc.player.getXRot()-pitch)<.1);
+            waitFor("preceding directional skull retires "+name,()->{
+                for(var entity:mc.level.entitiesForRendering())if(entity instanceof PowerConstructEntity c&&c.kind()==PowerConstructEntity.BLASTER)return false;return true;
+            });
+            action("arm actual directional framebuffer "+name,()->{
+                mc.gui.clear();mc.gui.getChat().clearMessages(false);mc.gui.setOverlayMessage(Component.empty(),false);
+                directionalScenario=index;directionalYaw=yaw;directionalPitch=pitch;directionalTarget=rear;
+                beginCapture(name,PowerConstructEntity.BLASTER);captureSource="gaster_blaster";captureMinimumAge=rear?24:4;
+            });
+            pressSlot(8,"directional native hotbar input "+name);
+            serverAwait("paid native directional cast "+name,p->{
+                if(!cooldown(p,"gaster_blaster"))return false;
+                var skulls=p.serverLevel().getEntitiesOfClass(PowerConstructEntity.class,p.getBoundingBox().inflate(48),c->c.kind()==PowerConstructEntity.BLASTER&&c.ownedBy(p)&&c.sourceAbility().equals("gaster_blaster"));
+                check(skulls.size()==1&&HunterMana.current(p)<directionalMana,"One genuine native directional cast spends mana and starts cooldown");
+                directionalSkull=skulls.getFirst().getUUID();return true;
+            });
+            waitFor("actual source-pose directional frame saved "+name,()->screenshots.containsKey(name));
+            action("directional frame has exact source UUID and observed pose "+name,()->{
+                var frame=(Map<?,?>)screenshots.get(name);var aim=(Map<?,?>)frame.get("sans_aim");var draw=(Map<?,?>)aim.get("draw");
+                check(directionalSkull.toString().equals(draw.get("entity_uuid"))&&draw.get("muzzle_dot") instanceof Number dot&&dot.doubleValue()>.9999,
+                        "Actual renderer muzzle must follow synchronized source ray in the captured frame");
+                check(rear?((Number)frame.get("construct_age")).intValue()>=24&&((Number)aim.get("beam_length")).doubleValue()>0
+                        :((Number)frame.get("construct_age")).intValue()<24,"Rear case captures firing and the five unopposed cases capture charge");
+            });
+        }
+        serverAction("restore ordinary native view after directional cases",p->{PowerCombat.clear(p);clearConstructs(p);clearTargets(p);resetPosition(p);});
+        waitFor("normal native view synchronizes after directional cases",()->mc.player!=null&&Math.abs(mc.player.getYRot())<.1&&Math.abs(mc.player.getXRot())<.1);
+    }
+
+    private static boolean directionalCapture(String name){return name!=null&&name.startsWith("gaster_aim_");}
+
     private void castWithCapture(String id, int visibleSlot, int kind) {
         castWithCapture(id, visibleSlot, kind, id);
     }
@@ -1617,6 +1670,7 @@ public final class RenderedClientSmoke {
                 if(skill.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.SUMMON&&s.text("entity","").equals(type)))galleryNativeModels.computeIfAbsent(captureSource,k->new HashSet<>()).add(type);
             }
             if (entity instanceof PowerConstructEntity construct && event.getFrustum().isVisible(construct.getBoundingBoxForCulling().inflate(1))) {
+                if(directionalCapture(captureName)&&!construct.getUUID().equals(directionalSkull))continue;
                 // Correlate the native NPC capture with the exact construct
                 // observed on the server, not any player cast in the same scene.
                 if (isNpcBeamCapture(captureName) && !construct.getUUID().equals(npcBeamId(captureName))) continue;
@@ -1672,6 +1726,10 @@ public final class RenderedClientSmoke {
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.parameters().containsKey("scale")).anyMatch(s->Math.abs(mc.player.getAttributeValue(Attributes.SCALE)-galleryBaseScale*s.number("scale",1))>.01))return;
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity",""))))return;
         if (captureMinimumAge > frameConstructAge) return;
+        if(directionalCapture(captureName)){
+            if(directionalSkull==null||SansFacingAudit.current(directionalSkull).isEmpty())return;
+            if(directionalTarget?frameConstructAge<24||frameGalleryBeamLength<=0:frameConstructAge>=24)return;
+        }
         if (isNpcBeamCapture(captureName)
                 && (frameNpcConstructAge < npcBeamChargeTicks() || frameNpcBeamLength <= 0)) return;
         if (captureKind == KINETIC_EFFECT_CAPTURE && (!captureViewApplied || frameNpcWaveId == null
@@ -1702,6 +1760,15 @@ public final class RenderedClientSmoke {
                 capture.put("world_frame", worldFrames);
                 capture.put("construct_kind", captureKind);
                 capture.put("construct_age", isNpcBeamCapture(name) ? frameNpcConstructAge : frameConstructAge);
+                if(directionalCapture(name)){
+                    var draw=SansFacingAudit.current(directionalSkull);
+                    check(draw.get("muzzle_dot") instanceof Number dot&&dot.doubleValue()>.9999,"Actual captured typed renderer pose is misaligned: "+draw);
+                    var ray=(List<?>)draw.get("ray");var actual=new Vec3(((Number)ray.get(0)).doubleValue(),((Number)ray.get(1)).doubleValue(),((Number)ray.get(2)).doubleValue());
+                    check(actual.dot(Vec3.directionFromRotation(directionalPitch,directionalYaw))>.9999,"Native cast ray must retain actual player view aim");
+                    capture.put("sans_aim",Map.of("scenario",directionalScenario,"yaw",directionalYaw,"pitch",directionalPitch,
+                            "target_present",directionalTarget,"skull_uuid",directionalSkull.toString(),"beam_length",frameGalleryBeamLength,
+                            "ground_y",mc.player.getY(),"draw",draw));
+                }
                 if(captureSource!=null&&name.startsWith("firing_")){
                     capture.put("source_ability",captureSource);
                     capture.put("beam_length",frameGalleryBeamLength);

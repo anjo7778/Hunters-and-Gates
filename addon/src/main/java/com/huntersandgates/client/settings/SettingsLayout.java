@@ -5,14 +5,14 @@ final class SettingsLayout {
     final int left, width, bottom, bodyTop, navWidth, bodyX, bodyWidth, detailX, detailWidth;
     final int navRows, navColumns, filterY, bannerY, summaryY, listTop, listBottom;
     final int footerY;
-    final boolean wide, description, banner, summary;
+    final boolean wide, dense, description, banner, summary;
 
     SettingsLayout(int screenWidth, int screenHeight, boolean creation, boolean warning) {
         width = Math.max(1, Math.min(screenWidth - 16, 1100));
         left = (screenWidth - width) / 2;
         footerY = screenHeight - 25;
         bottom = screenHeight - 47;
-        wide = width >= 584 && screenHeight >= 300;
+        wide = width >= 584 && screenHeight >= 274;
         int tabs = creation ? 4 : 5;
         navColumns = wide ? 1 : width >= 480 ? tabs : 3;
         navRows = (tabs + navColumns - 1) / navColumns;
@@ -21,6 +21,7 @@ final class SettingsLayout {
         bodyX = wide ? left + navWidth + 6 : left;
         bodyWidth = wide ? width - navWidth - detailWidth - 12 : width;
         detailX = bodyX + bodyWidth + 6;
+        dense = wide && bodyWidth >= 390;
         bodyTop = wide ? 38 : 38 + navRows * 24 + 3;
         description = screenHeight >= 290;
         filterY = bodyTop + (description ? 29 : 16);

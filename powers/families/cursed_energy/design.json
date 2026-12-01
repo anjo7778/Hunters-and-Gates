@@ -102,7 +102,7 @@
         "families": [
           "cursed_energy"
         ],
-        "status": "requested_from_shared_owner",
+        "status": "native_reproduced_waiting_shared_owner_fix",
         "capability": "Confirmed native charged-melee outcome attribution through the existing damage/mastery owner",
         "baseline": "Source audit: PowerOperations.incoming consumes COUNTER/melee_charge and augments damage, while PowerMasteryEvents.wounded attributes active BUFF/TRANSFORMATION techniques only. No confirmed COUNTER outcome attribution was found. The Beginner Cursed milestone accepts only cursed_energy_1 HIT evidence. Native failing milestone reproduction is pending; no shared fix or completion is claimed.",
         "inputs": [
@@ -123,14 +123,24 @@
         "invariants": [
           "No family-local mastery observer, direct progress edits or second damage owner",
           "No extra credit for base damage, reflected recursion or unauthored source identity"
-        ]
+        ],
+        "native_reproduction": {
+          "base_source": "3bf1562e1f00e3c9502994363f5065a6fd06ed4a",
+          "case": "apaidactuallyconsumednativechargeproducesusefulhitevidence",
+          "report_sha256": "ef6d139229ee2f6449ef37108652e0311570543c2d8b68b7ced71e3815707fa7",
+          "total_cases": 437,
+          "original_passing_cases": 435,
+          "intentional_regression_failures": 2,
+          "observed": "An independently Beginner Cursed player paid through the original native registry, consumed Hunter Black Flash on an actual melee hit and dealt 18.408691 total health damage. Expected one useful HIT receipt; observed evidence={} and lastOutcomeTick=-1.",
+          "isolation": "Temporary family-owned native regression sources and report are retained in lane scratch and sent to the authorized lead; removed from the normal test tree after reproducing. The earlier435/236/201 passing checkpoint remains separate."
+        }
       },
       {
         "id": "SC-007",
         "families": [
           "cursed_energy"
         ],
-        "status": "requested_from_shared_owner",
+        "status": "tested_shared_api_consumed_family_native_reproduction_passed_twice",
         "capability": "One bounded native encounter-setup hook before paid prerequisite preparation",
         "baseline": "The shared probe capture hook runs only after preparation. In actual native matrix runs, an eligible managed hunter can autonomously cast the planned dependent Binding Residue during the preserved prerequisite window, committing its cooldown before capture; the runner then correctly times out after120 ticks. Setting NoAI would invalidate the native source and is not a valid workaround.",
         "inputs": [
@@ -151,7 +161,22 @@
           "Test scheduling only; no production NPC system or forced player behavior",
           "Capture does not cast or manufacture prerequisite state",
           "Native controllers, resources, cadence and source-specific evidence remain intact"
-        ]
+        ],
+        "native_verification": {
+          "shared_api": "beda457872f5172efd45f3ff0b3fde0ff287a98b",
+          "full_native_runs": [
+            446,
+            446
+          ],
+          "without_society": 246,
+          "report_sha256": [
+            "5b53c172a0b5f1cb1d2c6ccc8a5b22cf91b7e311557c2139599c2b330d5e43c0",
+            "adec4d52212ed33a8ce32ba1dceeeb31deca5dc206b6d7aed7bd7ea2418d63c0",
+            "b74f4d3ff681ef9e1aa5ececdde43cd3700f602616cbaea0f45f8eaa0b2bdfcb"
+          ],
+          "fixture": "beforePreparation holds the actual opponent away during real paid native cadence; beforeCast restores contact only after final readiness; capture observes only. Bounded GameTest sequences replace callback bursts, with assertions rejecting duplicate preparation/pre-cast entry.",
+          "preserved_failures": "Original pre-capture autonomous cast, later owner-presence failure and the diagnostic callback-map crash remain separate receipts. The crash directly shows repeated scheduled continuation/paid Flow admissions and a fastutil iterator failure; no historical owner loss is attributed to void damage."
+        }
       }
     ]
   }

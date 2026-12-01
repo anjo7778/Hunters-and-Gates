@@ -37,3 +37,15 @@ New-wave hosted rendered acceptance, autonomous NPC tactics, final workloads, ba
 Seven of eight planned additions are authored: Perception Reading, Illusory Marker, False Cover, Mirage Corridor, Displaced Silhouette, Theatre of Mirrors and Manifested Illusion. Existing canonical one-health attackable images provide real projectile body collision and native attention changes. One family controller rearranges at most three actual paid images through four attempts, never replaces a destroyed image and cannot copy inventory, skills, character identity or ownership. Movement uses actual safe native teleport rules. Reading observes a separately paid marker without owning or deleting it.
 
 Native cases prove an actual arrow reveals/consumes cover, destroyed manifestations do not respawn, reading cleanup preserves its prerequisite and paid player/NPC matrix paths remain canonical. Mirror Counter awaits SC-005. Final regional accounting and temporary-victim farm exclusion await reviewed SC-008 in the existing decoy/construct owner; no competing family budget or mastery observer is introduced. Illusions has no true Authority route. Native rendering for this new arrangement renderer remains pending its own hosted run.
+
+## Confirmed shared native reproduction
+
+A separate actual player paid for three native Mirror Images. A hostile awakened Soul player paid for Soul Tether, killed one one-health image and incorrectly received one soul_manipulation_intermediate useful-outcome receipt against the image UUID.
+
+Observed against preserved source `3bf1562e1f00e3c9502994363f5065a6fd06ed4a` plus two temporary regression classes: 437 cases, exactly the two expected regressions fail and all original 435 pass. Report SHA-256: `ef6d139229ee2f6449ef37108652e0311570543c2d8b68b7ced71e3815707fa7`. Exact candidate classes and report were sent to the shared owner. They are separate from the green checkpoint and are not left as knowingly failing normal tests. SC-008 requires the lead-owned confirmed outcome/decoy fix; no family-local observer, victim flag or competing budget was added.
+
+## Hosted illusion renderer checkpoint
+
+[Rendered job 142862596665](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46708894834/job/142862596665) passes for worker head `3bf1562e1f00e3c9502994363f5065a6fd06ed4a`, synthetic PR merge `fdf243e6856f2e8ac99fbc834f84bb9720393738`. All six custom Illusions production-renderer probes use actual paid native casts and visible native images. The Mirage Corridor capture was inspected and hashed in the research record. Physical keyboard/Epic Fight guard and human visual acceptance remain explicitly unclaimed.
+
+The separate build job fails its native Cursed NPC prerequisite race; this is a rendered component receipt, not a green combined hosted checkpoint. The earlier local 435/236/201 receipt stays separate. SC-007 remains open while the delivered shared lifecycle hooks are reproduced in the real Cursed encounter. Final crowd/workload, save/rejoin, balance and complete-family acceptance remain pending.

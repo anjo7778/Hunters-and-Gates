@@ -8,8 +8,10 @@ import net.minecraft.world.entity.Mob;
 public final class CognitionNativeProbe implements FamilyGameTestProbe {
     @Override public String familyId() { return "mind_manipulation"; }
     @Override public boolean supports(PowerCatalog.Ability ability) { return ability.steps().stream().anyMatch(step -> step.text("handler","").equals("mind_manipulation:attention_links")); }
-    @Override public Object capture(Context context) {
+    @Override public void beforeCast(Context context) {
         if (context.target() instanceof Mob mob) { mob.setNoAi(false); mob.setTarget(context.actor()); }
+    }
+    @Override public Object capture(Context context) {
         return context.target().getHealth();
     }
     @Override public int maximumObservationTicks(PowerCatalog.Ability ability) { return 14; }

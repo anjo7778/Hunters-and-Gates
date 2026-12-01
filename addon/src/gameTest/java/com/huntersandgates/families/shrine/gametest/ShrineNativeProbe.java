@@ -6,14 +6,20 @@ import com.huntersandgates.test.extensions.FamilyGameTestProbe;
 
 public final class ShrineNativeProbe implements FamilyGameTestProbe {
     private record Before(float health,net.minecraft.core.BlockPos feet,net.minecraft.world.level.block.state.BlockState block) {}
+    private final java.util.Map<net.minecraft.world.entity.LivingEntity,Before> placement=new java.util.IdentityHashMap<>();
     @Override public String familyId() { return "shrine"; }
     @Override public boolean supports(PowerCatalog.Ability ability) { return ability.steps().stream().anyMatch(step -> step.text("handler", "").equals("shrine:surface_cuts")); }
-    @Override public Object capture(Context context) {
+    @Override public void beforeCast(Context context) {
+        placement.entrySet().removeIf(entry->entry.getKey().isRemoved());
         var feet=context.actor().blockPosition();var block=context.helper().getLevel().getBlockState(feet);
         if(context.npc())context.helper().getLevel().setBlockAndUpdate(feet,net.minecraft.world.level.block.Blocks.COBWEB.defaultBlockState());
         if (context.ability().id().equals("shrine_cleave"))
             context.target().teleportTo(context.actor().getX(), context.actor().getY(), context.actor().getZ()+(context.npc()?2.9:2.2));
-        return new Before(context.target().getHealth(),feet,block);
+        placement.put(context.actor(),new Before(context.target().getHealth(),feet,block));
+    }
+    @Override public Object capture(Context context) {
+        var setup=java.util.Objects.requireNonNull(placement.get(context.actor()),"Actual pre-cast placement is required");
+        return new Before(context.target().getHealth(),setup.feet(),setup.block());
     }
     @Override public int maximumObservationTicks(PowerCatalog.Ability ability) { return 14; }
     @Override public void verify(Context context, Object before) {
@@ -28,6 +34,9 @@ public final class ShrineNativeProbe implements FamilyGameTestProbe {
             context.helper().assertTrue(field.observedId().equals(context.target().getUUID()) && field.confirmedHits() == 0, "Reading retains a real hostile surface without manufacturing damage or mastery");
         else context.helper().assertTrue(field.confirmedHits() > 0 && context.target().getHealth() < captured.health(),
                 "Actual native health changed only on an exposed cut surface: "+context.ability().id()+" hits="+field.confirmedHits());
-        } finally { if(context.npc())context.helper().getLevel().setBlockAndUpdate(captured.feet(),captured.block()); }
+        } finally {
+            placement.remove(context.actor());
+            if(context.npc())context.helper().getLevel().setBlockAndUpdate(captured.feet(),captured.block());
+        }
     }
 }

@@ -24,10 +24,10 @@
     {
       "id": "cursed_energy_advanced",
       "name": "Cursed Reinforcement",
-      "objective": "Use Hunter Cursed Reinforcement for 4 confirmed useful outcomes across at least 3 distinct targets and 2 separate encounters.",
+      "objective": "Use Cursed Reinforcement to actually prevent hostile damage in four spaced outcomes across at least three distinct threats and two separate encounters.",
       "unlocks": "advanced",
       "kinds": [
-        "hit"
+        "guard"
       ],
       "abilities": [
         "cursed_energy_2"

@@ -3,7 +3,7 @@
   "family": "illusions",
   "status": "in_progress",
   "gaps": [
-    "Implement and inspect family-specific production geometry for displaced translucent silhouettes, contact-revealed panels and consumable cover shards.",
+    "Actual paid fragile images and finite arrangement marks are observed in hosted production captures; final visual quality and full family acceptance remain pending.",
     "Capture actual native player and NPC rendering, aiming, timing, collision and crowded performance before visual acceptance.",
     "No donor JAR, model, texture, animation or audio has been newly imported in this research pass.",
     "Online assets are preserved approved sprites; no unsupported claim of visual superiority or completed rendered comparison is made."
@@ -171,10 +171,16 @@
       "reason": "Original arrangement rings and public-attention marks accompany the existing native owner image renderer; no human model, texture, donor file or identity is copied into a new asset.",
       "comparison": {
         "online_vs_mod": "Preserve approved shared sprites and the existing renderer helpers; no reserved donor files are copied.",
-        "visible_improvement": "No completed rendered comparison or visual-quality acceptance is claimed.",
+        "visible_improvement": "Six hosted production-renderer/native-cast Illusions probes pass at fdf243e6856f2e8ac99fbc834f84bb9720393738. Capture probe_illusions_mirage_corridor_mirrors.png is retained with the recorded image hash. The actual fragile images and ground arrangement marks are visible; final close-range readability, workload and human comparative quality acceptance remain pending.",
         "technical_suitability": "One leased controller, bounded synchronized logical geometry and no custom player rig or per-node entity army."
       },
-      "rendered_artifacts": []
+      "rendered_artifacts": [
+        {
+          "reference": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46708894834/artifacts/15521496245",
+          "source_commit": "fdf243e6856f2e8ac99fbc834f84bb9720393738",
+          "sha256": "0f9ff61262ec2753e7e3ebefa44f4c7904e791133e40c9bc71c083812df28d86"
+        }
+      ]
     }
   ],
   "existing_asset_refs": [

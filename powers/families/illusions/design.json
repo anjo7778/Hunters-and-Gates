@@ -126,7 +126,7 @@
         "families": [
           "illusions"
         ],
-        "status": "requested_from_shared_owner",
+        "status": "native_reproduced_waiting_shared_owner_fix",
         "capability": "Canonical native decoys participate in the existing shared construct accounting/admission owner",
         "baseline": "PowerOperations.decoys enforces a nearby per-owner six-image count, but does not consult PowerCombat.constructBudget. PowerCombat.activeConstructs omits state.decoys and PowerDecoyEntity.create tracks only the owner decoy set, not SHARED_CONSTRUCTS. Thus the existing regional construct budget does not account for these native ticking images. No new family-local budget map is introduced. The source audit also finds no temporary-summon marker on native decoys, while PowerMasteryEvents.temporary checks only that marker/farm tag; real damage against an image therefore appears eligible for useful-outcome mastery. An actual native farm reproduction is pending.",
         "inputs": [
@@ -149,7 +149,17 @@
           "No independent family/global budget owner or second native resource pool",
           "No per-image items, XP, identity, recursive replacements or unrestricted entity creation",
           "Existing native decoy renderer, attackable collision and source policy remain authoritative"
-        ]
+        ],
+        "native_reproduction": {
+          "base_source": "3bf1562e1f00e3c9502994363f5065a6fd06ed4a",
+          "case": "damaginganotherplayersnativeimagecannotproducemasteryevidence",
+          "report_sha256": "ef6d139229ee2f6449ef37108652e0311570543c2d8b68b7ced71e3815707fa7",
+          "total_cases": 437,
+          "original_passing_cases": 435,
+          "intentional_regression_failures": 2,
+          "observed": "A separate actual player paid for three native Mirror Images. A hostile awakened Soul player paid for Soul Tether, killed one one-health image and incorrectly received one soul_manipulation_intermediate useful-outcome receipt against the image UUID.",
+          "isolation": "Temporary family-owned native regression sources and report are retained in lane scratch and sent to the authorized lead; removed from the normal test tree after reproducing. The earlier435/236/201 passing checkpoint remains separate."
+        }
       }
     ],
     "implementation_limits": [

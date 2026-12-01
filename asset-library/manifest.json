@@ -523,6 +523,22 @@
       "source_commit": "e63b970c5928bdf1a8d4102dbd2e86d45eba6256",
       "sha256": "1cf5f1ebd6160294ead005e6fade7cc8ed3cf4289d8016c91c02277e89fced3a",
       "purpose": "Neutral gem/socket ornament for armor and accessories"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/plate_material.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/equipment/plate_material.png",
+      "provenance": "Original procedural UV atlas for the V6 armor-panel sample; no third-party artwork.",
+      "source_commit": "70eae53943abddc8cca99d4ba3234f92a739ee01",
+      "sha256": "531c3e843585c9c901e55fc1d772cc95de0b517ddb992b4a15d70adddbecf218",
+      "purpose": "Neutral base material mask matched to original three-face sample panel UVs"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/textures/appearance/equipment/plate_emission.png",
+      "source_path": "visuals/resourcepack/assets/huntersgates/textures/appearance/equipment/plate_emission.png",
+      "provenance": "Original procedural UV atlas for the V6 armor-panel sample; no third-party artwork.",
+      "source_commit": "70eae53943abddc8cca99d4ba3234f92a739ee01",
+      "sha256": "2d20d860b107cb674752033242b2e0eee72ab13c636b89bb80c93c607b508e73",
+      "purpose": "Independent emissive rune mask matched to original three-face sample panel UVs"
     }
   ]
 }

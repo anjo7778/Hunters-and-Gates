@@ -1,0 +1,12 @@
+{
+  "gaster_charge": {
+    "sounds": [
+      "huntersgates:sans/gaster_charge"
+    ]
+  },
+  "gaster_fire": {
+    "sounds": [
+      "huntersgates:sans/gaster_fire"
+    ]
+  }
+}

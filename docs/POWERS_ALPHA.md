@@ -1,8 +1,14 @@
-# Hunter powers — 0.2.0-alpha.2 source candidate
+# Hunter powers — 0.3.0-alpha.1 source candidate
 
 This is the first playable **player-power implementation**, not the complete
 Hunters & Gates world overhaul. It uses Minecraft 1.21.1, NeoForge 21.1.259,
 Java 21 and the exact SLR 1.3.3 already pinned in the pack.
+
+The current source moves these same skills into the [JSON power platform](POWER_PLATFORM.md)
+and replaces the item prototypes with licensed standalone Sans and Spirit Arsenal
+models, jaw animation, charge/fire audio and bounded emissive effects. Skill ids,
+native costs, cooldowns and saved progress are retained. [Asset provenance](../asset-library/)
+travels with the addon. Source status and the active published pack pin are separate.
 
 ## What is implemented
 

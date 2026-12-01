@@ -2,10 +2,18 @@
 
 ## Managed hunter powers alpha
 
-The gameplay addon is in [`addon/`](addon/): **0.2.0-alpha.2 source candidate**, for the exact
+The gameplay addon is in [`addon/`](addon/): **0.3.0-alpha.1 source candidate**, for the exact
 Minecraft / NeoForge / SLR versions below. It adds saved awakening families and
 seven contributed skills through SLR's existing skill, mana and cooldown APIs.
 It includes an optional Epic Fight guard adapter and keeps native weapon movesets.
+
+The [power platform](docs/POWER_PLATFORM.md) moves the existing skills into a
+bounded JSON engine with 15 effect operators, 74 family definitions (four active),
+and room for 256 families. The [licensed asset library](asset-library/) adds
+standalone animated FxUndertale Sans visuals and Quaternius Spirit Arsenal meshes.
+[Research decisions](docs/ASSET_RESEARCH.md) record licenses and rejected sources.
+Expanded NPC progression and 70 additional families remain planned; see the
+explicit implementation boundaries in the platform guide.
 
 See [the alpha guide](docs/POWERS_ALPHA.md) for abilities, building, controls and
 the current testing boundary, [native integration notes](docs/SLR_INTEGRATION.md)
@@ -21,7 +29,7 @@ addon is pinned to a permanent GitHub prerelease, including its size and SHA-256
 Studio also verifies the JAR's mod identity and version before installation.
 
 Use Studio's **Hunters & Gates → Get latest build**, then **Launch test instance**.
-The details should show both **Pack 0.2.0-alpha.1** and **Powers 0.2.0-alpha.1**.
+The active pack remains **0.2.0-alpha.2** until the next verified release is pinned.
 Studio installs the addon and its dependencies together in `MTS-Hunters-and-Gates`
 under the approved shared test Prism instances folder; updates and rollback cover
 the same managed files. Open test Prism shows the same instance list as SAO.

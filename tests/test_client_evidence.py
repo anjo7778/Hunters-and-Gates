@@ -28,6 +28,7 @@ class ClientEvidenceTests(unittest.TestCase):
         self.evidence.mkdir()
         data = png_fixture()
         self.result = {"schema": 1, "status": "passed", "source_commit": "abc123", "world_frames": 300,
+            "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
             "observed_render_types": [0, 1, 2], "screenshots": {}, "checks": [
                 "unawakened command rejects assignment", "native skills synchronize before System unlock",
                 "combat off cannot cast", "survival cast consumes native mana", "cooldown repeat does not spend twice",
@@ -96,6 +97,13 @@ class ClientEvidenceTests(unittest.TestCase):
         self.assertNotIn("admin@example.com", text)
         self.assertNotIn("127.0.0.1", text)
         self.assertFalse((self.evidence / "accounts.json").exists())
+
+    def test_missing_compatibility_mod_or_invalid_beam_cannot_pass(self):
+        self.result["compatibility_mods"]["wom"]=False;self.save()
+        with self.assertRaisesRegex(ValueError,"Weapons of Miracles"):client.verify(self.evidence,"abc123")
+        self.result["compatibility_mods"]["wom"]=True
+        self.result["observed_beam_geometry"]["direction"]=[float("nan"),0,1];self.save()
+        with self.assertRaisesRegex(ValueError,"beam geometry"):client.verify(self.evidence,"abc123")
 
 
 if __name__ == "__main__":

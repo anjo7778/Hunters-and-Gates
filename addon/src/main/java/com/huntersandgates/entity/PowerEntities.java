@@ -14,4 +14,7 @@ public final class PowerEntities {
                     .sized(.4f, .4f).clientTrackingRange(8).updateInterval(1).noSave().noSummon()
                     .build(HuntersGates.ID + ":power_construct"));
     private PowerEntities() {}
+    public static final DeferredHolder<EntityType<?>,EntityType<PowerEffectEntity>> EFFECT=TYPES.register(
+            "power_effect",()->EntityType.Builder.<PowerEffectEntity>of(PowerEffectEntity::new,MobCategory.MISC)
+            .sized(.1f,.1f).clientTrackingRange(8).updateInterval(1).noSave().noSummon().build(HuntersGates.ID+":power_effect"));
 }

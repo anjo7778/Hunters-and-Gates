@@ -52,7 +52,7 @@ public final class GravityRenderer extends EntityRenderer<GravityField> {
                 PowerGeometry.beam(pose, buffers, tip, tip.subtract(direction.scale(.3)).subtract(wing), .012, color, .6f);
             }
             if (field.mode().equals("singularity")) {
-                FamilyGeometry.crystal(pose, buffers, Vec3.ZERO, .85, 0x080715, 1);
+                FamilyGeometry.crystal(pose, buffers, Vec3.ZERO, 1.1, 0x080715, 1);
                 FamilyGeometry.sprite(pose, buffers, Vec3.ZERO, "twirl_01", 0xe2c5ff, .9f, 2.2f, (float) age * 2);
                 for (int ring = 0; ring < 3; ring++) {
                     pose.pushPose(); pose.mulPose(Axis.YP.rotationDegrees((float) age * 2 + ring * 60));

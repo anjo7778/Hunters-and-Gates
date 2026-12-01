@@ -202,4 +202,29 @@ public final class GravityFieldGameTests {
             });
         });
     }
+
+    private static final class RetiringHusk extends net.minecraft.world.entity.monster.Husk {
+        Runnable afterMove;
+        RetiringHusk(net.minecraft.server.level.ServerLevel level) { super(net.minecraft.world.entity.EntityType.HUSK,level); }
+        @Override public void move(net.minecraft.world.entity.MoverType type,Vec3 delta) {
+            super.move(type,delta);
+            if(afterMove!=null) { var callback=afterMove; afterMove=null; callback.run(); }
+        }
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=70)
+    public static void nativeMovementCallbackCannotRetainVelocityAfterItRevokesTheCanonicalSource(GameTestHelper helper) {
+        var fixture=prepare(helper); var target=new RetiringHusk(helper.getLevel());
+        target.setPos(fixture.player.position().add(0,0,6)); target.setNoAi(true); target.setNoGravity(true);
+        target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000); target.setHealth(1000);
+        helper.assertTrue(helper.getLevel().addFreshEntity(target),"The callback victim is an actual native Husk");
+        Vec3 before=target.position(); var field=cast(helper,fixture,"gravity_lift_field");
+        target.afterMove=()->PowerCombat.clear(fixture.player);
+        helper.runAfterDelay(24,()-> { try(fixture) {
+            helper.assertTrue(target.getY()>before.y && field.isRemoved() && target.getDeltaMovement().equals(Vec3.ZERO),
+                    "A real admitted native move occurs, then source cancellation prevents any later velocity write");
+            helper.assertTrue(((Mob)target).isNoAi() && target.isNoGravity() && !target.noPhysics,
+                    "Reentrant source cancellation preserves the victim's native flags");
+            target.discard(); helper.succeed();
+        }});
+    }
 }

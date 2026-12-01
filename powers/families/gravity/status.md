@@ -8,6 +8,28 @@ Sovereign Gravity and paid Axis Exchange. Orbit Capture, Weight Relief, complete
 Sovereign defense/settings/motion credit, Authority/fusion execution, actual
 save/rejoin, final balance and crowded performance remain open.
 
+
+## Follow-up after 55dbe1c
+
+The 55dbe1c wave also passed **218 absent-Society native cases**, actual client
+**3,351 checks/414 screenshots** and the independent 286-skill client verifier.
+All 67 packaged asset records/notices passed. The Axis role-transition frame is
+visibly readable. The Singularity remained too occluded; current follow-up moves
+its actual force/exposure center 2.5 blocks above its initial victim and enlarges
+the physical core, rather than drawing an unrelated fake center.
+
+Lead e887d40 is integrated (including accepted Fire mastery tests). The current
+combined Gravity/Probability source passes **424 full native /225 absent native**
+and **211 local JVM cases** (208 baseline+Gravity+Probability and 3 unregistered
+portal-topology unit cases). New coverage verifies real three-opponent probability
+conservation and a native movement callback that revokes Gravity during move:
+the displacement commits once and no stale velocity is written after cancellation.
+Sovereign steering is asserted in both player and native-NPC matrix cases.
+
+Current follow-up rendered acceptance remains pending. The 3,351/414 images belong
+to 55dbe1c and do not certify the newly elevated Singularity or Probability renderer.
+Full Gravity kit, family save/rejoin, crowded performance and balance remain pending.
+
 ## Source and preservation
 
 Isolated worktree started at READY 09715a8d83e702d53210b8a11a768352b99ec642.

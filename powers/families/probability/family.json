@@ -17,5 +17,9 @@
     "restricted": true,
     "default_availability": "player_exclusive",
     "rarity": "restricted"
-  }
+  },
+  "module_provider": "com.huntersandgates.families.probability.ProbabilityModule",
+  "client_module_provider": "com.huntersandgates.families.probability.client.ProbabilityClientModule",
+  "game_test_provider": "com.huntersandgates.families.probability.gametest.ProbabilityNativeProbe",
+  "client_test_provider": "com.huntersandgates.families.probability.clienttest.ProbabilityClientProbe"
 }

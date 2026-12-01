@@ -25,6 +25,8 @@ public final class GravityClientProbe implements FamilyClientProbe {
         host.action("reset Gravity production-render observation", () -> rendered = false);
         if (ability.id().equals("gravity_axis_exchange")) {
             host.serverAction("perform real paid Conjunction prerequisite for Axis Exchange", player -> {
+                // Independent gallery fixture only, before the first paid preparation.
+                AbilityCooldowns.clear(player, "huntersgates", "gravity_three_field_conjunction");
                 HunterAbilityRegistry.cast(player, PowerAbilities.byId("gravity_three_field_conjunction").name());
                 var fields = player.serverLevel().getEntitiesOfClass(GravityField.class, player.getBoundingBox().inflate(32), field -> field.ownedBy(player));
                 host.check(fields.size() == 1 && AbilityCooldowns.isOnCooldown(player, "huntersgates", "gravity_three_field_conjunction"),

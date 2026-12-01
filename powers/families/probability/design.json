@@ -5,32 +5,32 @@
     "transcendence": {
       "name": "Causal Ledger",
       "mechanics": "Declare a limited set of combat outcomes and track actual resolved risks. Spend a bounded success allocation to influence an eligible future interaction, then accept an authored drawback; repeated rolls cannot force certainty.",
-      "status": "planned"
+      "status": "partial_bounded_combat_ledger_prototype_additional_source_owned_consequence_and_full_acceptance_pending"
     },
     "additional_techniques": [
       {
         "name": "Risk Reading",
         "mastery": "intermediate",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
       },
       {
         "name": "Declared Outcome",
         "mastery": "intermediate",
         "role": "utility",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
       },
       {
         "name": "Weighted Ward",
         "mastery": "advanced",
         "role": "defense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
       },
       {
         "name": "Unlucky Opening",
         "mastery": "advanced",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
       },
       {
         "name": "Shared Fortune",
@@ -48,13 +48,19 @@
         "name": "Field of Possibilities",
         "mastery": "master",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
       },
       {
         "name": "Causal Ledger",
         "mastery": "transcendent",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
+      },
+      {
+        "name": "Resolve Outcome",
+        "mastery": "transcendent",
+        "role": "utility",
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
       }
     ],
     "weaknesses_and_limits": "Finite scope, explicit event types, diminishing repeated targets and a consequence ledger prevent universal luck, reroll loops or loot duplication.",
@@ -66,7 +72,14 @@
     "registered_ids": [
       "probability_1",
       "probability_2",
-      "probability_authority"
+      "probability_authority",
+      "probability_risk_reading",
+      "probability_declared_outcome",
+      "probability_weighted_ward",
+      "probability_unlucky_opening",
+      "probability_field_of_possibilities",
+      "probability_causal_ledger",
+      "probability_resolve_outcome"
     ],
     "authority_eligible": true,
     "fusion_paths": [],
@@ -76,7 +89,47 @@
       "trial": "Resolve declared risks and accept the required consequence without repeat-roll abuse.",
       "complete": "Bind an eligible future combat outcome to an explicit condition and conserved consequence.",
       "npc_partial": "extremely rare, policy/potential/mastery/resources required",
-      "npc_complete": "disabled by default; never grants System or bypasses X"
+      "npc_complete": "disabled by default; never grants System or bypasses X",
+      "content_status": "individual_trial_content_pending_shared_Authority_runtime_and_SPAT_006",
+      "trial_content": {
+        "partial": {
+          "objective": "Bind one declared future combat interaction to a finite condition, then consume its single success allocation and accept the authored consequence.",
+          "required_facts": [
+            "condition_declared_before_interaction",
+            "one_native_combat_event_resolved",
+            "single_allocation_consumed",
+            "required_consequence_observed"
+          ],
+          "failure_conditions": [
+            "rerolled_event_identity",
+            "reward_or_loot_reroll",
+            "unpaid_consequence",
+            "certainty_by_repeated_target",
+            "replayed_resolution"
+          ],
+          "mechanic": "Bind one declared future combat interaction to a finite condition, then consume its single success allocation and accept the authored consequence."
+        },
+        "complete": {
+          "objective": "Reassign a pending eligible outcome's condition while conserving its success allocation and consequence. A settled result is immutable.",
+          "required_facts": [
+            "accepted_partial_trial",
+            "pending_condition_changed_once",
+            "consequence_conserved",
+            "settled_outcome_not_reopened"
+          ],
+          "failure_conditions": [
+            "rerolled_event_identity",
+            "reward_or_loot_reroll",
+            "unpaid_consequence",
+            "certainty_by_repeated_target",
+            "replayed_resolution",
+            "stale_or_replayed_fact"
+          ],
+          "mechanic": "Reassign a pending eligible outcome's condition while conserving its success allocation and consequence. A settled result is immutable."
+        },
+        "presentation": "Visible pending alternatives, one selected branch and a consumed consequence marker; no fabricated reward animation. Actual Authority rendering remains pending.",
+        "owner": "Lead shared fragment, attunement, native System and trial owner. Family content cannot grant Authority, rarity, rank, System or native funds."
+      }
     },
     "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
   }

@@ -73,5 +73,7 @@ public final class GravityNativeProbe implements FamilyGameTestProbe {
         if (field.mode().equals("singularity")) context.helper().assertTrue(field.impacts() > 0
                         && context.target().getHealth() < before.health(),
                 "Controlled Singularity damages actual core exposure through the native shared hit budget");
+        if (field.mode().equals("sovereign")) context.helper().assertTrue(field.steeringSteps() > 0,
+                "The sustained stance steers actual logical anchors through checked corridors");
     }
 }

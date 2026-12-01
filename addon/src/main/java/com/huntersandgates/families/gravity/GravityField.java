@@ -41,7 +41,9 @@ public final class GravityField extends LeasedFamilyController {
         spec = GravityFieldSpec.read(execution.step());
         var target = PowerTargets.aimed(execution.actor(), spec.range());
         if (target == null || !finite(target.position()) || !finite(target.getDeltaMovement()) || resistance(target) >= 1) return false;
-        setPos(target.position().add(0, .8, 0));
+        // A suspended singularity remains visible above the initial victim silhouette.
+        // This is the actual force/exposure center, not an unrelated renderer offset.
+        setPos(target.position().add(0, spec.mode().equals("singularity") ? 2.5 : .8, 0));
         Vec3 forward = PowerTargets.aim(execution.actor()).multiply(1, 0, 1);
         if (!finite(forward)) return false;
         for (int i = 0; i < spec.nodes(); i++) {
@@ -96,7 +98,7 @@ public final class GravityField extends LeasedFamilyController {
     }
 
     private void apply(FamilyExecution execution, LivingEntity target, int age) {
-        if (!execution.valid() || !NativeHunterAccess.isValidTarget(execution.actor(), target)
+        if (isRemoved() || !execution.valid() || !NativeHunterAccess.isValidTarget(execution.actor(), target)
                 || motionBound(target)
                 || !finite(target.position()) || !finite(target.getDeltaMovement()) || resistance(target) >= 1
                 || !bases.containsKey(target.getUUID()) && bases.size() >= 16) return;
@@ -126,14 +128,17 @@ public final class GravityField extends LeasedFamilyController {
             if (velocity.y > 0)
                 velocity = new Vec3(velocity.x, Math.min(velocity.y, Math.max(0, base + MAX_LIFT - target.getY())), velocity.z);
             Motion safe = safeMotion(execution, target, velocity);
-            if (safe != null && execution.valid() && !motionBound(target)
+            if (safe != null && !isRemoved() && execution.valid() && !motionBound(target)
                     && NativeHunterAccess.isValidTarget(execution.actor(), target)) {
+                // Reserve before native move can invoke landing/collision callbacks and revoke this source.
+                budget.put(target, new ForceBudget(now, used + admitted.length(), manual));
                 // NoAI skips native travel, but native collision still resolves this external force.
                 // Retaining the requested downward component lets move report a real floor collision.
                 if (manual) target.move(MoverType.SELF, safe.requested());
                 observePosition(target, origin);
+                if (isRemoved() || !execution.valid() || motionBound(target)
+                        || !NativeHunterAccess.isValidTarget(execution.actor(),target)) return;
                 target.setDeltaMovement(safe.clipped()); target.hurtMarked = true; forceChanges++;
-                budget.put(target, new ForceBudget(now, used + admitted.length(), manual));
             } else blocked++;
         }
         boolean slam = spec.mode().equals("slam") && age >= spec.charge() + 24
@@ -210,7 +215,7 @@ public final class GravityField extends LeasedFamilyController {
             default -> Axis.ATTRACT;
         };
     }
-    public boolean exchangeReady() { return centers.size() == 3 && leaseValid() && controllerAge() >= spec.charge()
+    public boolean exchangeReady() { return !isRemoved() && centers.size() == 3 && leaseValid() && controllerAge() >= spec.charge()
             && controllerAge() - lastExchange >= 10; }
     public boolean exchange(FamilyExecution action) {
         if (!exchangeReady() || !action.valid() || !ownedBy(action.actor()) || !action.family().equals("gravity")

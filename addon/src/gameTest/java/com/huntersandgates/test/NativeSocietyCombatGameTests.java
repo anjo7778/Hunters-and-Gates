@@ -226,12 +226,20 @@ public final class NativeSocietyCombatGameTests {
         hunter.setTarget(target);
         NativePowerStorage.ensure(hunter);
         com.huntersandgates.society.SocietyPowerAccess.portfolio(hunter);
-        return new Fixture(data, profile, hunter, target);
+        // Native presence maintenance requires a real nearby logged-in observer.
+        // Without one, a scheduled presence sweep can remove this hunter during
+        // a delayed assertion; its phase differs between fresh CI and local worlds.
+        var observer=TestHunters.awakened(helper);
+        observer.observeNativePresences();
+        observer.player.connection.teleport(hunter.getX(),hunter.getY(),hunter.getZ()-3,0,0);
+        observer.player.setNoGravity(true);
+        return new Fixture(data, profile, hunter, target, observer);
     }
 
     record Fixture(HunterSocietySavedData data, SocietyHunterProfile profile,
-                   HunterEntity hunter, Husk target) implements AutoCloseable {
+                   HunterEntity hunter, Husk target, TestHunters observer) implements AutoCloseable {
         @Override public void close() {
+            observer.close();
             PowerCombat.clear(hunter);
             PowerRuntime.clear(hunter);
             hunter.discard();

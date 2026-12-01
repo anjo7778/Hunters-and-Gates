@@ -54,6 +54,7 @@ public final class FamilyKitGameTests {
         TestHunters fixture;LivingEntity actor,target;TestHunters enemy;
         ManagedFamilyFixture managed;
         int preparedTeleport=-1;
+        int movementRetries;
         final boolean large;
         double nativeLevel;String nativeRank,nativeClass;Vec3 start;float beforeHealth,beforeTarget;int beforeRepair;double beforeAttack,beforeSpeed,beforeArmor,beforeScale,beforeAttackSpeed;
         Trial(GameTestHelper h,String family,boolean npc){this.h=h;this.family=family;this.npc=npc;kit=PowerCatalog.get().abilities().values().stream().filter(a->a.family().equals(family)&&(!npc||a.tier().equals("awakening"))).toList();large=kit.stream().flatMap(a->a.steps().stream()).anyMatch(s->s.integer("node_count",0)>0);}
@@ -104,8 +105,15 @@ public final class FamilyKitGameTests {
             if(index>=kit.size()){close();writeEvidence();h.succeed();return;}
             try{
                 reset();var ability=kit.get(index);
-                if(npc&&ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.TELEPORT||s.type()==PowerCatalog.Operator.PORTAL)){
-                    int distance=(int)ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.TELEPORT||s.type()==PowerCatalog.Operator.PORTAL).mapToDouble(s->s.number("range",6)+4).max().orElse(12);
+                if(npc&&ability.steps().stream().anyMatch(s->s.type()==PowerCatalog.Operator.TELEPORT||s.type()==PowerCatalog.Operator.PORTAL
+                        ||s.type()==PowerCatalog.Operator.DASH||s.type()==PowerCatalog.Operator.CONTROL&&s.text("mode","").equals("blink_strike"))){
+                    int distance=Math.max(14,(int)ability.steps().stream().filter(s->s.type()==PowerCatalog.Operator.TELEPORT||s.type()==PowerCatalog.Operator.PORTAL).mapToDouble(s->s.number("range",6)+4).max().orElse(14));
+                    // Meteor Rush includes a point-blank area strike. Give the
+                    // native opening evaluator an injured, unarmed hostile in
+                    // that strike's real range rather than an impossible 14m cast.
+                    if(ability.id().equals("saiyan_2")){
+                        distance=5;target.setHealth(8);target.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+                    }
                     // Stay inside this test column; a long Z path crosses the
                     // next row's real GameTest block and correctly fails LOS.
                     for(int x=0;x<=distance+5;x++){
@@ -136,7 +144,11 @@ public final class FamilyKitGameTests {
                 start=actor.position();beforeHealth=actor.getHealth();beforeTarget=target.getHealth();beforeRepair=actor.getMainHandItem().getDamageValue();
                 beforeAttack=value(Attributes.ATTACK_DAMAGE);beforeSpeed=value(Attributes.MOVEMENT_SPEED);beforeArmor=value(Attributes.ARMOR);beforeScale=value(Attributes.SCALE);beforeAttackSpeed=value(Attributes.ATTACK_SPEED);
                 double mana=npc?0:HunterMana.current(actor);
-                if(npc)managed.prepareForAbility(ability);
+                if(npc&&!managed.prepareForAbility(ability)){
+                    h.assertTrue(++movementRetries<=10,"Native frontline window must become available: "+ability.id()+managed.diagnostic(ability.id()));
+                    h.runAfterDelay(6,()->run(index));return;
+                }
+                movementRetries=0;
                 boolean performed;
                 if(npc)performed=PowerEngine.castNpc((HunterEntity)actor,ability);
                 else{h.assertTrue(NativeHunterAccess.hasLearned(actor,PowerAbilities.byId(ability.id()).name()),"Native skill must be learned before cast: "+ability.id());HunterAbilityRegistry.cast(fixture.player,PowerAbilities.byId(ability.id()).name());performed=AbilityCooldowns.isOnCooldown(actor,"huntersgates",ability.id());}

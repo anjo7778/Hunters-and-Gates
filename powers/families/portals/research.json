@@ -1,12 +1,61 @@
 {
   "schema": 1,
   "family": "portals",
-  "status": "pending",
+  "status": "in_progress",
   "gaps": [
-    "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-    "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+    "Paired aperture silhouettes with persistent per-link colors, exit clearance previews and actual graph connections.",
+    "Source research only: complete family content, exact-source visual acceptance, audio audition, NPC parity and crowded performance remain pending.",
+    "No new external model, texture, animation or sound is admitted by this record. Existing approved resources and historical exclusions are retained."
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "portality_comparison",
+      "source_type": "minecraft_mod",
+      "source_url": "https://github.com/InnovativeOnlineIndustries/Portality/tree/42bcc53ffc46ce8400bfe66fd45d5ae85441d667",
+      "author": "InnovativeOnlineIndustries",
+      "source_version": "42bcc53ffc46ce8400bfe66fd45d5ae85441d667",
+      "source_files": [
+        "LICENSE",
+        "README.md",
+        "src/main/resources/assets/portality/textures/blocks/portal_render.png",
+        "src/main/resources/assets/portality/textures/blocks/portal_render_alt.png"
+      ],
+      "license": "MIT root notice; exact asset scope unverified",
+      "license_verified": false,
+      "license_evidence": [
+        "https://github.com/InnovativeOnlineIndustries/Portality/tree/42bcc53ffc46ce8400bfe66fd45d5ae85441d667"
+      ],
+      "decision": "unresolved",
+      "asset_refs": [],
+      "reason": "Inspected the pinned source inventory and both actual portal masks. The strip/noise images do not encode paired endpoint topology or clearance. Root MIT alone is not a cleared exact asset permission; no donor code, engine or art imported.",
+      "comparison": {
+        "online_vs_mod": "Compare the inspected mod component inventory with the existing approved CC0 particles and the family-specific missing geometry below.",
+        "visible_improvement": "No actual Minecraft superiority or completed visual comparison is claimed.",
+        "technical_suitability": "Paired aperture silhouettes with persistent per-link colors, exit clearance previews and actual graph connections. Keep the current renderer/module interfaces and native animation owner."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "portals_runtime_geometry_plan",
+      "source_type": "original",
+      "source_url": null,
+      "author": "Hunters-and-Gates spatial lane",
+      "source_version": "family geometry plan; implementation and rendered acceptance pending",
+      "source_files": [],
+      "license": "project source",
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "original",
+      "asset_refs": [],
+      "reason": "Paired aperture silhouettes with persistent per-link colors, exit clearance previews and actual graph connections.",
+      "comparison": {
+        "online_vs_mod": "The researched component inventory does not supply cleared runtime-dependent topology and state. Reuse approved particle primitives only where they fit; author the missing shapes in the family renderer.",
+        "visible_improvement": "Planned readability benefit only; validate actual production frames before acceptance.",
+        "technical_suitability": "Bounded synchronized family nodes; no new world owner, resource pool, per-node ticking entity or donor gameplay dependency."
+      },
+      "rendered_artifacts": []
+    }
+  ],
   "existing_asset_refs": [
     "assets:kenney/dirt_01",
     "assets:kenney/flame_01",

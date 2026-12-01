@@ -15,3 +15,17 @@ fusion, balance or performance acceptance. Keep unverified content explicit.
 Record source SHA, commands, native outcomes, rendered artifact links, counters,
 cleanup/save checks and remaining shared-interface requests here. Do not commit
 runtime worlds, private logs, credentials or third-party mod JARs.
+
+## Bounded lane prototype
+
+New family-local provider, controller, procedural model, native probe and client probe are authored. New behavior acceptance is pending actual native and rendered results. No complete-family claim is made. Every controller is unsaved, canonically leased and bounded. Only shared confirmed useful events award progression. Authored Authority trials remain content-only until the lead-owned runtime is verified.
+
+Portals supports only self transport in the same dimension, at most three pairs for 400 ticks and range 24. Fresh full-body loaded clearance, support, hazards, border/build height, protected-body overlap and current native movement admission apply before every traversal. A per-actor leave/re-entry and 20-tick guard blocks recursion. Ally/projectile/forced travel, reflection, complete Shutter behavior and full mastery journey remain pending.
+
+## Native prototype verification
+
+The implementation tree passes 218 JVM cases and 445 full-pack native cases (zero XML failures/errors), plus 178 repository tests with one environment skip. Native/test source fingerprint: `ae74d98865bcdf20e0861255c63ac920ae336f4c584fbc2fbd9cf87cdfa7eddc`. Rendered acceptance for these new mechanics remains pending. Commands: `python tools/family_content.py generate --write`; addon `gradlew.bat --no-daemon -PfullPackRuntime=true build runGameTestServer`.
+
+Real player and managed-NPC casts use current native movement intent for actual traversal and a separately paid six-node relink on the original allocation. Fresh obstruction, protected-body overlap, magma rejection and pre-charge source cancellation pass with actual positions and unchanged terrain. An initial 439/440 run failed the NPC Portal Chain traversal assertion; subsequent 444/444 and 445/445 runs pass. The latter logs entry, zero native motion, current advance intent and exactly one traversal at each charge boundary. The initial failure remains an explicit unresolved robustness observation; rendered/native acceptance is not a complete-family claim.
+
+The same source also passes all 245 absent-Society native cases, zero XML failures/errors. The 307-skill actual client retry is still pending; historical Gravity client receipts do not establish these new mechanics.

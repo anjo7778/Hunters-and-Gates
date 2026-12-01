@@ -6,7 +6,7 @@
       "id": "time_1",
       "family": "time",
       "name": "Hunter Temporal Lock",
-      "summary": "Temporal Lock \u2014 Time",
+      "summary": "Temporal Lock — Time",
       "detail": "Uses native hunter mana and cooldowns. domain.",
       "color": "AQUA",
       "cost": "MEDIUM",
@@ -29,7 +29,7 @@
       "id": "time_2",
       "family": "time",
       "name": "Hunter Borrowed Moment",
-      "summary": "Borrowed Moment \u2014 Time",
+      "summary": "Borrowed Moment — Time",
       "detail": "Uses native hunter mana and cooldowns. buff.",
       "color": "LIGHT_PURPLE",
       "cost": "MEDIUM",
@@ -73,6 +73,183 @@
         }
       ],
       "npc_mastery": "transcendent"
+    },
+    {
+      "id": "time_temporal_reading",
+      "family": "time",
+      "name": "Hunter Temporal Reading",
+      "summary": "Temporal Reading — Time",
+      "detail": "Read nearby visible opponents before choosing a moment to act.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 160,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "sense",
+          "radius": 16,
+          "range": 16,
+          "duration_ticks": 100
+        }
+      ]
+    },
+    {
+      "id": "time_brief_reprieve",
+      "family": "time",
+      "name": "Hunter Brief Reprieve",
+      "summary": "Brief Reprieve — Time",
+      "detail": "Buy a short defensive moment with a small finite ward.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 3,
+          "duration_ticks": 60,
+          "mode": "temporal_reprieve"
+        }
+      ]
+    },
+    {
+      "id": "time_time_snare",
+      "family": "time",
+      "name": "Hunter Time Snare",
+      "summary": "Time Snare — Time",
+      "detail": "Catch one visible opponent in a brief local stasis. The rest of the battlefield keeps moving.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 200,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "stasis",
+          "range": 10,
+          "duration_ticks": 35
+        }
+      ]
+    },
+    {
+      "id": "time_borrowed_step",
+      "family": "time",
+      "name": "Hunter Borrowed Step",
+      "summary": "Borrowed Step — Time",
+      "detail": "Take a fast collision-safe combat step and briefly carry its momentum into your movement.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "dash",
+          "range": 5,
+          "duration_ticks": 6,
+          "speed": 1
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 40,
+          "movement_speed": 0.1
+        }
+      ]
+    },
+    {
+      "id": "time_delayed_strike",
+      "family": "time",
+      "name": "Hunter Delayed Strike",
+      "summary": "Delayed Strike — Time",
+      "detail": "Declare a visible opponent and release one strike after a readable delay. Leaving its range or breaking sight counters the release.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 240,
+      "tier": "mastery",
+      "npc_mastery": "expert",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "time:window",
+          "mode": "strike",
+          "node_count": 1,
+          "damage": 8,
+          "charge_ticks": 30,
+          "duration_ticks": 100,
+          "range": 24
+        }
+      ]
+    },
+    {
+      "id": "time_localized_chronosphere",
+      "family": "time",
+      "name": "Hunter Localized Chronosphere",
+      "summary": "Localized Chronosphere — Time",
+      "detail": "Schedule three brief stasis pulses on visible opponents. Breaking the clock cancels pending moments; already applied pulses finish normally.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 320,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "time:window",
+          "mode": "sphere",
+          "node_count": 3,
+          "damage": 0,
+          "charge_ticks": 20,
+          "duration_ticks": 160,
+          "range": 24
+        }
+      ]
+    },
+    {
+      "id": "time_temporal_sovereignty",
+      "family": "time",
+      "name": "Hunter Temporal Sovereignty",
+      "summary": "Temporal Sovereignty — Time",
+      "detail": "Hold a finite sequence of stasis and delayed strike moments. Reorder Moment can change which future interaction arrives first without reopening settled events.",
+      "color": "AQUA",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "transcendence",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "time:window",
+          "mode": "sovereign",
+          "node_count": 3,
+          "damage": 4,
+          "charge_ticks": 20,
+          "duration_ticks": 200,
+          "range": 24
+        }
+      ]
+    },
+    {
+      "id": "time_reorder_moment",
+      "family": "time",
+      "name": "Hunter Reorder Moment",
+      "summary": "Reorder Moment — Time",
+      "detail": "Swap the next two pending moments on your existing Sovereignty clock once. Their deadlines and original actions remain conserved.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 120,
+      "tier": "mastery",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "time:reorder",
+          "range": 24
+        }
+      ]
     }
   ]
 }

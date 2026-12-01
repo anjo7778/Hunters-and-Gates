@@ -17,5 +17,9 @@
     "restricted": true,
     "default_availability": "player_exclusive",
     "rarity": "restricted"
-  }
+  },
+  "module_provider": "com.huntersandgates.families.time.TimeModule",
+  "client_module_provider": "com.huntersandgates.families.time.client.TimeClientModule",
+  "game_test_provider": "com.huntersandgates.families.time.gametest.TimeNativeProbe",
+  "client_test_provider": "com.huntersandgates.families.time.clienttest.TimeClientProbe"
 }

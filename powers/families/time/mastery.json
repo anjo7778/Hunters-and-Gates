@@ -4,11 +4,11 @@
   "challenges": [
     {
       "id": "time_intermediate",
-      "name": "Bounded Temporal Lock",
-      "objective": "Use Hunter Temporal Lock for 3 confirmed useful outcomes across at least 2 distinct targets and 1 separate encounters.",
+      "name": "Temporal Lock Admission",
+      "objective": "Confirm actual local stasis against separate eligible opponents. Earn 3 confirmed outcomes across 2 targets and 1 encounters.",
       "unlocks": "intermediate",
       "kinds": [
-        "domain"
+        "control"
       ],
       "abilities": [
         "time_1"
@@ -23,8 +23,8 @@
     },
     {
       "id": "time_advanced",
-      "name": "Borrowed Moment",
-      "objective": "Use Hunter Borrowed Moment for 4 confirmed useful outcomes across at least 3 distinct targets and 2 separate encounters.",
+      "name": "Borrowed Moment in Combat",
+      "objective": "Land native melee hits while Borrowed Moment is active. Earn 4 confirmed outcomes across 3 targets and 2 encounters.",
       "unlocks": "advanced",
       "kinds": [
         "hit"
@@ -42,14 +42,14 @@
     },
     {
       "id": "time_expert",
-      "name": "Contested Temporal Control",
-      "objective": "Use Hunter Temporal Lock for 6 confirmed useful outcomes across at least 3 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "name": "Contested Time Snare",
+      "objective": "Admit a real Time Snare while eligible hostiles threaten the encounter. Earn 6 confirmed outcomes across 3 targets and 3 encounters.",
       "unlocks": "expert",
       "kinds": [
-        "domain"
+        "control"
       ],
       "abilities": [
-        "time_1"
+        "time_time_snare"
       ],
       "outcomes": 6,
       "targets": 3,
@@ -63,14 +63,14 @@
     },
     {
       "id": "time_master",
-      "name": "Pause and Act",
-      "objective": "Use Hunter Borrowed Moment for 8 confirmed useful outcomes across at least 4 distinct targets and 4 separate encounters. Alternate this technique with a different owned technique in the same family.",
+      "name": "Scheduled Follow-through",
+      "objective": "Follow another owned Time technique with an actual delayed strike before the combination window closes. Earn 8 confirmed outcomes across 4 targets and 4 encounters.",
       "unlocks": "master",
       "kinds": [
         "hit"
       ],
       "abilities": [
-        "time_2"
+        "time_delayed_strike"
       ],
       "outcomes": 8,
       "targets": 4,
@@ -84,14 +84,14 @@
     },
     {
       "id": "time_transcendent",
-      "name": "Temporal Sovereignty Restraint",
-      "objective": "Use Hunter Temporal Lock for 12 confirmed useful outcomes across at least 5 distinct targets and 5 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "name": "Chronosphere Restraint",
+      "objective": "Confirm useful scheduled stasis while eligible hostiles threaten the encounter. Earn 12 confirmed outcomes across 5 targets and 5 encounters.",
       "unlocks": "transcendent",
       "kinds": [
-        "domain"
+        "control"
       ],
       "abilities": [
-        "time_1"
+        "time_localized_chronosphere"
       ],
       "outcomes": 12,
       "targets": 5,

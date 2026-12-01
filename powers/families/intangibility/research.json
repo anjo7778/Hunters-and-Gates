@@ -1,12 +1,56 @@
 {
   "schema": 1,
   "family": "intangibility",
-  "status": "pending",
+  "status": "in_progress",
   "gaps": [
-    "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-    "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+    "A translucent bodily phase boundary, invalid-exit warning and retained safe-return silhouette; no spectator-mode or flight grant.",
+    "Source research only: complete family content, exact-source visual acceptance, audio audition, NPC parity and crowded performance remain pending.",
+    "No new external model, texture, animation or sound is admitted by this record. Existing approved resources and historical exclusions are retained."
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "intangible_effect_comparison",
+      "source_type": "minecraft_mod",
+      "source_url": "https://www.curseforge.com/minecraft/mc-mods/intangible-effect",
+      "author": "WuHeShrHang",
+      "source_version": "1.0.3; official project description only",
+      "source_files": [],
+      "license": "MIT metadata; exact art scope unverified",
+      "license_verified": false,
+      "license_evidence": [
+        "https://www.curseforge.com/minecraft/mc-mods/intangible-effect"
+      ],
+      "decision": "unresolved",
+      "asset_refs": [],
+      "reason": "Official description identifies an overlay path and MIT metadata. Exact pinned art provenance, source notice and reuse scope still need inspection. No jar or overlay imported.",
+      "comparison": {
+        "online_vs_mod": "Compare the inspected mod component inventory with the existing approved CC0 particles and the family-specific missing geometry below.",
+        "visible_improvement": "No actual Minecraft superiority or completed visual comparison is claimed.",
+        "technical_suitability": "A translucent bodily phase boundary, invalid-exit warning and retained safe-return silhouette; no spectator-mode or flight grant. Keep the current renderer/module interfaces and native animation owner."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "intangibility_runtime_geometry_plan",
+      "source_type": "original",
+      "source_url": null,
+      "author": "Hunters-and-Gates spatial lane",
+      "source_version": "family geometry plan; implementation and rendered acceptance pending",
+      "source_files": [],
+      "license": "project source",
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "original",
+      "asset_refs": [],
+      "reason": "A translucent bodily phase boundary, invalid-exit warning and retained safe-return silhouette; no spectator-mode or flight grant.",
+      "comparison": {
+        "online_vs_mod": "The researched component inventory does not supply cleared runtime-dependent topology and state. Reuse approved particle primitives only where they fit; author the missing shapes in the family renderer.",
+        "visible_improvement": "Planned readability benefit only; validate actual production frames before acceptance.",
+        "technical_suitability": "Bounded synchronized family nodes; no new world owner, resource pool, per-node ticking entity or donor gameplay dependency."
+      },
+      "rendered_artifacts": []
+    }
+  ],
   "existing_asset_refs": [
     "assets:kenney/dirt_01",
     "assets:kenney/flame_01",

@@ -76,7 +76,48 @@
       "trial": "Maintain a consistent authored clause through both its advantage and its drawback.",
       "complete": "Enforce one visible local rule with symmetric limits, expiry and a break condition.",
       "npc_partial": "extremely rare, policy/potential/mastery/resources required",
-      "npc_complete": "disabled by default; never grants System or bypasses X"
+      "npc_complete": "disabled by default; never grants System or bypasses X",
+      "content_status": "individual_trial_content_pending_shared_Authority_runtime_and_SPAT_006",
+      "trial_content": {
+        "partial": {
+          "objective": "Maintain one declared local clause through both an actual benefit and its authored restriction within the same visible rule zone.",
+          "required_facts": [
+            "one_supported_clause_declared",
+            "actual_benefit_observed",
+            "actual_restriction_observed",
+            "same_boundary_and_scope_used"
+          ],
+          "failure_conditions": [
+            "arbitrary_save_data_access",
+            "asymmetric_limit_bypass",
+            "clause_changed_without_new_payment",
+            "unrestored_expiry",
+            "protected_participant_harmed"
+          ],
+          "mechanic": "Maintain one declared local clause through both an actual benefit and its authored restriction within the same visible rule zone."
+        },
+        "complete": {
+          "objective": "Replace one supported local rule with another after ending the old clause. Explicit actors, limits, break condition and expiry remain enforceable throughout.",
+          "required_facts": [
+            "accepted_partial_trial",
+            "old_clause_ended_before_replacement",
+            "new_clause_paid_and_declared",
+            "advantage_and_drawback_consistent",
+            "clean_end_without_world_mutation"
+          ],
+          "failure_conditions": [
+            "arbitrary_save_data_access",
+            "asymmetric_limit_bypass",
+            "clause_changed_without_new_payment",
+            "unrestored_expiry",
+            "protected_participant_harmed",
+            "stale_or_replayed_fact"
+          ],
+          "mechanic": "Replace one supported local rule with another after ending the old clause. Explicit actors, limits, break condition and expiry remain enforceable throughout."
+        },
+        "presentation": "One visible clause and boundary, separate benefit/restriction glyphs, and an unmistakable end before a replacement starts. Actual Authority rendering remains pending.",
+        "owner": "Lead shared fragment, attunement, native System and trial owner. Family content cannot grant Authority, rarity, rank, System or native funds."
+      }
     },
     "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
   }

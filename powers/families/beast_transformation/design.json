@@ -30,7 +30,7 @@
         "name": "Territorial Roar",
         "mastery": "advanced",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "registered_implementation_native_and_rendered_verification_pending"
       },
       {
         "name": "Predatory Climb",
@@ -66,7 +66,8 @@
     "registered_ids": [
       "beast_transformation_1",
       "beast_transformation_2",
-      "beast_transformation_authority"
+      "beast_transformation_authority",
+      "beast_transformation_territorial_roar"
     ],
     "authority_eligible": false,
     "fusion_paths": [],

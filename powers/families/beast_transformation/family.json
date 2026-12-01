@@ -17,5 +17,8 @@
     "restricted": false,
     "default_availability": "shared",
     "rarity": "rare"
-  }
+  },
+  "module_provider": "com.huntersandgates.families.beast_transformation.BeastTransformationModule",
+  "game_test_provider": "com.huntersandgates.families.beast_transformation.gametest.BeastNativeProbe",
+  "client_test_provider": "com.huntersandgates.families.beast_transformation.clienttest.BeastClientProbe"
 }

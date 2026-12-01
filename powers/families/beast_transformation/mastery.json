@@ -43,13 +43,15 @@
     {
       "id": "beast_transformation_expert",
       "name": "Contested Beast Form",
-      "objective": "Use Hunter Primal Form for 6 confirmed useful outcomes across at least 3 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "objective": "Use Primal Form or Territorial Roar for 6 confirmed useful outcomes across at least 3 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
       "unlocks": "expert",
       "kinds": [
-        "transformation"
+        "transformation",
+        "control"
       ],
       "abilities": [
-        "beast_transformation_1"
+        "beast_transformation_1",
+        "beast_transformation_territorial_roar"
       ],
       "outcomes": 6,
       "targets": 3,
@@ -64,13 +66,15 @@
     {
       "id": "beast_transformation_master",
       "name": "Form and Pursuit",
-      "objective": "Use Hunter Rending Pounce for 8 confirmed useful outcomes across at least 4 distinct targets and 4 separate encounters. Alternate this technique with a different owned technique in the same family.",
+      "objective": "Combine Rending Pounce and other owned Beast techniques, or use Territorial Roar in those combinations, for 8 confirmed useful outcomes across at least 4 distinct targets and 4 separate encounters.",
       "unlocks": "master",
       "kinds": [
-        "teleport"
+        "teleport",
+        "control"
       ],
       "abilities": [
-        "beast_transformation_2"
+        "beast_transformation_2",
+        "beast_transformation_territorial_roar"
       ],
       "outcomes": 8,
       "targets": 4,

@@ -1,5 +1,11 @@
 # Beast Transformation — implementation status
 
+## Territorial Roar component
+
+Territorial Roar is registered at Advanced mastery through the existing extension/control owner. One paid native cast can root at most four visible eligible hostiles in a six-block, 140-degree frontal cone for 30 ticks, with a three-block vertical limit. It cannot refresh an existing root, reach behind the actor or through walls, or claim destructive damage. NPCs require their current native target to be in that territory; the family adds no AI scheduler or identity. The visible production wave and native Minecraft wolf howl accompany an actually admitted control.
+
+Expert and Master challenges retain their IDs, thresholds, intervals and tactics and accept the actual useful roar as an additional route. Their original transformation/pounce routes remain. Family-owned native cases exercise finite multi-target allocation, excluded rear/high/occluded targets, exact native cost, no-effect denial and source cleanup. Native matrix and actual-client probes observe the production effect. These additions are not yet executed or accepted; distinct forms, Primal Integration, protection, movement and full-family acceptance remain pending the reviewed shared APIs. The wave uses existing authored renderer geometry; the Minecraft sound is referenced, not redistributed.
+
 Owner: `forms-support`. Stable family ID: `beast_transformation`.
 
 Full-family acceptance: **pending**. Preserved registration, starter or component

@@ -79,6 +79,6 @@ public final class SealingClientProbe implements FamilyClientProbe {
             host.check(scene.mainManaBefore - HunterMana.current(player) == scene.mainCost, "The main cast pays its exact native cost separately from preparation");
         });
         if (!counter) host.capture("probe_" + ability.id() + "_exposed_anchor", ability.id(), -1, 0);
-        else host.serverAction("close completed native counter scene", player -> { scene.close(); scene = null; });
+        host.serverAction("close captured independent Sealing scene", player -> { scene.close(); scene = null; });
     }
 }

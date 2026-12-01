@@ -39,6 +39,7 @@ jobs:
           python -m unittest discover -s visuals -p 'test_combat_compat_packs.py' -v
           python visuals/generate_hunter_society_pack.py --check
           python -m unittest discover -s visuals -p 'test_hunter_society_pack.py' -v
+          python -m unittest discover -s visuals -p 'test_pack_index.py' -v
       - name: Verify deterministic resource pack
         run: |
           python visuals/build_pack.py --output dist/HG-Visual-Starter.zip
@@ -55,6 +56,12 @@ jobs:
           python visuals/generate_dungeon_pack.py --output /tmp/hg-dungeon-pack/
           cmp dist/HG-Dungeon-Environments.zip /tmp/hg-dungeon-pack/HG-Dungeon-Environments.zip
           cmp dist/dungeon-pack-manifest.json /tmp/hg-dungeon-pack/dungeon-pack-manifest.json
+      - name: Verify deterministic opt-in pack index
+        run: |
+          python visuals/index_packs.py dist/ --profile core
+          cp dist/visual-pack-index.json /tmp/hg-visual-pack-index.json
+          python visuals/index_packs.py dist/ --profile core
+          cmp dist/visual-pack-index.json /tmp/hg-visual-pack-index.json
       - name: Upload testable starter
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:

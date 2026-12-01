@@ -21,6 +21,10 @@ public final class MonsterEntities {
         TYPES.register("orc_warrior", () -> EntityType.Builder.of(OrcWarriorEntity::new, MobCategory.MONSTER)
             .sized(.95F,2.3F).clientTrackingRange(8).updateInterval(1).build(HuntersGates.ID + ":orc_warrior"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<YoungDragonEntity>> YOUNG_DRAGON =
+        TYPES.register("young_dragon", () -> EntityType.Builder.of(YoungDragonEntity::new, MobCategory.MONSTER)
+            .sized(1.8F,1.5F).clientTrackingRange(10).updateInterval(1).build(HuntersGates.ID + ":young_dragon"));
+
     public static void register(IEventBus bus) {
         TYPES.register(bus);
         bus.addListener(MonsterEntities::attributes);
@@ -28,6 +32,7 @@ public final class MonsterEntities {
     private static void attributes(EntityAttributeCreationEvent event) {
         event.put(GREEN_SLIME.get(), GreenSlimeEntity.attributes().build());
         event.put(ORC_WARRIOR.get(), OrcWarriorEntity.attributes().build());
+        event.put(YOUNG_DRAGON.get(), YoungDragonEntity.attributes().build());
     }
     private MonsterEntities() {}
 }

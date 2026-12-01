@@ -39,12 +39,14 @@ public abstract class TimedMeleeMonster extends Monster {
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(2, new TimedAttackGoal());
-        goalSelector.addGoal(5, new RandomStrollGoal(this, .85));
+        goalSelector.addGoal(5, roamingGoal());
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
+
+    protected Goal roamingGoal() { return new RandomStrollGoal(this, .85); }
 
     private boolean validTarget(LivingEntity target) {
         return target != null && target.isAlive() && target.level() == level()

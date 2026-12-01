@@ -391,7 +391,7 @@
         "verification": "source_clip_names_checked_runtime_unverified"
       },
       "runtime_entity": "huntersgates:orc_warrior",
-      "renderer": "temporary_native_humanoid_preview"
+      "renderer": "optional_verified_original_rig_or_preview"
     },
     {
       "id": "orc_archer",
@@ -820,7 +820,7 @@
       "id": "young_dragon",
       "name": "Young Dragon",
       "threat_class": "A",
-      "status": "design_candidate",
+      "status": "prototype_registered",
       "native_equivalent_review": true,
       "encounter_enabled": false,
       "repeatable": true,
@@ -838,7 +838,9 @@
         "combat_design": "flying dragon",
         "loot_candidate": "dragon_scale",
         "verification": "source_clip_names_checked_runtime_unverified"
-      }
+      },
+      "runtime_entity": "huntersgates:young_dragon",
+      "renderer": "optional_verified_original_rig_or_preview"
     },
     {
       "id": "frost_giant",

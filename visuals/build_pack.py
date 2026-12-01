@@ -95,6 +95,9 @@ def validate():
     for name in ("rune_strip", "socket", "plate_material", "plate_emission"):
         check_png(ASSETS / "textures" / "appearance" / "equipment" / f"{name}.png", (64,64))
     check_png(ASSETS / "textures" / "appearance" / "ui" / "icons.png", (160,160))
+    skill_icons = ("bone_barrage", "shortcut", "gaster_blaster", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release")
+    for name in skill_icons:
+        check_png(ASSETS / "textures" / "appearance" / "skills" / f"{name}.png", (32,32))
     check_png(PACK / "pack.png", (64, 64), neutral=False)
     studio = (ROOT / "appearance-studio.html").read_text(encoding="utf-8")
     marker = '<script id="sans-profile" type="application/json">'
@@ -137,6 +140,7 @@ def validate():
     expected_files.update(f"assets/huntersgates/textures/appearance/equipment/{n}.png"
                           for n in ("rune_strip", "socket", "plate_material", "plate_emission"))
     expected_files.add("assets/huntersgates/textures/appearance/ui/icons.png")
+    expected_files.update(f"assets/huntersgates/textures/appearance/skills/{name}.png" for name in skill_icons)
     actual = {p.relative_to(PACK).as_posix() for p in PACK.rglob("*") if p.is_file()}
     require(actual == expected_files, "Unexpected or missing pack files")
     return sorted(actual)

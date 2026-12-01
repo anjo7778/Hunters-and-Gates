@@ -53,3 +53,14 @@ initial filename filter matched no fallback. The read-only diagnostic now
 reports bounded actual asset/class paths and candidates. An absent resolver
 is not claimed as successful integration, and it no longer blocks unrelated
 render checks. Exact dependency integrity errors remain fatal.
+
+## Standalone skill texture exports
+
+The seven implemented skill cells also have individual original 32×32 RGBA
+texture files under `huntersgates:textures/appearance/skills/`. Their source
+is the same editable line-art catalog, and the generator checks each image
+against its exact atlas cell. `SystemIcons.nativeSkillTexture` returns an
+optional resource location only for exact enabled contributed native names
+with standalone artwork. All other names leave the donor resolver unchanged.
+This is the resource/lookup boundary for a future native adapter, not a claim
+that SLS has already called it.

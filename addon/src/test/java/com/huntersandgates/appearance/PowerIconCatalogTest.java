@@ -15,9 +15,13 @@ class PowerIconCatalogTest {
             assertNotEquals(PowerIconCatalog.Icon.UNKNOWN,icon);
             assertTrue(icons.add(icon));
             assertEquals(icon,PowerIconCatalog.nativeName(a.name()));
+            assertEquals("textures/appearance/skills/"+id+".png",PowerIconCatalog.nativeTexturePath(a.name()).orElseThrow());
         }
         assertEquals(PowerIconCatalog.Icon.UNKNOWN,PowerIconCatalog.nativeName("Gaster blaster"));
         assertEquals(PowerIconCatalog.Icon.UNKNOWN,PowerIconCatalog.nativeName("unknown skill"));
+        assertTrue(PowerIconCatalog.nativeTexturePath("unknown skill").isEmpty());
+        assertTrue(PowerIconCatalog.nativeTexturePath("Gaster blaster").isEmpty());
+        assertTrue(PowerIconCatalog.nativeTexturePath(null).isEmpty());
     }
     @Test void categoryFallbackDoesNotEnableAPlannedPower(){
         for(var f:PowerCatalog.get().families().values())

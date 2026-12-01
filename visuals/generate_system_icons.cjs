@@ -7,18 +7,53 @@ function be(n){return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255]}
 function crc32(a){let c=0xffffffff;for(let b of a){c^=b;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0)}return(c^0xffffffff)>>>0}
 function chunk(type,data){let t=Array.from(type,x=>x.charCodeAt(0));return [...be(data.length),...t,...data,...be(crc32([...t,...data]))]}
 function makeAtlas(icons){let size=160,raw=[];for(let y=0;y<size;y++){raw.push(0);for(let x=0;x<size;x++){let idx=Math.floor(y/32)*5+Math.floor(x/32),xx=x%32,yy=y%32,shapes=icons[idx][1],count=0;for(let dy of [.125,.375,.625,.875])for(let dx of [.125,.375,.625,.875])if(shapes.some(s=>hit(xx+dx,yy+dy,s)))count++;raw.push(255,255,255,Math.round(255*count/16))}}let a=1,b=0;for(let v of raw){a=(a+v)%65521;b=(b+a)%65521}let z=[0x78,0x01];for(let off=0;off<raw.length;off+=65535){let n=Math.min(65535,raw.length-off),m=(~n)&65535;z.push(off+n===raw.length?1:0,n&255,n>>>8,m&255,m>>>8,...raw.slice(off,off+n))}z.push(...be((b<<16)|a));return [137,80,78,71,13,10,26,10,...chunk("IHDR",[...be(size),...be(size),8,6,0,0,0]),...chunk("IDAT",z),...chunk("IEND",[])];}
+function makeSkillTexture(shapes){
+ let size=32,raw=[];
+ for(let y=0;y<size;y++){raw.push(0);for(let x=0;x<size;x++){
+  let count=0;for(let dy of [.125,.375,.625,.875])for(let dx of [.125,.375,.625,.875])if(shapes.some(s=>hit(x+dx,y+dy,s)))count++;
+  raw.push(255,255,255,Math.round(255*count/16));
+ }}
+ let a=1,b=0;for(let v of raw){a=(a+v)%65521;b=(b+a)%65521}let n=raw.length,m=(~n)&65535;
+ let z=[0x78,0x01,1,n&255,n>>>8,m&255,m>>>8,...raw,...be((b<<16)|a)];
+ return [137,80,78,71,13,10,26,10,...chunk("IHDR",[...be(size),...be(size),8,6,0,0,0]),...chunk("IDAT",z),...chunk("IEND",[])];
+}
 const bytes=Buffer.from(makeAtlas(icons));
 const relative="assets/huntersgates/textures/appearance/ui/icons.png";
 const root=path.resolve(__dirname,"..");
 const targets=[path.join(__dirname,"resourcepack",relative),path.join(root,"addon/src/main/resources",relative)];
+const exportsByPath=new Map([[relative,bytes]]);
+for(const [name,shapes] of icons.slice(1,8)){
+ exportsByPath.set("assets/huntersgates/textures/appearance/skills/"+name.toLowerCase()+".png",
+  Buffer.from(makeSkillTexture(shapes)));
+}
+const roots=[path.join(__dirname,"resourcepack"),path.join(root,"addon/src/main/resources")];
 const args=process.argv.slice(2);
-if(args.length===1&&args[0]==="--write"){for(const file of targets){fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,bytes);}}
+if(args.length===1&&args[0]==="--write"){
+ for(const [relative,data] of exportsByPath)for(const base of roots){
+  const file=path.join(base,relative);
+  fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,data);
+ }
+}
 else if(args.length===1&&args[0]==="--check"){
- for(const file of targets)if(!fs.readFileSync(file).equals(bytes))throw Error("Icon atlas differs from original vector source: "+file);
+ for(const [relative,data] of exportsByPath)for(const base of roots){
+  const file=path.join(base,relative);
+  if(!fs.readFileSync(file).equals(data))throw Error("Icon texture differs from original vector source: "+file);
+ }
+ // The individual texture crops must represent exactly the original atlas cells.
+ const rawAtlas=require("node:zlib").inflateSync(bytes.subarray(41,bytes.length-16));
+ // PNG IDAT data starts at byte 41 and is followed by its CRC and IEND.
+ if(rawAtlas.length!==160*(160*4+1))throw Error("Unexpected atlas raster");
+ for(let i=1;i<=7;i++){
+  const raster=require("node:zlib").inflateSync(exportsByPath.get("assets/huntersgates/textures/appearance/skills/"+icons[i][0].toLowerCase()+".png").subarray(41,-16));
+  for(let y=0;y<32;y++){
+   const start=(Math.floor(i/5)*32+y)*641+1+(i%5)*128;
+   if(!raster.subarray(y*129+1,(y+1)*129).equals(rawAtlas.subarray(start,start+128)))throw Error("Skill icon differs from atlas cell: "+icons[i][0]);
+  }
+ }
  const java=fs.readFileSync(path.join(root,"addon/src/main/java/com/huntersandgates/appearance/PowerIconCatalog.java"),"utf8");
  const names=java.split("public enum Icon {")[1].split(";")[0].match(/[A-Z][A-Z_]+/g);
  if(JSON.stringify(names)!==JSON.stringify(icons.map(i=>i[0])))throw Error("Icon atlas layout drift");
- console.log("Validated original 25-cell icon atlas and Java mapping.");
+ console.log("Validated original 25-cell icon atlas, seven standalone skill textures and Java mapping.");
 }else if(args.length===2&&args[0]==="--preview"){
  const data="data:image/png;base64,"+bytes.toString("base64");
  const cards=icons.map(([name],i)=>'<article><div class="icon" style="background-position:-'+(i%5*64)+'px -'+(Math.floor(i/5)*64)+'px"></div><strong>'+name.toLowerCase().replaceAll("_"," ")+'</strong></article>').join("");

@@ -2,6 +2,7 @@ package com.huntersandgates.appearance;
 
 import com.huntersandgates.platform.PowerCatalog;
 import java.util.Map;
+import java.util.Optional;
 
 /** Read-only icon selection from stable native power identifiers. */
 public final class PowerIconCatalog {
@@ -49,6 +50,16 @@ public final class PowerIconCatalog {
             if(f!=null&&f.enabled()&&a.name().equals(name))return ability(a.id());
         }
         return Icon.UNKNOWN;
+    }
+    /** Standalone image path for explicitly contributed, enabled native skills only. */
+    public static Optional<String> nativeTexturePath(String name){
+        if(name==null||name.length()>100)return Optional.empty();
+        for(var a:PowerCatalog.get().abilities().values()){
+            var f=PowerCatalog.get().families().get(a.family());
+            if(f!=null&&f.enabled()&&a.name().equals(name)&&ABILITIES.containsKey(a.id()))
+                return Optional.of("textures/appearance/skills/"+a.id()+".png");
+        }
+        return Optional.empty();
     }
     public static Icon gate(GateAppearance a){
         if(a==null||a.state()==GateAppearance.State.UNKNOWN)return Icon.UNKNOWN;

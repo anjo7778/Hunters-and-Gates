@@ -467,9 +467,15 @@ public final class PowerSettingsScreen extends Screen {
         FamilyInfo info = selectedInfo();
         FamilyRule rule = draft == null || info == null ? null : draft.family(info.id());
         if (!browsing() || rule == null) {
-            line(g, browsing() ? "Family details" : "Awakening policy", x + 9, y + 10, w - 18, BLUE);
-            wrapped(g, browsing() ? "Select a family to inspect its settings."
-                    : "Player and NPC rarity pools are independent. Select Family weights to configure individual powers.", x + 9, y + 29, w - 18, 6, MUTED);
+            CivicTheme.section(g,font,browsing()?"FAMILY DETAILS":"AWAKENING POLICY",x,y,w);
+            if(!browsing()&&draft!=null){
+                line(g,"PLAYER BASE DRAW",x+9,y+27,w-18,BLUE);
+                line(g,probabilities(false).isEmpty()?"No eligible family":probabilities(false).size()+" eligible families",x+9,y+40,w-18,TEXT);
+                line(g,"NPC BASE DRAW",x+9,y+60,w-18,CivicStyle.GOOD);
+                line(g,probabilities(true).isEmpty()?"No eligible family":probabilities(true).size()+" eligible families",x+9,y+73,w-18,TEXT);
+                wrapped(g,"Bars show base random odds, not rank or strength. NPC class filters still apply. Empty pools grant no power.",
+                        x+9,y+93,w-18,Math.max(1,Math.min(8,(layout.bottom-y-99)/10)),MUTED);
+            }else wrapped(g,"Select a family to inspect its settings.",x+9,y+29,w-18,6,MUTED);
             return;
         }
         icon(g, info, x + 9, y + 9, 24);
@@ -764,7 +770,8 @@ public final class PowerSettingsScreen extends Screen {
 
     private final class RuleList extends ContainerObjectSelectionList<RuleRow> {
         RuleList(int width, int height, int top) {
-            super(Minecraft.getInstance(), width, height, top, layout.dense ? 42 : 58);
+            super(Minecraft.getInstance(), width, height, top,
+                    page==Page.AWAKENING?AwakeningPresentation.itemHeight(layout.dense):(layout.dense?42:58));
             centerListVertically = false;
         }
         @Override protected void renderListBackground(GuiGraphics g) {
@@ -850,7 +857,29 @@ public final class PowerSettingsScreen extends Screen {
                     layout.dense ? Math.min(128, Math.max(100, (rowWidth - 10) / 3)) - 4 : rowWidth - 10, TEXT);
             place(left + 5, top, rowWidth - 10);
             for (AbstractWidget widget : widgets) widget.render(graphics, mouseX, mouseY, partialTick);
-            line(graphics, detail(), left + 5, top + (layout.dense ? 27 : 44), rowWidth - 10, MUTED);
+            renderDetails(graphics,left,top,rowWidth);
+        }
+        void renderDetails(GuiGraphics g,int left,int top,int rowWidth){
+            line(g,detail(),left+5,top+(layout.dense?27:44),rowWidth-10,MUTED);
+        }
+        void renderOdds(GuiGraphics g,int left,int top,int rowWidth,double player,double npc){
+            int labelY=top+AwakeningPresentation.weightLabelY(layout.dense);
+            // Both odds rows end in the same two editable weight fields.
+            for(int i=0;i<2;i++){
+                var field=widgets.get(widgets.size()-2+i);
+                line(g,i==0?"PLAYER WEIGHT":"NPC WEIGHT",field.getX(),labelY,field.getWidth(),MUTED);
+            }
+            int x=left+5,w=rowWidth-10,y=top+AwakeningPresentation.oddsY(layout.dense);
+            int first=(w-8)/2;
+            drawOdds(g,x,y,first,"Player",player,BLUE);
+            drawOdds(g,x+first+8,y,w-first-8,"NPC",npc,CivicStyle.GOOD);
+        }
+        void drawOdds(GuiGraphics g,int x,int y,int w,String who,double chance,int accent){
+            line(g,who+" "+percentage(chance),x,y,w,accent);
+            if(w<=0)return;
+            g.fill(x,y+11,x+w,y+14,CivicStyle.EDGE);
+            int filled=AwakeningPresentation.barPixels(w,chance);
+            if(filled>0)g.fill(x,y+11,x+filled,y+14,accent);
         }
         private List<AbstractWidget> controls() {
             if (select == null) return widgets;
@@ -905,6 +934,14 @@ public final class PowerSettingsScreen extends Screen {
                 }, edit && info.npcUse());
             }
         }
+        @Override void renderDetails(GuiGraphics g,int left,int top,int rowWidth){
+            if(page!=Page.AWAKENING||!info.implemented()){
+                super.renderDetails(g,left,top,rowWidth);
+                return;
+            }
+            renderOdds(g,left,top,rowWidth,probabilities(false).getOrDefault(info.id(),0.0),
+                    probabilities(true).getOrDefault(info.id(),0.0));
+        }
         @Override String detail() {
             if (!info.implemented()) return "Planned catalog entry — its gameplay kit is not available.";
             if (page == Page.AVAILABILITY) return wordsCategory(info.category()) + "  |  Known holders: " + holders.getOrDefault(info.id(), 0)
@@ -917,14 +954,19 @@ public final class PowerSettingsScreen extends Screen {
     private final class PoolRow extends RuleRow {
         final Rarity rarity;
         PoolRow(Rarity rarity) {
-            super(words(rarity) + " pool  —  Player / NPC weights"); this.rarity = rarity;
+            super(words(rarity) + " rarity pool"); this.rarity = rarity;
             number("player pool weight", draft.playerPools().get(rarity), value -> pool(rarity, false, value), editable());
             number("NPC pool weight", draft.npcPools().get(rarity), value -> pool(rarity, true, value), editable());
         }
-        @Override String detail() {
-            double player = probabilities(false).entrySet().stream().filter(entry -> draft.family(entry.getKey()).rarity() == rarity).mapToDouble(Map.Entry::getValue).sum();
-            double npc = probabilities(true).entrySet().stream().filter(entry -> draft.family(entry.getKey()).rarity() == rarity).mapToDouble(Map.Entry::getValue).sum();
-            return "Base eligible pool: player " + percentage(player) + "  |  NPC " + percentage(npc);
+        private double poolOdds(boolean npc){
+            return probabilities(npc).entrySet().stream().filter(entry->draft.family(entry.getKey()).rarity()==rarity)
+                    .mapToDouble(Map.Entry::getValue).sum();
+        }
+        @Override void renderDetails(GuiGraphics g,int left,int top,int rowWidth){
+            renderOdds(g,left,top,rowWidth,poolOdds(false),poolOdds(true));
+        }
+        @Override String detail(){
+            return "Base eligible pool: player "+percentage(poolOdds(false))+" | NPC "+percentage(poolOdds(true));
         }
     }
 

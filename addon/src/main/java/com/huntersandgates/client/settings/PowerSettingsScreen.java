@@ -173,6 +173,7 @@ public final class PowerSettingsScreen extends Screen {
         ChromeButton button = new ChromeButton(label, action, layout.navX(index), layout.navY(index),
                 layout.navButtonWidth(index), layout.navButtonHeight());
         button.navigation = true;
+        button.navIcon = index;
         return addRenderableWidget(button);
     }
 
@@ -268,16 +269,16 @@ public final class PowerSettingsScreen extends Screen {
             addRenderableWidget(new ChromeButton("Cancel", this::onClose, x + panelWidth - 65, footer, 57, 19));
         }
 
-        @Override public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        @Override public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
             if (width == originWidth && height == originHeight)
                 PowerSettingsScreen.this.render(g, -10000, -10000, partialTick);
+            else super.renderBackground(g, mouseX, mouseY, partialTick);
             g.fill(0, 0, width, height, 0x66000000);
             frame(g, x, y, panelWidth, panelHeight, 0xFF30445A, 0xFF131F30, BLUE, true);
             line(g, heading, x + 9, y + 9, panelWidth - 18, TEXT);
             if (count == 0) line(g, "No matching choices", x + 9, y + (searchable ? 52 : 28), panelWidth - 18, MUTED);
             line(g, count == 0 ? "0" : (offset + 1) + "–" + Math.min(offset + perPage, count) + "/" + count,
                     x + 76, y + panelHeight - 22, panelWidth - 145, MUTED);
-            super.render(g, mouseX, mouseY, partialTick);
         }
 
         @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
@@ -370,7 +371,10 @@ public final class PowerSettingsScreen extends Screen {
     public void onClose() { minecraft.setScreen(parent); }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        // Screen.render invokes renderBackground before its widgets. Paint AFTER
+        // the vanilla blur/dim pass so the header and panel chrome stay sharp.
+        super.renderBackground(g, mouseX, mouseY, partialTick);
         int titleWidth = Math.min(layout.width, Math.max(220, font.width(title) + 40));
         frame(g, (width - titleWidth) / 2, 5, titleWidth, 20, 0xFF48566A, 0xFF1C2736, 0xFFB4C5D5, true);
         g.drawCenteredString(font, title, width / 2, 11, TEXT);
@@ -398,6 +402,10 @@ public final class PowerSettingsScreen extends Screen {
         }
         if (layout.summary && draft != null) renderSummary(g);
         if (layout.wide) renderInspector(g);
+    }
+
+    @Override
+    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
         var lines = font.split(Component.literal(message == null ? "" : message), width - 24);
         for (int i = 0; i < Math.min(2, lines.size()); i++) g.drawString(font, lines.get(i), 12, height - 45 + i * 10,
@@ -643,6 +651,7 @@ public final class PowerSettingsScreen extends Screen {
     /** Native input, focus and narration retained; only paint changes. */
     private final class ChromeButton extends Button {
         boolean selected, navigation, titleButton, dropdown;
+        int navIcon = -1;
         ChromeButton(String label, Runnable action, int x, int y, int w, int h) {
             super(x, y, w, h, Component.literal(label), button -> action.run(), DEFAULT_NARRATION);
         }
@@ -656,11 +665,13 @@ public final class PowerSettingsScreen extends Screen {
                     lit ? 0xFF8AD9FF : active ? 0xFF677E95 : 0xFF414D5A, false);
             if (titleButton) line(g, getMessage().getString(), x + 3, y + (h - 9) / 2, w - 6, color);
             else if (navigation && h >= 22) {
-                var lines = font.split(getMessage(), Math.max(1, w - 10));
+                int inset = layout.wide && navIcon >= 0 ? 24 : 0;
+                if (inset > 0) navigationIcon(g, navIcon, x + 5, y + (h - 16) / 2, selected ? 0xFFBCE6FF : 0xFFBAC9DA);
+                var lines = font.split(getMessage(), Math.max(1, w - 10 - inset));
                 int n = Math.min(2, lines.size());
                 int y0 = y + (h - n * 10) / 2 + 1;
-                for (int i = 0; i < n; i++) g.drawString(font, lines.get(i), x + (w - font.width(lines.get(i))) / 2,
-                        y0 + 10 * i, color, false);
+                for (int i = 0; i < n; i++) g.drawString(font, lines.get(i),
+                        x + inset + (w - inset - font.width(lines.get(i))) / 2, y0 + 10 * i, color, false);
             } else {
                 String label = clipped(getMessage().getString(), Math.max(1, w - (dropdown ? 19 : 8)));
                 int textX = dropdown ? x + 5 : x + (w - font.width(label)) / 2;
@@ -692,6 +703,19 @@ public final class PowerSettingsScreen extends Screen {
         g.fill(x + w - 1, y + 1, x + w, y + h - 1, edge);
         if (corners) for (int dx : new int[]{x, x + w - 4}) for (int dy : new int[]{y, y + h - 4})
             g.fill(dx, dy, dx + 4, dy + 4, 0xFFB1C1D1);
+    }
+
+    private static void navigationIcon(GuiGraphics g, int index, int x, int y, int color) {
+        String symbol = switch (index) {
+            case 0 -> "00011000/00111000/01110000/11111100/00111000/01110000/01100000/01000000";
+            case 1 -> "01111110/10000001/10100101/10000001/10011001/10100101/10000001/01111110";
+            case 2 -> "01100110/10011001/10100101/10100101/10100101/10100101/10011001/01100110";
+            case 3 -> "00111100/01011010/10011001/11111111/10011001/10011001/01011010/00111100";
+            default -> "01100110/01100110/00000000/00111100/10111101/10111101/10111101/10111101";
+        };
+        String[] rows = symbol.split("/");
+        for (int r = 0; r < rows.length; r++) for (int col = 0; col < 8; col++)
+            if (rows[r].charAt(col) == '1') g.fill(x + 2 * col, y + 2 * r, x + 2 * col + 2, y + 2 * r + 2, color);
     }
 
     /** Original pixel symbols; use category fallback for all other/new families. */
@@ -729,7 +753,7 @@ public final class PowerSettingsScreen extends Screen {
 
     private final class RuleList extends ContainerObjectSelectionList<RuleRow> {
         RuleList(int width, int height, int top) {
-            super(Minecraft.getInstance(), width, height, top, 58);
+            super(Minecraft.getInstance(), width, height, top, layout.dense ? 42 : 58);
             centerListVertically = false;
         }
         @Override protected void renderListBackground(GuiGraphics g) {
@@ -763,10 +787,13 @@ public final class PowerSettingsScreen extends Screen {
         abstract String detail();
         boolean enabled() { return editable(); }
         void place(int x, int y, int width) {
+            boolean inline = layout.dense;
+            int labelWidth = inline ? Math.min(128, Math.max(100, width / 3)) : 0;
+            x += labelWidth; width -= labelWidth;
             int column = (width - (widgets.size() - 1) * 6) / Math.max(1, widgets.size());
             for (int i = 0; i < widgets.size(); i++) {
                 var widget = widgets.get(i);
-                widget.setX(x + i * (column + 6)); widget.setY(y + 22); widget.setWidth(column);
+                widget.setX(x + i * (column + 6)); widget.setY(y + (inline ? 4 : 22)); widget.setWidth(column);
             }
         }
         Button button(String text, String hint, Runnable action, boolean active) {
@@ -804,12 +831,15 @@ public final class PowerSettingsScreen extends Screen {
             if (select != null) {
                 icon(graphics, familyInfo, left + 4, top + 3, 16);
                 select.selected = chosen;
-                select.setX(left + 24); select.setY(top + 3); select.setWidth(rowWidth - 29);
+                select.setX(left + 24); select.setY(top + (layout.dense ? 6 : 3));
+                int labelWidth = layout.dense ? Math.min(128, Math.max(100, (rowWidth - 10) / 3)) : rowWidth - 10;
+                select.setWidth(Math.max(20, labelWidth - 19));
                 select.render(graphics, mouseX, mouseY, partialTick);
-            } else line(graphics, name, left + 5, top + 6, rowWidth - 10, TEXT);
+            } else line(graphics, name, left + 5, top + (layout.dense ? 9 : 6),
+                    layout.dense ? Math.min(128, Math.max(100, (rowWidth - 10) / 3)) - 4 : rowWidth - 10, TEXT);
             place(left + 5, top, rowWidth - 10);
             for (AbstractWidget widget : widgets) widget.render(graphics, mouseX, mouseY, partialTick);
-            line(graphics, detail(), left + 5, top + 44, rowWidth - 10, MUTED);
+            line(graphics, detail(), left + 5, top + (layout.dense ? 27 : 44), rowWidth - 10, MUTED);
         }
         private List<AbstractWidget> controls() {
             if (select == null) return widgets;
@@ -829,7 +859,7 @@ public final class PowerSettingsScreen extends Screen {
                                      int mouseX, int mouseY, boolean hovered, float partialTick) {
             frame(graphics, left, top, rowWidth, rowHeight, 0xFF253B51, 0xFF192B3D, EDGE, false);
             line(graphics, name, left + 5, top + 5, rowWidth - 10, BLUE);
-            wrapped(graphics, information, left + 5, top + 18, rowWidth - 10, 3, MUTED);
+            wrapped(graphics, information, left + 5, top + 17, rowWidth - 10, layout.dense ? 2 : 3, MUTED);
         }
     }
 

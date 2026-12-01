@@ -1,0 +1,120 @@
+{
+  "format_version": 2,
+  "generation": "preset",
+  "display_name": "Argentite Gallery",
+  "ranks": [
+    "D"
+  ],
+  "structure": "huntersgates:gates/ore_gallery",
+  "size": [
+    15,
+    7,
+    13
+  ],
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "level": 2,
+  "shell": {
+    "enabled": true,
+    "block": "minecraft:bedrock",
+    "thickness": 1,
+    "cover_floor": true,
+    "cover_ceiling": true
+  },
+  "regions": [
+    {
+      "id": "gallery",
+      "type": "room",
+      "min": [
+        1,
+        1,
+        1
+      ],
+      "max": [
+        13,
+        5,
+        11
+      ]
+    }
+  ],
+  "sockets": [],
+  "markers": [
+    {
+      "id": "arrival",
+      "type": "player_start",
+      "position": [
+        7,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "return",
+      "type": "return_portal",
+      "position": [
+        7,
+        1,
+        11
+      ]
+    },
+    {
+      "id": "slime_west",
+      "type": "mob_spawn",
+      "group": "slimes",
+      "position": [
+        5,
+        1,
+        5
+      ]
+    },
+    {
+      "id": "slime_east",
+      "type": "mob_spawn",
+      "group": "slimes",
+      "position": [
+        9,
+        1,
+        5
+      ]
+    },
+    {
+      "id": "orc_guard",
+      "type": "boss_spawn",
+      "group": "guard",
+      "position": [
+        7,
+        1,
+        9
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "slime_patrol",
+      "waves": [
+        {
+          "id": "slimes",
+          "marker_group": "slimes",
+          "pool": "huntersgates:ore_gallery/slimes",
+          "count": 2,
+          "boss": false
+        }
+      ]
+    },
+    {
+      "id": "ore_guard",
+      "waves": [
+        {
+          "id": "guard",
+          "marker_group": "guard",
+          "pool": "huntersgates:ore_gallery/orc_guard",
+          "count": 1,
+          "boss": true
+        }
+      ]
+    }
+  ]
+}

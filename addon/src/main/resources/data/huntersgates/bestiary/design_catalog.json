@@ -34,7 +34,7 @@
       "threat_class": "E",
       "status": "prototype_registered",
       "native_equivalent_review": true,
-      "encounter_enabled": false,
+      "encounter_enabled": true,
       "repeatable": true,
       "source_candidate": {
         "id": "green_slime",
@@ -57,8 +57,15 @@
       "material_drop": {
         "item": "huntersgates:slime_residue",
         "count": 1,
-        "status": "native_tracked_encounter_only_pending_verification",
+        "status": "native_tracked_encounter_death_tested",
         "requires_survival_participant": true
+      },
+      "encounter_pilot": {
+        "dungeon": "huntersgates:ore_gallery_trial",
+        "native_threat": 2,
+        "role": "normal",
+        "count": 2,
+        "status": "native_definition_pending_verification"
       }
     },
     {
@@ -379,7 +386,7 @@
       "threat_class": "C",
       "status": "prototype_registered",
       "native_equivalent_review": true,
-      "encounter_enabled": false,
+      "encounter_enabled": true,
       "repeatable": true,
       "source_candidate": {
         "id": "orc_warrior",
@@ -401,8 +408,15 @@
       "material_drop": {
         "item": "huntersgates:orc_war_sigil",
         "count": 1,
-        "status": "native_tracked_encounter_only_pending_verification",
+        "status": "native_tracked_encounter_death_tested",
         "requires_survival_participant": true
+      },
+      "encounter_pilot": {
+        "dungeon": "huntersgates:ore_gallery_trial",
+        "native_threat": 2,
+        "role": "boss",
+        "count": 1,
+        "status": "native_definition_pending_verification"
       }
     },
     {
@@ -856,7 +870,7 @@
       "material_drop": {
         "item": "huntersgates:young_dragon_scale",
         "count": 1,
-        "status": "native_tracked_encounter_only_pending_verification",
+        "status": "native_tracked_encounter_death_tested",
         "requires_survival_participant": true
       }
     },

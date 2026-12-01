@@ -19,7 +19,10 @@ class ContentCatalogTests(unittest.TestCase):
             self.assertFalse(s["runtime_imported"])
         by_id = {e["id"]: e for e in entries}
         for e in entries:
-            self.assertFalse(e["encounter_enabled"])
+            self.assertEqual(e["encounter_enabled"], e["id"] in {"green_slime", "orc_warrior"})
+            if e["encounter_enabled"]:
+                self.assertEqual(e["encounter_pilot"]["dungeon"], "huntersgates:ore_gallery_trial")
+                self.assertEqual(e["encounter_pilot"]["native_threat"], 2)
             self.assertIn(e["threat_class"], roster["target_combined_roster_by_class"])
             if e["threat_class"] in ("OMEGA", "GOD"):
                 self.assertFalse(e["repeatable"])

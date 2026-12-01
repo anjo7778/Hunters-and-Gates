@@ -16,7 +16,7 @@ class MonsterMaterialTests(unittest.TestCase):
             self.assertEqual(mobs[mob]["material_drop"]["item"],resource)
             self.assertEqual(mobs[mob]["material_drop"]["count"],1)
             self.assertTrue(mobs[mob]["material_drop"]["requires_survival_participant"])
-            self.assertFalse(mobs[mob]["encounter_enabled"])
+            self.assertEqual(mobs[mob]["encounter_enabled"],mob in {"green_slime","orc_warrior"})
             self.assertEqual(json.loads((DATA/"loot_table/entities"/(mob+".json")).read_text())["pools"],[])
         for name in ("resonance_crystal_from_orc","flame_crystal_from_dragon","resonance_crystal_from_slime"):
             recipe=json.loads((DATA/"recipe"/(name+".json")).read_text())

@@ -54,7 +54,7 @@
       "raw": "huntersgates:raw_argentite",
       "refined": "huntersgates:argentite_ingot",
       "role": "light conductive metal",
-      "acquisition": "creative_or_command_only"
+      "acquisition": "native_d_trial_pilot_pending_verification"
     },
     {
       "id": "mithril",
@@ -1214,7 +1214,7 @@
       "rarity": "COMMON",
       "status": "prototype_registered",
       "effects": [],
-      "acquisition": "native_tracked_encounter_player_drop_pending_verification",
+      "acquisition": "native_tracked_encounter_tested_d_trial_pending",
       "source_monster": "huntersgates:green_slime",
       "purpose": "reinforcement and stabilizers"
     },
@@ -1225,7 +1225,7 @@
       "rarity": "UNCOMMON",
       "status": "prototype_registered",
       "effects": [],
-      "acquisition": "native_tracked_encounter_player_drop_pending_verification",
+      "acquisition": "native_tracked_encounter_tested_d_trial_pending",
       "source_monster": "huntersgates:orc_warrior",
       "purpose": "resonance crystal catalyst"
     },
@@ -1236,7 +1236,7 @@
       "rarity": "RARE",
       "status": "prototype_registered",
       "effects": [],
-      "acquisition": "native_tracked_encounter_player_drop_pending_verification",
+      "acquisition": "native_tracked_encounter_tested_no_authored_pool",
       "source_monster": "huntersgates:young_dragon",
       "purpose": "flame crystal catalyst"
     }
@@ -1244,5 +1244,13 @@
   "worldgen_enabled": false,
   "gate_rewards_enabled": false,
   "rank_enforcement_enabled": false,
-  "unique_ownership_enabled": false
+  "unique_ownership_enabled": false,
+  "native_gallery_trial": {
+    "id": "huntersgates:ore_gallery_trial",
+    "native_threat": 2,
+    "status": "native_generation_hook_pending_verification",
+    "deposit": "huntersgates:argentite_ore",
+    "blocks": 6,
+    "nonvanilla_dimension": "sololeveling:dungeon_dimension_d"
+  }
 }

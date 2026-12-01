@@ -28,6 +28,7 @@ public final class TreasuryController extends LeasedFamilyController {
     private int[] launched;
     private UUID protectedId;
     private int charge,hits,interceptions,volleys,commands;
+    private boolean closed;
     private String mode="";
     private List<Node> visual=List.of();private CompoundTag cached;
     public TreasuryController(EntityType<? extends TreasuryController> type,Level level){super(type,level);}
@@ -57,7 +58,8 @@ public final class TreasuryController extends LeasedFamilyController {
     public String mode(){return level().isClientSide?entityData.get(FRAME).getString("mode"):mode;}
     public int nodeCount(){return allocation==null?nodes().size():allocation.channels().size();}
     public int hits(){return hits;}public int interceptions(){return interceptions;}public int volleys(){return volleys;}public int commands(){return commands;}
-    public boolean canRetask(){return leaseValid()&&allocation.channels().stream().anyMatch(TreasuryAllocation.Channel::aperture);}
+    private boolean live(){return !closed&&!isRemoved()&&leaseValid();}
+    public boolean canRetask(){return live()&&allocation.channels().stream().anyMatch(TreasuryAllocation.Channel::aperture);}
     public boolean retask(){if(!canRetask())return false;int changed=allocation.retask();if(changed>0){commands++;publish();return true;}return false;}
     private boolean defensive(){return Set.of("shutter","cover","return","rampart").contains(mode);}
     private LivingEntity protectedActor(){
@@ -77,17 +79,27 @@ public final class TreasuryController extends LeasedFamilyController {
         for(var channel:allocation.channels())if(channel.aperture())channel.reserve(assigned++<guards);
     }
     @Override protected void serverTick(FamilyExecution value,int age){
+        if(!live())return;
         setPos(value.actor().position().add(0,.4,0));if(mode.equals("dominion"))reserve();
         var enemies=value.hostiles(Math.min(value.step().number("range",24),mode.equals("dominion")?controls().range():32),16);
         boolean opening=age>=charge&&(age-charge)%30==0;
         if(mode.equals("procession"))opening=age>=charge&&age<charge+80&&(age-charge)%10==0;
         if(opening&&!defensive()&&(!mode.equals("dominion")||controls().offense())&&!enemies.isEmpty()){
-            int ready=(int)allocation.channels().stream().filter(c->c.role()==READY).count();
-            boolean paid=ready>0&&(!mode.equals("dominion")||value.upkeep(controls()));int released=0;
-            if(paid)for(int i=0;i<nodeCount();i++){
+            // Only an unobstructed channel in this opening's batch can justify native upkeep.
+            var launchable=new ArrayList<Integer>();
+            for(int i=0;i<nodeCount();i++){
                 var channel=allocation.channels().get(i);if(channel.role()!=READY)continue;
                 if(mode.equals("procession")&&i/8!=(age-charge)/10)continue;
                 if(!clearNode(apertures[i])){channel.retire();continue;}
+                launchable.add(i);
+            }
+            boolean paid=!launchable.isEmpty()&&(!mode.equals("dominion")||value.upkeep(controls()));
+            if(!live())return;int released=0;
+            if(paid)for(int i:launchable){
+                var channel=allocation.channels().get(i);if(channel.role()!=READY)continue;
+                if(mode.equals("dominion")&&!controls().offense())break;
+                if(!clearNode(apertures[i])){channel.retire();continue;}
+                if(!NativeHunterAccess.isValidTarget(value.actor(),enemies.get(i%enemies.size())))continue;
                 channel.launch();targets[i]=enemies.get(i%enemies.size()).getUUID();launched[i]=age;released++;
             }
             if(released>0)volleys++;
@@ -98,7 +110,7 @@ public final class TreasuryController extends LeasedFamilyController {
                 Vec3 next=home(i);if(!clearNode(next)||PowerCombat.blockedEnd(value.level(),value.actor(),apertures[i],next).distanceToSqr(next)>.001){channel.retire();continue;}
                 apertures[i]=next;weapons[i]=next;directions[i]=PowerTargets.aim(value.actor());continue;
             }
-            if(channel.role()==PINNING){if(age-launched[i]>40){release(i);channel.retire();}continue;}
+            if(channel.role()==PINNING){if(age-launched[i]>40){release(i);if(!live())return;channel.retire();}continue;}
             var entity=targets[i]==null?null:value.level().getEntity(targets[i]);
             if(channel.role()==FLIGHT&&(!(entity instanceof LivingEntity target)||!NativeHunterAccess.isValidTarget(value.actor(),target)||age-launched[i]>60)){
                 if(mode.equals("dominion"))channel.recall();else channel.retire();continue;
@@ -111,25 +123,34 @@ public final class TreasuryController extends LeasedFamilyController {
             if(channel.role()==RETURNING){if(end.distanceToSqr(destination)<.2)channel.returnHome();continue;}
             for(var target:enemies){
                 var body=target.getBoundingBox().inflate(.25);if(!body.contains(end)&&body.clip(before,end).isEmpty())continue;
-                if(value.hit(target,value.step().number("damage",0))){
-                    hits++;
-                    if(mode.equals("net")&&value.control(target,"root",40)){channel.pin();targets[i]=target.getUUID();launched[i]=age;}
+                boolean hit=value.hit(target,value.step().number("damage",0));
+                if(hit)hits++;
+                // Native damage/effect listeners may synchronously discard this exact source
+                // while its actor/session lease remains valid. Never resume its allocation.
+                if(!live())return;
+                if(hit){
+                    boolean pinned=mode.equals("net")&&value.control(target,"root",40);
+                    if(!live()){PowerOperations.releaseControls(value.actor(),value.lease());return;}
+                    if(pinned){channel.pin();targets[i]=target.getUUID();launched[i]=age;}
                     else if(mode.equals("dominion"))channel.recall();else channel.retire();
                 }else if(mode.equals("dominion"))channel.recall();else channel.retire();
                 break;
             }
         }
         if(age>=charge&&age%2==0)interceptProjectiles();
+        if(!live())return;
         if(age%2==0)publish();if(allocation.active()==0)discard();
     }
     private boolean intercept(LivingEntity attacker,Vec3 location){
-        if(!leaseValid()||controllerAge()<charge||!NativeHunterAccess.isValidTarget(execution.actor(),attacker)
+        if(!live()||controllerAge()<charge||!NativeHunterAccess.isValidTarget(execution.actor(),attacker)
                 ||!PowerCombat.hasLoadedLineOfSight(execution.actor(),attacker)||!FormationCombatBudget.mayReact(execution.actor())
                 ||mode.equals("dominion")&&!controls().defense())return false;
         int chosen=-1;double distance=Double.MAX_VALUE;
         for(int i=0;i<nodeCount();i++)if(allocation.channels().get(i).role()==SHUTTER&&apertures[i].distanceToSqr(location)<distance){chosen=i;distance=apertures[i].distanceToSqr(location);}
         if(chosen<0||!clearNode(location)||PowerCombat.blockedEnd(execution.level(),execution.actor(),apertures[chosen],location).distanceToSqr(location)>.01
                 ||mode.equals("dominion")&&!execution.upkeep(controls()))return false;
+        if(!live()||allocation.channels().get(chosen).role()!=SHUTTER||!NativeHunterAccess.isValidTarget(execution.actor(),attacker)
+                ||mode.equals("dominion")&&!controls().defense())return false;
         FormationCombatBudget.react(execution.actor());interceptions++;
         var channel=allocation.channels().get(chosen);weapons[chosen]=location;
         if(mode.equals("return")){channel.launch();targets[chosen]=attacker.getUUID();launched[chosen]=controllerAge();}
@@ -152,14 +173,15 @@ public final class TreasuryController extends LeasedFamilyController {
         if(event.isCanceled()||!(event.getEntity().level()instanceof ServerLevel level)||event.getAmount()<=0||!Float.isFinite(event.getAmount())
                 ||event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)||!(event.getSource().getEntity()instanceof LivingEntity attacker))return;
         var victim=event.getEntity();var direct=event.getSource().getDirectEntity();if(!(direct instanceof Projectile)&&!(direct==attacker&&victim.distanceToSqr(attacker)<=16))return;
-        for(var field:level.getEntitiesOfClass(TreasuryController.class,victim.getBoundingBox().inflate(12),c->c.leaseValid()).stream().limit(8).toList()){
+        for(var field:level.getEntitiesOfClass(TreasuryController.class,victim.getBoundingBox().inflate(12),c->c.live()).stream().limit(8).toList()){
             if(field.protectedActor()!=victim||!field.intercept(attacker,victim.getEyePosition()))continue;
             event.setAmount(Math.max(0,event.getAmount()-(float)field.execution.step().number("capacity",6)));if(event.getAmount()==0)event.setCanceled(true);break;
         }
     }
-    private void release(int index){if(targets[index]!=null&&execution.level().getEntity(targets[index])instanceof LivingEntity target)PowerOperations.releaseControl(execution.actor(),target,execution.lease());targets[index]=null;}
-    @Override protected void cleanup(FamilyExecution value){PowerOperations.releaseControls(value.actor(),value.lease());}
+    private void release(int index){var id=targets[index];targets[index]=null;if(id!=null&&execution.level().getEntity(id)instanceof LivingEntity target)PowerOperations.releaseControl(execution.actor(),target,execution.lease());}
+    @Override protected void cleanup(FamilyExecution value){closed=true;PowerOperations.releaseControls(value.actor(),value.lease());}
     private void publish(){
+        if(closed||isRemoved())return;
         int[] data=new int[nodeCount()*11];for(int i=0;i<nodeCount();i++){
             int o=i*11;Vec3 a=apertures[i].subtract(position()),w=weapons[i].subtract(position()),d=directions[i];
             data[o]=(int)Math.round(a.x*4096);data[o+1]=(int)Math.round(a.y*4096);data[o+2]=(int)Math.round(a.z*4096);

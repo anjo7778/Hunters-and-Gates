@@ -106,6 +106,33 @@ The four source-matched visual research references under logical receipt prefix
 images; they are not committed screenshots or new asset bytes. Each reference
 records the actual implementation SHA and image SHA-256.
 
+## Gate review regressions
+
+The controller closes its own execution path before source cleanup and rechecks
+that state after native damage, control, upkeep and release boundaries. A
+synchronous native damage listener may discard this exact treasury or clear
+the owner's family constructs while the actor/session lease remains valid;
+neither path may resume pinning, later hits, allocation changes or commands.
+The admitted first hit and native cast payment remain, and unrelated movement
+effects survive. A later stale tick also cannot resume the removed controller.
+
+Dominion now preflights a clear READY channel in the current opening's batch
+before requesting native upkeep. Terrain that blocks every offensive aperture
+while a reserved shutter and hostile LOS remain clear causes no volley and no
+mana or fatigue debit. The native matrix proves this with both a real paid
+player cast and a managed NPC cast, then retains the ordinary useful-hit proof.
+The existing useful-upkeep and reserve tests remain green.
+
+The fixed source passes the full build, client-test compilation, **201 JVM /
+418 full-pack native / 219 without-Society native** tests. Generation and the
+three immutable-source ownership regressions also pass. As a negative control,
+the identical new native tests were run with the exact pre-fix controller:
+five failures reproduce both late-root cancellation paths and all three
+blocked-opening resource checks. Restoring the fixed controller byte for byte
+returns the full native suite to green. These changes add no renderer or asset
+bytes; the prior rendered receipt above remains historical, and fresh hosted
+exact-head gates are required for this review revision.
+
 ## Shared requests and unfinished acceptance
 
 SW-001: expose existing persisted `AutomationControls` through a family-scoped

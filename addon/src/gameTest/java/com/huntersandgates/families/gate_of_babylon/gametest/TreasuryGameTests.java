@@ -4,17 +4,23 @@ import com.google.gson.JsonPrimitive;
 import com.huntersandgates.families.gate_of_babylon.*;
 import com.huntersandgates.platform.*;
 import com.huntersandgates.platform.extensions.FamilyModules;
+import com.huntersandgates.platform.extensions.FamilyConstructs;
 import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.power.*;
 import com.huntersandgates.progression.*;
 import com.huntersandgates.test.FamilyTestFixture;
 import java.util.*;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.*;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.solocraft.api.*;
 import net.solocraft.api.skill.HunterAbilityRegistry;
 
@@ -82,6 +88,64 @@ public final class TreasuryGameTests {
             fixture.state().MP=HunterMana.maximum(fixture.player);for(int i=0;i<30;i++)treasury.tick();
             helper.assertTrue(treasury.volleys()==1&&HunterMana.current(fixture.player)==HunterMana.maximum(fixture.player)-HunterMana.cost(fixture.player,AbilityCost.NOMINAL),"One useful volley pays native upkeep once rather than once per visible weapon");
             PowerCombat.clear(fixture.player);target.discard();
+        }helper.succeed();
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    public static void blockedOffensiveAperturesCannotDebitDominionUpkeep(GameTestHelper helper){
+        try(var fixture=prepare(helper)){
+            var target=FamilyTestFixture.enemy(helper);target.setPos(fixture.player.position().add(15,0,0));
+            var treasury=cast(helper,fixture,"royal_treasury_dominion");for(int i=0;i<19;i++)treasury.tick();
+            var original=new HashMap<BlockPos,net.minecraft.world.level.block.state.BlockState>();
+            try{
+                int blocked=0;
+                for(var node:treasury.nodes())if(node.role()==TreasuryAllocation.Role.READY){
+                    var pos=BlockPos.containing(node.aperture());original.putIfAbsent(pos,helper.getLevel().getBlockState(pos));
+                    helper.getLevel().setBlockAndUpdate(pos,Blocks.STONE.defaultBlockState());blocked++;
+                }
+                helper.assertTrue(blocked>0&&treasury.nodes().stream().anyMatch(n->n.role()==TreasuryAllocation.Role.SHUTTER
+                        &&helper.getLevel().noCollision(new net.minecraft.world.phys.AABB(n.aperture().subtract(.16,.16,.16),n.aperture().add(.16,.16,.16))))
+                        &&PowerCombat.hasLoadedLineOfSight(fixture.player,target),"The opening still has a clear guard lane and native hostile LOS, but all ready offensive apertures are obstructed");
+                double before=HunterMana.current(fixture.player);treasury.tick();
+                helper.assertTrue(treasury.volleys()==0&&HunterMana.current(fixture.player)==before,"An opening with no genuinely launchable offensive channel cannot debit native mana upkeep");
+            }finally{original.forEach((pos,state)->helper.getLevel().setBlockAndUpdate(pos,state));PowerCombat.clear(fixture.player);target.discard();}
+        }helper.succeed();
+    }
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    public static void nativeHitCancellationCannotResumeDiscardedTreasury(GameTestHelper helper){cancelDuringNativeHit(helper,false);}
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=90)
+    public static void nativeHitOwnerCleanupCannotResumeTreasury(GameTestHelper helper){cancelDuringNativeHit(helper,true);}
+    private static List<TreasuryAllocation.Role> allocationRoles(TreasuryController treasury){
+        try{var field=TreasuryController.class.getDeclaredField("allocation");field.setAccessible(true);
+            return ((TreasuryAllocation)field.get(treasury)).channels().stream().map(TreasuryAllocation.Channel::role).toList();
+        }catch(ReflectiveOperationException e){throw new AssertionError(e);}
+    }
+    private static void cancelDuringNativeHit(GameTestHelper helper,boolean clearOwner){
+        try(var fixture=prepare(helper)){
+            var target=FamilyTestFixture.enemy(helper);var other=FamilyTestFixture.enemy(helper);other.setPos(target.position().add(3,0,0));
+            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,200,0));
+            other.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,200,0));
+            double before=HunterMana.current(fixture.player);var treasury=cast(helper,fixture,"weapon_gate_net");
+            double paid=HunterMana.current(fixture.player);float health=target.getHealth(),otherHealth=other.getHealth();
+            var atCancellation=new ArrayList<TreasuryAllocation.Role>();int[] damageEvents={0};
+            Consumer<LivingDamageEvent.Post> cancel=event->{
+                if(event.getSource().getEntity()!=fixture.player||event.getEntity()!=target&&event.getEntity()!=other)return;
+                damageEvents[0]++;
+                if(clearOwner)FamilyConstructs.clear(fixture.player);else treasury.discard();
+                atCancellation.addAll(allocationRoles(treasury));
+            };
+            NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class,cancel);
+            try{
+                for(int i=0;i<70&&!treasury.isRemoved();i++)treasury.tick();
+                helper.assertTrue(damageEvents[0]==1&&((target.getHealth()<health&&other.getHealth()==otherHealth)||(target.getHealth()==health&&other.getHealth()<otherHealth)),
+                        "The initial real hit completes, and cancellation prevents every later hostile hit; events="+damageEvents[0]+" health="+target.getHealth()+"/"+other.getHealth()+" hits="+treasury.hits());
+                helper.assertTrue(treasury.isRemoved()&&treasury.leaseValid()&&PowerCombat.activeConstructs(fixture.player)==0,"Source cancellation removes the treasury while the unrelated actor/session lease stays valid");
+                helper.assertTrue(target.getAttributeValue(Attributes.MOVEMENT_SPEED)>0&&other.getAttributeValue(Attributes.MOVEMENT_SPEED)>0
+                        &&target.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)&&other.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),"A canceled net creates no late root and preserves unrelated movement effects");
+                helper.assertTrue(allocationRoles(treasury).equals(atCancellation)&&!treasury.retask(),"Resumed native code cannot pin, retire, retask or otherwise mutate the canceled allocation");
+                treasury.tick();
+                helper.assertTrue(damageEvents[0]==1&&allocationRoles(treasury).equals(atCancellation),"Even a later stale tick cannot resume the removed controller");
+                helper.assertTrue(paid==before-HunterMana.cost(fixture.player,AbilityCost.HIGH)&&HunterMana.current(fixture.player)==paid,"The admitted native cast cost is retained without fabricated refunds or later upkeep");
+            }finally{NeoForge.EVENT_BUS.unregister(cancel);PowerCombat.clear(fixture.player);target.discard();other.discard();}
         }helper.succeed();
     }
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=60)

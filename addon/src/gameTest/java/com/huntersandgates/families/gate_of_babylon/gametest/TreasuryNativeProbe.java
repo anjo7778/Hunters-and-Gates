@@ -2,12 +2,18 @@ package com.huntersandgates.families.gate_of_babylon.gametest;
 
 import com.huntersandgates.families.gate_of_babylon.*;
 import com.huntersandgates.platform.PowerCatalog;
+import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.test.extensions.FamilyGameTestProbe;
-import java.util.Set;
+import java.util.*;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.solocraft.api.HunterMana;
 
 /** Native matrix owns skill invocation, progression invariants and player/NPC payment. */
 public final class TreasuryNativeProbe implements FamilyGameTestProbe {
@@ -27,6 +33,7 @@ public final class TreasuryNativeProbe implements FamilyGameTestProbe {
     public void afterCast(Context context,Object snapshot){
         var before=(Before)snapshot;var found=context.helper().getLevel().getEntitiesOfClass(TreasuryController.class,context.actor().getBoundingBox().inflate(32),c->c.ownedBy(context.actor())&&c.sourceAbility().equals(context.ability().id()));
         context.helper().assertTrue(found.size()==1,"A native paid treasury skill creates one canonical controller");before.treasury=found.getFirst();
+        if(mode(context.ability()).equals("dominion"))blockedOpening(context,before.treasury);
         if(Set.of("shutter","cover","return","rampart").contains(mode(context.ability()))){
             int delay=context.ability().steps().stream().filter(s->s.type()==PowerCatalog.Operator.EXTENSION).findFirst().orElseThrow().integer("charge_ticks",16)+3;
             context.helper().runAfterDelay(delay,()->{
@@ -36,6 +43,34 @@ public final class TreasuryNativeProbe implements FamilyGameTestProbe {
                 context.helper().getLevel().addFreshEntity(arrow);before.threat=arrow;
             });
         }
+    }
+    private static double nativeBudget(Context context){
+        if(!context.npc())return HunterMana.current(context.actor());
+        try{
+            var owner=Class.forName("com.nexshey.huntersociety.combat.HunterCombatAIManager");
+            return context.actor().getPersistentData().getInt((String)owner.getField("TAG_FATIGUE").get(null));
+        }catch(ReflectiveOperationException error){throw new AssertionError("Native NPC upkeep proof requires the existing fatigue owner",error);}
+    }
+    private static void blockedOpening(Context context,TreasuryController treasury){
+        var helper=context.helper();var level=helper.getLevel();var original=new HashMap<BlockPos,BlockState>();
+        Vec3 targetPosition=context.target().position();
+        try{
+            // Place the existing hostile along the clear reserved lane. No new resource,
+            // cooldown or progression owner is introduced by this terrain fixture.
+            context.target().setPos(context.actor().position().add(12,0,0));
+            int charge=context.ability().steps().getFirst().integer("charge_ticks",20);
+            while(treasury.controllerAge()<charge-1)treasury.tick();
+            int blocked=0;
+            for(var node:treasury.nodes())if(node.role()==TreasuryAllocation.Role.READY){
+                var pos=BlockPos.containing(node.aperture());original.putIfAbsent(pos,level.getBlockState(pos));level.setBlockAndUpdate(pos,Blocks.STONE.defaultBlockState());blocked++;
+            }
+            helper.assertTrue(blocked>0&&PowerCombat.hasLoadedLineOfSight(context.actor(),context.target())
+                    &&treasury.nodes().stream().anyMatch(n->n.role()==TreasuryAllocation.Role.SHUTTER&&level.noCollision(new AABB(n.aperture().subtract(.16,.16,.16),n.aperture().add(.16,.16,.16)))),
+                    "The native upkeep fixture blocks every ready offensive aperture while retaining a clear guard and hostile LOS");
+            double budget=nativeBudget(context);treasury.tick();
+            helper.assertTrue(treasury.volleys()==0&&nativeBudget(context)==budget,
+                    "A blocked opening pays no native "+(context.npc()?"NPC fatigue":"player mana")+" upkeep");
+        }finally{original.forEach((pos,state)->level.setBlockAndUpdate(pos,state));context.target().setPos(targetPosition);}
     }
     public void verify(Context context,Object snapshot){
         var before=(Before)snapshot;var treasury=before.treasury;

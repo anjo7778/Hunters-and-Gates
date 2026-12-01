@@ -253,11 +253,24 @@ public final class RenderedClientSmoke {
             check(HunterMana.current(p) < manaBefore, "Survival bone cast did not consume native mana");
             manaBefore = HunterMana.current(p);
         });
-        pressSlot(1, "cooldown repeat input");
-        waitTicks("observe cooldown rejection", 5);
+        // A slow framebuffer capture can exceed the legal 60-tick cooldown.
+        // Use the actual native hotbar handler twice in one server task for
+        // an independent negative fixture. The first cast above still uses
+        // actual client input and a rendered frame.
         serverAction("cooldown repeat does not spend twice", p -> {
-            check(cooldown(p, "bone_barrage"), "Expected native bone cooldown");
-            check(HunterMana.current(p) >= manaBefore, "Cooldown-rejected cast spent mana again");
+            clearConstructs(p);
+            AbilityCooldowns.clear(p, "huntersgates", "bone_barrage");
+            refill(p);
+            double before=HunterMana.current(p);
+            net.solocraft.network.UseSkillMessage.pressAction(p,10,0);
+            check(cooldown(p,"bone_barrage")&&constructs(p)>0&&HunterMana.current(p)<before,
+                    "Native hotbar fixture did not start the first paid cast");
+            double afterFirst=HunterMana.current(p);
+            int firstCount=constructs(p);
+            net.solocraft.network.UseSkillMessage.pressAction(p,10,0);
+            check(cooldown(p,"bone_barrage")&&constructs(p)==firstCount
+                            &&Math.abs(HunterMana.current(p)-afterFirst)<.0001,
+                    "Same-tick cooldown-rejected cast spent mana or created constructs");
         });
         serverAction("prepare zero mana check", p -> {
             clearConstructs(p);

@@ -375,6 +375,21 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
                 if (shaderFile.exists()) throw new GradleException('Locked override conflicts with isolated shader artifact.')
                 shaderFile.bytes = file(".shader-test-libs/${selectedShader.filename}").bytes
                 irisConfig.text = "enableShaders=true\nshaderPack=${selectedShader.filename}\n"
+                if (activeShaderRole == 'photon') {
+                    // Upstream issue 357: SH Skylight exceeds the CI GPU's shared memory.
+                    // Verify the actual option exists; never rewrite the donor ZIP.
+                    new java.util.zip.ZipFile(shaderFile).withCloseable { archive ->
+                        def entry = archive.getEntry('shaders/settings.glsl')
+                        if (entry == null || entry.size <= 0 || entry.size > 1048576) {
+                            throw new GradleException('Pinned Photon settings not found or oversized.')
+                        }
+                        def settings = archive.getInputStream(entry).withCloseable { it.getText('UTF-8') }
+                        if (!(settings =~ /(?m)^\s*#define\s+SH_SKYLIGHT(?:\s|$)/).find()) {
+                            throw new GradleException('Pinned Photon SH_SKYLIGHT setting not found.')
+                        }
+                    }
+                    new File(shaderDir, selectedShader.filename + '.txt').text = 'SH_SKYLIGHT=false\n'
+                }
             }
         }
     }

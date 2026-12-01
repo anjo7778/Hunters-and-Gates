@@ -178,3 +178,30 @@ fallback, stale/unordered images and missing preservation checks.
 This is candidate test implementation, not a claim of a successful native
 shader toggle or real dynamic lighting. The first active-shader matrix is
 still pending; no managed profile or production shaders are touched.
+
+## Active matrix failure review and next candidate
+
+Run 46591276228: iris-off passed; Complementary reached gameplay with the
+active pipeline, but the cooldown-repeat check failed after a three-second
+framebuffer capture. Bone Barrage's real cooldown is 60 ticks. The native
+hotbar repeat assertion now calls the actual SLR handler twice in one server
+task in a fresh disposable fixture. It still requires a paid first cast,
+active cooldown, unchanged construct count and no second mana deduction.
+The original real-input first-cast and frame checks remain mandatory. This
+removes the timing ambiguity; it does not assert the old failure was proven
+to be a cooldown expiry or change the production cooldown.
+
+Photon's default shader failed at title: deferred4_a shared memory
+36860/32768. The upstream author recommends disabling SH Skylight for
+this exact error (https://github.com/sixthsurge/photon/issues/357). The next
+CI-only Photon candidate retains the immutable ZIP and verifies that its
+settings contain SH_SKYLIGHT before writing an Iris option sidecar setting
+SH_SKYLIGHT=false. The sidecar is checked at startup/completion/toggle
+frames. Receipts label this profile separately from original settings;
+no shader source, production configuration or hardware limit is modified.
+
+The toggle candidate's Python preflight found a missing legacy diagnostic
+word in the missing-beam screenshot error; that contract is restored.
+Toggle code is included in the visual branch but remains explicitly opt-in
+via the documented Gradle and verifier flags. A normal push reruns the active
+matrix without toggling. No success claim until current runtime evidence.

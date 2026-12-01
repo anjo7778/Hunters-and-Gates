@@ -61,6 +61,18 @@ final class ShaderSmokeEnvironment {
         return TOGGLE;
     }
 
+    /** Verify the isolated Photon compatibility option without modifying the original ZIP. */
+    private static void verifyPhotonOption() throws Exception{
+        if(!MODE.equals("photon"))return;
+        var sidecar=Minecraft.getInstance().gameDirectory.toPath().resolve("shaderpacks")
+                .resolve(expectedShader()+".txt");
+        check(Files.isRegularFile(sidecar)&&!Files.isSymbolicLink(sidecar)&&Files.size(sidecar)<=65536,
+                "Missing isolated Photon option file");
+        var props=new java.util.Properties();
+        try(var reader=Files.newBufferedReader(sidecar)){props.load(reader);}
+        check("false".equals(props.getProperty("SH_SKYLIGHT")),"Photon SH Skylight compatibility setting not retained");
+    }
+
     /** Only the opt-in disposable client may call the native Iris configuration API. */
     void applyToggle(boolean enabled){
         check(toggleRequested()&&Minecraft.getInstance().level!=null,
@@ -103,10 +115,10 @@ final class ShaderSmokeEnvironment {
             if(!pinsVerified){
                 verifyPin("iris",2438548,"3e3f94d2d5cdcb8145c4385d521974aa2d8669b2cc212351f70cf06488182e83");
                 verifyPin("sodium",1162994,"7acd7af2ef75ec883a6872c17494ead65e38025151eb08a1d60e36d34377f403");
-                if(ACTIVE)shaderDigest=verifyShader();
+                if(ACTIVE){shaderDigest=verifyShader();verifyPhotonOption();}
                 pinsVerified=true;
             }
-            if(ACTIVE&&stage.equals("completed"))shaderDigest=verifyShader();
+            if(ACTIVE&&stage.equals("completed")){shaderDigest=verifyShader();verifyPhotonOption();}
             var type=Class.forName("net.irisshaders.iris.api.v0.IrisApi");
             var configType=Class.forName("net.irisshaders.iris.api.v0.IrisApiConfig");
             Object api=type.getMethod("getInstance").invoke(null);
@@ -132,6 +144,7 @@ final class ShaderSmokeEnvironment {
                 receipt.put("shader_pack_name",name==null?"":name);
                 receipt.put("shader_pack_sha256",shaderDigest);
                 receipt.put("fallback",fallback);
+                receipt.put("shader_test_profile",MODE.equals("photon")?"sh-skylight-off":"original-settings");
                 if(toggleFrame){
                     Object irisConfig=irisType.getMethod("getIrisConfig").invoke(null);
                     Object configured=irisConfig.getClass().getMethod("getShaderPackName").invoke(irisConfig);
@@ -140,6 +153,7 @@ final class ShaderSmokeEnvironment {
                     receipt.put("selected_pack_name",selected);
                     // Re-hash the exact staged bytes at each transition.
                     receipt.put("shader_pack_sha256",verifyShader());
+                    verifyPhotonOption();
                 }
                 latest=Map.copyOf(receipt);
                 check(enabled==expectedActive&&!fallback&&

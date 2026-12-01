@@ -76,7 +76,9 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
     screenshots = result.get("screenshots", {})
     required=REQUIRED|set(TOGGLE_FRAMES) if require_shader_toggle else REQUIRED
     if not required.issubset(screenshots):
-        raise ValueError("Client evidence is missing a required ability, effect or shader toggle screenshot.")
+        if not REQUIRED.issubset(screenshots):
+            raise ValueError("Client evidence is missing an ability, beam, or reconnect screenshot.")
+        raise ValueError("Client evidence is missing a required shader toggle screenshot.")
     for name in required:
         entry = screenshots[name]
         if entry.get("filename") != name + ".png":
@@ -176,7 +178,8 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
         stages=["title","joined","reconnected","packs-active","packs-restored","completed"]
         if active:
             shader.update(shader_pack_name=mods[shader_mode]["filename"],
-                          shader_pack_sha256=mods[shader_mode]["sha256"],fallback=False)
+                          shader_pack_sha256=mods[shader_mode]["sha256"],fallback=False,
+                          shader_test_profile="sh-skylight-off" if shader_mode=="photon" else "original-settings")
             stages.extend("frame/"+capture for capture in (
                 "gaster_blaster","gaster_beam","shortcut","reconnected","fx_gallery_cinematic",
                 "fx_animation_early","gate_gallery_omega_break","city_packs_active","city_packs_restored"))

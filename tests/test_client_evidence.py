@@ -333,7 +333,8 @@ class ClientEvidenceTests(unittest.TestCase):
                 shader={"mode":mode,"iris_loaded":True,"sodium_loaded":True,"oculus_loaded":False,
                         "iris_version":mods["iris"]["declared_version"],"sodium_version":mods["sodium"]["declared_version"],
                         "shaders_enabled":True,"shader_pack_in_use":True,"runtime_pins_verified":True,
-                        "shader_pack_name":mods[mode]["filename"],"shader_pack_sha256":mods[mode]["sha256"],"fallback":False}
+                        "shader_pack_name":mods[mode]["filename"],"shader_pack_sha256":mods[mode]["sha256"],"fallback":False,
+                        "shader_test_profile":"sh-skylight-off" if mode=="photon" else "original-settings"}
                 self.result["shader_environment"]=dict(shader)
                 receipts={stage:dict(shader) for stage in stages+frames}
                 receipts["title"]["shader_pack_in_use"]=False
@@ -367,7 +368,8 @@ class ClientEvidenceTests(unittest.TestCase):
         shader={"mode":mode,"iris_loaded":True,"sodium_loaded":True,"oculus_loaded":False,
                 "iris_version":mods["iris"]["declared_version"],"sodium_version":mods["sodium"]["declared_version"],
                 "shaders_enabled":True,"shader_pack_in_use":True,"runtime_pins_verified":True,
-                "shader_pack_name":mods[mode]["filename"],"shader_pack_sha256":mods[mode]["sha256"],"fallback":False}
+                "shader_pack_name":mods[mode]["filename"],"shader_pack_sha256":mods[mode]["sha256"],"fallback":False,
+                        "shader_test_profile":"sh-skylight-off" if mode=="photon" else "original-settings"}
         stages=["title","joined","reconnected","packs-active","packs-restored","completed"]
         stages.extend("frame/"+name for name in ("gaster_blaster","gaster_beam","shortcut","reconnected",
             "fx_gallery_cinematic","fx_animation_early","gate_gallery_omega_break","city_packs_active","city_packs_restored"))

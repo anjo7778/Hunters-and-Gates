@@ -367,7 +367,7 @@ world is complete. The visuals branch is `development/visuals`. See
 | V8 | Gate-world and dungeon environmental textures | Ten original material palettes (40 textures), combined native resource and fixture checks passed; actual gate-world mapping pending |
 | V9 | Visual polish and icons for the native SLR/SLS UI | Original atlas, exact-JAR native resolver, packaging and actual equipped-window rendering tests passed; full skill-list navigation/human acceptance pending |
 | V10 | Verified third-party resource overrides | All eight optional packs passed native reload/restoration; Hunter Society mounting/protected resource checks verified; Dungeon Expansion entity atlases deliberately excluded |
-| V11 | Iris/shader/no-shader compatibility and optional lighting/bloom | Shader-free and isolated pinned Iris/Sodium shader-off client tests passed; Complementary and Photon active-pipeline matrix added; active tests, toggling and colored lighting pending |
+| V11 | Iris/shader/no-shader compatibility and optional lighting/bloom | Shader-free and shader-off tests passed; active matrix failed (Complementary cooldown check, Photon software GPU shared-memory limit); corrective test/profile and opt-in toggle added; active retest and colored lighting pending |
 | V12 | Low, Balanced, High and Cinematic presets; client/performance regression evidence; indexed optional pack bundle | Local quality preference and indexed nine-pack artifact generation verified; hardware performance and managed delivery pending |
 | V13 | Finish Sans cosmetic channels and owner-specific presentation | Soul/eye build, unit and GameTests passed; Epic Fight Head-joint adapter and rendered retest passed (46590024505); custom HD alignment and front-facing human acceptance pending |
 

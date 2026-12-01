@@ -14,17 +14,22 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 public final class FamilyConstructs {
     private static final Map<LivingEntity,Set<LeasedFamilyController>> OWNED=new WeakHashMap<>();
     private FamilyConstructs(){}
-    public static int count(LivingEntity owner){var set=OWNED.get(owner);if(set==null)return 0;set.removeIf(Entity::isRemoved);return (int)set.stream().filter(Entity::isAddedToLevel).count();}
+    public static int count(LivingEntity owner){var set=OWNED.get(owner);if(set==null)return 0;set.removeIf(Entity::isRemoved);return set.size();}
     static boolean spawn(FamilyExecution execution,LeasedFamilyController controller){
-        if(controller==null||!execution.valid()||controller.level()!=execution.level()||execution.limits().controllers()<1)return false;
+        if(controller==null||!controller.unbound()||!execution.valid()||controller.level()!=execution.level()||execution.limits().controllers()<1)return false;
         var id=BuiltInRegistries.ENTITY_TYPE.getKey(controller.getType());
         if(!id.getNamespace().equals(HuntersGates.ID)||!id.getPath().startsWith("families/"+execution.family()+"/"))return false;
         var owned=OWNED.computeIfAbsent(execution.actor(),key->Collections.newSetFromMap(new WeakHashMap<>()));owned.removeIf(Entity::isRemoved);
         if(owned.stream().filter(c->c.sourceAbility().equals(execution.abilityId())).count()>=execution.limits().controllers()
                 ||!PowerCombat.constructBudget(execution.actor(),1))return false;
-        if(!controller.bind(execution)){controller.discard();return false;}
-        if(!execution.level().addFreshEntity(controller)){controller.discard();return false;}
-        owned.add(controller);PowerCombat.trackSharedConstruct(controller);return true;
+        controller.setPos(execution.actor().position());
+        // Reserve before any initialization/join callback can reenter admission.
+        owned.add(controller);PowerCombat.trackSharedConstruct(controller);
+        try{
+            if(!controller.bind(execution)||!controller.leaseValid()){controller.discard();return false;}
+            if(!execution.level().addFreshEntity(controller)||!controller.leaseValid()){controller.discard();return false;}
+            return true;
+        }catch(RuntimeException|Error failure){controller.discard();throw failure;}
     }
     public static void clear(LivingEntity actor){var owned=OWNED.remove(actor);if(owned!=null)List.copyOf(owned).forEach(Entity::discard);}
     public static void refresh(LivingEntity actor){var owned=OWNED.get(actor);if(owned==null)return;List.copyOf(owned).stream().filter(c->!c.leaseValid()).forEach(Entity::discard);owned.removeIf(Entity::isRemoved);}

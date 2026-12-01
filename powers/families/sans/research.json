@@ -1,12 +1,116 @@
 {
   "schema": 1,
   "family": "sans",
-  "status": "pending",
+  "status": "in_progress",
   "gaps": [
-    "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-    "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+    "The user selected simple original caster gestures. Three original right-arm motions are implemented and awaiting actual client visual/temporal acceptance; no donor animation was imported.",
+    "Native Epic Fight and the existing unpatched hunter/vanilla render paths need source-matched actual draw/capture and cancellation/commitment checks.",
+    "Broader Sans visual/sound comparisons, complete mastery, Authority/fusion, balance and crowded workload acceptance remain pending."
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "epicfight_native_cast_candidates",
+      "source_type": "native",
+      "source_url": "https://github.com/Antikythera-Studios/epicfight/tree/1.21.1/src/main/resources/assets/epicfight/animmodels/animations/biped",
+      "author": "Epic Fight contributors / Antikythera Studios",
+      "source_version": "Pinned installed Epic Fight 21.17.3.1; exact runtime JAR resource inventory inspected",
+      "source_files": [
+        "assets/epicfight/animmodels/animations/biped/emote/wave_hand.json",
+        "assets/epicfight/animmodels/animations/biped/emote/salute.json",
+        "assets/epicfight/animmodels/animations/biped/skill/everlasting_allegiance_call.json"
+      ],
+      "license": "Runtime reference candidate only; no donor file extraction or redistribution",
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "unresolved",
+      "asset_refs": [],
+      "reason": "Resource existence verified in the pinned installed JAR. A wave/salute/call is not yet selected or visually accepted as a Sans cast. No Epic Fight or Weapons of Miracles art is copied.",
+      "comparison": {
+        "online_vs_mod": "Mod-first inspection found native Epic Fight gestures. Spell Engine also documents spell-stage player animations, but its asset permission remains unresolved under preserved policy; Iron Spells and Weapons of Miracles exclusions remain intact.",
+        "visible_improvement": "No visual superiority claim; native gestures require actual motion inspection and an in-game comparison.",
+        "technical_suitability": "Existing native rig avoids a donor rig conversion, but action ownership, duration, upper-body masking and player/NPC behavior still require review. Never interrupt an active Epic Fight/WoM commitment."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "kaykit_adventurers_casting",
+      "source_type": "online_library",
+      "source_url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b73ba276876a19e8816ecdc5241817ab47",
+      "author": "Kay Lousberg (KayKit)",
+      "source_version": "672074b73ba276876a19e8816ecdc5241817ab47",
+      "source_files": [
+        "LICENSE.txt",
+        "addons/kaykit_character_pack_adventures/LICENSE.txt",
+        "addons/kaykit_character_pack_adventures/Characters/gltf/Mage.glb"
+      ],
+      "license": "CC0-1.0",
+      "license_verified": true,
+      "license_evidence": [
+        "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/blob/672074b73ba276876a19e8816ecdc5241817ab47/LICENSE.txt",
+        "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/blob/672074b73ba276876a19e8816ecdc5241817ab47/addons/kaykit_character_pack_adventures/LICENSE.txt",
+        "https://kaylousberg.itch.io/kaykit-character-animations"
+      ],
+      "decision": "unresolved",
+      "asset_refs": [],
+      "reason": "Permission is verified, but technical/visual admission is pending. Original Mage.glb was downloaded to scratch and structurally inspected: 76 clips, including Spellcast_Shoot (0.933s), Spellcast_Raise (2.100s), Spellcast_Long (2.533s) and Spellcasting (0.667s). Source SHA-256 cf898585da33fab50c724d31605fb931eb2912e6d2280092141e98ca81ad507d; both CC0 notices hash ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629. Attribution is optional under the notice; retain Kay Lousberg credit if admitted. No donor mesh, atlas, animation or new dependency is in production source.",
+      "comparison": {
+        "online_vs_mod": "Inspected after the native Epic Fight gesture inventory and the existing unresolved/rejected spell-mod asset permissions. This pack offers explicit spell-cast clips under an asset-specific CC0 notice without requiring a third-party power mod.",
+        "visible_improvement": "Purpose-authored short cast, raised cast and longer cast are promising alternatives to general wave/salute emotes. Actual side-by-side Minecraft quality and timing comparison is still pending.",
+        "technical_suitability": "Original humanoid glTF animation channels are present. Convert only selected hand/arm motion to the native Epic Fight rig, preserve authored effect timing and natural locomotion/weapon commitments, and test normal/slim player and native hunter models. A full-body donor clip is not directly compatible simply because it is humanoid."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "original_simple_caster_gestures",
+      "source_type": "original",
+      "source_url": null,
+      "author": "Hunters & Gates contributors; original hand-authored keyframes",
+      "source_version": "8a99f26be466469a971a1b008c3d837133213330",
+      "source_files": [
+        "addon/src/main/java/com/huntersandgates/families/sans/SansCastGesture.java",
+        "addon/src/main/java/com/huntersandgates/families/sans/SansEpicFightAnimations.java",
+        "addon/src/main/java/com/huntersandgates/families/sans/client/SansCastClient.java"
+      ],
+      "license": "First-party project source; no third-party motion data",
+      "license_verified": true,
+      "license_evidence": [],
+      "decision": "original",
+      "asset_refs": [],
+      "reason": "User selected original simple Sans-like casting motions. Original FLICK/RAISE/SLAM contain no donor keyframes or copied rig data. Source-matched full rendered gate passed 3258 checks/404 captures; the independent verifier passed. Actual native player matrices, temporal motion, vanilla raise and autonomous native hunter flick were observed. Close screenshots were inspected by the lead assistant; broader family acceptance remains pending.",
+      "comparison": {
+        "online_vs_mod": "Mod-first inspection and CC0 KayKit casting candidates are retained above. The user chose a small original gesture set rather than importing those clips.",
+        "visible_improvement": "Close actual Minecraft frames show the intended brief right-arm flick, raise and downward motion. Native hand transforms change across drawn frames while the standing root/legs remain unchanged. This selects the original requested style; unused donor clips were not rendered for a superiority comparison.",
+        "technical_suitability": "Bind-relative in-memory native Epic Fight clips have finite8/10/8tick lifetimes and an arm-only mask. Existing native humanoid rendering supplies the single-piece vanilla/hunter arm fallback. Cosmetic client-only playback does not change server animations, movement, equipment, native cost/cooldown, AI or progression."
+      },
+      "rendered_artifacts": [
+        {
+          "reference": "docs/verification/sans-casting-8a99f26/probe_sans_twin_blasters_original_caster.png",
+          "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+          "sha256": "f385a1ac7b3a46b3023fa1e511e0cf224c45f49ea231f4decb3089122d1c2964"
+        },
+        {
+          "reference": "docs/verification/sans-casting-8a99f26/probe_sans_bone_spikes_original_caster.png",
+          "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+          "sha256": "723fba11ff4c6a1ad33018c0ebd5bdd150914faebe81fe2c44e54ed776ea6e90"
+        },
+        {
+          "reference": "docs/verification/sans-casting-8a99f26/probe_sans_soul_slam_original_caster.png",
+          "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+          "sha256": "5e19e698a69bd87eee636c47061537ae797c503eb54aa90efd0cd328f33481fb"
+        },
+        {
+          "reference": "docs/verification/sans-casting-8a99f26/probe_sans_blue_soul_original_caster.png",
+          "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+          "sha256": "8a4350539b8594852c715129fb7f11056f6b2fc9d607c30fc1db45f3011bd173"
+        },
+        {
+          "reference": "docs/verification/sans-casting-8a99f26/probe_gaster_blaster_native_hunter_cast.png",
+          "source_commit": "8a99f26be466469a971a1b008c3d837133213330",
+          "sha256": "5b1f4915d187e9202c25ce5a324df8972d22946488abef8bd732ed6fc6cafa77"
+        }
+      ]
+    }
+  ],
   "existing_asset_refs": [
     "assets:fx_undertale/animations/entity/bone.animation.json",
     "assets:fx_undertale/animations/entity/gaster_blaster.animation.json",

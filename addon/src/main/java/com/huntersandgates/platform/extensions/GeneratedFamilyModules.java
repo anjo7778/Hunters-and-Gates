@@ -4,7 +4,10 @@ package com.huntersandgates.platform.extensions;
 public final class GeneratedFamilyModules {
     private GeneratedFamilyModules() {}
     public static java.util.List<FamilyModule> create() {
-        return java.util.List.of();
+        return java.util.List.of(
+                scoped("earth", new com.huntersandgates.families.earth.EarthModule()),
+                scoped("sans", new com.huntersandgates.families.sans.SansModule())
+        );
     }
     private static <T extends FamilyModule> T scoped(String family,T provider) {
         if (!family.equals(provider.familyId())) throw new IllegalArgumentException("Provider family differs from its authored namespace");

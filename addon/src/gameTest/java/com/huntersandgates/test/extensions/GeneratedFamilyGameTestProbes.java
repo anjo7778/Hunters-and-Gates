@@ -4,7 +4,9 @@ package com.huntersandgates.test.extensions;
 public final class GeneratedFamilyGameTestProbes {
     private GeneratedFamilyGameTestProbes() {}
     public static java.util.List<FamilyGameTestProbe> create() {
-        return java.util.List.of();
+        return java.util.List.of(
+                scoped("earth", new com.huntersandgates.families.earth.gametest.EarthNativeProbe())
+        );
     }
     private static <T extends FamilyGameTestProbe> T scoped(String family,T provider) {
         if (!family.equals(provider.familyId())) throw new IllegalArgumentException("Provider family differs from its authored namespace");

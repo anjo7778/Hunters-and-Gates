@@ -36,6 +36,12 @@ public final class FamilyGameTestProbes {
         var plan=prerequisites(ability);
         return plan.isEmpty()?0:120+plan.stream().mapToInt(p->Math.max(1,p.waitTicks())+120).sum();
     }
+    public static void beforePreparation(FamilyGameTestProbe.Context context){
+        var matches=matching(context.ability());if(!matches.isEmpty())matches.getFirst().beforePreparation(context);
+    }
+    public static void beforeCast(FamilyGameTestProbe.Context context){
+        var matches=matching(context.ability());if(!matches.isEmpty())matches.getFirst().beforeCast(context);
+    }
     public record Evidence(FamilyGameTestProbe probe,FamilyGameTestProbe.Context context,Object before) {
         public int observationTicks(){int ticks=probe.observationTicks(context);if(ticks<1||ticks>observationBudget(context.ability()))throw new IllegalArgumentException("Unbounded family probe observation");return ticks;}
         public void afterCast(){probe.afterCast(context,before);}

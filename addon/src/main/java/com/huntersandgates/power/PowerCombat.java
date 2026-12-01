@@ -81,16 +81,18 @@ public final class PowerCombat {
     public static boolean constructBudget(LivingEntity owner,int requested){
         if(requested<0||requested>12)return false;SHARED_CONSTRUCTS.removeIf(Entity::isRemoved);
         var region=owner.getBoundingBox().inflate(128);
-        return activeConstructs(owner)+requested<=12&&SHARED_CONSTRUCTS.stream().filter(e->e.level()==owner.level()&&e.isAddedToLevel()&&region.intersects(e.getBoundingBox())).count()+requested<=256;
+        return activeConstructs(owner)+requested<=12&&SHARED_CONSTRUCTS.stream().filter(e->e.level()==owner.level()&&region.intersects(e.getBoundingBox())).count()+requested<=256;
     }
-    public static void trackDecoy(LivingEntity owner,com.huntersandgates.entity.PowerDecoyEntity decoy){state(owner).decoys.add(decoy);}
+    public static void trackDecoy(LivingEntity owner,com.huntersandgates.entity.PowerDecoyEntity decoy){state(owner).decoys.add(decoy);trackSharedConstruct(decoy);}
     public static int activeConstructs(LivingEntity owner){
         var constructs=state(owner).constructs;
         constructs.removeIf(Entity::isRemoved);
         var formations=state(owner).formations;formations.removeIf(Entity::isRemoved);
         var fields=state(owner).fields;fields.removeIf(Entity::isRemoved);
         var armaments=state(owner).armaments;armaments.removeIf(Entity::isRemoved);
-        return (int)constructs.stream().filter(Entity::isAddedToLevel).count()+(int)formations.stream().filter(Entity::isAddedToLevel).count()+(int)fields.stream().filter(Entity::isAddedToLevel).count()+(int)armaments.stream().filter(Entity::isAddedToLevel).count()+com.huntersandgates.platform.extensions.FamilyConstructs.count(owner);
+        var decoys=state(owner).decoys;decoys.removeIf(Entity::isRemoved);
+        // Tracked in-flight admissions reserve capacity until joined or discarded.
+        return constructs.size()+formations.size()+fields.size()+armaments.size()+decoys.size()+com.huntersandgates.platform.extensions.FamilyConstructs.count(owner);
     }
 
     public static boolean isCurrentSession(LivingEntity player, UUID session) {
@@ -427,6 +429,7 @@ public final class PowerCombat {
 
     /** Invalidate a non-player cast session and promptly remove its temporary combat effects. */
     public static void clear(LivingEntity actor) {
+        com.huntersandgates.platform.extensions.FamilyModules.clearFeedback(actor);
         com.huntersandgates.platform.extensions.FamilyConstructs.clear(actor);
         com.huntersandgates.entity.PowerFormationEntity.clearDefenses(actor);
         com.huntersandgates.families.fire.PowerFieldEntity.clear(actor);

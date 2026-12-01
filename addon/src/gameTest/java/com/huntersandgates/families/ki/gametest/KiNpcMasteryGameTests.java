@@ -131,7 +131,7 @@ public final class KiNpcMasteryGameTests {
             h.assertTrue(target.getHealth()<2000,"Native Ki actually damages its eligible hostile");
             h.assertTrue(progress().completed().contains(c.id())||evidence!=null&&evidence.outcomes()>=index+1,
                     "Only the useful native Ki source advances the authored NPC milestone "+c.id()
-                            +"; outcome="+(index+1)+"; observed="+evidence);
+                            +"; outcome="+(index+1)+"; observed="+(evidence==null?0:evidence.outcomes()));
             target.discard();actor.setTarget(null);PowerCombat.clear(actor);index++;
             if(index<c.outcomes()){h.runAfterDelay(650,this::nextOutcome);return;}
             h.assertTrue(progress().earned()==PowerMastery.values()[stage],"NPC earns each stage in order");

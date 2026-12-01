@@ -181,3 +181,17 @@ Exact published combined verification and optional-Society absence remain
 pending for this new test. Earlier a91f9d0 hosted evidence remains immutable and
 does not include this later NPC journey. Unique Living Ki and full Ki acceptance
 remain separate work.
+
+## Reviewed shared follow-up consumption
+
+The lane checkpoint `1fa8312d88aa4dac7d3fd0c911b3794fd9b8ae4a` preserves the
+NPC proof and immutable Gyo receipt. Exact lead-tested source
+`dbf6e1c9dc45f8b7da6e7c64f02e26e927f88630` and documentation attestation
+`318a39ae5aeaba1ba2f408b951884978bf6556fd` are consumed unchanged. They add
+confirmed outgoing charged-melee credit after actual native HP settlement,
+native-image farming/accounting protection and narrower revocable controller
+sources. The lead-reviewed Earth contribution is inherited from that checkpoint;
+this lane did not author or modify Earth/Sans/shared files. Local generation is
+74 families / 294 abilities, with aggregates unstaged. New combined verification
+is in progress. Recovery/status, general interception, channels/profiles and
+Authority remain separate pending lead contracts.

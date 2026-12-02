@@ -1663,6 +1663,48 @@ justify it.
   and acceptance tests establish the ownership seams. No invented
   native hook, main merge, publication, or Test Studio activation.
 
+## Forty-ninth slice: finite artisan labor and corrected rendered-client acceptance
+
+- The corrected checkpoint-46 source validation at
+  `d1d93ffb5a4aa29ec2e016921baf1324f086d24f`, run 46990588402,
+  rendered-client job 143856192534, completed successfully. The actual
+  job log reports 2,462 checks and 309 screenshots; the existing strict
+  evidence verifier accepted the current source's 216 expanded abilities,
+  countries, world settings, public ranks, native NPC combat and
+  reconnect. The previously failing national rankings observation
+  completed without relaxing its deadline or assertions. This result,
+  together with 477/477 native full-pack tests on that source, does not
+  certify the later supply or labor changes.
+- All autonomous NPC repair, sword, ranged/arrow and armor work paths
+  now require one unused professional day from the existing persisted
+  LifeState owner. They already record an actual day after validated
+  work. A smith with several reserved commissions can therefore progress
+  at most one autonomous order per observed native society day. Do not
+  consume a work day merely by quoting, reserving, encountering
+  unavailable stock or inspecting an invalid order. Existing cancellation
+  and refund handling occurs before the labor gate.
+- Preserve the existing player commission progress and study behavior.
+  An outstanding funded player workshop order for the same provider
+  takes precedence over autonomous work; player work recorded earlier
+  that day also blocks NPC work. The existing three-order booking
+  capacity, native escrow, rotating order cursor and fee rules remain.
+  Quoted labor days are required work, not guaranteed elapsed delivery
+  time. Sustained player demand can delay NPC jobs. No separate artisan
+  labor ledger, second professional reward owner or schema change.
+- Added native GameTest coverage for two distinct actual purchased armor
+  inputs and two funded autonomous jobs competing with a real funded
+  player recipe order. It checks priority, exactly one NPC completion
+  per subsequent day under replay, the saved professional-day clock,
+  pending order persistence, conserved remainders and one labor payment
+  per completed job. This new source and fixture have not yet undergone
+  native Gradle compilation or execution. Policy text explains the
+  finite autonomous work constraint.
+- Checkpoint-48 server-only run 46994354183 and equipment lifecycle
+  audit 46987393147 remain queued at this inspection. The city jobs on
+  run 46990588402 are also queued. No claims of full phase completion,
+  no new armor/projectile integration without the pinned audit, no
+  main merge, PR #55 modification, release or active-pack activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

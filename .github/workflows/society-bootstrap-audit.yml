@@ -2,9 +2,10 @@ name: Phase 3.16 native bootstrap inventory
 
 on:
   push:
-    branches: ['feature/phase3.16-advanced-society']
+    branches: ['feature/phase3.16-advanced-society', 'feature/phase316-native-validation-20261202']
     paths:
       - 'tools/audit_society_bootstrap.py'
+      - 'tools/audit_equipment_lifecycle.py'
       - 'tools/fetch_addon_dependencies.py'
       - 'pack.lock.json'
       - '.github/workflows/society-bootstrap-audit.yml'
@@ -31,12 +32,26 @@ jobs:
       - name: Prepare verified native dependencies
         run: python tools/fetch_addon_dependencies.py
       - name: Inventory bootstrap interfaces
+        if: github.ref != 'refs/heads/feature/phase316-native-validation-20261202'
         run: |
           python tools/audit_society_bootstrap.py --output test-results/society-bootstrap/symbols.txt
           cat test-results/society-bootstrap/symbols.txt
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: github.ref != 'refs/heads/feature/phase316-native-validation-20261202'
         with:
           name: society-bootstrap-symbol-inventory
           path: test-results/society-bootstrap/symbols.txt
+          if-no-files-found: error
+          retention-days: 7
+      - name: Inventory native equipment lifecycle
+        if: github.ref == 'refs/heads/feature/phase316-native-validation-20261202'
+        run: |
+          python tools/audit_equipment_lifecycle.py --output test-results/equipment-lifecycle/symbols.txt
+          cat test-results/equipment-lifecycle/symbols.txt
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: github.ref == 'refs/heads/feature/phase316-native-validation-20261202'
+        with:
+          name: native-equipment-lifecycle-symbol-inventory
+          path: test-results/equipment-lifecycle/symbols.txt
           if-no-files-found: error
           retention-days: 7

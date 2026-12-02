@@ -7,6 +7,8 @@ import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -21,6 +23,9 @@ import net.neoforged.fml.ModList;
 public final class MedicalStretcherEntity extends Entity {
     public static final int MAX_TICKS=400;
     private static final double STEP=.08;
+    private static final double PUSH_OFFSET=1.9;
+    private static final EntityDataAccessor<Float> WHEEL_TRAVEL=SynchedEntityData.defineId(
+            MedicalStretcherEntity.class,EntityDataSerializers.FLOAT);
     private UUID patientId,ticketId,clinicianId;
     private Vec3 target;
     private int age;
@@ -43,7 +48,9 @@ public final class MedicalStretcherEntity extends Entity {
                 &&ticket.id().equals(ticketId)&&ticket.clinician()!=null&&ticket.clinician().equals(clinicianId)
                 &&player.getVehicle()==this;
     }
-    @Override protected void defineSynchedData(SynchedEntityData.Builder builder){}
+    @Override protected void defineSynchedData(SynchedEntityData.Builder builder){builder.define(WHEEL_TRAVEL,0f);}
+    /** Client animation reads actual accumulated movement, never a guessed ticking speed. */
+    public float wheelTravel(){return entityData.get(WHEEL_TRAVEL);}
     @Override protected void readAdditionalSaveData(CompoundTag tag){patientId=null;ticketId=null;clinicianId=null;target=null;}
     @Override protected void addAdditionalSaveData(CompoundTag tag){}
     @Override protected boolean canAddPassenger(Entity passenger){return patientId!=null&&patientId.equals(passenger.getUUID())&&getPassengers().isEmpty();}
@@ -66,19 +73,33 @@ public final class MedicalStretcherEntity extends Entity {
         Vec3 delta=target.subtract(position());double remaining=delta.horizontalDistance();
         if(remaining<=.12){finish(patient,true,"Stretcher reached the boarding lane.");return;}
         Vec3 direction=new Vec3(delta.x,0,delta.z).normalize();
-        if(age%10==0){
-            Vec3 lead=position().add(direction.scale(Math.min(2.6,remaining)));
-            if(com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,worker.position(),lead)){
-                worker.setNoAi(false);worker.getNavigation().moveTo(lead.x,lead.y,lead.z,.75);
+        setYRot((float)Math.toDegrees(Math.atan2(-direction.x,direction.z)));
+        // The actual worker navigates to the rear push handle, not to a
+        // point in front of the cot. No dragging or teleporting a clinician.
+        Vec3 push=position().subtract(direction.scale(PUSH_OFFSET));
+        if(age%5==0){
+            var feet=net.minecraft.core.BlockPos.containing(push);
+            if(level.hasChunkAt(feet)&&level.hasChunkAt(feet.below())
+                    &&level.isPositionEntityTicking(feet)&&level.getWorldBorder().isWithinBounds(feet)
+                    &&level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),net.minecraft.core.Direction.UP)
+                    &&com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,worker.position(),push)){
+                worker.setNoAi(false);worker.getNavigation().moveTo(push.x,push.y,push.z,.75);
+                worker.getLookControl().setLookAt(getX(),getY()+.8,getZ());
             }else worker.getNavigation().stop();
         }
-        if(worker.distanceToSqr(this)>9||!worker.hasLineOfSight(patient))return;
+        Vec3 relative=worker.position().subtract(position());
+        double rear=-relative.dot(direction);
+        double lateral=Math.abs(relative.dot(new Vec3(-direction.z,0,direction.x)));
+        if(rear<1.35||rear>2.85||lateral>.8||Math.abs(relative.y)>.75
+                ||worker.distanceToSqr(push)>1.25||!worker.hasLineOfSight(patient))return;
         Vec3 step=direction.scale(Math.min(STEP,remaining)),next=position().add(step);
         if(!CityMedicalResponse.stretcherSpace(patient,ticket,next,this)
                 ||!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,position(),next))return;
-        setYRot((float)Math.toDegrees(Math.atan2(-direction.x,direction.z)));
+        Vec3 before=position();
         move(MoverType.SELF,step);
         setDeltaMovement(Vec3.ZERO);
+        float travelled=(float)position().subtract(before).horizontalDistance();
+        if(travelled>0)entityData.set(WHEEL_TRAVEL,Math.min(32f,wheelTravel()+travelled));
     }
     private void finish(ServerPlayer patient,boolean board,String notice){
         var level=patient.serverLevel();

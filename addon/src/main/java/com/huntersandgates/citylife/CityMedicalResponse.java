@@ -395,7 +395,17 @@ public final class CityMedicalResponse {
             return CityLifeService.fail("The clinician, patient or treatment quote changed; no charge.");
         var city=CityLifeService.state(patient.server);
         var result=CityLifeService.settleMedicalCare(patient,city,city.property(current.hospital()),true);
-        if(result.ok())patient.sendSystemMessage(Component.literal("On-scene care complete. Your existing ambulance ticket remains valid; hospital care shares today's medical limit."));
+        if(result.ok()){
+            var actual=TransportService.trip(patient.server,current.ticket());
+            var medic=actual==null?null:crewBody(patient.serverLevel(),actual);
+            if(medic!=null&&assignedCrew(actual,medic)){
+                medic.getLookControl().setLookAt(patient.getX(),patient.getEyeY(),patient.getZ());
+                medic.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+                patient.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER,
+                        patient.getX(),patient.getY()+.8,patient.getZ(),5,.2,.3,.2,.01);
+            }
+            patient.sendSystemMessage(Component.literal("On-scene care complete. Your existing ambulance ticket remains valid; hospital care shares today's medical limit."));
+        }
         return result;
     }
     /** Loaded flat corridor for a temporary patient-loading aid. It never

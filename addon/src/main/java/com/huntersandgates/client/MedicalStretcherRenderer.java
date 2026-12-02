@@ -32,17 +32,36 @@ public final class MedicalStretcherRenderer extends EntityRenderer<MedicalStretc
             box(root,"rail_"+side,7,x,-14,-12,1,5,24);
             box(root,"leg_a_"+side,7,x,-5,-12,1,5,1);
             box(root,"leg_b_"+side,7,x,-5,11,1,5,1);
-            box(root,"wheel_a_"+side,1,x-1,-3,-13,3,3,3);
-            box(root,"wheel_b_"+side,1,x-1,-3,10,3,3,3);
+            wheel(root,"wheel_a_"+side,x+.5f,-1.5f,-11.5f);
+            wheel(root,"wheel_b_"+side,x+.5f,-1.5f,11.5f);
         }
-        box(root,"push_handle",7,-6,-13,-18,12,1,2);
+        // Positive model Z is behind the rendered heading.
+        box(root,"push_handle",7,-6,-13,16,12,1,2);
+        box(root,"handle_support_l",7,-6,-13,16,1,6,1);
+        box(root,"handle_support_r",7,5,-13,16,1,6,1);
         box(root,"medical_bag",11,-4,-5,1,8,3,7);
+        box(root,"medical_bag_strap",1,-1,-5.2f,1,2,.3f,7);
+        box(root,"medical_bag_mark_v",8,3.9f,-4.8f,3,0.3f,2.5f,1);
+        box(root,"medical_bag_mark_h",8,3.9f,-4.1f,2,0.3f,1,3);
+        box(root,"folded_blanket",3,-5,-11,8,10,1,6);
         body=LayerDefinition.create(mesh,256,2048).bakeRoot();
     }
     private static void box(PartDefinition root,String name,int color,float x,float y,float z,float w,float h,float d){
         root.addOrReplaceChild(name,CubeListBuilder.create().texOffs(0,color*128).addBox(x,y,z,w,h,d),PartPose.ZERO);
     }
+    private static void wheel(PartDefinition root,String name,float x,float y,float z){
+        // Local wheel pivot and octagonal silhouette, without changing physics.
+        var geometry=CubeListBuilder.create().texOffs(0,128)
+                .addBox(-1.1f,-1.4f,-1.0f,2.2f,2.8f,2f)
+                .addBox(-1.1f,-1.0f,-1.4f,2.2f,2f,2.8f);
+        root.addOrReplaceChild(name,geometry,PartPose.offset(x,y,z));
+    }
     @Override public void render(MedicalStretcherEntity entity,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
+        float roll=entity.wheelTravel()/(1.4f/16f);
+        for(int side:new int[]{-1,1}){
+            body.getChild("wheel_a_"+side).xRot=roll;
+            body.getChild("wheel_b_"+side).xRot=roll;
+        }
         pose.pushPose();pose.mulPose(Axis.YP.rotationDegrees(180-yaw));pose.scale(-1,-1,1);
         body.render(pose,buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)),light,OverlayTexture.NO_OVERLAY);
         pose.popPose();super.render(entity,yaw,partial,pose,buffers,light);

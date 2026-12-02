@@ -157,7 +157,7 @@ public final class CommerceState {
         "catalog_field_medic_charm","catalog_purity_seal","catalog_scouts_beacon","catalog_iron_covenant",
         "catalog_frostbind_sigil","catalog_emberfang_seal","catalog_kinetic_gauntlet","catalog_nullstone_relic",
         "catalog_soul_anchor","catalog_monarchs_crown","catalog_dimensional_ring",
-        "guardian_pendant","regeneration_ring","phantom_cloak","catalog_spatial_compass");
+        "guardian_pendant","regeneration_ring","phantom_cloak","catalog_spatial_compass","mana_heart");
     static final int MAX_SCOUT_REPORTS=4096;
     /** A historical paid observation, never permission to claim or enter a Gate. */
     public record ScoutReport(UUID gate,String dimension,String dungeon,String rank,int x,int y,int z,long observedAt){

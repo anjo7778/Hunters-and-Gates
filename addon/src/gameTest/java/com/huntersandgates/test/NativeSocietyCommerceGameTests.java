@@ -1702,6 +1702,44 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcManaHeartRestoresOnlyActualSynchronizedNativeFatigue(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Native resource accessory owner",1000);
+            var kind=com.huntersandgates.equipment.ArtifactActivation.Kind.MANA_HEART;
+            var original=new ItemStack(kind.item());
+            var lot=f.sellToNpc(seller,buyer,original);
+            var hunter=f.materialize(buyer);hunter.setNoAi(false);
+            var foe=EntityType.HUSK.create(helper.getLevel());helper.assertTrue(foe!=null,"Actual native hostile");
+            try{
+                foe.setNoAi(true);foe.setNoGravity(true);foe.setPos(hunter.getX(),hunter.getY(),hunter.getZ()+3);
+                helper.assertTrue(helper.getLevel().addFreshEntity(foe),"Loaded target");hunter.setTarget(foe);
+                com.nexshey.huntersociety.combat.HunterCombatAIManager.applyProfile(hunter,buyer);
+                var tag=hunter.getPersistentData();
+                String resource=com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_FATIGUE;
+                String ready=com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_GLOBAL_READY;
+                helper.assertTrue(tag.getBoolean(com.nexshey.huntersociety.combat.HunterCombatAIManager.TAG_AI_INITIALIZED),"Actual initialized native combat resource");
+                buyer.combatFatigue=0;tag.putInt(resource,0);
+                var before=lot.stack.copy();
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)&&before.equals(lot.stack),"Full capacity consumes no charge");
+                buyer.combatFatigue=80;tag.putInt(resource,85);
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&before.equals(lot.stack)&&buyer.combatFatigue==80&&tag.getInt(resource)==85,"Mismatched native state fails closed");
+                buyer.combatFatigue=85;long checkpoint=helper.getLevel().getGameTime()+200;
+                tag.putLong(ready,checkpoint);long skills=buyer.combatSkillsUsed,major=buyer.combatMajorSkillsUsed,xp=buyer.xp;
+                helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&buyer.combatFatigue==70&&tag.getInt(resource)==70&&tag.getLong(ready)==checkpoint
+                    &&buyer.combatSkillsUsed==skills&&buyer.combatMajorSkillsUsed==major&&buyer.xp==xp
+                    &&kind.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==kind.charges()-1,
+                    "Exactly 15 native fatigue points restored with one original charge, no cast or cooldown reset");
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&CommerceState.fromTag(f.state.toTag()).npcArtifactReadyAt(buyer.hunterId,kind.key())
+                        ==f.server.overworld().getGameTime()+kind.cooldown(),"Original family cooldown persists");
+            }finally{foe.discard();}
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

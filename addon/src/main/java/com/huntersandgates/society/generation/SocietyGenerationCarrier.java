@@ -17,6 +17,11 @@ public interface SocietyGenerationCarrier {
     boolean hg$initializeGeneration(SocietyGenerationSettings settings, FoundingGuildManifest guilds,
                                     FoundingIndependentRoster roster, FoundingGuildMemberRoster members);
 
+    /** The complete original manifest and matching chronology install on the same fresh native owner. */
+    boolean hg$initializeGenerationWithHistory(SocietyGenerationSettings settings, FoundingGuildManifest guilds,
+            FoundingIndependentRoster roster, FoundingGuildMemberRoster members,
+            com.huntersandgates.history.WorldChronicle history);
+
     /** Called after the actual native scheduler has registered the expected founding slot. */
     void hg$commitIndependentSlot(int slot, SocietyHunterProfile profile);
 

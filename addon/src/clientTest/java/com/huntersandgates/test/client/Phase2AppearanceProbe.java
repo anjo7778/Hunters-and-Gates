@@ -151,7 +151,22 @@ final class Phase2AppearanceProbe {
             }else{
                 // Original synthetic skin from the existing 1024 fixture; Studio-format numeric settings.
                 file=output.resolve("phase2_synthetic.appearance.json");
-                byte[] png=Files.readAllBytes(output.resolve("phase2_fixture_1024.png"));
+                // Use deliberately cut-out front, sleeve and hat overlays. No user artwork.
+                Path shellFixture=output.resolve("phase2_shell_fixture_1024.png");
+                try(var image=NativeImage.read(Files.newInputStream(output.resolve("phase2_fixture_1024.png")))){
+                    int q=16;
+                    image.fillRect(20*q,36*q,8*q,12*q,0x00000000);
+                    image.fillRect(21*q,37*q,2*q,10*q,0xff40a0e0);
+                    image.fillRect(25*q,37*q,2*q,10*q,0xffb060d0);
+                    image.fillRect(44*q,36*q,3*q,12*q,0x00000000);
+                    image.fillRect(44*q,37*q,3*q,3*q,0xffcc6633);
+                    image.fillRect(44*q,43*q,2*q,3*q,0xffcc6633);
+                    image.fillRect(52*q,52*q,3*q,12*q,0x00000000);
+                    image.fillRect(52*q,53*q,3*q,3*q,0xffcc6633);
+                    image.fillRect(52*q,59*q,2*q,3*q,0xffcc6633);
+                    image.writeToFile(shellFixture);
+                }
+                byte[] png=Files.readAllBytes(shellFixture);
                 var s=new LinkedHashMap<String,Object>();
                 s.put("body","slim");s.put("bodyContour",true);s.put("layers",true);s.put("connectedLayers",true);
                 s.put("chestProjection","0.85");s.put("chestWidth","1");s.put("chestHeight","7.85");
@@ -180,15 +195,15 @@ final class Phase2AppearanceProbe {
     static void beginShape(){beforeShape=EpicBodyContour.audit();}
     static boolean shapedTorso(){
         var a=EpicBodyContour.audit();
-        return beforeShape!=null&&a.torsoDraws()>beforeShape.torsoDraws()&&a.jacketDraws()>beforeShape.jacketDraws()&&a.lastVertices()>0;
+        return beforeShape!=null&&a.torsoDraws()>beforeShape.torsoDraws()&&a.jacketDraws()>beforeShape.jacketDraws()&&a.jacketEdgeDraws()>beforeShape.jacketEdgeDraws()&&a.lastVertices()>0;
     }
     static boolean shapedFirst(){
         var a=EpicBodyContour.audit();
-        return beforeShape!=null&&a.firstPersonDraws()>beforeShape.firstPersonDraws()&&a.armDraws()>beforeShape.armDraws();
+        return beforeShape!=null&&a.firstPersonDraws()>beforeShape.firstPersonDraws()&&a.armDraws()>beforeShape.armDraws()&&a.armEdgeDraws()>beforeShape.armEdgeDraws();
     }
     static boolean armorFallback(){
         var a=EpicBodyContour.audit();
-        return beforeShape!=null&&a.armoredDraws()>beforeShape.armoredDraws()&&a.torsoDraws()==beforeShape.torsoDraws();
+        return beforeShape!=null&&a.armoredDraws()>beforeShape.armoredDraws()&&a.torsoDraws()==beforeShape.torsoDraws()&&a.jacketEdgeDraws()==beforeShape.jacketEdgeDraws()&&a.armEdgeDraws()==beforeShape.armEdgeDraws();
     }
     static void captureShape(Minecraft mc,Path output,String name){
         capture(mc,output,name);

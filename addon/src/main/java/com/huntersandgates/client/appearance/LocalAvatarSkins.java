@@ -4,6 +4,7 @@ import com.huntersandgates.appearance.LocalSkinFile;
 import com.huntersandgates.appearance.BodyShape;
 import com.huntersandgates.appearance.AppearanceProject;
 import com.huntersandgates.appearance.SkinPngRules;
+import com.huntersandgates.appearance.SkinShellEdges;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -33,6 +34,7 @@ public final class LocalAvatarSkins {
     private static int size;
     private static BodyShape shape=BodyShape.DEFAULT;
     private static byte[] current;
+    private static SkinShellEdges.Mask edgeMask;
     private static long serial;
     private LocalAvatarSkins() {}
 
@@ -47,6 +49,7 @@ public final class LocalAvatarSkins {
 
     public static int size() { return size; }
     public static BodyShape shape(){return shape;}
+    public static SkinShellEdges.Mask edgeMask(){return edgeMask;}
     public static PlayerSkin.Model model() { return model; }
     public static ResourceLocation texture() { return texture; }
 
@@ -126,6 +129,8 @@ public final class LocalAvatarSkins {
             int s = n / 64;
             if (!opaque(image, 8*s, 8*s, 16*s, 16*s) || !opaque(image, 20*s, 20*s, 28*s, 32*s))
                 throw new IOException("Missing base face or torso; use a Minecraft UV skin");
+            final NativeImage decoded=image;
+            var candidateMask=SkinShellEdges.capture(n,(x,y)->decoded.getPixelRGBA(x,y)>>>24);
             candidate = new DynamicTexture(image);
             image = null; // DynamicTexture owns the image.
             candidate.bind();
@@ -142,6 +147,7 @@ public final class LocalAvatarSkins {
             size = n;
             current = bytes;
             shape=selectedShape;
+            edgeMask=candidateMask;
             registered = false;
             candidate = null;
         } finally {
@@ -166,5 +172,6 @@ public final class LocalAvatarSkins {
         size = 0;
         model = PlayerSkin.Model.WIDE;
         shape=BodyShape.DEFAULT;
+        edgeMask=null;
     }
 }

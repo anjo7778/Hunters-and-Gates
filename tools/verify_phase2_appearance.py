@@ -22,7 +22,7 @@ CASES={
     "phase2_shaped_armor":(1024,"slim","THIRD_PERSON_BACK"),
     "phase2_rejoined":(1024,"slim","THIRD_PERSON_BACK"),
 }
-COUNTERS=("draws","torsoDraws","jacketDraws","armDraws","armoredDraws","firstPersonDraws")
+COUNTERS=("draws","torsoDraws","jacketDraws","armDraws","armoredDraws","firstPersonDraws","edgeTriangles","jacketEdgeDraws","hatEdgeDraws","armEdgeDraws")
 def check(condition,message):
     if not condition:
         raise ValueError(message)
@@ -56,11 +56,11 @@ def verify(evidence=EVIDENCE,expected=None):
             check(all(type(before.get(k)) is int and type(after.get(k)) is int and 0<=before[k]<=after[k] for k in COUNTERS),"Missing native draw counters")
             check(after["draws"]>before["draws"] and after.get("lastVertices",0)>0,"No native geometry submitted")
             if name in ("phase2_shaped_third","phase2_rejoined"):
-                check(after["torsoDraws"]>before["torsoDraws"] and after["jacketDraws"]>before["jacketDraws"],"No shaped torso/clothing draw")
+                check(after["torsoDraws"]>before["torsoDraws"] and after["jacketDraws"]>before["jacketDraws"] and after["jacketEdgeDraws"]>before["jacketEdgeDraws"] and after["edgeTriangles"]>before["edgeTriangles"],"No shaped torso/clothing/edge draw")
             elif name=="phase2_shaped_first":
-                check(after["firstPersonDraws"]>before["firstPersonDraws"] and after["armDraws"]>before["armDraws"],"No first-person native arm draw")
+                check(after["firstPersonDraws"]>before["firstPersonDraws"] and after["armDraws"]>before["armDraws"] and after["armEdgeDraws"]>before["armEdgeDraws"],"No first-person native arm/edge draw")
             else:
-                check(after["armoredDraws"]>before["armoredDraws"] and after["torsoDraws"]==before["torsoDraws"],"Armor-covered contour was not suppressed")
+                check(after["armoredDraws"]>before["armoredDraws"] and after["torsoDraws"]==before["torsoDraws"] and after["jacketEdgeDraws"]==before["jacketEdgeDraws"] and after["armEdgeDraws"]==before["armEdgeDraws"],"Armor-covered contour/edges were not suppressed")
     print("Verified source-matched Studio import, native contour submissions, first/third person, armor fallback and fresh saved texture/shape.")
     return phase
 

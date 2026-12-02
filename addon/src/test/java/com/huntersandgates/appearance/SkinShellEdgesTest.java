@@ -11,7 +11,7 @@ class SkinShellEdgesTest {
         for(Part p:Part.values())assertTrue(transparent.edges(p,true).isEmpty());
         var opaque=capture(64,(x,y)->255);
         assertEquals(192,opaque.edges(Part.HAT,true).size());
-        assertEquals(156,opaque.edges(Part.JACKET,true).size());
+        assertEquals(192,opaque.edges(Part.JACKET,true).size());
         assertTrue(opaque.edges(Part.RIGHT_SLEEVE,true).size()<opaque.edges(Part.RIGHT_SLEEVE,false).size());
     }
     @Test void oneOpaqueCellProducesFourWallsWithActualColorSample(){

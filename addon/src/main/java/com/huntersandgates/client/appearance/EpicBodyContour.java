@@ -3,6 +3,9 @@ package com.huntersandgates.client.appearance;
 import com.huntersandgates.appearance.BodyShape;
 import com.huntersandgates.appearance.BodyShape.Point;
 import com.huntersandgates.appearance.BodyShape.Part;
+import com.huntersandgates.appearance.SkinShellEdges;
+import com.huntersandgates.appearance.SkinShellEdges.Uv;
+import com.huntersandgates.appearance.SkinShellEdges.Bary;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.logging.LogUtils;
@@ -33,18 +36,20 @@ public final class EpicBodyContour {
     private static final org.slf4j.Logger LOG=LogUtils.getLogger();
     private static final Map<SkinnedMesh,Cached> CACHE=new WeakHashMap<>();
     private static long draws,torsoDraws,jacketDraws,armDraws,armoredDraws,firstPersonDraws;
-    private static int lastVertices;
+    private static int lastVertices,lastEdgeTriangles;
+    private static long edgeTriangles,jacketEdgeDraws,hatEdgeDraws,armEdgeDraws;
     private static boolean warned;
     private EpicBodyContour(){}
-    public record Audit(long draws,long torsoDraws,long jacketDraws,long armDraws,long armoredDraws,long firstPersonDraws,int lastVertices){}
-    public static Audit audit(){return new Audit(draws,torsoDraws,jacketDraws,armDraws,armoredDraws,firstPersonDraws,lastVertices);}
-    private record Key(BodyShape shape,boolean chestArmor,boolean legArmor){}
+    public record Audit(long draws,long torsoDraws,long jacketDraws,long armDraws,long armoredDraws,long firstPersonDraws,int lastVertices,long edgeTriangles,long jacketEdgeDraws,long hatEdgeDraws,long armEdgeDraws,int lastEdgeTriangles){}
+    public static Audit audit(){return new Audit(draws,torsoDraws,jacketDraws,armDraws,armoredDraws,firstPersonDraws,lastVertices,edgeTriangles,jacketEdgeDraws,hatEdgeDraws,armEdgeDraws,lastEdgeTriangles);}
+    private record Key(BodyShape shape,boolean chestArmor,boolean legArmor,boolean headArmor,boolean slim,SkinShellEdges.Mask mask){}
     private record Cached(Key key,List<PreparedPart> parts){}
     private record Bounds(Point min,Point max){
         Point center(){return new Point((min.x()+max.x())/2,(min.y()+max.y())/2,(min.z()+max.z())/2);}
     }
-    private record Vertex(Point p,Point n,float u,float v,int[] joints,float[] weights){}
-    private record PreparedPart(String name,boolean shaped,List<Vertex> vertices){}
+    private record Vertex(Point p,Point inner,Point n,float u,float v,int[] joints,float[] weights){}
+    private record BoundWall(int triangle,SkinShellEdges.Segment segment,Uv sample){}
+    private record PreparedPart(String name,boolean shaped,List<Vertex> vertices,List<BoundWall> walls){}
     private record DrawPart(PreparedPart part,OpenMatrix4f[] positions,OpenMatrix4f[] normals){}
 
     public static boolean draw(SkinnedMesh mesh,PoseStack pose,MultiBufferSource buffers,RenderType type,Mesh.DrawingFunction draw,
@@ -59,7 +64,8 @@ public final class EpicBodyContour {
         if(mesh!=Meshes.ALEX.get()&&mesh!=Meshes.BIPED.get())return false;
         boolean chestArmor=!player.getItemBySlot(EquipmentSlot.CHEST).isEmpty();
         boolean legArmor=!player.getItemBySlot(EquipmentSlot.LEGS).isEmpty()||!player.getItemBySlot(EquipmentSlot.FEET).isEmpty();
-        var key=new Key(shape,chestArmor,legArmor);
+        boolean headArmor=!player.getItemBySlot(EquipmentSlot.HEAD).isEmpty();
+        var key=new Key(shape,chestArmor,legArmor,headArmor,mesh==Meshes.ALEX.get(),LocalAvatarSkins.edgeMask());
         List<DrawPart> parts=new ArrayList<>();
         try{
             var cached=CACHE.get(mesh);
@@ -90,39 +96,105 @@ public final class EpicBodyContour {
         VertexConsumer out=buffers.getBuffer(EpicFightRenderTypes.getTriangulated(type));
         var pScratch=new Vec4f();var nScratch=new Vec4f();var transform=new Vec4f();
         var p=new Vector4f();var n=new Vector3f();
-        int vertices=0;boolean torso=false,jacket=false,arms=false;
+        Vector3f[] outerPoints={new Vector3f(),new Vector3f(),new Vector3f()};
+        Vector3f[] innerPoints={new Vector3f(),new Vector3f(),new Vector3f()};
+        var wa=new Vector3f();var wb=new Vector3f();var ia=new Vector3f();var ib=new Vector3f();
+        var normal=new Vector3f();var scratch=new Vector3f();
+        int vertices=0,walls=0;boolean torso=false,jacket=false,arms=false;
         for(var section:parts){
             var part=section.part;
             torso|=part.shaped&&part.name.equals("torso");
             jacket|=part.shaped&&part.name.equals("jacket");
             arms|=part.shaped&&(part.name.endsWith("Arm")||part.name.endsWith("Sleeve"));
-            for(var v:part.vertices){
-                float px=0,py=0,pz=0,nx=0,ny=0,nz=0;
-                pScratch.set((float)v.p.x(),(float)v.p.y(),(float)v.p.z(),1);
-                nScratch.set((float)v.n.x(),(float)v.n.y(),(float)v.n.z(),0);
-                for(int i=0;i<v.joints.length;i++){
-                    int j=v.joints[i];float weight=v.weights[i];
-                    OpenMatrix4f.transform(section.positions[j],pScratch,transform);
-                    px+=transform.x*weight;py+=transform.y*weight;pz+=transform.z*weight;
-                    OpenMatrix4f.transform(section.normals[j],nScratch,transform);
-                    nx+=transform.x*weight;ny+=transform.y*weight;nz+=transform.z*weight;
+            int cursor=0,partWalls=0;
+            for(int i=0;i<part.vertices.size();i+=3){
+                for(int q=0;q<3;q++){
+                    var v=part.vertices.get(i+q);
+                    skinPoint(v,v.p,section.positions,pScratch,transform,p);
+                    p.mul(pose.last().pose());outerPoints[q].set(p.x,p.y,p.z);
+                    skinNormal(v,section.normals,nScratch,transform,n);
+                    n.mul(pose.last().normal());if(n.lengthSquared()>1e-12f)n.normalize();
+                    draw.draw(out,p.x,p.y,p.z,n.x,n.y,n.z,light,r,g,b,a,v.u,v.v,overlay);
+                    vertices++;
                 }
-                p.set(px,py,pz,1).mul(pose.last().pose());
-                n.set(nx,ny,nz).mul(pose.last().normal());
-                if(n.lengthSquared()>1e-12f)n.normalize();
-                draw.draw(out,p.x,p.y,p.z,n.x,n.y,n.z,light,r,g,b,a,v.u,v.v,overlay);
-                vertices++;
+                if(cursor>=part.walls.size()||part.walls.get(cursor).triangle!=i)continue;
+                // Interpolate the *same* posed triangle as the existing front surface.
+                // The upper wall edge therefore cannot separate from its animated shell.
+                for(int q=0;q<3;q++){
+                    var v=part.vertices.get(i+q);
+                    skinPoint(v,v.inner,section.positions,pScratch,transform,p);
+                    p.mul(pose.last().pose());innerPoints[q].set(p.x,p.y,p.z);
+                }
+                while(cursor<part.walls.size()&&part.walls.get(cursor).triangle==i){
+                    var wall=part.walls.get(cursor++);var seg=wall.segment;
+                    interpolate(outerPoints,seg.start(),wa);interpolate(outerPoints,seg.end(),wb);
+                    interpolate(innerPoints,seg.start(),ia);interpolate(innerPoints,seg.end(),ib);
+                    normal.set(wb).sub(wa).cross(scratch.set(ib).sub(wa));
+                    if(normal.lengthSquared()<1e-14f)continue;
+                    normal.normalize();
+                    interpolate(outerPoints,seg.opaqueSample(),scratch).sub(wa);
+                    boolean invert=normal.dot(scratch)>0;
+                    if(invert)normal.negate();
+                    float u=(float)wall.sample.u(),v=(float)wall.sample.v();
+                    if(invert){
+                        emit(draw,out,wa,normal,light,r,g,b,a,u,v,overlay);
+                        emit(draw,out,ib,normal,light,r,g,b,a,u,v,overlay);
+                        emit(draw,out,wb,normal,light,r,g,b,a,u,v,overlay);
+                        emit(draw,out,wa,normal,light,r,g,b,a,u,v,overlay);
+                        emit(draw,out,ia,normal,light,r,g,b,a,u,v,overlay);
+                        emit(draw,out,ib,normal,light,r,g,b,a,u,v,overlay);
+                    }else{
+                        emit(draw,out,wa,normal,light,r,g,b,a,u,v,overlay);
+                        emit(draw,out,wb,normal,light,r,g,b,a,u,v,overlay);
+                        emit(draw,out,ib,normal,light,r,g,b,a,u,v,overlay);
+                        emit(draw,out,wa,normal,light,r,g,b,a,u,v,overlay);
+                        emit(draw,out,ib,normal,light,r,g,b,a,u,v,overlay);
+                        emit(draw,out,ia,normal,light,r,g,b,a,u,v,overlay);
+                    }
+                    partWalls+=2;vertices+=6;
+                }
+            }
+            walls+=partWalls;
+            if(partWalls>0){
+                if(part.name.equals("jacket"))jacketEdgeDraws++;
+                if(part.name.equals("hat"))hatEdgeDraws++;
+                if(part.name.endsWith("Sleeve"))armEdgeDraws++;
             }
         }
         draws++;if(torso)torsoDraws++;if(jacket)jacketDraws++;if(arms)armDraws++;
         if(chestArmor||legArmor)armoredDraws++;
         if(mc.options.getCameraType().isFirstPerson())firstPersonDraws++;
-        lastVertices=vertices;
+        lastVertices=vertices;lastEdgeTriangles=walls;edgeTriangles+=walls;
         return true;
+    }
+    private static void skinPoint(Vertex v,Point point,OpenMatrix4f[] transforms,Vec4f input,Vec4f scratch,Vector4f dest){
+        input.set((float)point.x(),(float)point.y(),(float)point.z(),1);
+        float x=0,y=0,z=0;
+        for(int i=0;i<v.joints.length;i++){
+            OpenMatrix4f.transform(transforms[v.joints[i]],input,scratch);
+            float w=v.weights[i];x+=scratch.x*w;y+=scratch.y*w;z+=scratch.z*w;
+        }
+        dest.set(x,y,z,1);
+    }
+    private static void skinNormal(Vertex v,OpenMatrix4f[] transforms,Vec4f input,Vec4f scratch,Vector3f dest){
+        input.set((float)v.n.x(),(float)v.n.y(),(float)v.n.z(),0);
+        float x=0,y=0,z=0;
+        for(int i=0;i<v.joints.length;i++){
+            OpenMatrix4f.transform(transforms[v.joints[i]],input,scratch);
+            float w=v.weights[i];x+=scratch.x*w;y+=scratch.y*w;z+=scratch.z*w;
+        }
+        dest.set(x,y,z);
+    }
+    private static Vector3f interpolate(Vector3f[] points,Bary b,Vector3f dest){
+        return dest.set(points[0]).mul((float)b.a()).fma((float)b.b(),points[1]).fma((float)b.c(),points[2]);
+    }
+    private static void emit(Mesh.DrawingFunction draw,VertexConsumer out,Vector3f p,Vector3f n,int light,float r,float g,float b,float a,float u,float v,int overlay){
+        draw.draw(out,p.x,p.y,p.z,n.x,n.y,n.z,light,r,g,b,a,u,v,overlay);
     }
 
     private static List<PreparedPart> build(SkinnedMesh mesh,Key key){
         List<PreparedPart> prepared=new ArrayList<>();
+        int boundSegments=0;
         for(var entry:mesh.getPartEntry()){
             String name=entry.getKey(),base=base(name);
             boolean outer=!name.equals(base);
@@ -133,7 +205,10 @@ public final class EpicBodyContour {
             if(list.isEmpty())continue;
             if(list.size()%3!=0)throw new IllegalArgumentException("Native mesh is not triangular: "+name);
             Bounds own=bounds(mesh,list),rest=own;
-            if(outer&&shape){
+            var edgePart=edgePart(name);
+            boolean close=outer&&key.shape.connectedLayers()&&key.mask!=null&&edgePart!=null&&
+                    (part==Part.HEAD?!key.headArmor:part==Part.LEG?!key.legArmor:!key.chestArmor);
+            if(outer&&(shape||close)){
                 var basePart=mesh.getPart(base);
                 if(basePart==null)throw new IllegalArgumentException("Missing base part "+base);
                 rest=bounds(mesh,basePart.getVertices());
@@ -148,7 +223,7 @@ public final class EpicBodyContour {
                     grid[u]=new Vertex[n-u+1];
                     for(int v=0;v<=n-u;v++){
                         double t=(double)u/n,s=(double)v/n;
-                        grid[u][v]=vertex(mesh,new VertexBuilder[]{v0,v1,v2},new double[]{1-t-s,t,s},key.shape,part,shape,outer,own,rest,cx,pivot);
+                        grid[u][v]=vertex(mesh,new VertexBuilder[]{v0,v1,v2},new double[]{1-t-s,t,s},key.shape,part,shape,outer,close,own,rest,cx,pivot);
                     }
                 }
                 for(int u=0;u<n;u++)for(int v=0;v<n-u;v++){
@@ -157,9 +232,30 @@ public final class EpicBodyContour {
                 }
             }
             if(result.size()>100_000)throw new IllegalArgumentException("Unexpected native mesh complexity");
-            prepared.add(new PreparedPart(name,shape,List.copyOf(result)));
+            List<BoundWall> walls=close?bindWalls(result,key.mask.edges(edgePart,key.slim)):List.of();
+            boundSegments+=walls.size();
+            if(boundSegments>SkinShellEdges.MAX_BOUND_SEGMENTS)throw new IllegalArgumentException("Native skin shell geometry exceeds budget");
+            prepared.add(new PreparedPart(name,shape,List.copyOf(result),walls));
         }
         return List.copyOf(prepared);
+    }
+    private static SkinShellEdges.Part edgePart(String n){return switch(n){
+        case "hat"->SkinShellEdges.Part.HAT;case "jacket"->SkinShellEdges.Part.JACKET;
+        case "leftSleeve"->SkinShellEdges.Part.LEFT_SLEEVE;case "rightSleeve"->SkinShellEdges.Part.RIGHT_SLEEVE;
+        case "leftPants"->SkinShellEdges.Part.LEFT_PANTS;case "rightPants"->SkinShellEdges.Part.RIGHT_PANTS;default->null;};}
+    private static List<BoundWall> bindWalls(List<Vertex> vertices,List<SkinShellEdges.Edge> edges){
+        if(edges.isEmpty())return List.of();
+        List<BoundWall> result=new ArrayList<>();
+        for(int i=0;i<vertices.size();i+=3){
+            var a=vertices.get(i);var b=vertices.get(i+1);var c=vertices.get(i+2);
+            Uv u=new Uv(a.u,a.v),v=new Uv(b.u,b.v),w=new Uv(c.u,c.v);
+            for(var edge:edges){
+                var segment=SkinShellEdges.bind(edge,u,v,w);
+                if(segment!=null)result.add(new BoundWall(i,segment,edge.sample()));
+                if(result.size()>SkinShellEdges.MAX_BOUND_SEGMENTS)throw new IllegalArgumentException("Native UV wall budget exceeded");
+            }
+        }
+        return List.copyOf(result);
     }
     private static String base(String n){return switch(n){
         case "hat"->"head";case "jacket"->"torso";case "leftSleeve"->"leftArm";case "rightSleeve"->"rightArm";
@@ -178,7 +274,7 @@ public final class EpicBodyContour {
     private static double shell(double x,double min,double max,double baseMin,double baseMax,double thickness){
         return (max-min)<1e-8?x:baseMin-thickness+(x-min)/(max-min)*(baseMax-baseMin+2*thickness);
     }
-    private static Vertex vertex(SkinnedMesh mesh,VertexBuilder[] tri,double[] bary,BodyShape shape,Part part,boolean shaped,boolean outer,Bounds own,Bounds rest,double cx,double pivot){
+    private static Vertex vertex(SkinnedMesh mesh,VertexBuilder[] tri,double[] bary,BodyShape shape,Part part,boolean shaped,boolean outer,boolean close,Bounds own,Bounds rest,double cx,double pivot){
         double x=0,y=0,z=0,nx=0,ny=0,nz=0,u=0,v=0;
         double[] weight=new double[mesh.getMaxJointCount()+1];
         for(int i=0;i<3;i++){
@@ -191,6 +287,17 @@ public final class EpicBodyContour {
                 int joint=mesh.affectingJointIndices()[t.position][j];
                 weight[joint]+=w*mesh.weights()[mesh.affectingWeightIndices()[t.position][j]];
             }
+        }
+        Point inner=null;
+        if(close){
+            // Match the original Studio connected-shell inner surface. Keep the
+            // wall root just inside the base to cover microscopic skinning seams.
+            double inset=-.012;
+            Point ip=new Point(shell(x,own.min.x(),own.max.x(),rest.min.x(),rest.max.x(),inset)-cx,
+                    shell(y,own.min.y(),own.max.y(),rest.min.y(),rest.max.y(),inset)-pivot,
+                    shell(z,own.min.z(),own.max.z(),rest.min.z(),rest.max.z(),inset));
+            if(shaped)ip=shape.deform(part,ip);
+            inner=nativePosition(new Point(ip.x()+cx,ip.y()+pivot,ip.z()));
         }
         if(shaped&&outer){
             double thick=shape.layerGap()+(shape.connectedLayers()?shape.clothShell():0);
@@ -207,6 +314,6 @@ public final class EpicBodyContour {
         if(count==0||!Double.isFinite(total))throw new IllegalArgumentException("Invalid native skinning weights");
         int[] ids=new int[count];float[] values=new float[count];int j=0;
         for(int i=0;i<weight.length;i++)if(weight[i]>1e-8){ids[j]=i;values[j++]=(float)(weight[i]/total);}
-        return new Vertex(p,n,(float)u,(float)v,ids,values);
+        return new Vertex(p,inner,n,(float)u,(float)v,ids,values);
     }
 }

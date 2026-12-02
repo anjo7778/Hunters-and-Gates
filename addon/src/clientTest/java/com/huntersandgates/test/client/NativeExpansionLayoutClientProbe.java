@@ -124,7 +124,7 @@ public final class NativeExpansionLayoutClientProbe {
                         var structure=ResourceLocation.parse(room.get("structureId"));
                         var snapshot=com.huntersandgates.equipment.NativeUpperRoomTemplates.read(target,pilot.dungeon(),structure).orElse(null);
                         int count=snapshot==null?0:com.huntersandgates.equipment.UpperOreOutcropPlan.survey(
-                            snapshot.size(),snapshot.blocks(),snapshot.exclusions(),requestedSeed,n->true).size();
+                            snapshot.size(),snapshot.blocks(),snapshot.exclusions(),requestedSeed,n->true).stream().mapToInt(n->n.height()).sum();
                         capacity+=count;
                         LogUtils.getLogger().info("HG_PHASE6_UPPER_TEMPLATE_CAPACITY rank={} structure={} supported={} candidates={}",
                             pilot.rank(),structure,snapshot!=null,count);

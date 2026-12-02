@@ -144,11 +144,15 @@ final class NativeUpperGeneratedOreProbe {
                 if(target!=null&&!generated)DungeonSiteAllocator.releaseAll(target,lease);
                 check(registry.size()==priorInstances,"Remove only our generated test instance");
                 var binding=player.getPersistentData().getString("slr_dungeon_instance");
-                if(!binding.isBlank()){
-                    check(instanceId!=null&&binding.equals(instanceId.toString()),"Only our retired test binding may be released");
-                    Class.forName("fr.saruki.slrdungeons.compat.solocraft.SoloCraftCompat")
-                        .getMethod("unbindFromDungeon",ServerPlayer.class).invoke(null,player);
+                var compat=Class.forName("fr.saruki.slrdungeons.compat.solocraft.SoloCraftCompat");
+                var isBound=compat.getMethod("isDungeonBound",ServerPlayer.class);
+                if((Boolean)isBound.invoke(null,player)||!binding.isBlank()){
+                    check(instanceId!=null&&(binding.isBlank()||binding.equals(instanceId.toString())),
+                        "Only our retired test binding may be released");
+                    compat.getMethod("unbindFromDungeon",ServerPlayer.class).invoke(null,player);
                 }
+                check(!(Boolean)isBound.invoke(null,player)&&player.getPersistentData().getString("slr_dungeon_instance").isBlank(),
+                    "Direct generation fixture leaves the entrant unbound");
             }catch(ReflectiveOperationException failure){throw new IllegalStateException("Native generated fixture cleanup",failure);}
             finally{
                 try{

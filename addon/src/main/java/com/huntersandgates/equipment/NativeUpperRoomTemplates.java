@@ -2,6 +2,12 @@ package com.huntersandgates.equipment;
 
 import java.util.*;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.nbt.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -22,16 +28,13 @@ public final class NativeUpperRoomTemplates {
         "slrdungeons:kamishs_ember","primordial_dragon_tomb",
         "slrdungeons:the_absolute_being","the_absolute_being");
     private static final Set<String> SUBSTRATE=Set.of("stone","deepslate","tuff","andesite");
-    private static final Set<String> SUPPORT=Set.of(
-        "stone_bricks","mossy_stone_bricks","cracked_stone_bricks","chiseled_stone_bricks",
-        "smooth_stone","cobblestone","mossy_cobblestone","polished_andesite","granite","polished_granite","diorite","polished_diorite",
-        "cobbled_deepslate","polished_deepslate","chiseled_deepslate","deepslate_bricks","cracked_deepslate_bricks",
-        "deepslate_tiles","cracked_deepslate_tiles","blackstone","polished_blackstone","polished_blackstone_bricks",
-        "cracked_polished_blackstone_bricks","chiseled_polished_blackstone","gilded_blackstone","basalt","polished_basalt","smooth_basalt",
-        "nether_bricks","red_nether_bricks","cracked_nether_bricks","chiseled_nether_bricks","obsidian","crying_obsidian",
-        "sandstone","smooth_sandstone","chiseled_sandstone","cut_sandstone","red_sandstone","smooth_red_sandstone","cut_red_sandstone",
-        "quartz_block","smooth_quartz","quartz_bricks","quartz_pillar","chiseled_quartz_block","end_stone","end_stone_bricks",
-        "purpur_block","purpur_pillar","polished_tuff","tuff_bricks","chiseled_tuff","chiseled_tuff_bricks");
+    // Only static full, non-hazardous vanilla blocks are retained as floor
+    // support. Do not replace them, and never infer support from a name alone.
+    private static final Set<String> UNSAFE_FLOORS=Set.of(
+        "magma_block","tnt","slime_block","honey_block","ice","packed_ice","blue_ice","frosted_ice",
+        "soul_sand","soul_soil","dried_kelp_block","sponge","wet_sponge","redstone_block",
+        "sculk","sculk_catalyst","sculk_shrieker","sculk_sensor","calibrated_sculk_sensor",
+        "cactus","powder_snow","respawn_anchor","nether_portal","end_portal","end_gateway");
     public record Snapshot(Size size,Map<Cell,Kind> blocks,List<Exclusion> exclusions){
         public Snapshot{blocks=Map.copyOf(blocks);exclusions=List.copyOf(exclusions);}
     }
@@ -42,14 +45,28 @@ public final class NativeUpperRoomTemplates {
         var suffix=structure.getPath().substring(prefix.length()+1);
         return rooms.contains(suffix)?Optional.of(ResourceLocation.fromNamespaceAndPath("slrdungeons",dungeon.getPath()+"_"+suffix)):Optional.empty();
     }
-    private static Kind classify(ResourceLocation id){
-        if(id==null||!"minecraft".equals(id.getNamespace()))return Kind.UNSAFE;
-        if(id.getPath().equals("air")||id.getPath().equals("cave_air"))return Kind.AIR;
-        if(SUBSTRATE.contains(id.getPath()))return Kind.SUBSTRATE;
-        return SUPPORT.contains(id.getPath())?Kind.FULL_SUPPORT:Kind.UNSAFE;
-    }
     public static Kind classify(BlockState state){
-        return state.hasBlockEntity()||!state.getFluidState().isEmpty()?Kind.UNSAFE:classify(BuiltInRegistries.BLOCK.getKey(state.getBlock()));
+        var id=BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        if(id==null||!"minecraft".equals(id.getNamespace())||state.hasBlockEntity()||!state.getFluidState().isEmpty())
+            return Kind.UNSAFE;
+        String path=id.getPath();
+        if(state.is(Blocks.AIR)||state.is(Blocks.CAVE_AIR))return Kind.AIR;
+        if(UNSAFE_FLOORS.contains(path)||state.getBlock() instanceof FallingBlock
+            ||path.endsWith("_ore")||path.endsWith("_leaves")||path.endsWith("_wool")||path.endsWith("_coral_block")
+            ||path.endsWith("_infested")||path.startsWith("infested_"))return Kind.UNSAFE;
+        // Actual collision and top-face support, including palette properties.
+        if(!Block.isShapeFullBlock(state.getCollisionShape(EmptyBlockGetter.INSTANCE,BlockPos.ZERO))
+            ||!state.isFaceSturdy(EmptyBlockGetter.INSTANCE,BlockPos.ZERO,Direction.UP))return Kind.UNSAFE;
+        return SUBSTRATE.contains(path)?Kind.SUBSTRATE:Kind.FULL_SUPPORT;
+    }
+    private static Kind classifyPalette(CompoundTag tag){
+        var id=ResourceLocation.tryParse(tag.getString("Name"));
+        if(id==null||!BuiltInRegistries.BLOCK.containsKey(id))return Kind.UNSAFE;
+        var state=NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(),tag);
+        // Native read can silently substitute a default or ignore an unknown
+        // property. Require the exact canonical round trip, otherwise unsafe.
+        if(!NbtUtils.writeBlockState(state).equals(tag))return Kind.UNSAFE;
+        return classify(state);
     }
     private static Cell cell(DungeonDataTypes.Int3 p){return new Cell(p.x(),p.y(),p.z());}
     private static Cell pos(ListTag p){
@@ -98,7 +115,7 @@ public final class NativeUpperRoomTemplates {
                 int state=block.getInt("state");Kind kind=null;
                 for(var palette:palettes){
                     if(state<0||state>=palette.size())return Optional.empty();
-                    var variant=classify(ResourceLocation.tryParse(palette.getCompound(state).getString("Name")));
+                    var variant=classifyPalette(palette.getCompound(state));
                     if(kind==null)kind=variant;else if(kind!=variant)kind=Kind.UNSAFE;
                 }
                 if(block.contains("nbt")){exclusions.add(protect(p,p));kind=Kind.UNSAFE;}

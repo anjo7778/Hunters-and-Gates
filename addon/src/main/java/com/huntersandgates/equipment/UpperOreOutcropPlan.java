@@ -5,16 +5,27 @@ import java.util.function.Predicate;
 import static com.huntersandgates.equipment.GateDepositPlan.Cell;
 import static com.huntersandgates.equipment.UpperOreFaceSurvey.*;
 
-/** Original one-block mineral outcrops in explicit air, never mined-through native architecture. */
+/** Original narrow mineral columns in explicit air, never mined-through native architecture. */
 public final class UpperOreOutcropPlan {
-    public static final int MAX_ROOMS=32, MAX_PER_ROOM=8;
-    public record Node(Cell cell,Facing facing){
-        public Node{Objects.requireNonNull(cell);Objects.requireNonNull(facing);}
+    public static final int MAX_ROOMS=32, MAX_PER_ROOM=8, MAX_HEIGHT=3;
+    public record Node(Cell cell,Facing facing,int height,int laneSide){
+        public Node{
+            Objects.requireNonNull(cell);Objects.requireNonNull(facing);
+            if(height<1||height>MAX_HEIGHT||laneSide< -1||laneSide>1)throw new IllegalArgumentException("Invalid mineral column");
+        }
+        public Node(Cell cell,Facing facing){this(cell,facing,1,0);}
+        public List<Cell> oreCells(){
+            var cells=new ArrayList<Cell>();
+            for(int h=0;h<height;h++)cells.add(offset(cell,0,h,0));
+            return List.copyOf(cells);
+        }
         public Set<Cell> air(){
-            var set=new HashSet<Cell>();
-            set.add(cell);set.add(offset(cell,0,1,0));
-            // Two-deep, three-wide supported lane on the room-interior side.
-            for(int f=1;f<=2;f++)for(int s=-1;s<=1;s++){
+            var set=new HashSet<Cell>(oreCells());
+            set.add(offset(cell,0,height,0));
+            // Retain two-deep access with two supported adjacent walking lanes.
+            // laneSide=0 is the original stricter three-wide fixture contract.
+            int low=laneSide>0?0:-1,high=laneSide<0?0:1;
+            for(int f=1;f<=2;f++)for(int s=low;s<=high;s++){
                 var feet=offset(cell,f*facing.dx-s*facing.dz,0,f*facing.dz+s*facing.dx);
                 set.add(feet);set.add(offset(feet,0,1,0));
             }
@@ -35,6 +46,17 @@ public final class UpperOreOutcropPlan {
             Objects.requireNonNull(position);
         }
     }
+    /** One column is one bounded candidate; its ordered blocks must be selected bottom-up. */
+    public record Cluster(String room,List<Cell> blocks){
+        public Cluster{
+            if(room==null||room.isBlank()||room.length()>160)throw new IllegalArgumentException("Invalid room");
+            blocks=List.copyOf(blocks);
+            if(blocks.isEmpty()||blocks.size()>MAX_HEIGHT)throw new IllegalArgumentException("Invalid cluster height");
+            var base=blocks.getFirst();
+            for(int i=0;i<blocks.size();i++)if(!blocks.get(i).equals(offset(base,0,i,0)))
+                throw new IllegalArgumentException("Noncontiguous or unsupported cluster");
+        }
+    }
     private static Cell offset(Cell p,int x,int y,int z){return new Cell(p.x()+x,p.y()+y,p.z()+z);}
     public static boolean solid(Kind kind){return kind==Kind.SUBSTRATE||kind==Kind.FULL_SUPPORT;}
     public static boolean near(Cell a,Cell b){
@@ -50,7 +72,7 @@ public final class UpperOreOutcropPlan {
         };
     }
     public static boolean valid(Size size,Map<Cell,Kind> blocks,List<Exclusion> exclusions,Node node){
-        if(!size.interior(node.cell())||!node.cell().within(size.anchor())||!inward(size,node))return false;
+        if(!inward(size,node)||node.oreCells().stream().anyMatch(p->!size.interior(p)||!p.within(size.anchor())))return false;
         var air=node.air();var floors=node.floors();
         if(air.stream().anyMatch(p->!size.contains(p)||blocks.get(p)!=Kind.AIR)
             ||floors.stream().anyMatch(p->!size.contains(p)||!solid(blocks.get(p))))return false;
@@ -71,11 +93,15 @@ public final class UpperOreOutcropPlan {
         var selected=new ArrayList<Node>();var ore=new HashSet<Cell>();var reserved=new HashSet<Cell>();
         for(var p:possible){
             if(reserved.contains(p)||ore.stream().anyMatch(q->near(q,p)))continue;
-            for(var facing:Facing.values()){
-                var node=new Node(p,facing);
-                if(!valid(size,blocks,exclusions,node)||node.footprint().stream().anyMatch(ore::contains)||!live.test(node))continue;
-                selected.add(node);ore.add(p);reserved.addAll(node.footprint());break;
-            }
+            // Largest feasible column first, but never reduce the margin
+            // around doors, encounter markers or protected support.
+            search: for(int height=MAX_HEIGHT;height>=1;height--)
+                for(var facing:Facing.values())for(int side:new int[]{-1,1,0}){
+                    var node=new Node(p,facing,height,side);
+                    if(!valid(size,blocks,exclusions,node)||node.oreCells().stream().anyMatch(reserved::contains)
+                        ||node.footprint().stream().anyMatch(ore::contains)||!live.test(node))continue;
+                    selected.add(node);ore.addAll(node.oreCells());reserved.addAll(node.footprint());break search;
+                }
             if(selected.size()==MAX_PER_ROOM)break;
         }
         return List.copyOf(selected);
@@ -108,5 +134,48 @@ public final class UpperOreOutcropPlan {
         for(var q:GateDepositPlan.quotas(threat))for(int i=0;i<q.count();i++)plan.add(new GateDepositPlan.Placement(chosen.get(index++),q.metal()));
         return Optional.of(List.copyOf(plan));
     }
+    /**
+     * Choose at most 256 bounded columns. Allocate bottom-up, cycling rooms
+     * and columns so that a scarce high ore cannot float above a missing base.
+     * The entire physical quota is planned before any mutation.
+     */
+    public static Optional<List<GateDepositPlan.Placement>> allocateClusters(long seed,UUID instance,int threat,List<Cluster> clusters){
+        Objects.requireNonNull(instance);Objects.requireNonNull(clusters);
+        if(threat<7||threat>9||clusters.size()>MAX_ROOMS*MAX_PER_ROOM)throw new IllegalArgumentException("Upper cluster budget");
+        var groups=new TreeMap<String,List<Cluster>>();var unique=new HashSet<Cell>();
+        for(var cluster:clusters){
+            if(cluster==null)throw new IllegalArgumentException("Missing cluster");
+            for(var cell:cluster.blocks())if(!unique.add(cell))throw new IllegalArgumentException("Overlapping clusters");
+            groups.computeIfAbsent(cluster.room(),key->new ArrayList<>()).add(cluster);
+        }
+        if(groups.size()>MAX_ROOMS||groups.values().stream().anyMatch(g->g.size()>MAX_PER_ROOM))
+            throw new IllegalArgumentException("Room cluster limit");
+        int count=GateDepositPlan.count(threat);
+        if(unique.size()<count)return Optional.empty();
+        var random=new Random(seed^instance.getMostSignificantBits()^Long.rotateLeft(instance.getLeastSignificantBits(),17)^threat);
+        var rooms=new ArrayList<>(groups.keySet());Collections.shuffle(rooms,random);
+        for(var group:groups.values()){
+            group.sort(Comparator.comparing(c->c.blocks().getFirst()));Collections.shuffle(group,random);
+        }
+        var chosen=new ArrayList<Cell>();
+        // A layer is never visited until every lower layer has been considered.
+        // Within each layer distribute opportunities across distinct rooms.
+        for(int h=0;h<MAX_HEIGHT&&chosen.size()<count;h++)
+            for(int i=0;i<MAX_PER_ROOM&&chosen.size()<count;i++)
+                for(var room:rooms){
+                    var group=groups.get(room);
+                    if(i<group.size()&&h<group.get(i).blocks().size())chosen.add(group.get(i).blocks().get(h));
+                    if(chosen.size()==count)break;
+                }
+        if(chosen.size()!=count)return Optional.empty();
+        // Randomize metal assignment, not the selected physical support order.
+        var metals=new ArrayList<GateDepositPlan.Metal>();
+        for(var q:GateDepositPlan.quotas(threat))for(int i=0;i<q.count();i++)metals.add(q.metal());
+        Collections.shuffle(metals,random);
+        var placements=new ArrayList<GateDepositPlan.Placement>();
+        for(int i=0;i<chosen.size();i++)placements.add(new GateDepositPlan.Placement(chosen.get(i),metals.get(i)));
+        return Optional.of(List.copyOf(placements));
+    }
     private UpperOreOutcropPlan(){}
+
 }

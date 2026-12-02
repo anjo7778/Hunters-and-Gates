@@ -21,7 +21,7 @@ import static com.huntersandgates.equipment.UpperOreFaceSurvey.Kind;
 
 /** Finite upper-rank outcrops, only at native successful fresh gate generation. */
 public final class NativeExpansionOutcrops {
-    private record Site(String room,BlockPos pos,Set<BlockPos> air,Set<BlockPos> floors){
+    private record Site(String room,BlockPos pos,List<BlockPos> column,Set<BlockPos> air,Set<BlockPos> floors){
         Set<BlockPos> footprint(){var result=new HashSet<>(air);result.addAll(floors);return result;}
     }
     public static void generated(DatapackGateEntity gate,NativeExpansionDepositContext.Binding before,ServerLevel level,
@@ -36,21 +36,39 @@ public final class NativeExpansionOutcrops {
         }
     }
     private static GateDepositService.Result result(GateDepositService.Status s,int count,int actual){return new GateDepositService.Result(s,count,actual);}
+    private static GateDepositService.Result rejected(String reason){
+        if(Boolean.getBoolean("huntersgates.clientSmoke"))LogUtils.getLogger().info("HG_PHASE6_UPPER_CONTEXT_REJECT reason={}",reason);
+        return result(GateDepositService.Status.INVALID_CONTEXT,0,0);
+    }
     private static GateDepositService.Result place(DatapackGateEntity gate,NativeExpansionDepositContext.Binding before,ServerLevel level,
             ResourceLocation dungeon,Collection<ServerPlayer> entrants,DungeonRuntimeGenerator.GenerationResult generation){
         var invalid=result(GateDepositService.Status.INVALID_CONTEXT,0,0);
-        if(gate==null||level==null||!level.getServer().isSameThread()||gate.level().getServer()!=level.getServer()
-            ||!before.destination().equals(level.dimension())||!before.pilot().dungeon().equals(dungeon)
-            ||!before.gateId().equals(gate.getUUID())||NativeExpansionDepositContext.resolve(gate).filter(before::equals).isEmpty()
-            ||DatapackDungeonGateHandler.isGenerated(gate)||entrants==null||entrants.isEmpty()||entrants.size()>64)return invalid;
+        // Retain strict context checks. Log the precise failed invariant in
+        // the disposable profile, not a guessed relaxation of native ownership.
+        if(gate==null||level==null||!level.getServer().isSameThread()||gate.level().getServer()!=level.getServer())
+            return rejected("server_identity");
+        if(!before.destination().equals(level.dimension())||!before.pilot().dungeon().equals(dungeon)
+            ||!before.gateId().equals(gate.getUUID()))return rejected("captured_binding_identity");
+        if(NativeExpansionDepositContext.resolve(gate).filter(before::equals).isEmpty())return rejected("binding_changed_after_generation");
+        if(DatapackDungeonGateHandler.isGenerated(gate))return rejected("gate_already_generated");
+        if(entrants==null||entrants.isEmpty()||entrants.size()>64)return rejected("entrant_count");
         var id=generation.instanceId();
         var instance=DungeonInstanceSavedData.get(level).getInstance(id).orElse(null);
-        if(!NativeGateDepositContext.matchesGeneration(instance,generation)||!instance.dimension().equals(level.dimension())
-            ||!instance.dungeonId().equals(dungeon)||instance.createdGameTime()!=level.getGameTime()
-            ||instance.rooms().isEmpty()||instance.rooms().size()>UpperOreOutcropPlan.MAX_ROOMS||instance.carvedConnections().size()>1024)return invalid;
+        if(instance==null)return rejected("missing_native_instance");
+        if(!NativeGateDepositContext.matchesGeneration(instance,generation)){
+            return rejected("generation_record id="+instance.id().equals(id)
+                +" seed="+(instance.seed()==generation.seed())+" level="+(instance.effectiveLevel()==generation.effectiveLevel())
+                +" rooms="+instance.rooms().size()+"/"+generation.roomCount()
+                +" start="+instance.playerStart().filter(p->p.equals(generation.playerStart())).isPresent()
+                +" exit="+instance.exit().filter(p->p.equals(generation.exit())).isPresent()+" completed="+instance.completed());
+        }
+        if(!instance.dimension().equals(level.dimension())||!instance.dungeonId().equals(dungeon))return rejected("instance_identity");
+        if(instance.createdGameTime()!=level.getGameTime())return rejected("freshness created="+instance.createdGameTime()+" current="+level.getGameTime());
+        if(instance.rooms().isEmpty()||instance.rooms().size()>UpperOreOutcropPlan.MAX_ROOMS||instance.carvedConnections().size()>1024)
+            return rejected("room_connection_limit rooms="+instance.rooms().size()+" connections="+instance.carvedConnections().size());
         var participants=new HashSet<UUID>();
-        for(var p:entrants)if(p==null||p.getServer()!=level.getServer()||!participants.add(p.getUUID()))return invalid;
-        if(!instance.participants().equals(participants))return invalid;
+        for(var p:entrants)if(p==null||p.getServer()!=level.getServer()||!participants.add(p.getUUID()))return rejected("entrant_identity");
+        if(!instance.participants().equals(participants))return rejected("participant_set actual="+instance.participants().size()+" expected="+participants.size());
         int threat=before.pilot().threat(),count=GateDepositPlan.count(threat);
         var ledger=GateDepositLedger.get(level.getServer());
         if(!ledger.healthy())return result(GateDepositService.Status.LEDGER_UNAVAILABLE,count,0);
@@ -77,23 +95,24 @@ public final class NativeExpansionOutcrops {
             var nodes=UpperOreOutcropPlan.survey(size,snapshot.blocks(),snapshot.exclusions(),
                 instance.seed()^id.getMostSignificantBits()^room.roomId().hashCode(),node->{
                 var site=transform(room,template,node);
-                if(reserved.contains(site.pos())||site.footprint().stream().anyMatch(ore::contains)
+                if(site.column().stream().anyMatch(reserved::contains)||site.footprint().stream().anyMatch(ore::contains)
                     ||ore.stream().anyMatch(p->UpperOreOutcropPlan.near(cell(p),cell(site.pos())))
                     ||!safe(level,instance,room,protectedPositions,site))return false;
                 transformed.put(node,site);return true;
             });
             for(var node:nodes){
                 var site=transformed.get(node);
-                if(site==null||!ore.add(site.pos()))return invalid;
-                candidates.add(site);reserved.addAll(site.footprint());
+                if(site==null||site.column().stream().anyMatch(ore::contains))return rejected("duplicate_mineral_column");
+                ore.addAll(site.column());candidates.add(site);reserved.addAll(site.footprint());
             }
         }
-        LogUtils.getLogger().info("HG_PHASE6_UPPER_CAPACITY rank={} instance={} candidates={} quota={}",before.pilot().rank(),id,candidates.size(),count);
-        var plan=UpperOreOutcropPlan.allocate(instance.seed(),id,threat,candidates.stream()
-            .map(s->new UpperOreOutcropPlan.Candidate(s.room(),cell(s.pos()))).toList());
+        LogUtils.getLogger().info("HG_PHASE6_UPPER_CAPACITY rank={} instance={} columns={} candidates={} quota={}",
+            before.pilot().rank(),id,candidates.size(),ore.size(),count);
+        var plan=UpperOreOutcropPlan.allocateClusters(instance.seed(),id,threat,candidates.stream()
+            .map(s->new UpperOreOutcropPlan.Cluster(s.room(),s.column().stream().map(NativeExpansionOutcrops::cell).toList())).toList());
         if(plan.isEmpty())return result(GateDepositService.Status.DEFERRED,count,0);
         var states=new EnumMap<GateDepositPlan.Metal,BlockState>(GateDepositPlan.Metal.class);
-        var byCell=new HashMap<Cell,Site>();for(var site:candidates)byCell.put(cell(site.pos()),site);
+        var byCell=new HashMap<Cell,Site>();for(var site:candidates)for(var p:site.column())byCell.put(cell(p),site);
         for(var p:plan.orElseThrow()){
             var site=byCell.get(p.cell());
             var room=rooms.stream().filter(r->r.roomId().equals(site.room())).findFirst().orElseThrow();
@@ -105,11 +124,15 @@ public final class NativeExpansionOutcrops {
         var claim=ledger.reserve(id,new GateDepositLedger.Receipt(level.dimension().location().toString(),threat,count));
         if(claim==GateDepositLedger.Claim.ALREADY_RESERVED)return result(GateDepositService.Status.REPLAY,count,0);
         if(claim!=GateDepositLedger.Claim.RESERVED)return result(GateDepositService.Status.LEDGER_UNAVAILABLE,count,0);
-        int placed=0;
+        int placed=0;var written=new HashSet<BlockPos>();
         for(var p:plan.orElseThrow()){
-            var pos=byCell.get(p.cell()).pos();
+            var pos=pos(p.cell());var site=byCell.get(p.cell());
+            // If a lower block failed to place, skip its upper blocks too.
+            if(!pos.equals(site.pos())&&!written.contains(pos.below()))continue;
             if(loaded(level,pos)&&NativeUpperRoomTemplates.classify(level.getBlockState(pos))==Kind.AIR
-                &&level.setBlock(pos,states.get(p.metal()),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE))placed++;
+                &&level.setBlock(pos,states.get(p.metal()),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE)){
+                placed++;written.add(pos.immutable());
+            }
         }
         return result(placed==count?GateDepositService.Status.PLACED:GateDepositService.Status.PARTIAL,count,placed);
     }
@@ -117,7 +140,8 @@ public final class NativeExpansionOutcrops {
         var air=new HashSet<BlockPos>();var floor=new HashSet<BlockPos>();
         for(var p:node.air())air.add(template.transformRelative(pos(p)).immutable());
         for(var p:node.floors())floor.add(template.transformRelative(pos(p)).immutable());
-        return new Site(room.roomId(),template.transformRelative(pos(node.cell())).immutable(),Set.copyOf(air),Set.copyOf(floor));
+        var column=node.oreCells().stream().map(p->template.transformRelative(pos(p)).immutable()).toList();
+        return new Site(room.roomId(),column.getFirst(),column,Set.copyOf(air),Set.copyOf(floor));
     }
     private static boolean safe(ServerLevel level,DungeonInstanceSavedData.Instance instance,DungeonInstanceSavedData.PlacedRoom room,List<BlockPos> markers,Site site){
         for(var p:site.footprint()){
@@ -128,7 +152,7 @@ public final class NativeExpansionOutcrops {
         }
         for(var p:site.air())if(NativeUpperRoomTemplates.classify(level.getBlockState(p))!=Kind.AIR||level.getBlockEntity(p)!=null)return false;
         for(var p:site.floors())if(!UpperOreOutcropPlan.solid(NativeUpperRoomTemplates.classify(level.getBlockState(p)))||level.getBlockEntity(p)!=null)return false;
-        return level.getEntitiesOfClass(Entity.class,new AABB(site.pos())).isEmpty();
+        return site.column().stream().allMatch(p->level.getEntitiesOfClass(Entity.class,new AABB(p)).isEmpty());
     }
     private static boolean near(DungeonInstanceSavedData.Bounds b,BlockPos p){
         return p.getX()>=(long)b.min().getX()-1&&p.getX()<=(long)b.max().getX()+1

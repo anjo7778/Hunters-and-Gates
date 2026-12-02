@@ -88,6 +88,58 @@ public final class NativeSocietyCommerceGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void markedPrintAuctionUsesNativeFundsAndRetainsExactHistoricalCopy(GameTestHelper helper) {
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            seller.state().golds=1000;
+            var raw=UUID.randomUUID();
+            var id=new UUID(raw.getMostSignificantBits(),raw.getLeastSignificantBits()^Math.floorMod(raw.hashCode(),4));
+            var collector=f.hunter(id,"Print collector",1000);
+            var feature=new com.huntersandgates.immersion.HunterPublicityService.Feature(
+                    UUID.randomUUID(),"Recorded subject","E",
+                    new com.huntersandgates.immersion.PublicityRules.Counts(5,0,0,0),f.cycle);
+            // A controlled produced-item fixture, not a simulated native raid or publication.
+            var original=com.huntersandgates.immersion.HunterPublicityService.createCommissionEdition(
+                    feature,f.cycle,com.huntersandgates.immersion.PublicityOrder.Edition.MAGAZINE);
+            helper.assertTrue(com.huntersandgates.immersion.PrintedCollectible.read(original)!=null
+                            &&com.huntersandgates.immersion.PrintedCollectible.read(new ItemStack(Items.PAPER))==null,
+                    "Only a classified historical print enters the collectible path");
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,original.copy());
+            var opened=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
+            helper.assertTrue(opened.ok()&&seller.player.getMainHandItem().isEmpty(),"Escrow takes the actual print");
+            helper.assertTrue(!CommerceService.bidHunter(f.server,f.data,f.state,collector.hunterId,opened.id(),31).ok()
+                            &&collector.marketGold==1000,"A collectible above the provisional ceiling cannot debit an NPC");
+            helper.assertTrue(CommerceService.bidHunter(f.server,f.data,f.state,collector.hunterId,opened.id(),20).ok()
+                            &&collector.marketGold==980,"The same real native bid path funds a collectible");
+            CommerceService.advance(f.server,f.data,f.state,f.cycle+1,8);
+            var lot=f.state.lot(opened.id());
+            helper.assertTrue(lot.owner.equals(CommerceState.Owner.hunter(collector.hunterId))
+                            &&lot.status==CommerceState.LotStatus.STORED&&!lot.equipped
+                            &&ItemStack.matches(original,ItemStack.parseOptional(f.server.registryAccess(),lot.stack)),
+                    "Settlement transfers one exact print without equipping it");
+            helper.assertTrue(CommerceService.claimProceeds(seller.player,f.data,f.state).ok()
+                            &&PlayerGuildFunds.balance(seller.player)==1020,
+                    "The seller receives the original funded payment");
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,original.copy());
+            var duplicate=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
+            helper.assertTrue(duplicate.ok()&&!CommerceService.bidHunter(f.server,f.data,f.state,
+                            collector.hunterId,duplicate.id(),20).ok()&&collector.marketGold==980,
+                    "A collector declines a duplicate subject and edition");
+            helper.assertTrue(CommerceService.cancelAuction(seller.player,f.data,f.state,duplicate.id()).ok(),
+                    "Fixture removes the competing duplicate listing");
+            CommerceService.advance(f.server,f.data,f.state,f.cycle+14,8);
+            helper.assertTrue(lot.status==CommerceState.LotStatus.STORED,"Print remains in the collection during its retention interval");
+            CommerceService.advance(f.server,f.data,f.state,f.cycle+15,8);
+            helper.assertTrue(lot.status==CommerceState.LotStatus.AUCTION&&lot.reserve==15
+                            &&ItemStack.matches(original,ItemStack.parseOptional(f.server.registryAccess(),lot.stack)),
+                    "Later resale lists the same stored historical copy, not newly printed stock");
+            var restored=CommerceState.fromTag(f.state.toTag()).lot(lot.id);
+            helper.assertTrue(restored!=null&&restored.stack.equals(lot.stack)&&restored.owner.equals(lot.owner),
+                    "Existing save preserves the exact collectible and ownership");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void auctionCancellationAndClaimCannotDuplicateOriginal(GameTestHelper helper) {
         try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper);var stranger=TestHunters.unawakened(helper)) {
             ItemStack original=markedSword();seller.player.setItemSlot(EquipmentSlot.MAINHAND,original.copy());
@@ -430,7 +482,10 @@ public final class NativeSocietyCommerceGameTests {
             SocietyServices.state(server).life().settings(false,true);cycle=Math.max(0,data.getSimulationCycle());
         }
         SocietyHunterProfile hunter(String name,long gold) {
-            var hunter=new SocietyHunterProfile(UUID.randomUUID(),null,name,"E","Fighter");hunter.level=1;hunter.potential=50;
+            return hunter(UUID.randomUUID(),name,gold);
+        }
+        SocietyHunterProfile hunter(UUID id,String name,long gold) {
+            var hunter=new SocietyHunterProfile(id,null,name,"E","Fighter");hunter.level=1;hunter.potential=50;
             hunter.awakeningPower=100;hunter.powerCeiling=500;hunter.marketGold=gold;hunter.markIndependent();HunterProgressionRules.recalculatePower(hunter);
             data.putHunterProfile(hunter);profiles.add(hunter);
             var life=SocietyServices.state(server).life();life.enroll(hunter.hunterId,LifeState.Career.HUNTER,LifeState.Specialty.FRONTLINE,"Learn",false,25,false,cycle,0,0);

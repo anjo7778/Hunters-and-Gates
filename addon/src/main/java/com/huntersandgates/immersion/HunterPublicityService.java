@@ -183,7 +183,8 @@ public final class HunterPublicityService {
                             +"\n\nLocal 30-day record excerpt. Not a complete career record, license or power assessment.")));
             stack.set(DataComponents.WRITTEN_BOOK_CONTENT,new WrittenBookContent(Filterable.passThrough("Hunter Spotlight"),
                     "Hunter Press",2,pages,true));
-            return stack;
+            return PrintedCollectible.mark(stack,new CollectorMarketPolicy.Print(
+                    feature.subject(),CollectorMarketPolicy.Edition.MAGAZINE,cycle));
         }
         var stack=new ItemStack(Items.PAPER);
         stack.set(DataComponents.CUSTOM_NAME,Component.literal("Hunter card: "+feature.name()));
@@ -193,7 +194,8 @@ public final class HunterPublicityService {
                 Component.literal("Discoveries: "+feature.counts().discoveries()+" | wins: "+feature.counts().wins()),
                 Component.literal("Society day "+cycle+" | historical souvenir"),
                 Component.literal("No authority or power bonus"))));
-        return stack;
+        return PrintedCollectible.mark(stack,new CollectorMarketPolicy.Print(
+                feature.subject(),CollectorMarketPolicy.Edition.CARD,cycle));
     }
     private static ProfessionDutyService.Result no(String message){return new ProfessionDutyService.Result(false,message);}
 }

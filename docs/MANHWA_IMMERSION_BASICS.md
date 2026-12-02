@@ -691,3 +691,38 @@ assertions. These are code changes and test fixtures, not verified native result
   pending. Prices are provisional. This is automatic completion of funded
   commissions, not autonomous shops, NPC purchasing or automatic billboards.
   Those require a real supply and shop owner. No active pack or Phase 4 change.
+
+## Twenty-fourth development batch: material-backed collectible circulation
+
+- New Hunter Press magazines and collector cards carry bounded historical
+  print metadata (subject, edition, print day). This classifies the real item
+  for commerce only; the marker is not authentication, a license or private
+  strength data. Previously printed unmarked items keep their existing use.
+  Single marked books/cards can enter the existing auction escrow even when
+  their vanilla base item is not ordinarily eligible. At most 64 live marked
+  lots share the existing 512-lot warehouse; no independently stocked shop.
+- The existing bounded NPC bidding cursor now considers actual marked prints.
+  A stable one-in-four subset of noncanonical native NPC identities is
+  provisionally interested. They must be available, use the current society
+  day and their real native wallet, and retain at least 100 gold. Conservative
+  price limits: at most 5% of available gold, maximum 15 for a card or 30 for a
+  magazine. At most three owned or actively bid-on collectibles; duplicate
+  subject/edition and self-portrait bids are declined. All normal settlement,
+  outbid refunds, exact stack transfer and payment claims remain authoritative.
+- Existing NPC-owned prints are decorative, never selected as equipment.
+  Their actual settlement day is retained using the existing closed-auction
+  clock; after 14 society days, available owners may list the original stored
+  copy at an 8-gold card or 15-gold magazine reserve. Unbid stock waits another
+  retention interval rather than immediately relisting. Historical physical
+  copies do not become new public records or authorize anything. No map
+  inventory, automated raw-material purchase, new NPC wallets or free copies.
+- Compiled the exact CollectorMarketPolicy source locally with Java 21 and
+  passed 5,132 standalone checks over stable interests, balance bounds,
+  duplicate descriptors and retention/overflow edges. Added JUnit and native
+  fixture source for real item/payment escrow, price ceiling, duplicate
+  rejection, settlement, retention, resale and save roundtrip. The fixture
+  exercises the shared NPC bid API, not a completed autonomous gameplay run.
+  Full native compilation and gameplay still need verification; previous-head
+  CI was queued/pending. Price and collector-interest rules are provisional.
+  Physical shop supply/distribution, map-poster trading and city billboard
+  placement remain open. No active-pack, Phase 4 or food changes.

@@ -5,6 +5,8 @@ import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.immersion.HunterPublicityService;
 import com.huntersandgates.immersion.ProfessionDutyService;
 import com.huntersandgates.immersion.PublicityOrder;
+import com.huntersandgates.immersion.CollectorMarketPolicy;
+import com.huntersandgates.immersion.PrintedCollectible;
 import com.huntersandgates.society.commerce.CommerceState.*;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
@@ -74,7 +76,18 @@ public final class CommerceService {
         if (state.lots.values().stream().filter(l -> l.owner.equals(Owner.player(player.getUUID())) && l.status == LotStatus.AUCTION).count() >= 8)
             return fail("You already have eight open auctions.");
         ItemStack held = player.getMainHandItem();
-        if (held.isEmpty() || !HunterMarketManager.isPersonalMarketSellable(held)) return fail("Hold an item eligible for the native Hunter market.");
+        var printed=PrintedCollectible.read(held);
+        if (held.isEmpty() || printed==null&&!HunterMarketManager.isPersonalMarketSellable(held))
+            return fail("Hold a native market item or one marked Hunter Press collectible.");
+        if(printed!=null){
+            long now=data.getSimulationCycle();
+            if(now<0||printed.day()>now)return fail("This collectible has an invalid print date.");
+            // Reserve the majority of the existing warehouse for ordinary equipment.
+            if(state.lots.values().stream().filter(l->l.status!=LotStatus.CLAIMED)
+                    .filter(l->PrintedCollectible.read(decode(l.stack,player.server))!=null)
+                    .count()>=CollectorMarketPolicy.MAX_PRESS_LOTS)
+                return fail("The collectible auction allocation is full.");
+        }
         ItemStack stack = held.copy();
         CompoundTag encoded = encode(stack, player.server);
         if (encoded.toString().length() > 65_536) return fail("This item's data is too large for the auction warehouse.");
@@ -525,7 +538,7 @@ public final class CommerceService {
             if (!lots.isEmpty()) {
                 Lot lot = lots.get(state.lotCursor++ % lots.size());
                 if (state.lotCursor >= lots.size()) state.lotCursor = 0;
-                if (lot.status == LotStatus.AUCTION && cycle >= lot.endsCycle) settle(server, data, state, lot);
+                if (lot.status == LotStatus.AUCTION && cycle >= lot.endsCycle) settle(server, data, state, lot,cycle);
                 else if (lot.owner.kind() == Kind.HUNTER && lot.status == LotStatus.STORED && lot.lastActionCycle < cycle) maintainOwnedLot(server, data, state, lot, cycle);
             }
             if (!orders.isEmpty()) {
@@ -706,6 +719,11 @@ public final class CommerceService {
         long required = CommerceRules.nextBid(lot.reserve, lot.bid);
         if (required < 0 || amount < required || amount > CommerceState.MAX_PRICE) return fail("The next bid must be at least " + (required < 0 ? "the market limit" : required) + " gold.");
         if (lot.bids >= 1_000_000 || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return fail("The auction needs to settle existing payments first.");
+        if(bidder.kind()==Kind.HUNTER){
+            var print=PrintedCollectible.read(decode(lot.stack,server));
+            if(print!=null&&!eligibleCollectorBid(server,data,state,lot,bidder,print,amount,cycle))
+                return fail("This collector cannot fund or accept that souvenir.");
+        }
         long debit = bidder.equals(lot.bidder) ? amount - lot.bid : amount;
         boolean funded=presentPlayer!=null&&bidder.equals(Owner.player(presentPlayer.getUUID()))
                 ? PlayerGuildFunds.balance(presentPlayer)<=MAX_WALLET&&PlayerGuildFunds.spend(presentPlayer,debit):spend(server,data,bidder,debit);
@@ -715,7 +733,7 @@ public final class CommerceService {
         return ok("Bid funded and held in escrow.", lot.id);
     }
 
-    private static void settle(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot) {
+    private static void settle(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot,long cycle) {
         if (lot.status != LotStatus.AUCTION || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return;
         if (lot.bidder != null) {
             payment(state, lot.owner, lot.bid, "Auction sale: " + trim(lot.title, 72));
@@ -725,7 +743,29 @@ public final class CommerceService {
             if (lot.owner.kind() == Kind.HUNTER) { var buyer = data.getHunterProfile(lot.owner.id()); if (buyer != null) buyer.marketPurchases++; }
             lot.bidder = null; lot.bid = 0;
         }
+        // For collectibles the closed day records actual settlement, not an old
+        // scheduled date from before a queue backlog. No new saved clock required.
+        if(PrintedCollectible.read(decode(lot.stack,server))!=null)lot.endsCycle=Math.max(lot.endsCycle,cycle);
         lot.status = LotStatus.STORED; lot.lastActionCycle = -1; state.changed(); data.setDirty();
+    }
+
+    private static boolean eligibleCollectorBid(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+            Lot target,Owner buyer,CollectorMarketPolicy.Print print,long amount,long cycle){
+        var hunter=data.getHunterProfile(buyer.id());
+        // The persisted auction cursor may be catching up; do not use a
+        // historical queue day to buy a collectible after its actual deadline.
+        if(cycle<0||cycle!=data.getSimulationCycle()||print.day()>cycle||!canWork(server,hunter)
+                ||hunter.canonical||!CollectorMarketPolicy.interested(buyer.id())||buyer.id().equals(print.subject())
+                ||amount>CollectorMarketPolicy.bidLimit(hunter.marketGold,print.edition()))return false;
+        int held=0;
+        for(Lot lot:state.lots.values()){
+            if(lot==target||lot.status==LotStatus.CLAIMED
+                    ||(!buyer.equals(lot.owner)&&!buyer.equals(lot.bidder)))continue;
+            var other=PrintedCollectible.read(decode(lot.stack,server));
+            if(other==null)continue;
+            if(print.sameSubjectEdition(other)||++held>=CollectorMarketPolicy.MAX_COLLECTION)return false;
+        }
+        return true;
     }
 
     private static void autonomousBid(MinecraftServer server, HunterSocietySavedData data, CommerceState state, SocietyHunterProfile hunter, long cycle) {
@@ -734,6 +774,16 @@ public final class CommerceService {
             Owner owner = Owner.hunter(hunter.hunterId);
             if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle || lot.owner.equals(owner) || owner.equals(lot.bidder)) continue;
             ItemStack item = decode(lot.stack, server);
+            var print=PrintedCollectible.read(item);
+            if(print!=null){
+                if(!CollectorMarketPolicy.interested(hunter.hunterId))continue;
+                long next=CommerceRules.nextBid(lot.reserve,lot.bid);
+                if(next<1||next>CollectorMarketPolicy.bidLimit(hunter.marketGold,print.edition()))continue;
+                // placeBid repeats all collection and current-clock checks
+                // before native wallet debit. A rejected lot does not block other purchases.
+                if(placeBid(server,data,state,lot,owner,next,cycle).ok())break;
+                continue;
+            }
             if (item.isEmpty() || !weapon(item) || !roleCompatible(hunter, item)) continue;
             long next = CommerceRules.nextBid(lot.reserve, lot.bid);
             long maximum = CommerceRules.npcBidLimit(hunter.marketGold, nativeValue(item, data), hunter.greed);
@@ -751,6 +801,15 @@ public final class CommerceService {
         if (hunter.status == HunterLifeStatus.DEAD || hunter.status == HunterLifeStatus.RETIRED) { lot.equipped = false; return; }
         ItemStack item = decode(lot.stack, server);
         if (item.isEmpty()) return;
+        var print=PrintedCollectible.read(item);
+        if(print!=null){
+            // Decorative property is never equipped as combat gear. Retain it
+            // after purchase, then offer the exact stored copy at the existing auction.
+            if(lot.equipped)lot.equipped=false;
+            if(canWork(server,hunter)&&CollectorMarketPolicy.mayResell(lot.endsCycle,cycle))
+                startAuction(lot,print.edition().resale,3,cycle);
+            return;
+        }
         if (lot.equipped && !BuiltInRegistries.ITEM.getKey(item.getItem()).toString().equals(hunter.mainWeaponId)) lot.equipped = false;
         if (canWork(server, hunter) && weapon(item) && roleCompatible(hunter, item) && !lot.equipped) {
             boolean alreadyEquipped = state.lots.values().stream().anyMatch(other -> other != lot && other.equipped && other.owner.equals(lot.owner));

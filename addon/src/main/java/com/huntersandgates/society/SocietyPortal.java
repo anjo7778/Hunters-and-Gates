@@ -542,7 +542,8 @@ public final class SocietyPortal {
         var commerce = CommerceService.snapshot(viewer, data, state.commerce());
         if (page == Page.MARKET) {
             result.add(row("proceeds", "Your market payments", List.of(commerce.pendingProceeds() + " gold ready to collect",
-                    "Auctioned items and bids stay in escrow until settlement."), commerce.pendingProceeds() > 0
+                    "Auctioned items and bids stay in escrow until settlement.",
+                    "New marked Hunter Press books/cards can be auctioned as individual collectibles; actual NPC collectors may bid."), commerce.pendingProceeds() > 0
                     ? List.of(action("proceeds_claim", "Collect gold", "Collect your settled sales and outbid refunds.")) : List.of()));
             for(var feature:com.huntersandgates.immersion.HunterPublicityService.localFeatures(viewer,data,state.civic()))
                 result.add(row("press-"+feature.subject(),"Press commission · "+feature.name(),

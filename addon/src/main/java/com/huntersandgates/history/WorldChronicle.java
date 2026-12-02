@@ -85,7 +85,13 @@ public final class WorldChronicle {
 
     public record Snapshot(int generationVersion, long seed, long startCycle, Era initialEra,
                            boolean migrated, List<UUID> regions, List<Event> events, List<Event> pending,
-                           CaptureGap captureGap) {
+                           CaptureGap captureGap, long countryRevisionFloor) {
+        public Snapshot(int generationVersion, long seed, long startCycle, Era initialEra,
+                        boolean migrated, List<UUID> regions, List<Event> events, List<Event> pending,
+                        CaptureGap captureGap) {
+            this(generationVersion, seed, startCycle, initialEra, migrated, regions, events,
+                    pending, captureGap, -1);
+        }
         public Snapshot(int generationVersion, long seed, long startCycle, Era initialEra,
                         boolean migrated, List<UUID> regions, List<Event> events, List<Event> pending) {
             this(generationVersion, seed, startCycle, initialEra, migrated, regions, events,
@@ -103,7 +109,7 @@ public final class WorldChronicle {
             regions = List.copyOf(regions);
             events = List.copyOf(events);
             pending = List.copyOf(pending);
-            if (generationVersion != GENERATION_VERSION || startCycle < 0 ||
+            if (generationVersion != GENERATION_VERSION || startCycle < 0 || countryRevisionFloor < -1 ||
                     regions.isEmpty() || regions.size() > MAX_REGIONS || events.size() > MAX_EVENTS || pending.size() > MAX_PENDING)
                 throw new IllegalArgumentException("Unsupported or oversized chronology");
         }
@@ -121,6 +127,7 @@ public final class WorldChronicle {
     private final LinkedHashMap<UUID, Event> pending = new LinkedHashMap<>();
     private final Map<UUID, EnumSet<Kind>> publicMilestones = new HashMap<>();
     private CaptureGap captureGap = CaptureGap.none();
+    private long countryRevisionFloor = -1;
 
     private WorldChronicle(int version, long seed, long startCycle, Era era,
                            boolean migrated, Collection<UUID> regions) {
@@ -174,6 +181,15 @@ public final class WorldChronicle {
         return new WorldChronicle(GENERATION_VERSION, seed, nativeCycle, confirmedEra, true, regions);
     }
 
+    /** Freeze the exact country revision when an owner opts in, including same-day transitions. */
+    public static WorldChronicle existingWorld(long seed, long nativeCycle, Era confirmedEra,
+                                               Collection<UUID> regions, long countryRevisionFloor) {
+        if (countryRevisionFloor < 0) throw new IllegalArgumentException("Missing migration revision");
+        WorldChronicle result = existingWorld(seed, nativeCycle, confirmedEra, regions);
+        result.countryRevisionFloor = countryRevisionFloor;
+        return result;
+    }
+
     public static WorldChronicle restore(Snapshot saved) {
         var result = new WorldChronicle(saved.generationVersion(), saved.seed(), saved.startCycle(),
                 saved.initialEra(), saved.migrated(), saved.regions());
@@ -186,14 +202,17 @@ public final class WorldChronicle {
                 throw new IllegalArgumentException("Invalid pending chronology");
         }
         result.captureGap = saved.captureGap();
+        result.countryRevisionFloor = saved.countryRevisionFloor();
         return result;
     }
 
     public Snapshot snapshot() {
-        return new Snapshot(version, seed, startCycle, initialEra, migrated, regions, insertionOrder, List.copyOf(pending.values()), captureGap);
+        return new Snapshot(version, seed, startCycle, initialEra, migrated, regions, insertionOrder, List.copyOf(pending.values()), captureGap, countryRevisionFloor);
     }
 
     public long startCycle() { return startCycle; }
+    public long seed() { return seed; }
+    public long countryRevisionFloor() { return countryRevisionFloor; }
     public boolean containsRegion(UUID region) { return regionSet.contains(region); }
 
     public int pendingCount() { return pending.size(); }

@@ -19,6 +19,17 @@ class PowerCatalogTest {
         for(var family:data.enabledFamilies())assertTrue(data.abilities().values().stream().filter(a->a.family().equals(family.id())&&a.tier().equals("awakening")).count()>=2);
         assertEquals(data.families().keySet(),FamilyVisuals.all().keySet());
     }
+    @Test void sansAdditionsKeepTheirExactLevelMasteryAndPlayerScope(){
+        var gates=java.util.Map.of("sans_bone_lance",15,"sans_soul_impact",35,"sans_soul_restoration",38,
+                "sans_soul_grip",41,"sans_bone_vortex",55,"sans_soul_crush",55);
+        for(var entry:gates.entrySet()){
+            var a=PowerCatalog.get().abilities().get(entry.getKey());
+            assertNotNull(a);assertEquals("sans",a.family());assertTrue(PowerEvolution.playerOnly(a));
+            assertEquals(entry.getValue().intValue(),PowerEvolution.minimumLevel(a));
+        }
+        assertFalse(PowerEvolution.playerOnly(PowerCatalog.get().abilities().get("bone_barrage")));
+        assertFalse(PowerEvolution.playerOnly(PowerCatalog.get().abilities().get("shortcut")));
+    }
     @Test void supportsTwoHundredFamiliesWithoutJavaEnums(){
         var data=catalog();var families=data.getAsJsonArray("families");
         while(families.size()<200){var f=families.get(0).deepCopy().getAsJsonObject();f.addProperty("id","future_"+families.size());f.addProperty("enabled",false);families.add(f);}

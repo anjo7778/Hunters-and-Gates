@@ -4,6 +4,12 @@ import json
 import hashlib
 
 
+PLAYER_ONLY_ADDITIONS = frozenset({
+    "sans_gaster_colossus", "sans_bone_lance", "sans_bone_vortex",
+    "sans_soul_crush", "sans_soul_grip", "sans_soul_impact", "sans_soul_restoration",
+})
+
+
 def catalog_at(root: Path):
     return json.loads((root / "addon/src/main/resources/data/huntersgates/powers/catalog.json").read_text(encoding="utf-8"))
 
@@ -27,7 +33,7 @@ def verify_gameplay(catalog, evidence, source, expected_catalog=None, *, with_np
         raise ValueError("Every eligible NPC family must reject Authority acquired from mastery alone.")
     for family in families:
         abilities = {a["id"] for a in catalog["abilities"] if a["family"] == family}
-        starters = {a["id"] for a in catalog["abilities"] if a["family"] == family and a.get("tier", "awakening") != "authority" and a["id"] != "sans_gaster_colossus"}
+        starters = {a["id"] for a in catalog["abilities"] if a["family"] == family and a.get("tier", "awakening") != "authority" and a["id"] not in PLAYER_ONLY_ADDITIONS}
         player_ids=evidence["players"][family]
         npc_ids=evidence["npcs"].get(family,[])
         if (set(player_ids) != abilities or len(player_ids)!=len(abilities)

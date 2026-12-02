@@ -623,7 +623,8 @@ public final class RoadTrafficServer {
         result.putAll(com.huntersandgates.transport.roads.RoadFurnitureServer.diagnostics(level,auto.position(),targetPos,auto.getLookAngle()));
         result.put("state","active");return Map.copyOf(result);
     }
-    private static Map<String,String> blockDiagnostics(ServerLevel level,net.minecraft.world.phys.AABB clearance){
+    /** Loaded-only collision observations; the typed entry point also works without optional Society classes. */
+    public static Map<String,String> blockDiagnostics(ServerLevel level,net.minecraft.world.phys.AABB clearance){
         // Diagnostics must not turn a missing next-road chunk into a loaded one.
         // Shapes receive the same loaded-only view for their neighboring reads;
         // passing the live level would let those reads request terrain as well.

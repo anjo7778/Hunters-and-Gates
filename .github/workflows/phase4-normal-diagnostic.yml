@@ -34,6 +34,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
       - name: Prepare verified complete runtime
         run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Compile the bounded read-only original air observer
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true compileClientTestJava
       - name: Prove original station and airport access geometry
         working-directory: addon
         run: |

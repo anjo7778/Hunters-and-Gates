@@ -112,6 +112,10 @@ public final class RenderedModernTransitJourneys {
         final ArrayDeque<Map<String,Object>> railHistory=new ArrayDeque<>();
         long railRequestedAt;
         int railSamples;
+        CompletableFuture<Map<String,Object>> airPending;
+        final ArrayDeque<Map<String,Object>> airHistory=new ArrayDeque<>();
+        long airRequestedAt;
+        int airSamples;
         Leg(Route route,RailInfrastructurePlan.Stop origin,RailInfrastructurePlan.Stop destination,long from,long to){
             this.route=route;this.origin=origin;this.destination=destination;originPlatform=from;destinationPlatform=to;
             nativeRoute=MtrNativeAdapter.stableId("route/"+route.roadEdges().stream().filter(id->id.startsWith("mtr/")).findFirst().orElseThrow());
@@ -298,6 +302,7 @@ public final class RenderedModernTransitJourneys {
      * calls startRiding or constructs replacement boarding geometry. */
     private boolean walkIntoVehicle(Ride ride,Leg leg){
         if(ride.filter.equals("RAIL")||ride.filter.equals("METRO"))observeRailBoarding(ride,leg);
+        if(ride.filter.equals("FLIGHT")||ride.filter.equals("CHARTER"))observeAirBoarding(ride,leg);
         require(mc.player==null||mc.player.isAlive(),"The disposable native passenger died during boarding");
         boolean bounded=boundedNativeWait(ride);
         if(bounded&&!nativeWait(ride,leg))return false;
@@ -432,6 +437,35 @@ public final class RenderedModernTransitJourneys {
             var player=server.getPlayerList().getPlayer(playerId);require(player!=null,"Native rail observer left the server");
             if(leg.railObserver==null)leg.railObserver=new NativeTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute,org.mtr.core.data.TransportMode.TRAIN);
             return leg.railObserver.read(player,leg.vehicle);
+        });
+    }
+    /** Observation only: the original ordinary 240-second air wait remains. */
+    private void observeAirBoarding(Ride ride,Leg leg){
+        if(leg.airPending!=null&&leg.airPending.isDone()){
+            var sample=new LinkedHashMap<String,Object>();sample.put("sample",++leg.airSamples);
+            try{sample.putAll(leg.airPending.join());}
+            catch(java.util.concurrent.CompletionException failure){
+                var cause=failure.getCause();String message=String.valueOf(cause);
+                sample.put("observation_error",message.substring(0,Math.min(1024,message.length())));
+            }finally{leg.airPending=null;}
+            sample.put("client_tick",mc.level==null?-1:mc.level.getGameTime());
+            sample.put("client_visible_vehicles",MinecraftClientData.getInstance().vehicles.size());
+            sample.put("client_vehicle_ids",MinecraftClientData.getInstance().vehicles.stream().limit(64).map(v->Long.toString(v.getId())).toList());
+            var safe=Map.copyOf(sample);
+            if(leg.airHistory.size()==8)leg.airHistory.removeFirst();leg.airHistory.addLast(safe);
+            h.nativeJourneyEvidence(ride.name+"_leg"+(ride.legs.indexOf(leg)+1)+"_air_boarding",Map.of(
+                    "policy","read_only_original_air_fleet_v1","step_limit_millis",240_000,"interval_millis",10_000,
+                    "history_limit",8,"history",List.copyOf(leg.airHistory),
+                    "scope","Existing original fleet, departure slots and native clock only; no chunks, mutations, new wait policy or acceptance credit"));
+            LOG.info("Native air boarding diagnostic {} {}",ride.name,new com.google.gson.Gson().toJson(safe));
+        }
+        long now=System.nanoTime();
+        if(leg.airPending!=null||mc.player==null||mc.getSingleplayerServer()==null
+                ||leg.airRequestedAt!=0&&now-leg.airRequestedAt<10_000_000_000L)return;
+        var server=mc.getSingleplayerServer();var id=mc.player.getUUID();leg.airRequestedAt=now;
+        leg.airPending=server.submit(()->{
+            var player=server.getPlayerList().getPlayer(id);require(player!=null,"Native air observer left the server");
+            return NativeAirBoardingObservation.read(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute);
         });
     }
     private boolean nativeWait(Ride ride,Leg leg){

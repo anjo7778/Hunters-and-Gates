@@ -228,6 +228,7 @@ public final class RenderedClientSmoke {
         NeoForge.EVENT_BUS.addListener(this::worldRendered);
         NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->{
             FamilyRenderAudit.beginFrame(); SansFacingAudit.beginFrame();
+            Phase2AppearanceProbe.frame();
             com.huntersandgates.client.MonsterRenderAudit.beginFrame();
         });
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
@@ -354,6 +355,23 @@ public final class RenderedClientSmoke {
         settingsPlan();
         countryPlan();
         waitTicks("settle native startup and tutorial before short-lived casts", 160);
+        action("audit actual native key mappings", () -> Phase2AppearanceProbe.auditControls(mc));
+        action("import classic 64px fixture", () -> Phase2AppearanceProbe.install(mc, output, 64, false));
+        waitTicks("render 64px appearance", 30);
+        action("capture classic 64px appearance", () -> Phase2AppearanceProbe.capture(mc, output, "phase2_64_classic"));
+        action("import slim 1024px fixture", () -> Phase2AppearanceProbe.install(mc, output, 1024, true));
+        serverAction("equip native appearance test armor and weapon", Phase2AppearanceProbe::equip);
+        waitTicks("render 1024px armor and held items", 30);
+        action("capture slim 1024px third person", () -> Phase2AppearanceProbe.capture(mc, output, "phase2_1024_slim_third"));
+        action("switch native first-person camera", () -> Phase2AppearanceProbe.camera(mc, true));
+        waitTicks("render first-person held items", 30);
+        action("capture slim 1024px first person", () -> Phase2AppearanceProbe.capture(mc, output, "phase2_1024_slim_first"));
+        action("import slim 8192px fixture", () -> Phase2AppearanceProbe.install(mc, output, 8192, true));
+        waitTicks("render 8192px appearance", 30);
+        action("capture slim 8192px third person", () -> Phase2AppearanceProbe.capture(mc, output, "phase2_8192_slim_third"));
+        action("reject malformed replacement without losing selection", () -> Phase2AppearanceProbe.rejectMalformed(mc, output));
+        serverAction("restore original equipment", Phase2AppearanceProbe::restore);
+        action("restore account skin and initial camera", () -> Phase2AppearanceProbe.reset(mc));
         serverAction("unawakened command rejects assignment", p -> {
             check(!NativeHunterAccess.isAwakened(p), "Fresh survival fixture must be unawakened");
             check(!NativeHunterAccess.isSystemPlayer(p), "Fresh survival fixture must not own the System");
@@ -689,6 +707,7 @@ public final class RenderedClientSmoke {
         });
         castWithCapture("gaster_blaster", 3, PowerConstructEntity.BLASTER, "reconnect_gaster_fixture");
         serverAction("monster survivor injury saved before actual disconnect",MonsterClientProbe::beforeSave);
+        action("persist a slim appearance before actual disconnect", () -> Phase2AppearanceProbe.install(mc, output, 1024, true));
         action("save and disconnect actual singleplayer session", () -> {
             reloading = true;
             disconnectTestWorld();
@@ -696,6 +715,12 @@ public final class RenderedClientSmoke {
         waitFor("world fully disconnected", () -> mc.player == null && mc.level == null && mc.getSingleplayerServer() == null);
         action("reopen saved test world", () -> mc.createWorldOpenFlows().openWorld(savedWorldFolder, () -> fail(new IllegalStateException("Saved client test world did not reopen"))));
         waitFor("saved singleplayer rejoins", () -> mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null);
+        waitFor("saved slim appearance reloaded", () -> Phase2AppearanceProbe.rejoined(mc));
+        waitTicks("render rejoined slim appearance", 30);
+        action("capture rejoined appearance and restore account skin", () -> {
+            Phase2AppearanceProbe.capture(mc, output, "phase2_rejoined");
+            Phase2AppearanceProbe.reset(mc);
+        });
         serverAction("family and native progress survive actual reconnect", p -> {
             check(savedFamily.equals(p.getData(PowerProfiles.FAMILY)), "Family changed after saving and reconnecting");
             check(savedClass.equals(NativeHunterAccess.hunterClass(p).toString()), "Native class changed after reconnect");
@@ -2354,6 +2379,7 @@ public final class RenderedClientSmoke {
             evidence.put("family_native_casts",galleryCasts.stream().sorted().toList());
             evidence.put("family_gameplay",galleryGameplay);
             evidence.put("family_native_models",galleryNativeModels);
+            evidence.put("phase2_appearance", Phase2AppearanceProbe.evidence());
             evidence.put("checks", passed);
             evidence.put("screenshots", screenshots);
             if (mc.screen instanceof SocietyScreen society && society.snapshot() != null)

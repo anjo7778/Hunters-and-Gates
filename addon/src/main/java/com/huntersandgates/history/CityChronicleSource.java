@@ -66,6 +66,13 @@ public final class CityChronicleSource {
         return combined(first,retain(h,identity(incident,observed),region,observed,cycle,List.of(root)));
     }
 
+    /** Observed loaded air at a retained original-block job; this is not completion. */
+    public static Update repairNeeded(WorldChronicle h,UUID job,UUID region,long cycle) {
+        UUID id=identity(job,Kind.CITY_REPAIR_NEEDED);
+        if(cycle<h.startCycle()||!h.containsRegion(region))return new Update(false,id);
+        return retain(h,id,region,Kind.CITY_REPAIR_NEEDED,cycle,List.of());
+    }
+
     /** A threat list or exhausted cursor is not physical reconstruction; at least one actual paid restoration is required. */
     public static Update repair(WorldChronicle h,UUID job,UUID region,int restored,int cursor,int total,long cycle) {
         Objects.requireNonNull(job); Objects.requireNonNull(region);

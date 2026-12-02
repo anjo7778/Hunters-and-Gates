@@ -12,6 +12,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 
@@ -70,7 +73,7 @@ public final class CityReconstruction {
                 var company=state.business(workshop);
                 if(company==null||state.publicBalance(property.country)<1||company.cash>=CityLifeState.MAX_MONEY)break;
                 // Reserve no route chunks and overwrite no replacement block or inventory.
-                if(level.setBlock(pos,previous,3)){
+                if(writeOriginal(level,pos,previous)){
                     state.publicFunds.put(property.country,state.publicBalance(property.country)-1);company.cash++;job.restored++;written++;
                 }
                 job.cursor++;state.changed();
@@ -81,6 +84,58 @@ public final class CityReconstruction {
         state.repairs.entrySet().removeIf(e->e.getValue().complete()&&cycle-e.getValue().observedCycle>30);
         return written;
     }
+    /** Exact current native work item; no client supplies its block, position or price. */
+    record SponsorTarget(RepairJob job,Property property,InfrastructurePlan.Facility facility,
+                         Business company,int cursor,BlockPos position,BlockState original) {}
+    static SponsorTarget sponsorTarget(ServerLevel level,CityLifeState state,RepairJob job,long cycle) {
+        if(job==null||state.repairs.get(job.id)!=job||job.complete()||cycle<=job.observedCycle)return null;
+        var property=state.property(job.facility);
+        var facility=InfrastructureServer.facility(level,job.facility).orElse(null);
+        if(property==null||facility==null||property.owner.kind()!=OwnerKind.PUBLIC||property.renter!=null||
+                property.locked||CityLifeState.RESIDENTIAL.contains(property.kind)||
+                !InfrastructureServer.isReady(level,job.facility))return null;
+        var repair=job.blocks.get(job.cursor);var point=repair.position();
+        var pos=new BlockPos(point.x(),point.y(),point.z());
+        if(!facility.footprint().contains(point.x(),point.z())||point.y()<facility.minimumY()||
+                point.y()>facility.maximumY()||!level.getWorldBorder().isWithinBounds(pos)||!level.hasChunkAt(pos)||
+                !level.getBlockState(pos).isAir()||level.getBlockEntity(pos)!=null)return null;
+        var previous=restore(repair);
+        if(previous==null||previous.isAir()||previous.hasBlockEntity()||!previous.getFluidState().isEmpty())return null;
+        String workshop=CityLifeService.nearest(state,property.country,property.city,java.util.Set.of("WORKSHOP"),"");
+        var company=state.business(workshop);
+        if(company==null||company.cash>=CityLifeState.MAX_MONEY||state.externalInflow>=CityLifeState.MAX_MONEY)return null;
+        return new SponsorTarget(job,property,facility,company,job.cursor,pos,previous);
+    }
+
+    /** Same original-block work, paid from an explicit sponsor rather than the public treasury. */
+    static boolean sponsor(ServerPlayer player,CityLifeState state,SponsorTarget target,long cycle) {
+        var level=player.serverLevel();
+        var current=sponsorTarget(level,state,target.job(),cycle);
+        if(current==null||!current.equals(target)||!player.isAlive()||player.isRemoved()||player.isCreative()||
+                player.isSpectator()||player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(target.position()))>8*8||
+                TrainingService.active(player)||!PlayerGuildFunds.spend(player,1))return false;
+        boolean paid=false;
+        try {
+            if(!writeOriginal(level,target.position(),target.original()))return false;
+            target.company().cash++;state.externalInflow++;
+            target.job().restored++;target.job().cursor++;state.changed();
+            paid=true;
+            SocietyServices.changed(level.getServer());
+            return true;
+        } finally {
+            if(!paid&&!PlayerGuildFunds.add(player,1))
+                throw new IllegalStateException("Native wallet could not refund failed sponsored repair");
+        }
+    }
+
+    /** Used by both native funded repair paths; never load or overwrite a block/body. */
+    private static boolean writeOriginal(ServerLevel level,BlockPos pos,BlockState previous) {
+        return level.hasChunkAt(pos)&&level.getBlockState(pos).isAir()&&level.getBlockEntity(pos)==null&&
+                level.getEntities((net.minecraft.world.entity.Entity)null,new net.minecraft.world.phys.AABB(pos),entity->
+                        entity instanceof net.minecraft.world.entity.LivingEntity||entity.canBeCollidedWith()).isEmpty()&&
+                level.setBlock(pos,previous,3);
+    }
+
     private static BlockState restore(RepairBlock repair){
         ResourceLocation key=ResourceLocation.tryParse(repair.block());if(key==null||!BuiltInRegistries.BLOCK.containsKey(key))return null;
         var block=BuiltInRegistries.BLOCK.get(key);BlockState state=block.defaultBlockState();

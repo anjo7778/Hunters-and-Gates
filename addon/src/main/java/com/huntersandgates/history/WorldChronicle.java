@@ -63,7 +63,10 @@ public final class WorldChronicle {
         CITY_GATE_BREAK_REPORTED, CITY_ESCAPE_REPORTED, CITY_FIRE_REPORTED, CITY_ACCIDENT_REPORTED,
         CITY_EVACUATION_OBSERVED, CITY_RESPONSE_OBSERVED, CITY_RECOVERY_OBSERVED, CITY_CLOSED_OBSERVED,
         CITY_REPAIR_STARTED, CITY_REPAIR_PARTIAL, CITY_REPAIR_COMPLETED, CITY_MEMORIAL_INSTALLED,
-        HUNTER_MEMORIAL_INSTALLED
+        HUNTER_MEMORIAL_INSTALLED, CITY_REPAIR_NEEDED,
+        STORY_CITY_AID_ACCEPTED, STORY_CITY_AID_COMPLETED, STORY_CITY_AID_ABANDONED,
+        STORY_CITY_REPAIR_ACCEPTED, STORY_CITY_REPAIR_COMPLETED, STORY_CITY_REPAIR_ABANDONED,
+        STORY_CITY_RESCUE_ACCEPTED, STORY_CITY_RESCUE_DISPATCHED, STORY_CITY_RESCUE_COMPLETED, STORY_CITY_RESCUE_ABANDONED
     }
     public enum Result { ADDED, DUPLICATE, CONFLICT, MISSING_CAUSE, FULL }
     public enum Offer { QUEUED, ALREADY_QUEUED, ALREADY_RECORDED, CONFLICT, FULL }
@@ -94,11 +97,13 @@ public final class WorldChronicle {
             if (kind == Kind.STORY_CASE_AVAILABLE) {
                 if (origin != Origin.COMMITTED || visibility != Visibility.PRIVATE || subjects.size() != 2 || !causes.isEmpty())
                     throw new IllegalArgumentException("Invalid private investigation context");
-            } else if (kind.name().startsWith("STORY_SCOUT_") || kind.name().startsWith("STORY_RECOVERY_") || kind.name().startsWith("STORY_CASE_")) {
+            } else if (kind.name().startsWith("STORY_SCOUT_") || kind.name().startsWith("STORY_RECOVERY_") || kind.name().startsWith("STORY_CASE_") || kind.name().startsWith("STORY_CITY_")) {
                 boolean evidence = kind == Kind.STORY_SCOUT_COMPLETED || kind == Kind.STORY_RECOVERY_COMPLETED ||
-                        kind == Kind.STORY_CASE_FUNDED || kind == Kind.STORY_CASE_COMPLETED;
+                        kind == Kind.STORY_CASE_FUNDED || kind == Kind.STORY_CASE_COMPLETED ||
+                        kind == Kind.STORY_CITY_AID_COMPLETED || kind == Kind.STORY_CITY_REPAIR_COMPLETED ||
+                        kind == Kind.STORY_CITY_RESCUE_COMPLETED;
                 if (origin != Origin.COMMITTED || visibility != Visibility.PRIVATE ||
-                        subjects.size() != (evidence ? 2 : 1) || causes.size() != (kind == Kind.STORY_RECOVERY_COMPLETED ? 2 : 1))
+                        subjects.size() != (kind == Kind.STORY_CITY_RESCUE_DISPATCHED ? 4 : evidence ? 2 : 1) || causes.size() != (kind == Kind.STORY_RECOVERY_COMPLETED ? 2 : 1))
                     throw new IllegalArgumentException("Invalid private contextual objective");
             }
             if ((kind == Kind.GUILD_COOPERATION_OBSERVED || kind == Kind.GUILD_CONTEST_OBSERVED) &&

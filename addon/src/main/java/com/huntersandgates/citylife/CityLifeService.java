@@ -613,7 +613,9 @@ public final class CityLifeService {
         List<Incident> incidents = new ArrayList<>(state.incidents.values());
         for (int work=0;work<Math.min(budget,incidents.size());work++) {
             if (state.incidentCursor>=incidents.size()) state.incidentCursor=0;
-            Incident incident=incidents.get(state.incidentCursor++); if (incident.status==IncidentStatus.CLOSED) continue;
+            Incident incident=incidents.get(state.incidentCursor++);
+            CityHistoryRuntime.incident(server.overworld(),state,plan,incident,cycle);
+            if (incident.status==IncidentStatus.CLOSED) continue;
             com.huntersandgates.transport.service.TransportService.setIncidentRoadClosure(server,incident.id,
                     new BlockPos(incident.position.x(),incident.position.y(),incident.position.z()),32,!incident.nativeResolved&&incident.status!=IncidentStatus.RECOVERY);
             if (incident.status==IncidentStatus.REPORTED) {
@@ -663,6 +665,7 @@ public final class CityLifeService {
                 for(UUID id:incident.workers)releaseResponder(state,incident,id);
                 incident.status=IncidentStatus.CLOSED; incident.changedCycle=cycle;
             }
+            CityHistoryRuntime.incident(server.overworld(),state,plan,incident,cycle);
         }
     }
     private static void releaseResponder(CityLifeState state,Incident incident,UUID id){

@@ -26,3 +26,7 @@ Registers Argentite Ore, Raw Argentite, Argentite Ingot, Argentite Sword and Res
 6. Promote only after existing native, rendered, packaging and exact pack acceptance gates. Main chat retains delivery/release coordination.
 
 Parallel work: this lane owns item/material IDs, recipes, ore acquisition, catalogue and gear contracts; resource pack lane owns visual polish; power lane owns power contracts; main lane owns gate/city/shared integration and pack promotion.
+
+## Expanded artifact and runestone roadmap
+
+See [Phase 6 artifacts and runestones](PHASE6_ARTIFACTS_AND_RUNESTONES.md) for the accepted long-term targets, native skill-learning audit requirements, and first three equipment socket runestones. Preserve original artifact and equipment ownership contracts. Target counts are not implemented content counts.

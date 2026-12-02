@@ -48,3 +48,5 @@ jobs:
           java -cp "$out" StoryDefenseSmoke
           javac --release 21 -cp "$out" -d "$out" "$src/AwakeningHistorySource.java" "$src/GuildHistorySource.java" tools/history-smoke/HistoryIntegrationSmoke.java
           java -cp "$out" HistoryIntegrationSmoke
+          javac --release 21 -cp "$out" -d "$out" tools/history-smoke/RegionalEraSmoke.java
+          java -cp "$out" RegionalEraSmoke

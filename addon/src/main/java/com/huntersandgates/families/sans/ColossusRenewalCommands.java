@@ -22,6 +22,7 @@ public final class ColossusRenewalCommands {
     @SubscribeEvent public static void register(RegisterCommandsEvent event){
         var command=Commands.literal("huntercolossus").executes(c->status(c.getSource()));
         command.then(Commands.literal("status").executes(c->status(c.getSource())));
+        command.then(Commands.literal("menu").executes(c->openMenu(c.getSource())));
         command.then(Commands.literal("repair").then(Commands.argument("enabled",BoolArgumentType.bool()).executes(c->
                 edit(c.getSource(),s->new Settings(BoolArgumentType.getBool(c,"enabled"),s.rebuild(),s.reserve(),s.priority(),s.beam())))));
         command.then(Commands.literal("reconstruct").then(Commands.argument("enabled",BoolArgumentType.bool()).executes(c->
@@ -46,6 +47,9 @@ public final class ColossusRenewalCommands {
                         java.util.Arrays.stream(ColossusCombatController.Attack.values()).map(a->a.name().toLowerCase(Locale.ROOT)).toList(),b))
                 .executes(c->strike(c.getSource(),StringArgumentType.getString(c,"attack")))));
         event.getDispatcher().register(command);
+    }
+    private static int openMenu(CommandSourceStack source)throws CommandSyntaxException{
+        return result(source,ColossusMenuNetwork.open(source.getPlayerOrException()),"Colossus management opened");
     }
     private static int control(CommandSourceStack source,ColossusCombatController.Command next)throws CommandSyntaxException{
         var owner=source.getPlayerOrException();var active=ColossusSessions.current(owner);

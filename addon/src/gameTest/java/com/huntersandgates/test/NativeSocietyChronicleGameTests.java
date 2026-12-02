@@ -6,6 +6,8 @@ import com.huntersandgates.history.ChronicleStorage;
 import com.huntersandgates.history.CivicChronicleSource;
 import com.huntersandgates.history.CompetitionChronicleSource;
 import com.huntersandgates.history.HistoricalRelations;
+import com.huntersandgates.history.HistoricalLegacy;
+import com.huntersandgates.history.CivicHistoryFacts;
 import com.huntersandgates.history.NativeChronicleRuntime;
 import com.huntersandgates.society.civic.CivicCompetitionState;
 import com.huntersandgates.history.WorldChronicle;
@@ -215,6 +217,57 @@ public final class NativeSocietyChronicleGameTests {
         helper.assertTrue(restored.pendingCount() == CivicState.MAX_NEWS + 1 &&
                 restored.drain(WorldChronicle.MAX_DRAIN_BUDGET).recorded() == WorldChronicle.MAX_DRAIN_BUDGET,
                 "Native save retains undrained source records");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void committedAchievementsCreateDisclosedLegacyWithoutRewards(GameTestHelper helper) throws Exception {
+        var data = new HunterSocietySavedData();
+        var services = new SocietyServicesState();
+        ((SocietyServicesCarrier) (Object) data).hg$setServices(services);
+        var civic = services.civic();
+        civic.observe(HUNTER, false, "Legacy Hunter", 0, "C", CivicState.LicenseStatus.ACTIVE, 10);
+        var history = WorldChronicle.existingWorld(SEED, 10, WorldChronicle.Era.ESTABLISHED, List.of(REGION));
+        carrier(data).hg$setChronicleSnapshot(ChronicleStorage.Snapshot.configured(history));
+        civic.bindHistoryFactPublisher(fact -> NativeChronicleRuntime.captureCommittedFact(data, history, fact, SEED));
+        for (int n = 1; n <= CivicHistoryFacts.LEGEND_DISCOVERIES; n++) {
+            UUID source = new UUID(317, 2000 + n);
+            helper.assertTrue(civic.achievement(source, HUNTER, 0, CivicState.Topic.DISCOVERY, 10 + n, true),
+                    "Civic owner accepted distinct disclosed discovery");
+            helper.assertTrue(!civic.achievement(source, HUNTER, 0, CivicState.Topic.DISCOVERY, 10 + n, true),
+                    "Replayed native receipt cannot generate additional achievement");
+        }
+        int expected = (int) CivicHistoryFacts.LEGEND_DISCOVERIES;
+        helper.assertTrue(history.pendingCount() == expected + 1, "Recognition is queued exactly at the threshold");
+        civic.achievement(new UUID(317, 2100), HUNTER, 0, CivicState.Topic.RAID_FAILURE, 21, true);
+        civic.achievement(new UUID(317, 2101), HUNTER, 0, CivicState.Topic.RAID_SUCCESS, 22, false);
+        civic.publish(new UUID(317, 2102), CivicState.Topic.DISCOVERY, HUNTER, 0, 23,
+                "Generic publication is not an individual transaction", true);
+        helper.assertTrue(history.pendingCount() == expected + 1,
+                "Failures, private awards and general reports cannot add actor-linked successes");
+        civic.conceal(HUNTER, true);
+        civic.achievement(new UUID(317, 2103), HUNTER, 0, CivicState.Topic.DISCOVERY, 24, true);
+        helper.assertTrue(history.pendingCount() == expected + 1, "Anonymous achievement does not expose actor identity");
+        civic.conceal(HUNTER, false);
+        civic.observe(HUNTER, false, "Legacy Hunter", 0, "B", CivicState.LicenseStatus.ACTIVE, 25);
+        civic.observe(HUNTER, false, "Legacy Hunter", 0, "B", CivicState.LicenseStatus.RETIRED, 26);
+        civic.observe(HUNTER, false, "Legacy Hunter", 0, "B", CivicState.LicenseStatus.DECEASED, 27);
+        helper.assertTrue(history.pendingCount() == expected + 4, "Actual rank and career transitions captured");
+        var loaded = load(data.save(new CompoundTag(), helper.getLevel().registryAccess()),
+                helper.getLevel().registryAccess());
+        var restored = carrier(loaded).hg$getChronicleSnapshot().chronicle();
+        var nativeCivic = ((SocietyServicesCarrier) (Object) loaded).hg$getServices().civic();
+        helper.assertTrue(restored.drain(WorldChronicle.MAX_DRAIN_BUDGET).recorded() == expected + 4,
+                "All committed facts and causal recognition survive native save");
+        var view = HistoricalLegacy.view(restored, HUNTER, id -> !nativeCivic.registration(id).concealed()).orElseThrow();
+        helper.assertTrue(view.legendary() && view.achievements() == expected &&
+                view.career() == HistoricalLegacy.Career.DECEASED &&
+                nativeCivic.registration(HUNTER).discoveries() == expected + 1 &&
+                nativeCivic.registration(HUNTER).raids() == 0,
+                "Legacy is separate from native counters and survives death");
+        nativeCivic.conceal(HUNTER, true);
+        helper.assertTrue(HistoricalLegacy.view(restored, HUNTER,
+                id -> !nativeCivic.registration(id).concealed()).isEmpty(), "Current concealment hides the legacy view");
         helper.succeed();
     }
 

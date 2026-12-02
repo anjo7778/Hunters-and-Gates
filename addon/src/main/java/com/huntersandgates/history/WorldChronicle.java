@@ -8,6 +8,7 @@ import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -24,6 +25,8 @@ public final class WorldChronicle {
     public static final int MAX_REGIONS = 64;
     public static final int MAX_EVENTS = 8192;
     public static final int MAX_LINKS = 8;
+    public static final int MAX_PENDING = 1024;
+    public static final int MAX_DRAIN_BUDGET = 32;
     public static final int PAGE_SIZE = 128;
     public enum Era { FIRST_AWAKENING, DEVELOPING, ESTABLISHED, VETERAN }
     public enum Origin { BACKSTORY, COMMITTED, RUMOR }
@@ -41,6 +44,8 @@ public final class WorldChronicle {
         GUILD_LEADERSHIP_REPORTED, COMPETITION_REPORTED
     }
     public enum Result { ADDED, DUPLICATE, CONFLICT, MISSING_CAUSE, FULL }
+    public enum Offer { QUEUED, ALREADY_QUEUED, ALREADY_RECORDED, CONFLICT, FULL }
+    public record Drain(int examined, int recorded, int waiting, int invalid, boolean archiveFull) {}
     private static final Comparator<Event> CHRONOLOGICAL =
             Comparator.comparingLong(Event::cycle).thenComparing(Event::id);
 
@@ -63,13 +68,18 @@ public final class WorldChronicle {
     }
 
     public record Snapshot(int generationVersion, long seed, long startCycle, Era initialEra,
-                           boolean migrated, List<UUID> regions, List<Event> events) {
+                           boolean migrated, List<UUID> regions, List<Event> events, List<Event> pending) {
+        public Snapshot(int generationVersion, long seed, long startCycle, Era initialEra,
+                        boolean migrated, List<UUID> regions, List<Event> events) {
+            this(generationVersion, seed, startCycle, initialEra, migrated, regions, events, List.of());
+        }
         public Snapshot {
             Objects.requireNonNull(initialEra);
             regions = List.copyOf(regions);
             events = List.copyOf(events);
+            pending = List.copyOf(pending);
             if (generationVersion != GENERATION_VERSION || startCycle < 0 ||
-                    regions.isEmpty() || regions.size() > MAX_REGIONS || events.size() > MAX_EVENTS)
+                    regions.isEmpty() || regions.size() > MAX_REGIONS || events.size() > MAX_EVENTS || pending.size() > MAX_PENDING)
                 throw new IllegalArgumentException("Unsupported or oversized chronology");
         }
     }
@@ -83,6 +93,7 @@ public final class WorldChronicle {
     private final Set<UUID> regionSet;
     private final Map<UUID, Event> byId = new HashMap<>();
     private final List<Event> insertionOrder = new ArrayList<>();
+    private final LinkedHashMap<UUID, Event> pending = new LinkedHashMap<>();
     private final Map<UUID, EnumSet<Kind>> publicMilestones = new HashMap<>();
 
     private WorldChronicle(int version, long seed, long startCycle, Era era,
@@ -144,21 +155,86 @@ public final class WorldChronicle {
             if (result.insert(event) != Result.ADDED)
                 throw new IllegalArgumentException("Invalid saved chronology");
         }
+        for (Event event : saved.pending()) {
+            if (result.enqueue(event) != Offer.QUEUED)
+                throw new IllegalArgumentException("Invalid pending chronology");
+        }
         return result;
     }
 
     public Snapshot snapshot() {
-        return new Snapshot(version, seed, startCycle, initialEra, migrated, regions, insertionOrder);
+        return new Snapshot(version, seed, startCycle, initialEra, migrated, regions, insertionOrder, List.copyOf(pending.values()));
     }
 
     public long startCycle() { return startCycle; }
     public boolean containsRegion(UUID region) { return regionSet.contains(region); }
 
-    /** Not a network or command endpoint. The caller must authenticate the source first. */
-    public Result observe(Event event) {
+    public int pendingCount() { return pending.size(); }
+
+    /**
+     * Accept an authenticated source event into the same durable save as the
+     * chronology. A producer may acknowledge QUEUED only with its own
+     * transaction's persistence; FULL/CONFLICT must retain the source.
+     */
+    public Offer enqueue(Event event) {
+        validateLive(event);
+        Event recorded = byId.get(event.id());
+        if (recorded != null) return recorded.equals(event) ? Offer.ALREADY_RECORDED : Offer.CONFLICT;
+        Event previous = pending.get(event.id());
+        if (previous != null) return previous.equals(event) ? Offer.ALREADY_QUEUED : Offer.CONFLICT;
+        if (pending.size() >= MAX_PENDING) return Offer.FULL;
+        pending.put(event.id(), event);
+        return Offer.QUEUED;
+    }
+
+    /** Bounded round-robin retry; dependency-blocked or invalid records stay retained. */
+    public Drain drain(int budget) {
+        if (budget < 1 || budget > MAX_DRAIN_BUDGET)
+            throw new IllegalArgumentException("Invalid history drain budget");
+        int examined = 0, recorded = 0, waiting = 0, invalid = 0;
+        boolean full = false;
+        int count = Math.min(budget, pending.size());
+        for (int i = 0; i < count; i++) {
+            Event event = pending.firstEntry().getValue();
+            examined++;
+            Result result;
+            try { result = insert(event); }
+            catch (IllegalArgumentException badCause) {
+                invalid++;
+                pending.remove(event.id());
+                pending.put(event.id(), event);
+                continue;
+            }
+            if (result == Result.FULL) { full = true; break; }
+            pending.remove(event.id());
+            if (result == Result.ADDED || result == Result.DUPLICATE) {
+                recorded++;
+            } else {
+                if (result == Result.MISSING_CAUSE) waiting++;
+                else invalid++;
+                pending.put(event.id(), event);
+            }
+        }
+        return new Drain(examined, recorded, waiting, invalid, full);
+    }
+
+    private void validateLive(Event event) {
+        Objects.requireNonNull(event);
         if (event.origin() == Origin.BACKSTORY)
             throw new IllegalArgumentException("Backstory can only be initialized");
-        return insert(event);
+        if (!regionSet.contains(event.region()) || event.cycle() < startCycle)
+            throw new IllegalArgumentException("Event outside its chronology");
+    }
+
+    /** Not a network or command endpoint. The caller must authenticate the source first. */
+    public Result observe(Event event) {
+        validateLive(event);
+        Event queued = pending.get(event.id());
+        if (queued != null && !queued.equals(event)) return Result.CONFLICT;
+        Result result = insert(event);
+        if (queued != null && (result == Result.ADDED || result == Result.DUPLICATE))
+            pending.remove(event.id());
+        return result;
     }
 
     private Result insert(Event event) {

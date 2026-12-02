@@ -19,6 +19,7 @@ public final class HistoricalArcs {
     public static final int MAX_EVIDENCE = 32;
     public enum Stage { INCIDENT, RESPONSE, RECOVERY, RESOLVED }
     public record Chapter(UUID evidence, long cycle, Kind kind, Stage stage) {}
+    /** Stage is the highest recorded milestone, not a live crisis-status claim. */
     public record Arc(UUID incident, UUID region, long started, Kind cause,
                       Stage stage, int chapterCount, List<Chapter> recentChapters) {
         public Arc { recentChapters = List.copyOf(recentChapters); }
@@ -56,7 +57,8 @@ public final class HistoricalArcs {
     private HistoricalArcs() {}
 
     private static boolean isIncident(Kind kind) {
-        return kind == Kind.RAID_FAILED || kind == Kind.GATE_DISASTER || kind == Kind.MONSTER_THREAT;
+        return kind == Kind.RAID_FAILED || kind == Kind.GATE_DISASTER || kind == Kind.MONSTER_THREAT ||
+                kind == Kind.MONSTER_INCIDENT_OBSERVED;
     }
 
     private static Stage step(Kind kind) {
@@ -66,6 +68,17 @@ public final class HistoricalArcs {
             case CRISIS_RECOVERED, MONSTER_RECOVERY -> Stage.RESOLVED;
             // A linked leadership change can be part of a response; never invent one.
             case SUCCESSION -> Stage.RESPONSE;
+            default -> null;
+        };
+    }
+
+    /** Direct public observations of the native owner's current state are not fictional intervening events. */
+    private static Stage monsterObservation(Kind kind) {
+        return switch (kind) {
+            case MONSTER_INFESTATION_OBSERVED, MONSTER_EVACUATION_OBSERVED, MONSTER_DISASTER_OBSERVED -> Stage.INCIDENT;
+            case MONSTER_RESPONDERS_RECORDED, MONSTER_CONTAINMENT_OBSERVED, MONSTER_RECLAMATION_OBSERVED -> Stage.RESPONSE;
+            case MONSTER_RECOVERY_OBSERVED -> Stage.RECOVERY;
+            case MONSTER_RESOLUTION_OBSERVED -> Stage.RESOLVED;
             default -> null;
         };
     }
@@ -92,6 +105,19 @@ public final class HistoricalArcs {
             if (isIncident(event.kind())) {
                 arcs.put(event.id(), new Builder(event));
                 links.put(event.id(), new Link(event.id(), Stage.INCIDENT));
+                continue;
+            }
+            Stage observed = monsterObservation(event.kind());
+            if (observed != null) {
+                // Such observations require the exact disclosed incident root.
+                // If the first public report already confirms recovery, retain
+                // that actual observation without fabricating earlier chapters.
+                if (event.causes().size() != 1) continue;
+                UUID rootId = event.causes().getFirst();
+                Builder incident = arcs.get(rootId);
+                if (incident == null || incident.root.kind() != Kind.MONSTER_INCIDENT_OBSERVED) continue;
+                incident.append(event, observed);
+                links.put(event.id(), new Link(rootId, observed));
                 continue;
             }
             Stage next = step(event.kind());

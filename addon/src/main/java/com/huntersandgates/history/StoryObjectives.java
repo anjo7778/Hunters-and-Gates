@@ -9,7 +9,9 @@ public final class StoryObjectives {
     public enum Type {
         SCOUT(Kind.STORY_SCOUT_ACCEPTED, Kind.STORY_SCOUT_COMPLETED, Kind.STORY_SCOUT_ABANDONED),
         RECOVERY(Kind.STORY_RECOVERY_ACCEPTED, Kind.STORY_RECOVERY_COMPLETED, Kind.STORY_RECOVERY_ABANDONED),
-        INVESTIGATION(Kind.STORY_CASE_ACCEPTED, Kind.STORY_CASE_COMPLETED, Kind.STORY_CASE_ABANDONED);
+        INVESTIGATION(Kind.STORY_CASE_ACCEPTED, Kind.STORY_CASE_COMPLETED, Kind.STORY_CASE_ABANDONED),
+        CIVILIAN_AID(Kind.STORY_CITY_AID_ACCEPTED, Kind.STORY_CITY_AID_COMPLETED, Kind.STORY_CITY_AID_ABANDONED),
+        RECONSTRUCTION(Kind.STORY_CITY_REPAIR_ACCEPTED, Kind.STORY_CITY_REPAIR_COMPLETED, Kind.STORY_CITY_REPAIR_ABANDONED);
         final Kind accept, complete, abandon;
         Type(Kind accept, Kind complete, Kind abandon) { this.accept = accept; this.complete = complete; this.abandon = abandon; }
     }
@@ -32,10 +34,17 @@ public final class StoryObjectives {
     }
     private static boolean validRoot(Event e, UUID player, Type type) {
         if (e.origin() != Origin.COMMITTED) return false;
-        return type == Type.INVESTIGATION ? e.kind() == Kind.STORY_CASE_AVAILABLE && e.visibility() == Visibility.PRIVATE &&
-                e.subjects().size() == 2 && e.subjects().getFirst().equals(player) &&
-                e.id().equals(caseRoot(player, e.subjects().get(1))) : e.kind() == Kind.MONSTER_INCIDENT_OBSERVED &&
-                e.visibility() == Visibility.PUBLIC && e.subjects().isEmpty();
+        if(type==Type.INVESTIGATION)return e.kind()==Kind.STORY_CASE_AVAILABLE && e.visibility()==Visibility.PRIVATE &&
+                e.subjects().size()==2 && e.subjects().getFirst().equals(player) &&
+                e.id().equals(caseRoot(player,e.subjects().get(1)));
+        if(e.visibility()!=Visibility.PUBLIC||!e.subjects().isEmpty()||!e.causes().isEmpty())return false;
+        return switch(type){
+            case SCOUT,RECOVERY -> e.kind()==Kind.MONSTER_INCIDENT_OBSERVED;
+            case CIVILIAN_AID -> e.kind()==Kind.CITY_GATE_BREAK_REPORTED||e.kind()==Kind.CITY_ESCAPE_REPORTED||
+                    e.kind()==Kind.CITY_FIRE_REPORTED||e.kind()==Kind.CITY_ACCIDENT_REPORTED;
+            case RECONSTRUCTION -> e.kind()==Kind.CITY_REPAIR_NEEDED;
+            default -> false;
+        };
     }
     private static Optional<Event> root(WorldChronicle h, UUID player, UUID root, Type type) {
         return h.retainedEvent(root).filter(e -> validRoot(e, player, type));
@@ -88,7 +97,7 @@ public final class StoryObjectives {
     /** Native server verifies the physical field observation, never a client-supplied achievement. */
     public static Result surveyed(WorldChronicle h, UUID player, UUID root, Type type, UUID proof, long cycle) {
         Objects.requireNonNull(proof);
-        if (type == Type.INVESTIGATION || status(h, player, root, type) != Status.ACCEPTED) return Result.CONFLICT;
+        if ((type != Type.SCOUT && type != Type.RECOVERY) || status(h, player, root, type) != Status.ACCEPTED) return Result.CONFLICT;
         var a = record(h, player, root, type.accept).orElseThrow();
         if (type == Type.RECOVERY) {
             if (h.retainedEvent(proof).isEmpty()) return Result.MISSING_CAUSE;
@@ -104,6 +113,25 @@ public final class StoryObjectives {
                 e.origin() == Origin.COMMITTED && e.visibility() == Visibility.PUBLIC && e.region().equals(accepted.region()) &&
                 e.subjects().isEmpty() && e.causes().equals(List.of(root)) && e.cycle() <= cycle).isPresent();
     }
+    /**
+     * Preflight the exact completion event before the city owner attempts real work.
+     * A client can never supply this proof or invoke completion directly.
+     */
+    public static Optional<Event> cityWorkReceipt(WorldChronicle h,UUID player,UUID root,Type type,UUID proof,long cycle) {
+        Objects.requireNonNull(proof);
+        if((type!=Type.CIVILIAN_AID&&type!=Type.RECONSTRUCTION)||player.equals(proof)||
+                h.archivedCount()>=MAX_EVENTS||status(h,player,root,type)!=Status.ACCEPTED)return Optional.empty();
+        var a=record(h,player,root,type.accept).orElseThrow();
+        if(cycle<a.cycle())return Optional.empty();
+        return Optional.of(new Event(id(player,root,type.complete),cycle,a.region(),type.complete,
+                Origin.COMMITTED,Visibility.PRIVATE,List.of(player,proof),List.of(a.id())));
+    }
+
+    /** Only a server-authenticated actual paid native contribution can call this after work. */
+    public static Result cityWorked(WorldChronicle h,UUID player,UUID root,Type type,UUID proof,long cycle) {
+        return cityWorkReceipt(h,player,root,type,proof,cycle).map(h::observe).orElse(Result.CONFLICT);
+    }
+
     /** Called after actual native escrow is funded, not merely on clicking a UI offer. */
     public static Result funded(WorldChronicle h, UUID player, UUID caseId, UUID bounty, long cycle) {
         UUID root = caseRoot(player, caseId);

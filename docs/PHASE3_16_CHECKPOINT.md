@@ -1295,6 +1295,58 @@ justify it.
   equipment invention. No change to main, published release or active
   Test Studio pack.
 
+## Forty-second slice: finite owned ordinary arrow production (3.16.4/6)
+
+- Add autonomous ordinary arrow batches for available independent Ranger/
+  Archer NPCs whose known native main weapon is a vanilla bow or crossbow.
+  Use the actual registered arrow recipe: one flint, one stick and one
+  feather produce exactly four ordinary arrows with native default item
+  components and no crafting remainder. Use actual owned local lots and
+  the existing paid order owner, not a separate ammunition inventory.
+- A provisional 16-arrow owned-commerce-stock target prevents speculative
+  unlimited batches. Count actual arrow lots belonging to the customer or
+  already funded by them, including regional freight and auction custody.
+  Book only when a full batch fits (at most twelve already owned/funded
+  arrows). Recheck the stock target before work and refund/cancel if other
+  known stock makes the order unnecessary. Unknown item data defers.
+  This cap applies to autonomous production, not arbitrary external
+  purchases or any unverified native combat ammunition inventory.
+- Reuse the opt-in native actor cursor and a bounded local blacksmith
+  sample. Missing actual flint/stick/feather offers plus labor must fit
+  one quarter of native gold; fund only one existing auction at a time,
+  revalidate subsequent offers, and defer while compatible supply is
+  already funded or in transit. Eligible NPCs retain their owned arrows
+  and relevant materials under the enabled workshop policy. Ordinary
+  arrow items and recipe supplies can enter the existing market when
+  enabled. No free stock generation, guaranteed subsequent purchases,
+  or direct native combat use is introduced.
+- Persist the exact three material lot identities and original counts
+  under the existing typed NPC order. Shared ranged settlement validates
+  each real item and quantity, region, warehouse capacity and the actual
+  registered output before final payment, consumption and delivery.
+  Exhausted lots release slots; partial remainders retain identity.
+  Existing bow/crossbow/sword/repair save shapes are unchanged. Unreadable
+  data and unavailable actors defer, while known retirement/migration/
+  career or loadout invalidation uses the existing refund and custody path.
+- Executed Java 21 standalone smoke: 200,000 randomized arrow allocations
+  and 200,000 funding scenarios passed, plus cap, role and duplicate-lot
+  boundary checks. Exact compiled helper blob
+  `b72d039bfb8b1d34d9023e5d6afb464cc9f3d7a8` matches the committed source.
+  Recompiled pure commerce helpers and reran one million previous
+  bow/crossbow allocation and funding scenarios successfully.
+  Added JUnit and a native fixture for actual funded supplies, twelve
+  existing arrows, controlled automatic booking, malformed saved
+  reservations, exact batch delivery, residual material quantities,
+  stock-target denial and same-day replay.
+- Full addon compilation, the native fixture, scheduler performance and
+  rendered/native equipment acceptance have not been executed. The pinned
+  native audit does not establish a safe arrow-consumption hook. This
+  slice produces finite warehouse-owned arrows only; combat transfer,
+  shot-by-shot consumption/replenishment, actual crossbow reload, armor
+  production/equip-slot ownership, physical workshops, Phase 6 equipment
+  integration and genuine equipment inventions remain open.
+  No main merge, release publication or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

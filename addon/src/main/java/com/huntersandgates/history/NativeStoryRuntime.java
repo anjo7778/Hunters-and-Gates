@@ -23,7 +23,7 @@ import net.neoforged.fml.ModList;
 public final class NativeStoryRuntime {
     public record Result(boolean ok, String message) {}
     public record Offer(UUID incident, int episode, String name, String country, int x, int z,
-                        StoryDefense.Status status, boolean available) {}
+                        StoryDefense.Status status, boolean liveTarget, boolean available) {}
     public record JournalLine(long cycle, String name, String status) {}
     /** Transient only: captured before final death resolution, never accepted from a client. */
     public record PendingDeath(UUID incident, int episode, StoryDefense.Claim claim) {}
@@ -88,7 +88,7 @@ public final class NativeStoryRuntime {
             var status = StoryDefense.status(ctx.history(), player.getUUID(), MonsterChronicleSource.rootId(incident));
             if (status == StoryDefense.Status.NOT_STARTED && !hasTarget(incident)) continue;
             result.add(new Offer(incident.id(), incident.civilEpisode(), incident.name(),
-                    ctx.countries().country(country).name(), incident.anchor().x(), incident.anchor().z(), status,
+                    ctx.countries().country(country).name(), incident.anchor().x(), incident.anchor().z(), status, hasTarget(incident),
                     status == StoryDefense.Status.NOT_STARTED && hasTarget(incident) &&
                             eligible(player, ctx, incident) && ctx.history().archivedCount() < WorldChronicle.MAX_EVENTS));
             if (result.size() == 8) break;
@@ -96,11 +96,11 @@ public final class NativeStoryRuntime {
         return List.copyOf(result);
     }
 
-    public static Result accept(ServerPlayer player, UUID incidentId) {
+    public static Result accept(ServerPlayer player, UUID incidentId, int expectedEpisode) {
         var ctx = context(player.getServer());
         if (ctx == null) return fail("Configured history and healthy native records are required.");
         var incident = ctx.monsters().disasters().incident(incidentId).orElse(null);
-        if (incident == null || !incident.detected() || !hasTarget(incident) || !publicRoot(ctx, incident))
+        if (incident == null || incident.civilEpisode() != expectedEpisode || !incident.detected() || !hasTarget(incident) || !publicRoot(ctx, incident))
             return fail("No eligible public escaped-monster defense objective for that incident.");
         if (!eligible(player, ctx, incident))
             return fail("An active awakened Hunter, valid civic authorization and survival/adventure play are required.");
@@ -110,11 +110,11 @@ public final class NativeStoryRuntime {
         return new Result(true, "Accepted optional defense. Defeat one of this incident's original escaped monsters while the episode remains open. No extra XP, gold or items.");
     }
 
-    public static Result abandon(ServerPlayer player, UUID incidentId) {
+    public static Result abandon(ServerPlayer player, UUID incidentId, int expectedEpisode) {
         var ctx = context(player.getServer());
         if (ctx == null) return fail("Configured history and healthy native records are required.");
         var incident = ctx.monsters().disasters().incident(incidentId).orElse(null);
-        if (incident == null || !incident.detected() || !publicRoot(ctx, incident)) return fail("No public objective for that episode.");
+        if (incident == null || incident.civilEpisode() != expectedEpisode || !incident.detected() || !publicRoot(ctx, incident)) return fail("No public objective for that episode. Refresh the offers.");
         var result = StoryDefense.abandon(ctx.history(), player.getUUID(), MonsterChronicleSource.rootId(incident), ctx.cycle());
         if (result != StoryDefense.Action.RECORDED) return fail(message(result));
         ctx.data().setDirty();
@@ -122,17 +122,22 @@ public final class NativeStoryRuntime {
     }
 
     public static List<JournalLine> journal(ServerPlayer player) {
-        var ctx = context(player.getServer());
-        if (ctx == null) return List.of();
+        var server = player.getServer();
+        if (server == null || !server.isSameThread() || !ModList.get().isLoaded("hunter_society")) return List.of();
+        var found = NativeChronicleRuntime.configured(server);
+        if (found.isEmpty()) return List.of();
+        var saved = MonsterSocietyServer.existingData(server);
         var lines = new ArrayList<JournalLine>();
-        for (var entry : StoryDefense.journal(ctx.history(), player.getUUID(), 8)) {
-            var incident = ctx.monsters().disasters().incidents().stream()
+        for (var entry : StoryDefense.journal(found.get(), player.getUUID(), 8)) {
+            var incident = saved == null ? null : saved.state().disasters().incidents().stream()
                     .filter(i -> i.detected() && MonsterChronicleSource.rootId(i).equals(entry.root()))
                     .findFirst().orElse(null);
             String status = entry.status().name();
-            if (entry.status() == StoryDefense.Status.ACCEPTED &&
-                    (incident == null || !hasTarget(incident))) status = "CLOSED WITHOUT VERIFIED CONTRIBUTION";
-            lines.add(new JournalLine(entry.acceptedCycle(), incident == null ? "Earlier crisis episode" : incident.name(), status));
+            if (entry.status() == StoryDefense.Status.ACCEPTED) {
+                if (saved == null) status = "ACCEPTED - CURRENT STATUS UNAVAILABLE";
+                else if (incident == null || !hasTarget(incident)) status = "NO CURRENT ELIGIBLE TARGET - NO VERIFIED CONTRIBUTION";
+            }
+            lines.add(new JournalLine(entry.acceptedCycle(), incident == null ? "Recorded crisis episode" : incident.name(), status));
         }
         return List.copyOf(lines);
     }

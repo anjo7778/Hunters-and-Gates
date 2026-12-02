@@ -149,8 +149,7 @@ public final class NativeStoryRuntime {
             if (ctx == null || !Level.OVERWORLD.equals(actor.level().dimension())) return null;
             var incident = ctx.monsters().disasters().incident(incidentId).orElse(null);
             if (incident == null || !hasTarget(incident) || !publicRoot(ctx, incident) || !eligible(actor, ctx, incident) ||
-                    incident.members().stream().noneMatch(m -> m.id().equals(creature) &&
-                            m.status() == MonsterDisasters.MemberStatus.TRACKED)) return null;
+                    !MonsterChronicleSource.trackedEscape(incident, creature)) return null;
             return StoryDefense.prepare(ctx.history(), actor.getUUID(), MonsterChronicleSource.rootId(incident), creature)
                     .map(claim -> new PendingDeath(incidentId, incident.civilEpisode(), claim)).orElse(null);
         } catch (RuntimeException failure) {
@@ -167,11 +166,8 @@ public final class NativeStoryRuntime {
             if (ctx == null) return;
             var incident = ctx.monsters().disasters().incident(pending.incident()).orElse(null);
             var claim = pending.claim();
-            if (incident == null || !incident.detected() || incident.civilEpisode() != pending.episode() ||
-                    !MonsterChronicleSource.rootId(incident).equals(claim.root()) ||
-                    !incident.hasConfirmedLoss(claim.creature()) ||
-                    incident.members().stream().noneMatch(m -> m.id().equals(claim.creature()) &&
-                            m.status() == MonsterDisasters.MemberStatus.DEAD)) return;
+            if (incident == null || !MonsterChronicleSource.rootId(incident).equals(claim.root()) ||
+                    !MonsterChronicleSource.confirmedEscape(incident, claim.creature(), pending.episode())) return;
             var result = StoryDefense.complete(ctx.history(), claim, ctx.cycle());
             if (result == StoryDefense.Action.RECORDED || result == StoryDefense.Action.QUEUED) {
                 ctx.data().setDirty();

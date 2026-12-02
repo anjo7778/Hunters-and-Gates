@@ -145,7 +145,11 @@ public final class LifeService {
         if (rawIdle(profile) && state.relationshipsEnabled()) socialVisit(server, data, state, profile, cycle);
         if (person.predecessor() == null && !person.canonical()) {
             for (UUID previous : state.candidatePredecessors(country, person.specialty())) {
-                if (state.succession(previous, profile.hunterId, cycle)) break;
+                if (state.succession(previous, profile.hunterId, cycle)) {
+                    com.huntersandgates.history.NativeChronicleRuntime.professionalSuccession(
+                            server, data, previous, profile.hunterId, country, cycle);
+                    break;
+                }
             }
         }
     }

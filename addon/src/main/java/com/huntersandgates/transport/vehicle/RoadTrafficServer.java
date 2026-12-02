@@ -576,9 +576,30 @@ public final class RoadTrafficServer {
         if(!(raw instanceof AutomobileEntity auto))return Map.of("state","no_loaded_native_vehicle","status",vehicle.status().name());
         Map<String,String> result=new java.util.LinkedHashMap<>();
         result.put("position",auto.position().toString());result.put("speed",Float.toString(auto.getHSpeed()));
+        result.put("yaw",Float.toString(auto.getYRot()));result.put("nativeTicks",Integer.toString(auto.tickCount));
+        result.put("nativeHitboxes",auto.hitboxes.stream().filter(h->!h.isRemoved()).limit(8).map(h->h.getBoundingBox().toString()).toList().toString());
         result.put("input",auto.input.accelerating+"/"+auto.input.braking+"/"+auto.input.steering);
         result.put("front",auto.getFrontAttachment().getClass().getSimpleName());
-        if(auto.getFrontAttachment() instanceof CityAutopilotAttachment driver)result.put("driverStop",driver.stopReason());
+        if(auto.getFrontAttachment() instanceof CityAutopilotAttachment driver){
+            result.put("driverStop",driver.stopReason());result.put("driverCommand",driver.commandDescription());
+            if(driver.blockingVehicle()!=null){
+                result.put("blockingVehicle",driver.blockingVehicle().toString());
+                Entity obstacle=level.getEntity(driver.blockingVehicle());
+                if(obstacle instanceof AutomobileEntity other){
+                    result.put("blockingPosition",other.position().toString());result.put("blockingYaw",Float.toString(other.getYRot()));
+                    result.put("blockingSpeed",Float.toString(other.getHSpeed()));result.put("blockingNativeTicks",Integer.toString(other.tickCount));
+                    result.put("blockingEntityTicking",Boolean.toString(level.isPositionEntityTicking(other.blockPosition())));
+                    result.put("blockingHitboxes",other.hitboxes.stream().filter(h->!h.isRemoved()).limit(8).map(h->h.getBoundingBox().toString()).toList().toString());
+                    result.put("blockingPassengers",other.getPassengers().stream().limit(8).map(p->p.getClass().getSimpleName()+"/"+p.getUUID()).toList().toString());
+                    if(other.getFrontAttachment() instanceof CityAutopilotAttachment otherDriver){
+                        result.put("blockingDriverStop",otherDriver.stopReason());result.put("blockingDriverCommand",otherDriver.commandDescription());
+                    }
+                    Drive otherDrive=ACTIVE.getOrDefault(level,Map.of()).get(other.getUUID());
+                    Trip otherTrip=otherDrive==null?null:state.trip(otherDrive.tripId());
+                    result.put("blockingTrip",otherTrip==null?"none":otherTrip.id()+"/"+otherTrip.actor()+"/"+otherTrip.status()+"/route="+otherTrip.currentRoute());
+                }
+            }
+        }
         result.put("controller",String.valueOf(auto.getControllingPassenger()==null?null:auto.getControllingPassenger().getUUID()));
         result.put("passengers",auto.getPassengers().stream().map(e->e.getUUID().toString()).toList().toString());
         result.put("boardingTicks",Long.toString(Math.max(0,auto.getPersistentData().getLong(BOARD_UNTIL)-level.getGameTime())));
@@ -603,7 +624,7 @@ public final class RoadTrafficServer {
         result.put("rigidBoxBlocks",blocks.toString());
         result.put("clearanceEntities",level.getEntities((Entity)null,clearance).stream().limit(12).map(e->e.getClass().getSimpleName()+"/"+e.getUUID()+"@"+e.position()+(e instanceof HitboxEntity hitbox&&hitbox.automobile()!=null?" owner="+hitbox.automobile().getUUID():"")).toList().toString());
         result.put("clearanceEntityShapes",Integer.toString(level.getEntityCollisions(null,clearance).size()));
-        result.put("signalStop",Boolean.toString(com.huntersandgates.transport.roads.RoadFurnitureServer.shouldStop(level,auto.position(),targetPos,auto.getLookAngle())));
+        result.putAll(com.huntersandgates.transport.roads.RoadFurnitureServer.diagnostics(level,auto.position(),targetPos,auto.getLookAngle()));
         result.put("state","active");return Map.copyOf(result);
     }
     public static boolean signalAllows(long tick, Vec3 direction) { long phase = Math.floorMod(tick, 240); return Math.abs(direction.x) > Math.abs(direction.z) ? phase >= 20 && phase < 120 : phase >= 140 && phase < 240; }

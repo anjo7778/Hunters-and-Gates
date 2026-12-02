@@ -11,7 +11,10 @@ Canonical candidate: `feature/phase4-final-acceptance`,
 **0.6.0-alpha.1**. Main still preserves the merged UI, Monster Society and Phase 5
 work at `0ee7d04ae382e763f98d4ac86c9cdd319c1bb141`; active manifest/lock still
 select **0.5.0-alpha.5 / schema 2**. Complete the final hosted gates before merging
-source, publishing, or promoting the separate active pack definition.
+source, publishing, or promoting the separate active pack definition. Published
+candidate `1f9b9114d3ffc38682be0a6b2aadcd5064e204d3` and PR merge
+`8a3179da4dc5c51a333881abea503f87f615e079` have the identical tree
+`ffd5e4742fa1e42e40e696a42cfc5b91045186ee`.
 
 The old `eeb523` hosted results are retained in
 [the historical CI checkpoint](docs/evidence/phase4-ci-eeb523/checkpoint.json).
@@ -24,8 +27,10 @@ substitute for final-source acceptance.
 
 - The normal journey observer now binds purchases to the actual current player
   and retains the authenticated mode/target/reply/wallet evidence. The precise
-  cause of the earlier failure remains unproven because its report omitted
-  these facts. Private hangar/helipad discovery explores the actual admitted
+  cause of the older failure remains unproven because its report omitted
+  these facts. The later diagnostic retains one actual player rail ticket plus
+  two simultaneous civilian tickets, confirming the global-count assertion's
+  concrete false-positive case. Private hangar/helipad discovery explores the actual admitted
   footprint before awaiting normal native registration.
 - Native client prediction follows the completed server clock and each native
   vehicle's actual snapshot timestamp. Exact `ca196f1` passed the full coastal
@@ -65,13 +70,33 @@ compilation and its native regression. The current Python validation run passed
 rendering, modern travel, independent generation and actual installed-pack
 compatibility remain distinct evidence lanes.
 
-An independent [normal travel diagnostic](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46901588307)
-is exercising the unchanged complete rendered journey on
-`e2b8c0e18cb720f7383c8beeb29f3435b1c49660` while camp verification finishes.
-Its sole extra file is a diagnostic workflow copied from the existing job. It
-is not a replacement for final-source release gates. Complete all later
-train/metro/flight/charter/private-aircraft steps and actual common reopen;
-an old bus/taxi/gallery success alone does not discharge this requirement.
+The original [hosted native evidence](docs/evidence/phase4-hosted-native-1f9b911.json)
+now records successful push and equal-tree PR jobs: **381 Java tests, 486 ordinary
+native tests, 310 ordinary tests without Society, 565 full modern native tests,
+and 376 modern tests without Society**, with zero failures, errors or skips.
+All runtime-isolation switches passed. Separate original-artifact revalidation
+also passed 2,462 ordinary rendered checks with 309 captures; 58 city checks with
+five captures; and 467 checks with six captures for each independent city seed.
+The two city audits each match all 98 full-height chunk hashes. Modern order
+seed 24 matches all 225 selected chunks across independently created worlds.
+
+The [normal travel diagnostic](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46901588307)
+on `e2b8c0e18cb720f7383c8beeb29f3435b1c49660` failed international-train boarding
+after successful real GPS and paid player-owned rail-ticket checks. Its report
+shows an empty client MTR vehicle collection before a native Corpse Crawler
+killed the observer. The death and actual train availability are separate
+investigations. This diagnostic's sole extra file is a copied workflow; it
+cannot replace final-source gates.
+
+The [combined-source push](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46905261225)
+failed earlier at the border-taxi 256 m checkpoint. Actual server diagnostics
+show a vehicle obstacle despite loaded, clear pavement and no stop signal; the
+taxi remains below 90 m while native traffic is present. Preserve this evidence
+and correct the actual traffic behavior without teleporting/despawning traffic
+or relaxing the journey assertions. Complete all later train/metro/flight/
+charter/private-aircraft steps and actual common reopen. The coastal run and
+remaining modern-order jobs were still running at the 2026-12-02 15:00 UTC
+checkpoint. No incomplete or failed journey grants Phase 4 acceptance.
 
 ### Complete publication and activation
 

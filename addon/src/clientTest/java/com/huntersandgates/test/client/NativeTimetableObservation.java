@@ -8,39 +8,51 @@ import java.util.*;
 import net.minecraft.server.level.ServerPlayer;
 import org.mtr.core.data.*;
 import org.mtr.libraries.it.unimi.dsi.fastutil.longs.LongList;
+import org.mtr.libraries.it.unimi.dsi.fastutil.longs.LongSet;
+import org.mtr.libraries.it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import org.mtr.libraries.it.unimi.dsi.fastutil.objects.ObjectArraySet;
 
-/** Read-only, server-thread observer of the pinned native finite ferry service.
+/** Read-only, server-thread observer of the pinned native finite surface service.
  * No admission method, native operation, chunk query, or passenger mutation is called. */
 final class NativeTimetableObservation {
     private static final int MAX_RECEIPT_DEPARTURES=4096,MAX_ROUTES=256,MAX_PLATFORMS=4096;
     private static final Field DEPARTURES;
+    private static final Field CLIENT_EXISTING,CLIENT_KEEP,CLIENT_UPDATES;
     private static final Method CIRCUIT,REPEAT;
     static {
         try {
             DEPARTURES=Siding.class.getDeclaredField("departures");DEPARTURES.setAccessible(true);
             CIRCUIT=Siding.class.getDeclaredMethod("getJourneyTime");CIRCUIT.setAccessible(true);
             REPEAT=Siding.class.getDeclaredMethod("getRepeatInterval",long.class);REPEAT.setAccessible(true);
+            CLIENT_EXISTING=Client.class.getDeclaredField("existingVehicleIds");CLIENT_EXISTING.setAccessible(true);
+            CLIENT_KEEP=Client.class.getDeclaredField("keepVehicleIds");CLIENT_KEEP.setAccessible(true);
+            CLIENT_UPDATES=Client.class.getDeclaredField("vehicleUpdates");CLIENT_UPDATES.setAccessible(true);
         }catch(ReflectiveOperationException failure){throw new ExceptionInInitializerError(failure);}
     }
     record Reading(long serverTick,long nativeMillis,long observedAtNanos,NativeTimetableBound.Bound bound,
                    Map<String,Object> entry,List<Map<String,Object>> schedules,
-                   List<Map<String,Object>> fleet,String ridingVehicle){}
+                   List<Map<String,Object>> fleet,Map<String,Object> clientVisibility,String ridingVehicle){}
     private final long origin,destination,route;
     private final String fingerprint;
     private final List<Long> depots;
     private final Map<Long,String> sidingRails;
     private final int sectionCount;
+    private final TransportMode mode;
     private List<Map<String,Object>> frozen;
     private Map<String,Object> entry;
     private NativeTimetableBound.Bound bound;
 
     NativeTimetableObservation(ServerPlayer player,long origin,long destination,long route){
+        this(player,origin,destination,route,TransportMode.BOAT);
+    }
+    NativeTimetableObservation(ServerPlayer player,long origin,long destination,long route,TransportMode mode){
+        require(mode==TransportMode.BOAT||mode==TransportMode.TRAIN,"Unsupported native surface observation mode");
+        this.mode=mode;
         this.origin=origin;this.destination=destination;this.route=route;
         var level=player.serverLevel();var simulator=MtrNativeAdapter.simulator(level).orElseThrow();
         var plan=RailInfrastructureServer.planFor(level).orElseThrow();fingerprint=plan.fingerprint();
         var platform=simulator.platformIdMap.get(origin);
-        require(platform!=null&&platform.rail!=null&&platform.rail.getTransportMode()==TransportMode.BOAT,"Missing native ferry platform");
+        require(platform!=null&&platform.rail!=null&&platform.rail.getTransportMode()==mode,"Missing native "+mode+" platform");
         // Match production's physical component definition without calling its
         // stateful admission/claim method. This graph is built once per wait.
         var sections=new ArrayList<SingleTrackDispatch.Section>();
@@ -73,7 +85,7 @@ final class NativeTimetableObservation {
                         &&depot.savedRails.size()==1,"Ferry depot no longer has one finite automatic siding");
                 var siding=depot.savedRails.iterator().next();
                 require(siding.rail!=null&&sidingRails.get(id).equals(siding.rail.getHexId())&&simulator.sidingIdMap.get(siding.getId())==siding
-                        &&siding.getTransportMode()==TransportMode.BOAT&&!siding.getIsManual()&&siding.getMaxVehicles()==1
+                        &&siding.getTransportMode()==mode&&!siding.getIsManual()&&siding.getMaxVehicles()==1
                         &&!siding.getVehicleCars().isEmpty(),"Native ferry siding is not finite and eligible");
                 var vehicles=new ArrayList<Vehicle>();siding.iterateVehicles(v->{require(vehicles.size()<2,"Native ferry fleet exceeds its one-vehicle bound");vehicles.add(v);});
                 require(vehicles.size()==1,"Native ferry disappeared from its original siding");var vehicle=vehicles.getFirst();
@@ -120,8 +132,26 @@ final class NativeTimetableObservation {
                 facts.put("entry_fleet",List.copyOf(fleet));entry=Map.copyOf(facts);
             }else require(frozen.equals(normalized),"Frozen native sidings, schedules, routes or fleet changed during boarding wait");
             String riding=requestedVehicle!=0&&simulator.isRiding(player.getUUID(),requestedVehicle)?Long.toString(requestedVehicle):"";
-            return new Reading(level.getGameTime(),now,System.nanoTime(),bound,entry,List.copyOf(rows),List.copyOf(fleet),riding);
+            return new Reading(level.getGameTime(),now,System.nanoTime(),bound,entry,List.copyOf(rows),List.copyOf(fleet),
+                    mode==TransportMode.TRAIN?clientVisibility(player,simulator,fleet):Map.of(),riding);
         }catch(ReflectiveOperationException failure){throw new IllegalStateException("Pinned native timetable cannot be read",failure);}
+    }
+    private static Map<String,Object> clientVisibility(ServerPlayer player,org.mtr.core.simulation.Simulator simulator,
+                                                       List<Map<String,Object>> fleet)throws ReflectiveOperationException{
+        var matching=simulator.clients.stream().filter(c->c.uuid.equals(player.getUUID())).limit(2).toList();
+        require(matching.size()<=1,"Duplicate native client registrations");
+        if(matching.isEmpty())return Map.of("registered",false);
+        Client client=matching.getFirst();var position=client.getPosition();
+        var existing=(LongSet)CLIENT_EXISTING.get(client);var kept=(LongSet)CLIENT_KEEP.get(client);
+        var updates=(Long2ObjectMap<?>)CLIENT_UPDATES.get(client);var visibility=new ArrayList<Map<String,Object>>();
+        for(var body:fleet){
+            long id=Long.parseLong((String)body.get("vehicle"));
+            visibility.add(Map.of("vehicle",Long.toString(id),"in_server_existing_view",existing.contains(id),
+                    "kept_this_native_frame",kept.contains(id),"pending_native_update",updates.containsKey(id)));
+        }
+        return Map.of("registered",true,"position",List.of(position.getX(),position.getY(),position.getZ()),
+                "update_radius",client.getUpdateRadius(),"component_vehicle_visibility",List.copyOf(visibility),
+                "scope","Native server client-registration/view state; delivery is compared with the independent client vehicle sample.");
     }
     private static void require(boolean valid,String message){if(!valid)throw new IllegalStateException(message);}
 }

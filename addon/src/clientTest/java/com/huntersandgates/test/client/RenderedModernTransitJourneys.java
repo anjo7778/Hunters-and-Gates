@@ -35,6 +35,8 @@ import org.mtr.render.RenderVehicleHelper;
 public final class RenderedModernTransitJourneys {
     private static final org.slf4j.Logger LOG=com.mojang.logging.LogUtils.getLogger();
     private static final int MAX_REQUESTS=1024,CHECKPOINT_METRES=256,MAX_CHECKPOINTS=32;
+    private static final int MAX_MOVEMENT_OBSERVATIONS=32;
+    private static final long MOVEMENT_OBSERVATION_NANOS=10_000_000_000L;
     private static final Set<Mode> RAIL=EnumSet.of(Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,Mode.INTERNATIONAL_RAIL);
     private final RenderedModernRoadJourneys.Harness h;
     private final RenderedModernRoadJourneys ui;
@@ -78,6 +80,8 @@ public final class RenderedModernTransitJourneys {
         final long originPlatform,destinationPlatform,nativeRoute;
         final Set<Integer> countries=new LinkedHashSet<>();
         final List<Map<String,Object>> samples=new ArrayList<>();
+        final ArrayDeque<Map<String,Object>> movementObservations=new ArrayDeque<>();
+        long movementObservedAt,movementObservationCount;
         volatile long vehicle;
         volatile String nativeModel="";
         volatile Map<String,Object> door=Map.of();
@@ -98,6 +102,12 @@ public final class RenderedModernTransitJourneys {
         Map<String,Object> nativeWait=Map.of();
         long nativeRequestedAt,nativeFirstObservedAt;
         String boardingStep;
+        NativeTimetableObservation railObserver;
+        CompletableFuture<NativeTimetableObservation.Reading> railPending;
+        Map<String,Object> railEntry=Map.of();
+        final ArrayDeque<Map<String,Object>> railHistory=new ArrayDeque<>();
+        long railRequestedAt;
+        int railSamples;
         Leg(Route route,RailInfrastructurePlan.Stop origin,RailInfrastructurePlan.Stop destination,long from,long to){
             this.route=route;this.origin=origin;this.destination=destination;originPlatform=from;destinationPlatform=to;
             nativeRoute=MtrNativeAdapter.stableId("route/"+route.roadEdges().stream().filter(id->id.startsWith("mtr/")).findFirst().orElseThrow());
@@ -281,6 +291,8 @@ public final class RenderedModernTransitJourneys {
     /** Inspect immutable native resources to aim ordinary walking. This never
      * calls startRiding or constructs replacement boarding geometry. */
     private boolean walkIntoVehicle(Ride ride,Leg leg){
+        if(ride.filter.equals("RAIL")||ride.filter.equals("METRO"))observeRailBoarding(ride,leg);
+        require(mc.player==null||mc.player.isAlive(),"The disposable native passenger died during boarding");
         boolean bounded=ride.filter.equals("FERRY");
         if(bounded&&!nativeWait(ride,leg))return false;
         if(leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)){
@@ -363,6 +375,45 @@ public final class RenderedModernTransitJourneys {
         mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(delta.y>.45&&delta.horizontalDistanceSqr()<2.25);
         return false;
     }
+    /** Diagnostic only: keeps the existing rail watchdog and every original
+     * fare/door/boarding assertion. No clock, timetable, admission or vehicle
+     * operation is invoked by this bounded server-thread observation. */
+    private void observeRailBoarding(Ride ride,Leg leg){
+        if(leg.railPending!=null&&leg.railPending.isDone()){
+            var sample=new LinkedHashMap<String,Object>();
+            sample.put("sample",++leg.railSamples);
+            try{
+                var reading=leg.railPending.join();
+                if(leg.railEntry.isEmpty())leg.railEntry=reading.entry();
+                sample.put("server_tick",reading.serverTick());sample.put("native_millis",reading.nativeMillis());
+                sample.put("fleet",reading.fleet());sample.put("native_client",reading.clientVisibility());
+            }catch(java.util.concurrent.CompletionException failure){
+                var cause=failure.getCause();sample.put("observation_error",String.valueOf(cause).substring(0,Math.min(1024,String.valueOf(cause).length())));
+            }finally{leg.railPending=null;}
+            sample.put("client_tick",mc.level==null?-1:mc.level.getGameTime());
+            sample.put("client_player",mc.player==null?List.of():point(mc.player.position()));
+            sample.put("client_visible_vehicles",MinecraftClientData.getInstance().vehicles.size());
+            sample.put("client_vehicle_ids",MinecraftClientData.getInstance().vehicles.stream().limit(64).map(v->Long.toString(v.getId())).toList());
+            Map<String,Object> safe=Map.copyOf(sample);String serialized;
+            try{serialized=new com.google.gson.Gson().toJson(safe);}
+            catch(RuntimeException invalid){safe=Map.of("sample",leg.railSamples,"observation_error","Native rail diagnostic contains non-finite data","error_class",invalid.getClass().getName());serialized=new com.google.gson.Gson().toJson(safe);}
+            if(leg.railHistory.size()==8)leg.railHistory.removeFirst();leg.railHistory.addLast(safe);
+            var receipt=Map.<String,Object>of("policy","read_only_native_rail_boarding_v1","watchdog_unchanged",true,
+                    "native_transport_mode","TRAIN","computed_timetable_deadline_is_diagnostic_only",true,
+                    "maximum_samples",25,"history_limit",8,"entry",leg.railEntry,"history",List.copyOf(leg.railHistory));
+            h.nativeJourneyEvidence(ride.name+"_leg"+(ride.legs.indexOf(leg)+1)+"_boarding",receipt);
+            LOG.info("Native rail boarding diagnostic {} {}",ride.name,serialized);
+        }
+        long now=System.nanoTime();
+        if(leg.railSamples>=25||leg.railPending!=null||mc.player==null||mc.getSingleplayerServer()==null
+                ||leg.railRequestedAt!=0&&now-leg.railRequestedAt<10_000_000_000L)return;
+        var server=mc.getSingleplayerServer();var playerId=mc.player.getUUID();leg.railRequestedAt=now;
+        leg.railPending=server.submit(()->{
+            var player=server.getPlayerList().getPlayer(playerId);require(player!=null,"Native rail observer left the server");
+            if(leg.railObserver==null)leg.railObserver=new NativeTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute,org.mtr.core.data.TransportMode.TRAIN);
+            return leg.railObserver.read(player,leg.vehicle);
+        });
+    }
     private boolean nativeWait(Ride ride,Leg leg){
         if(leg.nativePending!=null&&leg.nativePending.isDone()){
             var reading=leg.nativePending.join();leg.nativePending=null;
@@ -404,6 +455,15 @@ public final class RenderedModernTransitJourneys {
     private boolean nativeScene(Leg leg){return mc.player!=null&&mc.level!=null&&mc.screen==null&&leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)
             &&MinecraftClientData.getInstance().vehicles.stream().anyMatch(v->v.getId()==leg.vehicle);}
     private boolean observe(ServerPlayer p,Ride ride,int index,double checkpoint){
+        if(!ride.filter.equals("FERRY")||ride.legs.get(index).arrived)return observePassenger(p,ride,index,checkpoint);
+        try{
+            observeMovement(p,ride,index,false);
+            boolean done=observePassenger(p,ride,index,checkpoint);
+            if(ride.legs.get(index).arrived)observeMovement(p,ride,index,true);
+            return done;
+        }catch(RuntimeException failure){observeMovement(p,ride,index,true);throw failure;}
+    }
+    private boolean observePassenger(ServerPlayer p,Ride ride,int index,double checkpoint){
         Leg leg=ride.legs.get(index);if(leg.arrived)return true;
         Trip trip=TransportService.trip(p.server,ride.ticket);require(trip!=null,"A native passenger ticket disappeared");long now=p.serverLevel().getGameTime();
         if(trip.status()==Status.ARRIVED||trip.leg()>index){
@@ -432,6 +492,116 @@ public final class RenderedModernTransitJourneys {
         leg.previous=p.position();leg.lastTick=now;
         if(leg.samples.size()<256&&(leg.samples.isEmpty()||now-((Number)leg.samples.getLast().get("tick")).longValue()>=40))sample(p,leg);
         return leg.travelled>=checkpoint;
+    }
+
+    /** Last completed, bounded server observations survive the watchdog report.
+     * This never asks the native engine to move, board, open doors or exit, and
+     * does not read client-owned state from the server thread. */
+    private void observeMovement(ServerPlayer p,Ride ride,int index,boolean force){
+        try{observeMovementState(p,ride,index,force);}
+        catch(RuntimeException failure){LOG.warn("Native passenger diagnostic unavailable: {}",failure.getClass().getName());}
+    }
+    private void observeMovementState(ServerPlayer p,Ride ride,int index,boolean force){
+        Leg leg=ride.legs.get(index);long now=System.nanoTime();
+        if(!force&&leg.movementObservedAt!=0&&now-leg.movementObservedAt<MOVEMENT_OBSERVATION_NANOS)return;
+        leg.movementObservedAt=now;
+        Map<String,Object> facts=new LinkedHashMap<>();
+        facts.put("observation",++leg.movementObservationCount);facts.put("recorded_at",java.time.Instant.now().toString());
+        facts.put("journey",ride.name);facts.put("leg",index+1);facts.put("native_vehicle",Long.toString(leg.vehicle));
+        facts.put("ticket",ride.ticket.toString());facts.put("server_tick",p.serverLevel().getGameTime());
+        facts.put("server_position",point(p.position()));facts.put("player_alive",p.isAlive());facts.put("player_health",p.getHealth());
+        facts.put("travelled_metres",leg.travelled);facts.put("previous_tick",leg.lastTick);
+        facts.put("previous_position",leg.previous==null?List.of():point(leg.previous));facts.put("arrived_observed",leg.arrived);
+        try{
+            var level=p.serverLevel();var trip=TransportService.trip(p.server,ride.ticket);
+            facts.put("ticket_present",trip!=null);facts.put("transport_cycle",TransportService.clock(p.server));
+            if(trip!=null){
+                facts.put("ticket_status",trip.status().name());facts.put("ticket_leg",trip.leg());facts.put("ticket_route",trip.currentRoute());
+                facts.put("ticket_materialized",trip.materialized());facts.put("ticket_vehicle",trip.vehicle()==null?"":trip.vehicle().toString());
+                facts.put("ticket_departure_cycle",trip.departureCycle());facts.put("ticket_last_cycle",trip.lastCycle());facts.put("ticket_completed_cycle",trip.completedCycle());
+            }
+            var plan=RailInfrastructureServer.planFor(level).orElse(null);var simulator=MtrNativeAdapter.simulator(level).orElse(null);
+            facts.put("native_plan_present",plan!=null);facts.put("native_simulator_present",simulator!=null);
+            facts.put("native_admission_ready",RailInfrastructureServer.nativeReady(level));
+            if(plan!=null&&simulator!=null){
+                facts.put("native_millis",simulator.getCurrentMillis());facts.put("native_riding",simulator.isRiding(p.getUUID(),leg.vehicle));
+                var fleet=MtrJourneyServer.fleet(simulator,plan);var vehicle=fleet.get(leg.vehicle);
+                facts.put("native_vehicle_present",vehicle!=null);facts.put("native_fleet_size",fleet.size());facts.put("fleet_snapshot_limit",32);
+                facts.put("native_fleet",fleet.values().stream().sorted(Comparator.comparingLong(org.mtr.core.data.Vehicle::getId)).limit(32)
+                        .map(v->nativeVehicleObservation(v,false)).toList());
+                var platform=simulator.platformIdMap.get(leg.destinationPlatform);
+                facts.put("destination_platform",Long.toString(leg.destinationPlatform));facts.put("destination_platform_present",platform!=null);
+                facts.put("destination_platform_matches_stop",platform!=null&&platform.containsPos(leg.destination.inside())&&platform.containsPos(leg.destination.entrance()));
+                if(vehicle!=null){
+                    facts.put("selected_native_state",nativeVehicleObservation(vehicle,true));
+                    var head=vehicle.getHeadPositionAndTiltAngle().position();
+                    facts.put("passenger_head_distance_squared",p.position().distanceToSqr(new Vec3(head.x(),head.y(),head.z())));
+                    facts.put("allowed_distance",Math.max(48,vehicle.vehicleExtraData.getTotalVehicleLength()+32));
+                    var riders=new ArrayList<Map<String,Object>>();
+                    vehicle.vehicleExtraData.iterateRidingEntities(r->{if(r.uuid.equals(p.getUUID())&&riders.size()<8)
+                        riders.add(Map.of("on_vehicle",r.isOnVehicle(),"car",r.getRidingCar(),"relative_position",List.of(r.getX(),r.getY(),r.getZ())));});
+                    facts.put("native_passenger_records",List.copyOf(riders));
+                }
+            }
+            var destination=leg.destination.boarding();var target=Vec3.atBottomCenterOf(destination);
+            boolean loaded=level.hasChunkAt(destination),ready=InfrastructureServer.isReady(level,leg.destination.id());
+            var exitBox=new AABB(target.add(-.3,0,-.3),target.add(.3,1.8,.3));
+            Map<String,Object> exit=new LinkedHashMap<>();exit.put("position",point(target));exit.put("chunk_loaded",loaded);
+            exit.put("arrival_facility_ready",ready);exit.put("exit_facility_ready",InfrastructureServer.isReady(level,leg.destination.facility().id()));
+            exit.put("arrival_player_distance_squared",p.distanceToSqr(Vec3.atCenterOf(destination)));
+            // Use the production collision query only when its small block
+            // neighbourhood is already loaded; observation never requests it.
+            if(loaded){
+                boolean queryLoaded=level.hasChunksAt(destination.offset(-1,0,-1),destination.offset(1,2,1));
+                exit.put("collision_query_chunks_loaded",queryLoaded);
+                if(queryLoaded)exit.put("native_exit_no_collision",level.noCollision(exitBox));
+                exit.put("below",level.getBlockState(destination.below()).toString());exit.put("feet",level.getBlockState(destination).toString());
+                exit.put("head",level.getBlockState(destination.above()).toString());
+                var nearby=level.getEntities((net.minecraft.world.entity.Entity)null,exitBox.inflate(1));
+                exit.put("nearby_entity_count",nearby.size());exit.put("nearby_entity_limit",8);
+                exit.put("nearby_entities",nearby.stream().sorted(Comparator.comparing(e->e.getUUID().toString())).limit(8).map(e->Map.of(
+                        "id",e.getUUID().toString(),"type",net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString(),
+                        "position",point(e.position()),"alive",e.isAlive(),"bounds_intersect_exit",e.getBoundingBox().intersects(exitBox))).toList());
+            }
+            facts.put("destination_exit",Map.copyOf(exit));
+        }catch(RuntimeException failure){
+            // A diagnostic read cannot replace an original journey assertion.
+            facts.put("observation_error",failure.getClass().getName());
+        }
+        Map<String,Object> observation=Map.copyOf(facts);String encoded;
+        try{encoded=new com.google.gson.Gson().toJson(observation);}
+        catch(RuntimeException invalidValue){
+            // A non-finite native coordinate/speed must not poison the shared
+            // watchdog JSON or replace the original movement failure.
+            observation=Map.of("recorded_at",facts.get("recorded_at"),"observation",leg.movementObservationCount,
+                    "native_vehicle",Long.toString(leg.vehicle),"ticket",ride.ticket.toString(),"server_tick",p.serverLevel().getGameTime(),
+                    "observation_error","Native observation cannot be encoded: "+invalidValue.getClass().getName());
+            encoded=new com.google.gson.Gson().toJson(observation);
+        }
+        leg.movementObservations.addLast(observation);
+        if(leg.movementObservations.size()>MAX_MOVEMENT_OBSERVATIONS)leg.movementObservations.removeFirst();
+        h.nativeJourneyEvidence(ride.name+"_leg"+(index+1),Map.of("schema",1,"kind","native_passenger_movement_observation_v1",
+                "scope","Actual server ticket, original native fleet, passenger and loaded destination only; no native state mutations or chunk requests",
+                "interval_millis",MOVEMENT_OBSERVATION_NANOS/1_000_000,"retained_limit",MAX_MOVEMENT_OBSERVATIONS,
+                "observations_total",leg.movementObservationCount,"observations",List.copyOf(leg.movementObservations)));
+        LOG.info("HG_NATIVE_PASSENGER_MOVEMENT {}",encoded);
+    }
+    private static Map<String,Object> nativeVehicleObservation(org.mtr.core.data.Vehicle vehicle,boolean detailed){
+        var extra=vehicle.vehicleExtraData;var head=vehicle.getHeadPositionAndTiltAngle().position();
+        Map<String,Object> facts=new LinkedHashMap<>();facts.put("vehicle",Long.toString(vehicle.getId()));facts.put("siding",Long.toString(extra.getSidingId()));
+        facts.put("head",List.of(head.x(),head.y(),head.z()));facts.put("moving",vehicle.isMoving());facts.put("on_route",vehicle.getIsOnRoute());
+        facts.put("current_platform",Long.toString(extra.getThisPlatformId()));facts.put("next_platform",Long.toString(extra.getNextPlatformId()));
+        facts.put("current_route",Long.toString(extra.getThisRouteId()));facts.put("next_route",Long.toString(extra.getNextRouteId()));facts.put("door_multiplier",extra.getDoorMultiplier());
+        if(detailed){
+            facts.put("speed_target",extra.getSpeedTarget());facts.put("stopping_point",extra.getStoppingPoint());facts.put("stop_index",extra.getStopIndex());
+            facts.put("departure_index",vehicle.getDepartureIndex());facts.put("manual",extra.getIsCurrentlyManual());facts.put("reversed",vehicle.getReversed());
+            facts.put("path_sections",extra.immutablePath.size());
+            var serialized=org.mtr.core.tool.Utilities.getJsonObjectFromData(vehicle);Map<String,Object> state=new LinkedHashMap<>();
+            for(String key:List.of("speed","railProgress","elapsedDwellTime","nextStoppingIndexAto","nextStoppingIndexManual","sidingDepartureTime"))
+                if(serialized.has(key)){if(key.equals("speed")||key.equals("railProgress"))state.put(key,serialized.get(key).getAsDouble());else state.put(key,serialized.get(key).getAsLong());}
+            facts.put("native_serialized_state",Map.copyOf(state));
+        }
+        return Map.copyOf(facts);
     }
     private void sample(ServerPlayer p,Leg leg){
         leg.countries.add(CountryServer.data(p.server).state().countryAt(p.getX(),p.getZ()));

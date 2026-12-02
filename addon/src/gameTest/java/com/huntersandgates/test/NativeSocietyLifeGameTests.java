@@ -110,6 +110,47 @@ public final class NativeSocietyLifeGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 80)
+    public static void academyPausesRealTuitionUntilFieldEvidence(GameTestHelper helper) throws Exception {
+        try (Fixture f = new Fixture(helper)) {
+            var teacher = f.hunter("Field academy instructor", 100, 10);
+            var pupil = f.hunter("Field academy pupil", 1, 10_000);
+            helper.assertTrue(LifeService.changeCareer(f.server, teacher.hunterId, LifeState.Career.INSTRUCTOR)
+                            && LifeService.requestMentor(f.server, pupil.hunterId, teacher.hunterId),
+                    "Native instructor and compatible student are registered");
+            var lesson = LifeService.class.getDeclaredMethod("lesson", MinecraftServer.class,
+                    HunterSocietySavedData.class, LifeState.class, SocietyHunterProfile.class, long.class);
+            lesson.setAccessible(true);
+            long gold = pupil.marketGold + teacher.marketGold;
+            // Controlled distinct day inputs and recovered fatigue exercise the real lesson transaction.
+            // This fixture does not advance the server's world clock or claim actual completed raids.
+            for (int n = 1; n <= 19; n++) {
+                pupil.combatFatigue = 0; teacher.combatFatigue = 0;
+                helper.assertTrue((Boolean) lesson.invoke(null, f.server, f.data, f.life, pupil, f.cycle + n),
+                        "A real paid native lesson advances the study requirement");
+            }
+            var biography = f.life.person(pupil.hunterId);
+            helper.assertTrue(biography.lessons() == 19
+                            && biography.credential().tier() == com.huntersandgates.society.life.AcademyQualifications.Tier.FOUNDATIONS
+                            && pupil.marketGold + teacher.marketGold == gold,
+                    "Nineteen native sessions conserve tuition and award only earned Foundations");
+            pupil.combatFatigue = 0; teacher.combatFatigue = 0;
+            var beforePupil = pupil.save(); var beforeTeacher = teacher.save();
+            helper.assertTrue(!(Boolean) lesson.invoke(null, f.server, f.data, f.life, pupil, f.cycle + 20)
+                            && beforePupil.equals(pupil.save()) && beforeTeacher.equals(teacher.save())
+                            && biography.lessons() == 19,
+                    "Insufficient field evidence prevents payment, XP, fatigue and another lesson");
+            // Seed valid historical native counters as fixture inputs, not fabricated live outcomes.
+            pupil.raids = 5; pupil.wins = 2; pupil.losses = 3;
+            helper.assertTrue((Boolean) lesson.invoke(null, f.server, f.data, f.life, pupil, f.cycle + 21)
+                            && biography.lessons() == 20
+                            && biography.credential().tier() == com.huntersandgates.society.life.AcademyQualifications.Tier.FIELD_READY
+                            && pupil.marketGold + teacher.marketGold == gold,
+                    "The next actual paid assessment resumes once native field evidence qualifies");
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
     public static void academyPaysNativeInstructorAndAwardsOnlyOneEarnedSession(GameTestHelper helper) throws Exception {
         try (Fixture f = new Fixture(helper)) {

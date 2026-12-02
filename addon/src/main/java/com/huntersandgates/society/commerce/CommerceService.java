@@ -983,17 +983,14 @@ public final class CommerceService {
         };
     }
 
-    private static NpcCraftRules.Quote npcCraftQuote(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+    private static NpcMaterialAllocation.Quote npcCraftQuote(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                                                    SocietyHunterProfile customer,SocietyHunterProfile smith,ItemStack output,
-                                                   ItemStack metal,ItemStack wood,NpcCraftRules.Quality requested,NpcCraftRules.Recipe recipe){
+                                                   ItemStack metal,NpcMaterialAllocation.Plan plan,NpcCraftRules.Quality requested,NpcCraftRules.Recipe recipe){
         boolean master=masterworkQualified(server,smith)&&output.getItem().isValidRepairItem(output,metal);
         boolean learned=master&&state.designs.unlocked(npcSwordDesign(smith.hunterId,recipe));
         int days=CommerceRules.workDays(smith.professionalReputation,output.getRarity().ordinal());
         long value=nativeValue(output,data);
-        if(requested==null)return NpcCraftRules.preferred(master,learned,output.getMaxDamage(),metal.getCount(),wood.getCount(),
-                state.lots.size(),CommerceState.MAX_LOTS,days,value,customer.marketGold);
-        return NpcCraftRules.quote(requested,master,learned,output.getMaxDamage(),metal.getCount(),wood.getCount(),
-                state.lots.size(),CommerceState.MAX_LOTS,days,value,customer.marketGold);
+        return NpcMaterialAllocation.quote(requested,master,learned,output.getMaxDamage(),plan,days,value,customer.marketGold);
     }
 
     /** Apply the exact shared masterwork component policy, not a higher rarity or invented equipment ID. */
@@ -1017,8 +1014,9 @@ public final class CommerceService {
         int country=RegionalFreightService.residence(server,owner);
         if(!workshopStock(trigger,owner,country)||hasRepairOrder(state,owner))return false;
         var recipes=NpcCraftRules.Recipe.values();var qualities=NpcCraftRules.Quality.values();
-        Lot[][] metals=new Lot[recipes.length][qualities.length];
-        int[][] counts=new int[recipes.length][qualities.length];
+        var metals=new ArrayList<List<NpcMaterialAllocation.Stock>>();
+        int[] counts=new int[recipes.length];
+        for(var ignored:recipes)metals.add(new ArrayList<>());
         Lot sticks=null;int stickCount=0;
         for(var lot:state.lots.values()){
             if(!workshopStock(lot,owner,country))continue;
@@ -1026,15 +1024,13 @@ public final class CommerceService {
             if(!craftSupply(stack))continue;
             int count=stack.getCount();
             if(stack.is(net.minecraft.world.item.Items.STICK)){
-                if(sticks==null||count<stickCount){sticks=lot;stickCount=count;}
+                if(sticks==null||count<stickCount||count==stickCount&&lot.id.compareTo(sticks.id)<0){sticks=lot;stickCount=count;}
                 continue;
             }
             String id=BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
-            for(var recipe:recipes)if(recipe.material.equals(id))for(var quality:qualities){
-                int r=recipe.ordinal(),q=quality.ordinal();
-                if(count>=quality.ironUnits()&&(metals[r][q]==null||count<counts[r][q])){
-                    metals[r][q]=lot;counts[r][q]=count;
-                }
+            for(var recipe:recipes)if(recipe.material.equals(id)){
+                int r=recipe.ordinal();
+                metals.get(r).add(new NpcMaterialAllocation.Stock(lot.id,count));counts[r]+=count;
             }
         }
         // One bounded provider sample shared by all reviewed recipes.
@@ -1051,31 +1047,31 @@ public final class CommerceService {
         if(providers.isEmpty())return false;
         // Prefer a higher material tier among complete affordable stock, then quality and price.
         if(sticks!=null)for(int r=recipes.length-1;r>=0;r--){
-            var recipe=recipes[r];var metal=metals[r][0];
-            if(metal==null||!wantsCraftedWeapon(server,state,customer,recipe)||!roleCompatible(customer,recipeSword(recipe)))continue;
-            var sample=decode(metal.stack,server);var wood=decode(sticks.stack,server);
+            var recipe=recipes[r];
+            if(counts[r]<NpcCraftRules.IRON_UNITS||!wantsCraftedWeapon(server,state,customer,recipe)
+                    ||!roleCompatible(customer,recipeSword(recipe)))continue;
+            var wood=decode(sticks.stack,server);
+            // All stock entries have the exact reviewed material and default native components.
+            var sample=decode(state.lots.get(metals.get(r).getFirst().id()).stack,server).copyWithCount(NpcCraftRules.IRON_UNITS);
             var expected=assembleNpcSword(server,sample,wood,recipe);
             if(expected.isEmpty())continue;
-            NpcCraftRules.Quote best=null;SocietyHunterProfile smith=null;Lot bestMetal=null;
-            long value=nativeValue(expected,data);
+            var plans=new NpcMaterialAllocation.Plan[qualities.length];
+            for(var quality:qualities)
+                plans[quality.ordinal()]=NpcMaterialAllocation.select(metals.get(r),stickCount,state.lots.size(),CommerceState.MAX_LOTS,quality);
+            NpcMaterialAllocation.Quote best=null;SocietyHunterProfile smith=null;
             for(var p:providers){
-                boolean master=masterworkQualified(server,p)&&expected.getItem().isValidRepairItem(expected,sample);
-                boolean learned=master&&state.designs.unlocked(npcSwordDesign(p.hunterId,recipe));
-                int days=CommerceRules.workDays(p.professionalReputation,expected.getRarity().ordinal());
                 for(int q=qualities.length-1;q>=0;q--){
-                    if(metals[r][q]==null)continue;
-                    var quote=NpcCraftRules.quote(qualities[q],master,learned,expected.getMaxDamage(),
-                            counts[r][q],stickCount,state.lots.size(),CommerceState.MAX_LOTS,days,value,customer.marketGold);
+                    var quote=npcCraftQuote(server,data,state,customer,p,expected,sample,plans[q],qualities[q],recipe);
                     if(quote==null)continue;
                     if(best==null||quote.quality().ordinal()>best.quality().ordinal()
                             ||quote.quality()==best.quality()&&quote.fee()<best.fee()){
-                        best=quote;smith=p;bestMetal=metals[r][q];
+                        best=quote;smith=p;
                     }
                     break;
                 }
             }
             if(best!=null)return commissionNpcCraft(server,data,state,customer.hunterId,smith.hunterId,
-                    bestMetal.id,sticks.id,cycle,best.quality(),recipe).ok();
+                    best.plan().primary().stream().map(NpcMaterialAllocation.Take::id).toList(),sticks.id,cycle,best.quality(),recipe).ok();
         }
         // With partial owned stock, buy only a missing ordinary ingredient for an eligible recipe.
         // Prefer an already-owned sufficient primary material; sticks alone use the iron baseline,
@@ -1083,18 +1079,18 @@ public final class CommerceService {
         NpcCraftRules.Recipe target=null;
         if(sticks==null){
             for(int r=recipes.length-1;r>=0;r--)
-                if(metals[r][0]!=null&&wantsCraftedWeapon(server,state,customer,recipes[r])
+                if(counts[r]>=NpcCraftRules.IRON_UNITS&&wantsCraftedWeapon(server,state,customer,recipes[r])
                         &&roleCompatible(customer,recipeSword(recipes[r]))){target=recipes[r];break;}
         }else{
             for(var recipe:List.of(NpcCraftRules.Recipe.IRON_SWORD,NpcCraftRules.Recipe.DIAMOND,NpcCraftRules.Recipe.STONE))
-                if(metals[recipe.ordinal()][0]==null&&wantsCraftedWeapon(server,state,customer,recipe)
+                if(counts[recipe.ordinal()]<NpcCraftRules.IRON_UNITS&&wantsCraftedWeapon(server,state,customer,recipe)
                         &&roleCompatible(customer,recipeSword(recipe))){target=recipe;break;}
         }
         if(target==null)return false;
         var expected=assembleNpcSword(server,recipeMaterial(target,2),new ItemStack(net.minecraft.world.item.Items.STICK),target);
         if(expected.isEmpty())return false;
         String missing=sticks==null?NpcCraftRules.STICK:target.material;
-        int units=sticks==null?NpcCraftRules.STICK_UNITS:NpcCraftRules.IRON_UNITS;
+        int units=sticks==null?NpcCraftRules.STICK_UNITS:NpcCraftRules.IRON_UNITS-counts[target.ordinal()];
         long fee=Long.MAX_VALUE;
         for(var p:providers)fee=Math.min(fee,CommerceRules.workFee(nativeValue(expected,data),
                 CommerceRules.workDays(p.professionalReputation,expected.getRarity().ordinal())));
@@ -1132,33 +1128,58 @@ public final class CommerceService {
     public static Result commissionNpcCraft(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                                             UUID customerId,UUID providerId,UUID ironId,UUID stickId,long cycle,
                                             NpcCraftRules.Quality quality,NpcCraftRules.Recipe recipe){
+        if(ironId==null)return fail("NPC workshop is unavailable.");
+        return commissionNpcCraft(server,data,state,customerId,providerId,List.of(ironId),stickId,cycle,quality,recipe);
+    }
+
+    public static Result commissionNpcCraft(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                            UUID customerId,UUID providerId,List<UUID> materialIds,UUID stickId,long cycle,
+                                            NpcCraftRules.Quality quality,NpcCraftRules.Recipe recipe){
         thread(server);var services=SocietyServices.state(server);
         if(services==null||services.commerce()!=state||data!=HunterSocietySavedData.get(server.overworld())
                 ||!state.autonomousWorkshops()||cycle<0||customerId==null||providerId==null||customerId.equals(providerId)
-                ||ironId==null||stickId==null||ironId.equals(stickId)||quality==null||recipe==null)return fail("NPC workshop is unavailable.");
+                ||materialIds==null||materialIds.isEmpty()||materialIds.size()>NpcMaterialAllocation.MAX_RESERVED_LOTS
+                ||stickId==null||quality==null||recipe==null)return fail("NPC workshop is unavailable.");
         var customer=data.getHunterProfile(customerId);var provider=data.getHunterProfile(providerId);
         var owner=Owner.hunter(customerId);int country=RegionalFreightService.residence(server,owner);
         if(!repairCustomer(server,data,customer)||!workshopActor(server,data,provider)||!"BLACKSMITH".equals(profession(server,provider))
                 ||country<0||RegionalFreightService.residence(server,Owner.hunter(providerId))!=country
                 ||hasRepairOrder(state,owner)||state.orders.size()>=CommerceState.MAX_ORDERS||activeOrders(state,providerId)>=3
                 ||!wantsCraftedWeapon(server,state,customer,recipe))return fail("A local customer or blacksmith does not qualify.");
-        var iron=state.lots.get(ironId);var sticks=state.lots.get(stickId);
-        if(!workshopStock(iron,owner,country)||!workshopStock(sticks,owner,country))
-            return fail("Both exact ingredient lots must belong to the customer in this region.");
-        var metal=decode(iron.stack,server);var wood=decode(sticks.stack,server);
+        var sticks=state.lots.get(stickId);
+        if(!workshopStock(sticks,owner,country))return fail("The stick lot must belong to the local customer.");
+        var wood=decode(sticks.stack,server);
+        if(!craftSupply(wood)||!wood.is(net.minecraft.world.item.Items.STICK))return fail("Ordinary stick stock is required.");
+        var stocks=new ArrayList<NpcMaterialAllocation.Stock>();var seen=new java.util.HashSet<UUID>();ItemStack sample=ItemStack.EMPTY;
+        for(UUID id:materialIds){
+            if(id==null||id.equals(stickId)||!seen.add(id))return fail("Duplicate or invalid material lot.");
+            var lot=state.lots.get(id);
+            if(!workshopStock(lot,owner,country))return fail("Every material lot must belong to the local customer.");
+            var stack=decode(lot.stack,server);
+            if(!craftSupply(stack)||!recipe.material.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString()))
+                return fail("The exact ordinary recipe material is required.");
+            stocks.add(new NpcMaterialAllocation.Stock(id,stack.getCount()));sample=stack;
+        }
+        var plan=NpcMaterialAllocation.select(stocks,wood.getCount(),state.lots.size(),CommerceState.MAX_LOTS,quality);
+        if(plan==null)return fail("Insufficient compatible stock or warehouse capacity.");
+        // These are transient recipe-grid copies, not additional owned material.
+        var metal=sample.copyWithCount(NpcCraftRules.IRON_UNITS);
         var output=assembleNpcSword(server,metal,wood,recipe);
         if(output.isEmpty()||!roleCompatible(customer,output))return fail("The selected supported native sword recipe is unavailable.");
-        var quote=npcCraftQuote(server,data,state,customer,provider,output,metal,wood,quality,recipe);
-        if(quote==null)return fail("The requested quality lacks earned skill, a learned design, materials, capacity or native budget.");
+        var quote=npcCraftQuote(server,data,state,customer,provider,output,metal,plan,quality,recipe);
+        if(quote==null)return fail("The requested quality lacks earned skill, a learned design or native budget.");
         long fee=quote.fee();
         var order=new Order(UUID.randomUUID(),owner,providerId,trim("NPC "+quality.name().toLowerCase(Locale.ROOT)+" commission "+name(output),160),
                 List.of(),List.of(),fee,quote.days(),cycle);
         order.profession="BLACKSMITH";
-        order.npcCraft=new NpcCraft(ironId,stickId,country,metal.getCount(),wood.getCount(),quality,
-                quality==NpcCraftRules.Quality.ORDINARY?0:output.getMaxDamage(),recipe);
+        var first=plan.primary().getFirst();
+        order.npcCraft=new NpcCraft(first.id(),stickId,country,first.count(),wood.getCount(),quality,
+                quality==NpcCraftRules.Quality.ORDINARY?0:output.getMaxDamage(),recipe,plan.primary());
         if(!spend(server,data,owner,fee))return fail("Native crafting fee could not be reserved.");
-        iron.status=LotStatus.IN_WORKSHOP;sticks.status=LotStatus.IN_WORKSHOP;
-        iron.lastActionCycle=cycle;sticks.lastActionCycle=cycle;
+        for(var take:plan.primary()){
+            var lot=state.lots.get(take.id());lot.status=LotStatus.IN_WORKSHOP;lot.lastActionCycle=cycle;
+        }
+        sticks.status=LotStatus.IN_WORKSHOP;sticks.lastActionCycle=cycle;
         state.orders.put(order.id,order);state.changed();data.setDirty();
         return ok("NPC crafting funded with actual owned ingredient lots.",order.id);
     }
@@ -1174,8 +1195,14 @@ public final class CommerceService {
 
     private static void workNpcCraft(MinecraftServer server,HunterSocietySavedData data,CommerceState state,Order order,long cycle){
         var craft=order.npcCraft;if(craft==null)return;
-        var iron=state.lots.get(craft.iron());var sticks=state.lots.get(craft.sticks());
-        if(!reservedFor(iron,order,craft.country())||!reservedFor(sticks,order,craft.country()))return;
+        var sticks=state.lots.get(craft.sticks());
+        if(!reservedFor(sticks,order,craft.country()))return;
+        var primary=new ArrayList<Lot>();
+        for(var take:craft.primaryLots()){
+            var lot=state.lots.get(take.id());
+            if(!reservedFor(lot,order,craft.country()))return;
+            primary.add(lot);
+        }
         var customer=data.getHunterProfile(order.customer.id());var provider=data.getHunterProfile(order.specialist);
         int customerCountry=RegionalFreightService.residence(server,order.customer);
         int providerCountry=RegionalFreightService.residence(server,Owner.hunter(order.specialist));
@@ -1186,19 +1213,29 @@ public final class CommerceService {
         if(!cancel&&(customerCountry<0||providerCountry<0))return;
         if(cancel){
             payment(state,order.customer,order.fee,"Cancelled NPC crafting refund");
-            releaseRepairLot(server,iron,cycle);releaseRepairLot(server,sticks,cycle);
+            for(var lot:primary)releaseRepairLot(server,lot,cycle);
+            releaseRepairLot(server,sticks,cycle);
             order.npcCraft=null;order.lastWorkCycle=cycle;order.status=OrderStatus.CLAIMED;
             state.changed();return;
         }
         if(!repairCustomer(server,data,customer)||!workshopActor(server,data,provider))return;
-        ItemStack metal,wood;
-        try{metal=decode(iron.stack,server);wood=decode(sticks.stack,server);}
-        catch(RuntimeException unavailable){return;}
-        if(metal.getCount()!=craft.ironCount()||wood.getCount()!=craft.stickCount())return;
+        ItemStack wood;var stacks=new ArrayList<ItemStack>();
+        int freed=0;
+        try{
+            wood=decode(sticks.stack,server);
+            if(!craftSupply(wood)||!wood.is(net.minecraft.world.item.Items.STICK)||wood.getCount()!=craft.stickCount())return;
+            if(wood.getCount()==1)freed++;
+            for(int i=0;i<primary.size();i++){
+                var stack=decode(primary.get(i).stack,server);var take=craft.primaryLots().get(i);
+                if(!craftSupply(stack)||!craft.recipe().material.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString())
+                        ||stack.getCount()!=take.count())return;
+                stacks.add(stack);if(take.left()==0)freed++;
+            }
+        }catch(RuntimeException unavailable){return;}
+        if(state.lots.size()-freed>=CommerceState.MAX_LOTS)return;
+        var metal=stacks.getFirst().copyWithCount(NpcCraftRules.IRON_UNITS);
         var output=assembleNpcSword(server,metal,wood,craft.recipe());
-        if(output.isEmpty())return;
-        var plan=NpcCraftRules.plan(metal.getCount(),wood.getCount(),state.lots.size(),CommerceState.MAX_LOTS,craft.quality());
-        if(plan==null||craft.quality()==NpcCraftRules.Quality.SIGNATURE
+        if(output.isEmpty()||craft.quality()==NpcCraftRules.Quality.SIGNATURE
                 &&!state.designs.unlocked(npcSwordDesign(order.specialist,craft.recipe()))||!applyNpcCraftQuality(output,metal,craft))return;
         if(order.completedWork+1<order.requiredWork){
             order.completedWork++;order.lastWorkCycle=cycle;state.changed();
@@ -1209,11 +1246,16 @@ public final class CommerceService {
         if(state.lots.containsKey(productId))return;
         var product=new Lot(productId,order.customer,encode(output,server),name(output),cycle);
         product.stockCountry=craft.country();product.lastActionCycle=cycle;
-        var leftIron=plan.ironLeft()==0?new CompoundTag():encode(metal.copyWithCount(plan.ironLeft()),server);
-        var leftSticks=plan.sticksLeft()==0?new CompoundTag():encode(wood.copyWithCount(plan.sticksLeft()),server);
+        var leftovers=new ArrayList<CompoundTag>();
+        for(int i=0;i<primary.size();i++){
+            int left=craft.primaryLots().get(i).left();
+            leftovers.add(left==0?new CompoundTag():encode(stacks.get(i).copyWithCount(left),server));
+        }
+        var leftSticks=wood.getCount()==1?new CompoundTag():encode(wood.copyWithCount(wood.getCount()-1),server);
         // Precompute every stack and ensure output capacity before consuming any actual stock.
         payment(state,Owner.hunter(provider.hunterId),order.fee,"Completed NPC crafting labor");
-        finishCraftInput(server,state,iron,leftIron,cycle);finishCraftInput(server,state,sticks,leftSticks,cycle);
+        for(int i=0;i<primary.size();i++)finishCraftInput(server,state,primary.get(i),leftovers.get(i),cycle);
+        finishCraftInput(server,state,sticks,leftSticks,cycle);
         state.lots.put(product.id,product);
         order.completedWork=order.requiredWork;order.npcCraft=null;order.lastWorkCycle=cycle;order.status=OrderStatus.CLAIMED;
         var services=SocietyServices.state(server);if(services!=null)services.life().recordProfessionalWork(provider.hunterId,cycle);

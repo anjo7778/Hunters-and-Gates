@@ -472,3 +472,25 @@ assertions. These are code changes and test fixtures, not verified native result
   rejoin and Epic Fight/custom-body rendering acceptance remain pending.
   The preceding head had three queued/pending workflow runs; do not interpret
   these as passing results. No Phase 4, food, TaCZ or active pack change.
+
+## Sixteenth development batch: isolated optional TaCZ acceptance profile
+
+- Confirmed the exact selected publisher version and upstream source ABI for
+  the cancellable pre-hit event, logical side getter and projectile registry.
+  Adds explicit logical-server-side checking and a listener registration
+  diagnostic while retaining optional linkage and existing damage fallback.
+- Adds a GameTest-only TaCZ trial that accepts an independently verified local
+  1.21.1-1.2.0-hotfix JAR and SHA-256, validates the artifact, and uses a
+  separate disposable world. No auto-download, unverified lock entry, active
+  modpack change or production dependency. The trial cannot report success
+  merely because the requested candidate was absent.
+- Adds a native optional fixture that posts the actual external event ABI and
+  checks the actual external damage registry, attacker independence, ordinary
+  targets, server-only policy and conventional projectile attribution. The
+  fixture is not a real projectile-flight or armed-NPC test. See
+  [TACZ_COMPATIBILITY_TRIAL.md](TACZ_COMPATIBILITY_TRIAL.md) for the procedure.
+- The candidate binary and pinned development dependencies were unavailable
+  locally (github.com DNS failed), and the preceding head had three queued or
+  pending workflows. No actual native test or compiled build result is claimed.
+  Armed NPC behavior, physical patrols, full monster classification and the
+  real in-game impact acceptance remain open. Food and Phase 4 unchanged.

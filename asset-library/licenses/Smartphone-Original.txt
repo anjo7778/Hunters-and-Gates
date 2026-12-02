@@ -1,0 +1,3 @@
+Hunters & Gates — original smartphone resources
+
+First-party smartphone localization and cuboid model definitions were authored for the project. The model references vanilla Minecraft block textures by resource identifier; no vanilla or third-party texture files are redistributed here. No separate license grant is asserted. Exact paths and SHA-256 hashes are recorded in the asset manifest.

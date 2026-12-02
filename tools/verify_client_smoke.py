@@ -546,9 +546,12 @@ def verify_curios_artifacts(result):
                   "aegis_equipped_activation","aegis_token_rotated","aegis_stale_copy_denied",
                   "aegis_duplicate_mint_denied","aegis_unequipped_denied","aegis_world_cooldown_denied",
                   "aegis_frame_only_denied","aegis_core_consumed","aegis_discovery_fixture",
-                  "cloak_equipped_activation","cloak_slot_validation","cloak_hand_copy_denied","cloak_unequipped_denied"):
+                  "cloak_equipped_activation","cloak_slot_validation","cloak_hand_copy_denied","cloak_unequipped_denied", "mana_heart_equipped_activation", "mana_heart_slot_validation",
+                     "mana_heart_full_denied", "mana_heart_unequipped_denied", "mana_heart_hand_copy_denied"):
         if proof.get(field) is not True:
             raise ValueError("Curios artifact missing native behavior: "+field)
+    for key,value in (("mana_heart_charges_after",4),("mana_heart_cooldown_ticks",2400)):
+        if proof.get(key)!=value: raise ValueError("Mana Heart native charge/cooldown evidence mismatch: "+key)
     if proof.get("actual_reconnect") is not False or proof.get("aegis_live_discovery") is not False:
         raise ValueError("Curios artifact proof cannot claim untested reconnect or live discovery.")
     if "actual Curios equipped artifact activation and shared cooldown" not in result.get("checks",[]):

@@ -29,7 +29,8 @@ class PowerCatalogTest {
                 "sans_soul_grip",new Gate(41,PowerMastery.ADVANCED),
                 "sans_bone_vortex",new Gate(55,PowerMastery.ADVANCED),
                 "sans_soul_crush",new Gate(55,PowerMastery.ADVANCED),
-                "sans_blastermination",new Gate(81,PowerMastery.MASTER));
+                "sans_blastermination",new Gate(81,PowerMastery.MASTER),
+                "sans_skeletal_cataclysm",new Gate(87,PowerMastery.MASTER));
         for(var entry:gates.entrySet()){
             var a=PowerCatalog.get().abilities().get(entry.getKey());
             assertNotNull(a,entry.getKey());assertEquals("sans",a.family());assertTrue(SansTechniqueRules.playerOnly(a.id()));

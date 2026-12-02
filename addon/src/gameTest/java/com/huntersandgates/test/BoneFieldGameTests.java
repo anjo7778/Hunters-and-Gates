@@ -10,6 +10,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.*;
 import net.solocraft.api.skill.HunterAbilityRegistry;
+import net.solocraft.api.HunterMana;
+import net.solocraft.api.AbilityCooldowns;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class BoneFieldGameTests {
@@ -41,5 +43,47 @@ public final class BoneFieldGameTests {
                     &&((net.minecraft.world.entity.Mob)target).isNoAi()==noAi,"Prison cleanup restores movement and preserves native AI state");PowerCombat.clear(actor);target.discard();
         }
         h.succeed();
+    }
+
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=140)
+    public static void cataclysmMarksThreeFixedWavesAndDamagesOnlyActiveCells(GameTestHelper h){
+        try(var fixture=FormationGameTests.prepare(h,PowerMastery.MASTER)){
+            var actor=fixture.player;var target=FormationGameTests.enemy(h);
+            try{
+                String id="sans_skeletal_cataclysm";
+                fixture.state().Level=87;fixture.state().prevLevel=87;PowerProfiles.ensureAwakening(actor);
+                fixture.state().MP=HunterMana.maximum(actor);
+                double before=HunterMana.current(actor);
+                int price=HunterMana.cost(actor,PowerAbilities.byId(id).cost());
+                HunterAbilityRegistry.cast(actor,PowerAbilities.byId(id).name());
+                var formation=FormationGameTests.only(h,actor);
+                h.assertTrue(price>0&&HunterMana.current(actor)==before-price
+                        &&AbilityCooldowns.isOnCooldown(actor,"huntersgates",id),"One native paid Cataclysm");
+                h.assertTrue(formation.nodeCount()==24&&PowerCombat.activeConstructs(actor)==1,
+                        "Twenty-four marked cells share one bounded controller");
+                var first=formation.visualNodes().subList(0,8).stream().filter(n->n.enabled()).findFirst().orElseThrow();
+                h.assertTrue(first.length()==0,"First cell is marked, not damaging");
+                target.setPos(first.position().x,first.position().y,first.position().z);
+                for(int i=0;i<19;i++)formation.tick();
+                h.assertTrue(target.getHealth()==target.getMaxHealth(),"Precharge cannot damage an occupant");
+                formation.tick();
+                h.assertTrue(target.getHealth()<target.getMaxHealth()&&activeCells(formation)>0,
+                        "Real contact with the first eruption damages the native hostile");
+                for(int i=20;i<28;i++)formation.tick();
+                h.assertTrue(activeCells(formation)==0&&formation.visualNodes().subList(0,8).stream().noneMatch(n->n.enabled()),
+                        "First wave disappears before the next wave");
+                for(int i=28;i<36;i++)formation.tick();
+                h.assertTrue(activeCells(formation)>0&&activeCells(formation)<=8
+                        &&formation.visualNodes().subList(0,8).stream().noneMatch(n->n.enabled()),"Only second ring is active");
+                for(int i=36;i<52;i++)formation.tick();
+                h.assertTrue(activeCells(formation)>0&&activeCells(formation)<=8
+                        &&formation.visualNodes().subList(0,16).stream().noneMatch(n->n.enabled()),"Only third ring is active");
+                PowerCombat.clear(actor);h.assertTrue(formation.isRemoved(),"Revoking owner lease retires every cell");
+            }finally{target.discard();PowerCombat.clear(actor);}
+        }
+        h.succeed();
+    }
+    private static long activeCells(PowerFormationEntity formation){
+        return formation.visualNodes().stream().filter(n->n.enabled()&&n.length()>0).count();
     }
 }

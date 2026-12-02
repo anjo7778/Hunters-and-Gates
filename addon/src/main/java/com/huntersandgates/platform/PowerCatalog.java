@@ -152,7 +152,15 @@ public final class PowerCatalog {
                     if(type!=Operator.BEAM&&type!=Operator.BONE_FIELD)throw new IllegalArgumentException("Formation requires a shared controller");
                     if(type==Operator.BONE_FIELD){
                         if(!family.equals("sans"))throw new IllegalArgumentException("Bone fields require the reviewed Sans model and rules");
-                        com.huntersandgates.formation.BoneLayout.Pattern.valueOf(params.getOrDefault("bone_pattern",new JsonPrimitive("spikes")).getAsString().toUpperCase(Locale.ROOT));
+                        var pattern=com.huntersandgates.formation.BoneLayout.Pattern.valueOf(params.getOrDefault("bone_pattern",new JsonPrimitive("spikes")).getAsString().toUpperCase(Locale.ROOT));
+                        if(pattern==com.huntersandgates.formation.BoneLayout.Pattern.CATACLYSM
+                                &&(!id.equals(com.huntersandgates.families.sans.SkeletalCataclysmRules.ID)
+                                    ||!params.getOrDefault("behavior",new JsonPrimitive("offense")).getAsString().equals("offense")
+                                    ||!params.getOrDefault("mode",new JsonPrimitive("none")).getAsString().equals("none")
+                                    ||!com.huntersandgates.families.sans.SkeletalCataclysmRules.valid(
+                                        params.get("node_count").getAsInt(),params.getOrDefault("charge_ticks",new JsonPrimitive(30)).getAsInt(),
+                                        params.getOrDefault("duration_ticks",new JsonPrimitive(20)).getAsInt())))
+                            throw new IllegalArgumentException("Cataclysm requires its exact bounded three-wave geometry");
                         if(!Set.of("none","root").contains(params.getOrDefault("mode",new JsonPrimitive("none")).getAsString()))throw new IllegalArgumentException("Unknown bone control mode");
                     }else{
                         com.huntersandgates.formation.FormationLayout.Shape.valueOf(params.getOrDefault("formation",new JsonPrimitive("wall")).getAsString().toUpperCase(Locale.ROOT));

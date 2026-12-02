@@ -121,7 +121,6 @@ public final class CityReconstruction {
             target.job().restored++;target.job().cursor++;state.changed();
             paid=true;
             SocietyServices.changed(level.getServer());
-            CityHistoryRuntime.repair(level,target.property(),target.job(),cycle);
             return true;
         } finally {
             if(!paid&&!PlayerGuildFunds.add(player,1))

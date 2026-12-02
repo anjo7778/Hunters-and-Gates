@@ -3771,5 +3771,39 @@
     "physical_station_simulated": false,
     "forgeworks_commissions_enabled": false,
     "autonomous_mining_enabled": false
+  },
+  "evolution_contract": {
+    "status": "native_anvil_candidate_pending_verification",
+    "eligible_kinds": [
+      "weapon",
+      "armor"
+    ],
+    "required_reinforcement": 3,
+    "stages": [
+      "DORMANT",
+      "AWAKENED",
+      "RESONANT",
+      "ASCENDED",
+      "TRANSCENDENT"
+    ],
+    "reagent": "huntersgates:corrupted_crystal",
+    "crystals_per_step": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "base_xp_levels_per_step": [
+      12,
+      18,
+      24,
+      30
+    ],
+    "weapon_bonus_per_stage": 0.5,
+    "armor_toughness_per_stage": 0.25,
+    "changes_durability": false,
+    "changes_hunter_rank": false,
+    "changes_equipment_grade": false,
+    "tournament_enabled": false
   }
 }

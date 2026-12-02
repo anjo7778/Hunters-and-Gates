@@ -10,7 +10,7 @@ class RankedCrystalTests(unittest.TestCase):
         spec=catalog["ranked_crystal_contract"]
         self.assertTrue(spec["native_e_to_s_unchanged"])
         self.assertTrue(spec["upper_crystals_are_crafting_catalysts"])
-        for key in ("native_wallet_conversion_enabled","mana_refill_enabled","native_gate_payout_override_enabled","exceptional_loot_enabled"):
+        for key in ("native_wallet_conversion_enabled","mana_refill_enabled","native_gate_payout_override_enabled"):
             self.assertFalse(spec[key])
         self.assertEqual([r["grade"] for r in spec["grades"]],["SS","SSS","EX","X","OMEGA","GOD"])
         items={r["id"]:r for r in catalog["items"]}
@@ -28,7 +28,8 @@ class RankedCrystalTests(unittest.TestCase):
             self.assertEqual(items[id]["max_stack"],64 if grade in costs else 16)
             self.assertEqual(row["refinable"],grade in costs)
             if grade not in costs:
-                self.assertFalse(row["survival_discovery_enabled"])
+                self.assertTrue(row["survival_discovery_enabled"])
+                self.assertFalse(row["discovery_verified"])
                 self.assertNotIn(id,routes)
                 self.assertFalse((DATA/"recipe"/(name+".json")).exists())
                 self.assertFalse((DATA/"recipe/forgeworks"/(name+".json")).exists())
@@ -53,3 +54,24 @@ class RankedCrystalTests(unittest.TestCase):
             result=json.loads(file.read_text()).get("result")
             if isinstance(result,dict):result=result.get("id",result.get("item"))
             self.assertNotIn(result,forbidden,str(file))
+
+    def test_exceptional_discovery_is_one_saved_roll_per_native_god_instance(self):
+        catalog,_=load_contract()
+        spec=catalog["ranked_crystal_contract"]
+        self.assertTrue(spec["exceptional_loot_enabled"])
+        discovery=spec["exceptional_discovery"]
+        self.assertEqual((discovery["dungeon"],discovery["room"],discovery["native_threat"]),
+            ("slrdungeons:the_absolute_being","slrdungeons:the_absolute_being_lair",9))
+        self.assertTrue(discovery["requires_native_god_deposit_receipt"])
+        self.assertTrue(discovery["requires_bound_surviving_player_and_tracked_native_encounter_death"])
+        self.assertEqual((discovery["maximum_rolls_per_instance"],discovery["maximum_crystals_per_instance"]),(1,1))
+        self.assertEqual((discovery["roll_basis"],discovery["omega_rolls"],discovery["god_rolls"],discovery["empty_rolls"]),
+            (10000,500,100,9400))
+        self.assertTrue(discovery["empty_outcome_persisted"])
+        self.assertFalse(discovery["live_discovery_verified"])
+        self.assertFalse(discovery["npc_discovery_enabled"])
+        self.assertTrue(spec["weapon_use_enabled"])
+        self.assertEqual(spec["weapon_consumers"],[
+            {"weapon":"huntersgates:"+weapon,"crystal":"huntersgates:mana_crystal_"+grade}
+            for weapon,grade in (("abyssium_reaver","ss"),("astralite_edge","sss"),("voidsteel_saber","ex"),("primordium_greatblade","x"))
+        ])

@@ -105,7 +105,7 @@
   "key.huntersgates.artifact.regeneration": "Activate Regeneration Ring",
   "item.huntersgates.artifact.necklace_hint": "Equip in a Curios necklace slot. Assign Activate Guardian Pendant in Controls.",
   "item.huntersgates.artifact.ring_hint": "Equip in a Curios ring slot. Assign Activate Regeneration Ring in Controls.",
-  "message.huntersgates.artifact.help": "Activate equipped items with /hgartifact guardian, /hgartifact regeneration /hgartifact aegis or /hgartifact phantom. Unique transfer: offer <recipient> and accept <owner>.",
+  "message.huntersgates.artifact.help": "Activate equipped items with /hgartifact guardian, regeneration, phantom, manaheart or aegis. Unique transfer: offer <recipient> and accept <owner>.",
   "message.huntersgates.artifact.activated": "%s activated.",
   "message.huntersgates.artifact.not_equipped": "Equip a charged %s in its active Curios slot.",
   "message.huntersgates.artifact.ineligible": "%s cannot activate in your current condition.",
@@ -141,5 +141,10 @@
   "item.huntersgates.mana_crystal_ex": "EX-grade Mana Crystal",
   "item.huntersgates.mana_crystal_x": "X-grade Mana Crystal",
   "item.huntersgates.mana_crystal_omega": "Omega-grade Mana Crystal",
-  "item.huntersgates.mana_crystal_god": "God-grade Mana Crystal"
+  "item.huntersgates.mana_crystal_god": "God-grade Mana Crystal",
+  "item.huntersgates.mana_heart": "Mana Heart",
+  "item.huntersgates.mana_heart.desc": "SS-grade · Epic. Restore 15% of maximum native mana, up to 80 MP. 120-second cooldown. Requires awakening.",
+  "item.huntersgates.mana_heart.charges": "Charges: %s/%s",
+  "item.huntersgates.mana_heart.hint": "Equip in a Curios necklace slot; configure Activate Mana Heart.",
+  "key.huntersgates.artifact.manaheart": "Activate Mana Heart"
 }

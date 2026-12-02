@@ -21,7 +21,7 @@ final class WorkshopReservations {
             snapshot=snapshot.copy();
             if(snapshot.isEmpty()||!snapshot.contains("id",Tag.TAG_STRING)
                     ||snapshot.getString("id").isBlank()||count<1||count>64
-                    ||snapshot.contains("count")&&!snapshot.contains("count",Tag.TAG_INT)
+                    ||snapshot.contains("count")&&(!snapshot.contains("count",Tag.TAG_INT)||snapshot.getInt("count")>64)
                     ||count>(snapshot.contains("count")?snapshot.getInt("count"):1)
                     ||pattern&&(count!=1||(snapshot.contains("count")?snapshot.getInt("count"):1)!=1))
                 throw new IllegalArgumentException("Invalid original workshop debit");
@@ -64,7 +64,7 @@ final class WorkshopReservations {
             &&lot.status==(locked?LotStatus.WORKSHOP_RESERVED:LotStatus.STORED)
             &&Objects.equals(lot.workshopFor,locked?job.id():null)
             &&!lot.uniqueAegis&&!lot.equipped&&lot.armorSlot.isEmpty()&&lot.armorViewEntity==null
-            &&lot.accessorySlot.isEmpty()&&lot.bidder==null&&lot.freight==null
+            &&lot.accessorySlot.isEmpty()&&lot.bidder==null&&!lot.regionalBid&&lot.freight==null
             &&lot.refining==null&&lot.refiningFor==null&&lot.stack.equals(debit.snapshot());
     }
     static boolean working(CommerceState state,UUID hunter){

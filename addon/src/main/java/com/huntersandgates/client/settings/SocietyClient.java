@@ -25,6 +25,8 @@ public final class SocietyClient {
         SocietyNetwork.setClientReceiver(reply -> {
             var current = Minecraft.getInstance().screen;
             if (current instanceof SocietyScreen screen) screen.receive(reply);
+            else if (current instanceof com.huntersandgates.client.HistoryArchiveScreen archive &&
+                    archive.parentScreen() instanceof SocietyScreen parent) parent.receive(reply);
             else if (current instanceof HunterTabletScreen tablet) tablet.receiveNews(reply);
         });
     }

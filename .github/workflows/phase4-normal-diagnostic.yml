@@ -1,4 +1,4 @@
-name: Phase 4 isolated metro diagnostic
+name: Phase 4 isolated metro open-window diagnostic
 
 on:
   workflow_dispatch:
@@ -45,7 +45,7 @@ jobs:
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
-          name: phase4-isolated-metro-diagnostic-${{ github.sha }}
+          name: phase4-open-window-metro-diagnostic-${{ github.sha }}
           path: addon/build/modern-test-world/modern-evidence/
           if-no-files-found: warn
           retention-days: 14

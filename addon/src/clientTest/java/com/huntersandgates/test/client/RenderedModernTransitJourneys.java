@@ -98,6 +98,7 @@ public final class RenderedModernTransitJourneys {
         double travelled,maxStep,maxAltitude;
         long diagnosticAt;
         int diagnosticSamples;
+        int unusableOpenPlatformSamples;
         final ArrayDeque<Map<String,Object>> boardingDecisions=new ArrayDeque<>();
         NativeTimetableObservation nativeObserver;
         CompletableFuture<NativeTimetableObservation.Reading> nativePending;
@@ -382,6 +383,14 @@ public final class RenderedModernTransitJourneys {
                     "history_limit",MAX_BOARDING_DECISIONS,"observations_total",leg.diagnosticSamples,"history",List.copyOf(leg.boardingDecisions),
                     "scope","Existing client-native itinerary, doors and platform predicates; no native state mutations or chunk requests"));
             LOG.info("Native passenger boarding diagnostic {}",new com.google.gson.Gson().toJson(facts));
+            // Isolated diagnostic assertion only. Wait for three actual
+            // two-second samples of a matching, stopped, open original train
+            // with fully available native doorway boxes. This never alters
+            // the canonical gate, model, platform, timetable or admission.
+            if(ride==metro&&counts[3]>0&&counts[4]>0&&counts[5]==0){
+                if(++leg.unusableOpenPlatformSamples>=3)throw new IllegalStateException(
+                        "ISOLATED_METRO_OPEN_STOP_HAS_NO_VALID_NATIVE_PLATFORM: "+new com.google.gson.Gson().toJson(facts));
+            }else leg.unusableOpenPlatformSamples=0;
             if(bounded&&leg.nativeReading!=null)LOG.info("Native passenger timetable diagnostic {}",new com.google.gson.Gson().toJson(Map.of(
                     "journey",ride.name,"server_tick",leg.nativeReading.serverTick(),"native_millis",leg.nativeReading.nativeMillis(),
                     "deadline_native_millis",leg.nativeReading.bound().deadlineMillis(),"fleet",leg.nativeReading.fleet())));

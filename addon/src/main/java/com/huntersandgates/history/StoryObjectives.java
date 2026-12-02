@@ -76,8 +76,8 @@ public final class StoryObjectives {
     }
     private static Result action(WorldChronicle h, UUID player, UUID root, Event parent, Kind kind, UUID proof, long cycle) {
         if (cycle < parent.cycle() || player.equals(proof)) return Result.CONFLICT;
-        return h.observe(new Event(id(player, root, kind), cycle, parent.region(), kind,
-                Origin.COMMITTED, Visibility.PRIVATE, proof == null ? List.of(player) : List.of(player, proof), List.of(parent.id())));
+        return h.observe(new Event(id(player, root, kind), cycle, parent.region(), kind, Origin.COMMITTED,
+                Visibility.PRIVATE, proof == null ? List.of(player) : List.of(player, proof), List.of(parent.id())));
     }
     /** Native server verifies the physical field observation, never a client-supplied achievement. */
     public static Result surveyed(WorldChronicle h, UUID player, UUID root, Type type, UUID proof, long cycle) {

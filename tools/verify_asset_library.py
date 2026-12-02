@@ -12,6 +12,41 @@ NOTICES = {"FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney
 ART_SUFFIXES = {".json", ".png", ".ogg", ".obj", ".mtl"}
 FAMILY_PATH = re.compile(r"(?:addon/src/main/resources/assets/huntersgates/families/|asset-library/families/)([a-z][a-z0-9_]*)/")
 
+# Text-only Minecraft localization is not third-party art. Admit just the
+# authored Osteoforge keybind table, never arbitrary files under lang/.
+OSTEOFORGE_LANG = PREFIX + "assets/huntersgates/lang/en_us.json"
+OSTEOFORGE_KEYS = {
+    "key.categories.huntersgates.osteoforge",
+    "key.huntersgates.osteoforge_cycle",
+    "key.huntersgates.osteoforge_dismiss",
+}
+
+
+def verify_osteoforge_language(root):
+    data = art_bytes(root, OSTEOFORGE_LANG)
+    if len(data) > 2048:
+        raise ValueError("Oversized Osteoforge localization")
+
+    def unique_keys(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Duplicate Osteoforge localization key")
+            result[key] = value
+        return result
+
+    try:
+        values = json.loads(data.decode("utf-8"), object_pairs_hook=unique_keys)
+    except (UnicodeError, json.JSONDecodeError) as error:
+        raise ValueError("Invalid Osteoforge localization") from error
+    if (not isinstance(values, dict) or set(values) != OSTEOFORGE_KEYS
+            or any(not isinstance(value, str) or not value.strip()
+                   or len(value) > 128 or not value.isprintable()
+                   for value in values.values())):
+        raise ValueError("Invalid Osteoforge localization keys or values")
+    return data
+
+
 
 def safe_relative(path):
     if not isinstance(path, str) or not path:
@@ -168,6 +203,13 @@ def verify(root=ROOT, jar=None):
             tracked.add(source_path.lower())
         if path.startswith(PREFIX):
             packaged[path.removeprefix(PREFIX)] = data
+    # Verify the exact first-party translation table, and compare its bytes
+    # in the packaged JAR alongside the tracked artwork. Do not count it as art.
+    lang = root / OSTEOFORGE_LANG
+    if lang.exists() or lang.is_symlink():
+        data = verify_osteoforge_language(root)
+        tracked.add(OSTEOFORGE_LANG.lower())
+        packaged[OSTEOFORGE_LANG.removeprefix(PREFIX)] = data
     for folder in (root / PREFIX / "assets/huntersgates", root / "asset-library/sources", root / "asset-library/families"):
         for file in folder.rglob("*"):
             if (file.is_file() and file.relative_to(root).as_posix() != PREFIX + "assets/huntersgates/sounds.json"

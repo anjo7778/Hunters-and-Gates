@@ -209,7 +209,7 @@ class ClientEvidenceTests(unittest.TestCase):
              "raw_mined":{"huntersgates:raw_"+m:1 for m in quota},
              "remaining_ores":{"huntersgates:"+m+"_ore":n-1 for m,n in quota.items()},
              "one_receipt":True,"native_completion_unchanged":True,"survival_break":True,
-             "actual_return_portal":False,"save_rejoin":False}
+             "actual_return_portal":False,"save_rejoin":False,"native_binding_cleared":True}
             for i,(rank,quota) in enumerate(client.UPPER_OUTCROP_QUOTAS.items(),1)]
         self.result["checks"] += ["upper native "+rank+" "+step for rank in client.UPPER_OUTCROP_QUOTAS
             for step in ("begin gate entry","automatic outcrops and survival extraction")]
@@ -368,7 +368,7 @@ class ClientEvidenceTests(unittest.TestCase):
                           ("native_threat",True),("instance_uuid",rows[1]["instance_uuid"]),("gate_uuid",rows[0]["instance_uuid"]),
                           ("raw_mined",{}),("remaining_ores",{}),("ore_counts",{"huntersgates:abyssium_ore":22}),
                           ("one_receipt",False),("native_completion_unchanged",False),("actual_return_portal",True),
-                          ("save_rejoin",True),("survival_break",False)):
+                          ("save_rejoin",True),("survival_break",False),("native_binding_cleared",False)):
             self.result=deepcopy(original);self.result["phase6_upper_outcrops"][0][field]=bad;self.save()
             with self.subTest(field=field),self.assertRaisesRegex(ValueError,"Upper outcrop"):
                 client.verify(self.evidence,"abc123")

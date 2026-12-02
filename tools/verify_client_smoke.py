@@ -344,7 +344,7 @@ def verify_upper_outcrops(result):
             seen.add(value)
         if gates & instances:
             raise ValueError("Upper outcrop gate and instance identities conflated.")
-        for field in ("native_entry","physical_outcrops","one_receipt","native_completion_unchanged","survival_break"):
+        for field in ("native_entry","physical_outcrops","one_receipt","native_completion_unchanged","survival_break","native_binding_cleared"):
             if row.get(field) is not True:
                 raise ValueError("Upper outcrop missing behavior: "+rank+"/"+field)
         for field in ("actual_return_portal","save_rejoin"):

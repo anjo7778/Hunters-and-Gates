@@ -1,6 +1,7 @@
 package com.huntersandgates.test.client;
 
 import com.huntersandgates.equipment.*;
+import com.mojang.logging.LogUtils;
 import java.lang.reflect.Method;
 import java.util.*;
 import net.minecraft.core.BlockPos;
@@ -23,12 +24,14 @@ import net.solocraft.entity.DatapackGateEntity;
 
 /** Exact real native gate admission, finite ore counts and survival mining, disposable world only. */
 final class NativeExpansionOutcropClientProbe {
-    private static final BlockPos GATE_POS=new BlockPos(8,81,8);
+    // Separate arena sites avoid competing with the prior still-owned native gate.
+    private static final Map<String,BlockPos> GATE_POSITIONS=Map.of(
+        "SS",new BlockPos(8,81,8),"NATIONAL",new BlockPos(-8,81,24),"GOD",new BlockPos(8,81,40));
     private static Fixture active;
     private static volatile List<Map<String,Object>> evidence=List.of();
     static List<Map<String,Object>> evidence(){return evidence;}
     private record Fixture(NativeExpansionDepositContext.Pilot pilot,ServerLevel home,Vec3 position,float yaw,float pitch,
-                           ItemStack held,DatapackGateEntity gate,Method unbind,int priorReceipts,Set<UUID> priorInstances,long deadline){}
+                           ItemStack held,DatapackGateEntity gate,Method unbind,Method isBound,int priorReceipts,Set<UUID> priorInstances,long deadline){}
     static void begin(ServerPlayer player,String rank){
         var server=player.getServer();
         check(server!=null&&server.isSameThread()&&Boolean.getBoolean("huntersgates.clientSmoke")
@@ -36,7 +39,8 @@ final class NativeExpansionOutcropClientProbe {
         check(active==null&&player.serverLevel()==server.overworld()&&player.gameMode.getGameModeForPlayer()==GameType.SURVIVAL,"Unbound survival entrant");
         var pilot=NativeExpansionDepositContext.pilots().stream().filter(p->p.rank().equals(rank)).findFirst().orElseThrow();
         check(evidence.stream().noneMatch(r->rank.equals(r.get("rank"))),"Rank tested once");
-        var home=player.serverLevel();var area=new AABB(GATE_POS).inflate(4);
+        var home=player.serverLevel();var gatePos=Objects.requireNonNull(GATE_POSITIONS.get(rank));
+        var area=new AABB(gatePos).inflate(4);
         var prior=new HashSet<UUID>();for(var gate:home.getEntitiesOfClass(DatapackGateEntity.class,area))prior.add(gate.getUUID());
         try{
             var rankClass=Class.forName("fr.saruki.slrdungeons.api.DungeonRank");
@@ -44,26 +48,50 @@ final class NativeExpansionOutcropClientProbe {
             var opener=Class.forName("fr.saruki.slrdungeons.compat.solocraft.GateOpener");
             var compat=Class.forName("fr.saruki.slrdungeons.compat.solocraft.SoloCraftCompat");
             var unbind=compat.getMethod("unbindFromDungeon",ServerPlayer.class);
-            check(!(Boolean)compat.getMethod("isDungeonBound",ServerPlayer.class).invoke(null,player),"Native entrant not already bound");
+            var isBound=compat.getMethod("isDungeonBound",ServerPlayer.class);
+            // The preceding D-S acquisition fixture deliberately teleports
+            // out instead of going through the real return portal. Expansion's
+            // own gate-click handler repairs adrift binding in the Overworld.
+            // Exercise that public native path, not an NBT or capability write.
+            boolean stale=(Boolean)isBound.invoke(null,player);
+            String previousBinding=player.getPersistentData().getString("slr_dungeon_instance");
+            if(stale){
+                if(!previousBinding.isBlank()){
+                    var previousId=UUID.fromString(previousBinding);
+                    check(DungeonInstanceSavedData.get(server).getInstance(previousId).isEmpty(),
+                        "Refuse to clear an existing native instance belonging to another test");
+                }
+                var recovery=Class.forName("fr.saruki.slrdungeons.dungeon.access.DungeonBinding");
+                recovery.getMethod("releaseForGateClick",ServerPlayer.class).invoke(null,player);
+            }
+            check(!(Boolean)isBound.invoke(null,player)&&player.getPersistentData().getString("slr_dungeon_instance").isBlank(),
+                "Native gate-click recovery cleared only stale fixture binding");
+            LogUtils.getLogger().info("HG_PHASE6_UPPER_ENTRY_READY rank={} staleBinding={} clean=true",rank,stale);
+            check(!home.getBlockState(gatePos.below()).isAir(),"Existing supported arena gate site");
             check((Boolean)opener.getMethod("openAt",ServerLevel.class,BlockPos.class,float.class,ResourceLocation.class,rankClass)
-                .invoke(null,home,GATE_POS,0F,pilot.dungeon(),nativeRank),"Native gate opens");
+                .invoke(null,home,gatePos,0F,pilot.dungeon(),nativeRank),"Native gate opens");
             var gates=home.getEntitiesOfClass(DatapackGateEntity.class,area).stream().filter(g->!prior.contains(g.getUUID())).toList();
             check(gates.size()==1,"One new native gate");
             var gate=gates.getFirst();
             check(NativeExpansionDepositContext.resolve(gate).filter(b->b.pilot().equals(pilot)).isPresent(),"Real eligible gate");
             var previous=new HashSet<UUID>();for(var view:DungeonInstanceSavedData.get(server).views())previous.add(view.id());
             active=new Fixture(pilot,home,player.position(),player.getYRot(),player.getXRot(),player.getMainHandItem().copy(),
-                gate,unbind,GateDepositLedger.get(server).size(),Set.copyOf(previous),home.getGameTime()+1200);
-            player.connection.teleport(GATE_POS.getX()+.5,GATE_POS.getY(),GATE_POS.getZ()-1.5,0,0);
+                gate,unbind,isBound,GateDepositLedger.get(server).size(),Set.copyOf(previous),home.getGameTime()+1200);
+            player.connection.teleport(gatePos.getX()+.5,gatePos.getY(),gatePos.getZ()-1.5,0,0);
             // Native public admission, not a direct generator invocation or
             // test-only rank write. The exact wrapper must run on its own.
             DatapackDungeonGateHandler.enter(player,gate);
+            LogUtils.getLogger().info("HG_PHASE6_UPPER_ENTRY_REQUEST rank={} gate={} generated={} bound={}",rank,gate.getUUID(),
+                DatapackDungeonGateHandler.isGenerated(gate),isBound.invoke(null,player));
         }catch(ReflectiveOperationException e){throw new IllegalStateException("Pinned native admission API",e);}
     }
     static boolean awaitAndMine(ServerPlayer player){
         var f=Objects.requireNonNull(active,"Native upper entry fixture");
         try{
-            check(f.home().getGameTime()<=f.deadline(),"Native gate entry timed out: "+f.pilot().rank());
+            check(f.home().getGameTime()<=f.deadline(),"Native gate entry timed out: "+f.pilot().rank()
+                +" generated="+DatapackDungeonGateHandler.isGenerated(f.gate())
+                +" dimension="+player.serverLevel().dimension().location()
+                +" binding="+player.getPersistentData().getString("slr_dungeon_instance"));
             if(player.serverLevel()==f.home()||!DatapackDungeonGateHandler.isGenerated(f.gate()))return false;
             var level=player.serverLevel();
             check(level.dimension().location().equals(ResourceLocation.parse("sololeveling:dungeon_dimension_s")),"Native entry reached S carrier");
@@ -129,7 +157,7 @@ final class NativeExpansionOutcropClientProbe {
                 Map.entry("native_entry",true),Map.entry("physical_outcrops",true),Map.entry("automatic_blocks",receipt.plannedBlocks()),
                 Map.entry("ore_counts",Map.copyOf(counts)),Map.entry("raw_mined",Map.copyOf(mined)),Map.entry("remaining_ores",Map.copyOf(remaining)),
                 Map.entry("one_receipt",true),Map.entry("native_completion_unchanged",true),Map.entry("survival_break",true),
-                Map.entry("actual_return_portal",false),Map.entry("save_rejoin",false));
+                Map.entry("actual_return_portal",false),Map.entry("save_rejoin",false),Map.entry("native_binding_cleared",true));
             leave(player);var rows=new ArrayList<>(evidence);rows.add(row);evidence=List.copyOf(rows);return true;
         }catch(RuntimeException|Error failure){try{leave(player);}catch(RuntimeException suppressed){failure.addSuppressed(suppressed);}throw failure;}
     }
@@ -137,8 +165,13 @@ final class NativeExpansionOutcropClientProbe {
         var f=active;active=null;if(f==null)return;
         try{
             f.unbind().invoke(null,player);
+            check(!(Boolean)f.isBound().invoke(null,player)
+                &&player.getPersistentData().getString("slr_dungeon_instance").isBlank(),
+                "Native unbind clears the test entrant, not its occupied site");
             player.teleportTo(f.home(),f.position().x,f.position().y,f.position().z,f.yaw(),f.pitch());
             player.setItemInHand(InteractionHand.MAIN_HAND,f.held());
+            check(player.serverLevel()==f.home(),"Test-only return to original arena completed");
+            LogUtils.getLogger().info("HG_PHASE6_UPPER_ENTRY_CLEAN rank={} nativeBindingCleared=true",f.pilot().rank());
             // Leave native instance/site ownership untouched in the disposable world.
         }catch(ReflectiveOperationException e){throw new IllegalStateException("Pinned native unbinding API",e);}
     }

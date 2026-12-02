@@ -22,6 +22,10 @@ CASES={
     "phase2_flat_front":(1024,"slim","THIRD_PERSON_FRONT"),
     "phase2_agony":(1024,"slim","THIRD_PERSON_FRONT"),
     "phase2_moonless":(1024,"slim","THIRD_PERSON_FRONT"),
+    "phase2_agony_chain":(1024,"slim","THIRD_PERSON_FRONT"),
+    "phase2_moonless_chain":(1024,"slim","THIRD_PERSON_FRONT"),
+    "phase2_agony_innate":(1024,"slim","THIRD_PERSON_FRONT"),
+    "phase2_moonless_innate":(1024,"slim","THIRD_PERSON_FRONT"),
     "phase2_shaped_first":(1024,"slim","FIRST_PERSON"),
     "phase2_shaped_armor":(1024,"slim","THIRD_PERSON_BACK"),
     "phase2_rejoined":(1024,"slim","THIRD_PERSON_BACK"),
@@ -48,6 +52,14 @@ def verify(evidence=EVIDENCE,expected=None):
     for weapon in ("agony","moonless"):
         mapped=phase.get("native_"+weapon+"_mapped",[])
         check(mapped and phase.get("native_"+weapon+"_server_animation") in mapped and phase.get("native_"+weapon+"_client_animation") in mapped,"Native weapon combo not observed: "+weapon)
+        neutral=phase.get("native_"+weapon+"_neutral_mapping",[])
+        check(len(neutral)==(4 if weapon=="agony" else 3) and len(set(neutral))==len(neutral) and set(neutral).issubset(mapped),"Incomplete native neutral mapping")
+        check(phase.get("native_"+weapon+"_chain_server")==neutral and phase.get("native_"+weapon+"_chain_client")==neutral,"Native neutral combo sequence not observed on both sides")
+        innate=phase.get("native_"+weapon+"_innate_mapping",{})
+        check(innate.get("skill") and innate.get("resource") and innate.get("activation") and innate.get("class"),"Native innate slot mapping not observed")
+        paid=phase.get("native_"+weapon+"_innate_execution",{})
+        check(paid.get("skill")==innate.get("skill") and paid.get("animation","").startswith("wom:") and paid.get("animation") not in mapped and phase.get("native_"+weapon+"_innate_client")==paid.get("animation"),"Native innate execution not synchronized")
+        check(paid.get("fixture_charge") is True and paid.get("stack_before")==1 and (paid.get("stack_after",999)<paid["stack_before"] or paid.get("stamina_after",999)<paid.get("stamina_before",0)-.01),"Native innate cost not paid")
     for name,(res,model,view) in CASES.items():
         entry=phase.get(name,{})
         check((entry.get("resolution"),entry.get("model"),entry.get("camera"))==(res,model,view),"Wrong resolution/model/camera: "+name)
@@ -63,18 +75,19 @@ def verify(evidence=EVIDENCE,expected=None):
             check(type(value) in (int,float) and math.isfinite(value) and value>=0,"Invalid "+k)
         if name=="phase2_flat_front":
             check(entry.get("contour_enabled") is False,"Flat comparison is not disabled")
-        if name.startswith("phase2_shaped") or name in ("phase2_rejoined","phase2_agony","phase2_moonless"):
+        if name.startswith("phase2_shaped") or name in ("phase2_rejoined","phase2_agony","phase2_moonless","phase2_agony_chain","phase2_moonless_chain","phase2_agony_innate","phase2_moonless_innate"):
             before=phase.get(name+"_native_mesh_before",{})
             after=phase.get(name+"_native_mesh",{})
             check(all(type(before.get(k)) is int and type(after.get(k)) is int and 0<=before[k]<=after[k] for k in COUNTERS),"Missing native draw counters")
             check(after["draws"]>before["draws"] and after.get("lastVertices",0)>0,"No native geometry submitted")
-            if name in ("phase2_shaped_third","phase2_shaped_front","phase2_rejoined","phase2_agony","phase2_moonless"):
+            if name in ("phase2_shaped_third","phase2_shaped_front","phase2_rejoined","phase2_agony","phase2_moonless","phase2_agony_chain","phase2_moonless_chain","phase2_agony_innate","phase2_moonless_innate"):
                 check(after["torsoDraws"]>before["torsoDraws"] and after["jacketDraws"]>before["jacketDraws"] and after["jacketEdgeDraws"]>before["jacketEdgeDraws"] and after["edgeTriangles"]>before["edgeTriangles"],"No shaped torso/clothing/edge draw")
             elif name=="phase2_shaped_first":
                 check(after["firstPersonDraws"]>before["firstPersonDraws"] and after["armDraws"]>before["armDraws"] and after["armEdgeDraws"]>before["armEdgeDraws"],"No first-person native arm/edge draw")
             else:
                 check(after["armoredDraws"]>before["armoredDraws"] and after["torsoDraws"]==before["torsoDraws"] and after["jacketEdgeDraws"]==before["jacketEdgeDraws"] and after["armEdgeDraws"]==before["armEdgeDraws"],"Armor-covered contour/edges were not suppressed")
     verify_parkour(result,evidence)
+    verify_camera(result,evidence)
     verify_live_defense(result,evidence)
     print("Verified source-matched Studio import, native contour submissions, first/third person, armor fallback, fresh saved texture/shape and native traversal.")
     return phase
@@ -85,7 +98,7 @@ def verify_parkour(result,evidence):
     check(binding.get("unused_before_rebind") is True and binding.get("mapping")=="key.parcool.Crawl"
         and binding.get("temporary")!=binding.get("original") and p.get("crawl_binding_restored") is True,
         "Native crawl remapping/restoration not proven")
-    for case in ("fast_run","slide","crawl_under_roof","stairs"):
+    for case in ("fast_run","slide","crawl_under_roof","stairs","vault"):
         row=p.get(case,{})
         check(row.get("file")=="phase2_parkour_"+case+".png","Wrong parkour framebuffer")
         path=evidence/row["file"]
@@ -105,6 +118,10 @@ def verify_parkour(result,evidence):
         elif case=="crawl_under_roof":
             check(row.get("action_active") is True and row.get("pose")=="SWIMMING" and 0<row.get("height",99)<1 and 3.35<row["position"][2]<6.65,"Client not crawling below roof")
             check(s.get("doing") is True and s.get("pose")=="SWIMMING" and 0<s.get("height",99)<1 and 3.35<s.get("z",99)<6.65,"Server did not retain crawl below roof after input release")
+        elif case=="vault":
+            check(row.get("action_active") is True and s.get("doing") is True and s.get("stage")=="VAULT" and row.get("animation","").startswith("epicparcool:biped/vault_"),"Native vault action/bridge not established")
+            exit=p.get("vault_exit_server",{})
+            check(exit.get("doing") is False and exit.get("z",0)>9.3 and p.get("vault_height_delta",0)>=.8,"Native vault did not cross obstacle")
         else:
             check(row.get("action_active") is False and row["position"][1]>=81.9 and s.get("y",0)>=81.9
                 and s.get("z",0)>4 and p.get("stairs_height_delta",0)>=.9,"Ordinary stair climb not observed")
@@ -112,6 +129,21 @@ def verify_parkour(result,evidence):
     check(exit.get("doing") is False and exit.get("pose")=="STANDING" and exit.get("z",0)>7.35,
         "Server crawl exit did not recover standing")
     check(3.35<p.get("crawl_released_under_roof",{}).get("z",0)<6.65,"Crawl input was not released under roof")
+
+def verify_camera(result,evidence):
+    p=result.get("phase2_camera",{})
+    for name,mode in (("camera_open","THIRD_PERSON_BACK"),("camera_wall","THIRD_PERSON_BACK"),("camera_first","FIRST_PERSON")):
+        row=p.get(name,{})
+        check(row.get("camera")==mode and row.get("outside_wall") is True and row.get("native_draws_this_frame",0)>0,"Camera/shape evidence missing")
+        path=evidence/("phase2_"+name+".png")
+        check(path.is_file() and not path.is_symlink() and row.get("file")==path.name,"Camera framebuffer missing")
+        image=path.read_bytes()
+        check(image[:8]==b"\x89PNG\r\n\x1a\n" and hashlib.sha256(image).hexdigest()==row.get("sha256"),"Camera framebuffer checksum mismatch")
+    check(p["camera_open"]["eye_distance"]>=2.5 and .1<=p["camera_wall"]["eye_distance"]<p["camera_open"]["eye_distance"]-.5,
+        "Third person obstruction did not bring camera inward")
+    check(p["camera_first"]["eye_distance"]<=.5,"First-person camera displaced from eyes")
+    turn=p.get("turn",{})
+    check(abs((turn.get("after",0)-turn.get("before",0)+180)%360-180)>=80,"Native player turn not observed")
 
 def verify_live_defense(result,evidence):
     data=result.get("phase2_live_defense",{})

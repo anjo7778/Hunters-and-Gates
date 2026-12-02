@@ -224,12 +224,12 @@ public final class RenderedClientSmoke {
             // Normal desktop mouse movement must not steer an unattended fixture.
             mc.mouseHandler.releaseMouse();
             if(holdNativeUse)mc.options.keyUse.setDown(true);if(holdPhaseForward)mc.options.keyUp.setDown(true);if(galleryInput!=null)mc.options.keyHotbarSlots[0].setDown((tick-galleryInputStart)%8<2);
-            NativeParkourProbe.input(mc);LiveDefenseProbe.input(mc);
+            NativeParkourProbe.input(mc);NativeCameraProbe.input(mc);LiveDefenseProbe.input(mc);
         }});
         NeoForge.EVENT_BUS.addListener(this::worldRendered);
         NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->{
             FamilyRenderAudit.beginFrame(); SansFacingAudit.beginFrame();
-            Phase2AppearanceProbe.frame();NativeParkourProbe.frameStart();LiveDefenseProbe.frameStart();
+            Phase2AppearanceProbe.frame();NativeParkourProbe.frameStart();NativeCameraProbe.frameStart();LiveDefenseProbe.frameStart();
             com.huntersandgates.client.MonsterRenderAudit.beginFrame();
         });
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
@@ -405,20 +405,57 @@ public final class RenderedClientSmoke {
         serverAwait("Agony mapped animation executed on actual server",Phase2AppearanceProbe::serverCombo);
         waitFor("Agony mapped animation rendered with shaped torso",()->Phase2AppearanceProbe.clientCombo(mc));
         action("capture native Agony attack pose",()->Phase2AppearanceProbe.captureShape(mc,output,"phase2_agony"));
+        for(int chainStep=1;chainStep<4;chainStep++){
+            final int step=chainStep+1;
+            waitFor("Agony client ready for native chain "+step,()->Phase2AppearanceProbe.nextComboReady(mc,"agony"));
+            serverAwait("Agony server ready for native chain "+step,Phase2AppearanceProbe::nextComboReadyServer);
+            action("request native Agony chain "+step,()->Phase2AppearanceProbe.nextCombo(mc,"agony"));
+            serverAwait("Agony native chain "+step+" actual server animation",Phase2AppearanceProbe::serverCombo);
+            waitFor("Agony native chain "+step+" rendered native weighted mesh",()->Phase2AppearanceProbe.clientCombo(mc));
+        }
+        action("capture native Agony final chain",()->Phase2AppearanceProbe.captureShape(mc,output,"phase2_agony_chain"));
         waitFor("recover from native Agony combo",()->Phase2AppearanceProbe.recovered(mc));
+        action("audit native Agony innate slot and cost mapping",()->Phase2AppearanceProbe.recordInnateMapping(mc,"agony"));
+        serverAction("prepare one native Agony innate charge in survival fixture",p->Phase2AppearanceProbe.prepareInnate(p,"agony"));
+        waitFor("native Agony charge and grounded skill state synchronized",()->Phase2AppearanceProbe.innateReady(mc,"agony"));
+        action("request native Agony innate activation",()->Phase2AppearanceProbe.castInnate(mc,"agony"));
+        serverAwait("Agony native innate animation and resource payment",p->Phase2AppearanceProbe.serverInnate(p,"agony"));
+        waitFor("Agony matching innate animation and shaped mesh",()->Phase2AppearanceProbe.clientInnate(mc,"agony"));
+        action("capture native Agony innate frame",()->Phase2AppearanceProbe.captureShape(mc,output,"phase2_agony_innate"));
+        waitFor("recover from native Agony innate",()->Phase2AppearanceProbe.recovered(mc)&&mc.player.onGround());
+        serverAction("return to native arena after Agony innate",RenderedClientSmoke::resetPosition);
         serverAction("equip actual WoM Moonless",p->Phase2AppearanceProbe.equipNativeWeapon(p,"moonless"));
         waitFor("Moonless native weapon and attack state synchronized",()->Phase2AppearanceProbe.nativeWeaponReady(mc,"moonless"));
         action("request native Moonless combo through real client skill API",()->Phase2AppearanceProbe.castCombo(mc,"moonless"));
         serverAwait("Moonless mapped animation executed on actual server",Phase2AppearanceProbe::serverCombo);
         waitFor("Moonless mapped animation rendered with shaped torso",()->Phase2AppearanceProbe.clientCombo(mc));
         action("capture native Moonless attack pose",()->Phase2AppearanceProbe.captureShape(mc,output,"phase2_moonless"));
+        for(int chainStep=1;chainStep<3;chainStep++){
+            final int step=chainStep+1;
+            waitFor("Moonless client ready for native chain "+step,()->Phase2AppearanceProbe.nextComboReady(mc,"moonless"));
+            serverAwait("Moonless server ready for native chain "+step,Phase2AppearanceProbe::nextComboReadyServer);
+            action("request native Moonless chain "+step,()->Phase2AppearanceProbe.nextCombo(mc,"moonless"));
+            serverAwait("Moonless native chain "+step+" actual server animation",Phase2AppearanceProbe::serverCombo);
+            waitFor("Moonless native chain "+step+" rendered native weighted mesh",()->Phase2AppearanceProbe.clientCombo(mc));
+        }
+        action("capture native Moonless final chain",()->Phase2AppearanceProbe.captureShape(mc,output,"phase2_moonless_chain"));
         waitFor("recover from native Moonless combo",()->Phase2AppearanceProbe.recovered(mc));
+        action("audit native Moonless innate slot and cost mapping",()->Phase2AppearanceProbe.recordInnateMapping(mc,"moonless"));
+        serverAction("prepare one native Moonless innate charge in survival fixture",p->Phase2AppearanceProbe.prepareInnate(p,"moonless"));
+        waitFor("native Moonless charge and grounded skill state synchronized",()->Phase2AppearanceProbe.innateReady(mc,"moonless"));
+        action("request native Moonless innate activation",()->Phase2AppearanceProbe.castInnate(mc,"moonless"));
+        serverAwait("Moonless native innate animation and resource payment",p->Phase2AppearanceProbe.serverInnate(p,"moonless"));
+        waitFor("Moonless matching innate animation and shaped mesh",()->Phase2AppearanceProbe.clientInnate(mc,"moonless"));
+        action("capture native Moonless innate frame",()->Phase2AppearanceProbe.captureShape(mc,output,"phase2_moonless_innate"));
+        waitFor("recover from native Moonless innate",()->Phase2AppearanceProbe.recovered(mc)&&mc.player.onGround());
+        serverAction("return to native arena after Moonless innate",RenderedClientSmoke::resetPosition);
         serverAction("restore unarmored sword and shield for camera proof",p->{
             p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
             p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(net.minecraft.world.item.Items.SHIELD));
             resetPosition(p);
         });
         parkourPlan();
+        cameraPlan();
         liveDefensePlan();
         action("switch shaped avatar to first-person",()->{Phase2AppearanceProbe.camera(mc,true);Phase2AppearanceProbe.beginShape();});
         waitFor("native first-person weighted arms submitted",Phase2AppearanceProbe::shapedFirst);
@@ -1782,12 +1819,43 @@ public final class RenderedClientSmoke {
         action("walk up stairs using native movement only",()->NativeParkourProbe.stairs(mc));
         waitFor("stair ascent on client and server with shaped mesh",()->NativeParkourProbe.stairsReady(mc));
         action("retain stair evidence and release native walk",()->NativeParkourProbe.finishStairs(mc));
+        serverAction("build one-block solid vault obstacle",NativeParkourProbe::prepareVault);
+        waitFor("solid vault obstacle synchronized",()->NativeParkourProbe.atVaultStart(mc));
+        action("enter native battle mode and approach obstacle at fast run",()->Phase2AppearanceProbe.nativeMode(mc));
+        waitTicks("native battle movement settles",10);
+        action("approach actual obstacle with native fast-run inputs",()->NativeParkourProbe.vault(mc));
+        waitFor("native vault action and bridge animation cross the physical obstacle",()->NativeParkourProbe.vaultReady(mc));
+        action("release native vault inputs",()->NativeParkourProbe.finishVault(mc));
+        waitFor("native landing and combat recovery after vault",()->NativeParkourProbe.recovered(mc));
         action("restore original crawl key in disposable client",()->NativeParkourProbe.cleanup(mc));
         serverAction("remove temporary course geometry and restore native equipment position",p->{
             NativeParkourProbe.restoreCourse(p);resetPosition(p);
         });
         action("restore native combat mode after traversal",()->Phase2AppearanceProbe.nativeMode(mc));
         waitFor("normal native combat readiness after parkour",()->Phase2AppearanceProbe.recovered(mc));
+    }
+
+    private void cameraPlan(){
+        serverAction("prepare disposable actual camera obstruction course",NativeCameraProbe::prepare);
+        waitFor("camera course start synchronized",()->NativeCameraProbe.ready(mc));
+        action("show unobstructed native third person",()->Phase2AppearanceProbe.camera(mc,false));
+        waitTicks("settle unobstructed camera",30);
+        action("request actual unobstructed camera framebuffer",()->NativeCameraProbe.request("camera_open"));
+        waitFor("native open camera frame",()->NativeCameraProbe.captured("camera_open"));
+        serverAction("build solid wall behind player camera",p->NativeCameraProbe.wall(p,true));
+        waitFor("camera wall block synchronized",()->NativeCameraProbe.wallSynced(mc,true));
+        waitTicks("allow native camera to respond to physical wall",30);
+        action("request obstructed native third-person camera frame",()->NativeCameraProbe.request("camera_wall"));
+        waitFor("native camera moved inward without entering wall",()->NativeCameraProbe.captured("camera_wall"));
+        serverAction("remove temporary wall",p->NativeCameraProbe.wall(p,false));
+        waitFor("camera wall removed",()->NativeCameraProbe.wallSynced(mc,false));
+        action("switch to first-person and turn using native player input method",()->{
+            Phase2AppearanceProbe.camera(mc,true);NativeCameraProbe.turnAndWalk(mc);NativeCameraProbe.request("camera_first");
+        });
+        serverAwait("native turn synchronized to actual server",NativeCameraProbe::serverTurn);
+        waitFor("first-person walking with actual weighted arms and camera position",()->NativeCameraProbe.captured("camera_first"));
+        action("release camera course movement",()->NativeCameraProbe.cleanup(mc));
+        serverAction("restore native test origin",RenderedClientSmoke::resetPosition);
     }
 
     private void liveDefensePlan(){
@@ -2158,7 +2226,7 @@ public final class RenderedClientSmoke {
 
     private void frameRendered(RenderFrameEvent.Post event) {
         renderedFrames++;
-        if(!finished){try{NativeParkourProbe.frame(mc,output);LiveDefenseProbe.frame(mc,output);}catch(RuntimeException ex){fail(ex);return;}}
+        if(!finished){try{NativeParkourProbe.frame(mc,output);NativeCameraProbe.frame(mc,output);LiveDefenseProbe.frame(mc,output);}catch(RuntimeException ex){fail(ex);return;}}
         boolean guiCapture = captureKind == -2;
         if (finished || captureName == null) return;
         var diagnostic=captureDiagnostics.get(captureName);
@@ -2494,7 +2562,7 @@ public final class RenderedClientSmoke {
         } catch (Throwable captureError) { LOG.warn("Cannot retain failed client framebuffer", captureError); }
         restoreLootCamera();
         restoreArenaCamera();
-        NativeParkourProbe.cleanup(mc);LiveDefenseProbe.cleanupKeys();
+        NativeParkourProbe.cleanup(mc);NativeCameraProbe.cleanup(mc);LiveDefenseProbe.cleanupKeys();
         galleryInput=null;holdNativeUse=false;holdPhaseForward=false;mc.options.keyHotbarSlots[0].setDown(false);mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);
         LOG.error("HUNTERS_GATES_CLIENT_SMOKE_FAILED at {}", current == null ? "startup" : current.name(), error);
         report("failed", error.toString());
@@ -2529,6 +2597,7 @@ public final class RenderedClientSmoke {
             evidence.put("family_native_models",galleryNativeModels);
             evidence.put("phase2_appearance", Phase2AppearanceProbe.evidence());
             evidence.put("phase2_parkour",NativeParkourProbe.evidence());
+            evidence.put("phase2_camera",NativeCameraProbe.evidence());
             evidence.put("phase2_live_defense",LiveDefenseProbe.evidence());
             evidence.put("checks", passed);
             evidence.put("screenshots", screenshots);

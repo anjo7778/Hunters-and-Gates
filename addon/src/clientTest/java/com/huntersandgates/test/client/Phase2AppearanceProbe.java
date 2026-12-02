@@ -51,6 +51,9 @@ final class Phase2AppearanceProbe {
     private static double jumpStart;
     private static Set<String> expectedCombo=Set.of();
     private static String comboWeapon;
+    private static List<String> neutralCombo=List.of();
+    private static int comboIndex;
+    private static final List<String> serverChain=new ArrayList<>(),clientChain=new ArrayList<>();
 
     private Phase2AppearanceProbe() {}
 
@@ -287,25 +290,122 @@ final class Phase2AppearanceProbe {
         var motions=capability.getAutoAttackMotion(patch);
         Set<String> ids=new TreeSet<>();for(var motion:motions)ids.add(motion.registryName().toString());
         if(ids.isEmpty())throw new IllegalStateException("Missing mapped native combo");
-        comboWeapon=name;expectedCombo=Set.copyOf(ids);beginShape();
+        comboWeapon=name;expectedCombo=Set.copyOf(ids);
+        // Native mapping reserves the final two entries for dash/air attacks.
+        neutralCombo=motions.subList(0,motions.size()-2).stream().map(m->m.registryName().toString()).toList();
+        int expectedLength=name.equals("agony")?4:3;
+        if(neutralCombo.size()!=expectedLength||new HashSet<>(neutralCombo).size()!=expectedLength)
+            throw new IllegalStateException("Unexpected pinned neutral chain: "+name+" "+neutralCombo);
+        comboIndex=0;serverChain.clear();clientChain.clear();beginShape();
+        report.put("native_"+name+"_neutral_mapping",neutralCombo);
         var cast=patch.getSkill(SkillSlots.COMBO_ATTACKS).sendCastRequest(patch,ControlEngine.getInstance());
         if(!cast.isExecutable())throw new IllegalStateException("Native combo cast rejected: "+name);
         report.put("native_"+name+"_mapped",ids);
     }
+    static boolean nextComboReady(Minecraft mc,String name){
+        return nativeWeaponReady(mc,name)&&mc.player.onGround()&&!mc.player.isSprinting();
+    }
+    static boolean nextComboReadyServer(ServerPlayer p){
+        var patch=EpicFightCapabilities.getServerPlayerPatch(p);
+        return patch!=null&&patch.isEpicFightMode()&&patch.getEntityState().canBasicAttack()&&p.onGround()&&!p.isSprinting();
+    }
+    static void nextCombo(Minecraft mc,String name){
+        if(!name.equals(comboWeapon)||comboIndex+1>=neutralCombo.size()||!nextComboReady(mc,name)
+            ||serverChain.size()!=comboIndex+1||clientChain.size()!=comboIndex+1)
+            throw new IllegalStateException("Native next combo is not ready");
+        comboIndex++;beginShape();
+        var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
+        var cast=patch.getSkill(SkillSlots.COMBO_ATTACKS).sendCastRequest(patch,ControlEngine.getInstance());
+        if(!cast.isExecutable())throw new IllegalStateException("Native chained attack rejected "+name+" "+comboIndex);
+    }
+    static void recordInnateMapping(Minecraft mc,String name){
+        var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
+        var cap=patch.getPrimaryItemCapability();
+        var slot=patch.getSkill(SkillSlots.WEAPON_INNATE);
+        var innate=cap.getInnateSkill(patch,mc.player.getItemInHand(patch.getPrimaryHand()));
+        if(innate==null||slot.getSkill()!=innate)throw new IllegalStateException("Native innate mapping/slot not synchronized for "+name);
+        report.put("native_"+name+"_innate_mapping",Map.of("skill",innate.getRegistryName().toString(),
+            "resource",innate.getResourceType().name(),"activation",innate.getActivateType().name(),
+            "consumption",innate.getConsumption(),"stack",slot.getStack(),"max_resource",slot.getMaxResource(),
+            "class",innate.getClass().getName()));
+    }
     static boolean serverCombo(ServerPlayer p){
         var patch=EpicFightCapabilities.getServerPlayerPatch(p);
         if(patch==null)return false;
-        var animation=patch.getAnimator().getPlayerFor(null).getRealAnimation().registryName().toString();
-        if(!expectedCombo.contains(animation))return false;
-        report.put("native_"+comboWeapon+"_server_animation",animation);
+        var animation=String.valueOf(patch.getAnimator().getPlayerFor(null).getRealAnimation().registryName());
+        if(!neutralCombo.get(comboIndex).equals(animation))return false;
+        if(serverChain.size()==comboIndex)serverChain.add(animation);
+        if(comboIndex==0)report.put("native_"+comboWeapon+"_server_animation",animation);
+        report.put("native_"+comboWeapon+"_chain_server",List.copyOf(serverChain));
         return true;
     }
     static boolean clientCombo(Minecraft mc){
         var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
         if(patch==null)return false;
-        var animation=patch.getClientAnimator().getPlayerFor(null).getRealAnimation().registryName().toString();
-        if(!expectedCombo.contains(animation)||!shapedTorso())return false;
-        report.put("native_"+comboWeapon+"_client_animation",animation);
+        var animation=String.valueOf(patch.getClientAnimator().getPlayerFor(null).getRealAnimation().registryName());
+        if(!neutralCombo.get(comboIndex).equals(animation)||!shapedTorso())return false;
+        if(clientChain.size()==comboIndex)clientChain.add(animation);
+        if(comboIndex==0)report.put("native_"+comboWeapon+"_client_animation",animation);
+        report.put("native_"+comboWeapon+"_chain_client",List.copyOf(clientChain));
+        return true;
+    }
+    // A disposable survival fixture supplies one native charge; execution, costs,
+    // movement, animation and recovery remain entirely owned by Epic Fight/WoM.
+    private static volatile float innateStaminaBefore;
+    private static volatile int innateStackBefore;
+    private static volatile String innateBefore,innateObserved;
+    private static volatile String innateWeapon;
+    static void prepareInnate(ServerPlayer p,String weapon){
+        var patch=EpicFightCapabilities.getServerPlayerPatch(p);
+        var slot=patch.getSkill(SkillSlots.WEAPON_INNATE);
+        if(p.isCreative()||slot.getSkill()==null||!patch.isEpicFightMode())
+            throw new IllegalStateException("Native survival innate slot required");
+        String wanted=weapon.equals("agony")?"wom:agony_plunge":"wom:lunar_eclipse";
+        if(!wanted.equals(slot.getSkill().getRegistryName().toString()))
+            throw new IllegalStateException("Unexpected weapon innate: "+slot.getSkill().getRegistryName());
+        patch.setStamina(patch.getMaxStamina());
+        slot.getSkill().setStackSynchronize(slot,1);
+        innateStackBefore=slot.getStack();innateStaminaBefore=patch.getStamina();
+        if(innateStackBefore!=1)throw new IllegalStateException("Native fixture charge not installed");
+        innateWeapon=weapon;innateObserved=null;
+        innateBefore=String.valueOf(patch.getAnimator().getPlayerFor(null).getRealAnimation().registryName());
+    }
+    static boolean innateReady(Minecraft mc,String weapon){
+        var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
+        if(patch==null||!nativeWeaponReady(mc,weapon)||!mc.player.onGround()||!recovered(mc))return false;
+        var slot=patch.getSkill(SkillSlots.WEAPON_INNATE);
+        return slot.getSkill()!=null&&slot.getStack()==1&&patch.getEntityState().canUseSkill()
+            &&Math.abs(patch.getStamina()-innateStaminaBefore)<.01;
+    }
+    static void castInnate(Minecraft mc,String weapon){
+        if(!weapon.equals(innateWeapon)||!innateReady(mc,weapon))
+            throw new IllegalStateException("Innate not ready");
+        beginShape();
+        var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
+        var cast=patch.getSkill(SkillSlots.WEAPON_INNATE).sendCastRequest(patch,ControlEngine.getInstance());
+        if(!cast.isExecutable())throw new IllegalStateException("Native innate request rejected "+weapon);
+    }
+    static boolean serverInnate(ServerPlayer p,String weapon){
+        var patch=EpicFightCapabilities.getServerPlayerPatch(p);
+        var slot=patch.getSkill(SkillSlots.WEAPON_INNATE);
+        String anim=String.valueOf(patch.getAnimator().getPlayerFor(null).getRealAnimation().registryName());
+        String prefix=weapon.equals("agony")?"wom:biped/":"wom:biped/";
+        if(anim.equals(innateBefore)||!anim.startsWith(prefix)||expectedCombo.contains(anim))return false;
+        // The first Agony activation may use native stamina rather than charge.
+        float stamina=patch.getStamina();int stacks=slot.getStack();
+        if(!(stamina<innateStaminaBefore-.01||stacks<innateStackBefore))return false;
+        innateObserved=anim;
+        report.put("native_"+weapon+"_innate_execution",Map.of("animation",anim,
+            "stamina_before",innateStaminaBefore,"stamina_after",stamina,"stack_before",innateStackBefore,
+            "stack_after",stacks,"fixture_charge",true,"skill",slot.getSkill().getRegistryName().toString()));
+        return true;
+    }
+    static boolean clientInnate(Minecraft mc,String weapon){
+        var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
+        if(patch==null||innateObserved==null)return false;
+        String anim=String.valueOf(patch.getClientAnimator().getPlayerFor(null).getRealAnimation().registryName());
+        if(!innateObserved.equals(anim)||!shapedTorso())return false;
+        report.put("native_"+weapon+"_innate_client",anim);
         return true;
     }
     static boolean recovered(Minecraft mc){

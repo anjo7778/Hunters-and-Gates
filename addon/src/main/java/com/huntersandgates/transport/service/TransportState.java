@@ -41,6 +41,12 @@ public final class TransportState {
             if (roadEdges.size() > 512 || new LinkedHashSet<>(roadEdges).size() != roadEdges.size())
                 throw new IllegalArgumentException("Invalid road references");
             roadEdges.forEach(TransportState::identifier);
+            if(MedicalPickup.privateRoute(id)||MedicalPickup.endpoint(origin)||MedicalPickup.endpoint(destination)){
+                if(!MedicalPickup.validRouteId(id)||MedicalPickup.endpoint(origin)==MedicalPickup.endpoint(destination)
+                        ||MedicalPickup.parse(MedicalPickup.endpoint(origin)?origin:destination)==null
+                        ||mode!=Mode.TAXI||distance>512||fare<1)
+                    throw new IllegalArgumentException("Invalid private medical road");
+            }
         }
         public Route withStatus(ServiceStatus next, String proof) {
             return new Route(id, origin, destination, mode, country, distance, fare, duration, interval, next, proof, roadEdges);
@@ -149,7 +155,7 @@ public final class TransportState {
         var queue = new java.util.PriorityQueue<>(order);
         Map<String, List<Label>> labels = new HashMap<>();
         queue.add(new Label(origin, now, 0, List.of()));
-        List<Route> sorted = routes.values().stream().filter(this::available).filter(r -> allowed.contains(r.mode))
+        List<Route> sorted = routes.values().stream().filter(this::available).filter(r -> !MedicalPickup.privateRoute(r.id())).filter(r -> allowed.contains(r.mode))
                 .sorted(Comparator.comparing(Route::id)).toList();
         int expanded = 0;
         while (!queue.isEmpty() && expanded++ < MAX_ROUTES * 16) {
@@ -206,13 +212,16 @@ public final class TransportState {
         return out.mode()==Mode.TAXI&&back.mode()==Mode.TAXI&&out.country()==back.country()
                 &&out.origin().equals(back.destination())&&out.destination().equals(back.origin())
                 &&out.id().startsWith("road/")&&back.id().startsWith("road/")
+                &&MedicalPickup.privateRoute(out.id())==MedicalPickup.privateRoute(back.id())
+                &&(!MedicalPickup.privateRoute(out.id())||MedicalPickup.parse(out.destination())!=null&&!MedicalPickup.endpoint(out.origin()))
                 &&out.fare()>0&&back.fare()>0&&out.distance()<=512&&back.distance()<=512;
     }
 
     /** Money is debited by the native wallet adapter after canBook and before this infallible commit. */
     public Trip book(UUID id, Actor actor, Purpose purpose, List<Route> itinerary, long cycle, String cargo) {
         if (trips.containsKey(id) || !canBook(actor, itinerary, cycle)) throw new IllegalStateException("Trip cannot be committed");
-        if(MEDICAL_DISPATCH.equals(cargo)&&(!medicalItinerary(itinerary)||purpose!=Purpose.EMERGENCY||actor.kind()!=ActorKind.PLAYER))
+        if(MEDICAL_DISPATCH.equals(cargo)&&(!medicalItinerary(itinerary)||purpose!=Purpose.EMERGENCY||actor.kind()!=ActorKind.PLAYER)
+                ||!MEDICAL_DISPATCH.equals(cargo)&&itinerary.stream().anyMatch(r->MedicalPickup.privateRoute(r.id())))
             throw new IllegalArgumentException("Invalid medical dispatch itinerary");
         long fare = 0;
         for (int i = 0; i < itinerary.size(); i++) {

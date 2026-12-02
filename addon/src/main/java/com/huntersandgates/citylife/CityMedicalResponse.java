@@ -8,6 +8,7 @@ import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.tournament.TournamentSuppression;
 import com.huntersandgates.transport.roads.RoadFurnitureServer;
 import com.huntersandgates.transport.service.TransportService;
+import com.huntersandgates.transport.service.MedicalPickup;
 import com.huntersandgates.transport.service.TransportState;
 import net.neoforged.fml.ModList;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
@@ -160,19 +161,62 @@ public final class CityMedicalResponse {
     }
     /** The outbound road must already be loaded and entity-ticking; no new chunk tickets. */
     public static DispatchQuote dispatchQuote(ServerPlayer patient){
-        var ride=ambulanceQuote(patient);
-        if(ride==null||ride.route().distance()>MAX_DISPATCH_DISTANCE)return null;
+        CountryServer.requireThread(patient.server);
         var transit=TransportService.state(patient.server);
         if(transit==null||transit.options().trafficDensity()==0||transit.trips().stream()
                 .filter(t->t.medicalDispatch()&&!t.terminal()).count()>=MAX_DISPATCHES)return null;
+        var ride=ambulanceQuote(patient);
+        if(ride==null||ride.route().distance()>MAX_DISPATCH_DISTANCE)return roadsideDispatchQuote(patient,transit);
         var hospital=InfrastructureServer.facility(patient.serverLevel(),ride.route().destination()).orElse(null);
         var pickup=InfrastructureServer.facility(patient.serverLevel(),ride.route().origin()).orElse(null);
         var outbound=TransportService.previewMedicalRoad(patient.serverLevel(),hospital,pickup);
         if(outbound==null||outbound.distance()>MAX_DISPATCH_DISTANCE
                 ||!TransportService.loadedMedicalDispatchPath(patient.serverLevel(),outbound)
                 ||!TransportService.loadedMedicalDispatchPath(patient.serverLevel(),ride.route())
-                ||PlayerGuildFunds.balance(patient)<outbound.fare()+ride.route().fare()+FARE)return null;
+                ||PlayerGuildFunds.balance(patient)<outbound.fare()+ride.route().fare()+FARE)return roadsideDispatchQuote(patient,transit);
         return new DispatchQuote(ride,outbound);
+    }
+    private static boolean samePickupCity(ServerPlayer patient,MedicalPickup point,InfrastructurePlan.Facility hospital){
+        var saved=CountryServer.data(patient.server);
+        if(!saved.healthy())return false;
+        var countries=saved.state();
+        int country=countries.countryAt(point.x(),point.z());
+        return country>=0&&country==hospital.countryId()&&countries.closestCity(country,point.x(),point.z())==hospital.cityId();
+    }
+    private static Vec3 validRoadside(ServerPlayer patient,InfrastructurePlan plan,MedicalPickup pickup){
+        if(pickup==null)return null;
+        var position=TransportService.medicalPickupPosition(patient.serverLevel(),pickup.id());
+        if(position==null||patient.distanceToSqr(position)>64
+                ||plan.at(pickup.x(),(int)Math.floor(position.y),pickup.z()).isPresent()
+                ||plan.at(patient.getBlockX(),patient.getBlockY(),patient.getBlockZ()).isPresent())return null;
+        return position;
+    }
+    /** Server-derived local road position, not an arbitrary coordinate supplied by a client. */
+    private static DispatchQuote roadsideDispatchQuote(ServerPlayer patient,TransportState transit){
+        var city=CityLifeService.state(patient.server);
+        if(city==null||!readyPatient(patient,city)||requests(patient.server).containsKey(patient.getUUID())
+                ||transit.trips().stream().anyMatch(t->t.actor().kind()==TransportState.ActorKind.PLAYER
+                        &&t.actor().id().equals(patient.getUUID())&&!t.terminal()))return null;
+        var plan=InfrastructureServer.planFor(patient.serverLevel()).orElse(null);
+        if(plan==null||!plan.fingerprint().equals(city.infrastructureFingerprint())
+                ||plan.at(patient.getBlockX(),patient.getBlockY(),patient.getBlockZ()).isPresent())return null;
+        var hospitals=plan.facilities().stream().filter(f->hospital(f)&&publicFacility(patient,city,f)
+                        &&patient.distanceToSqr(Vec3.atCenterOf(f.entrance()))<=MAX_DISPATCH_DISTANCE*MAX_DISPATCH_DISTANCE
+                        &&onDutyClinician(city,f.id())!=null)
+                .sorted(Comparator.comparingDouble((InfrastructurePlan.Facility f)->patient.distanceToSqr(Vec3.atCenterOf(f.entrance())))
+                        .thenComparing(InfrastructurePlan.Facility::id)).limit(2).toList();
+        for(var h:hospitals){
+            var legs=TransportService.previewRoadsideMedical(patient,h);
+            if(legs.size()!=2)continue;
+            var out=legs.getFirst();var back=legs.getLast();var pickup=MedicalPickup.parse(back.origin());
+            if(validRoadside(patient,plan,pickup)==null||!samePickupCity(patient,pickup,h)
+                    ||!TransportService.loadedMedicalDispatchPath(patient.serverLevel(),out)
+                    ||!TransportService.loadedMedicalDispatchPath(patient.serverLevel(),back)
+                    ||PlayerGuildFunds.balance(patient)<out.fare()+back.fare()+FARE)continue;
+            return new DispatchQuote(new AmbulanceQuote(back,0,city.property(h.id()).version(),onDutyClinician(city,h.id()),
+                    pickup.label(),h.address()),out);
+        }
+        return null;
     }
     /** Checks the real owner still waiting at the agreed public pickup. No client coordinates or offscreen arrival. */
     public static boolean awaitingDispatch(ServerPlayer patient,TransportState.Trip ticket){
@@ -191,6 +235,13 @@ public final class CityMedicalResponse {
         var plan=InfrastructureServer.planFor(patient.serverLevel()).orElse(null);
         if(plan==null||!plan.fingerprint().equals(city.infrastructureFingerprint()))return false;
         var pickup=plan.facility(back.origin()).orElse(null);var hospital=plan.facility(back.destination()).orElse(null);
+        if(MedicalPickup.privateRoute(back.id())){
+            var point=MedicalPickup.parse(back.origin());
+            return hospital(hospital)&&publicFacility(patient,city,hospital)&&onDutyClinician(city,hospital.id())!=null
+                    &&validRoadside(patient,plan,point)!=null&&samePickupCity(patient,point,hospital)
+                    &&TransportService.roadPath(patient.serverLevel(),back)!=null
+                    &&(!ticket.dispatching()||TransportService.roadPath(patient.serverLevel(),out)!=null);
+        }
         return publicFacility(patient,city,pickup)&&hospital(hospital)&&publicFacility(patient,city,hospital)
                 &&pickup.site().equals(hospital.site())&&onDutyClinician(city,hospital.id())!=null
                 &&patient.serverLevel().hasChunkAt(pickup.entrance())
@@ -209,6 +260,9 @@ public final class CityMedicalResponse {
                 ||!route.id().startsWith("road/")||requests(patient.server).containsKey(patient.getUUID()))return false;
         var plan=InfrastructureServer.planFor(patient.serverLevel()).orElse(null);
         if(plan==null||!plan.fingerprint().equals(city.infrastructureFingerprint()))return false;
+        if(MedicalPickup.privateRoute(route.id()))
+            return ticket.medicalDispatch()&&!ticket.dispatching()&&awaitingDispatch(patient,ticket)
+                    &&TransportService.loadedMedicalDispatchPath(patient.serverLevel(),route);
         var from=plan.facility(route.origin()).orElse(null);var to=plan.facility(route.destination()).orElse(null);
         return publicFacility(patient,city,from)&&hospital(to)&&publicFacility(patient,city,to)&&from.site().equals(to.site())
                 &&onDutyClinician(city,to.id())!=null&&patient.distanceToSqr(Vec3.atCenterOf(from.entrance()))<=24*24

@@ -92,7 +92,9 @@ final class PhoneTravelService {
             String detail=t.status()+" · paid "+t.paid()+" gold · unused fare "+t.refundable()+" gold."
                     +(medical?" Medical transport only; treatment is separate. Leaving your ambulance ends unfinished travel after a brief wait.":"");
             if(t.dispatching()){
-                String pickup=plan.facility(state.route(t.currentRoute()).destination()).map(InfrastructurePlan.Facility::address).orElse("Registered pickup");
+                String pickupId=state.route(t.currentRoute()).destination();
+                var roadside=com.huntersandgates.transport.service.MedicalPickup.parse(pickupId);
+                String pickup=roadside!=null?roadside.label():plan.facility(pickupId).map(InfrastructurePlan.Facility::address).orElse("Registered pickup");
                 detail=(t.materialized()?"Ambulance travelling to ":"Dispatch waiting for safe departure to ")+pickup
                         +" · "+t.refundable()+" gold unused. Remain nearby; reopen to refresh.";
             }else if(t.medicalDispatch()&&!t.materialized())detail="Ambulance pickup reached · stand within six blocks of the departure lane to board. "+t.refundable()+" gold unused; treatment separate.";

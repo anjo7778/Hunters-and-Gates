@@ -51,7 +51,10 @@ public final class RoadTrafficServer {
         Route route = state.route(trip.currentRoute());
         if (route == null || !roadMode(route.mode())) return fail("Board this service at its native platform or terminal.");
         var origin = InfrastructureServer.facility(player.serverLevel(), route.origin()).orElse(null);
-        if (origin == null || player.distanceToSqr(Vec3.atCenterOf(origin.entrance())) > 24 * 24) return fail("Go to the departure entrance to board.");
+        if(trip.medicalDispatch()&&com.huntersandgates.transport.service.MedicalPickup.privateRoute(route.id())){
+            var pickup=TransportService.medicalPickupPosition(player.serverLevel(),route.origin());
+            if(pickup==null||player.distanceToSqr(pickup)>36)return fail("Stand beside the agreed verified roadside pickup.");
+        }else if (origin == null || player.distanceToSqr(Vec3.atCenterOf(origin.entrance())) > 24 * 24) return fail("Go to the departure entrance to board.");
         long cycle = TransportService.clock(player.server);
         if (cycle < trip.departureCycle()) return fail("This service is ready to board in " + Math.max(0,trip.departureCycle()-cycle) + " game seconds.");
         if(trip.medicalDispatch()&&(player.isPassenger()||!player.isAlive()||player.isSpectator()))
@@ -405,12 +408,17 @@ public final class RoadTrafficServer {
     }
 
     private static void arrive(ServerLevel level, TransportState state, AutomobileEntity auto, Trip trip, long cycle) {
-        UUID vehicleId=trip.vehicle();var facility=InfrastructureServer.facility(level,state.route(trip.currentRoute()).destination()).orElse(null);
-        if(facility==null||!InfrastructureServer.isReady(level,facility.id()))return;
+        UUID vehicleId=trip.vehicle();var route=state.route(trip.currentRoute());
+        if(route==null)return;
+        var facility=InfrastructureServer.facility(level,route.destination()).orElse(null);
+        boolean roadside=trip.dispatching()&&com.huntersandgates.transport.service.MedicalPickup.privateRoute(route.id());
+        if(!roadside&&(facility==null||!InfrastructureServer.isReady(level,facility.id())))return;
         if(trip.dispatching()){
+            Vec3 pickup=roadside?TransportService.medicalPickupPosition(level,route.destination()):Vec3.atBottomCenterOf(facility.entrance());
+            if(pickup==null||!level.hasChunkAt(BlockPos.containing(pickup)))return;
             var patient=level.getServer().getPlayerList().getPlayer(trip.actor().id());
             var original=state.vehicle(vehicleId);
-            if(original==null||!auto.getPassengers().isEmpty()||!level.hasChunkAt(facility.entrance())
+            if(original==null||!auto.getPassengers().isEmpty()
                     ||!com.huntersandgates.citylife.CityMedicalResponse.awaitingDispatch(patient,trip)
                     ||original.odometer()>Long.MAX_VALUE-state.route(trip.currentRoute()).distance()
                     ||!state.canArriveTogether(vehicleId,cycle))return;
@@ -419,7 +427,7 @@ public final class RoadTrafficServer {
             // leg restores this body at the local departure lane, not a remote copy.
             String saved=AutomobilityAdapter.captureParked(auto).toString();
             if(saved.length()>131072||!state.arrivePhysical(trip.id(),vehicleId,cycle))return;
-            state.registerVehicle(new Vehicle(original.id(),original.owner(),original.model(),facility.id(),VehicleStatus.STORED,
+            state.registerVehicle(new Vehicle(original.id(),original.owner(),original.model(),route.destination(),VehicleStatus.STORED,
                     original.entityId(),null,null,-1,original.purchasePrice(),original.locked(),original.keys(),
                     original.odometer()+state.route(trip.currentRoute()).distance(),original.condition(),saved));
             removeActive(level,auto.getUUID());destroyManaged(auto);SocietyServices.changed(level.getServer());

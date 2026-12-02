@@ -86,6 +86,45 @@ public final class TransportService {
         if(old!=null&&!old.equals(candidate)&&!(old.status()==ServiceStatus.PROVISIONED&&old.withStatus(ServiceStatus.READY,old.verification()).equals(candidate)))return null;
         return state.available(candidate)?candidate:null;
     }
+    /** Resolve a private pickup only against the existing completed loaded road.
+     * The endpoint is not inserted into the infrastructure/facility registry. */
+    public static Vec3 medicalPickupPosition(ServerLevel level,String id){
+        var pickup=MedicalPickup.parse(id);
+        if(pickup==null)return null;
+        var plan=RoadConstructionServer.planFor(level).orElse(null);
+        if(plan==null)return null;
+        var column=plan.surface(pickup.x(),pickup.z()).orElse(null);
+        if(column==null||column.shoulder()||!RoadConstructionServer.traversableLoaded(level,pickup.x(),pickup.z()))return null;
+        var position=new Vec3(pickup.x()+.5,column.surfaceY(),pickup.z()+.5);
+        if(!level.getWorldBorder().isWithinBounds(net.minecraft.core.BlockPos.containing(position)))return null;
+        return position;
+    }
+    /** Two frozen private roads between the player's actual local road and a real hospital. */
+    public static List<Route> previewRoadsideMedical(ServerPlayer patient,InfrastructurePlan.Facility hospital){
+        CountryServer.requireThread(patient.server);
+        var level=patient.serverLevel();var geometry=geometry(level);var state=state(patient.server);
+        if(hospital==null||geometry==null||state==null||!ModList.get().isLoaded("automobility"))return List.of();
+        if(!RoadConstructionServer.traversableLoaded(level,patient.getBlockX(),patient.getBlockZ()))return List.of();
+        var path=geometry.router.routeFromRoad(new Point(patient.getBlockX(),patient.getBlockZ()),point(hospital),state.closedRoadEdges()).orElse(null);
+        if(path==null||path.distance()<16||path.distance()>CityMedicalResponse.MAX_DISPATCH_DISTANCE||path.references().size()>512
+                ||!RoadConstructionServer.isReady(level,path.points()))return List.of();
+        var start=path.points().getFirst();MedicalPickup pickup;
+        try{pickup=new MedicalPickup(start.x(),start.z());}catch(IllegalArgumentException invalid){return List.of();}
+        var at=medicalPickupPosition(level,pickup.id());
+        if(at==null||patient.distanceToSqr(at)>36)return List.of();
+        var returnRoad=privateMedicalRoad(state,pickup.id(),hospital.id(),hospital.countryId(),path);
+        var outbound=privateMedicalRoad(state,hospital.id(),pickup.id(),hospital.countryId(),path.reversed());
+        if(returnRoad==null||outbound==null)return List.of();
+        return List.of(outbound,returnRoad);
+    }
+    private static Route privateMedicalRoad(TransportState state,String from,String to,int country,RoadVehicleRoute.Path path){
+        String id=MedicalPickup.ROUTE+UUID.nameUUIDFromBytes((from+">"+to+":"+path.fingerprint()).getBytes(StandardCharsets.UTF_8));
+        var route=new Route(id,from,to,Mode.TAXI,country,path.distance(),Math.max(1,1+path.distance()/128),
+                Math.max(1,(path.distance()+7)/8),1,ServiceStatus.READY,path.fingerprint(),path.references());
+        var old=state.route(id);
+        return (old==null||old.equals(route))&&state.available(route)?route:null;
+    }
+
     /** A dispatch preview may read only already loaded, entity-ticking road chunks. */
     public static boolean loadedMedicalDispatchPath(ServerLevel level,Route route){
         if(route==null||route.distance()>CityMedicalResponse.MAX_DISPATCH_DISTANCE)return false;
@@ -349,9 +388,20 @@ public final class TransportService {
         var existing = geometry.paths.get(route.id()); if (existing != null) return existing;
         var from = InfrastructureServer.facility(level, route.origin()).orElse(null);
         var to = InfrastructureServer.facility(level, route.destination()).orElse(null);
-        if (from == null || to == null) return null;
-        var result = route.roadEdges().stream().anyMatch(r -> r.startsWith("point/")) ? geometry.router.restore(route.roadEdges()).orElse(null) : geometry.router.route(point(from), point(to)).orElse(null);
-        if (result == null || !route.verification().equals(result.fingerprint())) return null;
+        RoadVehicleRoute.Path result;
+        if(MedicalPickup.privateRoute(route.id())){
+            boolean fromRoad=MedicalPickup.endpoint(route.origin());
+            var pickup=MedicalPickup.parse(fromRoad?route.origin():route.destination());
+            var hospital=fromRoad?to:from;
+            if(pickup==null||hospital==null||hospital.countryId()!=route.country()
+                    ||hospital.kind()!=FacilityKind.HOSPITAL&&hospital.kind()!=FacilityKind.CLINIC)return null;
+            var road=new Point(pickup.x(),pickup.z());var facility=point(hospital);
+            result=geometry.router.restoreMedicalPickup(route.roadEdges(),fromRoad?road:facility,fromRoad?facility:road,road).orElse(null);
+        }else{
+            if (from == null || to == null) return null;
+            result=route.roadEdges().stream().anyMatch(r -> r.startsWith("point/")) ? geometry.router.restore(route.roadEdges()).orElse(null) : geometry.router.route(point(from), point(to)).orElse(null);
+        }
+        if (result == null || !route.verification().equals(result.fingerprint())||MedicalPickup.privateRoute(route.id())&&result.distance()!=route.distance()) return null;
         if (geometry.paths.size() < TransportState.MAX_ROUTES) geometry.paths.put(route.id(), result);
         return result;
     }

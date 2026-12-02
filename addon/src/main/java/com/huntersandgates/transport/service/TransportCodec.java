@@ -118,7 +118,8 @@ public final class TransportCodec {
                 || state.revenue.size() > 32 || state.closedRoadEdges.size() > 16_384) throw new IllegalArgumentException("Transport bound exceeded");
         var active = new HashSet<Actor>(); var entities = new HashSet<UUID>();
         for (Trip trip : state.trips.values()) {
-            if(trip.medicalDispatch()&&!TransportState.medicalItinerary(trip.routes().stream().map(state::route).toList()))
+            if(trip.medicalDispatch()&&!TransportState.medicalItinerary(trip.routes().stream().map(state::route).toList())
+                    ||!trip.medicalDispatch()&&trip.routes().stream().anyMatch(MedicalPickup::privateRoute))
                 throw new IllegalArgumentException("Invalid saved medical dispatch itinerary");
             long cost = 0, unearned = 0; String previous = trip.origin();
             for (int i = 0; i < trip.routes().size(); i++) {

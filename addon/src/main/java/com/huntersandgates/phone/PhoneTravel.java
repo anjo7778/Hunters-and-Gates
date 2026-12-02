@@ -37,6 +37,7 @@ public final class PhoneTravel {
                 &&displayed.fare()==current.fare()&&current.departure()>=displayed.departure()
                 &&current.arrival()-current.departure()==displayed.arrival()-displayed.departure();
     }
-    static boolean publicRoute(String id){return id!=null&&!id.startsWith("rescue/")&&!id.startsWith("charter/");}
+    static boolean publicRoute(String id){return id!=null&&!id.startsWith("rescue/")&&!id.startsWith("charter/")
+            &&!com.huntersandgates.transport.service.MedicalPickup.privateRoute(id);}
     private static void text(String s,int max){if(s==null||s.isBlank()||s.length()>max)throw new IllegalArgumentException("Invalid travel text");}
 }

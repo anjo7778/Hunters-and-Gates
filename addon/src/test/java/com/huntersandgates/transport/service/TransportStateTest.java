@@ -91,6 +91,28 @@ final class TransportStateTest {
         assertTrue(s.cancel(patient,trip.id(),17));assertEquals(2,s.refund(patient));assertEquals(2,s.revenue(0));
         assertFalse(s.cancel(patient,trip.id(),18));
     }
+    @Test void privateRoadsidePickupNeverAppearsInOrdinaryItineraries(){
+        var s=new TransportState();
+        var pickup=new MedicalPickup(896,0);
+        assertEquals(pickup,MedicalPickup.parse(pickup.id()));
+        assertNull(MedicalPickup.parse("medical-pickup/0896/0"));
+        assertNull(MedicalPickup.parse("medical-pickup/30000000/0"));
+        assertNull(MedicalPickup.parse("medical-pickup/1/2/3"));
+        var out=new Route(MedicalPickup.ROUTE+UUID.randomUUID(),"hospital",pickup.id(),Mode.TAXI,0,128,2,16,1,
+                ServiceStatus.READY,"out-proof",List.of());
+        var back=new Route(MedicalPickup.ROUTE+UUID.randomUUID(),pickup.id(),"hospital",Mode.TAXI,0,128,2,16,1,
+                ServiceStatus.READY,"back-proof",List.of());
+        s.register(out);s.register(back);
+        assertTrue(s.itinerary("hospital",pickup.id(),0,100,Set.of(Mode.TAXI)).isEmpty());
+        var patient=new Actor(ActorKind.PLAYER,UUID.randomUUID());
+        assertThrows(IllegalArgumentException.class,()->s.book(UUID.randomUUID(),patient,Purpose.PERSONAL,List.of(out),0,""));
+        var ticket=s.book(UUID.randomUUID(),patient,Purpose.EMERGENCY,List.of(out,back),0,TransportState.MEDICAL_DISPATCH);
+        var restored=TransportCodec.decode(TransportCodec.encode(s));
+        assertEquals(ticket,restored.trip(ticket.id()));
+        assertTrue(restored.trip(ticket.id()).dispatching());
+        assertThrows(IllegalArgumentException.class,()->new Route("road/ordinary","hospital",pickup.id(),Mode.TAXI,0,128,2,16,1,
+                ServiceStatus.READY,"proof",List.of()));
+    }
     @Test void savedMedicalDispatchCanCompleteBothLegsWithTheSameNativeRegistration(){
         var s=new TransportState();
         var out=new Route("road/out","hospital","pickup",Mode.TAXI,0,128,2,16,1,ServiceStatus.READY,"out-proof",List.of());

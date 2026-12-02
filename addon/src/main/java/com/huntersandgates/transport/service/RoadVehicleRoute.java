@@ -41,6 +41,10 @@ public final class RoadVehicleRoute {
             laneJoins = laneJoins();
         }
         public List<Point> points() { return points; }
+        /** Reuse the same surveyed geometry; do not plan a new return shortcut. */
+        public Path reversed(){
+            var reverse=new ArrayList<>(points);Collections.reverse(reverse);return new Path(reverse,plan);
+        }
         public long distance() { return distances[distances.length - 1]; }
         public String fingerprint() { return plan.fingerprint().substring(0,32) + "-" + UUID.nameUUIDFromBytes(points.toString().getBytes(StandardCharsets.UTF_8)); }
         public List<String> cells() { Set<String> cells = new TreeSet<>(); for(int i=1;i<points.size();i++)cells.addAll(RoadVehicleRoute.cells(points.get(i-1),points.get(i))); return List.copyOf(cells); }
@@ -196,6 +200,32 @@ public final class RoadVehicleRoute {
         for (int at = finish; at >= 0; at = previous[at]) result.add(plan.vertices().get(at).point());
         Collections.reverse(result); if (!result.getFirst().equals(origin)) result.addFirst(origin);
         return Optional.of(new Path(result, plan));
+    }
+    /** Only the separately authenticated medical endpoint may be a non-vertex
+     * corner. Every segment must still follow the saved surveyed centerline.
+     * The ordinary saved-route decoder stays strict. */
+    public Optional<Path> restoreMedicalPickup(List<String> references,Point origin,Point destination,Point pickup){
+        if(origin==null||destination==null||pickup==null||origin.equals(destination)
+                ||origin.equals(pickup)==destination.equals(pickup)
+                ||!indices.containsKey(origin.equals(pickup)?destination:origin))return Optional.empty();
+        try{
+            var corners=new ArrayList<Point>();
+            for(String ref:references)if(ref.startsWith("point/")){
+                String[] fields=ref.split("/",-1);
+                if(fields.length!=4||Integer.parseInt(fields[1])!=corners.size())return Optional.empty();
+                var p=new Point(Integer.parseInt(fields[2]),Integer.parseInt(fields[3]));
+                if(!indices.containsKey(p)&&!p.equals(pickup))return Optional.empty();
+                corners.add(p);
+            }
+            if(corners.size()<2||corners.size()>512||!corners.getFirst().equals(origin)||!corners.getLast().equals(destination)
+                    ||new java.util.HashSet<>(corners).size()!=corners.size())return Optional.empty();
+            for(int i=1;i<corners.size();i++){
+                var a=corners.get(i-1);var b=corners.get(i);
+                if(a.equals(b)||a.x()!=b.x()&&a.z()!=b.z()||!plan.coversCenterline(a,b))return Optional.empty();
+            }
+            var path=new Path(corners,plan);
+            return path.distance()>0&&path.distance()<=512&&path.references().equals(references)?Optional.of(path):Optional.empty();
+        }catch(IllegalArgumentException malformed){return Optional.empty();}
     }
     public Optional<Path> restore(List<String> references) {
         List<Point> corners = new ArrayList<>();

@@ -74,8 +74,8 @@ public final class PowerSettingsScreen extends Screen {
     private Button categoryButton, inspectorAccess, inspectorMastery, inspectorCap, inspectorNpc;
     private PowerPolicy oddsPolicy;
     private Map<String, Double> playerOdds = Map.of(), npcOdds = Map.of();
-    private static final int TEXT = 0xFFE8EFF8, MUTED = 0xFFA9B9CC, BLUE = 0xFF82CFFF;
-    private static final int GOLD = 0xFFFFC477, EDGE = 0xFF536980;
+    private static final int TEXT=CivicTheme.TEXT, MUTED=CivicTheme.MUTED, BLUE=CivicTheme.BLUE;
+    private static final int GOLD=CivicTheme.GOLD, EDGE=CivicStyle.EDGE;
 
     private PowerSettingsScreen(Screen parent, PowerPolicy initial, Consumer<PowerPolicy> creationCommit) {
         super(Component.literal(PowerSettingsClient.ENTRY_LABEL));
@@ -135,7 +135,7 @@ public final class PowerSettingsScreen extends Screen {
         ((ChromeButton) categoryButton).dropdown = true;
         categoryButton.active = browsing() && !pending;
         categoryButton.setTooltip(Tooltip.create(Component.literal("Choose a category. Search also matches category names.")));
-        var search = new EditBox(font, x + filterWidth + 4, layout.filterY + 1,
+        var search = new CivicEditBox(font, x + filterWidth + 4, layout.filterY + 1,
                 Math.max(1, inner - 2 * filterWidth - 8), 18, Component.literal("Find family or category"));
         search.setMaxLength(80);
         search.setHint(Component.literal("Search families"));
@@ -212,6 +212,7 @@ public final class PowerSettingsScreen extends Screen {
         private final int anchorX, anchorY, anchorWidth, anchorHeight, originWidth, originHeight;
         private String filter = "";
         private int offset, x, y, panelWidth, panelHeight, perPage, count;
+        private ChoiceLayout geometry;
         private final boolean searchable;
         private final List<ChromeButton> optionButtons = new ArrayList<>();
         private List<Choice> matches = List.of();
@@ -227,21 +228,16 @@ public final class PowerSettingsScreen extends Screen {
         }
 
         @Override protected void init() {
-            panelWidth = Math.min(width - 16, Math.max(184, anchorWidth));
-            int reserved = searchable ? 84 : 60;
-            perPage = Math.max(1, Math.min(12, (height - reserved - 16) / 21));
-            int rows = Math.min(perPage, choices.size());
-            panelHeight = reserved + rows * 21;
-            int below = anchorY + anchorHeight + 3;
-            x = Math.max(8, Math.min(width - panelWidth - 8, anchorX));
-            y = below + panelHeight <= height - 8 ? below : Math.max(8, anchorY - panelHeight - 3);
-            if (y + panelHeight > height - 8) y = Math.max(8, height - panelHeight - 8);
-            if (width != originWidth || height != originHeight) { x = (width - panelWidth) / 2; y = (height - panelHeight) / 2; }
+            geometry=new ChoiceLayout(width,height,anchorX,anchorY,anchorWidth,anchorHeight,choices.size(),searchable,
+                    width!=originWidth||height!=originHeight);
+            x=geometry.x; y=geometry.y; panelWidth=geometry.width; panelHeight=geometry.height;
+            perPage=geometry.rows;
+            int rows=geometry.rows;
 
             optionButtons.clear();
             EditBox search = null;
             if (searchable) {
-                search = new EditBox(font, x + 8, y + 24, panelWidth - 16, 18, Component.literal("Search choices"));
+                search = new CivicEditBox(font, x + 8, geometry.searchY, panelWidth - 16, 18, Component.literal("Search choices"));
                 search.setMaxLength(80);
                 search.setHint(Component.literal("Search choices"));
                 // Vanilla EditBox can notify its responder during cursor/focus
@@ -250,20 +246,21 @@ public final class PowerSettingsScreen extends Screen {
                 search.moveCursorToEnd(false);
                 addRenderableWidget(search);
             }
-            int top = y + (searchable ? 48 : 24);
-            for (int i = 0; i < rows; i++) {
-                final int slot = i;
-                ChromeButton option = new ChromeButton("", () -> chooseSlot(slot),
-                        x + 8, top + slot * 21, panelWidth - 16, 19);
+            for(int i=0;i<rows;i++){
+                final int slot=i;
+                ChromeButton option=new ChromeButton("",()->chooseSlot(slot),
+                        x+8,geometry.optionY(slot),panelWidth-16,geometry.optionHeight);
+                option.choiceOption=true;
                 optionButtons.add(addRenderableWidget(option));
             }
-            int footer = y + panelHeight - 27;
-            int small = 29;
-            previousPage = addRenderableWidget(new ChromeButton("<", () -> turnPage(-1),
-                    x + 8, footer, small, 19));
-            nextPage = addRenderableWidget(new ChromeButton(">", () -> turnPage(1),
-                    x + 8 + small + 4, footer, small, 19));
-            addRenderableWidget(new ChromeButton("Cancel", this::onClose, x + panelWidth - 65, footer, 57, 19));
+            int footer=geometry.footerY;
+            int small=geometry.pagerWidth;
+            previousPage=addRenderableWidget(new ChromeButton("<",()->turnPage(-1),
+                    x+8,footer,small,19));
+            nextPage=addRenderableWidget(new ChromeButton(">",()->turnPage(1),
+                    x+8+small+4,footer,small,19));
+            addRenderableWidget(new ChromeButton("Cancel",this::onClose,
+                    x+panelWidth-geometry.cancelWidth-8,footer,geometry.cancelWidth,19));
             refreshChoices();
             if (search != null) {
                 setInitialFocus(search);
@@ -312,15 +309,19 @@ public final class PowerSettingsScreen extends Screen {
         }
 
         @Override public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-            if (width == originWidth && height == originHeight)
-                PowerSettingsScreen.this.render(g, -10000, -10000, partialTick);
-            else super.renderBackground(g, mouseX, mouseY, partialTick);
-            g.fill(0, 0, width, height, 0x66000000);
-            frame(g, x, y, panelWidth, panelHeight, 0xFF30445A, 0xFF131F30, BLUE, true);
-            line(g, heading, x + 9, y + 9, panelWidth - 18, TEXT);
-            if (count == 0) line(g, "No matching choices", x + 9, y + (searchable ? 52 : 28), panelWidth - 18, MUTED);
-            line(g, count == 0 ? "0" : (offset + 1) + "–" + Math.min(offset + perPage, count) + "/" + count,
-                    x + 76, y + panelHeight - 22, panelWidth - 145, MUTED);
+            if(width==originWidth&&height==originHeight)
+                PowerSettingsScreen.this.render(g,-10000,-10000,partialTick);
+            else CivicTheme.background(g,width,height);
+            g.fill(0,0,width,height,0x99000000);
+            CivicTheme.surface(g,x,y,panelWidth,panelHeight,CivicStyle.PANEL,BLUE);
+            g.fill(x+1,y+1,x+panelWidth-1,y+21,CivicStyle.HEADER);
+            line(g,heading,x+9,y+7,panelWidth-18,TEXT);
+            if(count==0)line(g,"No matching choices",x+9,geometry.optionY(0)+5,panelWidth-18,MUTED);
+            g.fill(x+8,geometry.footerY-4,x+panelWidth-8,geometry.footerY-3,EDGE);
+            int countX=x+8+geometry.pagerWidth*2+8;
+            int countW=x+panelWidth-geometry.cancelWidth-12-countX;
+            line(g,count==0?"0":(offset+1)+"–"+Math.min(offset+perPage,count)+"/"+count,
+                    countX,geometry.footerY+5,countW,MUTED);
         }
 
         @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
@@ -414,26 +415,13 @@ public final class PowerSettingsScreen extends Screen {
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        // Screen.render invokes renderBackground before its widgets. Paint AFTER
-        // the vanilla blur/dim pass so the header and panel chrome stay sharp.
-        super.renderBackground(g, mouseX, mouseY, partialTick);
-        int titleWidth = Math.min(layout.width, Math.max(220, font.width(title) + 40));
-        frame(g, (width - titleWidth) / 2, 5, titleWidth, 20, 0xFF48566A, 0xFF1C2736, 0xFFB4C5D5, true);
-        g.drawCenteredString(font, title, width / 2, 11, TEXT);
+        // Opaque dashboard surface: no world blur or fractional GUI transform.
+        CivicTheme.background(g,width,height);
         String state = isCreationDraft() ? "New world setup" : revision < 0 ? "Requesting server settings"
                 : (canEdit ? "World owner" : "Read-only: world-owner editing") + "  |  Revision " + revision;
         if (draft != null && !draft.equals(baseline)) state += "  |  Unapplied changes";
-        g.drawCenteredString(font, clipped(state, width - 16), width / 2, 28, MUTED);
-        if (layout.wide) {
-            frame(g, layout.left, layout.bodyTop, layout.navWidth, layout.bottom - layout.bodyTop, 0xF92C3849, 0xF9111926, EDGE, true);
-            line(g, "WORLD SETTINGS", layout.left + 8, layout.bodyTop + 10, layout.navWidth - 16, BLUE);
-            if (layout.bottom - layout.navY(4) > 78) {
-                int x = layout.left + layout.navWidth / 2, y = layout.bottom - 38;
-                g.fill(x - 20, y + 22, x + 20, y + 25, 0xFF26364D);
-                frame(g, x - 11, y - 5, 22, 28, 0xFF202443, 0xFF482C79, 0xFF8871C4, true);
-                g.fillGradient(x - 7, y, x + 7, y + 18, 0xFFB490FF, 0xFF55329B);
-            }
-        }
+        CivicTheme.header(g,font,layout.left,3,layout.width,"HUNTERS & GATES SETTINGS",state);
+        CivicTheme.tabBar(g,layout.tabs);
         frame(g, layout.bodyX, layout.bodyTop, layout.bodyWidth, layout.bottom - layout.bodyTop, 0xFC243346, 0xFC111C2A, EDGE, true);
         line(g, page.title, layout.bodyX + 9, layout.bodyTop + 6, layout.bodyWidth - 18, TEXT);
         if (layout.description) line(g, page.description, layout.bodyX + 9, layout.bodyTop + 17, layout.bodyWidth - 18, MUTED);
@@ -469,7 +457,7 @@ public final class PowerSettingsScreen extends Screen {
         int x = layout.bodyX + 7, span = layout.bodyWidth - 14;
         for (int i = 0; i < labels.length; i++) {
             int start = x + i * span / 4, end = x + (i + 1) * span / 4 - 3;
-            g.fill(start, layout.summaryY + 1, end, layout.summaryY + 12, 0xFF304154);
+            g.fill(start, layout.summaryY + 1, end, layout.summaryY + 12, CivicStyle.HEADER);
             line(g, labels[i], start + 3, layout.summaryY + 2, end - start - 6, colors[i]);
         }
     }
@@ -480,25 +468,49 @@ public final class PowerSettingsScreen extends Screen {
         FamilyInfo info = selectedInfo();
         FamilyRule rule = draft == null || info == null ? null : draft.family(info.id());
         if (!browsing() || rule == null) {
-            line(g, browsing() ? "Family details" : "Awakening policy", x + 9, y + 10, w - 18, BLUE);
-            wrapped(g, browsing() ? "Select a family to inspect its settings."
-                    : "Player and NPC rarity pools are independent. Select Family weights to configure individual powers.", x + 9, y + 29, w - 18, 6, MUTED);
+            CivicTheme.section(g,font,browsing()?"FAMILY DETAILS":"AWAKENING POLICY",x,y,w);
+            if(!browsing()&&draft!=null){
+                line(g,"PLAYER BASE DRAW",x+9,y+27,w-18,BLUE);
+                line(g,probabilities(false).isEmpty()?"No eligible family":probabilities(false).size()+" eligible families",x+9,y+40,w-18,TEXT);
+                line(g,"NPC BASE DRAW",x+9,y+60,w-18,CivicStyle.GOOD);
+                line(g,probabilities(true).isEmpty()?"No eligible family":probabilities(true).size()+" eligible families",x+9,y+73,w-18,TEXT);
+                wrapped(g,"Bars show base random odds, not rank or strength. NPC class filters still apply. Empty pools grant no power.",
+                        x+9,y+93,w-18,Math.max(1,Math.min(8,(layout.bottom-y-99)/10)),MUTED);
+            }else wrapped(g,"Select a family to inspect its settings.",x+9,y+29,w-18,6,MUTED);
             return;
         }
         icon(g, info, x + 9, y + 9, 24);
         line(g, info.name(), x + 40, y + 10, w - 49, TEXT);
         line(g, wordsCategory(info.category()), x + 40, y + 23, w - 49, MUTED);
         g.fill(x + 9, y + 39, x + w - 9, y + 40, EDGE);
-        line(g, availability(rule.availability()), x + 9, y + 45, w - 18, BLUE);
         MasteryRule mastery = draft.npcMasteryFor(info.id());
-        line(g, words(mastery.mode()) + (rule.npcMastery() == null ? " (world)" : " (override)"), x + 9, y + 56, w - 18, TEXT);
-        line(g, "Known holders: " + holders.getOrDefault(info.id(), 0), x + 9, y + 67, w - 18, MUTED);
-        line(g, "Player " + percentage(probabilities(false).getOrDefault(info.id(), 0.0))
-                + " / NPC " + percentage(probabilities(true).getOrDefault(info.id(), 0.0)), x + 9, y + 78, w - 18, MUTED);
+        if(page==Page.MASTERY){
+            line(g,"EFFECTIVE NPC POLICY",x+9,y+45,w-18,BLUE);
+            line(g,info.implemented()&&info.npcUse()?words(mastery.mode()):"NPC kit unavailable",x+9,y+56,w-18,TEXT);
+            if(info.implemented()&&info.npcUse()){
+                line(g,MasteryPresentation.limit(mastery),x+9,y+67,w-18,MasteryPresentation.color(mastery));
+                line(g,rule.npcMastery()==null?"Inherited from world":"Family override",x+9,y+78,w-18,MUTED);
+            }
+        }else if(page==Page.AVAILABILITY){
+            int count=holders.getOrDefault(info.id(),0);
+            var player=AvailabilityPresentation.claim(info,rule,false,count,legacyUniqueBlocked);
+            var npc=AvailabilityPresentation.claim(info,rule,true,count,legacyUniqueBlocked);
+            line(g,availability(rule.availability()),x+9,y+45,w-18,AvailabilityPresentation.color(rule.availability()));
+            line(g,"Known holders: "+count,x+9,y+56,w-18,MUTED);
+            line(g,"Player: "+player.label(),x+9,y+67,w-18,player.color());
+            line(g,"NPC: "+npc.label(),x+9,y+78,w-18,npc.color());
+        }else{
+            line(g, availability(rule.availability()), x + 9, y + 45, w - 18, BLUE);
+            line(g, words(mastery.mode()) + (rule.npcMastery() == null ? " (world)" : " (override)"), x + 9, y + 56, w - 18, TEXT);
+            line(g, "Known holders: " + holders.getOrDefault(info.id(), 0), x + 9, y + 67, w - 18, MUTED);
+            line(g, "Player " + percentage(probabilities(false).getOrDefault(info.id(), 0.0))
+                    + " / NPC " + percentage(probabilities(true).getOrDefault(info.id(), 0.0)), x + 9, y + 78, w - 18, MUTED);
+        }
         if (layout.bottom - y >= 214) wrapped(g, !info.implemented() ? "Planned: not editable."
                 : rule.availability() == Availability.PLAYER_EXCLUSIVE ? "NPC acquisition blocked."
                 : rule.availability() == Availability.DISABLED ? "New acquisition disabled."
                 : rule.reservePlayer() ? "Reserved for the owner."
+                : page==Page.AVAILABILITY ? "Claim policy only. Random weights, individual eligibility and server validation still apply. Existing holdings are preserved."
                 : mastery.mode() == MasteryMode.RESTRICTED ? "Earned stages above the cap are suspended."
                 : "Rank and mastery remain separate.", x + 9, y + 188, w - 18, Math.max(1, (layout.bottom - y - 193) / 10), MUTED);
     }
@@ -693,7 +705,7 @@ public final class PowerSettingsScreen extends Screen {
 
     /** Native input, focus and narration retained; only paint changes. */
     private final class ChromeButton extends Button {
-        boolean selected, navigation, titleButton, dropdown;
+        boolean selected, navigation, titleButton, dropdown, choiceOption;
         int navIcon = -1;
         ChromeButton(String label, Runnable action, int x, int y, int w, int h) {
             super(x, y, w, h, Component.literal(label), button -> action.run(), DEFAULT_NARRATION);
@@ -702,16 +714,18 @@ public final class PowerSettingsScreen extends Screen {
             int x = getX(), y = getY(), w = getWidth(), h = getHeight();
             boolean lit = selected || active && (isHoveredOrFocused() || this == apply);
             int color = active || selected ? TEXT : MUTED;
-            if (!titleButton || lit) frame(g, x, y, w, h,
-                    lit ? 0xFF3B739D : active ? 0xFF3A4C60 : 0xFF27313D,
-                    lit ? 0xFF1B3F62 : 0xFF202C3A,
-                    lit ? 0xFF8AD9FF : active ? 0xFF677E95 : 0xFF414D5A, false);
+            if (!titleButton || lit) CivicTheme.action(g,x,y,w,h,active,selected,isHoveredOrFocused()||this==apply,navigation);
             if (titleButton) line(g, getMessage().getString(), x + 3, y + (h - 9) / 2, w - 6, color);
-            else if (navigation && h >= 22) {
-                int inset = layout.wide && navIcon >= 0 ? 24 : 0;
+            else if(choiceOption){
+                int markX=x+7,markY=y+(h-9)/2;
+                CivicTheme.surface(g,markX,markY,9,9,CivicStyle.PANEL,selected?BLUE:EDGE);
+                if(selected)g.fill(markX+2,markY+2,markX+7,markY+7,BLUE);
+                line(g,getMessage().getString(),x+22,y+(h-9)/2,w-28,color);
+            }else if (navigation) {
+                int inset = 0;
                 if (inset > 0) navigationIcon(g, navIcon, x + 5, y + (h - 16) / 2, selected ? 0xFFBCE6FF : 0xFFBAC9DA);
                 var lines = font.split(getMessage(), Math.max(1, w - 10 - inset));
-                int n = Math.min(2, lines.size());
+                int n = Math.min(h>=20?2:1, lines.size());
                 int y0 = y + (h - n * 10) / 2 + 1;
                 for (int i = 0; i < n; i++) g.drawString(font, lines.get(i),
                         x + inset + (w - inset - font.width(lines.get(i))) / 2, y0 + 10 * i, color, false);
@@ -736,16 +750,9 @@ public final class PowerSettingsScreen extends Screen {
         var lines = font.split(Component.literal(value), Math.max(1, available));
         for (int i = 0; i < Math.min(maxLines, lines.size()); i++) g.drawString(font, lines.get(i), x, y + i * 10, color, false);
     }
-    private static void frame(GuiGraphics g, int x, int y, int w, int h, int top, int bottom, int edge, boolean corners) {
-        if (w < 4 || h < 4) return;
-        g.fill(x, y, x + w, y + h, 0xFF101722);
-        g.fillGradient(x + 1, y + 1, x + w - 1, y + h - 1, top, bottom);
-        g.fill(x + 1, y, x + w - 1, y + 1, edge);
-        g.fill(x, y + 1, x + 1, y + h - 1, edge);
-        g.fill(x + 1, y + h - 1, x + w - 1, y + h, edge);
-        g.fill(x + w - 1, y + 1, x + w, y + h - 1, edge);
-        if (corners) for (int dx : new int[]{x, x + w - 4}) for (int dy : new int[]{y, y + h - 4})
-            g.fill(dx, dy, dx + 4, dy + 4, 0xFFB1C1D1);
+    private static void frame(GuiGraphics g,int x,int y,int w,int h,int top,int bottom,int edge,boolean corners){
+        // Legacy caller geometry remains stable; all surfaces use the shared dashboard tokens.
+        CivicTheme.surface(g,x,y,w,h,edge==BLUE?CivicStyle.SELECTED:CivicStyle.PANEL,edge==BLUE?BLUE:CivicStyle.EDGE);
     }
 
     private static void navigationIcon(GuiGraphics g, int index, int x, int y, int color) {
@@ -787,11 +794,13 @@ public final class PowerSettingsScreen extends Screen {
 
     private final class RuleList extends ContainerObjectSelectionList<RuleRow> {
         RuleList(int width, int height, int top) {
-            super(Minecraft.getInstance(), width, height, top, layout.dense ? 42 : 58);
+            super(Minecraft.getInstance(), width, height, top,
+                    page==Page.AWAKENING?AwakeningPresentation.itemHeight(layout.dense)
+                            :page==Page.MASTERY?MasteryPresentation.itemHeight(layout.dense):AvailabilityPresentation.itemHeight(layout.dense));
             centerListVertically = false;
         }
         @Override protected void renderListBackground(GuiGraphics g) {
-            g.fill(getX(), getY(), getX() + getWidth(), getY() + getHeight(), 0xFF121D2A);
+            g.fill(getX(), getY(), getX() + getWidth(), getY() + getHeight(), CivicStyle.BACKGROUND);
         }
         @Override protected void renderListSeparators(GuiGraphics g) {
             g.fill(getX(), getY(), getX() + getWidth(), getY() + 1, EDGE);
@@ -846,7 +855,7 @@ public final class PowerSettingsScreen extends Screen {
             return self[0];
         }
         EditBox number(String label, int value, IntConsumer change, boolean active) {
-            var field = new EditBox(font, 0, 0, 100, 20, Component.literal(name + " " + label));
+            var field = new CivicEditBox(font, 0, 0, 100, 20, Component.literal(name + " " + label));
             field.setMaxLength(6);
             field.setFilter(text -> text.matches("[0-9]{0,6}") && (text.isEmpty() || Integer.parseInt(text) <= PowerPolicy.MAX_WEIGHT));
             field.setValue(Integer.toString(value));
@@ -873,7 +882,29 @@ public final class PowerSettingsScreen extends Screen {
                     layout.dense ? Math.min(128, Math.max(100, (rowWidth - 10) / 3)) - 4 : rowWidth - 10, TEXT);
             place(left + 5, top, rowWidth - 10);
             for (AbstractWidget widget : widgets) widget.render(graphics, mouseX, mouseY, partialTick);
-            line(graphics, detail(), left + 5, top + (layout.dense ? 27 : 44), rowWidth - 10, MUTED);
+            renderDetails(graphics,left,top,rowWidth);
+        }
+        void renderDetails(GuiGraphics g,int left,int top,int rowWidth){
+            line(g,detail(),left+5,top+(layout.dense?27:44),rowWidth-10,MUTED);
+        }
+        void renderOdds(GuiGraphics g,int left,int top,int rowWidth,double player,double npc){
+            int labelY=top+AwakeningPresentation.weightLabelY(layout.dense);
+            // Both odds rows end in the same two editable weight fields.
+            for(int i=0;i<2;i++){
+                var field=widgets.get(widgets.size()-2+i);
+                line(g,i==0?"PLAYER WEIGHT":"NPC WEIGHT",field.getX(),labelY,field.getWidth(),MUTED);
+            }
+            int x=left+5,w=rowWidth-10,y=top+AwakeningPresentation.oddsY(layout.dense);
+            int first=(w-8)/2;
+            drawOdds(g,x,y,first,"Player",player,BLUE);
+            drawOdds(g,x+first+8,y,w-first-8,"NPC",npc,CivicStyle.GOOD);
+        }
+        void drawOdds(GuiGraphics g,int x,int y,int w,String who,double chance,int accent){
+            line(g,who+" "+percentage(chance),x,y,w,accent);
+            if(w<=0)return;
+            g.fill(x,y+11,x+w,y+14,CivicStyle.EDGE);
+            int filled=AwakeningPresentation.barPixels(w,chance);
+            if(filled>0)g.fill(x,y+11,x+filled,y+14,accent);
         }
         private List<AbstractWidget> controls() {
             if (select == null) return widgets;
@@ -928,6 +959,29 @@ public final class PowerSettingsScreen extends Screen {
                 }, edit && info.npcUse());
             }
         }
+        @Override void renderDetails(GuiGraphics g,int left,int top,int rowWidth){
+            if(page==Page.AVAILABILITY&&info.implemented()){
+                var rule=draft.family(info.id());
+                int count=holders.getOrDefault(info.id(),0);
+                int x=left+5,w=rowWidth-10,y=top+AvailabilityPresentation.captionY(layout.dense);
+                line(g,availability(rule.availability())+" • "+count+" known holders",x,y,w,
+                        AvailabilityPresentation.color(rule.availability()));
+                int statusY=top+AvailabilityPresentation.statusY(layout.dense),first=(w-6)/2;
+                for(int i=0;i<2;i++){
+                    int sx=i==0?x:x+first+6,sw=i==0?first:w-first-6;
+                    var state=AvailabilityPresentation.claim(info,rule,i==1,count,legacyUniqueBlocked);
+                    CivicTheme.surface(g,sx,statusY,sw,15,CivicStyle.HEADER,CivicStyle.EDGE);
+                    line(g,(i==0?"Player: ":"NPC: ")+state.label(),sx+4,statusY+4,sw-8,state.color());
+                }
+                return;
+            }
+            if(page!=Page.AWAKENING||!info.implemented()){
+                super.renderDetails(g,left,top,rowWidth);
+                return;
+            }
+            renderOdds(g,left,top,rowWidth,probabilities(false).getOrDefault(info.id(),0.0),
+                    probabilities(true).getOrDefault(info.id(),0.0));
+        }
         @Override String detail() {
             if (!info.implemented()) return "Planned catalog entry — its gameplay kit is not available.";
             if (page == Page.AVAILABILITY) return wordsCategory(info.category()) + "  |  Known holders: " + holders.getOrDefault(info.id(), 0)
@@ -940,14 +994,19 @@ public final class PowerSettingsScreen extends Screen {
     private final class PoolRow extends RuleRow {
         final Rarity rarity;
         PoolRow(Rarity rarity) {
-            super(words(rarity) + " pool  —  Player / NPC weights"); this.rarity = rarity;
+            super(words(rarity) + " rarity pool"); this.rarity = rarity;
             number("player pool weight", draft.playerPools().get(rarity), value -> pool(rarity, false, value), editable());
             number("NPC pool weight", draft.npcPools().get(rarity), value -> pool(rarity, true, value), editable());
         }
-        @Override String detail() {
-            double player = probabilities(false).entrySet().stream().filter(entry -> draft.family(entry.getKey()).rarity() == rarity).mapToDouble(Map.Entry::getValue).sum();
-            double npc = probabilities(true).entrySet().stream().filter(entry -> draft.family(entry.getKey()).rarity() == rarity).mapToDouble(Map.Entry::getValue).sum();
-            return "Base eligible pool: player " + percentage(player) + "  |  NPC " + percentage(npc);
+        private double poolOdds(boolean npc){
+            return probabilities(npc).entrySet().stream().filter(entry->draft.family(entry.getKey()).rarity()==rarity)
+                    .mapToDouble(Map.Entry::getValue).sum();
+        }
+        @Override void renderDetails(GuiGraphics g,int left,int top,int rowWidth){
+            renderOdds(g,left,top,rowWidth,poolOdds(false),poolOdds(true));
+        }
+        @Override String detail(){
+            return "Base eligible pool: player "+percentage(poolOdds(false))+" | NPC "+percentage(poolOdds(true));
         }
     }
 
@@ -1011,6 +1070,30 @@ public final class PowerSettingsScreen extends Screen {
                     anchor -> pickMastery(info, anchor, true), edit && rule != null && rule.mode() == MasteryMode.RESTRICTED);
         }
         private MasteryRule current() { return info == null ? draft.npcMastery() : draft.family(info.id()).npcMastery(); }
+        @Override void renderDetails(GuiGraphics g,int left,int top,int rowWidth){
+            if(info!=null&&(!info.implemented()||!info.npcUse())){
+                super.renderDetails(g,left,top,rowWidth);
+                return;
+            }
+            MasteryRule effective=info==null?draft.npcMastery():draft.npcMasteryFor(info.id());
+            int x=left+5,w=rowWidth-10,y=top+MasteryPresentation.captionY(layout.dense);
+            String source=info==null?"WORLD POLICY":current()==null?"INHERITED":"FAMILY OVERRIDE";
+            int color=MasteryPresentation.color(effective);
+            line(g,source+" • "+MasteryPresentation.limit(effective),x,y,w,color);
+            int stripY=top+MasteryPresentation.stripY(layout.dense);
+            PowerMastery[] stages=PowerMastery.values();
+            int gap=3,span=w+gap;
+            for(int i=0;i<stages.length;i++){
+                int sx=x+i*span/stages.length,sw=x+(i+1)*span/stages.length-gap-sx;
+                int state=MasteryPresentation.stageState(effective,stages[i]);
+                int edge=state==1?color:CivicStyle.EDGE;
+                int fill=state==1?CivicStyle.SELECTED:state<0?CivicStyle.DISABLED:CivicStyle.HEADER;
+                CivicTheme.surface(g,sx,stripY,sw,15,fill,edge);
+                String label=stages[i].displayName();
+                if(font.width(label)>sw-6)label=MasteryPresentation.shortName(stages[i]);
+                CivicTheme.line(g,font,label,sx+3,stripY+4,sw-6,state==1?TEXT:MUTED);
+            }
+        }
         @Override String detail() {
             if (info != null && !info.implemented()) return "Planned family — no NPC ability kit to configure yet.";
             if (info != null && !info.npcUse()) return "NPC use is not implemented for this family.";

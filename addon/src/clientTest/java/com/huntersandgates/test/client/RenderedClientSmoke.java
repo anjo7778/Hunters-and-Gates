@@ -475,6 +475,7 @@ public final class RenderedClientSmoke {
             waitFor("tablet receives authenticated home records", () -> mc.screen instanceof HunterTabletScreen tablet && tablet.hasLiveHomeRecords());
             action("refresh tablet home through native control", () -> clickWidget("Refresh home"));
             waitFor("tablet refresh receives authenticated home records", () -> mc.screen instanceof HunterTabletScreen tablet && tablet.hasLiveHomeRecords());
+            action("compact tablet shows authenticated national identity", () -> check(mc.screen instanceof HunterTabletScreen tablet&&tablet.hasCompactIdentityStrip(),"Compact identity strip absent"));
             screenCapture("hunter_tablet_home");
             action("resize tablet to wide layout", () -> {
                 mc.options.guiScale().set(1); mc.resizeDisplay();
@@ -486,6 +487,17 @@ public final class RenderedClientSmoke {
             waitFor("actual native tablet viewer opens", this::isNativeHubScreen);
             waitFor("native guild roster receives four registered ranks", NativePresentationClientProbe::rosterReady);
             action("observe registered ranks in native roster", NativePresentationClientProbe::observeRoster);
+            action("native tablet opens original dashboard without extra transform", () -> {
+                check(NativeTabletShell.attached(mc.screen)&&!NativeTabletShell.framed(mc.screen),"Native dashboard was wrapped by default");
+                check(NativeTabletShell.themedSurfaceCount(mc.screen)==0&&NativeTabletShell.themedLabelCount(mc.screen)==0,"Original dashboard was recolored");
+            });
+            screenCapture("native_registered_roster_original_default");
+            action("optional native frame remains accessible", () -> {
+                var hub=mc.screen;
+                var event=new ScreenEvent.KeyPressed.Pre(hub,org.lwjgl.glfw.GLFW.GLFW_KEY_F,0,org.lwjgl.glfw.GLFW.GLFW_MOD_ALT);
+                NeoForge.EVENT_BUS.post(event);
+                check(event.isCanceled()&&mc.screen==hub&&NativeTabletShell.framed(hub),"Optional frame replaced native screen or failed to open");
+            });
             waitFor("native tablet shell renders the actual roster", () -> NativeTabletShell.hasRenderedFrame(mc.screen));
             screenCapture("native_registered_roster");
             action("native tablet full-size control retains the original screen", () -> {
@@ -713,7 +725,7 @@ public final class RenderedClientSmoke {
             societyPage(page); screenCapture("society_" + page.name().toLowerCase(java.util.Locale.ROOT));
         }
         societyPage(SocietyView.Page.ASSOCIATION);
-        action("register awakened Hunter through Association widget", () -> clickWidget("Register"));
+        action("register awakened Hunter through Association widget", () -> clickSocietyRowAction("license","Register"));
         societyApplied("registration");
         serverAction("Association packet registers actual native player", NativeSocietyServicesClientProbe::registered);
         screenCapture("society_association");
@@ -725,7 +737,7 @@ public final class RenderedClientSmoke {
         serverAction("auction packet preserves original item in escrow", NativeSocietyServicesClientProbe::auctionOpened);
         screenCapture("society_market");
         societyPage(SocietyView.Page.SERVICES);
-        action("review insurance before payment", () -> clickWidget("Review coverage"));
+        action("review insurance before payment", () -> clickSocietyRowAction("insurance","Review coverage"));
         societyApplied("insurance quote");
         serverAction("reviewing service quote leaves native gold untouched", NativeSocietyServicesClientProbe::quoteReviewed);
         screenCapture("society_quote");
@@ -802,9 +814,16 @@ public final class RenderedClientSmoke {
         societyList().setScrollAmount(societyRowIndex(id) * societyScreen().rowItemHeight());
     }
     private void clickSocietyRowAction(String id, String label) {
-        GuiEventListener entry = (GuiEventListener) ((List<?>) societyList().children()).get(societyRowIndex(id));
-        var widget = widgets(List.of(entry)).stream().filter(w -> w.active && w.getMessage().getString().equals(label)).findFirst().orElseThrow();
-        clickWidget(widget, label);
+        var list=societyList();
+        GuiEventListener entry=(GuiEventListener)((List<?>)list.children()).get(societyRowIndex(id));
+        var widget=widgets(List.of(entry)).stream().filter(w->w.active&&w.visible&&w.getMessage().getString().equals(label)).findFirst().orElseThrow();
+        check(widget.getX()>=list.getX()&&widget.getRight()<=list.getRight()
+                &&widget.getY()>=list.getY()&&widget.getBottom()<=list.getBottom(),
+                "Society action is clipped by its list: "+label+" widget="+widget.getX()+","+widget.getY()
+                        +".."+widget.getRight()+","+widget.getBottom()+" list="+list.getX()+","+list.getY()
+                        +".."+list.getRight()+","+list.getBottom());
+        clickWidget(widget,label);
+        check(societyScreen().pending(),"Visible Society action did not initiate a server request: "+label);
     }
 
     private void settingsPlan() {
@@ -1689,15 +1708,46 @@ public final class RenderedClientSmoke {
             Files.createDirectories(output);
             String name = captureName;
             try (NativeImage image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
+                // A deliberately limited dashboard palette is not a blank frame.
+                // Use spatial contrast for our opaque, flat screens; preserve
+                // the existing >32-color guard for every world and donor capture.
+                boolean flatDashboard=guiCapture&&!isNativeHubScreen();
                 Set<Integer> colors = new HashSet<>();
-                for (int y = 0; y < image.getHeight(); y += 11) for (int x = 0; x < image.getWidth(); x += 11) colors.add(image.getPixelRGBA(x, y));
-                check(image.getWidth() >= 640 && image.getHeight() >= 360 && colors.size() > 32, "Framebuffer is too small or blank");
+                int stride=flatDashboard?2:11;
+                int[] minimum=new int[48],maximum=new int[48];
+                java.util.Arrays.fill(minimum,255);
+                for (int y=0;y<image.getHeight();y+=stride) for(int x=0;x<image.getWidth();x+=stride){
+                    int pixel=image.getPixelRGBA(x,y);
+                    colors.add(pixel&0xffffff);
+                    if(flatDashboard){
+                        int luma=(299*(pixel&255)+587*((pixel>>>8)&255)+114*((pixel>>>16)&255))/1000;
+                        int cell=Math.min(5,y*6/image.getHeight())*8+Math.min(7,x*8/image.getWidth());
+                        minimum[cell]=Math.min(minimum[cell],luma);
+                        maximum[cell]=Math.max(maximum[cell],luma);
+                    }
+                }
+                int contrastCells=0,contrastRows=0,contrastColumns=0;
+                for(int i=0;i<48;i++)if(maximum[i]-minimum[i]>=48){
+                    contrastCells++;contrastRows|=1<<(i/8);contrastColumns|=1<<(i%8);
+                }
+                int activeRows=Integer.bitCount(contrastRows),activeColumns=Integer.bitCount(contrastColumns);
+                // Retain the actual failed framebuffer for debugging instead of
+                // losing the only visual evidence when the assertion fails.
                 image.writeToFile(output.resolve(name + ".png"));
+                check(image.getWidth()>=640&&image.getHeight()>=360&&
+                        (flatDashboard?colors.size()>=5&&contrastCells>=6&&activeRows>=2&&activeColumns>=2:colors.size()>32),
+                        "Framebuffer is too small or blank: "+name+" colors="+colors.size()+" contrastCells="+contrastCells
+                                +" rows="+activeRows+" columns="+activeColumns);
                 Map<String, Object> capture = new LinkedHashMap<>();
                 capture.put("filename", name + ".png");
                 capture.put("width", image.getWidth());
                 capture.put("height", image.getHeight());
                 capture.put("sampled_colors", colors.size());
+                if(flatDashboard){
+                    capture.put("dashboard_contrast_cells",contrastCells);
+                    capture.put("dashboard_contrast_rows",activeRows);
+                    capture.put("dashboard_contrast_columns",activeColumns);
+                }
                 if (mc.player != null) capture.put("client_actor_scale", mc.player.getAttributeValue(Attributes.SCALE));
                 capture.put("world_frame", worldFrames);
                 capture.put("construct_kind", captureKind);
@@ -1790,6 +1840,7 @@ public final class RenderedClientSmoke {
                         capture.put("desktop_apps", tablet.hasDesktopApps());
                         capture.put("framed_app_grid", tablet.hasFramedAppGrid());
                         capture.put("home_records_loaded", tablet.hasLiveHomeRecords());
+                        capture.put("compact_identity_strip", tablet.hasCompactIdentityStrip());
                         capture.put("public_report_count", tablet.publicReportCount());
                         capture.put("gui_width", tablet.width);
                         capture.put("gui_height", tablet.height);

@@ -23,6 +23,7 @@ public final class HunterTabletScreen extends Screen {
     private CivicTheme.CivicButton refresh;
     private String countryStatus="Loading country records",newsStatus="Loading public reports";
     public boolean hasFramedAppGrid(){return grid!=null&&grid.fits();}
+    public boolean hasCompactIdentityStrip(){return grid!=null&&!layout.wide&&TabletGrid.identityHeight(false,height)>0&&TabletHomeData.identity(countryRecords)!=null;}
     public boolean hasLiveHomeRecords(){
         return countryRequest<0&&newsRequest<0&&TabletHomeData.identity(countryRecords)!=null
                 &&newsRecords!=null&&newsRecords.healthy()&&newsRecords.page()==Page.NEWS;
@@ -37,10 +38,10 @@ public final class HunterTabletScreen extends Screen {
         layout=new CivicLayout(width,height,true,37,40);
         var apps=List.of(
             new App("Hunters","Public Hunter identities and careers",1,()->SocietyClient.open(this,Page.HUNTERS)),
-            new App("Guild roster","Open the original authorized guild Hunter roster",0,this::openGuildRoster),
+            new App("Guild roster","Original authorized roster. Alt+Home returns; Alt+F toggles optional frame.",0,this::openGuildRoster),
             new App("Market","Actual auctions and escrow",3,()->SocietyClient.open(this,Page.MARKET)),
             new App("News","Reported events from the running world",6,()->SocietyClient.open(this,Page.NEWS)),
-            new App("Native Hunter Hub","Guilds, teams, gates, raids and original Hunter profile",9,this::openNativeHub),
+            new App("Native Hunter Hub","Original guilds, teams, gates and profile. Alt+Home returns; Alt+F toggles optional frame.",9,this::openNativeHub),
             new App("Hunter Society","Public society dashboard",10,()->SocietyClient.open(this,Page.OVERVIEW)),
             new App("Services","Native quotes, contracts and commissions",4,()->SocietyClient.open(this,Page.SERVICES)),
             new App("Academies","Training, students and instructors",2,()->SocietyClient.open(this,Page.ACADEMY)),
@@ -49,7 +50,8 @@ public final class HunterTabletScreen extends Screen {
             new App("Power settings","World awakening settings and controls",11,()->PowerSettingsClient.openWorld(this)),
             new App("Policies","Public policies; only the world owner may edit",7,()->SocietyClient.open(this,Page.SETTINGS))
         );
-        grid=new TabletGrid(layout.bodyX+8,49,layout.bodyWidth-16,layout.bottom-56,layout.wide);
+        int reserve=TabletGrid.identityHeight(layout.wide,height);
+        grid=new TabletGrid(layout.bodyX+8,65+reserve,layout.bodyWidth-16,layout.bottom-72-reserve,layout.wide);
         for(int i=0;i<apps.size();i++){
             var app=apps.get(i);
             var button=addRenderableWidget(CivicTheme.button(Component.literal(app.title()),ignored->app.action().run())
@@ -108,13 +110,23 @@ public final class HunterTabletScreen extends Screen {
         countryRequest=newsRequest=-1;needsRefresh=true;
     }
     @Override public void renderBackground(GuiGraphics g,int mouseX,int mouseY,float delta){
-        super.renderBackground(g,mouseX,mouseY,delta);
-        CivicTheme.bezel(g,layout.left-18,1,layout.width+36,height-2);
-        CivicTheme.header(g,font,layout.left+5,11,layout.width-10,"HUNTER TABLET • HUNTERS & GATES","Home  /  Hunter network");
-        CivicTheme.panel(g,layout.bodyX,45,layout.bodyWidth,layout.bottom-45,false);
-        if(layout.wide){
-            int pictureY=48,pictureH=Math.min(102,Math.max(0,grid.y(0)-pictureY-7));
-            CivicTheme.panorama(g,layout.bodyX+5,pictureY,layout.bodyWidth-10,pictureH);
+        CivicTheme.background(g,width,height);
+        var national=TabletHomeData.identity(countryRecords);
+        String subtitle=!layout.wide&&TabletGrid.identityHeight(false,height)==0&&national!=null
+                ?"Residence: "+national.residence()+" • "+national.city():"Home / Hunter network";
+        CivicTheme.header(g,font,layout.left,4,layout.width,"HUNTER TABLET • HUNTERS & GATES",subtitle);
+        CivicTheme.panel(g,layout.bodyX,42,layout.bodyWidth,layout.bottom-42,false);
+        CivicTheme.section(g,font,"APPLICATIONS",layout.bodyX,42,layout.bodyWidth);
+        if(TabletGrid.identityHeight(layout.wide,height)>0){
+            int x=layout.bodyX+6,w=layout.bodyWidth-12;
+            CivicTheme.panel(g,x,65,w,22,false);
+            String[] labels={"NATIONALITY","RESIDENCE","CITY"};
+            String[] values=national==null?new String[]{countryStatus,"—","—"}:new String[]{national.nationality(),national.residence(),national.city()};
+            for(int i=0;i<3;i++){
+                int left=x+5+i*(w-10)/3,cell=(w-10)/3-5;
+                CivicTheme.line(g,font,labels[i],left,67,cell,CivicTheme.BLUE);
+                CivicTheme.line(g,font,values[i],left,77,cell,CivicTheme.TEXT);
+            }
         }
         if(layout.wide){
             int x=layout.left,w=layout.railWidth,y=45;
@@ -160,9 +172,8 @@ public final class HunterTabletScreen extends Screen {
         CivicTheme.line(g,font,status,layout.left+7,height-21,Math.max(1,statusW),CivicTheme.MUTED);
     }
     private void renderReports(GuiGraphics g,int x,int y,int w){
-        CivicTheme.line(g,font,"PUBLIC REPORTS",x+7,y+7,w-14,CivicTheme.BLUE);
-        CivicTheme.panorama(g,x+7,y+24,w-14,54);
-        int yy=y+84;
+        CivicTheme.section(g,font,"PUBLIC REPORTS",x,y,w);
+        int yy=y+24;
         var reports=TabletHomeData.publicReports(newsRecords);
         if(reports.isEmpty()){
             String detail=newsRequest>=0?"Requesting reports from the running world...":

@@ -87,6 +87,10 @@ public final class HistoryCommands {
                     " failed capture attempt(s); the chronology may be incomplete.");
         if (history.archivedCount() == WorldChronicle.MAX_EVENTS)
             say(source, "Archive capacity reached. Native simulation remains active; pending history is retained.");
+        var countries = CountryServer.data(source.getServer());
+        if (countries.healthy() && countries.state().diplomaticHistoryOverflow() > 0)
+            say(source, "WARNING: Country diplomatic journal reached capacity; " +
+                    countries.state().diplomaticHistoryOverflow() + " policy changes were not retained in that journal.");
         say(source, "Read /hunterhistory archive [page] or /hunterhistory legacy [public Hunter name].");
         return 1;
     }

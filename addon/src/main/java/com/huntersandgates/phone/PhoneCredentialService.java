@@ -116,7 +116,8 @@ public final class PhoneCredentialService {
                 p.renter(),p.rentalUntil(),day,guest))return null;
         return row(PhoneCredentials.Kind.PROPERTY_KEYCARD,p.id(),p.address(),
                 (own?"Owner":rented?"Rental access until society day "+p.rentalUntil():"Named guest")
-                        +" · Native deed/lease access; existing property keycards are issued by the property service.",false);
+                        +" · Native deed version "+p.version()+". "+(CityLifeService.carriesCurrentKeycard(viewer,p)?"Current keycard carried.":"Request current native keycard."),
+                !CityLifeService.carriesCurrentKeycard(viewer,p));
     }
     private static PhoneCredentials.Evidence vehicle(ServerPlayer viewer,TransportState.Vehicle v){
         var id=viewer.getUUID();long day=CityLifeService.cycle(viewer.server);
@@ -147,6 +148,11 @@ public final class PhoneCredentialService {
             message="Credential changed or quote expired. Reopen the phone.";
         else{
             var kind=current.row().kind();
+            if(kind==PhoneCredentials.Kind.PROPERTY_KEYCARD){
+                var city=readyCity(viewer,services);var p=city==null?null:city.property(current.target());
+                message=p==null?"Property no longer available.":CityLifeService.replaceKeycard(viewer,p.id(),p.version()).message();
+                return new PhoneNetwork.CredentialReply(request.token(),snapshot(viewer,false,message));
+            }
             var credential=PhoneItems.credential(kind);
             var inventory=viewer.getInventory();boolean already=false;
             for(int i=0;i<inventory.getContainerSize();i++){

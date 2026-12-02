@@ -147,6 +147,8 @@ final class PhoneSafetyService {
                     .limit(4).map(f->terminalEvidence(player,services,f.id()))
                     .filter(java.util.Objects::nonNull).forEach(evidence::add);
         }
+        // Keep named property permissions on the same one-use Safety lease.
+        if(authorize)evidence.addAll(PhonePropertyAccess.offers(player,services.cityLife()));
         var vehicles=new ArrayList<PhoneSafety.Evidence>();
         for(var v:services.transport().vehicles()){
             var e=vehicleEvidence(player,v);
@@ -354,6 +356,8 @@ final class PhoneSafetyService {
             else if(expected.row().kind()==PhoneSafety.Kind.VEHICLE){
                 var v=services.transport().vehicle(UUID.fromString(expected.target()));
                 if(v!=null)current=vehicleEvidence(player,v);
+            }else if(expected.row().kind()==PhoneSafety.Kind.PROPERTY_ACCESS&&phone){
+                current=PhonePropertyAccess.quote(player,services.cityLife(),expected.target(),request.action());
             }else if(expected.row().kind()==PhoneSafety.Kind.TERMINAL){
                 current=terminalEvidence(player,services,expected.target());
             }else if(expected.row().kind()==PhoneSafety.Kind.RECOVERY&&request.action()==PhoneSafety.Action.RECOVER){
@@ -413,6 +417,10 @@ final class PhoneSafetyService {
             else message=CityMedicalResponse.request(player,quote).message();
         }else if(request.action()==PhoneSafety.Action.CANCEL_MEDIC){
             message=CityMedicalResponse.cancel(player,UUID.fromString(expected.target())).message();
+        }
+        else if(request.action().propertyGuest()){
+            message=PhonePropertyAccess.execute(player,services.cityLife(),expected);
+            PhoneCredentialService.invalidate(player);PhoneEstateService.invalidate(player);
         }
         else if(request.action()==PhoneSafety.Action.OPEN_TERMINAL){
             // Native network rechecks its own facility and range; no crafted terminal requests.

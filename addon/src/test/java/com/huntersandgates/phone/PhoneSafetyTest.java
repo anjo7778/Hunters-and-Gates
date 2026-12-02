@@ -7,6 +7,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 final class PhoneSafetyTest{
     private static final UUID OWNER=new UUID(0,1),OTHER=new UUID(0,2),TOKEN=new UUID(0,3);
+    @Test void guestChangeBindsExactDeedVersionAndDirection(){
+        var row=new PhoneSafety.Row(PhoneSafety.Kind.PROPERTY_ACCESS,"Grant guest","Named guest only",PhoneSafety.Action.GRANT_PROPERTY_GUEST);
+        var proof=new PhoneSafety.Evidence("property|"+OTHER,"deed:4:"+OWNER,row);
+        var lease=new PhoneSafety.Lease(OWNER,TOKEN,10,List.of(proof));
+        assertTrue(lease.permits(OWNER,TOKEN,11,0,PhoneSafety.Action.GRANT_PROPERTY_GUEST,proof));
+        assertFalse(lease.permits(OWNER,TOKEN,11,0,PhoneSafety.Action.REVOKE_PROPERTY_GUEST,proof));
+        assertFalse(lease.permits(OTHER,TOKEN,11,0,PhoneSafety.Action.GRANT_PROPERTY_GUEST,proof));
+        assertFalse(lease.permits(OWNER,TOKEN,11,0,PhoneSafety.Action.GRANT_PROPERTY_GUEST,
+                new PhoneSafety.Evidence(proof.target(),"deed:5:"+OWNER,row)));
+    }
     @Test void trackingRequiresPersonalOwnershipOrCurrentRental(){
         assertTrue(PhoneSafety.explicitVehicleTracking(OWNER,OWNER,true,null,-1,10));
         assertFalse(PhoneSafety.explicitVehicleTracking(OTHER,OWNER,true,null,-1,10));

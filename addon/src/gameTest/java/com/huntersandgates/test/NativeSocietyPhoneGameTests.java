@@ -286,6 +286,22 @@ public final class NativeSocietyPhoneGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void passportUsesCurrentRegisteredCitizenAndActualHolder(GameTestHelper helper){
+        try(var actor=TestHunters.unawakened(helper);var other=TestHunters.unawakened(helper)){
+            var saved=com.huntersandgates.country.CountryServer.data(helper.getLevel().getServer());
+            helper.assertTrue(saved.healthy(),"Country record is available");
+            var c=saved.state().enroll(actor.player.getUUID(),true,"",0,0,false,null,0);saved.setDirty();
+            var card=new ItemStack(PhoneItems.PASSPORT.get());var tag=new net.minecraft.nbt.CompoundTag();
+            tag.putInt("credential_schema",1);tag.putUUID("holder",actor.player.getUUID());tag.putString("credential_target","country/"+c.nationality());
+            card.set(DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(tag));
+            actor.player.getInventory().setItem(5,card.copy());other.player.getInventory().setItem(5,card.copy());
+            helper.assertTrue(PhoneCredentialService.carriesPassport(actor.player)&&!PhoneCredentialService.carriesPassport(other.player),
+                    "Current passport authenticates only its actual citizen, not a copied physical item");
+            actor.player.getInventory().setItem(5,ItemStack.EMPTY);
+            helper.assertTrue(!PhoneCredentialService.carriesPassport(actor.player),"The actual passport must still be carried at boarding");
+        }helper.succeed();
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
     public static void phoneCredentialCannotOverrideForeignOrSuspendedLicense(GameTestHelper helper){
         var server=helper.getLevel().getServer();var data=SocietyServices.nativeData(server);
         var carrier=(SocietyServicesCarrier)(Object)data;var previous=carrier.hg$getServices();var quarantine=carrier.hg$getQuarantinedServices();

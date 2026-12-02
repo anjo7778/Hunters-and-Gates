@@ -102,9 +102,25 @@ public final class NativeSocietyCityLifeGameTests {
                     "A stale competing listing cannot charge a second buyer or duplicate ownership");
             BlockPos privateRoom=fixture.home.entrance().relative(Direction.SOUTH,2).atY(fixture.home.privateFloorY());
             helper.assertTrue(CityLifeService.mayUse(buyer.player,privateRoom,true)&&!CityLifeService.mayUse(stranger.player,privateRoom,false),"Actual world-volume access checks use registered owner identity");
-            helper.assertTrue(CityLifeService.access(buyer.player,id,stranger.player.getUUID(),true).ok()&&CityLifeService.mayUse(stranger.player,privateRoom,false)
-                    &&!CityLifeService.mayUse(stranger.player,privateRoom,true),"A guest may use the property without acquiring building alteration rights");
-            helper.assertTrue(CityLifeService.access(buyer.player,id,stranger.player.getUUID(),false).ok()&&!CityLifeService.mayUse(stranger.player,privateRoom,false),"Revoking access immediately invalidates copied or retained cards");
+            fixture.registerPlayer(buyer.player);fixture.registerPlayer(stranger.player);
+            long beforeGrant=property.version();
+            helper.assertTrue(CityLifeService.accessQuoted(buyer.player,id,beforeGrant,stranger.player.getUUID(),true).ok()
+                    &&CityLifeService.mayUse(stranger.player,privateRoom,false)&&!CityLifeService.mayUse(stranger.player,privateRoom,true),
+                    "An exact owner guest quote grants native entry, never building alteration");
+            helper.assertTrue(!CityLifeService.accessQuoted(buyer.player,id,beforeGrant,stranger.player.getUUID(),false).ok(),
+                    "Stale guest direction cannot revoke a later deed version");
+            helper.assertTrue(CityLifeService.replaceKeycard(stranger.player,id,property.version()).ok()
+                    &&CityLifeService.carriesCurrentKeycard(stranger.player,property)
+                    &&!CityLifeService.replaceKeycard(stranger.player,id,property.version()).ok(),"Named guest receives one current native keycard");
+            helper.assertTrue(CityLifeService.accessQuoted(buyer.player,id,property.version(),stranger.player.getUUID(),false).ok()
+                    &&!CityLifeService.mayUse(stranger.player,privateRoom,false)&&!CityLifeService.carriesCurrentKeycard(stranger.player,property)
+                    &&!CityLifeService.replaceKeycard(stranger.player,id,property.version()).ok(),"Revoked guest cannot reuse or replace a retained card");
+            var transport=SocietyServices.state(fixture.level.getServer()).transport();
+            transport.configurePassportChecks(true);
+            var nbt=com.huntersandgates.transport.service.TransportCodec.encode(transport);
+            helper.assertTrue(com.huntersandgates.transport.service.TransportCodec.decode(nbt).passportChecks(),"Opt-in passport policy survives native NBT");
+            nbt.getCompound("options").remove("passports");
+            helper.assertTrue(!com.huntersandgates.transport.service.TransportCodec.decode(nbt).passportChecks(),"Legacy transport saves retain their original permissive policy");
             String hotel=fixture.hotel.id();long original=PlayerGuildFunds.balance(buyer.player);
             helper.assertTrue(CityLifeService.rent(buyer.player,hotel,2,fixture.state.property(hotel).version()).ok()
                     &&PlayerGuildFunds.balance(buyer.player)==original-60,"An actual hotel stay pays the native wallet for its bounded society-cycle duration");

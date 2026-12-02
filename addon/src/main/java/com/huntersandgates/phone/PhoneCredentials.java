@@ -19,7 +19,7 @@ public final class PhoneCredentials {
         public Row {
             Objects.requireNonNull(kind);
             checked(title,MAX_LABEL);checked(detail,MAX_DETAIL);
-            if(kind==Kind.PROPERTY_KEYCARD&&issueable)throw new IllegalArgumentException("Native property cards are issued by the property service");
+            // The phone requests replacement cards from the native property service.
         }
     }
     public record View(boolean available,int total,List<Row> rows,UUID token,String message) {

@@ -53,7 +53,9 @@ public final class WorldChronicle {
         MONSTER_CONTAINMENT_OBSERVED, MONSTER_RECLAMATION_OBSERVED,
         MONSTER_RECOVERY_OBSERVED, MONSTER_RESOLUTION_OBSERVED,
         STORY_DEFENSE_ACCEPTED, STORY_DEFENSE_COMPLETED, STORY_DEFENSE_ABANDONED,
-        AWAKENING_WITNESSED_PRIVATE
+        AWAKENING_WITNESSED_PRIVATE,
+        GUILD_FUNCTIONAL_OBSERVED, ASSOCIATION_STAFFED_OBSERVED,
+        ACADEMY_STAFFED_OBSERVED, MARKET_TRADE_OBSERVED
     }
     public enum Result { ADDED, DUPLICATE, CONFLICT, MISSING_CAUSE, FULL }
     public enum Offer { QUEUED, ALREADY_QUEUED, ALREADY_RECORDED, CONFLICT, FULL }
@@ -385,13 +387,19 @@ public final class WorldChronicle {
         EnumSet<Kind> milestones = publicMilestones.get(region);
         if (milestones == null) throw new IllegalArgumentException("Unknown region");
         Era era = initialEra;
-        if (era == Era.FIRST_AWAKENING && milestones.containsAll(Set.of(
-                Kind.AWAKENING, Kind.GUILD_FORMED, Kind.ASSOCIATION_FORMED))) era = Era.DEVELOPING;
-        if (era == Era.DEVELOPING && milestones.containsAll(Set.of(
-                Kind.ACADEMY_OPENED, Kind.MARKET_ESTABLISHED))) era = Era.ESTABLISHED;
-        if (era == Era.ESTABLISHED && milestones.containsAll(Set.of(
-                Kind.SUCCESSION, Kind.LEGEND_RECOGNIZED, Kind.CRISIS_RECOVERED))) era = Era.VETERAN;
+        if (era == Era.FIRST_AWAKENING && milestones.contains(Kind.AWAKENING) &&
+                either(milestones, Kind.GUILD_FORMED, Kind.GUILD_FUNCTIONAL_OBSERVED) &&
+                either(milestones, Kind.ASSOCIATION_FORMED, Kind.ASSOCIATION_STAFFED_OBSERVED)) era = Era.DEVELOPING;
+        if (era == Era.DEVELOPING &&
+                either(milestones, Kind.ACADEMY_OPENED, Kind.ACADEMY_STAFFED_OBSERVED) &&
+                either(milestones, Kind.MARKET_ESTABLISHED, Kind.MARKET_TRADE_OBSERVED)) era = Era.ESTABLISHED;
+        if (era == Era.ESTABLISHED && milestones.containsAll(Set.of(Kind.SUCCESSION, Kind.LEGEND_RECOGNIZED)) &&
+                either(milestones, Kind.CRISIS_RECOVERED, Kind.MONSTER_RESOLUTION_OBSERVED)) era = Era.VETERAN;
         return era;
+    }
+
+    private static boolean either(Set<Kind> facts, Kind one, Kind other) {
+        return facts.contains(one) || facts.contains(other);
     }
 
     /** First verified public event for a regional milestone; no second fabricated event. */

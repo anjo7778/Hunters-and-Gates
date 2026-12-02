@@ -9,7 +9,8 @@
     "LocalAvatarSkinMixin",
     "EpicBodyContourMixin",
     "EpicAppearanceModelMixin",
-    "CameraPositionInvoker"
+    "CameraPositionInvoker",
+    "CameraClearanceMixin"
   ],
   "injectors": {
     "defaultRequire": 1

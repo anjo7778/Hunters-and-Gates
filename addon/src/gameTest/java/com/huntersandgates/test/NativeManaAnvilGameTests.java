@@ -102,6 +102,7 @@ public final class NativeManaAnvilGameTests {
         int totalCost,peakProgress,peakMaxProgress;
         boolean observedCanCraft;
         String recipeInspection;
+        com.huntersandgates.equipment.NativeStationWorkPlan.Plan workPlan;
         ItemStack pattern=ItemStack.EMPTY;
 
         Fixture(GameTestHelper helper,TestHunters actor,BlockEntity station,
@@ -176,6 +177,28 @@ public final class NativeManaAnvilGameTests {
             var counts=new LinkedHashMap<String,Integer>();
             for(String id:stage.inputs())counts.merge(id,1,Integer::sum);
             helper.assertTrue(counts.size()<=2,"Physical stage fits two stack types");
+            // Exercise production admission against the real native station,
+            // not a replacement inventory or synthetic mana value. Keep all
+            // original physical route assertions for donor control recipes too.
+            workPlan=null;
+            if(stage.recipe().startsWith("huntersgates:forgeworks/")){
+                var patternStack=stage.pattern()==null?ItemStack.EMPTY:stack(helper,stage.pattern());
+                var stock=components.values().stream().map(ItemStack::copy).toList();
+                workPlan=com.huntersandgates.equipment.NativeStationWorkPlan.plan(helper.getLevel(),
+                    ResourceLocation.parse(stage.recipe()),stock,patternStack).orElseThrow();
+                int manaBefore=integer(pylon,"storedMana");
+                var observation=com.huntersandgates.equipment.NativeAnvilWorksite.inspect(helper.getLevel(),
+                    station.getBlockPos(),workPlan).orElseThrow();
+                helper.assertTrue(observation.station().equals(station.getBlockPos())
+                    &&observation.pylon().equals(pylon.getBlockPos())&&observation.mode().equals(target)
+                    &&observation.outputSlot()==output&&observation.patternSlot()==patternSlot
+                    &&observation.storedPylonMana()==manaBefore&&integer(pylon,"storedMana")==manaBefore,
+                    "Production admission observes actual station identity, mode, slots and pylon without spending mana");
+                for(int i=0;i<inventory.getSlots();i++)helper.assertTrue(inventory.getStackInSlot(i).isEmpty(),
+                    "Simulated native admission does not insert any item");
+                helper.assertTrue(com.huntersandgates.equipment.NativeAnvilWorksite.inspect(helper.getLevel(),
+                    pylon.getBlockPos(),workPlan).isEmpty(),"Pylon cannot masquerade as native anvil");
+            }
             int slot=0;
             for(var required:counts.entrySet()){
                 var available=components.get(required.getKey());
@@ -189,6 +212,8 @@ public final class NativeManaAnvilGameTests {
                 pattern=stack(helper,stage.pattern());
                 insert(helper,inventory,patternSlot,pattern);
             }
+            if(workPlan!=null)helper.assertTrue(com.huntersandgates.equipment.NativeAnvilWorksite.inspect(
+                helper.getLevel(),station.getBlockPos(),workPlan).isEmpty(),"Occupied physical station cannot admit another job");
             previousMana=integer(menu,"mana");
             helper.assertTrue(previousMana>=stage.mana(),"Enough actual network mana for current stage");
             started=helper.getLevel().getGameTime();
@@ -222,6 +247,8 @@ public final class NativeManaAnvilGameTests {
                     "Reusable native shaping pattern remains intact");
                 removeInput(helper,inventory,patternSlot,pattern);
             }
+            if(workPlan!=null)helper.assertTrue(com.huntersandgates.equipment.NativeAnvilWorksite.inspect(
+                helper.getLevel(),station.getBlockPos(),workPlan).isEmpty(),"Uncollected actual output blocks another job");
             var collected=inventory.extractItem(output,1,false);
             helper.assertTrue(ItemStack.matches(collected,stack(helper,stage.output()))&&inventory.getStackInSlot(output).isEmpty(),
                 "Collect exact actual physical output");

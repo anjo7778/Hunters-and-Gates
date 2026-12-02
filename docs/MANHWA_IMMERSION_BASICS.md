@@ -354,3 +354,26 @@ branch remain unchanged.
   city civilian/hospital care, animation and normal survival integration remain
   unfinished. The previous mana-sense head had queued Actions runs, not a
   successful build. No pack pin, Phase 4 or food changes.
+
+## Twelfth development batch: instrument calibration and evaluator review
+
+- Adds a distinct Advanced Gate Mana Scanner prototype, original 16x16 purple
+  instrument icon, model and localization. Uses the same read-only native Gate
+  lookup, 16-block range, and item cooldown. Standard E–S readings are unchanged;
+  the advanced instrument uses all nine existing Gate threat labels (including
+  SS, NATIONAL and GOD). These are not NPC human ranks. Unknown values remain
+  unavailable; neither device reveals rooms, actual hidden enemy strength or
+  changes permissions. Creative inventory/development access only; survival
+  availability and technology-era gates must use the original-world owner.
+- Actual assigned Association evaluation personnel can review a nearby awakened
+  player's own existing native assessed rank through the professional action.
+  Standard human calibration reports E–S or an overrange reading; it never
+  guesses an unassessed rank, leaks another person's hidden strength, registers
+  a license, or changes native progress. This is an existing-assessment review,
+  not a replacement for native awakening or a fresh physical evaluation.
+- Added policy tests and an additional native Gate fixture assertion. New asset
+  hashes were computed from the authored exact bytes; the PNG passed local
+  decode/verification. No complete build or live test claimed. Before this
+  commit, three workflow runs were queued for the prior Eternal Slumber head;
+  the repository's concurrency rules may cancel superseded runs. No release,
+  pack activation, Phase 4 or food changes.

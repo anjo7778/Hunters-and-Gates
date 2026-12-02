@@ -48,17 +48,25 @@ public final class GateScannerService {
     }
 
     public static String read(ServerPlayer player) {
+        return read(player,false);
+    }
+
+    public static String read(ServerPlayer player, boolean advanced) {
         if (!canScan(player)) return NO_GATE;
-        return readTarget(player, GateAccessService.nearestGate(player));
+        return readTarget(player, GateAccessService.nearestGate(player), advanced);
     }
 
     public static String readTarget(ServerPlayer player, Entity gate) {
+        return readTarget(player,gate,false);
+    }
+
+    public static String readTarget(ServerPlayer player, Entity gate, boolean advanced) {
         if (!canScan(player) || gate == null || gate.isRemoved() || gate.level() != player.level()
                 || player.distanceToSqr(gate) > RANGE * RANGE
                 || player.serverLevel().getEntity(gate.getUUID()) != gate
                 || !GuildGateHelper.isDeployableGate(gate)) return NO_GATE;
         // This is the same native threat estimate used by the existing raid code.
         // Unknown/overrange values are not converted into a stronger hidden rating.
-        return GateScannerReading.format(DungeonExpansionCompatibility.gateRank(gate));
+        return GateScannerReading.format(DungeonExpansionCompatibility.gateRank(gate), advanced);
     }
 }

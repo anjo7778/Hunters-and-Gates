@@ -662,7 +662,7 @@
       "license_verified": true,
       "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "9a68a75cecb3aabd95a49ded324ade23f055c34021f0ca7a55d1d25c6a38e278",
+      "sha256": "991ab7f7e573920aa2eeda3316c907b1292a7293d29437e2be963e9acbfccb4b",
       "modifications": [],
       "purpose": "English names of the registered original immersion items."
     },
@@ -730,6 +730,32 @@
       "sha256": "35bb5899d19b8a5ac31cad024e4a07cc4f4d0e258b7a0d23347e5154cb36e214",
       "modifications": [],
       "purpose": "Original 16x16 pixel-art specialized elixir prototype."
+    },
+    {
+      "id": "huntersgates/immersion/models/item/advanced_gate_scanner.json",
+      "source": "Hunters & Gates original immersion props",
+      "source_path": "Original immersion development work, 2026-12-02",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/advanced_gate_scanner.json",
+      "sha256": "900718d9825ee4d193c755e67304ed6cc2d6e79cbfc0d5b02396ccd17052f76f",
+      "modifications": [],
+      "purpose": "Original advanced Gate scanner item model."
+    },
+    {
+      "id": "huntersgates/immersion/textures/item/advanced_gate_scanner.png",
+      "source": "Hunters & Gates original immersion props",
+      "source_path": "Original immersion development work, 2026-12-02",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Project-original item presentation; no third-party art copied or additional license grant asserted.",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/advanced_gate_scanner.png",
+      "sha256": "e4c51debe9f48b4ef3aed30109d42c84243f34459aa2119941b6fe4cdb3777ac",
+      "modifications": [],
+      "purpose": "Original 16x16 advanced scanner icon with distinct purple and cyan display."
     }
   ]
 }

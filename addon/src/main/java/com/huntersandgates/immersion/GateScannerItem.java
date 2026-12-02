@@ -12,7 +12,13 @@ import net.neoforged.fml.ModList;
 
 /** Portable, read-only Gate instrument. Uses existing native threat information, not hidden stats. */
 public final class GateScannerItem extends Item {
-    public GateScannerItem(Properties properties) { super(properties); }
+    private final boolean advanced;
+
+    public GateScannerItem(Properties properties) { this(properties,false); }
+    public GateScannerItem(Properties properties, boolean advanced) {
+        super(properties);
+        this.advanced = advanced;
+    }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
@@ -20,7 +26,7 @@ public final class GateScannerItem extends Item {
         if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
             if (serverPlayer.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.fail(stack);
             String reading = ModList.get().isLoaded("hunter_society")
-                    ? GateScannerService.read(serverPlayer)
+                    ? GateScannerService.read(serverPlayer,advanced)
                     : "Gate scanner: compatible Gate assessment service unavailable.";
             serverPlayer.displayClientMessage(Component.literal(reading), true);
             serverPlayer.getCooldowns().addCooldown(this, 20);

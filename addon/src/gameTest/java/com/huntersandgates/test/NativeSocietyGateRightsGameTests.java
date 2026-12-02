@@ -305,6 +305,9 @@ public final class NativeSocietyGateRightsGameTests {
             if (threat <= 6)
                 helper.assertTrue(expected.contains("estimated " + DungeonExpansionCompatibility.rankLabel(threat) + "-rank"),
                         "Scanner's standard calibration agrees with the existing native display vocabulary");
+            helper.assertTrue(com.huntersandgates.immersion.GateScannerService.readTarget(player, gate, true)
+                            .equals("Gate scanner: estimated " + DungeonExpansionCompatibility.rankLabel(threat) + "-rank."),
+                    "Advanced instrument uses the full existing native Gate vocabulary");
             helper.assertTrue(before.equals(gate.getPersistentData()) && playerBefore.equals(player.getPersistentData())
                             && PlayerGuildFunds.balance(player) == wallet
                             && !GateOperationsManager.isOwnedGate(gate) && !GateEntryManager.isOccupied(gate),

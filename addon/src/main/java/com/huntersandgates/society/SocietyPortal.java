@@ -356,6 +356,7 @@ public final class SocietyPortal {
                         case GATE_INSPECTION -> actions.add(action("profession_duty", "Ask Gate assessment", "Meet this inspector near a visible local Gate."));
                         case PUBLIC_NEWS -> actions.add(action("profession_duty", "Ask local news", "Meet this reporter to hear an existing verified local headline."));
                         case SECURITY_ADVISORY -> actions.add(action("profession_duty", "Ask safety advisory", "Meet this available officer, soldier or Association responder for current local public emergency information."));
+                        case RANK_REVIEW -> actions.add(action("profession_duty", "Review rank assessment", "Meet an assigned evaluator to review your own existing native assessment. This does not register or change your rank."));
                         case MEDICAL_CARE -> actions.add(action("profession_duty", "Request first aid", "Meet the available medic while wounded and outside combat. Limited to one basic treatment per medic per society day."));
                         case GATE_RESOURCES -> actions.add(action("profession_duty", "Gate resource status", "Meet an available worker from your own guild at its native mining claim."));
                         case PORTER -> {

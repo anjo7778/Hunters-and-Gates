@@ -22,7 +22,7 @@ import net.solocraft.entity.HunterEntity;
 
 /** Native Society only. No second staff roster, economy, job scheduler or Gate lifecycle. */
 public final class ProfessionDutyService {
-    public enum Duty { NONE, GATE_INSPECTION, PUBLIC_NEWS, SECURITY_ADVISORY, GATE_RESOURCES, PORTER, MEDICAL_CARE }
+    public enum Duty { NONE, GATE_INSPECTION, PUBLIC_NEWS, SECURITY_ADVISORY, GATE_RESOURCES, PORTER, MEDICAL_CARE, RANK_REVIEW }
     public record Result(boolean ok, String message) {}
     private ProfessionDutyService() {}
 
@@ -35,6 +35,9 @@ public final class ProfessionDutyService {
         if (p.career() == LifeState.Career.ASSOCIATION
                 && services.civic().publicStaffDepartment(id) == CivicState.Department.GATES)
             return Duty.GATE_INSPECTION;
+        if (p.career() == LifeState.Career.ASSOCIATION
+                && services.civic().publicStaffDepartment(id) == CivicState.Department.EVALUATION)
+            return Duty.RANK_REVIEW;
         if (p.career() == LifeState.Career.POLICE_OFFICER || p.career() == LifeState.Career.SOLDIER
                 || p.career() == LifeState.Career.ASSOCIATION
                     && services.civic().publicStaffDepartment(id) == CivicState.Department.EMERGENCY_RESPONSE)
@@ -125,6 +128,13 @@ public final class ProfessionDutyService {
             return GateWorkforceService.interact(viewer,data,services,data.getHunterProfile(id),
                     body,registration.country(),collect);
         long cycle = Math.max(0, data.getSimulationCycle());
+        if (duty == Duty.RANK_REVIEW) {
+            if (!com.huntersandgates.integration.NativeHunterAccess.isAwakened(viewer))
+                return no("Complete native awakening and rank evaluation before requesting a review.");
+            return new Result(true,HumanAssessmentReading.standard(
+                    com.huntersandgates.integration.NativeHunterAccess.rank(viewer))
+                    + " This is a review, not a new evaluation or license registration.");
+        }
         if (duty == Duty.MEDICAL_CARE)
             return MedicalDutyService.treat(data,services,id,body,viewer,registration.country(),cycle);
         String message;

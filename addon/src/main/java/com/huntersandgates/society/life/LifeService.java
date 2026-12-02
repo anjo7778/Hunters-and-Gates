@@ -242,6 +242,8 @@ public final class LifeService {
                     activity == Activity.TRAINING ? "native_training" : "native_raid", sequence);
         }
         if (state.changes() != changes) data.setDirty();
+        if (activity == Activity.RAID_SUCCESS)
+            com.huntersandgates.history.NativeGuildPolitics.sharedSuccess(server,data,actual,before,cycle);
     }
     public static Map<UUID, OutcomeCounters> counters(HunterSocietySavedData data, Iterable<UUID> participants) {
         Map<UUID, OutcomeCounters> result = new java.util.LinkedHashMap<>();

@@ -1,0 +1,119 @@
+package com.huntersandgates.worldgen;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.RandomState;
+
+/**
+ * A bounded, thread-confined view of raw generation heights. A session retains
+ * no world, chunk source or world-backed height accessor. It does not request
+ * chunks, inspect Lost Cities planning caches, or reconstruct a world's random
+ * state. These estimates precede surface features and city terrain correction.
+ */
+public final class CityTerrainSampler implements CityTerrainSurvey.Sampler {
+    public static final String SUPPORTED = "supported";
+    public static final String UNSUPPORTED_GENERATOR = "unsupported_generator";
+    public static final int MAX_SAMPLE_COORDINATES = CityTerrainSurvey.MAX_SITES
+            * CityTerrainSurvey.MAX_SAMPLES_PER_SITE;
+    public static final int MAX_BASE_HEIGHT_CALLS = MAX_SAMPLE_COORDINATES * 2;
+
+    /** Timing is diagnostic only; it never determines admission or sampling limits. */
+    public record Diagnostics(long sampleRequests, int sampledCoordinates, long baseHeightCalls, long elapsedNanos) {}
+
+    private final Thread owner;
+    private final String generatorClassName;
+    private final NoiseBasedChunkGenerator generator;
+    private final RandomState randomState;
+    private final LevelHeightAccessor heightAccessor;
+    private final Map<Long, CityTerrainSurvey.Heights> samples = new HashMap<>();
+    private long sampleRequests;
+    private long baseHeightCalls;
+    private long elapsedNanos;
+
+    private CityTerrainSampler(ChunkGenerator generator, RandomState randomState, int minBuildHeight, int height) {
+        owner = Thread.currentThread();
+        generatorClassName = Objects.requireNonNull(generator, "generator").getClass().getName();
+        if (generator.getClass() == NoiseBasedChunkGenerator.class) {
+            if (height <= 0) throw new IllegalArgumentException("Generation height must be positive");
+            Math.addExact(minBuildHeight, height);
+            this.generator = (NoiseBasedChunkGenerator) generator;
+            this.randomState = Objects.requireNonNull(randomState, "randomState");
+            heightAccessor = LevelHeightAccessor.create(minBuildHeight, height);
+        } else {
+            // Unsupported generators, including subclasses with an unreviewed
+            // getBaseHeight implementation, are never invoked or retained.
+            this.generator = null;
+            this.randomState = null;
+            heightAccessor = null;
+        }
+    }
+
+    /** Capture the actual world's generator/settings on its server thread. */
+    public static CityTerrainSampler create(ServerLevel level) {
+        Objects.requireNonNull(level, "level");
+        if (!level.getServer().isSameThread())
+            throw new IllegalStateException("City terrain sampling must start on the server thread");
+        var source = level.getChunkSource();
+        var generator = source.getGenerator();
+        return new CityTerrainSampler(generator,
+                generator.getClass() == NoiseBasedChunkGenerator.class ? source.randomState() : null,
+                level.getMinBuildHeight(), level.getHeight());
+    }
+
+    /**
+     * Detached generation inputs for native fixtures or already captured state.
+     * Production world initialization uses {@link #create(ServerLevel)} so the
+     * current RandomState, including datapack settings, is always preserved.
+     * The caller's height accessor is deliberately not accepted or retained.
+     */
+    public static CityTerrainSampler fromGenerationInputs(ChunkGenerator generator, RandomState randomState,
+                                                           int minBuildHeight, int height) {
+        return new CityTerrainSampler(generator, randomState, minBuildHeight, height);
+    }
+
+    public boolean supported() { return generator != null; }
+    public String status() { return supported() ? SUPPORTED : UNSUPPORTED_GENERATOR; }
+    public String generatorClassName() { return generatorClassName; }
+
+    @Override
+    public CityTerrainSurvey.Heights sample(int x, int z) {
+        requireOwner();
+        sampleRequests++;
+        if (!supported()) throw new IllegalStateException("Cannot sample " + status() + ": " + generatorClassName);
+        long key = ((long) x << 32) | (z & 0xffffffffL);
+        CityTerrainSurvey.Heights cached = samples.get(key);
+        if (cached != null) return cached;
+        if (samples.size() >= MAX_SAMPLE_COORDINATES || baseHeightCalls + 2 > MAX_BASE_HEIGHT_CALLS)
+            throw new IllegalStateException("City terrain survey exceeded its fixed coordinate budget");
+
+        long started = System.nanoTime();
+        try {
+            baseHeightCalls++;
+            int floor = generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, heightAccessor, randomState);
+            baseHeightCalls++;
+            int surface = generator.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, heightAccessor, randomState);
+            var heights = new CityTerrainSurvey.Heights(floor, surface);
+            samples.put(key, heights);
+            return heights;
+        } finally {
+            elapsedNanos += System.nanoTime() - started;
+        }
+    }
+
+    /** Counts actual native work; the survey separately counts distinct pairs per site. */
+    public Diagnostics diagnostics() {
+        requireOwner();
+        return new Diagnostics(sampleRequests, samples.size(), baseHeightCalls, elapsedNanos);
+    }
+
+    private void requireOwner() {
+        if (Thread.currentThread() != owner)
+            throw new IllegalStateException("A city terrain sampler cannot move between threads");
+    }
+}

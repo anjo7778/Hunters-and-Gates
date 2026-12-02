@@ -22,6 +22,7 @@ public final class HuntersGates {
         PowerEntities.TYPES.register(modBus);
         com.huntersandgates.entity.PowerSounds.SOUNDS.register(modBus);
         modBus.addListener(this::commonSetup);
+        com.huntersandgates.worldgen.lostcities.LostCitiesIntegration.init(modBus);
         modBus.addListener(com.huntersandgates.policy.network.PowerPolicyNetwork::register);
         modBus.addListener(com.huntersandgates.country.network.CountryNetwork::register);
         modBus.addListener(com.huntersandgates.society.network.SocietyNetwork::register);
@@ -29,6 +30,9 @@ public final class HuntersGates {
         NeoForge.EVENT_BUS.register(PowerProfiles.class);
         NeoForge.EVENT_BUS.register(PowerCombat.class);
         NeoForge.EVENT_BUS.register(PowerCommands.class);
+        if (ModList.get().isLoaded("hunter_society")) {
+            NeoForge.EVENT_BUS.register(com.huntersandgates.command.GateCommands.class);
+        }
         NeoForge.EVENT_BUS.register(com.huntersandgates.platform.PowerRuntime.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.platform.NpcPowerProfiles.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.policy.PowerPolicyServer.class);

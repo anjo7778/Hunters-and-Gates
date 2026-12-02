@@ -3,6 +3,7 @@ package com.huntersandgates.country;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.country.CountryModel.*;
 import com.huntersandgates.society.NativeSocietyCountryBridge;
+import com.huntersandgates.worldgen.WorldCityServer;
 import com.mojang.logging.LogUtils;
 import java.nio.file.Files;
 import java.util.ArrayList;
@@ -11,6 +12,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.WeakHashMap;
+import java.util.Collections;
+import java.util.Set;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -48,6 +51,7 @@ public final class CountryServer {
                        boolean migrationAllowed, boolean internationalAid) {}
     public record Result(String status, String message, Snapshot snapshot) {}
     private static final Map<MinecraftServer, CountrySavedData> ACTIVE = new WeakHashMap<>();
+    private static final Set<MinecraftServer> NEW_GEOGRAPHY = Collections.newSetFromMap(new WeakHashMap<>());
     private CountryServer() {}
 
     public static CountrySavedData data(MinecraftServer server) {
@@ -77,9 +81,15 @@ public final class CountryServer {
             } else {
                 data = new CountrySavedData(new CountryState(server.overworld().getSeed(), initial));
                 storage.set(CountrySavedData.NAME, data);
+                if (fresh) NEW_GEOGRAPHY.add(server);
             }
         }
         ACTIVE.put(server, data); return data;
+    }
+    /** One-shot provenance for the generation startup window; saved revision zero is not proof of freshness. */
+    public static boolean consumeNewGeography(MinecraftServer server) {
+        requireThread(server);
+        return NEW_GEOGRAPHY.remove(server);
     }
     public static boolean canEdit(ServerPlayer player) {
         if (player == null || player.getServer() == null) return false;
@@ -125,7 +135,7 @@ public final class CountryServer {
         var own = state.citizen(player.getUUID());
         return new Snapshot(state.revision(), true, canEdit(player) && state.revision() < Long.MAX_VALUE, state.config(), countries, relations,
                 new CitizenView(own.nationality(), own.residence(), own.city(), own.lastMigrationCycle()), state.completedCycle(), state.pendingCount(),
-                "Political regions and planned city sites. Native Society owns hunters, guilds and emergency rewards; physical cities and roads follow in Phase 4.");
+                WorldCityServer.statusNotice(server.overworld()));
     }
     public static Result apply(ServerPlayer actor, long expectedRevision, Edit edit) {
         CountrySavedData saved = data(actor.getServer());
@@ -185,6 +195,7 @@ public final class CountryServer {
     @SubscribeEvent
     public static void stopped(ServerStoppedEvent event) {
         ACTIVE.remove(event.getServer());
+        NEW_GEOGRAPHY.remove(event.getServer());
         if (ModList.get().isLoaded("hunter_society")) NativeSocietyCountryBridge.reset();
     }
 }

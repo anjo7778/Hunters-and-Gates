@@ -8,6 +8,9 @@ version="${version}"
 displayName="Hunters and Gates Game Tests"
 description='''Development-only tests. This mod is excluded from the production addon JAR.'''
 
+[[mixins]]
+config="huntersgates.game_test.city.mixins.json"
+
 [[dependencies.huntersgates_test]]
 modId="huntersgates"
 type="required"

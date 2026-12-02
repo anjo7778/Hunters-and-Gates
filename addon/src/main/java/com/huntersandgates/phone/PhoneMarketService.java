@@ -89,7 +89,9 @@ final class PhoneMarketService {
     static PhoneNetwork.MarketReply act(ServerPlayer viewer, PhoneNetwork.MarketRequest request) {
         CountryServer.requireThread(viewer.getServer());
         var lease = LEASES.get(viewer);
-        if (lease == null || !lease.token().equals(request.token())) return null;
+        if (lease == null || !lease.token().equals(request.token()))
+            return new PhoneNetwork.MarketReply(request.token(), PhoneMarket.unavailable("Offer expired or already used. Reopen your phone."),
+                    PhoneBank.unavailable("Reopen the phone to refresh your native wallet."));
         invalidate(viewer); // consume before any native mutation
         if (!lease.owner().equals(viewer.getUUID()) || !viewer.isAlive() || viewer.isSpectator() || viewer.isRemoved()
                 || !(SmartphoneItem.ownedBy(viewer.getMainHandItem(), viewer) || SmartphoneItem.ownedBy(viewer.getOffhandItem(), viewer))

@@ -78,7 +78,9 @@ final class PhoneEstateService {
     static PhoneNetwork.EstateReply act(ServerPlayer viewer,PhoneNetwork.EstateRequest request){
         CountryServer.requireThread(viewer.getServer());
         var lease=LEASES.get(viewer);
-        if(lease==null||!lease.token().equals(request.token()))return null;
+        if(lease==null||!lease.token().equals(request.token()))
+            return new PhoneNetwork.EstateReply(request.token(),PhoneEstate.unavailable("Listing expired or already used. Reopen the phone."),
+                    PhoneBank.unavailable("Reopen the phone to refresh your native wallet."));
         invalidate(viewer);
         if(!viewer.isAlive()||viewer.isRemoved()||viewer.isSpectator()
                 ||!(SmartphoneItem.ownedBy(viewer.getMainHandItem(),viewer)||SmartphoneItem.ownedBy(viewer.getOffhandItem(),viewer)))

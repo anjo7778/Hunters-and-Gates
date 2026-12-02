@@ -1,0 +1,74 @@
+package com.huntersandgates.test;
+
+import com.huntersandgates.phone.*;
+import io.netty.buffer.Unpooled;
+import io.netty.handler.codec.DecoderException;
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** This protocol test intentionally does not require the optional Hunter Society dependency. */
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class PhoneWireGameTests {
+    @GameTest(template="empty",timeoutTicks=40)
+    public static void completePhoneProjectionRoundTripsWithNoOptionalLinkage(GameTestHelper helper){
+        UUID token=UUID.randomUUID();
+        var snapshot=new PhoneNetwork.Open(
+                new PhoneFeed.Snapshot(true,List.of(new PhoneFeed.Report("Public event","Verified report",0,2,true))),
+                new PhoneInbox.View(true,false,List.of(new PhoneInbox.Contact("Known Hunter","Conversation")),
+                        List.of(new PhoneInbox.Message("Service","Commission","READY",2))),
+                new PhonePublic.Snapshot(true,true,List.of(new PhonePublic.Rank("International","RESCUES",1,"Hunter",4,"Hunter","Actual recorded rescue")),
+                        List.of(new PhonePublic.Crisis("Breach","BREACH","Region",2,"Keep clear"))),
+                new PhoneBank.View(true,100,20,1,List.of(new PhoneBank.Payment(20,"Refund")),token,"Native wallet"),
+                new PhoneMarket.View(true,1,List.of(new PhoneMarket.Row("Sword","minecraft:iron_sword",1,3,250,"AUCTION",20,0,20,20,3,false,false,PhoneMarket.Action.BID_MINIMUM)),token,"Native auction"),
+                new PhoneMap.View(true,List.of(new PhoneMap.Site(0,0,"Region","Capital",10,-20,true))),
+                new PhoneEstate.View(true,1,List.of(new PhoneEstate.Row("House","1 Way","Region",10,20,12000,60,false,false,-1,true,true)),token,"Native property"),
+                new PhoneCredentials.View(true,1,List.of(new PhoneCredentials.Row(PhoneCredentials.Kind.HUNTER_LICENSE,"Hunter license","Rank B",true)),token,"Current identity"),
+                new PhoneSafety.View(true,List.of(new PhoneSafety.Row(PhoneSafety.Kind.VEHICLE,"Car","Stored",PhoneSafety.Action.LOCK)),token,"Safety"));
+        var wire=new RegistryFriendlyByteBuf(Unpooled.buffer(),helper.getLevel().registryAccess());
+        try{
+            PhoneNetwork.Open.CODEC.encode(wire,snapshot);
+            helper.assertTrue(snapshot.equals(PhoneNetwork.Open.CODEC.decode(wire))&&wire.readableBytes()==0,
+                    "Every public and owner-only app projection round-trips including all transaction choices");
+        }finally{wire.release();}
+        var absent=new PhoneNetwork.Open(PhoneFeed.unavailable(),PhoneInbox.unavailable(false));
+        wire=new RegistryFriendlyByteBuf(Unpooled.buffer(),helper.getLevel().registryAccess());
+        try{
+            PhoneNetwork.Open.CODEC.encode(wire,absent);
+            helper.assertTrue(absent.equals(PhoneNetwork.Open.CODEC.decode(wire))&&wire.readableBytes()==0,
+                    "The no-Society projection preserves unavailable records without loading native services");
+        }finally{wire.release();}
+        helper.succeed();
+    }
+    @GameTest(template="empty",timeoutTicks=40)
+    public static void oversizedAndUnknownPhoneActionsAreRejectedAtDecode(GameTestHelper helper){
+        for(int bad:new int[]{-1,PhoneSafety.MAX_ROWS,Integer.MAX_VALUE}){
+            var wire=new RegistryFriendlyByteBuf(Unpooled.buffer(),helper.getLevel().registryAccess());
+            try{
+                wire.writeUUID(UUID.randomUUID());wire.writeVarInt(bad);wire.writeByte(PhoneSafety.Action.LOCK.ordinal());
+                boolean rejected=false;try{PhoneNetwork.SafetyRequest.CODEC.decode(wire);}catch(DecoderException expected){rejected=true;}
+                helper.assertTrue(rejected,"Out-of-range row index must fail decode");
+            }finally{wire.release();}
+        }
+        for(int bad:new int[]{PhoneSafety.Action.NONE.ordinal(),255}){
+            var wire=new RegistryFriendlyByteBuf(Unpooled.buffer(),helper.getLevel().registryAccess());
+            try{
+                wire.writeUUID(UUID.randomUUID());wire.writeVarInt(0);wire.writeByte(bad);
+                boolean rejected=false;try{PhoneNetwork.SafetyRequest.CODEC.decode(wire);}catch(DecoderException expected){rejected=true;}
+                helper.assertTrue(rejected,"Unknown or non-action opcode must fail decode");
+            }finally{wire.release();}
+        }
+        var wire=new RegistryFriendlyByteBuf(Unpooled.buffer(),helper.getLevel().registryAccess());
+        try{
+            wire.writeBoolean(true);wire.writeVarInt(PhoneFeed.MAX_REPORTS+1);
+            boolean rejected=false;try{PhoneNetwork.Open.CODEC.decode(wire);}catch(DecoderException expected){rejected=true;}
+            helper.assertTrue(rejected,"Oversized public feed rejected before allocating or decoding records");
+        }finally{wire.release();}
+        helper.succeed();
+    }
+}

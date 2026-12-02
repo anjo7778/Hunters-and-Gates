@@ -14,7 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
-/** Server-to-client only: held-item use receives the authenticated owner's bounded projection. */
+/** Bounded phone projections and owner-scoped, single-use native service requests. */
 public final class PhoneNetwork {
     private static volatile Consumer<Open> receiver = ignored -> {};
     private static volatile Consumer<BankReply> bankReceiver = ignored -> {};

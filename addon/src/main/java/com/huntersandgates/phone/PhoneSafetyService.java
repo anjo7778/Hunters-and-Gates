@@ -170,7 +170,8 @@ final class PhoneSafetyService {
     static PhoneNetwork.SafetyReply act(ServerPlayer player,PhoneNetwork.SafetyRequest request){
         CountryServer.requireThread(player.server);
         var lease=LEASES.get(player);
-        if(lease==null||!lease.token().equals(request.token()))return null;
+        if(lease==null||!lease.token().equals(request.token()))
+            return new PhoneNetwork.SafetyReply(request.token(),PhoneSafety.unavailable("Safety quote expired or already used. Reopen the phone."));
         invalidate(player);
         if(!player.isAlive()||player.isSpectator()||player.isRemoved()
                 ||!(SmartphoneItem.ownedBy(player.getMainHandItem(),player)||SmartphoneItem.ownedBy(player.getOffhandItem(),player)))

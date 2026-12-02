@@ -1,0 +1,133 @@
+package com.huntersandgates.phone;
+
+import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.SocietyServicesCarrier;
+import com.huntersandgates.society.SocietyServicesState;
+import com.huntersandgates.society.civic.CivicState;
+import com.huntersandgates.society.commerce.CommerceService;
+import com.huntersandgates.society.commerce.CommerceState;
+import com.huntersandgates.test.TestHunters;
+import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import io.netty.buffer.Unpooled;
+import java.util.List;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder("huntersgates")
+@PrefixGameTestTemplate(false)
+public final class NativeSocietyPhoneGameTests {
+    private static final String BATCH="society_phone";
+    private static void bind(GameTestHelper helper,TestHunters actor){
+        var phone=new ItemStack(PhoneItems.SMARTPHONE.get());
+        actor.player.setItemSlot(EquipmentSlot.MAINHAND,phone);
+        helper.assertTrue(!SmartphoneItem.ownedBy(phone,actor.player),"A blank device starts without ownership");
+        phone.getItem().use(actor.player.level(),actor.player,InteractionHand.MAIN_HAND);
+        helper.assertTrue(SmartphoneItem.ownedBy(actor.player.getMainHandItem(),actor.player),"First actual held-item use binds the authenticated actor");
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void phoneBidsAndCollectsRealNativeGoldExactlyOnce(GameTestHelper helper){
+        var server=helper.getLevel().getServer();
+        var data=SocietyServices.nativeData(server);
+        var carrier=(SocietyServicesCarrier)(Object)data;
+        var previous=carrier.hg$getServices();var quarantine=carrier.hg$getQuarantinedServices();
+        var services=new SocietyServicesState();
+        try(var seller=TestHunters.unawakened(helper);var buyer=TestHunters.unawakened(helper);var outsider=TestHunters.unawakened(helper)){
+            carrier.hg$setServices(services);carrier.hg$setQuarantinedServices(null);
+            seller.state().golds=1000;buyer.state().golds=1000;outsider.state().golds=1000;
+            var sword=new ItemStack(Items.DIAMOND_SWORD);sword.setDamageValue(23);
+            sword.set(DataComponents.CUSTOM_NAME,Component.literal("Phone escrow original"));
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,sword.copy());
+            var opened=CommerceService.openAuction(seller.player,data,services.commerce(),100,2);
+            helper.assertTrue(opened.ok()&&seller.player.getMainHandItem().isEmpty(),"Native auction holds the original stack");
+            bind(helper,buyer);
+            var view=PhoneMarketService.open(buyer.player,services);
+            helper.assertTrue(view.available()&&view.token()!=null&&view.rows().size()==1
+                    &&view.rows().getFirst().debit()==100,"Phone offers the exact native minimum and debit");
+            var request=new PhoneNetwork.MarketRequest(view.token(),0,PhoneMarket.Action.BID_MINIMUM);
+            var denied=PhoneMarketService.act(outsider.player,request);
+            helper.assertTrue(!denied.market().available()&&PlayerGuildFunds.balance(outsider.player)==1000,
+                    "Another real player cannot spend using the buyer's token");
+            var bid=PhoneMarketService.act(buyer.player,request);
+            var lot=services.commerce().lot(opened.id());
+            helper.assertTrue(bid.market().available()&&lot.bid==100&&lot.bidder.equals(CommerceState.Owner.player(buyer.player.getUUID()))
+                    &&PlayerGuildFunds.balance(buyer.player)==900,"Phone bids once against the actual native wallet and escrow");
+            helper.assertTrue(!PhoneMarketService.act(buyer.player,request).market().available()&&lot.bid==100
+                    &&PlayerGuildFunds.balance(buyer.player)==900,"Replay returns a denial without debiting");
+            helper.assertTrue(ItemStack.matches(sword,ItemStack.parseOptional(server.registryAccess(),lot.stack)),
+                    "The exact original sword remains in native escrow");
+            helper.assertTrue(CommerceService.bid(outsider.player,data,services.commerce(),opened.id(),120).ok(),
+                    "Real native outbid creates an actual refund");
+            var bank=PhoneBankService.open(buyer.player,services);
+            helper.assertTrue(bank.wallet()==900&&bank.pending()==100&&bank.token()!=null,"Bank distinguishes native spendable funds from refund escrow");
+            helper.assertTrue(!PhoneBankService.collect(outsider.player,bank.token()).available()
+                    &&PlayerGuildFunds.balance(outsider.player)==880,"Foreign token cannot collect somebody else's proceeds");
+            helper.assertTrue(PlayerGuildFunds.spend(buyer.player,1),"Native spend makes the quoted balance stale");
+            var stale=PhoneBankService.collect(buyer.player,bank.token());
+            helper.assertTrue(stale.available()&&stale.pending()==100&&PlayerGuildFunds.balance(buyer.player)==899,
+                    "Changed wallet refuses the old quote without consuming the refund");
+            bank=PhoneBankService.open(buyer.player,services);
+            var paid=PhoneBankService.collect(buyer.player,bank.token());
+            helper.assertTrue(paid.pending()==0&&paid.wallet()==999&&services.commerce().payments().isEmpty(),
+                    "Collection removes the existing native payable and restores its exact amount once");
+            helper.assertTrue(!PhoneBankService.collect(buyer.player,bank.token()).available()&&PlayerGuildFunds.balance(buyer.player)==999,
+                    "Replayed collection cannot create extra gold");
+        }finally{carrier.hg$setServices(previous);carrier.hg$setQuarantinedServices(quarantine);data.setDirty();}
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void phoneCredentialCannotOverrideForeignOrSuspendedLicense(GameTestHelper helper){
+        var server=helper.getLevel().getServer();var data=SocietyServices.nativeData(server);
+        var carrier=(SocietyServicesCarrier)(Object)data;var previous=carrier.hg$getServices();var quarantine=carrier.hg$getQuarantinedServices();
+        var services=new SocietyServicesState();
+        try(var owner=TestHunters.unawakened(helper);var other=TestHunters.unawakened(helper)){
+            carrier.hg$setServices(services);carrier.hg$setQuarantinedServices(null);
+            long day=Math.max(0,data.getSimulationCycle());
+            services.civic().observe(owner.player.getUUID(),true,"Phone test owner",0,"B",CivicState.LicenseStatus.ACTIVE,day);
+            services.civic().observe(other.player.getUUID(),true,"Concealed test identity",0,"S",CivicState.LicenseStatus.ACTIVE,day);
+            services.civic().conceal(other.player.getUUID(),true);
+            bind(helper,owner);
+            var view=PhoneCredentialService.open(owner.player);
+            int index=-1;for(int i=0;i<view.rows().size();i++)if(view.rows().get(i).kind()==PhoneCredentials.Kind.HUNTER_LICENSE)index=i;
+            helper.assertTrue(index>=0&&view.token()!=null&&!view.toString().contains("Concealed test identity"),
+                    "Credential view contains only the actor's own identity");
+            var request=new PhoneNetwork.CredentialRequest(view.token(),index);
+            helper.assertTrue(!PhoneCredentialService.issue(other.player,request).credentials().available(),
+                    "A foreign device token is rejected before issuance");
+            var issued=PhoneCredentialService.issue(owner.player,request);
+            helper.assertTrue(issued.credentials().message().startsWith("Issued"),"Real inventory receives the native-linked item");
+            ItemStack card=ItemStack.EMPTY;
+            int count=0;
+            for(int i=0;i<owner.player.getInventory().getContainerSize();i++){
+                var stack=owner.player.getInventory().getItem(i);
+                if(stack.is(PhoneItems.HUNTER_LICENSE.get())){card=stack;count+=stack.getCount();}
+            }
+            helper.assertTrue(count==1&&PhoneCredentialService.inspect(owner.player,PhoneCredentials.Kind.HUNTER_LICENSE,card).startsWith("Verified:"),
+                    "Issued card verifies against current civic license");
+            helper.assertTrue(!PhoneCredentialService.inspect(other.player,PhoneCredentials.Kind.HUNTER_LICENSE,card).startsWith("Verified:"),
+                    "A copied or stolen card cannot authenticate another holder");
+            helper.assertTrue(!PhoneCredentialService.issue(owner.player,request).credentials().available(),"Issuance token is single-use");
+            services.civic().observe(owner.player.getUUID(),true,"Phone test owner",0,"B",CivicState.LicenseStatus.SUSPENDED,day+1);
+            helper.assertTrue(!PhoneCredentialService.inspect(owner.player,PhoneCredentials.Kind.HUNTER_LICENSE,card).startsWith("Verified:"),
+                    "The same physical item immediately loses validity after native suspension");
+            var screen=PhoneSociety.open(owner.player);
+            var wire=new RegistryFriendlyByteBuf(Unpooled.buffer(),helper.getLevel().registryAccess());
+            try{
+                PhoneNetwork.Open.CODEC.encode(wire,screen);
+                helper.assertTrue(screen.equals(PhoneNetwork.Open.CODEC.decode(wire))&&wire.readableBytes()==0,
+                        "Actual server projection round-trips through the complete phone codec");
+            }finally{wire.release();}
+        }finally{carrier.hg$setServices(previous);carrier.hg$setQuarantinedServices(quarantine);data.setDirty();}
+        helper.succeed();
+    }
+}

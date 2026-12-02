@@ -132,7 +132,8 @@ final class PhoneCredentialService {
     static PhoneNetwork.CredentialReply issue(ServerPlayer viewer,PhoneNetwork.CredentialRequest request){
         CountryServer.requireThread(viewer.getServer());
         var lease=LEASES.get(viewer);
-        if(lease==null||!lease.token().equals(request.token()))return null;
+        if(lease==null||!lease.token().equals(request.token()))
+            return new PhoneNetwork.CredentialReply(request.token(),PhoneCredentials.unavailable("Credential quote expired or already used. Reopen the phone."));
         invalidate(viewer);
         if(!viewer.isAlive()||viewer.isSpectator()||viewer.isRemoved()
                 ||!(SmartphoneItem.ownedBy(viewer.getMainHandItem(),viewer)||SmartphoneItem.ownedBy(viewer.getOffhandItem(),viewer)))

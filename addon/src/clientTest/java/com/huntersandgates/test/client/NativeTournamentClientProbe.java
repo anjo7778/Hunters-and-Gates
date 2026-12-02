@@ -218,6 +218,18 @@ public final class NativeTournamentClientProbe {
         player.setDeltaMovement(Vec3.ZERO); player.fallDistance = 0;
     }
 
+    /** The isolated packet fixture replaces all equipment with a tablet. A
+     * preceding native weapon passive may have one short effect window left.
+     * Wait for the native clock rather than weakening the tournament admission
+     * rule, or clearing effects to make admission pass. */
+    public static boolean leaseEffectsSettled(ServerPlayer player){
+        var outstanding=player.getActiveEffects().stream()
+            .filter(effect->!java.util.Set.of("minecraft:night_vision","minecraft:glowing","minecraft:water_breathing")
+                .contains(net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect().value()).toString()))
+            .toList();
+        return outstanding.isEmpty();
+    }
+
     /** A separate packet probe; bout outcomes are exercised by the native server suite. */
     public static void beginClientLease(ServerPlayer player) {
         require(equipment.isEmpty() && !TournamentSuppression.limited(player), "The UI walkthrough must finish before the isolated lease probe");

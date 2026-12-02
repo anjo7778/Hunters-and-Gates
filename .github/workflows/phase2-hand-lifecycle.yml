@@ -1,0 +1,9 @@
+name: Phase 2 hand lifecycle audit
+on:
+  push:
+    branches: ['phase2/hand-switch-interruption']
+permissions:
+  contents: read
+jobs:
+  hand-lifecycle:
+    uses: ./.github/workflows/client.yml

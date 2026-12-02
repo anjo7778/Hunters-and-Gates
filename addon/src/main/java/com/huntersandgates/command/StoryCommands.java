@@ -76,10 +76,10 @@ public final class StoryCommands {
         }
         for(var row:com.huntersandgates.citylife.CityStoryWork.offers(player)){
             String key=row.type().name().toLowerCase(java.util.Locale.ROOT)+" "+row.source();
-            say(source,row.name()+" | "+row.address()+" | "+row.status()+" | "+row.fee()+" gold per contribution");
+            say(source,row.name()+" | "+row.address()+" | "+row.status()+" | "+(row.type()==StoryObjectives.Type.CIVILIAN_RESCUE?"native emergency transport":row.fee()+" gold per contribution"));
             if(row.available())say(source,"/hunterstory city accept "+key);
             if(row.actionable())say(source,"/hunterstory city work "+key);
-            if(row.status()==StoryObjectives.Status.ACCEPTED)say(source,"/hunterstory city abandon "+key);
+            if(row.status()==StoryObjectives.Status.ACCEPTED||row.status()==StoryObjectives.Status.DISPATCHED)say(source,"/hunterstory city abandon "+key);
         }
         say(source, "Track authorized investigation stories in the Association page before using native funding.");
         say(source, "Use /hunterstory journal for your own saved participation. No extra native rewards.");
@@ -102,7 +102,7 @@ public final class StoryCommands {
     private static LiteralArgumentBuilder<CommandSourceStack> cityAction(String action){
         return Commands.literal(action).then(Commands.argument("type",StringArgumentType.word())
                 .suggests((ctx,b)->net.minecraft.commands.SharedSuggestionProvider.suggest(
-                        java.util.List.of("civilian_aid","reconstruction"),b))
+                        java.util.List.of("civilian_aid","reconstruction","civilian_rescue"),b))
                 .then(Commands.argument("source",StringArgumentType.word()).executes(ctx->{
                     if(!(ctx.getSource().getEntity() instanceof ServerPlayer player))return 0;
                     try{

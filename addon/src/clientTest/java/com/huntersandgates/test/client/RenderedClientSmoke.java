@@ -224,12 +224,12 @@ public final class RenderedClientSmoke {
             // Normal desktop mouse movement must not steer an unattended fixture.
             mc.mouseHandler.releaseMouse();
             if(holdNativeUse)mc.options.keyUse.setDown(true);if(holdPhaseForward)mc.options.keyUp.setDown(true);if(galleryInput!=null)mc.options.keyHotbarSlots[0].setDown((tick-galleryInputStart)%8<2);
-            NativeParkourProbe.input(mc);
+            NativeParkourProbe.input(mc);LiveDefenseProbe.input(mc);
         }});
         NeoForge.EVENT_BUS.addListener(this::worldRendered);
         NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->{
             FamilyRenderAudit.beginFrame(); SansFacingAudit.beginFrame();
-            Phase2AppearanceProbe.frame();NativeParkourProbe.frameStart();
+            Phase2AppearanceProbe.frame();NativeParkourProbe.frameStart();LiveDefenseProbe.frameStart();
             com.huntersandgates.client.MonsterRenderAudit.beginFrame();
         });
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
@@ -239,7 +239,7 @@ public final class RenderedClientSmoke {
             // background population must not attack/interfere with cast fixtures.
             if(finished||playerId==null)return;
             var player=event.getServer().getPlayerList().getPlayer(playerId);if(player==null)return;
-            NativeParkourProbe.serverTick(player);
+            NativeParkourProbe.serverTick(player);LiveDefenseProbe.serverTick(player);
             player.serverLevel().getEntitiesOfClass(net.solocraft.entity.HunterEntity.class, player.getBoundingBox().inflate(96),
                     hunter -> !hunter.getUUID().equals(galleryOpponent) && !protectedNativeHunters.contains(hunter.getUUID()))
                     .forEach(net.minecraft.world.entity.Entity::discard);
@@ -419,6 +419,7 @@ public final class RenderedClientSmoke {
             resetPosition(p);
         });
         parkourPlan();
+        liveDefensePlan();
         action("switch shaped avatar to first-person",()->{Phase2AppearanceProbe.camera(mc,true);Phase2AppearanceProbe.beginShape();});
         waitFor("native first-person weighted arms submitted",Phase2AppearanceProbe::shapedFirst);
         waitTicks("render shaped first-person arms",30);
@@ -1789,6 +1790,47 @@ public final class RenderedClientSmoke {
         waitFor("normal native combat readiness after parkour",()->Phase2AppearanceProbe.recovered(mc));
     }
 
+    private void liveDefensePlan(){
+        action("temporarily rebind native guard and dodge to unused keys",()->LiveDefenseProbe.setupKeys(mc));
+        serverAction("prepare logged-in native Guard and Roll slots",LiveDefenseProbe::prepare);
+        waitFor("native Guard, Roll, sword and empty offhand synchronized",()->LiveDefenseProbe.ready(mc,false));
+        action("hold native guard through remapped KeyMapping",()->{
+            Phase2AppearanceProbe.view(mc,CameraType.THIRD_PERSON_FRONT);LiveDefenseProbe.begin(mc,"GUARD");
+        });
+        waitFor("actual logged-in frontal hit blocked with paid stamina and native frame",LiveDefenseProbe::done);
+        action("release native guard key",()->LiveDefenseProbe.end(mc));
+        waitFor("native client released guard and recovered",()->LiveDefenseProbe.released(mc));
+        serverAwait("native server released guard and recovered",LiveDefenseProbe::releasedServer);
+        serverAction("equip actual native Parrying skill",LiveDefenseProbe::parry);
+        waitFor("native parry slot synchronized",()->LiveDefenseProbe.ready(mc,true));
+        waitTicks("native parry re-arm interval",40);
+        action("hold native parry key in first person",()->{
+            Phase2AppearanceProbe.view(mc,CameraType.FIRST_PERSON);LiveDefenseProbe.begin(mc,"PARRY");
+        });
+        waitFor("actual logged-in timed parry, paid stamina and native first-person arms",LiveDefenseProbe::done);
+        action("release native parry",()->LiveDefenseProbe.end(mc));
+        waitFor("native client released parry and recovered",()->LiveDefenseProbe.released(mc));
+        serverAwait("native server released parry and recovered",LiveDefenseProbe::releasedServer);
+        serverAction("restore native normal guard for rear damage",LiveDefenseProbe::normalGuard);
+        waitFor("normal guard slot restored",()->LiveDefenseProbe.ready(mc,false));
+        action("hold guard and test actual rear damage",()->{
+            Phase2AppearanceProbe.view(mc,CameraType.THIRD_PERSON_FRONT);LiveDefenseProbe.begin(mc,"REAR");
+        });
+        waitFor("actual rear hit reached logged-in server and client health",LiveDefenseProbe::done);
+        action("release after rear damage",()->LiveDefenseProbe.end(mc));
+        waitFor("client recovered from rear damage",()->LiveDefenseProbe.released(mc));
+        serverAwait("server recovered from rear damage",LiveDefenseProbe::releasedServer);
+        serverAction("prepare native Roll resource fixture",p->{resetPosition(p);LiveDefenseProbe.prepareRoll(p);});
+        waitFor("native player grounded with Roll equipped",()->LiveDefenseProbe.ready(mc,false));
+        action("press actual remapped native dodge KeyMapping",()->LiveDefenseProbe.begin(mc,"DODGE"));
+        waitFor("native Roll animation, stamina cost and rendered mesh",LiveDefenseProbe::done);
+        action("release native dodge mapping",()->LiveDefenseProbe.end(mc));
+        waitFor("client ordinary combat recovered after Roll",()->LiveDefenseProbe.released(mc));
+        serverAwait("server ordinary combat recovered after Roll",LiveDefenseProbe::releasedServer);
+        action("restore original native key mappings",LiveDefenseProbe::cleanupKeys);
+        serverAction("restore disposable native skills and equipment",p->{LiveDefenseProbe.restore(p);resetPosition(p);});
+    }
+
     private void pressSlot(int slot, String name) { pressMapping(name, () -> mc.options.keyHotbarSlots[slot - 1]); }
     private void pressMapping(String name, java.util.function.Supplier<KeyMapping> mapping) {
         action(name + " down", () -> mapping.get().setDown(true));
@@ -2116,7 +2158,7 @@ public final class RenderedClientSmoke {
 
     private void frameRendered(RenderFrameEvent.Post event) {
         renderedFrames++;
-        if(!finished){try{NativeParkourProbe.frame(mc,output);}catch(RuntimeException ex){fail(ex);return;}}
+        if(!finished){try{NativeParkourProbe.frame(mc,output);LiveDefenseProbe.frame(mc,output);}catch(RuntimeException ex){fail(ex);return;}}
         boolean guiCapture = captureKind == -2;
         if (finished || captureName == null) return;
         var diagnostic=captureDiagnostics.get(captureName);
@@ -2452,7 +2494,7 @@ public final class RenderedClientSmoke {
         } catch (Throwable captureError) { LOG.warn("Cannot retain failed client framebuffer", captureError); }
         restoreLootCamera();
         restoreArenaCamera();
-        NativeParkourProbe.cleanup(mc);
+        NativeParkourProbe.cleanup(mc);LiveDefenseProbe.cleanupKeys();
         galleryInput=null;holdNativeUse=false;holdPhaseForward=false;mc.options.keyHotbarSlots[0].setDown(false);mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);
         LOG.error("HUNTERS_GATES_CLIENT_SMOKE_FAILED at {}", current == null ? "startup" : current.name(), error);
         report("failed", error.toString());
@@ -2487,6 +2529,7 @@ public final class RenderedClientSmoke {
             evidence.put("family_native_models",galleryNativeModels);
             evidence.put("phase2_appearance", Phase2AppearanceProbe.evidence());
             evidence.put("phase2_parkour",NativeParkourProbe.evidence());
+            evidence.put("phase2_live_defense",LiveDefenseProbe.evidence());
             evidence.put("checks", passed);
             evidence.put("screenshots", screenshots);
             if (mc.screen instanceof SocietyScreen society && society.snapshot() != null)

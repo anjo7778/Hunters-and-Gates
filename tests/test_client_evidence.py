@@ -251,7 +251,7 @@ class ClientEvidenceTests(unittest.TestCase):
             "mana_heart_equipped_activation":True,"mana_heart_slot_validation":True,"mana_heart_full_denied":True,
             "mana_heart_unequipped_denied":True,"mana_heart_hand_copy_denied":True,
             "mana_heart_charges_after":4,"mana_heart_cooldown_ticks":2400,
-            "catalog_slot_validated_count":24,"catalog_equipped_activation":True,"catalog_unequipped_denied":True,
+            "catalog_slot_validated_count":55,"catalog_equipped_activation":True,"catalog_unequipped_denied":True,
             "catalog_variant_cooldown_denied":True,"catalog_charges_after":7,"catalog_cooldown_ticks":900}
         self.result["checks"].append("actual Curios equipped artifact activation and shared cooldown")
         self.result["phase6_upper_generated_ores"] = [
@@ -516,7 +516,7 @@ class ClientEvidenceTests(unittest.TestCase):
                           ("mana_heart_equipped_activation",False),("mana_heart_slot_validation",False),("mana_heart_full_denied",False),
                           ("mana_heart_unequipped_denied",False),("mana_heart_hand_copy_denied",False),
                           ("mana_heart_charges_after",5),("mana_heart_cooldown_ticks",0),
-                          ("catalog_slot_validated_count",23),("catalog_equipped_activation",False),
+                          ("catalog_slot_validated_count",24),("catalog_slot_validated_count",54),("catalog_slot_validated_count",56),("catalog_equipped_activation",False),
                           ("catalog_unequipped_denied",False),("catalog_variant_cooldown_denied",False),
                           ("catalog_charges_after",8),("catalog_cooldown_ticks",0)):
             self.result=deepcopy(original);self.result["phase6_curios_artifacts"][field]=bad;self.save()

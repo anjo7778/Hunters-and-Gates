@@ -29,3 +29,22 @@ class UniqueAegisTests(unittest.TestCase):
         self.assertCountEqual(route["raw_inputs"],["huntersgates:primordium_ingot"]*2+["huntersgates:resonance_crystal","sololeveling:mana_crystal_a"])
         self.assertEqual(expand_route(route,stages),(960,960))
         self.assertEqual(load_recipe(route["recipe"])["result"],{"id":definition["precursor"],"count":1})
+
+    def test_authentic_core_is_discovery_only(self):
+        catalog,_=load_contract()
+        definition=catalog["unique_contract"]
+        self.assertEqual(definition["discovery_core"],"huntersgates:aegis_core")
+        source=definition["discovery_source"]
+        self.assertEqual((source["dungeon"],source["room"],source["native_threat"]),
+            ("slrdungeons:the_absolute_being","slrdungeons:the_absolute_being_lair",9))
+        self.assertTrue(source["one_core_per_world"])
+        self.assertTrue(source["original_finder_bound"])
+        self.assertFalse(source["live_discovery_verified"])
+        for path in (DATA/"recipe").rglob("*.json"):
+            recipe=json.loads(path.read_text())
+            output=recipe.get("result")
+            if isinstance(output,dict):output=output.get("id",output.get("item"))
+            self.assertNotIn(output,(definition["discovery_core"],"huntersgates:eternal_aegis"))
+        core=next(i for i in catalog["items"] if i["id"]==definition["discovery_core"])
+        self.assertEqual((core["grade"],core["rarity"]),("OMEGA","UNIQUE"))
+        self.assertFalse(core["ordinary_trade_enabled"])

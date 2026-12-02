@@ -2448,6 +2448,61 @@
       "acquisition": "native_god_boss_room_rare_discovery_pending_verification",
       "effects": [],
       "max_stack": 16
+    },
+    {
+      "id": "huntersgates:mana_heart",
+      "kind": "artifact",
+      "grade": "SS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "acquisition": "native_artifact_manufacturing_pending_verification",
+      "effects": [
+        {
+          "type": "native_mana_restore",
+          "fraction_of_maximum": 0.15,
+          "maximum_restore": 80,
+          "charges": 5,
+          "cooldown_ticks": 2400,
+          "activation": "hand_or_equipped",
+          "requires_native_awakening": true,
+          "reject_full_mana": true,
+          "persistent_player_cooldown": true,
+          "repairable": false
+        }
+      ],
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/mana_heart",
+        "fallback": "huntersgates:mana_heart",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "tier": 6,
+        "mana": 1280,
+        "time_ticks": 1280,
+        "ingredients": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:mana_crystal_ss"
+        ],
+        "assembly_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:mana_crystal_ss"
+        ],
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ss"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_ss",
+        "crystal_refinement_included": true
+      },
+      "curios_slot": "necklace"
     }
   ],
   "worldgen_enabled": false,
@@ -3460,6 +3515,19 @@
         "tier": 6,
         "mana": 1920,
         "time_ticks": 1920
+      },
+      {
+        "recipe": "huntersgates:forgeworks/mana_heart",
+        "output": "huntersgates:mana_heart",
+        "inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:mana_crystal_ss"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
       }
     ],
     "routes": [
@@ -4146,6 +4214,24 @@
         "stages": [
           "huntersgates:forgeworks/mana_crystal_x"
         ]
+      },
+      {
+        "output": "huntersgates:mana_heart",
+        "kind": "artifact",
+        "recipe": "huntersgates:forgeworks/mana_heart",
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "mana": 1280,
+        "time_ticks": 1280,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ss",
+          "huntersgates:forgeworks/mana_heart"
+        ]
       }
     ],
     "status": "two_slot_native_and_physical_test_pending_verification"
@@ -4501,6 +4587,12 @@
       "empty_outcome_persisted": true,
       "live_discovery_verified": false,
       "npc_discovery_enabled": false
-    }
+    },
+    "artifact_consumers": [
+      {
+        "artifact": "huntersgates:mana_heart",
+        "crystal": "huntersgates:mana_crystal_ss"
+      }
+    ]
   }
 }

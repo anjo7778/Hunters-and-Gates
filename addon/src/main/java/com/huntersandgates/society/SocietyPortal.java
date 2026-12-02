@@ -100,6 +100,31 @@ public final class SocietyPortal {
         }
         switch (verb) {
             case "talk": return new Outcome(true, LifeService.interact(viewer, uuid(target)));
+            case "profession_duty": {
+                var result = com.huntersandgates.immersion.ProfessionDutyService.interact(viewer, uuid(target));
+                return new Outcome(result.ok(), result.message());
+            }
+            case "commission_magazine", "commission_card": {
+                if(!target.startsWith("press-"))throw new IllegalArgumentException("Choose a current merchandise listing.");
+                var edition=verb.equals("commission_magazine")
+                        ?com.huntersandgates.immersion.PublicityOrder.Edition.MAGAZINE
+                        :com.huntersandgates.immersion.PublicityOrder.Edition.CARD;
+                return outcome(CommerceService.commissionPublicity(viewer,uuid(target.substring(6)),edition));
+            }
+            case "print_spotlight", "print_hunter_card", "print_hunter_poster": {
+                if(!target.startsWith("spotlight-"))throw new IllegalArgumentException("Choose a current public spotlight.");
+                var edition=switch(verb){
+                    case "print_spotlight" -> com.huntersandgates.immersion.HunterPublicityService.Edition.MAGAZINE;
+                    case "print_hunter_card" -> com.huntersandgates.immersion.HunterPublicityService.Edition.CARD;
+                    default -> com.huntersandgates.immersion.HunterPublicityService.Edition.POSTER;
+                };
+                var result=com.huntersandgates.immersion.HunterPublicityService.print(viewer,uuid(target.substring(10)),edition);
+                return new Outcome(result.ok(),result.message());
+            }
+            case "porter_collect": {
+                var result = com.huntersandgates.immersion.ProfessionDutyService.collectCrystals(viewer, uuid(target));
+                return new Outcome(result.ok(), result.message());
+            }
             case "auction_open": return outcome(CommerceService.openAuction(viewer, data, state.commerce(), amount(value), 3));
             case "auction_bid": return outcome(CommerceService.bid(viewer, data, state.commerce(), uuid(target), amount(value)));
             case "auction_cancel": return outcome(CommerceService.cancelAuction(viewer, data, state.commerce(), uuid(target)));
@@ -109,6 +134,14 @@ public final class SocietyPortal {
             case "contract_cancel": return outcome(CommerceService.cancelContract(viewer, data, state.commerce(), uuid(target)));
             case "branch_open": return outcome(GuildOrganizationService.openBranch(viewer, data, state.commerce(), uuid(target), chosenCountry(viewer, value)));
             case "guild_sponsor": return outcome(CommerceService.requestGuildSponsorship(viewer, data, state.commerce(), uuid(target)));
+            case "guild_notice": {
+                var result = com.huntersandgates.immersion.GuildPublicityService.print(viewer,uuid(target));
+                return new Outcome(result.ok(),result.message());
+            }
+            case "guild_banner": {
+                var result = com.huntersandgates.immersion.GuildBrandingService.decorate(viewer,uuid(target));
+                return new Outcome(result.ok(),result.message());
+            }
             case "standings_country": {
                 STANDINGS.put(viewer, chosenCountry(viewer, value));
                 return new Outcome(true, "Public national standings loaded.");
@@ -157,6 +190,10 @@ public final class SocietyPortal {
                 var registration = state.civic().registration(viewer.getUUID());
                 return new Outcome(registration != null && registration.status() == CivicState.LicenseStatus.ACTIVE, result);
             }
+            case "license_card": {
+                var result = com.huntersandgates.immersion.HunterLicenseService.issue(viewer);
+                return new Outcome(result.ok(), result.message());
+            }
             case "disclosure": {
                 var own = state.civic().registration(viewer.getUUID());
                 if (own == null) return new Outcome(false, "Register with the Association first.");
@@ -179,6 +216,17 @@ public final class SocietyPortal {
             var result = CivicService.startChallenge(viewer, first.getFirst().hunterId, second.getFirst().hunterId);
             return new Outcome(result.ok(), result.message());
         }
+        if (verb.equals("slumber_toggle")) {
+            state.advancePolicyRevision();
+            var families = state.life().families();
+            families.configureSlumber(!families.slumberEnabled(),viewer.getServer().overworld().getGameTime() / 24_000L);
+            data.setDirty();
+            return new Outcome(true,"Eternal Slumber policy saved. Existing medical histories are retained.");
+        }
+        if (verb.equals("slumber_treat")) {
+            var result = com.huntersandgates.immersion.EternalSlumberService.treat(viewer,uuid(target));
+            return new Outcome(result.ok(),result.message());
+        }
         if (verb.equals("families_toggle") || verb.equals("family_year")) {
             int years = state.life().families().cyclesPerYear();
             if (verb.equals("family_year")) {
@@ -198,7 +246,7 @@ public final class SocietyPortal {
         if (verb.equals("career")) {
             LifeState.Career career;
             try { career = LifeState.Career.valueOf(value.toUpperCase(Locale.ROOT).replace(' ', '_')); }
-            catch (IllegalArgumentException invalid) { throw new IllegalArgumentException("Choose a career such as Hunter, Instructor, Researcher or Blacksmith."); }
+            catch (IllegalArgumentException invalid) { throw new IllegalArgumentException("Choose a career such as Hunter, Instructor, Blacksmith, Police Officer, Soldier, Gate Miner, Material Collector, Porter, Medical Worker or Reporter."); }
             boolean changed = LifeService.changeCareer(viewer.getServer(), uuid(target), career);
             return new Outcome(changed, changed ? "Career changed for this available Hunter." : "This Hunter cannot change careers during their current commitment.");
         }
@@ -334,9 +382,15 @@ public final class SocietyPortal {
                     var guildActions = new ArrayList<Action>();
                     if (owns) guildActions.add(action("branch_open", "Open regional office", "Enter a country name. Costs 500 guild gold plus 25 gold per active day."));
                     if (organization.maySponsor()) guildActions.add(action("guild_sponsor", "Business sponsorship", "Ask this economic guild to fund a future recorded native gate clear."));
+                    var crest = com.huntersandgates.immersion.GuildCrest.of(organization.guildId());
+                    if (com.huntersandgates.immersion.GuildBrandingService.isMember(viewer,organization.guildId()))
+                        guildActions.add(action("guild_banner","Decorate banner","Main hand: one blank banner. Off hand: two matching dyes. "+crest.materials()+"."));
+                    if (guildActions.size()<4 && com.huntersandgates.immersion.GuildPublicityService.localNotice(
+                            viewer,data,state,organization.guildId())!=null)
+                        guildActions.add(action("guild_notice","Print guild notice","One empty map and ink sac. Meet a local reporter. Dated directory notice, not a recruitment contract."));
                     result.add(row(organization.guildId().toString(), "Guild · " + organization.name(),
                             List.of("Leader: " + safe(organization.leader(), 160), organization.politics(),
-                                    organization.branches().size() + " regional recruitment offices"), guildActions));
+                                    organization.branches().size() + " regional recruitment offices",crest.description()), guildActions));
                     for (var branch : organization.branches()) result.add(row(organization.guildId() + "/" + branch.country(),
                             organization.name() + " · " + branch.name(), List.of(display(branch.status()), branch.lastRecruitment(),
                                     "Funded offices make lawful native recruitment offers."), branch.mayClose()
@@ -350,9 +404,23 @@ public final class SocietyPortal {
                     if (registration != null && registration.concealed()) continue;
                     var publicLife = state.life().publicView(profile.hunterId);
                     var actions = new ArrayList<Action>(); actions.add(action("talk", "Talk", "Meet this Hunter nearby and outside combat."));
+                    switch (com.huntersandgates.immersion.ProfessionDutyService.publicDuty(state, profile.hunterId)) {
+                        case GATE_INSPECTION -> actions.add(action("profession_duty", "Ask Gate assessment", "Meet this inspector near a visible local Gate."));
+                        case PUBLIC_NEWS -> actions.add(action("profession_duty", "Ask local news", "Meet this reporter to hear an existing verified local headline."));
+                        case SECURITY_ADVISORY -> actions.add(action("profession_duty", "Ask safety advisory", "Meet this available officer, soldier or Association responder for current local public emergency information."));
+                        case RANK_REVIEW -> actions.add(action("profession_duty", "Review rank assessment", "Meet an assigned evaluator to review your own existing native assessment. This does not register or change your rank."));
+                        case MEDICAL_CARE -> actions.add(action("profession_duty", "Request first aid", "Meet the available medic while wounded and outside combat. Limited to one basic treatment per medic per society day."));
+                        case GATE_RESOURCES -> actions.add(action("profession_duty", "Gate resource status", "Meet an available worker from your own guild at its native mining claim."));
+                        case PORTER -> {
+                            actions.add(action("profession_duty", "Gate resource status", "Meet your own guild's available porter near its mining claim."));
+                            actions.add(action("porter_collect", "Collect gate crystals", "Request the existing native collection action; current guild operating authority is required."));
+                        }
+                        default -> {}
+                    }
                     if (edit && publicLife != null && publicLife.active() && !profile.canonical) {
-                        actions.add(action("career", "Set career", "Enter a career name, such as Instructor or Blacksmith."));
-                        actions.add(action("mentor", "Choose mentor", "Enter the full name of a compatible instructor."));
+                        actions.add(action("career", "Set career", "Enter a career name, e.g. Police Officer, Soldier, Gate Miner, Material Collector, Porter, Medical Worker, Reporter or Instructor."));
+                        if (actions.size() < 4)
+                            actions.add(action("mentor", "Choose mentor", "Enter the full name of a compatible instructor."));
                     }
                     if (actions.size() < 4 && registration != null)
                         actions.add(action("intelligence", "Report · 25 gold", "A local broker compiles disclosed records. Same-day repeats are free."));
@@ -360,7 +428,10 @@ public final class SocietyPortal {
                             .map(status -> status.registeredRank().name()).orElse(safe(profile.rank, 16));
                     String career = publicLife == null ? "Career registration pending" : display(publicLife.career()) + " · " + display(publicLife.specialty());
                     var guild = profile.slrGuildId == null ? null : GuildSavedData.get(viewer.getServer().overworld()).getGuild(profile.slrGuildId);
-                    var details = new ArrayList<>(List.of(career, guild == null ? "Independent Hunter" : "Guild: " + safe(guild.name, 160),
+                    String affiliation = guild == null
+                            ? publicLife != null && publicLife.career().immersionProfession() ? "No guild affiliation" : "Independent Hunter"
+                            : "Guild: " + safe(guild.name, 160);
+                    var details = new ArrayList<>(List.of(career, affiliation,
                             publicLife == null ? "" : "Current routine: " + display(publicLife.routine())));
                     if (edit && publicLife != null) {
                         var household = com.huntersandgates.society.life.LifeFamilyService.householdViews(state.life(), profile.hunterId, data.getSimulationCycle());
@@ -389,11 +460,17 @@ public final class SocietyPortal {
                 var civic = CivicService.snapshot(viewer, state.civic());
                 var license = civic.ownLicense();
                 boolean registered = license != null && license.status() != CivicState.LicenseStatus.UNREGISTERED;
+                var licenseActions = new ArrayList<Action>();
+                if (!registered) licenseActions.add(action("register", "Register", "Register your native Hunter identity."));
+                else {
+                    licenseActions.add(action("disclosure", license.concealed() ? "Disclose record" : "Conceal record", "Change disclosure of your public achievements."));
+                    if (license.status() == CivicState.LicenseStatus.ACTIVE)
+                        licenseActions.add(action("license_card", "Collect license", "Receive your physical license in an empty inventory slot. Right-click to read the current registration."));
+                }
                 result.add(row("license", "Your Hunter license", List.of(!registered ? "Not registered" :
                         "Registered " + license.rank() + " · " + countryName(viewer, license.country()),
                         license == null ? "Complete your native awakening before registering." : "Status: " + display(license.status()),
-                        "Guild membership is optional."), !registered ? List.of(action("register", "Register", "Register your native Hunter identity."))
-                        : List.of(action("disclosure", license.concealed() ? "Disclose record" : "Conceal record", "Change disclosure of your public achievements."))));
+                        "Guild membership is optional."), licenseActions));
                 monsterCrisisRows(viewer,result);
                 for (var office : civic.departments()) result.add(row("office-" + office.country() + "-" + office.department(),
                         countryName(viewer, office.country()) + " · " + display(office.department()),
@@ -438,6 +515,13 @@ public final class SocietyPortal {
             }
             case NEWS -> {
                 monsterCrisisRows(viewer,result);
+                for(var feature:com.huntersandgates.immersion.HunterPublicityService.localFeatures(viewer,data,state.civic()))
+                    result.add(row("spotlight-"+feature.subject(),"Hunter Spotlight · "+feature.name(),
+                            List.of("Public rank: "+feature.rank(),"Recent verified named local reports · last on day "+feature.latest(),
+                                    feature.counts().summary(),"Historical collectibles; visit a local reporter with printing materials."),
+                            List.of(action("print_spotlight","Print magazine","Main hand: one blank book. Off hand: ink sac. Requires a nearby available local reporter."),
+                                    action("print_hunter_card","Print collector card","Main hand: one plain paper. Off hand: ink sac. Requires a nearby available local reporter."),
+                                    action("print_hunter_poster","Print wall poster","Main hand: one empty map. Off hand: ink sac. Hang the resulting locked map in an item frame."))));
                 var civic = CivicService.snapshot(viewer, state.civic());
                 var regions = CountryServer.data(viewer.server);
                 if (regions.healthy()) {
@@ -479,8 +563,16 @@ public final class SocietyPortal {
         var commerce = CommerceService.snapshot(viewer, data, state.commerce());
         if (page == Page.MARKET) {
             result.add(row("proceeds", "Your market payments", List.of(commerce.pendingProceeds() + " gold ready to collect",
-                    "Auctioned items and bids stay in escrow until settlement."), commerce.pendingProceeds() > 0
+                    "Auctioned items and bids stay in escrow until settlement.",
+                    "New marked Hunter Press books/cards can be auctioned as individual collectibles; actual NPC collectors may bid."), commerce.pendingProceeds() > 0
                     ? List.of(action("proceeds_claim", "Collect gold", "Collect your settled sales and outbid refunds.")) : List.of()));
+            for(var feature:com.huntersandgates.immersion.HunterPublicityService.localFeatures(viewer,data,state.civic()))
+                result.add(row("press-"+feature.subject(),"Press commission · "+feature.name(),
+                        List.of("Current public rank: "+feature.rank(),feature.counts().summary(),
+                                com.huntersandgates.immersion.PublicityOrder.LABOR_GOLD+" gold labor + actual materials. Collect completed orders in Services.",
+                                "Subject must still qualify when printed; canceled orders return materials and labor."),
+                        List.of(action("commission_magazine","Order magazine","One plain book + ink sac. Meet a reporter; 10 gold prepaid."),
+                                action("commission_card","Order collector card","One plain paper + ink sac. Meet a reporter; 10 gold prepaid."))));
             for (var auction : commerce.auctions()) {
                 var actions = new ArrayList<Action>();
                 if (auction.mayBid()) actions.add(action("auction_bid", "Place bid", "Enter a gold amount. The bid is funded from your native wallet."));
@@ -531,6 +623,20 @@ public final class SocietyPortal {
                 "Adult children can enter existing native replacement vacancies; no extra Hunter population."), edit ? List.of(
                 action("families_toggle", "Toggle families", "Existing family records are preserved."),
                 action("family_year", "Set family year", "Enter 8–365 society days. Existing children's age rates remain fixed.")) : List.of()));
+        var families = state.life().families();
+        result.add(row("slumber", "Eternal Slumber · optional",
+                List.of("New cases: " + on(families.slumberEnabled()),
+                        "Rare fictional illness in eligible unawakened adult family civilians.",
+                        "Prototype regional exposure; specialized treatment requires a Slumber Elixir and a local medic."),
+                edit ? List.of(action("slumber_toggle","Toggle new cases","Existing illness and recovered histories are retained.")) : List.of()));
+        if (edit) for (var patient : families.dependents()) {
+            if (!patient.slumberActive() && patient.slumberCureCycle() < 0) continue;
+            result.add(row(patient.id().toString(),patient.name() + " · " + patient.medicalStatus(),
+                    List.of("Owner-only family medical record", "Country: " + countryName(viewer,patient.country()),
+                            "Onset society day " + patient.slumberOnsetCycle()),
+                    patient.slumberActive() ? List.of(action("slumber_treat","Provide specialized cure",
+                            "Hold a Slumber Elixir and meet an available medic in the patient's country.")) : List.of()));
+        }
         result.add(row("competitions", "Voluntary raid challenges", List.of("Optional challenges: " + on(state.civic().competitions().enabled()),
                 "Competitive Hunters can compare actual future raids over seven society days.",
                 "No participation means cancellation; no XP or currency is generated."), edit ? List.of(

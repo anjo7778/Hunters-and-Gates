@@ -149,6 +149,17 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
                 lastEvaluationCycle, nextSequence);
     }
 
+    /**
+     * Routine evaluation respects an eligible low-profile Hunter's choice only
+     * for a bounded interval. Explicit authoritative reassess() is unchanged.
+     */
+    public NativeGrowthState routineReassess(long cycle, boolean lowProfilePreference) {
+        if (cycle < 0) throw new IllegalArgumentException("Negative native evaluation cycle");
+        if (com.huntersandgates.immersion.RankConcealmentPolicy.suppresses(
+                growth,lowProfilePreference,lastEvaluationCycle,cycle)) return this;
+        return reassess(cycle);
+    }
+
     /** Refresh public registration after seven native simulation cycles. */
     public NativeGrowthState reassess(long cycle) {
         if (cycle < 0) throw new IllegalArgumentException("Negative native evaluation cycle");

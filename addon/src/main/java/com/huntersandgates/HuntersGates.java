@@ -24,6 +24,7 @@ public final class HuntersGates {
         com.huntersandgates.transport.roads.RoadConstructionServer.ATTACHMENTS.register(modBus);
         if (ModList.get().isLoaded("mtr")) com.huntersandgates.transport.service.RailInfrastructureServer.ATTACHMENTS.register(modBus);
         PowerEntities.TYPES.register(modBus);
+        com.huntersandgates.immersion.ImmersionItems.ITEMS.register(modBus);
         com.huntersandgates.monster.MonsterEntities.TYPES.register(modBus);
         com.huntersandgates.entity.PowerSounds.SOUNDS.register(modBus);
         modBus.addListener(this::commonSetup);
@@ -31,6 +32,7 @@ public final class HuntersGates {
         modBus.addListener(com.huntersandgates.policy.network.PowerPolicyNetwork::register);
         modBus.addListener(com.huntersandgates.country.network.CountryNetwork::register);
         modBus.addListener(com.huntersandgates.society.network.SocietyNetwork::register);
+        modBus.addListener(com.huntersandgates.immersion.WardrobeNetwork::register);
         modBus.addListener(com.huntersandgates.city.ui.CityTerminalNetwork::register);
         modBus.addListener(com.huntersandgates.tournament.network.TournamentNetwork::register);
         modBus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event)->event.put(PowerEntities.DECOY.get(),com.huntersandgates.entity.PowerDecoyEntity.attributes().build()));

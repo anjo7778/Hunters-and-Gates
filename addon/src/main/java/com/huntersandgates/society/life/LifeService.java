@@ -65,6 +65,8 @@ public final class LifeService {
         if (profile == null || profile.hunterId == null) return null;
         Person existing = state.person(profile.hunterId); if (existing != null) return existing;
         int seed = Math.floorMod(profile.hunterId.hashCode(), 10_000);
+        FamilyState.Dependent child = state.families().dependent(profile.hunterId);
+        int age = profile.canonical ? 0 : child == null ? 21 + seed % 30 : child.age(cycle);
         boolean nativeStaff = profile.staffRole != null && !profile.staffRole.isBlank();
         Career career = nativeStaff ? Career.NATIVE_STAFF : Career.HUNTER;
         // Existing characters and canon are adopted as-is; only newly awakened generic identities make a new decision.
@@ -72,12 +74,16 @@ public final class LifeService {
                 && profile.raids == 0 && profile.trainingSessions == 0;
         if (state.autonomousCareers() && newAwakening && !profile.canonical && !profile.operatorAffiliationOverride
                 && !profile.careerAffiliationOverride && !nativeStaff && rawIdle(profile)
-                && profile.slrGuildId == null && seed % 5 == 0) career = preferredCareer(profile, seed);
+                && profile.slrGuildId == null && seed % 5 == 0 && age >= 18) {
+            Career fallback = preferredCareer(profile, seed);
+            career = com.huntersandgates.immersion.ImmersionCareers.initialChoice(fallback, seed,
+                    profile.morality, profile.discipline, profile.reliability, profile.bravery,
+                    specialty(profile.hunterClass));
+        }
         String ambition = profile.morality >= 70 ? "Protect others" : profile.greed >= 70 ? "Build a prosperous career"
                 : profile.ambition >= 70 ? "Earn distinction" : profile.discipline >= 70 ? "Master a specialty" : "Build a stable life";
-        FamilyState.Dependent child = state.families().dependent(profile.hunterId);
         return state.enroll(profile.hunterId, career, specialty(profile.hunterClass), ambition, profile.canonical,
-                profile.canonical ? 0 : child == null ? 21 + seed % 30 : child.age(cycle), !profile.canonical && seed % 4 != 0,
+                age, !profile.canonical && seed % 4 != 0,
                 Math.max(0, cycle), Math.max(0, profile.trainingSessions), Math.max(0, profile.raids));
     }
 
@@ -122,6 +128,8 @@ public final class LifeService {
         state.observe(profile.hunterId, cycle, Math.max(0, profile.trainingSessions), Math.max(0, profile.raids),
                 active, dead, country, routine(profile, person));
         if (!active) return;
+        if (rawIdle(profile))
+            com.huntersandgates.immersion.ProfessionDutyService.observeDaily(server, data, profile.hunterId, cycle);
         state.registerInstructor(profile.hunterId);
         if (person.mentor() != null) {
             SocietyHunterProfile teacher = data.getHunterProfile(person.mentor());

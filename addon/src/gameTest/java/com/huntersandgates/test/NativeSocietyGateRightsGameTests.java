@@ -22,6 +22,7 @@ import com.nexshey.huntersociety.data.GuildStrategy;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.PlayerGuildRole;
 import com.nexshey.huntersociety.data.SocietyGuildProfile;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.economy.GuildTreasuryManager;
 import com.nexshey.huntersociety.gate.GateEntryManager;
 import com.nexshey.huntersociety.gate.GateOperationsManager;
@@ -139,6 +140,384 @@ public final class NativeSocietyGateRightsGameTests {
             throw new IllegalStateException("Native gate-rights fixture failed: " + failure, failure);
         }
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void medicalWorkerTreatsActualWoundsOnlyOncePerNativeDay(GameTestHelper helper) throws Exception {
+        withReadyFixture(helper, f -> {
+            var patient = f.player(true);
+            var viewer = patient.player;
+            var p = new SocietyHunterProfile(UUID.randomUUID(),null,"Test medic","E","Healer");
+            p.markIndependent();
+            f.data.putHunterProfile(p);
+            var life = SocietyServices.state(f.server).life();
+            life.enroll(p.hunterId,com.huntersandgates.society.life.LifeState.Career.MEDICAL_WORKER,
+                    com.huntersandgates.society.life.LifeState.Specialty.MEDIC,"Care",false,25,false,f.cycle(),0,0);
+            f.countries.enroll(p.hunterId,false,"",f.fixtureOrigin.getX(),f.fixtureOrigin.getZ(),true,null,f.cycle());
+            f.state.observe(p.hunterId,false,p.name,0,"E",CivicState.LicenseStatus.ACTIVE,f.cycle());
+            var body = (net.solocraft.entity.HunterEntity) SololevelingModEntities.HUNTER.get().create(helper.getLevel());
+            try {
+                body.setPos(viewer.getX()+1,viewer.getY(),viewer.getZ());
+                body.setNoGravity(true);body.setNoAi(true);
+                com.nexshey.huntersociety.presence.HunterPresenceManager.syncIdentity(p,body,helper.getLevel().getGameTime());
+                helper.assertTrue(helper.getLevel().addFreshEntity(body),"Actual medical worker body");
+                p.presenceEntityId=body.getUUID();
+                var services = SocietyServices.state(f.server);
+                float maximum = viewer.getMaxHealth();
+                viewer.setHealth(maximum);
+                helper.assertTrue(!com.huntersandgates.immersion.ProfessionDutyService.interact(viewer,p.hunterId).ok()
+                        && life.person(p.hunterId).workDays()==0,"A healthy patient cannot manufacture work");
+                viewer.setHealth(maximum-4);
+                float before=viewer.getHealth();
+                viewer.getPersistentData().putUUID("hs_active_gate",UUID.randomUUID());
+                try {
+                    helper.assertTrue(!com.huntersandgates.immersion.ProfessionDutyService.interact(viewer,p.hunterId).ok()
+                            && viewer.getHealth()==before,"First aid cannot bypass a committed Gate session");
+                } finally {viewer.getPersistentData().remove("hs_active_gate");}
+                long wallet=PlayerGuildFunds.balance(viewer), gold=p.marketGold, xp=p.xp;
+                helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.interact(viewer,p.hunterId).ok()
+                        && viewer.getHealth()==before+2 && life.person(p.hunterId).workDays()==1,
+                        "Native physical health gains exactly the basic first-aid amount");
+                helper.assertTrue(!com.huntersandgates.immersion.ProfessionDutyService.interact(viewer,p.hunterId).ok()
+                        && viewer.getHealth()==before+2 && life.person(p.hunterId).workDays()==1,
+                        "Same-day repeated requests cannot add healing");
+                helper.assertTrue(wallet==PlayerGuildFunds.balance(viewer)&&gold==p.marketGold&&xp==p.xp,
+                        "Basic care does not create money or combat experience");
+                f.cycle(f.cycle()+1);
+                viewer.setPos(body.getX()+9,body.getY(),body.getZ());
+                helper.assertTrue(!com.huntersandgates.immersion.ProfessionDutyService.interact(viewer,p.hunterId).ok(),
+                        "Remote treatment is not available");
+                viewer.setPos(body.getX()-1,body.getY(),body.getZ());
+                f.state.conceal(p.hunterId,true);
+                helper.assertTrue(!com.huntersandgates.immersion.ProfessionDutyService.interact(viewer,p.hunterId).ok(),
+                        "The public service rechecks the worker's current identity");
+            } finally {
+                if(body!=null)body.discard();
+                f.data.allHunterProfiles().remove(p);
+            }
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void resourceWorkersNeverConferMiningAuthorityOrInventMaterial(GameTestHelper helper) throws Exception {
+        withReadyFixture(helper, f -> {
+            var owner = f.player(true);
+            var visitor = f.player(true);
+            var guild = f.guild(owner);
+            Entity gate = f.gate();
+            f.claim(owner,guild,gate);
+            var p = new SocietyHunterProfile(UUID.randomUUID(),null,"Resource worker","E","Fighter");
+            p.joinGuild(guild.id,0);
+            guild.hunters.add(new net.solocraft.guild.GuildHunter(p.hunterId,p.name,p.rank,p.hunterClass));
+            f.data.putHunterProfile(p);
+            var life = SocietyServices.state(f.server).life();
+            life.enroll(p.hunterId,com.huntersandgates.society.life.LifeState.Career.GATE_MINER,
+                    com.huntersandgates.society.life.LifeState.Specialty.GENERAL,"Work",false,25,false,f.cycle(),0,0);
+            f.countries.enroll(p.hunterId,false,"",f.fixtureOrigin.getX(),f.fixtureOrigin.getZ(),true,null,f.cycle());
+            f.state.observe(p.hunterId,false,p.name,0,"E",CivicState.LicenseStatus.ACTIVE,f.cycle());
+            var body = (net.solocraft.entity.HunterEntity) SololevelingModEntities.HUNTER.get().create(helper.getLevel());
+            try {
+                body.setPos(gate.getX()-1,gate.getY(),gate.getZ()+1);
+                body.setNoGravity(true); body.setNoAi(true);
+                com.nexshey.huntersociety.presence.HunterPresenceManager.syncIdentity(p,body,helper.getLevel().getGameTime());
+                helper.assertTrue(helper.getLevel().addFreshEntity(body),"Real resource worker is present");
+                p.presenceEntityId=body.getUUID();
+                var before = f.operation(gate).save().copy();
+                var result = com.huntersandgates.immersion.ProfessionDutyService.interact(owner.player,p.hunterId);
+                helper.assertTrue(result.ok() && result.message().contains("native guild claim verified")
+                        && result.message().contains("not remaining stock"),"Owner sees actual native claim and labelled base reserve");
+                helper.assertTrue(before.equals(f.operation(gate).save()) && life.person(p.hunterId).workDays()==0,
+                        "A status read does not extract, pay, or credit an imaginary work day");
+                f.grant(owner,visitor,gate,Mode.BOTH,3);
+                helper.assertTrue(!com.huntersandgates.immersion.ProfessionDutyService.interact(visitor.player,p.hunterId).ok()
+                        && !com.huntersandgates.immersion.ProfessionDutyService.collectCrystals(visitor.player,p.hunterId).ok(),
+                        "A foreign entry permit does not authorize resource information or collection");
+                helper.assertTrue(!com.huntersandgates.immersion.ProfessionDutyService.collectCrystals(owner.player,p.hunterId).ok(),
+                        "A miner is not an implicit collection request");
+                helper.assertTrue(life.changeCareer(p.hunterId,com.huntersandgates.society.life.LifeState.Career.PORTER,f.cycle()),
+                        "Existing member can change job without changing ownership");
+                helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.interact(owner.player,p.hunterId).ok(),
+                        "Porter can report the existing claim without a collection mutation");
+                f.state.conceal(p.hunterId,true);
+                helper.assertTrue(!com.huntersandgates.immersion.ProfessionDutyService.collectCrystals(owner.player,p.hunterId).ok(),
+                        "A concealed worker cannot be invoked through a public service");
+                helper.assertTrue(before.equals(f.operation(gate).save()),"Denied actions leave native operation intact");
+            } finally {
+                if(body!=null)body.discard();
+                f.data.allHunterProfiles().remove(p);
+                guild.hunters.removeIf(h -> p.hunterId.equals(h.id));
+            }
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void assignedInspectorRequiresActualBodyAndGateBeforeRecordingWork(GameTestHelper helper) throws Exception {
+        withReadyFixture(helper, f -> {
+            var services = SocietyServices.state(f.server);
+            var p = new com.nexshey.huntersociety.data.SocietyHunterProfile(UUID.randomUUID(), null, "Test inspector", "E", "Fighter");
+            p.markIndependent();
+            f.data.putHunterProfile(p);
+            var life = services.life();
+            life.enroll(p.hunterId, com.huntersandgates.society.life.LifeState.Career.ASSOCIATION,
+                    com.huntersandgates.society.life.LifeState.Specialty.GENERAL, "Serve", false, 25, false, f.cycle(), 0, 0);
+            f.countries.enroll(p.hunterId,false,"",f.fixtureOrigin.getX(),f.fixtureOrigin.getZ(),true,null,f.cycle());
+            f.state.observe(p.hunterId,false,p.name,0,"E",CivicState.LicenseStatus.ACTIVE,f.cycle());
+            helper.assertTrue(f.state.assignStaff(0,CivicState.Department.GATES,p.hunterId),"Actual office assignment");
+            var body = (net.solocraft.entity.HunterEntity) SololevelingModEntities.HUNTER.get().create(helper.getLevel());
+            try {
+                com.huntersandgates.immersion.ProfessionDutyService.observeDaily(f.server,f.data,p.hunterId,f.cycle());
+                helper.assertTrue(life.person(p.hunterId).workDays()==0,"An offscreen worker has not inspected a real Gate");
+                Entity gate = f.gate();
+                body.setPos(gate.getX()-1,gate.getY(),gate.getZ());
+                body.setNoGravity(true);body.setNoAi(true);
+                com.nexshey.huntersociety.presence.HunterPresenceManager.syncIdentity(p,body,helper.getLevel().getGameTime());
+                helper.assertTrue(helper.getLevel().addFreshEntity(body),"Real worker body enters the level");
+                p.presenceEntityId=body.getUUID();
+                var before = gate.getPersistentData().copy();
+                com.huntersandgates.immersion.ProfessionDutyService.observeDaily(f.server,f.data,p.hunterId,f.cycle());
+                helper.assertTrue(life.person(p.hunterId).workDays()==1,"Real local assessment credits one professional day");
+                com.huntersandgates.immersion.ProfessionDutyService.observeDaily(f.server,f.data,p.hunterId,f.cycle());
+                helper.assertTrue(life.person(p.hunterId).workDays()==1 && before.equals(gate.getPersistentData())
+                        && f.state.news().isEmpty(),"Repeating the observation neither opens the Gate nor invents rewards or news");
+                f.state.removeStaff(p.hunterId);
+                com.huntersandgates.immersion.ProfessionDutyService.observeDaily(f.server,f.data,p.hunterId,f.cycle()+1);
+                helper.assertTrue(life.person(p.hunterId).workDays()==1,"Revoked assignment does not retain professional authority");
+            } finally {
+                if (body != null) body.discard();
+                f.data.allHunterProfiles().remove(p);
+            }
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void publicSpotlightPrintsOnlyActualNamedVerifiedAchievements(GameTestHelper helper) throws Exception {
+        withReadyFixture(helper,f->{
+            var customer=f.player(true);
+            var viewer=customer.player;
+            var services=SocietyServices.state(f.server);
+            var subject=new SocietyHunterProfile(UUID.randomUUID(),null,"Recorded Hunter","E","Fighter");
+            subject.markIndependent();
+            f.data.putHunterProfile(subject);
+            f.state.observe(subject.hunterId,false,subject.name,0,"E",CivicState.LicenseStatus.ACTIVE,f.cycle());
+            var reporter=new SocietyHunterProfile(UUID.randomUUID(),null,"Local reporter","E","Fighter");
+            reporter.markIndependent();
+            f.data.putHunterProfile(reporter);
+            var life=services.life();
+            life.enroll(reporter.hunterId,com.huntersandgates.society.life.LifeState.Career.REPORTER,
+                    com.huntersandgates.society.life.LifeState.Specialty.GENERAL,"Report",false,25,false,f.cycle(),0,0);
+            f.countries.enroll(reporter.hunterId,false,"",viewer.getX(),viewer.getZ(),true,null,f.cycle());
+            f.state.observe(reporter.hunterId,false,reporter.name,0,"E",CivicState.LicenseStatus.ACTIVE,f.cycle());
+            var body=(net.solocraft.entity.HunterEntity)SololevelingModEntities.HUNTER.get().create(helper.getLevel());
+            try {
+                body.setPos(viewer.getX()+1,viewer.getY(),viewer.getZ());body.setNoGravity(true);body.setNoAi(true);
+                com.nexshey.huntersociety.presence.HunterPresenceManager.syncIdentity(reporter,body,helper.getLevel().getGameTime());
+                helper.assertTrue(helper.getLevel().addFreshEntity(body),"Actual nearby reporter body");
+                reporter.presenceEntityId=body.getUUID();
+                var magazine=com.huntersandgates.immersion.HunterPublicityService.Edition.MAGAZINE;
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(Items.BOOK));
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,new ItemStack(Items.INK_SAC,2));
+                // Controlled ledger fixture: not a claim that five actual raids were run by this GameTest.
+                for(int i=0;i<5;i++)f.state.publish(UUID.randomUUID(),CivicState.Topic.RAID_SUCCESS,
+                        subject.hunterId,0,f.cycle(),"Unverified claim",false);
+                helper.assertTrue(com.huntersandgates.immersion.HunterPublicityService.features(f.data,f.state,0,f.cycle()).isEmpty(),
+                        "Unverified headlines cannot manufacture celebrity status");
+                helper.assertTrue(!com.huntersandgates.immersion.HunterPublicityService.print(viewer,subject.hunterId,magazine).ok()
+                                &&viewer.getMainHandItem().is(Items.BOOK)&&viewer.getOffhandItem().getCount()==2,
+                        "Rejected printing consumes no material");
+                for(int i=0;i<5;i++)helper.assertTrue(f.state.achievement(UUID.randomUUID(),subject.hunterId,0,
+                        CivicState.Topic.RAID_SUCCESS,f.cycle(),true),"Record distinct verified achievement fixture");
+                var featured=com.huntersandgates.immersion.HunterPublicityService.features(f.data,f.state,0,f.cycle());
+                helper.assertTrue(featured.size()==1&&featured.getFirst().counts().raids()==5,"Only named verified records count");
+                long wallet=PlayerGuildFunds.balance(viewer),gold=reporter.marketGold,xp=reporter.xp;
+                helper.assertTrue(com.huntersandgates.immersion.HunterPublicityService.print(viewer,subject.hunterId,magazine).ok(),
+                        "Available local reporter prints actual native written-book content");
+                var content=viewer.getMainHandItem().get(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT);
+                helper.assertTrue(viewer.getMainHandItem().is(Items.WRITTEN_BOOK)&&content!=null&&content.pages().size()==3
+                                &&viewer.getOffhandItem().getCount()==1&&life.person(reporter.hunterId).workDays()==1,
+                        "Real book and ink are replaced by a single printed book, one work checkpoint");
+                helper.assertTrue(wallet==PlayerGuildFunds.balance(viewer)&&gold==reporter.marketGold&&xp==reporter.xp,
+                        "No additional gold or combat XP is awarded");
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(Items.PAPER));
+                var card=com.huntersandgates.immersion.HunterPublicityService.Edition.CARD;
+                helper.assertTrue(!com.huntersandgates.immersion.HunterPublicityService.print(viewer,subject.hunterId,card).ok(),
+                        "The same reporter cannot print again during their existing work day");
+                f.cycle(f.cycle()+1);
+                f.state.conceal(subject.hunterId,true);
+                helper.assertTrue(!com.huntersandgates.immersion.HunterPublicityService.print(viewer,subject.hunterId,card).ok()
+                                &&viewer.getMainHandItem().is(Items.PAPER)&&viewer.getOffhandItem().getCount()==1,
+                        "Current concealment prevents new named merchandise even after prior public exposure");
+                f.state.conceal(subject.hunterId,false);
+                helper.assertTrue(com.huntersandgates.immersion.HunterPublicityService.print(viewer,subject.hunterId,card).ok()
+                                &&viewer.getMainHandItem().is(Items.PAPER)
+                                &&viewer.getMainHandItem().get(net.minecraft.core.component.DataComponents.LORE)!=null
+                                &&viewer.getOffhandItem().isEmpty(),
+                        "A new work day permits a single material-backed native collector card");
+
+                f.cycle(f.cycle()+1);
+                var poster=com.huntersandgates.immersion.HunterPublicityService.Edition.POSTER;
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(Items.MAP));
+                helper.assertTrue(!com.huntersandgates.immersion.HunterPublicityService.print(viewer,subject.hunterId,poster).ok()
+                                &&viewer.getMainHandItem().is(Items.MAP),
+                        "Missing ink leaves the blank map and appointment untouched");
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,new ItemStack(Items.INK_SAC));
+                helper.assertTrue(com.huntersandgates.immersion.HunterPublicityService.print(viewer,subject.hunterId,poster).ok(),
+                        "Reporter creates a real native poster map");
+                var posterStack=viewer.getMainHandItem();
+                var mapId=posterStack.get(net.minecraft.core.component.DataComponents.MAP_ID);
+                var map=mapId==null?null:viewer.serverLevel().getMapData(mapId);
+                helper.assertTrue(posterStack.is(Items.FILLED_MAP)&&posterStack.getCount()==1&&map!=null&&map.locked
+                                &&viewer.getOffhandItem().isEmpty()&&life.person(reporter.hunterId).workDays()==3,
+                        "One real empty map and ink create one locked native map using the existing daily receipt");
+                var restored=net.minecraft.world.level.saveddata.maps.MapItemSavedData.load(
+                        map.save(new CompoundTag(),helper.getLevel().registryAccess()),helper.getLevel().registryAccess());
+                helper.assertTrue(restored.locked&&java.util.Arrays.equals(map.colors,restored.colors)
+                                &&map.colors.length==128*128,
+                        "Native save/load retains locked poster pixels");
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(Items.MAP));
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,new ItemStack(Items.INK_SAC));
+                helper.assertTrue(!com.huntersandgates.immersion.HunterPublicityService.print(viewer,subject.hunterId,poster).ok()
+                                &&viewer.getMainHandItem().is(Items.MAP)&&viewer.getOffhandItem().getCount()==1,
+                        "Replay cannot create another poster without a new work appointment");
+                var guild=f.guild(customer);
+                var notice=com.huntersandgates.immersion.GuildPublicityService.localNotice(viewer,f.data,services,guild.id);
+                helper.assertTrue(notice!=null&&!notice.regional()&&notice.id().equals(guild.id),
+                        "Actual guild and registered home region authorize a public directory notice");
+                helper.assertTrue(!com.huntersandgates.immersion.GuildPublicityService.print(viewer,guild.id).ok()
+                                &&viewer.getMainHandItem().is(Items.MAP)&&viewer.getOffhandItem().getCount()==1,
+                        "Guild notices share the same reporter daily receipt as other merchandise");
+                f.cycle(f.cycle()+1);
+                helper.assertTrue(!com.huntersandgates.immersion.GuildPublicityService.print(viewer,UUID.randomUUID()).ok()
+                                &&viewer.getMainHandItem().is(Items.MAP)&&viewer.getOffhandItem().getCount()==1,
+                        "Unknown guild cannot consume materials or manufacture a notice");
+                helper.assertTrue(com.huntersandgates.immersion.GuildPublicityService.print(viewer,guild.id).ok(),
+                        "Next work day permits a material-backed guild-directory poster");
+                var noticeId=viewer.getMainHandItem().get(net.minecraft.core.component.DataComponents.MAP_ID);
+                var noticeMap=noticeId==null?null:viewer.serverLevel().getMapData(noticeId);
+                helper.assertTrue(noticeMap!=null&&noticeMap.locked&&!noticeId.equals(mapId)
+                                &&viewer.getOffhandItem().isEmpty()&&life.person(reporter.hunterId).workDays()==4,
+                        "A new locked native map has distinct ID and consumes exactly one actual map and ink");
+                f.cycle(f.cycle()+1);
+                var commerce=services.commerce();
+                var commissionEdition=com.huntersandgates.immersion.PublicityOrder.Edition.MAGAZINE;
+                long buyerBefore=PlayerGuildFunds.balance(viewer),reporterBefore=reporter.marketGold;
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(Items.BOOK));
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,new ItemStack(Items.INK_SAC));
+                var paid=com.huntersandgates.society.commerce.CommerceService.commissionPublicity(viewer,subject.hunterId,commissionEdition);
+                helper.assertTrue(paid.ok()&&viewer.getMainHandItem().isEmpty()&&viewer.getOffhandItem().isEmpty()
+                                &&PlayerGuildFunds.balance(viewer)==buyerBefore-10,"Real materials and labor move into existing escrow");
+                var pending=commerce.order(paid.id());
+                helper.assertTrue(pending.status==com.huntersandgates.society.commerce.CommerceState.OrderStatus.WORKING
+                                &&pending.inputs.size()==2&&pending.outputs.isEmpty(),"No manufactured output before work");
+                var restoredCommerce=com.huntersandgates.society.commerce.CommerceState.fromTag(commerce.toTag());
+                helper.assertTrue(pending.publicity.equals(restoredCommerce.order(paid.id()).publicity),
+                        "Additive print metadata survives the existing commerce save");
+                com.huntersandgates.society.commerce.CommerceService.advance(f.server,f.data,commerce,f.cycle(),8);
+                helper.assertTrue(pending.status==com.huntersandgates.society.commerce.CommerceState.OrderStatus.WORKING,"No same-day print");
+                f.cycle(f.cycle()+1);
+                f.state.conceal(subject.hunterId,true);
+                com.huntersandgates.society.commerce.CommerceService.advance(f.server,f.data,commerce,f.cycle(),8);
+                helper.assertTrue(pending.status==com.huntersandgates.society.commerce.CommerceState.OrderStatus.CANCELLED
+                                &&pending.inputs.size()==2&&pending.outputs.isEmpty(),"Concealment cancels before named output is produced");
+                helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.claimProceeds(viewer,f.data,commerce).ok()
+                                &&PlayerGuildFunds.balance(viewer)==buyerBefore&&reporter.marketGold==reporterBefore,
+                        "Unperformed work refunds the whole native payment");
+                helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.claimOrder(viewer,f.data,commerce,paid.id()).ok()
+                                &&!com.huntersandgates.society.commerce.CommerceService.claimOrder(viewer,f.data,commerce,paid.id()).ok(),
+                        "Original materials may be recovered once");
+                f.state.conceal(subject.hunterId,false);
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(Items.BOOK));
+                viewer.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,new ItemStack(Items.INK_SAC));
+                var next=com.huntersandgates.society.commerce.CommerceService.commissionPublicity(viewer,subject.hunterId,commissionEdition);
+                helper.assertTrue(next.ok(),"Disclosed subject accepts a funded print order");
+                f.cycle(f.cycle()+1);
+                com.huntersandgates.society.commerce.CommerceService.advance(f.server,f.data,commerce,f.cycle(),8);
+                var finished=commerce.order(next.id());
+                helper.assertTrue(finished.status==com.huntersandgates.society.commerce.CommerceState.OrderStatus.READY
+                                &&finished.inputs.isEmpty()&&finished.outputs.size()==1
+                                &&ItemStack.parseOptional(f.server.registryAccess(),finished.outputs.getFirst()).is(Items.WRITTEN_BOOK)
+                                &&PlayerGuildFunds.balance(viewer)==buyerBefore-10&&reporter.marketGold==reporterBefore+10,
+                        "Daily work produces one magazine and pays the reporter from existing escrow");
+                helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.claimOrder(viewer,f.data,commerce,next.id()).ok()
+                                &&!com.huntersandgates.society.commerce.CommerceService.claimOrder(viewer,f.data,commerce,next.id()).ok(),
+                        "Completed print can be claimed exactly once");
+            }finally{
+                if(body!=null)body.discard();
+                f.data.allHunterProfiles().remove(subject);
+                f.data.allHunterProfiles().remove(reporter);
+            }
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void guildBannerConsumesRealDyesAndNeverConfersMembership(GameTestHelper helper) throws Exception {
+        withReadyFixture(helper, f -> {
+            var owner = f.player(true);
+            var outsider = f.player(false);
+            var guild = f.guild(owner);
+            var crest = com.huntersandgates.immersion.GuildCrest.of(guild.id);
+            var material = com.huntersandgates.immersion.GuildBrandingService.bannerMaterial(crest);
+            var dye = com.huntersandgates.immersion.GuildBrandingService.dyeMaterial(crest);
+            for (var actor : List.of(owner,outsider)) {
+                actor.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(material));
+                actor.player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,new ItemStack(dye,2));
+            }
+            long wallet = PlayerGuildFunds.balance(owner.player);
+            helper.assertTrue(!com.huntersandgates.immersion.GuildBrandingService.decorate(outsider.player,guild.id).ok()
+                            && outsider.player.getOffhandItem().getCount()==2,
+                    "A foreign guild cannot be selected by an unaffiliated player");
+            helper.assertTrue(com.huntersandgates.immersion.GuildBrandingService.decorate(owner.player,guild.id).ok(),
+                    "Native guild membership allows decorative branding with real materials");
+            var banner=owner.player.getMainHandItem();
+            var layers=banner.get(net.minecraft.core.component.DataComponents.BANNER_PATTERNS);
+            helper.assertTrue(banner.is(material)&&banner.getCount()==1&&layers!=null&&layers.layers().size()==2
+                            && owner.player.getOffhandItem().isEmpty()&&PlayerGuildFunds.balance(owner.player)==wallet,
+                    "One native banner remains, two dyes are consumed, and money is unchanged");
+            owner.player.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,new ItemStack(dye,2));
+            helper.assertTrue(!com.huntersandgates.immersion.GuildBrandingService.decorate(owner.player,guild.id).ok()
+                            && owner.player.getOffhandItem().getCount()==2,
+                    "Repeated decoration of a patterned banner is refused without consuming materials");
+            helper.assertTrue(f.guilds.getGuildForPlayer(outsider.player.getUUID())==null,
+                    "The decorative object cannot confer guild rights");
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void scannerReadsActualNearbyGateWithoutOpeningOrReservingIt(GameTestHelper helper) throws Exception {
+        withReadyFixture(helper, f -> {
+            var visitor = f.player(true);
+            Entity gate = f.gate();
+            var player = visitor.player;
+            int threat = DungeonExpansionCompatibility.gateRank(gate);
+            var before = gate.getPersistentData().copy();
+            var playerBefore = player.getPersistentData().copy();
+            long wallet = PlayerGuildFunds.balance(player);
+            String expected = com.huntersandgates.immersion.GateScannerReading.format(threat);
+            helper.assertTrue(threat >= 1 && threat <= 9, "Actual fixture has a native threat assessment");
+            helper.assertTrue(com.huntersandgates.immersion.GateScannerService.readTarget(player, gate).equals(expected),
+                    "Scanner uses the real loaded Gate and its native threat assessment");
+            if (threat <= 6)
+                helper.assertTrue(expected.contains("estimated " + DungeonExpansionCompatibility.rankLabel(threat) + "-rank"),
+                        "Scanner's standard calibration agrees with the existing native display vocabulary");
+            helper.assertTrue(com.huntersandgates.immersion.GateScannerService.readTarget(player, gate, true)
+                            .equals("Gate scanner: estimated " + DungeonExpansionCompatibility.rankLabel(threat) + "-rank."),
+                    "Advanced instrument uses the full existing native Gate vocabulary");
+            helper.assertTrue(before.equals(gate.getPersistentData()) && playerBefore.equals(player.getPersistentData())
+                            && PlayerGuildFunds.balance(player) == wallet
+                            && !GateOperationsManager.isOwnedGate(gate) && !GateEntryManager.isOccupied(gate),
+                    "Read-only measurement does not change native entry, ownership, session or funds");
+            player.setPos(gate.getX() + 17, gate.getY(), gate.getZ());
+            helper.assertTrue(com.huntersandgates.immersion.GateScannerService.readTarget(player, gate)
+                            .contains("no available Gate"),
+                    "A caller cannot scan a distant Gate by supplying its entity");
+            f.near(player, gate);
+            helper.assertTrue(com.huntersandgates.immersion.GateScannerService.readTarget(player, null)
+                            .contains("no available Gate"),
+                    "Missing target yields no invented reading");
+            gate.discard();
+            helper.assertTrue(com.huntersandgates.immersion.GateScannerService.readTarget(player, gate)
+                            .contains("no available Gate"),
+                    "A discarded Gate cannot continue yielding a reading");
+        });
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)

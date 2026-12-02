@@ -37,6 +37,21 @@ def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoo
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
 def transportRuntime = providers.gradleProperty('transportRuntime').map { it.toBoolean() }.getOrElse(false)
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
+// An explicitly supplied, independently hash-checked optional candidate.
+// This is not a pack dependency pin, download, or automatically enabled mod.
+def taczCandidatePath = providers.gradleProperty('taczRuntimeJar').getOrNull()
+def taczCandidateHash = providers.gradleProperty('taczRuntimeSha256').getOrNull()
+if ((taczCandidatePath == null) != (taczCandidateHash == null)) {
+    throw new GradleException('Supply both taczRuntimeJar and taczRuntimeSha256 for the isolated TaCZ trial.')
+}
+def taczCandidate = taczCandidatePath == null ? null : file(taczCandidatePath)
+if (taczCandidate != null && (taczCandidate.name != 'tacz-neoforge-1.21.1-1.2.0-hotfix.jar' ||
+        !(taczCandidateHash ==~ /[0-9a-fA-F]{64}/))) {
+    throw new GradleException('TaCZ trial requires the selected 1.21.1-1.2.0-hotfix candidate and a SHA-256 digest.')
+}
+def gameTestDirectoryName = taczCandidate != null ?
+        (withoutSociety ? 'gametest-tacz-without-society' : 'gametest-tacz') :
+        (withoutSociety ? 'gametest-without-society' : 'gametest-world')
 // Test holders are discovered from compiled mod output, not from Gradle's source
 // filters. Keep every optional-runtime combination in its own output directory
 // so a full-runtime compilation cannot leak stale holders into a later absence
@@ -44,7 +59,7 @@ def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoole
 def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
         (cityRuntime ? '-cities' : '-no-cities') +
         (transportRuntime ? '-transport' : '-no-transport') +
-        (withoutSociety ? '-no-society' : '-society')
+        (withoutSociety ? '-no-society' : '-society') + (taczCandidate != null ? '-tacz' : '-no-tacz')
 def modernClientHeapMiB = providers.gradleProperty('modernClientHeapMiB').map { it.toInteger() }.getOrElse(4096)
 if (modernClientHeapMiB < 3072 || modernClientHeapMiB > 8192) {
     throw new GradleException('modernClientHeapMiB must be between 3072 and 8192.')
@@ -140,7 +155,8 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
             systemProperty 'huntersgates.gameTestFilter', providers.gradleProperty('gameTestFilter').getOrElse('')
             systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')
-            gameDirectory = layout.buildDirectory.dir(withoutSociety ? 'gametest-without-society' : 'gametest-world').get().asFile
+            systemProperty 'huntersgates.requireTacz', String.valueOf(taczCandidate != null)
+            gameDirectory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile
         }
         clientSmoke {
             client()
@@ -241,6 +257,7 @@ dependencies {
     compileOnly files(".runtime-libs/${lockedPack.mods.find { it.projectID == 388172 }.filename}")
     transportMods.each { mod -> compileOnly files(".runtime-libs/${mod.filename}") }
     runtimeMods.each { mod -> localRuntime files(".runtime-libs/${mod.filename}") }
+    if (taczCandidate != null) gameTestRuntimeOnly files(taczCandidate)
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'com.google.code.gson:gson:2.10.1'
@@ -270,11 +287,32 @@ def verifyPinnedDependencies = tasks.register('verifyPinnedDependencies') {
     }
 }
 
+def verifyTaczCandidate = tasks.register('verifyTaczCandidate') {
+    group = 'verification'
+    description = 'Checks the explicitly selected optional TaCZ GameTest-only JAR.'
+    doLast {
+        if (taczCandidate == null) return
+        if (!taczCandidate.isFile()) throw new GradleException('Missing TaCZ trial JAR.')
+        def digest = MessageDigest.getInstance('SHA-256')
+        taczCandidate.withInputStream { stream ->
+            byte[] buffer = new byte[65536]
+            int count
+            while ((count = stream.read(buffer)) != -1) digest.update(buffer, 0, count)
+        }
+        if (!digest.digest().encodeHex().toString().equalsIgnoreCase(taczCandidateHash)) {
+            throw new GradleException('TaCZ trial JAR does not match the supplied SHA-256.')
+        }
+        // A correct filename/digest alone is not evidence that the candidate
+        // has the expected runtime ABI. The optional native-event fixture checks it.
+    }
+}
+
 def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
     group = 'verification'
     description = 'Prepares only the disposable GameTest directory and its pinned configuration.'
+    dependsOn verifyTaczCandidate
     doLast {
-        def directory = layout.buildDirectory.dir(withoutSociety ? 'gametest-without-society' : 'gametest-world').get().asFile
+        def directory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile
         directory.mkdirs()
         // A prior successful report must never be mistaken for a crashed rerun.
         new File(directory, 'gametest-results.xml').delete()

@@ -16,8 +16,19 @@ MODERN_SOURCE = "Hunters & Gates original modern transport"
 MODERN_PATHS = {PREFIX + "assets/huntersgates/automobile_models/frame/" + name + ".json"
                 for name in ("city_car", "city_taxi", "city_bus", "ambulance", "delivery_van", "freight_truck")}
 MODERN_PATHS.add(PREFIX + "assets/huntersgates/textures/entity/automobile/city_palette.png")
-PROJECT_ORIGINALS = {ORIGINAL_SOURCE: ORIGINAL_PATHS, MODERN_SOURCE: MODERN_PATHS}
-NOTICES = {ORIGINAL_SOURCE: "Civic-Original.txt", MODERN_SOURCE: "Modern-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
+IMMERSION_SOURCE = "Hunters & Gates original immersion props"
+IMMERSION_PATHS = {PREFIX + "assets/huntersgates/models/item/hunter_license.json",
+                   PREFIX + "assets/huntersgates/lang/en_us.json",
+                   PREFIX + "assets/huntersgates/textures/item/hunter_license.png",
+                   PREFIX + "assets/huntersgates/models/item/gate_scanner.json",
+                   PREFIX + "assets/huntersgates/textures/item/gate_scanner.png",
+                   PREFIX + "assets/huntersgates/models/item/slumber_elixir.json",
+                   PREFIX + "assets/huntersgates/textures/item/slumber_elixir.png",
+                   PREFIX + "assets/huntersgates/models/item/advanced_gate_scanner.json",
+                   PREFIX + "assets/huntersgates/textures/item/advanced_gate_scanner.png",
+                   PREFIX + "assets/huntersgates/sounds/emergency/gate_warning.ogg"}
+PROJECT_ORIGINALS = {ORIGINAL_SOURCE: ORIGINAL_PATHS, MODERN_SOURCE: MODERN_PATHS, IMMERSION_SOURCE: IMMERSION_PATHS}
+NOTICES = {IMMERSION_SOURCE: "Immersion-Original.txt", ORIGINAL_SOURCE: "Civic-Original.txt", MODERN_SOURCE: "Modern-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
 
 
 def verify(root=ROOT, jar=None):

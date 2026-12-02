@@ -1,6 +1,12 @@
 package com.huntersandgates.society.commerce;
 
 import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.immersion.HunterPublicityService;
+import com.huntersandgates.immersion.ProfessionDutyService;
+import com.huntersandgates.immersion.PublicityOrder;
+import com.huntersandgates.immersion.CollectorMarketPolicy;
+import com.huntersandgates.immersion.PrintedCollectible;
 import com.huntersandgates.society.commerce.CommerceState.*;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
@@ -30,6 +36,7 @@ import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -69,7 +76,18 @@ public final class CommerceService {
         if (state.lots.values().stream().filter(l -> l.owner.equals(Owner.player(player.getUUID())) && l.status == LotStatus.AUCTION).count() >= 8)
             return fail("You already have eight open auctions.");
         ItemStack held = player.getMainHandItem();
-        if (held.isEmpty() || !HunterMarketManager.isPersonalMarketSellable(held)) return fail("Hold an item eligible for the native Hunter market.");
+        var printed=PrintedCollectible.read(held);
+        if (held.isEmpty() || printed==null&&!HunterMarketManager.isPersonalMarketSellable(held))
+            return fail("Hold a native market item or one marked Hunter Press collectible.");
+        if(printed!=null){
+            long now=data.getSimulationCycle();
+            if(now<0||printed.day()>now)return fail("This collectible has an invalid print date.");
+            // Reserve the majority of the existing warehouse for ordinary equipment.
+            if(state.lots.values().stream().filter(l->l.status!=LotStatus.CLAIMED)
+                    .filter(l->PrintedCollectible.read(decode(l.stack,player.server))!=null)
+                    .count()>=CollectorMarketPolicy.MAX_PRESS_LOTS)
+                return fail("The collectible auction allocation is full.");
+        }
         ItemStack stack = held.copy();
         CompoundTag encoded = encode(stack, player.server);
         if (encoded.toString().length() > 65_536) return fail("This item's data is too large for the auction warehouse.");
@@ -278,6 +296,49 @@ public final class CommerceService {
         state.orders.put(order.id,order);state.changed();data.setDirty();return ok("Materials and labor reserved. Collect the native result after the specialist completes the required work.",order.id);
     }
 
+    /** A funded print order uses the ordinary material, payment and claim escrow.
+     * No output is authored until the later work day and current disclosure check. */
+    public static Result commissionPublicity(ServerPlayer player,UUID subject,PublicityOrder.Edition edition) {
+        if(subject==null||edition==null||!HunterPublicityService.canVisitReporter(player))
+            return fail("Visit a local reporter outside combat and protected events.");
+        var server=player.getServer();
+        var data=SocietyServices.nativeData(server);
+        var services=SocietyServices.state(server);
+        if(services==null)return fail("Public society records are unavailable.");
+        var countries=CountryServer.data(server);
+        if(!countries.healthy())return fail("Regional records are unavailable.");
+        int country=countries.state().countryAt(player.getX(),player.getZ());
+        long cycle=data.getSimulationCycle();
+        if(country<0||cycle<0||cycle==Long.MAX_VALUE)return fail("No available local printing work day.");
+        if(HunterPublicityService.features(data,services.civic(),country,cycle).stream()
+                .noneMatch(feature->feature.subject().equals(subject)))
+            return fail("That Hunter is not currently featured in local public records.");
+        var material=edition==PublicityOrder.Edition.MAGAZINE?Items.BOOK:Items.PAPER;
+        var held=player.getMainHandItem();
+        var ink=player.getOffhandItem();
+        if(!ItemStack.matches(held,new ItemStack(material))||ink.isEmpty()
+                ||!ItemStack.matches(ink.copyWithCount(1),new ItemStack(Items.INK_SAC)))
+            return fail("Hold one plain "+(edition==PublicityOrder.Edition.MAGAZINE?"book":"paper")+" and a plain ink sac in the off hand.");
+        var reporter=HunterPublicityService.availableReporter(player,data,services,country,cycle);
+        if(reporter==null)return fail("Meet an available local reporter with an unused work appointment.");
+        var state=services.commerce();
+        prune(state);
+        if(state.orders.size()>=CommerceState.MAX_ORDERS
+                ||activeOrders(state,reporter.hunterId)>=PublicityOrder.MAX_PENDING_PER_REPORTER)
+            return fail("The printing commission queue is full.");
+        var spec=new PublicityOrder(subject,country,edition);
+        var order=new Order(UUID.randomUUID(),player.getUUID(),reporter.hunterId,spec.title(),
+                List.of(encode(held.copy(),server),encode(ink.copyWithCount(1),server)),List.of(),
+                PublicityOrder.LABOR_GOLD,PublicityOrder.WORK_DAYS,cycle);
+        order.profession="REPORTER";
+        order.publicity=spec;
+        if(PlayerGuildFunds.balance(player)>MAX_WALLET||!PlayerGuildFunds.spend(player,order.fee))
+            return fail("Printing labor costs "+order.fee+" gold.");
+        held.shrink(1);ink.shrink(1);player.getInventory().setChanged();
+        state.orders.put(order.id,order);state.changed();data.setDirty();
+        return ok("Print order funded. Collect it through Services after the reporter completes a later society work day.",order.id);
+    }
+
     public static Quote quoteRepair(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId) {
         thread(player.server);var provider=data.getHunterProfile(specialistId);
         if(!canWork(player.server,provider)||!canRepair(player.server,provider))return new Quote(false,"Choose an available blacksmith or engineer.",0,0);
@@ -477,7 +538,7 @@ public final class CommerceService {
             if (!lots.isEmpty()) {
                 Lot lot = lots.get(state.lotCursor++ % lots.size());
                 if (state.lotCursor >= lots.size()) state.lotCursor = 0;
-                if (lot.status == LotStatus.AUCTION && cycle >= lot.endsCycle) settle(server, data, state, lot);
+                if (lot.status == LotStatus.AUCTION && cycle >= lot.endsCycle) settle(server, data, state, lot,cycle);
                 else if (lot.owner.kind() == Kind.HUNTER && lot.status == LotStatus.STORED && lot.lastActionCycle < cycle) maintainOwnedLot(server, data, state, lot, cycle);
             }
             if (!orders.isEmpty()) {
@@ -658,6 +719,11 @@ public final class CommerceService {
         long required = CommerceRules.nextBid(lot.reserve, lot.bid);
         if (required < 0 || amount < required || amount > CommerceState.MAX_PRICE) return fail("The next bid must be at least " + (required < 0 ? "the market limit" : required) + " gold.");
         if (lot.bids >= 1_000_000 || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return fail("The auction needs to settle existing payments first.");
+        if(bidder.kind()==Kind.HUNTER){
+            var print=PrintedCollectible.read(decode(lot.stack,server));
+            if(print!=null&&!eligibleCollectorBid(server,data,state,lot,bidder,print,amount,cycle))
+                return fail("This collector cannot fund or accept that souvenir.");
+        }
         long debit = bidder.equals(lot.bidder) ? amount - lot.bid : amount;
         boolean funded=presentPlayer!=null&&bidder.equals(Owner.player(presentPlayer.getUUID()))
                 ? PlayerGuildFunds.balance(presentPlayer)<=MAX_WALLET&&PlayerGuildFunds.spend(presentPlayer,debit):spend(server,data,bidder,debit);
@@ -667,7 +733,7 @@ public final class CommerceService {
         return ok("Bid funded and held in escrow.", lot.id);
     }
 
-    private static void settle(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot) {
+    private static void settle(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot,long cycle) {
         if (lot.status != LotStatus.AUCTION || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return;
         if (lot.bidder != null) {
             payment(state, lot.owner, lot.bid, "Auction sale: " + trim(lot.title, 72));
@@ -677,7 +743,29 @@ public final class CommerceService {
             if (lot.owner.kind() == Kind.HUNTER) { var buyer = data.getHunterProfile(lot.owner.id()); if (buyer != null) buyer.marketPurchases++; }
             lot.bidder = null; lot.bid = 0;
         }
+        // For collectibles the closed day records actual settlement, not an old
+        // scheduled date from before a queue backlog. No new saved clock required.
+        if(PrintedCollectible.read(decode(lot.stack,server))!=null)lot.endsCycle=Math.max(lot.endsCycle,cycle);
         lot.status = LotStatus.STORED; lot.lastActionCycle = -1; state.changed(); data.setDirty();
+    }
+
+    private static boolean eligibleCollectorBid(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+            Lot target,Owner buyer,CollectorMarketPolicy.Print print,long amount,long cycle){
+        var hunter=data.getHunterProfile(buyer.id());
+        // The persisted auction cursor may be catching up; do not use a
+        // historical queue day to buy a collectible after its actual deadline.
+        if(cycle<0||cycle!=data.getSimulationCycle()||print.day()>cycle||!canWork(server,hunter)
+                ||hunter.canonical||!CollectorMarketPolicy.interested(buyer.id())||buyer.id().equals(print.subject())
+                ||amount>CollectorMarketPolicy.bidLimit(hunter.marketGold,print.edition()))return false;
+        int held=0;
+        for(Lot lot:state.lots.values()){
+            if(lot==target||lot.status==LotStatus.CLAIMED
+                    ||(!buyer.equals(lot.owner)&&!buyer.equals(lot.bidder)))continue;
+            var other=PrintedCollectible.read(decode(lot.stack,server));
+            if(other==null)continue;
+            if(print.sameSubjectEdition(other)||++held>=CollectorMarketPolicy.MAX_COLLECTION)return false;
+        }
+        return true;
     }
 
     private static void autonomousBid(MinecraftServer server, HunterSocietySavedData data, CommerceState state, SocietyHunterProfile hunter, long cycle) {
@@ -686,6 +774,16 @@ public final class CommerceService {
             Owner owner = Owner.hunter(hunter.hunterId);
             if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle || lot.owner.equals(owner) || owner.equals(lot.bidder)) continue;
             ItemStack item = decode(lot.stack, server);
+            var print=PrintedCollectible.read(item);
+            if(print!=null){
+                if(!CollectorMarketPolicy.interested(hunter.hunterId))continue;
+                long next=CommerceRules.nextBid(lot.reserve,lot.bid);
+                if(next<1||next>CollectorMarketPolicy.bidLimit(hunter.marketGold,print.edition()))continue;
+                // placeBid repeats all collection and current-clock checks
+                // before native wallet debit. A rejected lot does not block other purchases.
+                if(placeBid(server,data,state,lot,owner,next,cycle).ok())break;
+                continue;
+            }
             if (item.isEmpty() || !weapon(item) || !roleCompatible(hunter, item)) continue;
             long next = CommerceRules.nextBid(lot.reserve, lot.bid);
             long maximum = CommerceRules.npcBidLimit(hunter.marketGold, nativeValue(item, data), hunter.greed);
@@ -703,6 +801,15 @@ public final class CommerceService {
         if (hunter.status == HunterLifeStatus.DEAD || hunter.status == HunterLifeStatus.RETIRED) { lot.equipped = false; return; }
         ItemStack item = decode(lot.stack, server);
         if (item.isEmpty()) return;
+        var print=PrintedCollectible.read(item);
+        if(print!=null){
+            // Decorative property is never equipped as combat gear. Retain it
+            // after purchase, then offer the exact stored copy at the existing auction.
+            if(lot.equipped)lot.equipped=false;
+            if(canWork(server,hunter)&&CollectorMarketPolicy.mayResell(lot.endsCycle,cycle))
+                startAuction(lot,print.edition().resale,3,cycle);
+            return;
+        }
         if (lot.equipped && !BuiltInRegistries.ITEM.getKey(item.getItem()).toString().equals(hunter.mainWeaponId)) lot.equipped = false;
         if (canWork(server, hunter) && weapon(item) && roleCompatible(hunter, item) && !lot.equipped) {
             boolean alreadyEquipped = state.lots.values().stream().anyMatch(other -> other != lot && other.equipped && other.owner.equals(lot.owner));
@@ -720,6 +827,7 @@ public final class CommerceService {
 
     private static void workOrder(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Order order, long cycle) {
         if (order.status != OrderStatus.WORKING || cycle <= order.lastWorkCycle || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return;
+        if(order.publicity!=null){workPublicity(server,data,state,order,cycle);return;}
         SocietyHunterProfile provider = data.getHunterProfile(order.specialist);
         if (provider == null || provider.status == HunterLifeStatus.DEAD || provider.status == HunterLifeStatus.RETIRED) {
             payment(state, Owner.player(order.player), order.fee, "Cancelled commission labor refund");
@@ -735,6 +843,45 @@ public final class CommerceService {
             provider.addCareerEvent("Completed paid commission: " + trim(order.description, 80));
         }
         state.changed();
+    }
+
+    /** Shared daily receipt prevents immediate and queued printing from double-crediting a reporter. */
+    private static void workPublicity(MinecraftServer server,HunterSocietySavedData data,CommerceState state,Order order,long cycle){
+        var spec=order.publicity;
+        if(!PublicityOrder.due(order.lastWorkCycle,cycle))return;
+        var services=SocietyServices.state(server);
+        if(services==null||services.commerce()!=state)return;
+        var saved=CountryServer.data(server);
+        if(!saved.healthy())return;
+        var provider=data.getHunterProfile(order.specialist);
+        var registration=services.civic().registration(order.specialist);
+        var citizen=saved.state().citizen(order.specialist);
+        var feature=HunterPublicityService.features(data,services.civic(),spec.country(),cycle).stream()
+                .filter(f->f.subject().equals(spec.subject())).findFirst().orElse(null);
+        if(provider==null||provider.status==HunterLifeStatus.DEAD||provider.status==HunterLifeStatus.RETIRED
+                ||provider.retirementRequested||registration==null||registration.country()!=spec.country()
+                ||citizen==null||!citizen.active()||citizen.residence()!=spec.country()
+                ||ProfessionDutyService.publicDuty(services,order.specialist)!=ProfessionDutyService.Duty.PUBLIC_NEWS
+                ||feature==null){
+            payment(state,Owner.player(order.player),order.fee,"Cancelled print labor refund");
+            order.outputs.clear();order.status=OrderStatus.CANCELLED;order.lastWorkCycle=cycle;
+            state.changed();data.setDirty();return;
+        }
+        if(!canWork(server,provider)||provider.hasIndependentWorldActivity()
+                ||provider.hasActivePublicContractReservation(server.overworld().getGameTime())
+                ||securityReserved(provider.hunterId)
+                ||!services.life().canRecordProfessionalWork(provider.hunterId,cycle))return;
+        if(!PublicityOrder.validEscrow(order.status.name(),order.completedWork,order.requiredWork,
+                order.inputs.size(),order.outputs.size()))return;
+        var material=spec.edition()==PublicityOrder.Edition.MAGAZINE?Items.BOOK:Items.PAPER;
+        if(!ItemStack.matches(decode(order.inputs.get(0),server),new ItemStack(material))
+                ||!ItemStack.matches(decode(order.inputs.get(1),server),new ItemStack(Items.INK_SAC)))return;
+        CompoundTag output=encode(HunterPublicityService.createCommissionEdition(feature,cycle,spec.edition()),server);
+        if(output.isEmpty()||!services.life().recordProfessionalWork(provider.hunterId,cycle))return;
+        order.inputs.clear();order.outputs.add(output);order.completedWork=PublicityOrder.WORK_DAYS;
+        order.lastWorkCycle=cycle;order.status=OrderStatus.READY;
+        payment(state,Owner.hunter(provider.hunterId),order.fee,"Completed print commission");
+        state.changed();data.setDirty();
     }
 
     private static void workContract(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Contract contract, long cycle) {

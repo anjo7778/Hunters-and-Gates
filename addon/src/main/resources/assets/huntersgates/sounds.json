@@ -8,5 +8,11 @@
     "sounds": [
       "huntersgates:sans/gaster_fire"
     ]
+  },
+  "gate_warning": {
+    "subtitle": "subtitles.huntersgates.gate_warning",
+    "sounds": [
+      "huntersgates:emergency/gate_warning"
+    ]
   }
 }

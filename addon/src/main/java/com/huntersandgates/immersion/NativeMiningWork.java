@@ -5,6 +5,7 @@ import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesState;
 import com.huntersandgates.society.commerce.CommerceService;
 import com.huntersandgates.society.gate.GateAccessService;
+import com.huntersandgates.society.civic.CivicService;
 import com.huntersandgates.society.life.LifeState;
 import com.huntersandgates.tournament.TournamentService;
 import com.nexshey.huntersociety.data.GateMiningOperation;
@@ -103,13 +104,13 @@ public final class NativeMiningWork {
         if(profile==null||profile.slrGuildId==null||profile.canonical
                 ||cycle!=data.getSimulationCycle()||!services.life().canRecordProfessionalWork(profile.hunterId,cycle)
                 ||body.getLastDamageSource()!=null||body.isOnFire()||body.isPassenger()
-                ||CommerceService.securityReserved(profile.hunterId))return;
+                ||CommerceService.securityReserved(profile.hunterId)||!CivicService.authorizeHunter(server,profile))return;
         var journey=services.cityLife().hunterJourney(profile.hunterId);
         if(journey!=null&&!journey.terminal())return;
         var guilds=GuildSavedData.get(server.overworld());var guild=guilds.getGuild(profile.slrGuildId);
         if(!autonomousGuild(server,data,guild)||guild.getHunter(profile.hunterId)==null)return;
         var saved=CountryServer.data(server);
-        if(!saved.healthy())return;
+        if(!saved.healthy()||!java.util.Objects.equals(saved.state().guildCountry(guild.id),country))return;
         var measured=GateScannerService.forInspector(body,saved.state(),country);
         if(measured==null||!secure(server,measured.gate()))return;
         var op=data.getGateMiningOperation(measured.gate().getUUID());

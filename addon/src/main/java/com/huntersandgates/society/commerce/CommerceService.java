@@ -77,7 +77,9 @@ public final class CommerceService {
             return fail("You already have eight open auctions.");
         ItemStack held = player.getMainHandItem();
         var printed=PrintedCollectible.read(held);
-        boolean duty=DutyArmamentService.accepted(held);
+        if(DutyArmamentService.isViewStack(held))return fail("A native duty view cannot be auctioned as another item.");
+        boolean supply=DutyArmamentService.acceptedSupply(held);
+        boolean duty=DutyArmamentService.accepted(held)||supply;
         if(duty&&state.lots.values().stream().filter(l->l.status!=LotStatus.CLAIMED&&l.dutyArmament).count()>=DutyArmamentPolicy.MAX_LOTS)
             return fail("The duty equipment allocation is full.");
         if (held.isEmpty() || printed==null&&!duty&&!HunterMarketManager.isPersonalMarketSellable(held))
@@ -97,7 +99,7 @@ public final class CommerceService {
         long cycle = data.getSimulationCycle();
         if (cycle > Long.MAX_VALUE - days) return fail("The society clock cannot schedule this auction.");
         Lot lot = new Lot(UUID.randomUUID(), Owner.player(player.getUUID()), encoded, name(stack), cycle);
-        lot.dutyArmament=duty;
+        lot.dutyArmament=duty;lot.dutySupply=supply;
         startAuction(lot, reserve, days, cycle);
         state.lots.put(lot.id, lot); held.shrink(stack.getCount()); state.changed(); data.setDirty();
         return ok("Auction opened. The exact held item is in escrow; your native gold wallet is unchanged.", lot.id);

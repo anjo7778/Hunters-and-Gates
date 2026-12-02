@@ -53,6 +53,8 @@ public final class CommerceState {
         public boolean equipped;
         /** Exact conventional duty item. Never a native magical weapon loadout. */
         public boolean dutyArmament;
+        /** A real supply stack in the same warehouse, never a hand projection. */
+        public boolean dutySupply;
         // A fixed-price consignment remains the original NPC-owned exact item lot.
         public String pressShop = "";
         public String precedingWeapon = "";
@@ -174,6 +176,7 @@ public final class CommerceState {
             tag.putBoolean("equipped", lot.equipped); tag.putString("previous_weapon", lot.precedingWeapon);
             if(!lot.pressShop.isEmpty())tag.putString("press_shop",lot.pressShop);
             if(lot.dutyArmament)tag.putBoolean("duty_armament",true);
+            if(lot.dutySupply)tag.putBoolean("duty_supply",true);
             tag.putLong("last_action", lot.lastActionCycle); lotTags.add(tag);
         }
         root.put("lots", lotTags);
@@ -246,6 +249,8 @@ public final class CommerceState {
             lot.equipped = flag(tag, "equipped"); lot.precedingWeapon = string(tag, "previous_weapon", 256);
             lot.pressShop=tag.contains("press_shop")?string(tag,"press_shop",96):"";
             lot.dutyArmament=tag.contains("duty_armament")&&flag(tag,"duty_armament");
+            lot.dutySupply=tag.contains("duty_supply")&&flag(tag,"duty_supply");
+            if(lot.dutySupply&&!lot.dutyArmament)throw new IllegalArgumentException("Supply has no duty ownership");
             if(lot.dutyArmament&&(lot.equipped||!lot.pressShop.isEmpty())
                     ||(lot.owner.kind()==Kind.CIVILIAN||lot.bidder!=null&&lot.bidder.kind()==Kind.CIVILIAN)&&!lot.dutyArmament)
                 throw new IllegalArgumentException("Invalid civilian duty equipment ownership");

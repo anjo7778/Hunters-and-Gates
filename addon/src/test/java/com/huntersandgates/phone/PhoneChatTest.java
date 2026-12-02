@@ -73,6 +73,35 @@ final class PhoneChatTest{
                 e->new PhoneChat.Answer(PhoneChat.Status.COMPLETED,"Fake completion")));
     }
 
+    @Test void nativeGuildInterviewInvitationIsDistinctAndOwnerBound(){
+        UUID guild=new UUID(0,12);
+        var initial=PhoneChat.empty(OWNER);
+        var invite=PhoneChat.incomingRecruitment(initial,PEER,5,6,1000,MSG,guild,"Existing guild").orElseThrow();
+        assertEquals(PhoneChat.Topic.GUILD_INVITATION,invite.entries().getFirst().topic());
+        assertEquals(PhoneChat.Status.INVITED,invite.entries().getFirst().status());
+        assertEquals(invite,PhoneChat.read(OWNER,PhoneChat.encode(invite)).orElseThrow());
+        assertTrue(PhoneChat.read(PEER,PhoneChat.encode(invite)).isEmpty());
+        assertFalse(PhoneChat.Topic.GUILD_INVITATION.outgoing());
+        assertTrue(PhoneChat.send(invite,PEER,PhoneChat.Topic.GUILD_INVITATION,3000,new UUID(0,9)).isEmpty());
+        assertTrue(PhoneChat.send(invite,PEER,PhoneChat.Topic.ACCEPT_INVITATION,3000,new UUID(0,9)).isEmpty());
+        assertTrue(PhoneChat.send(invite,PEER,PhoneChat.Topic.APPOINTMENT,3000,new UUID(0,9)).isEmpty());
+        assertTrue(PhoneChat.acceptInvitation(invite,PEER,new UUID(0,13),6,1200,5).isEmpty());
+        assertTrue(PhoneChat.acceptInvitation(invite,PEER,guild,9,1200,5).isEmpty());
+        assertTrue(PhoneChat.acceptInvitation(invite,PEER,guild,6,1200,6).isEmpty());
+        var accepted=PhoneChat.acceptInvitation(invite,PEER,guild,6,1200,5).orElseThrow();
+        assertEquals(PhoneChat.Status.SCHEDULED,accepted.entries().getFirst().status());
+        assertTrue(PhoneChat.acceptInvitation(accepted,PEER,guild,6,1300,5).isEmpty());
+        assertEquals(guild,accepted.entries().getFirst().recruitment().guild());
+        var completed=PhoneChat.completeAppointment(accepted,PEER,1500,6).orElseThrow();
+        assertEquals(PhoneChat.Status.COMPLETED,completed.entries().getFirst().status());
+        assertTrue(completed.entries().getFirst().reply().contains("native guild service"));
+        var declined=PhoneChat.declineInvitation(invite,PEER).orElseThrow();
+        assertTrue(PhoneChat.acceptInvitation(declined,PEER,guild,6,1200,5).isEmpty());
+        assertTrue(PhoneChat.incomingRecruitment(declined,PEER,5,7,5000,new UUID(0,9),guild,"Existing guild").isEmpty());
+        assertEquals(PhoneChat.Status.EXPIRED,PhoneChat.advance(invite,4000,
+                e->new PhoneChat.Answer(PhoneChat.Status.EXPIRED,"Invitation expired")).state().entries().getFirst().status());
+    }
+
     @Test void incomingFollowupsRequireNewNativeEncounterAndDoNotReplay(){
         var state=PhoneChat.empty(OWNER);
         assertTrue(PhoneChat.incoming(state,PEER,5,5,1000,MSG).isEmpty());

@@ -34,7 +34,8 @@ public final class PhoneWireGameTests {
                 new PhoneFinance.View(true,true,100,40,List.of(new PhoneFinance.Row(PhoneFinance.Action.DEPOSIT,"Deposit","Reserve native gold",1,100)),token,"Native banking"),
                 new PhoneChat.View(true,List.of(new PhoneChat.Contact("Known Hunter","Met in person")),
                         List.of(new PhoneChat.Message("Known Hunter",PhoneChat.Topic.GREETING,PhoneChat.Status.ANSWERED,"Hello",100),
-                                new PhoneChat.Message("Known Hunter",PhoneChat.Topic.APPOINTMENT,PhoneChat.Status.SCHEDULED,"Local meeting accepted",200)),token,"Messages"),
+                                new PhoneChat.Message("Known Hunter",PhoneChat.Topic.APPOINTMENT,PhoneChat.Status.SCHEDULED,"Local meeting accepted",200),
+                                new PhoneChat.Message("Guild leader",PhoneChat.Topic.GUILD_INVITATION,PhoneChat.Status.INVITED,"Interview invitation",300)),token,"Messages"),
                 new PhonePreferences.View(true,new PhonePreferences.Settings(true,PhonePreferences.GATES),token,"Preferences"));
         var wire=new RegistryFriendlyByteBuf(Unpooled.buffer(),helper.getLevel().registryAccess());
         try{

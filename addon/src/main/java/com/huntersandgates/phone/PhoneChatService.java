@@ -5,6 +5,9 @@ import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesState;
 import com.huntersandgates.society.civic.CivicState;
 import com.huntersandgates.society.life.LifeService;
+import com.huntersandgates.society.commerce.GuildOrganizationService;
+import com.huntersandgates.integration.NativeHunterAccess;
+import net.solocraft.guild.GuildSavedData;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterOperationalState;
 import java.util.ArrayList;
@@ -39,6 +42,34 @@ public final class PhoneChatService {
         String name=PhoneInbox.clean(registration.name(),PhoneChat.MAX_NAME);
         return name.isBlank()?null:new Known(id,name,met);
     }
+    private record GuildCandidate(UUID guild,String name){}
+    /** A genuine local NPC-led guild with an unfilled native recruiting target.
+     * Public registration and native achievements are used; no hidden power or potential is consulted. */
+    private static GuildCandidate recruitmentGuild(ServerPlayer viewer,SocietyServicesState services,UUID leader){
+        if(!viewer.isAlive()||viewer.isRemoved()||viewer.isSpectator()||!NativeHunterAccess.isAwakened(viewer))return null;
+        var data=SocietyServices.nativeData(viewer.server);
+        var account=data.getPlayerProfile(viewer.getUUID());
+        var license=services.civic().registration(viewer.getUUID());
+        if(account==null||account.guildId!=null||license==null||!license.player()||license.concealed()
+                ||license.status()!=CivicState.LicenseStatus.ACTIVE
+                ||account.soloGateClears<=0&&account.partyGateClears<=0)return null;
+        var p=data.getHunterProfile(leader);
+        if(p==null||p.slrGuildId==null||p.retirementRequested||p.status==HunterLifeStatus.DEAD||p.status==HunterLifeStatus.RETIRED)return null;
+        var guild=GuildSavedData.get(viewer.server.overworld()).getGuild(p.slrGuildId);
+        var profile=data.getProfile(p.slrGuildId);
+        if(guild==null||profile==null||guild.hunters.size()>=50||guild.hunters.size()>=Math.max(8,profile.targetRosterSize)
+                ||!leader.equals(GuildOrganizationService.leaderId(viewer.server,guild.id)))return null;
+        var saved=CountryServer.data(viewer.server);
+        if(!saved.healthy())return null;
+        var countries=saved.state();
+        var citizen=countries.citizen(viewer.getUUID());var recruiter=countries.citizen(leader);
+        var home=countries.guildCountry(guild.id);
+        if(citizen==null||!citizen.player()||!citizen.active()||recruiter==null||recruiter.player()||!recruiter.active()
+                ||home==null||home!=citizen.residence()||home!=recruiter.residence()
+                ||license.country()!=home)return null;
+        String name=PhoneInbox.clean(guild.name,PhoneChat.MAX_NAME);
+        return name.isBlank()?null:new GuildCandidate(guild.id,name);
+    }
     static PhoneChat.Answer reply(ServerPlayer viewer,SocietyServicesState services,PhoneChat.Entry e){
         var contact=known(viewer,services,e.peer());
         if(contact==null)
@@ -48,6 +79,15 @@ public final class PhoneChatService {
         // Native duties take priority over a pending request or an accepted local meeting.
         boolean idle=p.status==HunterLifeStatus.ACTIVE&&p.injuryDaysRemaining<=0
                 &&(p.operationalState==null||p.operationalState==HunterOperationalState.IDLE);
+        if(e.recruitment()!=null){
+            long cycle=Math.max(0,data.getSimulationCycle());
+            if(e.status()==PhoneChat.Status.INVITED&&(cycle<e.recruitment().issuedCycle()||cycle>=e.recruitment().expiryCycle()))
+                return new PhoneChat.Answer(PhoneChat.Status.EXPIRED,"The guild interview invitation expired.");
+            var guild=recruitmentGuild(viewer,services,e.peer());
+            if(guild==null||!guild.guild().equals(e.recruitment().guild()))
+                return new PhoneChat.Answer(PhoneChat.Status.UNAVAILABLE,"The native guild or recruitment eligibility changed.");
+            if(e.status()==PhoneChat.Status.INVITED)return null;
+        }
         if(e.status()==PhoneChat.Status.SCHEDULED)
             return idle?null:new PhoneChat.Answer(PhoneChat.Status.CANCELLED,"Native duties or injury interrupted the meeting.");
         if(!idle)return null;
@@ -65,7 +105,7 @@ public final class PhoneChatService {
             case SERVICES->"My recorded career is "+person.career().name().replace('_',' ').toLowerCase(java.util.Locale.ROOT)
                     +". Use the native Society service to request eligible work.";
             case RECRUITMENT->"Recruitment decisions and contracts are handled through the native Guild office. No membership change is reserved here.";
-            case FOLLOW_UP,APPOINTMENT,CANCEL_APPOINTMENT->throw new IllegalStateException("Topic must use its dedicated transition");
+            case FOLLOW_UP,APPOINTMENT,CANCEL_APPOINTMENT,GUILD_INVITATION,ACCEPT_INVITATION,DECLINE_INVITATION->throw new IllegalStateException("Topic must use its dedicated transition");
         };
         return new PhoneChat.Answer(PhoneChat.Status.ANSWERED,answer);
     }
@@ -86,7 +126,9 @@ public final class PhoneChatService {
                 var p=data.getHunterProfile(peer.id());
                 if(p.status!=HunterLifeStatus.ACTIVE||p.injuryDaysRemaining>0
                         ||p.operationalState!=null&&p.operationalState!=HunterOperationalState.IDLE)continue;
-                var incoming=PhoneChat.incoming(state,peer.id(),peer.met(),cycle,now,UUID.randomUUID());
+                var guild=recruitmentGuild(viewer,services,peer.id());
+                var incoming=guild==null?PhoneChat.incoming(state,peer.id(),peer.met(),cycle,now,UUID.randomUUID()):
+                        PhoneChat.incomingRecruitment(state,peer.id(),peer.met(),cycle,now,UUID.randomUUID(),guild.guild(),guild.name());
                 if(incoming.isPresent()){state=incoming.get();delivered++;break;}
             }
         }
@@ -99,8 +141,12 @@ public final class PhoneChatService {
         if(!viewer.hasData(PhoneProfiles.CHATS))return;
         var services=SocietyServices.state(viewer.server);
         if(services==null||known(viewer,services,peer)==null||!LifeService.nearbyMeetingContact(viewer,peer))return;
-        read(viewer).flatMap(state->PhoneChat.completeAppointment(state,peer,viewer.server.overworld().getGameTime(),cycle))
-                .ifPresent(state->save(viewer,state));
+        read(viewer).ifPresent(before->{
+            long now=viewer.server.overworld().getGameTime();
+            var checked=PhoneChat.advance(before,now,e->reply(viewer,services,e)).state();
+            var after=PhoneChat.completeAppointment(checked,peer,now,cycle).orElse(checked);
+            if(!after.equals(before))save(viewer,after);
+        });
     }
     static int poll(ServerPlayer viewer){
         var before=read(viewer);
@@ -136,10 +182,15 @@ public final class PhoneChatService {
                 messages,token,PhoneInbox.clean(notice,PhoneChat.MAX_TEXT));
     }
     private static String meetingText(ServerPlayer viewer,PhoneChat.Entry entry){
-        if(entry.appointment()==null)return entry.reply();
+        if(entry.appointment()==null){
+            if(entry.status()==PhoneChat.Status.INVITED)
+                return PhoneInbox.clean(entry.reply()+" Choose Accept guild interview or Decline guild interview in Contacts.",PhoneChat.MAX_TEXT);
+            return entry.reply();
+        }
         long now=viewer.server.overworld().getGameTime();
         long remaining=Math.max(0,entry.appointment().deadline()-now);
-        return "Local meeting accepted · "+((remaining+19)/20)+" active seconds left. Speak to the Hunter in person; native duties take priority. Reopen to refresh.";
+        return (entry.recruitment()==null?"Local meeting accepted":"Guild interview accepted")+" · "+((remaining+19)/20)
+                +" active seconds left. Speak to the Hunter in person; native duties take priority. Reopen to refresh.";
     }
     static PhoneNetwork.ChatReply send(ServerPlayer viewer,PhoneNetwork.ChatRequest request){
         CountryServer.requireThread(viewer.server);
@@ -157,7 +208,21 @@ public final class PhoneChatService {
         var state=update(viewer,services,saved.get()).state();
         String notice;
         if(!expected.equals(known(viewer,services,expected.id())))notice="Contact changed or is no longer available.";
-        else if(request.topic()==PhoneChat.Topic.CANCEL_APPOINTMENT){
+        else if(request.topic()==PhoneChat.Topic.ACCEPT_INVITATION){
+            var guild=recruitmentGuild(viewer,services,expected.id());
+            long cycle=Math.max(0,SocietyServices.nativeData(viewer.server).getSimulationCycle());
+            if(guild==null||!LifeService.nearbyMeetingContact(viewer,expected.id()))
+                notice="Meet the available guild leader nearby before accepting an interview.";
+            else{
+                var next=PhoneChat.acceptInvitation(state,expected.id(),guild.guild(),cycle,now,expected.met());
+                if(next.isPresent()){state=next.get();save(viewer,state);notice="Guild interview accepted. Meet in person within five active game minutes.";}
+                else notice="No current eligible guild invitation. Reopen Messages.";
+            }
+        }else if(request.topic()==PhoneChat.Topic.DECLINE_INVITATION){
+            var next=PhoneChat.declineInvitation(state,expected.id());
+            if(next.isPresent()){state=next.get();save(viewer,state);notice="Guild interview declined or cancelled.";}
+            else notice="No active guild interview with this Hunter.";
+        }else if(request.topic()==PhoneChat.Topic.CANCEL_APPOINTMENT){
             var next=PhoneChat.cancelAppointment(state,expected.id());
             if(next.isPresent()){state=next.get();save(viewer,state);notice="Meeting cancelled.";}
             else notice="No active meeting with this Hunter.";

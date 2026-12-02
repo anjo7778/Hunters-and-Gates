@@ -174,3 +174,31 @@ No new workflow execution was reported for the previous head. Local git fetch
 fails because github.com cannot be resolved; the full native dependency build
 and rendered gameplay are still pending. The active pack, food lane and Phase 4
 branch remain unchanged.
+
+## Sixth development batch: first professional duties
+
+- The existing biography work cursor now checks active assigned Association Gate
+  inspectors only when their real managed body is present, idle, not on another
+  operation, in the assigned country and able to see a real deployable Gate
+  within scanner range. One actual observed assessment may record a professional
+  day using the existing replay-protected work counter. No synthetic deployment,
+  item, salary, raid, news or new task scheduler is created.
+- The Hunters page has a nearby service action for actual public inspectors and
+  reporters. Inspectors provide the standard provisional native Gate reading;
+  reporters relay the latest verified local public headline. Server validation
+  requires current role, registration, body identity, residence, distance, LOS
+  and availability; tournaments and concurrent native activities are excluded.
+  No remote service, hidden stats, new news source, private subject UUID or
+  repeated reward. Concealment is checked again when providing a headline.
+- Maps the existing eight wardrobe previews to persistent career enums. No
+  equipment is inserted into a native Hunter slot; real owned equipment remains
+  with the native equipment manager. Automatic NPC cosmetic clothing, duty tools,
+  patrols, TaCZ firing, extraction, treatment and reporter movement are still
+  pending. Loaded eligible native NPCs are required; this does not generate a
+  civilian body or building when an assigned worker is offscreen.
+- Adds native fixtures for actual Gate inspection, replay/assignment rejection
+  and verified/anonymous headline filtering. Both existing license and scanner
+  PNGs were decoded locally as valid 16x16 images and matched their recorded
+  SHA-256 values. Full addon build/gameplay and optional-mod integration have
+  not been executed here: the local runner cannot resolve github.com and the
+  previous branch head had no reported Actions run. No activation or merge.

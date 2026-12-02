@@ -33,6 +33,22 @@ public final class ProfessionUniforms {
     }
     private ProfessionUniforms() {}
 
+    /** Wardrobe selection only; does not grant or overwrite real equipment. */
+    public static Outfit forCareer(com.huntersandgates.society.life.LifeState.Career career) {
+        if (career == null) return null;
+        return switch (career) {
+            case ASSOCIATION -> Outfit.ASSOCIATION;
+            case POLICE_OFFICER -> Outfit.POLICE;
+            case SOLDIER -> Outfit.MILITARY;
+            case GATE_MINER -> Outfit.GATE_MINER;
+            case MATERIAL_COLLECTOR -> Outfit.COLLECTOR;
+            case PORTER -> Outfit.PORTER;
+            case MEDICAL_WORKER -> Outfit.MEDICAL;
+            case REPORTER -> Outfit.PRESS;
+            default -> null;
+        };
+    }
+
     public static List<ItemStack> preview(Outfit outfit) {
         var top = piece(Items.LEATHER_CHESTPLATE, outfit.label + " uniform jacket (preview)", outfit.chest);
         var legs = piece(Items.LEATHER_LEGGINGS, outfit.label + " uniform trousers (preview)", outfit.legs);

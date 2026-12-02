@@ -83,6 +83,10 @@ public final class SocietyPortal {
         }
         switch (verb) {
             case "talk": return new Outcome(true, LifeService.interact(viewer, uuid(target)));
+            case "profession_duty": {
+                var result = com.huntersandgates.immersion.ProfessionDutyService.interact(viewer, uuid(target));
+                return new Outcome(result.ok(), result.message());
+            }
             case "auction_open": return outcome(CommerceService.openAuction(viewer, data, state.commerce(), amount(value), 3));
             case "auction_bid": return outcome(CommerceService.bid(viewer, data, state.commerce(), uuid(target), amount(value)));
             case "auction_cancel": return outcome(CommerceService.cancelAuction(viewer, data, state.commerce(), uuid(target)));
@@ -333,6 +337,11 @@ public final class SocietyPortal {
                     if (registration != null && registration.concealed()) continue;
                     var publicLife = state.life().publicView(profile.hunterId);
                     var actions = new ArrayList<Action>(); actions.add(action("talk", "Talk", "Meet this Hunter nearby and outside combat."));
+                    switch (com.huntersandgates.immersion.ProfessionDutyService.publicDuty(state, profile.hunterId)) {
+                        case GATE_INSPECTION -> actions.add(action("profession_duty", "Ask Gate assessment", "Meet this inspector near a visible local Gate."));
+                        case PUBLIC_NEWS -> actions.add(action("profession_duty", "Ask local news", "Meet this reporter to hear an existing verified local headline."));
+                        default -> {}
+                    }
                     if (edit && publicLife != null && publicLife.active() && !profile.canonical) {
                         actions.add(action("career", "Set career", "Enter a career name, e.g. Police Officer, Soldier, Gate Miner, Material Collector, Porter, Medical Worker, Reporter or Instructor."));
                         actions.add(action("mentor", "Choose mentor", "Enter the full name of a compatible instructor."));

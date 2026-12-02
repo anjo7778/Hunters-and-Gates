@@ -142,6 +142,45 @@ public final class NativeSocietyGateRightsGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void assignedInspectorRequiresActualBodyAndGateBeforeRecordingWork(GameTestHelper helper) throws Exception {
+        withReadyFixture(helper, f -> {
+            var services = SocietyServices.state(f.server);
+            var p = new com.nexshey.huntersociety.data.SocietyHunterProfile(UUID.randomUUID(), null, "Test inspector", "E", "Fighter");
+            p.markIndependent();
+            f.data.putHunterProfile(p);
+            var life = services.life();
+            life.enroll(p.hunterId, com.huntersandgates.society.life.LifeState.Career.ASSOCIATION,
+                    com.huntersandgates.society.life.LifeState.Specialty.GENERAL, "Serve", false, 25, false, f.cycle(), 0, 0);
+            f.countries.enroll(p.hunterId,false,"",f.fixtureOrigin.getX(),f.fixtureOrigin.getZ(),true,null,f.cycle());
+            f.state.observe(p.hunterId,false,p.name,0,"E",CivicState.LicenseStatus.ACTIVE,f.cycle());
+            helper.assertTrue(f.state.assignStaff(0,CivicState.Department.GATES,p.hunterId),"Actual office assignment");
+            var body = (net.solocraft.entity.HunterEntity) SololevelingModEntities.HUNTER.get().create(helper.getLevel());
+            try {
+                com.huntersandgates.immersion.ProfessionDutyService.observeDaily(f.server,f.data,p.hunterId,f.cycle());
+                helper.assertTrue(life.person(p.hunterId).workDays()==0,"An offscreen worker has not inspected a real Gate");
+                Entity gate = f.gate();
+                body.setPos(gate.getX()-1,gate.getY(),gate.getZ());
+                body.setNoGravity(true);body.setNoAi(true);
+                com.nexshey.huntersociety.presence.HunterPresenceManager.syncIdentity(p,body,helper.getLevel().getGameTime());
+                helper.assertTrue(helper.getLevel().addFreshEntity(body),"Real worker body enters the level");
+                p.presenceEntityId=body.getUUID();
+                var before = gate.getPersistentData().copy();
+                com.huntersandgates.immersion.ProfessionDutyService.observeDaily(f.server,f.data,p.hunterId,f.cycle());
+                helper.assertTrue(life.person(p.hunterId).workDays()==1,"Real local assessment credits one professional day");
+                com.huntersandgates.immersion.ProfessionDutyService.observeDaily(f.server,f.data,p.hunterId,f.cycle());
+                helper.assertTrue(life.person(p.hunterId).workDays()==1 && before.equals(gate.getPersistentData())
+                        && f.state.news().isEmpty(),"Repeating the observation neither opens the Gate nor invents rewards or news");
+                f.state.removeStaff(p.hunterId);
+                com.huntersandgates.immersion.ProfessionDutyService.observeDaily(f.server,f.data,p.hunterId,f.cycle()+1);
+                helper.assertTrue(life.person(p.hunterId).workDays()==1,"Revoked assignment does not retain professional authority");
+            } finally {
+                if (body != null) body.discard();
+                f.data.allHunterProfiles().remove(p);
+            }
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void scannerReadsActualNearbyGateWithoutOpeningOrReservingIt(GameTestHelper helper) throws Exception {
         withReadyFixture(helper, f -> {
             var visitor = f.player(true);

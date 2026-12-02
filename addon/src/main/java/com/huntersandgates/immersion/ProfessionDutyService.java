@@ -1,0 +1,127 @@
+package com.huntersandgates.immersion;
+
+import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.SocietyServicesCarrier;
+import com.huntersandgates.society.SocietyServicesState;
+import com.huntersandgates.society.civic.CivicState;
+import com.huntersandgates.society.life.LifeState;
+import com.huntersandgates.tournament.TournamentService;
+import com.nexshey.huntersociety.data.HunterLifeStatus;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import com.nexshey.huntersociety.presence.HunterPresenceManager;
+import java.util.UUID;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.solocraft.entity.HunterEntity;
+
+/** Native Society only. No second staff roster, economy, job scheduler or Gate lifecycle. */
+public final class ProfessionDutyService {
+    public enum Duty { NONE, GATE_INSPECTION, PUBLIC_NEWS }
+    public record Result(boolean ok, String message) {}
+    private ProfessionDutyService() {}
+
+    public static Duty publicDuty(SocietyServicesState services, UUID id) {
+        if (services == null || id == null) return Duty.NONE;
+        var p = services.life().person(id);
+        var r = services.civic().registration(id);
+        if (p == null || !p.active() || p.dead() || r == null || r.player() || r.concealed()
+                || r.status() != CivicState.LicenseStatus.ACTIVE) return Duty.NONE;
+        if (p.career() == LifeState.Career.ASSOCIATION
+                && services.civic().publicStaffDepartment(id) == CivicState.Department.GATES)
+            return Duty.GATE_INSPECTION;
+        return p.career() == LifeState.Career.REPORTER ? Duty.PUBLIC_NEWS : Duty.NONE;
+    }
+
+    private static HunterEntity availableBody(MinecraftServer server, HunterSocietySavedData data,
+                                                SocietyHunterProfile p, int country) {
+        if (p == null || p.hunterId == null || p.presenceEntityId == null
+                || p.status != HunterLifeStatus.ACTIVE || p.retirementRequested
+                || p.injuryDaysRemaining > 0 || !p.isOperationallyIdle()
+                || p.hasIndependentWorldActivity()
+                || p.hasActivePublicContractReservation(server.overworld().getGameTime())) return null;
+        if (!(server.overworld().getEntity(p.presenceEntityId) instanceof HunterEntity body)
+                || !body.isAlive() || body.isRemoved() || body.getTarget() != null
+                || body.getPersistentData().getBoolean("hs_gate_staging_helper")
+                || body.getPersistentData().getBoolean("hs_gate_break_responder")
+                || !HunterPresenceManager.isSocietyCombatant(body)
+                || HunterPresenceManager.profileFor(data, body) != p
+                || TournamentService.protectedEntity(body)) return null;
+        var saved = CountryServer.data(server);
+        if (!saved.healthy()) return null;
+        var citizen = saved.state().citizen(p.hunterId);
+        if (citizen == null || citizen.residence() != country
+                || saved.state().countryAt(body.getX(), body.getZ()) != country) return null;
+        return body;
+    }
+
+    private static SocietyServicesState existingServices(HunterSocietySavedData data) {
+        if (!((Object) data instanceof SocietyServicesCarrier carrier)
+                || carrier.hg$getQuarantinedServices() != null) return null;
+        return carrier.hg$getServices();
+    }
+
+    /** One bounded check when the existing biography work cursor processes this actual worker. */
+    public static void observeDaily(MinecraftServer server, HunterSocietySavedData data,
+                                    UUID id, long cycle) {
+        var services = existingServices(data);
+        if (publicDuty(services, id) != Duty.GATE_INSPECTION) return;
+        int country = services.civic().registration(id).country();
+        var profile = data.getHunterProfile(id);
+        var body = availableBody(server, data, profile, country);
+        if (body == null) return;
+        var reading = GateScannerService.forInspector(body, CountryServer.data(server).state(), country);
+        if (reading == null) return;
+        // Only the native work checkpoint is credited, at most once per society day.
+        // No raid completion, resource creation, reward or unverified public report.
+        if (services.life().recordProfessionalWork(id, cycle)) data.setDirty();
+    }
+
+    public static Result interact(ServerPlayer viewer, UUID id) {
+        var server = viewer.getServer();
+        if (server == null || !server.isSameThread() || !viewer.isAlive() || viewer.isRemoved()
+                || viewer.isSpectator() || !viewer.level().dimension().equals(Level.OVERWORLD)
+                || TournamentService.protectedEntity(viewer)) return no("Meet a professional outside combat in the Overworld.");
+        var data = SocietyServices.nativeData(server);
+        var services = existingServices(data);
+        var duty = publicDuty(services, id);
+        if (duty == Duty.NONE) return no("No public professional service is available from this person.");
+        var registration = services.civic().registration(id);
+        var body = availableBody(server, data, data.getHunterProfile(id), registration.country());
+        if (body == null || body.level() != viewer.level() || viewer.distanceToSqr(body) > 64
+                || !viewer.hasLineOfSight(body)) return no("Meet the available professional nearby and outside combat.");
+        long cycle = Math.max(0, data.getSimulationCycle());
+        String message;
+        if (duty == Duty.GATE_INSPECTION) {
+            var reading = GateScannerService.forInspector(body, CountryServer.data(server).state(), registration.country());
+            if (reading == null) return no("The inspector has no visible, measurable Gate nearby.");
+            message = reading.reading() + " This is a provisional assessment, not entry permission.";
+        } else {
+            message = verifiedLocalHeadline(services.civic(), registration.country(), cycle);
+            if (message == null) return no("The reporter has no verified local news yet.");
+        }
+        if (services.life().recordProfessionalWork(id, cycle)) data.setDirty();
+        return new Result(true, message);
+    }
+
+    /** Bounded existing public history only. Recheck concealment; never quote private fields or raw detail. */
+    public static String verifiedLocalHeadline(CivicState state, int country, long cycle) {
+        if (state == null || country < 0 || cycle < 0) return null;
+        CivicState.News selected = null;
+        for (var item : state.news())
+            if (item.verified() && item.country() == country && item.cycle() <= cycle
+                    && (selected == null || item.cycle() >= selected.cycle())) selected = item;
+        if (selected == null) return null;
+        var current = state.registration(selected.subject());
+        String name = selected.anonymous() || current != null && current.concealed()
+                ? "Anonymous Hunter" : selected.name();
+        return "Local news (day " + selected.cycle() + "): "
+                + selected.topic().name().toLowerCase(java.util.Locale.ROOT).replace('_', ' ')
+                + " — " + name + ".";
+    }
+
+    private static Result no(String message) { return new Result(false, message); }
+}

@@ -76,6 +76,37 @@ public final class NativeSocietyCivicGameTests {
         helper.succeed();
     }
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void professionNewsUsesOnlyVerifiedLocalRecordsAndCurrentPublicIdentity(GameTestHelper helper) {
+        try (Fixture f = new Fixture(helper)) {
+            var reporter = f.hunter("Local reporter", 10, false);
+            var subject = f.hunter("Public subject", 20, false);
+            var services = SocietyServices.state(f.server);
+            helper.assertTrue(LifeService.changeCareer(f.server, reporter.hunterId, LifeState.Career.REPORTER),
+                    "A real existing profile chooses reporting");
+            helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.publicDuty(services, reporter.hunterId)
+                    == com.huntersandgates.immersion.ProfessionDutyService.Duty.PUBLIC_NEWS, "Public reporter is eligible");
+            helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.verifiedLocalHeadline(f.state,0,f.cycle)==null,
+                    "Empty history is not a news event");
+            f.state.publish(UUID.randomUUID(), CivicState.Topic.DISCOVERY, subject.hunterId, 0, f.cycle, "Unverified report", false);
+            helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.verifiedLocalHeadline(f.state,0,f.cycle)==null,
+                    "Unverified news is not relayed as fact");
+            f.state.publish(UUID.randomUUID(), CivicState.Topic.RESCUE, subject.hunterId, 0, f.cycle, "Public rescue", true);
+            String report = com.huntersandgates.immersion.ProfessionDutyService.verifiedLocalHeadline(f.state,0,f.cycle);
+            helper.assertTrue(report != null && report.contains("Public subject") && report.contains("rescue")
+                    && !report.contains(subject.hunterId.toString()), "Verified report is limited to public display fields");
+            f.state.conceal(subject.hunterId,true);
+            report = com.huntersandgates.immersion.ProfessionDutyService.verifiedLocalHeadline(f.state,0,f.cycle);
+            helper.assertTrue(report.contains("Anonymous Hunter") && !report.contains("Public subject"),
+                    "Current concealment redacts the identity");
+            f.state.conceal(reporter.hunterId,true);
+            helper.assertTrue(com.huntersandgates.immersion.ProfessionDutyService.publicDuty(services,reporter.hunterId)
+                    == com.huntersandgates.immersion.ProfessionDutyService.Duty.NONE,
+                    "Concealed personnel do not expose an extra public service");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void physicalLicenseReadsCurrentRegistrationAndNeverGrantsRights(GameTestHelper helper) {
         try (Fixture f = new Fixture(helper); var actor = TestHunters.awakened(helper);
              var other = TestHunters.awakened(helper)) {

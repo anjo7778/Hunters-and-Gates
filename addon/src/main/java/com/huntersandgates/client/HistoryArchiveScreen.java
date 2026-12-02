@@ -12,7 +12,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import static com.huntersandgates.history.HistoryArchiveView.*;
 
 /** Responsive anonymous, read-only timeline; the server owns every page and its public projection. */
-final class HistoryArchiveScreen extends Screen {
+public final class HistoryArchiveScreen extends Screen {
     private static final int ROW_HEIGHT = 29;
     private static final int INK = 0xffe7f1ff, MUTED = 0xffa4b7cc, CYAN = 0xff79d6e8;
     private View view;
@@ -32,6 +32,10 @@ final class HistoryArchiveScreen extends Screen {
         this.view = view;
         this.parent = parent;
     }
+
+    public View snapshot() { return view; }
+    public boolean pending() { return pending != null; }
+    public Screen parentScreen() { return parent; }
 
     @Override protected void init() {
         frameWidth = Math.max(1, Math.min(426, width - 12));

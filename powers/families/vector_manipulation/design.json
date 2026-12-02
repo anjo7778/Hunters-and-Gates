@@ -82,7 +82,48 @@
       "trial": "Resolve a multi-angle vector trial without infinite momentum or recursive reflection.",
       "complete": "Change one supported local vector-frame relation with conserved bounds and protected exclusions.",
       "npc_partial": "extremely rare, policy/potential/mastery/resources required",
-      "npc_complete": "disabled by default; never grants System or bypasses X"
+      "npc_complete": "disabled by default; never grants System or bypasses X",
+      "content_status": "individual_trial_content_pending_shared_Authority_runtime_and_SPAT_006",
+      "trial_content": {
+        "partial": {
+          "objective": "Redirect one admitted incoming force into a supported direction without amplifying its finite motion budget or changing native source identity.",
+          "required_facts": [
+            "actual_incoming_force_observed",
+            "native_hostile_source_preserved",
+            "bounded_outgoing_direction_confirmed",
+            "protected_corridor_clear"
+          ],
+          "failure_conditions": [
+            "force_amplified",
+            "other_motion_owner_overwritten",
+            "protected_body_crossed",
+            "unloaded_sweep",
+            "duplicate_interception_or_hit"
+          ],
+          "mechanic": "Redirect one admitted incoming force into a supported direction without amplifying its finite motion budget or changing native source identity."
+        },
+        "complete": {
+          "objective": "Reassign a bounded local vector basis for existing supported impulses. Transfer consumes the original budget; multiple planes cannot multiply a single event.",
+          "required_facts": [
+            "accepted_partial_trial",
+            "basis_changed_for_distinct_impulses",
+            "conserved_magnitude_budget",
+            "one_transfer_per_event",
+            "all_planes_end_cleanly"
+          ],
+          "failure_conditions": [
+            "force_amplified",
+            "other_motion_owner_overwritten",
+            "protected_body_crossed",
+            "unloaded_sweep",
+            "duplicate_interception_or_hit",
+            "stale_or_replayed_fact"
+          ],
+          "mechanic": "Reassign a bounded local vector basis for existing supported impulses. Transfer consumes the original budget; multiple planes cannot multiply a single event."
+        },
+        "presentation": "Incoming/outgoing arrows with distinct bases, a visible budget gauge and collapse of consumed transfer paths. Actual Authority rendering remains pending.",
+        "owner": "Lead shared fragment, attunement, native System and trial owner. Family content cannot grant Authority, rarity, rank, System or native funds."
+      }
     },
     "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
   }

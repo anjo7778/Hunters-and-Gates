@@ -6,7 +6,7 @@
       "id": "portals_1",
       "family": "portals",
       "name": "Hunter Gate Step",
-      "summary": "Gate Step \u2014 Portals",
+      "summary": "Gate Step — Portals",
       "detail": "Uses native hunter mana and cooldowns. portal.",
       "color": "AQUA",
       "cost": "MEDIUM",
@@ -25,7 +25,7 @@
       "id": "portals_2",
       "family": "portals",
       "name": "Hunter Rift Crosscut",
-      "summary": "Rift Crosscut \u2014 Portals",
+      "summary": "Rift Crosscut — Portals",
       "detail": "Uses native hunter mana and cooldowns. beam.",
       "color": "LIGHT_PURPLE",
       "cost": "MEDIUM",
@@ -67,6 +67,137 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "portals_linked_pair",
+      "family": "portals",
+      "name": "Hunter Linked Pair",
+      "summary": "Linked Pair — Portals",
+      "detail": "Open a short pair of supported same-level thresholds. Only you can traverse; a blocked or hazardous exit closes its route.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "portals:graph",
+          "node_count": 2,
+          "range": 24,
+          "span": 6,
+          "charge_ticks": 8,
+          "duration_ticks": 160
+        }
+      ]
+    },
+    {
+      "id": "portals_portal_shutter",
+      "family": "portals",
+      "name": "Hunter Portal Shutter",
+      "summary": "Portal Shutter — Portals",
+      "detail": "Raise a finite defensive ward while you assess an exit.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "barrier",
+          "mode": "portal_shutter",
+          "capacity": 4,
+          "duration_ticks": 80
+        }
+      ]
+    },
+    {
+      "id": "portals_portal_chain",
+      "family": "portals",
+      "name": "Hunter Portal Chain",
+      "summary": "Portal Chain — Portals",
+      "detail": "Keep two visible paired routes in one bounded allocation. Leaving every threshold is required before re-entry.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 240,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "portals:graph",
+          "node_count": 4,
+          "range": 24,
+          "span": 6,
+          "charge_ticks": 8,
+          "duration_ticks": 220
+        }
+      ]
+    },
+    {
+      "id": "portals_gate_network",
+      "family": "portals",
+      "name": "Hunter Gate Network",
+      "summary": "Gate Network — Portals",
+      "detail": "Maintain two longer paired routes for your own controlled movement; the graph is temporary and never loads new chunks.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 360,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "portals:graph",
+          "node_count": 4,
+          "range": 24,
+          "span": 8,
+          "charge_ticks": 8,
+          "duration_ticks": 300
+        }
+      ]
+    },
+    {
+      "id": "portals_interlinked_thresholds",
+      "family": "portals",
+      "name": "Hunter Interlinked Thresholds",
+      "summary": "Interlinked Thresholds — Portals",
+      "detail": "Maintain three temporary same-level self routes. Relink Thresholds changes their adjacency once. Ally and projectile transport are not supported.",
+      "color": "AQUA",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "transcendence",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "portals:graph",
+          "node_count": 6,
+          "range": 24,
+          "span": 8,
+          "charge_ticks": 8,
+          "duration_ticks": 400
+        }
+      ]
+    },
+    {
+      "id": "portals_relink_thresholds",
+      "family": "portals",
+      "name": "Hunter Relink Thresholds",
+      "summary": "Relink Thresholds — Portals",
+      "detail": "Reconnect your existing six thresholds once, preserving every endpoint and the same paid allocation.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 120,
+      "tier": "mastery",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "portals:relink",
+          "range": 24
+        }
+      ]
     }
   ]
 }

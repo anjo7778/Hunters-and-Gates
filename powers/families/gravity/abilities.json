@@ -6,7 +6,7 @@
       "id": "gravity_1",
       "family": "gravity",
       "name": "Hunter Gravitic Well",
-      "summary": "Gravitic Well \u2014 Gravity",
+      "summary": "Gravitic Well â€” Gravity",
       "detail": "Uses native hunter mana and cooldowns. domain.",
       "color": "AQUA",
       "cost": "MEDIUM",
@@ -30,7 +30,7 @@
       "id": "gravity_2",
       "family": "gravity",
       "name": "Hunter Repulsion",
-      "summary": "Repulsion \u2014 Gravity",
+      "summary": "Repulsion â€” Gravity",
       "detail": "Uses native hunter mana and cooldowns. area attack.",
       "color": "LIGHT_PURPLE",
       "cost": "MEDIUM",
@@ -76,6 +76,221 @@
         }
       ],
       "npc_mastery": "transcendent"
+    },
+    {
+      "id": "gravity_mass_reading",
+      "family": "gravity",
+      "name": "Hunter Mass Reading",
+      "summary": "Mass Reading â€” Gravity",
+      "detail": "Read the positions of nearby visible enemies for a short time.",
+      "color": "LIGHT_PURPLE",
+      "cost": "LOW",
+      "cooldown_ticks": 160,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "sense",
+          "radius": 20,
+          "range": 20,
+          "duration_ticks": 100
+        }
+      ]
+    },
+    {
+      "id": "gravity_gravity_screen",
+      "family": "gravity",
+      "name": "Hunter Gravity Screen",
+      "summary": "Gravity Screen — Gravity",
+      "detail": "Brace behind a short-lived gravity screen that absorbs a limited amount of incoming force.",
+      "color": "LIGHT_PURPLE",
+      "cost": "LOW",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 4,
+          "duration_ticks": 120,
+          "mode": "gravity_screen"
+        }
+      ]
+    },
+    {
+      "id": "gravity_lift_field",
+      "family": "gravity",
+      "name": "Hunter Lift Field",
+      "summary": "Lift Field â€” Gravity",
+      "detail": "Raise enemies in a focused field. Heavy targets resist the pull; ceilings limit their rise.",
+      "color": "LIGHT_PURPLE",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 200,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "mode": "lift",
+          "node_count": 1,
+          "radius": 4,
+          "range": 24,
+          "strength": 0.18,
+          "damage": 0,
+          "duration_ticks": 100,
+          "charge_ticks": 10,
+          "handler": "gravity:field"
+        }
+      ]
+    },
+    {
+      "id": "gravity_gravitic_step",
+      "family": "gravity",
+      "name": "Hunter Gravitic Step",
+      "summary": "Gravitic Step â€” Gravity",
+      "detail": "Dash along a clear path and slow your descent briefly.",
+      "color": "LIGHT_PURPLE",
+      "cost": "LOW",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "dash",
+          "range": 7,
+          "duration_ticks": 7,
+          "speed": 1.1
+        },
+        {
+          "type": "buff",
+          "duration_ticks": 60,
+          "slow_falling": 1
+        }
+      ]
+    },
+    {
+      "id": "gravity_falling_star",
+      "family": "gravity",
+      "name": "Hunter Falling Star",
+      "summary": "Falling Star â€” Gravity",
+      "detail": "Lift enemies, then reverse the field to slam them into the ground. Damage requires a real landing.",
+      "color": "LIGHT_PURPLE",
+      "cost": "HIGH",
+      "cooldown_ticks": 240,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "mode": "slam",
+          "node_count": 1,
+          "radius": 4,
+          "range": 24,
+          "strength": 0.23,
+          "damage": 8,
+          "duration_ticks": 100,
+          "charge_ticks": 8,
+          "handler": "gravity:field"
+        }
+      ]
+    },
+    {
+      "id": "gravity_three_field_conjunction",
+      "family": "gravity",
+      "name": "Hunter Three-Field Conjunction",
+      "summary": "Three-Field Conjunction â€” Gravity",
+      "detail": "Place three overlapping fields: attraction, repulsion and lift. Each enemy follows the nearest field.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 360,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "mode": "conjunction",
+          "node_count": 3,
+          "radius": 4,
+          "range": 24,
+          "strength": 0.16,
+          "damage": 0,
+          "duration_ticks": 180,
+          "charge_ticks": 20,
+          "handler": "gravity:field"
+        }
+      ]
+    },
+    {
+      "id": "gravity_controlled_singularity",
+      "family": "gravity",
+      "name": "Hunter Controlled Singularity",
+      "summary": "Controlled Singularity â€” Gravity",
+      "detail": "Draw enemies toward a visible singularity. Enemies reaching its core take damage; cover and force resistance counter it.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 400,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "mode": "singularity",
+          "node_count": 1,
+          "radius": 5,
+          "range": 24,
+          "strength": 0.2,
+          "damage": 6,
+          "duration_ticks": 180,
+          "charge_ticks": 24,
+          "handler": "gravity:field"
+        }
+      ]
+    },
+    {
+      "id": "gravity_sovereign_gravity",
+      "family": "gravity",
+      "name": "Hunter Sovereign Gravity",
+      "summary": "Sovereign Gravity â€” Gravity",
+      "detail": "Sustain three gravity fields by spending mana while enemies are in range. The stance keeps a quarter of your mana in reserve.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "transcendence",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "mode": "sovereign",
+          "node_count": 3,
+          "radius": 4,
+          "range": 24,
+          "strength": 0.16,
+          "damage": 0,
+          "duration_ticks": 400,
+          "charge_ticks": 16,
+          "handler": "gravity:sovereign"
+        }
+      ]
+    },
+    {
+      "id": "gravity_axis_exchange",
+      "family": "gravity",
+      "name": "Hunter Axis Exchange",
+      "summary": "Axis Exchange — Gravity",
+      "detail": "Rotate attraction, repulsion and lift among your existing three fields. Requires a charged Conjunction or Sovereign Gravity field.",
+      "color": "LIGHT_PURPLE",
+      "cost": "LOW",
+      "cooldown_ticks": 120,
+      "tier": "mastery",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "gravity:exchange",
+          "range": 24
+        }
+      ]
     }
   ]
 }

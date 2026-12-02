@@ -42,14 +42,14 @@
     },
     {
       "id": "gravity_expert",
-      "name": "Threatened Footing",
-      "objective": "Use Hunter Gravitic Well for 6 confirmed useful outcomes across at least 3 distinct targets and 3 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "name": "Earned Groundfall",
+      "objective": "Land 6 confirmed Falling Star impacts after real lift across at least 3 distinct targets and 3 separate encounters under pressure.",
       "unlocks": "expert",
       "kinds": [
         "domain"
       ],
       "abilities": [
-        "gravity_1"
+        "gravity_falling_star"
       ],
       "outcomes": 6,
       "targets": 3,
@@ -85,13 +85,13 @@
     {
       "id": "gravity_transcendent",
       "name": "Sovereign Gravity Control",
-      "objective": "Use Hunter Gravitic Well for 12 confirmed useful outcomes across at least 5 distinct targets and 5 separate encounters. Act while eligible hostiles threaten the encounter.",
+      "objective": "Earn 12 confirmed Singularity core exposures across at least 5 distinct targets and 5 separate encounters under pressure. Force alone is insufficient.",
       "unlocks": "transcendent",
       "kinds": [
         "domain"
       ],
       "abilities": [
-        "gravity_1"
+        "gravity_controlled_singularity"
       ],
       "outcomes": 12,
       "targets": 5,

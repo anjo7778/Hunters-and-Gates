@@ -5,26 +5,26 @@
     "transcendence": {
       "name": "Temporal Sovereignty",
       "mechanics": "Allocate a bounded temporal budget between local slowing, delayed releases and a few position/velocity snapshots. Rewind only validated actor motion; damage, items, death rewards, XP, cooldown ownership and world saves are not rewound.",
-      "status": "planned"
+      "status": "partial_event_ordering_prototype_actor_snapshots_and_complete_allocation_pending"
     },
     "additional_techniques": [
       {
         "name": "Temporal Reading",
         "mastery": "intermediate",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
       },
       {
         "name": "Brief Reprieve",
         "mastery": "intermediate",
         "role": "defense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
       },
       {
         "name": "Time Snare",
         "mastery": "advanced",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
       },
       {
         "name": "Actor Snapshot",
@@ -36,13 +36,13 @@
         "name": "Borrowed Step",
         "mastery": "advanced",
         "role": "movement",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
       },
       {
         "name": "Delayed Strike",
         "mastery": "expert",
         "role": "counter",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
       },
       {
         "name": "Rescue Moment",
@@ -54,7 +54,7 @@
         "name": "Localized Chronosphere",
         "mastery": "master",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
       },
       {
         "name": "Rewind Position",
@@ -66,7 +66,13 @@
         "name": "Temporal Sovereignty",
         "mastery": "transcendent",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
+      },
+      {
+        "name": "Reorder Moment",
+        "mastery": "transcendent",
+        "role": "utility",
+        "status": "prototype_source_native_and_rendered_acceptance_pending"
       }
     ],
     "weaknesses_and_limits": "Finite duration, resistant targets, broken domains and suppression counter it; cannot duplicate loot, remove paid costs or freeze the server tick loop.",
@@ -78,7 +84,15 @@
     "registered_ids": [
       "time_1",
       "time_2",
-      "time_authority"
+      "time_authority",
+      "time_temporal_reading",
+      "time_brief_reprieve",
+      "time_time_snare",
+      "time_borrowed_step",
+      "time_delayed_strike",
+      "time_localized_chronosphere",
+      "time_temporal_sovereignty",
+      "time_reorder_moment"
     ],
     "authority_eligible": true,
     "fusion_paths": [
@@ -90,7 +104,48 @@
       "trial": "Resolve a temporal trial without duplicating damage, loot, costs, XP or cooldowns.",
       "complete": "Choose causal delay/ordering within an explicit local event window; settled economy and save data remain irreversible.",
       "npc_partial": "extremely rare, policy/potential/mastery/resources required",
-      "npc_complete": "disabled by default; never grants System or bypasses X"
+      "npc_complete": "disabled by default; never grants System or bypasses X",
+      "content_status": "individual_trial_content_pending_shared_Authority_runtime_and_SPAT_006",
+      "trial_content": {
+        "partial": {
+          "objective": "Resolve one bounded delayed combat action or validated actor-motion snapshot while native costs and irreversible outcomes remain settled.",
+          "required_facts": [
+            "snapshot_or_delay_precedes_resolution",
+            "real_bounded_server_tick_window",
+            "single_native_resolution",
+            "native_costs_health_inventory_and_rewards_unchanged_by_rewind"
+          ],
+          "failure_conditions": [
+            "duplicate_delayed_hit",
+            "stale_or_blocked_snapshot",
+            "cooldown_or_mana_rollback",
+            "death_or_loot_rewind",
+            "world_clock_mutation"
+          ],
+          "mechanic": "Resolve one bounded delayed combat action or validated actor-motion snapshot while native costs and irreversible outcomes remain settled."
+        },
+        "complete": {
+          "objective": "Choose the ordering of a few pending supported actions within one finite local window. Each retains its original canonical source, deadline and exactly-once resolution.",
+          "required_facts": [
+            "accepted_partial_trial",
+            "pending_actions_ordered_within_window",
+            "all_sources_and_deadlines_preserved",
+            "one_resolution_per_action",
+            "spent_snapshot_cannot_replay"
+          ],
+          "failure_conditions": [
+            "duplicate_delayed_hit",
+            "stale_or_blocked_snapshot",
+            "cooldown_or_mana_rollback",
+            "death_or_loot_rewind",
+            "world_clock_mutation",
+            "stale_or_replayed_fact"
+          ],
+          "mechanic": "Choose the ordering of a few pending supported actions within one finite local window. Each retains its original canonical source, deadline and exactly-once resolution."
+        },
+        "presentation": "Ordered pending-clock markers and actual snapshot silhouettes; consumed or invalid snapshots visibly close. Actual Authority rendering remains pending.",
+        "owner": "Lead shared fragment, attunement, native System and trial owner. Family content cannot grant Authority, rarity, rank, System or native funds."
+      }
     },
     "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
   }

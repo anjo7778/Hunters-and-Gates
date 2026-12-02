@@ -5,38 +5,38 @@
     "transcendence": {
       "name": "Sovereign Gravity",
       "mechanics": "Set a few finite field anchors with independent attractive/repulsive axes and safe allied exclusions. Transfer a target between fields deliberately; a singularity controls trajectories and exposure without consuming world blocks.",
-      "status": "planned"
+      "status": "partial_native_prototype_with_role_exchange_and_steering_defense_and_motion_credit_pending"
     },
     "additional_techniques": [
       {
         "name": "Mass Reading",
         "mastery": "intermediate",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_native_verified_current_client_and_final_balance_pending"
       },
       {
         "name": "Gravity Screen",
         "mastery": "intermediate",
         "role": "defense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_native_verified_current_client_and_final_balance_pending"
       },
       {
         "name": "Lift Field",
         "mastery": "advanced",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_native_verified_current_client_and_final_balance_pending"
       },
       {
         "name": "Gravitic Step",
         "mastery": "advanced",
         "role": "movement",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_native_verified_current_client_and_final_balance_pending"
       },
       {
         "name": "Falling Star",
         "mastery": "advanced",
         "role": "offense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_native_verified_current_client_and_final_balance_pending"
       },
       {
         "name": "Orbit Capture",
@@ -54,19 +54,25 @@
         "name": "Three-Field Conjunction",
         "mastery": "master",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_native_verified_current_client_and_final_balance_pending"
       },
       {
         "name": "Controlled Singularity",
         "mastery": "master",
         "role": "offense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_native_verified_current_client_and_final_balance_pending"
       },
       {
         "name": "Sovereign Gravity",
         "mastery": "transcendent",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_native_verified_current_client_and_final_balance_pending"
+      },
+      {
+        "name": "Axis Exchange",
+        "mastery": "master",
+        "role": "utility",
+        "status": "prototype_native_verified_current_client_and_final_balance_pending"
       }
     ],
     "weaknesses_and_limits": "Anchors, range, force ceilings, suppression and native boss resistance constrain control; fields cannot cause unbounded velocity, chunk loading or instant terrain collapse.",
@@ -78,7 +84,16 @@
     "registered_ids": [
       "gravity_1",
       "gravity_2",
-      "gravity_authority"
+      "gravity_authority",
+      "gravity_mass_reading",
+      "gravity_gravity_screen",
+      "gravity_lift_field",
+      "gravity_gravitic_step",
+      "gravity_falling_star",
+      "gravity_three_field_conjunction",
+      "gravity_controlled_singularity",
+      "gravity_sovereign_gravity",
+      "gravity_axis_exchange"
     ],
     "authority_eligible": true,
     "fusion_paths": [
@@ -90,7 +105,45 @@
       "trial": "Coordinate attraction, repulsion and safe allied footing without runaway velocity.",
       "complete": "Assign a local reference mass/field relationship while preserving finite acceleration and safe exclusions.",
       "npc_partial": "extremely rare, policy/potential/mastery/resources required",
-      "npc_complete": "disabled by default; never grants System or bypasses X"
+      "npc_complete": "disabled by default; never grants System or bypasses X",
+      "content_status": "family_trial_design_pending_shared_Authority_runtime_and_SPAT_006",
+      "trial_content": {
+        "partial": {
+          "objective": "Maintain distinct attraction, repulsion and lift anchors through a real encounter while every protected participant keeps a safe route and every motion remains within the reviewed budget.",
+          "required_facts": [
+            "three_distinct_field_axes",
+            "confirmed_hostile_anchor_transfer",
+            "protected_footing_preserved",
+            "finite_acceleration_and_velocity"
+          ],
+          "failure_conditions": [
+            "protected_body_crossed",
+            "unloaded_or_occluded_path",
+            "suppression",
+            "anchor_loss",
+            "replayed_fact"
+          ],
+          "mechanic": "The lead's Partial grant may permit one reference-field reassignment without creating or duplicating anchors; native energy and exclusions still apply."
+        },
+        "complete": {
+          "objective": "Reassign a bounded local reference mass relationship, evacuate protected participants and terminate every anchor safely after the encounter.",
+          "required_facts": [
+            "partial_trial_accepted_by_shared_owner",
+            "distinct_reference_relation_changed",
+            "conserved_motion_budget",
+            "all_anchors_closed_safely"
+          ],
+          "failure_conditions": [
+            "unbounded_motion",
+            "terrain_or_inventory_mutation",
+            "protected_participant_harmed",
+            "stale_or_replayed_fact"
+          ],
+          "mechanic": "Change which supported reference relationship governs the existing bounded anchors; this changes allocation semantics rather than damage or anchor count."
+        },
+        "presentation": "Different synchronized axis silhouettes, an explicit linked reference marker, finite boundary and visible collapse on a broken relation. Actual Authority rendering remains pending.",
+        "owner": "lead shared fragment/attunement/trial owner; family content cannot grant eligibility, System, rank or Authority"
+      }
     },
     "asset_plan": "Use the reviewed Kenney CC0 particle textures and shared authored geometry/animation for the family palette, charge, trajectories, impacts and fields. Reference native Minecraft/SLR sounds instead of redistributing their files; add external audio/models only with verified provenance and actual Minecraft quality checks."
   }

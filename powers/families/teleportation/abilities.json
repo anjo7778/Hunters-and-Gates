@@ -6,7 +6,7 @@
       "id": "teleportation_1",
       "family": "teleportation",
       "name": "Hunter Blink Strike",
-      "summary": "Blink Strike \u2014 Teleportation",
+      "summary": "Blink Strike — Teleportation",
       "detail": "Uses native hunter mana and cooldowns. control.",
       "color": "AQUA",
       "cost": "MEDIUM",
@@ -28,7 +28,7 @@
       "id": "teleportation_2",
       "family": "teleportation",
       "name": "Hunter Return Anchor",
-      "summary": "Return Anchor \u2014 Teleportation",
+      "summary": "Return Anchor — Teleportation",
       "detail": "Uses native hunter mana and cooldowns. anchor.",
       "color": "LIGHT_PURPLE",
       "cost": "MEDIUM",
@@ -70,6 +70,131 @@
         }
       ],
       "npc_mastery": "master"
+    },
+    {
+      "id": "teleportation_safe_anchor",
+      "family": "teleportation",
+      "name": "Hunter Safe Anchor",
+      "summary": "Safe Anchor — Teleportation",
+      "detail": "Save your supported position for a later Linked Blink. A changed or occupied return point becomes unusable.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 240,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "teleportation:frames",
+          "node_count": 1,
+          "duration_ticks": 240,
+          "range": 24
+        }
+      ]
+    },
+    {
+      "id": "teleportation_blink_guard",
+      "family": "teleportation",
+      "name": "Hunter Blink Guard",
+      "summary": "Blink Guard — Teleportation",
+      "detail": "Buy a brief defensive window with a finite ward.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "barrier",
+          "mode": "blink_guard",
+          "capacity": 4,
+          "duration_ticks": 80
+        }
+      ]
+    },
+    {
+      "id": "teleportation_linked_blink",
+      "family": "teleportation",
+      "name": "Hunter Linked Blink",
+      "summary": "Linked Blink — Teleportation",
+      "detail": "Travel to the next unused position in your prepared circuit. A blocked position stops the route.",
+      "color": "AQUA",
+      "cost": "LOW",
+      "cooldown_ticks": 80,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "teleportation:arrive",
+          "range": 24,
+          "selection": "next",
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "id": "teleportation_displaced_strike",
+      "family": "teleportation",
+      "name": "Hunter Displaced Strike",
+      "summary": "Displaced Strike — Teleportation",
+      "detail": "Arrive at the next prepared position, then strike the opponent you acquired before moving if they remain visible within eight blocks.",
+      "color": "AQUA",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 160,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "teleportation:arrive",
+          "range": 24,
+          "selection": "next",
+          "damage": 6
+        }
+      ]
+    },
+    {
+      "id": "teleportation_instant_circuit",
+      "family": "teleportation",
+      "name": "Hunter Instant Circuit",
+      "summary": "Instant Circuit — Teleportation",
+      "detail": "Prepare your current position and one forward arrival for separately chosen blinks. Each original position may be used once.",
+      "color": "AQUA",
+      "cost": "HIGH",
+      "cooldown_ticks": 320,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "teleportation:frames",
+          "node_count": 2,
+          "duration_ticks": 400,
+          "range": 24
+        }
+      ]
+    },
+    {
+      "id": "teleportation_perfect_arrival",
+      "family": "teleportation",
+      "name": "Hunter Perfect Arrival",
+      "summary": "Perfect Arrival — Teleportation",
+      "detail": "Prepare three supported positions in a finite circuit. A blocked position stops travel until you prepare a new circuit.",
+      "color": "AQUA",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "transcendence",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "teleportation:frames",
+          "node_count": 3,
+          "duration_ticks": 400,
+          "range": 24
+        }
+      ]
     }
   ]
 }

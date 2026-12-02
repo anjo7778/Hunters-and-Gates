@@ -5,20 +5,20 @@
     "transcendence": {
       "name": "Interlinked Thresholds",
       "mechanics": "Maintain a bounded graph of paired portals for actors and explicitly supported trajectories. Closing a node invalidates all dependent routes; portal traversal preserves source ownership and cannot duplicate projectiles.",
-      "status": "planned"
+      "status": "partial_self_only_graph_prototype_native_rendered_and_complete_transport_pending"
     },
     "additional_techniques": [
       {
         "name": "Linked Pair",
         "mastery": "intermediate",
         "role": "utility",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_native_and_rendered_acceptance_pending"
       },
       {
         "name": "Portal Shutter",
         "mastery": "intermediate",
         "role": "defense",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_native_and_rendered_acceptance_pending"
       },
       {
         "name": "Crossfire Gates",
@@ -36,7 +36,7 @@
         "name": "Portal Chain",
         "mastery": "advanced",
         "role": "movement",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_native_and_rendered_acceptance_pending"
       },
       {
         "name": "Returned Trajectory",
@@ -48,7 +48,7 @@
         "name": "Gate Network",
         "mastery": "master",
         "role": "control",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_native_and_rendered_acceptance_pending"
       },
       {
         "name": "Folded Bulwark",
@@ -60,7 +60,13 @@
         "name": "Interlinked Thresholds",
         "mastery": "transcendent",
         "role": "passive",
-        "status": "design_pending_implementation_and_gameplay_verification"
+        "status": "prototype_native_and_rendered_acceptance_pending"
+      },
+      {
+        "name": "Relink Thresholds",
+        "mastery": "transcendent",
+        "role": "utility",
+        "status": "prototype_native_and_rendered_acceptance_pending"
       }
     ],
     "weaknesses_and_limits": "Every endpoint needs loaded clearance and a valid dimension policy; closed pairs, seals and finite graph slots counter travel; no infinite portal recursion.",
@@ -72,7 +78,13 @@
     "registered_ids": [
       "portals_1",
       "portals_2",
-      "portals_authority"
+      "portals_authority",
+      "portals_linked_pair",
+      "portals_portal_shutter",
+      "portals_portal_chain",
+      "portals_gate_network",
+      "portals_interlinked_thresholds",
+      "portals_relink_thresholds"
     ],
     "authority_eligible": false,
     "fusion_paths": [],

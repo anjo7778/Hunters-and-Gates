@@ -6,7 +6,7 @@
       "id": "probability_1",
       "family": "probability",
       "name": "Hunter Fortune Ward",
-      "summary": "Fortune Ward \u2014 Probability",
+      "summary": "Fortune Ward — Probability",
       "detail": "Uses native hunter mana and cooldowns. automatic defense.",
       "color": "AQUA",
       "cost": "MEDIUM",
@@ -27,7 +27,7 @@
       "id": "probability_2",
       "family": "probability",
       "name": "Hunter Misfortune Field",
-      "summary": "Misfortune Field \u2014 Probability",
+      "summary": "Misfortune Field — Probability",
       "detail": "Uses native hunter mana and cooldowns. domain.",
       "color": "LIGHT_PURPLE",
       "cost": "MEDIUM",
@@ -74,6 +74,163 @@
         }
       ],
       "npc_mastery": "transcendent"
+    },
+    {
+      "id": "probability_risk_reading",
+      "family": "probability",
+      "name": "Hunter Risk Reading",
+      "summary": "Risk Reading — Probability",
+      "detail": "Observe nearby visible opponents before choosing a risk.",
+      "color": "GOLD",
+      "cost": "LOW",
+      "cooldown_ticks": 160,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "control",
+          "mode": "sense",
+          "range": 16,
+          "radius": 16,
+          "duration_ticks": 100
+        }
+      ]
+    },
+    {
+      "id": "probability_declared_outcome",
+      "family": "probability",
+      "name": "Hunter Declared Outcome",
+      "summary": "Declared Outcome — Probability",
+      "detail": "Declare one visible opponent. After a short warning, a single draw decides whether the strike lands. A failed draw cannot be retried by this declaration.",
+      "color": "GOLD",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "intermediate",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "probability:window",
+          "mode": "declared",
+          "node_count": 1,
+          "damage": 6,
+          "duration_ticks": 100,
+          "charge_ticks": 20,
+          "range": 20,
+          "chance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "probability_weighted_ward",
+      "family": "probability",
+      "name": "Hunter Weighted Ward",
+      "summary": "Weighted Ward — Probability",
+      "detail": "Choose a smaller reliable ward that absorbs a finite amount of incoming damage.",
+      "color": "GOLD",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 200,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "barrier",
+          "capacity": 5,
+          "duration_ticks": 100,
+          "mode": "weighted_ward"
+        }
+      ]
+    },
+    {
+      "id": "probability_unlucky_opening",
+      "family": "probability",
+      "name": "Hunter Unlucky Opening",
+      "summary": "Unlucky Opening — Probability",
+      "detail": "Exploit a visible opponent’s opening to briefly weaken its attacks.",
+      "color": "GOLD",
+      "cost": "MEDIUM",
+      "cooldown_ticks": 180,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "debuff",
+          "effect": "minecraft:weakness",
+          "amplifier": 1,
+          "duration_ticks": 80,
+          "range": 12
+        }
+      ]
+    },
+    {
+      "id": "probability_field_of_possibilities",
+      "family": "probability",
+      "name": "Hunter Field of Possibilities",
+      "summary": "Field of Possibilities — Probability",
+      "detail": "Declare up to three visible opponents. The field tries distinct alternatives, then closes them all after one winning draw. Even all three draws can fail.",
+      "color": "GOLD",
+      "cost": "HIGH",
+      "cooldown_ticks": 300,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "probability:window",
+          "mode": "possibilities",
+          "node_count": 3,
+          "damage": 8,
+          "duration_ticks": 160,
+          "charge_ticks": 20,
+          "range": 20,
+          "chance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "probability_causal_ledger",
+      "family": "probability",
+      "name": "Hunter Causal Ledger",
+      "summary": "Causal Ledger — Probability",
+      "detail": "Hold up to three declared opponents and choose when to resolve each risk. One winning draw forfeits every other alternative; failed opponents cannot be rerolled.",
+      "color": "GOLD",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "transcendence",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "probability:window",
+          "mode": "ledger",
+          "node_count": 3,
+          "damage": 0,
+          "duration_ticks": 240,
+          "charge_ticks": 20,
+          "range": 20,
+          "chance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "probability_resolve_outcome",
+      "family": "probability",
+      "name": "Hunter Resolve Outcome",
+      "summary": "Resolve Outcome — Probability",
+      "detail": "Resolve your charged Ledger’s declaration for the opponent you are aiming at. Each declaration rolls once, and a winning draw closes the whole window.",
+      "color": "GOLD",
+      "cost": "LOW",
+      "cooldown_ticks": 100,
+      "tier": "mastery",
+      "npc_mastery": "transcendent",
+      "operators": [
+        {
+          "type": "extension",
+          "handler": "probability:resolve",
+          "range": 20,
+          "damage": 8
+        }
+      ]
     }
   ]
 }

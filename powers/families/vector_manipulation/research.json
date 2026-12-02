@@ -1,12 +1,62 @@
 {
   "schema": 1,
   "family": "vector_manipulation",
-  "status": "pending",
+  "status": "in_progress",
   "gaps": [
-    "Mandatory family-specific mod search, licensed online comparison and missing-component audit remain pending.",
-    "Preserve existing approved resources; actual family-specific Minecraft visual acceptance remains pending."
+    "Incoming and outgoing direction arrows, bounded redirection planes and a visible transfer budget; no generic recolored sphere as the only cue.",
+    "Source research only: complete family content, exact-source visual acceptance, audio audition, NPC parity and crowded performance remain pending.",
+    "No new external model, texture, animation or sound is admitted by this record. Existing approved resources and historical exclusions are retained."
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "id": "academycraft_comparison",
+      "source_type": "minecraft_mod",
+      "source_url": "https://github.com/LambdaInnovation/AcademyCraft/tree/7b1401cd420bd6888a2b9d8db5cd8a69fe314bb9",
+      "author": "LambdaInnovation",
+      "source_version": "7b1401cd420bd6888a2b9d8db5cd8a69fe314bb9",
+      "source_files": [
+        "README.md",
+        "src/main/resources/assets/academy/shaders/vm_wave.glsl",
+        "src/main/resources/assets/academy/shaders/vm_wave_ui.frag",
+        "src/main/resources/assets/academy/shaders/vm_wave_ui.vert",
+        "src/main/resources/assets/academy/textures/abilities/teleporter/skills/location_teleport.png"
+      ],
+      "license": "GPL-3.0 with additional restrictions; asset scope unresolved",
+      "license_verified": false,
+      "license_evidence": [
+        "https://github.com/LambdaInnovation/AcademyCraft/tree/7b1401cd420bd6888a2b9d8db5cd8a69fe314bb9"
+      ],
+      "decision": "unresolved",
+      "asset_refs": [],
+      "reason": "Inspected pinned source inventory and README licensing restrictions. Relevant vector shaders and teleporter images are references only; preserve the historical exclusion and unresolved asset scope. No file imported.",
+      "comparison": {
+        "online_vs_mod": "Compare the inspected mod component inventory with the existing approved CC0 particles and the family-specific missing geometry below.",
+        "visible_improvement": "No actual Minecraft superiority or completed visual comparison is claimed.",
+        "technical_suitability": "Incoming and outgoing direction arrows, bounded redirection planes and a visible transfer budget; no generic recolored sphere as the only cue. Keep the current renderer/module interfaces and native animation owner."
+      },
+      "rendered_artifacts": []
+    },
+    {
+      "id": "vector_manipulation_runtime_geometry_plan",
+      "source_type": "original",
+      "source_url": null,
+      "author": "Hunters-and-Gates spatial lane",
+      "source_version": "family geometry plan; implementation and rendered acceptance pending",
+      "source_files": [],
+      "license": "project source",
+      "license_verified": false,
+      "license_evidence": [],
+      "decision": "original",
+      "asset_refs": [],
+      "reason": "Incoming and outgoing direction arrows, bounded redirection planes and a visible transfer budget; no generic recolored sphere as the only cue.",
+      "comparison": {
+        "online_vs_mod": "The researched component inventory does not supply cleared runtime-dependent topology and state. Reuse approved particle primitives only where they fit; author the missing shapes in the family renderer.",
+        "visible_improvement": "Planned readability benefit only; validate actual production frames before acceptance.",
+        "technical_suitability": "Bounded synchronized family nodes; no new world owner, resource pool, per-node ticking entity or donor gameplay dependency."
+      },
+      "rendered_artifacts": []
+    }
+  ],
   "existing_asset_refs": [
     "assets:kenney/dirt_01",
     "assets:kenney/flame_01",

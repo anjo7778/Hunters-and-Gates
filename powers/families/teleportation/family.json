@@ -17,5 +17,9 @@
     "restricted": false,
     "default_availability": "shared",
     "rarity": "rare"
-  }
+  },
+  "module_provider": "com.huntersandgates.families.teleportation.TeleportationModule",
+  "client_module_provider": "com.huntersandgates.families.teleportation.client.TeleportationClientModule",
+  "game_test_provider": "com.huntersandgates.families.teleportation.gametest.TeleportationNativeProbe",
+  "client_test_provider": "com.huntersandgates.families.teleportation.clienttest.TeleportationClientProbe"
 }

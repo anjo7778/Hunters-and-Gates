@@ -50,9 +50,10 @@ gates, public release and installed-pack activation remain unaccepted until
 their exact-source evidence passes. Isolated diagnostic fixture changes stay
 outside the canonical acceptance source.
 
-The separate endpoint-discovery fixture now uses the existing native
-asynchronous chunk admission interface, with one explicitly owned ticket at
-a time. Four actual native lifecycle cases pass (report SHA-256
-`97f2ef911817b0743ce80af63e0759036a2eceba71f71ad586c3ab837459ee5c`).
-Its cold-airport and absent-Society client acceptance remain pending. The
-plain-Java, GameTest and client test source boundaries remain distinct.
+A separate asynchronous endpoint-loader experiment remains preserved at
+`97ee7a3017f754ad08c48d17a9713dcb7b7c7c68`. Four focused native lifecycle
+cases passed in both profiles, but the cold-airport diagnostic and the combined
+coastal fixture still timed out during endpoint discovery. That experiment is
+removed from this candidate. The original bounded endpoint-loading path is
+restored; no cold-world or aircraft acceptance is inferred from its focused
+API tests. Failed and successful receipts remain source-specific.

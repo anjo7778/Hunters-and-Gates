@@ -413,3 +413,41 @@ acceptance remain necessary. Phase 3.16 founding handoff, actual awakening
 and guild-leadership event producers, broader story objectives and
 archival compaction also remain pending. Main, releases and managed pack
 are unchanged.
+
+## Graphical public history archive checkpoint
+
+The existing history command now supports `/hunterhistory open`, which opens
+a dedicated read-only graphical archive on compatible clients. The screen
+uses a responsive dark/cyan panel, category switching, previous/next pages,
+within-page scrolling, refresh, bounded loading state and provenance labels.
+It does not pause the world or create history. Future Hunter Tablet and
+smartphone integrations can call the same server-side open entry point;
+neither interface is modified by this checkpoint.
+
+The server projects only public records into a fixed eight-row response,
+sorted newest recorded cycle first. Private records are excluded from both
+rows and pagination counts. The display includes a country label, event-kind
+label, cycle, and recorded/observed/backstory/unverified provenance, not actor
+UUIDs, source identities, coordinates, causal IDs or raw save data. Category
+filters cover Hunters, Society, diplomacy, crises, earlier eras, and unverified
+reports. Pagination holds a public append-prefix ceiling, so new records do
+not shift pages until refresh. Labels reflect current country names, not an
+invented historical name. Missing geography uses a neutral unavailable label.
+The independent protocol validates enum values, row counts, bounds and labels;
+requests are authenticated, server-thread-only, read-only and rate-limited.
+Responses match the current screen's request UUID and stale replies are ignored.
+
+The locally executed Java 21 standalone archive paging smoke passed. The
+committed HistoryArchiveView.java and HistoryArchiveSmoke.java blob IDs match
+the tested local files (f3a19fa8e889b821d53ff433c8dd15339842e039 and
+d7cf7efc9a7ad8ab7058361d746e5397fc47bec6). The independent workflow now runs
+this smoke in addition to its existing chronology checks. Two new JUnit
+projection fixtures cover public-only paging and provenance; full addon
+compilation, native GameTests, packet roundtrip and rendered-client
+verification remain pending. The screen is source-level integration,
+not a tested live GUI.
+
+Long-term lossless retention remains unfinished. This UI pages the existing
+bounded 8,192-event archive, and warns of known incompleteness rather than
+pretending the archive contains every historical event. Paging is not
+compaction; no records are evicted to simulate unlimited capacity.

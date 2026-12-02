@@ -26,6 +26,10 @@ public final class MonsterChronicleSource {
         return id(incident, Kind.MONSTER_INCIDENT_OBSERVED);
     }
 
+    public static UUID recoveryEvidenceId(MonsterDisasters.Incident incident, boolean resolved) {
+        return id(incident, resolved ? Kind.MONSTER_RESOLUTION_OBSERVED : Kind.MONSTER_RECOVERY_OBSERVED);
+    }
+
     /** An original, native-tracked escape is distinct from a transferred or projected monster. */
     public static boolean trackedEscape(MonsterDisasters.Incident incident, UUID creature) {
         return incident.detected() && incident.members().stream().anyMatch(m -> m.id().equals(creature) &&

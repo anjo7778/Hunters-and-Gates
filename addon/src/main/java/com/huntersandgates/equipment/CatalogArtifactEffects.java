@@ -314,18 +314,24 @@ public final class CatalogArtifactEffects {
     }
     /** Swept-body, same-level movement; no collision bypass, loaded-chunk generation, or vehicle teleport. */
     public static Optional<Vec3> destination(ServerPlayer player,double distance){
-        if(player==null||!Double.isFinite(distance)||distance<1||distance>6||player.isPassenger()
-            ||player.getServer()==null||!player.getServer().isSameThread())return Optional.empty();
-        var direction=player.getLookAngle().multiply(1,0,1);
-        if(direction.lengthSqr()<.001)return Optional.empty();
+        return player==null?Optional.empty():sweptDestination(player,player.getLookAngle(),distance);
+    }
+    /** Exact shared swept-body check for an explicitly prepared horizontal direction. */
+    public static Optional<Vec3> sweptDestination(LivingEntity actor,Vec3 heading,double distance){
+        if(actor==null||heading==null||!Double.isFinite(distance)||distance<1||distance>6||actor.isPassenger()
+            ||!(actor.level() instanceof net.minecraft.server.level.ServerLevel level)
+            ||!level.getServer().isSameThread())return Optional.empty();
+        var direction=heading.multiply(1,0,1);
+        if(!Double.isFinite(direction.lengthSqr())||direction.lengthSqr()<.001)return Optional.empty();
         direction=direction.normalize();
         int steps=(int)Math.ceil(distance/.25);
         for(int i=1;i<=steps;i++){
-            var body=player.getBoundingBox().move(direction.scale(Math.min(distance,i*.25)));
-            if(!PowerCombat.isLoadedAndUnobstructed(player.serverLevel(),player,body.deflate(.01)))return Optional.empty();
+            var body=actor.getBoundingBox().move(direction.scale(Math.min(distance,i*.25)));
+            if(!PowerCombat.isLoadedAndUnobstructed(level,actor,body.deflate(.01)))return Optional.empty();
         }
-        Vec3 target=player.position().add(direction.scale(distance));
-        return PowerTargets.standable(player,target)?Optional.of(target):Optional.empty();
+        Vec3 target=actor.position().add(direction.scale(distance));
+        return level.getWorldBorder().isWithinBounds(BlockPos.containing(target))
+            &&PowerTargets.standable(actor,target)?Optional.of(target):Optional.empty();
     }
     private CatalogArtifactEffects(){}
 }

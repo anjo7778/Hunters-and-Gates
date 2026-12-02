@@ -1191,6 +1191,60 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcOriginalRegenerationRingUsesOriginalChargeEncoding(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Original ring owner",1000,"Fighter");
+            var kind=com.huntersandgates.equipment.ArtifactActivation.Kind.REGENERATION;
+            var original=new ItemStack(kind.item());original.set(DataComponents.CUSTOM_NAME,Component.literal("Family ring"));
+            var lot=f.sellToNpc(seller,buyer,original);
+            var hunter=f.materialize(buyer);hunter.setHealth(1);
+            helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter),"Original ring activates for an injured NPC");
+            var fx=hunter.getEffect(net.minecraft.world.effect.MobEffects.REGENERATION);
+            var saved=ItemStack.parseOptional(f.server.registryAccess(),lot.stack);
+            helper.assertTrue(fx!=null&&fx.getDuration()==com.huntersandgates.equipment.RegenerationRingItem.DURATION_TICKS
+                &&fx.getAmplifier()==com.huntersandgates.equipment.RegenerationRingItem.AMPLIFIER
+                &&kind.remaining(saved)==kind.charges()-1
+                &&saved.getHoverName().getString().equals("Family ring")
+                &&f.state.npcArtifactReadyAt(buyer.hunterId,kind.key())>f.server.overworld().getGameTime(),
+                "Original native duration, charge component, name and family cooldown remain intact");
+            helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter),"No redundant charge");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcEmergencyBlinkPaysOnlyForClearLoadedRetreat(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Retreat accessory owner",1000,"Fighter");
+            var d=com.huntersandgates.equipment.CatalogArtifactContent.find("dimensional_ring").orElseThrow();
+            var lot=f.sellToNpc(seller,buyer,new ItemStack(d.item()));
+            var hunter=f.materialize(buyer);hunter.setNoAi(false);
+            var foe=EntityType.HUSK.create(helper.getLevel());
+            helper.assertTrue(foe!=null,"Actual hostile entity");
+            try{
+                for(int z=0;z<=7;z++)helper.setBlock(new BlockPos(2,1,z),net.minecraft.world.level.block.Blocks.STONE);
+                var p=helper.absolutePos(new BlockPos(2,2,5));
+                hunter.setPos(p.getX()+.5,p.getY(),p.getZ()+.5);
+                hunter.setOnGround(true);hunter.setHealth(1);hunter.fallDistance=0;
+                foe.setNoAi(true);foe.setNoGravity(true);foe.setPos(hunter.getX(),hunter.getY(),hunter.getZ()+2);
+                helper.assertTrue(helper.getLevel().addFreshEntity(foe),"Loaded nearby native hostile");
+                hunter.setTarget(foe);
+                var before=hunter.position();var original=lot.stack.copy();
+                helper.setBlock(new BlockPos(2,2,3),net.minecraft.world.level.block.Blocks.STONE);
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&before.equals(hunter.position())&&original.equals(lot.stack),"Blocked path cannot spend or teleport");
+                helper.setBlock(new BlockPos(2,2,3),net.minecraft.world.level.block.Blocks.AIR);
+                helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&Math.abs(hunter.position().distanceTo(before)-4)<.01
+                    &&hunter.distanceToSqr(foe)>before.distanceToSqr(foe.position())
+                    &&d.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==d.charges()-1,
+                    "Clear supported loaded retreat uses exact native four-block displacement and one charge");
+            }finally{foe.discard();}
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

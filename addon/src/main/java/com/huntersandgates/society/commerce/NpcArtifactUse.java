@@ -1,6 +1,12 @@
 package com.huntersandgates.society.commerce;
 
+import com.huntersandgates.equipment.ArtifactActivation;
 import com.huntersandgates.equipment.CatalogArtifactContent;
+import com.huntersandgates.equipment.GuardianPendantItem;
+import com.huntersandgates.equipment.RegenerationRingItem;
+import com.huntersandgates.equipment.PhantomCloakItem;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.phys.Vec3;
 import com.huntersandgates.equipment.CatalogArtifactEffects;
 import com.huntersandgates.platform.PowerOperations;
 import com.huntersandgates.society.SocietyServices;
@@ -21,19 +27,42 @@ import static com.huntersandgates.society.commerce.CommerceState.*;
 
 /** NPC accessory decisions use real stored paid reserves; no player Curios inventory or invented mana. */
 public final class NpcArtifactUse {
-    private record Choice(Lot lot,CatalogArtifactContent.Definition definition,ItemStack stack,LivingEntity recipient,
-                          java.util.List<LivingEntity> summons,double score){}
+    /** Existing registered item spec is the sole authority for debit and deadline. */
+    private record NpcDefinition(ArtifactActivation.Spec spec,CatalogArtifactEffects.Effect effect){
+        String key(){return spec.key();}
+        int cooldown(){return spec.cooldown();}
+        int remaining(ItemStack stack){return spec.remaining(stack);}
+        ItemStack spent(ItemStack stack){return spec.spent(stack);}
+    }
+    private record Choice(Lot lot,NpcDefinition definition,ItemStack stack,LivingEntity recipient,
+                          java.util.List<LivingEntity> summons,Vec3 destination,double score){}
     private static boolean stored(Lot lot,Owner owner){
         return lot.owner.equals(owner)&&lot.status==LotStatus.STORED&&!lot.equipped
             &&lot.armorSlot.isEmpty()&&lot.armorViewEntity==null&&lot.bidder==null&&!lot.stack.isEmpty();
     }
     private static ItemStack decode(MinecraftServer server,Lot lot){return ItemStack.parseOptional(server.registryAccess(),lot.stack);}
-    private static CatalogArtifactContent.Definition supported(ItemStack stack){
-        if(OwnedArmor.hasViewToken(stack))return null;
+    private static NpcDefinition supported(ItemStack stack){
+        if(stack==null||stack.isEmpty()||OwnedArmor.hasViewToken(stack))return null;
         var definition=CatalogArtifactContent.find(stack).orElse(null);
-        return definition!=null&&NPC_ARTIFACT_FAMILIES.contains(definition.key())&&definition.remaining(stack)>0?definition:null;
+        if(definition!=null)
+            return NPC_ARTIFACT_FAMILIES.contains(definition.key())&&definition.remaining(stack)>0
+                ?new NpcDefinition(definition,definition.effect()):null;
+        for(var kind:java.util.List.of(ArtifactActivation.Kind.GUARDIAN,ArtifactActivation.Kind.REGENERATION,ArtifactActivation.Kind.PHANTOM)){
+            if(!stack.is(kind.item())||kind.remaining(stack)<=0)continue;
+            var effect=switch(kind){
+                case GUARDIAN -> new CatalogArtifactEffects.Effect(CatalogArtifactEffects.Mode.SELF_STATUS,
+                    MobEffects.ABSORPTION,GuardianPendantItem.DURATION_TICKS,0,0);
+                case REGENERATION -> new CatalogArtifactEffects.Effect(CatalogArtifactEffects.Mode.SELF_STATUS,
+                    MobEffects.REGENERATION,RegenerationRingItem.DURATION_TICKS,RegenerationRingItem.AMPLIFIER,0);
+                case PHANTOM -> new CatalogArtifactEffects.Effect(CatalogArtifactEffects.Mode.SELF_STATUS,
+                    MobEffects.INVISIBILITY,PhantomCloakItem.DURATION_TICKS,0,0);
+                default -> throw new IllegalStateException("Unreviewed legacy artifact");
+            };
+            return new NpcDefinition(kind,effect);
+        }
+        return null;
     }
-    private static double reserveValue(CatalogArtifactContent.Definition d,ItemStack stack){
+    private static double reserveValue(NpcDefinition d,ItemStack stack){
         var effect=d.effect();
         double perCharge=effect.ticks()>0?effect.ticks()*(effect.amplifier()+1D):effect.amount();
         return d.remaining(stack)*perCharge;
@@ -72,7 +101,7 @@ public final class NpcArtifactUse {
         // Stock universal survival effects or role-appropriate support/combat
         // artifacts, rather than treating every catalog accessory as useful.
         boolean useful=switch(e.mode()){
-            case HEAL,CLEANSE,THAW,FIRE_REDUCE,AIR_RESTORE,SOUL_WARD -> true;
+            case HEAL,CLEANSE,THAW,FIRE_REDUCE,AIR_RESTORE,SOUL_WARD,BLINK -> true;
             case SUMMON_RALLY -> !com.huntersandgates.platform.PowerRuntime.liveOwnedSummons(actor).isEmpty();
             case ALLY_HEAL,ALLY_CLEANSE,ALLY_STATUS -> role.contains("heal")||role.contains("support");
             case TARGET_STATUS,TARGET_FREEZE,TARGET_IGNITE,KNOCKBACK,DISPEL -> !role.contains("heal");
@@ -98,7 +127,9 @@ public final class NpcArtifactUse {
             ||e.mode()==CatalogArtifactEffects.Mode.TARGET_FREEZE||e.mode()==CatalogArtifactEffects.Mode.TARGET_IGNITE
             ||e.mode()==CatalogArtifactEffects.Mode.KNOCKBACK||e.mode()==CatalogArtifactEffects.Mode.DISPEL;
     }
-    private static double urgency(HunterEntity actor,CatalogArtifactEffects.Effect e,LivingEntity target,java.util.List<LivingEntity> summons){
+    private static double urgency(HunterEntity actor,CatalogArtifactEffects.Effect e,LivingEntity target,java.util.List<LivingEntity> summons,Vec3 destination){
+        if(e.mode()==CatalogArtifactEffects.Mode.BLINK)
+            return NpcArtifactMobility.stillValid(actor,e,target,destination)?74:0;
         if(NpcArtifactSpecial.supports(e))return NpcArtifactSpecial.urgency(actor,e,target,summons);
         if(NpcArtifactSupport.supports(e))return NpcArtifactSupport.urgency(actor,e,target);
         if(combatMode(e))return NpcArtifactCombat.urgency(actor,e,target);
@@ -161,15 +192,17 @@ public final class NpcArtifactUse {
                     if(summons==null)summons=NpcArtifactSpecial.woundedSummons(hunter);
                 }else if(safeIdle)continue;
                 var recipients=effect.mode()==CatalogArtifactEffects.Mode.SUMMON_RALLY?summons:java.util.List.<LivingEntity>of();
-                double score=urgency(hunter,effect,recipient,recipients);
+                Vec3 destination=effect.mode()==CatalogArtifactEffects.Mode.BLINK
+                    ?NpcArtifactMobility.prepare(hunter,effect,recipient).orElse(null):null;
+                double score=urgency(hunter,effect,recipient,recipients,destination);
                 if(score<=0)continue;
                 if(choice==null||score>choice.score||score==choice.score&&lot.id.compareTo(choice.lot.id)<0)
-                    choice=new Choice(lot,definition,stack,recipient,recipients,score);
+                    choice=new Choice(lot,definition,stack,recipient,recipients,destination,score);
             }
             if(choice==null||!eligible(hunter))return false;
             var lot=choice.lot;var d=choice.definition;var expected=choice.stack;var recipient=choice.recipient;
             if(!stored(lot,owner)||!ItemStack.matches(expected,decode(server,lot))
-                    ||urgency(hunter,d.effect(),recipient,choice.summons)<=0||d.cooldown()<1||d.cooldown()>3600
+                    ||urgency(hunter,d.effect(),recipient,choice.summons,choice.destination)<=0||d.cooldown()<1||d.cooldown()>3600
                     ||now>Long.MAX_VALUE-d.cooldown())return false;
             var key=new ArtifactDeadline(profile.hunterId,d.key());
             if(state.npcArtifactDeadlines.getOrDefault(key,0L)>now)return false;
@@ -188,8 +221,9 @@ public final class NpcArtifactUse {
             // Debit the exact original and reserve the shared family deadline
             // before a native effect can invoke other callbacks.
             var effect=d.effect();
-            boolean applied=eligible(hunter)&&urgency(hunter,effect,recipient,choice.summons)>0
-                &&(NpcArtifactSpecial.supports(effect)?NpcArtifactSpecial.apply(hunter,effect,recipient,choice.summons)
+            boolean applied=eligible(hunter)&&urgency(hunter,effect,recipient,choice.summons,choice.destination)>0
+                &&(effect.mode()==CatalogArtifactEffects.Mode.BLINK?NpcArtifactMobility.apply(hunter,effect,recipient,choice.destination)
+                    :NpcArtifactSpecial.supports(effect)?NpcArtifactSpecial.apply(hunter,effect,recipient,choice.summons)
                     :NpcArtifactSupport.supports(effect)?NpcArtifactSupport.apply(hunter,effect,recipient)
                     :combatMode(effect)?NpcArtifactCombat.apply(hunter,effect,recipient):CatalogArtifactEffects.applyRecovery(hunter,effect));
             if(!applied){

@@ -70,9 +70,15 @@ final class NpcArtifactCombat {
             else if(status.equals(MobEffects.WATER_BREATHING)&&hunter.isUnderWater()
                     &&hunter.getMaxAirSupply()>0&&hunter.getAirSupply()<=hunter.getMaxAirSupply()/2)score=92;
             else if(status.equals(MobEffects.SLOW_FALLING)&&hunter.fallDistance>=3F&&hunter.getDeltaMovement().y<-.25D)score=88;
+            else if(status.equals(MobEffects.REGENERATION)&&hunter.getHealth()<=hunter.getMaxHealth()*.6
+                    &&hunter.getMaxHealth()-hunter.getHealth()>=4)score=59;
             else if(foe!=null&&validTarget(hunter,foe)){
                 double distance=foe.distanceToSqr(hunter);
-                if(status.equals(MobEffects.DAMAGE_RESISTANCE)&&hunter.getHealth()<=hunter.getMaxHealth()*.7)score=57;
+                if(status.equals(MobEffects.ABSORPTION)&&hunter.getAbsorptionAmount()<=0F
+                        &&hunter.getHealth()<=hunter.getMaxHealth()*.6&&distance<=25)score=61;
+                else if(status.equals(MobEffects.INVISIBILITY)&&!hunter.isInvisible()
+                        &&hunter.getHealth()<=hunter.getMaxHealth()*.3&&distance<=25)score=55;
+                else if(status.equals(MobEffects.DAMAGE_RESISTANCE)&&hunter.getHealth()<=hunter.getMaxHealth()*.7)score=57;
                 else if(status.equals(MobEffects.DAMAGE_BOOST)&&distance<=16&&melee(hunter))score=25;
                 else if(status.equals(MobEffects.MOVEMENT_SPEED)&&distance>=16&&melee(hunter)&&hunter.onGround())score=22;
             }

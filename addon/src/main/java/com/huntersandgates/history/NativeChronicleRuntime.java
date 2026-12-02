@@ -154,8 +154,8 @@ public final class NativeChronicleRuntime {
         var history = archive.chronicle();
         if (history.pendingCount() == 0) return;
         var result = history.drain(TICK_BUDGET);
-        if (result.examined() > 0 && !result.archiveFull()) data.setDirty();
-        else if (result.recorded() > 0) data.setDirty();
+        if (result.examined() > 1 || result.recorded() > 0 ||
+                (result.examined() == 1 && !result.archiveFull())) data.setDirty();
     }
 
     /** Actor names and internal IDs are not exposed by the initial public command. */

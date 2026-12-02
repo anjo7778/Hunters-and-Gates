@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "95608e4e051a0b251967a9d56674664ce5ab69dde0efc082566846e6928150e4",
+      "sha256": "d46e0a7bb43fc5edae5c9f888f286e1dd5744295c5aec282b2098218ada91e4e",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -1899,6 +1899,18 @@
       "sha256": "be7605995cd9d0aa85ebf0952dad43e50aa0122f0ff5a57a848026dd4dcb54a2",
       "provenance": "First-party native model referencing built-in Minecraft material texture",
       "purpose": "Temporary prepared manufacturing component icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_sword_blade.json",
+      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
+      "provenance": "First-party native model referencing built-in Minecraft material texture",
+      "purpose": "Temporary Argentite shaped blade manufacturing component icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_dagger_blade.json",
+      "sha256": "6f0551e5e78ca90cdfcd66ee7f2ac439fd7abeb499fdbfb14f383157f4a03bfb",
+      "provenance": "First-party native model referencing built-in Minecraft material texture",
+      "purpose": "Temporary Argentite shaped blade manufacturing component icon"
     }
   ]
 }

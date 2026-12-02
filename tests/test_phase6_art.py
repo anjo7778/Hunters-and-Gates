@@ -27,6 +27,23 @@ class Phase6ArtTests(unittest.TestCase):
         for item in manifest["generated_definitions"]:
             self.assertEqual(hashlib.sha256((ROOT/item["path"]).read_bytes()).hexdigest(),item["sha256"])
 
+    def test_new_blade_components_have_exact_first_party_resource_records(self):
+        manifest=json.loads((ROOT/"asset-library/phase6-art.json").read_text())
+        definitions={item["path"]:item for item in manifest["generated_definitions"]}
+        prefix="addon/src/main/resources/assets/huntersgates/"
+        translations=json.loads((ROOT/(prefix+"lang/en_us.json")).read_text())
+        for kind,texture in (("sword","iron_ingot"),("dagger","flint")):
+            item="argentite_"+kind+"_blade"
+            path=prefix+"models/item/"+item+".json"
+            raw=(ROOT/path).read_bytes()
+            self.assertEqual(definitions[path]["sha256"],hashlib.sha256(raw).hexdigest())
+            self.assertEqual(json.loads(raw),{
+                "parent":"minecraft:item/generated",
+                "textures":{"layer0":"minecraft:item/"+texture}})
+            self.assertEqual(translations["item.huntersgates."+item],"Argentite "+kind.title()+" Blade")
+        self.assertEqual(definitions[prefix+"lang/en_us.json"]["sha256"],
+                         hashlib.sha256((ROOT/(prefix+"lang/en_us.json")).read_bytes()).hexdigest())
+
     def test_baked_weapon_geometry_reproduces_source_face_records(self):
         catalog=json.loads((ROOT/"asset-library/phase6-weapon-faces.json").read_text())
         self.assertEqual({e["id"]:e["face_count"] for e in catalog["entries"]},

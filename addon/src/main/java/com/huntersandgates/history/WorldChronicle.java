@@ -47,7 +47,11 @@ public final class WorldChronicle {
         RELATION_NEUTRAL, CONFLICT_STARTED, CONFLICT_ENDED,
         INVESTIGATION_OPENED, RESPONSE_STARTED, RECOVERY_STARTED,
         COMPETITION_COMPLETED, HUNTER_RAID_CLEAR, HUNTER_RESCUE, HUNTER_DISCOVERY,
-        PROFESSIONAL_SUCCESSION, DIPLOMACY_COOPERATIVE, DIPLOMACY_CLOSED, DIPLOMACY_NEUTRAL
+        PROFESSIONAL_SUCCESSION, DIPLOMACY_COOPERATIVE, DIPLOMACY_CLOSED, DIPLOMACY_NEUTRAL,
+        MONSTER_INCIDENT_OBSERVED, MONSTER_RESPONDERS_RECORDED,
+        MONSTER_INFESTATION_OBSERVED, MONSTER_EVACUATION_OBSERVED, MONSTER_DISASTER_OBSERVED,
+        MONSTER_CONTAINMENT_OBSERVED, MONSTER_RECLAMATION_OBSERVED,
+        MONSTER_RECOVERY_OBSERVED, MONSTER_RESOLUTION_OBSERVED
     }
     public enum Result { ADDED, DUPLICATE, CONFLICT, MISSING_CAUSE, FULL }
     public enum Offer { QUEUED, ALREADY_QUEUED, ALREADY_RECORDED, CONFLICT, FULL }
@@ -214,6 +218,12 @@ public final class WorldChronicle {
     public long seed() { return seed; }
     public long countryRevisionFloor() { return countryRevisionFloor; }
     public boolean containsRegion(UUID region) { return regionSet.contains(region); }
+
+    /** Server-only source reconciliation; a repeated observation keeps its first retained date. */
+    public java.util.Optional<Event> retainedEvent(UUID id) {
+        Event event = byId.get(id);
+        return java.util.Optional.ofNullable(event == null ? pending.get(id) : event);
+    }
 
     public int pendingCount() { return pending.size(); }
     public int archivedCount() { return insertionOrder.size(); }

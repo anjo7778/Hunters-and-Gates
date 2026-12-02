@@ -485,6 +485,33 @@ The active pack remains 0.5.0-alpha.5.
   count after native migrations, or deterministic native guild IDs/classes.
   Massive remains unsupported; actual accepted presets require runtime checks.
 
+## Twenty-third slice: earned national-level recognition and graduate career placement (3.16.1 / 3.16.5 / 3.16.7–8)
+
+- Native civic review may grant at most one new national service distinction
+  per country per scheduled 14-day review. Provisional eligibility requires
+  S–X registration, 28 days of service, 40 disclosed successful raids, eight
+  disclosed rescues, native public reputation, active residence, no applicable
+  warrant and an available majority of the actual council excluding the recipient.
+  This is a civic title, not native canonical nationalLevel, a vessel role,
+  additional power, a gate license or a System award. No canonical roles or
+  legacy native national flags are rewritten.
+- Persist frozen evidence and council voters in civic schema 3; exact prior
+  schemas 1 and 2 migrate with no fabricated awards. Validate saved recipient,
+  counters, voters and per-review uniqueness. Public Hunters, Association
+  and standings expose only the disclosed title/evidence; no individual
+  voter identity or hidden power is sent by the new rows.
+- Java 21 standalone smoke passed 10,260 eligibility/cadence cases and stable
+  priority/invalid award checks. Authored JUnit tests for the actual civic
+  owner, save migration, replay and concealment. Native cycle and rendered
+  integration remain unverified.
+- Advanced academy graduates can pursue a compatible independent instructor
+  placement when local staffing is scarce, or a suitable Association or
+  professional career based on native preferences. Existing commitments,
+  native staff and affiliation overrides prevent forced career changes.
+  Graduates cannot enroll again in the completed program or be charged for
+  another completed-program lesson. Specialty-specific exams and physical
+  campus/business placement still need development and verification.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

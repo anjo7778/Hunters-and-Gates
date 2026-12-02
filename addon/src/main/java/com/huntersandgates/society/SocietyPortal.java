@@ -358,7 +358,10 @@ public final class SocietyPortal {
                             details.add("Owner view · partner: " + (partner == null ? "Recorded in family history" : safe(partner.name, 160)));
                         }
                     }
-                    result.add(row(profile.hunterId.toString(), "[" + rank + "] " + safe(profile.name, 160), details, actions));
+                    var national = state.civic().nationalAward(profile.hunterId);
+                    String distinction = national != null && registration != null && !registration.concealed()
+                            ? " • NATIONAL" : "";
+                    result.add(row(profile.hunterId.toString(), "[" + rank + distinction + "] " + safe(profile.name, 160), details, actions));
                 }
             }
             case ACADEMY -> {
@@ -395,6 +398,14 @@ public final class SocietyPortal {
                         List.of(display(warrant.offense()) + " · " + countryName(viewer, warrant.country()), "Valid through society day " + warrant.until()),
                         edit ? List.of(action("case_resolve", "Resolve case", "Record that this case has been resolved."),
                                 action("case_dismiss", "Dismiss case", "Exonerate the subject and close the case.")) : List.of()));
+                for (var award : state.civic().nationalAwards()) {
+                    var person = state.civic().registration(award.hunter());
+                    if (person == null || person.concealed()) continue;
+                    result.add(row("national-"+award.hunter(),"National-level recognition · "+safe(person.name(),120),
+                            List.of(countryName(viewer,award.country())+" · awarded on day "+award.cycle(),
+                                    award.clears()+" recorded clears · "+award.rescues()+" verified rescues",
+                                    "Civic distinction, separate from the registered Hunter rank."),List.of()));
+                }
                 for (var council : civic.councils()) result.add(row("council-" + council.country(), countryName(viewer, council.country()) + " elite council",
                         List.of(String.join(", ", council.members()), "Elected on society day " + council.electedCycle()), List.of()));
                 for (var decision : CivicService.councilDecisions(state.civic())) result.add(row("decision-" + decision.country(),

@@ -103,6 +103,17 @@ public final class CivicService {
                     if (person.status == HunterLifeStatus.ACTIVE && person.isOperationallyIdle() && person.injuryDaysRemaining <= 0) present.add(candidate);
                 }
                 state.deliberate(country.id(),present,workers,workCycle);
+                if (services != null && services.civic() == state && workCycle >= NationalRecognitionRules.MIN_SERVICE_DAYS
+                        && workCycle % NationalRecognitionRules.REVIEW_PERIOD == 0) {
+                    Set<UUID> eligible = new LinkedHashSet<>();
+                    for (UUID id : candidates) {
+                        var person = nativeData.getHunterProfile(id);
+                        if (person != null && person.status == HunterLifeStatus.ACTIVE && !person.canonical
+                                && !person.nationalLevel && !person.retirementRequested && person.publicReputation >= 50)
+                            eligible.add(id);
+                    }
+                    state.recognizeNationalService(countries,country.id(),eligible,present,workCycle);
+                }
             }
             if (services != null && services.civic() == state && services.autonomousSummits()
                     && workCycle > 0 && workCycle % RecognitionSummitRules.PERIOD == 0

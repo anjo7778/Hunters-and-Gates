@@ -294,6 +294,7 @@ public final class LifeState {
         if (pupil == null || teacher == null || !pupil.active || !teacher.active || student.equals(instructor)
                 || teacher.career != Career.INSTRUCTOR || pupil.specialty != teacher.specialty
                 || pupil.country < 0 || pupil.country != teacher.country || pupil.mentor != null
+                || AcademyQualifications.next(pupil.credential) == null
                 || pupilCounts.getOrDefault(instructor, 0) >= MAX_PUPILS) return false;
         pupil.mentor = instructor;
         pupilCounts.merge(instructor, 1, Integer::sum);
@@ -311,7 +312,8 @@ public final class LifeState {
         Person p = people.get(student), t = people.get(teacher);
         return p != null && t != null && p.active && t.active && teacher.equals(p.mentor)
                 && t.career == Career.INSTRUCTOR && p.country >= 0 && p.country == t.country
-                && p.specialty == t.specialty && cycle > p.lessonCycle && cycle > p.nativeTrainingCycle;
+                && p.specialty == t.specialty && AcademyQualifications.next(p.credential) != null
+                && cycle > p.lessonCycle && cycle > p.nativeTrainingCycle;
     }
     /** Call only after one native training transaction has actually completed. */
     public boolean completeLesson(UUID student, UUID teacher, long cycle, long nativeTrainingCount) {

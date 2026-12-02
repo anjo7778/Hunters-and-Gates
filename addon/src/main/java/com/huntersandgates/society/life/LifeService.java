@@ -97,6 +97,7 @@ public final class LifeService {
         int country = residence(server, profile.hunterId);
         if (person.lastCycle() < cycle && active && rawIdle(profile)) {
             state.working(profile.hunterId, cycle);
+            placeAdvancedGraduate(server,data,state,profile,person,country,cycle);
             // A proven experienced Hunter can choose instruction after actual native training and raids.
             if (state.autonomousCareers() && !person.canonical() && person.career() == Career.HUNTER
                     && profile.trainingSessions >= 80 && profile.wins >= 10 && profile.discipline >= 70
@@ -124,6 +125,8 @@ public final class LifeService {
                 active, dead, country, routine(profile, person));
         if (!active) return;
         state.registerInstructor(profile.hunterId);
+        if (person.mentor() != null && AcademyQualifications.next(person.credential()) == null)
+            state.releaseMentor(profile.hunterId,cycle);
         if (person.mentor() != null) {
             SocietyHunterProfile teacher = data.getHunterProfile(person.mentor());
             Person biography = state.person(person.mentor());
@@ -150,6 +153,29 @@ public final class LifeService {
                 if (state.succession(previous, profile.hunterId, cycle)) break;
             }
         }
+    }
+
+    /** Career placement uses an earned credential and actual vacancies, never force-moves a guild member. */
+    private static void placeAdvancedGraduate(MinecraftServer server,HunterSocietySavedData data,LifeState state,
+                                              SocietyHunterProfile profile,Person person,int country,long cycle) {
+        var credential=person.credential();
+        if (!state.autonomousCareers() || credential==null || credential.tier()!=AcademyQualifications.Tier.ADVANCED
+                || cycle<=credential.cycle() || country<0 || person.canonical() || person.career()!=Career.HUNTER
+                || profile.slrGuildId!=null || profile.operatorAffiliationOverride || profile.careerAffiliationOverride
+                || profile.hasIndependentWorldActivity() || profile.hasActivePublicContractReservation(server.overworld().getGameTime())
+                || profile.staffRole!=null&&!profile.staffRole.isBlank() || profile.reliability<70 || profile.bravery>=60) return;
+        Career choice=null;
+        if (profile.discipline>=75 && profile.level>=15) {
+            long instructors=state.candidateMentors(country,person.specialty()).stream()
+                    .map(data::getHunterProfile).filter(java.util.Objects::nonNull)
+                    .filter(teacher->alive(teacher)&&residence(server,teacher.hunterId)==country).count();
+            if(instructors<2)choice=Career.INSTRUCTOR;
+        }
+        if(choice==null && profile.morality>=80 && profile.careerSatisfaction<65)choice=Career.ASSOCIATION;
+        if(choice==null && profile.discipline>=75 && profile.bravery<40 && profile.careerSatisfaction<60)
+            choice=preferredCareer(profile,Math.floorMod(profile.hunterId.hashCode(),10_000));
+        if(choice!=null && state.changeCareer(profile.hunterId,choice,cycle))
+            profile.addCareerEvent("Accepted a compatible professional placement after advanced academy graduation.");
     }
 
     private static void supportPartner(HunterSocietySavedData data, LifeState state, SocietyHunterProfile donor, long cycle) {

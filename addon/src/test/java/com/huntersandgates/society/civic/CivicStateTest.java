@@ -133,7 +133,7 @@ final class CivicStateTest {
         assertEquals(retained,state.nextPending());assertNotNull(state.registration(player));
     }
     @Test void allLogicalRecordCapsFitTheCodecIncludingWorstCaseJsonEscaping() {
-        assertEquals(42_121_664L,maximumValidJsonBytes());
+        assertEquals(50_510_528L,maximumValidJsonBytes());
         assertTrue(maximumValidJsonBytes()<MAX_BYTES,"All full records and retained tombstones fit together without a huge-world allocation");
         String name="\u2028".repeat(79)+"漢",detail="\u2029".repeat(159)+"漢";long max=Long.MAX_VALUE;
         List<UUID> ids=java.util.stream.IntStream.range(0,16).mapToObj(i->new UUID(82,i)).toList();
@@ -170,7 +170,7 @@ final class CivicStateTest {
             var raw = JsonParser.parseString(json).getAsJsonObject(); raw.add("revision",JsonParser.parseString(number));
             assertThrows(IllegalArgumentException.class,() -> CivicState.fromJson(raw.toString()));
         }
-        var future = JsonParser.parseString(json).getAsJsonObject(); future.addProperty("schema",3);
+        var future = JsonParser.parseString(json).getAsJsonObject(); future.addProperty("schema",4);
         assertThrows(IllegalArgumentException.class,() -> CivicState.fromJson(future.toString()));
         var missing = JsonParser.parseString(json).getAsJsonObject(); missing.remove("underground");
         assertThrows(IllegalArgumentException.class,() -> CivicState.fromJson(missing.toString()));
@@ -243,6 +243,36 @@ final class CivicStateTest {
         state=CivicState.fromJson(state.toJson());assertFalse(state.deliberate(0,Set.of(elder,secondElder),Set.of(OFFICER),2));
         assertEquals(1,state.news().stream().filter(n->n.topic()==Topic.COUNCIL).count());
     }
+    @Test void nationalServiceAwardRequiresDisclosedOutcomesAndAvailableCouncilQuorum() {
+        var state=new CivicState();var countries=new CountryState(316,new CountryConfig(2,4096,1));
+        var city=countries.country(0).cities().getFirst();
+        UUID hunter=new UUID(800,1),first=new UUID(800,2),second=new UUID(800,3);
+        for(UUID id:List.of(hunter,first,second)){
+            state.observe(id,false,"Hunter "+id.getLeastSignificantBits(),0,"S",LicenseStatus.ACTIVE,0);
+            countries.enroll(id,false,"Test",city.x(),city.z(),true,null,0);
+        }
+        state.electCouncil(0,List.of(first,second),1);
+        for(int i=0;i<40;i++)assertTrue(state.achievement(new UUID(801,i),hunter,0,Topic.RAID_SUCCESS,2,true));
+        for(int i=0;i<8;i++)assertTrue(state.achievement(new UUID(802,i),hunter,0,Topic.RESCUE,3,true));
+        assertFalse(state.recognizeNationalService(countries,0,Set.of(hunter),Set.of(first,second),14));
+        assertFalse(state.recognizeNationalService(countries,0,Set.of(hunter),Set.of(first),28));
+        state.conceal(hunter,true);
+        assertFalse(state.recognizeNationalService(countries,0,Set.of(hunter),Set.of(first,second),28));
+        state.conceal(hunter,false);
+        assertTrue(state.recognizeNationalService(countries,0,Set.of(hunter),Set.of(first,second),28));
+        assertEquals("S",state.registration(hunter).rank());
+        assertEquals("National-level recognized Hunter",state.title(state.registration(hunter)));
+        var restored=CivicState.fromJson(state.toJson());
+        assertEquals(state.nationalAward(hunter),restored.nationalAward(hunter));
+        assertFalse(restored.recognizeNationalService(countries,0,Set.of(hunter),Set.of(first,second),42));
+        restored.conceal(hunter,true);
+        assertNotEquals("National-level recognized Hunter",restored.title(restored.registration(hunter)));
+        assertFalse(restored.publicProfiles(0,128).stream().anyMatch(p->p.id().equals(hunter)));
+        var corrupted=JsonParser.parseString(state.toJson()).getAsJsonObject();
+        corrupted.getAsJsonArray("nationalAwards").get(0).getAsJsonObject().addProperty("clears",41);
+        assertThrows(IllegalArgumentException.class,()->CivicState.fromJson(corrupted.toString()));
+    }
+
     @Test void bilateralRecognitionNeedsReciprocalAidQuorumsAndNeverOverwritesExplicitDecisions() {
         var state = new CivicState();
         var countries = new CountryState(316, new CountryConfig(2,4096,1));

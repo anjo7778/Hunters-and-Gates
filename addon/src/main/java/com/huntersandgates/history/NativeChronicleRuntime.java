@@ -17,6 +17,7 @@ import net.minecraft.server.level.ServerPlayer;
 /** Configured native-save history only. No second clock, world generator or reward owner. */
 public final class NativeChronicleRuntime {
     public static final int TICK_BUDGET = 8;
+    private static final java.util.Map<WorldChronicle, Integer> DIPLOMATIC_CURSORS = new java.util.WeakHashMap<>();
 
     private NativeChronicleRuntime() {}
 
@@ -54,7 +55,7 @@ public final class NativeChronicleRuntime {
         long seed = countryState.seed();
         var regions = IntStream.range(0, countryState.config().countryCount())
                 .mapToObj(id -> CivicChronicleSource.countryRegion(seed, id)).toList();
-        var history = WorldChronicle.existingWorld(seed, cycle, Objects.requireNonNull(confirmedEra), regions);
+        var history = WorldChronicle.existingWorld(seed, cycle, Objects.requireNonNull(confirmedEra), regions, countryState.revision());
         owner.hg$setChronicleSnapshot(ChronicleStorage.Snapshot.configured(history));
         data.setDirty();
         // Bind immediately if services already exist; the normal accessor also binds after load.
@@ -187,10 +188,22 @@ public final class NativeChronicleRuntime {
         var archive = carrier(data).hg$getChronicleSnapshot();
         if (archive.status() != ChronicleStorage.Status.CONFIGURED) return;
         var history = archive.chronicle();
+        importDiplomacy(server, data, history);
         if (history.pendingCount() == 0) return;
         var result = history.drain(TICK_BUDGET);
         if (result.examined() > 1 || result.recorded() > 0 ||
                 (result.examined() == 1 && !result.archiveFull())) data.setDirty();
+    }
+
+    /** Replay source records without acknowledging them across distinct save files. */
+    private static void importDiplomacy(MinecraftServer server, HunterSocietySavedData data, WorldChronicle history) {
+        var countries = CountryServer.data(server);
+        if (!countries.healthy()) return;
+        var state = countries.state();
+        int cursor = Math.min(DIPLOMATIC_CURSORS.getOrDefault(history, 0), state.diplomaticHistorySize());
+        var result = DiplomaticChronicleSource.advance(history, state, data.getSimulationCycle(), cursor, TICK_BUDGET);
+        DIPLOMATIC_CURSORS.put(history, result.next());
+        if (result.changed()) data.setDirty();
     }
 
     /** Actor names and internal IDs are not exposed by the initial public command. */

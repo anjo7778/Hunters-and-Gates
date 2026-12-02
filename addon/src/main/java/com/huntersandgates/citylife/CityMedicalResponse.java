@@ -40,6 +40,7 @@ public final class CityMedicalResponse {
     public record Quote(String facility,UUID medic,long propertyVersion,long fare,String address){}
     public record Pending(UUID id,String facility,long started,long expires){}
     public record SceneQuote(UUID ticket,UUID clinician,String hospital,long propertyVersion,long societyCycle,long fare){}
+    public record StretcherQuote(UUID ticket,UUID clinician,BlockPos start,BlockPos staging,String routeProof){}
     /** A local facility-to-facility ticket, not a promise of roadside pickup or medical treatment. */
     public record AmbulanceQuote(TransportState.Route route,long originVersion,long hospitalVersion,UUID clinician,
                                  String originAddress,String hospitalAddress){}
@@ -58,11 +59,12 @@ public final class CityMedicalResponse {
     private static final Map<MinecraftServer,Map<UUID,Request>> ACTIVE=new WeakHashMap<>();
     private CityMedicalResponse(){}
     private static Map<UUID,Request> requests(MinecraftServer server){return ACTIVE.computeIfAbsent(server,s->new LinkedHashMap<>());}
-    private static boolean presentPatient(ServerPlayer p){
+    private static boolean activePatient(ServerPlayer p){
         return p!=null&&p.level().dimension().equals(Level.OVERWORLD)&&ModernWorldServer.enabled(p.serverLevel())
-                &&p.isAlive()&&!p.isRemoved()&&!p.isSpectator()&&!p.isPassenger()&&!TrainingService.active(p)
+                &&p.isAlive()&&!p.isRemoved()&&!p.isSpectator()&&!TrainingService.active(p)
                 &&!TournamentSuppression.limited(p);
     }
+    private static boolean presentPatient(ServerPlayer p){return activePatient(p)&&!p.isPassenger();}
     private static boolean readyPatient(ServerPlayer p,CityLifeState s){
         return presentPatient(p)&&p.getHealth()<p.getMaxHealth()
                 &&s.recoveryUsedCycle.getOrDefault(p.getUUID(),-1L)<CityLifeService.cycle(p.server)
@@ -72,7 +74,9 @@ public final class CityMedicalResponse {
         // A completed physical assessment is sufficient to continue the
         // already-funded return, even if treatment consumed the daily limit
         // or the actual injury has now healed. It is not a new treatment right.
-        return presentPatient(patient)&&(readyPatient(patient,city)||!ticket.dispatching()
+        boolean ridingAid=activePatient(patient)&&patient.getVehicle() instanceof com.huntersandgates.entity.MedicalStretcherEntity stretcher
+                &&stretcher.owns(patient,ticket);
+        return (presentPatient(patient)||ridingAid)&&(readyPatient(patient,city)||!ticket.dispatching()
                 &&ticket.clinician()!=null&&pickupAssessed(patient.serverLevel(),ticket));
     }
     private static boolean validFacility(ServerPlayer p,CityLifeState s,InfrastructurePlan.Facility f){
@@ -393,6 +397,70 @@ public final class CityMedicalResponse {
         var result=CityLifeService.settleMedicalCare(patient,city,city.property(current.hospital()),true);
         if(result.ok())patient.sendSystemMessage(Component.literal("On-scene care complete. Your existing ambulance ticket remains valid; hospital care shares today's medical limit."));
         return result;
+    }
+    /** Loaded flat corridor for a temporary patient-loading aid. It never
+     * generates a road, changes a block, crosses a private deed, or ignores collisions. */
+    public static boolean stretcherSpace(ServerPlayer patient,TransportState.Trip ticket,Vec3 position,Entity aid){
+        if(ticket==null||position==null||!ticket.actor().id().equals(patient.getUUID())||ticket.clinician()==null)return false;
+        var level=patient.serverLevel();var city=CityLifeService.state(patient.server);
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(city==null||plan==null||!plan.fingerprint().equals(city.infrastructureFingerprint())
+                ||Math.abs(position.y-Math.floor(position.y))>.05)return false;
+        var box=new net.minecraft.world.phys.AABB(position.x-.86,position.y+.01,position.z-.86,
+                position.x+.86,position.y+2.45,position.z+.86);
+        for(double dx:new double[]{-.8,0,.8})for(double dz:new double[]{-.8,0,.8}){
+            var feet=BlockPos.containing(position.add(dx,0,dz));
+            if(!level.hasChunkAt(feet)||!level.isPositionEntityTicking(feet)||!level.getWorldBorder().isWithinBounds(feet)
+                    ||!level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),net.minecraft.core.Direction.UP))return false;
+            var facility=plan.at(feet.getX(),feet.getY(),feet.getZ()).orElse(null);
+            if(facility!=null&&!publicFacility(patient,city,facility))return false;
+        }
+        return level.noCollision(aid==null?patient:aid,box)&&!level.containsAnyLiquid(box);
+    }
+    private static boolean flatStretcherCorridor(ServerPlayer patient,TransportState.Trip ticket,Vec3 start,Vec3 end){
+        double distance=start.distanceTo(end);
+        if(distance<1||distance>16||Math.abs(start.y-end.y)>.05)return false;
+        int steps=Math.max(1,(int)Math.ceil(distance*4));
+        for(int i=0;i<=steps;i++){
+            Vec3 at=start.lerp(end,i/(double)steps);
+            if(!stretcherSpace(patient,ticket,at,null))return false;
+        }
+        return true;
+    }
+    /** Quote an optional short real roll to a safe local staging point, not a substitute for native travel. */
+    public static StretcherQuote stretcherQuote(ServerPlayer patient){
+        CountryServer.requireThread(patient.server);
+        if(!presentPatient(patient)||patient.getHealth()>patient.getMaxHealth()*.5f)return null;
+        var transit=TransportService.state(patient.server);
+        if(transit==null)return null;
+        var ticket=transit.trips().stream().filter(t->!t.terminal()&&t.medicalDispatch()&&!t.dispatching()
+                &&!t.materialized()&&t.clinician()!=null&&t.actor().id().equals(patient.getUUID())).findFirst().orElse(null);
+        if(ticket==null||!awaitingDispatch(patient,ticket)||!pickupAssessed(patient.serverLevel(),ticket))return null;
+        var medic=crewBody(patient.serverLevel(),ticket);
+        if(medic==null||medic.isPassenger()||medic.distanceToSqr(patient)>9||!medic.hasLineOfSight(patient))return null;
+        var route=transit.route(ticket.currentRoute());var path=route==null?null:TransportService.roadPath(patient.serverLevel(),route);
+        if(path==null)return null;
+        var start=path.sample(0,2);var forward=path.sample(Math.min(4,path.distance()),2);
+        Vec3 lane=new Vec3(start.x(),start.y(),start.z());
+        Vec3 side=new Vec3(forward.x()-start.x(),0,forward.z()-start.z()).normalize().cross(new Vec3(0,1,0));
+        for(int direction:new int[]{1,-1})for(int offset:new int[]{4,5}){
+            BlockPos pos=BlockPos.containing(lane.add(side.scale(direction*offset)));
+            Vec3 staging=Vec3.atBottomCenterOf(pos);
+            if(staging.distanceToSqr(lane)>36||!flatStretcherCorridor(patient,ticket,patient.position(),staging))continue;
+            return new StretcherQuote(ticket.id(),ticket.clinician(),patient.blockPosition(),pos,route.verification());
+        }
+        return null;
+    }
+    public static CityLifeState.Outcome assistBoarding(ServerPlayer patient,StretcherQuote expected){
+        CountryServer.requireThread(patient.server);
+        if(expected==null||patient.server.getPlayerList().getPlayer(patient.getUUID())!=patient)
+            return CityLifeService.fail("No authenticated stretcher request.");
+        var current=stretcherQuote(patient);
+        if(!expected.equals(current))return CityLifeService.fail("The patient, clinician or loading corridor changed.");
+        var ticket=TransportService.trip(patient.server,current.ticket());
+        if(ticket==null||!com.huntersandgates.entity.MedicalStretcherEntity.start(patient,ticket,Vec3.atBottomCenterOf(current.staging())))
+            return CityLifeService.fail("The native stretcher could not accept the patient.");
+        return CityLifeService.ok("Clinician-assisted loading started. The stretcher rolls only along the checked local corridor; no additional fare.",ticket.id().toString());
     }
     /** Called only after the road owner has physically stopped and verified a safe local exit. */
     public static void crewDismounted(ServerLevel level,TransportState.Trip ticket,Villager body,Vec3 position){

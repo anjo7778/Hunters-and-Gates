@@ -137,9 +137,9 @@ public final class PhoneScreen extends Screen {
         if(action==PhoneSafety.Action.NONE)return;
         if(action==PhoneSafety.Action.RECOVER||action==PhoneSafety.Action.REQUEST_MEDIC||action==PhoneSafety.Action.REQUEST_HUNTER
                 ||action==PhoneSafety.Action.REQUEST_AMBULANCE||action==PhoneSafety.Action.DISPATCH_AMBULANCE
-                ||action==PhoneSafety.Action.TREAT_ON_SCENE){
+                ||action==PhoneSafety.Action.TREAT_ON_SCENE||action==PhoneSafety.Action.ASSIST_BOARDING){
             var row=safety.rows().get(page);
-            minecraft.setScreen(new PhoneTransactionScreen(this,action==PhoneSafety.Action.RECOVER?"Confirm roadside recovery":action==PhoneSafety.Action.REQUEST_HUNTER?"Confirm Hunter SOS":action==PhoneSafety.Action.TREAT_ON_SCENE?"Confirm on-scene medical care":action==PhoneSafety.Action.DISPATCH_AMBULANCE?"Confirm ambulance dispatch":action==PhoneSafety.Action.REQUEST_AMBULANCE?"Confirm ambulance fare":"Confirm local medical request",List.of(),
+            minecraft.setScreen(new PhoneTransactionScreen(this,action==PhoneSafety.Action.RECOVER?"Confirm roadside recovery":action==PhoneSafety.Action.REQUEST_HUNTER?"Confirm Hunter SOS":action==PhoneSafety.Action.ASSIST_BOARDING?"Confirm assisted boarding":action==PhoneSafety.Action.TREAT_ON_SCENE?"Confirm on-scene medical care":action==PhoneSafety.Action.DISPATCH_AMBULANCE?"Confirm ambulance dispatch":action==PhoneSafety.Action.REQUEST_AMBULANCE?"Confirm ambulance fare":"Confirm local medical request",List.of(),
                     v->row.detail(),v->sendSafety(action)));
         }else sendSafety(action);
     }
@@ -278,7 +278,7 @@ public final class PhoneScreen extends Screen {
         safetyAction.visible=tab==Tab.SAFETY;
         var safetyOffer=safetyAction.visible&&count()>0?safety.rows().get(page).action():PhoneSafety.Action.NONE;
         safetyAction.setMessage(Component.literal(switch(safetyOffer){
-            case REPORT_FIRE->"Report fire";case LOCK->"Lock vehicle";case UNLOCK->"Unlock vehicle";case RECOVER->"Review recovery";case OPEN_TERMINAL->"Open terminal";case REQUEST_MEDIC->"Request medic";case CANCEL_MEDIC,CANCEL_HUNTER->"Cancel SOS";case REQUEST_HUNTER->"Hunter SOS";case REQUEST_AMBULANCE->"Review ambulance";case DISPATCH_AMBULANCE->"Dispatch ambulance";case TREAT_ON_SCENE->"Review treatment";case NONE->"No action";
+            case REPORT_FIRE->"Report fire";case LOCK->"Lock vehicle";case UNLOCK->"Unlock vehicle";case RECOVER->"Review recovery";case OPEN_TERMINAL->"Open terminal";case REQUEST_MEDIC->"Request medic";case CANCEL_MEDIC,CANCEL_HUNTER->"Cancel SOS";case REQUEST_HUNTER->"Hunter SOS";case REQUEST_AMBULANCE->"Review ambulance";case DISPATCH_AMBULANCE->"Dispatch ambulance";case TREAT_ON_SCENE->"Review treatment";case ASSIST_BOARDING->"Use stretcher";case NONE->"No action";
         }));
         safetyAction.active=safetyAction.visible&&safetyOffer!=PhoneSafety.Action.NONE&&safety.token()!=null
                 &&!safetyPending&&!travelPending&&!credentialPending&&!estatePending&&!marketPending&&!collecting;

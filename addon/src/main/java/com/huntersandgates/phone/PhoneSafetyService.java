@@ -85,6 +85,8 @@ final class PhoneSafetyService {
         if(authorize){
             var treatment=sceneEvidence(player);
             if(treatment!=null)evidence.add(treatment);
+            var assist=stretcherEvidence(player);
+            if(assist!=null)evidence.add(assist);
             var ambulance=ambulanceEvidence(player);
             if(ambulance!=null)evidence.add(ambulance);
             var dispatch=dispatchEvidence(player);
@@ -273,6 +275,13 @@ final class PhoneSafetyService {
                 PhoneSafety.Kind.AMBULANCE,"Receive on-scene care","40 native gold · restores up to eight health. Shares the hospital's once-per-society-day treatment limit. Your existing ride remains paid.",
                 PhoneSafety.Action.TREAT_ON_SCENE);
     }
+    private static PhoneSafety.Evidence stretcherEvidence(ServerPlayer player){
+        var q=CityMedicalResponse.stretcherQuote(player);
+        return q==null?null:evidence(q.ticket().toString(),q.clinician()+":"+q.start().asLong()+":"+q.staging().asLong()+":"+q.routeProof(),
+                PhoneSafety.Kind.AMBULANCE,"Clinician-assisted boarding",
+                "Use a temporary wheeled stretcher to roll to the boarding lane with your assigned clinician. Short clear ground only; no additional fee. Dismount to stop.",
+                PhoneSafety.Action.ASSIST_BOARDING);
+    }
     private static PhoneSafety.Evidence dispatchEvidence(ServerPlayer player){
         var q=CityMedicalResponse.dispatchQuote(player);
         if(q==null)return null;
@@ -337,6 +346,7 @@ final class PhoneSafetyService {
             else if(expected.row().kind()==PhoneSafety.Kind.AMBULANCE&&phone)current=switch(request.action()){
                 case DISPATCH_AMBULANCE->dispatchEvidence(player);
                 case TREAT_ON_SCENE->sceneEvidence(player);
+                case ASSIST_BOARDING->stretcherEvidence(player);
                 case REQUEST_AMBULANCE->ambulanceEvidence(player);
                 default->null;
             };
@@ -366,6 +376,12 @@ final class PhoneSafetyService {
             message=HunterRescueRequests.cancel(player,UUID.fromString(expected.target()))
                     ?"Your priority request is cancelled. The native public incident remains active."
                     :"The personal request is no longer active.";
+        }
+        else if(request.action()==PhoneSafety.Action.ASSIST_BOARDING){
+            var quote=CityMedicalResponse.stretcherQuote(player);
+            if(quote==null||!expected.equals(stretcherEvidence(player)))message="The actual patient, clinician or loading corridor changed.";
+            else message=CityMedicalResponse.assistBoarding(player,quote).message();
+            PhoneTravelService.invalidate(player);
         }
         else if(request.action()==PhoneSafety.Action.TREAT_ON_SCENE){
             var quote=CityMedicalResponse.sceneQuote(player);

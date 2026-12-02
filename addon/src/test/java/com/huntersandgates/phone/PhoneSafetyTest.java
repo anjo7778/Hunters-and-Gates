@@ -69,6 +69,18 @@ final class PhoneSafetyTest{
         assertThrows(IllegalArgumentException.class,()->new PhoneSafety.Row(PhoneSafety.Kind.MEDICAL,"Clinic","12 gold",PhoneSafety.Action.REQUEST_AMBULANCE));
     }
 
+    @Test void stretcherAssistanceIsASeparateOwnerScopedAction(){
+        var row=new PhoneSafety.Row(PhoneSafety.Kind.AMBULANCE,"Stretcher","No added fare",PhoneSafety.Action.ASSIST_BOARDING);
+        var proof=new PhoneSafety.Evidence("ticket","clinician:start:staging:route",row);
+        var lease=new PhoneSafety.Lease(OWNER,TOKEN,20,List.of(proof));
+        assertTrue(lease.permits(OWNER,TOKEN,21,0,PhoneSafety.Action.ASSIST_BOARDING,proof));
+        assertFalse(lease.permits(OTHER,TOKEN,21,0,PhoneSafety.Action.ASSIST_BOARDING,proof));
+        assertFalse(lease.permits(OWNER,TOKEN,21,0,PhoneSafety.Action.TREAT_ON_SCENE,proof));
+        assertFalse(lease.permits(OWNER,TOKEN,21,0,PhoneSafety.Action.ASSIST_BOARDING,
+                new PhoneSafety.Evidence("ticket","clinician:changed:staging:route",row)));
+        assertThrows(IllegalArgumentException.class,()->new PhoneSafety.Row(PhoneSafety.Kind.MEDICAL,"Care","Free",PhoneSafety.Action.ASSIST_BOARDING));
+    }
+
     @Test void sceneCareRequiresSeparateExplicitConsentAndUnchangedClinician(){
         var row=new PhoneSafety.Row(PhoneSafety.Kind.AMBULANCE,"On-scene care","40 gold; daily limit",PhoneSafety.Action.TREAT_ON_SCENE);
         var evidence=new PhoneSafety.Evidence("ticket","clinician:hospital:version:day:40",row);

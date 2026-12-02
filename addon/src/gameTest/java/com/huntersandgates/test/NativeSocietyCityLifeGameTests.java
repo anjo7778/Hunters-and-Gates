@@ -300,6 +300,10 @@ public final class NativeSocietyCityLifeGameTests {
                     &&!com.huntersandgates.citylife.CityMedicalResponse.sceneCare(patient.player,null).ok()
                     &&PlayerGuildFunds.balance(patient.player)==1000&&patient.player.getHealth()==5,
                     "No physical assessed dispatch means no scene treatment, charge or healing");
+            helper.assertTrue(com.huntersandgates.citylife.CityMedicalResponse.stretcherQuote(patient.player)==null
+                    &&!com.huntersandgates.citylife.CityMedicalResponse.assistBoarding(patient.player,null).ok()
+                    &&!patient.player.isPassenger()&&PlayerGuildFunds.balance(patient.player)==1000,
+                    "Unassessed injured players cannot create a stretcher or mount through an untrusted request");
             var dispatch=com.huntersandgates.transport.service.TransportService.requestMedicalDispatch(patient.player,null);
             helper.assertTrue(!dispatch.ok()&&PlayerGuildFunds.balance(patient.player)==1000,"No authenticated dispatch quote means no charge");
             var result=com.huntersandgates.transport.service.TransportService.requestMedicalTransport(patient.player,null);

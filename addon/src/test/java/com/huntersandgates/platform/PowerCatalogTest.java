@@ -28,7 +28,8 @@ class PowerCatalogTest {
                 "sans_soul_restoration",new Gate(38,PowerMastery.INTERMEDIATE),
                 "sans_soul_grip",new Gate(41,PowerMastery.ADVANCED),
                 "sans_bone_vortex",new Gate(55,PowerMastery.ADVANCED),
-                "sans_soul_crush",new Gate(55,PowerMastery.ADVANCED));
+                "sans_soul_crush",new Gate(55,PowerMastery.ADVANCED),
+                "sans_blastermination",new Gate(81,PowerMastery.MASTER));
         for(var entry:gates.entrySet()){
             var a=PowerCatalog.get().abilities().get(entry.getKey());
             assertNotNull(a,entry.getKey());assertEquals("sans",a.family());assertTrue(SansTechniqueRules.playerOnly(a.id()));
@@ -37,6 +38,17 @@ class PowerCatalogTest {
         }
         assertFalse(SansTechniqueRules.playerOnly("bone_barrage"));
         assertFalse(SansTechniqueRules.playerOnly("shortcut"));
+    }
+    @Test void staggeredSweepRejectsForeignAbilitiesAndNonoverlappingWindows(){
+        var foreign=catalog();firstOperator(foreign).addProperty("mode","staggered_sweep");
+        assertThrows(IllegalArgumentException.class,()->PowerCatalog.parse(foreign));
+        var shortWindow=catalog();
+        for(var element:shortWindow.getAsJsonArray("abilities")){
+            var ability=element.getAsJsonObject();
+            if(ability.get("id").getAsString().equals("sans_blastermination"))
+                ability.getAsJsonArray("operators").get(0).getAsJsonObject().addProperty("duration_ticks",22);
+        }
+        assertThrows(IllegalArgumentException.class,()->PowerCatalog.parse(shortWindow));
     }
     @Test void supportsTwoHundredFamiliesWithoutJavaEnums(){
         var data=catalog();var families=data.getAsJsonArray("families");

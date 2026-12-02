@@ -43,7 +43,8 @@ public enum SansCastGesture {
         return switch(id){
             case "bone_barrage","gaster_blaster","sans_blaster_wall","sans_twin_blasters","sans_quad_blasters","sans_crossfire",
                  "sans_blaster_barrage","sans_tracking_blasters","sans_blaster_shield","sans_counter_blaster","sans_orbital_blasters",
-                 "sans_blaster_formation","sans_concentrated_judgment","sans_blaster_dome","sans_blaster_tunnel","sans_judgment_rain"->FLICK;
+                 "sans_blaster_formation","sans_concentrated_judgment","sans_blaster_dome","sans_blaster_tunnel","sans_judgment_rain",
+                 "sans_blastermination"->FLICK;
             case "sans_bone_spikes","sans_bone_wall","sans_bone_prison","sans_bone_wave","sans_bone_armor","sans_blue_bones",
                  "sans_bone_storm","sans_autonomous_bone_manipulation","sans_blue_soul","sans_gravity_reversal","sans_soul_immobilization",
                  "sans_judgment_domain","sans_absolute_judgment","sans_authority","sans_skeletal_reconstruction","sans_soul_dominion"->RAISE;

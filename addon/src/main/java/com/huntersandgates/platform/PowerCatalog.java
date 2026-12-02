@@ -138,6 +138,16 @@ public final class PowerCatalog {
                         if(mode.equals("dominion")&&params.get("node_count").getAsInt()>16)throw new IllegalArgumentException("Persistent weapons have a separate sixteen-blade budget");
                     }
                 }
+                if(type!=Operator.EXTENSION&&params.getOrDefault("mode",new JsonPrimitive("")).getAsString().equals("staggered_sweep")){
+                    if(!family.equals("sans")||!id.equals(com.huntersandgates.families.sans.BlasterminationRules.ID)
+                            ||type!=Operator.BEAM||!params.containsKey("node_count")
+                            ||!params.getOrDefault("behavior",new JsonPrimitive("offense")).getAsString().equals("offense")
+                            ||!com.huntersandgates.families.sans.BlasterminationRules.validTiming(
+                                params.get("node_count").getAsInt(),params.getOrDefault("charge_ticks",new JsonPrimitive(30)).getAsInt(),
+                                params.getOrDefault("duration_ticks",new JsonPrimitive(20)).getAsInt(),
+                                params.getOrDefault("firing_gap",new JsonPrimitive(2)).getAsInt()))
+                        throw new IllegalArgumentException("Staggered sweep requires reviewed Sans offense and overlapping bounded firing windows");
+                }
                 if(params.containsKey("node_count")&&type!=Operator.FIELD&&type!=Operator.EXTENSION&&!armament){
                     if(type!=Operator.BEAM&&type!=Operator.BONE_FIELD)throw new IllegalArgumentException("Formation requires a shared controller");
                     if(type==Operator.BONE_FIELD){

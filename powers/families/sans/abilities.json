@@ -1131,6 +1131,35 @@
           "target_limit": 8
         }
       ]
+    },
+    {
+      "id": "sans_blastermination",
+      "family": "sans",
+      "name": "Hunter Blastermination",
+      "summary": "Blastermination \u2014 Sans",
+      "detail": "Level 81 and earned master mastery. Twelve telegraphed skulls fire in staggered lanes; each beam sweeps from its fixed initial aim, alternating direction. Loaded terrain clips every ray and shared exposure limits prevent multiplied damage. Native mana band and cooldown.",
+      "color": "LIGHT_PURPLE",
+      "cost": "APEX",
+      "cooldown_ticks": 600,
+      "tier": "signature",
+      "npc_mastery": "master",
+      "operators": [
+        {
+          "type": "beam",
+          "visual": "sans_blaster",
+          "node_count": 12,
+          "columns": 6,
+          "spacing": 1.25,
+          "formation": "wall",
+          "mode": "staggered_sweep",
+          "behavior": "offense",
+          "range": 32,
+          "damage": 14,
+          "charge_ticks": 36,
+          "duration_ticks": 56,
+          "firing_gap": 2
+        }
+      ]
     }
   ]
 }

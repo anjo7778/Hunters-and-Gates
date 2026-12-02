@@ -1522,6 +1522,58 @@ justify it.
   behavior, main merge, PR #55 modification, publication or Test Studio
   activation in this slice.
 
+## Forty-sixth slice: first real native failures and corrective implementation
+
+- Exact checkpoint-44 production source was compiled in the isolated
+  validation branch's CI commit `9297dd1b0e9ac46923b816b148241f994b8b3675`.
+  The full build/unit-test step passed. The full-pack native GameTest
+  run completed 475 tests with five required failures (470 passed).
+  The city-enabled native run completed 509 tests with the identical
+  five failures (504 passed). The actual city native XML report
+  (artifact 15663934627) identifies:
+  - crossbow and arrow fixture save decoding: hunter_cursor out of range;
+  - starter procurement: final complete local stock did not book;
+  - masterwork/signed sword sequence: exact output/payment assertion;
+  - diamond armor design sequence: finished reserve piece not delivered.
+  These results are from run 46987393212, jobs 143844766460 and
+  143844766991. No city-generation assertion is relaxed.
+- Fixed actual commerce defects exposed by these failures. A lot now
+  retains its original creation day separately from optional
+  `available_since`, set at real arrival, ownership transfer, auction
+  return or workshop release. The existing seven-day resale delay is
+  measured from available stock, not the original seller's listing.
+  Legacy records keep their original age until a real transition
+  establishes a new one; no new ownership or materials. The existing
+  funded diamond upgrade protects its ordinary local iron reference
+  from automatic resale even when new workshop bookings pause.
+  NPC/guild payables now skip explicit player proceeds before consuming
+  the bounded delivery-attempt budget; unavailable native recipients
+  rotate behind other payments while retaining the exact escrow. Added
+  an actual native payment fairness fixture. These changes address
+  observed failure mechanisms; new native acceptance is required.
+- Controlled actor fixtures now replace both the pending provider
+  sample and its cursor consistently. The original gameplay assertions
+  remain intact, with more specific compound assertion diagnostics.
+- The rendered client started and reached the real native tablet,
+  but failed the existing national-rankings observation deadline
+  (job 143844766951), not because of the harmless missing narrator
+  library. The civic registry previously processed a newly added
+  native identity only on its next daily sweep. The bounded country
+  reconciler now observes first-time actual native civic registration
+  for a matching active citizen and healthy existing services. Existing
+  registrations/licenses/concealment, quarantine, read-only ranking
+  projection, daily council and review cycles are unchanged. Added
+  a native first-observation/privacy regression.
+- Executed standalone Java 21 stock-age smoke: 200,063 randomized and
+  extreme-clock cases passed against an independent BigInteger oracle.
+  Exact compiled CommerceRules blob
+  `b1972d77f1ae6e58dc640555b45bb9f9f50c22dc` matches the committed
+  production helper. The corrected full addon and native regressions
+  still require a new CI run. Original equipment lifecycle audit
+  run 46987393147 was still queued at last inspection; safe worn armor
+  and shot-by-shot native ammunition remain blocked. No gameplay
+  acceptance checks removed, no main/PR #55/release/pack update.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

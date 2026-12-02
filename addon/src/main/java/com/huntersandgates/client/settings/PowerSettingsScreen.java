@@ -106,6 +106,7 @@ public final class PowerSettingsScreen extends Screen {
 
     @Override
     protected void init() {
+        font=CivicTypography.body();
         layout = new SettingsLayout(width, height, isCreationDraft(), legacyUniqueBlocked);
         list = null;
         apply = reload = countries = null;
@@ -228,6 +229,7 @@ public final class PowerSettingsScreen extends Screen {
         }
 
         @Override protected void init() {
+            font=CivicTypography.body();
             geometry=new ChoiceLayout(width,height,anchorX,anchorY,anchorWidth,anchorHeight,choices.size(),searchable,
                     width!=originWidth||height!=originHeight);
             x=geometry.x; y=geometry.y; panelWidth=geometry.width; panelHeight=geometry.height;

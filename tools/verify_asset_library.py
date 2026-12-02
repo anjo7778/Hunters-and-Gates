@@ -11,8 +11,12 @@ PREFIX = "addon/src/main/resources/"
 ORIGINAL_SOURCE = "Hunters & Gates original civic concept"
 ORIGINAL_PATH = PREFIX + "assets/huntersgates/textures/gui/civic_theme.png"
 ORIGINAL_PATHS = {ORIGINAL_PATH, PREFIX + "assets/huntersgates/textures/gui/civic_detail.png",
-                  PREFIX + "assets/huntersgates/textures/gui/civic_panorama.png"}
-NOTICES = {ORIGINAL_SOURCE: "Civic-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
+                  PREFIX + "assets/huntersgates/textures/gui/civic_panorama.png",
+                  *(PREFIX + "assets/huntersgates/font/" + name + ".json" for name in ("inter", "rajdhani", "orbitron"))}
+FONT_PATHS = {family: PREFIX + "assets/huntersgates/font/" + family.lower() + ".ttf"
+              for family in ("Inter", "Rajdhani", "Orbitron")}
+NOTICES = {ORIGINAL_SOURCE: "Civic-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt",
+           "Inter": "Inter-OFL.txt", "Rajdhani": "Rajdhani-OFL.txt", "Orbitron": "Orbitron-OFL.txt"}
 
 
 def verify(root=ROOT, jar=None):
@@ -27,13 +31,16 @@ def verify(root=ROOT, jar=None):
         parts = PurePosixPath(path)
         if (parts.is_absolute() or "\\" in path or ":" in path or ".." in parts.parts
                 or not path.startswith((PREFIX + "assets/huntersgates/", "asset-library/sources/"))
-                or parts.suffix.lower() not in {".json", ".png", ".ogg", ".obj", ".mtl"} or path.lower() in tracked):
+                or parts.suffix.lower() not in {".json", ".png", ".ogg", ".obj", ".mtl", ".ttf"} or path.lower() in tracked):
             raise ValueError("Unsafe, duplicate or non-art library path")
         tracked.add(path.lower())
         original = item.get("source") == ORIGINAL_SOURCE
+        font_source = item.get("source") in FONT_PATHS
         if (item.get("license_verified") is not True or item.get("source") not in NOTICES
                 or (original and (path not in ORIGINAL_PATHS or item.get("license") != "PROJECT-ORIGINAL"))
-                or (not original and item.get("license") not in {"MIT", "CC0-1.0"})):
+                or (font_source and (item.get("license") != "OFL-1.1" or path != FONT_PATHS[item["source"]]))
+                or (not original and not font_source and item.get("license") not in {"MIT", "CC0-1.0"})
+                or (parts.suffix.lower() == ".ttf" and not font_source)):
             raise ValueError("Unverified redistribution permission")
         for field in ("author", "source_path", "attribution", "purpose"):
             if not isinstance(item.get(field), str) or not item[field].strip():

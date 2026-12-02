@@ -788,6 +788,10 @@ public final class RenderedClientSmoke {
     private void societyPlan() {
         serverAction("prepare funded society UI fixture", NativeSocietyServicesClientProbe::prepare);
         openSocietyPlan("initial");
+        action("verify the custom native fonts are available", () -> {
+            for(String id:List.of("inter","rajdhani","orbitron"))
+                check(com.huntersandgates.client.settings.CivicTypography.loaded(id),"Missing native typography provider "+id);
+        });
         screenCapture("society_overview");
         action("resize Society to desktop layout", () -> {
             mc.options.guiScale().set(1); mc.resizeDisplay();
@@ -807,10 +811,11 @@ public final class RenderedClientSmoke {
         serverAction("prepare disposable tournament UI arena pad", NativeTournamentClientProbe::prepare);
         serverAwait("prior native combat effects expire before tournament entry", NativeTournamentClientProbe::priorCombatEffectsExpired);
         societyPage(SocietyView.Page.TOURNAMENTS);
-        action("name tournament arena through native edit box", () -> editWidget("Amount or selection").setValue("Client Circuit"));
         action("scroll to tournament organizer controls", () -> scrollSocietyRow("tournament_setup"));
         waitTicks("render arena construction button", 3);
-        action("build tournament arena through authenticated widget", () -> clickSocietyRowAction("tournament_setup", "Build arena"));
+        action("open dedicated arena form", () -> clickSocietyRowAction("tournament_setup", "Build arena"));
+        action("name tournament arena through native edit box", () -> editWidget("Amount or selection").setValue("Client Circuit"));
+        action("build tournament arena through authenticated widget", () -> clickWidget("Confirm action"));
         societyApplied("arena construction");
         serverAction("tournament arena packet creates actual organizer record", NativeTournamentClientProbe::arenaBuilt);
         action("close tournament panel to view actual arena", () -> mc.setScreen(null));
@@ -827,10 +832,11 @@ public final class RenderedClientSmoke {
         serverAction("return from temporary arena observation platform", NativeTournamentClientProbe::returnFromArenaView);
         openSocietyPlan("after arena inspection");
         societyPage(SocietyView.Page.TOURNAMENTS);
-        action("choose training event rules through native edit box", () -> editWidget("Amount or selection").setValue("training open E"));
         action("scroll to constructed tournament arena", () -> scrollSocietyRow(NativeTournamentClientProbe.arenaId().toString()));
         waitTicks("render tournament event creation button", 3);
-        action("create training tournament through authenticated widget", () -> clickSocietyRowAction(NativeTournamentClientProbe.arenaId().toString(), "Create event"));
+        action("open dedicated tournament form", () -> clickSocietyRowAction(NativeTournamentClientProbe.arenaId().toString(), "Create event"));
+        action("choose training event rules through native edit box", () -> editWidget("Amount or selection").setValue("training open E"));
+        action("create training tournament through authenticated widget", () -> clickWidget("Confirm action"));
         societyApplied("event creation");
         serverAction("tournament creation packet opens actual training bracket", NativeTournamentClientProbe::created);
         action("scroll to open tournament entry", () -> scrollSocietyRow(NativeTournamentClientProbe.eventId().toString()));
@@ -886,8 +892,9 @@ public final class RenderedClientSmoke {
         serverAction("restore isolated client limiter fixture equipment and regeneration", NativeTournamentClientProbe::finishClientLeaseProbe);
         societyPage(SocietyView.Page.NEWS); screenCapture("society_news");
         societyPage(SocietyView.Page.MARKET);
+        action("open dedicated auction form", () -> clickWidget("Auction held item"));
         action("enter auction reserve through native edit box", () -> editWidget("Amount or selection").setValue("1000000000"));
-        action("auction held item through real client packet", () -> clickWidget("Auction held item"));
+        action("auction held item through real client packet", () -> clickWidget("Confirm action"));
         societyApplied("auction");
         serverAction("auction packet preserves original item in escrow", NativeSocietyServicesClientProbe::auctionOpened);
         screenCapture("society_market");
@@ -896,7 +903,9 @@ public final class RenderedClientSmoke {
         societyApplied("insurance quote");
         serverAction("reviewing service quote leaves native gold untouched", NativeSocietyServicesClientProbe::quoteReviewed);
         screenCapture("society_quote");
-        action("accept displayed insurance fee through client widget", () -> clickWidget("Accept service"));
+        action("open dedicated insurance contract review", () -> clickWidget("Accept service"));
+        serverAction("contract review still leaves native gold untouched", NativeSocietyServicesClientProbe::quoteReviewed);
+        action("accept displayed insurance fee through client widget", () -> clickWidget("Confirm action"));
         societyApplied("insurance purchase");
         serverAction("accepted service pays exactly one native premium", NativeSocietyServicesClientProbe::insurancePaid);
         action("scroll to purchased native service contract", () -> scrollSocietyRow(NativeSocietyServicesClientProbe.contractId().toString()));

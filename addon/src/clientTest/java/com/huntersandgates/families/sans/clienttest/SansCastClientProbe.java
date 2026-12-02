@@ -15,8 +15,9 @@ public final class SansCastClientProbe implements FamilyClientProbe {
     private static final class Sample {volatile boolean wasVanilla,captured;long previous;SansCastClient.Draw draw;}
     private final Map<String,Sample> samples=new HashMap<>();
     public String familyId(){return "sans";}
-    public boolean supports(PowerCatalog.Ability ability){return SKILLS.contains(ability.id());}
+    public boolean supports(PowerCatalog.Ability ability){return SKILLS.contains(ability.id())||ColossusSkillRules.ID.equals(ability.id());}
     @Override public void beforeCast(Host host,PowerCatalog.Ability ability){
+        if(ColossusSkillRules.ID.equals(ability.id()))return;
         var sample=new Sample();samples.put(ability.id(),sample);boolean nativeRig=!ability.id().equals("sans_blue_soul");
         host.serverAction("prepare native caster render mode "+ability.id(),player->{
             var patch=EpicFightCapabilities.getServerPlayerPatch(player);sample.wasVanilla=patch.isVanillaMode();
@@ -40,6 +41,15 @@ public final class SansCastClientProbe implements FamilyClientProbe {
         });
     }
     @Override public void plan(Host host,PowerCatalog.Ability ability){
+        if(ColossusSkillRules.ID.equals(ability.id())){
+            host.serverAwait("real paid Colossus body exists",p->p.serverLevel().getEntitiesOfClass(ColossusBody.class,p.getBoundingBox().inflate(40),
+                    b->b.isAlive()&&b.getPersistentData().getString("huntersgates_summoner").equals(p.getUUID().toString())).size()==1);
+            host.await("actual dragon geometry drawn",()->com.huntersandgates.client.FamilyRenderAudit.saw(ability.id()));
+            host.action("assert production Colossus renderer",()->host.check(
+                    com.huntersandgates.client.FamilyRenderAudit.snapshot().getOrDefault(ability.id(),Set.of()).contains("sans:colossus_body"),
+                    "Actual original skeletal dragon was drawn by its production renderer"));
+            return;
+        }
         var sample=samples.get(ability.id());
         host.await("actual caster motion framebuffer saved "+ability.id(),()->sample.captured);
         host.action("assert actual caster pose "+ability.id(),()->{

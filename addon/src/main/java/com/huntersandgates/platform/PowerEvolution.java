@@ -9,8 +9,15 @@ import net.solocraft.network.SololevelingModVariables;
 public final class PowerEvolution {
     public static final int AUTHORITY_NATIVE_LEVEL=100;
     private PowerEvolution() {}
+    public static boolean playerOnly(PowerCatalog.Ability ability){
+        return ability!=null&&com.huntersandgates.families.sans.ColossusSkillRules.ID.equals(ability.id());
+    }
     public static boolean canUse(LivingEntity actor,PowerCatalog.Ability ability){
         if(ability==null)return false;
+        if(playerOnly(ability))return actor instanceof ServerPlayer
+                &&com.huntersandgates.families.sans.ColossusSkillRules.eligible(true,NativeHunterAccess.level(actor),
+                com.huntersandgates.progression.PowerProgression.earned(actor,"sans").ordinal()
+                        >=com.huntersandgates.policy.PowerMastery.ADVANCED.ordinal());
         if(!ability.tier().equals("authority"))return ability.tier().equals("awakening")
                 ||com.huntersandgates.progression.PowerProgression.effective(actor,ability.family()).ordinal()>=ability.requiredMastery().ordinal()
                 ||com.huntersandgates.progression.PowerProgression.legacyAbility(actor,ability.id());

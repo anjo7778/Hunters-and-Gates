@@ -179,7 +179,7 @@ public final class PowerEngine {
     }
     /** Managed hunters use native fatigue/pacing; ordinary SLR NPCs retain their native cooldown-only contract. */
     public static boolean castNpc(net.solocraft.entity.HunterEntity caster,PowerCatalog.Ability ability) {
-        if(caster==null||ability==null)return false;
+        if(caster==null||ability==null||PowerEvolution.playerOnly(ability))return false;
         if(SocietyPowerAccess.isManaged(caster))return SocietyPowerAccess.tryCast(caster,ability);
         if(!PowerCombat.canUseAbility(caster,ability.id())||!PowerEvolution.canUse(caster,ability))return false;
         if(AbilityCooldowns.isOnCooldown(caster,"huntersgates",ability.id())||AbilityCooldowns.isOnCooldown(caster,"huntersgates","npc_cast_interval"))return false;

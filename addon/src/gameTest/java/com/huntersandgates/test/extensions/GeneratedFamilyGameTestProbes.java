@@ -6,7 +6,8 @@ public final class GeneratedFamilyGameTestProbes {
     public static java.util.List<FamilyGameTestProbe> create() {
         return java.util.List.of(
                 scoped("earth", new com.huntersandgates.families.earth.gametest.EarthNativeProbe()),
-                scoped("gate_of_babylon", new com.huntersandgates.families.gate_of_babylon.gametest.TreasuryNativeProbe())
+                scoped("gate_of_babylon", new com.huntersandgates.families.gate_of_babylon.gametest.TreasuryNativeProbe()),
+                scoped("sans", new com.huntersandgates.families.sans.gametest.ColossusNativeProbe())
         );
     }
     private static <T extends FamilyGameTestProbe> T scoped(String family,T provider) {

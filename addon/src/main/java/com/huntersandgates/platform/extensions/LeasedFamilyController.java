@@ -17,6 +17,9 @@ public abstract class LeasedFamilyController extends Entity implements BoundedFa
     protected LeasedFamilyController(EntityType<? extends LeasedFamilyController> type,Level level){super(type,level);noPhysics=true;}
     final boolean bind(FamilyExecution value,com.huntersandgates.power.NativeCastCommits.Funding token){
         if(execution!=null||!(token==null?value.valid():value.planningValid())||value.limits().controllers()<1||level()!=value.level())return false;
+        if(sustainedLifetime()&&(token==null||!"sans".equals(value.family())
+                ||!"sans:gaster_colossus".equals(value.step().text("handler",""))
+                ||!FamilyModules.supportsUpkeep(com.huntersandgates.platform.PowerCatalog.get().abilities().get(value.abilityId()))))return false;
         funding=token;
         execution=value.forController(this,token);if(execution==null)return false;
         lifetime=Math.min(value.limits().durationTicks(),value.step().integer("duration_ticks",value.limits().durationTicks()));
@@ -25,6 +28,8 @@ public abstract class LeasedFamilyController extends Entity implements BoundedFa
         if(initialized&&token==null)entityData.set(RENDER_ADMITTED,true);
         return initialized;
     }
+    /** Explicit, funded Colossus-only opt-in. All existing controllers retain finite lifetime. */
+    protected boolean sustainedLifetime(){return false;}
     /** Called before world admission. A false result charges no native cast cost. */
     protected abstract boolean initialize(FamilyExecution execution);
     /** Opt-in pure revalidation of every bounded logical node/target/geometry plan; default denial. */
@@ -43,6 +48,7 @@ public abstract class LeasedFamilyController extends Entity implements BoundedFa
             &&execution!=null&&execution.planningValid()&&execution.loaded(getBoundingBox())&&validateFundedPlan(execution);}
     public final boolean pendingFunding(){return funding!=null&&funding.pending();}
     public final boolean fundedActive(){return funding!=null&&funding.active();}
+    protected final int committedPlayerMana(){return funding==null?0:funding.committedPlayerMana(this);}
     /** Native admission only: neither a family nor a client can present a still-pending token. */
     public final boolean admitFundedPresentation(com.huntersandgates.power.NativeCastCommits.Funding token){
         if(token==null||funding!=token||!token.active()||!leaseValid())return false;
@@ -55,7 +61,10 @@ public abstract class LeasedFamilyController extends Entity implements BoundedFa
     @Override public final void tick(){
         super.tick();if(!(level()instanceof ServerLevel))return;
         if(pendingFunding()){if(!retainedSourceValid())discard();return;}
-        if(!leaseValid()||++age>lifetime){discard();return;}serverTick(execution,age);
+        if(!leaseValid()){discard();return;}
+        if(age<Integer.MAX_VALUE)age++;
+        if(age>lifetime&&!sustainedLifetime()){discard();return;}
+        serverTick(execution,age);
     }
     @Override public final void remove(RemovalReason reason){
         // A join callback can retire the source before the level attaches its

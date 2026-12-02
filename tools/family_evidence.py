@@ -27,7 +27,7 @@ def verify_gameplay(catalog, evidence, source, expected_catalog=None, *, with_np
         raise ValueError("Every eligible NPC family must reject Authority acquired from mastery alone.")
     for family in families:
         abilities = {a["id"] for a in catalog["abilities"] if a["family"] == family}
-        starters = {a["id"] for a in catalog["abilities"] if a["family"] == family and a.get("tier", "awakening") != "authority"}
+        starters = {a["id"] for a in catalog["abilities"] if a["family"] == family and a.get("tier", "awakening") != "authority" and a["id"] != "sans_gaster_colossus"}
         player_ids=evidence["players"][family]
         npc_ids=evidence["npcs"].get(family,[])
         if (set(player_ids) != abilities or len(player_ids)!=len(abilities)

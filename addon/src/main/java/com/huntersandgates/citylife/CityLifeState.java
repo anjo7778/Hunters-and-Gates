@@ -22,11 +22,11 @@ public final class CityLifeState {
     public static final long MAX_MONEY = 1_000_000_000_000_000L;
     public static final Set<String> RESIDENTIAL = Set.of("APARTMENT", "HOUSE", "PENTHOUSE", "MANSION", "ISLAND_ESTATE");
     public static final Set<String> PURCHASABLE = Set.of("APARTMENT", "HOUSE", "PENTHOUSE", "MANSION", "ISLAND_ESTATE", "GARAGE", "HANGAR", "HELIPAD", "TRAINING_CENTER", "LABORATORY");
-    public static final Set<String> BUSINESS = Set.of("HOTEL", "SHOP", "SUPERMARKET", "RESTAURANT", "CINEMA", "WORKSHOP", "BANK", "DEALERSHIP", "CLINIC", "HOSPITAL", "TRAINING_CENTER", "LABORATORY", "SCHOOL", "UNIVERSITY", "POLICE", "FIRE_STATION", "GOVERNMENT", "ACADEMY");
+    public static final Set<String> BUSINESS = Set.of("HOTEL", "SHOP", "SUPERMARKET", "RESTAURANT", "CINEMA", "WORKSHOP", "BANK", "DEALERSHIP", "CLINIC", "HOSPITAL", "TRAINING_CENTER", "LABORATORY", "SCHOOL", "UNIVERSITY", "POLICE", "FIRE_STATION", "GOVERNMENT", "ACADEMY", "MILITARY_BASE", "RESOURCE_DEPOT");
 
     public enum OwnerKind { PUBLIC, CIVILIAN, PLAYER }
     public enum Routine { HOME, COMMUTING, WORKING, STUDYING, SHOPPING, LEISURE, RECOVERING, EVACUATING, SHELTERED, RESPONDING, DECEASED }
-    public enum Job { CLERK, TEACHER, DOCTOR, NURSE, ENGINEER, DRIVER, COOK, POLICE, FIREFIGHTER, RESEARCHER, INSTRUCTOR, STUDENT, RETIRED }
+    public enum Job { CLERK, TEACHER, DOCTOR, NURSE, ENGINEER, DRIVER, COOK, POLICE, FIREFIGHTER, RESEARCHER, INSTRUCTOR, STUDENT, RETIRED, SOLDIER, RESOURCE_CLERK }
     public enum IncidentKind { GATE_BREAK, ESCAPED_MONSTER, FIRE, ROAD_ACCIDENT }
     public enum IncidentStatus { REPORTED, EVACUATING, RESPONDING, RECOVERY, CLOSED }
     public enum ParcelStatus { IN_TRANSIT, READY, RETURNED, CLAIMED }
@@ -513,8 +513,8 @@ public final class CityLifeState {
         };
     }
     public static long rent(String kind) { return kind.equals("HOTEL") ? 30 : RESIDENTIAL.contains(kind) ? Math.max(20, price(kind) / 200) : 0; }
-    public static long wage(Job job) { return switch (job) { case DOCTOR, RESEARCHER -> 60; case TEACHER, ENGINEER, INSTRUCTOR -> 45; case POLICE, FIREFIGHTER, NURSE -> 40; case STUDENT, RETIRED -> 0; default -> 30; }; }
-    private static Job job(String kind) { return switch (kind) { case "HOSPITAL", "CLINIC" -> Job.DOCTOR; case "SCHOOL", "UNIVERSITY" -> Job.TEACHER; case "WORKSHOP" -> Job.ENGINEER; case "POLICE" -> Job.POLICE; case "FIRE_STATION" -> Job.FIREFIGHTER; case "LABORATORY" -> Job.RESEARCHER; case "ACADEMY", "TRAINING_CENTER" -> Job.INSTRUCTOR; case "RESTAURANT" -> Job.COOK; default -> Job.CLERK; }; }
+    public static long wage(Job job) { return switch (job) { case DOCTOR, RESEARCHER -> 60; case TEACHER, ENGINEER, INSTRUCTOR -> 45; case POLICE, FIREFIGHTER, NURSE, SOLDIER -> 40; case STUDENT, RETIRED -> 0; default -> 30; }; }
+    private static Job job(String kind) { return switch (kind) { case "HOSPITAL", "CLINIC" -> Job.DOCTOR; case "SCHOOL", "UNIVERSITY" -> Job.TEACHER; case "WORKSHOP" -> Job.ENGINEER; case "POLICE" -> Job.POLICE; case "MILITARY_BASE" -> Job.SOLDIER; case "RESOURCE_DEPOT" -> Job.RESOURCE_CLERK; case "FIRE_STATION" -> Job.FIREFIGHTER; case "LABORATORY" -> Job.RESEARCHER; case "ACADEMY", "TRAINING_CENTER" -> Job.INSTRUCTOR; case "RESTAURANT" -> Job.COOK; default -> Job.CLERK; }; }
     private static String firstName(int seed) { return List.of("Alex", "Morgan", "Sam", "Taylor", "Jordan", "Avery", "Riley", "Robin", "Casey", "Jamie", "Drew", "Quinn", "Reese", "Cameron", "Skyler", "Rowan").get(Math.floorMod(seed, 16)); }
     private static String surname(int seed) { return List.of("Park", "Silva", "Walker", "Kim", "Rivera", "Chen", "Singh", "Lee", "Brown", "Mori", "Stone", "Reed", "Khan", "Costa", "Woods", "Lin").get(Math.floorMod(seed, 16)); }
     public static UUID identity(String key) { return UUID.nameUUIDFromBytes(("huntersgates:citylife:" + key).getBytes(StandardCharsets.UTF_8)); }

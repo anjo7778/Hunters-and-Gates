@@ -435,7 +435,7 @@ public final class CityLifeService {
         case DOCTOR, NURSE, RESEARCHER -> VillagerProfession.CLERIC;
         case TEACHER, STUDENT, INSTRUCTOR -> VillagerProfession.LIBRARIAN;
         case ENGINEER -> VillagerProfession.TOOLSMITH; case COOK -> VillagerProfession.BUTCHER;
-        case POLICE, FIREFIGHTER -> VillagerProfession.ARMORER; default -> VillagerProfession.NONE;
+        case POLICE, FIREFIGHTER, SOLDIER -> VillagerProfession.ARMORER; case RESOURCE_CLERK -> VillagerProfession.TOOLSMITH; default -> VillagerProfession.NONE;
     }; }
     static void discardView(MinecraftServer server, Civilian person) {
         Entity view = server.overworld().getEntity(person.id);
@@ -624,9 +624,13 @@ public final class CityLifeService {
                                 :incident.kind==IncidentKind.ROAD_ACCIDENT?Set.of("POLICE"):Set.of("POLICE","FIRE_STATION"),"");
                 if (incident.shelter.isEmpty()||incident.hospital.isEmpty()||incident.responder.isEmpty()) continue;
                 state.civilians.values().stream().filter(c->c.country==incident.country&&c.city==incident.city&&c.health>=16
-                        &&Set.of(Job.DOCTOR,Job.NURSE,Job.POLICE,Job.FIREFIGHTER).contains(c.job)&&c.routine!=Routine.RESPONDING)
+                        &&(Set.of(Job.DOCTOR,Job.NURSE,Job.POLICE,Job.FIREFIGHTER).contains(c.job)
+                                ||c.job==Job.SOLDIER&&(incident.kind==IncidentKind.GATE_BREAK||incident.kind==IncidentKind.ESCAPED_MONSTER))
+                        &&c.routine!=Routine.RESPONDING)
                         .sorted(Comparator.comparingInt(c->incident.kind==IncidentKind.FIRE&&c.job==Job.FIREFIGHTER
-                                ||incident.kind==IncidentKind.ROAD_ACCIDENT&&c.job==Job.POLICE?0:1))
+                                ||incident.kind==IncidentKind.ROAD_ACCIDENT&&c.job==Job.POLICE
+                                ||(incident.kind==IncidentKind.GATE_BREAK||incident.kind==IncidentKind.ESCAPED_MONSTER)
+                                  &&(c.job==Job.POLICE||c.job==Job.SOLDIER)?0:1))
                         .limit(8).forEach(c->incident.workers.add(c.id));
                 state.civilians.values().stream().filter(c->c.country==incident.country&&c.city==incident.city&&c.health>0&&!incident.workers.contains(c.id))
                         .limit(64).forEach(c->incident.affected.add(c.id));

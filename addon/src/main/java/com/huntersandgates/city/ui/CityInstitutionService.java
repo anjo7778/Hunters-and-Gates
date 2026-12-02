@@ -26,7 +26,8 @@ public final class CityInstitutionService {
         return switch (kind) {
             case ACADEMY, UNIVERSITY, TRAINING_CENTER -> List.of(Page.ACADEMY, Page.HUNTERS);
             case GUILD_HQ -> List.of(Page.OVERVIEW, Page.HUNTERS, Page.SERVICES, Page.NEWS);
-            case ASSOCIATION, GOVERNMENT, POLICE, CONTAINMENT -> List.of(Page.ASSOCIATION, Page.HUNTERS, Page.NEWS);
+            case ASSOCIATION, GOVERNMENT, POLICE, CONTAINMENT, MILITARY_BASE -> List.of(Page.ASSOCIATION, Page.HUNTERS, Page.NEWS);
+            case RESOURCE_DEPOT -> List.of(Page.HUNTERS,Page.SERVICES,Page.MARKET);
             case WORKSHOP, LABORATORY -> List.of(Page.SERVICES, Page.HUNTERS);
             case AUCTION_HOUSE, BANK -> List.of(Page.MARKET);
             case SHOP -> List.of(Page.MARKET,Page.SERVICES,Page.NEWS);
@@ -65,6 +66,10 @@ public final class CityInstitutionService {
         Set<FacilityKind> kinds = workplaces(profession);
         var choices = plan.facilities().stream().filter(f -> f.countryId() == country && kinds.contains(f.kind()))
                 .sorted(Comparator.comparing(InfrastructurePlan.Facility::id)).toList();
+        // Prefer a dedicated accepted annex. An older frozen plan, or a
+        // recorded no-site omission, keeps the already existing workplace.
+        var dedicated=choices.stream().filter(f->f.kind().immersionAnnex()).toList();
+        if(!dedicated.isEmpty())choices=dedicated;
         return choices.isEmpty() ? Optional.empty() : Optional.of(choices.get(Math.floorMod(identity.hashCode(), choices.size())));
     }
 
@@ -76,9 +81,9 @@ public final class CityInstitutionService {
             case "ASSOCIATION", "NATIVE_STAFF" -> Set.of(FacilityKind.ASSOCIATION);
             case "REPORTER" -> Set.of(FacilityKind.NEWSROOM,FacilityKind.SHOP);
             case "POLICE_OFFICER" -> Set.of(FacilityKind.POLICE);
-            case "SOLDIER" -> Set.of(FacilityKind.CONTAINMENT);
-            case "GATE_MINER","MATERIAL_COLLECTOR" -> Set.of(FacilityKind.CONTAINMENT,FacilityKind.WORKSHOP);
-            case "PORTER" -> Set.of(FacilityKind.FREIGHT_TERMINAL,FacilityKind.CONTAINMENT);
+            case "SOLDIER" -> Set.of(FacilityKind.MILITARY_BASE,FacilityKind.CONTAINMENT);
+            case "GATE_MINER","MATERIAL_COLLECTOR" -> Set.of(FacilityKind.RESOURCE_DEPOT,FacilityKind.CONTAINMENT,FacilityKind.WORKSHOP);
+            case "PORTER" -> Set.of(FacilityKind.RESOURCE_DEPOT,FacilityKind.FREIGHT_TERMINAL,FacilityKind.CONTAINMENT);
             case "MEDICAL_WORKER" -> Set.of(FacilityKind.HOSPITAL,FacilityKind.CLINIC);
             case "HUNTER", "CIVILIAN" -> Set.of(FacilityKind.GUILD_HQ);
             default -> Set.of();

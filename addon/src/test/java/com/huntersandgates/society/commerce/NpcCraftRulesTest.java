@@ -42,6 +42,44 @@ class NpcCraftRulesTest {
         assertNull(NpcCraftRules.plan(2,1,Integer.MAX_VALUE,512));
     }
 
+    @Test void highestQualityRequiresActualStockSkillDesignCapacityAndGold(){
+        for(int iron=-1;iron<=65;iron++)for(int sticks=-1;sticks<=5;sticks++)
+            for(int lots=0;lots<=9;lots++)for(int flags=0;flags<4;flags++)
+                for(long wallet:new long[]{0,39,40,119,120,199,200,10_000}){
+                    boolean master=(flags&1)!=0,learned=(flags&2)!=0;
+                    NpcCraftRules.Quality expected=null;int need=0,days=0;
+                    for(var quality:NpcCraftRules.Quality.values()){
+                        int extra=quality.ordinal()*2,units=2+extra;
+                        if((quality.ordinal()==0||master&&(quality.ordinal()!=2||learned))
+                                &&iron>=units&&iron<=64&&sticks>=1&&sticks<=64
+                                &&lots>=2&&lots<=8&&lots-(iron==units?1:0)-(sticks==1?1:0)+1<=8
+                                &&(1+extra)*10L<=wallet/4){
+                            expected=quality;need=units;days=1+extra;
+                        }
+                    }
+                    var actual=NpcCraftRules.preferred(master,learned,250,iron,sticks,lots,8,1,100,wallet);
+                    if(expected==null){if(actual!=null)fail("Unauthorized quality");continue;}
+                    if(actual==null||actual.quality()!=expected||actual.days()!=days||actual.fee()!=10L*days
+                            ||actual.plan().ironLeft()!=iron-need||actual.plan().sticksLeft()!=sticks-1)
+                        fail("Incorrect quality choice or material conservation");
+                }
+    }
+
+    @Test void durabilityAndLegacyOrdinaryFallbackStayBounded(){
+        var ordinary=NpcCraftRules.Quality.ORDINARY;var master=NpcCraftRules.Quality.MASTERWORK;
+        var signature=NpcCraftRules.Quality.SIGNATURE;
+        assertEquals(250,ordinary.durability(250));
+        assertEquals(287,master.durability(250));
+        assertEquals(312,signature.durability(250));
+        assertEquals(0,signature.durability(5001));
+        assertNull(NpcCraftRules.quote(signature,true,false,250,6,1,4,512,1,100,10000));
+        assertNull(NpcCraftRules.quote(master,false,true,250,4,1,4,512,1,100,10000));
+        assertNull(NpcCraftRules.quote(signature,true,true,250,5,1,4,512,1,100,10000));
+        assertEquals(ordinary,NpcCraftRules.preferred(true,true,250,6,1,4,512,1,100,40).quality());
+        assertEquals(master,NpcCraftRules.preferred(true,true,250,4,1,4,512,1,100,10_000).quality());
+        assertEquals(signature,NpcCraftRules.preferred(true,true,250,6,1,512,512,1,100,10_000).quality());
+    }
+
     @Test void onlyReviewedOrdinaryIngredientsAreSupported(){
         assertTrue(NpcCraftRules.ingredient("minecraft:iron_ingot"));
         assertTrue(NpcCraftRules.ingredient("minecraft:stick"));

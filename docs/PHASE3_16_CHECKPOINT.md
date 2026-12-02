@@ -714,6 +714,66 @@ The active pack remains 0.5.0-alpha.5.
   encounter progression, special power execution in abstract encounters,
   scouting, retreat/extraction and reinforcements are still open.
 
+## Thirtieth slice: persistent deterministic encounter core (3.16.10d/e/f)
+
+- Add isolated `ExpeditionProgress`, a bounded, immutable operation plan and
+  resumable encounter state (50 participants, 32 objectives, 8 KiB input cap).
+  Each admitted world-tick observation advances at most one tactical turn.
+  Seeded per-participant decisions track objective work, condition, fatigue,
+  cover, reach and elapsed time across ordered objectives. Withdrawal consumes
+  its own turns and hostile pressure. Objective completion, withdrawal,
+  incapacitation and a deadline are distinct terminal states. Terminal or
+  replayed observations cannot advance the state.
+- Versioned strict binary round trip retains the exact operation identity,
+  scenario plan, members, condition, fatigue, phase, turn and last observed
+  tick. No free recovery, native XP, inventory, mana, reward, injury, death or
+  gate-clear commit exists in this class. Caller must preserve malformed
+  original bytes on rejection. This is a first-party model requiring reviewed
+  actual content and native ownership before activation, not a native saved
+  expedition or evidence of actual Minecraft enemy combat.
+- Standalone Java 21 smoke passed 4,000 seeded scenarios, 187,120 step
+  observations and 3,268 terminal trajectories, including repeat/reload,
+  roster order, condition/fatigue monotonicity, withdrawal, deadline and
+  truncated checkpoint rejection. The committed model blob
+  `16048152ab4fe1f42c7dc9d56f048f25ab14bd6b` matches the tested source.
+  Added equivalent JUnit tests (not run in Gradle here).
+- Tighten the previous independent candidate tracker: a native observer
+  callback before the first eligibility check now invalidates later adoption
+  during the same pass, and overflow of the observation set fails closed.
+  Extend the native fixture; it has not executed.
+- Model limitations: no native world-cycle scheduler or persistent native
+  envelope yet, no reviewed enemy/ability descriptor adapters, supplies,
+  special casts, leader succession, morale, safe rest, scouting intelligence,
+  actual reinforcement/rescue commitments, partial native settlement, verified
+  physical handoff, or authorized UI. The local condition model is not a
+  separate native HP ledger. Do not feed its simulated outcomes into
+  recordRaidProfiles or mark a gate cleared. Preserve the currently native
+  outcome and physical authorities until their full contracts pass.
+
+### Completion gate for the entire phase
+
+The accepted roadmap is broader than tactical encounters. The 30 checkpoint
+slices do not close any unverified subphase merely by adding a model or a test.
+Remaining high-level implementation and acceptance obligations include:
+
+| Scope | Outstanding obligations |
+|---|---|
+| 3.16.1 | Default original-world activation, complete canon-free replacement and history/role compatibility, original appearance and institutional generation |
+| 3.16.2 | Audit/adapt remaining native public and admin level/XP presentations, verify earned growth and private-data boundaries |
+| 3.16.3 | Actual lawful guild consolidation/dissolution, claim preservation, configurable political and economic competition |
+| 3.16.4 | Broader finite procurement/production and regional stocks; coordinate Phase 6 content and Phase 4 transport |
+| 3.16.5 | Specialty examinations and qualification-to-career integration acceptance |
+| 3.16.6 | Actual exceptional craft/commission and discovery paths; broader authorized agent contract negotiation |
+| 3.16.7 | Remaining governance decisions and Phase 5 tournament integration |
+| 3.16.8 | Detailed verified news, interviews, archive/history integration, disclosure acceptance |
+| 3.16.9 | Remaining creation settings, safe migration, owner authorization, rendered pages, measured population presets and long-run workloads |
+| 3.16.10 | Reviewed content/capability adapters, authoritative encounter scheduler and save envelope, real rest/retreat/rescue/reinforcement, conserved native settlement, handoff and UI |
+
+No default change, merge, publication, or activation until exact-source
+native, rendered and pack compatibility gates pass. The 50,000 population
+target remains explicitly unsupported until capacity and measured workloads
+justify it.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

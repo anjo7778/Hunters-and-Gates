@@ -38,13 +38,18 @@ public final class NativeManaAnvilGameTests {
     private static final class Fixture {
         final GameTestHelper helper;
         final TestHunters actor;
-        final BlockEntity station;
+        final BlockEntity station,pylon;
+        final BlockPos fuelPos;
         final AbstractContainerMenu menu;
         final IItemHandler inventory;
         final int output,patternSlot;
         final Map<String,ItemStack> components=new LinkedHashMap<>();
         final List<NativeTwoSlotRecipeChecks.Stage> stages;
-        final BooleanSupplier fuelConsumed;
+        // The donor decides the yield of a real crystal; do not assume one
+        // crystal covers an entire multi-stage route or write its mana fields.
+        private static final int MAX_FUEL_CRYSTALS=9;
+        BooleanSupplier fuelConsumed;
+        int fuelCount,storedBeforeFuel;
         int initialMana,previousMana,charged;
         long started;
         int totalCost;
@@ -53,6 +58,11 @@ public final class NativeManaAnvilGameTests {
         Fixture(GameTestHelper helper,TestHunters actor,BlockEntity station,
                 BlockPos fuelPos,List<NativeTwoSlotRecipeChecks.Stage> stages)throws Exception{
             this.helper=helper;this.actor=actor;this.station=station;this.stages=stages;
+            this.fuelPos=fuelPos;
+            pylon=helper.getLevel().getBlockEntity(fuelPos);
+            helper.assertTrue(Class.forName("net.slrforge.block.entity.ManaPylonTileEntity").isInstance(pylon),
+                "Actual adjacent native Mana Pylon controller");
+            helper.assertTrue(integer(pylon,"storedMana")==0,"Physical pylon starts empty");
             inventory=stationInventory(station);
             menu=menu(helper,actor.player,station.getBlockPos(),1);
             output=integer(station,"outputSlot");patternSlot=integer(station,"patternSlot");
@@ -72,15 +82,34 @@ public final class NativeManaAnvilGameTests {
                 produced.add(stage.output());
                 totalCost+=stage.mana();
             }
+            feedNextCrystal();
+        }
+        void feedNextCrystal(){
+            helper.assertTrue(fuelCount<MAX_FUEL_CRYSTALS,
+                "Bounded native fuel budget exhausted: count="+fuelCount+", stored="+integer(pylon,"storedMana")
+                +", available="+integer(menu,"mana")+", required="+totalCost);
+            storedBeforeFuel=integer(pylon,"storedMana");
             fuelConsumed=feedPylon(helper,actor.player,fuelPos);
+            fuelCount++;
         }
         void ensureReady(){
-            helper.assertTrue(fuelConsumed.getAsBoolean()&&integer(menu,"mana")>=totalCost,
-                "Actual native pylon fuel consumed and sufficient mana available for all four stages");
+            int stored=integer(pylon,"storedMana"),available=integer(menu,"mana");
+            boolean consumed=fuelConsumed.getAsBoolean();
+            String details=" [fuel="+fuelCount+", consumed="+consumed+", before="+storedBeforeFuel
+                +", stored="+stored+", available="+available+", capacity="+integer(menu,"manaCapacity")
+                +", required="+totalCost+"]";
+            helper.assertTrue(consumed,"Wait for actual native pylon fuel absorption"+details);
+            helper.assertTrue(stored>storedBeforeFuel,"Actual crystal must increase physical stored mana"+details);
+            helper.assertTrue(available==stored,"Isolated native anvil must see its adjacent pylon's mana"+details);
+            if(available<totalCost){
+                feedNextCrystal();
+                helper.assertTrue(false,"Wait for another real native crystal; previous fuel was insufficient"+details);
+            }
         }
         void begin(){
             initialMana=integer(menu,"mana");previousMana=initialMana;
-            helper.assertTrue(initialMana>=totalCost,"Record actual charged network");
+            helper.assertTrue(initialMana>=totalCost&&initialMana==integer(pylon,"storedMana")
+                &&fuelConsumed.getAsBoolean(),"Record actual charged network without pending fuel");
         }
         void start(NativeTwoSlotRecipeChecks.Stage stage){
             String target=stage.pattern()==null?"ASSEMBLY":"SHAPING";
@@ -139,8 +168,9 @@ public final class NativeManaAnvilGameTests {
             charged+=stage.mana();
         }
         void finish(){
-            helper.assertTrue(initialMana-integer(menu,"mana")==totalCost&&charged==totalCost,
-                "Exact cumulative mana debit across all four timed native stages");
+            helper.assertTrue(initialMana-integer(menu,"mana")==totalCost&&charged==totalCost
+                &&initialMana-integer(pylon,"storedMana")==totalCost&&fuelConsumed.getAsBoolean(),
+                "Exact cumulative mana debit across all four timed native stages, measured at station and physical pylon");
             var actual=new TreeSet<String>();
             components.forEach((id,item)->{if(!item.isEmpty())actual.add(id);});
             helper.assertTrue(actual.equals(Set.of("huntersgates:argentite_sword","huntersgates:runefrost_chestplate")),

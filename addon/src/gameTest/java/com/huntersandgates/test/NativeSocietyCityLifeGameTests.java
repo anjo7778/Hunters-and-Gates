@@ -603,6 +603,72 @@ public final class NativeSocietyCityLifeGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=180)
+    public static void staffedEquipmentCounterUsesOneRealLocalConsignmentAndNativeSettlement(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var source=TestHunters.unawakened(helper);var buyer=TestHunters.unawakened(helper)){
+            var server=fixture.level.getServer();var services=SocietyServices.state(server);
+            var ledger=services.commerce();long cycle=fixture.data.getSimulationCycle();
+            var seller=new com.nexshey.huntersociety.data.SocietyHunterProfile(UUID.randomUUID(),null,"Consigning Hunter","E","Fighter");
+            seller.level=1;seller.potential=50;seller.awakeningPower=100;seller.powerCeiling=500;seller.marketGold=1000;seller.markIndependent();
+            com.nexshey.huntersociety.hunter.HunterProgressionRules.recalculatePower(seller);
+            fixture.data.putHunterProfile(seller);
+            try{
+                var life=services.life();
+                life.enroll(seller.hunterId,com.huntersandgates.society.life.LifeState.Career.HUNTER,com.huntersandgates.society.life.LifeState.Specialty.FRONTLINE,"Test consignment",false,25,false,cycle,0,0);
+                life.observe(seller.hunterId,cycle,0,0,true,false,0,com.huntersandgates.society.life.LifeState.Routine.AVAILABLE);
+                var sword=new ItemStack(Items.IRON_SWORD);sword.setDamageValue(7);
+                sword.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("Real consigned sword"));
+                source.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,sword.copy());
+                var acquired=com.huntersandgates.society.commerce.CommerceService.openFixedPrice(source.player,fixture.data,ledger,1,3);
+                helper.assertTrue(acquired.ok()&&com.huntersandgates.society.commerce.CommerceService.buyFixedPriceHunter(server,fixture.data,ledger,seller.hunterId,acquired.id(),1).ok()
+                        &&com.huntersandgates.society.commerce.CommerceService.claimProceeds(source.player,fixture.data,ledger).ok()
+                        &&com.huntersandgates.society.commerce.CommerceService.openHunterFixedPrice(server,fixture.data,ledger,seller.hunterId,acquired.id()).ok(),
+                        "The counter stock originates in an actual native Hunter-owned lot");
+                buyer.state().golds=1_000_000_000_000L;
+                var point=fixture.workshop.entrance().relative(Direction.SOUTH,2);
+                fixture.level.setBlock(point.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                fixture.level.setBlock(point,Blocks.AIR.defaultBlockState(),3);fixture.level.setBlock(point.above(),Blocks.AIR.defaultBlockState(),3);
+                buyer.player.setPos(Vec3.atBottomCenterOf(point));
+                helper.assertTrue(!com.huntersandgates.citylife.CityEquipmentCounter.open(buyer.player,fixture.workshop.id()).open(),"An empty building is not an operating counter");
+                var worker=fixture.state.civilians().stream().filter(c->c.job()!=CityLifeState.Job.STUDENT&&c.job()!=CityLifeState.Job.RETIRED&&c.workplace().isEmpty()).findFirst().orElseThrow();
+                helper.assertTrue(fixture.state.employ(worker.id(),fixture.workshop.id()),"A real existing civilian is employed by the workshop");
+                // Disposable fixture establishes the saved arrival/work checkpoint and an actual local native body;
+                // this test does not certify the separate commuting scheduler.
+                var location=CityLifeState.Civilian.class.getDeclaredField("location");location.setAccessible(true);location.set(worker,fixture.workshop.id());
+                var routine=CityLifeState.Civilian.class.getDeclaredField("routine");routine.setAccessible(true);routine.set(worker,CityLifeState.Routine.WORKING);
+                var body=EntityType.VILLAGER.create(fixture.level);body.setUUID(worker.id());body.setNoAi(true);body.setNoGravity(true);
+                body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);body.setPos(Vec3.atBottomCenterOf(point));
+                helper.assertTrue(fixture.level.addFreshEntity(body),"The assigned employee has a real loaded body");
+                var view=com.huntersandgates.citylife.CityEquipmentCounter.open(buyer.player,fixture.workshop.id());
+                helper.assertTrue(view.open()&&view.rows().size()==1&&view.rows().getFirst().title().equals("Real consigned sword")&&view.token()!=null,"Only the exact local Hunter listing appears");
+                long balance=PlayerGuildFunds.balance(buyer.player),price=view.rows().getFirst().totalPrice(),hunterGold=seller.marketGold;
+                helper.assertTrue(!com.huntersandgates.citylife.CityEquipmentCounter.purchase(source.player,view.token(),0).ok(),"Foreign player cannot use the quote");
+                life.observe(seller.hunterId,cycle,0,0,true,false,1,com.huntersandgates.society.life.LifeState.Routine.AVAILABLE);
+                helper.assertTrue(!com.huntersandgates.citylife.CityEquipmentCounter.purchase(buyer.player,view.token(),0).ok()&&PlayerGuildFunds.balance(buyer.player)==balance,"Changed consignment region fails without debit");
+                life.observe(seller.hunterId,cycle,0,0,true,false,0,com.huntersandgates.society.life.LifeState.Routine.AVAILABLE);
+                var staffed=com.huntersandgates.citylife.CityEquipmentCounter.open(buyer.player,fixture.workshop.id());
+                routine.set(worker,CityLifeState.Routine.HOME);
+                helper.assertTrue(!com.huntersandgates.citylife.CityEquipmentCounter.purchase(buyer.player,staffed.token(),0).ok()&&PlayerGuildFunds.balance(buyer.player)==balance,"Employee going off duty invalidates checkout");
+                routine.set(worker,CityLifeState.Routine.WORKING);
+                var fresh=com.huntersandgates.citylife.CityEquipmentCounter.open(buyer.player,fixture.workshop.id());
+                buyer.player.setPos(Vec3.atBottomCenterOf(fixture.hotel.entrance()));
+                helper.assertTrue(!com.huntersandgates.citylife.CityEquipmentCounter.purchase(buyer.player,fresh.token(),0).ok()&&PlayerGuildFunds.balance(buyer.player)==balance,"Leaving the actual counter invalidates checkout");
+                buyer.player.setPos(Vec3.atBottomCenterOf(point));
+                var finalQuote=com.huntersandgates.citylife.CityEquipmentCounter.open(buyer.player,fixture.workshop.id());
+                helper.assertTrue(com.huntersandgates.citylife.CityEquipmentCounter.purchase(buyer.player,finalQuote.token(),0).ok()
+                        &&!com.huntersandgates.citylife.CityEquipmentCounter.purchase(buyer.player,finalQuote.token(),0).ok()
+                        &&PlayerGuildFunds.balance(buyer.player)==balance-price,"One native price is paid; the one-use quote cannot replay");
+                helper.assertTrue(com.huntersandgates.society.commerce.CommerceService.claimLot(buyer.player,fixture.data,ledger,acquired.id()).ok()
+                        &&ItemStack.matches(sword,buyer.player.getMainHandItem())&&ledger.payments().size()==1
+                        &&ledger.payments().getFirst().owner.equals(com.huntersandgates.society.commerce.CommerceState.Owner.hunter(seller.hunterId)),
+                        "Claim returns the original component-bearing item and actual NPC seller owns the sole payable");
+                com.huntersandgates.society.commerce.CommerceService.advance(server,fixture.data,ledger,cycle,8);
+                helper.assertTrue(seller.marketGold==hunterGold+price&&ledger.payments().isEmpty(),"Native seller wallet receives the exact sale once");
+                helper.assertTrue(com.huntersandgates.citylife.CityEquipmentCounter.open(buyer.player,fixture.workshop.id()).rows().isEmpty(),"Counter does not create replacement stock after purchase");
+            }finally{fixture.data.allHunterProfiles().remove(seller);}
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=180)
     public static void emergencyWorkersAndEvacueesTakeRealTripsAndResolutionClearsOnlyItsOwnClosure(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true)){
             var server=fixture.level.getServer();var people=fixture.state.civilians().stream().filter(c->c.job()!=CityLifeState.Job.STUDENT).toList();

@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -42,6 +43,30 @@ class EquipmentCatalogTests(unittest.TestCase):
                 self.assertEqual(item["effects"], [])
             name = item["id"].split(":")[1]
             self.assertTrue((RES / "assets" / "huntersgates" / "models" / "item" / (name + ".json")).is_file())
+    def test_repair_contract_covers_every_finished_weapon_and_armor(self):
+        catalog = json.loads((DATA / "equipment" / "catalog.json").read_text())
+        rows = [item for item in catalog["items"] if item["kind"] in ("weapon", "armor")]
+        self.assertEqual(len(rows), 101)
+        self.assertEqual(sum(row["kind"] == "weapon" for row in rows), 57)
+        self.assertEqual(sum(row["kind"] == "armor" for row in rows), 44)
+        expected = {row["id"]: row["repair"] for row in rows}
+        self.assertEqual(len(expected), len(rows))
+        source = RES.parent.parent
+        profiles = (source / "main/java/com/huntersandgates/equipment/GearProfiles.java").read_text()
+        fixture = (source / "gameTest/java/com/huntersandgates/test/NativeEquipmentRepairGameTests.java").read_text()
+        runtime_pairs = re.findall(r'new Profile\("([^"]+)","(?:weapon|armor)","[^"]+","[^"]+","([^"]+)"\)', profiles)
+        native_pairs = re.findall(r'new Gear\("([^"]+)","([^"]+)"\)', fixture)
+        self.assertEqual(len(runtime_pairs), len(expected))
+        self.assertEqual(len(native_pairs), len(expected))
+        self.assertEqual(dict(runtime_pairs), expected)
+        self.assertEqual(dict(native_pairs), expected)
+        for row in rows:
+            if row["grade"] in ("OMEGA", "GOD"):
+                self.assertEqual(row["repair"], "huntersgates:mana_crystal_" + row["grade"].lower())
+                self.assertTrue(row["discovery_only"])
+            else:
+                self.assertTrue(row["repair"].endswith("_ingot"))
+
     def test_crystal_recipe_consumes_native_input(self):
         recipe = json.loads((DATA / "recipe" / "resonance_crystal.json").read_text())
         self.assertIn({"item": "sololeveling:mana_crystal_c"}, recipe["ingredients"])

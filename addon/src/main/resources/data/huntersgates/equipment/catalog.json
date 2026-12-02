@@ -249,6 +249,7 @@
     {
       "id": "huntersgates:argentite_sword",
       "kind": "weapon",
+      "repair": "huntersgates:argentite_ingot",
       "grade": "D",
       "rarity": "COMMON",
       "status": "prototype_registered",
@@ -288,6 +289,7 @@
     {
       "id": "huntersgates:argentite_dagger",
       "kind": "weapon",
+      "repair": "huntersgates:argentite_ingot",
       "grade": "D",
       "rarity": "COMMON",
       "status": "prototype_registered",
@@ -319,6 +321,7 @@
     {
       "id": "huntersgates:mithril_sword",
       "kind": "weapon",
+      "repair": "huntersgates:mithril_ingot",
       "grade": "C",
       "rarity": "COMMON",
       "status": "prototype_registered",

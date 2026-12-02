@@ -20,7 +20,7 @@ import net.solocraft.entity.DatapackGateEntity;
 
 /** Finite native artifact effects. Read-only preparation never spends charges or creates entities. */
 public final class CatalogArtifactEffects {
-    public enum Mode { GATE_SCAN, BLINK, TARGET_STATUS, KNOCKBACK, SELF_STATUS, CLEANSE, HEAL, THAW, FIRE_REDUCE, AIR_RESTORE }
+    public enum Mode { GATE_SCAN, BLINK, TARGET_STATUS, KNOCKBACK, SELF_STATUS, CLEANSE, HEAL, THAW, FIRE_REDUCE, AIR_RESTORE, ALLY_HEAL, ALLY_CLEANSE }
     public record Effect(Mode mode,Holder<MobEffect> status,int ticks,int amplifier,double amount){
         public Effect{
             if(mode==null||!Double.isFinite(amount)||amount<0||amount>1200||ticks<0||ticks>1200||amplifier<0||amplifier>2)
@@ -34,7 +34,8 @@ public final class CatalogArtifactEffects {
                 case TARGET_STATUS,SELF_STATUS -> amount==0;
                 case KNOCKBACK -> amount>0&&amount<=1.5;
                 case CLEANSE -> amount>=1&&amount<=3&&amount==Math.floor(amount);
-                case HEAL -> amount>0&&amount<=8;
+                case HEAL,ALLY_HEAL -> ticks==0&&amplifier==0&&amount>0&&amount<=8;
+                case ALLY_CLEANSE -> ticks==0&&amplifier==0&&amount>=1&&amount<=3&&amount==Math.floor(amount);
                 case THAW,FIRE_REDUCE -> ticks==0&&amplifier==0&&amount>=1&&amount<=400&&amount==Math.floor(amount);
                 case AIR_RESTORE -> ticks==0&&amplifier==0&&amount>=1&&amount<=300&&amount==Math.floor(amount);
             };
@@ -62,6 +63,7 @@ public final class CatalogArtifactEffects {
             case THAW -> player.getTicksFrozen()>0;
             case FIRE_REDUCE -> player.getRemainingFireTicks()>0;
             case AIR_RESTORE -> player.getMaxAirSupply()>0&&player.getAirSupply()<player.getMaxAirSupply();
+            case ALLY_HEAL,ALLY_CLEANSE -> nearestAfflictedAlly(player,e.mode()).isPresent();
         };
     }
     public static boolean apply(ServerPlayer player,Effect e){
@@ -127,7 +129,41 @@ public final class CatalogArtifactEffects {
                 player.setAirSupply((int)Math.min((long)maximum,(long)before+(int)e.amount()));
                 yield player.getAirSupply()>before;
             }
+            case ALLY_HEAL -> {
+                var ally=nearestAfflictedAlly(player,e.mode()).orElse(null);
+                if(ally==null)yield false;
+                float before=ally.getHealth();
+                ally.heal((float)Math.min(e.amount(),ally.getMaxHealth()-before));
+                yield ally.getHealth()>before;
+            }
+            case ALLY_CLEANSE -> {
+                var ally=nearestAfflictedAlly(player,e.mode()).orElse(null);
+                if(ally==null)yield false;
+                int removed=0;
+                for(var effect:ally.getActiveEffects().stream().filter(x->!x.getEffect().value().isBeneficial())
+                    .sorted(Comparator.comparingInt(MobEffectInstance::getDuration).reversed()).toList()){
+                    if(removed>=(int)e.amount()||!validAlly(player,ally))break;
+                    if(ally.removeEffect(effect.getEffect()))removed++;
+                }
+                yield removed>0;
+            }
         };
+    }
+    private static boolean validAlly(ServerPlayer player,LivingEntity ally){
+        return ally!=player&&ally.isAlive()&&!ally.isRemoved()&&!ally.isSpectator()
+            &&!(ally instanceof net.minecraft.world.entity.player.Player p&&p.isCreative())
+            &&ally.level()==player.level()&&ally.distanceToSqr(player)<=64
+            &&!com.huntersandgates.tournament.TournamentService.protectedEntity(ally)
+            &&PowerTargets.ally(player,ally)&&PowerCombat.hasLoadedLineOfSight(player,ally);
+    }
+    /** Only actual native allies in loaded, visible, eight-block range. Never self or protected participants. */
+    private static Optional<LivingEntity> nearestAfflictedAlly(ServerPlayer player,Mode mode){
+        if(!eligible(player)||(mode!=Mode.ALLY_HEAL&&mode!=Mode.ALLY_CLEANSE))return Optional.empty();
+        return player.serverLevel().getEntitiesOfClass(LivingEntity.class,player.getBoundingBox().inflate(8),
+            ally->validAlly(player,ally)&&(mode==Mode.ALLY_HEAL
+                ?Float.isFinite(ally.getHealth())&&Float.isFinite(ally.getMaxHealth())&&ally.getHealth()<ally.getMaxHealth()
+                :ally.getActiveEffects().stream().anyMatch(e->!e.getEffect().value().isBeneficial())))
+            .stream().min(Comparator.comparingDouble((LivingEntity ally)->ally.distanceToSqr(player)).thenComparing(LivingEntity::getUUID));
     }
     /** Only native bound datapack gates currently present in this dimension's entity index. */
     public static Optional<DatapackGateEntity> nearestGate(ServerPlayer player,double range){

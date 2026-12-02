@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "sololeveling:mana_crystal_s"
+    },
+    {
+      "item": "minecraft:ghast_tear"
+    }
+  ],
+  "tier": 6,
+  "mana": 320,
+  "time": 320,
+  "result": {
+    "id": "huntersgates:lifebond_pendant_focus",
+    "count": 1
+  }
+}

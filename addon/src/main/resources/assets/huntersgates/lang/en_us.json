@@ -431,5 +431,21 @@
   "item.huntersgates.breathstone": "Breathstone",
   "item.huntersgates.breathstone_focus": "Breathstone Focus",
   "item.huntersgates.abyssal_lung": "Abyssal Lung",
-  "item.huntersgates.abyssal_lung_focus": "Abyssal Lung Focus"
+  "item.huntersgates.abyssal_lung_focus": "Abyssal Lung Focus",
+  "item.huntersgates.hunters_mark": "Hunter's Mark",
+  "item.huntersgates.hunters_mark_focus": "Hunter's Mark Focus",
+  "item.huntersgates.truthseeker_eye": "Truthseeker Eye",
+  "item.huntersgates.truthseeker_eye_focus": "Truthseeker Eye Focus",
+  "item.huntersgates.snare_seal": "Snare Seal",
+  "item.huntersgates.snare_seal_focus": "Snare Seal Focus",
+  "item.huntersgates.gravitic_binding": "Gravitic Binding",
+  "item.huntersgates.gravitic_binding_focus": "Gravitic Binding Focus",
+  "item.huntersgates.field_medic_charm": "Field Medic Charm",
+  "item.huntersgates.field_medic_charm_focus": "Field Medic Charm Focus",
+  "item.huntersgates.lifebond_pendant": "Lifebond Pendant",
+  "item.huntersgates.lifebond_pendant_focus": "Lifebond Pendant Focus",
+  "item.huntersgates.purity_seal": "Purity Seal",
+  "item.huntersgates.purity_seal_focus": "Purity Seal Focus",
+  "item.huntersgates.sanctum_relic": "Sanctum Relic",
+  "item.huntersgates.sanctum_relic_focus": "Sanctum Relic Focus"
 }

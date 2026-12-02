@@ -25,7 +25,7 @@ public final class CatalogArtifactGameTests {
     private static CatalogArtifactContent.Definition artifact(String id){return CatalogArtifactContent.find(id).orElseThrow();}
     @GameTest(template="empty",batch="equipment_artifacts",timeoutTicks=120)
     public static void allCatalogArtifactsHaveRegisteredItemsExclusiveRecipesAndFiniteCharges(GameTestHelper helper)throws Exception{
-        helper.assertTrue(CatalogArtifactContent.all().size()==36,"All actual accessory types");
+        helper.assertTrue(CatalogArtifactContent.all().size()==44,"All actual accessory types");
         var manager=helper.getLevel().getRecipeManager();
         for(var d:CatalogArtifactContent.all()){
             var stack=new ItemStack(d.item());var p=EquipmentMarketValue.profile(stack).orElseThrow();
@@ -172,11 +172,54 @@ public final class CatalogArtifactGameTests {
             helper.assertTrue(other.player.getAirSupply()==other.player.getMaxAirSupply()
                 &&lung.remaining(other.player.getMainHandItem())==lung.charges()-1,
                 "Air restoration capped at actual native maximum");
+            exerciseTargetedArtifacts(helper,player);
             civilian.player.setItemInHand(hand,new ItemStack(wind.item()));wind.item().use(helper.getLevel(),civilian.player,hand);
             helper.assertTrue(!civilian.player.hasEffect(MobEffects.MOVEMENT_SPEED)&&wind.remaining(civilian.player.getMainHandItem())==wind.charges(),
                 "Unawakened actor cannot spend or benefit");
         }
         helper.succeed();
+    }
+    private static void exerciseTargetedArtifacts(GameTestHelper helper,net.minecraft.server.level.ServerPlayer player){
+        var origin=helper.absolutePos(new BlockPos(3,2,1));
+        player.setPos(origin.getX()+.5,origin.getY(),origin.getZ()+.5);
+        player.setYRot(0);player.setXRot(0);
+        var hand=InteractionHand.MAIN_HAND;
+        var foe=helper.spawn(net.minecraft.world.entity.EntityType.ZOMBIE,new BlockPos(3,2,4));
+        foe.setNoAi(true);
+        var wolf=helper.spawn(net.minecraft.world.entity.EntityType.WOLF,new BlockPos(2,2,2));
+        wolf.setNoAi(true);wolf.setOwnerUUID(player.getUUID());
+        try{
+            var mark=artifact("hunters_mark");
+            player.setItemInHand(hand,new ItemStack(mark.item()));
+            helper.assertTrue(com.huntersandgates.platform.PowerTargets.aimed(player,8)==foe,"Actual aimed hostile selected by native targeting");
+            mark.item().use(helper.getLevel(),player,hand);
+            helper.assertTrue(foe.hasEffect(MobEffects.GLOWING)&&!wolf.hasEffect(MobEffects.GLOWING)
+                &&mark.remaining(player.getMainHandItem())==mark.charges()-1,"Paid native enemy marking excludes allied pet");
+            var slow=artifact("gravitic_binding");
+            player.setItemInHand(hand,new ItemStack(slow.item()));
+            slow.item().use(helper.getLevel(),player,hand);
+            helper.assertTrue(foe.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)
+                &&foe.getEffect(MobEffects.MOVEMENT_SLOWDOWN).getAmplifier()==1
+                &&slow.remaining(player.getMainHandItem())==slow.charges()-1,"Paid hostile slowing");
+            var heal=artifact("field_medic_charm");
+            wolf.setHealth(wolf.getMaxHealth());player.setItemInHand(hand,new ItemStack(heal.item()));
+            helper.assertTrue(com.huntersandgates.platform.PowerTargets.ally(player,wolf),"Native owner alliance");
+            wolf.setHealth(Math.max(1,wolf.getMaxHealth()-6));float before=wolf.getHealth();
+            float ownerBefore=player.getHealth();
+            heal.item().use(helper.getLevel(),player,hand);
+            helper.assertTrue(Math.abs(wolf.getHealth()-Math.min(wolf.getMaxHealth(),before+4))<1e-6
+                &&player.getHealth()==ownerBefore&&heal.remaining(player.getMainHandItem())==heal.charges()-1,
+                "Paid ally heal affects wounded pet, not owner");
+            var purity=artifact("purity_seal");
+            wolf.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,100,0));
+            player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,100,0));
+            player.setItemInHand(hand,new ItemStack(purity.item()));
+            purity.item().use(helper.getLevel(),player,hand);
+            helper.assertTrue(!wolf.hasEffect(MobEffects.WEAKNESS)&&player.hasEffect(MobEffects.WEAKNESS)
+                &&purity.remaining(player.getMainHandItem())==purity.charges()-1,
+                "Paid ally cleanse preserves owner's separate effect");
+            player.removeEffect(MobEffects.WEAKNESS);
+        }finally{wolf.discard();foe.discard();}
     }
     @GameTest(template="empty",batch="equipment_artifacts",timeoutTicks=60)
     public static void dimensionalRingRejectsWallAndConsumesOnlyOnSupportedNativeMovement(GameTestHelper helper){

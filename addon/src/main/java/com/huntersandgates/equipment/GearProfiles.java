@@ -110,7 +110,15 @@ public final class GearProfiles {
         new Profile("huntersgates:cinderbreak_seal","artifact","B","RARE",null),
         new Profile("huntersgates:ashen_refuge","artifact","S","EPIC",null),
         new Profile("huntersgates:breathstone","artifact","C","RARE",null),
-        new Profile("huntersgates:abyssal_lung","artifact","SS","EPIC",null)
+        new Profile("huntersgates:abyssal_lung","artifact","SS","EPIC",null),
+        new Profile("huntersgates:hunters_mark","artifact","A","EPIC",null),
+        new Profile("huntersgates:truthseeker_eye","artifact","SS","EPIC",null),
+        new Profile("huntersgates:snare_seal","artifact","B","RARE",null),
+        new Profile("huntersgates:gravitic_binding","artifact","SSS","LEGENDARY",null),
+        new Profile("huntersgates:field_medic_charm","artifact","C","RARE",null),
+        new Profile("huntersgates:lifebond_pendant","artifact","S","EPIC",null),
+        new Profile("huntersgates:purity_seal","artifact","B","RARE",null),
+        new Profile("huntersgates:sanctum_relic","artifact","X","MYTHICAL",null)
     );
     private static final Map<String,Profile> INDEX=build();
     private static Map<String,Profile> build(){

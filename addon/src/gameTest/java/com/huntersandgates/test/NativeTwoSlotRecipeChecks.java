@@ -28,16 +28,16 @@ final class NativeTwoSlotRecipeChecks {
         new Stage("huntersgates:forgeworks/preparation/aetherium_blade_core","huntersgates:aetherium_blade_core",List.of("huntersgates:aetherium_blade_focus","sololeveling:mana_crystal_s"),null,6,320,320),
         new Stage("huntersgates:forgeworks/aetherium_blade","huntersgates:aetherium_blade",List.of("huntersgates:aetherium_ingot","huntersgates:aetherium_ingot","huntersgates:aetherium_blade_core"),null,6,640,640),
         new Stage("huntersgates:forgeworks/preparation/abyssium_reaver_focus","huntersgates:abyssium_reaver_focus",List.of("slrforge:handle_s","huntersgates:corrupted_crystal"),null,6,320,320),
-        new Stage("huntersgates:forgeworks/preparation/abyssium_reaver_core","huntersgates:abyssium_reaver_core",List.of("huntersgates:abyssium_reaver_focus","sololeveling:mana_crystal_s"),null,6,320,320),
+        new Stage("huntersgates:forgeworks/preparation/abyssium_reaver_core","huntersgates:abyssium_reaver_core",List.of("huntersgates:abyssium_reaver_focus","huntersgates:mana_crystal_ss"),null,6,320,320),
         new Stage("huntersgates:forgeworks/abyssium_reaver","huntersgates:abyssium_reaver",List.of("huntersgates:abyssium_ingot","huntersgates:abyssium_ingot","huntersgates:abyssium_reaver_core"),null,6,640,640),
         new Stage("huntersgates:forgeworks/preparation/astralite_edge_focus","huntersgates:astralite_edge_focus",List.of("slrforge:handle_s","minecraft:echo_shard"),null,6,320,320),
-        new Stage("huntersgates:forgeworks/preparation/astralite_edge_core","huntersgates:astralite_edge_core",List.of("huntersgates:astralite_edge_focus","sololeveling:mana_crystal_s"),null,6,320,320),
+        new Stage("huntersgates:forgeworks/preparation/astralite_edge_core","huntersgates:astralite_edge_core",List.of("huntersgates:astralite_edge_focus","huntersgates:mana_crystal_sss"),null,6,320,320),
         new Stage("huntersgates:forgeworks/astralite_edge","huntersgates:astralite_edge",List.of("huntersgates:astralite_ingot","huntersgates:astralite_ingot","huntersgates:astralite_edge_core"),null,6,640,640),
         new Stage("huntersgates:forgeworks/shaping/voidsteel_saber_blade","huntersgates:voidsteel_saber_blade",List.of("huntersgates:voidsteel_ingot","huntersgates:voidsteel_ingot","huntersgates:voidsteel_ingot"),"slrforge:sword_blade_pattern",6,320,320),
-        new Stage("huntersgates:forgeworks/preparation/voidsteel_saber_tempered_blade","huntersgates:voidsteel_saber_tempered_blade",List.of("huntersgates:voidsteel_saber_blade","sololeveling:mana_crystal_s"),null,6,320,320),
+        new Stage("huntersgates:forgeworks/preparation/voidsteel_saber_tempered_blade","huntersgates:voidsteel_saber_tempered_blade",List.of("huntersgates:voidsteel_saber_blade","huntersgates:mana_crystal_ex"),null,6,320,320),
         new Stage("huntersgates:forgeworks/voidsteel_saber","huntersgates:voidsteel_saber",List.of("huntersgates:voidsteel_saber_tempered_blade","slrforge:handle_s"),null,6,640,640),
         new Stage("huntersgates:forgeworks/shaping/primordium_greatblade_blade","huntersgates:primordium_greatblade_blade",List.of("huntersgates:primordium_ingot","huntersgates:primordium_ingot"),"slrforge:sword_blade_pattern",6,640,640),
-        new Stage("huntersgates:forgeworks/preparation/primordium_greatblade_tempered_blade","huntersgates:primordium_greatblade_tempered_blade",List.of("huntersgates:primordium_greatblade_blade","sololeveling:mana_crystal_s"),null,6,640,640),
+        new Stage("huntersgates:forgeworks/preparation/primordium_greatblade_tempered_blade","huntersgates:primordium_greatblade_tempered_blade",List.of("huntersgates:primordium_greatblade_blade","huntersgates:mana_crystal_x"),null,6,640,640),
         new Stage("huntersgates:forgeworks/primordium_greatblade","huntersgates:primordium_greatblade",List.of("huntersgates:primordium_greatblade_tempered_blade","slrforge:handle_s"),null,6,640,640),
         new Stage("huntersgates:forgeworks/preparation/runefrost_lining","huntersgates:runefrost_lining",List.of("slrforge:armor_lining_c","huntersgates:frost_crystal"),null,3,80,80),
         new Stage("huntersgates:forgeworks/shaping/mithril_helmet_blank","huntersgates:mithril_helmet_blank",List.of("huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot"),"slrforge:helmet_plate_pattern",3,160,160),
@@ -146,6 +146,21 @@ final class NativeTwoSlotRecipeChecks {
                 missing.get(i).shrink(1);
                 helper.assertTrue(!recipe.matches((RecipeInput)ctor.newInstance(missing,pattern),helper.getLevel()),
                     "One missing unit denies native packed recipe: "+stage.recipe()+"/"+i);
+            }
+            // Higher-grade weapon preparation cannot be bypassed using the
+            // donor's original S crystal or a different upper-grade catalyst.
+            for(int i=0;i<inputs.size();i++){
+                String expected=BuiltInRegistries.ITEM.getKey(inputs.get(i).getItem()).toString();
+                if(!expected.startsWith("huntersgates:mana_crystal_"))continue;
+                for(String wrong:List.of("sololeveling:mana_crystal_s","huntersgates:mana_crystal_ss",
+                    "huntersgates:mana_crystal_sss","huntersgates:mana_crystal_ex","huntersgates:mana_crystal_x",
+                    "huntersgates:mana_crystal_omega","huntersgates:mana_crystal_god")){
+                    if(expected.equals(wrong))continue;
+                    var swapped=new ArrayList<ItemStack>();for(var item:inputs)swapped.add(item.copy());
+                    swapped.set(i,stack(helper,wrong));
+                    helper.assertTrue(!recipe.matches((RecipeInput)ctor.newInstance(swapped,pattern),helper.getLevel()),
+                        "Wrong grade does not substitute for exact prepared catalyst: "+stage.recipe()+"/"+wrong);
+                }
             }
             if(shaping)helper.assertTrue(!recipe.matches((RecipeInput)ctor.newInstance(inputs,ItemStack.EMPTY),helper.getLevel())
                 &&!recipe.matches((RecipeInput)ctor.newInstance(inputs,new ItemStack(Items.STICK)),helper.getLevel()),

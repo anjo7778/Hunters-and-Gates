@@ -69,9 +69,11 @@ public final class NativeChronicleRuntime {
         var state = carrier(data).hg$getChronicleSnapshot();
         if (state.status() != ChronicleStorage.Status.CONFIGURED) {
             civic.bindHistoryPublisher(null);
+            civic.bindHistoryFactPublisher(null);
             return;
         }
         civic.bindHistoryPublisher(report -> captureReport(server, data, report));
+        civic.bindHistoryFactPublisher(fact -> captureFact(server, data, fact));
     }
 
     private static void captureReport(MinecraftServer server, HunterSocietySavedData data, CivicState.News report) {
@@ -96,6 +98,39 @@ public final class NativeChronicleRuntime {
             gap(data, history, source, report.cycle());
             LogUtils.getLogger().error("World history could not capture a native civic publication", failure);
         }
+    }
+
+    private static void captureFact(MinecraftServer server, HunterSocietySavedData data, CivicState.HistoryFact fact) {
+        var archive = carrier(data).hg$getChronicleSnapshot();
+        if (archive.status() != ChronicleStorage.Status.CONFIGURED) return;
+        var history = archive.chronicle();
+        if (fact.cycle() < history.startCycle()) return;
+        UUID source = CivicHistoryFacts.sourceId(fact);
+        try {
+            CountryServer.requireThread(server);
+            var countries = CountryServer.data(server);
+            if (!countries.healthy() || fact.country() >= countries.state().config().countryCount()
+                    || fact.cycle() > data.getSimulationCycle()) {
+                gap(data, history, source, fact.cycle());
+                return;
+            }
+            captureCommittedFact(data, history, fact, countries.state().seed());
+        } catch (RuntimeException failure) {
+            gap(data, history, source, fact.cycle());
+            LogUtils.getLogger().error("World history could not capture an individual civic achievement", failure);
+        }
+    }
+
+    /** Called only with a committed, public fact from CivicState. */
+    public static WorldChronicle.Offer captureCommittedFact(HunterSocietySavedData data,
+            WorldChronicle history, CivicState.HistoryFact fact, long countrySeed) {
+        var event = CivicHistoryFacts.event(fact, countrySeed);
+        var result = capture(data, history, event);
+        if (result == WorldChronicle.Offer.QUEUED || result == WorldChronicle.Offer.ALREADY_QUEUED ||
+                result == WorldChronicle.Offer.ALREADY_RECORDED) {
+            CivicHistoryFacts.recognition(fact, countrySeed).ifPresent(recognition -> capture(data, history, recognition));
+        }
+        return result;
     }
 
     /**

@@ -1104,6 +1104,48 @@ justify it.
   Truly original equipment inventions remain open. No main merge,
   published release or Test Studio activation.
 
+## Thirty-eighth slice: funded starter material procurement (3.16.4/6)
+
+- Extend the existing native actor auction decision with an opt-in local
+  starter procurement path. An eligible independent offscreen Hunter with
+  no owned crafting supplies, no compatible owned or funded weapon, and
+  a known inferior loadout can consider the reviewed stone, iron and
+  diamond sword recipes. A single bounded 64-identity provider sample,
+  valid native recipe, actual local primary-material and stick auctions,
+  lawful native bidding and a currently available blacksmith are required.
+- Compare complete ordinary ingredient-plus-labor quotes; the combined
+  price must fit one quarter of the customer's current native wallet.
+  Select the least expensive complete feasible quote, preferring the
+  stronger reviewed recipe only on a price tie. Bid on just the primary
+  material through the existing native auction owner. An already funded
+  supply or in-transit supply defers another starter purchase; the
+  existing owned-stock cursor can buy the other ingredient after arrival.
+  Every later bid/commission is independently revalidated. No second
+  ingredient, provider, price or delivery is guaranteed by the initial
+  quote; a closed/outbid/unaffordable listing may leave the first material
+  owned until another feasible opportunity. No synthetic stock, money,
+  reservation or credit is introduced.
+- The native actor backlog now uses the current observed cycle for
+  auction expiry, not the older queued cycle. Existing funded bids and
+  the prior NPC workshop order owner continue to own settlement and
+  crafting. No new save schema or inventory is introduced.
+- Java 21 standalone smoke passed 400,000 randomized quote/selection
+  and deterministic offer-ordering checks plus budget boundaries.
+  The committed pure rules blob
+  `9eb1af215af2a35019971af456d428f871660b8b` matches the tested source.
+  Added JUnit coverage and a native fixture for actual auction stock,
+  missing-offer/budget refusal, one funded bid from empty stock, repeated
+  decision, save decoding, separate arrival and later paid native craft.
+  The fixture invokes the starter and owned-stock decisions with a
+  controlled native actor sample; full scheduler performance, native
+  GameTest execution, Gradle compilation and rendered policy acceptance
+  have not run.
+- Remaining: aggregated ingredient lots, broader recipes including armor
+  and ranged equipment, stronger procurement continuity and concurrent
+  auction timing, Phase 6 equipment/material integration, and original
+  equipment invention. No main merge, release publication or Test Studio
+  activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

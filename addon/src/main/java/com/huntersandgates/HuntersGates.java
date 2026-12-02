@@ -28,6 +28,7 @@ public final class HuntersGates {
         com.huntersandgates.equipment.EndgameMaterialContent.register(modBus);
         com.huntersandgates.equipment.ArtifactContent.register(modBus);
         com.huntersandgates.equipment.RankedCrystalContent.register(modBus);
+        com.huntersandgates.equipment.RankedArmorContent.register(modBus);
         com.huntersandgates.equipment.MonsterMaterialContent.register(modBus);
         com.huntersandgates.bestiary.MonsterEntities.register(modBus);
         com.huntersandgates.monster.MonsterEntities.TYPES.register(modBus);

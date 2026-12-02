@@ -54,7 +54,7 @@ public final class EquipmentContentGameTests {
             "Exactly one finite-trophy corrupted crystal manufacturing route");
         // Existing mandatory equipment acceptance also covers the integrated Phase 5
         // admission boundary. Query the real registered stacks, not catalogue mocks.
-        int reviewed=0, artifacts=0;
+        int reviewed=0, artifacts=0, upperArmor=0;
         for (var profile : GearProfiles.all()) {
             var item=BuiltInRegistries.ITEM.get(ResourceLocation.parse(profile.id()));
             helper.assertTrue(item!=Items.AIR, "Profile is backed by a registered item: "+profile.id());
@@ -63,6 +63,12 @@ public final class EquipmentContentGameTests {
                 artifacts++;
                 helper.assertTrue(!TournamentSuppression.itemIssue(stack, EquipmentSlot.MAINHAND, Rank.GOD).isEmpty(),
                     "Active artifact must not be admitted as ordinary tournament equipment: "+profile.id());
+                continue;
+            }
+            if(com.huntersandgates.equipment.RankedArmorContent.isRankedArmor(stack)){
+                upperArmor++;
+                helper.assertTrue(!TournamentSuppression.itemIssue(stack,((ArmorItem)item).getEquipmentSlot(),Rank.GOD).isEmpty(),
+                    "New upper-grade armor stays excluded until explicit competition review");
                 continue;
             }
             reviewed++;
@@ -90,7 +96,7 @@ public final class EquipmentContentGameTests {
             helper.assertTrue(!TournamentSuppression.itemIssue(stack,slot,Rank.GOD).isEmpty(),
                 "Malformed reinforcement is rejected even in highest division: "+profile.id());
         }
-        helper.assertTrue(reviewed==26 && artifacts==5, "Explicitly review every new profile before expanding admission");
+        helper.assertTrue(reviewed==26 && artifacts==5 && upperArmor==20, "Explicitly review every new profile before expanding admission");
         helper.succeed();
     }
 }

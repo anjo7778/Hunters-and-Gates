@@ -44,7 +44,27 @@ public final class GearProfiles {
         new Profile("huntersgates:eternal_aegis","artifact","OMEGA","UNIQUE",null),
         new Profile("huntersgates:mana_heart","artifact","SS","EPIC",null),
         new Profile("huntersgates:voidsteel_saber","weapon","EX","LEGENDARY","huntersgates:voidsteel_ingot"),
-        new Profile("huntersgates:primordium_greatblade","weapon","X","MYTHICAL","huntersgates:primordium_ingot")
+        new Profile("huntersgates:primordium_greatblade","weapon","X","MYTHICAL","huntersgates:primordium_ingot"),
+        new Profile("huntersgates:aetherium_vanguard_helmet","armor","S","RARE","huntersgates:aetherium_ingot"),
+        new Profile("huntersgates:aetherium_vanguard_chestplate","armor","S","RARE","huntersgates:aetherium_ingot"),
+        new Profile("huntersgates:aetherium_vanguard_leggings","armor","S","RARE","huntersgates:aetherium_ingot"),
+        new Profile("huntersgates:aetherium_vanguard_boots","armor","S","RARE","huntersgates:aetherium_ingot"),
+        new Profile("huntersgates:abyssium_bastion_helmet","armor","SS","EPIC","huntersgates:abyssium_ingot"),
+        new Profile("huntersgates:abyssium_bastion_chestplate","armor","SS","EPIC","huntersgates:abyssium_ingot"),
+        new Profile("huntersgates:abyssium_bastion_leggings","armor","SS","EPIC","huntersgates:abyssium_ingot"),
+        new Profile("huntersgates:abyssium_bastion_boots","armor","SS","EPIC","huntersgates:abyssium_ingot"),
+        new Profile("huntersgates:astralite_strider_helmet","armor","SSS","EPIC","huntersgates:astralite_ingot"),
+        new Profile("huntersgates:astralite_strider_chestplate","armor","SSS","EPIC","huntersgates:astralite_ingot"),
+        new Profile("huntersgates:astralite_strider_leggings","armor","SSS","EPIC","huntersgates:astralite_ingot"),
+        new Profile("huntersgates:astralite_strider_boots","armor","SSS","EPIC","huntersgates:astralite_ingot"),
+        new Profile("huntersgates:voidsteel_aegis_helmet","armor","EX","LEGENDARY","huntersgates:voidsteel_ingot"),
+        new Profile("huntersgates:voidsteel_aegis_chestplate","armor","EX","LEGENDARY","huntersgates:voidsteel_ingot"),
+        new Profile("huntersgates:voidsteel_aegis_leggings","armor","EX","LEGENDARY","huntersgates:voidsteel_ingot"),
+        new Profile("huntersgates:voidsteel_aegis_boots","armor","EX","LEGENDARY","huntersgates:voidsteel_ingot"),
+        new Profile("huntersgates:primordium_warden_helmet","armor","X","MYTHICAL","huntersgates:primordium_ingot"),
+        new Profile("huntersgates:primordium_warden_chestplate","armor","X","MYTHICAL","huntersgates:primordium_ingot"),
+        new Profile("huntersgates:primordium_warden_leggings","armor","X","MYTHICAL","huntersgates:primordium_ingot"),
+        new Profile("huntersgates:primordium_warden_boots","armor","X","MYTHICAL","huntersgates:primordium_ingot")
     );
     private static final Map<String,Profile> INDEX=build();
     private static Map<String,Profile> build(){

@@ -2503,6 +2503,1630 @@
         "crystal_refinement_included": true
       },
       "curios_slot": "necklace"
+    },
+    {
+      "id": "huntersgates:aetherium_vanguard_helmet",
+      "kind": "armor",
+      "grade": "S",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "set": "aetherium_vanguard",
+      "slot": "helmet",
+      "defense": 3,
+      "durability": 462,
+      "toughness": 2.75,
+      "knockback_resistance": 0.05,
+      "enchantability": 22,
+      "role": "balanced",
+      "effects": [],
+      "acquisition": "paid_ranked_crystal_manufacturing_pending_verification",
+      "repair": "huntersgates:aetherium_ingot",
+      "manufacturing": {
+        "status": "ranked_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/aetherium_vanguard_helmet",
+        "fallback": "huntersgates:aetherium_vanguard_helmet",
+        "shaping": "huntersgates:forgeworks/shaping/aetherium_vanguard_helmet_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:aetherium_vanguard_helmet_blank",
+        "metal": "huntersgates:aetherium_ingot",
+        "metal_count": 5,
+        "catalyst": "sololeveling:mana_crystal_s",
+        "pattern": "slrforge:helmet_plate_pattern",
+        "tier": 6,
+        "station": "slrforge:mana_anvil",
+        "assembly_inputs": [
+          "huntersgates:aetherium_vanguard_helmet_blank",
+          "sololeveling:mana_crystal_s"
+        ],
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "sololeveling:mana_crystal_s"
+        ],
+        "mana": 640,
+        "time_ticks": 640,
+        "upper_rank_crystal_armor": true,
+        "preparation": [],
+        "crystal_refinement_included": false
+      },
+      "tournament_enabled": false,
+      "model_status": "temporary_native_armor_layers"
+    },
+    {
+      "id": "huntersgates:aetherium_vanguard_chestplate",
+      "kind": "armor",
+      "grade": "S",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "set": "aetherium_vanguard",
+      "slot": "chestplate",
+      "defense": 8,
+      "durability": 672,
+      "toughness": 2.75,
+      "knockback_resistance": 0.05,
+      "enchantability": 22,
+      "role": "balanced",
+      "effects": [],
+      "acquisition": "paid_ranked_crystal_manufacturing_pending_verification",
+      "repair": "huntersgates:aetherium_ingot",
+      "manufacturing": {
+        "status": "ranked_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/aetherium_vanguard_chestplate",
+        "fallback": "huntersgates:aetherium_vanguard_chestplate",
+        "shaping": "huntersgates:forgeworks/shaping/aetherium_vanguard_chestplate_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:aetherium_vanguard_chestplate_blank",
+        "metal": "huntersgates:aetherium_ingot",
+        "metal_count": 8,
+        "catalyst": "sololeveling:mana_crystal_s",
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "tier": 6,
+        "station": "slrforge:mana_anvil",
+        "assembly_inputs": [
+          "huntersgates:aetherium_vanguard_chestplate_blank",
+          "sololeveling:mana_crystal_s"
+        ],
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "sololeveling:mana_crystal_s"
+        ],
+        "mana": 640,
+        "time_ticks": 640,
+        "upper_rank_crystal_armor": true,
+        "preparation": [],
+        "crystal_refinement_included": false
+      },
+      "tournament_enabled": false,
+      "model_status": "temporary_native_armor_layers"
+    },
+    {
+      "id": "huntersgates:aetherium_vanguard_leggings",
+      "kind": "armor",
+      "grade": "S",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "set": "aetherium_vanguard",
+      "slot": "leggings",
+      "defense": 6,
+      "durability": 630,
+      "toughness": 2.75,
+      "knockback_resistance": 0.05,
+      "enchantability": 22,
+      "role": "balanced",
+      "effects": [],
+      "acquisition": "paid_ranked_crystal_manufacturing_pending_verification",
+      "repair": "huntersgates:aetherium_ingot",
+      "manufacturing": {
+        "status": "ranked_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/aetherium_vanguard_leggings",
+        "fallback": "huntersgates:aetherium_vanguard_leggings",
+        "shaping": "huntersgates:forgeworks/shaping/aetherium_vanguard_leggings_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:aetherium_vanguard_leggings_blank",
+        "metal": "huntersgates:aetherium_ingot",
+        "metal_count": 7,
+        "catalyst": "sololeveling:mana_crystal_s",
+        "pattern": "slrforge:leggings_plate_pattern",
+        "tier": 6,
+        "station": "slrforge:mana_anvil",
+        "assembly_inputs": [
+          "huntersgates:aetherium_vanguard_leggings_blank",
+          "sololeveling:mana_crystal_s"
+        ],
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "sololeveling:mana_crystal_s"
+        ],
+        "mana": 640,
+        "time_ticks": 640,
+        "upper_rank_crystal_armor": true,
+        "preparation": [],
+        "crystal_refinement_included": false
+      },
+      "tournament_enabled": false,
+      "model_status": "temporary_native_armor_layers"
+    },
+    {
+      "id": "huntersgates:aetherium_vanguard_boots",
+      "kind": "armor",
+      "grade": "S",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "set": "aetherium_vanguard",
+      "slot": "boots",
+      "defense": 3,
+      "durability": 546,
+      "toughness": 2.75,
+      "knockback_resistance": 0.05,
+      "enchantability": 22,
+      "role": "balanced",
+      "effects": [],
+      "acquisition": "paid_ranked_crystal_manufacturing_pending_verification",
+      "repair": "huntersgates:aetherium_ingot",
+      "manufacturing": {
+        "status": "ranked_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/aetherium_vanguard_boots",
+        "fallback": "huntersgates:aetherium_vanguard_boots",
+        "shaping": "huntersgates:forgeworks/shaping/aetherium_vanguard_boots_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:aetherium_vanguard_boots_blank",
+        "metal": "huntersgates:aetherium_ingot",
+        "metal_count": 4,
+        "catalyst": "sololeveling:mana_crystal_s",
+        "pattern": "slrforge:boots_plate_pattern",
+        "tier": 6,
+        "station": "slrforge:mana_anvil",
+        "assembly_inputs": [
+          "huntersgates:aetherium_vanguard_boots_blank",
+          "sololeveling:mana_crystal_s"
+        ],
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "sololeveling:mana_crystal_s"
+        ],
+        "mana": 640,
+        "time_ticks": 640,
+        "upper_rank_crystal_armor": true,
+        "preparation": [],
+        "crystal_refinement_included": false
+      },
+      "tournament_enabled": false,
+      "model_status": "temporary_native_armor_layers"
+    },
+    {
+      "id": "huntersgates:abyssium_bastion_helmet",
+      "kind": "armor",
+      "grade": "SS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "set": "abyssium_bastion",
+      "slot": "helmet",
+      "defense": 4,
+      "durability": 506,
+      "toughness": 3.25,
+      "knockback_resistance": 0.125,
+      "enchantability": 16,
+      "role": "heavy",
+      "effects": [],
+      "acquisition": "paid_ranked_crystal_manufacturing_pending_verification",
+      "repair": "huntersgates:abyssium_ingot",
+      "manufacturing": {
+        "status": "ranked_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/abyssium_bastion_helmet",
+        "fallback": "huntersgates:abyssium_bastion_helmet",
+        "shaping": "huntersgates:forgeworks/shaping/abyssium_bastion_helmet_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:abyssium_bastion_helmet_blank",
+        "metal": "huntersgates:abyssium_ingot",
+        "metal_count": 5,
+        "catalyst": "huntersgates:mana_crystal_ss",
+        "pattern": "slrforge:helmet_plate_pattern",
+        "tier": 6,
+        "station": "slrforge:mana_anvil",
+        "assembly_inputs": [
+          "huntersgates:abyssium_bastion_helmet_blank",
+          "huntersgates:mana_crystal_ss"
+        ],
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "mana": 1600,
+        "time_ticks": 1600,
+        "upper_rank_crystal_armor": true,
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ss"
+        ],
+        "crystal_refinement_included": true
+      },
+      "tournament_enabled": false,
+      "model_status": "temporary_native_armor_layers"
+    },
+    {
+      "id": "huntersgates:abyssium_bastion_chestplate",
+      "kind": "armor",
+      "grade": "SS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "set": "abyssium_bastion",
+      "slot": "chestplate",
+      "defense": 8,
+      "durability": 736,
+      "toughness": 3.25,
+      "knockback_resistance": 0.125,
+      "enchantability": 16,
+      "role": "heavy",
+      "effects": [],
+      "acquisition": "paid_ranked_crystal_manufacturing_pending_verification",
+      "repair": "huntersgates:abyssium_ingot",
+      "manufacturing": {
+        "status": "ranked_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/abyssium_bastion_chestplate",
+        "fallback": "huntersgates:abyssium_bastion_chestplate",
+        "shaping": "huntersgates:forgeworks/shaping/abyssium_bastion_chestplate_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:abyssium_bastion_chestplate_blank",
+        "metal": "huntersgates:abyssium_ingot",
+        "metal_count": 8,
+        "catalyst": "huntersgates:mana_crystal_ss",
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "tier": 6,
+        "station": "slrforge:mana_anvil",
+        "assembly_inputs": [
+          "huntersgates:abyssium_bastion_chestplate_blank",
+          "huntersgates:mana_crystal_ss"
+        ],
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "mana": 1600,
+        "time_ticks": 1600,
+        "upper_rank_crystal_armor": true,
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ss"
+        ],
+        "crystal_refinement_included": true
+      },
+      "tournament_enabled": false,
+      "model_status": "temporary_native_armor_layers"
+    },
+    {
+      "id": "huntersgates:abyssium_bastion_leggings",
+      "kind": "armor",
+      "grade": "SS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "set": "abyssium_bastion",
+      "slot": "leggings",
+      "defense": 6,
+      "durability": 690,
+      "toughness": 3.25,
+      "knockback_resistance": 0.125,
+      "enchantability": 16,
+      "role": "heavy",
+      "effects": [],
+      "acquisition": "paid_ranked_crystal_manufacturing_pending_verification",
+      "repair": "huntersgates:abyssium_ingot",
+      "manufacturing": {
+        "status": "ranked_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/abyssium_bastion_leggings",
+        "fallback": "huntersgates:abyssium_bastion_leggings",
+        "shaping": "huntersgates:forgeworks/shaping/abyssium_bastion_leggings_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:abyssium_bastion_leggings_blank",
+        "metal": "huntersgates:abyssium_ingot",
+        "metal_count": 7,
+        "catalyst": "huntersgates:mana_crystal_ss",
+        "pattern": "slrforge:leggings_plate_pattern",
+        "tier": 6,
+        "station": "slrforge:mana_anvil",
+        "assembly_inputs": [
+          "huntersgates:abyssium_bastion_leggings_blank",
+          "huntersgates:mana_crystal_ss"
+        ],
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "mana": 1600,
+        "time_ticks": 1600,
+        "upper_rank_crystal_armor": true,
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ss"
+        ],
+        "crystal_refinement_included": true
+      },
+      "tournament_enabled": false,
+      "model_status": "temporary_native_armor_layers"
+    },
+    {
+      "id": "huntersgates:abyssium_bastion_boots",
+      "kind": "armor",
+      "grade": "SS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "set": "abyssium_bastion",
+      "slot": "boots",
+      "defense": 4,
+      "durability": 598,
+      "toughness": 3.25,
+      "knockback_resistance": 0.125,
+      "enchantability": 16,
+      "role": "heavy",
+      "effects": [],
+      "acquisition": "paid_ranked_crystal_manufacturing_pending_verification",
+      "repair": "huntersgates:abyssium_ingot",
+      "manufacturing": {
+        "status": "ranked_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/abyssium_bastion_boots",
+        "fallback": "huntersgates:abyssium_bastion_boots",
+        "shaping": "huntersgates:forgeworks/shaping/abyssium_bastion_boots_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:abyssium_bastion_boots_blank",
+        "metal": "huntersgates:abyssium_ingot",
+        "metal_count": 4,
+        "catalyst": "huntersgates:mana_crystal_ss",
+        "pattern": "slrforge:boots_plate_pattern",
+        "tier": 6,
+        "station": "slrforge:mana_anvil",
+        "assembly_inputs": [
+          "huntersgates:abyssium_bastion_boots_blank",
+          "huntersgates:mana_crystal_ss"
+        ],
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "mana": 1600,
+        "time_ticks": 1600,
+        "upper_rank_crystal_armor": true,
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ss"
+        ],
+        "crystal_refinement_included": true
+      },
+      "tournament_enabled": false,
+      "model_status": "temporary_native_armor_layers"
+    },
+    {
+      "id": "huntersgates:astralite_strider_helmet",
+      "kind": "armor",
+      "grade": "SSS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "set": "astralite_strider",
+      "slot": "helmet",
+      "defense": 3,
+      "durability": 528,
+      "toughness": 2.5,
+      "knockback_resistance": 0.025,
+      "enchantability": 32,
+      "role": "light",
+      "effects": [],
+      "acquisition": "paid_ranked_crystal_manufacturing_pending_verification",
+      "repair": "huntersgates:astralite_ingot",
+      "manufacturing": {
+        "status": "ranked_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/astralite_strider_helmet",
+        "fallback": "huntersgates:astralite_strider_helmet",
+        "shaping": "huntersgates:forgeworks/shaping/astralite_strider_helmet_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:astralite_strider_helmet_blank",
+        "metal": "huntersgates:astralite_ingot",
+        "metal_count": 5,
+        "catalyst": "huntersgates:mana_crystal_sss",
+        "pattern": "slrforge:helmet_plate_pattern",
+        "tier": 6,
+        "station": "slrforge:mana_anvil",
+        "assembly_inputs": [
+          "huntersgates:astralite_strider_helmet_blank",
+          "huntersgates:mana_crystal_sss"
+        ],
+        "raw_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "mana": 2080,
+        "time_ticks": 2080,
+        "upper_rank_crystal_armor": true,
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_sss"
+        ],
+        "crystal_refinement_included": true
+      },
+      "tournament_enabled": false,
+      "model_status": "temporary_native_armor_layers"
+    },
+    {
+      "id": "huntersgates:astralite_strider_chestplate",
+      "kind": "armor",
+      "grade": "SSS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "set": "astralite_strider",
+      "slot": "chestplate",
+      "defense": 7,
+      "durability": 768,
+      "toughness": 2.5,
+      "knockback_resistance": 0.025,
+      "enchantability": 32,
+      "role": "light",
+      "effects": [],
+      "acquisition": "paid_ranked_crystal_manufacturing_pending_verification",
+      "repair": "huntersgates:astralite_ingot",
+      "manufacturing": {
+        "status": "ranked_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/astralite_strider_chestplate",
+        "fallback": "huntersgates:astralite_strider_chestplate",
+        "shaping": "huntersgates:forgeworks/shaping/astralite_strider_chestplate_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:astralite_strider_chestplate_blank",
+        "metal": "huntersgates:astralite_ingot",
+        "metal_count": 8,
+        "catalyst": "huntersgates:mana_crystal_sss",
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "tier": 6,
+        "station": "slrforge:mana_anvil",
+        "assembly_inputs": [
+          "huntersgates:astralite_strider_chestplate_blank",
+          "huntersgates:mana_crystal_sss"
+        ],
+        "raw_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "mana": 2080,
+        "time_ticks": 2080,
+        "upper_rank_crystal_armor": true,
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_sss"
+        ],
+        "crystal_refinement_included": true
+      },
+      "tournament_enabled": false,
+      "model_status": "temporary_native_armor_layers"
+    },
+    {
+      "id": "huntersgates:astralite_strider_leggings",
+      "kind": "armor",
+      "grade": "SSS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "set": "astralite_strider",
+      "slot": "leggings",
+      "defense": 5,
+      "durability": 720,
+      "toughness": 2.5,
+      "knockback_resistance": 0.025,
+      "enchantability": 32,
+      "role": "light",
+      "effects": [],
+      "acquisition": "paid_ranked_crystal_manufacturing_pending_verification",
+      "repair": "huntersgates:astralite_ingot",
+      "manufacturing": {
+        "status": "ranked_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/astralite_strider_leggings",
+        "fallback": "huntersgates:astralite_strider_leggings",
+        "shaping": "huntersgates:forgeworks/shaping/astralite_strider_leggings_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:astralite_strider_leggings_blank",
+        "metal": "huntersgates:astralite_ingot",
+        "metal_count": 7,
+        "catalyst": "huntersgates:mana_crystal_sss",
+        "pattern": "slrforge:leggings_plate_pattern",
+        "tier": 6,
+        "station": "slrforge:mana_anvil",
+        "assembly_inputs": [
+          "huntersgates:astralite_strider_leggings_blank",
+          "huntersgates:mana_crystal_sss"
+        ],
+        "raw_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "mana": 2080,
+        "time_ticks": 2080,
+        "upper_rank_crystal_armor": true,
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_sss"
+        ],
+        "crystal_refinement_included": true
+      },
+      "tournament_enabled": false,
+      "model_status": "temporary_native_armor_layers"
+    },
+    {
+      "id": "huntersgates:astralite_strider_boots",
+      "kind": "armor",
+      "grade": "SSS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "set": "astralite_strider",
+      "slot": "boots",
+      "defense": 3,
+      "durability": 624,
+      "toughness": 2.5,
+      "knockback_resistance": 0.025,
+      "enchantability": 32,
+      "role": "light",
+      "effects": [],
+      "acquisition": "paid_ranked_crystal_manufacturing_pending_verification",
+      "repair": "huntersgates:astralite_ingot",
+      "manufacturing": {
+        "status": "ranked_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/astralite_strider_boots",
+        "fallback": "huntersgates:astralite_strider_boots",
+        "shaping": "huntersgates:forgeworks/shaping/astralite_strider_boots_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:astralite_strider_boots_blank",
+        "metal": "huntersgates:astralite_ingot",
+        "metal_count": 4,
+        "catalyst": "huntersgates:mana_crystal_sss",
+        "pattern": "slrforge:boots_plate_pattern",
+        "tier": 6,
+        "station": "slrforge:mana_anvil",
+        "assembly_inputs": [
+          "huntersgates:astralite_strider_boots_blank",
+          "huntersgates:mana_crystal_sss"
+        ],
+        "raw_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "mana": 2080,
+        "time_ticks": 2080,
+        "upper_rank_crystal_armor": true,
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_sss"
+        ],
+        "crystal_refinement_included": true
+      },
+      "tournament_enabled": false,
+      "model_status": "temporary_native_armor_layers"
+    },
+    {
+      "id": "huntersgates:voidsteel_aegis_helmet",
+      "kind": "armor",
+      "grade": "EX",
+      "rarity": "LEGENDARY",
+      "status": "prototype_registered",
+      "set": "voidsteel_aegis",
+      "slot": "helmet",
+      "defense": 4,
+      "durability": 594,
+      "toughness": 4,
+      "knockback_resistance": 0.15,
+      "enchantability": 24,
+      "role": "heavy",
+      "effects": [],
+      "acquisition": "paid_ranked_crystal_manufacturing_pending_verification",
+      "repair": "huntersgates:voidsteel_ingot",
+      "manufacturing": {
+        "status": "ranked_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/voidsteel_aegis_helmet",
+        "fallback": "huntersgates:voidsteel_aegis_helmet",
+        "shaping": "huntersgates:forgeworks/shaping/voidsteel_aegis_helmet_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:voidsteel_aegis_helmet_blank",
+        "metal": "huntersgates:voidsteel_ingot",
+        "metal_count": 5,
+        "catalyst": "huntersgates:mana_crystal_ex",
+        "pattern": "slrforge:helmet_plate_pattern",
+        "tier": 6,
+        "station": "slrforge:mana_anvil",
+        "assembly_inputs": [
+          "huntersgates:voidsteel_aegis_helmet_blank",
+          "huntersgates:mana_crystal_ex"
+        ],
+        "raw_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "mana": 2720,
+        "time_ticks": 2720,
+        "upper_rank_crystal_armor": true,
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ex"
+        ],
+        "crystal_refinement_included": true
+      },
+      "tournament_enabled": false,
+      "model_status": "temporary_native_armor_layers"
+    },
+    {
+      "id": "huntersgates:voidsteel_aegis_chestplate",
+      "kind": "armor",
+      "grade": "EX",
+      "rarity": "LEGENDARY",
+      "status": "prototype_registered",
+      "set": "voidsteel_aegis",
+      "slot": "chestplate",
+      "defense": 9,
+      "durability": 864,
+      "toughness": 4,
+      "knockback_resistance": 0.15,
+      "enchantability": 24,
+      "role": "heavy",
+      "effects": [],
+      "acquisition": "paid_ranked_crystal_manufacturing_pending_verification",
+      "repair": "huntersgates:voidsteel_ingot",
+      "manufacturing": {
+        "status": "ranked_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/voidsteel_aegis_chestplate",
+        "fallback": "huntersgates:voidsteel_aegis_chestplate",
+        "shaping": "huntersgates:forgeworks/shaping/voidsteel_aegis_chestplate_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:voidsteel_aegis_chestplate_blank",
+        "metal": "huntersgates:voidsteel_ingot",
+        "metal_count": 8,
+        "catalyst": "huntersgates:mana_crystal_ex",
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "tier": 6,
+        "station": "slrforge:mana_anvil",
+        "assembly_inputs": [
+          "huntersgates:voidsteel_aegis_chestplate_blank",
+          "huntersgates:mana_crystal_ex"
+        ],
+        "raw_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "mana": 2720,
+        "time_ticks": 2720,
+        "upper_rank_crystal_armor": true,
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ex"
+        ],
+        "crystal_refinement_included": true
+      },
+      "tournament_enabled": false,
+      "model_status": "temporary_native_armor_layers"
+    },
+    {
+      "id": "huntersgates:voidsteel_aegis_leggings",
+      "kind": "armor",
+      "grade": "EX",
+      "rarity": "LEGENDARY",
+      "status": "prototype_registered",
+      "set": "voidsteel_aegis",
+      "slot": "leggings",
+      "defense": 7,
+      "durability": 810,
+      "toughness": 4,
+      "knockback_resistance": 0.15,
+      "enchantability": 24,
+      "role": "heavy",
+      "effects": [],
+      "acquisition": "paid_ranked_crystal_manufacturing_pending_verification",
+      "repair": "huntersgates:voidsteel_ingot",
+      "manufacturing": {
+        "status": "ranked_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/voidsteel_aegis_leggings",
+        "fallback": "huntersgates:voidsteel_aegis_leggings",
+        "shaping": "huntersgates:forgeworks/shaping/voidsteel_aegis_leggings_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:voidsteel_aegis_leggings_blank",
+        "metal": "huntersgates:voidsteel_ingot",
+        "metal_count": 7,
+        "catalyst": "huntersgates:mana_crystal_ex",
+        "pattern": "slrforge:leggings_plate_pattern",
+        "tier": 6,
+        "station": "slrforge:mana_anvil",
+        "assembly_inputs": [
+          "huntersgates:voidsteel_aegis_leggings_blank",
+          "huntersgates:mana_crystal_ex"
+        ],
+        "raw_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "mana": 2720,
+        "time_ticks": 2720,
+        "upper_rank_crystal_armor": true,
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ex"
+        ],
+        "crystal_refinement_included": true
+      },
+      "tournament_enabled": false,
+      "model_status": "temporary_native_armor_layers"
+    },
+    {
+      "id": "huntersgates:voidsteel_aegis_boots",
+      "kind": "armor",
+      "grade": "EX",
+      "rarity": "LEGENDARY",
+      "status": "prototype_registered",
+      "set": "voidsteel_aegis",
+      "slot": "boots",
+      "defense": 4,
+      "durability": 702,
+      "toughness": 4,
+      "knockback_resistance": 0.15,
+      "enchantability": 24,
+      "role": "heavy",
+      "effects": [],
+      "acquisition": "paid_ranked_crystal_manufacturing_pending_verification",
+      "repair": "huntersgates:voidsteel_ingot",
+      "manufacturing": {
+        "status": "ranked_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/voidsteel_aegis_boots",
+        "fallback": "huntersgates:voidsteel_aegis_boots",
+        "shaping": "huntersgates:forgeworks/shaping/voidsteel_aegis_boots_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:voidsteel_aegis_boots_blank",
+        "metal": "huntersgates:voidsteel_ingot",
+        "metal_count": 4,
+        "catalyst": "huntersgates:mana_crystal_ex",
+        "pattern": "slrforge:boots_plate_pattern",
+        "tier": 6,
+        "station": "slrforge:mana_anvil",
+        "assembly_inputs": [
+          "huntersgates:voidsteel_aegis_boots_blank",
+          "huntersgates:mana_crystal_ex"
+        ],
+        "raw_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "mana": 2720,
+        "time_ticks": 2720,
+        "upper_rank_crystal_armor": true,
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ex"
+        ],
+        "crystal_refinement_included": true
+      },
+      "tournament_enabled": false,
+      "model_status": "temporary_native_armor_layers"
+    },
+    {
+      "id": "huntersgates:primordium_warden_helmet",
+      "kind": "armor",
+      "grade": "X",
+      "rarity": "MYTHICAL",
+      "status": "prototype_registered",
+      "set": "primordium_warden",
+      "slot": "helmet",
+      "defense": 4,
+      "durability": 660,
+      "toughness": 5,
+      "knockback_resistance": 0.175,
+      "enchantability": 30,
+      "role": "endgame_heavy",
+      "effects": [],
+      "acquisition": "paid_ranked_crystal_manufacturing_pending_verification",
+      "repair": "huntersgates:primordium_ingot",
+      "manufacturing": {
+        "status": "ranked_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/primordium_warden_helmet",
+        "fallback": "huntersgates:primordium_warden_helmet",
+        "shaping": "huntersgates:forgeworks/shaping/primordium_warden_helmet_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:primordium_warden_helmet_blank",
+        "metal": "huntersgates:primordium_ingot",
+        "metal_count": 5,
+        "catalyst": "huntersgates:mana_crystal_x",
+        "pattern": "slrforge:helmet_plate_pattern",
+        "tier": 6,
+        "station": "slrforge:mana_anvil",
+        "assembly_inputs": [
+          "huntersgates:primordium_warden_helmet_blank",
+          "huntersgates:mana_crystal_x"
+        ],
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "mana": 3840,
+        "time_ticks": 3840,
+        "upper_rank_crystal_armor": true,
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_x"
+        ],
+        "crystal_refinement_included": true
+      },
+      "tournament_enabled": false,
+      "model_status": "temporary_native_armor_layers"
+    },
+    {
+      "id": "huntersgates:primordium_warden_chestplate",
+      "kind": "armor",
+      "grade": "X",
+      "rarity": "MYTHICAL",
+      "status": "prototype_registered",
+      "set": "primordium_warden",
+      "slot": "chestplate",
+      "defense": 9,
+      "durability": 960,
+      "toughness": 5,
+      "knockback_resistance": 0.175,
+      "enchantability": 30,
+      "role": "endgame_heavy",
+      "effects": [],
+      "acquisition": "paid_ranked_crystal_manufacturing_pending_verification",
+      "repair": "huntersgates:primordium_ingot",
+      "manufacturing": {
+        "status": "ranked_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/primordium_warden_chestplate",
+        "fallback": "huntersgates:primordium_warden_chestplate",
+        "shaping": "huntersgates:forgeworks/shaping/primordium_warden_chestplate_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:primordium_warden_chestplate_blank",
+        "metal": "huntersgates:primordium_ingot",
+        "metal_count": 8,
+        "catalyst": "huntersgates:mana_crystal_x",
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "tier": 6,
+        "station": "slrforge:mana_anvil",
+        "assembly_inputs": [
+          "huntersgates:primordium_warden_chestplate_blank",
+          "huntersgates:mana_crystal_x"
+        ],
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "mana": 3840,
+        "time_ticks": 3840,
+        "upper_rank_crystal_armor": true,
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_x"
+        ],
+        "crystal_refinement_included": true
+      },
+      "tournament_enabled": false,
+      "model_status": "temporary_native_armor_layers"
+    },
+    {
+      "id": "huntersgates:primordium_warden_leggings",
+      "kind": "armor",
+      "grade": "X",
+      "rarity": "MYTHICAL",
+      "status": "prototype_registered",
+      "set": "primordium_warden",
+      "slot": "leggings",
+      "defense": 8,
+      "durability": 900,
+      "toughness": 5,
+      "knockback_resistance": 0.175,
+      "enchantability": 30,
+      "role": "endgame_heavy",
+      "effects": [],
+      "acquisition": "paid_ranked_crystal_manufacturing_pending_verification",
+      "repair": "huntersgates:primordium_ingot",
+      "manufacturing": {
+        "status": "ranked_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/primordium_warden_leggings",
+        "fallback": "huntersgates:primordium_warden_leggings",
+        "shaping": "huntersgates:forgeworks/shaping/primordium_warden_leggings_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:primordium_warden_leggings_blank",
+        "metal": "huntersgates:primordium_ingot",
+        "metal_count": 7,
+        "catalyst": "huntersgates:mana_crystal_x",
+        "pattern": "slrforge:leggings_plate_pattern",
+        "tier": 6,
+        "station": "slrforge:mana_anvil",
+        "assembly_inputs": [
+          "huntersgates:primordium_warden_leggings_blank",
+          "huntersgates:mana_crystal_x"
+        ],
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "mana": 3840,
+        "time_ticks": 3840,
+        "upper_rank_crystal_armor": true,
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_x"
+        ],
+        "crystal_refinement_included": true
+      },
+      "tournament_enabled": false,
+      "model_status": "temporary_native_armor_layers"
+    },
+    {
+      "id": "huntersgates:primordium_warden_boots",
+      "kind": "armor",
+      "grade": "X",
+      "rarity": "MYTHICAL",
+      "status": "prototype_registered",
+      "set": "primordium_warden",
+      "slot": "boots",
+      "defense": 4,
+      "durability": 780,
+      "toughness": 5,
+      "knockback_resistance": 0.175,
+      "enchantability": 30,
+      "role": "endgame_heavy",
+      "effects": [],
+      "acquisition": "paid_ranked_crystal_manufacturing_pending_verification",
+      "repair": "huntersgates:primordium_ingot",
+      "manufacturing": {
+        "status": "ranked_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/primordium_warden_boots",
+        "fallback": "huntersgates:primordium_warden_boots",
+        "shaping": "huntersgates:forgeworks/shaping/primordium_warden_boots_blank",
+        "requires_mod": "slrforge",
+        "blank": "huntersgates:primordium_warden_boots_blank",
+        "metal": "huntersgates:primordium_ingot",
+        "metal_count": 4,
+        "catalyst": "huntersgates:mana_crystal_x",
+        "pattern": "slrforge:boots_plate_pattern",
+        "tier": 6,
+        "station": "slrforge:mana_anvil",
+        "assembly_inputs": [
+          "huntersgates:primordium_warden_boots_blank",
+          "huntersgates:mana_crystal_x"
+        ],
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "mana": 3840,
+        "time_ticks": 3840,
+        "upper_rank_crystal_armor": true,
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_x"
+        ],
+        "crystal_refinement_included": true
+      },
+      "tournament_enabled": false,
+      "model_status": "temporary_native_armor_layers"
+    },
+    {
+      "id": "huntersgates:aetherium_vanguard_helmet_blank",
+      "kind": "component",
+      "grade": "S",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/aetherium_vanguard_helmet_blank",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot"
+        ],
+        "pattern": "slrforge:helmet_plate_pattern",
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:aetherium_vanguard_chestplate_blank",
+      "kind": "component",
+      "grade": "S",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/aetherium_vanguard_chestplate_blank",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot"
+        ],
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:aetherium_vanguard_leggings_blank",
+      "kind": "component",
+      "grade": "S",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/aetherium_vanguard_leggings_blank",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot"
+        ],
+        "pattern": "slrforge:leggings_plate_pattern",
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:aetherium_vanguard_boots_blank",
+      "kind": "component",
+      "grade": "S",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/aetherium_vanguard_boots_blank",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot"
+        ],
+        "pattern": "slrforge:boots_plate_pattern",
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:abyssium_bastion_helmet_blank",
+      "kind": "component",
+      "grade": "SS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/abyssium_bastion_helmet_blank",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "pattern": "slrforge:helmet_plate_pattern",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      }
+    },
+    {
+      "id": "huntersgates:abyssium_bastion_chestplate_blank",
+      "kind": "component",
+      "grade": "SS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/abyssium_bastion_chestplate_blank",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      }
+    },
+    {
+      "id": "huntersgates:abyssium_bastion_leggings_blank",
+      "kind": "component",
+      "grade": "SS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/abyssium_bastion_leggings_blank",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "pattern": "slrforge:leggings_plate_pattern",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      }
+    },
+    {
+      "id": "huntersgates:abyssium_bastion_boots_blank",
+      "kind": "component",
+      "grade": "SS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/abyssium_bastion_boots_blank",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "pattern": "slrforge:boots_plate_pattern",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      }
+    },
+    {
+      "id": "huntersgates:astralite_strider_helmet_blank",
+      "kind": "component",
+      "grade": "SSS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/astralite_strider_helmet_blank",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "pattern": "slrforge:helmet_plate_pattern",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      }
+    },
+    {
+      "id": "huntersgates:astralite_strider_chestplate_blank",
+      "kind": "component",
+      "grade": "SSS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/astralite_strider_chestplate_blank",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      }
+    },
+    {
+      "id": "huntersgates:astralite_strider_leggings_blank",
+      "kind": "component",
+      "grade": "SSS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/astralite_strider_leggings_blank",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "pattern": "slrforge:leggings_plate_pattern",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      }
+    },
+    {
+      "id": "huntersgates:astralite_strider_boots_blank",
+      "kind": "component",
+      "grade": "SSS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/astralite_strider_boots_blank",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "pattern": "slrforge:boots_plate_pattern",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      }
+    },
+    {
+      "id": "huntersgates:voidsteel_aegis_helmet_blank",
+      "kind": "component",
+      "grade": "EX",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/voidsteel_aegis_helmet_blank",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "pattern": "slrforge:helmet_plate_pattern",
+        "tier": 6,
+        "mana": 800,
+        "time_ticks": 800
+      }
+    },
+    {
+      "id": "huntersgates:voidsteel_aegis_chestplate_blank",
+      "kind": "component",
+      "grade": "EX",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/voidsteel_aegis_chestplate_blank",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "tier": 6,
+        "mana": 800,
+        "time_ticks": 800
+      }
+    },
+    {
+      "id": "huntersgates:voidsteel_aegis_leggings_blank",
+      "kind": "component",
+      "grade": "EX",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/voidsteel_aegis_leggings_blank",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "pattern": "slrforge:leggings_plate_pattern",
+        "tier": 6,
+        "mana": 800,
+        "time_ticks": 800
+      }
+    },
+    {
+      "id": "huntersgates:voidsteel_aegis_boots_blank",
+      "kind": "component",
+      "grade": "EX",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/voidsteel_aegis_boots_blank",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "pattern": "slrforge:boots_plate_pattern",
+        "tier": 6,
+        "mana": 800,
+        "time_ticks": 800
+      }
+    },
+    {
+      "id": "huntersgates:primordium_warden_helmet_blank",
+      "kind": "component",
+      "grade": "X",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/primordium_warden_helmet_blank",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "pattern": "slrforge:helmet_plate_pattern",
+        "tier": 6,
+        "mana": 960,
+        "time_ticks": 960
+      }
+    },
+    {
+      "id": "huntersgates:primordium_warden_chestplate_blank",
+      "kind": "component",
+      "grade": "X",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/primordium_warden_chestplate_blank",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "tier": 6,
+        "mana": 960,
+        "time_ticks": 960
+      }
+    },
+    {
+      "id": "huntersgates:primordium_warden_leggings_blank",
+      "kind": "component",
+      "grade": "X",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/primordium_warden_leggings_blank",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "pattern": "slrforge:leggings_plate_pattern",
+        "tier": 6,
+        "mana": 960,
+        "time_ticks": 960
+      }
+    },
+    {
+      "id": "huntersgates:primordium_warden_boots_blank",
+      "kind": "component",
+      "grade": "X",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/shaping/primordium_warden_boots_blank",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "pattern": "slrforge:boots_plate_pattern",
+        "tier": 6,
+        "mana": 960,
+        "time_ticks": 960
+      }
     }
   ],
   "worldgen_enabled": false,
@@ -3528,6 +5152,566 @@
         "tier": 6,
         "mana": 640,
         "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/aetherium_vanguard_helmet_blank",
+        "output": "huntersgates:aetherium_vanguard_helmet_blank",
+        "inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot"
+        ],
+        "pattern": "slrforge:helmet_plate_pattern",
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/aetherium_vanguard_helmet",
+        "output": "huntersgates:aetherium_vanguard_helmet",
+        "inputs": [
+          "huntersgates:aetherium_vanguard_helmet_blank",
+          "sololeveling:mana_crystal_s"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/aetherium_vanguard_chestplate_blank",
+        "output": "huntersgates:aetherium_vanguard_chestplate_blank",
+        "inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot"
+        ],
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/aetherium_vanguard_chestplate",
+        "output": "huntersgates:aetherium_vanguard_chestplate",
+        "inputs": [
+          "huntersgates:aetherium_vanguard_chestplate_blank",
+          "sololeveling:mana_crystal_s"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/aetherium_vanguard_leggings_blank",
+        "output": "huntersgates:aetherium_vanguard_leggings_blank",
+        "inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot"
+        ],
+        "pattern": "slrforge:leggings_plate_pattern",
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/aetherium_vanguard_leggings",
+        "output": "huntersgates:aetherium_vanguard_leggings",
+        "inputs": [
+          "huntersgates:aetherium_vanguard_leggings_blank",
+          "sololeveling:mana_crystal_s"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/aetherium_vanguard_boots_blank",
+        "output": "huntersgates:aetherium_vanguard_boots_blank",
+        "inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot"
+        ],
+        "pattern": "slrforge:boots_plate_pattern",
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/aetherium_vanguard_boots",
+        "output": "huntersgates:aetherium_vanguard_boots",
+        "inputs": [
+          "huntersgates:aetherium_vanguard_boots_blank",
+          "sololeveling:mana_crystal_s"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/abyssium_bastion_helmet_blank",
+        "output": "huntersgates:abyssium_bastion_helmet_blank",
+        "inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "pattern": "slrforge:helmet_plate_pattern",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/abyssium_bastion_helmet",
+        "output": "huntersgates:abyssium_bastion_helmet",
+        "inputs": [
+          "huntersgates:abyssium_bastion_helmet_blank",
+          "huntersgates:mana_crystal_ss"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/abyssium_bastion_chestplate_blank",
+        "output": "huntersgates:abyssium_bastion_chestplate_blank",
+        "inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/abyssium_bastion_chestplate",
+        "output": "huntersgates:abyssium_bastion_chestplate",
+        "inputs": [
+          "huntersgates:abyssium_bastion_chestplate_blank",
+          "huntersgates:mana_crystal_ss"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/abyssium_bastion_leggings_blank",
+        "output": "huntersgates:abyssium_bastion_leggings_blank",
+        "inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "pattern": "slrforge:leggings_plate_pattern",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/abyssium_bastion_leggings",
+        "output": "huntersgates:abyssium_bastion_leggings",
+        "inputs": [
+          "huntersgates:abyssium_bastion_leggings_blank",
+          "huntersgates:mana_crystal_ss"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/abyssium_bastion_boots_blank",
+        "output": "huntersgates:abyssium_bastion_boots_blank",
+        "inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "pattern": "slrforge:boots_plate_pattern",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/abyssium_bastion_boots",
+        "output": "huntersgates:abyssium_bastion_boots",
+        "inputs": [
+          "huntersgates:abyssium_bastion_boots_blank",
+          "huntersgates:mana_crystal_ss"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/astralite_strider_helmet_blank",
+        "output": "huntersgates:astralite_strider_helmet_blank",
+        "inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "pattern": "slrforge:helmet_plate_pattern",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/astralite_strider_helmet",
+        "output": "huntersgates:astralite_strider_helmet",
+        "inputs": [
+          "huntersgates:astralite_strider_helmet_blank",
+          "huntersgates:mana_crystal_sss"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 480,
+        "time_ticks": 480
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/astralite_strider_chestplate_blank",
+        "output": "huntersgates:astralite_strider_chestplate_blank",
+        "inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/astralite_strider_chestplate",
+        "output": "huntersgates:astralite_strider_chestplate",
+        "inputs": [
+          "huntersgates:astralite_strider_chestplate_blank",
+          "huntersgates:mana_crystal_sss"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 480,
+        "time_ticks": 480
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/astralite_strider_leggings_blank",
+        "output": "huntersgates:astralite_strider_leggings_blank",
+        "inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "pattern": "slrforge:leggings_plate_pattern",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/astralite_strider_leggings",
+        "output": "huntersgates:astralite_strider_leggings",
+        "inputs": [
+          "huntersgates:astralite_strider_leggings_blank",
+          "huntersgates:mana_crystal_sss"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 480,
+        "time_ticks": 480
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/astralite_strider_boots_blank",
+        "output": "huntersgates:astralite_strider_boots_blank",
+        "inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "pattern": "slrforge:boots_plate_pattern",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/astralite_strider_boots",
+        "output": "huntersgates:astralite_strider_boots",
+        "inputs": [
+          "huntersgates:astralite_strider_boots_blank",
+          "huntersgates:mana_crystal_sss"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 480,
+        "time_ticks": 480
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/voidsteel_aegis_helmet_blank",
+        "output": "huntersgates:voidsteel_aegis_helmet_blank",
+        "inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "pattern": "slrforge:helmet_plate_pattern",
+        "tier": 6,
+        "mana": 800,
+        "time_ticks": 800
+      },
+      {
+        "recipe": "huntersgates:forgeworks/voidsteel_aegis_helmet",
+        "output": "huntersgates:voidsteel_aegis_helmet",
+        "inputs": [
+          "huntersgates:voidsteel_aegis_helmet_blank",
+          "huntersgates:mana_crystal_ex"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/voidsteel_aegis_chestplate_blank",
+        "output": "huntersgates:voidsteel_aegis_chestplate_blank",
+        "inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "tier": 6,
+        "mana": 800,
+        "time_ticks": 800
+      },
+      {
+        "recipe": "huntersgates:forgeworks/voidsteel_aegis_chestplate",
+        "output": "huntersgates:voidsteel_aegis_chestplate",
+        "inputs": [
+          "huntersgates:voidsteel_aegis_chestplate_blank",
+          "huntersgates:mana_crystal_ex"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/voidsteel_aegis_leggings_blank",
+        "output": "huntersgates:voidsteel_aegis_leggings_blank",
+        "inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "pattern": "slrforge:leggings_plate_pattern",
+        "tier": 6,
+        "mana": 800,
+        "time_ticks": 800
+      },
+      {
+        "recipe": "huntersgates:forgeworks/voidsteel_aegis_leggings",
+        "output": "huntersgates:voidsteel_aegis_leggings",
+        "inputs": [
+          "huntersgates:voidsteel_aegis_leggings_blank",
+          "huntersgates:mana_crystal_ex"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/voidsteel_aegis_boots_blank",
+        "output": "huntersgates:voidsteel_aegis_boots_blank",
+        "inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "pattern": "slrforge:boots_plate_pattern",
+        "tier": 6,
+        "mana": 800,
+        "time_ticks": 800
+      },
+      {
+        "recipe": "huntersgates:forgeworks/voidsteel_aegis_boots",
+        "output": "huntersgates:voidsteel_aegis_boots",
+        "inputs": [
+          "huntersgates:voidsteel_aegis_boots_blank",
+          "huntersgates:mana_crystal_ex"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/primordium_warden_helmet_blank",
+        "output": "huntersgates:primordium_warden_helmet_blank",
+        "inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "pattern": "slrforge:helmet_plate_pattern",
+        "tier": 6,
+        "mana": 960,
+        "time_ticks": 960
+      },
+      {
+        "recipe": "huntersgates:forgeworks/primordium_warden_helmet",
+        "output": "huntersgates:primordium_warden_helmet",
+        "inputs": [
+          "huntersgates:primordium_warden_helmet_blank",
+          "huntersgates:mana_crystal_x"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 960,
+        "time_ticks": 960
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/primordium_warden_chestplate_blank",
+        "output": "huntersgates:primordium_warden_chestplate_blank",
+        "inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "pattern": "slrforge:chestplate_plate_pattern",
+        "tier": 6,
+        "mana": 960,
+        "time_ticks": 960
+      },
+      {
+        "recipe": "huntersgates:forgeworks/primordium_warden_chestplate",
+        "output": "huntersgates:primordium_warden_chestplate",
+        "inputs": [
+          "huntersgates:primordium_warden_chestplate_blank",
+          "huntersgates:mana_crystal_x"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 960,
+        "time_ticks": 960
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/primordium_warden_leggings_blank",
+        "output": "huntersgates:primordium_warden_leggings_blank",
+        "inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "pattern": "slrforge:leggings_plate_pattern",
+        "tier": 6,
+        "mana": 960,
+        "time_ticks": 960
+      },
+      {
+        "recipe": "huntersgates:forgeworks/primordium_warden_leggings",
+        "output": "huntersgates:primordium_warden_leggings",
+        "inputs": [
+          "huntersgates:primordium_warden_leggings_blank",
+          "huntersgates:mana_crystal_x"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 960,
+        "time_ticks": 960
+      },
+      {
+        "recipe": "huntersgates:forgeworks/shaping/primordium_warden_boots_blank",
+        "output": "huntersgates:primordium_warden_boots_blank",
+        "inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "pattern": "slrforge:boots_plate_pattern",
+        "tier": 6,
+        "mana": 960,
+        "time_ticks": 960
+      },
+      {
+        "recipe": "huntersgates:forgeworks/primordium_warden_boots",
+        "output": "huntersgates:primordium_warden_boots",
+        "inputs": [
+          "huntersgates:primordium_warden_boots_blank",
+          "huntersgates:mana_crystal_x"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 960,
+        "time_ticks": 960
       }
     ],
     "routes": [
@@ -4231,6 +6415,454 @@
         "stages": [
           "huntersgates:forgeworks/mana_crystal_ss",
           "huntersgates:forgeworks/mana_heart"
+        ]
+      },
+      {
+        "output": "huntersgates:aetherium_vanguard_helmet",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/aetherium_vanguard_helmet",
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "sololeveling:mana_crystal_s"
+        ],
+        "mana": 640,
+        "time_ticks": 640,
+        "stages": [
+          "huntersgates:forgeworks/shaping/aetherium_vanguard_helmet_blank",
+          "huntersgates:forgeworks/aetherium_vanguard_helmet"
+        ]
+      },
+      {
+        "output": "huntersgates:aetherium_vanguard_chestplate",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/aetherium_vanguard_chestplate",
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "sololeveling:mana_crystal_s"
+        ],
+        "mana": 640,
+        "time_ticks": 640,
+        "stages": [
+          "huntersgates:forgeworks/shaping/aetherium_vanguard_chestplate_blank",
+          "huntersgates:forgeworks/aetherium_vanguard_chestplate"
+        ]
+      },
+      {
+        "output": "huntersgates:aetherium_vanguard_leggings",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/aetherium_vanguard_leggings",
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "sololeveling:mana_crystal_s"
+        ],
+        "mana": 640,
+        "time_ticks": 640,
+        "stages": [
+          "huntersgates:forgeworks/shaping/aetherium_vanguard_leggings_blank",
+          "huntersgates:forgeworks/aetherium_vanguard_leggings"
+        ]
+      },
+      {
+        "output": "huntersgates:aetherium_vanguard_boots",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/aetherium_vanguard_boots",
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "sololeveling:mana_crystal_s"
+        ],
+        "mana": 640,
+        "time_ticks": 640,
+        "stages": [
+          "huntersgates:forgeworks/shaping/aetherium_vanguard_boots_blank",
+          "huntersgates:forgeworks/aetherium_vanguard_boots"
+        ]
+      },
+      {
+        "output": "huntersgates:abyssium_bastion_helmet",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/abyssium_bastion_helmet",
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "mana": 1600,
+        "time_ticks": 1600,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ss",
+          "huntersgates:forgeworks/shaping/abyssium_bastion_helmet_blank",
+          "huntersgates:forgeworks/abyssium_bastion_helmet"
+        ]
+      },
+      {
+        "output": "huntersgates:abyssium_bastion_chestplate",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/abyssium_bastion_chestplate",
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "mana": 1600,
+        "time_ticks": 1600,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ss",
+          "huntersgates:forgeworks/shaping/abyssium_bastion_chestplate_blank",
+          "huntersgates:forgeworks/abyssium_bastion_chestplate"
+        ]
+      },
+      {
+        "output": "huntersgates:abyssium_bastion_leggings",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/abyssium_bastion_leggings",
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "mana": 1600,
+        "time_ticks": 1600,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ss",
+          "huntersgates:forgeworks/shaping/abyssium_bastion_leggings_blank",
+          "huntersgates:forgeworks/abyssium_bastion_leggings"
+        ]
+      },
+      {
+        "output": "huntersgates:abyssium_bastion_boots",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/abyssium_bastion_boots",
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "mana": 1600,
+        "time_ticks": 1600,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ss",
+          "huntersgates:forgeworks/shaping/abyssium_bastion_boots_blank",
+          "huntersgates:forgeworks/abyssium_bastion_boots"
+        ]
+      },
+      {
+        "output": "huntersgates:astralite_strider_helmet",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/astralite_strider_helmet",
+        "raw_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "mana": 2080,
+        "time_ticks": 2080,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_sss",
+          "huntersgates:forgeworks/shaping/astralite_strider_helmet_blank",
+          "huntersgates:forgeworks/astralite_strider_helmet"
+        ]
+      },
+      {
+        "output": "huntersgates:astralite_strider_chestplate",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/astralite_strider_chestplate",
+        "raw_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "mana": 2080,
+        "time_ticks": 2080,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_sss",
+          "huntersgates:forgeworks/shaping/astralite_strider_chestplate_blank",
+          "huntersgates:forgeworks/astralite_strider_chestplate"
+        ]
+      },
+      {
+        "output": "huntersgates:astralite_strider_leggings",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/astralite_strider_leggings",
+        "raw_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "mana": 2080,
+        "time_ticks": 2080,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_sss",
+          "huntersgates:forgeworks/shaping/astralite_strider_leggings_blank",
+          "huntersgates:forgeworks/astralite_strider_leggings"
+        ]
+      },
+      {
+        "output": "huntersgates:astralite_strider_boots",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/astralite_strider_boots",
+        "raw_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "mana": 2080,
+        "time_ticks": 2080,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_sss",
+          "huntersgates:forgeworks/shaping/astralite_strider_boots_blank",
+          "huntersgates:forgeworks/astralite_strider_boots"
+        ]
+      },
+      {
+        "output": "huntersgates:voidsteel_aegis_helmet",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/voidsteel_aegis_helmet",
+        "raw_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "mana": 2720,
+        "time_ticks": 2720,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ex",
+          "huntersgates:forgeworks/shaping/voidsteel_aegis_helmet_blank",
+          "huntersgates:forgeworks/voidsteel_aegis_helmet"
+        ]
+      },
+      {
+        "output": "huntersgates:voidsteel_aegis_chestplate",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/voidsteel_aegis_chestplate",
+        "raw_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "mana": 2720,
+        "time_ticks": 2720,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ex",
+          "huntersgates:forgeworks/shaping/voidsteel_aegis_chestplate_blank",
+          "huntersgates:forgeworks/voidsteel_aegis_chestplate"
+        ]
+      },
+      {
+        "output": "huntersgates:voidsteel_aegis_leggings",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/voidsteel_aegis_leggings",
+        "raw_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "mana": 2720,
+        "time_ticks": 2720,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ex",
+          "huntersgates:forgeworks/shaping/voidsteel_aegis_leggings_blank",
+          "huntersgates:forgeworks/voidsteel_aegis_leggings"
+        ]
+      },
+      {
+        "output": "huntersgates:voidsteel_aegis_boots",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/voidsteel_aegis_boots",
+        "raw_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "mana": 2720,
+        "time_ticks": 2720,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ex",
+          "huntersgates:forgeworks/shaping/voidsteel_aegis_boots_blank",
+          "huntersgates:forgeworks/voidsteel_aegis_boots"
+        ]
+      },
+      {
+        "output": "huntersgates:primordium_warden_helmet",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/primordium_warden_helmet",
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "mana": 3840,
+        "time_ticks": 3840,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_x",
+          "huntersgates:forgeworks/shaping/primordium_warden_helmet_blank",
+          "huntersgates:forgeworks/primordium_warden_helmet"
+        ]
+      },
+      {
+        "output": "huntersgates:primordium_warden_chestplate",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/primordium_warden_chestplate",
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "mana": 3840,
+        "time_ticks": 3840,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_x",
+          "huntersgates:forgeworks/shaping/primordium_warden_chestplate_blank",
+          "huntersgates:forgeworks/primordium_warden_chestplate"
+        ]
+      },
+      {
+        "output": "huntersgates:primordium_warden_leggings",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/primordium_warden_leggings",
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "mana": 3840,
+        "time_ticks": 3840,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_x",
+          "huntersgates:forgeworks/shaping/primordium_warden_leggings_blank",
+          "huntersgates:forgeworks/primordium_warden_leggings"
+        ]
+      },
+      {
+        "output": "huntersgates:primordium_warden_boots",
+        "kind": "armor",
+        "recipe": "huntersgates:forgeworks/primordium_warden_boots",
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "mana": 3840,
+        "time_ticks": 3840,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_x",
+          "huntersgates:forgeworks/shaping/primordium_warden_boots_blank",
+          "huntersgates:forgeworks/primordium_warden_boots"
         ]
       }
     ],
@@ -5585,6 +8217,146 @@
       {
         "artifact": "huntersgates:mana_heart",
         "crystal": "huntersgates:mana_crystal_ss"
+      }
+    ],
+    "armor_consumers": [
+      {
+        "armor": "huntersgates:aetherium_vanguard_helmet",
+        "crystal": "sololeveling:mana_crystal_s"
+      },
+      {
+        "armor": "huntersgates:aetherium_vanguard_chestplate",
+        "crystal": "sololeveling:mana_crystal_s"
+      },
+      {
+        "armor": "huntersgates:aetherium_vanguard_leggings",
+        "crystal": "sololeveling:mana_crystal_s"
+      },
+      {
+        "armor": "huntersgates:aetherium_vanguard_boots",
+        "crystal": "sololeveling:mana_crystal_s"
+      },
+      {
+        "armor": "huntersgates:abyssium_bastion_helmet",
+        "crystal": "huntersgates:mana_crystal_ss"
+      },
+      {
+        "armor": "huntersgates:abyssium_bastion_chestplate",
+        "crystal": "huntersgates:mana_crystal_ss"
+      },
+      {
+        "armor": "huntersgates:abyssium_bastion_leggings",
+        "crystal": "huntersgates:mana_crystal_ss"
+      },
+      {
+        "armor": "huntersgates:abyssium_bastion_boots",
+        "crystal": "huntersgates:mana_crystal_ss"
+      },
+      {
+        "armor": "huntersgates:astralite_strider_helmet",
+        "crystal": "huntersgates:mana_crystal_sss"
+      },
+      {
+        "armor": "huntersgates:astralite_strider_chestplate",
+        "crystal": "huntersgates:mana_crystal_sss"
+      },
+      {
+        "armor": "huntersgates:astralite_strider_leggings",
+        "crystal": "huntersgates:mana_crystal_sss"
+      },
+      {
+        "armor": "huntersgates:astralite_strider_boots",
+        "crystal": "huntersgates:mana_crystal_sss"
+      },
+      {
+        "armor": "huntersgates:voidsteel_aegis_helmet",
+        "crystal": "huntersgates:mana_crystal_ex"
+      },
+      {
+        "armor": "huntersgates:voidsteel_aegis_chestplate",
+        "crystal": "huntersgates:mana_crystal_ex"
+      },
+      {
+        "armor": "huntersgates:voidsteel_aegis_leggings",
+        "crystal": "huntersgates:mana_crystal_ex"
+      },
+      {
+        "armor": "huntersgates:voidsteel_aegis_boots",
+        "crystal": "huntersgates:mana_crystal_ex"
+      },
+      {
+        "armor": "huntersgates:primordium_warden_helmet",
+        "crystal": "huntersgates:mana_crystal_x"
+      },
+      {
+        "armor": "huntersgates:primordium_warden_chestplate",
+        "crystal": "huntersgates:mana_crystal_x"
+      },
+      {
+        "armor": "huntersgates:primordium_warden_leggings",
+        "crystal": "huntersgates:mana_crystal_x"
+      },
+      {
+        "armor": "huntersgates:primordium_warden_boots",
+        "crystal": "huntersgates:mana_crystal_x"
+      }
+    ]
+  },
+  "ranked_armor_contract": {
+    "status": "native_upper_armor_candidate_pending_verification",
+    "finished_pieces": 20,
+    "maximum_craftable_grade": "X",
+    "tournament_enabled": false,
+    "sets": [
+      {
+        "id": "aetherium_vanguard",
+        "grade": "S",
+        "rarity": "RARE",
+        "total_defense": 20,
+        "toughness": 2.75,
+        "knockback_resistance": 0.05,
+        "role": "balanced",
+        "crystal": "sololeveling:mana_crystal_s"
+      },
+      {
+        "id": "abyssium_bastion",
+        "grade": "SS",
+        "rarity": "EPIC",
+        "total_defense": 22,
+        "toughness": 3.25,
+        "knockback_resistance": 0.125,
+        "role": "heavy",
+        "crystal": "huntersgates:mana_crystal_ss"
+      },
+      {
+        "id": "astralite_strider",
+        "grade": "SSS",
+        "rarity": "EPIC",
+        "total_defense": 18,
+        "toughness": 2.5,
+        "knockback_resistance": 0.025,
+        "role": "light",
+        "crystal": "huntersgates:mana_crystal_sss"
+      },
+      {
+        "id": "voidsteel_aegis",
+        "grade": "EX",
+        "rarity": "LEGENDARY",
+        "total_defense": 24,
+        "toughness": 4,
+        "knockback_resistance": 0.15,
+        "role": "heavy",
+        "crystal": "huntersgates:mana_crystal_ex"
+      },
+      {
+        "id": "primordium_warden",
+        "grade": "X",
+        "rarity": "MYTHICAL",
+        "total_defense": 25,
+        "toughness": 5,
+        "knockback_resistance": 0.175,
+        "role": "endgame_heavy",
+        "crystal": "huntersgates:mana_crystal_x"
       }
     ]
   }

@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "bb05535171961c472bb2a1384146660551f95e77627ac20fb817c082d39d6245",
+      "sha256": "9455a9b76339586481bb493c766c5d0bc398d4f857b39c36522530082b20c368",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -2319,6 +2319,246 @@
       "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
       "provenance": "First-party item model referencing an existing Minecraft texture; no copied third-party image.",
       "purpose": "Ranked equipment runestone model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_vanguard_helmet.json",
+      "sha256": "5619a7426acb7571674d6c260b76eb16b74bbab8f0e7a4d945ff1e6f2e17ddc7",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_vanguard_helmet_blank.json",
+      "sha256": "5619a7426acb7571674d6c260b76eb16b74bbab8f0e7a4d945ff1e6f2e17ddc7",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_vanguard_chestplate.json",
+      "sha256": "9fb4bda001da0302a9bc5b4608bfe11f01d2d84310d008deb09aa025b5c83aed",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_vanguard_chestplate_blank.json",
+      "sha256": "9fb4bda001da0302a9bc5b4608bfe11f01d2d84310d008deb09aa025b5c83aed",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_vanguard_leggings.json",
+      "sha256": "59fba3c7f9158f61a28157da890843fd9d9c8b8dfecf1b2dbe3045645eca353f",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_vanguard_leggings_blank.json",
+      "sha256": "59fba3c7f9158f61a28157da890843fd9d9c8b8dfecf1b2dbe3045645eca353f",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_vanguard_boots.json",
+      "sha256": "779df8aff909563ce9baa8a191a1cd9e090aa75cefb83d665de979e822de0a6a",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_vanguard_boots_blank.json",
+      "sha256": "779df8aff909563ce9baa8a191a1cd9e090aa75cefb83d665de979e822de0a6a",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_bastion_helmet.json",
+      "sha256": "36424dd4a813df80327ef3b6d190d9049a62151cd5b776badae77a9c23901edc",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_bastion_helmet_blank.json",
+      "sha256": "36424dd4a813df80327ef3b6d190d9049a62151cd5b776badae77a9c23901edc",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_bastion_chestplate.json",
+      "sha256": "91e6e7fba212eb66374a0e83bc3b7ca69e2e2f19236e172023389e95ae19aeb2",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_bastion_chestplate_blank.json",
+      "sha256": "91e6e7fba212eb66374a0e83bc3b7ca69e2e2f19236e172023389e95ae19aeb2",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_bastion_leggings.json",
+      "sha256": "dcd6a0154c77edd362a3271202861950adfdc1ceca452f27b4bc6b7f1d605015",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_bastion_leggings_blank.json",
+      "sha256": "dcd6a0154c77edd362a3271202861950adfdc1ceca452f27b4bc6b7f1d605015",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_bastion_boots.json",
+      "sha256": "20d0136aa65602210e30fb60fd1a8beb7fc578ac6bea749efbcf92c62ff215b8",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_bastion_boots_blank.json",
+      "sha256": "20d0136aa65602210e30fb60fd1a8beb7fc578ac6bea749efbcf92c62ff215b8",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_strider_helmet.json",
+      "sha256": "73d2bcb4c4c42c80366d07659acd62b770e346a9894043d79d4f5e3ab4b48509",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_strider_helmet_blank.json",
+      "sha256": "73d2bcb4c4c42c80366d07659acd62b770e346a9894043d79d4f5e3ab4b48509",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_strider_chestplate.json",
+      "sha256": "9c3ada9d65e8745ee2f04cf258ac5a78c18be4d1980ed74621a58fec710743b1",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_strider_chestplate_blank.json",
+      "sha256": "9c3ada9d65e8745ee2f04cf258ac5a78c18be4d1980ed74621a58fec710743b1",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_strider_leggings.json",
+      "sha256": "84b3bf30ef44264bc7b34801645487aefbd542cbd36f31dd12bb7be49870d6c3",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_strider_leggings_blank.json",
+      "sha256": "84b3bf30ef44264bc7b34801645487aefbd542cbd36f31dd12bb7be49870d6c3",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_strider_boots.json",
+      "sha256": "82fcb32ccbaae1d9b444207113feee5a6e3af38ce856638c90878b8b538a3824",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_strider_boots_blank.json",
+      "sha256": "82fcb32ccbaae1d9b444207113feee5a6e3af38ce856638c90878b8b538a3824",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_aegis_helmet.json",
+      "sha256": "4bd001cf3d5b13f7b4b9b7a23b134c73f1a7487839aefb46c793e8e068636fc0",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_aegis_helmet_blank.json",
+      "sha256": "4bd001cf3d5b13f7b4b9b7a23b134c73f1a7487839aefb46c793e8e068636fc0",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_aegis_chestplate.json",
+      "sha256": "07abc05331e800354ffb7905ae00b0937e5ab48840281baae6314d731c8d7090",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_aegis_chestplate_blank.json",
+      "sha256": "07abc05331e800354ffb7905ae00b0937e5ab48840281baae6314d731c8d7090",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_aegis_leggings.json",
+      "sha256": "04bf2ba628776b6df85954e096ee571c3f29b5c3b6a410805d1655113b860da1",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_aegis_leggings_blank.json",
+      "sha256": "04bf2ba628776b6df85954e096ee571c3f29b5c3b6a410805d1655113b860da1",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_aegis_boots.json",
+      "sha256": "6f54c600dc4927b01a2360d63b9c61e9797b8c4253097fabb0ea9915f178bbd2",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_aegis_boots_blank.json",
+      "sha256": "6f54c600dc4927b01a2360d63b9c61e9797b8c4253097fabb0ea9915f178bbd2",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_warden_helmet.json",
+      "sha256": "9b5e31cfdc8c3dbf53d7c9dcbc739ae59df4940d6bfb84ade18d7d846b0d26e4",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_warden_helmet_blank.json",
+      "sha256": "9b5e31cfdc8c3dbf53d7c9dcbc739ae59df4940d6bfb84ade18d7d846b0d26e4",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_warden_chestplate.json",
+      "sha256": "5e2d6dd808b0f641394d7dfc51f08214d6f694f3e69a152fe66a27aa3c4a327f",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_warden_chestplate_blank.json",
+      "sha256": "5e2d6dd808b0f641394d7dfc51f08214d6f694f3e69a152fe66a27aa3c4a327f",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_warden_leggings.json",
+      "sha256": "284acace37dc7a1b0c95b9fefc68921662f23ee83386a56056eaaf90660d3103",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_warden_leggings_blank.json",
+      "sha256": "284acace37dc7a1b0c95b9fefc68921662f23ee83386a56056eaaf90660d3103",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_warden_boots.json",
+      "sha256": "f9214549891e68fdb9de082eb30ad145068bfebf64f2b945e49bceb649c84698",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_warden_boots_blank.json",
+      "sha256": "f9214549891e68fdb9de082eb30ad145068bfebf64f2b945e49bceb649c84698",
+      "provenance": "First-party item model referencing a native Minecraft armor icon; existing licensed wearable overlays reused without copying files.",
+      "purpose": "Ranked armor inventory or shaping blank model"
     }
   ]
 }

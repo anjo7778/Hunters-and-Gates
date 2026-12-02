@@ -186,7 +186,7 @@ public final class EquipmentReinforcementGameTests {
             var artifact=menu(helper,player,new ItemStack(ArtifactContent.GUARDIAN_PENDANT.get()),crystals(64));
             helper.assertTrue(artifact.getSlot(2).getItem().isEmpty(),"No finite-charge artifact enhancement");
             // Every listed item is real and type-checked, including the two endgame weapons.
-            helper.assertTrue(GearProfiles.all().size()==31,"Exact finished gear catalogue");
+            helper.assertTrue(GearProfiles.all().size()==51,"Exact finished gear catalogue");
             for(var p:GearProfiles.all())helper.assertTrue(GearProfiles.find(stack(p.id())).filter(p::equals).isPresent(),"Real registered gear metadata "+p.id());
         }
         helper.succeed();
@@ -288,6 +288,18 @@ public final class EquipmentReinforcementGameTests {
                 helper.assertTrue(rune.isItem(assembled)&&assembled.getCount()==1,"Exact registered rune output");
                 helper.assertTrue(!recipe.matches(net.minecraft.world.item.crafting.CraftingInput.of(2,1,List.of(
                     stack(rune.catalyst()),stack(rune.crystal()))),helper.getLevel()),"Missing actual catalyst input denied");
+                // Every actual effect and grade can now be previewed on compatible X gear.
+                var candidate=java.util.List.of(stack("huntersgates:primordium_greatblade"),
+                    stack("huntersgates:primordium_warden_chestplate"),stack("huntersgates:primordium_warden_boots"))
+                    .stream().filter(item->rune.supports(GearProfiles.find(item).orElseThrow())).findFirst().orElseThrow();
+                var paidPreview=menu(helper,player,candidate,assembled).getSlot(2).getItem();
+                var gearProfile=GearProfiles.find(candidate).orElseThrow();
+                helper.assertTrue(EquipmentRunestones.socket(paidPreview).runes().equals(List.of(rune)),
+                    "All fifty runes have an actual compatible native socket preview: "+rune.id());
+                var mods=paidPreview.getAttributeModifiers().modifiers().stream().filter(e->e.modifier().id()
+                    .equals(EquipmentRunestones.modifierId(gearProfile))).toList();
+                helper.assertTrue(mods.size()==1&&mods.getFirst().attribute().equals(rune.attribute())
+                    &&mods.getFirst().modifier().amount()==rune.bonus(),"Actual native attribute for each of fifty rune variants");
             }
             helper.assertTrue(distinct.size()==50,"Ten effects across five real grades");
             var armor=stack("huntersgates:adamantite_guardian_chestplate");

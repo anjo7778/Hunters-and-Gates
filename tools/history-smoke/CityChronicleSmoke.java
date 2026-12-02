@@ -36,6 +36,20 @@ public final class CityChronicleSmoke {
         check(h.retainedEvent(CityChronicleSource.identity(id(6),Kind.CITY_REPAIR_COMPLETED)).isPresent(),"Full outcome persisted");
         check(!CityChronicleSource.canCommemorate(h,park,region,closure,19),"Memorial receipt survives reload");
         check(h.publicPage(0,128).stream().allMatch(e->e.subjects().isEmpty()),"No citizen or property owner identity disclosed");
+        // A retained pending source is not a usable physical-placement cause.
+        var pending=WorldChronicle.existingWorld(42,10,Era.ESTABLISHED,List.of(region));
+        check(pending.enqueue(new Event(root,10,region,Kind.CITY_FIRE_REPORTED,Origin.COMMITTED,
+                Visibility.PUBLIC,List.of(),List.of()))==Offer.QUEUED,"Queue city report");
+        check(pending.enqueue(new Event(closure,11,region,Kind.CITY_CLOSED_OBSERVED,Origin.COMMITTED,
+                Visibility.PUBLIC,List.of(),List.of(root)))==Offer.QUEUED,"Queue actual closure");
+        check(pending.retainedEvent(closure).isPresent()&&pending.archivedEvent(closure).isEmpty(),"Distinguish pending and archived source");
+        check(!CityChronicleSource.canCommemorate(pending,park,region,closure,12),"Do not authorize placement before either cause is archived");
+        pending.drain(1);
+        check(!CityChronicleSource.canCommemorate(pending,park,region,closure,12),"Archived report alone is insufficient");
+        pending=ChronicleCodec.decode(ChronicleCodec.encode(pending));
+        check(!CityChronicleSource.canCommemorate(pending,park,region,closure,12),"Reload does not promote pending evidence");
+        pending.drain(1);
+        check(CityChronicleSource.canCommemorate(pending,park,region,closure,12),"Both causal parents actually archived");
         System.out.println("City chronology smoke passed: native stage evidence, partial/full repairs, causal memorials and replay");
     }
 }

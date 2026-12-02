@@ -27,7 +27,11 @@ import net.neoforged.fml.ModList;
 
 /** Native tickets remain authoritative, including real proximity, funding, capacity and boarding rules. */
 final class PhoneTravelService {
-    private record Offer(PhoneTravel.Row row,String origin,String destination,TransportState.Route route,TransportState.Trip trip){}
+    private record Offer(PhoneTravel.Row row,String origin,String destination,TransportState.Route route,TransportState.Trip trip,PhoneVehicleService.Offer vehicle){
+        Offer(PhoneTravel.Row row,String origin,String destination,TransportState.Route route,TransportState.Trip trip){
+            this(row,origin,destination,route,trip,null);
+        }
+    }
     private record Lease(UUID actor,UUID token,long tick,List<Offer> offers){}
     private static final Map<ServerPlayer,Lease> LEASES=new WeakHashMap<>();
     private static final Set<TransportState.Mode> MODES=Set.of(TransportState.Mode.TAXI,TransportState.Mode.BUS,
@@ -44,7 +48,7 @@ final class PhoneTravelService {
     }
     static PhoneTravel.View open(ServerPlayer viewer){
         CountryServer.requireThread(viewer.server);invalidate(viewer);
-        return snapshot(viewer,true,"Open near a completed departure facility. Schedules are native game seconds; reopen to refresh.");
+        return snapshot(viewer,true,"Open near a completed departure, dealership or garage. Reopen for fresh native service and vehicle quotes.");
     }
     private static boolean readyPublic(ServerPlayer viewer,SocietyServicesState services,InfrastructurePlan.Facility f){
         if(f==null||!InfrastructureServer.isReady(viewer.server.overworld(),f.id()))return false;
@@ -108,6 +112,8 @@ final class PhoneTravelService {
             if(!t.materialized()||t.dispatching())offers.add(new Offer(row("Cancel ticket · "+destination,detail,t.refundable(),-1,-1,PhoneTravel.Action.CANCEL),"","",null,t));
         }
         if(viewer.level().dimension().equals(Level.OVERWORLD)){
+            for(var vehicle:PhoneVehicleService.offers(viewer))
+                offers.add(new Offer(vehicle.row(),"","",null,null,vehicle));
             // Bound work: list registered ready direct services only, without invoking route generation on phone open.
             state.routes().stream().filter(r->PhoneTravel.publicRoute(r.id())&&modeReady(r.mode())&&r.status()==TransportState.ServiceStatus.READY)
                     .sorted(Comparator.comparing(TransportState.Route::id)).map(r->direct(viewer,services,plan,r)).filter(java.util.Objects::nonNull)
@@ -178,6 +184,10 @@ final class PhoneTravelService {
                         ?CityNavigationService.start(viewer,from.id(),to.id()):"Departure facility changed or is too far away.";
             }
             case STOP_NAVIGATION -> message=CityNavigationService.stop(viewer);
+            case BUY_VEHICLE,BUY_USED_VEHICLE,SELL_VEHICLE,RENT_VEHICLE,COLLECT_VEHICLE,STORE_VEHICLE,RETURN_RENTAL,REPAIR_VEHICLE -> {
+                message=PhoneVehicleService.execute(viewer,offer.vehicle()).message();
+                PhoneSafetyService.invalidate(viewer);PhoneCredentialService.invalidate(viewer);
+            }
             default -> message="Invalid travel action.";
         }
         PhoneBankSessions.invalidate(viewer);

@@ -57,11 +57,27 @@ public final class NativeTransportOwnershipGameTests {
         var server=f.city.level.getServer();var state=TransportService.state(server);
         f.owner.state().golds=100_000;f.buyer.state().golds=100_000;
         f.owner.player.setPos(Vec3.atBottomCenterOf(f.dealer.entrance()));
-        var sale=TransportService.purchaseVehicle(f.owner.player,f.dealer.id(),f.parking.id(),"huntersgates:city_car");
-        h.assertTrue(sale.ok()&&f.owner.state().golds==98_800,"A real dealership acquisition debits exactly 1200 native gold");
+        var quoted=com.huntersandgates.phone.PhoneVehicleService.offers(f.owner.player).stream()
+                .filter(o->o.choice().action()==com.huntersandgates.phone.PhoneTravel.Action.BUY_VEHICLE
+                        &&o.choice().model().equals("huntersgates:city_car")).findFirst().orElseThrow();
+        h.assertTrue(quoted.row().fare()==1200&&state.vehicles().isEmpty()&&f.owner.state().golds==100_000,
+                "Opening the actual phone dealership catalogue is read-only and quotes the native price");
+        h.assertTrue(!com.huntersandgates.phone.PhoneVehicleService.execute(f.buyer.player,quoted).ok()
+                &&f.buyer.state().golds==100_000,"Another player cannot execute an owner-bound vehicle offer");
+        f.owner.player.setPos(Vec3.atBottomCenterOf(f.parking.entrance()));
+        h.assertTrue(!com.huntersandgates.phone.PhoneVehicleService.execute(f.owner.player,quoted).ok()
+                &&f.owner.state().golds==100_000,"Leaving the real dealer invalidates its old offer");
+        f.owner.player.setPos(Vec3.atBottomCenterOf(f.dealer.entrance()));
+        var sale=com.huntersandgates.phone.PhoneVehicleService.execute(f.owner.player,quoted);
+        h.assertTrue(sale.ok()&&f.owner.state().golds==98_800,"A real phone dealership acquisition debits exactly 1200 native gold");
         UUID id=sale.tripId(),bodyId=state.vehicle(id).entityId(),serial=UUID.randomUUID();
         f.owner.player.setPos(Vec3.atBottomCenterOf(f.parking.entrance()));
-        h.assertTrue(RoadTrafficServer.collect(f.owner.player,id).ok(),"The original purchased registration materializes through the actual garage");
+        var collection=com.huntersandgates.phone.PhoneVehicleService.offers(f.owner.player).stream()
+                .filter(o->o.choice().action()==com.huntersandgates.phone.PhoneTravel.Action.COLLECT_VEHICLE
+                        &&id.equals(o.choice().registration())).findFirst().orElseThrow();
+        h.assertTrue(com.huntersandgates.phone.PhoneVehicleService.execute(f.owner.player,collection).ok()
+                &&!com.huntersandgates.phone.PhoneVehicleService.execute(f.owner.player,collection).ok(),
+                "The phone collects the original registered body through its actual garage and refuses repeated collection");
         var body=(AutomobileEntity)f.city.level.getEntity(bodyId);h.assertTrue(body!=null,"The purchased car is a real native automobile");
         body.getPersistentData().putUUID("fixture_original_serial",serial);body.setRearAttachment(RearAttachmentType.CHEST);
         var item=new ItemStack(Items.DIAMOND,3);item.set(DataComponents.CUSTOM_NAME,Component.literal("Original vehicle cargo"));

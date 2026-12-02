@@ -123,6 +123,14 @@ public final class PhoneScreen extends Screen {
                 ||tab!=Tab.TRAVEL||count()==0)return;
         var action=travel.rows().get(page).action();
         if(action==PhoneTravel.Action.NONE)return;
+        if(action.requiresConfirmation()){
+            var row=travel.rows().get(page);
+            minecraft.setScreen(new PhoneTransactionScreen(this,action==PhoneTravel.Action.BOOK?"Confirm travel fare":"Confirm vehicle transaction",
+                    List.of(),v->row.title()+" · "+row.detail(),v->sendTravel(action)));
+        }else sendTravel(action);
+    }
+    private void sendTravel(PhoneTravel.Action action){
+        if(busy()||travel.token()==null||tab!=Tab.TRAVEL||count()==0||travel.rows().get(page).action()!=action)return;
         travelPending=true;update();
         PacketDistributor.sendToServer(new PhoneNetwork.TravelRequest(travel.token(),page,action));
     }
@@ -287,6 +295,9 @@ public final class PhoneScreen extends Screen {
         travelAction.setMessage(Component.literal(switch(travelOffer){
             case BOOK->"Book ticket";case BOARD->"Board";case CANCEL->"Cancel ticket";
             case NAVIGATE->"Start GPS";case STOP_NAVIGATION->"Stop GPS";case NONE->"No action";
+            case BUY_VEHICLE,BUY_USED_VEHICLE->"Review purchase";case SELL_VEHICLE->"Review sale";
+            case RENT_VEHICLE->"Review rental";case COLLECT_VEHICLE->"Collect vehicle";case STORE_VEHICLE->"Store vehicle";
+            case RETURN_RENTAL->"Return rental";case REPAIR_VEHICLE->"Review repair";
         }));
         travelAction.active=travelAction.visible&&travelOffer!=PhoneTravel.Action.NONE&&travel.token()!=null
                 &&!travelPending&&!safetyPending&&!credentialPending&&!estatePending&&!marketPending&&!collecting;
@@ -321,7 +332,7 @@ public final class PhoneScreen extends Screen {
             case ESTATE -> estate.message()+" No ready available or owned properties.";
             case IDENTITY -> credentials.message();
             case SAFETY -> safety.message()+" No matching ready services or authorized vehicles.";
-            case TRAVEL -> travel.message()+" No ready departures or personal tickets here.";
+            case TRAVEL -> travel.message()+" No ready departures, vehicle offers or personal tickets here.";
         }, 0xffafbed0);
         else switch (tab) {
             case NEWS -> {

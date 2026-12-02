@@ -27,11 +27,11 @@ public final class NativeStoryRuntime {
     public record JournalLine(long cycle, String name, String status) {}
     /** Transient only: captured before final death resolution, never accepted from a client. */
     public record PendingDeath(UUID incident, int episode, StoryDefense.Claim claim) {}
-    private record Context(HunterSocietySavedData data, WorldChronicle history, CountryState countries,
+    record Context(HunterSocietySavedData data, WorldChronicle history, CountryState countries,
                            CivicState civic, MonsterSocietyState monsters, long cycle) {}
     private NativeStoryRuntime() {}
 
-    private static Context context(MinecraftServer server) {
+    static Context context(MinecraftServer server) {
         if (server == null || !server.isSameThread() || server.overworld() == null ||
                 !ModList.get().isLoaded("hunter_society")) return null;
         var data = SocietyServices.nativeData(server);
@@ -48,15 +48,15 @@ public final class NativeStoryRuntime {
         return new Context(data, history, countries.state(), services.hg$getServices().civic(), monsters.state(), cycle);
     }
 
-    private static int country(Context ctx, MonsterDisasters.Incident incident) {
+    static int country(Context ctx, MonsterDisasters.Incident incident) {
         return ctx.countries().countryAt(incident.anchor().x(), incident.anchor().z());
     }
 
-    private static boolean hasTarget(MonsterDisasters.Incident incident) {
+    static boolean hasTarget(MonsterDisasters.Incident incident) {
         return incident.detected() && incident.tracked() > 0 && !incident.nativeResolved();
     }
 
-    private static boolean eligible(ServerPlayer player, Context ctx, MonsterDisasters.Incident incident) {
+    static boolean eligible(ServerPlayer player, Context ctx, MonsterDisasters.Incident incident) {
         if (!player.isAlive() || player.isRemoved() || player.isSpectator() || player.isCreative() ||
                 !NativeHunterAccess.isAwakened(player) || !incident.detected()) return false;
         var person = ctx.civic().registration(player.getUUID());
@@ -67,7 +67,7 @@ public final class NativeStoryRuntime {
         return ctx.civic().authorize(player.getUUID(), country, ctx.countries(), true, ctx.cycle()).allowed();
     }
 
-    private static boolean publicRoot(Context ctx, MonsterDisasters.Incident incident) {
+    static boolean publicRoot(Context ctx, MonsterDisasters.Incident incident) {
         int country = country(ctx, incident);
         if (country < 0) return false;
         UUID root = MonsterChronicleSource.rootId(incident);

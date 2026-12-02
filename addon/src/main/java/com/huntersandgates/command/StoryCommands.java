@@ -1,0 +1,89 @@
+package com.huntersandgates.command;
+
+import com.huntersandgates.HuntersGates;
+import com.huntersandgates.history.NativeStoryRuntime;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import java.util.UUID;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+
+/** Player-owned voluntary objectives, with no command to force a victory or create evidence. */
+@EventBusSubscriber(modid = HuntersGates.ID)
+public final class StoryCommands {
+    private StoryCommands() {}
+
+    @SubscribeEvent
+    public static void register(RegisterCommandsEvent event) {
+        if (!ModList.get().isLoaded("hunter_society")) return;
+        event.getDispatcher().register(Commands.literal("hunterstory")
+                .requires(source -> source.getEntity() instanceof ServerPlayer)
+                .executes(context -> offers(context.getSource()))
+                .then(Commands.literal("list").executes(context -> offers(context.getSource())))
+                .then(Commands.literal("journal").executes(context -> journal(context.getSource())))
+                .then(Commands.literal("accept")
+                        .then(Commands.argument("incident", StringArgumentType.word())
+                                .then(Commands.argument("episode", IntegerArgumentType.integer(0))
+                                        .executes(context -> change(context.getSource(),
+                                                StringArgumentType.getString(context, "incident"),
+                                                IntegerArgumentType.getInteger(context, "episode"), true)))))
+                .then(Commands.literal("abandon")
+                        .then(Commands.argument("incident", StringArgumentType.word())
+                                .then(Commands.argument("episode", IntegerArgumentType.integer(0))
+                                        .executes(context -> change(context.getSource(),
+                                                StringArgumentType.getString(context, "incident"),
+                                                IntegerArgumentType.getInteger(context, "episode"), false))))));
+    }
+
+    private static int offers(CommandSourceStack source) {
+        if (!(source.getEntity() instanceof ServerPlayer player)) return 0;
+        say(source, "Optional Hunter stories | public incident objectives");
+        var rows = NativeStoryRuntime.offers(player);
+        if (rows.isEmpty()) say(source, "No eligible recorded public incidents are available.");
+        for (var row : rows) {
+            say(source, row.name() + " | " + row.country() + " | public origin " + row.x() + ", " + row.z());
+            say(source, "Episode " + row.episode() + " | " + row.status() +
+                    (row.available() ? " | Available" : row.liveTarget() ? "" : " | No eligible target"));
+            if (row.available()) say(source, "/hunterstory accept " + row.incident() + " " + row.episode());
+            if (row.status() == com.huntersandgates.history.StoryDefense.Status.ACCEPTED)
+                say(source, "/hunterstory abandon " + row.incident() + " " + row.episode());
+        }
+        say(source, "Use /hunterstory journal for your own saved participation. No extra native rewards.");
+        return 1;
+    }
+
+    private static int journal(CommandSourceStack source) {
+        if (!(source.getEntity() instanceof ServerPlayer player)) return 0;
+        say(source, "Your private story journal | latest eight accepted objectives");
+        var rows = NativeStoryRuntime.journal(player);
+        if (rows.isEmpty()) say(source, "No readable personal participation records yet.");
+        for (var row : rows)
+            say(source, row.name() + " | accepted cycle " + row.cycle() + " | " + row.status());
+        return 1;
+    }
+
+    private static int change(CommandSourceStack source, String value, int episode, boolean accept) {
+        if (!(source.getEntity() instanceof ServerPlayer player)) return 0;
+        try {
+            UUID incident = UUID.fromString(value);
+            var result = accept ? NativeStoryRuntime.accept(player, incident, episode) :
+                    NativeStoryRuntime.abandon(player, incident, episode);
+            if (result.ok()) say(source, result.message());
+            else source.sendFailure(Component.literal(result.message()));
+            return result.ok() ? 1 : 0;
+        } catch (IllegalArgumentException invalid) {
+            source.sendFailure(Component.literal("Invalid incident identity. Use /hunterstory list."));
+            return 0;
+        }
+    }
+
+    private static void say(CommandSourceStack source, String message) {
+        source.sendSuccess(() -> Component.literal(message), false);
+    }
+}

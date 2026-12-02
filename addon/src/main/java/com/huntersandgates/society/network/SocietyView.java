@@ -15,7 +15,7 @@ public final class SocietyView {
     }
     public record Action(String verb, String label, String valueHint) {}
     /** Bounded presentation values, never an inventory stack, native NBT or a transaction entitlement. */
-    public sealed interface Card permits Plain, ItemPreview, WorkProgress, QuotePreview, Provider, Dossier, Crisis, Bracket, GuildPanel, AcademyPanel, NewsArticle {}
+    public sealed interface Card permits Plain, ItemPreview, WorkProgress, QuotePreview, Provider, Dossier, Crisis, Bracket, GuildPanel, AcademyPanel, NewsArticle, IncidentOperationsView {}
     public record Plain() implements Card {}
     public record ItemPreview(String itemId,int count,int damage,int maxDamage,ItemMetadata metadata) implements Card {
         public ItemPreview(String itemId,int count,int damage,int maxDamage){

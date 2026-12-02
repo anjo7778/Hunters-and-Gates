@@ -406,3 +406,35 @@ branch remain unchanged.
   guild outfit overlays, native renderer compatibility and public merchandise
   integration still require the appropriate world/appearance owners.
   No merge, release, food expansion, Phase 4 or active pack changes.
+
+## Fourteenth development batch: automatic cosmetic wardrobe prototype
+
+- Adds server-authoritative public wardrobe projection for existing idle,
+  noncanonical native Hunter bodies: eight profession silhouettes and a guild
+  jacket. Association dress requires a real current department assignment;
+  assigned medical staff use the medical palette. Concealed, stale, inactive,
+  busy, injured and protected tournament actors keep native appearance. Guild
+  trim requires the existing verified membership; no new wardrobe ownership.
+- Clientbound-only cosmetic update contains only incarnation UUID, entity ID,
+  validated wardrobe enum and optional public guild accent color. Existing
+  loaded Hunter tick checks are staggered every 40 ticks, send changed looks
+  only; new tracking receives a fresh projection. Bounded client cache clears
+  on level change and expires unmatched bodies. No profile IDs, private
+  growth, powers or equipment stacks in the packet; no new save fields.
+- A client-only RenderLayer attaches only if the pinned Hunter renderer
+  exposes a HumanoidModel. Separate procedural jacket, sleeves, trousers,
+  cap, badge, tie/stripe and pocket geometry follows the parent animated
+  parts. Uses a vanilla neutral white texture; no unlicensed art or binary
+  assets. Real chest, leg/foot and head items suppress the corresponding
+  cosmetic geometry; skin and hand/face presentation remain native. No item
+  slot, armor attribute, renderer replacement or actual weapon changes.
+  NeoForge 1.21.1 AddLayers, tracking events and PacketDistributor APIs,
+  plus ModelPart.copyFrom/render signatures were inspected. This is a
+  wide-humanoid prototype, not proven support for the actual pinned renderer,
+  Epic Fight patched models, HD/custom-body skins or all animation poses.
+  Unsupported renderer types receive no layer; physical rendered acceptance
+  and client tracking/rejoin tests are still required before promotion.
+- Added unit role/color invariants and native fixture for actual profession,
+  concealment, active raid rejection and untouched armor. Full addon build
+  and in-game testing remain unverified. Previous guild-crest head had three
+  pending/queued runs at inspection. No pack activation or Phase 4 changes.

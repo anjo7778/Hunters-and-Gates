@@ -76,6 +76,36 @@ public final class NativeSocietyCivicGameTests {
         helper.succeed();
     }
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void wardrobeUsesActualPublicCareerWithoutChangingEquipment(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper)){
+            var worker=f.hunter("Wardrobe worker",10,false);
+            var body=f.body(worker,1,1);
+            var none=com.huntersandgates.immersion.WardrobeLook.NONE;
+            helper.assertTrue(com.huntersandgates.immersion.NativeWardrobeProjection.look(body).equals(none),
+                    "An independent ordinary Hunter has no invented uniform");
+            helper.assertTrue(LifeService.changeCareer(f.server,worker.hunterId,LifeState.Career.POLICE_OFFICER),
+                    "Use the existing career owner");
+            body.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,
+                    new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_CHESTPLATE));
+            var original=body.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).copy();
+            var look=com.huntersandgates.immersion.NativeWardrobeProjection.look(body);
+            helper.assertTrue(look.role()==com.huntersandgates.immersion.WardrobeLook.Role.POLICE,
+                    "Recorded available officer projects a public wardrobe");
+            helper.assertTrue(net.minecraft.world.item.ItemStack.matches(original,
+                    body.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST)),
+                    "Wardrobe projection does not modify actual owned armor");
+            f.state.conceal(worker.hunterId,true);
+            helper.assertTrue(com.huntersandgates.immersion.NativeWardrobeProjection.look(body).equals(none),
+                    "Concealment removes role presentation");
+            f.state.conceal(worker.hunterId,false);
+            worker.operationalState=com.nexshey.huntersociety.data.HunterOperationalState.RAIDING;
+            helper.assertTrue(com.huntersandgates.immersion.NativeWardrobeProjection.look(body).equals(none),
+                    "Committed operations keep native combat appearance");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void resourceCareersProjectOnlyTheirActualService(GameTestHelper helper) {
         try (Fixture f = new Fixture(helper)) {
             var worker = f.hunter("Resource worker",10,false);

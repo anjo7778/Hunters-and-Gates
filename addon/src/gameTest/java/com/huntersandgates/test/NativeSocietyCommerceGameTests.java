@@ -88,6 +88,31 @@ public final class NativeSocietyCommerceGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void fixedPriceHunterPurchaseUsesRealBudgetAndOriginalEquipment(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            seller.state().golds=500;
+            var hunter=f.hunter("Fixed-price frontline buyer",1000);
+            var original=markedSword();seller.player.setItemSlot(EquipmentSlot.MAINHAND,original.copy());
+            var opened=CommerceService.openFixedPrice(seller.player,f.data,f.state,1,3);
+            helper.assertTrue(opened.ok(),"A real eligible original weapon is listed");
+            helper.assertTrue(!CommerceService.buyFixedPriceHunter(f.server,f.data,f.state,hunter.hunterId,opened.id(),2).ok()
+                    &&hunter.marketGold==1000,"Incorrect fixed-price quote cannot debit the Hunter");
+            helper.assertTrue(CommerceService.buyFixedPriceHunter(f.server,f.data,f.state,hunter.hunterId,opened.id(),1).ok()
+                    &&hunter.marketGold==999,"A suitable weapon fits the native Hunter budget");
+            var lot=f.state.lot(opened.id());
+            helper.assertTrue(lot.owner.equals(CommerceState.Owner.hunter(hunter.hunterId))
+                    &&lot.status==CommerceState.LotStatus.STORED
+                    &&ItemStack.matches(original,ItemStack.parseOptional(f.server.registryAccess(),lot.stack))
+                    &&f.state.payments().size()==1&&f.state.payments().getFirst().amount==1,
+                    "The original component-bearing weapon enters native Hunter ownership with a funded seller payable");
+            helper.assertTrue(!CommerceService.buyFixedPriceHunter(f.server,f.data,f.state,hunter.hunterId,opened.id(),1).ok()
+                    &&CommerceService.claimProceeds(seller.player,f.data,f.state).ok()
+                    &&hunter.marketGold+PlayerGuildFunds.balance(seller.player)==1500,
+                    "No repeated purchase and no money creation");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void fixedPriceCancellationAndExpiryReturnOriginalWithoutCharge(GameTestHelper helper){
         try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper);var stranger=TestHunters.unawakened(helper)){
             seller.state().golds=500;stranger.state().golds=500;

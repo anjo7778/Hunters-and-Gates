@@ -102,8 +102,11 @@ public final class CommerceService {
     }
     public static Result buyFixedPriceHunter(MinecraftServer server,HunterSocietySavedData data,CommerceState state,UUID hunterId,UUID id,long expected){
         thread(server);var hunter=data.getHunterProfile(hunterId);var lot=state.lot(id);
-        if(!canWork(server,hunter)||lot==null)return fail("The Hunter or listing is unavailable.");
-        ItemStack item=decode(lot.stack,server);
+        if(!canWork(server,hunter)||lot==null||lot.status!=LotStatus.FIXED_PRICE
+                ||expected!=lot.reserve||expected<1||data.getSimulationCycle()>=lot.endsCycle)
+            return fail("The Hunter or listing is unavailable.");
+        ItemStack item;
+        try{item=decode(lot.stack,server);}catch(RuntimeException unavailable){return fail("The original item is unavailable.");}
         if(item.isEmpty()||!weapon(item)||!roleCompatible(hunter,item)
                 ||expected>CommerceRules.npcBidLimit(hunter.marketGold,nativeValue(item,data),hunter.greed)
                 ||state.lots.values().stream().anyMatch(own->own.owner.equals(Owner.hunter(hunterId))
@@ -138,7 +141,8 @@ public final class CommerceService {
     }
     public static Result cancelFixedPrice(ServerPlayer seller,HunterSocietySavedData data,CommerceState state,UUID id,long expected){
         thread(seller.server);var lot=state.lot(id);
-        if(lot==null||lot.status!=LotStatus.FIXED_PRICE||!lot.owner.equals(Owner.player(seller.getUUID()))
+        if(!seller.isAlive()||seller.isRemoved()||seller.isSpectator()
+                ||lot==null||lot.status!=LotStatus.FIXED_PRICE||!lot.owner.equals(Owner.player(seller.getUUID()))
                 ||lot.reserve!=expected||lot.bidder!=null||lot.bid!=0||lot.bids!=0)
             return fail("Only the current seller can cancel the exact fixed-price listing.");
         lot.status=LotStatus.STORED;lot.lastActionCycle=-1;state.changed();data.setDirty();
@@ -815,7 +819,12 @@ public final class CommerceService {
             if (next < 0 || next > maximum || next < 1) continue;
             if (state.lots.values().stream().anyMatch(own -> own.owner.equals(owner) && own.status == LotStatus.STORED && own.equipped && sameItem(own, item, server))) continue;
             // One offer per native identity and committed cycle, in the persisted queue.
-            if(lot.status==LotStatus.FIXED_PRICE)placeFixedPurchase(server,data,state,lot,owner,next,cycle,null);
+            if(lot.status==LotStatus.FIXED_PRICE){
+                // The pending Hunter queue may represent an older society day.
+                // Never let that old decision buy an already expired listing.
+                if(Math.max(cycle,data.getSimulationCycle())>=lot.endsCycle)continue;
+                buyFixedPriceHunter(server,data,state,hunter.hunterId,lot.id,next);
+            }
             else placeBid(server, data, state, lot, owner, next, cycle);
             break;
         }

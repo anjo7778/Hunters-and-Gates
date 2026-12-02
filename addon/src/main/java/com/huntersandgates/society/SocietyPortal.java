@@ -270,6 +270,18 @@ public final class SocietyPortal {
         });
     }
 
+    private static void monsterCrisisRows(ServerPlayer viewer, List<Row> result) {
+        var countries = CountryServer.data(viewer.getServer());
+        for (var report : com.huntersandgates.monster.MonsterSocietyServer.crisisReports(viewer)) {
+            int country = countries.healthy() ? countries.state().countryAt(report.x(),report.z()) : -1;
+            result.add(row("outbreak-" + report.id(), report.name() + " · " + display(report.phase()),
+                    List.of(countryName(viewer,country) + " · breach origin " + report.x() + ", " + report.z(),
+                            "Assessed threat " + report.threat() + " · " + report.witnessedAreas() + " witnessed colony areas",
+                            report.confirmedLosses() + " confirmed monster losses · " + report.deployedHunters() + " Hunters deployed over this response",
+                            report.advisory(), "World day " + report.reportedDay()), List.of()));
+        }
+    }
+
     private static List<Row> rows(ServerPlayer viewer, HunterSocietySavedData data, SocietyServicesState state, Page page) {
         var result = new ArrayList<Row>();
         boolean edit = CountryServer.canEdit(viewer);
@@ -361,6 +373,7 @@ public final class SocietyPortal {
                         license == null ? "Complete your native awakening before registering." : "Status: " + display(license.status()),
                         "Guild membership is optional."), !registered ? List.of(action("register", "Register", "Register your native Hunter identity."))
                         : List.of(action("disclosure", license.concealed() ? "Disclose record" : "Conceal record", "Change disclosure of your public achievements."))));
+                monsterCrisisRows(viewer,result);
                 for (var office : civic.departments()) result.add(row("office-" + office.country() + "-" + office.department(),
                         countryName(viewer, office.country()) + " · " + display(office.department()),
                         List.of("Staff: " + (office.staff().isEmpty() ? "Awaiting qualified personnel" : String.join(", ", office.staff())),
@@ -388,8 +401,22 @@ public final class SocietyPortal {
                 for (var sanction : CivicService.guildSanctions(viewer.server, state.civic())) result.add(row("sanction-" + sanction.guild(),
                         "Guild sanction · " + sanction.name(), List.of(sanction.reason(), sanction.cases() + " supported cases across "
                                 + sanction.members() + " members", countryName(viewer, sanction.country())), List.of()));
+                // Only the owner can see this experimental diagnostic. Do not publish debug colonies as real gate crises.
+                if (edit) for (var sighting : com.huntersandgates.monster.MonsterSocietyServer.knownSightings(viewer)) {
+                    var countries = CountryServer.data(viewer.getServer());
+                    int country = countries.healthy() ? countries.state().countryAt(sighting.x(),sighting.z()) : -1;
+                    String outcome = switch (sighting.outcome()) {
+                        case ACTIVE -> "Projected guard active"; case RETURNED -> "Projection released"; case DEFEATED -> "Observed guard defeated";
+                    };
+                    result.add(row("monster-" + sighting.guardId(), "Experimental monster sighting · " + display(sighting.species()),
+                            List.of(countryName(viewer,country) + " · " + sighting.x() + ", " + sighting.z(),
+                                    "Ecology day " + sighting.lastDay() + " · " + outcome,
+                                    sighting.sightings() + " observed projections · " + sighting.defeats() + " defeats",
+                                    "Owner test report; not a confirmed gate break or territory clearance."), List.of()));
+                }
             }
             case NEWS -> {
+                monsterCrisisRows(viewer,result);
                 var civic = CivicService.snapshot(viewer, state.civic());
                 var regions = CountryServer.data(viewer.server);
                 if (regions.healthy()) {

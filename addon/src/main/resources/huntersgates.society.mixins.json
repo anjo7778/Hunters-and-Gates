@@ -40,7 +40,9 @@
     "TournamentHunterTargetMixin",
     "TournamentSocietyEventsMixin",
     "TournamentRelationMixin",
-    "TournamentNpcSkillsMixin"
+    "TournamentNpcSkillsMixin",
+    "MonsterGateIncidentAccessor",
+    "MonsterGateBreakMixin"
   ],
   "injectors": {
     "defaultRequire": 1

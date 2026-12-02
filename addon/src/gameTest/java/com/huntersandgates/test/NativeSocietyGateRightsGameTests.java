@@ -71,6 +71,9 @@ import net.solocraft.network.SololevelingModVariables;
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyGateRightsGameTests {
     private static final String BATCH = "huntersgates_gate_rights";
+    // GameTestServer can advance hundreds of ticks while asynchronous entity
+    // chunk loading catches up. Only fixture preparation receives this budget.
+    private static final int PREPARATION_TIMEOUT_TICKS = 9_000;
     private static final Map<Long, Boolean> ORIGINAL_FORCED_CHUNKS = new LinkedHashMap<>();
 
     @BeforeBatch(batch = BATCH)
@@ -98,9 +101,49 @@ public final class NativeSocietyGateRightsGameTests {
         ORIGINAL_FORCED_CHUNKS.clear();
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @FunctionalInterface
+    private interface PreparedTest {
+        void run(Fixture fixture) throws Exception;
+    }
+
+    private static int readyFixtureChunks(ServerLevel level) {
+        int ready = 0;
+        for (long chunk : ORIGINAL_FORCED_CHUNKS.keySet()) {
+            BlockPos center = new ChunkPos(chunk).getMiddleBlockPosition(80);
+            if (level.areEntitiesLoaded(chunk) && level.isPositionEntityTicking(center)) ready++;
+        }
+        return ready;
+    }
+
+    private static void withReadyFixture(GameTestHelper helper, PreparedTest test) {
+        awaitReadyFixture(helper, helper.getTick(), test);
+    }
+
+    private static void awaitReadyFixture(GameTestHelper helper, long preparationTick, PreparedTest test) {
+        helper.assertTrue(!ORIGINAL_FORCED_CHUNKS.isEmpty(), "The batch must prepare its actual capital region");
+        int ready = readyFixtureChunks(helper.getLevel());
+        if (ready != ORIGINAL_FORCED_CHUNKS.size()) {
+            // FULL block chunks do not guarantee that native entity UUID lookup
+            // and ticking are ready. Do not create actors or swap saved state yet.
+            helper.assertTrue(helper.getTick() - preparationTick < PREPARATION_TIMEOUT_TICKS,
+                    "The capital fixture chunks become loaded and entity-ticking before actors are created: ready="
+                            + ready + "/" + ORIGINAL_FORCED_CHUNKS.size());
+            helper.runAfterDelay(1, () -> awaitReadyFixture(helper, preparationTick, test));
+            return;
+        }
+        try (Fixture fixture = new Fixture(helper)) {
+            test.run(fixture);
+        } catch (RuntimeException | Error failure) {
+            throw failure;
+        } catch (Exception failure) {
+            throw new IllegalStateException("Native gate-rights fixture failed: " + failure, failure);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void publicUnclaimedGatePreservesNaturalFreeIndependentSolo(GameTestHelper helper) throws Exception {
-        try (Fixture f = new Fixture(helper)) {
+        withReadyFixture(helper, f -> {
             var visitor = f.player(true);
             Entity gate = f.gate();
             long wallet = PlayerGuildFunds.balance(visitor.player);
@@ -119,13 +162,12 @@ public final class NativeSocietyGateRightsGameTests {
                     "The actual native public solo action begins freely without inventing guild membership or ownership");
             finish(visitor.player, f.guilds);
             f.assertNoEntry(visitor.player, gate, wallet, "Native cleanup closes the unconfirmed public transaction without a charge");
-        }
-        helper.succeed();
+        });
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void foreignDirectActionsCannotSpendGoldOrAllocateNativeRaidState(GameTestHelper helper) throws Exception {
-        try (Fixture f = new Fixture(helper)) {
+        withReadyFixture(helper, f -> {
             var owner = f.player(false);
             var visitor = f.player(false);
             GuildData guild = f.guild(owner);
@@ -154,13 +196,12 @@ public final class NativeSocietyGateRightsGameTests {
                             && inventory.equals(visitor.player.getInventory().save(new ListTag()))
                             && guild.deployments.isEmpty(),
                     "Denied native action packets preserve mining ownership, inventory and helper deployments");
-        }
-        helper.succeed();
+        });
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void explicitGuildGrantOpensNativePromptWithoutConveyingOwnership(GameTestHelper helper) throws Exception {
-        try (Fixture f = new Fixture(helper)) {
+        withReadyFixture(helper, f -> {
             var owner = f.player(false);
             var visitor = f.player(true);
             GuildData guild = f.guild(owner);
@@ -186,13 +227,12 @@ public final class NativeSocietyGateRightsGameTests {
             f.assertNoEntry(visitor.player, gate, wallet, "Opening the prompt cannot start or charge a raid");
             helper.assertTrue(!GateAccessService.authorize(visitor.player, gate, Mode.PARTY).allowed(),
                     "A SOLO grant cannot authorize a PARTY transaction");
-        }
-        helper.succeed();
+        });
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void nativeGuildlessSoloEntryCommitAndRecordedClearBoundariesPreserveOwnership(GameTestHelper helper) throws Exception {
-        try (Fixture f = new Fixture(helper)) {
+        withReadyFixture(helper, f -> {
             var owner = f.player(false);
             var visitor = f.player(true);
             GuildData guild = f.guild(owner);
@@ -236,13 +276,12 @@ public final class NativeSocietyGateRightsGameTests {
             finish(visitor.player, f.guilds);
             helper.assertTrue(profile.soloGateClears == before + 1,
                     "Replaying native cleanup after the session ended cannot grant another completed solo");
-        }
-        helper.succeed();
+        });
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void allowedPaidSoloRetainsNativePendingDebitAndAbortRefund(GameTestHelper helper) throws Exception {
-        try (Fixture f = new Fixture(helper)) {
+        withReadyFixture(helper, f -> {
             var owner = f.player(false);
             var visitor = f.player(false);
             GuildData guild = f.guild(owner);
@@ -269,13 +308,12 @@ public final class NativeSocietyGateRightsGameTests {
             finish(visitor.player, f.guilds);
             helper.assertTrue(PlayerGuildFunds.balance(visitor.player) == 200_000,
                     "Native cleanup replay cannot duplicate the refund");
-        }
-        helper.succeed();
+        });
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void revokedExpiredAndChangedNativeOwnershipCannotReuseAnOldGrant(GameTestHelper helper) throws Exception {
-        try (Fixture f = new Fixture(helper)) {
+        withReadyFixture(helper, f -> {
             var owner = f.player(false);
             var visitor = f.player(false);
             var buyer = f.player(false);
@@ -317,13 +355,12 @@ public final class NativeSocietyGateRightsGameTests {
             f.claim(owner, guild, gate);
             helper.assertTrue(!GateAccessService.authorize(visitor.player, gate, Mode.SOLO).allowed(),
                     "Release and reclaim in the same server tick cannot resurrect a previous permission");
-        }
-        helper.succeed();
+        });
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void nativePartyReadinessDistanceAndEveryMembersGrantRemainRequired(GameTestHelper helper) throws Exception {
-        try (Fixture f = new Fixture(helper)) {
+        withReadyFixture(helper, f -> {
             var owner = f.player(false);
             var leader = f.player(true);
             var member = f.player(true);
@@ -369,13 +406,12 @@ public final class NativeSocietyGateRightsGameTests {
                             && !session.getBoolean("hs_active_gate_permit_refund_pending")
                             && PlayerGuildFunds.balance(leader.player) == wallet,
                     "The actual native start action begins the unchanged player-party transaction for two ready permitted humans");
-        }
-        helper.succeed();
+        });
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void oneMemberNativeLobbyRequiresSoloPermissionDespiteItsPartyActionName(GameTestHelper helper) throws Exception {
-        try (Fixture f = new Fixture(helper)) {
+        withReadyFixture(helper, f -> {
             var owner = f.player(false);
             var leader = f.player(true);
             f.online(leader.player);
@@ -404,13 +440,12 @@ public final class NativeSocietyGateRightsGameTests {
                             && gate.getPersistentData().getBoolean("hs_gate_entry_pending")
                             && PlayerGuildFunds.balance(leader.player) == wallet,
                     "Mode correction preserves the native singleton entry option for a naturally qualified, lawfully permitted leader");
-        }
-        helper.succeed();
+        });
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void actualNativeSaveReloadRetainsGateIdentityModeAndOverlappingAuthority(GameTestHelper helper) throws Exception {
-        try (Fixture f = new Fixture(helper)) {
+        withReadyFixture(helper, f -> {
             var owner = f.player(false);
             var visitor = f.player(true);
             GuildData guild = f.guild(owner);
@@ -461,13 +496,12 @@ public final class NativeSocietyGateRightsGameTests {
             helper.assertTrue(!GateAccessService.authorize(visitor.player, gate, Mode.SOLO).allowed()
                             && !GateAccessService.requestAssociationPermit(visitor.player, gate, Mode.SOLO).ok(),
                     "Changing the civic mandate invalidates old Association permission and cannot be self-upgraded to government access");
-        }
-        helper.succeed();
+        });
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void nativeAutonomousSelectorsAndClaimsRespectCivicRestrictionsBeforeCost(GameTestHelper helper) throws Exception {
-        try (Fixture f = new Fixture(helper)) {
+        withReadyFixture(helper, f -> {
             var owner = f.player(false);
             GuildData guild = f.guild(owner);
             Entity gate = f.gate();
@@ -491,13 +525,12 @@ public final class NativeSocietyGateRightsGameTests {
             helper.assertTrue(npcSelector("com.nexshey.huntersociety.gate.GateWorldRuntime", "isAvailableForNpcRaid", gate, f.guilds)
                             && npcSelector("com.nexshey.huntersociety.hunter.IndependentHunterWorldRuntime", "canClaimForIndependentRaid", gate, f.guilds),
                     "Removing the civic restriction restores the native public candidate without selecting a different team algorithm");
-        }
-        helper.succeed();
+        });
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void publicPermissionDoesNotEraseNativeReservationOrGrantManagementAuthority(GameTestHelper helper) throws Exception {
-        try (Fixture f = new Fixture(helper)) {
+        withReadyFixture(helper, f -> {
             var owner = f.player(false);
             var visitor = f.player(true);
             GuildData guild = f.guild(owner);
@@ -517,13 +550,12 @@ public final class NativeSocietyGateRightsGameTests {
                     "An entry permit cannot use native release, mining or collection management APIs as the guild master");
             helper.assertTrue(!GateAccessService.configure(visitor.player, gate, Restriction.GOVERNMENT).ok(),
                     "An ordinary permit holder cannot promote itself to civic configuration authority");
-        }
-        helper.succeed();
+        });
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
     public static void otherDimensionCannotReserveAnOverworldRaidWhileCommittedReturnAndExitRemainOpen(GameTestHelper helper) throws Exception {
-        try (Fixture f = new Fixture(helper)) {
+        withReadyFixture(helper, f -> {
             var owner = f.player(false);
             var visitor = f.player(true);
             GuildData guild = f.guild(owner);
@@ -559,8 +591,7 @@ public final class NativeSocietyGateRightsGameTests {
                 visitor.player.getPersistentData().remove("hs_active_gate_entered");
                 visitor.player.setServerLevel(helper.getLevel());
             }
-        }
-        helper.succeed();
+        });
     }
 
     private static Map<?, ?> prompts() throws ReflectiveOperationException {

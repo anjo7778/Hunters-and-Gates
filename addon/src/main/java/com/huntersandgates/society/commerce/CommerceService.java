@@ -159,7 +159,18 @@ public final class CommerceService {
     /** Uses the actual native recipe, ingredients, result components and container remainders. */
     public static Result commissionRecipe(ServerPlayer player, HunterSocietySavedData data, CommerceState state,
                                           UUID specialistId, ResourceLocation recipeId) {
-        thread(player.server);prune(state);PreparedCraft prepared=prepareCraft(player,data,state,specialistId,recipeId);
+        return commissionCraft(player,data,state,specialistId,recipeId,false);
+    }
+
+    /** Optional exceptional craftsmanship; the same native recipe escrow and work transaction own it. */
+    public static Result commissionMasterwork(ServerPlayer player,HunterSocietySavedData data,CommerceState state,
+                                              UUID specialistId,ResourceLocation recipeId) {
+        return commissionCraft(player,data,state,specialistId,recipeId,true);
+    }
+
+    private static Result commissionCraft(ServerPlayer player,HunterSocietySavedData data,CommerceState state,
+                                          UUID specialistId,ResourceLocation recipeId,boolean masterwork) {
+        thread(player.server);prune(state);PreparedCraft prepared=prepareCraft(player,data,state,specialistId,recipeId,masterwork);
         if(!prepared.quote.available())return fail(prepared.quote.message());
         long fee=prepared.quote.fee();int days=prepared.quote.days();
         Order order=new Order(UUID.randomUUID(),player.getUUID(),specialistId,prepared.title,prepared.inputs,prepared.outputs,fee,days,data.getSimulationCycle());
@@ -171,11 +182,32 @@ public final class CommerceService {
     }
 
     public static Quote quoteRecipe(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId,ResourceLocation recipeId) {
-        thread(player.server);return prepareCraft(player,data,state,specialistId,recipeId).quote;
+        thread(player.server);return prepareCraft(player,data,state,specialistId,recipeId,false).quote;
     }
-    private static PreparedCraft prepareCraft(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId,ResourceLocation recipeId) {
+
+    public static Quote quoteMasterwork(ServerPlayer player,HunterSocietySavedData data,CommerceState state,
+                                        UUID specialistId,ResourceLocation recipeId) {
+        thread(player.server);return prepareCraft(player,data,state,specialistId,recipeId,true).quote;
+    }
+
+    public static boolean masterworkQualified(MinecraftServer server,SocietyHunterProfile specialist) {
+        if(!canWork(server,specialist))return false;
+        var services=SocietyServices.state(server);
+        if(services==null)return false;
+        var person=services.life().person(specialist.hunterId);
+        var registration=services.civic().registration(specialist.hunterId);
+        return person!=null&&person.active()&&person.career()==com.huntersandgates.society.life.LifeState.Career.BLACKSMITH
+                &&(registration==null||!registration.concealed())
+                &&MasterworkRules.qualified(person.workDays(),specialist.professionalReputation);
+    }
+
+    private static PreparedCraft prepareCraft(ServerPlayer player,HunterSocietySavedData data,CommerceState state,
+                                               UUID specialistId,ResourceLocation recipeId,boolean masterwork) {
         SocietyHunterProfile specialist=data.getHunterProfile(specialistId);
         if (!canWork(player.server, specialist) || !specialist(player.server, specialist)) return craftFailure("Choose an available specialist.");
+        if(masterwork&&(!masterworkQualified(player.server,specialist)||recipeId==null
+                ||!"minecraft".equals(recipeId.getNamespace())))
+            return craftFailure("Masterwork requires an available master blacksmith and a supported ordinary Minecraft equipment recipe.");
         if (state.orders.size() >= CommerceState.MAX_ORDERS || activeOrders(state, specialistId) >= 3) return craftFailure("This workshop's commission queue is full.");
         var holder = player.server.getRecipeManager().byKey(recipeId);
         if (holder.isEmpty() || !(holder.get().value() instanceof CraftingRecipe recipe) || recipe.isSpecial())
@@ -204,11 +236,42 @@ public final class CommerceService {
         if (!professionAllows(player.server, specialist, result)) return craftFailure("That recipe belongs to another specialist profession.");
         int rarity = result.getRarity().ordinal();
         if (rarity > 0 && specialist.professionalReputation < rarity * 15) return craftFailure("This specialist needs more earned professional reputation for that item.");
+        int days = CommerceRules.workDays(specialist.professionalReputation, rarity);
+        long value = nativeValue(result,data);
+        String detail="Labor plus the selected native recipe's real ingredients.";
+        if(masterwork){
+            // Deliberately restrict this first technique to unmodified vanilla equipment.
+            // Custom Phase 6 equipment tiers, rarity, attack, protection and enchantments are not rewritten.
+            var item=result.getItem();
+            int improved=MasterworkRules.improvedDurability(result.getMaxDamage());
+            if(!"minecraft".equals(BuiltInRegistries.ITEM.getKey(item).getNamespace())
+                    ||!(item instanceof SwordItem||item instanceof DiggerItem||item instanceof ArmorItem||item instanceof ShieldItem)
+                    ||result.getCount()!=1||result.isDamaged()||!result.isDamageableItem()||improved==0
+                    ||!ItemStack.isSameItemSameComponents(result,new ItemStack(item)))
+                return craftFailure("This recipe does not produce supported, ordinary unmodified equipment for masterwork.");
+            for(int extra=0;extra<MasterworkRules.EXTRA_MATERIALS;extra++){
+                int found=-1;
+                for(int slot=0;slot<used.length;slot++){
+                    ItemStack candidate=player.getInventory().getItem(slot);
+                    if(candidate.getCount()>used[slot]&&!candidate.hasCraftingRemainingItem()
+                            &&"minecraft".equals(BuiltInRegistries.ITEM.getKey(candidate.getItem()).getNamespace())
+                            &&ItemStack.isSameItemSameComponents(candidate,new ItemStack(candidate.getItem()))
+                            &&item.isValidRepairItem(result,candidate)){found=slot;break;}
+                }
+                if(found<0)return craftFailure("Bring two additional ordinary native repair materials beyond the recipe ingredients.");
+                used[found]++;
+                inputs.add(encode(player.getInventory().getItem(found).copyWithCount(1),player.server));
+            }
+            result.set(net.minecraft.core.component.DataComponents.MAX_DAMAGE,improved);
+            result.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
+                    net.minecraft.network.chat.Component.literal("Masterwork ").append(result.getHoverName()));
+            days=MasterworkRules.workDays(days);
+            detail="Masterwork: actual recipe ingredients, two extra native repair materials, two extra work days, and 15% additional maximum durability (rounded down).";
+        }
         List<CompoundTag> outputs = new ArrayList<>(); outputs.add(encode(result, player.server));
         for (ItemStack remainder : recipe.getRemainingItems(input)) if (!remainder.isEmpty()) outputs.add(encode(remainder, player.server));
-        int days = CommerceRules.workDays(specialist.professionalReputation, rarity);
-        long fee = CommerceRules.workFee(nativeValue(result, data), days);
-        return new PreparedCraft(new Quote(true,"Labor plus the selected native recipe's real ingredients.",fee,days),name(result),inputs,outputs,used);
+        long fee = CommerceRules.workFee(value, days);
+        return new PreparedCraft(new Quote(true,detail,fee,days),name(result),inputs,outputs,used);
     }
     private static PreparedCraft craftFailure(String message){return new PreparedCraft(new Quote(false,message,0,0),"",List.of(),List.of(),new int[0]);}
 

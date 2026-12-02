@@ -251,6 +251,28 @@ public final class NativeSocietyGateRightsGameTests {
                     com.huntersandgates.society.life.LifeState.Specialty.GENERAL,"Work",false,25,false,f.cycle(),0,0);
             f.countries.enroll(p.hunterId,false,"",f.fixtureOrigin.getX(),f.fixtureOrigin.getZ(),true,null,f.cycle());
             f.state.observe(p.hunterId,false,p.name,0,"E",CivicState.LicenseStatus.ACTIVE,f.cycle());
+            helper.assertTrue(!com.huntersandgates.immersion.NativeMiningWork.miningCandidate(p),
+                    "Noncombat workers are not admitted outside the native mining selection scope");
+            var scope=com.huntersandgates.immersion.NativeMiningWork.enter(f.server,guild);
+            int injury=p.injuryDaysRemaining;
+            boolean retiring=p.retirementRequested;
+            try {
+                helper.assertTrue(com.huntersandgates.immersion.NativeMiningWork.miningCandidate(p),
+                        "Active registered guild miner may enter the native mining selector");
+                p.injuryDaysRemaining=1;
+                helper.assertTrue(!com.huntersandgates.immersion.NativeMiningWork.miningCandidate(p),
+                        "Injured miner cannot bypass native crew eligibility");
+                p.injuryDaysRemaining=injury;
+                p.retirementRequested=true;
+                helper.assertTrue(!com.huntersandgates.immersion.NativeMiningWork.miningCandidate(p),
+                        "Retiring miner cannot be enrolled into a new native crew");
+            } finally {
+                p.injuryDaysRemaining=injury;
+                p.retirementRequested=retiring;
+                com.huntersandgates.immersion.NativeMiningWork.exit(scope);
+            }
+            helper.assertTrue(!com.huntersandgates.immersion.NativeMiningWork.miningCandidate(p),
+                    "Native mining scope clears after crew selection");
             var body = (net.solocraft.entity.HunterEntity) SololevelingModEntities.HUNTER.get().create(helper.getLevel());
             try {
                 body.setPos(gate.getX()-1,gate.getY(),gate.getZ()+1);

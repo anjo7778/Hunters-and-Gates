@@ -43,12 +43,16 @@ public final class NativeMiningWork {
         Scope context=SELECTION.get();
         if(context==null||context.server()==null||!context.server().isSameThread()||context.guild()==null
                 ||profile==null||profile.hunterId==null||profile.canonical
+                ||profile.status!=HunterLifeStatus.ACTIVE||profile.retirementRequested
+                ||profile.injuryDaysRemaining>0
+                ||CommerceService.securityReserved(profile.hunterId)
                 ||!context.guild().id.equals(profile.slrGuildId)
                 ||context.guild().getHunter(profile.hunterId)==null)return false;
         var services=SocietyServices.state(context.server());
         var person=services==null?null:services.life().person(profile.hunterId);
         return person!=null&&person.career()==LifeState.Career.GATE_MINER
-                &&ProfessionDutyService.publicDuty(services,profile.hunterId)==ProfessionDutyService.Duty.GATE_RESOURCES;
+                &&ProfessionDutyService.publicDuty(services,profile.hunterId)==ProfessionDutyService.Duty.GATE_RESOURCES
+                &&CivicService.authorizeHunter(context.server(),profile);
     }
 
     /** Capture bounded actual counters immediately before the existing native extraction call. */

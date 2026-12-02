@@ -2,7 +2,7 @@ name: Manhwa native dependency trial
 
 on:
   push:
-    branches: ['integration/manhwa-city-completion', 'integration/manhwa-native-workers']
+    branches: ['integration/manhwa-city-completion', 'integration/manhwa-native-workers', 'integration/manhwa-acceptance-hardening']
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   native-trial:
-    if: github.repository == 'anjo7778/Hunters-and-Gates' && (github.ref == 'refs/heads/integration/manhwa-city-completion' || github.ref == 'refs/heads/integration/manhwa-native-workers')
+    if: github.repository == 'anjo7778/Hunters-and-Gates' && (github.ref == 'refs/heads/integration/manhwa-city-completion' || github.ref == 'refs/heads/integration/manhwa-native-workers' || github.ref == 'refs/heads/integration/manhwa-acceptance-hardening')
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -54,6 +54,13 @@ jobs:
           ./gradlew --no-daemon -PfullPackRuntime=true \
             "-PtaczRuntimeJar=$RUNNER_TEMP/tacz-trial/tacz-neoforge-1.21.1-1.2.0-hotfix.jar" \
             "-PtaczRuntimeSha256=$digest" runGameTestServer
+      - name: Verify exact native acceptance evidence
+        run: |
+          python tools/verify_manhwa_native_acceptance.py \
+            --receipt test-results/manhwa/tacz-candidate.json \
+            --report addon/build/gametest-tacz/gametest-results.xml \
+            --commit "$(git rev-parse HEAD)" \
+            --output test-results/manhwa/native-acceptance.json
       - name: Preserve exact trial receipt and native reports (no donor JARs)
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

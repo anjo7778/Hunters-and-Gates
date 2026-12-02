@@ -54,7 +54,7 @@ public final class AppearanceScreen extends Screen {
             if(file.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".json")){
                 LocalAvatarSkins.importProject(minecraft,file);chosen=LocalAvatarSkins.model();
             }else LocalAvatarSkins.importSkin(minecraft,file,chosen);
-            status="Imported "+LocalAvatarSkins.size()+" x "+LocalAvatarSkins.size()+".";
+            status="Imported "+LocalAvatarSkins.size()+" x "+LocalAvatarSkins.size()+(LocalAvatarSkins.animatedFace()?" + PNG face.":".");
             rebuildWidgets();
         }catch(Exception ex){status="Import rejected: "+message(ex);}
     }

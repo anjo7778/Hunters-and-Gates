@@ -137,6 +137,30 @@ The active pack remains 0.5.0-alpha.5.
   The manifest-backed hook is exercised by the dedicated test, not the current
   player-facing creation flow. Full native and rendered acceptance pending.
 
+## Eighth slice: native canon-name exclusions and original elite founding candidates
+
+- Full addon workflow passed for 052b4c4
+  ([run 46922776517](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46922776517)).
+  This covers the earlier native guild-definition projection, not the later
+  manifest-backed creation/repair hook.
+- Added a native canonical-name reader from CanonicalHunterRegistry.definitions().
+  Original guild allocation automatically excludes the native canonical people
+  and guild names in addition to existing definition names.
+- Added original elite founding candidates allocated within the planned population
+  slots, not an additional roster. Native origins are selected from the actual
+  definition/registry set, and names exclude founding guild leaders and canon.
+  No profile, rank, national title, reward or progression is granted by planning.
+- Provisional balance per million founding slots: 8,000 S, 1,500 SS, 400 SSS,
+  90 EX and 10 X candidates; 990,000 slots remain ordinary. Era-specific
+  distribution and native power assignment remain to be balanced and verified.
+- Standalone Java 21 smoke passed all million rank buckets and produced 529
+  candidates in 50,000 planning slots for a fixed test seed. Verified repeatability,
+  seed variation, origin enumeration independence, exclusions and slot bounds.
+  This is not a live 50,000-Hunter capacity benchmark.
+- Added JUnit and native GameTest coverage. The exact-source native integration
+  is pending. The original-world handoff still rejects activation; canonical
+  registration is not yet replaced, and no elite is materialized in game.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

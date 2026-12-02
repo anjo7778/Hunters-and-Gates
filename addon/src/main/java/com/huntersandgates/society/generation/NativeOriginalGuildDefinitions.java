@@ -16,8 +16,7 @@ public final class NativeOriginalGuildDefinitions {
     private NativeOriginalGuildDefinitions() {}
 
     /**
-     * reservedPeople must include the complete audited canonical name set
-     * before activation. The native list, internal IDs, roles and economic
+     * Additional reservedPeople are combined with the pinned canonical name set. The native list, internal IDs, roles and economic
      * fields remain authoritative; history replacement is separate work.
      */
     public static List<NpcGuildDefinition> project(SocietyGenerationPlan plan,
@@ -37,8 +36,11 @@ public final class NativeOriginalGuildDefinitions {
         Objects.requireNonNull(plan);
         Objects.requireNonNull(definitions);
         var ids = new ArrayList<String>();
+        var exclusions = NativeCanonicalExclusions.read();
         var oldGuildNames = new ArrayList<>(reservedGuilds);
+        oldGuildNames.addAll(exclusions.guilds());
         var oldPeople = new ArrayList<>(reservedPeople);
+        oldPeople.addAll(exclusions.people());
         for (var definition : definitions) {
             Objects.requireNonNull(definition);
             ids.add(definition.id());

@@ -25,7 +25,7 @@ public final class CatalogArtifactGameTests {
     private static CatalogArtifactContent.Definition artifact(String id){return CatalogArtifactContent.find(id).orElseThrow();}
     @GameTest(template="empty",batch="equipment_artifacts",timeoutTicks=120)
     public static void allCatalogArtifactsHaveRegisteredItemsExclusiveRecipesAndFiniteCharges(GameTestHelper helper)throws Exception{
-        helper.assertTrue(CatalogArtifactContent.all().size()==28,"All actual accessory types");
+        helper.assertTrue(CatalogArtifactContent.all().size()==36,"All actual accessory types");
         var manager=helper.getLevel().getRecipeManager();
         for(var d:CatalogArtifactContent.all()){
             var stack=new ItemStack(d.item());var p=EquipmentMarketValue.profile(stack).orElseThrow();
@@ -120,6 +120,58 @@ public final class CatalogArtifactGameTests {
             helper.assertTrue(!other.player.hasEffect(MobEffects.DAMAGE_RESISTANCE)
                 &&bastion.remaining(other.player.getOffhandItem())==bastion.charges(),
                 "A different grade of defense artifact cannot bypass the family deadline");
+            var spring=artifact("springheel_ring");
+            player.removeEffect(MobEffects.JUMP);
+            player.setItemInHand(hand,new ItemStack(spring.item()));
+            spring.item().use(helper.getLevel(),player,hand);
+            helper.assertTrue(player.hasEffect(MobEffects.JUMP)
+                &&spring.remaining(player.getMainHandItem())==spring.charges()-1,
+                "Real paid native jump boost");
+            var valor=artifact("warheart_band");
+            player.removeEffect(MobEffects.DAMAGE_BOOST);
+            player.setItemInHand(hand,new ItemStack(valor.item()));
+            valor.item().use(helper.getLevel(),player,hand);
+            helper.assertTrue(player.hasEffect(MobEffects.DAMAGE_BOOST)
+                &&player.getEffect(MobEffects.DAMAGE_BOOST).getAmplifier()==1
+                &&valor.remaining(player.getMainHandItem())==valor.charges()-1,
+                "Real paid native Strength II");
+            var fire=artifact("cinderbreak_seal");
+            player.clearFire();
+            player.setItemInHand(hand,new ItemStack(fire.item()));
+            fire.item().use(helper.getLevel(),player,hand);
+            helper.assertTrue(fire.remaining(player.getMainHandItem())==fire.charges()
+                &&ArtifactCooldowns.remaining(player,fire.key())==0,"No fire means no charge spent");
+            player.setRemainingFireTicks(100);
+            fire.item().use(helper.getLevel(),player,hand);
+            helper.assertTrue(player.getRemainingFireTicks()==20
+                &&fire.remaining(player.getMainHandItem())==fire.charges()-1,
+                "Exactly 80 actual remaining burn ticks removed after debit");
+            var ash=artifact("ashen_refuge");
+            player.setItemInHand(off,new ItemStack(ash.item()));
+            ash.item().use(helper.getLevel(),player,off);
+            helper.assertTrue(player.getRemainingFireTicks()==20
+                &&ash.remaining(player.getOffhandItem())==ash.charges(),
+                "Switching fire-reduction variants does not bypass shared deadline");
+            player.clearFire();
+            var breath=artifact("breathstone");
+            player.setAirSupply(player.getMaxAirSupply());
+            player.setItemInHand(hand,new ItemStack(breath.item()));
+            breath.item().use(helper.getLevel(),player,hand);
+            helper.assertTrue(breath.remaining(player.getMainHandItem())==breath.charges()
+                &&ArtifactCooldowns.remaining(player,breath.key())==0,"Full air supply means no charge spent");
+            int maximum=player.getMaxAirSupply();
+            player.setAirSupply(maximum-100);
+            breath.item().use(helper.getLevel(),player,hand);
+            helper.assertTrue(player.getAirSupply()==maximum-40
+                &&breath.remaining(player.getMainHandItem())==breath.charges()-1,
+                "Actual missing native air ticks restored, not a second air pool");
+            var lung=artifact("abyssal_lung");
+            other.player.setAirSupply(other.player.getMaxAirSupply()-10);
+            other.player.setItemInHand(hand,new ItemStack(lung.item()));
+            lung.item().use(helper.getLevel(),other.player,hand);
+            helper.assertTrue(other.player.getAirSupply()==other.player.getMaxAirSupply()
+                &&lung.remaining(other.player.getMainHandItem())==lung.charges()-1,
+                "Air restoration capped at actual native maximum");
             civilian.player.setItemInHand(hand,new ItemStack(wind.item()));wind.item().use(helper.getLevel(),civilian.player,hand);
             helper.assertTrue(!civilian.player.hasEffect(MobEffects.MOVEMENT_SPEED)&&wind.remaining(civilian.player.getMainHandItem())==wind.charges(),
                 "Unawakened actor cannot spend or benefit");

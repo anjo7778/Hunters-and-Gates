@@ -415,5 +415,21 @@
   "item.huntersgates.bastion_ring": "Bastion Ring",
   "item.huntersgates.bastion_ring_focus": "Bastion Ring Focus",
   "item.huntersgates.citadel_ring": "Citadel Ring",
-  "item.huntersgates.citadel_ring_focus": "Citadel Ring Focus"
+  "item.huntersgates.citadel_ring_focus": "Citadel Ring Focus",
+  "item.huntersgates.springheel_ring": "Springheel Ring",
+  "item.huntersgates.springheel_ring_focus": "Springheel Ring Focus",
+  "item.huntersgates.skyrunner_band": "Skyrunner Band",
+  "item.huntersgates.skyrunner_band_focus": "Skyrunner Band Focus",
+  "item.huntersgates.valor_band": "Valor Band",
+  "item.huntersgates.valor_band_focus": "Valor Band Focus",
+  "item.huntersgates.warheart_band": "Warheart Band",
+  "item.huntersgates.warheart_band_focus": "Warheart Band Focus",
+  "item.huntersgates.cinderbreak_seal": "Cinderbreak Seal",
+  "item.huntersgates.cinderbreak_seal_focus": "Cinderbreak Seal Focus",
+  "item.huntersgates.ashen_refuge": "Ashen Refuge",
+  "item.huntersgates.ashen_refuge_focus": "Ashen Refuge Focus",
+  "item.huntersgates.breathstone": "Breathstone",
+  "item.huntersgates.breathstone_focus": "Breathstone Focus",
+  "item.huntersgates.abyssal_lung": "Abyssal Lung",
+  "item.huntersgates.abyssal_lung_focus": "Abyssal Lung Focus"
 }

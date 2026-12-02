@@ -14,6 +14,14 @@ import static com.huntersandgates.equipment.EquipmentPriceRules.*;
 public final class EquipmentMarketValue {
     // Explicitly reviewed IDs only. No suffix-based pricing of another mod's items.
     private static final Map<String,Profile> COMPONENTS=Map.ofEntries(
+        Map.entry("huntersgates:springheel_ring_focus",new Profile(Grade.C,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:skyrunner_band_focus",new Profile(Grade.S,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:valor_band_focus",new Profile(Grade.B,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:warheart_band_focus",new Profile(Grade.SS,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:cinderbreak_seal_focus",new Profile(Grade.B,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:ashen_refuge_focus",new Profile(Grade.S,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:breathstone_focus",new Profile(Grade.C,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:abyssal_lung_focus",new Profile(Grade.SS,Rarity.UNCOMMON,Kind.COMPONENT)),
         Map.entry("huntersgates:nightglass_charm_focus",new Profile(Grade.C,Rarity.UNCOMMON,Kind.COMPONENT)),
         Map.entry("huntersgates:eclipse_lens_focus",new Profile(Grade.A,Rarity.UNCOMMON,Kind.COMPONENT)),
         Map.entry("huntersgates:bastion_ring_focus",new Profile(Grade.B,Rarity.UNCOMMON,Kind.COMPONENT)),

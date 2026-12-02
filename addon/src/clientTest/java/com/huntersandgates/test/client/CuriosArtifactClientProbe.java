@@ -195,7 +195,7 @@ final class CuriosArtifactClientProbe {
                     "Exact native Curios slot validation: "+d.id());
                 reviewedCatalogSlots++;
             }
-            check(reviewedCatalogSlots==28,"Actual slot validation for all catalogue accessories");
+            check(reviewedCatalogSlots==36,"Actual slot validation for all catalogue accessories");
             var wind=CatalogArtifactContent.find("windstep_ring").orElseThrow();
             var gale=CatalogArtifactContent.find("gale_strider_ring").orElseThrow();
             rings.items().setStackInSlot(0,ItemStack.EMPTY);rings.items().setStackInSlot(1,ItemStack.EMPTY);

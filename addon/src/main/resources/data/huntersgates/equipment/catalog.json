@@ -6541,6 +6541,636 @@
         "mana": 400,
         "time_ticks": 400
       }
+    },
+    {
+      "id": "huntersgates:springheel_ring",
+      "kind": "artifact",
+      "grade": "C",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "acquisition": "paid_native_artifact_manufacturing_pending_verification",
+      "curios_slot": "ring",
+      "effects": [
+        {
+          "type": "catalog_self_status",
+          "family": "springheel_ring",
+          "description": "Temporary native Jump Boost I; no immunity to falling.",
+          "status": "minecraft:jump_boost",
+          "duration_ticks": 120,
+          "amplifier": 0,
+          "amount": 0,
+          "charges": 7,
+          "cooldown_ticks": 900,
+          "requires_native_awakening": true,
+          "persistent_player_cooldown": true,
+          "shared_family_cooldown": true,
+          "repairable": false,
+          "activation": "hand_or_equipped"
+        }
+      ],
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/springheel_ring",
+        "fallback": "huntersgates:springheel_ring",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "tier": 3,
+        "mana": 160,
+        "time_ticks": 160,
+        "ingredients": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "sololeveling:mana_crystal_c",
+          "minecraft:rabbit_foot"
+        ],
+        "assembly_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:springheel_ring_focus"
+        ],
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "sololeveling:mana_crystal_c",
+          "minecraft:rabbit_foot"
+        ],
+        "preparation": [
+          "huntersgates:forgeworks/preparation/springheel_ring_focus"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:springheel_ring_focus",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/springheel_ring_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_c",
+          "minecraft:rabbit_foot"
+        ],
+        "tier": 3,
+        "mana": 80,
+        "time_ticks": 80
+      }
+    },
+    {
+      "id": "huntersgates:skyrunner_band",
+      "kind": "artifact",
+      "grade": "S",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "acquisition": "paid_native_artifact_manufacturing_pending_verification",
+      "curios_slot": "ring",
+      "effects": [
+        {
+          "type": "catalog_self_status",
+          "family": "springheel_ring",
+          "description": "Temporary native Jump Boost II; no immunity to falling.",
+          "status": "minecraft:jump_boost",
+          "duration_ticks": 200,
+          "amplifier": 1,
+          "amount": 0,
+          "charges": 5,
+          "cooldown_ticks": 1500,
+          "requires_native_awakening": true,
+          "persistent_player_cooldown": true,
+          "shared_family_cooldown": true,
+          "repairable": false,
+          "activation": "hand_or_equipped"
+        }
+      ],
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/skyrunner_band",
+        "fallback": "huntersgates:skyrunner_band",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640,
+        "ingredients": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "sololeveling:mana_crystal_s",
+          "minecraft:rabbit_foot"
+        ],
+        "assembly_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:skyrunner_band_focus"
+        ],
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "sololeveling:mana_crystal_s",
+          "minecraft:rabbit_foot"
+        ],
+        "preparation": [
+          "huntersgates:forgeworks/preparation/skyrunner_band_focus"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:skyrunner_band_focus",
+      "kind": "component",
+      "grade": "S",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/skyrunner_band_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_s",
+          "minecraft:rabbit_foot"
+        ],
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:valor_band",
+      "kind": "artifact",
+      "grade": "B",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "acquisition": "paid_native_artifact_manufacturing_pending_verification",
+      "curios_slot": "ring",
+      "effects": [
+        {
+          "type": "catalog_self_status",
+          "family": "valor_band",
+          "description": "Temporary native Strength I; not a separate damage multiplier.",
+          "status": "minecraft:strength",
+          "duration_ticks": 100,
+          "amplifier": 0,
+          "amount": 0,
+          "charges": 6,
+          "cooldown_ticks": 1200,
+          "requires_native_awakening": true,
+          "persistent_player_cooldown": true,
+          "shared_family_cooldown": true,
+          "repairable": false,
+          "activation": "hand_or_equipped"
+        }
+      ],
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/valor_band",
+        "fallback": "huntersgates:valor_band",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "tier": 4,
+        "mana": 320,
+        "time_ticks": 320,
+        "ingredients": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "sololeveling:mana_crystal_b",
+          "minecraft:blaze_powder"
+        ],
+        "assembly_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:valor_band_focus"
+        ],
+        "raw_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "sololeveling:mana_crystal_b",
+          "minecraft:blaze_powder"
+        ],
+        "preparation": [
+          "huntersgates:forgeworks/preparation/valor_band_focus"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:valor_band_focus",
+      "kind": "component",
+      "grade": "B",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/valor_band_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_b",
+          "minecraft:blaze_powder"
+        ],
+        "tier": 4,
+        "mana": 160,
+        "time_ticks": 160
+      }
+    },
+    {
+      "id": "huntersgates:warheart_band",
+      "kind": "artifact",
+      "grade": "SS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "acquisition": "paid_native_artifact_manufacturing_pending_verification",
+      "curios_slot": "ring",
+      "effects": [
+        {
+          "type": "catalog_self_status",
+          "family": "valor_band",
+          "description": "Temporary native Strength II; not a separate damage multiplier.",
+          "status": "minecraft:strength",
+          "duration_ticks": 140,
+          "amplifier": 1,
+          "amount": 0,
+          "charges": 5,
+          "cooldown_ticks": 1800,
+          "requires_native_awakening": true,
+          "persistent_player_cooldown": true,
+          "shared_family_cooldown": true,
+          "repairable": false,
+          "activation": "hand_or_equipped"
+        }
+      ],
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/warheart_band",
+        "fallback": "huntersgates:warheart_band",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "tier": 6,
+        "mana": 1440,
+        "time_ticks": 1440,
+        "ingredients": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:mana_crystal_ss",
+          "minecraft:blaze_powder"
+        ],
+        "assembly_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:warheart_band_focus"
+        ],
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "minecraft:blaze_powder"
+        ],
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ss",
+          "huntersgates:forgeworks/preparation/warheart_band_focus"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:warheart_band_focus",
+      "kind": "component",
+      "grade": "SS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/warheart_band_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:mana_crystal_ss",
+          "minecraft:blaze_powder"
+        ],
+        "tier": 6,
+        "mana": 400,
+        "time_ticks": 400
+      }
+    },
+    {
+      "id": "huntersgates:cinderbreak_seal",
+      "kind": "artifact",
+      "grade": "B",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "acquisition": "paid_native_artifact_manufacturing_pending_verification",
+      "curios_slot": "necklace",
+      "effects": [
+        {
+          "type": "catalog_fire_reduce",
+          "family": "cinderbreak_seal",
+          "description": "Remove up to 80 actual remaining fire ticks; not fire immunity.",
+          "status": null,
+          "duration_ticks": 0,
+          "amplifier": 0,
+          "amount": 80,
+          "charges": 6,
+          "cooldown_ticks": 900,
+          "requires_native_awakening": true,
+          "persistent_player_cooldown": true,
+          "shared_family_cooldown": true,
+          "repairable": false,
+          "activation": "hand_or_equipped"
+        }
+      ],
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/cinderbreak_seal",
+        "fallback": "huntersgates:cinderbreak_seal",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "tier": 4,
+        "mana": 320,
+        "time_ticks": 320,
+        "ingredients": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "sololeveling:mana_crystal_b",
+          "minecraft:wet_sponge"
+        ],
+        "assembly_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:cinderbreak_seal_focus"
+        ],
+        "raw_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "sololeveling:mana_crystal_b",
+          "minecraft:wet_sponge"
+        ],
+        "preparation": [
+          "huntersgates:forgeworks/preparation/cinderbreak_seal_focus"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:cinderbreak_seal_focus",
+      "kind": "component",
+      "grade": "B",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/cinderbreak_seal_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_b",
+          "minecraft:wet_sponge"
+        ],
+        "tier": 4,
+        "mana": 160,
+        "time_ticks": 160
+      }
+    },
+    {
+      "id": "huntersgates:ashen_refuge",
+      "kind": "artifact",
+      "grade": "S",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "acquisition": "paid_native_artifact_manufacturing_pending_verification",
+      "curios_slot": "necklace",
+      "effects": [
+        {
+          "type": "catalog_fire_reduce",
+          "family": "cinderbreak_seal",
+          "description": "Remove up to 240 actual remaining fire ticks; not fire immunity.",
+          "status": null,
+          "duration_ticks": 0,
+          "amplifier": 0,
+          "amount": 240,
+          "charges": 5,
+          "cooldown_ticks": 1200,
+          "requires_native_awakening": true,
+          "persistent_player_cooldown": true,
+          "shared_family_cooldown": true,
+          "repairable": false,
+          "activation": "hand_or_equipped"
+        }
+      ],
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/ashen_refuge",
+        "fallback": "huntersgates:ashen_refuge",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640,
+        "ingredients": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "sololeveling:mana_crystal_s",
+          "minecraft:wet_sponge"
+        ],
+        "assembly_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:ashen_refuge_focus"
+        ],
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "sololeveling:mana_crystal_s",
+          "minecraft:wet_sponge"
+        ],
+        "preparation": [
+          "huntersgates:forgeworks/preparation/ashen_refuge_focus"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:ashen_refuge_focus",
+      "kind": "component",
+      "grade": "S",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/ashen_refuge_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_s",
+          "minecraft:wet_sponge"
+        ],
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:breathstone",
+      "kind": "artifact",
+      "grade": "C",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "acquisition": "paid_native_artifact_manufacturing_pending_verification",
+      "curios_slot": "necklace",
+      "effects": [
+        {
+          "type": "catalog_air_restore",
+          "family": "breathstone",
+          "description": "Restore up to 60 missing native air ticks, without water breathing.",
+          "status": null,
+          "duration_ticks": 0,
+          "amplifier": 0,
+          "amount": 60,
+          "charges": 7,
+          "cooldown_ticks": 900,
+          "requires_native_awakening": true,
+          "persistent_player_cooldown": true,
+          "shared_family_cooldown": true,
+          "repairable": false,
+          "activation": "hand_or_equipped"
+        }
+      ],
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/breathstone",
+        "fallback": "huntersgates:breathstone",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "tier": 3,
+        "mana": 160,
+        "time_ticks": 160,
+        "ingredients": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "sololeveling:mana_crystal_c",
+          "minecraft:kelp"
+        ],
+        "assembly_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:breathstone_focus"
+        ],
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "sololeveling:mana_crystal_c",
+          "minecraft:kelp"
+        ],
+        "preparation": [
+          "huntersgates:forgeworks/preparation/breathstone_focus"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:breathstone_focus",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/breathstone_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_c",
+          "minecraft:kelp"
+        ],
+        "tier": 3,
+        "mana": 80,
+        "time_ticks": 80
+      }
+    },
+    {
+      "id": "huntersgates:abyssal_lung",
+      "kind": "artifact",
+      "grade": "SS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "acquisition": "paid_native_artifact_manufacturing_pending_verification",
+      "curios_slot": "necklace",
+      "effects": [
+        {
+          "type": "catalog_air_restore",
+          "family": "breathstone",
+          "description": "Restore up to 140 missing native air ticks, without water breathing.",
+          "status": null,
+          "duration_ticks": 0,
+          "amplifier": 0,
+          "amount": 140,
+          "charges": 5,
+          "cooldown_ticks": 1400,
+          "requires_native_awakening": true,
+          "persistent_player_cooldown": true,
+          "shared_family_cooldown": true,
+          "repairable": false,
+          "activation": "hand_or_equipped"
+        }
+      ],
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/abyssal_lung",
+        "fallback": "huntersgates:abyssal_lung",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "tier": 6,
+        "mana": 1440,
+        "time_ticks": 1440,
+        "ingredients": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:mana_crystal_ss",
+          "minecraft:kelp"
+        ],
+        "assembly_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssal_lung_focus"
+        ],
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "minecraft:kelp"
+        ],
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ss",
+          "huntersgates:forgeworks/preparation/abyssal_lung_focus"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:abyssal_lung_focus",
+      "kind": "component",
+      "grade": "SS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/abyssal_lung_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:mana_crystal_ss",
+          "minecraft:kelp"
+        ],
+        "tier": 6,
+        "mana": 400,
+        "time_ticks": 400
+      }
     }
   ],
   "worldgen_enabled": false,
@@ -8826,6 +9456,206 @@
         "tier": 6,
         "mana": 400,
         "time_ticks": 400
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/springheel_ring_focus",
+        "output": "huntersgates:springheel_ring_focus",
+        "inputs": [
+          "sololeveling:mana_crystal_c",
+          "minecraft:rabbit_foot"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 80,
+        "time_ticks": 80
+      },
+      {
+        "recipe": "huntersgates:forgeworks/springheel_ring",
+        "output": "huntersgates:springheel_ring",
+        "inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:springheel_ring_focus"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 80,
+        "time_ticks": 80
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/skyrunner_band_focus",
+        "output": "huntersgates:skyrunner_band_focus",
+        "inputs": [
+          "sololeveling:mana_crystal_s",
+          "minecraft:rabbit_foot"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/skyrunner_band",
+        "output": "huntersgates:skyrunner_band",
+        "inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:skyrunner_band_focus"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/valor_band_focus",
+        "output": "huntersgates:valor_band_focus",
+        "inputs": [
+          "sololeveling:mana_crystal_b",
+          "minecraft:blaze_powder"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 160,
+        "time_ticks": 160
+      },
+      {
+        "recipe": "huntersgates:forgeworks/valor_band",
+        "output": "huntersgates:valor_band",
+        "inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:valor_band_focus"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 160,
+        "time_ticks": 160
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/warheart_band_focus",
+        "output": "huntersgates:warheart_band_focus",
+        "inputs": [
+          "huntersgates:mana_crystal_ss",
+          "minecraft:blaze_powder"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 400,
+        "time_ticks": 400
+      },
+      {
+        "recipe": "huntersgates:forgeworks/warheart_band",
+        "output": "huntersgates:warheart_band",
+        "inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:warheart_band_focus"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 400,
+        "time_ticks": 400
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/cinderbreak_seal_focus",
+        "output": "huntersgates:cinderbreak_seal_focus",
+        "inputs": [
+          "sololeveling:mana_crystal_b",
+          "minecraft:wet_sponge"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 160,
+        "time_ticks": 160
+      },
+      {
+        "recipe": "huntersgates:forgeworks/cinderbreak_seal",
+        "output": "huntersgates:cinderbreak_seal",
+        "inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:cinderbreak_seal_focus"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 160,
+        "time_ticks": 160
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/ashen_refuge_focus",
+        "output": "huntersgates:ashen_refuge_focus",
+        "inputs": [
+          "sololeveling:mana_crystal_s",
+          "minecraft:wet_sponge"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/ashen_refuge",
+        "output": "huntersgates:ashen_refuge",
+        "inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:ashen_refuge_focus"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/breathstone_focus",
+        "output": "huntersgates:breathstone_focus",
+        "inputs": [
+          "sololeveling:mana_crystal_c",
+          "minecraft:kelp"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 80,
+        "time_ticks": 80
+      },
+      {
+        "recipe": "huntersgates:forgeworks/breathstone",
+        "output": "huntersgates:breathstone",
+        "inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:breathstone_focus"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 80,
+        "time_ticks": 80
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/abyssal_lung_focus",
+        "output": "huntersgates:abyssal_lung_focus",
+        "inputs": [
+          "huntersgates:mana_crystal_ss",
+          "minecraft:kelp"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 400,
+        "time_ticks": 400
+      },
+      {
+        "recipe": "huntersgates:forgeworks/abyssal_lung",
+        "output": "huntersgates:abyssal_lung",
+        "inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssal_lung_focus"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 400,
+        "time_ticks": 400
       }
     ],
     "routes": [
@@ -10477,6 +11307,148 @@
           "huntersgates:forgeworks/mana_crystal_ss",
           "huntersgates:forgeworks/preparation/citadel_ring_focus",
           "huntersgates:forgeworks/citadel_ring"
+        ]
+      },
+      {
+        "output": "huntersgates:springheel_ring",
+        "kind": "artifact",
+        "recipe": "huntersgates:forgeworks/springheel_ring",
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "sololeveling:mana_crystal_c",
+          "minecraft:rabbit_foot"
+        ],
+        "mana": 160,
+        "time_ticks": 160,
+        "stages": [
+          "huntersgates:forgeworks/preparation/springheel_ring_focus",
+          "huntersgates:forgeworks/springheel_ring"
+        ]
+      },
+      {
+        "output": "huntersgates:skyrunner_band",
+        "kind": "artifact",
+        "recipe": "huntersgates:forgeworks/skyrunner_band",
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "sololeveling:mana_crystal_s",
+          "minecraft:rabbit_foot"
+        ],
+        "mana": 640,
+        "time_ticks": 640,
+        "stages": [
+          "huntersgates:forgeworks/preparation/skyrunner_band_focus",
+          "huntersgates:forgeworks/skyrunner_band"
+        ]
+      },
+      {
+        "output": "huntersgates:valor_band",
+        "kind": "artifact",
+        "recipe": "huntersgates:forgeworks/valor_band",
+        "raw_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "sololeveling:mana_crystal_b",
+          "minecraft:blaze_powder"
+        ],
+        "mana": 320,
+        "time_ticks": 320,
+        "stages": [
+          "huntersgates:forgeworks/preparation/valor_band_focus",
+          "huntersgates:forgeworks/valor_band"
+        ]
+      },
+      {
+        "output": "huntersgates:warheart_band",
+        "kind": "artifact",
+        "recipe": "huntersgates:forgeworks/warheart_band",
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "minecraft:blaze_powder"
+        ],
+        "mana": 1440,
+        "time_ticks": 1440,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ss",
+          "huntersgates:forgeworks/preparation/warheart_band_focus",
+          "huntersgates:forgeworks/warheart_band"
+        ]
+      },
+      {
+        "output": "huntersgates:cinderbreak_seal",
+        "kind": "artifact",
+        "recipe": "huntersgates:forgeworks/cinderbreak_seal",
+        "raw_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "sololeveling:mana_crystal_b",
+          "minecraft:wet_sponge"
+        ],
+        "mana": 320,
+        "time_ticks": 320,
+        "stages": [
+          "huntersgates:forgeworks/preparation/cinderbreak_seal_focus",
+          "huntersgates:forgeworks/cinderbreak_seal"
+        ]
+      },
+      {
+        "output": "huntersgates:ashen_refuge",
+        "kind": "artifact",
+        "recipe": "huntersgates:forgeworks/ashen_refuge",
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "sololeveling:mana_crystal_s",
+          "minecraft:wet_sponge"
+        ],
+        "mana": 640,
+        "time_ticks": 640,
+        "stages": [
+          "huntersgates:forgeworks/preparation/ashen_refuge_focus",
+          "huntersgates:forgeworks/ashen_refuge"
+        ]
+      },
+      {
+        "output": "huntersgates:breathstone",
+        "kind": "artifact",
+        "recipe": "huntersgates:forgeworks/breathstone",
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "sololeveling:mana_crystal_c",
+          "minecraft:kelp"
+        ],
+        "mana": 160,
+        "time_ticks": 160,
+        "stages": [
+          "huntersgates:forgeworks/preparation/breathstone_focus",
+          "huntersgates:forgeworks/breathstone"
+        ]
+      },
+      {
+        "output": "huntersgates:abyssal_lung",
+        "kind": "artifact",
+        "recipe": "huntersgates:forgeworks/abyssal_lung",
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "minecraft:kelp"
+        ],
+        "mana": 1440,
+        "time_ticks": 1440,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ss",
+          "huntersgates:forgeworks/preparation/abyssal_lung_focus",
+          "huntersgates:forgeworks/abyssal_lung"
         ]
       }
     ],
@@ -14745,8 +15717,8 @@
   },
   "catalog_artifact_contract": {
     "status": "registered_native_effect_candidates_pending_verification",
-    "count": 28,
-    "distinct_effect_families": 14,
+    "count": 36,
+    "distinct_effect_families": 18,
     "slots_reused": [
       "ring",
       "necklace",
@@ -15285,6 +16257,158 @@
         "metal": "huntersgates:abyssium_ingot",
         "crystal": "huntersgates:mana_crystal_ss",
         "catalyst": "minecraft:shulker_shell",
+        "tier": 6
+      },
+      {
+        "id": "huntersgates:springheel_ring",
+        "focus": "huntersgates:springheel_ring_focus",
+        "family": "springheel_ring",
+        "grade": "C",
+        "rarity": "RARE",
+        "slot": "ring",
+        "mode": "SELF_STATUS",
+        "status": "minecraft:jump_boost",
+        "ticks": 120,
+        "amplifier": 0,
+        "amount": 0,
+        "charges": 7,
+        "cooldown": 900,
+        "metal": "huntersgates:mithril_ingot",
+        "crystal": "sololeveling:mana_crystal_c",
+        "catalyst": "minecraft:rabbit_foot",
+        "tier": 3
+      },
+      {
+        "id": "huntersgates:skyrunner_band",
+        "focus": "huntersgates:skyrunner_band_focus",
+        "family": "springheel_ring",
+        "grade": "S",
+        "rarity": "EPIC",
+        "slot": "ring",
+        "mode": "SELF_STATUS",
+        "status": "minecraft:jump_boost",
+        "ticks": 200,
+        "amplifier": 1,
+        "amount": 0,
+        "charges": 5,
+        "cooldown": 1500,
+        "metal": "huntersgates:aetherium_ingot",
+        "crystal": "sololeveling:mana_crystal_s",
+        "catalyst": "minecraft:rabbit_foot",
+        "tier": 6
+      },
+      {
+        "id": "huntersgates:valor_band",
+        "focus": "huntersgates:valor_band_focus",
+        "family": "valor_band",
+        "grade": "B",
+        "rarity": "RARE",
+        "slot": "ring",
+        "mode": "SELF_STATUS",
+        "status": "minecraft:strength",
+        "ticks": 100,
+        "amplifier": 0,
+        "amount": 0,
+        "charges": 6,
+        "cooldown": 1200,
+        "metal": "huntersgates:adamantite_ingot",
+        "crystal": "sololeveling:mana_crystal_b",
+        "catalyst": "minecraft:blaze_powder",
+        "tier": 4
+      },
+      {
+        "id": "huntersgates:warheart_band",
+        "focus": "huntersgates:warheart_band_focus",
+        "family": "valor_band",
+        "grade": "SS",
+        "rarity": "EPIC",
+        "slot": "ring",
+        "mode": "SELF_STATUS",
+        "status": "minecraft:strength",
+        "ticks": 140,
+        "amplifier": 1,
+        "amount": 0,
+        "charges": 5,
+        "cooldown": 1800,
+        "metal": "huntersgates:abyssium_ingot",
+        "crystal": "huntersgates:mana_crystal_ss",
+        "catalyst": "minecraft:blaze_powder",
+        "tier": 6
+      },
+      {
+        "id": "huntersgates:cinderbreak_seal",
+        "focus": "huntersgates:cinderbreak_seal_focus",
+        "family": "cinderbreak_seal",
+        "grade": "B",
+        "rarity": "RARE",
+        "slot": "necklace",
+        "mode": "FIRE_REDUCE",
+        "status": null,
+        "ticks": 0,
+        "amplifier": 0,
+        "amount": 80,
+        "charges": 6,
+        "cooldown": 900,
+        "metal": "huntersgates:adamantite_ingot",
+        "crystal": "sololeveling:mana_crystal_b",
+        "catalyst": "minecraft:wet_sponge",
+        "tier": 4
+      },
+      {
+        "id": "huntersgates:ashen_refuge",
+        "focus": "huntersgates:ashen_refuge_focus",
+        "family": "cinderbreak_seal",
+        "grade": "S",
+        "rarity": "EPIC",
+        "slot": "necklace",
+        "mode": "FIRE_REDUCE",
+        "status": null,
+        "ticks": 0,
+        "amplifier": 0,
+        "amount": 240,
+        "charges": 5,
+        "cooldown": 1200,
+        "metal": "huntersgates:aetherium_ingot",
+        "crystal": "sololeveling:mana_crystal_s",
+        "catalyst": "minecraft:wet_sponge",
+        "tier": 6
+      },
+      {
+        "id": "huntersgates:breathstone",
+        "focus": "huntersgates:breathstone_focus",
+        "family": "breathstone",
+        "grade": "C",
+        "rarity": "RARE",
+        "slot": "necklace",
+        "mode": "AIR_RESTORE",
+        "status": null,
+        "ticks": 0,
+        "amplifier": 0,
+        "amount": 60,
+        "charges": 7,
+        "cooldown": 900,
+        "metal": "huntersgates:mithril_ingot",
+        "crystal": "sololeveling:mana_crystal_c",
+        "catalyst": "minecraft:kelp",
+        "tier": 3
+      },
+      {
+        "id": "huntersgates:abyssal_lung",
+        "focus": "huntersgates:abyssal_lung_focus",
+        "family": "breathstone",
+        "grade": "SS",
+        "rarity": "EPIC",
+        "slot": "necklace",
+        "mode": "AIR_RESTORE",
+        "status": null,
+        "ticks": 0,
+        "amplifier": 0,
+        "amount": 140,
+        "charges": 5,
+        "cooldown": 1400,
+        "metal": "huntersgates:abyssium_ingot",
+        "crystal": "huntersgates:mana_crystal_ss",
+        "catalyst": "minecraft:kelp",
         "tier": 6
       }
     ]

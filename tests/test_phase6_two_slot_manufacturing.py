@@ -8,8 +8,8 @@ class NativeTwoSlotTests(unittest.TestCase):
         self.assertEqual(contract["physical_input_slots"],2)
         self.assertTrue(contract["pattern_is_separate"])
         stages={r["recipe"]:r for r in contract["recipes"]}
-        self.assertEqual(len(stages),163)
-        self.assertEqual(len(contract["routes"]),84)
+        self.assertEqual(len(stages),179)
+        self.assertEqual(len(contract["routes"]),92)
         self.assertEqual({r["recipe"] for r in contract["recipes"]},
             {"huntersgates:"+str(p.relative_to(DATA/"recipe")).replace("\\","/").removesuffix(".json")
              for p in (DATA/"recipe/forgeworks").rglob("*.json")})

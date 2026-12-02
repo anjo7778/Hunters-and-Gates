@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "slrforge"
+    }
+  ],
+  "type": "slrforge:assembly",
+  "ingredients": [
+    {
+      "item": "huntersgates:abyssium_ingot"
+    },
+    {
+      "item": "huntersgates:abyssium_ingot"
+    },
+    {
+      "item": "huntersgates:warheart_band_focus"
+    }
+  ],
+  "tier": 6,
+  "mana": 400,
+  "time": 400,
+  "result": {
+    "id": "huntersgates:warheart_band",
+    "count": 1
+  }
+}

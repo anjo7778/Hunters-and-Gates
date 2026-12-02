@@ -20,7 +20,7 @@ import net.solocraft.entity.DatapackGateEntity;
 
 /** Finite native artifact effects. Read-only preparation never spends charges or creates entities. */
 public final class CatalogArtifactEffects {
-    public enum Mode { GATE_SCAN, BLINK, TARGET_STATUS, KNOCKBACK, SELF_STATUS, CLEANSE, HEAL, THAW }
+    public enum Mode { GATE_SCAN, BLINK, TARGET_STATUS, KNOCKBACK, SELF_STATUS, CLEANSE, HEAL, THAW, FIRE_REDUCE, AIR_RESTORE }
     public record Effect(Mode mode,Holder<MobEffect> status,int ticks,int amplifier,double amount){
         public Effect{
             if(mode==null||!Double.isFinite(amount)||amount<0||amount>1200||ticks<0||ticks>1200||amplifier<0||amplifier>2)
@@ -35,7 +35,8 @@ public final class CatalogArtifactEffects {
                 case KNOCKBACK -> amount>0&&amount<=1.5;
                 case CLEANSE -> amount>=1&&amount<=3&&amount==Math.floor(amount);
                 case HEAL -> amount>0&&amount<=8;
-                case THAW -> amount>=1&&amount<=400&&amount==Math.floor(amount);
+                case THAW,FIRE_REDUCE -> ticks==0&&amplifier==0&&amount>=1&&amount<=400&&amount==Math.floor(amount);
+                case AIR_RESTORE -> ticks==0&&amplifier==0&&amount>=1&&amount<=300&&amount==Math.floor(amount);
             };
             if(!valid)throw new IllegalArgumentException("Invalid effect magnitude for "+mode);
         }
@@ -59,6 +60,8 @@ public final class CatalogArtifactEffects {
             case CLEANSE -> player.getActiveEffects().stream().anyMatch(x->!x.getEffect().value().isBeneficial());
             case HEAL -> player.getHealth()<player.getMaxHealth();
             case THAW -> player.getTicksFrozen()>0;
+            case FIRE_REDUCE -> player.getRemainingFireTicks()>0;
+            case AIR_RESTORE -> player.getMaxAirSupply()>0&&player.getAirSupply()<player.getMaxAirSupply();
         };
     }
     public static boolean apply(ServerPlayer player,Effect e){
@@ -111,6 +114,18 @@ public final class CatalogArtifactEffects {
                 if(before<=0)yield false;
                 player.setTicksFrozen(Math.max(0,before-(int)e.amount()));
                 yield player.getTicksFrozen()<before;
+            }
+            case FIRE_REDUCE -> {
+                int before=player.getRemainingFireTicks();
+                if(before<=0)yield false;
+                player.setRemainingFireTicks(Math.max(0,before-(int)e.amount()));
+                yield player.getRemainingFireTicks()<before;
+            }
+            case AIR_RESTORE -> {
+                int before=player.getAirSupply(),maximum=player.getMaxAirSupply();
+                if(maximum<=0||before>=maximum)yield false;
+                player.setAirSupply((int)Math.min((long)maximum,(long)before+(int)e.amount()));
+                yield player.getAirSupply()>before;
             }
         };
     }

@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "d11fed7c9a471abc975f583dd67900175639c05cec9c433b2a8e65d6ebd382cf",
+      "sha256": "2640204795f92e0484b0143ad3a54df97a26e1b1e3f6325bbbba5ce1348aba89",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -3643,6 +3643,102 @@
     {
       "path": "addon/src/main/resources/assets/huntersgates/models/item/citadel_ring_focus.json",
       "sha256": "85a82ff24cf351df9638d07b2258aba6ded8adc27660d0f8a802cc2eddece9b2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/springheel_ring.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/springheel_ring_focus.json",
+      "sha256": "8889c03533db73051e646f4c61699c0967aa314f45ba5c9391523b340ee012f6",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skyrunner_band.json",
+      "sha256": "efc430696f682f880ea5bf3a16eab21a9e165396c1d0d3d6f84cf36af35f015a",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/skyrunner_band_focus.json",
+      "sha256": "efc430696f682f880ea5bf3a16eab21a9e165396c1d0d3d6f84cf36af35f015a",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/valor_band.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/valor_band_focus.json",
+      "sha256": "4c3220643ce67b689ab88eff392d263047c23b335b674e655656cfb447d7e2a8",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/warheart_band.json",
+      "sha256": "c654e5cb9d2b0ee6e1897d3ebd0138fe203212d29761d084902484c17dbf63ce",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/warheart_band_focus.json",
+      "sha256": "c654e5cb9d2b0ee6e1897d3ebd0138fe203212d29761d084902484c17dbf63ce",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/cinderbreak_seal.json",
+      "sha256": "446582539d193c03c77f1fcab8a5eec096cc8ae5b823ca9408e8651ff365e422",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/cinderbreak_seal_focus.json",
+      "sha256": "446582539d193c03c77f1fcab8a5eec096cc8ae5b823ca9408e8651ff365e422",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/ashen_refuge.json",
+      "sha256": "234ef60c6920a45072debc23a607370c4e737da437fdd077612f02b2d476bffc",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/ashen_refuge_focus.json",
+      "sha256": "234ef60c6920a45072debc23a607370c4e737da437fdd077612f02b2d476bffc",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/breathstone.json",
+      "sha256": "7ed1f6248ae8966d0e496ddc24bdf3702f0bf3aaf923c0662b945dcd838edb1a",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/breathstone_focus.json",
+      "sha256": "7ed1f6248ae8966d0e496ddc24bdf3702f0bf3aaf923c0662b945dcd838edb1a",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssal_lung.json",
+      "sha256": "18a45d81d504e2c9fc699baf3a7a5aaee37209ec2ff008f23b9261a1e4236059",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssal_lung_focus.json",
+      "sha256": "18a45d81d504e2c9fc699baf3a7a5aaee37209ec2ff008f23b9261a1e4236059",
       "provenance": "First-party definition referencing existing Minecraft textures.",
       "purpose": "Finite-charge artifact or native preparation focus model"
     }

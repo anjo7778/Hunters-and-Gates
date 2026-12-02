@@ -50,6 +50,17 @@ final class PhoneMarketTest {
         assertThrows(IllegalArgumentException.class,()->new PhoneMarket.Row("Bread","minecraft:bread",9,0,0,
                 "AUCTION",0,0,0,0,0,false,false,PhoneMarket.Action.BID_MINIMUM,shop));
     }
+    @Test void fixedPriceLotCannotAcceptAnAuctionBidOrClientPriceOverride(){
+        var buy=new PhoneMarket.Row("Sword","minecraft:iron_sword",1,5,250,"FIXED_PRICE",125,0,0,0,7,false,false,PhoneMarket.Action.BUY_FIXED_PRICE);
+        assertTrue(PhoneMarket.sameOffer(buy,buy,PhoneMarket.Action.BUY_FIXED_PRICE));
+        assertFalse(PhoneMarket.sameOffer(buy,buy,PhoneMarket.Action.BID_MINIMUM));
+        assertFalse(PhoneMarket.sameOffer(buy,buy,PhoneMarket.Action.BID_CUSTOM));
+        assertFalse(PhoneMarket.validRequest(PhoneMarket.Action.BUY_FIXED_PRICE,100,0));
+        assertTrue(PhoneMarket.validRequest(PhoneMarket.Action.BUY_FIXED_PRICE,0,0));
+        assertTrue(PhoneMarket.validRequest(PhoneMarket.Action.OPEN_FIXED_PRICE,125,7));
+        assertFalse(PhoneMarket.validRequest(PhoneMarket.Action.OPEN_FIXED_PRICE,125,8));
+        assertThrows(IllegalArgumentException.class,()->new PhoneMarket.Row("Sword","minecraft:iron_sword",1,5,250,"FIXED_PRICE",125,0,0,0,7,true,false,PhoneMarket.Action.BUY_FIXED_PRICE));
+    }
     @Test void rejectOwnedBidAndForeignClaim() {
         assertThrows(IllegalArgumentException.class, () -> new PhoneMarket.Row("Sword","minecraft:iron_sword",1,0,250,
                 "AUCTION",100,0,100,100,9,true,false,PhoneMarket.Action.BID_MINIMUM));

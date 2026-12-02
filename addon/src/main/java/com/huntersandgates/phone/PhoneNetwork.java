@@ -150,7 +150,7 @@ public final class PhoneNetwork {
                     PhonePreferences.unavailable("Open an owned smartphone to edit preferences."));
         }
         Open withPreferences(PhonePreferences.View preferences){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat,preferences);}
-        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v15"));
+        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v16"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Open> CODEC = new StreamCodec<>() {
             @Override public Open decode(RegistryFriendlyByteBuf b) {
                 boolean available = b.readBoolean();
@@ -320,7 +320,7 @@ public final class PhoneNetwork {
     }
     public record MarketRequest(UUID token, int index, PhoneMarket.Action action,long amount,int days) implements CustomPacketPayload {
         public MarketRequest(UUID token,int index,PhoneMarket.Action action){this(token,index,action,0,0);}
-        public static final Type<MarketRequest> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_market_action_v3"));
+        public static final Type<MarketRequest> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_market_action_v4"));
         public static final StreamCodec<RegistryFriendlyByteBuf, MarketRequest> CODEC = new StreamCodec<>() {
             public MarketRequest decode(RegistryFriendlyByteBuf b) {
                 UUID token = b.readUUID(); int index = b.readVarInt(); var action = marketAction(b);
@@ -336,7 +336,7 @@ public final class PhoneNetwork {
         public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
     public record MarketReply(UUID token, PhoneMarket.View market, PhoneBank.View bank) implements CustomPacketPayload {
-        public static final Type<MarketReply> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_market_reply_v2"));
+        public static final Type<MarketReply> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_market_reply_v3"));
         public static final StreamCodec<RegistryFriendlyByteBuf, MarketReply> CODEC = new StreamCodec<>() {
             public MarketReply decode(RegistryFriendlyByteBuf b) { return new MarketReply(b.readUUID(), readMarket(b), readBank(b)); }
             public void encode(RegistryFriendlyByteBuf b, MarketReply p) {

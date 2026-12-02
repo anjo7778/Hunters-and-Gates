@@ -33,20 +33,22 @@ public final class PhoneMarketService {
     public static PhoneMarket.View open(ServerPlayer viewer, SocietyServicesState services) {
         CountryServer.requireThread(viewer.getServer());
         invalidate(viewer);
-        return snapshot(viewer, services, true, "Native auctions and nearby fixed-price shops. Carry your bank card for checkout. Hold an eligible main-hand item and offhand phone to list it.");
+        return snapshot(viewer, services, true, "Hunter auctions, fixed-price equipment listings and local shops. Hold an eligible main-hand item and offhand phone to list it. Shop checkout needs your bank card.");
     }
 
     private static PhoneMarket.View snapshot(ServerPlayer viewer, SocietyServicesState services, boolean authorize, String message) {
         var owner = CommerceState.Owner.player(viewer.getUUID());
         long cycle = Math.max(0, SocietyServices.nativeData(viewer.getServer()).getSimulationCycle());
         var lots = services.commerce().lots().stream()
-                .filter(l -> l.status == CommerceState.LotStatus.AUCTION
+                .filter(l -> l.status == CommerceState.LotStatus.AUCTION||l.status==CommerceState.LotStatus.FIXED_PRICE
                         || (l.status == CommerceState.LotStatus.STORED && l.owner.equals(owner)))
                 .sorted(Comparator.<CommerceState.Lot>comparingInt(l -> l.owner.equals(owner) ? 0 : owner.equals(l.bidder) ? 1 : 2)
                         .thenComparingLong(l -> l.endsCycle).thenComparing(l -> l.id)).toList();
         var offers = new ArrayList<Offer>();
-        var sale=projectSale(viewer);
+        var sale=projectSale(viewer,PhoneMarket.Action.OPEN_AUCTION);
+        var fixed=projectSale(viewer,PhoneMarket.Action.OPEN_FIXED_PRICE);
         if(sale!=null)offers.add(sale);
+        if(fixed!=null)offers.add(fixed);
         var shops=PhoneShopService.offers(viewer);
         for(var quote:shops)offers.add(projectShop(quote));
         for (var lot : lots) {
@@ -59,7 +61,7 @@ public final class PhoneMarketService {
             token = UUID.randomUUID();
             LEASES.put(viewer, new Lease(token, viewer.getUUID(), viewer.server.overworld().getGameTime(), List.copyOf(offers)));
         }
-        return new PhoneMarket.View(true, lots.size()+(sale==null?0:1)+shops.size(), offers.stream().map(Offer::row).toList(), token,
+        return new PhoneMarket.View(true, lots.size()+(sale==null?0:1)+(fixed==null?0:1)+shops.size(), offers.stream().map(Offer::row).toList(), token,
                 PhoneInbox.clean(message, PhoneMarket.MAX_MESSAGE));
     }
 
@@ -72,7 +74,8 @@ public final class PhoneMarketService {
     }
 
     /** The native sell API consumes the exact main-hand stack, so a listing is available only with an owned offhand phone. */
-    private static Offer projectSale(ServerPlayer viewer) {
+    private static Offer projectSale(ServerPlayer viewer,PhoneMarket.Action action) {
+        if(action!=PhoneMarket.Action.OPEN_AUCTION&&action!=PhoneMarket.Action.OPEN_FIXED_PRICE)return null;
         if(!SmartphoneItem.ownedBy(viewer.getOffhandItem(),viewer))return null;
         var held=viewer.getMainHandItem();
         if(held.isEmpty()||!HunterMarketManager.isPersonalMarketSellable(held))return null;
@@ -80,14 +83,16 @@ public final class PhoneMarketService {
         if(exact.toString().length()>65_536)return null;
         var row=new PhoneMarket.Row(PhoneInbox.clean(held.getHoverName().getString(),PhoneMarket.MAX_TITLE),
                 PhoneInbox.clean(BuiltInRegistries.ITEM.getKey(held.getItem()).toString(),PhoneMarket.MAX_ITEM),
-                held.getCount(),held.getDamageValue(),held.getMaxDamage(),"NEW LISTING",0,0,0,0,0,true,false,PhoneMarket.Action.OPEN_AUCTION);
+                held.getCount(),held.getDamageValue(),held.getMaxDamage(),
+                action==PhoneMarket.Action.OPEN_FIXED_PRICE?"NEW FIXED-PRICE LISTING":"NEW AUCTION",
+                0,0,0,0,0,true,false,action);
         return new Offer(null,CommerceState.Owner.player(viewer.getUUID()).toString(),"",exact,row);
     }
 
     private static Offer project(ServerPlayer viewer, CommerceState.Lot lot, long cycle) {
         var owner = CommerceState.Owner.player(viewer.getUUID());
         boolean own = owner.equals(lot.owner), leading = owner.equals(lot.bidder);
-        if (lot.status != CommerceState.LotStatus.AUCTION
+        if (lot.status != CommerceState.LotStatus.AUCTION&&lot.status!=CommerceState.LotStatus.FIXED_PRICE
                 && !(own && lot.status == CommerceState.LotStatus.STORED)) return null;
         ItemStack stack;
         try { stack = ItemStack.parseOptional(viewer.server.registryAccess(), lot.stack); }
@@ -96,6 +101,10 @@ public final class PhoneMarketService {
         long next = 0, debit = 0;
         var action = PhoneMarket.Action.NONE;
         if (lot.status == CommerceState.LotStatus.STORED) action = PhoneMarket.Action.CLAIM;
+        else if(lot.status==CommerceState.LotStatus.FIXED_PRICE){
+            if(own)action=PhoneMarket.Action.CANCEL_FIXED_PRICE;
+            else if(cycle>=lot.openedCycle&&cycle<lot.endsCycle)action=PhoneMarket.Action.BUY_FIXED_PRICE;
+        }
         else if (cycle < lot.endsCycle) {
             if (own && lot.bidder == null) action = PhoneMarket.Action.CANCEL;
             else if (!own) {
@@ -109,6 +118,7 @@ public final class PhoneMarketService {
         var row = new PhoneMarket.Row(PhoneInbox.clean(lot.title, PhoneMarket.MAX_TITLE),
                 PhoneInbox.clean(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(), PhoneMarket.MAX_ITEM),
                 stack.getCount(), stack.getDamageValue(), stack.getMaxDamage(),
+                lot.status==CommerceState.LotStatus.FIXED_PRICE&&cycle>=lot.endsCycle?"FIXED_PRICE EXPIRED":
                 lot.status == CommerceState.LotStatus.AUCTION && cycle >= lot.endsCycle ? "AWAITING SETTLEMENT" : lot.status.name(),
                 lot.reserve, lot.bid, next, debit, lot.endsCycle, own, leading, action);
         return new Offer(lot.id, lot.owner.toString(), Objects.toString(lot.bidder, ""), lot.stack.copy(), row);
@@ -137,7 +147,7 @@ public final class PhoneMarketService {
         var nativeLot = expected.lot()==null?null:services.commerce().lot(expected.lot());
         var current = expected.shop()!=null?PhoneShopService.offers(viewer).stream().filter(expected.shop()::equals)
                 .findFirst().map(PhoneMarketService::projectShop).orElse(null):
-                expected.lot()==null?projectSale(viewer):nativeLot==null?null:project(viewer,nativeLot,Math.max(0,data.getSimulationCycle()));
+                expected.lot()==null?projectSale(viewer,expected.row().action()):nativeLot==null?null:project(viewer,nativeLot,Math.max(0,data.getSimulationCycle()));
         String message;
         if (current == null || !expected.equals(current) || !PhoneMarket.sameOffer(expected.row(), current.row(), request.action())) {
             message = "Listing changed. Reopen the phone to review its new price or ownership.";
@@ -151,6 +161,9 @@ public final class PhoneMarketService {
                 case BID_MINIMUM -> CommerceService.bid(viewer, data, services.commerce(), expected.lot(), expected.row().nextBid());
                 case BID_CUSTOM -> CommerceService.bid(viewer,data,services.commerce(),expected.lot(),request.amount());
                 case OPEN_AUCTION -> CommerceService.openAuction(viewer,data,services.commerce(),request.amount(),request.days());
+                case OPEN_FIXED_PRICE -> CommerceService.openFixedPrice(viewer,data,services.commerce(),request.amount(),request.days());
+                case BUY_FIXED_PRICE -> CommerceService.buyFixedPrice(viewer,data,services.commerce(),expected.lot(),expected.row().reserve());
+                case CANCEL_FIXED_PRICE -> CommerceService.cancelFixedPrice(viewer,data,services.commerce(),expected.lot(),expected.row().reserve());
                 case CANCEL -> CommerceService.cancelAuction(viewer, data, services.commerce(), expected.lot());
                 case CLAIM -> CommerceService.claimLot(viewer, data, services.commerce(), expected.lot());
                 default -> throw new IllegalStateException("Non-action was rejected");

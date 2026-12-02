@@ -88,6 +88,29 @@ public final class NativeSocietyCommerceGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void fixedPriceCancellationAndExpiryReturnOriginalWithoutCharge(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper);var stranger=TestHunters.unawakened(helper)){
+            seller.state().golds=500;stranger.state().golds=500;
+            var original=markedSword();seller.player.setItemSlot(EquipmentSlot.MAINHAND,original.copy());
+            var opened=CommerceService.openFixedPrice(seller.player,f.data,f.state,100,1);
+            helper.assertTrue(opened.ok()&&!CommerceService.cancelFixedPrice(stranger.player,f.data,f.state,opened.id(),100).ok()
+                    &&!CommerceService.cancelAuction(seller.player,f.data,f.state,opened.id()).ok()
+                    &&!CommerceService.cancelFixedPrice(seller.player,f.data,f.state,opened.id(),99).ok(),"A fixed-price lot is not a cancellable auction or foreign deed");
+            CommerceService.advance(f.server,f.data,f.state,f.cycle+1,8);
+            helper.assertTrue(f.state.lot(opened.id()).status==CommerceState.LotStatus.STORED
+                    &&!CommerceService.buyFixedPrice(stranger.player,f.data,f.state,opened.id(),100).ok()
+                    &&f.state.payments().isEmpty(),"Expired original returns to seller without funded proceeds");
+            helper.assertTrue(CommerceService.claimLot(seller.player,f.data,f.state,opened.id()).ok()
+                    &&ItemStack.matches(original,seller.player.getMainHandItem())&&PlayerGuildFunds.balance(seller.player)==500,
+                    "Expiry returns the same item and never charges");
+            var second=CommerceService.openFixedPrice(seller.player,f.data,f.state,110,2);
+            helper.assertTrue(second.ok()&&CommerceService.cancelFixedPrice(seller.player,f.data,f.state,second.id(),110).ok()
+                    &&!CommerceService.cancelFixedPrice(seller.player,f.data,f.state,second.id(),110).ok()
+                    &&CommerceService.claimLot(seller.player,f.data,f.state,second.id()).ok(),"Explicit cancellation and claim are one-time");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void auctionCancellationAndClaimCannotDuplicateOriginal(GameTestHelper helper) {
         try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper);var stranger=TestHunters.unawakened(helper)) {
             ItemStack original=markedSword();seller.player.setItemSlot(EquipmentSlot.MAINHAND,original.copy());

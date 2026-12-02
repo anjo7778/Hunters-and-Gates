@@ -6,9 +6,9 @@ import java.util.UUID;
 
 /** Bounded view of existing auction escrow. No item stacks, bidder identities or raw NPC data on the wire. */
 public final class PhoneMarket {
-    public static final int MAX_ROWS = 48, MAX_TOTAL = 525, MAX_TITLE = 160, MAX_ITEM = 256, MAX_MESSAGE = 256;
+    public static final int MAX_ROWS = 48, MAX_TOTAL = 526, MAX_TITLE = 160, MAX_ITEM = 256, MAX_MESSAGE = 256;
     public static final long MAX_PRICE = 1_000_000_000_000L, LEASE_TICKS = 1200;
-    public enum Action { NONE, BID_MINIMUM, CANCEL, CLAIM, BID_CUSTOM, OPEN_AUCTION, BUY_SHOP }
+    public enum Action { NONE, BID_MINIMUM, CANCEL, CLAIM, BID_CUSTOM, OPEN_AUCTION, BUY_SHOP, OPEN_FIXED_PRICE, BUY_FIXED_PRICE, CANCEL_FIXED_PRICE }
     public record Shop(String address,long unitPrice,int maximum){
         public Shop{
             text(address,MAX_TITLE);
@@ -35,7 +35,12 @@ public final class PhoneMarket {
                 throw new IllegalArgumentException("Invalid market row");
             if (action == Action.BID_MINIMUM && (owned || nextBid < 1 || debit < 1)
                     || action == Action.BID_CUSTOM
-                    || ((action == Action.CANCEL || action == Action.CLAIM || action == Action.OPEN_AUCTION) && !owned)
+                    || ((action == Action.CANCEL || action == Action.CLAIM || action == Action.OPEN_AUCTION||action==Action.OPEN_FIXED_PRICE||action==Action.CANCEL_FIXED_PRICE) && !owned)
+                    ||action==Action.BUY_FIXED_PRICE&&(owned||reserve<1||!"FIXED_PRICE".equals(status))
+                    ||action==Action.CANCEL_FIXED_PRICE&&(reserve<1||!status.startsWith("FIXED_PRICE"))
+                    ||(action==Action.BUY_FIXED_PRICE||action==Action.CANCEL_FIXED_PRICE||status.startsWith("FIXED_PRICE"))
+                        &&(bid!=0||nextBid!=0||debit!=0||leading)
+                    ||action==Action.OPEN_FIXED_PRICE&&(reserve!=0||bid!=0||nextBid!=0||debit!=0||endsCycle!=0||leading)
                     ||(action==Action.BUY_SHOP)!=(shop!=null)
                     ||shop!=null&&(quantity>64||shop.maximum()>quantity||owned||leading||damage!=0||maxDamage!=0
                     ||reserve!=0||bid!=0||nextBid!=0||debit!=0||endsCycle!=0))
@@ -65,9 +70,9 @@ public final class PhoneMarket {
     static boolean validRequest(Action action,long amount,int days) {
         return switch(action) {
             case BID_CUSTOM -> amount>=1&&amount<=MAX_PRICE&&days==0;
-            case OPEN_AUCTION -> amount>=1&&amount<=MAX_PRICE&&days>=1&&days<=7;
+            case OPEN_AUCTION,OPEN_FIXED_PRICE -> amount>=1&&amount<=MAX_PRICE&&days>=1&&days<=7;
             case BUY_SHOP -> amount>=1&&amount<=16&&days==0;
-            case BID_MINIMUM,CANCEL,CLAIM -> amount==0&&days==0;
+            case BID_MINIMUM,CANCEL,CLAIM,BUY_FIXED_PRICE,CANCEL_FIXED_PRICE -> amount==0&&days==0;
             case NONE -> false;
         };
     }

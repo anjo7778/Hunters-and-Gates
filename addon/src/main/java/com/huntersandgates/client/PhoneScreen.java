@@ -217,12 +217,18 @@ public final class PhoneScreen extends Screen {
                     new PhoneTransactionScreen.Field("Quantity",1,shop.maximum(),1)),
                     v->shop.address()+" · "+v[0]+" item(s) for "+shop.cost(v[0])+" native gold. Actual stock and bank card rechecked.",
                     v->sendMarket(action,v[0],0)));
-        }else if(action==PhoneMarket.Action.OPEN_AUCTION){
-            minecraft.setScreen(new PhoneTransactionScreen(this,"List "+row.title()+" ×"+row.quantity(),List.of(
-                    new PhoneTransactionScreen.Field("Reserve price (gold)",1,PhoneMarket.MAX_PRICE,100),
+        }else if(action==PhoneMarket.Action.OPEN_AUCTION||action==PhoneMarket.Action.OPEN_FIXED_PRICE){
+            boolean fixed=action==PhoneMarket.Action.OPEN_FIXED_PRICE;
+            minecraft.setScreen(new PhoneTransactionScreen(this,(fixed?"Fixed price · ":"Auction · ")+row.title()+" ×"+row.quantity(),List.of(
+                    new PhoneTransactionScreen.Field(fixed?"Total asking price (gold)":"Reserve price (gold)",1,PhoneMarket.MAX_PRICE,100),
                     new PhoneTransactionScreen.Field("Society days (1–7)",1,7,2)),
-                    v->"List the entire held stack at "+v[0]+" gold for "+v[1]+" days. Original item moves to native escrow.",
+                    v->"List the entire held stack "+(fixed?"at a fixed total of ":"with reserve ")+v[0]+" gold for "+v[1]+" days. Original item moves to native escrow.",
                     v->sendMarket(action,v[0],(int)v[1])));
+        }else if(action==PhoneMarket.Action.BUY_FIXED_PRICE||action==PhoneMarket.Action.CANCEL_FIXED_PRICE){
+            boolean buy=action==PhoneMarket.Action.BUY_FIXED_PRICE;
+            minecraft.setScreen(new PhoneTransactionScreen(this,buy?"Confirm fixed-price purchase":"Cancel fixed-price listing",List.of(),
+                    v->row.title()+" ×"+row.quantity()+" · "+(buy?"Pay "+row.reserve()+" gold for the entire original stack. Claim it from Market.":"Return the original stack to your claimable warehouse; no fee."),
+                    v->sendMarket(action,0,0)));
         }else sendMarket(action,0,0);
     }
     private void sendMarket(PhoneMarket.Action action,long amount,int days){
@@ -279,6 +285,7 @@ public final class PhoneScreen extends Screen {
         var offered = marketAction.visible && count() > 0 ? market.rows().get(page).action() : PhoneMarket.Action.NONE;
         marketAction.setMessage(Component.literal(switch (offered) {
             case BID_MINIMUM,BID_CUSTOM -> "Place bid"; case OPEN_AUCTION -> "Create auction";
+            case OPEN_FIXED_PRICE -> "List fixed price";case BUY_FIXED_PRICE -> "Review purchase";case CANCEL_FIXED_PRICE -> "Cancel listing";
             case CANCEL -> "Cancel auction"; case CLAIM -> "Claim item"; case BUY_SHOP -> "Review purchase"; case NONE -> "No action";
         }));
         marketAction.active = marketAction.visible && !marketPending && !collecting && !estatePending && !credentialPending && !safetyPending && !travelPending && market.token() != null && offered != PhoneMarket.Action.NONE;
@@ -398,8 +405,15 @@ public final class PhoneScreen extends Screen {
                     add(content,r.shop().address(),0xffa8bdd5);
                     add(content,r.shop().unitPrice()+" gold each · "+r.quantity()+" in stock",0xffffca85);
                     add(content,"Purchase up to "+r.shop().maximum()+" with your native bank card. Collect here.",0xffd2deed);
-                }else if(r.action()==PhoneMarket.Action.OPEN_AUCTION){
-                    add(content,"Main-hand item. Set reserve price and 1–7 society day duration.",0xffffca85);
+                }else if(r.action()==PhoneMarket.Action.OPEN_AUCTION||r.action()==PhoneMarket.Action.OPEN_FIXED_PRICE){
+                    add(content,r.action()==PhoneMarket.Action.OPEN_FIXED_PRICE
+                            ?"Main-hand item. Set total asking price and 1–7 society day duration."
+                            :"Main-hand item. Set reserve price and 1–7 society day duration.",0xffffca85);
+                }else if(r.status().startsWith("FIXED_PRICE")){
+                    add(content,"Fixed total price "+r.reserve()+" gold · entire stack",0xffffca85);
+                    add(content,"Ends society day "+r.endsCycle()+" · original item in native escrow.",0xffa8bdd5);
+                }else if(r.action()==PhoneMarket.Action.CLAIM){
+                    add(content,"Claim your exact original item from the warehouse.",0xffd2deed);
                 }else{
                     add(content,"Reserve "+r.reserve()+" · funded bid "+r.bid()+" gold",0xffd2deed);
                     if(r.nextBid()>0)add(content,"Minimum bid "+r.nextBid()+" · debit "+r.debit()+" gold",0xffffca85);

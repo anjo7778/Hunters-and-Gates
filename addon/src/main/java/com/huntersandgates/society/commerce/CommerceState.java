@@ -23,7 +23,7 @@ public final class CommerceState {
     public static final long MAX_PRICE = 1_000_000_000_000L;
 
     public enum Kind { PLAYER, HUNTER, GUILD }
-    public enum LotStatus { STORED, AUCTION, CLAIMED }
+    public enum LotStatus { STORED, AUCTION, CLAIMED, FIXED_PRICE }
     public enum OrderStatus { WORKING, READY, CANCELLED, CLAIMED }
     public enum ContractKind { MANAGER, SPONSORSHIP, INSURANCE, SECURITY }
     public enum ContractStatus { ACTIVE, COMPLETED, EXPIRED }
@@ -230,6 +230,10 @@ public final class CommerceState {
             lot.lastActionCycle = number(tag, "last_action", -1, Long.MAX_VALUE);
             if (lot.status == LotStatus.AUCTION && (lot.reserve < 1 || lot.endsCycle <= lot.openedCycle || lot.equipped))
                 throw new IllegalArgumentException("Invalid active auction");
+            if (lot.status == LotStatus.FIXED_PRICE && (lot.owner.kind()!=Kind.PLAYER||lot.reserve<1
+                    ||lot.openedCycle<lot.createdCycle||lot.endsCycle<=lot.openedCycle
+                    ||lot.endsCycle-lot.openedCycle>7||lot.equipped||lot.bids!=0||lot.bid!=0||lot.bidder!=null))
+                throw new IllegalArgumentException("Invalid active fixed-price listing");
             if (lot.status != LotStatus.AUCTION && lot.bidder != null) throw new IllegalArgumentException("Closed auction retains escrow");
             if (lot.status == LotStatus.CLAIMED && (!lot.stack.isEmpty() || lot.equipped)) throw new IllegalArgumentException("Claimed lot retains item");
             if (lot.status != LotStatus.CLAIMED && lot.stack.isEmpty()) throw new IllegalArgumentException("Live lot lost its item");

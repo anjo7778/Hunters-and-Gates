@@ -100,7 +100,8 @@ public final class NativeSocietyPhoneGameTests {
             sword.set(DataComponents.CUSTOM_NAME,Component.literal("Exact offhand listing"));
             seller.player.setItemSlot(EquipmentSlot.MAINHAND,sword.copy());
             var view=PhoneMarketService.open(seller.player,services);
-            helper.assertTrue(view.rows().size()==1&&view.rows().getFirst().action()==PhoneMarket.Action.OPEN_AUCTION,"Owned offhand phone offers the exact eligible stack");
+            helper.assertTrue(view.rows().size()==2&&view.rows().getFirst().action()==PhoneMarket.Action.OPEN_AUCTION
+                    &&view.rows().get(1).action()==PhoneMarket.Action.OPEN_FIXED_PRICE,"Owned offhand phone offers auction and fixed-price review of the exact eligible stack");
             var request=new PhoneNetwork.MarketRequest(view.token(),0,PhoneMarket.Action.OPEN_AUCTION,100,3);
             seller.player.getMainHandItem().setDamageValue(20);
             PhoneMarketService.act(seller.player,request);
@@ -117,6 +118,62 @@ public final class NativeSocietyPhoneGameTests {
             PhoneMarketService.act(buyer.player,new PhoneNetwork.MarketRequest(bids.token(),0,PhoneMarket.Action.BID_CUSTOM,150,0));
             helper.assertTrue(lot.bid==150&&PlayerGuildFunds.balance(buyer.player)==350&&PlayerGuildFunds.balance(seller.player)==500,
                     "Custom bid funds the actual native auction, without early payout or a second wallet");
+        }finally{carrier.hg$setServices(previous);carrier.hg$setQuarantinedServices(quarantine);data.setDirty();}
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void phoneFixedPriceListingPaysSellerOnceAndPreservesOriginalAcrossReload(GameTestHelper helper){
+        var server=helper.getLevel().getServer();var data=SocietyServices.nativeData(server);
+        var carrier=(SocietyServicesCarrier)(Object)data;var previous=carrier.hg$getServices();var quarantine=carrier.hg$getQuarantinedServices();
+        var services=new SocietyServicesState();
+        try(var seller=TestHunters.unawakened(helper);var buyer=TestHunters.unawakened(helper);var rival=TestHunters.unawakened(helper)){
+            carrier.hg$setServices(services);carrier.hg$setQuarantinedServices(null);
+            seller.state().golds=100;buyer.state().golds=500;rival.state().golds=500;
+            bind(helper,seller);seller.player.setItemSlot(EquipmentSlot.OFFHAND,seller.player.getMainHandItem().copy());
+            var sword=new ItemStack(Items.DIAMOND_SWORD);sword.setDamageValue(47);
+            sword.set(DataComponents.CUSTOM_NAME,Component.literal("Original fixed-price equipment"));
+            seller.player.setItemSlot(EquipmentSlot.MAINHAND,sword.copy());
+            var listing=PhoneMarketService.open(seller.player,services);
+            int index=-1;for(int i=0;i<listing.rows().size();i++)if(listing.rows().get(i).action()==PhoneMarket.Action.OPEN_FIXED_PRICE)index=i;
+            helper.assertTrue(index>=0&&listing.token()!=null,"Fixed-price review uses the actual offhand phone and held item");
+            var open=new PhoneNetwork.MarketRequest(listing.token(),index,PhoneMarket.Action.OPEN_FIXED_PRICE,175,3);
+            PhoneMarketService.act(seller.player,open);
+            helper.assertTrue(services.commerce().lots().size()==1&&seller.player.getMainHandItem().isEmpty()
+                    &&PlayerGuildFunds.balance(seller.player)==100,"Listing moves the one original item, not money");
+            var lot=services.commerce().lots().getFirst();
+            var restored=CommerceState.fromTag(services.commerce().toTag());
+            helper.assertTrue(restored.lot(lot.id).status==CommerceState.LotStatus.FIXED_PRICE
+                    &&restored.lot(lot.id).reserve==175&&restored.lot(lot.id).stack.equals(lot.stack),"Native commerce NBT preserves the exact open listing");
+            helper.assertTrue(!CommerceService.bid(buyer.player,data,services.commerce(),lot.id,175).ok()
+                    &&!CommerceService.buyFixedPrice(buyer.player,data,services.commerce(),lot.id,174).ok()
+                    &&!CommerceService.buyFixedPrice(seller.player,data,services.commerce(),lot.id,175).ok()
+                    &&PlayerGuildFunds.balance(buyer.player)==500,"Auction bid, altered price and self-purchase are refused");
+            bind(helper,buyer);bind(helper,rival);
+            var first=PhoneMarketService.open(buyer.player,services);var second=PhoneMarketService.open(rival.player,services);
+            helper.assertTrue(first.rows().getFirst().action()==PhoneMarket.Action.BUY_FIXED_PRICE&&first.rows().getFirst().reserve()==175,
+                    "Buyer sees the exact total asking price");
+            var buy=new PhoneNetwork.MarketRequest(first.token(),0,PhoneMarket.Action.BUY_FIXED_PRICE);
+            PhoneMarketService.act(buyer.player,buy);
+            PhoneMarketService.act(rival.player,new PhoneNetwork.MarketRequest(second.token(),0,PhoneMarket.Action.BUY_FIXED_PRICE));
+            helper.assertTrue(lot.owner.equals(CommerceState.Owner.player(buyer.player.getUUID()))&&lot.status==CommerceState.LotStatus.STORED
+                    &&PlayerGuildFunds.balance(buyer.player)==325&&PlayerGuildFunds.balance(rival.player)==500
+                    &&services.commerce().payments().size()==1&&services.commerce().payments().getFirst().amount==175,
+                    "Competing stale buyer cannot obtain a second item or create a second payable");
+            helper.assertTrue(!PhoneMarketService.act(buyer.player,buy).market().available(),"Consumed purchase token cannot replay");
+            var saved=CommerceState.fromTag(services.commerce().toTag());
+            helper.assertTrue(saved.lot(lot.id).owner.equals(lot.owner)&&saved.lot(lot.id).stack.equals(lot.stack)
+                    &&saved.payments().getFirst().owner.equals(CommerceState.Owner.player(seller.player.getUUID())),
+                    "Native save retains original buyer ownership and funded seller proceeds");
+            helper.assertTrue(CommerceService.claimLot(buyer.player,data,services.commerce(),lot.id).ok()
+                    &&!CommerceService.claimLot(buyer.player,data,services.commerce(),lot.id).ok(),"One exact item can be claimed");
+            boolean original=false;for(int i=0;i<buyer.player.getInventory().getContainerSize();i++)
+                if(ItemStack.matches(sword,buyer.player.getInventory().getItem(i)))original=true;
+            helper.assertTrue(original,"Claim retains original custom name and wear");
+            helper.assertTrue(CommerceService.claimProceeds(seller.player,data,services.commerce()).ok()
+                    &&!CommerceService.claimProceeds(seller.player,data,services.commerce()).ok()
+                    &&PlayerGuildFunds.balance(seller.player)+PlayerGuildFunds.balance(buyer.player)+PlayerGuildFunds.balance(rival.player)==1100,
+                    "Native payment collection conserves total gold and cannot replay");
         }finally{carrier.hg$setServices(previous);carrier.hg$setQuarantinedServices(quarantine);data.setDirty();}
         helper.succeed();
     }

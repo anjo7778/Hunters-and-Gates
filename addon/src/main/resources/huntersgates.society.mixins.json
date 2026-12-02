@@ -8,6 +8,7 @@
     "HunterSocietySavedDataMixin",
     "SocietyServicesSavedDataMixin",
     "OriginalGuildBootstrapMixin",
+    "OriginalEliteFactoryInvoker",
     "LifeCareerMixin",
     "LifeOutcomeMixin",
     "LifePartyMixin",

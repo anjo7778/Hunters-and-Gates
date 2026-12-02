@@ -161,6 +161,28 @@ The active pack remains 0.5.0-alpha.5.
   is pending. The original-world handoff still rejects activation; canonical
   registration is not yet replaced, and no elite is materialized in game.
 
+## Ninth slice: native elite founding-vacancy factory
+
+- Added deterministic founding UUIDs and provisional innate power bands using
+  the existing human S/SS/SSS/EX/X boundaries; native mastery headroom is
+  retained. Java 21 standalone smoke passed 50,000 distinct stable UUIDs,
+  250,000 rank-band/headroom checks and invalid input/overflow guards.
+  This is not a live population benchmark.
+- Added an experimental adapter to the audited native independent profile
+  factory. A caller-authorized founding slot can register a native profile
+  once, with an existing native class selection, clean raid/training history,
+  the actual native save owner and the existing NativeGrowthState extension.
+  No second XP system, national title or extra roster scheduler is introduced.
+- The narrow factory scope prevents the existing family-adoption hook from
+  replacing the explicit founding recruit; ordinary replacement behavior is
+  untouched. Duplicate slots, occupied names, started worlds and unsupported
+  population targets are refused.
+- Added a native GameTest for factory registration, replay and actual native
+  save/reload plus unit regressions. These are committed tests, not yet a
+  verified full runtime result. The new factory is not called by the normal
+  population scheduler; a complete native vacancy budget, canonical role
+  substitution and history integration are still required before activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

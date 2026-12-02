@@ -35,6 +35,15 @@ public final class NativeWardrobeProjection {
         var dept=services.civic().publicStaffDepartment(p.hunterId);
         var role=WardrobeLook.profession(life.career(),dept!=null,dept==CivicState.Department.MEDICAL);
         var mark=GuildBrandingService.publicMemberMark(level.getServer(),p);
-        return WardrobeLook.of(role,mark==null?-1:mark.color());
+        DutyKit kit=WardrobeLook.defaultKit(role);
+        if(role==WardrobeLook.Role.ASSOCIATION){
+            kit=switch(ProfessionDutyService.publicDuty(services,p.hunterId)){
+                case GATE_INSPECTION -> DutyKit.GATE_SCANNER;
+                case RANK_REVIEW -> DutyKit.EVALUATION_TABLET;
+                case SECURITY_ADVISORY -> DutyKit.RADIO;
+                default -> kit;
+            };
+        }
+        return WardrobeLook.of(role,mark==null?-1:mark.color(),kit);
     }
 }

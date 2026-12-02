@@ -18,11 +18,18 @@ final class WardrobeLookTest {
         var police=WardrobeLook.of(WardrobeLook.Role.POLICE,0xABCDEF);
         assertEquals(WardrobeLook.Role.POLICE,police.role());
         assertEquals(0xABCDEF,police.guildColor());
+        assertEquals(DutyKit.RADIO,police.kit());
+        assertEquals(DutyKit.NONE,WardrobeLook.of(WardrobeLook.Role.NONE,0x123456).kit());
+        assertEquals(DutyKit.GATE_SCANNER,WardrobeLook.of(WardrobeLook.Role.ASSOCIATION,-1,DutyKit.GATE_SCANNER).kit());
+        assertEquals(DutyKit.EVALUATION_TABLET,WardrobeLook.of(WardrobeLook.Role.ASSOCIATION,-1,DutyKit.EVALUATION_TABLET).kit());
     }
     @Test void invalidNetworkColorsAndImpossibleRolesFailClosed(){
         assertThrows(IllegalArgumentException.class,()->new WardrobeLook(WardrobeLook.Role.POLICE,-2));
         assertThrows(IllegalArgumentException.class,()->new WardrobeLook(WardrobeLook.Role.POLICE,0x1000000));
         assertThrows(IllegalArgumentException.class,()->new WardrobeLook(WardrobeLook.Role.NONE,0));
         assertThrows(IllegalArgumentException.class,()->new WardrobeLook(WardrobeLook.Role.GUILD,-1));
+        assertThrows(IllegalArgumentException.class,()->new WardrobeLook(WardrobeLook.Role.POLICE,-1,DutyKit.GATE_SCANNER));
+        assertThrows(IllegalArgumentException.class,()->new WardrobeLook(WardrobeLook.Role.ASSOCIATION,-1,DutyKit.MINING_TOOL));
+        assertThrows(IllegalArgumentException.class,()->WardrobeLook.of(WardrobeLook.Role.NONE,-1,DutyKit.RADIO));
     }
 }

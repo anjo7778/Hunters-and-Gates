@@ -447,3 +447,28 @@ checkpoint. This closes the case in which a newly tracked clothed actor becomes
 ineligible before the first periodic check. New professions take precedence over
 stale Association assignments during civic reconciliation. Added two role-priority
 assertions. These are code changes and test fixtures, not verified native results.
+
+## Fifteenth development batch: profession-specific visible equipment
+
+- Adds original procedural decorative torso-mounted kits: Association document
+  pouch, assigned Gate inspector scanner, assigned evaluator tablet, police and
+  Association responder radio, military field pack, miner pick/tool belt,
+  collector sample case, porter cargo pack, medic bag and reporter camera.
+  The existing native public role and current Association duty select the kit;
+  no independent employment or material ledger. These are visual props, not
+  real equipment items, working firearms, usable scanners or carried resources.
+- Extends the clientbound-only wardrobe payload with one bounded kit enum and
+  updates its payload registration version to 2. Validates role/kit pair and
+  public color before client use. Bakes each small geometry once per layer;
+  follows existing body transforms, suppressed for occupied chest slot,
+  active item use, passenger pose, or otherwise ineligible wardrobe. No new
+  item grants, slot writes, combat logic, asset files or renderer override.
+- Corrects a tracking race: if a changed look is delivered to a new viewer
+  between periodic checks, existing tracking viewers also receive that change,
+  and the shared checkpoint advances. A later return to the earlier look can
+  therefore clear every recipient instead of leaving a stale new viewer.
+- Adds geometry/role unit tests and actual codec fixture for roundtrip, bounded
+  size and mismatched/unknown prop rejection. Full native build, appearance,
+  rejoin and Epic Fight/custom-body rendering acceptance remain pending.
+  The preceding head had three queued/pending workflow runs; do not interpret
+  these as passing results. No Phase 4, food, TaCZ or active pack change.

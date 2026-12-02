@@ -4,7 +4,7 @@ import com.huntersandgates.society.life.LifeState.Career;
 import java.util.Objects;
 
 /** Only public cosmetic choices cross the network, never a profile or private rank. */
-public record WardrobeLook(Role role, int guildColor) {
+public record WardrobeLook(Role role, int guildColor, DutyKit kit) {
     public enum Role {
         NONE(0,0,0,0,false),
         ASSOCIATION(0x252B36,0x252B36,0xE8EAF0,0x94B6CD,false),
@@ -23,12 +23,32 @@ public record WardrobeLook(Role role, int guildColor) {
             this.headgear=headgear;this.cap=cap;
         }
     }
-    public static final WardrobeLook NONE = new WardrobeLook(Role.NONE,-1);
+    public static final WardrobeLook NONE = new WardrobeLook(Role.NONE,-1,DutyKit.NONE);
+    public WardrobeLook(Role role,int guildColor){this(role,guildColor,defaultKit(role));}
     public WardrobeLook {
         Objects.requireNonNull(role);
+        Objects.requireNonNull(kit);
         if (guildColor < -1 || guildColor > 0xFFFFFF || role==Role.NONE && guildColor!=-1
-                || role==Role.GUILD && guildColor==-1)
+                || role==Role.GUILD && guildColor==-1 || !allowedKit(role,kit))
             throw new IllegalArgumentException("Invalid public wardrobe");
+    }
+
+    public static DutyKit defaultKit(Role role){
+        return switch(role){
+            case ASSOCIATION -> DutyKit.DOCUMENT_POUCH;
+            case POLICE -> DutyKit.RADIO;
+            case MILITARY -> DutyKit.FIELD_PACK;
+            case GATE_MINER -> DutyKit.MINING_TOOL;
+            case COLLECTOR -> DutyKit.SAMPLE_CASE;
+            case PORTER -> DutyKit.CARGO_PACK;
+            case MEDICAL -> DutyKit.MEDICAL_BAG;
+            case PRESS -> DutyKit.PRESS_CAMERA;
+            default -> DutyKit.NONE;
+        };
+    }
+    private static boolean allowedKit(Role role,DutyKit kit){
+        return kit==defaultKit(role)||role==Role.ASSOCIATION
+                &&(kit==DutyKit.GATE_SCANNER||kit==DutyKit.EVALUATION_TABLET||kit==DutyKit.RADIO);
     }
 
     public static Role profession(Career career, boolean assignedAssociation, boolean medicalDepartment) {
@@ -52,7 +72,13 @@ public record WardrobeLook(Role role, int guildColor) {
     }
 
     public static WardrobeLook of(Role role,int guildColor) {
-        if(role==Role.NONE) return guildColor==-1?NONE:new WardrobeLook(Role.GUILD,guildColor);
-        return new WardrobeLook(role,guildColor);
+        return of(role,guildColor,defaultKit(role));
+    }
+    public static WardrobeLook of(Role role,int guildColor,DutyKit kit) {
+        if(role==Role.NONE) {
+            if(kit!=DutyKit.NONE) throw new IllegalArgumentException("A missing role cannot carry a duty kit");
+            return guildColor==-1?NONE:new WardrobeLook(Role.GUILD,guildColor);
+        }
+        return new WardrobeLook(role,guildColor,kit);
     }
 }

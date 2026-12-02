@@ -28,9 +28,12 @@ public final class WardrobeEvents {
                 ||!(event.getTarget() instanceof HunterEntity h)
                 ||!(h.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return;
         var look=NativeWardrobeProjection.look(h);
-        // Establish the first advertised look, but never replace an existing
-        // broadcast checkpoint merely because another client begins tracking.
-        LAST.putIfAbsent(h,look);
+        // A new viewer may arrive between periodic checks. Broadcast a changed
+        // projection to existing viewers as well, so a transient B after A cannot
+        // leave the new recipient stuck on B when the next periodic look is A.
+        var old=LAST.put(h,look);
+        if(old!=null&&!look.equals(old))
+            PacketDistributor.sendToPlayersTrackingEntity(h,update(h,look));
         PacketDistributor.sendToPlayer(viewer,update(h,look));
     }
     @SubscribeEvent public static void tick(EntityTickEvent.Post event){

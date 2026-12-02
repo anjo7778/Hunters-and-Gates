@@ -2,6 +2,10 @@ package com.huntersandgates.client;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.immersion.WardrobeLook;
+import com.huntersandgates.immersion.DutyKit;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
 import com.huntersandgates.immersion.WardrobeNetwork;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -44,7 +48,16 @@ public final class ProfessionWardrobeLayer extends RenderLayer<HunterEntity,Huma
     private final ModelPart cap=box(-4.6f,-8.7f,-4.6f,9.2f,2.9f,9.2f);
     private final ModelPart brim=box(-4.5f,-6.25f,-6.0f,9f,.65f,3.0f);
 
-    private ProfessionWardrobeLayer(LivingEntityRenderer<HunterEntity,HumanoidModel<HunterEntity>> renderer){super(renderer);}
+    private record PropPart(ModelPart part,int color){}
+    private final Map<DutyKit,List<PropPart>> props=new EnumMap<>(DutyKit.class);
+
+    private ProfessionWardrobeLayer(LivingEntityRenderer<HunterEntity,HumanoidModel<HunterEntity>> renderer){
+        super(renderer);
+        // Bake once when the renderer/layers are created, not on each frame.
+        for(var kit:DutyKit.values())
+            props.put(kit,kit.pieces().stream().map(p->new PropPart(
+                    box(p.x(),p.y(),p.z(),p.width(),p.height(),p.depth()),p.color())).toList());
+    }
 
     @SubscribeEvent
     @SuppressWarnings("unchecked")
@@ -91,6 +104,10 @@ public final class ProfessionWardrobeLayer extends RenderLayer<HunterEntity,Huma
                 draw(stripe,parent.body,pose,out,light,role.detail);
             else draw(pocket,parent.body,pose,out,light,role.trousers);
             draw(badge,parent.body,pose,out,light,emblem);
+            // Equipment silhouettes are geometry only. Avoid clipping active
+            // item-use/passenger poses; the native held-item renderer owns hands.
+            if(!hunter.isUsingItem()&&!hunter.isPassenger())
+                for(var prop:props.get(look.kit())) draw(prop.part(),parent.body,pose,out,light,prop.color());
         }
         if(hunter.getItemBySlot(EquipmentSlot.LEGS).isEmpty()
                 &&hunter.getItemBySlot(EquipmentSlot.FEET).isEmpty()){

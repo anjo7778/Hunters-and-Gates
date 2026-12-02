@@ -18,6 +18,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import yesman.epicfight.skill.SkillSlots;
+import yesman.epicfight.client.events.engine.ControlEngine;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -41,6 +46,11 @@ final class Phase2AppearanceProbe {
     private static BodyShape expectedShape=BodyShape.DEFAULT;
     private static EpicBodyContour.Audit beforeShape;
     private static PlayerPatch.PlayerMode originalMode;
+    private static Vec3 movementStart;
+    private static long movementDraws;
+    private static double jumpStart;
+    private static Set<String> expectedCombo=Set.of();
+    private static String comboWeapon;
 
     private Phase2AppearanceProbe() {}
 
@@ -75,7 +85,10 @@ final class Phase2AppearanceProbe {
     }
 
     static void camera(Minecraft mc, boolean first) {
-        mc.options.setCameraType(first ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_BACK);
+        view(mc,first ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_BACK);
+    }
+    static void view(Minecraft mc,CameraType type){
+        mc.options.setCameraType(type);
         frames.clear();
         previousFrame = 0;
     }
@@ -153,7 +166,7 @@ final class Phase2AppearanceProbe {
                 file=output.resolve("phase2_synthetic.appearance.json");
                 // Use deliberately cut-out front, sleeve and hat overlays. No user artwork.
                 Path shellFixture=output.resolve("phase2_shell_fixture_1024.png");
-                try(var image=NativeImage.read(Files.newInputStream(output.resolve("phase2_fixture_1024.png")))){
+                try(var input=Files.newInputStream(output.resolve("phase2_fixture_1024.png"));var image=NativeImage.read(input)){
                     int q=16;
                     image.fillRect(20*q,36*q,8*q,12*q,0x00000000);
                     image.fillRect(21*q,37*q,2*q,10*q,0xff40a0e0);
@@ -211,6 +224,94 @@ final class Phase2AppearanceProbe {
         report.put(name+"_native_mesh_before",new Gson().toJsonTree(beforeShape));
     }
 
+    static void contour(Minecraft mc,boolean enabled){
+        try{
+            LocalAvatarSkins.changeShape(mc,expectedShape.enabled(enabled));
+            expectedShape=expectedShape.enabled(enabled);
+            verify(mc);beginShape();frames.clear();previousFrame=0;
+        }catch(java.io.IOException ex){throw new IllegalStateException("Native contour toggle",ex);}
+    }
+    static boolean shapeOff(){
+        return !LocalAvatarSkins.shape().enabled()&&beforeShape!=null&&EpicBodyContour.audit().draws()==beforeShape.draws();
+    }
+    static void explorationMode(Minecraft mc){
+        var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
+        if(patch==null)throw new IllegalStateException("Native movement patch unavailable");
+        patch.toMode(PlayerPatch.PlayerMode.VANILLA,true);
+    }
+    static void beginWalk(Minecraft mc){
+        var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
+        if(patch==null||!patch.isVanillaMode())throw new IllegalStateException("Expected ordinary exploration mode");
+        movementStart=mc.player.position();movementDraws=EpicBodyContour.audit().torsoDraws();
+        frames.clear();previousFrame=0;mc.options.keyUp.setDown(true);
+    }
+    static boolean walked(Minecraft mc){
+        return movementStart!=null&&mc.player.position().distanceToSqr(movementStart)>.36
+                &&EpicBodyContour.audit().torsoDraws()>movementDraws;
+    }
+    static void endWalk(Minecraft mc){
+        mc.options.keyUp.setDown(false);
+        if(!walked(mc))throw new IllegalStateException("No actual shaped walking displacement");
+        var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
+        report.put("shaped_walk",Map.of("blocks",Math.sqrt(mc.player.position().distanceToSqr(movementStart)),
+                "native_torso_frames",EpicBodyContour.audit().torsoDraws()-movementDraws,
+                "mode",patch.getPlayerMode().name(),"input","synthetic native KeyMapping hold"));
+        movementStart=null;
+    }
+    static void beginJump(Minecraft mc){
+        jumpStart=mc.player.getY();movementDraws=EpicBodyContour.audit().torsoDraws();
+        mc.options.keyJump.setDown(true);
+    }
+    static boolean jumped(Minecraft mc){return mc.player.getY()>jumpStart+.12&&EpicBodyContour.audit().torsoDraws()>movementDraws;}
+    static void endJump(Minecraft mc){
+        mc.options.keyJump.setDown(false);
+        if(!jumped(mc))throw new IllegalStateException("No actual shaped jump");
+        report.put("shaped_jump",Map.of("height_delta",mc.player.getY()-jumpStart,"native_torso_frames",EpicBodyContour.audit().torsoDraws()-movementDraws));
+    }
+
+    static void equipNativeWeapon(ServerPlayer p,String name){
+        var id=ResourceLocation.fromNamespaceAndPath("wom",name);
+        if(!BuiltInRegistries.ITEM.containsKey(id))throw new IllegalStateException("Missing native weapon "+id);
+        p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(BuiltInRegistries.ITEM.get(id)));
+        p.setItemSlot(EquipmentSlot.OFFHAND,ItemStack.EMPTY);
+    }
+    static boolean nativeWeaponReady(Minecraft mc,String name){
+        var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
+        return patch!=null&&patch.isEpicFightMode()&&patch.getEntityState().canBasicAttack()&&
+                BuiltInRegistries.ITEM.getKey(mc.player.getMainHandItem().getItem()).toString().equals("wom:"+name);
+    }
+    static void castCombo(Minecraft mc,String name){
+        var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
+        if(!nativeWeaponReady(mc,name))throw new IllegalStateException("Native weapon not ready: "+name);
+        var capability=EpicFightCapabilities.getItemStackCapability(mc.player.getMainHandItem());
+        var motions=capability.getAutoAttackMotion(patch);
+        Set<String> ids=new TreeSet<>();for(var motion:motions)ids.add(motion.registryName().toString());
+        if(ids.isEmpty())throw new IllegalStateException("Missing mapped native combo");
+        comboWeapon=name;expectedCombo=Set.copyOf(ids);beginShape();
+        var cast=patch.getSkill(SkillSlots.COMBO_ATTACKS).sendCastRequest(patch,ControlEngine.getInstance());
+        if(!cast.isExecutable())throw new IllegalStateException("Native combo cast rejected: "+name);
+        report.put("native_"+name+"_mapped",ids);
+    }
+    static boolean serverCombo(ServerPlayer p){
+        var patch=EpicFightCapabilities.getServerPlayerPatch(p);
+        if(patch==null)return false;
+        var animation=patch.getAnimator().getPlayerFor(null).getRealAnimation().registryName().toString();
+        if(!expectedCombo.contains(animation))return false;
+        report.put("native_"+comboWeapon+"_server_animation",animation);
+        return true;
+    }
+    static boolean clientCombo(Minecraft mc){
+        var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
+        if(patch==null)return false;
+        var animation=patch.getClientAnimator().getPlayerFor(null).getRealAnimation().registryName().toString();
+        if(!expectedCombo.contains(animation)||!shapedTorso())return false;
+        report.put("native_"+comboWeapon+"_client_animation",animation);
+        return true;
+    }
+    static boolean recovered(Minecraft mc){
+        var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
+        return patch!=null&&!patch.getEntityState().inaction()&&patch.getEntityState().canBasicAttack();
+    }
     static void beforeDisconnect() {
         if (LocalAvatarSkins.texture()==null) throw new IllegalStateException("Missing saved texture before disconnect");
         beforeDisconnect=LocalAvatarSkins.texture().toString();
@@ -251,6 +352,7 @@ final class Phase2AppearanceProbe {
             entry.put("decoded_rgba_bytes", SkinPngRules.decodedBytes(expected));
             entry.put("import_ms", importNanos / 1e6);
             entry.put("camera", mc.options.getCameraType().name());
+            entry.put("contour_enabled",LocalAvatarSkins.shape().enabled());
             entry.put("frame_samples", sorted.size());
             entry.put("frame_mean_ms", sorted.stream().mapToDouble(Double::doubleValue).average().orElseThrow());
             entry.put("frame_p95_ms", sorted.get((int)((sorted.size()-1)*.95)));

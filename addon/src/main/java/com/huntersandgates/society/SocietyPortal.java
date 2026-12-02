@@ -628,7 +628,7 @@ public final class SocietyPortal {
         result.add(row("npc-workshops","Autonomous local workshops",List.of(
                 "New independent NPC repairs, crafting and supply auctions: "+on(state.commerce().autonomousWorkshops()),
                 "Severely worn spare equipment can fund local repairs; eligible Hunters can commission a reviewed sword upgrade.",
-                "Stone, iron and diamond swords require actual compatible materials, sticks, a local blacksmith and native gold.",
+                "Hunters can begin with no owned supplies when both ordinary ingredients and labor are currently affordable; purchases settle separately.",
                 "Qualified smiths can produce affordable masterwork or learned signature variants from extra owned compatible material.",
                 "Turning this off stops new orders, not existing funded work or refunds."),
                 edit?List.of(action("workshops_toggle","Toggle workshops","Enable or pause new autonomous NPC workshop orders.")):List.of()));

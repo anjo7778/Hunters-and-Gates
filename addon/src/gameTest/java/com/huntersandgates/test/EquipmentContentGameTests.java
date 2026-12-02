@@ -1,6 +1,7 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.equipment.EquipmentContent;
+import com.huntersandgates.equipment.EquipmentRunestones;
 import com.huntersandgates.equipment.EquipmentReinforcement;
 import com.huntersandgates.equipment.GearProfiles;
 import com.huntersandgates.platform.HumanPotential.Rank;
@@ -71,6 +72,12 @@ public final class EquipmentContentGameTests {
             helper.assertTrue(reason.isEmpty(), "Reviewed native base gear allowed at grade: "+profile.id()+" "+reason);
             helper.assertTrue(!TournamentSuppression.itemIssue(stack,slot,Rank.values()[minimum.ordinal()-1]).isEmpty(),
                 "Grade minimum rejects stronger equipment in lower division: "+profile.id());
+            var socketed=stack.copy();
+            CustomData.update(DataComponents.CUSTOM_DATA,socketed,tag->tag.putString(
+                EquipmentRunestones.SOCKET_KEY,profile.weapon()?"precision":"protection"));
+            helper.assertTrue(EquipmentRunestones.socket(socketed).valid()
+                &&!TournamentSuppression.itemIssue(socketed,slot,Rank.GOD).isEmpty(),
+                "Socketed equipment is excluded until tournament rune review: "+profile.id());
             var evolved=stack.copy();
             CustomData.update(DataComponents.CUSTOM_DATA,evolved,tag->{
                 tag.putInt(EquipmentReinforcement.LEVEL_KEY,3);

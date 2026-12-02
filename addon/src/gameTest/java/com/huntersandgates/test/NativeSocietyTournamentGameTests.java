@@ -183,6 +183,27 @@ public final class NativeSocietyTournamentGameTests {
                             && match.winner().equals(fixture.profile(0).hunterId)
                             && fixture.event().status() == Status.FINISHED,
                     "Observed native damage, rather than an injected result, resolves the actual bracket");
+            var publicRow=TournamentService.rows(spectator).stream().filter(row->row.id().equals(fixture.eventId.toString())).findFirst().orElseThrow();
+            helper.assertTrue(publicRow.card() instanceof com.huntersandgates.society.network.SocietyView.Bracket view
+                    &&view.status()==com.huntersandgates.society.network.SocietyView.BracketStatus.FINISHED
+                    &&view.bouts().size()==1&&view.bouts().getFirst().winner()==(match.winner().equals(match.first())?1:2)
+                    &&view.bouts().getFirst().contested()&&view.champion().equals(view.bouts().getFirst().winnerName()),
+                    "The public bracket shows the actual physically resolved winning side and result");
+            // Both native combat fixtures deliberately have the same display name.
+            // Redaction is per identity/slot, not removal of every matching string.
+            var originalView=(com.huntersandgates.society.network.SocietyView.Bracket)publicRow.card();
+            int winningSide=match.winner().equals(match.first())?1:2;
+            helper.assertTrue(fixture.services.civic().conceal(fixture.profile(0).hunterId,true),"Champion disclosure actually changes");
+            var concealed=TournamentService.rows(spectator).stream().filter(row->row.id().equals(fixture.eventId.toString())).findFirst().orElseThrow();
+            helper.assertTrue(concealed.card() instanceof com.huntersandgates.society.network.SocietyView.Bracket view
+                    &&view.champion().equals("Anonymous Hunter")&&view.bouts().getFirst().winner()==winningSide
+                    &&view.bouts().getFirst().winnerName().equals("Anonymous Hunter")
+                    &&(winningSide==1?view.bouts().getFirst().second().equals(originalView.bouts().getFirst().second())
+                            :view.bouts().getFirst().first().equals(originalView.bouts().getFirst().first()))
+                    &&view.entrants().stream().filter("Anonymous Hunter"::equals).count()==1
+                    &&!view.toString().contains(fixture.profile(0).hunterId.toString()),
+                    "Concealment redacts the winning identity while preserving the disclosed opponent and actual result");
+            fixture.services.civic().conceal(fixture.profile(0).hunterId,false);
             helper.assertTrue(second.isAlive() && second.getHealth() >= 1 && !second.isRemoved()
                             && fixture.profile(1).status == HunterLifeStatus.ACTIVE
                             && fixture.profile(1).injuryDaysRemaining == 0

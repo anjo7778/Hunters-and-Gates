@@ -32,7 +32,7 @@ public final class SocietyClient {
         bindReplies();
         long id = REQUESTS.incrementAndGet();
         screen.waitingNews(id);
-        PacketDistributor.sendToServer(new SocietyNetwork.Request(id, 0, Page.NEWS, 0, "read", "", ""));
+        PacketDistributor.sendToServer(new SocietyNetwork.Request(id, 0, Page.NEWS, 0, "browse", "all", ""));
     }
     static void request(SocietyScreen screen, String verb, String target, String value) {
         long id = REQUESTS.incrementAndGet();

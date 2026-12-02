@@ -102,7 +102,7 @@ final class CivicTheme {
         g.drawString(f,badge,x+9+(22-f.width(badge))/2,y+12,TEXT,false);
         var player=Minecraft.getInstance().player;
         int reserved=player!=null&&w>=650?132:0;
-        heading(g,f,title,x+39,y+6,w-47-reserved,1f,TEXT);
+        heading(g,title.startsWith("HUNTERS & GATES SETTINGS")?CivicTypography.power():f,title,x+39,y+6,w-47-reserved,1f,TEXT);
         line(g,f,subtitle,x+39,y+19,w-47-reserved,MUTED);
         if(reserved>0){
             int px=x+w-reserved,py=y+4;
@@ -145,7 +145,7 @@ final class CivicTheme {
         @Override public void renderWidget(GuiGraphics g,int mouseX,int mouseY,float delta){
             int x=getX(),y=getY(),w=getWidth(),h=getHeight();
             action(g,x,y,w,h,active,selected,isHoveredOrFocused(),tab);
-            Font f=Minecraft.getInstance().font;
+            Font f=CivicTypography.body();
             int color=active||selected?TEXT:MUTED;
             if(app&&icon>=0){
                 // Keep the original widget bounds and hit target. Choose a

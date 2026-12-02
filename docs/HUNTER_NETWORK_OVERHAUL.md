@@ -1,0 +1,527 @@
+# Hunter Network interface overhaul
+
+Approved direction: retain the dark civic theme, replace the generic record
+browser with task-specific applications, and use clear, high-resolution
+typography without changing the global Minecraft font or requiring a
+third-party text engine.
+
+## Revision 1 — native typography, navigation and transaction forms
+
+This source candidate adds three namespaced TrueType providers to the addon:
+Inter for ordinary civic text, Rajdhani SemiBold for power settings headings,
+and Orbitron for public rank labels. Society, Countries, Tablet, Power
+Settings and the optional native tablet frame use the scoped body font. The
+providers use 4x oversampling and a vanilla reference fallback. The native
+Minecraft font object and HUD/chat/resource-pack defaults are not replaced.
+The original font remains available when a custom font set is absent.
+The unmodified upstream font files and OFL-1.1 notices are pinned to
+google/fonts commit 659809eda7ec80537c26fcc286990c183a71dab0; the asset
+manifest records individual SHA-256 hashes, license evidence and attribution.
+Release packaging verifies the font binaries, provider definitions and
+notices instead of bypassing the existing asset permission checks.
+Inter and Orbitron are variable font files using their default face; actual
+glyph loading, metrics, scale and appearance still require rendered testing.
+No Modern UI or Caxton dependency is introduced.
+
+Wide Society screens use a persistent left rail and a separate record
+inspector; compact screens keep balanced native tab navigation. All nine
+existing Society pages retain the server pagination, search, permissions,
+current revision and action identifiers. Each has its own section title,
+search prompt, inspector title, contextual help and category identity.
+The existing Society page remains the combined overview/guild directory in
+this revision, not a second new dashboard backend. Recognize provider,
+contract, order, insurance, department and outbreak categories from
+projected record types/actions, without revealing hidden colony strengths.
+No new prices, guilds, statistics, licenses, records or rewards are invented.
+
+Remove the persistent shared action value field. Actions that require a
+price, duration, name, recipe, selection, tournament rules or UUID now open a
+dedicated native form. Starting an auction and accepting a service quote
+require explicit confirmation. The exact service offer terms are shown in
+the contract review, with additional detail pages if needed. Closing a form
+sends no request; input cannot leak into an unrelated action. The original
+SocietyScreen is restored before its authenticated request is submitted, so
+the existing server response and stale-revision checks retain authority.
+Direct actions that do not consume a value send an empty value. The native
+server remains the authority for price, materials, permission, quote expiry,
+eligibility and every transaction. Client validation is only syntactic.
+Original native Hub remains accessible.
+
+The candidate includes geometry, action-form and page-profile unit tests,
+plus updated rendered client steps exercising real native widget interaction
+for arena creation, tournament creation, held-item escrow and insurance
+acceptance. The original server-side assertions remain, including a second
+zero-charge assertion while the contract review is open. The rendered test
+also checks that the three custom font sets were loaded. No test results are
+claimed until exact-source workflows actually finish. Inspect captured
+screens at ordinary and desktop GUI scales, including long Unicode names,
+text wrapping, button hitboxes, quote expiry, cancellation, fallback and
+resize, before promotion.
+
+## Workstream and completion requirements
+
+| Stage | Scope | Revision 1 status |
+|---|---|---|
+| UI.1 | Native typography, adaptive layout, shared navigation and components | Initial source implementation; native/rendered verification pending |
+| UI.2 | Dedicated overview, notification and alert dashboard | Existing public metrics retained; dedicated dashboard/alerts pending |
+| UI.3 | Society and guild administration | Contextual directory; dedicated personnel, finances, logistics, diplomacy and officer workflows pending |
+| UI.4 | Hunter dossiers and rankings | Contextual directory and rank typography; portraits and dedicated disclosed profile/ranking layouts pending |
+| UI.5 | Academies | Contextual directory; dedicated course, exam, enrollment, mentor and certification workflows pending |
+| UI.6 | Market | Dedicated auction/bid forms; item previews, inventory/price comparisons, transaction tabs pending |
+| UI.7 | Services | Dedicated action forms and quote review; specialist catalog, equipment/material previews and individual contracts/history screens pending |
+| UI.8 | Association | Dedicated contextual categories for emergency and departments; actual map/command center and operation details pending |
+| UI.9 | News and history | Contextual report directory; dedicated article, archive and event timeline layout pending |
+| UI.10 | Policies | Existing authenticated actions, scoped inputs; law/owner settings separation and country-aware policy layout pending |
+| UI.11 | Tournaments | Dedicated creation/funding inputs; full interactive bracket/arena/spectator views pending |
+| UI.12 | Tablet, phone and native UI unification | Scoped civic tablet/frame typography; remaining native subpages, HUD/skill interfaces and future Roboto/Noto Sans phone/dialogue typography pending |
+| UI.13 | Native and rendered verification, accessibility and polish | Acceptance additions committed; actual runs and review pending |
+
+Each later stage must reuse authoritative gameplay services, not create
+parallel data stores, bypass native rights, infer undisclosed power or rank,
+or fabricate physical facilities. Implement only supported actions; label
+unsupported or planned features honestly. Do not mark the full UI overhaul
+complete until all stage-specific implementation and acceptance gates are
+satisfied. Do not publish or change the installed modpack pin based on
+an unverified development branch.
+
+## Revision 2 — source-classified subdirectories
+
+Each of the nine applications now has typed sections derived from the
+authoritative row producer, not guessed from titles or client-visible
+strings. Society has overview, guilds and offices; Hunters has independent
+and guild-member directories; Academies has institutions and a fallback
+training guide; Market has auctions, warehouse and payments; Services has
+specialists, work orders, contracts and insurance; Association has licenses,
+departments, cases, councils and emergencies; News has reports, standings,
+challenges, memorials and outbreaks; Policies has world settings, national
+laws and recognition; Tournaments has events, venues, bouts, standings and
+organizer management. Existing record projection, ordering, confidentiality
+and native actions remain authoritative. No new data or functionality is
+inferred from a page title. Academies do not gain an enrollment system and
+tournament bouts remain record rows, not an interactive bracket.
+
+The existing request packet accepts the read-only browse verb (section key
+in target, search text in value). Validate a section against its page;
+invalid choices leave the previous selection unchanged. Classify after
+access-checked projection, filter the full list before slicing 20 records
+per page, and preserve the current selection after native actions. Existing
+read/filter semantics remain compatible; the legacy filter resets to All.
+Each UI browse supplies its actual selected section and applied query.
+The tablet home explicitly requests all public news. A genuine pending
+service quote is pinned ahead of the filtered records, and a newly issued
+quote returns page zero even when requested on a later page. It is still
+bound to its real customer and expiry. The UI renders category controls in
+the body when space permits, otherwise a compact native section picker.
+No change to persistent world format or network payload layout.
+
+Add unit coverage for source classification, misleading titles, sections
+and quote filtering; extend native privacy, quote, contract and payment
+tests and rendered insurance section selection. Also preserve the existing
+optional venue name. Source-level candidate; exact-source native/rendered
+verification remains required. First revision CI listing was empty when
+checked, so no previous full build success is claimed. This continues the
+dedicated tab organization, but detailed cards, physical facility routing,
+full bracket/market previews, emergency map, actual enrollment and
+news/archive layouts still need their separate milestones.
+
+Local standalone OpenJDK 21 verification compiled SocietyDirectory,
+SocietyView, CivicLayout, CivicTabs, SocietyNavigation and SocietyPageLayout.
+The tested directory, navigation and page layout Git blob hashes match the
+candidate sources. A standalone assertion harness passed source-category
+classification, misleading names, whole-list filtering, pending quote
+visibility, cross-page rejection, bounded Unicode case normalization and
+191,754 page/viewport combinations (1,725,786 navigation bounds checks).
+This is not a NeoForge build, a native transaction test, or rendered evidence.
+The new JUnit and native/client test source is included for CI verification.
+
+## Revision 3 — authoritative commerce previews and review workflow
+
+The first candidate's build-and-test and four city jobs passed in
+[46937735611](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46937735611).
+The rendered client loaded the three custom font sets and captured the
+Society overview, Hunters, Academies and Association before stopping at
+"open dedicated arena form". The rendered helper assumed every visible
+action immediately submitted a request; it erroneously called societyScreen()
+after a modal replaced that screen. Retain the native widget and transaction
+checks and verify that a review instead opens for the exact parent, record
+and action without a pending request. The subsequent confirm still must
+receive a real applied reply and pass the existing server assertion.
+The old run did not complete; no complete visual acceptance is claimed.
+The second revision has no reported CI run at this check.
+
+The Market now receives a typed read-only preview of the actual visible
+auction or the customer's own collectable warehouse lot. Decode at most
+the twenty already authorized/paginated records and recheck live ownership
+or auction status. Transfer only a bounded registry ID, count, damage and
+maximum damage, never the native serialized stack, arbitrary components,
+inventory NBT, private owner UUID or an item entitlement. Render a default
+local stack as a type icon, and show the actual recorded count and remaining
+durability separately. Invalid or unrecognized types fall back to the
+ordinary record art. The exact escrowed stack remains in the server's native
+commerce ledger; this is not a complete component/enchantment/rarity or
+3D-model preview, nor an independent market.
+
+Work orders now carry completed/required days for a conserved progress bar.
+Specialist cards carry the actual public profession, while the existing
+authenticated action buttons still indicate offered capabilities. Service
+quotes carry the server-issued fee and days, and relevant held input and
+off-hand snapshots for repair, enchant and brewing; crafting quotes carry a
+recipe result preview. Insurance and non-item services do not disclose
+unrelated held items. A held/off-hand preview describes what was present
+when quoted, not a promise to consume that full count. Existing quote text,
+inventory revalidation, current pricing, exact material checks, expiry,
+escrow, revision and ownership rules still determine the actual outcome.
+No new provider, quote, recipe or native inventory authority is created.
+
+The action review uses these values and the native item-type icon, with
+paged details. Canceling the review submits no request. Tests now include a
+real rendered contract-review capture, cancel/reopen before charging, and
+actual diamond-sword type/count/wear from escrow. The capture recognizer
+accepts the real action screen, while existing capture checks remain.
+Native tests check bounded card wire round trips, impossible condition,
+exact quote terms and warehouse visibility. The row codec is version 2:
+a matching client and server addon are required, with unchanged existing
+page ordinals and request IDs. No saved-world schema changes.
+
+Local OpenJDK 21 compiled SocietyView.java (exact tested blob
+2ea2b245645914c78c744eec94073510366f191f); the standalone harness passed
+537 assertions for item condition, work ranges, quote constraints, invalid
+values and immutable row replacement. The full changed native integration,
+network and client sources still require exact-pack CI. This is not a
+complete UI.6/UI.7 acceptance or an installed pack release. Dedicated Hunter
+dossiers, tournament brackets, geographic incident command center, advanced
+academy and specialist workflows, actual service ingredient/output details,
+and the other documented UI stages remain open.
+
+## Revision 4 — disclosed Hunter dossiers and witnessed incident command
+
+Add dedicated, read-only native detail screens reached from Hunter and
+outbreak cards. A Hunter dossier shows the existing publicly projected
+rank, career, specialty, affiliation and routine, alongside the
+Association's disclosed country, license, title and recorded raids,
+rescues and discoveries. A single-identity public-profile helper uses
+the same concealment and registration checks and fields as the existing
+public roster, without its top-N presentation limit. A visible Hunter
+without a published registration has unavailable achievement counters,
+not invented zero achievements. Concealed identities remain excluded.
+Do not include private potential, System levels, hidden powers, private
+wallets, broker-only history, or undisclosed biographies. Existing
+owner-authorized row details and native actions are retained.
+
+The Association and News outbreak records receive the existing reported
+phase, assessed severity (1–6, not a Hunter rank), actual breach origin,
+witnessed-area count, confirmed losses, cumulative Hunter deployments
+and report day. The incident screen includes a summary and north-up
+coordinate schematic plotting the original breach and up to 64 sorted
+witnessed region centers, labeled with the displayed/total count. An
+undetected incident does not produce markers. No unobserved colony
+coordinates, hidden population, inferred terrain, borders, live troop
+positions or fabricated coverage are sent. This is an observation map,
+not a terrain map, a live tactical command interface or new dispatch
+authority. It opens and closes locally without a transaction request.
+
+The bounded presentation codec is now version 3, retaining the same
+page ordinals and request identities; matching addon builds are
+required. New tests check the disclosed profile against the actual
+registration, concealment, private-value exclusion and typed packet
+round-trips. Rendered test steps open a real public dossier and the
+existing native breach fixture's summary/map. The map model handles
+empty, nearby and extreme-coordinate samples. Local OpenJDK 21 compiled
+the exact SocietyView (4793d6792948521d9ce97d17b23919f16a0951cc)
+and IncidentMapLayout (4541bf496e9d549d4dc6cf7afc3ca6abb0a902f2)
+blobs; a standalone harness passed 36,551 assertions covering record
+bounds, immutable markers, duplicate rejection, unavailable counts
+and viewport geometry. This is domain/layout evidence only, not
+successful native or rendered execution.
+
+At the start of this revision, revision 1 compatibility CI was green
+(46939819397), revision 2's build workflow was canceled, and revision 3's
+build/ordinary-client jobs in 46948979282 were queued while two city jobs
+were running. The next branch push may supersede that run. Full
+exact-source verification remains required. Portraits, complete public
+career histories, dedicated guild administration, actual tournament
+brackets, advanced academy and service flows, terrain-map integration,
+remaining device fonts and rendered polish remain open.
+
+## Revision 5 — tournament brackets and guild management
+
+Tournament event rows now carry the bounded public view of their actual
+native event: enrollment status, effective rank ceiling, entered names,
+recorded round/slot positions, actual winner side, observed outcome and
+contested flag, and champion if declared. Use the existing public-name
+disclosure seam for each participant. Anonymous labels cannot change the
+winning side. No concealed entrant UUIDs, true ranks, hidden abilities,
+or new rewards are transmitted. Enrollment shows the actual entrants
+without generating a bracket. After the server starts an event, the
+viewer shows only recorded matches; a future position is explicitly
+waiting for the prior round, or undrawn if cancelled. It does not invent
+a draw, simulate a bout, change tournament state or bypass native entry
+requirements. Finished draws have no invented champion; byes and
+uncontested results remain distinguished.
+
+The dedicated event screen supports entrant browsing, round navigation,
+and paging. On wide displays a pair of feeder bouts connects to the next
+round's recorded or undrawn slot; compact displays show a single round.
+The snapshot is the last authorized directory response, not a streaming
+live scoreboard; refresh the directory for updated results. The
+ordinary native entry, organizer, spectator and settlement actions
+remain on the event card.
+
+Guild rows are enriched only after authorization and pagination. A
+dedicated Overview / Personnel / Regional offices screen presents
+recorded leadership, political outcome, disclosed active registered NPC
+members and funded/suspended offices. Actual native guild ownership
+(not world-owner privilege alone) controls the treasury projection,
+management grade fields and office-close control. Concealed members do
+not appear even in the new guild view. The public roster is explicitly
+not an exhaustive private or unregistered membership list. The ordinary
+guild directory no longer emits an explicitly concealed leader name.
+Owner office creation/closure and eligible business sponsorship reuse
+the existing native authenticated actions; closing an office has a
+separate confirmation. No new treasury, hire, dismissal, promotion,
+salary, procurement or officer-assignment authority is created.
+The existing native Hub retains its operational controls.
+
+The bounded row protocol advances to 4. All existing page ordinals and
+request shapes stay unchanged; install matching client/server builds.
+Test sources add guild owner versus stranger checks using the real native
+treasury and a paid office; comparison of the projected champion and
+winner side with a real native knockout; concealment of the winning
+identity; full typed codec round trips; and rendered navigation to the
+actual enrollment list. The rendered capture harness accepts the new
+screens while retaining the original server-side mutation checks.
+Completed and multi-round rendered gameplay evidence is still required.
+
+Local OpenJDK 21 compiled the exact candidate SocietyView.java blob
+891f2633fcc3dcb33c3990176166d61b0346cb20 and TournamentBracketLayout.java
+blob 3778d358167e9b72b64eea32fd84a1d73b9314fc. A standalone harness passed
+517,573 assertions over sizes 2–32, recorded advancement, identical
+anonymous labels, draws, malformed rounds, immutable snapshots,
+owner-only field constraints, and layout slices from 120 x 160 through
+1000 x 720 logical pixels. This is model/layout verification, not native
+Minecraft compilation or rendered verification. The previous revision 3
+run was superseded; revision 4 CI was queued/pending when inspected.
+Do not weaken the native or rendered checks or change the active pack
+pin merely to avoid the queue. Dedicated academy enrollment/exams,
+articles/archives, deeper authorized guild administration, remaining
+device typography, full visual acceptance and other open milestones
+still require work.
+
+## Revision 6 — academies, article reader and tournament regression repair
+
+The Academy directory now offers a permanent training guide, and real
+academy rows carry a bounded view of listed instructor specialties,
+mentored NPCs and completed lessons. The new overview and paged
+instructor screen use existing LifeState and native profiles. Both
+academy surfaces check current native residence and concealment;
+instructors who moved abroad are omitted before the biography sweep.
+Only the actual integrated world owner receives assignment targets.
+The owner selects an existing listed instructor and enters one exact,
+unambiguous NPC name. The server rechecks owner rights, life status,
+academy membership, residence, disclosure, canonical status, and
+the existing mentor service's experience, availability, specialty and
+capacity rules. This is a native NPC mentorship assignment, not a player
+enrollment, lesson completion, exam, certification or XP reward.
+Actual paid lessons retain their existing native tuition, fatigue and
+work-time conditions. No new academy population or curriculum ledger.
+
+News report and memorial rows now carry a bounded article projection.
+Reports retain the existing publication-day, region, topic, anonymous
+at-publication flag, verification status and published text (ordinary
+safe text normalization only). Sort the archives by society day,
+preserving reverse publication order for ties. The read-only article
+screen supports paging long text and browsing previous/next articles
+on the currently authorized directory page. Use directory search and
+pagination for older records. Memorials are labeled recorded memorials,
+not new verified event claims. Existing published material is not
+retroactively rewritten by this presentation change. No private subject
+UUID or generated news narrative is introduced.
+
+The bounded card codec advances to protocol version 5. Matching addon
+versions are required; no persistent world schema change. Add native
+and unit tests for current instructor visibility, forged foreign
+assignments, real lesson counts, bounded reading layouts, original
+report text, chronology, anonymity and wire round trips. Rendered
+fixtures exercise native instructor selection and mentor assignment
+through real authenticated widgets without free tuition or progression,
+and the original unverified article. Actual native and rendered
+execution of Revision 6 remains pending.
+
+Revision 5 PR integration run 46954344284 (merge candidate
+fab92364fc64fa43603dedcb99301fb955e6890d) compiled successfully; its
+322 unit tests passed and 435 of 436 native GameTests passed, without
+skips. The compatibility workflow 46954344439 passed. The one native
+failure is the new concealment assertion in
+nativePairKnockoutKeepsLoserAliveAndProtectsBystanders, confirmed by
+the archived gametest-results.xml (artifact 15648300319). Both original
+combat fixtures use the display name "HG combat fixture". The prior
+assertion incorrectly required that name to disappear from the whole
+bracket when only the winner was concealed. Replace the string-wide
+check with identity/side-specific assertions: verify the concealment
+actually changed; the winner becomes Anonymous Hunter in the correct
+slot; the still-public opponent retains their original label; exactly
+one entrant is anonymous; the winner UUID is not projected. Existing
+physical knockout, conservation, medical recovery and standings
+assertions remain. The corrected native case must still pass in CI.
+
+Standalone OpenJDK 21 reran the exact candidate SocietyView.java
+(59afff97b9b115e10d060ec4f3e6895a90e7fb22) and ReadingLayout.java
+(1935a7be0671262b63c94e66dd9c37859131dd6d) harness: 299,723 assertions
+passed. Retain JUnit coverage for the same model and layout.
+This does not substitute for native compilation or actual rendered
+client verification. Remaining work includes player training/exams,
+full guild administration, more complete market previews, terrain
+maps, device typography/unification, and end-to-end visual acceptance.
+No release or installed pack pin has changed. Prefer letting the next
+candidate's full CI finish before superseding it with more revisions.
+
+## Revision 7 follow-up — compact academy and article accessibility
+
+Keep the Revision 6 verification candidate intact. In a separate follow-up,
+academy cards below 290 logical pixels stack the existing assignment
+control under the specialty, rather than reserving almost the entire
+specialty column. Compact academy overview metrics become wrapped reading
+content, not three unreadable tiny metric cards. Shorter navigation labels
+retain full tooltips. News article text repeats its actual publication
+status, date and topic in the pageable reader, so truncation in the header
+does not hide whether a report is unverified or anonymous at publication.
+No new authority, data, packet schema, costs, or enrollment logic.
+
+Standalone OpenJDK 21 compiled AcademyInstructorLayout (blob
+dc6d6c23478d9237f3ccca8d0a24cdaef901986c) with the unchanged ReadingLayout
+(blob 1935a7be0671262b63c94e66dd9c37859131dd6d). A standalone harness passed
+3,954,217 assertions across widths 120–680 and heights 160–1078,
+including empty and 32-instructor pages, card and action bounds and
+specialty separation. Matching JUnit coverage is included. Actual
+NeoForge compilation, font metrics, tooltips, native transactions and
+rendered screenshots still require verification; do not count this as
+full UI.13 or release the candidate based on these checks.
+
+## Revision 8 follow-up — review safety and complete guild record reading
+
+The transaction modal now derives all controls from a bounded logical-pixel
+layout. If the viewport cannot contain the review terms and controls it is
+cancel-only (or Escape at extremely small sizes). A direct submit also
+checks the ready layout; it cannot use the hidden stale input while too
+small. The unsubmitted value survives reinitialization and the full record
+title and input prompt are available in paged review text. No change to
+server authority, fees, quote expiry or network fields. Extend actual
+rendered client test source to resize auction drafts and insurance reviews,
+preserving the exact unsubmitted amount and zero-charge server assertion.
+
+Guild Overview, Personnel and Regional offices use the shared reading
+paginator with fixed control areas. Narrow views show wrapped statistics
+and separate member rank and grade. The offices tab has explicit office
+selection independent of detail pagination, preserving the full native
+office name, funding state and recruitment text. Existing authorized
+actions and ownership boundaries remain unchanged.
+
+OpenJDK 21 locally compiled the exact Revision 7 AcademyInstructorLayout
+and ReadingLayout blobs and repeated 3,954,217 standalone assertions.
+The new SocietyReviewLayout (a2a719b106449767b6cb6e9466f1fa4d09a49b1b)
+and GuildPanelLayout (15fe61e769196e23eae76d3b9b29bc93449239bc) passed
+1,020,759 and 5,717,441 additional standalone geometry and pagination
+assertions respectively. These are not native compilation or rendered
+gameplay. Add JUnit regression tests and preserve the previous acceptance
+checks. Revision 6 CI was still queued when checked; keep that candidate
+unchanged. Follow-up branch only, no merge, release or pack pin change.
+
+## Revision 9 follow-up — dedicated public dashboard and processing notices
+
+Open a read-only dashboard from the native "society" summary row. The
+Overview tab reads only the public summary rows in the last authorized
+response, with six count tiles when all expected counts and enough
+logical pixels are available. Compact layouts retain the complete wrapped
+source text. Aggregate native identities are not a list of disclosed
+Hunter profiles. Notices show the actual public work backlog and any
+registry-capacity notice in the same snapshot. Absent or filtered records
+are unavailable, not evidence of zero incidents or zero unread messages.
+This is not a live emergency feed, personal inbox or new background
+notification engine. Existing Association and News remain authoritative
+for incident reports and recorded events. Duplicate or unexpected summary
+records do not produce invented count tiles. Closing the screen sends no
+request; return to the directory and refresh for current data.
+
+Add source-level JUnit coverage and actual rendered-client test steps for
+the received dashboard and its processing notices, verifying read-only
+navigation and retaining existing transaction acceptance checks. No
+network packet, server permission, saved-world or release changes.
+
+Independent local OpenJDK 21 harness actually compiled SocietyOverviewData
+(blob 8c88aa71d6df57f5e5cfd1477fa748918e660309) and ReadingLayout
+(blob 1935a7be0671262b63c94e66dd9c37859131dd6d), passing 1,493,228
+assertions on selection, exact counts, missing records and pagination.
+The same harness independently compiled the exact saved Revision 7 and 8
+layout blobs, passing 2,288,047 academy, 63,536 transaction review and
+4,340,814 guild layout assertions. These are standalone source checks,
+not native client/server builds or screenshots. Revision 6 compatibility
+run 46958856390 completed successfully; full addon run 46958856282
+remains queued at the time of this check. Keep the follow-up branch
+separate until verification can proceed. No merge or Test Studio update.
+
+## Revision 10 follow-up — native market inspection and comparison
+
+Add a read-only item inspection screen reached from actual typed Market
+previews. The selected item retains its exact projected registry type,
+count, damage, maximum durability, and original native directory lines.
+Known auction terms are parsed only from the exact existing reserve,
+funded bid and close-day projection. Unknown terms remain source text;
+a collectable warehouse lot is not a priced listing. Same-type items
+appear first among the other previews in the same authorized page,
+without changing server pagination or suggesting a best purchase.
+Wide screens show side-by-side type icons, quantity, condition and
+reserve/bid summaries; compact screens retain wrapped, paged records.
+The comparison explicitly distinguishes different quantities, item
+types, unknown components, and auction lot totals from final prices.
+No arbitrary item components, private inventory, enchantments, damage
+statistics or rarity are inferred. Bidding, cancellation and collection
+continue through the native directory controls; inspection and comparison
+send no packets, charge nothing and never construct an entitled stack.
+
+Standalone OpenJDK 21 compiled MarketInspectionData (exact Git blob
+9515f43de5b503576f33099e5cc3d57d84e2532a) and ReadingLayout (exact blob
+1935a7be0671262b63c94e66dd9c37859131dd6d). A local harness passed
+2,984,877 assertions, including real-format auction term parsing,
+ambiguous and duplicate records, actual condition, item type preference,
+and compact/wide pagination. Add matching JUnit regression source.
+The rendered-client fixture now opens the actual damaged sword auction,
+inspects its exact reserve and type, enters comparison, returns to the
+directory, and repeats the existing native escrow/wallet conservation
+assertion. Actual two-item rendered comparison evidence and full native
+client/server verification remain pending. No new network or saved-world
+schema, merge, publication, or installed pack pin change. Revision 6
+compatibility was successful and the full addon run remained queued
+when checked; preserve that verification candidate.
+
+## Revision 11 — completed Revision 6 CI audit and return-transition repair
+
+Revision 6 exact-source PR workflow 46958856282 completed. The build
+job 143741027624 passed compilation, unit tests, all 438 required native
+integration tests, and all 282 required tests in the optional-Society-
+absent native suite. All four city jobs succeeded. Compatibility run
+46958856390 succeeded. The rendered-client job 143741028222 failed at
+"open shared settings for after arena inspection society": the native
+pause screen was null when the test attempted to click its widget.
+The log records successful native academy assignment, Association
+registration, real tournament arena construction and actual arena
+screenshot before the failure. The exact cause of screen closure is not
+proven; the test did not previously wait for the client to consume the
+server's return teleport after the arena observation-platform visit.
+
+Add a test-only bounded return observer: require a living client player
+at the actual arena center, on the ground, with no open screen and no
+active or queued native cinematic. Require these observations to remain
+true for ten client ticks and at least four rendered world frames.
+A server task completing alone is no longer sufficient to open the next
+menu. Keep the original two-minute step and twenty-minute total limits;
+do not cancel cinematics, manipulate client position, grant test-only
+gameplay acceptance, retry arbitrary actions, or relax any arena,
+transaction, persistence or screenshot assertions. An unexpectedly
+closed or replaced pause screen now fails with an explicit diagnostic
+rather than a null dereference.
+
+Revisions 7–10 and this correction form the next candidate for the
+existing PR; the Revision 6 logs and artifacts remain available.
+Native compilation and end-to-end verification of the new exact head
+are still required. No release, merge to main or installed pack update
+is authorized by these source changes alone.

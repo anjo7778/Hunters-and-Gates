@@ -270,6 +270,31 @@ public final class NativeSocietyCivicGameTests {
         }helper.succeed();
     }
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void articleArchivePreservesActualPublicationAndAnonymousName(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var viewer=TestHunters.unawakened(helper)){
+            var hunter=f.hunter("Unpublished private subject",100,false);
+            f.state.conceal(hunter.hunterId,true);
+            UUID first=UUID.randomUUID(),second=UUID.randomUUID();
+            helper.assertTrue(f.state.publish(first,CivicState.Topic.RAID_FAILURE,hunter.hunterId,0,f.cycle+1,"Original unverified report.",false),
+                    "Actual anonymous report is recorded");
+            helper.assertTrue(f.state.publish(second,CivicState.Topic.RESCUE,hunter.hunterId,0,f.cycle+2,"Original verified rescue report.",true),
+                    "Actual verified report is recorded");
+            var query=new com.huntersandgates.society.network.SocietyNetwork.Request(1,0,
+                    com.huntersandgates.society.network.SocietyView.Page.NEWS,0,"browse","reports","");
+            var rows=com.huntersandgates.society.SocietyPortal.handle(viewer.player,query).rows();
+            var published=rows.stream().filter(row->row.id().equals(second.toString())).findFirst().orElseThrow();
+            var old=rows.stream().filter(row->row.id().equals(first.toString())).findFirst().orElseThrow();
+            helper.assertTrue(rows.indexOf(published)<rows.indexOf(old)
+                    &&published.card() instanceof com.huntersandgates.society.network.SocietyView.NewsArticle a
+                    &&a.verified()&&a.anonymous()&&a.body().equals("Original verified rescue report.")&&a.day()==f.cycle+2,
+                    "Archive retains report day, verification, anonymity and exact published wording in chronological order");
+            helper.assertTrue(old.card() instanceof com.huntersandgates.society.network.SocietyView.NewsArticle a
+                    &&!a.verified()&&a.body().equals("Original unverified report.")
+                    &&!rows.toString().contains(hunter.name)&&!rows.toString().contains(hunter.hunterId.toString()),
+                    "Unverified reports stay unverified and carry no private subject identifier");
+        }helper.succeed();
+    }
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void voluntaryRaidCompetitionUsesActualNativeActivitiesWithoutAddingRewards(GameTestHelper helper){
         try(Fixture f=new Fixture(helper)){
             var first=f.hunter("First real competitor",100,false);var second=f.hunter("Second real competitor",100,false);

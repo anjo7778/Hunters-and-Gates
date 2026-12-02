@@ -35,6 +35,7 @@ public final class HunterTabletScreen extends Screen {
     }
     public boolean hasDesktopApps(){return layout!=null&&layout.wide;}
     @Override protected void init(){
+        font=CivicTypography.body();
         layout=new CivicLayout(width,height,true,37,40);
         var apps=List.of(
             new App("Hunters","Public Hunter identities and careers",1,()->SocietyClient.open(this,Page.HUNTERS)),

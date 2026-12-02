@@ -20,6 +20,12 @@ public final class StoryObjectives {
     public record Entry(Type type, UUID root, long cycle, Status status) {}
     public record RescueTicket(UUID civilian, UUID trip, UUID destination) {}
     private StoryObjectives() {}
+
+    /** Current admission budget, not a durable reservation: later events may consume it. */
+    public static boolean hasArchiveSpace(WorldChronicle h, int records) {
+        if (records < 1 || records > MAX_EVENTS) throw new IllegalArgumentException("Invalid story admission budget");
+        return h.archivedCount() <= MAX_EVENTS - records;
+    }
     private static UUID id(UUID player, UUID root, Kind kind) {
         return UUID.nameUUIDFromBytes(("huntersgates:story:context:v1:" + player + ":" + root + ":" + kind)
                 .getBytes(StandardCharsets.UTF_8));
@@ -132,7 +138,7 @@ public final class StoryObjectives {
     public static Optional<Event> cityWorkReceipt(WorldChronicle h,UUID player,UUID root,Type type,UUID proof,long cycle) {
         Objects.requireNonNull(proof);
         if((type!=Type.CIVILIAN_AID&&type!=Type.RECONSTRUCTION)||player.equals(proof)||
-                h.archivedCount()>=MAX_EVENTS||status(h,player,root,type)!=Status.ACCEPTED)return Optional.empty();
+                !hasArchiveSpace(h,1)||status(h,player,root,type)!=Status.ACCEPTED)return Optional.empty();
         var a=record(h,player,root,type.accept).orElseThrow();
         if(cycle<a.cycle())return Optional.empty();
         return Optional.of(new Event(id(player,root,type.complete),cycle,a.region(),type.complete,
@@ -152,7 +158,7 @@ public final class StoryObjectives {
     /** A native emergency trip is bound once, only after its actual booking. */
     public static Result rescueDispatched(WorldChronicle h,UUID player,UUID root,RescueTicket ticket,long cycle){
         Objects.requireNonNull(ticket);
-        if(status(h,player,root,Type.CIVILIAN_RESCUE)!=Status.ACCEPTED||h.archivedCount()>=MAX_EVENTS)return Result.CONFLICT;
+        if(status(h,player,root,Type.CIVILIAN_RESCUE)!=Status.ACCEPTED||!hasArchiveSpace(h,2))return Result.CONFLICT;
         var a=record(h,player,root,Type.CIVILIAN_RESCUE.accept).orElseThrow();
         if(cycle<a.cycle())return Result.CONFLICT;
         var subjects=List.of(player,ticket.civilian(),ticket.trip(),ticket.destination());

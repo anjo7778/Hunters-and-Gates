@@ -16,6 +16,7 @@
     "LifePartyMixin",
     "TacticalRaidPreparationMixin",
     "AbstractGuildRaidPressureMixin",
+    "AbstractIndependentRaidPressureMixin",
     "NativeRaidDebriefMixin",
     "LifeFamilyFactoryMixin",
     "LifeFamilyRegistrationMixin",

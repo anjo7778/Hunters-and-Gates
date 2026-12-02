@@ -1,6 +1,7 @@
 package com.huntersandgates.client;
 
 import com.huntersandgates.phone.PhoneFinance;
+import com.huntersandgates.phone.PhoneCurrency;
 import com.huntersandgates.phone.PhoneNetwork;
 import java.util.ArrayList;
 import java.util.List;
@@ -49,6 +50,21 @@ final class PhoneFinanceScreen extends Screen {
             add(lines,"Maximum "+r.maximum()+(r.action()==PhoneFinance.Action.BUY_GOODS?" items":" gold"));
         }
         add(lines,pending?"Submitting to the native service...":view.message());
+        if(view.available()){
+            var external=view.external();
+            add(lines,"Lightman's Currency · separate read-only funds");
+            switch(external.status()){
+                case NOT_INSTALLED->add(lines,"Optional currency mod not installed.");
+                case UNSUPPORTED_VERSION->add(lines,"Unsupported optional currency version; values not read.");
+                case UNAVAILABLE->add(lines,"External holdings unavailable; use the native currency UI.");
+                case READ_ONLY->{
+                    if(external.holdings().isEmpty()&&!external.partial())add(lines,"No holdings reported by the LC player money viewer.");
+                    for(var value:external.holdings())add(lines,value.type()+": "+value.units()+" base units");
+                    if(external.partial())add(lines,"Partial preview; review your LC wallet/ATM for the full balance.");
+                }
+            }
+            add(lines,"Native fares, savings and purchases use native gold only. No exchange rate or conversion enabled.");
+        }
         content=List.copyOf(lines);move(0);
     }
     private void add(List<FormattedCharSequence> lines,String text){lines.addAll(font.split(Component.literal(text),Math.max(1,frameWidth-36)));}

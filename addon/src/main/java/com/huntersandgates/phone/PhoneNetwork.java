@@ -150,7 +150,7 @@ public final class PhoneNetwork {
                     PhonePreferences.unavailable("Open an owned smartphone to edit preferences."));
         }
         Open withPreferences(PhonePreferences.View preferences){return new Open(feed,inbox,publicView,bank,market,map,estate,credentials,safety,travel,finance,chat,preferences);}
-        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v13"));
+        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v14"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Open> CODEC = new StreamCodec<>() {
             @Override public Open decode(RegistryFriendlyByteBuf b) {
                 boolean available = b.readBoolean();
@@ -510,7 +510,15 @@ public final class PhoneNetwork {
         for(int i=0;i<total;i++)rows.add(new PhoneFinance.Row(financeAction(b),b.readUtf(PhoneFinance.MAX_TITLE),
                 b.readUtf(PhoneFinance.MAX_DETAIL),b.readVarLong(),b.readVarLong()));
         UUID token=b.readBoolean()?b.readUUID():null;
-        return new PhoneFinance.View(available,savingsAvailable,wallet,saved,rows,token,b.readUtf(PhoneFinance.MAX_DETAIL));
+        String message=b.readUtf(PhoneFinance.MAX_DETAIL);
+        int status=b.readUnsignedByte();
+        if(status>=PhoneCurrency.Status.values().length)throw new DecoderException("Invalid external currency status");
+        var kind=PhoneCurrency.Status.values()[status];boolean partial=b.readBoolean();
+        int holdings=b.readVarInt();
+        if(holdings<0||holdings>PhoneCurrency.MAX_HOLDINGS)throw new DecoderException("Invalid external currency count");
+        var values=new ArrayList<PhoneCurrency.Holding>(holdings);
+        for(int i=0;i<holdings;i++)values.add(new PhoneCurrency.Holding(b.readUtf(PhoneCurrency.MAX_TYPE),b.readVarLong()));
+        return new PhoneFinance.View(available,savingsAvailable,wallet,saved,rows,token,message,new PhoneCurrency.View(kind,values,partial));
     }
     private static void writeFinance(RegistryFriendlyByteBuf b,PhoneFinance.View view){
         b.writeBoolean(view.available());b.writeBoolean(view.savingsAvailable());b.writeVarLong(view.wallet());b.writeVarLong(view.savings());
@@ -518,6 +526,9 @@ public final class PhoneNetwork {
         for(var row:view.rows()){b.writeByte(row.action().ordinal());b.writeUtf(row.title(),PhoneFinance.MAX_TITLE);
             b.writeUtf(row.detail(),PhoneFinance.MAX_DETAIL);b.writeVarLong(row.unitPrice());b.writeVarLong(row.maximum());}
         b.writeBoolean(view.token()!=null);if(view.token()!=null)b.writeUUID(view.token());b.writeUtf(view.message(),PhoneFinance.MAX_DETAIL);
+        var external=view.external();b.writeByte(external.status().ordinal());b.writeBoolean(external.partial());
+        b.writeVarInt(external.holdings().size());
+        for(var holding:external.holdings()){b.writeUtf(holding.type(),PhoneCurrency.MAX_TYPE);b.writeVarLong(holding.units());}
     }
     public record FinanceRequest(UUID token,int index,PhoneFinance.Action action,long quantity) implements CustomPacketPayload{
         public static final Type<FinanceRequest> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"phone_finance_action"));
@@ -534,7 +545,7 @@ public final class PhoneNetwork {
         public Type<? extends CustomPacketPayload> type(){return TYPE;}
     }
     public record FinanceReply(UUID token,PhoneFinance.View finance,PhoneBank.View bank) implements CustomPacketPayload{
-        public static final Type<FinanceReply> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"phone_finance_reply"));
+        public static final Type<FinanceReply> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID,"phone_finance_reply_v2"));
         public static final StreamCodec<RegistryFriendlyByteBuf,FinanceReply> CODEC=new StreamCodec<>(){
             public FinanceReply decode(RegistryFriendlyByteBuf b){return new FinanceReply(b.readUUID(),readFinance(b),readBank(b));}
             public void encode(RegistryFriendlyByteBuf b,FinanceReply p){b.writeUUID(p.token());writeFinance(b,p.finance());writeBank(b,p.bank());}

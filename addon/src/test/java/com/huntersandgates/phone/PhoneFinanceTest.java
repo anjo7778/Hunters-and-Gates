@@ -20,6 +20,19 @@ final class PhoneFinanceTest{
         assertEquals(10,PhoneSavings.withdrawLimit(PhoneSavings.MAX-10,100));
         assertEquals(0,PhoneSavings.withdrawLimit(-1,100));
     }
+    @Test void optionalCurrencyValuesStaySeparateFromSpendableNativeGold(){
+        var external=new PhoneCurrency.View(PhoneCurrency.Status.READ_ONLY,List.of(
+                new PhoneCurrency.Holding("lightmanscurrency:coin/main",700),
+                new PhoneCurrency.Holding("lightmanscurrency:coin/chocolate",5)),false);
+        var view=new PhoneFinance.View(true,true,100,20,List.of(),null,"Native gold",external);
+        assertEquals(100,view.wallet());assertEquals(20,view.savings());assertEquals(external,view.expired().external());
+        assertThrows(IllegalArgumentException.class,()->new PhoneCurrency.Holding("bad\nname",10));
+        assertThrows(IllegalArgumentException.class,()->new PhoneCurrency.Holding("coin",0));
+        assertThrows(IllegalArgumentException.class,()->new PhoneCurrency.View(PhoneCurrency.Status.NOT_INSTALLED,external.holdings(),false));
+        assertThrows(IllegalArgumentException.class,()->new PhoneCurrency.View(PhoneCurrency.Status.READ_ONLY,List.of(
+                new PhoneCurrency.Holding("coin",1),new PhoneCurrency.Holding("coin",2)),false));
+        assertThrows(IllegalArgumentException.class,()->new PhoneFinance.View(false,false,0,0,List.of(),null,"Offline",external));
+    }
     @Test void nativePaymentOffersAreBounded(){
         var row=new PhoneFinance.Row(PhoneFinance.Action.BUY_GOODS,"Bread","4 gold each",4,16);
         assertEquals(64,row.cost(16));

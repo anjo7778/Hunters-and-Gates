@@ -46,7 +46,7 @@ public final class PhoneFinanceService {
             token=UUID.randomUUID();LEASES.put(player,new Lease(player.getUUID(),token,player.server.overworld().getGameTime(),wallet,saved,offers));
         }
         return new PhoneFinance.View(true,saved.isPresent(),wallet,saved.orElse(0),offers.stream().map(Offer::row).toList(),token,
-                PhoneInbox.clean(message,PhoneFinance.MAX_DETAIL));
+                PhoneInbox.clean(message,PhoneFinance.MAX_DETAIL),PhoneCurrencyService.snapshot(player));
     }
     private static Offer row(String target,String item,PhoneFinance.Action action,String title,String detail,long unit,long maximum){
         return new Offer(target,item,new PhoneFinance.Row(action,PhoneInbox.clean(title,PhoneFinance.MAX_TITLE),

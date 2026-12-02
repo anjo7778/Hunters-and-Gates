@@ -177,6 +177,31 @@ public final class NativeSocietyPhoneGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
+    public static void currencyCandidateReadOnlyNeverChangesNativeWallet(GameTestHelper helper){
+        try(var player=TestHunters.unawakened(helper)){
+            player.state().golds=1234;
+            var initial=PhoneCurrencyService.snapshot(player.player);
+            if(!net.neoforged.fml.ModList.get().isLoaded("lightmanscurrency")){
+                helper.assertTrue(initial.status()==PhoneCurrency.Status.NOT_INSTALLED&&initial.holdings().isEmpty(),
+                        "Optional currency absence is explicit without linking external classes");
+            }else{
+                helper.assertTrue(initial.status()==PhoneCurrency.Status.READ_ONLY,
+                        "The exact installed candidate must resolve its real public money viewer: "+initial.status());
+                var id=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("lightmanscurrency","coin_copper");
+                var coin=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
+                helper.assertTrue(coin!=Items.AIR,"The pinned LC candidate exposes its registered copper coin");
+                player.player.getInventory().setItem(5,new ItemStack(coin,11));
+                var after=PhoneCurrencyService.snapshot(player.player);
+                helper.assertTrue(after.status()==PhoneCurrency.Status.READ_ONLY&&!after.holdings().isEmpty()
+                                &&after.holdings().stream().anyMatch(v->v.units()>=11)
+                                &&player.player.getInventory().getItem(5).getCount()==11,
+                        "Actual native LC holdings are visible without consuming the coin stack");
+            }
+            helper.assertTrue(PlayerGuildFunds.balance(player.player)==1234,"Optional money projection cannot mint or debit native gold");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=80)
     public static void savingsAndTransfersConserveNativeGold(GameTestHelper helper){
         var server=helper.getLevel().getServer();var data=SocietyServices.nativeData(server);
         var carrier=(SocietyServicesCarrier)(Object)data;var previous=carrier.hg$getServices();var quarantine=carrier.hg$getQuarantinedServices();

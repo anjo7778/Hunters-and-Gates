@@ -2,28 +2,40 @@
 
 ## Current integration status — 2026-12-02
 
-Local integration source `f61ff9cff119f035f1fce68c9b8e011cc14961cc` combines
+Integration source `6b37c95728996733e5cfc771d4da6bed1aec2ff7` combines
 the registered native Colossus, earned three-slot roster, owner management menu,
-and six additional Sans techniques. Sans has 43 registered abilities; the
+six additional Sans techniques, and saved Eye of Judgment modes. Sans has 43 registered abilities; the
 three Colossus slots are instances of one ability. The management screen has
 four pages: Roster, Orders, Attacks and Recovery.
 
-On that source, the full-pack Java 21 Gradle build, production/GameTest/client-test
-compilation, **234 JVM tests**, and **489 required Minecraft GameTests** passed.
-The native suite includes paid roster snapshot/selection, independent health,
-selected-source Hold/Dismiss, no redirection after dismissal, and preservation
-of unknown saved data. All **178 Python tests** and generated-content verification
-also passed; the generated catalogue contains 74 families and 296 abilities.
+The full-pack Java 21 Gradle build and all four source sets compiled. Verification
+passed **241 JVM tests**, **499 full-pack Minecraft GameTests**, **295 GameTests
+with Hunter Society absent**, and **239 Python tests**. The native executable
+sources last changed at `e634d4c2`; its complete tree is identical to the tested
+`39fc4dd4` tree. The subsequent `6b37c957` integration adds client-test code and
+its evidence verifier without changing production, JVM-test or GameTest sources.
+Generated-content verification reported 74 families and 296 abilities with no
+drift; all 67 licensed asset records and required notices were verified.
 
-Actual management-menu packet exchange and rendered GUI interaction remain
-unverified on this combined source. Full natural mastery-challenge playthrough,
-multi-body rendered acceptance, final balance and release/Test Studio promotion
-remain pending. The verified work is local; no remote update is claimed.
+Actual registered menu packet dispatch now passes, including owner tokens,
+selection, settings, replay, dormant slots and replacement-source rejection.
+Scripted native encounters earn the second and third certificates through real
+damage and upkeep; the dual-source case consumes actual native mana potions.
+The new client fixtures require six management-menu captures and fifteen Eye
+captures, including actual save/rejoin. Their current rendered acceptance is
+tracked in [development PR 69](https://github.com/anjo7778/Hunters-and-Gates/pull/69)
+and remains a required promotion gate. The older published `686157f` source passed
+its own rendered contract (3,650 checks, 444 screenshots, 296 abilities); that
+result does not cover these newly added client fixtures.
+
+Natural-world mastery playthrough, crowded multi-body balance, playable native
+Osteoforge, Job/Authority trials and full-family acceptance remain unfinished.
+This is a development integration, with release and Test Studio promotion pending.
 
 Earlier checkpoints below record the state at each original implementation
 stage. Their one-body limits, unregistered components, separate branches and
 pending local compilation describe those stages, not the current integration.
-Checkpoint ten and the current verification receipt supersede those statuses.
+Checkpoint eleven and the current verification receipt supersede those statuses.
 
 ## First implementation checkpoint — historical
 
@@ -133,12 +145,12 @@ capacity/order/health bounds and the existing replay/expiry cases. The native
 paid multi-body fixture now additionally checks the roster snapshot, locked
 selection, independent third-source Hold/Dismiss, no redirect after dismissal,
 unchanged native mana and preservation of an unknown save version. Those new
-Minecraft assertions passed in the combined 489-test run at the source recorded
-above. Actual menu packets and rendered GUI interaction remain unverified;
-current client acceptance is required before release. No release pins or Test
-Studio instance are changed.
+Minecraft assertions passed in the combined 489-test run at `f61ff9cf`.
+At that checkpoint actual menu packets and rendered GUI interaction were still
+unverified; checkpoint eleven adds the packet coverage and client scenarios.
+No release pins or Test Studio instance were changed by checkpoint ten.
 
-### Combined verification commands
+### Tenth-checkpoint verification commands — historical
 
 Run with Java 21, Gradle 9.2.1 and the hash-pinned full-pack dependencies:
 
@@ -156,3 +168,53 @@ failures or errors; the server reported all 489 required tests passed. Generated
 content verification reported no changed outputs. The rendered client was not
 run locally because this environment has no Xvfb display runner; hosted or
 interactive client verification must still exercise the current source.
+
+## Eleventh checkpoint — native earning and registered packet acceptance
+
+The first certificate case starts with one slot and earns the second through a
+paid cast, actual hostile damage and sixty paid combat seconds. Idle upkeep and
+a farm-tagged hostile do not manufacture progress. The dual case restores only
+the previously earned second-slot prerequisite, waits through the ordinary native
+summon cooldown, and sustains two separately paid sources. It requires 120 paid
+combat seconds per source, at least five spaced hits per body, twenty total hits
+and five targets. Four native mana potions are the only supplied restoration
+inventory; actual item use must consume each used potion and restore exactly its
+native amount without overfilling. A pre-completion checkpoint meets the hit and
+target objectives while still refusing the certificate on duration. Losing
+either source clears unfinished dual progress. Earned capacity survives
+dismissal and cast-session cleanup, and certification creates no free summon.
+These are deliberately scripted native encounters, not a natural-world playthrough.
+
+Two packet GameTests open the real owner command, encode and decode Minecraft's
+registered payload envelopes, dispatch through the native server listener, and
+observe responses actually emitted by the mock transport. They exercise foreign
+and superseded tokens, replay/rate limits, locked/dormant selection, stale saved
+settings, actual paid source replacement and packet-driven orders/dismissal.
+The three-slot certificate fixture used by other roster tests remains explicitly
+separate from this earning evidence.
+
+Two hosted `686157f` builds exposed an older NPC fixture losing its controlled
+target between native movement retries. The test-only correction reacquires only
+the still-valid Trial target before the ordinary native decision. Positive and
+negative native regressions require real paid movement/decoys and reject missing,
+removed or neutral targets. Production behavior, retry budgets and existing
+outcome assertions are unchanged.
+
+Current verification commands, with Java 21 and the pinned full-pack dependencies:
+
+```text
+gradle --no-daemon -PfullPackRuntime=true build compileGameTestJava compileClientTestJava runGameTestServer
+gradle --no-daemon -PfullPackRuntime=true -PwithoutSociety=true runGameTestServer
+python -m unittest discover -s tests -v
+python tools/family_content.py generate --check
+python tools/verify_asset_library.py
+```
+
+The full native XML contains 499 passing cases; the optional-dependency-absent
+XML contains 295. The JVM XML contains 241 tests with zero failures, errors or
+skips, and the Python runner reports 239 passing tests. The new client evidence
+contracts have adversarial parser tests and compile with the pinned runtime.
+Actual client execution must still load their mixins, interact with the menu,
+submit Eye vertices, capture real PNGs and complete the real save/rejoin sequence.
+Local graphical execution is blocked by the runtime's denial of Unix display
+sockets; the hosted Xvfb workflow provides that execution environment.

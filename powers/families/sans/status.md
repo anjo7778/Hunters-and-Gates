@@ -6,23 +6,36 @@ Full-family acceptance: **pending**. Preserved registration, starter or componen
 evidence does not establish complete moveset, mastery, Transcendence, Authority,
 fusion, balance or performance acceptance. Keep unverified content explicit.
 
-## Current local integration — 2026-12-02
+## Current development integration — 2026-12-02
 
-Source `f61ff9cff119f035f1fce68c9b8e011cc14961cc` contains **43 registered Sans
+Source `6b37c95728996733e5cfc771d4da6bed1aec2ff7` contains **43 registered Sans
 abilities** (42 ordinary techniques plus Sans Authority), including the six
 [additional techniques](../../../docs/SANS_TECHNIQUE_EXPANSION.md). The
 [Colossus integration](../../../docs/SANS_COLOSSUS_COMBAT_CORE.md) combines the
 earned three-slot roster with the owner management menu; those slots are
-instances of the same Colossus ability.
+instances of the same Colossus ability. Five saved Eye of Judgment modes and
+left/right selection are integrated; steady glow remains continuous over casts.
 
-The full-pack Java 21 build and all source sets compiled. All 234 JVM tests,
-489 required Minecraft GameTests, 178 Python tests and generated-content checks
-passed locally. Current menu packet exchange, rendered GUI, natural mastery
-challenge playthrough and full-family acceptance remain pending. Earlier
-rendered receipts below apply only to their recorded source. No remote push,
-release or installed-instance update is claimed by this local checkpoint.
+The full-pack Java 21 build and all source sets compiled. Verification passed
+241 JVM tests, 499 full-pack native GameTests, 295 GameTests with Hunter Society
+absent, and 239 Python tests. Native executable sources are unchanged from the
+fully tested `e634d4c2` tree; the latest integration adds client-only Eye coverage.
+Generated-content and 67 licensed-asset/notice checks passed. Registered menu
+packet dispatch and scripted native earning of both additional Colossus slots
+now pass. These fixtures do not establish a natural-world mastery playthrough.
+
+The published `686157f` client run passed 3,650 checks and 444 screenshots across
+296 abilities. The new six-frame menu and fifteen-frame Eye scenarios require
+their own rendered run, tracked in
+[development PR 69](https://github.com/anjo7778/Hunters-and-Gates/pull/69).
+Earlier rendered receipts below apply only to their recorded source. Full-family
+acceptance and release/installed-instance promotion remain pending.
 
 ## Osteoforge request and updated staff choice
+
+The native registry/Vessel resolvers and ordered Judgment trial rules are now
+integrated as groundwork. Equipment manifestation, native form-state custody,
+trial encounters and job claims still require implementation.
 
 The lead is investigating Osteoforge (Bone Arsenal) under
 [`docs/SANS_OSTEOFORGE.md`](../../../docs/SANS_OSTEOFORGE.md). The requested forms

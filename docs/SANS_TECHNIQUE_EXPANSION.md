@@ -16,10 +16,13 @@ run in GameTest so the plain JVM test suite does not load native entity classes.
 The native tests cover unearned mastery, level-minus-one rejection, exact
 threshold admission, player-only scope and paid self-restoration.
 
-At combined integration source `f61ff9cff119f035f1fce68c9b8e011cc14961cc`, the
-Java 21 full-pack build and all four source sets compiled, **234 JVM tests** and
-**489 required Minecraft GameTests** passed. All **178 Python tests** and
-generated-content verification passed as well. These are local results, not a
-claim of remote CI or current rendered-client acceptance. Exact combined client
-evidence remains required before release; see the
+At combined integration source `6b37c95728996733e5cfc771d4da6bed1aec2ff7`, the
+Java 21 full-pack build and all four source sets compiled. Verification passed
+**241 JVM tests**, **499 full-pack Minecraft GameTests**, **295 GameTests with
+Hunter Society absent**, and **239 Python tests**. The native executable sources
+are unchanged from the fully tested `e634d4c2` tree; this latest integration adds
+the client-only Eye scenarios and evidence contract. Generated-content and
+licensed-asset checks passed as well. The older published `686157f` client run
+passed its 296-ability contract; the newly added menu/Eye acceptance is tracked
+in development PR 69 and must pass before promotion. See the
 [Colossus integration receipt](SANS_COLOSSUS_COMBAT_CORE.md#current-integration-status--2026-12-02).

@@ -1,6 +1,7 @@
 """The client gate must reject stale evidence, incomplete runs, and changed images."""
 from pathlib import Path
 from copy import deepcopy
+from functools import lru_cache
 import hashlib
 import json
 import struct
@@ -13,13 +14,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import verify_client_smoke as client
 
 
-def png_fixture():
+@lru_cache(maxsize=64)
+def png_fixture(menu_variant=0):
     def chunk(kind, data):
         return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
-    pixels = b"".join(b"\0" + bytes((x * 17 + y * 31) % 256 for x in range(640 * 3)) for y in range(360))
+    pixels = b"".join(b"\0" + bytes((x * 17 + y * 31 + menu_variant * 7) % 256 for x in range(640 * 3)) for y in range(360))
     return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 640, 360, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b"")
 
 
+@lru_cache(maxsize=1)
 def png_fixture_variant():
     # A genuinely different valid PNG, not trailing bytes appended to the image.
     def chunk(kind, data):
@@ -228,6 +231,10 @@ class ClientEvidenceTests(unittest.TestCase):
             "society services survive actual reconnect", "claim after reconnect returns only original item"]
         for name in client.REQUIRED:
             frame = png_fixture_variant() if name in {"fx_animation_late","fx_color_reference","city_packs_active","city_interior_active","dungeon_omega_active","slr_art_active","forgeworks_art_active","epicfight_art_active","wom_art_active","society_art_active"} else data
+            if name in client.COLOSSUS_MENU_PAGES:
+                frame = png_fixture(list(client.COLOSSUS_MENU_PAGES).index(name) + 1)
+            if name in client.SANS_EYE_CAPTURES:
+                frame = png_fixture(client.SANS_EYE_CAPTURES.index(name) + 17)
             (self.evidence / (name + ".png")).write_bytes(frame)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
                 "client_actor_scale":2 if name in {"family_titan_1","family_titan_authority"} else 1,
@@ -304,6 +311,16 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result["screenshots"]["native_registered_roster"].update({"screen": "hunter_society_hub", "construct_kind": -2,
             "page": "hunters", "registered_ranks": ["SS", "SSS", "EX", "X"]})
         self.result["screenshots"]["countries_registered_rankings"].update({"country_id": 4, "displayed_registered_rank": "X"})
+        menu = json.loads((Path(__file__).parent / "fixtures/sans_colossus_menu.json").read_text(encoding="utf-8"))
+        for name, metadata in menu["screenshots"].items():
+            self.result["screenshots"][name].update(metadata)
+        self.result["checks"].extend(menu["checks"])
+        self.result["rendered_frames"] = menu["rendered_frames"]
+        eye = json.loads((Path(__file__).parent / "fixtures/sans_eye_acceptance.json").read_text(encoding="utf-8"))
+        for name, metadata in eye["screenshots"].items():
+            self.result["screenshots"][name].update(metadata)
+        self.result["checks"].extend(eye["checks"])
+        self.result["world_frames"] = max(self.result["world_frames"], eye["world_frames"])
         self.save()
 
     def save(self):
@@ -313,6 +330,43 @@ class ClientEvidenceTests(unittest.TestCase):
         self.assertEqual(client.verify(self.evidence, "abc123")["status"], "passed")
         with self.assertRaisesRegex(ValueError, "current source"):
             client.verify(self.evidence, "different")
+
+    def test_actual_colossus_menu_acceptance_is_required(self):
+        reopened = self.result["screenshots"]["probe_sans_gaster_colossus_menu_reopened"]
+        reopened["family_screen"]["acceptance"]["selected_dismiss_packet"] = False
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Colossus menu"):
+            client.verify(self.evidence, "abc123")
+
+    def test_rendered_eye_continuity_contract_is_required(self):
+        frame = self.result["screenshots"]["probe_sans_twin_blasters_eye_always_on_end"]
+        frame["family_phase"]["window"]["minimum_opacity"] = 0
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Sans eye"):
+            client.verify(self.evidence, "abc123")
+
+    def test_rendered_eye_save_rejoin_contract_is_required(self):
+        frame = self.result["screenshots"]["probe_sans_twin_blasters_eye_saved_rejoined"]
+        frame["family_phase"]["save"]["server_player_changed"] = False
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Sans eye"):
+            client.verify(self.evidence, "abc123")
+
+    def test_rendered_eye_hash_must_match_its_actual_png(self):
+        source = "probe_sans_twin_blasters_eye_always_on_before"
+        target = "probe_sans_twin_blasters_eye_always_on_after"
+        (self.evidence / (target + ".png")).write_bytes((self.evidence / (source + ".png")).read_bytes())
+        with self.assertRaisesRegex(ValueError, "hash|SHA|bytes|PNG|changed"):
+            client.verify(self.evidence, "abc123")
+
+    def test_colossus_menu_cannot_reuse_one_frame_for_different_tabs(self):
+        source = "probe_sans_gaster_colossus_menu_roster"
+        target = "probe_sans_gaster_colossus_menu_orders"
+        (self.evidence / (target + ".png")).write_bytes((self.evidence / (source + ".png")).read_bytes())
+        self.result["screenshots"][target]["sha256"] = self.result["screenshots"][source]["sha256"]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Colossus menu"):
+            client.verify(self.evidence, "abc123")
 
     def test_society_requires_actual_money_item_and_rejoin_evidence(self):
         good = deepcopy(self.result)

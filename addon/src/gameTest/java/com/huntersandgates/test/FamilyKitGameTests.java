@@ -181,7 +181,7 @@ public final class FamilyKitGameTests {
                     if(!npc)for(var prerequisite:prerequisites)
                         AbilityCooldowns.clear(actor,"huntersgates",prerequisite.abilityId());
                     com.huntersandgates.test.extensions.FamilyPrerequisiteRunner.run(context(ability),prerequisites,
-                            candidate->!npc||managed.prepareForAbility(candidate),
+                            candidate->!npc||managed.prepareForAbility(candidate,target),
                             ()->castPrepared(index,ability,true),this::close);
                 }
             }catch(Throwable error){close();throw error;}
@@ -192,7 +192,7 @@ public final class FamilyKitGameTests {
         void castPrepared(int index,PowerCatalog.Ability ability,boolean preservePrerequisites){
             if(closed||h.testInfo.isDone())return;
             try{
-                if((npc&&!managed.prepareForAbility(ability))||(preservePrerequisites&&!com.huntersandgates.test.extensions.FamilyPrerequisiteRunner.nativeReady(context(ability),ability))){
+                if((npc&&!managed.prepareForAbility(ability,target))||(preservePrerequisites&&!com.huntersandgates.test.extensions.FamilyPrerequisiteRunner.nativeReady(context(ability),ability))){
                     h.assertTrue(++movementRetries<=(preservePrerequisites?20:10),"Native cast window must become available: "+ability.id()+(npc?managed.diagnostic(ability.id()):""));
                     // Setup already ran. Retry the native window without resetting
                     // geometry/resources or repeating a family preparation hook.

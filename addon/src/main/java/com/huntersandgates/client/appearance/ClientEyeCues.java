@@ -3,6 +3,8 @@ package com.huntersandgates.client.appearance;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.appearance.SansAppearance;
 import com.huntersandgates.appearance.SansEyePulse;
+import com.huntersandgates.appearance.SansEyeStateNetwork;
+import java.util.WeakHashMap;
 import com.huntersandgates.entity.PowerConstructEntity;
 import com.huntersandgates.entity.PowerEffectEntity;
 import java.util.HashMap;
@@ -22,11 +24,27 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 public final class ClientEyeCues {
     private static ClientLevel level;
     private static Map<UUID,Entity> sources=Map.of();
+    private record Snapshot(SansEyeStateNetwork.State state,long received){}
+    private static final Map<AbstractClientPlayer,Snapshot> settings=new WeakHashMap<>();
+    private static void world(ClientLevel current){
+        if(level!=current){level=current;sources=Map.of();settings.clear();}
+    }
+    public static void receive(SansEyeStateNetwork.State state){
+        world(Minecraft.getInstance().level);
+        if(level==null)return;
+        if(!(level.getEntity(state.entityId()) instanceof AbstractClientPlayer player)
+                ||!player.getUUID().equals(state.owner()))return;
+        if(settings.size()>=256&&!settings.containsKey(player))return;
+        settings.put(player,new Snapshot(state,level.getGameTime()));
+    }
     private ClientEyeCues() {}
 
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){
-        level=Minecraft.getInstance().level;
-        if(level==null){sources=Map.of();return;}
+        world(Minecraft.getInstance().level);
+        if(level==null)return;
+        long now=level.getGameTime();
+        settings.entrySet().removeIf(e->e.getKey()==null||e.getKey().isRemoved()||e.getKey().level()!=level
+                ||now<e.getValue().received()||now-e.getValue().received()>80);
         Map<UUID,Entity> next=new HashMap<>();
         for(Entity e:level.entitiesForRendering()){
             var cue=sample(e);
@@ -45,7 +63,15 @@ public final class ClientEyeCues {
         if(player==null||player.level()!=level||Minecraft.getInstance().level!=level
                 ||player.isRemoved()||!player.isAlive())return null;
         var cue=sample(sources.get(player.getUUID()));
-        return cue!=null&&cue.valid()?cue:null;
+        var snapshot=settings.get(player);
+        if(snapshot==null)return cue!=null&&cue.valid()?cue:null; // legacy cast-only clients/servers
+        var state=snapshot.state();
+        if(!state.pulses())return null;
+        long age=level.getGameTime()-snapshot.received();
+        boolean steady=state.steady()&&age>=0&&age<=45;
+        // Stable head-local shimmer, not a spawned construct or a world light source.
+        int phase=(int)Math.floorMod(level.getGameTime(),120L);
+        return SansEyePulse.selectForSettings(cue,steady,state.argb(),state.side(),phase,player.getId());
     }
 
     private static SansEyePulse.Cue sample(Entity e){

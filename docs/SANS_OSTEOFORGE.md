@@ -1,6 +1,7 @@
 # Sans: Osteoforge (Bone Arsenal)
 
-Implementation status: **investigation / not implemented or in-game accepted**.
+Implementation status: **native registry resolver integrated; equipment adapter
+and in-game acceptance pending**.
 Owner: lead. This extends Sans in Hunters & Gates; it is not another power or
 progression mod. Existing Sans abilities, native SLR progression/resources and
 the six other development lanes remain intact.
@@ -18,14 +19,28 @@ Retain full native combos, sprint/aerial/charged attacks, movement, recoveries,
 innates, transitions, sounds, guard/parry and each weapon's original state.
 Do not substitute the project's previous experimental combat animations.
 
+## Integrated read-only foundation
+
+The foundation from `755173ac` is included in integrated source `1c940f3d`.
+[`OsteoforgeNativeForms`](../addon/src/main/java/com/huntersandgates/families/sans/OsteoforgeNativeForms.java)
+resolves `wom:agony`, `wom:netherite_staff` and `wom:moonless`, rejecting missing
+or air entries and explicitly identifying the WoM Staff fallback. Its
+`completeNativeFallback()` reports **item registry availability only**, not
+moveset, state-continuity or equipment readiness. The dependency GameTest checks
+these identities and the native job reader; it does not equip or cycle weapons.
+Reuse this foundation. Playable Osteoforge remains pending; see the
+[foundation scope](SANS_NATIVE_PROGRESSION_FOUNDATION.md).
+
 ## Verified source and compatibility investigation
 
-The pack pins Epic Fight `21.17.3.1` for MC1.21.1 NeoForge (SHA256
+The addon runtime pins Epic Fight `21.17.3.1` for MC1.21.1 NeoForge (SHA256
 `8b882554cf10086398340fbdc741819ee72a801a3adce516c7f4768326a39526`),
 Weapons of Miracles `2.0.178` (SHA256
 `0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc`)
 and GeckoLib `4.9.5`. The installed jars are inspected as runtime dependencies;
 WoM meshes, combat animations and audio are not copied or relicensed.
+WoM is pinned in `addon/dependencies.lock.json` and included by
+`-PfullPackRuntime=true`; the minimal development runtime omits it.
 
 The [original Wukong project](https://www.curseforge.com/minecraft/mc-mods/epic-fight-wukong-moveset/files/all)
 currently lists Forge1.20.1/1.19.2/1.18.2, not NeoForge1.21.1. Its linked
@@ -66,11 +81,10 @@ alone does not establish the complete original JinGuBang behavior.
 
 ## Native equipment integration requirements
 
-First establish a tested provider for each complete native weapon system.
-Prefer native runtime behavior and exact original state over copying a short
-animation list. Determine whether a custom item can reuse the entire original
-contract or whether an owner-bound native stack with cosmetic presentation is
-required. This decision is still under pinned bytecode/source audit.
+Build on the resolver with a tested adapter for each complete native weapon
+system. Start the custody/state proof with owner-bound native stacks; a custom
+item reusing a preset still needs separate parity evidence. Preserve native
+runtime behavior and exact original state instead of copying an animation list.
 
 Use a family-scoped staff-provider choice with an explicit availability reason.
 JinGuBang becomes selectable only after its exact version passes dedicated
@@ -91,6 +105,58 @@ There is no existing equipped-native-item adapter in Morphing/Projection:
 those powers use leased world constructs and logical slots, never native hand
 stacks. Reuse their reviewed owners where applicable without treating their
 world meshes as an equipped-item capability or copying their active files.
+
+### Pinned native switch and state blockers
+
+The inspected WoM `2.0.178` / Epic Fight `21.17.3.1` bytecode establishes:
+
+- `ServerPlayerPatch.updateHeldItem` calls
+  `CapabilityItem.changeWeaponInnateSkill`, which replaces distinct innates with
+  `SkillContainer.setSkill` and removes an absent weapon passive. This resets
+  resource, stack, activation/duration and skill data. `CHANGE_INNATE_SKILL` is
+  posted afterward: capture outgoing state before the reset and restore only
+  after native initialization. An ItemStack swap alone loses state.
+- Moonless selects its native TWO_HAND/OCHS styles from
+  `WOMSkillDataKeys.VERSO` in `WEAPON_PASSIVE`, not the item. Its innate also uses
+  `LUNAR_ECLIPSE_STACK`, `TIMER`, `ECHO`, `CRESCENT` and `REGISTERED_POSITION`.
+  Native timer expiry clears the bonus stack; inactive form storage must not
+  freeze or refill it.
+- `SkillContainer.transferDataTo` omits `replaceCooldown`; its data-manager
+  transfer is a shallow `putAll` without network synchronization. Moonless's
+  `REGISTERED_POSITION` is mutable `Vec3f` and requires an independent copy.
+  Restore state only to the same form/skill, with replacement cooldown and
+  owner/observer synchronization handled explicitly.
+- `updateHeldItem` cancels held skills. Before any mutation, refresh native
+  entity state and check `EntityState.canSwitchHoldingItem()` plus active/held
+  commitments. The existing `EpicFightGuardBridge.isActionLocked` does not check
+  hand-switch permission and is insufficient on its own.
+- Native Staff `CharybdisSkill` consumes Epic Fight stamina (default six) and refreshes
+  its displayed resource to six. That display is not transferable earned
+  charge or an SLR mana balance. Retain native behavior pending the reviewed
+  resource adapter.
+
+### Next adapter acceptance
+
+1. Extend the full-pack dependency probe from item identity to the actual
+   Agony/Staff/Moonless capabilities, original innates and Moonless passive.
+   Keep JinGuBang unavailable until a pinned, permitted port passes its gates.
+2. Exercise real native charging and Recto/Verso transitions, then cycle all
+   forms through the actual change boundary. Verify same-form resource/stack,
+   timer expiry and replacement cooldown, independent mutable state, and
+   synchronized clients. Attempt switches during attacks, held skills and
+   denied hand-switch windows; rejection must leave the native action and
+   equipment unchanged.
+3. Establish the native paid equipment issuer and single custody owner before
+   exposing summon/cycle controls. Current `NativeCastCommits.Funding` is bound
+   to `LeasedFamilyController`; neither a cast receipt nor a registry match grants
+   equipment. Prove original-stack/component restoration and the custody and
+   lifecycle cases in acceptance 6–7 below.
+
+Native-stack adoption also needs an owner-scoped durability decision: Agony and
+Moonless default to conventional durability. Moonless's renderer draws a separate
+`WOMItems.MOONLESS_HANDLE`; bone cosmetics must retain that native hand/tool
+relationship and disappearing behavior. These adapter checks do not replace
+the summon, combat or rendered acceptance below.
 
 ## Summoning and transformations
 

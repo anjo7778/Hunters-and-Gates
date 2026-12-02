@@ -10,6 +10,8 @@ import struct
 from uuid import UUID
 
 from compatibility import scrub
+from sans_menu_evidence import PAGES as COLOSSUS_MENU_PAGES, verify_colossus_menu
+from sans_eye_evidence import CAPTURES as SANS_EYE_CAPTURES, verify_sans_eye
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/client-test-world"
@@ -31,6 +33,8 @@ REQUIRED |= SETTINGS_PAGES.keys() | {"npc_gaster_blaster"}
 REQUIRED.add("npc_kinetic_release")
 REQUIRED |= {"society_art_original", "society_art_active", "epicfight_art_original", "epicfight_art_active", "wom_art_original", "wom_art_active", "forgeworks_art_original", "forgeworks_art_active", "slr_art_original", "slr_art_active", "native_sls_skills", "system_skill_textures", "system_icon_atlas", "dungeon_volcanic_active", "dungeon_forest_active", "dungeon_celestial_active", "dungeon_corrupted_active", "dungeon_omega_vanilla", "dungeon_omega_active", "dungeon_demon_active", "city_interior_vanilla", "city_interior_active", "city_vanilla", "city_packs_active", "city_packs_restored", "equipment_uv_sweep", "equipment_gallery_low", "equipment_gallery_cinematic", "equipment_preview_fire", "equipment_preview_shadow", "gate_gallery_labels", "gate_inspection", "gate_inspection_break", "gate_gallery_omega_low", "gate_gallery_omega_break", "gate_gallery_omega_stabilizing", "gate_gallery_stable", "gate_gallery_break", "fx_animation_early", "fx_animation_late", "fx_gallery_low", "fx_gallery_cinematic", "appearance_studio", "bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected"}
 REQUIRED.add("fx_color_reference")
+REQUIRED |= COLOSSUS_MENU_PAGES.keys()
+REQUIRED |= set(SANS_EYE_CAPTURES)
 
 
 TOGGLE_FRAMES=("fx_gallery_shader_before_toggle","fx_gallery_shader_disabled","fx_gallery_shader_restored")
@@ -580,6 +584,8 @@ def verify(evidence=EVIDENCE, expected=None, shader_mode="baseline", require_sha
     verify_squad(result.get("npc_squad", {}), screenshots)
     verify_presentation(result.get("native_presentation", {}), screenshots)
     verify_society_services(result.get("society_services", {}), screenshots, result.get("checks", []))
+    verify_colossus_menu(result)
+    verify_sans_eye(result)
     return result
 
 

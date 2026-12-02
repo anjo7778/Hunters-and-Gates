@@ -237,6 +237,30 @@ The active pack remains 0.5.0-alpha.5.
   native quota reconciliation, replacement paths and founding history. Do not
   turn on original worlds until these are tested together.
 
+## Twelfth slice: persistent founding guild-member names
+
+- Added an immutable, globally unique member-name reservation, allocated against
+  explicit non-leader vacancy counts and existing leader/independent names.
+  The combined reservation cannot exceed the planned population. Java 21
+  standalone smoke passed 8,000 member names, 200 leaders and 420 independent
+  names with byte-stable reload, reversed definition order, seed validation
+  and malformed-data rejection.
+- Added native generation envelope schema 3 with backward-compatible reads
+  of prior settings-only and manifest formats; cursor commits preserve the
+  guild-member reservation. Malformed envelopes quarantine rather than reroll.
+- Added a guarded pre-registration adapter using native GuildHunter entries.
+  It requires a matching founding guild, exact non-leader vacancy count and
+  exactly one named leader, rejects registered identities and occupied names
+  before mutation, and changes only names. No profile or guild is created by it.
+- Added JUnit regression and a detached native fixture GameTest for projection,
+  unchanged UUID/rank/class, no partial mutation when a member is registered,
+  native serialization and quarantine. These native tests are not yet run.
+- No automatic seedNewGuild hook has been added: the prior inventory omitted
+  that method's late references, and the targeted audit result is still
+  unavailable. Actual native member enumeration, leader inclusion and the
+  name-bookkeeping/registration order must be confirmed before wiring it in.
+  Original-world activation remains disabled and the active pack is unchanged.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

@@ -14,18 +14,21 @@ public final class SocietyGenerationStorage {
     public static final String TAG_KEY = "huntersgates_society_generation";
     private static final int MANIFEST_SCHEMA = 1;
     private static final int INDEPENDENT_SCHEMA = 2;
+    private static final int GUILD_MEMBER_SCHEMA = 3;
     public enum Status { ABSENT, CONFIGURED, QUARANTINED }
 
     public record Snapshot(SocietyGenerationSettings settings, FoundingGuildManifest guilds,
-                           FoundingIndependentRoster.Progress independents, Tag quarantined) {
+                           FoundingIndependentRoster.Progress independents, FoundingGuildMemberRoster guildMembers, Tag quarantined) {
         public Snapshot {
-            if (quarantined != null && (settings != null || guilds != null || independents != null)
+            if (quarantined != null && (settings != null || guilds != null || independents != null || guildMembers != null)
                     || guilds != null && (settings == null || !guilds.matches(settings.plan()))
-                    || independents != null && (guilds == null || !independents.roster().matches(settings.plan())))
+                    || independents != null && (guilds == null || !independents.roster().matches(settings.plan()))
+                    || guildMembers != null && (independents == null || guildMembers.version() != settings.plan().version()
+                        || guildMembers.seed() != settings.plan().seed()))
                 throw new IllegalArgumentException("Inconsistent society founding metadata");
             if (quarantined != null) quarantined = quarantined.copy();
         }
-        public static Snapshot absent() { return new Snapshot(null, null, null, null); }
+        public static Snapshot absent() { return new Snapshot(null, null, null, null, null); }
         public static Snapshot configured(SocietyGenerationSettings settings) {
             return configured(settings, null);
         }
@@ -34,7 +37,11 @@ public final class SocietyGenerationStorage {
         }
         public static Snapshot configured(SocietyGenerationSettings settings, FoundingGuildManifest guilds,
                                           FoundingIndependentRoster.Progress independents) {
-            return new Snapshot(Objects.requireNonNull(settings), guilds, independents, null);
+            return configured(settings, guilds, independents, null);
+        }
+        public static Snapshot configured(SocietyGenerationSettings settings, FoundingGuildManifest guilds,
+                FoundingIndependentRoster.Progress independents, FoundingGuildMemberRoster guildMembers) {
+            return new Snapshot(Objects.requireNonNull(settings), guilds, independents, guildMembers, null);
         }
         public Status status() {
             return quarantined != null ? Status.QUARANTINED : settings == null ? Status.ABSENT : Status.CONFIGURED;
@@ -67,16 +74,23 @@ public final class SocietyGenerationStorage {
             var guilds = FoundingGuildManifest.decode(tag.getByteArray("guilds"));
             if (schema == MANIFEST_SCHEMA && tag.getAllKeys().equals(Set.of("schema", "settings", "guilds")))
                 return Snapshot.configured(settings, guilds);
-            if (schema != INDEPENDENT_SCHEMA
-                    || !tag.getAllKeys().equals(Set.of("schema", "settings", "guilds", "independents", "cursor"))
-                    || !tag.contains("independents", Tag.TAG_BYTE_ARRAY) || !tag.contains("cursor", Tag.TAG_INT))
+            boolean withMembers = schema == GUILD_MEMBER_SCHEMA;
+            if (!(schema == INDEPENDENT_SCHEMA || withMembers)
+                    || !tag.getAllKeys().equals(withMembers
+                        ? Set.of("schema", "settings", "guilds", "independents", "cursor", "guild_members")
+                        : Set.of("schema", "settings", "guilds", "independents", "cursor"))
+                    || !tag.contains("independents", Tag.TAG_BYTE_ARRAY) || !tag.contains("cursor", Tag.TAG_INT)
+                    || withMembers && !tag.contains("guild_members", Tag.TAG_BYTE_ARRAY))
                 throw new IllegalArgumentException("Unsupported society founding envelope");
             var roster = FoundingIndependentRoster.decode(tag.getByteArray("independents"));
             validateNames(guilds, roster);
-            return Snapshot.configured(settings, guilds, new FoundingIndependentRoster.Progress(roster, tag.getInt("cursor")));
+            FoundingGuildMemberRoster members = withMembers
+                    ? FoundingGuildMemberRoster.decode(tag.getByteArray("guild_members")) : null;
+            if (members != null) members.validateAgainst(settings.plan(), guilds, roster);
+            return Snapshot.configured(settings, guilds, new FoundingIndependentRoster.Progress(roster, tag.getInt("cursor")), members);
         } catch (IllegalArgumentException invalid) {
             LogUtils.getLogger().warn("Hunters & Gates preserved unreadable society generation metadata: {}", invalid.getMessage());
-            return new Snapshot(null, null, null, original);
+            return new Snapshot(null, null, null, null, original);
         }
     }
 
@@ -88,13 +102,15 @@ public final class SocietyGenerationStorage {
             nativeRoot.putByteArray(TAG_KEY, snapshot.settings().encode());
         } else {
             var tag = new CompoundTag();
-            tag.putInt("schema", snapshot.independents() == null ? MANIFEST_SCHEMA : INDEPENDENT_SCHEMA);
+            tag.putInt("schema", snapshot.guildMembers() != null ? GUILD_MEMBER_SCHEMA
+                    : snapshot.independents() == null ? MANIFEST_SCHEMA : INDEPENDENT_SCHEMA);
             tag.putByteArray("settings", snapshot.settings().encode());
             tag.putByteArray("guilds", snapshot.guilds().encode());
             if (snapshot.independents() != null) {
                 tag.putByteArray("independents", snapshot.independents().roster().encode());
                 tag.putInt("cursor", snapshot.independents().cursor());
             }
+            if (snapshot.guildMembers() != null) tag.putByteArray("guild_members", snapshot.guildMembers().encode());
             nativeRoot.put(TAG_KEY, tag);
         }
     }

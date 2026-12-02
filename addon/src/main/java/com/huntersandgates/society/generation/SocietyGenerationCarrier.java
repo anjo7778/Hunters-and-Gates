@@ -13,6 +13,10 @@ public interface SocietyGenerationCarrier {
     boolean hg$initializeGeneration(SocietyGenerationSettings settings, FoundingGuildManifest guilds,
                                     FoundingIndependentRoster roster);
 
+    /** Includes the immutable, explicitly budgeted guild-member roster. */
+    boolean hg$initializeGeneration(SocietyGenerationSettings settings, FoundingGuildManifest guilds,
+                                    FoundingIndependentRoster roster, FoundingGuildMemberRoster members);
+
     /** Called after the actual native scheduler has registered the expected founding slot. */
     void hg$commitIndependentSlot(int slot, SocietyHunterProfile profile);
 

@@ -61,13 +61,19 @@ public final class RailInfrastructureGeneration {
             int centerX=(int)((dock.platformStart().getX()+dock.platformEnd().getX())/2)-outward.getStepX()*8;
             int centerZ=(int)((dock.platformStart().getZ()+dock.platformEnd().getZ())/2)-outward.getStepZ()*8;
             int sideX=outward.getAxis()==Direction.Axis.Z?1:0,sideZ=outward.getAxis()==Direction.Axis.X?1:0;
-            for(int along=0;along<=6;along++)for(int side=-2;side<=2;side++){
+            // MTR stops the front of the original five-metre ferry at either
+            // end of the sixteen-metre platform. A narrow center pier cannot
+            // reach its real side doors there. The last two rows therefore
+            // form a public quay head along the whole native platform, without
+            // extending farther into the boat's water/air corridor.
+            for(int along=0;along<=WaterwayPlan.PIER_LENGTH;along++)for(int side=-WaterwayPlan.PLATFORM_HALF_LENGTH;side<=WaterwayPlan.PLATFORM_HALF_LENGTH;side++){
+                if(along<WaterwayPlan.PIER_LENGTH-1&&Math.abs(side)>WaterwayPlan.PIER_HALF_WIDTH)continue;
                 int x=centerX+outward.getStepX()*along+sideX*side,z=centerZ+outward.getStepZ()*along+sideZ*side;
                 if((x>>4)!=chunk.getPos().x||(z>>4)!=chunk.getPos().z)continue;
                 int dockY=WaterwayPlan.waterLevel(f);
                 writes.add(new Write(new BlockPos(x,dockY,z),org.mtr.registry.Blocks.PLATFORM.get().defaultBlockState()));
                 for(int up=1;up<=4;up++)writes.add(new Write(new BlockPos(x,dockY+up,z),Blocks.AIR.defaultBlockState()));
-                if(Math.abs(side)==2&&along<5)writes.add(new Write(new BlockPos(x,dockY+1,z),Blocks.IRON_BARS.defaultBlockState()));
+                if(Math.abs(side)==WaterwayPlan.PIER_HALF_WIDTH&&along<WaterwayPlan.PIER_LENGTH-1)writes.add(new Write(new BlockPos(x,dockY+1,z),Blocks.IRON_BARS.defaultBlockState()));
             }
         }
         // The native A320 front doorway is three blocks above its rail, near

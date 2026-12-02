@@ -57,19 +57,19 @@ import xyz.przemyk.simpleplanes.upgrades.storage.ChestUpgrade;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeTransportAircraftGameTests {
-    @GameTest(template="empty", timeoutTicks=260, batch="huntersgates_native_air_plane_registration")
+    @GameTest(template="empty", timeoutTicks=4300, batch="huntersgates_native_air_plane_registration")
     public static void privatePlaneKeepsNativeFuelCargoDamageKeysAndOneBodyAcrossHangarAndCheckpoint(GameTestHelper helper) throws Exception {
         lifecycle(helper, SimplePlanesAdapter.PLANE, FacilityKind.HANGAR, 815104);
     }
-    @GameTest(template="empty", timeoutTicks=260, batch="huntersgates_native_air_heli_registration")
+    @GameTest(template="empty", timeoutTicks=4300, batch="huntersgates_native_air_heli_registration")
     public static void privateHelicopterKeepsNativeFuelCargoDamageKeysAndOneBodyAcrossHelipadAndCheckpoint(GameTestHelper helper) throws Exception {
         lifecycle(helper, SimplePlanesAdapter.HELICOPTER, FacilityKind.HELIPAD, 815360);
     }
-    @GameTest(template="empty", timeoutTicks=1400, batch="huntersgates_native_air_plane_flight")
+    @GameTest(template="empty", timeoutTicks=5500, batch="huntersgates_native_air_plane_flight")
     public static void nativePrivatePlaneTakesOffBurnsRealFuelAndLandsFromTheGeneratedAirport(GameTestHelper helper) throws Exception {
         flight(helper, false, 816128);
     }
-    @GameTest(template="empty", timeoutTicks=1400, batch="huntersgates_native_air_heli_flight")
+    @GameTest(template="empty", timeoutTicks=5500, batch="huntersgates_native_air_heli_flight")
     public static void nativePrivateHelicopterLiftsTurnsAndLandsOnTheGeneratedHelipad(GameTestHelper helper) throws Exception {
         flight(helper, true, 817408);
     }
@@ -182,14 +182,21 @@ public final class NativeTransportAircraftGameTests {
         String model=helicopter?SimplePlanesAdapter.HELICOPTER:SimplePlanesAdapter.PLANE;UUID id=fixture.purchase(helper,model);
         helper.assertTrue(PrivateAircraftService.collect(fixture.owner.player,id).ok(),"The real generated apron publishes the purchased native aircraft");
         var plane=fixture.body(id);helper.assertTrue(plane!=null,"The actual native body is visible after ready chunk publication: "+fixture.visibility(id));
+        UUID nativeId=plane.getUUID();
+        ItemStack luggage=new ItemStack(Items.DIAMOND_PICKAXE);luggage.setDamageValue(31);
+        luggage.set(DataComponents.CUSTOM_NAME,Component.literal("Original private-flight luggage"));
+        chest(plane).itemStackHandler.setStackInSlot(0,luggage.copy());
         Vec3 initial=plane.position();fixture.owner.player.setPos(initial.add(-8,0,0));
         helper.assertTrue(fixture.owner.player.startRiding(plane,true)&&!plane.isCreative(),"A real survival native player pilots without creative fuel bypass");
         int[] ticks={0};boolean[] done={false},airborne={false};double[] peak={initial.y},distance={0};int[] landingAt={-1};
+        int[] groundedAt={-1};String[] firstContact={null};
         return ()->{
             if(done[0])return;
             try{
                 ticks[0]++;peak[0]=Math.max(peak[0],plane.getY());distance[0]=Math.max(distance[0],plane.position().distanceTo(initial));
                 helper.assertTrue(!plane.isRemoved()&&plane.getHealth()==plane.getMaxHealth(),"Native controlled takeoff/landing retains the real aircraft without collision damage");
+                helper.assertTrue(plane.getUUID().equals(nativeId)&&plane.getControllingPassenger()==fixture.owner.player,
+                        "The original registered native body and authenticated pilot own the entire flight");
                 if(landingAt[0]<0){
                     throttle(fixture.owner.player,plane,5);
                     if(helicopter){
@@ -210,7 +217,16 @@ public final class NativeTransportAircraftGameTests {
                         float target=-3;byte pitch=(byte)(plane.getXRot()<target-1?1:plane.getXRot()>target+1?-1:0);
                         new PitchPacket(pitch).handle(context(fixture.owner.player));
                     }
-                    if(plane.onGround()&&ticks[0]>landingAt[0]+20&&plane.getDeltaMovement().lengthSqr()<.003){
+                    if(plane.onGround()){
+                        if(groundedAt[0]<0)groundedAt[0]=plane.tickCount;
+                        if(firstContact[0]==null)firstContact[0]=landingState(fixture,plane);
+                    }else groundedAt[0]=-1;
+                    // A collision can zero native velocity on the touchdown
+                    // frame while the body still moved materially that tick.
+                    // Observe continuing native grounded ticks before asking
+                    // the normal storage owner to accept a stopped aircraft.
+                    if(groundedAt[0]>=0&&plane.tickCount>=groundedAt[0]+5&&ticks[0]>landingAt[0]+20
+                            &&plane.getDeltaMovement().lengthSqr()<.003){
                         helper.assertTrue(airborne[0]&&peak[0]>initial.y+(helicopter?8:5)
                                         &&(helicopter?Math.abs(Mth.wrapDegrees(plane.getYRot()-PrivateAircraftService.collectionYaw(fixture.facility)))>5:distance[0]>28),
                                 "The native body really takes off, responds to steering and reaches a controlled landing");
@@ -218,8 +234,28 @@ public final class NativeTransportAircraftGameTests {
                                 "The real furnace engine consumed inventory fuel and advanced its native burn timer");
                         helper.assertTrue(plane.getPersistentData().getDouble(SimplePlanesAdapter.DISTANCE)>8,
                                 "The single vehicle registration measures actual native movement");
+                        var carried=chest(plane).itemStackHandler.getStackInSlot(0);
+                        helper.assertTrue(carried.getCount()==luggage.getCount()&&ItemStack.isSameItemSameComponents(carried,luggage),
+                                "The actual native flight preserves the original worn and named luggage");
+                        com.mojang.logging.LogUtils.getLogger().info("Native private-air landing {}: first_contact=[{}], settled=[{}]",model,firstContact[0],landingState(fixture,plane));
                         new PitchPacket((byte)0).handle(context(fixture.owner.player));fixture.owner.player.stopRiding();
-                        if(helicopter)helper.assertTrue(PrivateAircraftService.store(fixture.owner.player,id,fixture.facility.id()).ok(),"The helicopter returns to normal helipad storage after its real flight");
+                        if(helicopter){
+                            CompoundTag landed=SimplePlanesAdapter.capture(plane);
+                            var stored=PrivateAircraftService.store(fixture.owner.player,id,fixture.facility.id());
+                            helper.assertTrue(stored.ok(),"The helicopter returns to normal helipad storage after its real flight: "+stored.message()+"; "+landingState(fixture,plane));
+                            var registration=TransportService.state(fixture.level.getServer()).vehicle(id);
+                            helper.assertTrue(registration.status()==VehicleStatus.STORED&&registration.entityId().equals(nativeId)
+                                            &&registration.owner().id().equals(fixture.owner.player.getUUID())&&plane.isRemoved()
+                                            &&TagParser.parseTag(registration.nativeData()).equals(landed),
+                                    "Ordinary post-flight storage preserves the original identity and exact native fuel, luggage, components and health");
+                            fixture.noDrops(helper);
+                            var recollected=PrivateAircraftService.collect(fixture.owner.player,id);
+                            helper.assertTrue(recollected.ok(),"The same landed helicopter can be collected normally: "+recollected.message());
+                            var restored=fixture.body(id);
+                            helper.assertTrue(restored!=null&&restored!=plane&&restored.getUUID().equals(nativeId),
+                                    "Post-flight collection publishes one new native body for the same original registration");
+                            assertContents(helper,restored,luggage,landed);fixture.noDrops(helper);
+                        }
                         done[0]=true;fixture.close();helper.succeed();
                     }
                 }
@@ -228,6 +264,13 @@ public final class NativeTransportAircraftGameTests {
             }catch(Exception|Error failure){done[0]=true;fixture.close();rethrow(failure);}
         };
     }
+    private static String landingState(Fixture fixture,PlaneEntity plane){
+        return "native_tick="+plane.tickCount+", position="+plane.position()+", motion="+plane.getDeltaMovement()
+                +", moved_sqr="+plane.position().distanceToSqr(new Vec3(plane.xo,plane.yo,plane.zo))
+                +", ground="+plane.onGround()+", throttle="+plane.getThrottle()+", stopped="+SimplePlanesAdapter.stoppedOnGround(plane)
+                +", apron_distance_sqr="+plane.position().distanceToSqr(PrivateAircraftService.collectionPosition(fixture.facility))
+                +", pilot_distance_sqr="+fixture.owner.player.distanceToSqr(plane)+", passengers="+plane.getPassengers().size();
+    }
     private static void throttle(ServerPlayer player,PlaneEntity aircraft,int desired){
         for(int i=0;i<10&&aircraft.getThrottle()!=desired;i++)new ChangeThrottlePacket(aircraft.getThrottle()<desired?ChangeThrottlePacket.Direction.UP:ChangeThrottlePacket.Direction.DOWN).handle(context(player));
     }
@@ -235,7 +278,7 @@ public final class NativeTransportAircraftGameTests {
     @FunctionalInterface private interface ReadyAction { TickAction run() throws Exception; }
     /** Forced block chunks are not yet entity-visible until their native IO promotion completes. */
     private static void afterEntityChunksReady(GameTestHelper helper,Fixture fixture,ReadyAction action){
-        boolean[] stopped={false};int[] waited={0};TickAction[] ticking={null};
+        boolean[] stopped={false};int[] waited={0};TickAction[] ticking={null};long started=System.nanoTime();
         // Register once before GameTestInfo starts iterating its scheduled map.
         // Installing another onEachTick from a running callback mutates that
         // native fastutil iterator and can crash the entire GameTest server.
@@ -244,7 +287,14 @@ public final class NativeTransportAircraftGameTests {
             try{
                 if(ticking[0]!=null){ticking[0].run();return;}
                 if(!fixture.entityChunksReady()){
-                    if(++waited[0]>=180)helper.fail("Native aircraft fixture entity chunks did not become ready: "+fixture.facility.id());
+                    // GameTestServer runs without a 50ms pacing delay. In the
+                    // full CI suite, 180 ticks took only half a second while
+                    // native entity storage was still completing its real IO.
+                    // Wait for that IO, separately from the unchanged flight
+                    // and lifecycle tick limits; never manufacture visibility.
+                    if(++waited[0]>=4000||System.nanoTime()-started>=java.util.concurrent.TimeUnit.SECONDS.toNanos(30))
+                        helper.fail("Native aircraft fixture entity chunks did not become ready: "+fixture.facility.id()
+                                +", elapsed_ms="+(System.nanoTime()-started)/1_000_000+", "+fixture.readiness());
                     return;
                 }
                 ticking[0]=action.run();
@@ -302,6 +352,10 @@ public final class NativeTransportAircraftGameTests {
         PlaneEntity body(UUID id){var v=TransportService.state(level.getServer()).vehicle(id);return(PlaneEntity)level.getEntity(v.entityId());}
         boolean entityChunksReady(){return chunks.stream().allMatch(key->level.areEntitiesLoaded(key)
                 &&level.isPositionEntityTicking(new BlockPos(ChunkPos.getX(key)*16+8,facility.groundY()+1,ChunkPos.getZ(key)*16+8)));}
+        String readiness(){return "chunks="+chunks.size()+", pending="+chunks.stream().filter(key->!level.areEntitiesLoaded(key)
+                ||!level.isPositionEntityTicking(new BlockPos(ChunkPos.getX(key)*16+8,facility.groundY()+1,ChunkPos.getZ(key)*16+8)))
+                .limit(8).map(key->new ChunkPos(key)+"/loaded="+level.areEntitiesLoaded(key)+"/ticking="
+                        +level.isPositionEntityTicking(new BlockPos(ChunkPos.getX(key)*16+8,facility.groundY()+1,ChunkPos.getZ(key)*16+8))).toList();}
         String visibility(UUID id){var v=TransportService.state(level.getServer()).vehicle(id);return "registration="+v+" ready="+entityChunksReady()
                 +" anchor="+PrivateAircraftService.collectionPosition(facility)+" body="+(v==null?null:level.getEntity(v.entityId()));}
         void noDrops(GameTestHelper helper){Vec3 anchor=PrivateAircraftService.collectionPosition(facility);helper.assertTrue(level.getEntitiesOfClass(ItemEntity.class,new AABB(anchor,anchor).inflate(24)).isEmpty(),"Storage does not drop another copy of native fuel, installed parts or cargo");}

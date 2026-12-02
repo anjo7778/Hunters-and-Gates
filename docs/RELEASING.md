@@ -33,11 +33,16 @@ the pinned download's exact bytes independently.
 
 After the release download is available, update the pack definition:
 
-- Set `pack.lock.json` to schema `2` and include a `first_party` list containing
+- Set `pack.lock.json` to schema `2`, or schema `3` when including the reviewed
+  external city/transport runtimes, and include a `first_party` list containing
   the published `huntersgates` pin. The repository, version, tag, filename, URL,
   SHA-256, size and side must agree.
 - Keep CurseForge dependencies in `mods` and list the same project/file pairs in
   `manifest.json`. The first-party addon is not a CurseForge manifest entry.
+- For schema 3, retain `runtimeGroup` on the city/transport dependencies and add
+  the exact reviewed Automobility and Simple Planes pins to `external_runtime`.
+  See [runtime delivery](PACK_RUNTIME_DELIVERY.md) for source/output hash checks.
+  These externally delivered records have no invented CurseForge file IDs.
 - Update the pack version in `manifest.json`. Keep configuration override hashes
   synchronized with their actual bytes.
 - Run the dedicated-server compatibility workflow. It installs both the pinned
@@ -50,7 +55,16 @@ Studio **0.5.1 or newer** is required for schema 2. Publish that Studio applicat
 update before activating a schema-2 pack. Older Studio versions reject the new
 schema without partially installing it.
 
-Studio 0.5.1 has been released. It installs `MTS-Hunters-and-Gates` under the
+Schema 3 requires **Studio 0.5.2 or newer**, including the updated delivery
+library, schema-3 definition validation, and bundled `patch_automobility.py`.
+[Studio 0.5.2](https://github.com/anjo7778/Minecraft-Test-Studio/releases/tag/v0.5.2)
+is published from commit `597ce243ebad10f3e7d4a1bfc654cb1532f4e937`. Its
+[exact publication workflow](https://github.com/anjo7778/Minecraft-Test-Studio/actions/runs/46810724607)
+passed the Windows regressions, Tk smoke, and packaged application's self-test,
+including helper availability. Studio 0.5.1 supports schemas 1 and 2; updating
+this repository alone does not update an installed executable's bundled library.
+
+Studio installs `MTS-Hunters-and-Gates` under the
 approved shared Prism instances folder, such as `E:\Minecraft`. Its project
 cache and backups remain under `<Studio data>/modpacks/hunters-and-gates/`.
 An older isolated profile is migrated only by an explicit synchronization after
@@ -79,8 +93,9 @@ files in `config/`) are initial defaults. NeoForge's subsequent rewrites are
 preserved during updates and rollback; other managed configurations stay strict.
 
 The canonical pack implementation is `tools/packlib.py`; Studio ships the same
-library as `packlib.py`. Changes to the delivery protocol require both copies and
-their tests to agree. Adding a new compatible power release only changes the
+library as `packlib.py`, with `tools/patch_automobility.py` shipped alongside it
+as `patch_automobility.py`. Changes to the delivery protocol require both copies,
+the companion module, and their tests to agree. Adding a new compatible power release only changes the
 published addon and the pack pin.
 
 ## Verification boundaries

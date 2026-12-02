@@ -59,8 +59,11 @@ public final class CityTerminalScreen extends Screen {
         awaiting=REQUESTS.incrementAndGet();
         PacketDistributor.sendToServer(new Request(awaiting,snapshot.facility(),section,offset,verb,target,value,snapshot.revision()));rebuildWidgets();
     }
-    @Override public void render(GuiGraphics graphics,int mouseX,int mouseY,float partialTick){
-        renderBackground(graphics,mouseX,mouseY,partialTick);CivicTheme.bezel(graphics,left,top,panelWidth,panelHeight);
+    @Override public void renderBackground(GuiGraphics graphics,int mouseX,int mouseY,float partialTick){
+        // Screen.render invokes this before its widgets. Paint the terminal
+        // after the native blur pass so fares, routes and service text stay
+        // as sharp as the buttons drawn by the same native screen.
+        super.renderBackground(graphics,mouseX,mouseY,partialTick);CivicTheme.bezel(graphics,left,top,panelWidth,panelHeight);
         CivicTheme.line(graphics,font,snapshot.title(),left+16,top+14,panelWidth-190,CivicTheme.TEXT);
         CivicTheme.line(graphics,font,snapshot.gold()+" gold",left+panelWidth-175,top+14,155,CivicTheme.GOLD);
         CivicTheme.line(graphics,font,snapshot.address(),left+16,top+31,panelWidth-32,CivicTheme.MUTED);
@@ -74,7 +77,6 @@ public final class CityTerminalScreen extends Screen {
         }
         int count=visibleRows;String page=count==0?"No entries":(snapshot.offset()+1)+"–"+(snapshot.offset()+count)+" of "+snapshot.total();
         CivicTheme.line(graphics,font,page,left+220,top+panelHeight-26,panelWidth-430,CivicTheme.MUTED);
-        super.render(graphics,mouseX,mouseY,partialTick);
     }
     @Override public boolean isPauseScreen(){return false;}
     private static String label(String name){String s=name.toLowerCase(Locale.ROOT);return Character.toUpperCase(s.charAt(0))+s.substring(1);}

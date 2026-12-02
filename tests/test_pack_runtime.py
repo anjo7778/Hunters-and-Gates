@@ -8,6 +8,7 @@ from pathlib import Path
 import contextlib
 import io
 import json
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -116,6 +117,12 @@ class RuntimeDeliveryTests(unittest.TestCase):
             self.sync(fetch=lambda _: self.fail('A valid original cache should suffice'))
             transform.assert_called_once_with(self.source_bytes)
         self.assertEqual(output.read_bytes(), self.transformed)
+
+    def test_missing_transform_companion_fails_before_upstream_download(self):
+        with patch.dict(sys.modules, {'patch_automobility': None}):
+            with self.assertRaisesRegex(p.PackError, 'missing its reviewed runtime transformation helper'):
+                p.mod_bytes(self.reviewed[658286], self.root / 'cache',
+                            lambda _: self.fail('Incomplete installer must fail before downloading its source'))
 
     def test_corrupt_original_is_not_transformed_and_bad_output_is_not_cached(self):
         self.sync()

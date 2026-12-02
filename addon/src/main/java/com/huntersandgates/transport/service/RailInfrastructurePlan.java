@@ -158,7 +158,7 @@ public final class RailInfrastructurePlan {
         for(var connection:waterways.connections()){connection.rails().forEach(r->put(tracks,r));String id="mtr/"+UUID.nameUUIDFromBytes(("ferry:"+connection.from()+">"+connection.to()).getBytes(StandardCharsets.UTF_8));
             links.add(new Link(id,connection.from(),connection.to(),connection.distance(),connection.rails().stream().map(Rail::getHexId).toList()));}
         stops.sort(Comparator.comparing(Stop::id));
-        String canonical=POLICY+"\n"+road.fingerprint()+"\n"+facilities.fingerprint()+"\n"+waterways.fingerprint()+"\n"+links+"\n"+omissions+"\n"+String.join(",",tracks.keySet())+"\n"+airspace.nativePaths();
+        String canonical=POLICY+"\n"+SingleTrackDispatch.POLICY+"\n"+road.fingerprint()+"\n"+facilities.fingerprint()+"\n"+waterways.fingerprint()+"\n"+links+"\n"+omissions+"\n"+String.join(",",tracks.keySet())+"\n"+airspace.nativePaths();
         try{return new RailInfrastructurePlan(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(canonical.getBytes(StandardCharsets.UTF_8))),stops,links,omissions,tracks,waterways,airspace,road);}
         catch(java.security.NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
     }

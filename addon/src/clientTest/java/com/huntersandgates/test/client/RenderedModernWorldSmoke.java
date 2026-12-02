@@ -115,6 +115,7 @@ public final class RenderedModernWorldSmoke {
 
     public RenderedModernWorldSmoke(){
         if(!Boolean.getBoolean("huntersgates.modernSmoke"))throw new IllegalStateException("Select the isolated modern client profile");
+        ModernRuntimeCostProbe.arm();
         watchdog=new CityFixtureWatchdog(CityFixtureWatchdog.Fixture.MODERN,output,started,TOTAL_LIMIT,STEP_LIMIT);
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener(this::rendered);
@@ -242,6 +243,7 @@ public final class RenderedModernWorldSmoke {
         action("leave training menu",()->click("Close"));waitTicks("physical training runs",60);
         serverAction("stop training through its production cleanup",p->check(TrainingService.stop(p,false,"Disposable rendered acceptance stop").ok(),"Training stop failed"));
 
+        action("begin observed journey cost window",()->ModernRuntimeCostProbe.window(ModernRuntimeCostProbe.Window.JOURNEYS));
         roadJourneys.appendJourneysAndGallery();
         serverAction("require complete generated native rail connections",p->check(RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow().omissions().isEmpty(),"Native rail geometry was omitted: "+RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow().omissions()));
         serverAwait("automatic native rail registration and depot paths ready",p->{
@@ -267,7 +269,7 @@ public final class RenderedModernWorldSmoke {
         action("save and close the real integrated world",()->{mc.options.hideGui=false;if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
         waitFor("integrated server shut down normally",()->mc.level==null&&mc.player==null&&mc.getSingleplayerServer()==null&&mc.screen instanceof TitleScreen);
         waitTicks("closed-world interval",80);
-        action("reopen the same saved world",()->{reloading=true;mc.createWorldOpenFlows().openWorld(folder,()->{throw new IllegalStateException("Native saved world open failed");});});
+        action("reopen the same saved world",()->{ModernRuntimeCostProbe.window(ModernRuntimeCostProbe.Window.REOPEN);reloading=true;mc.createWorldOpenFlows().openWorld(folder,()->{throw new IllegalStateException("Native saved world open failed");});});
         waitFor("saved modern world rejoined",this::joined);
         action("retain rejoined customer",()->{playerId=mc.player.getUUID();reloading=false;});
         serverAwait("saved native operations restored without fleet regeneration",p->RailInfrastructureServer.nativeReady(p.serverLevel()));
@@ -303,6 +305,7 @@ public final class RenderedModernWorldSmoke {
                     "The selected normal-terrain world has no automatically admitted navigable ferry connection");
         });
         serverAwait("automatic native ferry registration and depot paths ready",p->RailInfrastructureServer.nativeReady(p.serverLevel()));
+        action("begin observed ferry journey cost window",()->ModernRuntimeCostProbe.window(ModernRuntimeCostProbe.Window.JOURNEYS));
         transitJourneys.appendFerryJourneys();
         serverAction("checkpoint the original ferry wallet and native fleet",p->{
             walletSaved=PlayerGuildFunds.balance(p);savedGameTime=p.serverLevel().getGameTime();
@@ -316,7 +319,7 @@ public final class RenderedModernWorldSmoke {
         action("save and close the real integrated ferry world",()->{mc.options.hideGui=false;if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
         waitFor("integrated ferry server shut down normally",()->mc.level==null&&mc.player==null&&mc.getSingleplayerServer()==null&&mc.screen instanceof TitleScreen);
         waitTicks("closed ferry world interval",80);
-        action("reopen the same saved ferry world",()->{reloading=true;mc.createWorldOpenFlows().openWorld(folder,()->{throw new IllegalStateException("Native ferry world reopen failed");});});
+        action("reopen the same saved ferry world",()->{ModernRuntimeCostProbe.window(ModernRuntimeCostProbe.Window.REOPEN);reloading=true;mc.createWorldOpenFlows().openWorld(folder,()->{throw new IllegalStateException("Native ferry world reopen failed");});});
         waitFor("saved ferry world rejoined",this::joined);
         action("retain rejoined ferry customer",()->{playerId=mc.player.getUUID();reloading=false;});
         serverAwait("saved ferry operations restored without fleet regeneration",p->RailInfrastructureServer.nativeReady(p.serverLevel()));
@@ -519,6 +522,7 @@ public final class RenderedModernWorldSmoke {
         evidence.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());
         evidence.put("fixture",FERRY_ONLY?"coastal_ferry":orderProbe==null?"modern_complete":"modern_generation_order");
         evidence.put("memory",List.copyOf(memorySamples));
+        evidence.put("runtime_cost",ModernRuntimeCostProbe.snapshot());
         evidence.put("scope",orderProbe==null?"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.":"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.");
         if(orderProbe!=null)evidence.put("generation_order",orderEvidence);
         evidence.put("world",worldEvidence);evidence.put("facilities",facilityEvidence);evidence.put("services",serviceEvidence);evidence.put("reload",reloadEvidence);evidence.put("journeys",Map.copyOf(journeyEvidence));evidence.put("explicit_chunk_requests",chunkRequests);evidence.put("checks",List.copyOf(passed));evidence.put("screenshots",Map.copyOf(screenshots));

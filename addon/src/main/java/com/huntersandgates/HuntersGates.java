@@ -20,6 +20,7 @@ public final class HuntersGates {
     public HuntersGates(IEventBus modBus) {
         PowerProfiles.ATTACHMENTS.register(modBus);
         com.huntersandgates.city.infrastructure.InfrastructureServer.ATTACHMENTS.register(modBus);
+        com.huntersandgates.city.infrastructure.ModernTerrainBaseline.ATTACHMENTS.register(modBus);
         com.huntersandgates.transport.roads.RoadConstructionServer.ATTACHMENTS.register(modBus);
         if (ModList.get().isLoaded("mtr")) com.huntersandgates.transport.service.RailInfrastructureServer.ATTACHMENTS.register(modBus);
         PowerEntities.TYPES.register(modBus);

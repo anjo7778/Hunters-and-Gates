@@ -32,6 +32,7 @@ import org.mtr.render.RenderVehicleHelper;
  * No invented door boxes, riding packets, route registrations or route-chunk
  * preloads are accepted as evidence. */
 public final class RenderedModernTransitJourneys {
+    private static final org.slf4j.Logger LOG=com.mojang.logging.LogUtils.getLogger();
     private static final int MAX_REQUESTS=1024,CHECKPOINT_METRES=256,MAX_CHECKPOINTS=32;
     private static final Set<Mode> RAIL=EnumSet.of(Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,Mode.INTERNATIONAL_RAIL);
     private final RenderedModernRoadJourneys.Harness h;
@@ -82,6 +83,8 @@ public final class RenderedModernTransitJourneys {
         Vec3 previous;
         long startTick,lastTick,endTick;
         double travelled,maxStep,maxAltitude;
+        long diagnosticAt;
+        int diagnosticSamples;
         Leg(Route route,RailInfrastructurePlan.Stop origin,RailInfrastructurePlan.Stop destination,long from,long to){
             this.route=route;this.origin=origin;this.destination=destination;originPlatform=from;destinationPlatform=to;
             nativeRoute=MtrNativeAdapter.stableId("route/"+route.roadEdges().stream().filter(id->id.startsWith("mtr/")).findFirst().orElseThrow());
@@ -225,13 +228,30 @@ public final class RenderedModernTransitJourneys {
     private boolean walkIntoVehicle(Ride ride,Leg leg){
         if(leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)){stopWalking();return true;}
         if(mc.player==null||mc.level==null||mc.screen!=null){stopWalking();return false;}
+        long now=System.nanoTime();
+        boolean diagnostic=leg.diagnosticSamples<25&&(leg.diagnosticAt==0||now-leg.diagnosticAt>=10_000_000_000L);
+        List<Map<String,Object>> fleetFacts=new ArrayList<>(),doorFacts=new ArrayList<>();
+        int[] counts=new int[6];
         List<Door> doors=new ArrayList<>();
         for(VehicleExtension vehicle:MinecraftClientData.getInstance().vehicles){
             var extra=vehicle.vehicleExtraData;
-            if(extra.getThisPlatformId()!=leg.originPlatform||extra.getNextPlatformId()!=leg.destinationPlatform||extra.getDoorMultiplier()<=0
-                    ||vehicle.isMoving()||!vehicle.persistentVehicleData.checkCanOpenDoors()
-                    ||extra.getThisRouteId()!=leg.nativeRoute&&extra.getNextRouteId()!=leg.nativeRoute
-                    ||ride.charter&&vehicle.getId()!=ride.charterAircraft)continue;
+            counts[0]++;
+            boolean origin=extra.getThisPlatformId()==leg.originPlatform;
+            boolean destination=extra.getNextPlatformId()==leg.destinationPlatform;
+            boolean route=extra.getThisRouteId()==leg.nativeRoute||extra.getNextRouteId()==leg.nativeRoute;
+            boolean open=extra.getDoorMultiplier()>0&&!vehicle.isMoving()&&vehicle.persistentVehicleData.checkCanOpenDoors();
+            if(origin)counts[1]++;
+            if(origin&&destination&&route)counts[2]++;
+            if(diagnostic&&fleetFacts.size()<6&&(origin||route)){
+                var head=vehicle.getHeadPositionAndTiltAngle().position();
+                fleetFacts.add(Map.of("vehicle",Long.toString(vehicle.getId()),"origin",Long.toString(extra.getThisPlatformId()),
+                        "destination",Long.toString(extra.getNextPlatformId()),"route",Long.toString(extra.getThisRouteId()),
+                        "next_route",Long.toString(extra.getNextRouteId()),"door_multiplier",extra.getDoorMultiplier(),
+                        "native_doors_open",vehicle.persistentVehicleData.checkCanOpenDoors(),"moving",vehicle.isMoving(),
+                        "head",List.of(head.x(),head.y(),head.z())));
+            }
+            if(!origin||!destination||!route||!open||ride.charter&&vehicle.getId()!=ride.charterAircraft)continue;
+            counts[3]++;
             var cars=vehicle.getVehicleCarsAndPositions();
             for(int index=0;index<cars.size();index++){
                 var pair=cars.get(index);var poses=new ObjectArrayList<PositionAndRotation>();int sign=vehicle.getReversed()?-1:1;
@@ -242,16 +262,36 @@ public final class RenderedModernTransitJourneys {
                 CustomResourceLoader.getVehicleById(vehicle.getTransportMode(),pair.left().getVehicleId(),resource->{
                     var model=resource.left();if(!model.getId().equals(pair.left().getVehicleId()))return;
                     var cache=model.getCachedVehicleResource(car,cars.size());if(cache==null)return;
-                    for(AABB box:cache.doorways)if(RenderVehicleHelper.canOpenDoors(box,pose,ignored->{})){
+                    for(AABB box:cache.doorways){
+                        counts[4]++;
+                        boolean platform=RenderVehicleHelper.canOpenDoors(box,pose,ignored->{});
                         Vec3 local=new Vec3((box.minX+box.maxX)/2,box.minY+.05,(box.minZ+box.maxZ)/2);
                         Vec3 target=pose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
                         double distance=mc.player.position().distanceToSqr(target);
+                        if(diagnostic&&doorFacts.size()<6)doorFacts.add(Map.of("vehicle",Long.toString(vehicle.getId()),"model",model.getId(),
+                                "native_bounds",List.of(box.minX,box.minY,box.minZ,box.maxX,box.maxY,box.maxZ),"target",point(target),
+                                "platform_valid",platform,"distance_squared",distance,"vertical_difference",target.y-mc.player.getY(),
+                                "below_target",mc.level.getBlockState(BlockPos.containing(target).below()).toString()));
+                        if(!platform)continue;
+                        counts[5]++;
                         if(distance<=64*64&&Math.abs(target.y-mc.player.getY())<=2)doors.add(new Door(vehicle.getId(),model.getId(),car,box,target,distance));
                     }
                 });
             }
         }
         Door selected=doors.stream().min(Comparator.comparingDouble(Door::distance).thenComparingLong(Door::vehicle)).orElse(null);
+        if(diagnostic){
+            leg.diagnosticAt=now;leg.diagnosticSamples++;
+            Map<String,Object> facts=new LinkedHashMap<>();facts.put("journey",ride.name);facts.put("sample",leg.diagnosticSamples);
+            facts.put("client_tick",mc.level.getGameTime());facts.put("player",point(mc.player.position()));
+            facts.put("origin_platform",Long.toString(leg.originPlatform));facts.put("destination_platform",Long.toString(leg.destinationPlatform));
+            facts.put("route",Long.toString(leg.nativeRoute));facts.put("counts",List.of(counts[0],counts[1],counts[2],counts[3],counts[4],counts[5]));
+            facts.put("counts_order",List.of("visible_vehicles","at_origin","matching_itinerary","open_stopped_fleet","native_door_boxes","platform_valid_boxes"));
+            facts.put("fleet",fleetFacts);facts.put("doors",doorFacts);facts.put("selected",selected==null?"none":Long.toString(selected.vehicle));
+            facts.put("on_ground",mc.player.onGround());facts.put("horizontal_collision",mc.player.horizontalCollision);
+            facts.put("below_player",mc.level.getBlockState(mc.player.blockPosition().below()).toString());
+            LOG.info("Native passenger boarding diagnostic {}",new com.google.gson.Gson().toJson(facts));
+        }
         if(selected==null){stopWalking();return false;}
         leg.vehicle=selected.vehicle;leg.nativeModel=selected.model;
         leg.door=Map.of("native_model",selected.model,"car",selected.car,"native_door_box",List.of(selected.box.minX,selected.box.minY,selected.box.minZ,selected.box.maxX,selected.box.maxY,selected.box.maxZ),"world_target",point(selected.target),"native_platform_validation",true);

@@ -228,13 +228,15 @@ public final class CityTerminalPortal {
     private static boolean roadVehicle(String model){return TransportService.OFFERS.stream().anyMatch(o->o.model().equals(model));}
     private static String collectVehicle(ServerPlayer player,UUID id){
         var state=TransportService.state(player.server);var vehicle=state==null?null:state.vehicle(id);if(vehicle==null)return "That vehicle registration is unavailable.";
-        if(roadVehicle(vehicle.model()))return RoadTrafficServer.collect(player,id).message();
+        if(roadVehicle(vehicle.model()))return net.neoforged.fml.ModList.get().isLoaded("automobility")
+                ?RoadTrafficServer.collect(player,id).message():"The native road vehicle engine is unavailable.";
         if(net.neoforged.fml.ModList.get().isLoaded("simpleplanes")&&PrivateAircraftService.supported(vehicle.model()))return PrivateAircraftService.collect(player,id).message();
         return "Collect this vehicle through its native service.";
     }
     private static String storeVehicle(ServerPlayer player,UUID id,String facility){
         var state=TransportService.state(player.server);var vehicle=state==null?null:state.vehicle(id);if(vehicle==null)return "That vehicle registration is unavailable.";
-        if(roadVehicle(vehicle.model()))return RoadTrafficServer.store(player,id).message();
+        if(roadVehicle(vehicle.model()))return net.neoforged.fml.ModList.get().isLoaded("automobility")
+                ?RoadTrafficServer.store(player,id).message():"The native road vehicle engine is unavailable.";
         if(net.neoforged.fml.ModList.get().isLoaded("simpleplanes")&&PrivateAircraftService.supported(vehicle.model()))return PrivateAircraftService.store(player,id,facility).message();
         return "Store this vehicle through its native service.";
     }

@@ -8,7 +8,8 @@
     "MtrMainAccessor",
     "MtrSimulatorsAccessor",
     "MtrServerClockMixin",
-    "MtrPassengerPacketMixin"
+    "MtrPassengerPacketMixin",
+    "MtrTrainDepartureMixin"
   ],
   "injectors": {
     "defaultRequire": 1

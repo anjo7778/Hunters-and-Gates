@@ -16,6 +16,8 @@ from verify_modern_smoke import identities
 
 ROOT = Path(__file__).resolve().parents[1]
 HASH_SCOPE = "all block registry IDs in complete build-height 16x16 chunks, ordered y/z/x; mutable state properties excluded"
+FEATURE_POLICY = "canonical_native_modern_features_v1"
+TERRAIN_POLICY = "original_native_carvers_v1"
 
 
 def coordinates(value, label):
@@ -56,6 +58,27 @@ def validate(report, source, seed, direction):
     require(requests == (manifest if direction == "forward" else list(reversed(manifest))), "Actual generation did not follow the declared opposite request order.")
     require(order.get("explicit_full_requests") == len(manifest) and order.get("retained_tickets") == 0, "Modern exploration repeated targets or leaked retention tickets.")
     require(order.get("hash_scope") == HASH_SCOPE, "Full-height block comparison scope changed.")
+    require(order.get("feature_order_policy") == FEATURE_POLICY, "Modern native FEATURES ordering policy is absent or changed.")
+    require(order.get("outer_terrain_policy") == TERRAIN_POLICY, "Original native outer terrain policy is absent or changed.")
+    features = mapping(order.get("feature_order"), "Observed native FEATURES ordering")
+    require(features.get("policy") == FEATURE_POLICY and features.get("failed") is False,
+            "The native ordering session failed or used another policy.")
+    completed = integer(features.get("completed_features"), 1, 1_000_000, "Completed original native FEATURES operations")
+    integer(features.get("admitted_features"), completed, 1_000_000, "Admitted native FEATURES operations")
+    integer(features.get("native_decorators"), completed, 1_000_000, "Actual native decorators")
+    integer(features.get("observed_block_reads"), 1, 100_000_000_000, "Checked native mutable block reads")
+    integer(features.get("observed_block_writes"), 1, 100_000_000_000, "Checked original native block writes")
+    integer(features.get("maximum_mutable_read_radius"), 0, 1, "Native CARVERS read radius")
+    integer(features.get("original_terrain_captures"), completed, 1_000_000, "Original native CARVERS captures")
+    integer(features.get("loaded_terrain_views"), 0, 10_000_000, "Restored native terrain views")
+    integer(features.get("immutable_outer_reads"), 0, 100_000_000_000, "Observed immutable outer terrain reads")
+    integer(features.get("maximum_outer_read_radius"), 0, 8, "Original terrain read apron")
+    integer(features.get("high_held_features"), 1, 16_384, "Bounded simultaneous native features")
+    integer(features.get("high_held_tickets"), 1, 65_536, "Pooled native generation retention")
+    released = mapping(order.get("released_feature_order"), "Closed native ordering session")
+    require(released.get("policy") == FEATURE_POLICY and released.get("active_sessions") == 0
+            and released.get("held_features") == 0 and released.get("held_tickets") == 0,
+            "Native modern ordering retained a closed world, operation or ticket.")
     chunks = mapping(order.get("chunks"), "Generated modern chunks")
     require(set(chunks) == {f"{x},{z}" for x, z in manifest}, "Modern full-height scan coverage is incomplete.")
     for (x, z) in manifest:
@@ -112,6 +135,7 @@ def compare(forward, reverse):
             "independent_worlds": [forward["world_folder"], reverse["world_folder"]], "compared_chunks": len(forward["manifest"]),
             "full_height_blocks_per_world": 98_304 * len(forward["manifest"]), "differences": differences,
             "costs": {"forward": forward["planning_cost"], "reverse": reverse["planning_cost"]},
+            "native_feature_ordering": {"forward": forward["feature_order"], "reverse": reverse["feature_order"]},
             "slowest_full_request_millis": {"forward": max(forward["full_request_nanos"]) / 1_000_000,
                                              "reverse": max(reverse["full_request_nanos"]) / 1_000_000}}
 

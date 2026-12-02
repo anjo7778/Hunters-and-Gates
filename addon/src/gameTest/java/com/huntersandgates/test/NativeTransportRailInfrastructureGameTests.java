@@ -23,6 +23,7 @@ import net.minecraft.world.level.chunk.UpgradeData;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.mtr.core.data.Position;
@@ -133,6 +134,70 @@ public final class NativeTransportRailInfrastructureGameTests {
             helper.assertTrue(world.getBlockState(f.terminal()).is(Blocks.LECTERN),"Combined construction lacks its operational terminal: "+kind+" "+facing+" "+f.terminal()+" = "+world.getBlockState(f.terminal()));
         }helper.succeed();
     }
+    @GameTest(template="empty",timeoutTicks=1200)
+    public static void actualFerryDoorwaysHaveDryReachableQuaysAtBothNativeStoppingEnds(GameTestHelper helper)throws Exception{
+        // Read the exact pinned original model, not a substitute boarding box.
+        var doors=new ArrayList<AABB>();
+        var loader=org.mtr.MTR.class;
+        com.google.gson.JsonObject model,properties;
+        try(var stream=loader.getResourceAsStream("/assets/mtr/models/vehicle/boat_medium.bbmodel")){
+            helper.assertTrue(stream!=null,"The pinned original ferry model is unavailable");
+            model=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(stream,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+        try(var stream=loader.getResourceAsStream("/assets/mtr/properties/vehicle/boat_medium.json")){
+            helper.assertTrue(stream!=null,"The pinned original ferry model properties are unavailable");
+            properties=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(stream,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+        double offset=properties.get("modelYOffset").getAsDouble();
+        Set<String> doorwayElements=new HashSet<>();
+        for(var entry:model.getAsJsonArray("outliner"))if(entry.isJsonObject()&&entry.getAsJsonObject().get("name").getAsString().startsWith("doorway_"))
+            entry.getAsJsonObject().getAsJsonArray("children").forEach(child->doorwayElements.add(child.getAsString()));
+        for(var entry:model.getAsJsonArray("elements")){
+            var element=entry.getAsJsonObject();if(!doorwayElements.contains(element.get("uuid").getAsString()))continue;
+            var from=element.getAsJsonArray("from");var to=element.getAsJsonArray("to");
+            doors.add(new AABB(from.get(0).getAsDouble()/16,from.get(1).getAsDouble()/16+offset,-from.get(2).getAsDouble()/16,
+                    to.get(0).getAsDouble()/16,to.get(1).getAsDouble()/16+offset,-to.get(2).getAsDouble()/16));
+        }
+        helper.assertTrue(doors.size()==2&&MtrNativeAdapter.car(TransportMode.BOAT).getVehicleId().equals("oak_boat_medium_two_level"),
+                "The doorway proof must cover the original operating ferry and both native side doors");
+        int checked=0;
+        for(var kind:List.of(FacilityKind.PORT,FacilityKind.ISLAND_ESTATE))for(var facing:List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST)){
+            if(kind==FacilityKind.ISLAND_ESTATE&&facing!=Direction.NORTH)continue; // Surveyed islands have one frozen canonical orientation.
+            var f=facility(kind,facing,kind==FacilityKind.ISLAND_ESTATE?64:63);var facilities=facilities(f);var rail=rail(f);var world=new World();
+            for(int z=-1;z<=kind.depth()/16;z++)for(int x=-1;x<=kind.width()/16;x++){
+                var chunk=chunk(helper,new ChunkPos(x,z),60);InfrastructureGeneration.build(chunk,facilities);RailInfrastructureGeneration.build(chunk,rail);world.chunks.put(chunk.getPos().toLong(),chunk);
+            }
+            var reached=walk(world,f);var stop=rail.stops().getFirst();var outward=facing.getOpposite();
+            var tangent=outward.getAxis()==Direction.Axis.Z?Direction.EAST:Direction.SOUTH;
+            double length=stop.track().railMath.getLength(),halfCar=MtrNativeAdapter.car(TransportMode.BOAT).getLength()/2;
+            for(int travel:new int[]{-1,1}){
+                // Native MTR stops its leading end at the end of the platform;
+                // its real bogies place the car center half a car behind it.
+                var nativeCenter=stop.track().railMath.getPosition(travel>0?length-halfCar:halfCar,false);
+                var center=new Vec3(nativeCenter.x(),nativeCenter.y(),nativeCenter.z());
+                float yaw=(float)Math.atan2(-tangent.getStepX()*travel,-tangent.getStepZ()*travel);
+                Vec3 doorway=null;
+                for(var box:doors){
+                    var candidate=new Vec3((box.minX+box.maxX)/2,box.minY+.05,(box.minZ+box.maxZ)/2).yRot(yaw).add(center);
+                    if((candidate.x-center.x)*outward.getStepX()+(candidate.z-center.z)*outward.getStepZ()<0)doorway=candidate;
+                }
+                helper.assertTrue(doorway!=null,"No original ferry doorway faces the shore");
+                var approach=BlockPos.containing(doorway.x-outward.getStepX()*.8,doorway.y,doorway.z-outward.getStepZ()*.8);
+                helper.assertTrue(reached.contains(approach)&&world.getBlockState(approach.below()).getBlock() instanceof org.mtr.block.PlatformHelper,
+                        "The actual native ferry doorway lacks a reachable dry platform at "+kind+" "+facing+" travel="+travel+" door="+doorway+" approach="+approach);
+                var start=Vec3.atBottomCenterOf(approach);
+                for(int sample=0;sample<=20;sample++){
+                    var at=start.lerp(doorway,sample/20.0);
+                    helper.assertTrue(supportedWithoutCollision(world,at),"A passenger falls or hits a block while entering the original ferry door at "+at+" "+kind+" "+facing);
+                }
+                helper.assertTrue(rail.reserved(approach.getX(),approach.getY()-1,approach.getZ()),"The real quay head escapes its frozen native reservation");
+                var hull=BlockPos.containing(center);
+                helper.assertTrue(world.getBlockState(hull).isAir()&&world.getBlockState(hull.below()).is(Blocks.WATER),
+                        "The physical quay filled the original boat's center water/air corridor");checked++;
+            }
+        }
+        helper.assertTrue(checked==10,"The quay proof must cover four port facings and the surveyed island in both travel directions");helper.succeed();
+    }
     @GameTest(template="empty",timeoutTicks=200)
     public static void elevatedRailHasBoundedDeepOceanSupportsAndExactNativeReservation(GameTestHelper helper)throws Exception{
         var f=facility(FacilityKind.RAIL_STATION,Direction.NORTH,192);var plan=rail(f);var pos=new ChunkPos(1,1);var chunk=chunk(helper,pos,-64);
@@ -177,7 +242,7 @@ public final class NativeTransportRailInfrastructureGameTests {
     private static RailInfrastructurePlan rail(InfrastructurePlan.Facility f,int runway)throws Exception{
         var e=f.entrance();var inward=f.facing().getOpposite();var entrance=new Position(e.getX(),f.groundY()+RailInfrastructurePlan.HEIGHT,e.getZ());var inside=entrance.offset(inward.getStepX()*28L,0,inward.getStepZ()*28L);TransportMode mode=TransportMode.TRAIN;
         if(f.kind()==FacilityKind.AIRPORT){mode=TransportMode.AIRPLANE;var airport=AirportGeometry.layout(f,runway);inside=airport.gateStart();entrance=airport.gateEnd();}
-        if(f.kind()==FacilityKind.PORT){mode=TransportMode.BOAT;var dock=WaterwayPlan.dock(f);inside=dock.platformStart();entrance=dock.platformEnd();}
+        if(WaterwayPlan.ferryFacility(f)){mode=TransportMode.BOAT;var dock=WaterwayPlan.dock(f);inside=dock.platformStart();entrance=dock.platformEnd();}
         var track=MtrNativeAdapter.straight(inside,entrance,mode,true,false);var stop=new RailInfrastructurePlan.Stop(f.id(),f,inside,entrance,track,false);var samples=new ArrayList<Vector>();
         for(double at=0;at<=track.railMath.getLength();at++)samples.add(track.railMath.getPosition(at,false));
         var c=RailInfrastructurePlan.class.getDeclaredConstructor(String.class,List.class,List.class,List.class,Map.class);c.setAccessible(true);
@@ -191,13 +256,23 @@ public final class NativeTransportRailInfrastructureGameTests {
         Set<BlockPos> visited=new HashSet<>();Queue<BlockPos> pending=new ArrayDeque<>();visited.add(f.entrance());pending.add(f.entrance());
         while(!pending.isEmpty()){
             var here=pending.remove();for(var direction:List.of(Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST))for(int rise:new int[]{0,1,-1}){
-                var next=here.relative(direction).offset(0,rise,0);if(!inside(f,next)||next.getY()<f.groundY()+1||next.getY()>f.maximumY()||visited.contains(next))continue;
+                int minimum=WaterwayPlan.ferryFacility(f)?WaterwayPlan.waterLevel(f)+1:f.groundY()+1;
+                var next=here.relative(direction).offset(0,rise,0);if(!inside(f,next)||next.getY()<minimum||next.getY()>f.maximumY()||visited.contains(next))continue;
                 if(rise!=0&&!(world.getBlockState(here.below()).getBlock() instanceof StairBlock)&&!(world.getBlockState(next.below()).getBlock() instanceof StairBlock))continue;
                 if(canStand(world,next)){visited.add(next);pending.add(next);if(visited.size()>100000)throw new IllegalStateException("Station collision BFS budget exceeded");}
             }
         }return visited;
     }
-    private static boolean inside(InfrastructurePlan.Facility f,BlockPos p){var b=f.footprint();int extra=f.kind()==FacilityKind.PORT?10:0;return p.getX()>=b.minX()-extra&&p.getX()<=b.maxX()+extra&&p.getZ()>=b.minZ()-extra&&p.getZ()<=b.maxZ()+extra;}
+    private static boolean inside(InfrastructurePlan.Facility f,BlockPos p){var b=f.footprint();int extra=WaterwayPlan.ferryFacility(f)?10:0;return p.getX()>=b.minX()-extra&&p.getX()<=b.maxX()+extra&&p.getZ()>=b.minZ()-extra&&p.getZ()<=b.maxZ()+extra;}
+    private static boolean supportedWithoutCollision(BlockGetter world,Vec3 at){
+        var body=new AABB(at.x-.3,at.y+.001,at.z-.3,at.x+.3,at.y+1.8,at.z+.3);
+        var foot=new AABB(at.x-.3,at.y-.06,at.z-.3,at.x+.3,at.y+.001,at.z+.3);boolean supported=false;
+        for(int x=(int)Math.floor(body.minX);x<=Math.floor(body.maxX);x++)for(int z=(int)Math.floor(body.minZ);z<=Math.floor(body.maxZ);z++)for(int y=(int)Math.floor(at.y)-1;y<=Math.floor(body.maxY);y++){
+            var pos=new BlockPos(x,y,z);for(var shape:world.getBlockState(pos).getCollisionShape(world,pos).toAabbs()){
+                var block=shape.move(pos);if(block.intersects(body))return false;if(block.intersects(foot))supported=true;
+            }
+        }return supported;
+    }
     private static boolean canStand(BlockGetter world,BlockPos feet){
         var support=world.getBlockState(feet.below()).getCollisionShape(world,feet.below());if(support.toAabbs().stream().noneMatch(b->b.maxY>=.999&&b.minX<.8&&b.maxX>.2&&b.minZ<.8&&b.maxZ>.2))return false;
         var body=new AABB(feet.getX()+.2,feet.getY()+.001,feet.getZ()+.2,feet.getX()+.8,feet.getY()+1.8,feet.getZ()+.8);

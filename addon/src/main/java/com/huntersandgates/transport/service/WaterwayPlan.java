@@ -24,7 +24,8 @@ import org.mtr.core.tool.Utilities;
 
 /** Frozen native water-column proof. The survey never requests, loads or mutates a chunk. */
 public final class WaterwayPlan {
-    public static final String POLICY="native_water_corridor_v3_harbor_turns";
+    public static final String POLICY="native_water_corridor_v4_native_docks";
+    public static final int PLATFORM_HALF_LENGTH=8, PIER_HALF_WIDTH=2, PIER_LENGTH=6;
     public static final int MAX_COLUMNS=32768, MAX_LINKS=576, MAX_SPAN=8192, MAX_CANDIDATES=256;
     public record Probe(int x,int z,int waterY,boolean navigable){
         public Probe {if(Math.abs((long)x)>29_999_984||Math.abs((long)z)>29_999_984||waterY<63||waterY>128)throw new IllegalArgumentException("Invalid water proof coordinate");}
@@ -61,7 +62,7 @@ public final class WaterwayPlan {
         var b=f.footprint();Direction outward=f.facing().getOpposite();int x=(b.minX()+b.maxX()+1)/2,z=(b.minZ()+b.maxZ()+1)/2;
         switch(outward){case NORTH->z=b.minZ()-8;case SOUTH->z=b.maxZ()+9;case WEST->x=b.minX()-8;case EAST->x=b.maxX()+9;default->throw new IllegalArgumentException("Horizontal harbor required");}
         Direction tangent=outward.getAxis()==Direction.Axis.Z?Direction.EAST:Direction.SOUTH;
-        Position center=new Position(x,waterLevel(f),z),a=center.offset(-tangent.getStepX()*8L,0,-tangent.getStepZ()*8L),end=center.offset(tangent.getStepX()*8L,0,tangent.getStepZ()*8L);
+        Position center=new Position(x,waterLevel(f),z),a=center.offset(-tangent.getStepX()*(long)PLATFORM_HALF_LENGTH,0,-tangent.getStepZ()*(long)PLATFORM_HALF_LENGTH),end=center.offset(tangent.getStepX()*(long)PLATFORM_HALF_LENGTH,0,tangent.getStepZ()*(long)PLATFORM_HALF_LENGTH);
         return new Dock(f,a.offset(-tangent.getStepX()*20L,0,-tangent.getStepZ()*20L),a.offset(-tangent.getStepX()*4L,0,-tangent.getStepZ()*4L),a,end,MtrNativeAdapter.heading(a,end));
     }
     public static boolean ferryFacility(InfrastructurePlan.Facility f){return f.kind()==FacilityKind.PORT||f.kind()==FacilityKind.ISLAND_ESTATE;}

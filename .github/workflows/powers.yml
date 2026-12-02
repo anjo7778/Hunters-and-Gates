@@ -21,6 +21,7 @@ on:
       - 'tools/collect_addon_results.py'
       - 'tools/publish_power_release.py'
       - 'tools/packlib.py'
+      - 'tools/patch_automobility.py'
       - 'tests/**'
       - 'manifest.json'
       - 'pack.lock.json'

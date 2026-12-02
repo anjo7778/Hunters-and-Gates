@@ -27,15 +27,17 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 @EventBusSubscriber(modid=HuntersGates.ID)
 public final class ModernWorldServer {
     private static final Map<ServerLevel,Boolean> ACTIVE=new ConcurrentHashMap<>();
+    private static final Map<ServerLevel,Boolean> CANONICAL_FEATURES=new ConcurrentHashMap<>();
     private static final Map<ServerLevel,String> NOTICES=new ConcurrentHashMap<>();
     private ModernWorldServer(){}
     public static boolean available(){return LostCitiesIntegration.available()&&version("automobility","0.5.0.b")&&version("mtr","4.1.0-beta.2")&&ModList.get().isLoaded("hunter_society");}
     private static boolean version(String id,String expected){return ModList.get().getModContainerById(id).map(c->c.getModInfo().getVersion().toString().equals(expected)).orElse(false);}
     public static boolean enabled(ServerLevel level){return Boolean.TRUE.equals(ACTIVE.get(level));}
+    public static boolean usesCanonicalFeatures(ServerLevel level){return Boolean.TRUE.equals(CANONICAL_FEATURES.get(level));}
     public static String status(ServerLevel level){return enabled(level)?"Modern city infrastructure is active. Facilities and routes open as their physical sections generate.":NOTICES.getOrDefault(level,"This world preserves its existing city-generation policy.");}
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void loaded(LevelEvent.Load event){
         if(!(event.getLevel() instanceof ServerLevel level)||!level.dimension().equals(Level.OVERWORLD))return;
-        CountryServer.requireThread(level.getServer());ACTIVE.remove(level);NOTICES.remove(level);
+        CountryServer.requireThread(level.getServer());ACTIVE.remove(level);CANONICAL_FEATURES.remove(level);NOTICES.remove(level);
         var root=level.getServer().getWorldPath(LevelResource.ROOT);var owner=level.getServer().getSingleplayerProfile();
         if(Files.exists(root.resolve("data").resolve(ModernGenerationQuarantine.FAILURE_MARKER)))throw new IllegalStateException("A recorded modern construction failure is preserved. Automatic generation cannot resume or fall back to an older policy.");
         Optional<Boolean> request=owner==null?Optional.empty():NewWorldInfrastructureHandoff.consume(root,owner.getId());if(owner==null)NewWorldInfrastructureHandoff.cancel();
@@ -51,6 +53,7 @@ public final class ModernWorldServer {
         try{
             ModernGenerationQuarantine.initialize(level);
             ACTIVE.put(level,true);
+            CANONICAL_FEATURES.put(level,saved==null||saved.usesCanonicalFeatures());
             InfrastructureServer.initialize(level,fresh);
             RoadConstructionServer.initialize(level,fresh);
             com.huntersandgates.transport.service.RailInfrastructureServer.initialize(level,fresh);
@@ -73,8 +76,8 @@ public final class ModernWorldServer {
                 }catch(java.io.IOException cannotPreserve){throw new IllegalStateException("Modern activation could not be durably saved before construction",cannotPreserve);}
             }
             LogUtils.getLogger().info("Modern-world policy active: infrastructure {}, construction {}",facilities,construction);
-        }catch(RuntimeException|Error failure){ACTIVE.remove(level);InfrastructureServer.clear(level);RoadConstructionServer.clear(level);com.huntersandgates.transport.service.RailInfrastructureServer.clear(level);NOTICES.put(level,"Modern-world data is preserved and generation is stopped.");throw failure;}
+        }catch(RuntimeException|Error failure){ACTIVE.remove(level);CANONICAL_FEATURES.remove(level);InfrastructureServer.clear(level);RoadConstructionServer.clear(level);com.huntersandgates.transport.service.RailInfrastructureServer.clear(level);NOTICES.put(level,"Modern-world data is preserved and generation is stopped.");throw failure;}
     }
-    @SubscribeEvent public static void unloaded(LevelEvent.Unload event){if(event.getLevel() instanceof ServerLevel level){ACTIVE.remove(level);NOTICES.remove(level);}}
-    @SubscribeEvent public static void stopped(ServerStoppedEvent event){ACTIVE.keySet().removeIf(l->l.getServer()==event.getServer());NOTICES.keySet().removeIf(l->l.getServer()==event.getServer());}
+    @SubscribeEvent public static void unloaded(LevelEvent.Unload event){if(event.getLevel() instanceof ServerLevel level){ACTIVE.remove(level);CANONICAL_FEATURES.remove(level);NOTICES.remove(level);}}
+    @SubscribeEvent public static void stopped(ServerStoppedEvent event){ACTIVE.keySet().removeIf(l->l.getServer()==event.getServer());CANONICAL_FEATURES.keySet().removeIf(l->l.getServer()==event.getServer());NOTICES.keySet().removeIf(l->l.getServer()==event.getServer());}
 }

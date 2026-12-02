@@ -11,6 +11,7 @@ import com.huntersandgates.transport.service.TransportState.*;
 import com.huntersandgates.transport.vehicle.*;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import io.github.foundationgames.automobility.entity.AutomobileEntity;
+import io.github.foundationgames.automobility.entity.HitboxEntity;
 import java.lang.reflect.Field;
 import java.util.*;
 import net.minecraft.core.BlockPos;
@@ -41,7 +42,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class NativeTransportWorldEventGameTests {
     @GameTest(template = "empty", timeoutTicks = 2400, batch = "huntersgates_native_incident_private")
     public static void nativeCollisionCreatesOneIncidentAndAuthorizedNpcRecoveryPreservesCargoAndOtherClosures(GameTestHelper helper) throws Exception {
-        var f = new NativeTransportRecoveryGameTests.Fixture(helper); var life = f.society.state; var level = f.level;
+        var f = new NativeTransportRecoveryGameTests.Fixture(helper); prepareCollisionScene(f); var life = f.society.state; var level = f.level;
         life.registerFacility("incident/households", "APARTMENT", f.garage.countryId(), f.garage.cityId(), "Native incident fixture residents");
         var citizen = life.civilians().stream().filter(c -> c.job() != Job.STUDENT).findFirst().orElseThrow();
         Actor account = new Actor(ActorKind.CIVILIAN, citizen.id());
@@ -65,6 +66,7 @@ public final class NativeTransportWorldEventGameTests {
                 if (accepted[0] < 0) {
                     AutomobilityAdapter.halt(f.original);
                     if (Math.abs(f.original.getHSpeed()) > .02 || f.original.getDeltaMovement().horizontalDistanceSqr() > .0004) return;
+                    helper.assertTrue(f.original.getPassengers().isEmpty(), "The native NPC collision scene has no unrelated unbooked occupant: " + f.original.getPassengers());
                     String cell = RoadVehicleRoute.cell(f.garage.entrance().getX(), f.garage.entrance().getZ());
                     String own = "incident/" + incidentId[0] + "/" + cell, another = "incident/" + UUID.randomUUID() + "/" + cell;
                     state.closeRoad(own, true);
@@ -111,7 +113,7 @@ public final class NativeTransportWorldEventGameTests {
 
     @GameTest(template = "empty", timeoutTicks = 2400, batch = "huntersgates_native_incident_public")
     public static void realPublicBusCrashRequiresPaidAttendedRecoveryAndRefundsPassengersBesideOriginalVehicle(GameTestHelper helper) throws Exception {
-        var f = new NativeTransportRecoveryGameTests.Fixture(helper); var level = f.level; var life = f.society.state;
+        var f = new NativeTransportRecoveryGameTests.Fixture(helper); prepareCollisionScene(f); var level = f.level; var life = f.society.state;
         var plan = InfrastructureServer.planFor(level).orElseThrow();
         var police = plan.facilities().stream().filter(p -> p.kind() == FacilityKind.POLICE && p.countryId() == f.garage.countryId() && p.cityId() == f.garage.cityId()).findFirst().orElseThrow();
         var workshop = plan.facilities().stream().filter(p -> p.kind() == FacilityKind.WORKSHOP && p.countryId() == f.garage.countryId() && p.cityId() == f.garage.cityId()).findFirst().orElseThrow();
@@ -123,15 +125,20 @@ public final class NativeTransportWorldEventGameTests {
         helper.assertTrue(life.employ(responder.id(), police.id()), "The public response uses a real employed police identity");
         int[] ticks = {0}, stage = {0}, published = {-1}; boolean[] done = {false}; UUID[] incidentId = {null}, first = {null}, second = {null}, waitingTicket = {null};
         Vec3 waitingAnchor = Vec3.atBottomCenterOf(f.garage.entrance()).add(0, 0, -4);
-        TestHunters[] waitingObserver = {null}; Villager[] waitingView = {null};
+        TestHunters[] waitingObserver = {null}; Villager[] waitingView = {null}, responderView = {null};
         long[] funds = {0}, workshopCash = {0}, conserved = {0}, paid = {0};
         helper.onEachTick(() -> {
             if (done[0]) return;
             try {
-                if (++ticks[0] > 2300) helper.fail("Attended public crash fixture did not finish: stage=" + stage[0]);
                 var state = TransportService.state(level.getServer()); long clock = TransportService.clock(level.getServer());
+                if (++ticks[0] > 2300) helper.fail("Attended public crash fixture did not finish: stage=" + stage[0]
+                        + ", responder=" + level.getEntity(responder.id()) + ", routine=" + responder.routine() + ", personTrip=" + responder.trip()
+                        + ", public=" + life.publicBalance(f.garage.countryId()) + ", vehicle=" + state.vehicle(f.vehicle).status()
+                        + ", quote=" + (incidentId[0] == null ? "no incident" : VehicleRecoveryService.quoteIncidentRecovery(level,
+                                state.vehicle(f.vehicle).owner(), f.vehicle, f.garage.id(), incidentId[0]).message()));
                 if (published[0] < 0) {
                     if (!f.entityChunksReady()) return;
+                    level.addNewPlayer(f.owner.player); level.addNewPlayer(f.intruder.player);
                     f.publish(helper, "huntersgates:city_bus", new Actor(ActorKind.PUBLIC, new UUID(0, 1))); published[0] = ticks[0]; return;
                 }
                 if (stage[0] == 0 && ticks[0] >= published[0] + 12) {
@@ -196,6 +203,7 @@ public final class NativeTransportWorldEventGameTests {
                     actual.setUUID(responder.id()); actual.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG, true);
                     actual.setPos(f.original.position().add(0, 0, 8)); actual.setNoAi(true); actual.setNoGravity(true);
                     helper.assertTrue(level.addFreshEntity(actual) && level.getEntity(responder.id()) == actual, "The existing assigned police identity actually attends beside the bus");
+                    responderView[0] = actual;
                     funds[0] = life.publicBalance(incident.country()); workshopCash[0] = life.business(workshop.id()).cash();
                     String cell = RoadVehicleRoute.cell(f.garage.entrance().getX(), f.garage.entrance().getZ());
                     String own = "incident/" + incidentId[0] + "/" + cell, unrelated = "incident/" + UUID.randomUUID() + "/" + cell;
@@ -218,6 +226,9 @@ public final class NativeTransportWorldEventGameTests {
                     conserved[0] = life.totalGold(); stage[0] = 2; return;
                 }
                 if (stage[0] == 2 && level.getGameTime() % 20 == 0) {
+                    helper.assertTrue(level.getEntity(responder.id()) == responderView[0] && responderView[0].isAlive(),
+                            "The same visible scene responder survives ordinary civic processing independently of the remote station chunk: stationLoaded="
+                                    + level.hasChunkAt(police.entrance()));
                     CityDisasterService.advance(level, life, life.incident(incidentId[0]));
                     if (state.vehicle(f.vehicle).status() == VehicleStatus.PARKED) return;
                     helper.assertTrue(state.vehicle(f.vehicle).status() == VehicleStatus.RECOVERING && !life.incident(incidentId[0]).nativeResolved(),
@@ -250,6 +261,7 @@ public final class NativeTransportWorldEventGameTests {
     public static void crashedNativeFreightRetainsExactParcelUntilTimedRecoveryAndReturnsOnlyAtTheActualGarage(GameTestHelper helper) throws Exception {
         var f = new NativeTransportRecoveryGameTests.Fixture(helper);
         try {
+            prepareCollisionScene(f);
             var level = f.level; var life = f.society.state; var plan = InfrastructureServer.planFor(level).orElseThrow();
             var garage = plan.facilities().stream().filter(p -> p.kind() == FacilityKind.GARAGE && p.countryId() == f.garage.countryId()
                     && p.cityId() == f.garage.cityId()).findFirst().orElseThrow();
@@ -275,6 +287,7 @@ public final class NativeTransportWorldEventGameTests {
                             + freightRecoveryState(f, tripId[0], incidentId[0], parcelId[0]));
                     if (published[0] < 0) {
                         if (!f.entityChunksReady()) return;
+                        level.addNewPlayer(f.owner.player); level.addNewPlayer(f.intruder.player);
                         f.publish(helper, "huntersgates:freight_truck", new Actor(ActorKind.PUBLIC, new UUID(0, 2)));
                         published[0] = ticks[0]; return;
                     }
@@ -361,6 +374,35 @@ public final class NativeTransportWorldEventGameTests {
         } catch (Exception | Error failure) { f.close(); rethrow(failure); }
     }
 
+    private static void prepareCollisionScene(NativeTransportRecoveryGameTests.Fixture f) throws Exception {
+        try {
+            var roads = RoadConstructionServer.planFor(f.level).orElseThrow();
+            var active = f.roads.get(f.level); var accessor = active.getClass().getDeclaredMethod("data"); accessor.setAccessible(true);
+            var receipt = (RoadConstructionSavedData) accessor.invoke(active);
+            var center = new ChunkPos(BlockPos.containing(f.pickup));
+            // Native collision impulses may cross the route's narrow set of
+            // chunks. A real, bounded scene apron keeps physics running until
+            // the original body stops; no velocity or incident state is faked.
+            for (int cx = center.x - 2; cx <= center.x + 2; cx++) for (int cz = center.z - 2; cz <= center.z + 2; cz++) {
+                long key = ChunkPos.asLong(cx, cz); if (!f.chunks.add(key)) continue;
+                var position = new ChunkPos(key); f.level.setChunkForced(cx, cz, true); f.level.getChunk(cx, cz);
+                var chunk = RoadFurnitureGameTests.chunk(f.level, position);
+                for (int x = position.getMinBlockX(); x <= position.getMaxBlockX(); x++) for (int z = position.getMinBlockZ(); z <= position.getMaxBlockZ(); z++)
+                    for (int y = 64; y < 70; y++) chunk.setBlockState(new BlockPos(x, y, z), Blocks.STONE.defaultBlockState(), false);
+                RoadConstruction.build(chunk, roads);
+                for (int x = position.getMinBlockX(); x <= position.getMaxBlockX(); x++) for (int z = position.getMinBlockZ(); z <= position.getMaxBlockZ(); z++) {
+                    var surface = roads.surface(x, z); if (surface.isEmpty()) continue;
+                    for (int y = 64; y <= Math.ceil(surface.get().surfaceY()) + 12; y++) {
+                        var at = new BlockPos(x, y, z); f.level.setBlock(at, chunk.getBlockState(at), 2);
+                        var source = chunk.getBlockEntity(at); var live = f.level.getBlockEntity(at);
+                        if (source != null && live != null) live.loadWithComponents(source.saveWithFullMetadata(f.level.registryAccess()), f.level.registryAccess());
+                    }
+                }
+                if (roads.reservesChunk(cx, cz)) { receipt.markComplete(cx, cz, roads); f.level.getChunk(cx, cz).setData(RoadConstructionServer.CHUNK_PROOF, roads.fingerprint()); }
+            }
+        } catch (Exception | Error failure) { f.close(); throw failure; }
+    }
+
     private static String freightRecoveryState(NativeTransportRecoveryGameTests.Fixture f, UUID tripId, UUID incidentId, UUID parcelId) {
         var transport = TransportService.state(f.level.getServer()); var vehicle = transport.vehicle(f.vehicle);
         var trip = tripId == null ? null : transport.trip(tripId); var route = trip == null ? null : transport.route(trip.currentRoute());
@@ -369,17 +411,21 @@ public final class NativeTransportWorldEventGameTests {
         String savedGeneration;
         try { savedGeneration = vehicle == null ? "none" : Long.toString(TagParser.parseTag(vehicle.nativeData()).getCompound("NeoForgeData").getLong("huntersgates_generation")); }
         catch (Exception invalid) { savedGeneration = "invalid:" + invalid.getClass().getSimpleName(); }
-        return "vehicle=" + (vehicle == null ? null : vehicle.status() + "/" + vehicle.trip())
-                + ", trip=" + (trip == null ? null : trip.status() + "/" + trip.materialized() + "/" + trip.purpose() + "/" + trip.vehicle())
-                + ", route=" + (route == null ? null : route.mode() + "/" + route.id())
-                + ", original=" + f.visibility() + ", speed=" + (f.original == null ? null : f.original.getHSpeed())
+        return "vehicle=" + (vehicle == null ? null : vehicle.status() + "/sameTrip=" + Objects.equals(vehicle.trip(), tripId))
+                + ", trip=" + (trip == null ? null : trip.status() + "/" + trip.materialized() + "/" + trip.purpose() + "/sameVehicle=" + f.vehicle.equals(trip.vehicle()))
+                + ", route=" + (route == null ? null : route.mode())
+                + ", original=" + (f.original != null && f.level.getEntity(f.entity) == f.original) + ", speed=" + (f.original == null ? null : f.original.getHSpeed())
                 + ", movement=" + (f.original == null ? null : f.original.getDeltaMovement())
+                + ", engineTicks=" + (f.original == null ? 0 : f.original.tickCount)
+                + ", position=" + (f.original == null ? null : f.original.position())
                 + ", nativePassengers=" + (f.original == null ? null : f.original.getPassengers().size())
                 + ", ticketCount=" + transport.passengers(f.vehicle).size()
                 + ", savedGeneration=" + savedGeneration + ", nativeBytes=" + (vehicle == null ? 0 : vehicle.nativeData().length())
                 + ", lastCycle=" + (trip == null ? null : trip.lastCycle()) + ", now=" + TransportService.clock(f.level.getServer())
-                + ", nativeTags=" + (f.original == null ? null : f.original.getPersistentData())
-                + ", incident=" + (incident == null ? null : incident.source() + "/" + incident.status() + "/" + incident.nativeResolved())
+                + ", nativeGeneration=" + (f.original == null ? 0 : f.original.getPersistentData().getLong("huntersgates_generation"))
+                + ", incidentTag=" + (f.original != null && incidentId != null && f.original.getPersistentData().hasUUID(CityDisasterService.ACCIDENT)
+                        && incidentId.equals(f.original.getPersistentData().getUUID(CityDisasterService.ACCIDENT)))
+                + ", incident=" + (incident == null ? null : incident.status() + "/" + incident.nativeResolved() + "/source=" + incident.source().equals("native-vehicle:" + f.vehicle))
                 + ", parcel=" + (parcel == null ? null : parcel.status() + "/" + parcel.recovery())
                 + ", authenticatedCargo=" + CityFreightService.carriesParcel(f.level.getServer(), trip);
     }
@@ -423,15 +469,15 @@ public final class NativeTransportWorldEventGameTests {
             other.tick();
             body.verifyHitboxesFor(body.getFrame()); other.verifyHitboxesFor(other.getFrame());
             body.hitboxes.forEach(Entity::tick); other.hitboxes.forEach(Entity::tick);
-            alignContact(body, other);
-            var ownContact = body.hitboxes.getFirst(); var otherContact = other.hitboxes.getFirst();
+            var contact = alignContact(body, other);
+            var ownContact = contact.getFirst(); var otherContact = contact.getLast();
             helper.assertTrue(ownContact.automobile() == body && otherContact.automobile() == other
                             && ownContact.getBoundingBox().intersects(otherContact.getBoundingBox()),
                     "The actual native hitboxes resolve their distinct owners and physically overlap: own=" + ownContact.getBoundingBox()
                             + " other=" + otherContact.getBoundingBox() + " owners=" + ownContact.automobile() + "/" + otherContact.automobile());
             // Both are parked before contact: body collision detection alone is
             // deliberately insufficient to turn ordinary traffic into disasters.
-            setMeasured(body, body.position()); body.receiveVehicleCollisions();
+            setMeasured(body, body.position()); setMeasured(other, other.position()); body.receiveVehicleCollisions();
             helper.assertTrue(collisionCounter(body) == 12, "The parked control has real native foreign-hitbox contact; counter=" + collisionCounter(body)
                     + " ownBoxes=" + body.hitboxes.size() + " otherBoxes=" + other.hitboxes.size());
             helper.assertTrue(!body.getPersistentData().hasUUID(CityDisasterService.ACCIDENT), "Stationary/low-speed native contact creates no accident");
@@ -440,6 +486,7 @@ public final class NativeTransportWorldEventGameTests {
             setMeasured(body, body.position()); body.move(MoverType.SELF, new Vec3(.6, 0, 0));
             body.hitboxes.forEach(Entity::tick); other.moveTo(body.getX() + .4, body.getY(), body.getZ(), 0, 0); other.hitboxes.forEach(Entity::tick);
             alignContact(body, other);
+            setMeasured(other, other.position()); // The struck vehicle is parked; fixture placement is not physical velocity.
             double measured = body.getMeasuredMovement().horizontalDistance(); int before = collisionCounter(body);
             body.receiveVehicleCollisions();
             double nearest = InfrastructureServer.planFor(f.level).orElseThrow().facilities().stream()
@@ -455,12 +502,17 @@ public final class NativeTransportWorldEventGameTests {
     private static void setMeasured(AutomobileEntity body, Vec3 value) {
         try { set(body, "lastMeasuredPos", value); } catch (ReflectiveOperationException failure) { throw new AssertionError(failure); }
     }
-    private static void alignContact(AutomobileEntity body, AutomobileEntity other) {
+    private static List<HitboxEntity> alignContact(AutomobileEntity body, AutomobileEntity other) {
         // Native suspension/displacement makes the visible frame and its boxes
         // differ from the raw entity origin. Place the second real vehicle by
         // its actual contact geometry, never by rewriting a box/counter/event.
-        Vec3 delta = body.hitboxes.getFirst().getBoundingBox().getCenter().subtract(other.hitboxes.getFirst().getBoundingBox().getCenter());
-        other.setPos(other.position().add(delta.x, 0, delta.z)); other.hitboxes.forEach(Entity::tick);
+        // A shallow corner impact is normal contact; overlaying whole hitboxes
+        // would inject an artificial penetration impulse proportional to depth².
+        var own = body.hitboxes.stream().max(Comparator.comparingDouble(box -> box.getBoundingBox().maxZ)).orElseThrow();
+        var foreign = other.hitboxes.stream().min(Comparator.comparingDouble(box -> box.getBoundingBox().minZ)).orElseThrow();
+        var a = own.getBoundingBox(); var b = foreign.getBoundingBox();
+        other.setPos(other.position().add(a.maxX - .1 - b.minX, 0, a.maxZ - .1 - b.minZ));
+        other.hitboxes.forEach(Entity::tick); return List.of(own, foreign);
     }
     private static int collisionCounter(AutomobileEntity body) {
         try { Field field = AutomobileEntity.class.getDeclaredField("hadVehicleCollision"); field.setAccessible(true); return field.getInt(body); }

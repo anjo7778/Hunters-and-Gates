@@ -114,6 +114,14 @@ public final class InfrastructureConstructionGameTests {
         var original=ModernWorldSavedData.create(true,a,b,c,d,e).save(new CompoundTag(),registries);
         var restored=ModernWorldSavedData.load(original,registries);
         helper.assertTrue(restored.healthy()&&restored.matches(a,b,c,d,e)&&!restored.matches(a,b,c,d,a)&&original.equals(restored.save(new CompoundTag(),registries)),"Activation failed to bind exact native rail geometry");
+        helper.assertTrue(original.getInt("schema")==2&&restored.usesCanonicalFeatures(),"Only a fresh modern activation selects bounded canonical FEATURES ordering");
+        var legacyTag=original.copy();legacyTag.putInt("schema",1);legacyTag.putString("policy","modern_world_v1");
+        var legacy=ModernWorldSavedData.load(legacyTag,registries);
+        helper.assertTrue(legacy.healthy()&&legacy.enabled()&&!legacy.usesCanonicalFeatures()&&legacyTag.equals(legacy.save(new CompoundTag(),registries)),
+                "An existing modern world retains its original generation policy without retrofit");
+        var mismatched=legacyTag.copy();mismatched.putString("policy",ModernWorldSavedData.POLICY);
+        var unknownPolicy=ModernWorldSavedData.load(mismatched,registries);
+        helper.assertTrue(!unknownPolicy.healthy()&&mismatched.equals(unknownPolicy.save(new CompoundTag(),registries)),"A mismatched schema/policy must be preserved and paused");
         for(String key:List.of("schema","rail","future")){var bad=original.copy();if(key.equals("schema"))bad.putInt(key,99);else if(key.equals("rail"))bad.remove(key);else bad.putString(key,"unreviewed");var saved=ModernWorldSavedData.load(bad,registries);helper.assertTrue(!saved.healthy()&&bad.equals(saved.save(new CompoundTag(),registries)),"Unknown activation was lost or activated");}
         var f=facility(FacilityKind.PENTHOUSE,Direction.SOUTH,71);var planned=plan(f);var checkpoint=InfrastructureSavedData.create(planned);checkpoint.markComplete(0,0);
         var nbt=checkpoint.save(new CompoundTag(),registries);var loaded=InfrastructureSavedData.load(nbt,registries);

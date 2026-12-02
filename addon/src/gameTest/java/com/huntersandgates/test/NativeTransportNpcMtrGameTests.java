@@ -36,20 +36,27 @@ import org.mtr.core.data.VehicleRidingEntity;
 public final class NativeTransportNpcMtrGameTests {
     private NativeTransportNpcMtrGameTests() {}
 
-    @GameTest(template="empty",batch="huntersgates_native_npc_mtr",timeoutTicks=4000)
+    @GameTest(template="empty",batch="huntersgates_native_npc_mtr",timeoutTicks=12000)
     public static void civilianWalksBoardsActualTrainRejoinsSavedNativeRideAndLeavesAtItsRealPlatform(GameTestHelper helper)throws Exception{
         var fixture=new Fixture(helper);int[] ticks={0},phase={0},reopenedAt={0};UUID[] ticket={null};
         long[] balance={0},paid={0},nativeId={0};Vec3[] firstPose={null};Villager[] view={null};boolean[] finished={false};
+        List<String> nativeSnapshots=new ArrayList<>();Set<Long> departedSidings=new HashSet<>();boolean[] returnedToDepot={false};
         helper.onEachTick(()->{
             if(finished[0])return;
             try{
                 ticks[0]++;
                 var level=fixture.level;var server=level.getServer();var state=TransportService.state(server);
                 var simulator=MtrNativeAdapter.simulator(level).orElseThrow();
+                var fleet=MtrJourneyServer.fleet(simulator,fixture.rail);
+                helper.assertTrue(fleet.values().stream().filter(Vehicle::getIsOnRoute).count()<=1,
+                        "Two native depots sharing a physical single-track component never launch opposing trains together");
+                fleet.values().stream().filter(Vehicle::getIsOnRoute).forEach(v->departedSidings.add(v.vehicleExtraData.getSidingId()));
                 if(phase[0]==0){
                     if(!RailInfrastructureServer.nativeReady(level)||!CityLifeService.mayPublishView(level,fixture.civilian,fixture.start)){
                         if(ticks[0]>1200)helper.fail("Actual native depot/platform not ready: "+RailInfrastructureServer.status(level));return;
                     }
+                    helper.assertTrue(fleet.size()==2,"Both ordinary native depots supply their own finite train, including the waiting train");
+                    com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_NPC_MTR_TIMETABLE ready_tick={} {}",ticks[0],fixture.nativeTimetables());
                     var person=CityLifeService.state(server).civilian(fixture.civilian);
                     CityLifeService.state(server).density(4);
                     balance[0]=person.gold();view[0]=EntityType.VILLAGER.create(level);
@@ -109,7 +116,7 @@ public final class NativeTransportNpcMtrGameTests {
                                     "The saved ticket restores its exact native rider without another departure, fare, or biography");
                             phase[0]=4;
                         }
-                        if(trip.status()==TransportState.Status.ARRIVED){
+                        if(trip.status()==TransportState.Status.ARRIVED&&phase[0]==4){
                             helper.assertTrue(phase[0]==4&&view[0].position().distanceToSqr(firstPose[0])>128*128,
                                     "Arrival follows the train's real native journey and the restored ride");
                             helper.assertTrue(!simulator.isRiding(fixture.civilian,nativeId[0])
@@ -120,12 +127,42 @@ public final class NativeTransportNpcMtrGameTests {
                             helper.assertTrue(level.getEntitiesOfClass(Villager.class,view[0].getBoundingBox().inflate(32)).stream().filter(v->v.getUUID().equals(fixture.civilian)).count()==1
                                             &&CityLifeService.state(server).civilian(fixture.civilian).gold()==balance[0]-paid[0],
                                     "Native checkpoint and disembarking leave exactly one person and one fare");
-                            finished[0]=true;fixture.close();helper.succeed();return;
+                            phase[0]=5;
+                        }
+                        if(phase[0]==5){
+                            helper.assertTrue(nativeVehicle!=null,"The original native train remains present after passenger arrival");
+                            if(!nativeVehicle.getIsOnRoute()){
+                                var nativeSiding=simulator.sidingIdMap.get(nativeVehicle.vehicleExtraData.getSidingId());
+                                var home=fixture.rail.stops().stream().filter(s->s.depot()&&nativeSiding.containsPos(s.inside())&&nativeSiding.containsPos(s.entrance())).findFirst().orElseThrow();
+                                var head=nativeVehicle.getHeadPositionAndTiltAngle().position();
+                                helper.assertTrue(head.x()>=Math.min(home.inside().getX(),home.entrance().getX())-2
+                                                &&head.x()<=Math.max(home.inside().getX(),home.entrance().getX())+2
+                                                &&Math.abs(head.z()-home.inside().getZ())<2,
+                                        "The same native train physically returns to its original siding after the real outbound and return journey");
+                                if(!returnedToDepot[0])com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_NPC_MTR_TIMETABLE returned_tick={} {}",ticks[0],fixture.nativeTimetables());
+                                returnedToDepot[0]=true;
+                            }
+                            if(returnedToDepot[0]&&departedSidings.size()==2){
+                                helper.assertTrue(state.trip(ticket[0]).status()==TransportState.Status.ARRIVED
+                                                &&CityLifeService.state(server).civilian(fixture.civilian).gold()==balance[0]-paid[0],
+                                        "The other depot receives a real timetable departure after the first returns, with no repeated civilian fare or arrival");
+                                com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_NPC_MTR_ROUNDTRIP_PASSED tick={} departed_depots={} {}",ticks[0],departedSidings.size(),fixture.nativeTimetables());
+                                finished[0]=true;fixture.close();helper.succeed();return;
+                            }
                         }
                     }
                 }
-                if(ticks[0]>3900)helper.fail("Actual civilian MTR journey timed out: phase="+phase[0]+", native="+RailInfrastructureServer.status(level)
-                        +", trip="+(ticket[0]==null?"none":state.trip(ticket[0]))+", body="+(view[0]==null?"none":view[0].position()));
+                if(ticks[0]%1000==0)nativeSnapshots.add("tick="+ticks[0]+" "+fixture.nativeStatus(ticket[0]));
+                // Finite native timetables space departures by each siding's
+                // complete circuit. The second depot may have just missed its
+                // slot while the first was still returning, so two real circuits
+                // require a separate bound from the passenger's one-way ride.
+                if(ticks[0]>11900){
+                    com.mojang.logging.LogUtils.getLogger().error("HG_NATIVE_NPC_MTR_DIAGNOSTICS phase={} trip={} current={} history={}",
+                            phase[0],ticket[0]==null?"none":state.trip(ticket[0]),fixture.nativeStatus(ticket[0])+" timetables="+fixture.nativeTimetables(),nativeSnapshots);
+                    helper.fail("Actual civilian MTR journey timed out: phase="+phase[0]+", returned="+returnedToDepot[0]
+                            +", departed_depots="+departedSidings.size()+"; see HG_NATIVE_NPC_MTR_DIAGNOSTICS for native fleet history");
+                }
             }catch(Exception|Error failure){finished[0]=true;fixture.close();if(failure instanceof RuntimeException r)throw r;if(failure instanceof Error e)throw e;throw new AssertionError(failure);}
         });
     }
@@ -138,21 +175,24 @@ public final class NativeTransportNpcMtrGameTests {
             society=new NativeSocietyCityLifeGameTests.Fixture(helper,false);level=society.level;observer=TestHunters.unawakened(helper);
             int x=1_214_016,z=1_214_016;
             var depot=facility(FacilityKind.RAIL_DEPOT,89,x,z);var a=facility(FacilityKind.RAIL_STATION,88,x+128,z);var b=facility(FacilityKind.RAIL_STATION,89,x+384,z);
+            var otherDepot=facility(FacilityKind.RAIL_DEPOT,90,x+544,z);
             var home=facility(FacilityKind.HOUSE,1,x+80,z+64);
             var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);
-            var infrastructure=(InfrastructurePlan)constructor.newInstance(37L,"a".repeat(64),"b".repeat(64),List.of(depot,a,b,home),List.of(),List.of());
-            var stopDepot=stop(depot,true);origin=stop(a,false);destination=stop(b,false);
+            var infrastructure=(InfrastructurePlan)constructor.newInstance(37L,"a".repeat(64),"b".repeat(64),List.of(depot,a,b,otherDepot,home),List.of(),List.of());
+            var stopDepot=stop(depot,true);var stopOtherDepot=stop(otherDepot,true);origin=stop(a,false);destination=stop(b,false);
             var link=new RailInfrastructurePlan.Link("mtr/native_npc_passengers",origin.id(),destination.id(),256,List.of());
             var depotLink=new RailInfrastructurePlan.Link("mtr/native_npc_depot",stopDepot.id(),origin.id(),128,List.of());
+            var otherDepotLink=new RailInfrastructurePlan.Link("mtr/native_npc_other_depot",destination.id(),stopOtherDepot.id(),160,List.of());
             var tracks=new TreeMap<String,RailInfrastructurePlan.Track>();
             var put=RailInfrastructurePlan.class.getDeclaredMethod("put",Map.class,Rail.class);put.setAccessible(true);
-            for(Rail track:List.of(stopDepot.track(),origin.track(),destination.track(),
+            for(Rail track:List.of(stopDepot.track(),origin.track(),destination.track(),stopOtherDepot.track(),
                     MtrNativeAdapter.straight(stopDepot.inside(),origin.entrance(),TransportMode.TRAIN,false,false),
-                    MtrNativeAdapter.straight(origin.inside(),destination.entrance(),TransportMode.TRAIN,false,false)))put.invoke(null,tracks,track);
+                    MtrNativeAdapter.straight(origin.inside(),destination.entrance(),TransportMode.TRAIN,false,false),
+                    MtrNativeAdapter.straight(destination.inside(),stopOtherDepot.entrance(),TransportMode.TRAIN,false,false)))put.invoke(null,tracks,track);
             var rc=RailInfrastructurePlan.class.getDeclaredConstructor(String.class,List.class,List.class,List.class,Map.class);rc.setAccessible(true);
-            rail=(RailInfrastructurePlan)rc.newInstance("c".repeat(64),List.of(stopDepot,origin,destination),List.of(depotLink,link),List.of(),tracks);
+            rail=(RailInfrastructurePlan)rc.newInstance("c".repeat(64),List.of(stopDepot,origin,destination,stopOtherDepot),List.of(depotLink,link,otherDepotLink),List.of(),tracks);
             var saved=InfrastructureSavedData.create(infrastructure);
-            for(int cx=(x-16)>>4;cx<=(x+448)>>4;cx++)for(int cz=(z-16)>>4;cz<=(z+96)>>4;cz++){
+            for(int cx=(x-16)>>4;cx<=(x+640)>>4;cx++)for(int cz=(z-16)>>4;cz<=(z+96)>>4;cz++){
                 if(!rail.reservesChunk(cx,cz)&&!infrastructure.reservesChunk(cx,cz))continue;
                 level.setChunkForced(cx,cz,true);chunks.add(ChunkPos.asLong(cx,cz));var proto=RoadFurnitureGameTests.chunk(level,new ChunkPos(cx,cz));
                 for(int xx=cx*16;xx<cx*16+16;xx++)for(int zz=cz*16;zz<cz*16+16;zz++)for(int y=64;y<70;y++)proto.setBlockState(new BlockPos(xx,y,zz),Blocks.STONE.defaultBlockState(),false);
@@ -194,6 +234,41 @@ public final class NativeTransportNpcMtrGameTests {
         void travel(CityLifeState.Civilian person)throws Exception{
             var method=CityLifeService.class.getDeclaredMethod("travel",net.minecraft.server.MinecraftServer.class,CityLifeState.class,CityLifeState.Civilian.class,String.class);method.setAccessible(true);
             method.invoke(null,level.getServer(),CityLifeService.state(level.getServer()),person,destination.id());
+        }
+        String nativeTimetables()throws ReflectiveOperationException{
+            var simulator=MtrNativeAdapter.simulator(level).orElseThrow();long now=simulator.getCurrentMillis();List<String> values=new ArrayList<>();
+            var times=org.mtr.core.data.Siding.class.getDeclaredField("departures");times.setAccessible(true);
+            var duration=org.mtr.core.data.Siding.class.getDeclaredMethod("getJourneyTime");duration.setAccessible(true);
+            var interval=org.mtr.core.data.Siding.class.getDeclaredMethod("getRepeatInterval",long.class);interval.setAccessible(true);
+            for(var vehicle:MtrJourneyServer.fleet(simulator,rail).values()){
+                var siding=simulator.sidingIdMap.get(vehicle.vehicleExtraData.getSidingId());
+                var departures=(org.mtr.libraries.it.unimi.dsi.fastutil.longs.LongList)times.get(siding);
+                long repeat=(Long)interval.invoke(siding,0L),next=Long.MAX_VALUE;
+                long offset=departures.isEmpty()||repeat==0?0:(now-departures.getLong(0))/repeat*repeat;
+                for(long departure:departures){long candidate=departure+offset;if(candidate<now&&repeat>0)candidate+=repeat;if(candidate>=now)next=Math.min(next,candidate);}
+                values.add("siding="+siding.getId()+"/vehicle="+vehicle.getId()+"/on_route="+vehicle.getIsOnRoute()
+                        +"/journey_ms="+duration.invoke(siding)+"/next_slot_ms="+(next==Long.MAX_VALUE?"none":next-now)+"/slots="+departures.size());
+            }
+            return "native_clock="+now+" "+values;
+        }
+        String nativeStatus(UUID ticket){
+            var simulator=MtrNativeAdapter.simulator(level).orElseThrow();var state=TransportService.state(level.getServer());
+            var trip=ticket==null?null:state.trip(ticket);var route=trip==null?null:state.route(trip.currentRoute());
+            var body=level.getEntity(civilian);var person=CityLifeService.state(level.getServer()).civilian(civilian);
+            long from=simulator.platforms.stream().filter(p->p.containsPos(origin.inside())&&p.containsPos(origin.entrance())).mapToLong(p->p.getId()).findFirst().orElse(0);
+            long to=simulator.platforms.stream().filter(p->p.containsPos(destination.inside())&&p.containsPos(destination.entrance())).mapToLong(p->p.getId()).findFirst().orElse(0);
+            long wanted=MtrNativeAdapter.stableId("route/mtr/native_npc_passengers");
+            return "clock="+simulator.getCurrentMillis()+", game_tick="+level.getGameTime()+", ready="+RailInfrastructureServer.nativeReady(level)
+                    +", route_available="+state.available(route)+", density="+CityLifeService.state(level.getServer()).density()
+                    +", person="+(person==null?"absent":person.health()+"/"+person.trip())
+                    +", live_body="+(body==null?"absent":body.position()+"/alive="+body.isAlive()+"/ticking="+level.isPositionEntityTicking(body.blockPosition())
+                        +"/boarding_distance="+body.distanceToSqr(Vec3.atBottomCenterOf(origin.boarding()))+"/tags="+body.getPersistentData())
+                    +", expected="+from+"->"+to+"/route="+wanted+", fleet="+MtrJourneyServer.fleet(simulator,rail).values().stream().limit(4).map(vehicle->{
+                        var head=vehicle.getHeadPositionAndTiltAngle();var data=vehicle.vehicleExtraData;
+                        return vehicle.getId()+"/on_route="+vehicle.getIsOnRoute()+"/head="+(head==null?"absent":head.position())
+                                +"/platform="+data.getThisPlatformId()+"->"+data.getNextPlatformId()+"/route="+data.getThisRouteId()+"->"+data.getNextRouteId()
+                                +"/doors="+data.getDoorMultiplier();
+                    }).toList();
         }
         @Override public void close(){
             if(closed)return;closed=true;Entity body=level.getEntity(civilian);if(body!=null)body.discard();observer.close();

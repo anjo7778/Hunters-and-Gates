@@ -334,7 +334,10 @@ def mod_bytes(mod, cache, fetch=download):
         # The source and transformed output have separate content-addressed
         # cache entries. Neither a changed source nor a changed transformation
         # can enter the instance merely because the other hash matches.
-        import patch_automobility
+        try:
+            import patch_automobility
+        except ImportError as e:
+            raise PackError('This installer is missing its reviewed runtime transformation helper. Update the installer before synchronizing.') from e
         source = mod_bytes(mod['sourceArtifact'], cache, fetch)
         try:
             data = patch_automobility.patch(source)

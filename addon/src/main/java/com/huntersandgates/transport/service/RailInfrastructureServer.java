@@ -36,9 +36,9 @@ public final class RailInfrastructureServer {
     public static final Supplier<AttachmentType<String>> CHUNK_PROOF=ATTACHMENTS.register("rail_construction_proof",()->AttachmentType.builder(()->"").serialize(Codec.STRING).build());
     private static final Map<ServerLevel,Active> ACTIVE=new ConcurrentHashMap<>();
     private static final class Active {
-        final RailInfrastructurePlan plan; final List<RailInfrastructurePlan.Track> tracks; final Checkpoint checkpoint;
+        final RailInfrastructurePlan plan; final List<RailInfrastructurePlan.Track> tracks; final Checkpoint checkpoint; final NativeTrainDispatch trainDispatch;
         int cursor; boolean pending, configured, deployed, ready; String failure=""; long sentAt;
-        Active(RailInfrastructurePlan plan,Checkpoint checkpoint){this.plan=plan;this.checkpoint=checkpoint;tracks=plan.tracks().stream().sorted(Comparator.comparing(t->t.rail().getHexId())).toList();}
+        Active(RailInfrastructurePlan plan,Checkpoint checkpoint){this.plan=plan;this.checkpoint=checkpoint;tracks=plan.tracks().stream().sorted(Comparator.comparing(t->t.rail().getHexId())).toList();trainDispatch=new NativeTrainDispatch(plan);}
     }
     private RailInfrastructureServer(){}
     public static void initialize(ServerLevel level,boolean freshAuthorized){
@@ -91,7 +91,7 @@ public final class RailInfrastructureServer {
             if(nativeRoute==null||nativeRoute.getRoutePlatforms().size()!=3){all=false;continue;}
             for(var p:nativeRoute.getRoutePlatforms())if(p.getPlatform()==null||p.getPlatform().rail==null)all=false;
         }
-        DepotOperationByIds deploy=new DepotOperationByIds();
+        DepotOperationByIds deploy=new DepotOperationByIds();boolean instantDeploy=false;
         for(var stop:active.plan.stops())if(stop.depot()&&servedGroups.contains(group(stop))){
             expectedDepots++;Depot depot=simulator.depotIdMap.get(MtrNativeAdapter.stableId("depot/"+stop.id()));
             if(depot==null||depot.getRouteIds().isEmpty()||depot.savedRails.isEmpty()){all=false;continue;}
@@ -105,10 +105,13 @@ public final class RailInfrastructureServer {
                 int[] count={0};siding.iterateVehicles(v->{if(v.isValid())count[0]++;});vehicleCount+=count[0];depotVehicles+=count[0];
             }
             if(active.deployed&&depotVehicles==0)all=false;
-            deploy.addDepotId(depot.getId());
+            // Instant deployment simulates with native vehiclePositions=null,
+            // placing opposing trains/ferries on their single track before
+            // admission can protect it. Surface fleets depart normally.
+            if(!NativeTrainDispatch.controlled(stop.track().getTransportMode())){deploy.addDepotId(depot.getId());instantDeploy=true;}
         }
         if(expectedRoutes==0||expectedDepots==0){active.failure="The planned railway has no connected passenger route and fleet depot.";return;}
-        if(all&&!active.deployed){active.deployed=true;MTR.sendMessageC2S(OperationProcessor.INSTANT_DEPLOY_BY_DEPOT_IDS,level.getServer(),level,deploy,null,null);return;}
+        if(all&&!active.deployed){active.deployed=true;if(instantDeploy)MTR.sendMessageC2S(OperationProcessor.INSTANT_DEPLOY_BY_DEPOT_IDS,level.getServer(),level,deploy,null,null);return;}
         if(!all&&active.checkpoint.operational){active.failure="Saved native routes, platforms, fleet or depot paths changed; service is suspended without rebuilding them.";active.ready=false;return;}
         if(all&&active.deployed&&vehicleCount>0&&!active.ready){active.ready=true;active.checkpoint.operational=true;active.checkpoint.setDirty();registerServices(level,active,simulator);}
     }
@@ -116,6 +119,22 @@ public final class RailInfrastructureServer {
     private static boolean same(Rail first,Rail second){return first.isPlatform()==second.isPlatform()&&first.isSiding()==second.isSiding()
             &&first.getTransportMode()==second.getTransportMode()&&Math.abs(first.railMath.getLength()-second.railMath.getLength())<.001
             &&first.railMath.getShape()==second.railMath.getShape();}
+    public static boolean allowNativeDeparture(Vehicle vehicle,Siding siding){
+        if(siding==null||!NativeTrainDispatch.controlled(vehicle.getTransportMode()))return true;
+        for(var entry:ACTIVE.entrySet()){
+            Simulator simulator=MtrNativeAdapter.simulator(entry.getKey()).orElse(null);
+            if(simulator!=null&&simulator.sidingIdMap.get(siding.getId())==siding)
+                return entry.getValue().trainDispatch.allow(simulator,siding,vehicle);
+        }
+        return true;
+    }
+    public static void nativeDepartureStarted(Vehicle vehicle,Siding siding){
+        if(siding==null||!NativeTrainDispatch.controlled(vehicle.getTransportMode()))return;
+        for(var entry:ACTIVE.entrySet()){
+            Simulator simulator=MtrNativeAdapter.simulator(entry.getKey()).orElse(null);
+            if(simulator!=null&&simulator.sidingIdMap.get(siding.getId())==siding){entry.getValue().trainDispatch.started(simulator,siding,vehicle);return;}
+        }
+    }
     private static void configure(ServerLevel level,Active active,Simulator simulator){
         ClientData data=new ClientData();UpdateDataRequest request=new UpdateDataRequest(data);
         Map<String,Platform> platforms=new HashMap<>();Map<String,Siding> sidings=new HashMap<>();
@@ -125,7 +144,11 @@ public final class RailInfrastructureServer {
                 Siding existing=simulator.sidings.stream().filter(s->s.containsPos(a)&&s.containsPos(b)).findFirst().orElse(null);
                 if(existing==null){active.failure="Native siding was not created for "+stop.id();return;}
                 Siding siding=new Siding(new JsonReader(Utilities.getJsonObjectFromData(existing)),data);siding.setName("City fleet "+stop.facility().countryId());
-                siding.setVehicleCars(ObjectArrayList.of(MtrNativeAdapter.car(stop.track().getTransportMode())));siding.setIsManual(false);siding.setUnlimitedVehicles(false);siding.setMaxVehicles(2);
+                siding.setVehicleCars(ObjectArrayList.of(MtrNativeAdapter.car(stop.track().getTransportMode())));siding.setIsManual(false);siding.setUnlimitedVehicles(false);
+                // Another train in the same siding cannot increase throughput
+                // on its single track; it would also replace a returning native
+                // identity when MTR removes duplicate depot occupants.
+                siding.setMaxVehicles(NativeTrainDispatch.controlled(stop.track().getTransportMode())?1:2);
                 request.addSiding(siding);sidings.put(stop.id(),siding);
             }else{
                 Platform existing=simulator.platforms.stream().filter(p->p.containsPos(a)&&p.containsPos(b)).findFirst().orElse(null);

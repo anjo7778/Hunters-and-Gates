@@ -114,7 +114,8 @@ public final class RoadTrafficServer {
             }
             var target = drive.path.sample(Math.min(drive.path.distance(), progress + 10), 2);
             BlockPos targetBlock = BlockPos.containing(target.x(), target.y(), target.z());
-            if (!loadedAhead(level, auto.blockPosition(), targetBlock) || !pavementAhead(level, drive.path, progress, Math.max(1.25, auto.getBbWidth()/2.0)) || !AutomobilityAdapter.clear(level,
+            if (!loadedAhead(level, auto.blockPosition(), targetBlock) || !pavementAhead(level, drive.path, progress, Math.max(1.25, auto.getBbWidth()/2.0)) || !AutomobilityAdapter.clearRoad(level,
+                    RoadConstructionServer.planFor(level).orElse(null),
                     new Vec3(target.x(), target.y(), target.z()), Math.max(2.5,auto.getBbWidth()), Math.max(3.0,auto.getBbHeight()))) {
                 AutomobilityAdapter.halt(auto);
                 if (!player && stuck >= 200) retire(level, state, auto, trip, cycle);
@@ -583,14 +584,15 @@ public final class RoadTrafficServer {
         result.put("routeAvailable",Boolean.toString(state.available(route)));
         result.put("loadedAhead",Boolean.toString(loadedAhead(level,auto.blockPosition(),BlockPos.containing(targetPos))));
         result.put("pavementAhead",Boolean.toString(pavementAhead(level,drive.path,progress,Math.max(1.25,auto.getBbWidth()/2.0))));
-        result.put("clear",Boolean.toString(AutomobilityAdapter.clear(level,targetPos,Math.max(2.5,auto.getBbWidth()),Math.max(3,auto.getBbHeight()))));
+        result.put("clear",Boolean.toString(AutomobilityAdapter.clearRoad(level,RoadConstructionServer.planFor(level).orElse(null),targetPos,Math.max(2.5,auto.getBbWidth()),Math.max(3,auto.getBbHeight()))));
+        result.put("clearancePolicy","completed_per_column_grade");
         double width=Math.max(2.5,auto.getBbWidth()),height=Math.max(3,auto.getBbHeight());
         var clearance=new net.minecraft.world.phys.AABB(targetPos.x-width/2,targetPos.y+.1,targetPos.z-width/2,targetPos.x+width/2,targetPos.y+height,targetPos.z+width/2);
         List<String> blocks=new java.util.ArrayList<>();
         for(var p:BlockPos.betweenClosed(BlockPos.containing(clearance.minX,clearance.minY,clearance.minZ),BlockPos.containing(clearance.maxX,clearance.maxY,clearance.maxZ))){
             var block=level.getBlockState(p);if(block.getCollisionShape(level,p).toAabbs().stream().anyMatch(box->box.move(p).intersects(clearance))){blocks.add(p.toShortString()+"="+block);if(blocks.size()>=8)break;}
         }
-        result.put("clearanceBlocks",blocks.toString());
+        result.put("rigidBoxBlocks",blocks.toString());
         result.put("clearanceEntities",level.getEntities((Entity)null,clearance).stream().limit(12).map(e->e.getClass().getSimpleName()+"/"+e.getUUID()+"@"+e.position()+(e instanceof HitboxEntity hitbox&&hitbox.automobile()!=null?" owner="+hitbox.automobile().getUUID():"")).toList().toString());
         result.put("clearanceEntityShapes",Integer.toString(level.getEntityCollisions(null,clearance).size()));
         result.put("signalStop",Boolean.toString(com.huntersandgates.transport.roads.RoadFurnitureServer.shouldStop(level,auto.position(),targetPos,auto.getLookAngle())));

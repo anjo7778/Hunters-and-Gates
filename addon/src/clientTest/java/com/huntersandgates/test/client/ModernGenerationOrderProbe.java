@@ -4,6 +4,9 @@ import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.city.infrastructure.ModernWorldServer;
+import com.huntersandgates.city.infrastructure.ModernFeatureCoordinator;
+import com.huntersandgates.city.infrastructure.ModernFeatureOrder;
+import com.huntersandgates.city.infrastructure.ModernTerrainBaseline;
 import com.huntersandgates.transport.RoadNetworkServer;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.transport.service.RailInfrastructureServer;
@@ -59,6 +62,7 @@ final class ModernGenerationOrderProbe {
     private boolean fresh,cold,finished,stopped;
     private long started;
     private Map<String,Object> costs=Map.of();
+    private Map<String,Object> featureOrder=Map.of(),releasedFeatureOrder=Map.of();
 
     ModernGenerationOrderProbe(String direction,long seed){
         check(direction.equals("forward")||direction.equals("reverse"),"Unknown modern generation order");
@@ -67,10 +71,13 @@ final class ModernGenerationOrderProbe {
     void bind(ServerLevel candidate){
         check(level==null,"Modern order fixture received a second overworld");
         check(candidate.getSeed()==seed&&ModernWorldServer.enabled(candidate),"Fresh modern activation is absent or seed differs");
+        check(ModernWorldServer.usesCanonicalFeatures(candidate),"Fresh modern generation lacks its saved canonical FEATURES policy");
         fresh=!((ServerLevelData)candidate.getLevelData()).isInitialized();
         check(fresh,"Modern order cannot reuse an initialized world");
         level=candidate;started=System.nanoTime();
-        folder=level.getServer().getWorldPath(LevelResource.ROOT).getFileName().toString();
+        // LevelResource.ROOT resolves to the world's trailing "." component.
+        // Preserve the actual save folder identity, not that path sentinel.
+        folder=level.getServer().getWorldPath(LevelResource.ROOT).normalize().getFileName().toString();
         identities=identities(level);
         var plan=InfrastructureServer.planFor(level).orElseThrow();
         facilities=plan.facilities().stream().filter(f->KINDS.contains(f.kind()))
@@ -147,11 +154,14 @@ final class ModernGenerationOrderProbe {
         requireLevel(player);check(cold&&requested.size()==manifest.size()&&scans.size()==manifest.size(),"Incomplete modern order generation or full-height scans");
         check(identities(level).equals(identities),"A frozen plan changed during modern generation");
         for(var f:facilities)check(InfrastructureServer.isReady(level,f.id()),"Actual facility completion missing: "+f.id());
+        featureOrder=ModernFeatureCoordinator.diagnostics(level);
         finished=true;release();return evidence();
     }
     Map<String,Object> stopped(){
         check(finished&&level!=null&&WorldCityServer.planFor(level).isEmpty()&&!ModernWorldServer.enabled(level),"Modern world did not shut down and release its active plans");
         check(Files.isRegularFile(level.getServer().getWorldPath(LevelResource.ROOT).resolve("level.dat")),"Modern order did not save its actual level");
+        releasedFeatureOrder=ModernFeatureCoordinator.diagnostics(level);
+        check(releasedFeatureOrder.get("active_sessions").equals(0),"Modern FEATURES retained a closed world");
         stopped=true;return evidence();
     }
     void release(){if(level!=null)for(var p:retained)level.getChunkSource().removeRegionTicket(RETAIN,p,0,p);retained.clear();}
@@ -163,6 +173,8 @@ final class ModernGenerationOrderProbe {
         value.put("explicit_full_requests",requested.size());value.put("retained_tickets",retained.size());value.put("hash_scope",HASH_SCOPE);
         value.put("facilities",facilities.stream().map(f->Map.of("id",f.id(),"kind",f.kind().name(),"country",f.countryId(),"city",f.cityId(),"complete",InfrastructureServer.isReady(level,f.id())||stopped)).toList());
         value.put("chunks",Map.copyOf(scans));value.put("planning_cost",costs);value.put("full_request_nanos",List.copyOf(requestNanos));value.put("elapsed_nanos",System.nanoTime()-started);
+        value.put("feature_order_policy",ModernFeatureOrder.POLICY);value.put("outer_terrain_policy",ModernTerrainBaseline.POLICY);
+        value.put("feature_order",featureOrder);value.put("released_feature_order",releasedFeatureOrder);
         return Map.copyOf(value);
     }
     private void requireLevel(ServerPlayer player){check(level==player.serverLevel()&&level.getServer().isSameThread(),"Modern probe used another world or thread");}

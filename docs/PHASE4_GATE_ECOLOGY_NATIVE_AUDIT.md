@@ -129,6 +129,9 @@ entity alone is not a successful recovery.
 Public recovery requires an actual assigned living police responder at the
 scene, a completed loaded garage/parking/service destination, an existing
 workshop business and a finite public fee transferred to that business. The
+same observed scene responder remains present when their remote station chunk
+is unloaded; the visibility check still requires a real nearby observer and
+the existing density limit. The
 native transport/recovery owner first preflights local exits and atomically
 cancels the unfinished tickets. It refunds each existing account once; an
 unboarded civilian retains their actual boarding approach. The same stopped
@@ -189,6 +192,31 @@ not a passing result; the consolidated run artifacts and
 | `nativeCollisionCreatesOneIncidentAndAuthorizedNpcRecoveryPreservesCargoAndOtherClosures` | Actual foreign native hitboxes, stationary-contact refusal, material displacement, deduplicated incident, original NPC funds, source/generation authorization, overlapping/manual closures, native cargo escrow, timed storage and incident outcome. |
 | `realPublicBusCrashRequiresPaidAttendedRecoveryAndRefundsPassengersBesideOriginalVehicle` | Real bus and original passenger seats, safe local cancellation/refunds, reserved civilian body and boarding-anchor preservation, absent-responder and unfunded refusal, exact conserved public fee, overlapping/manual closures, timed native storage, exact cargo/UUID, no repeated fare or fee. |
 | `crashedNativeFreightRetainsExactParcelUntilTimedRecoveryAndReturnsOnlyAtTheActualGarage` | Normal native parcel booking and exact fare, actual carrier collision, cancellation/refund with inaccessible escrow, saved vehicle/incident/generation binding, real responder and funded timed pickup, no early return, collection only by the sender at the actual recovery garage, exact worn/custom native stack and separate vehicle chest cargo, one claim. |
+
+### Retained focused native recovery result
+
+The three road-accident fixtures above passed together in the fresh-world
+`focused-7` diagnostic: **3 tests, zero failures/errors/skips, 8.787 seconds**
+of native test execution; the complete Gradle invocation exited successfully.
+The retained [identity manifest](evidence/phase4-world-events-focused-7.json),
+[native XML](evidence/phase4-world-events-focused-7.xml) and
+[lossless compressed console log](evidence/phase4-world-events-focused-7.log.gz)
+include source and compiled-class SHA-256 values.
+
+That execution used production/helper source from
+`54844ca2a6f6376dbcf7899f921a282f5f566018` plus the explicitly recorded modified
+`NativeTransportWorldEventGameTests.java`. It is **not** a clean-commit result
+for that earlier SHA, a complete native suite pass, or rendered gameplay
+acceptance. Its runtime addon version was `0.5.0-alpha.3`; the subsequent
+candidate version change is not attributed to this run.
+
+The corrected fixture keeps a bounded 5-by-5 scene apron entity-ticking and
+constructs its roads through the real generation kernel. Actual shallow
+foreign hitbox contact and actual measured subject movement produce the
+incident; parked contact is still rejected. Physics must bring the original
+vehicle to rest before recovery. These are disposable fixture provisions,
+released during cleanup, not production chunk tickets or bypasses of the
+native stop, ownership, funding, passenger, cargo or closure checks.
 
 ## Reproducing the audit
 

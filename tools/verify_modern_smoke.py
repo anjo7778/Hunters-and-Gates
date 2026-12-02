@@ -19,6 +19,7 @@ from verify_city_smoke import (
     digest, finite_vector, integer, mapping, require,
 )
 from verify_client_smoke import collect
+from verify_modern_costs import validate as validate_runtime_cost
 
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "addon/build/modern-test-world"
@@ -188,8 +189,9 @@ def validate(result, expected_source, expected_seed, expected_country_size=1024)
     ticks = integer(reload.get("game_tick_delta"), 0, 100_000, "Elapsed game ticks")
     millis = integer(reload.get("native_millis_delta"), 0, 5_000_500, "Elapsed native simulation time")
     require(abs(millis - 50 * ticks) <= 500, "Native simulation caught up with closed-world wall time.")
+    costs = validate_runtime_cost(result.get("runtime_cost"))
     return {"source_commit": expected_source, "seed": expected_seed, "facilities": len(facilities),
-            "identities": frozen, "native_vehicles": len(saved_fleet), "checks": len(checks)}
+            "identities": frozen, "native_vehicles": len(saved_fleet), "checks": len(checks), "runtime_cost": costs}
 
 
 def verify(evidence=EVIDENCE, expected_source=None, expected_seed=24, expected_country_size=1024):
@@ -205,6 +207,8 @@ def verify(evidence=EVIDENCE, expected_source=None, expected_seed=24, expected_c
         if name in {kind.lower() for kind in KINDS}:
             require(capture.get("view") == "unmodified generated facility"
                     and capture.get("facility") in result["facilities"], "Facility image is not bound to its actual scan.")
+            require(result["facilities"][capture["facility"]]["kind"] == name.upper(),
+                    "Facility image label does not match its actual scanned kind.")
         elif name != "creation":
             require(capture.get("view") == "CityTerminalScreen", "Service capture does not show the real terminal UI.")
     facts["screenshots"] = len(screenshots)

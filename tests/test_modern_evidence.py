@@ -5,9 +5,11 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import verify_modern_smoke as modern
+from test_modern_costs import synthetic_runtime_cost
 
 SOURCE = "abc123" + "0" * 34
 
@@ -35,6 +37,7 @@ def synthetic_report():
         "schema": 1, "status": "passed", "error": None, "source_commit": SOURCE,
         "current_step": "startup", "screen": "net.minecraft.client.gui.screens.TitleScreen",
         "recorded_at": "2026-12-02T00:00:00Z", "explicit_chunk_requests": 120,
+        "runtime_cost": synthetic_runtime_cost(),
         "checks": [*modern.CHECKS, *("verify actual completed " + kind for kind in modern.KINDS),
                    *(name + " screenshot captured" for name in modern.IMAGES)],
         "world": {"seed": 9, "countries": 2, "country_size": 1024, "regional_sites_per_country": 1,
@@ -56,6 +59,28 @@ def synthetic_report():
 
 
 class ModernEvidenceTests(unittest.TestCase):
+    def test_facility_image_labels_bind_the_actual_scanned_kind(self):
+        # Exercise the metadata binding after the separate pixel verifier. The
+        # mocked captures are a negative control, never native image evidence.
+        report = synthetic_report()
+        report["screenshots"] = {}
+        for name in modern.IMAGES:
+            capture = {"filename": name + ".png", "width": 1280, "height": 720,
+                       "view": "CityTerminalScreen"}
+            if name in {kind.lower() for kind in modern.KINDS}:
+                capture.update(view="unmodified generated facility", facility="f/0/0/" + name + "/0")
+            report["screenshots"][name] = capture
+        with tempfile.TemporaryDirectory() as temporary, patch.object(
+                modern, "_capture", side_effect=lambda evidence, capture, name: capture):
+            evidence = Path(temporary)
+            (evidence / "result.json").write_text(json.dumps(report), encoding="utf-8")
+            self.assertEqual(modern.verify(evidence, SOURCE, 9)["facilities"], 8)
+            report["screenshots"]["rail_station"]["facility"] = "f/0/0/bus_terminal/0"
+            report["screenshots"]["bus_terminal"]["facility"] = "f/0/0/rail_station/0"
+            (evidence / "result.json").write_text(json.dumps(report), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "label does not match its actual scanned kind"):
+                modern.verify(evidence, SOURCE, 9)
+
     def test_complete_synthetic_metadata_is_not_accepted_as_actual_image_evidence(self):
         # validate only checks metadata. The public verify entry point additionally
         # requires every real decoded framebuffer file; these fixtures are not proof.

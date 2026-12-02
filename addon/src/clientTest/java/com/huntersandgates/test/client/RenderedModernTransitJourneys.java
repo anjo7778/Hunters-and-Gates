@@ -46,7 +46,12 @@ public final class RenderedModernTransitJourneys {
     private final RenderedModernRoadJourneys ui;
     private final Minecraft mc;
     private NativeEndpointDiscovery endpointDiscovery;
+    // The original passing coastal ferry fixture used one synchronous FULL
+    // request per server poll. Keep that known acceptance path separate from
+    // the newer async rail/air endpoint investigation.
+    private final Queue<ChunkPos> ferryExploration=new ArrayDeque<>();
     private String endpointDiscoveryName;
+    private int ferryRequested,ferryCompleted;
     private final List<Ride> completed=new ArrayList<>();
     private final Ride train=new Ride("international_train","RAIL",RAIL,1,false);
     private final Ride returnTrain=new Ride("return_train","RAIL",RAIL,1,false);
@@ -128,6 +133,7 @@ public final class RenderedModernTransitJourneys {
             if(endpointDiscovery!=null&&endpointDiscovery.level().getServer()==event.getServer()){
                 endpointDiscovery.close();endpointDiscovery=null;
             }
+            if(mc.getSingleplayerServer()==event.getServer())ferryExploration.clear();
         });
     }
 
@@ -294,13 +300,36 @@ public final class RenderedModernTransitJourneys {
                 for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)chunks.add(new ChunkPos(x,z));
             }
         }
-        require(endpointDiscovery==null||endpointDiscovery.closed(),"A prior endpoint discovery is still active");
+        require((endpointDiscovery==null||endpointDiscovery.closed())&&ferryExploration.isEmpty(),
+                "A prior endpoint discovery is still active");
         ride.legs=List.copyOf(legs);ride.requestsBefore=explicitRequests;
-        endpointDiscovery=new NativeEndpointDiscovery(p.serverLevel(),List.copyOf(chunks),MAX_REQUESTS-explicitRequests);
         endpointDiscoveryName=ride.name;
+        if(ride==ferry||ride==returnFerry){
+            require(chunks.size()<=MAX_REQUESTS-explicitRequests,"Native ferry endpoint exploration exceeded its declared bound");
+            ferryRequested=ferryCompleted=0;
+            ferryExploration.addAll(chunks);
+        }else{
+            endpointDiscovery=new NativeEndpointDiscovery(p.serverLevel(),List.copyOf(chunks),MAX_REQUESTS-explicitRequests);
+        }
     }
     private boolean explore(ServerPlayer p){
         require(!inJourney,"Native route chunks cannot be explicitly preloaded during travel");
+        if(!ferryExploration.isEmpty()){
+            var next=ferryExploration.remove();
+            require(++explicitRequests<=MAX_REQUESTS,"Native endpoint exploration exceeded its declared bound");
+            ferryRequested++;
+            // Publish the exact pending endpoint before entering the same
+            // native FULL request used by the earlier passing ferry fixture.
+            h.nativeJourneyEvidence(endpointDiscoveryName+"_endpoint_discovery",Map.of(
+                    "policy","native_sync_single_ferry_endpoint_v1","requested",ferryRequested,"completed",ferryCompleted,
+                    "pending_chunk",List.of(next.x,next.z),"remaining",ferryExploration.size(),"explicit_corridor_requests",0));
+            p.serverLevel().getChunk(next.x,next.z);
+            ferryCompleted++;
+            h.nativeJourneyEvidence(endpointDiscoveryName+"_endpoint_discovery",Map.of(
+                    "policy","native_sync_single_ferry_endpoint_v1","requested",ferryRequested,"completed",ferryCompleted,
+                    "finished",ferryExploration.isEmpty(),"remaining",ferryExploration.size(),"explicit_corridor_requests",0));
+            return ferryExploration.isEmpty();
+        }
         if(endpointDiscovery==null)return true;
         require(endpointDiscovery!=null&&endpointDiscovery.level()==p.serverLevel(),"Endpoint discovery changed its native world");
         int before=endpointDiscovery.requested();boolean done;

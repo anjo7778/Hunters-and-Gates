@@ -8,6 +8,8 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.neoforged.neoforge.client.event.ClientChatEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 
 /** No new default conflict: the owner can bind the native Controls entry. */
@@ -23,6 +25,12 @@ public final class AppearanceControls {
         @SubscribeEvent public static void register(RegisterKeyMappingsEvent event) { event.register(OPEN); }
     }
 
+    @SubscribeEvent public static void render(RenderFrameEvent.Pre event){
+        LocalAvatarSkins.animateFace(Minecraft.getInstance());
+    }
+    @SubscribeEvent public static void chat(ClientChatEvent event){
+        if(!event.isCanceled()&&!event.getMessage().isBlank())LocalAvatarSkins.speak(Minecraft.getInstance(),event.getMessage().length());
+    }
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
         var mc = Minecraft.getInstance();
         LocalAvatarSkins.sync(mc);

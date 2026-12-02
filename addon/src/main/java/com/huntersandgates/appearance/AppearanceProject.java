@@ -7,7 +7,7 @@ import java.nio.file.*;
 import java.util.Base64;
 
 /** Imports only local UV pixels and supported body/model fields from the v2 Studio project.
- * Camera, browser lighting, material maps, facial animation and accessories stay browser-only.
+ * Camera, browser lighting, material maps and accessories stay browser-only.
  * A data URI is decoded locally; never dereference remote URLs.
  */
 public final class AppearanceProject {
@@ -32,7 +32,7 @@ public final class AppearanceProject {
         if(!data.startsWith(PNG)||data.length()-PNG.length()>4L*((SkinPngRules.MAX_BYTES+2L)/3L))
             throw new IllegalArgumentException("Missing or oversized embedded PNG");
         byte[] png=Base64.getDecoder().decode(data.substring(PNG.length()));
-        SkinPngRules.dimension(png);
+        int size=SkinPngRules.dimension(png);
         var s=root.getAsJsonObject("settings");
         if(s==null)throw new IllegalArgumentException("Missing appearance settings");
         String model=string(s,"body","classic");
@@ -46,7 +46,7 @@ public final class AppearanceProject {
                 number(s,"chestHeight",d.chestHeight()),number(s,"waistContour",d.waistContour()),
                 number(s,"hipWidth",d.hipWidth()),number(s,"shoulderWidth",d.shoulderWidth()),
                 number(s,"limbTaper",d.limbTaper()),number(s,"layerGap",d.layerGap()),number(s,"clothShell",d.clothShell()));
-        return new LocalSkinFile.Selection(png,model.equals("slim"),shape);
+        return new LocalSkinFile.Selection(png,model.equals("slim"),shape,FaceAnimation.parse(root,size));
     }
     private static String string(JsonObject o,String name,String fallback) {
         if(!o.has(name))return fallback;

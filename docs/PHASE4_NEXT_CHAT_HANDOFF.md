@@ -1,5 +1,15 @@
 # Phase 4 — saved progress and next-chat handoff
 
+## Newer Codex takeover checkpoint
+
+The user subsequently requested that Codex handle the remaining work. Read
+[PHASE4_CODEX_HANDOFF.md](PHASE4_CODEX_HANDOFF.md) on
+`checkpoint/phase4-codex-handoff-20261202` first. It records the actual completed
+candidate run, optional-runtime fixture correction, unresolved metro boarding
+failure, retained originals, interrupted local diagnostic and delivery steps.
+The older history below is preserved; its pending-state descriptions are not
+the latest acceptance status.
+
 ## Resumption update
 
 The checkpoint was restored and authenticated on December 2, 2026. The three

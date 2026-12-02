@@ -1,0 +1,23 @@
+{
+  "original_name": "original.zip",
+  "size_bytes": 11055216,
+  "sha256": "3c5463d8cbe3555ebb088001cd5ab906eae72b5cf681d4749c4f8fb2530d2828",
+  "parts": [
+    {
+      "path": "original.zip.part-01",
+      "size_bytes": 4000000,
+      "sha256": "e59808eb96ba91e2d2039024aed934d19ebcd20062f1c6736df5448d21fe5a9e"
+    },
+    {
+      "path": "original.zip.part-02",
+      "size_bytes": 4000000,
+      "sha256": "7e06eaf933af09a8adf20ce5a72f8506d0a3eaad229695b0520b098017c65b6d"
+    },
+    {
+      "path": "original.zip.part-03",
+      "size_bytes": 3055216,
+      "sha256": "2d179b56939b343df5c810bb5ad73bb24955e60fd7e297a32eb3a8312c69be64"
+    }
+  ],
+  "reconstruction": "Concatenate parts in the listed order; verify complete SHA-256 and byte size before extracting."
+}

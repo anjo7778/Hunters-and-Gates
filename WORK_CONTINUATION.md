@@ -1,5 +1,20 @@
 # Phase 4 — finish acceptance, publication and activation
 
+## Current handoff to Codex — December 2, 2026
+
+The user asked Codex to handle the remaining work. Start with
+[PHASE4_CODEX_HANDOFF.md](docs/PHASE4_CODEX_HANDOFF.md) on
+`checkpoint/phase4-codex-handoff-20261202`; it supersedes the historical pending
+state below. Canonical candidate `e5c9575` passed nine of eleven source jobs.
+The full normal journey reached metro boarding and failed the unchanged
+45-minute whole-fixture limit. The optional-Society test-fixture failure has a
+locally validated correction included here, together with read-only rolling
+boarding diagnostics and original failed-run evidence. No production metro fix
+has been demonstrated. The focused local replay was stopped during client
+loading for the user's handoff; it is interrupted, neither passed nor failed.
+Main and the active alpha.5 pack remain unchanged. Complete actual acceptance,
+publication and separate activation before calling Phase 4 finished.
+
 The user explicitly requested complete Phase 4.1–4.18 delivery, most recently
 on 2026-12-02. Continue through publication and separate Test Studio activation.
 The prior Phase 5 release history below remains valid and must be preserved.

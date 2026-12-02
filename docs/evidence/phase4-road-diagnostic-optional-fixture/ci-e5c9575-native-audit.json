@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source_commit": "e5c9575f2b0721eecfd25c4be5f287c915ee7b50",
+  "source_tree": "70299c7f4c18653f1e0d38f1f034348f7f173d42",
+  "workflow_run": 46929313473,
+  "job_id": 143633088906,
+  "artifact_id": 15634613560,
+  "artifact_name": "huntersgates-modern-native-e5c9575f2b0721eecfd25c4be5f287c915ee7b50",
+  "job_conclusion": "failure",
+  "city_only_isolation": {
+    "status": "pass",
+    "linked_holders": 71
+  },
+  "full_profile_restoration": "skipped after absence failure; not accepted",
+  "scope": "Hosted native-modern lane only. Full native passes, but optional-Society fixture reflection fails; this lane is not accepted.",
+  "full_native": {
+    "tests": 574,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "failed_names": []
+  },
+  "without_society": {
+    "tests": 384,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "failed_names": [
+      "actualroaddiagnosticretainsloadedobstaclewithoutloadingabsenttargetchunk"
+    ]
+  },
+  "originals": {
+    "original.zip": {
+      "bytes": 24232,
+      "sha256": "3180774a03ef8e38297a5688fa1dcba9a12c48d263857784c94485c440881bde"
+    },
+    "authenticated-job-143633088906.log": {
+      "bytes": 2941770,
+      "sha256": "5c9e6e46dc49c6330b476dfacb60fe205b8548fa8e67f610e9d94de7ed75e3e8"
+    }
+  }
+}

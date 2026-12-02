@@ -7,7 +7,7 @@ import java.util.*;
 /** First-party abstract ecology. No entity, item, raid, terrain or chunk ownership. */
 public final class MonsterSocietyState {
     public static final int REGION_SIZE = 256, MAX_COLONIES = 1024, MAX_VISITS = 32, MAX_BYTES = 768_000;
-    private static final int SCHEMA = 5, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
+    private static final int SCHEMA = 6, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
     public enum Species {
         INSECTOID(256, 3, 64, 3, true), GOBLIN(128, 3, 32, 2, true),
         ORC(128, 4, 28, 1, true), UNDEAD(128, 2, 12, 0, false),
@@ -117,6 +117,7 @@ public final class MonsterSocietyState {
     public Optional<Strategy> strategy(Region region) { return Optional.ofNullable(strategies.get(region)); }
     public Optional<MonsterExpeditions.Mission> expedition(Region home) { return expeditions.mission(home); }
     public int travelingGuards() { return expeditions.traveling(); }
+    public Optional<MonsterExpeditions.Mission> lastRaid(Region home) { return expeditions.lastRaid(home); }
     /** Internal transaction helper: ordinary guards and finite supplies only. */
     void adjustExpeditionRoster(Region region, int guards, int stock) {
         Colony c = colonies.get(region);
@@ -124,6 +125,24 @@ public final class MonsterSocietyState {
             throw new IllegalStateException("Invalid expedition roster transfer");
         colonies.put(region, new Colony(c.id, c.region, c.species, c.founded, c.lastDay, c.leaders,
                 c.workers, c.guards + guards, c.young, c.stock + stock, c.habitat, c.development));
+    }
+    /** Raid defense is resolved only after both regions have committed their daily ecology. */
+    void raidGuardLoss(Region region, long day, UUID attacker) {
+        Colony c = colonies.get(region);
+        if (c == null || c.lastDay != day || c.guards <= 0) throw new IllegalStateException("Invalid raid defender");
+        observeGuardLoss(c, 1, day, attacker);
+        colonies.put(region, new Colony(c.id, c.region, c.species, c.founded, c.lastDay, c.leaders,
+                c.workers, c.guards - 1, c.young, c.stock, c.habitat, c.development));
+    }
+    int raidDisruptStock(Region region, int maximum) {
+        Colony c = colonies.get(region);
+        int removed = Math.min(maximum, c.stock);
+        colonies.put(region, withStock(c, c.stock - removed)); return removed;
+    }
+    void raidAlert(Region region, int increase) {
+        Strategy memory = strategies.get(region);
+        strategies.put(region, new Strategy(memory.faction, Math.min(100, memory.alert + increase),
+                memory.contacts, memory.losses, memory.lastContactDay, memory.lastRival));
     }
     public Optional<Elite> elite(Region region) { return Optional.ofNullable(elites.get(region)); }
     public List<Elite> eliteHistory(Region region) {
@@ -243,6 +262,7 @@ public final class MonsterSocietyState {
             colonies.put(cursor, updated);
             if (updated.guards == 0) loseElite(cursor, day);
             if (day % 7 == 0) borderContacts(cursor, day);
+            expeditions.resolveIncoming(this, cursor, day);
             considerElite(cursor, day);
             expeditions.tick(this, cursor, day);
             expand(colonies.get(cursor), day);
@@ -338,7 +358,7 @@ public final class MonsterSocietyState {
         return new Colony(c.id, c.region, c.species, c.founded, c.lastDay, c.leaders,
                 c.workers, c.guards, c.young, stock, c.habitat, c.development);
     }
-    private static boolean inherentlyHostile(Species a, Species b) {
+    static boolean inherentlyHostile(Species a, Species b) {
         return a == Species.FUNGAL || b == Species.FUNGAL || a == Species.UNDEAD || b == Species.UNDEAD;
     }
     private static Colony skirmish(Colony c, int lost) {
@@ -473,7 +493,7 @@ public final class MonsterSocietyState {
                         throw new IllegalArgumentException("Invalid rival lineage");
                 }
             }
-            if (schema >= 5) state.expeditions.read(in, state);
+            if (schema >= 5) state.expeditions.read(in, state, schema);
             if (in.read() != -1) throw new IllegalArgumentException("Trailing ecology bytes");
             return state;
         } catch (IOException | ArithmeticException malformed) { throw new IllegalArgumentException("Unreadable ecology checkpoint", malformed); }

@@ -277,3 +277,60 @@ mission, pending exact-source CI. No new mods, gate events, entities,
 world generation, actual attacks or installed-pack changes. Continue with
 organized hostile operations, ecology/terrain integration and individual
 physical AI; this increment does not complete M4–M9.
+
+## Revision 6 — organized abstract raids and defensive responses
+
+Revision 5's exact branch build/native/rendered verification passed on
+d941d36 (run 46794382163), and compatibility passed (46794387482).
+This revision extends the existing expedition authority. After allied aid
+selection, a mature stage-3 colony with at least 12 ordinary guards may
+dispatch four existing guards against an adjacent hostile rival reported
+by its latest completed scout expedition within 28 days. Departure still
+requires age, a low-alert home, the existing eligible day, adequate supplies
+and home defense reserve. It consumes eight abstract supply units for the
+round trip. No champion or free army is dispatched. Non-hostile same-species
+colonies remain outside this raid policy.
+
+On arrival, recheck the actual target and hostility. Stale intelligence,
+extinction or an unavailable origin cancels the attack and returns the
+group. Both regions must have committed their daily ecological state before
+combat. A later-coordinate target resolves an ENGAGING mission on its own
+bounded visit; an already updated target resolves on the attacker's visit.
+The ordered daily cursor and saved phase prevent replay. This remains an
+ordered simulation, not simultaneous world-wide planning.
+
+Combat uses at most three abstract exchanges, with guard numbers, defender
+specialization, exceptional defenders, development, alert and abstract
+habitat suitability. A group withdraws after two attacker casualties or
+a limited defensive disruption. A successful raid can remove up to six
+existing target supply units; it does not mint or transfer loot. Each
+defender casualty debits the target roster and can kill a real tracked
+exceptional defender. Surviving attackers are the only returning guards.
+Both colonies become more alert. Workers, leaders and territory ownership
+are not directly attacked or transferred in this slice. A group returning
+to an extinct origin is still recorded as dispersed, not confirmed killed.
+The result is a bounded preliminary model, not full individual or loaded
+combat parity. It is distinct from the future Hunter Society tactical engine.
+
+The inner checkpoint moves to schema 6, with schemas 1–5 still readable.
+Persist scouting age, engagement phase, actual attacker/defender casualties,
+outcome and resource disruption. One latest completed raid per origin is
+retained separately from the latest expedition and validated on load,
+without a second roster or reward owner. This is bounded recent history,
+not an unlimited archive. The owner-only status command exposes these
+diagnostics. No block writes, live entities, physical territories, gates,
+third-party dependencies or pack changes.
+
+OpenJDK 21 compiled the exact domain/expedition/assertion sources locally;
+all eight scenario groups passed. The new tests cover real scout-to-raid
+selection in mature legacy ecology fixtures, four-member conservation,
+both coordinate directions, pending engagement reload, successful
+disruption and repelled attacks, exact resource and casualty debits, stale
+intelligence cancellation, exceptional death, last raid persistence and
+invalid checkpoint rejection. The prior seven groups remain passing.
+A new native GameTest covers the real NBT adapter with a pending battle
+and completed report; its execution awaits exact-source CI. Additional
+work is needed for large-scale campaigns, actual territorial takeover,
+individual AI, physical materialization and gate/Association integration.
+Do not promote this abstract warfare slice as a physical monster invasion
+or a completed release.

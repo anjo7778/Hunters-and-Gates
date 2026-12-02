@@ -53,7 +53,7 @@ public final class MonsterSocietyAssertions {
         check(advanced.summary().colonies() == 2, "Noncolonizing species expanded");
         check(advanced.colony(undead).orElseThrow().population() == 9, "Undead reproduced without supported mechanic");
         check(advanced.colony(dragon).orElseThrow().population() <= 12, "Dragon capacity");
-        byte[] bytes = advanced.encode(); byte[] future = bytes.clone(); future[3] = 6;
+        byte[] bytes = advanced.encode(); byte[] future = bytes.clone(); future[3] = 7;
         rejects(() -> MonsterSocietyState.decode(future));
         rejects(() -> MonsterSocietyState.decode(Arrays.copyOf(bytes, bytes.length - 1)));
         rejects(() -> MonsterSocietyState.decode(Arrays.copyOf(bytes, bytes.length + 1)));
@@ -99,7 +99,7 @@ public final class MonsterSocietyAssertions {
         var original = migrated.colony(west).orElseThrow();
         check(original.population() == 9 && original.stock() == 24 && migrated.strategy(west).orElseThrow().faction().equals(original.id()), "Legacy colony retained without invented lineage");
         check(MonsterSocietyState.decode(migrated.encode()).colony(west).orElseThrow().equals(original), "Migrated record round-trip");
-        byte[] invalid = migrated.encode(); invalid[invalid.length - 34] = 127; // alert high byte (no rival)
+        byte[] invalid = migrated.encode(); invalid[invalid.length - 38] = 127; // alert high byte (no rival)
         rejects(() -> MonsterSocietyState.decode(invalid));
     }
     private static byte[] legacyCheckpoint(long seed) {
@@ -163,7 +163,7 @@ public final class MonsterSocietyAssertions {
         check(fallen.elite(region).orElseThrow().id().equals(original.id()) && fallen.elite(region).orElseThrow().fallen() == 63, "Death keeps the historical identity");
         var later = run(fallen, 90, 32, true);
         check(later.elite(region).orElseThrow().equals(fallen.elite(region).orElseThrow()), "Dead exceptional monster never respawns");
-        byte[] invalid = later.encode(); invalid[invalid.length - 1] = 127;
+        byte[] invalid = later.encode(); invalid[invalid.length - 9] = 127;
         rejects(() -> MonsterSocietyState.decode(invalid));
     }
     private static byte[] eliteFixture(long seed, boolean starving) {
@@ -217,7 +217,7 @@ public final class MonsterSocietyAssertions {
                 check(!history.getLast().id().equals(prior.id()) && history.getLast().emerged() == 77, "Successor is a new identity");
                 check(candidate.castes(west).exceptional() == 1 && candidate.colony(west).orElseThrow().population() == 22, "One existing guard promoted");
                 check(Arrays.equals(candidate.encode(), MonsterSocietyState.decode(candidate.encode()).encode()), "History round-trip");
-                byte[] invalid = candidate.encode(); invalid[invalid.length - 13] = 70;
+                byte[] invalid = candidate.encode(); invalid[invalid.length - 17] = 70;
                 byte[] corrupt = invalid; rejects(() -> MonsterSocietyState.decode(corrupt));
                 successor = candidate;
             }
@@ -346,8 +346,114 @@ public final class MonsterSocietyAssertions {
             return bytes.toByteArray();
         } catch (java.io.IOException impossible) { throw new java.io.UncheckedIOException(impossible); }
     }
+    public static void organizedRaids() {
+        var home = new Region(0, 0); var east = new Region(1, 0); var west = new Region(-1, 0);
+        var state = MonsterSocietyState.decode(raidFixture(1, 1, 4, false, false));
+        state = run(state, 33, 1, true);
+        var scout = state.expedition(home).orElseThrow();
+        check(scout.kind() == MonsterExpeditions.Kind.SCOUT && scout.status() == MonsterExpeditions.Status.SCOUTED
+                && scout.target().equals(east) && scout.observation() == MonsterExpeditions.Observation.RIVAL, "Actual rival scouting precedes a raid");
+        state = run(state, 44, 7, true);
+        int before = state.summary().population(), guardBefore = state.colony(home).orElseThrow().guards();
+        state = run(state, 45, 1, true);
+        var departure = state.expedition(home).orElseThrow();
+        check(departure.kind() == MonsterExpeditions.Kind.RAID && departure.status() == MonsterExpeditions.Status.OUTBOUND
+                && departure.intelDay() == scout.observedDay() && departure.due() == 46, "Raid consumes fresh scout intelligence");
+        check(state.colony(home).orElseThrow().guards() == guardBefore - 4 && state.travelingGuards() == 4
+                && state.summary().population() == before, "Four existing guards depart; home defense decreases without duplicate population");
+        var fast = MonsterSocietyState.decode(state.encode());
+        state.advance(46, 1);
+        check(state.expedition(home).orElseThrow().status() == MonsterExpeditions.Status.ENGAGING
+                && state.travelingGuards() == 4, "East target must commit its own daily roster before combat");
+        state = MonsterSocietyState.decode(state.encode());
+        state.advance(46, 1);
+        var outcome = state.expedition(home).orElseThrow();
+        check(outcome.raidOutcome() == MonsterExpeditions.RaidOutcome.DISRUPTED && outcome.attackerLosses() == 1
+                && outcome.defenderLosses() == 2 && outcome.stockDisrupted() == 6 && state.travelingGuards() == 3,
+                "Weak defenders can be defeated at actual bounded cost");
+        state = run(state, 47, 1, true); fast = run(fast, 47, 32, false);
+        check(Arrays.equals(state.encode(), fast.encode()), "Interrupted engagement and return cannot replay damage");
+        check(state.summary().population() == before - outcome.attackerLosses() - outcome.defenderLosses()
+                && state.travelingGuards() == 0 && state.colony(home).orElseThrow().guards() == guardBefore - outcome.attackerLosses(), "Only survivors return");
+        var completed = state.lastRaid(home).orElseThrow();
+        check(completed.equals(state.expedition(home).orElseThrow()) && completed.status() == MonsterExpeditions.Status.RAIDED, "Completed operation archived");
+        var retained = run(state, 50, 1, true);
+        check(retained.lastRaid(home).orElseThrow().equals(completed), "Archive survives later days and reloads");
+        byte[] invalid = retained.encode(); invalid[invalid.length - 1] = 127;
+        rejects(() -> MonsterSocietyState.decode(invalid));
+
+        var strong = run(MonsterSocietyState.decode(raidFixture(1, 1, 16, false, false)), 45, 32, false);
+        int strongBefore = strong.summary().population();
+        strong = run(strong, 47, 1, true);
+        var repelled = strong.lastRaid(home).orElseThrow();
+        check(repelled.raidOutcome() == MonsterExpeditions.RaidOutcome.REPELLED && repelled.attackerLosses() == 2
+                && repelled.stockDisrupted() == 0 && strong.summary().population() == strongBefore - 2, "Strong defenders force retreat without destroyed stock");
+
+        var reverse = run(MonsterSocietyState.decode(raidFixture(4, -1, 4, false, false)), 45, 32, false);
+        reverse.advance(46, 1); // western target commits first
+        var priorTarget = reverse.colony(west).orElseThrow();
+        reverse.advance(46, 1); // home resolves the raid immediately against the updated target
+        var western = reverse.expedition(home).orElseThrow();
+        check(western.status() == MonsterExpeditions.Status.RETURNING && western.raidOutcome() == MonsterExpeditions.RaidOutcome.DISRUPTED,
+                "Earlier-coordinate target can also be attacked");
+        var damaged = reverse.colony(west).orElseThrow();
+        check(priorTarget.stock() - damaged.stock() == western.stockDisrupted()
+                && priorTarget.guards() - damaged.guards() == western.defenderLosses(), "Exact defender stock and guard debit");
+
+        var stale = MonsterSocietyState.decode(raidFixture(1, 1, 0, true, false));
+        check(stale.expedition(home).orElseThrow().observation() == MonsterExpeditions.Observation.RIVAL && stale.lastRaid(home).isEmpty(), "Legacy schema-5 scouting survives without invented raid history");
+        stale = run(stale, 47, 1, true);
+        var cancelled = stale.lastRaid(home).orElseThrow();
+        check(cancelled.status() == MonsterExpeditions.Status.ABORTED && cancelled.raidOutcome() == MonsterExpeditions.RaidOutcome.CANCELLED
+                && cancelled.observation() == MonsterExpeditions.Observation.EXTINCT && cancelled.attackerLosses() == 0 && stale.travelingGuards() == 0,
+                "Stale intelligence causes an aborted mission and safe return, not fictitious victory");
+
+        boolean eliteFell = false;
+        for (int seed = 0; seed < 32 && !eliteFell; seed++) {
+            var guard = run(MonsterSocietyState.decode(raidFixture(seed, 1, 1, true, true)), 47, 1, true);
+            var report = guard.lastRaid(home).orElseThrow();
+            if (report.defenderLosses() == 1) {
+                var champion = guard.elite(east).orElseThrow();
+                check(!champion.alive() && champion.fallen() == 46 && guard.castes(east).exceptional() == 0, "Raid casualty preserves actual exceptional death identity");
+                eliteFell = true;
+            }
+        }
+        check(eliteFell, "An exceptional defender may fall during a real abstract raid");
+    }
+    private static byte[] raidFixture(long seed, int targetX, int guards, boolean priorScout, boolean elite) {
+        try {
+            var state = new MonsterSocietyState(seed, 0);
+            var a = state.found(new Region(0,0), Species.UNDEAD, 0);
+            var b = state.found(new Region(targetX,0), Species.DEMON, 0);
+            long day = priorScout ? 44 : 30;
+            var bytes = new java.io.ByteArrayOutputStream();
+            try (var out = new java.io.DataOutputStream(bytes)) {
+                out.writeInt(5); out.writeLong(seed); out.writeLong(day); out.writeBoolean(false); out.writeInt(2);
+                if (targetX < 0) writeRaidTarget(out, b, day, guards, elite);
+                writeFixtureColony(out,a,day,24,16,240,512,a.id()); out.writeByte(0);
+                if (targetX > 0) writeRaidTarget(out, b, day, guards, elite);
+                out.writeInt(priorScout ? 1 : 0);
+                if (priorScout) {
+                    out.writeInt(0); out.writeInt(0); out.writeInt(targetX); out.writeInt(0);
+                    var id = java.util.UUID.nameUUIDFromBytes(("hg-expedition-1:" + a.id() + ":" + targetX + ":0:SCOUT:31").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                    out.writeLong(id.getMostSignificantBits()); out.writeLong(id.getLeastSignificantBits());
+                    out.writeUTF("SCOUT"); out.writeUTF("SCOUTED"); out.writeLong(31); out.writeLong(33); out.writeUTF("RIVAL"); out.writeLong(32);
+                }
+            }
+            return bytes.toByteArray();
+        } catch (java.io.IOException impossible) { throw new java.io.UncheckedIOException(impossible); }
+    }
+    private static void writeRaidTarget(java.io.DataOutputStream out, Colony c, long day, int guards, boolean elite) throws java.io.IOException {
+        writeFixtureColony(out,c,day,guards == 0 ? 0 : 12,guards,guards == 0 ? 0 : 240,guards == 0 ? 0 : 384,c.id());
+        out.writeByte(elite ? 1 : 0);
+        if (elite) {
+            var id = java.util.UUID.nameUUIDFromBytes(("hg-elite-1:" + c.id() + ":28").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            out.writeLong(id.getMostSignificantBits()); out.writeLong(id.getLeastSignificantBits());
+            out.writeUTF(EliteTrait.ABYSSAL_VANGUARD.name()); out.writeLong(28); out.writeLong(-1);
+        }
+    }
     public static void main(String[] args) {
-        ecologyAndPersistence(); speciesAndValidation(); futureFounderAndCap(); neighboringFactionsAndMigration(); exceptionalMonstersAndCastes(); successionAndAlliedLogistics(); factionExpeditions();
-        System.out.println("PASS: ecology, lineage, border conflict, deterministic interrupted checkpoints, species limits, migration, malformed saves, clock, region cap, exceptional emergence/death, castes, succession, allied logistics and faction expeditions");
+        ecologyAndPersistence(); speciesAndValidation(); futureFounderAndCap(); neighboringFactionsAndMigration(); exceptionalMonstersAndCastes(); successionAndAlliedLogistics(); factionExpeditions(); organizedRaids();
+        System.out.println("PASS: ecology, lineage, border conflict, deterministic interrupted checkpoints, species limits, migration, malformed saves, clock, region cap, exceptional emergence/death, castes, succession, allied logistics faction expeditions and organized raids");
     }
 }

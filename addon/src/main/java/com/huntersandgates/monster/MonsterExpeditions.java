@@ -7,25 +7,47 @@ import static com.huntersandgates.monster.MonsterSocietyState.*;
 
 /** Bounded abstract scouting and allied reinforcement. The home roster excludes traveling guards. */
 public final class MonsterExpeditions {
-    public static final int MEMBERS = 2;
-    public enum Kind { SCOUT, REINFORCE }
-    public enum Status { OUTBOUND, RETURNING, SCOUTED, REINFORCED, ABORTED, DISPERSED }
+    public static final int MEMBERS = 2, RAID_MEMBERS = 4;
+    public enum Kind { SCOUT, REINFORCE, RAID }
+    public enum Status { OUTBOUND, RETURNING, SCOUTED, REINFORCED, ABORTED, DISPERSED, ENGAGING, RAIDED }
+    public enum RaidOutcome { NONE, CANCELLED, REPELLED, DISRUPTED }
     public enum Observation { UNKNOWN, EMPTY, EXTINCT, ALLY, RIVAL }
     public record Mission(UUID id, Region target, Kind kind, Status status, long departed, long due,
-                          Observation observation, long observedDay) {
+                          Observation observation, long observedDay, long intelDay,
+                          RaidOutcome raidOutcome, int attackerLosses, int defenderLosses, int stockDisrupted) {
+        public Mission(UUID id, Region target, Kind kind, Status status, long departed, long due,
+                       Observation observation, long observedDay) {
+            this(id, target, kind, status, departed, due, observation, observedDay, -1, RaidOutcome.NONE, 0, 0, 0);
+        }
         public Mission {
             Objects.requireNonNull(id); Objects.requireNonNull(target); Objects.requireNonNull(kind);
-            Objects.requireNonNull(status); Objects.requireNonNull(observation);
+            Objects.requireNonNull(status); Objects.requireNonNull(observation); Objects.requireNonNull(raidOutcome);
+            if (attackerLosses < 0 || attackerLosses > 2 || defenderLosses < 0 || defenderLosses > 2
+                    || attackerLosses + defenderLosses > 3 || stockDisrupted < 0 || stockDisrupted > 6
+                    || (kind != Kind.RAID && (intelDay != -1 || raidOutcome != RaidOutcome.NONE))
+                    || (kind == Kind.RAID && (intelDay < 0 || intelDay >= departed || departed - intelDay > 28))
+                    || ((raidOutcome == RaidOutcome.NONE || raidOutcome == RaidOutcome.CANCELLED)
+                        && (attackerLosses != 0 || defenderLosses != 0 || stockDisrupted != 0))
+                    || (raidOutcome != RaidOutcome.DISRUPTED && stockDisrupted != 0)
+                    || ((raidOutcome == RaidOutcome.DISRUPTED || raidOutcome == RaidOutcome.REPELLED) && observation != Observation.RIVAL))
+                throw new IllegalArgumentException("Invalid raid outcome");
             if (departed < 0 || due <= departed || (observation == Observation.UNKNOWN) != (observedDay == -1)
                     || (observedDay != -1 && (observedDay <= departed || observedDay > due)))
                 throw new IllegalArgumentException("Invalid expedition chronology");
         }
-        public boolean active() { return status == Status.OUTBOUND || status == Status.RETURNING; }
+        public boolean active() { return status == Status.OUTBOUND || status == Status.RETURNING || status == Status.ENGAGING; }
+        public int survivors() { return (kind == Kind.RAID ? RAID_MEMBERS : MEMBERS) - attackerLosses; }
+        Mission transition(Status next, long nextDue, Observation seen, long seenDay) {
+            return new Mission(id, target, kind, next, departed, nextDue, seen, seenDay,
+                    intelDay, raidOutcome, attackerLosses, defenderLosses, stockDisrupted);
+        }
     }
     private final NavigableMap<Region, Mission> missions = new TreeMap<>();
+    private final NavigableMap<Region, Mission> lastRaids = new TreeMap<>();
+    public Optional<Mission> lastRaid(Region home) { return Optional.ofNullable(lastRaids.get(home)); }
     public Optional<Mission> mission(Region home) { return Optional.ofNullable(missions.get(home)); }
-    public int away(Region home) { Mission m = missions.get(home); return m != null && m.active() ? MEMBERS : 0; }
-    public int traveling() { return (int)missions.values().stream().filter(Mission::active).count() * MEMBERS; }
+    public int away(Region home) { Mission m = missions.get(home); return m != null && m.active() ? m.survivors() : 0; }
+    public int traveling() { return missions.values().stream().filter(Mission::active).mapToInt(Mission::survivors).sum(); }
     private static UUID id(Colony c, Region target, Kind kind, long day) {
         return UUID.nameUUIDFromBytes(("hg-expedition-1:" + c.id() + ":" + target.x() + ":" + target.z() + ":" + kind + ":" + day).getBytes(StandardCharsets.UTF_8));
     }
@@ -54,6 +76,54 @@ public final class MonsterExpeditions {
         return c.population() + away(target) + MEMBERS <= c.species().capacity
                 && (c.guards() < Math.max(3, c.population() / 6) || (alert >= 35 && c.guards() < c.population() / 3));
     }
+    private static boolean raidHostile(MonsterSocietyState state, Colony home, Colony target) {
+        var own = state.strategy(home.region()).orElseThrow();
+        var other = state.strategy(target.region()).orElseThrow();
+        return home.species() != target.species() && !own.faction().equals(other.faction())
+                && (inherentlyHostile(home.species(), target.species()) || other.faction().equals(own.lastRival()));
+    }
+    /** A raid may wait for a later-coordinate target to finish its own ecology. Only adjacent origins can be pending. */
+    void resolveIncoming(MonsterSocietyState state, Region target, long day) {
+        for (Region home : candidates(target, 1)) {
+            Mission mission = missions.get(home);
+            if (mission != null && mission.status() == Status.ENGAGING && mission.target().equals(target) && mission.due() == day)
+                resolveRaid(state, home, mission, day);
+        }
+    }
+    private void resolveRaid(MonsterSocietyState state, Region home, Mission m, long day) {
+        Colony source = state.colony(home).orElseThrow();
+        Colony target = state.colony(m.target()).orElse(null);
+        Observation seen = observe(state, home, m.target(), day);
+        RaidOutcome result = RaidOutcome.CANCELLED;
+        int attackLost = 0, defenseLost = 0, disrupted = 0;
+        if (!source.extinct() && target != null && !target.extinct() && target.founded() < day
+                && seen == Observation.RIVAL && raidHostile(state, source, target)) {
+            if (source.lastDay() != day || target.lastDay() != day) throw new IllegalStateException("Raid requires both committed daily rosters");
+            // Three bounded tactical exchanges: defenders have local terrain, specialization and alert advantages.
+            for (int round = 0; round < 3 && attackLost < 2 && defenseLost < 2; round++) {
+                target = state.colony(m.target()).orElseThrow();
+                if (target.guards() == 0) break;
+                var roles = state.castes(m.target());
+                int attack = (RAID_MEMBERS - attackLost) * 4 + source.stage();
+                int defense = target.guards() * 3 + roles.defenders() + roles.exceptional() * 3
+                        + target.stage() + state.strategy(m.target()).orElseThrow().alert() / 20
+                        + state.suitability(m.target(), target.species()) / 50;
+                long salt = (round + 1L) * 0x9E3779B97F4A7C15L;
+                int roll = Math.floorMod(Long.hashCode(state.seed() ^ m.id().getLeastSignificantBits() ^ day ^ salt), attack + defense);
+                if (roll < attack) {
+                    state.raidGuardLoss(m.target(), day, new UUID(m.id().getMostSignificantBits(), m.id().getLeastSignificantBits() ^ salt));
+                    defenseLost++;
+                } else attackLost++;
+            }
+            target = state.colony(m.target()).orElseThrow();
+            result = attackLost < 2 && (target.guards() == 0 || defenseLost == 2) ? RaidOutcome.DISRUPTED : RaidOutcome.REPELLED;
+            if (result == RaidOutcome.DISRUPTED) disrupted = state.raidDisruptStock(m.target(), 6);
+            state.raidAlert(home, 12 + attackLost * 8);
+            state.raidAlert(m.target(), 24 + defenseLost * 8);
+        }
+        missions.put(home, new Mission(m.id(), m.target(), Kind.RAID, Status.RETURNING, m.departed(), day + 1,
+                seen, day, m.intelDay(), result, attackLost, defenseLost, disrupted));
+    }
     /** Called once, after this home's daily ecology update. Delivery uses current committed target state. */
     void tick(MonsterSocietyState state, Region home, long day) {
         Colony c = state.colony(home).orElseThrow();
@@ -62,6 +132,13 @@ public final class MonsterExpeditions {
             if (day < m.due()) return;
             int distance = distance(home, m.target());
             if (m.status() == Status.OUTBOUND) {
+                if (m.kind() == Kind.RAID) {
+                    Colony target = state.colony(m.target()).orElse(null);
+                    if (target != null && target.lastDay() < day && target.founded() < day) {
+                        missions.put(home, m.transition(Status.ENGAGING, day, Observation.UNKNOWN, -1));
+                    } else resolveRaid(state, home, m, day);
+                    return;
+                }
                 Observation sighting = observe(state, home, m.target(), day);
                 if (m.kind() == Kind.REINFORCE && needsAid(state, home, m.target(), day)) {
                     state.adjustExpeditionRoster(m.target(), MEMBERS, 0);
@@ -69,15 +146,18 @@ public final class MonsterExpeditions {
                 } else {
                     missions.put(home, new Mission(m.id(), m.target(), m.kind(), Status.RETURNING, m.departed(), day + distance, sighting, day));
                 }
-            } else {
+            } else if (m.status() == Status.RETURNING) {
                 Status result;
                 if (c.extinct()) result = Status.DISPERSED;
                 else {
-                    state.adjustExpeditionRoster(home, MEMBERS, 0);
-                    result = m.kind() == Kind.SCOUT ? Status.SCOUTED : Status.ABORTED;
+                    state.adjustExpeditionRoster(home, m.survivors(), 0);
+                    result = switch (m.kind()) { case SCOUT -> Status.SCOUTED; case REINFORCE -> Status.ABORTED;
+                        case RAID -> m.raidOutcome() == RaidOutcome.CANCELLED ? Status.ABORTED : Status.RAIDED; };
                 }
-                missions.put(home, new Mission(m.id(), m.target(), m.kind(), result, m.departed(), day, m.observation(), m.observedDay()));
-            }
+                Mission completed = m.transition(result, day, m.observation(), m.observedDay());
+                missions.put(home, completed);
+                if (m.kind() == Kind.RAID) lastRaids.put(home, completed);
+            } else throw new IllegalStateException("Unresolved raid from earlier day");
             return;
         }
         // One small group at a time; leave the champion and a home defense reserve behind.
@@ -86,6 +166,15 @@ public final class MonsterExpeditions {
         Region target = null; Kind kind = Kind.REINFORCE;
         for (Region candidate : candidates(home, 2)) {
             if (needsAid(state, home, candidate, day)) { target = candidate; break; }
+        }
+        long intelDay = -1;
+        if (target == null && c.stage() >= 3 && c.guards() - state.castes(home).exceptional() >= 12
+                && m != null && m.kind() == Kind.SCOUT && m.status() == Status.SCOUTED
+                && m.observation() == Observation.RIVAL && day - m.observedDay() <= 28) {
+            Colony rival = state.colony(m.target()).orElse(null);
+            if (rival != null && rival.founded() <= m.observedDay() && raidHostile(state, c, rival)) {
+                target = m.target(); kind = Kind.RAID; intelDay = m.observedDay();
+            }
         }
         if (target == null) {
             kind = Kind.SCOUT;
@@ -99,10 +188,12 @@ public final class MonsterExpeditions {
             }
         }
         if (target == null) return;
-        int distance = distance(home, target), cost = 4 * distance; // provision two guards for the round trip
+        int members = kind == Kind.RAID ? RAID_MEMBERS : MEMBERS;
+        int distance = distance(home, target), cost = members * 2 * distance;
         if (c.stock() < c.population() * 2 + cost) return;
-        state.adjustExpeditionRoster(home, -MEMBERS, -cost);
-        missions.put(home, new Mission(id(c, target, kind, day), target, kind, Status.OUTBOUND, day, day + distance, Observation.UNKNOWN, -1));
+        state.adjustExpeditionRoster(home, -members, -cost);
+        missions.put(home, new Mission(id(c, target, kind, day), target, kind, Status.OUTBOUND, day, day + distance,
+                Observation.UNKNOWN, -1, intelDay, RaidOutcome.NONE, 0, 0, 0));
     }
     /** Latest observation is deliberately not omniscient or permanent. */
     boolean recentlyScoutedEmpty(Region home, Region target, long day) {
@@ -111,47 +202,88 @@ public final class MonsterExpeditions {
                 && m.observation() == Observation.EMPTY && day - m.observedDay() <= 14;
     }
     void write(DataOutputStream out) throws IOException {
-        out.writeInt(missions.size());
-        for (var entry : missions.entrySet()) {
+        writeRecords(out, missions);
+        writeRecords(out, lastRaids);
+    }
+    private static void writeRecords(DataOutputStream out, NavigableMap<Region, Mission> records) throws IOException {
+        out.writeInt(records.size());
+        for (var entry : records.entrySet()) {
             Region home = entry.getKey(); Mission m = entry.getValue();
             out.writeInt(home.x()); out.writeInt(home.z());
             out.writeInt(m.target().x()); out.writeInt(m.target().z());
             out.writeLong(m.id().getMostSignificantBits()); out.writeLong(m.id().getLeastSignificantBits());
             out.writeUTF(m.kind().name()); out.writeUTF(m.status().name());
             out.writeLong(m.departed()); out.writeLong(m.due()); out.writeUTF(m.observation().name()); out.writeLong(m.observedDay());
+            out.writeLong(m.intelDay()); out.writeUTF(m.raidOutcome().name()); out.writeByte(m.attackerLosses());
+            out.writeByte(m.defenderLosses()); out.writeByte(m.stockDisrupted());
         }
     }
-    void read(DataInputStream in, MonsterSocietyState state) throws IOException {
+    void read(DataInputStream in, MonsterSocietyState state, int schema) throws IOException {
+        readRecords(in, state, schema, missions, false);
+        if (schema >= 6) readRecords(in, state, schema, lastRaids, true);
+        for (var entry : lastRaids.entrySet()) {
+            Mission latest = missions.get(entry.getKey()), report = entry.getValue();
+            if (latest == null || (!latest.equals(report) && report.due() >= latest.departed()))
+                throw new IllegalArgumentException("Invalid raid archive chronology");
+        }
+        for (var entry : missions.entrySet()) {
+            Mission m = entry.getValue();
+            if (m.kind() == Kind.RAID && !m.active() && !m.equals(lastRaids.get(entry.getKey())))
+                throw new IllegalArgumentException("Completed raid is missing its report");
+        }
+    }
+    private static void readRecords(DataInputStream in, MonsterSocietyState state, int schema,
+                                    NavigableMap<Region, Mission> records, boolean archive) throws IOException {
         int count = in.readInt();
         if (count < 0 || count > MAX_COLONIES) throw new IllegalArgumentException("Invalid expedition count");
         for (int i = 0; i < count; i++) {
             Region home = new Region(in.readInt(), in.readInt()); Region target = new Region(in.readInt(), in.readInt());
             UUID uuid = new UUID(in.readLong(), in.readLong());
-            Mission m = new Mission(uuid, target, Kind.valueOf(in.readUTF()), Status.valueOf(in.readUTF()),
-                    in.readLong(), in.readLong(), Observation.valueOf(in.readUTF()), in.readLong());
+            Kind kind = Kind.valueOf(in.readUTF()); Status status = Status.valueOf(in.readUTF());
+            long departed = in.readLong(), due = in.readLong(); Observation observation = Observation.valueOf(in.readUTF());
+            long observedDay = in.readLong();
+            Mission m = schema >= 6 ? new Mission(uuid, target, kind, status, departed, due, observation, observedDay,
+                    in.readLong(), RaidOutcome.valueOf(in.readUTF()), in.readUnsignedByte(), in.readUnsignedByte(), in.readUnsignedByte())
+                    : new Mission(uuid, target, kind, status, departed, due, observation, observedDay);
+            if (schema < 6 && (kind == Kind.RAID || status == Status.ENGAGING || status == Status.RAIDED))
+                throw new IllegalArgumentException("Unknown legacy mission");
             Colony c = state.colony(home).orElseThrow(() -> new IllegalArgumentException("Missing expedition home"));
             int d = distance(home, target);
-            if (!validRoute(home, target) || (m.kind() == Kind.SCOUT && d != 1) || !id(c, target, m.kind(), m.departed()).equals(uuid)
+            if (!validRoute(home, target) || (m.kind() != Kind.REINFORCE && d != 1) || !id(c, target, m.kind(), m.departed()).equals(uuid)
                     || m.departed() < c.founded() || m.departed() - c.founded() < 28 || m.departed() % 14 != 3
                     || m.departed() > Long.MAX_VALUE - 4 || m.departed() > c.lastDay() || c.stage() < 2
-                    || (m.active() ? m.due() <= c.lastDay() : m.due() > c.lastDay())
-                    || (m.active() && c.population() + MEMBERS > c.species().capacity))
+                    || (m.status() == Status.ENGAGING ? m.due() != c.lastDay() : m.active() ? m.due() <= c.lastDay() : m.due() > c.lastDay())
+                    || (m.active() && c.population() + m.survivors() > c.species().capacity))
                 throw new IllegalArgumentException("Invalid expedition ownership or timing");
             if (m.kind() == Kind.REINFORCE) {
                 Colony destination = state.colony(target).orElseThrow(() -> new IllegalArgumentException("Missing reinforcement destination"));
                 if (destination.founded() >= m.departed() || !state.strategy(home).orElseThrow().faction().equals(state.strategy(target).orElseThrow().faction()))
                     throw new IllegalArgumentException("Invalid reinforcement faction");
             }
+            if (m.kind() == Kind.RAID) {
+                Colony rival = state.colony(target).orElseThrow(() -> new IllegalArgumentException("Missing raid target"));
+                if (rival.founded() > m.intelDay() || c.founded() >= m.intelDay() || c.stage() < 3
+                        || c.species() == rival.species() || state.strategy(home).orElseThrow().faction().equals(state.strategy(target).orElseThrow().faction()))
+                    throw new IllegalArgumentException("Invalid raid intelligence or target");
+                if (m.status() == Status.ENGAGING && (rival.lastDay() != m.due() - 1 || target.compareTo(home) <= 0
+                        || state.completedDay() != m.due() - 1)) throw new IllegalArgumentException("Invalid pending engagement");
+            }
             long arrival = m.departed() + d, returnDay = arrival + d;
+            boolean raid = m.kind() == Kind.RAID;
+            boolean resolvedRaid = raid && m.raidOutcome() != RaidOutcome.NONE;
             boolean valid = switch (m.status()) {
-                case OUTBOUND -> m.due() == arrival && m.observation() == Observation.UNKNOWN;
-                case RETURNING -> m.due() == returnDay && m.observedDay() == arrival;
+                case OUTBOUND -> m.due() == arrival && m.observation() == Observation.UNKNOWN && !resolvedRaid;
+                case ENGAGING -> raid && m.due() == arrival && m.observation() == Observation.UNKNOWN && !resolvedRaid;
+                case RETURNING -> m.due() == returnDay && m.observedDay() == arrival && (!raid || resolvedRaid);
                 case SCOUTED -> m.kind() == Kind.SCOUT && m.due() == returnDay && m.observedDay() == arrival;
                 case REINFORCED -> m.kind() == Kind.REINFORCE && m.due() == arrival && m.observedDay() == arrival && m.observation() == Observation.ALLY;
-                case ABORTED -> m.kind() == Kind.REINFORCE && m.due() == returnDay && m.observedDay() == arrival;
-                case DISPERSED -> m.due() == returnDay && m.observedDay() == arrival && c.extinct();
+                case ABORTED -> (m.kind() == Kind.REINFORCE || raid && m.raidOutcome() == RaidOutcome.CANCELLED)
+                        && m.due() == returnDay && m.observedDay() == arrival;
+                case RAIDED -> resolvedRaid && m.raidOutcome() != RaidOutcome.CANCELLED && m.due() == returnDay && m.observedDay() == arrival;
+                case DISPERSED -> m.due() == returnDay && m.observedDay() == arrival && c.extinct() && (!raid || resolvedRaid);
             };
-            if (!valid || missions.putIfAbsent(home, m) != null) throw new IllegalArgumentException("Invalid expedition phase");
+            if (!valid || (archive && (!raid || m.active())) || records.putIfAbsent(home, m) != null)
+                throw new IllegalArgumentException("Invalid expedition phase");
         }
     }
 }

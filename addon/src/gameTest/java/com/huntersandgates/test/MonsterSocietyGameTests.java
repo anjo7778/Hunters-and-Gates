@@ -117,6 +117,54 @@ public final class MonsterSocietyGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
+    public static void monsterEcologyPreservesPendingRaidsAndReports(GameTestHelper helper) {
+        var home = new Region(0, 0); var east = new Region(1, 0);
+        var initial = new MonsterSocietyState(1, 0);
+        var a = initial.found(home, Species.UNDEAD, 0);
+        var b = initial.found(east, Species.DEMON, 0);
+        byte[] fixture;
+        try {
+            var bytes = new java.io.ByteArrayOutputStream();
+            try (var out = new java.io.DataOutputStream(bytes)) {
+                out.writeInt(5); out.writeLong(1); out.writeLong(30); out.writeBoolean(false); out.writeInt(2);
+                for (var c : java.util.List.of(a, b)) {
+                    boolean attacker = c.id().equals(a.id());
+                    out.writeInt(c.region().x()); out.writeInt(c.region().z()); out.writeUTF(c.species().name());
+                    out.writeLong(c.id().getMostSignificantBits()); out.writeLong(c.id().getLeastSignificantBits());
+                    out.writeLong(0); out.writeLong(30); out.writeInt(1);
+                    out.writeInt(attacker ? 24 : 12); out.writeInt(attacker ? 16 : 4); out.writeInt(0);
+                    out.writeInt(240); out.writeInt(attacker ? 512 : 384); out.writeInt(120);
+                    out.writeLong(c.id().getMostSignificantBits()); out.writeLong(c.id().getLeastSignificantBits());
+                    out.writeInt(0); out.writeLong(0); out.writeLong(0); out.writeLong(-1);
+                    out.writeBoolean(false); out.writeByte(0);
+                }
+                out.writeInt(0);
+            }
+            fixture = bytes.toByteArray();
+        } catch (java.io.IOException impossible) { throw new java.io.UncheckedIOException(impossible); }
+        var state = MonsterSocietyState.decode(fixture);
+        while (state.completedDay() < 45) state.advance(45, 32);
+        state.advance(46, 1);
+        helper.assertTrue(state.expedition(home).orElseThrow().status() == com.huntersandgates.monster.MonsterExpeditions.Status.ENGAGING,
+                "Real abstract scout and raid have reached a pending engagement");
+        var registries = helper.getLevel().registryAccess();
+        var restored = MonsterSocietySavedData.load(new MonsterSocietySavedData(state).save(new CompoundTag(), registries), registries);
+        helper.assertTrue(restored.healthy(1) && Arrays.equals(state.encode(), restored.state().encode()),
+                "Pending engagement survives the native NBT adapter");
+        while (state.completedDay() < 47) state.advance(47, 32);
+        while (restored.state().completedDay() < 47) restored.state().advance(47, 1);
+        helper.assertTrue(Arrays.equals(state.encode(), restored.state().encode()), "Attack and withdrawal commit once across interrupted work");
+        var report = restored.state().lastRaid(home).orElseThrow();
+        helper.assertTrue(report.raidOutcome() == com.huntersandgates.monster.MonsterExpeditions.RaidOutcome.DISRUPTED
+                && report.attackerLosses() == 1 && report.defenderLosses() == 2 && report.stockDisrupted() == 6,
+                "Saved report contains the actual simulated casualties and resource debit");
+        var archived = MonsterSocietySavedData.load(new MonsterSocietySavedData(restored.state()).save(new CompoundTag(), registries), registries);
+        helper.assertTrue(archived.healthy(1) && archived.state().lastRaid(home).orElseThrow().equals(report),
+                "Completed raid history survives native NBT");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
     public static void monsterEcologyPreservesUnreadableSavedData(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
         var corrupt = new CompoundTag();

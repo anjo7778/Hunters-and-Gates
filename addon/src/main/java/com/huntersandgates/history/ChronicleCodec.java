@@ -15,7 +15,7 @@ import java.util.UUID;
  */
 public final class ChronicleCodec {
     private static final int MAGIC = 0x48474348; // HGCH
-    public static final int SCHEMA = 2;
+    public static final int SCHEMA = 3;
     public static final int MAX_BYTES = 4 * 1024 * 1024;
     private ChronicleCodec() {}
 
@@ -37,6 +37,11 @@ public final class ChronicleCodec {
                 for (var event : saved.events()) writeEvent(out, event);
                 out.writeInt(saved.pending().size());
                 for (var event : saved.pending()) writeEvent(out, event);
+                out.writeLong(saved.captureGap().count());
+                if (saved.captureGap().count() > 0) {
+                    writeUuid(out, saved.captureGap().firstSource());
+                    out.writeLong(saved.captureGap().firstCycle());
+                }
             }
             if (bytes.size() > MAX_BYTES) throw new IllegalStateException("Chronicle exceeds byte budget");
             return bytes.toByteArray();
@@ -51,7 +56,7 @@ public final class ChronicleCodec {
         try (var in = new DataInputStream(new ByteArrayInputStream(bytes))) {
             if (in.readInt() != MAGIC) throw new IllegalArgumentException("Invalid chronology header");
             int schema = in.readInt();
-            if (schema != 1 && schema != SCHEMA)
+            if (schema < 1 || schema > SCHEMA)
                 throw new IllegalArgumentException("Unsupported chronology schema");
             int version = in.readInt();
             if (version != WorldChronicle.GENERATION_VERSION)
@@ -70,9 +75,13 @@ public final class ChronicleCodec {
             int pendingCount = schema == 1 ? 0 : bounded(in.readInt(), 0, WorldChronicle.MAX_PENDING);
             var pending = new ArrayList<WorldChronicle.Event>(pendingCount);
             for (int i = 0; i < pendingCount; i++) pending.add(readEvent(in));
+            long gaps = schema >= 3 ? in.readLong() : 0;
+            if (gaps < 0) throw new IllegalArgumentException("Invalid capture gap count");
+            var gap = gaps == 0 ? WorldChronicle.CaptureGap.none() :
+                    new WorldChronicle.CaptureGap(gaps, readUuid(in), in.readLong());
             if (in.read() != -1) throw new IllegalArgumentException("Trailing chronology data");
             return WorldChronicle.restore(new WorldChronicle.Snapshot(
-                    version, seed, start, era, migrated == 1, regions, events, pending));
+                    version, seed, start, era, migrated == 1, regions, events, pending, gap));
         } catch (IOException invalid) {
             throw new IllegalArgumentException("Unreadable chronology", invalid);
         }

@@ -191,4 +191,92 @@ public final class EquipmentReinforcementGameTests {
         }
         helper.succeed();
     }
+
+    @GameTest(template="empty",batch="equipment_enhancement",timeoutTicks=120)
+    public static void paidRunestonesUseNativeRecipesAndExactlyOneCompatibleSocket(GameTestHelper helper){
+        try(var actor=TestHunters.awakened(helper)){
+            var player=actor.player;
+            var enchantment=helper.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.UNBREAKING);
+            for(var rune:EquipmentRunestones.Rune.values()){
+                String id=rune==EquipmentRunestones.Rune.PRECISION?"huntersgates:argentite_sword":
+                    "huntersgates:adamantite_guardian_chestplate";
+                String catalyst=switch(rune){
+                    case PRECISION -> "minecraft:arrow";
+                    case PROTECTION -> "huntersgates:mithril_ingot";
+                    case SWIFTNESS -> "minecraft:feather";
+                };
+                var recipeId=ResourceLocation.parse("huntersgates:"+rune.id()+"_runestone");
+                var holder=helper.getLevel().getRecipeManager().byKey(recipeId).orElseThrow();
+                helper.assertTrue(holder.value() instanceof net.minecraft.world.item.crafting.CraftingRecipe,"Ordinary native runestone recipe");
+                var recipe=(net.minecraft.world.item.crafting.CraftingRecipe)holder.value();
+                var input=net.minecraft.world.item.crafting.CraftingInput.of(3,1,List.of(
+                    stack("huntersgates:resonance_crystal"),stack(catalyst),stack("sololeveling:mana_crystal_c")));
+                helper.assertTrue(recipe.matches(input,helper.getLevel()),"Exact paid recipe inputs");
+                var reagent=recipe.assemble(input,helper.getLevel().registryAccess());
+                helper.assertTrue(rune.isItem(reagent)&&reagent.getCount()==1,"Native crafting produces a single correct runestone");
+                var gear=stack(id);
+                gear.setDamageValue(gear.getMaxDamage()/2);
+                int damage=gear.getDamageValue();
+                gear.set(DataComponents.CUSTOM_NAME,Component.literal("Socket test"));
+                gear.enchant(enchantment,1);
+                CustomData.update(DataComponents.CUSTOM_DATA,gear,t->{
+                    t.putInt(EquipmentReinforcement.LEVEL_KEY,3);
+                    t.putInt(EquipmentReinforcement.EVOLUTION_KEY,1);
+                    t.putString("unrelated","preserved");
+                });
+                player.giveExperienceLevels(100);
+                var m=menu(helper,player,gear,reagent.copyWithCount(2));
+                int xp=player.experienceLevel,cost=m.getCost();
+                var preview=m.getSlot(2).getItem().copy();
+                helper.assertTrue(cost==EquipmentRunestones.BASE_XP
+                    &&EquipmentRunestones.socket(gear).rune()==null
+                    &&EquipmentRunestones.socket(preview).rune()==rune
+                    &&m.getSlot(1).getItem().getCount()==2&&player.experienceLevel==xp,"Preview is read-only");
+                m.clicked(2,0,ClickType.PICKUP,player);
+                var result=m.getCarried().copy();
+                helper.assertTrue(ItemStack.matches(result,preview)&&m.getSlot(0).getItem().isEmpty()
+                    &&m.getSlot(1).getItem().getCount()==1&&player.experienceLevel==xp-cost,"Actual anvil pickup consumes one rune and exact XP");
+                m.setCarried(ItemStack.EMPTY);
+                result=ItemStack.parse(helper.getLevel().registryAccess(),result.save(helper.getLevel().registryAccess())).orElseThrow();
+                var profile=GearProfiles.find(result).orElseThrow();
+                helper.assertTrue(EquipmentRunestones.socket(result).valid()&&EquipmentRunestones.socket(result).rune()==rune
+                    &&result.getDamageValue()==damage&&result.getEnchantmentLevel(enchantment)==1
+                    &&result.getHoverName().getString().equals("Socket test")
+                    &&result.get(DataComponents.CUSTOM_DATA).copyTag().getString("unrelated").equals("preserved")
+                    &&EquipmentReinforcement.level(result)==3&&EquipmentReinforcement.evolution(result)==1,
+                    "Serialized exact gear retains all unrelated components and enhancement states");
+                var mods=result.getAttributeModifiers().modifiers().stream()
+                    .filter(e->e.modifier().id().equals(EquipmentRunestones.modifierId(profile))).toList();
+                var attribute=switch(rune){
+                    case PRECISION -> Attributes.ATTACK_DAMAGE;
+                    case PROTECTION -> Attributes.ARMOR_TOUGHNESS;
+                    case SWIFTNESS -> Attributes.MOVEMENT_SPEED;
+                };
+                var slot=profile.weapon()?EquipmentSlot.MAINHAND:((ArmorItem)result.getItem()).getEquipmentSlot();
+                helper.assertTrue(mods.size()==1&&mods.getFirst().slot().test(slot)
+                    &&mods.getFirst().attribute().equals(attribute)&&mods.getFirst().modifier().amount()==rune.bonus(),
+                    "Single native modifier on the correct equipment slot");
+                checkBonus(helper,result,3);
+                helper.assertTrue(menu(helper,player,result,reagent).getSlot(2).getItem().isEmpty(),"No second rune or free replacement");
+                var repair=menu(helper,player,result,stack(profile.repair())).getSlot(2).getItem();
+                helper.assertTrue(!repair.isEmpty()&&repair.getDamageValue()<damage&&EquipmentRunestones.socket(repair).rune()==rune,
+                    "Native repair retains socket");
+                var wrong=stack(profile.weapon()?"huntersgates:runefrost_boots":"huntersgates:argentite_sword");
+                helper.assertTrue(menu(helper,player,wrong,reagent).getSlot(2).getItem().isEmpty(),"Wrong category denied");
+                helper.assertTrue(menu(helper,player,new ItemStack(Items.IRON_SWORD),reagent).getSlot(2).getItem().isEmpty(),"Unreviewed gear denied");
+                var malformed=gear.copy();
+                CustomData.update(DataComponents.CUSTOM_DATA,malformed,t->t.putString(EquipmentRunestones.SOCKET_KEY,"unknown"));
+                helper.assertTrue(!EquipmentRunestones.socket(malformed).valid()
+                    &&menu(helper,player,malformed,reagent).getSlot(2).getItem().isEmpty()
+                    &&menu(helper,player,malformed,new ItemStack(EquipmentContent.CORRUPTED_CRYSTAL.get(),8)).getSlot(2).getItem().isEmpty(),
+                    "Unknown saved rune cannot be replaced or legitimated through evolution");
+                player.giveExperienceLevels(-player.experienceLevel);
+                var unpaid=menu(helper,player,gear,reagent);
+                unpaid.clicked(2,0,ClickType.PICKUP,player);
+                helper.assertTrue(unpaid.getCarried().isEmpty()&&!unpaid.getSlot(0).getItem().isEmpty()
+                    &&unpaid.getSlot(1).getItem().getCount()==1,"No free socket without XP");
+            }
+        }
+        helper.succeed();
+    }
 }

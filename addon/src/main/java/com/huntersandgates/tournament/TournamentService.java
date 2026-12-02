@@ -4,6 +4,8 @@ import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.platform.HumanPotential.Rank;
 import com.huntersandgates.power.PowerCombat;
 import com.huntersandgates.society.network.SocietyView;
+import com.huntersandgates.society.network.SocietyDirectory;
+import com.huntersandgates.society.network.SocietyDirectory.Section;
 import com.huntersandgates.tournament.TournamentState.*;
 import java.nio.file.Files;
 import java.util.ArrayList;
@@ -577,10 +579,16 @@ public final class TournamentService {
     private static SocietyView.Row row(String id, String name, List<String> lines, SocietyView.Action... actions) {
         return new SocietyView.Row(id, name, lines, List.of(actions));
     }
-    public static List<SocietyView.Row> rows(ServerPlayer player) {
+    public static List<SocietyView.Row> rows(ServerPlayer player) { return directory(player).rows(); }
+    public static SocietyDirectory.Projection directory(ServerPlayer player) {
         var saved = data(player.server);
-        if (!saved.healthy()) return List.of(row("tournament_unavailable", "Tournament records preserved", List.of("Unreadable records have paused competitions. Existing data was not replaced.")));
-        var state = saved.state(); var rows = new ArrayList<SocietyView.Row>();
+        var rows = new SocietyDirectory.Projection(SocietyView.Page.TOURNAMENTS);
+        rows.section(Section.ORGANIZER);
+        if (!saved.healthy()) {
+            rows.add(row("tournament_unavailable", "Tournament records preserved", List.of("Unreadable records have paused competitions. Existing data was not replaced.")));
+            return rows;
+        }
+        var state = saved.state();
         rows.add(row("tournament_overview", "Tournament Association · Season " + (cycle(player.server) / TournamentState.SEASON_DAYS + 1),
                 List.of("Individual and guild championships · training, academy, national and international events",
                         "Newcomer events require real newcomer history. Open divisions enforce a temporary rank ceiling.",
@@ -599,12 +607,14 @@ public final class TournamentService {
                 button("enabled", "Toggle scheduling", "Pause or enable competitions; pausing ends active bouts safely."),
                 button("frequency", "Event frequency", "Enter 1–365 society days between NPC event proposals.")));
         Bout ownBout = bout(player);
+        rows.section(Section.BOUTS);
         if (ownBout != null) rows.add(row("tournament_current_bout", "Your active bout",
                 List.of("Effective ceiling " + state.event(ownBout.event).rules().cap(),
                         "Time remaining: " + Math.max(0, (state.event(ownBout.event).rules().boutTicks() - now(player.server) + ownBout.started) / 20) + " seconds",
                         "Releasing the limiter is an immediate disqualification and never restores health or mana."),
                 button("surrender", "Surrender", "Concede the bout safely."),
                 button("limiter_release", "Release limiter", "Disqualify yourself and remove this bout's temporary limiter.")));
+        rows.section(Section.VENUES);
         for (ArenaSite site : state.arenas()) rows.add(row(site.id().toString(), site.name(),
                 List.of("Venue at " + site.arena().x() + ", " + site.arena().y() + ", " + site.arena().z(),
                         "Marked combat ring, spectator galleries and medical area."),
@@ -620,19 +630,23 @@ public final class TournamentService {
             if (event.active()) actions.add(button("spectate", "Spectate", "Visit the venue, then join its protected gallery."));
             else if (state.prizeEntitlement(event.id(), player.getUUID()) > 0 || state.refundEntitlement(event.id(), player.getUUID()) > 0)
                 actions.add(button("claim", "Claim payment", "Collect your funded prize or unused sponsor refund once."));
+            rows.section(Section.EVENTS);
             rows.add(new SocietyView.Row(event.id().toString(), event.name(), List.of(title(event.status().name()) + " · " + title(event.rules().division().name()) + " · ceiling " + event.rules().cap(),
                     "Entrants " + event.entrants().size() + "/" + event.rules().capacity() + " · " + title(event.rules().format().name()) + " · country " + event.rules().country(),
                     "Prize escrow: " + event.prizePool() + " gold · season " + (event.season() + 1),
                     "Venue " + event.arena().x() + ", " + event.arena().y() + ", " + event.arena().z(),
-                    event.champion() == null ? "No champion declared." : "Champion: " + publicName(player.server, event, event.champion())), actions));
+                    event.champion() == null ? "No champion declared." : "Champion: " + publicName(player.server, event, event.champion())), actions).withCard(bracketView(player.server,event)));
+            rows.section(Section.ORGANIZER);
             if (event.active() && CountryServer.canEdit(player)) rows.add(row("enroll_" + event.id(), "NPC entry · " + event.name(),
                     List.of("Use /huntertournament enroll " + event.id() + " <Hunter UUID> for a willing local Hunter.",
                             "NPCs retain their native identities and cannot accept conflicting raids or contracts while entered.")));
+            rows.section(Section.BOUTS);
             for (Match match : event.matches()) rows.add(row(match.id().toString(), "Round " + (match.round() + 1) + " · Bout " + (match.slot() + 1),
                     List.of(publicName(player.server, event, match.first()) + " vs " + publicName(player.server, event, match.second()),
                             match.resolved() ? title(match.outcome().name()) + " · " + (match.winner() == null ? "No winner" : publicName(player.server, event, match.winner())) : "Awaiting a physical bout",
                             match.contested() ? "Verified contested match" : "No competitive credit without a played bout")));
         }
+        rows.section(Section.STANDINGS);
         for (Standing standing : state.standings().stream().filter(s -> society() && TournamentSocietyBridge.publicVisible(player.server, s.id())).limit(40).toList()) rows.add(row("standing_" + standing.id(), standing.name(),
                 List.of("Country " + standing.country() + " · " + standing.wins() + " wins · " + standing.titles() + " titles · " + standing.points() + " points",
                         "Season " + (standing.season() + 1) + ": " + standing.seasonWins() + " wins, " + standing.seasonPoints() + " points",
@@ -640,6 +654,21 @@ public final class TournamentService {
         for (GuildStanding standing : state.guildStandings().stream().limit(20).toList()) rows.add(row("guild_" + standing.guild(), "Guild championship standings",
                 List.of(standing.guild().toString(), standing.wins() + " wins · " + standing.titles() + " titles · " + standing.points() + " points")));
         return rows;
+    }
+    /** Actual native event results, with the same public-name disclosure as the existing bout rows. */
+    static SocietyView.Bracket bracketView(MinecraftServer server,Event event){
+        var names=event.entrants().stream().map(entry->bracketName(server,event,entry.id())).toList();
+        var bouts=event.matches().stream().map(match->new SocietyView.BracketBout(match.round(),match.slot(),
+                bracketName(server,event,match.first()),bracketName(server,event,match.second()),
+                match.winner()==null?0:match.winner().equals(match.first())?1:2,
+                match.resolved()?SocietyView.BoutResult.valueOf(match.outcome().name()):SocietyView.BoutResult.PENDING,match.contested())).toList();
+        return new SocietyView.Bracket(SocietyView.BracketStatus.valueOf(event.status().name()),event.rules().cap().name(),
+                event.rules().capacity(),names,bouts,bracketName(server,event,event.champion()));
+    }
+    private static String bracketName(MinecraftServer server,Event event,UUID id){
+        if(id==null)return "";
+        String value=publicName(server,event,id).replaceAll("[\\p{Cntrl}§]"," ").strip();
+        return value.isEmpty()?"Unnamed Hunter":value.substring(0,Math.min(64,value.length()));
     }
     private static String name(Event event, UUID id) { return id == null ? "Bye" : event.entrant(id).name(); }
     private static String publicName(MinecraftServer server, Event event, UUID id) {

@@ -214,6 +214,105 @@ public final class NativeSocietyMonsterGateGameTests {
         traceFailures(helper);
         withRegionalTerrain(helper, () -> nativeSsResponseAfterLoaded(helper));
     }
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void requestedEmergencyReinforcementUsesNativeResponseAndLoadedTerrain(GameTestHelper helper){
+        traceFailures(helper);
+        withRegionalTerrain(helper,()->{
+            try(var f=new Fixture(helper,true)){
+                var countries=CountryServer.data(f.server).state();int origin=countries.countryAt(f.origin.getX(),f.origin.getZ());
+                helper.assertTrue(origin>=0&&countries.config().countryCount()>=3,"Three native regional policies are available");
+                int aid=(origin+1)%countries.config().countryCount(),closed=(origin+2)%countries.config().countryCount();
+                f.configureAid(origin,aid,closed);f.floor();
+                var local=f.team(origin,7,100);var lawful=f.team(aid,4,10_000);var forbidden=f.team(closed,7,100_000);
+                UUID id=UUID.randomUUID();var mob=f.mob();tag(mob,id,7,f.origin);
+                var ledger=f.saved.state().disasters();ledger.witness(id,f.level.getGameTime()/24_000L);
+                helper.assertTrue(ledger.incident(id).orElseThrow().detected(),"Actual tagged escape has a reported incident");
+                var nativeIncident=incident(id,f.origin,7,f.level.getGameTime());var view=(NativeMonsterIncident)nativeIncident;
+                NativeMonsterGateBridge.beginResponse(f.server,view);NativeMonsterGateBridge.endResponse();
+                try(var stranger=TestHunters.unawakened(helper)){
+                    var request=new com.huntersandgates.society.network.SocietyNetwork.Request(1,0,
+                            com.huntersandgates.society.network.SocietyView.Page.ASSOCIATION,0,"incident_dispatch","outbreak-"+id,"0");
+                    var denied=com.huntersandgates.monster.IncidentOperationsService.handle(stranger.player,request,0,0);
+                    helper.assertTrue(!CountryServer.canEdit(stranger.player)&&denied.status().equals("denied")&&denied.rows().isEmpty()
+                            &&NativeMonsterGateBridge.responseView(f.server,id).status()==com.huntersandgates.monster.EmergencyDispatchQueue.Status.READY,
+                            "A non-owner cannot request dispatch or obtain live operations telemetry");
+                    var cancel=new com.huntersandgates.society.network.SocietyNetwork.Request(3,0,
+                            com.huntersandgates.society.network.SocietyView.Page.ASSOCIATION,0,"incident_cancel","outbreak-"+id,"0");
+                    helper.assertTrue(com.huntersandgates.monster.IncidentOperationsService.handle(stranger.player,cancel,0,0).status().equals("denied"),
+                            "A non-owner cannot cancel native emergency requests");
+                    var read=new com.huntersandgates.society.network.SocietyNetwork.Request(2,0,
+                            com.huntersandgates.society.network.SocietyView.Page.ASSOCIATION,0,"incident_live","outbreak-"+id,"0");
+                    helper.assertTrue(com.huntersandgates.monster.IncidentOperationsService.handle(stranger.player,read,0,0).rows().isEmpty(),
+                            "Non-owner live telemetry is unavailable");
+                }
+                int cx=Math.floorDiv(f.origin.getX(),16)*16+8,cz=Math.floorDiv(f.origin.getZ(),16)*16+8;
+                var home=MonsterSocietyState.Region.atBlock(f.origin.getX(),f.origin.getZ());
+                var terrain=com.huntersandgates.monster.IncidentOperationsService.sampleTerrain(f.level,cx,cz,java.util.Set.of(home));
+                helper.assertTrue(!terrain.isEmpty()&&com.huntersandgates.monster.IncidentOperationsService.sampleTerrain(
+                        f.level,cx,cz,java.util.Set.of()).isEmpty(),"Live terrain includes loaded reported regions only");
+                for(var sample:terrain){
+                    int x=cx+(sample.index()%11-5)*16,z=cz+(sample.index()/11-5)*16;
+                    var chunk=f.level.getChunkSource().getChunkNow(Math.floorDiv(x,16),Math.floorDiv(z,16));
+                    helper.assertTrue(chunk!=null&&MonsterSocietyState.Region.atBlock(x,z).equals(home)
+                            &&sample.height()==chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,x&15,z&15),
+                            "Each displayed sample is an actual loaded native surface column");
+                }
+                helper.assertTrue(NativeMonsterGateBridge.requestReinforcement(f.server,id)&&!NativeMonsterGateBridge.requestReinforcement(f.server,id),
+                        "The same reported incident accepts only one outstanding reinforcement request");
+                invoke("ensureResponse",new Class<?>[]{MinecraftServer.class,HunterSocietySavedData.class,nativeIncident.getClass(),long.class},
+                        f.server,f.society,nativeIncident,f.level.getGameTime());
+                var observed=NativeMonsterGateBridge.responseView(f.server,id);
+                helper.assertTrue(observed.status()==com.huntersandgates.monster.EmergencyDispatchQueue.Status.DISPATCHED&&observed.added()>0
+                        &&view.hg$monsterResponders().containsAll(local.stream().map(p->p.hunterId).toList())
+                        &&lawful.stream().anyMatch(p->view.hg$monsterResponders().contains(p.hunterId))
+                        &&forbidden.stream().noneMatch(p->view.hg$monsterResponders().contains(p.hunterId))
+                        &&observed.roster().size()==view.hg$monsterResponders().size()
+                        &&view.hg$monsterResponders().size()<=NativeMonsterGateBridge.COALITION_LIMIT,
+                        "A request is fulfilled through the real native roster and lawful coalition selection only");
+                helper.assertTrue(!NativeMonsterGateBridge.requestReinforcement(f.server,id)
+                        &&!NativeMonsterGateBridge.cancelReinforcement(f.server,id)
+                        &&f.hunters.stream().allMatch(p->p.wins==0&&p.raids==0),
+                        "Repeated commands neither duplicate teams nor create rewards");
+            }
+            helper.succeed();
+        });
+    }
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 12_000)
+    public static void requestedIndividualHunterUsesExactNativeIdentity(GameTestHelper helper){
+        traceFailures(helper);
+        withRegionalTerrain(helper,()->{
+            try(var f=new Fixture(helper,true)){
+                var countries=CountryServer.data(f.server).state();int origin=countries.countryAt(f.origin.getX(),f.origin.getZ());
+                helper.assertTrue(origin>=0&&countries.config().countryCount()>=3,"Three native regional policies are available");
+                int aid=(origin+1)%countries.config().countryCount(),closed=(origin+2)%countries.config().countryCount();
+                f.configureAid(origin,aid,closed);f.floor();
+                var local=f.team(origin,7,100);var lawful=f.team(aid,4,10_000);var forbidden=f.team(closed,7,100_000);
+                UUID id=UUID.randomUUID();var mob=f.mob();tag(mob,id,7,f.origin);
+                var ledger=f.saved.state().disasters();ledger.witness(id,f.level.getGameTime()/24_000L);
+                var nativeIncident=incident(id,f.origin,7,f.level.getGameTime());var view=(NativeMonsterIncident)nativeIncident;
+                NativeMonsterGateBridge.beginResponse(f.server,view);NativeMonsterGateBridge.endResponse();
+                var choices=NativeMonsterGateBridge.reinforcementChoices(f.server,ledger.incident(id).orElseThrow());
+                var selected=lawful.getFirst().hunterId;
+                helper.assertTrue(choices.stream().anyMatch(c->c.id().equals(selected))
+                        &&choices.stream().noneMatch(c->forbidden.stream().anyMatch(p->p.hunterId.equals(c.id()))),
+                        "The picker contains available lawful identities, never a closed-border Hunter");
+                helper.assertTrue(!NativeMonsterGateBridge.requestReinforcement(f.server,id,forbidden.getFirst().hunterId)
+                        &&NativeMonsterGateBridge.requestReinforcement(f.server,id,selected),
+                        "An exact lawful selection queues; a forbidden identity cannot");
+                invoke("ensureResponse",new Class<?>[]{MinecraftServer.class,HunterSocietySavedData.class,nativeIncident.getClass(),long.class},
+                        f.server,f.society,nativeIncident,f.level.getGameTime());
+                var receipt=NativeMonsterGateBridge.responseView(f.server,id);
+                helper.assertTrue(receipt.status()==com.huntersandgates.monster.EmergencyDispatchQueue.Status.DISPATCHED&&receipt.added()==1
+                        &&view.hg$monsterResponders().contains(selected)
+                        &&lawful.stream().filter(p->!p.hunterId.equals(selected)).noneMatch(p->view.hg$monsterResponders().contains(p.hunterId))
+                        &&forbidden.stream().noneMatch(p->view.hg$monsterResponders().contains(p.hunterId)),
+                        "The confirmed individual request appends exactly the selected lawful native identity, without substitutions");
+                helper.assertTrue(f.hunters.stream().allMatch(p->p.wins==0&&p.raids==0),"Assignment grants no fabricated outcome");
+            }
+            helper.succeed();
+        });
+    }
+
     private static void nativeSsResponseAfterLoaded(GameTestHelper helper) {
         try (var f = new Fixture(helper,true)) {
             var countries = CountryServer.data(f.server).state(); int origin = countries.countryAt(f.origin.getX(),f.origin.getZ());
@@ -318,6 +417,13 @@ public final class NativeSocietyMonsterGateGameTests {
                             && f.level.getEntity(p.presenceEntityId) instanceof net.solocraft.entity.HunterEntity),
                     "The native responders materialize as their actual registered Hunter entities near the live observer");
             var actualHunter=(net.solocraft.entity.HunterEntity)f.level.getEntity(responders.getFirst().presenceEntityId);
+            var tracked=com.huntersandgates.monster.IncidentOperationsService.loadedResponders(f.level,f.society,id,
+                    NativeMonsterGateBridge.responseView(f.server,id).roster());
+            helper.assertTrue(tracked.contains(new com.huntersandgates.society.network.IncidentOperationsView.Responder(
+                    actualHunter.blockPosition().getX(),actualHunter.blockPosition().getZ()))
+                    &&com.huntersandgates.monster.IncidentOperationsService.loadedResponders(f.level,f.society,UUID.randomUUID(),
+                    NativeMonsterGateBridge.responseView(f.server,id).roster()).isEmpty(),
+                    "Live tracking comes from actual physical native responder identity and matching incident");
             invoke("driveCombat",new Class<?>[]{MinecraftServer.class,ServerLevel.class,HunterSocietySavedData.class,nativeIncident.getClass(),List.class},
                     f.server,f.level,f.society,nativeIncident,List.of(core));
             helper.assertTrue(actualHunter.getTarget()==core

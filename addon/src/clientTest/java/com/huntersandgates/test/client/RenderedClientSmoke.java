@@ -241,7 +241,8 @@ public final class RenderedClientSmoke {
             var player=event.getServer().getPlayerList().getPlayer(playerId);if(player==null)return;
             NativeParkourProbe.serverTick(player);LiveDefenseProbe.serverTick(player);NativeHandLifecycleProbe.serverTick(player);
             player.serverLevel().getEntitiesOfClass(net.solocraft.entity.HunterEntity.class, player.getBoundingBox().inflate(96),
-                    hunter -> !hunter.getUUID().equals(galleryOpponent) && !protectedNativeHunters.contains(hunter.getUUID()))
+                    hunter -> !hunter.getUUID().equals(galleryOpponent) && !protectedNativeHunters.contains(hunter.getUUID())
+                            && !NativeSocietyMonsterClientProbe.protectsResponder(hunter))
                     .forEach(net.minecraft.world.entity.Entity::discard);
         });
         plan();
@@ -778,8 +779,71 @@ public final class RenderedClientSmoke {
             waitTicks("render public monster response card",3);
             screenCapture("society_monster_response");
             action("native monster response card rendered",NativeSocietyMonsterClientProbe::shown);
+            action("open actual reported incident",()->clickSocietyRowAction(NativeSocietyMonsterClientProbe.rowId(),"Incident details"));
+            screenCapture("society_incident_summary");
+            action("open witnessed region map",()->clickWidget("Witness map"));
+            action("verify incident map is open",()->check(mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen detail
+                    &&detail.showingMap()&&detail.displays(NativeSocietyMonsterClientProbe.rowId()),"Wrong incident map"));
+            screenCapture("society_incident_map");
+            action("return to authorized Association page",()->mc.screen.onClose());
+            action("scroll actual crisis into view for command center",()->scrollSocietyRow(NativeSocietyMonsterClientProbe.rowId()));
+            waitTicks("render public incident command control",3);
+            action("open command center on actual reported breach",()->clickSocietyRowAction(NativeSocietyMonsterClientProbe.rowId(),"Command center"));
+            action("verify regional command selection",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen command
+                    &&command.showingRegionalMap()&&command.incidentCount()>=1
+                    &&command.selectedId().equals(NativeSocietyMonsterClientProbe.rowId()),"Command center lost the native reported incident"));
+            screenCapture("society_command_regional");
+            action("open live operations for the actual reported incident",()->clickWidget("Live operations"));
+            waitFor("actual loaded incident terrain received",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.displays(NativeSocietyMonsterClientProbe.rowId())&&operations.received()&&operations.sampleCount()>0);
+            action("live terrain reads never confirm a dispatch",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&!operations.confirmingDispatch(),"Opening live terrain must not confirm an emergency request"));
+            screenCapture("society_command_live_terrain");
+            waitFor("owner can request reinforcement on the observed native incident",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.dispatchAvailable()&&!operations.pending());
+            action("open emergency dispatch confirmation",()->clickWidget("Request reinforcement"));
+            action("verify the request is only a local confirmation",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.confirmingDispatch()&&!operations.pending(),"Opening a dispatch confirmation must not submit a request"));
+            screenCapture("society_command_dispatch_review");
+            action("dismiss the unsubmitted reinforcement request",()->clickWidget("Cancel request"));
+            serverAction("dismissed confirmation leaves the native queue untouched",NativeSocietyMonsterClientProbe::reviewDismissed);
+            waitFor("dispatch is still available after dismissal",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.dispatchAvailable()&&!operations.pending());
+            action("review emergency dispatch again",()->clickWidget("Request reinforcement"));
+            action("submit owner-confirmed native reinforcement request",()->clickWidget("Confirm request"));
+            waitFor("owner request receives actual native status",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.received()&&!operations.pending()
+                    &&java.util.Set.of("QUEUED","DISPATCHED","NO_ADDITIONAL_TEAM").contains(operations.dispatchStatus()));
+            serverAction("native callback consumes authenticated owner request",NativeSocietyMonsterClientProbe::consumeOwnerRequest);
+            waitFor("live client can refresh native dispatch receipt",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&!operations.pending());
+            action("refresh current native responder positions",()->clickWidget("Refresh"));
+            waitFor("live client receives native dispatch receipt",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.received()&&!operations.pending()
+                    &&java.util.Set.of("DISPATCHED","NO_ADDITIONAL_TEAM").contains(operations.dispatchStatus()));
+            waitFor("native responder positions visible on the live terrain map",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.received()&&operations.responderCount()>0&&operations.onMapResponderCount()>0);
+            screenCapture("society_command_dispatch_receipt");
+            action("read the current native response telemetry",()->clickWidget("Details"));
+            action("verify live report details",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.showingDetails()&&operations.received(),"Live operations detail lost the server observation"));
+            screenCapture("society_command_live_details");
+            action("return to the same incident command view",()->mc.screen.onClose());
+            action("verify retained regional command selection",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen command
+                    &&command.selectedId().equals(NativeSocietyMonsterClientProbe.rowId()),"Live view changed the selected incident"));
+            action("inspect the selected breach witness locations",()->clickWidget("Witness map"));
+            action("verify witnessed command view",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen command
+                    &&command.showingWitnessMap()&&command.selectedId().equals(NativeSocietyMonsterClientProbe.rowId()),
+                    "Command center did not retain the selected reported incident"));
+            screenCapture("society_command_witnesses");
+            action("read exact command report",()->clickWidget("Report"));
+            screenCapture("society_command_report");
+            action("return from read-only command center",()->mc.screen.onClose());
+            action("verify retained Association response",()->check(societyReady(SocietyView.Page.ASSOCIATION),"Command view changed the directory request"));
             action("close monster response page",() -> mc.setScreen(null));
             serverAction("confirmed defeat closes disposable response fixture",NativeSocietyMonsterClientProbe::cleanup);
+            serverAwait("actual native response settles before ending fixture protection",NativeSocietyMonsterClientProbe::responseSceneSettled);
+            serverAwait("resolved response actors leave the independent survivor test area",NativeSocietyMonsterClientProbe::responseSceneIsolated);
         }
         serverAction("prepare production monster owner command and persistence fixture",MonsterClientProbe::preparePersistence);
         if (ModList.get().isLoaded("hunter_society"))
@@ -922,6 +986,10 @@ public final class RenderedClientSmoke {
     private void societyPlan() {
         serverAction("prepare funded society UI fixture", NativeSocietyServicesClientProbe::prepare);
         openSocietyPlan("initial");
+        action("verify the custom native fonts are available", () -> {
+            for(String id:List.of("inter","rajdhani","orbitron"))
+                check(com.huntersandgates.client.settings.CivicTypography.loaded(id),"Missing native typography provider "+id);
+        });
         screenCapture("society_overview");
         action("resize Society to desktop layout", () -> {
             mc.options.guiScale().set(1); mc.resizeDisplay();
@@ -930,8 +998,57 @@ public final class RenderedClientSmoke {
         });
         screenCapture("society_overview_wide");
         action("restore ordinary Society scale", () -> { mc.options.guiScale().set(2); mc.resizeDisplay(); });
+        action("scroll actual public overview record into view",()->scrollSocietyRow("society"));
+        waitTicks("render public dashboard control",3);
+        action("open dedicated dashboard from actual overview record",()->clickSocietyRowAction("society","Open dashboard"));
+        action("verify real public core records",()->check(mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen dashboard
+                &&dashboard.hasCoreRecords()&&dashboard.displays("society")&&!dashboard.showingNotices(),"Dashboard did not show the received public summaries"));
+        screenCapture("society_dashboard");
+        action("read included processing notices",()->clickWidget("Notices"));
+        action("verify actual processing record",()->check(mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen dashboard
+                &&dashboard.showingNotices()&&dashboard.displays("work")&&dashboard.noticeCount()>=1,"Processing notices are missing the public work record"));
+        screenCapture("society_dashboard_notices");
+        action("return without sending a dashboard action",()->mc.screen.onClose());
+        action("verify retained public overview response",()->check(societyReady(SocietyView.Page.OVERVIEW),"Read-only dashboard changed the directory request"));
         for (var page : List.of(SocietyView.Page.HUNTERS, SocietyView.Page.ACADEMY)) {
+            if(page==SocietyView.Page.ACADEMY)serverAction("prepare actual local academy NPCs",NativeSocietyServicesClientProbe::prepareAcademy);
             societyPage(page); screenCapture("society_" + page.name().toLowerCase(java.util.Locale.ROOT));
+            if(page==SocietyView.Page.HUNTERS){
+                action("open public Hunter dossier",()->{
+                    var row=societyScreen().snapshot().rows().stream().filter(r->r.card() instanceof SocietyView.Dossier).findFirst().orElseThrow();
+                    clickSocietyRowAction(row.id(),"Open dossier");
+                });
+                screenCapture("society_hunter_dossier");
+                action("return from read-only dossier",()->clickWidget("Back to directory"));
+            }else{
+                societySection(com.huntersandgates.society.network.SocietyDirectory.Section.INSTITUTIONS);
+                action("search exact academy fixture",()->{
+                    editWidget("Search society records").setValue(NativeSocietyServicesClientProbe.academyName());
+                    clickWidget("Filter");
+                });
+                waitFor("academy search returns authorized native record",()->societyReady(SocietyView.Page.ACADEMY)
+                        &&societyScreen().snapshot().rows().stream().anyMatch(r->r.id().equals(NativeSocietyServicesClientProbe.academyRecord())));
+                action("scroll actual academy into view",()->scrollSocietyRow(NativeSocietyServicesClientProbe.academyRecord()));
+                waitTicks("render academy record controls",3);
+                action("open actual academy",()->clickSocietyRowAction(NativeSocietyServicesClientProbe.academyRecord(),"Open academy"));
+                screenCapture("society_academy_details");
+                action("open published instructor directory",()->clickWidget("Instructors"));
+                screenCapture("society_academy_instructors");
+                action("select exact native instructor",()->{
+                    String label="Assign "+NativeSocietyServicesClientProbe.ACADEMY_TEACHER;
+                    for(int attempt=0;attempt<32;attempt++){
+                        if(widgets(mc.screen.children()).stream().anyMatch(w->w.active&&w.visible&&w.getMessage().getString().equals(label))){
+                            clickWidget(label);return;
+                        }
+                        clickWidget("More");
+                    }
+                    throw new IllegalStateException("Actual instructor not found in academy pages");
+                });
+                action("choose exact native student in academy form",()->editWidget("Amount or selection").setValue(NativeSocietyServicesClientProbe.ACADEMY_PUPIL));
+                action("submit owner-authorized mentor assignment",()->clickWidget("Confirm action"));
+                societyApplied("academy mentorship");
+                serverAction("academy packet assigns real NPC mentor without free lesson",NativeSocietyServicesClientProbe::academyAssigned);
+            }
         }
         societyPage(SocietyView.Page.ASSOCIATION);
         action("register awakened Hunter through Association widget", () -> clickSocietyRowAction("license","Register"));
@@ -941,10 +1058,11 @@ public final class RenderedClientSmoke {
         serverAction("prepare disposable tournament UI arena pad", NativeTournamentClientProbe::prepare);
         serverAwait("prior native combat effects expire before tournament entry", NativeTournamentClientProbe::priorCombatEffectsExpired);
         societyPage(SocietyView.Page.TOURNAMENTS);
-        action("name tournament arena through native edit box", () -> editWidget("Amount or selection").setValue("Client Circuit"));
         action("scroll to tournament organizer controls", () -> scrollSocietyRow("tournament_setup"));
         waitTicks("render arena construction button", 3);
-        action("build tournament arena through authenticated widget", () -> clickSocietyRowAction("tournament_setup", "Build arena"));
+        action("open dedicated arena form", () -> clickSocietyRowAction("tournament_setup", "Build arena"));
+        action("name tournament arena through native edit box", () -> editWidget("Amount or selection").setValue("Client Circuit"));
+        action("build tournament arena through authenticated widget", () -> clickWidget("Confirm action"));
         societyApplied("arena construction");
         serverAction("tournament arena packet creates actual organizer record", NativeTournamentClientProbe::arenaBuilt);
         action("close tournament panel to view actual arena", () -> mc.setScreen(null));
@@ -959,12 +1077,17 @@ public final class RenderedClientSmoke {
         screenshot("tournament_arena", -1);
         action("restore ordinary camera after arena inspection", this::restoreArenaCamera);
         serverAction("return from temporary arena observation platform", NativeTournamentClientProbe::returnFromArenaView);
+        // Server execution is not an acknowledgement that the client has
+        // consumed the position update or completed native cinematics.
+        // Opening a menu in that interval can cause it to be closed.
+        waitForArenaReturn();
         openSocietyPlan("after arena inspection");
         societyPage(SocietyView.Page.TOURNAMENTS);
-        action("choose training event rules through native edit box", () -> editWidget("Amount or selection").setValue("training open E"));
         action("scroll to constructed tournament arena", () -> scrollSocietyRow(NativeTournamentClientProbe.arenaId().toString()));
         waitTicks("render tournament event creation button", 3);
-        action("create training tournament through authenticated widget", () -> clickSocietyRowAction(NativeTournamentClientProbe.arenaId().toString(), "Create event"));
+        action("open dedicated tournament form", () -> clickSocietyRowAction(NativeTournamentClientProbe.arenaId().toString(), "Create event"));
+        action("choose training event rules through native edit box", () -> editWidget("Amount or selection").setValue("training open E"));
+        action("create training tournament through authenticated widget", () -> clickWidget("Confirm action"));
         societyApplied("event creation");
         serverAction("tournament creation packet opens actual training bracket", NativeTournamentClientProbe::created);
         action("scroll to open tournament entry", () -> scrollSocietyRow(NativeTournamentClientProbe.eventId().toString()));
@@ -975,6 +1098,11 @@ public final class RenderedClientSmoke {
         action("inspect entered tournament record", () -> scrollSocietyRow(NativeTournamentClientProbe.eventId().toString()));
         waitTicks("render enrolled tournament record", 3);
         screenCapture("society_tournaments");
+        action("open actual entrant list for tournament",()->clickSocietyRowAction(NativeTournamentClientProbe.eventId().toString(),"Open bracket"));
+        action("unstarted event does not fabricate bracket results",()->check(mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen view
+                &&!view.showingBracket()&&view.displays(NativeTournamentClientProbe.eventId().toString()),"Enrollment should show real entrants, not an invented draw"));
+        screenCapture("society_tournament_entrants");
+        action("return to actual tournament directory",()->clickWidget("Back to directory"));
         action("resize tournaments to desktop layout", () -> {
             mc.options.guiScale().set(1); mc.resizeDisplay();
             check(societyScreen().hasDesktopSidebar(), "Tournament desktop record inspector did not open");
@@ -1020,21 +1148,106 @@ public final class RenderedClientSmoke {
                         net.solocraft.util.TemporaryStatBonusManager.effectiveIntelligence(mc.player), clientVars().Mana,
                         HunterMana.current(mc.player), mc.player.getAttributeValue(Attributes.MOVEMENT_SPEED)));
         serverAction("restore isolated client limiter fixture equipment and regeneration", NativeTournamentClientProbe::finishClientLeaseProbe);
+        serverAction("prepare actual published archive fixture",NativeSocietyServicesClientProbe::prepareArchive);
         societyPage(SocietyView.Page.NEWS); screenCapture("society_news");
+        societySection(com.huntersandgates.society.network.SocietyDirectory.Section.REPORTS);
+        action("find original archive wording",()->{
+            editWidget("Search society records").setValue(NativeSocietyServicesClientProbe.ARCHIVE_TEXT);clickWidget("Filter");
+        });
+        waitFor("original archived report received",()->societyReady(SocietyView.Page.NEWS)
+                &&societyScreen().snapshot().rows().stream().anyMatch(r->r.id().equals(NativeSocietyServicesClientProbe.archiveRecord())));
+        action("verify article is the original unverified publication",()->{
+            var record=societyScreen().snapshot().rows().stream().filter(r->r.id().equals(NativeSocietyServicesClientProbe.archiveRecord())).findFirst().orElseThrow();
+            check(record.card() instanceof SocietyView.NewsArticle article&&!article.verified()
+                    &&article.body().equals(NativeSocietyServicesClientProbe.ARCHIVE_TEXT),"Article changed the published wording or verification");
+            scrollSocietyRow(record.id());
+        });
+        waitTicks("render actual news article button",3);
+        action("read recorded article",()->clickSocietyRowAction(NativeSocietyServicesClientProbe.archiveRecord(),"Read article"));
+        screenCapture("society_news_article");
+        action("return to historical archive",()->clickWidget("Back to directory"));
         societyPage(SocietyView.Page.MARKET);
+        action("open dedicated auction form", () -> clickWidget("Auction held item"));
         action("enter auction reserve through native edit box", () -> editWidget("Amount or selection").setValue("1000000000"));
-        action("auction held item through real client packet", () -> clickWidget("Auction held item"));
+        action("resize an unsubmitted auction review to desktop scale",()->{
+            var review=mc.screen;
+            mc.options.guiScale().set(1);mc.resizeDisplay();
+            check(mc.screen==review&&editWidget("Amount or selection").getValue().equals("1000000000"),
+                    "Resizing an action review lost its exact unsubmitted amount");
+        });
+        action("restore ordinary auction review scale",()->{
+            var review=mc.screen;
+            mc.options.guiScale().set(2);mc.resizeDisplay();
+            check(mc.screen==review&&editWidget("Amount or selection").getValue().equals("1000000000"),
+                    "Restoring review scale changed the exact unsubmitted amount");
+        });
+        action("auction held item through real client packet", () -> clickWidget("Confirm action"));
         societyApplied("auction");
         serverAction("auction packet preserves original item in escrow", NativeSocietyServicesClientProbe::auctionOpened);
+        societySection(com.huntersandgates.society.network.SocietyDirectory.Section.AUCTIONS);
+        action("market renders the exact escrow item type and condition", () -> {
+            var row=societyScreen().snapshot().rows().stream().filter(r->r.id().equals(NativeSocietyServicesClientProbe.auctionId().toString())).findFirst().orElseThrow();
+            check(row.card() instanceof SocietyView.ItemPreview preview
+                    &&preview.itemId().equals("minecraft:diamond_sword")&&preview.count()==1&&preview.damage()==87&&preview.maxDamage()>87,
+                    "The actual auction icon and durability were not received");
+        });
         screenCapture("society_market");
+        action("scroll exact escrow preview into view",()->scrollSocietyRow(NativeSocietyServicesClientProbe.auctionId().toString()));
+        waitTicks("render actual item inspection control",3);
+        action("inspect exact native auction",()->clickSocietyRowAction(NativeSocietyServicesClientProbe.auctionId().toString(),"Inspect item"));
+        action("verify inspector received exact native auction condition and reserve",()->check(
+                mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen inspect
+                &&inspect.itemType().equals("minecraft:diamond_sword")&&inspect.damage()==87
+                &&inspect.reserve()==1000000000L&&!inspect.showingComparison()
+                &&inspect.metadata().available()&&!inspect.metadata().enchantments().isEmpty(),
+                "Inspection changed the native preview or lost the visible enchantment"));
+        screenCapture("society_market_inspect");
+        action("open read-only comparison mode",()->clickWidget("Compare"));
+        action("verify comparison mode",()->check(mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen inspect
+                &&inspect.showingComparison()&&inspect.displays(NativeSocietyServicesClientProbe.auctionId().toString()),
+                "Comparison lost its selected item"));
+        screenCapture("society_market_compare");
+        action("return without bidding or claiming",()->mc.screen.onClose());
+        action("verify retained market response",()->check(societyReady(SocietyView.Page.MARKET),"Inspection changed the directory request"));
+        serverAction("market inspection preserves escrow and native wallet",NativeSocietyServicesClientProbe::auctionOpened);
         societyPage(SocietyView.Page.SERVICES);
+        societySection(com.huntersandgates.society.network.SocietyDirectory.Section.INSURANCE);
+        action("insurance directory contains only the native insurance record", () ->
+            check(societyScreen().snapshot().total()==1&&societyScreen().snapshot().rows().getFirst().id().equals("insurance"),
+                "Insurance subsection did not filter native records"));
         action("review insurance before payment", () -> clickSocietyRowAction("insurance","Review coverage"));
         societyApplied("insurance quote");
         serverAction("reviewing service quote leaves native gold untouched", NativeSocietyServicesClientProbe::quoteReviewed);
         screenCapture("society_quote");
-        action("accept displayed insurance fee through client widget", () -> clickWidget("Accept service"));
+        action("verify server-issued quote card", () -> {
+            var row=societyScreen().snapshot().rows().stream().filter(r->r.actions().stream().anyMatch(a->a.verb().equals("accept_offer"))).findFirst().orElseThrow();
+            check(row.card() instanceof SocietyView.QuotePreview quote&&quote.gold()==350&&quote.days()==7&&quote.subject()==null&&quote.offhand()==null,
+                    "Insurance must have its exact cost and duration, without unrelated held items");
+        });
+        action("open dedicated insurance contract review", () -> {
+            var row=societyScreen().snapshot().rows().stream().filter(r->r.actions().stream().anyMatch(a->a.verb().equals("accept_offer"))).findFirst().orElseThrow();
+            clickSocietyRowAction(row.id(),"Accept service");
+        });
+        serverAction("contract review still leaves native gold untouched", NativeSocietyServicesClientProbe::quoteReviewed);
+        screenCapture("society_contract_review");
+        action("resize an unsubmitted insurance review",()->{
+            var review=mc.screen;
+            mc.options.guiScale().set(1);mc.resizeDisplay();
+            check(mc.screen==review,"Resizing the contract review changed its target screen");
+        });
+        serverAction("resized contract review still leaves native gold untouched",NativeSocietyServicesClientProbe::quoteReviewed);
+        action("restore ordinary insurance review scale",()->{
+            var review=mc.screen;
+            mc.options.guiScale().set(2);mc.resizeDisplay();
+            check(mc.screen==review,"Restoring scale changed the contract review");
+        });
+        action("cancel review without submitting",()->clickWidget("Cancel"));
+        action("reopen exact insurance quote",()->clickWidget("Accept service"));
+        serverAction("cancelled and reopened review still leaves gold untouched",NativeSocietyServicesClientProbe::quoteReviewed);
+        action("accept displayed insurance fee through client widget", () -> clickWidget("Confirm action"));
         societyApplied("insurance purchase");
         serverAction("accepted service pays exactly one native premium", NativeSocietyServicesClientProbe::insurancePaid);
+        societySection(com.huntersandgates.society.network.SocietyDirectory.Section.CONTRACTS);
         action("scroll to purchased native service contract", () -> scrollSocietyRow(NativeSocietyServicesClientProbe.contractId().toString()));
         waitTicks("render purchased service row", 3);
         screenCapture("society_services");
@@ -1072,7 +1285,11 @@ public final class RenderedClientSmoke {
 
     private void openSocietyPlan(String label) {
         action("open pause settings for " + label + " society", () -> mc.setScreen(new PauseScreen(true)));
-        action("open shared settings for " + label + " society", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
+        action("open shared settings for " + label + " society", () -> {
+            check(mc.screen instanceof PauseScreen, "Native pause menu closed or changed before opening Society: " + label
+                    + "; screen=" + (mc.screen == null ? "none" : mc.screen.getClass().getName()));
+            clickWidget(PowerSettingsClient.ENTRY_LABEL);
+        });
         waitFor(label + " shared settings loaded", () -> mc.screen instanceof PowerSettingsScreen screen && !screen.pending());
         action("open society through shared native settings", () -> clickWidget("Hunter society"));
         waitFor(label + " society receives public server snapshot", () -> societyReady(SocietyView.Page.OVERVIEW)
@@ -1082,6 +1299,16 @@ public final class RenderedClientSmoke {
         action("open society " + page.label() + " page", () -> clickWidget(page.label()));
         waitFor("society " + page.label() + " snapshot arrives", () -> societyReady(page));
     }
+    private void societySection(com.huntersandgates.society.network.SocietyDirectory.Section section) {
+        action("select society section "+section.label(), () -> {
+            String compact="Section: "+societyScreen().section().label();
+            if(widgets(mc.screen.children()).stream().anyMatch(w->w.active&&w.visible&&w.getMessage().getString().equals(compact)))clickWidget(compact);
+            clickWidget(section.label());
+        });
+        waitFor("authoritative section "+section.label()+" arrives", () ->
+            mc.screen instanceof SocietyScreen screen&&!screen.pending()&&screen.section()==section
+                    &&screen.snapshot()!=null&&screen.snapshot().healthy()&&screen.snapshot().status().equals("loaded"));
+    }
     private void societyApplied(String action) {
         waitFor("society " + action + " accepted", () -> {
             if (!(mc.screen instanceof SocietyScreen screen) || screen.pending() || screen.snapshot() == null) return false;
@@ -1089,6 +1316,27 @@ public final class RenderedClientSmoke {
             if (Set.of("denied", "invalid", "conflict", "unavailable").contains(snapshot.status()))
                 throw new IllegalStateException("Society " + action + " " + snapshot.status() + ": " + snapshot.message());
             return snapshot.status().equals("applied");
+        });
+    }
+
+    /** Wait for the real return position and uninterrupted, cinematic-free world frames. */
+    private void waitForArenaReturn() {
+        int[] stable = {-1, -1};
+        waitFor("client observes settled return to arena before reopening Society", () -> {
+            var center = NativeTournamentClientProbe.pad();
+            boolean arrived = mc.player != null && mc.level != null && center != null
+                    && mc.player.isAlive() && mc.screen == null
+                    && mc.player.position().distanceToSqr(Vec3.atBottomCenterOf(center)) <= .25
+                    && mc.player.onGround() && nativeCinematicState().clear();
+            if (!arrived) {
+                stable[0] = stable[1] = -1;
+                return false;
+            }
+            if (stable[0] < 0) {
+                stable[0] = tick;
+                stable[1] = worldFrames;
+            }
+            return tick - stable[0] >= 10 && worldFrames - stable[1] >= 4;
         });
     }
 
@@ -1153,6 +1401,7 @@ public final class RenderedClientSmoke {
         societyList().setScrollAmount(societyRowIndex(id) * societyScreen().rowItemHeight());
     }
     private void clickSocietyRowAction(String id, String label) {
+        var origin=societyScreen();
         var list=societyList();
         GuiEventListener entry=(GuiEventListener)((List<?>)list.children()).get(societyRowIndex(id));
         var widget=widgets(List.of(entry)).stream().filter(w->w.active&&w.visible&&w.getMessage().getString().equals(label)).findFirst().orElseThrow();
@@ -1162,7 +1411,27 @@ public final class RenderedClientSmoke {
                         +".."+widget.getRight()+","+widget.getBottom()+" list="+list.getX()+","+list.getY()
                         +".."+list.getRight()+","+list.getBottom());
         clickWidget(widget,label);
-        check(societyScreen().pending(),"Visible Society action did not initiate a server request: "+label);
+        if(mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen review)
+            check(review.reviews(origin,id,label)&&!origin.pending(),"Review opened the wrong action or submitted prematurely: "+label);
+        else if(mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen command)
+            check(command.openedFrom(id)&&command.snapshotDay()==origin.snapshot().cycle()&&!origin.pending(),
+                    "Command center opened a different snapshot or submitted a request");
+        else if(mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen inspection)
+            check(inspection.displays(id)&&inspection.snapshotDay()==origin.snapshot().cycle()&&!origin.pending(),
+                    "Inspection changed the selected snapshot or submitted an action");
+        else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen dashboard)
+            check(dashboard.displays(id)&&dashboard.snapshotDay()==origin.snapshot().cycle()&&!origin.pending(),"Dashboard changed the selected snapshot or submitted an action");
+        else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen detail)
+            check(detail.displays(id)&&!origin.pending(),"Read-only details changed the wrong record or submitted an action");
+        else if(mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen bracket)
+            check(bracket.displays(id)&&!origin.pending(),"Bracket opened wrong event or submitted an action");
+        else if(mc.screen instanceof com.huntersandgates.client.settings.GuildManagementScreen guild)
+            check(guild.displays(id)&&!origin.pending(),"Guild details opened wrong organization or submitted an action");
+        else if(mc.screen instanceof com.huntersandgates.client.settings.AcademyScreen academy)
+            check(academy.displays(id)&&!origin.pending(),"Academy opened wrong record or submitted a request");
+        else if(mc.screen instanceof com.huntersandgates.client.settings.NewsArticleScreen article)
+            check(article.displays(id)&&!origin.pending(),"Article opened wrong publication or submitted a request");
+        else check(mc.screen==origin&&origin.pending(),"Visible Society action did not initiate a server request: "+label);
     }
 
     private void settingsPlan() {
@@ -2332,7 +2601,16 @@ public final class RenderedClientSmoke {
                 captureSource!=null&&FamilyRenderAudit.inFrame(captureSource));
         if (guiCapture) {
             if (!(mc.screen instanceof PowerSettingsScreen || mc.screen instanceof CountryScreen || mc.screen instanceof SocietyScreen
-                    || mc.screen instanceof HunterTabletScreen || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
+                    || mc.screen instanceof HunterTabletScreen || mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.GuildManagementScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.AcademyScreen
+                    || mc.screen instanceof com.huntersandgates.client.settings.NewsArticleScreen || isNativeHubScreen())) {captureRejected(CaptureBlocker.GUI_SCREEN);return;}
             if(renderedFrames<captureAfterFrames){captureRejected(CaptureBlocker.GUI_SETTLING);return;}
         } else {
             if(mc.level==null){captureRejected(CaptureBlocker.WORLD_ABSENT);return;}
@@ -2527,6 +2805,50 @@ public final class RenderedClientSmoke {
                         capture.put("dashboard_metrics", screen.hasDashboardMetrics());
                         capture.put("gui_width", screen.width);
                         capture.put("gui_height", screen.height);
+                    } else if (mc.screen instanceof com.huntersandgates.client.settings.SocietyActionScreen review) {
+                        capture.put("screen","huntersgates_society_review");
+                        capture.put("action",review.getTitle().getString());
+                        capture.put("gui_width",review.width);capture.put("gui_height",review.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.MarketInspectionScreen inspection){
+                        capture.put("screen","huntersgates_market_inspection");
+                        capture.put("comparison",inspection.showingComparison());capture.put("comparison_count",inspection.comparisonCount());
+                        capture.put("item_type",inspection.itemType());capture.put("damage",inspection.damage());capture.put("reserve",inspection.reserve());
+                        capture.put("gui_width",inspection.width);capture.put("gui_height",inspection.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyOverviewScreen dashboard){
+                        capture.put("screen","huntersgates_society_dashboard");
+                        capture.put("notices",dashboard.showingNotices());capture.put("core_records",dashboard.hasCoreRecords());
+                        capture.put("society_day",dashboard.snapshotDay());capture.put("notice_count",dashboard.noticeCount());
+                        capture.put("gui_width",dashboard.width);capture.put("gui_height",dashboard.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations){
+                        capture.put("screen","huntersgates_incident_live_operations");
+                        capture.put("details",operations.showingDetails());capture.put("terrain_samples",operations.sampleCount());
+                        capture.put("physical_responders",operations.responderCount());capture.put("on_map_responders",operations.onMapResponderCount());
+                        capture.put("dispatch_status",operations.dispatchStatus());
+                        capture.put("assigned_hunters",operations.assignedCount());capture.put("sampled_tick",operations.sampledTick());
+                        capture.put("confirming_dispatch",operations.confirmingDispatch());
+                        capture.put("gui_width",operations.width);capture.put("gui_height",operations.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen command){
+                        capture.put("screen","huntersgates_incident_command");
+                        capture.put("regional_map",command.showingRegionalMap());capture.put("witness_map",command.showingWitnessMap());
+                        capture.put("report",command.showingReport());capture.put("incident_count",command.incidentCount());
+                        capture.put("witnessed_markers",command.witnessedMarkerCount());capture.put("society_day",command.snapshotDay());
+                        capture.put("gui_width",command.width);capture.put("gui_height",command.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.SocietyDetailScreen detail){
+                        capture.put("screen","huntersgates_society_details");
+                        capture.put("detail",detail.getTitle().getString());capture.put("witness_map",detail.showingMap());
+                        capture.put("gui_width",detail.width);capture.put("gui_height",detail.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.TournamentBracketScreen bracket){
+                        capture.put("screen","huntersgates_tournament_bracket");capture.put("drawn_bracket",bracket.showingBracket());
+                        capture.put("gui_width",bracket.width);capture.put("gui_height",bracket.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.GuildManagementScreen guild){
+                        capture.put("screen","huntersgates_guild_management");
+                        capture.put("gui_width",guild.width);capture.put("gui_height",guild.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.AcademyScreen academy){
+                        capture.put("screen","huntersgates_academy");capture.put("instructors",academy.showingInstructors());
+                        capture.put("gui_width",academy.width);capture.put("gui_height",academy.height);
+                    } else if(mc.screen instanceof com.huntersandgates.client.settings.NewsArticleScreen article){
+                        capture.put("screen","huntersgates_news_article");
+                        capture.put("gui_width",article.width);capture.put("gui_height",article.height);
                     } else if (mc.screen instanceof HunterTabletScreen tablet) {
                         capture.put("screen", "huntersgates_tablet");
                         capture.put("page", "HOME");

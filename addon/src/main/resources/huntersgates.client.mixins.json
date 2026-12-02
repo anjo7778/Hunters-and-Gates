@@ -10,7 +10,8 @@
     "EpicBodyContourMixin",
     "EpicAppearanceModelMixin",
     "CameraPositionInvoker",
-    "CameraClearanceMixin"
+    "CameraClearanceMixin",
+    "CivicFontAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

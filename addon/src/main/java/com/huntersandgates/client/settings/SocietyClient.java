@@ -26,18 +26,29 @@ public final class SocietyClient {
             var current = Minecraft.getInstance().screen;
             if (current instanceof SocietyScreen screen) screen.receive(reply);
             else if (current instanceof HunterTabletScreen tablet) tablet.receiveNews(reply);
+            else if (current instanceof IncidentOperationsScreen operations) operations.receive(reply);
         });
     }
     static void readTabletNews(HunterTabletScreen screen) {
         bindReplies();
         long id = REQUESTS.incrementAndGet();
         screen.waitingNews(id);
-        PacketDistributor.sendToServer(new SocietyNetwork.Request(id, 0, Page.NEWS, 0, "read", "", ""));
+        PacketDistributor.sendToServer(new SocietyNetwork.Request(id, 0, Page.NEWS, 0, "browse", "all", ""));
     }
     static void request(SocietyScreen screen, String verb, String target, String value) {
         long id = REQUESTS.incrementAndGet();
         screen.waiting(id);
         PacketDistributor.sendToServer(new SocietyNetwork.Request(id, screen.revision(), screen.page(), screen.offset(), verb, target, value));
+    }
+    static void requestOperations(IncidentOperationsScreen screen,String verb){
+        if(!java.util.Set.of("incident_live","incident_dispatch","incident_cancel").contains(verb))
+            throw new IllegalArgumentException("Unknown operations request");
+        bindReplies();
+        long id=REQUESTS.incrementAndGet();
+        String value=screen.requestValue(verb);
+        screen.waiting(id,verb);
+        PacketDistributor.sendToServer(new SocietyNetwork.Request(id,screen.revision(),Page.ASSOCIATION,0,
+                verb,screen.target(),value));
     }
     @SubscribeEvent public static void disconnected(ClientPlayerNetworkEvent.LoggingOut event) { SocietyNetwork.setClientReceiver(null); }
 }

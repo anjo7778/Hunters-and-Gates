@@ -30,6 +30,25 @@ public final class UniqueAegisGameTests {
             frame.use(helper.getLevel(),owner,InteractionHand.MAIN_HAND);
             helper.assertTrue(!ledger.discovered()&&owner.getMainHandItem().is(frame)
                 &&owner.getOffhandItem().is(ArtifactContent.AEGIS_CORE.get()),"Unstamped core does not authenticate");
+            // Ordinary attributed deaths, even with copied-looking runtime data,
+            // must not establish exceptional provenance or consume the world claim.
+            var ordinary=net.minecraft.world.entity.EntityType.ZOMBIE.create(helper.getLevel());
+            helper.assertTrue(ordinary!=null,"Actual ordinary mob fixture");
+            var pos=helper.absolutePos(new net.minecraft.core.BlockPos(2,2,2));
+            ordinary.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);ordinary.setNoAi(true);
+            ordinary.getPersistentData().putBoolean(net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG,true);
+            ordinary.getPersistentData().putString(net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.INSTANCE_TAG,java.util.UUID.randomUUID().toString());
+            ordinary.getPersistentData().putString(net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.ENCOUNTER_TAG,"fake_boss");
+            ordinary.getPersistentData().putString(net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.MARKER_TAG,"fake_marker");
+            helper.assertTrue(helper.getLevel().addFreshEntity(ordinary),"Spawn actual unauthorized mob");
+            try{
+                ordinary.setHealth(.25F);
+                ordinary.hurt(helper.getLevel().damageSources().playerAttack(owner),1000F);
+                helper.assertTrue(!ordinary.isAlive()&&!ledger.discovered()
+                    &&helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                        new net.minecraft.world.phys.AABB(pos).inflate(4),e->e.getItem().is(ArtifactContent.AEGIS_CORE.get())).isEmpty(),
+                    "Ordinary or forged-looking mob death has no authentic core payout");
+            }finally{ordinary.discard();}
             // The receipt fixture exercises restoration and ownership, not natural God loot.
             var authentic=AegisGameTestDiscoveryFixture.seed(owner);
             var found=ledger.discovery().orElseThrow();

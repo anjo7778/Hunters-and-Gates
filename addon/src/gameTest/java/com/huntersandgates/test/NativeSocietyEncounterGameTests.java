@@ -276,6 +276,59 @@ public final class NativeSocietyEncounterGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void independentAbstractScopeCannotAdoptEmptyOrObservedGate(GameTestHelper helper){
+        try(var f=fixture(helper)){
+            var owner=(com.huntersandgates.society.SocietyServicesCarrier)(Object)f.society;
+            var previous=owner.hg$getServices();var quarantine=owner.hg$getQuarantinedServices();
+            var services=new com.huntersandgates.society.SocietyServicesState();
+            owner.hg$setQuarantinedServices(null);owner.hg$setServices(services);
+            var level=helper.getLevel();
+            var gate=SololevelingModEntities.PORTAL_1.get().create(level);
+            helper.assertTrue(gate!=null,"Native portal factory is available");
+            var pos=helper.absolutePos(new net.minecraft.core.BlockPos(2,2,2));
+            gate.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);gate.setNoGravity(true);
+            if(gate instanceof net.minecraft.world.entity.Mob mob)mob.setNoAi(true);
+            helper.assertTrue(level.addFreshEntity(gate),"Actual native gate is loaded");
+            try{
+                helper.assertTrue(!com.huntersandgates.society.raid.NativeAbstractIndependentRaid.begin(level,f.society),
+                        "Legacy/default tactics do not open a tracking scope");
+                services.autonomousTactics(true);
+                helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractIndependentRaid.begin(level,f.society),
+                        "Opt-in permits a single invocation scope");
+                com.huntersandgates.society.raid.NativeAbstractIndependentRaid.eligible(gate,false);
+                com.huntersandgates.society.raid.NativeAbstractIndependentRaid.eligible(gate,false);
+                helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractIndependentRaid.candidates().equals(List.of(gate)),
+                        "Repeated native eligibility callbacks cannot duplicate a candidate");
+                com.huntersandgates.society.raid.NativeAbstractIndependentRaid.started(level,gate,f.society,false);
+                helper.assertTrue(!gate.getPersistentData().contains("huntersgates_abstract_independent_raid"),
+                        "Candidate selection alone cannot invent an actual native occupation");
+                com.huntersandgates.society.raid.NativeAbstractIndependentRaid.eligible(gate,false);
+                var observer=UUID.randomUUID();
+                com.nexshey.huntersociety.hunter.IndependentHunterWorldRuntime.setObservedByPlayer(gate,observer,true);
+                com.nexshey.huntersociety.hunter.IndependentHunterWorldRuntime.setObservedByPlayer(gate,observer,false);
+                com.huntersandgates.society.raid.NativeAbstractIndependentRaid.eligible(gate,false);
+                helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractIndependentRaid.candidates().isEmpty(),
+                        "Native observer entry invalidates that candidate for the current invocation");
+                com.huntersandgates.society.raid.NativeAbstractIndependentRaid.end();
+                helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractIndependentRaid.candidates().isEmpty()
+                                &&com.huntersandgates.society.raid.NativeAbstractIndependentRaid.requiredPower(
+                                    level,gate,f.society,1,level.getGameTime(),1100,false)==1100,
+                        "Scope cleanup cannot change an unowned native requirement");
+                helper.assertTrue(com.huntersandgates.society.raid.NativeAbstractIndependentRaid.begin(level,f.society),
+                        "A later native invocation can start a fresh scope");
+                com.huntersandgates.society.raid.NativeAbstractIndependentRaid.eligible(gate,false);
+                helper.assertTrue(!com.huntersandgates.society.raid.NativeAbstractIndependentRaid.begin(level,f.society)
+                                &&com.huntersandgates.society.raid.NativeAbstractIndependentRaid.candidates().isEmpty(),
+                        "An unexpected recursive invocation invalidates the outer candidate scope");
+            }finally{
+                com.huntersandgates.society.raid.NativeAbstractIndependentRaid.end();
+                gate.discard();owner.hg$setServices(previous);owner.hg$setQuarantinedServices(quarantine);
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
     public static void committedNativeRaidDebriefPersistsAndDefersNewRisk(GameTestHelper helper)throws Exception{
         try(var f=fixture(helper)){
             var owner=(com.huntersandgates.society.SocietyServicesCarrier)(Object)f.society;

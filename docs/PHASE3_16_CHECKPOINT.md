@@ -1347,6 +1347,62 @@ justify it.
   integration and genuine equipment inventions remain open.
   No main merge, release publication or Test Studio activation.
 
+## Forty-third slice: finite owned iron armor reserve production (3.16.4/6)
+
+- Add ordinary iron chestplate, leggings, helmet and boots commissions
+  using the actual registered vanilla crafting recipe, exact default
+  result components and no crafting remainder. Respect the original
+  eight/seven/five/four ingot quantities (24 for the complete set).
+  Allocate across up to eight real compatible local iron lots, smallest
+  stacks first, with deterministic UUID tie-breaking. Each reservation
+  records exact lot identity, original count and consumed quantity.
+- Existing eligible independent offscreen NPCs can commission one
+  missing owned reserve piece per known armor slot. Recognized ordinary
+  vanilla armor already owned or funded, including freight and auction
+  custody, blocks a duplicate reserve slot. Unknown armor or unreadable
+  item records defer. This mask describes actual commerce-owned
+  property, not the native combat entity's current armor.
+- Reuse the owner-opt-in native actor cursor and bounded local blacksmith
+  sample. Prefer a feasible fully owned-stock recipe in chest/legs/
+  head/feet order; otherwise quote a real missing-iron lot and labor,
+  choose the least expensive currently affordable offer, and fund just
+  one native auction. The quarter-wallet limit, regional checks, native
+  auction and order authority remain in place. Existing funded or
+  in-transit iron defers a new purchase. No material generation, second
+  inventory, credit or arbitrary registered recipe invention.
+- Persist an exact typed NPC armor order in the existing commerce save.
+  Reject mixed or duplicate reservations, unsupported recipes, invalid
+  counts, wrong-owner or orphaned lots. At settlement revalidate actual
+  owned-slot need, every reserved native ingredient, output capacity and
+  registered recipe. Preserve exact original remainders and deliver one
+  stored item with one labor payment. Retirement, confirmed migration or
+  career invalidation and newly satisfied owned slots cancel/refund
+  under existing custody. Retain one locally stored known armor piece
+  per slot while the workshop policy is enabled, preferring greater
+  native market value and stable ID ties; extra pieces may follow the
+  existing resale path. Eligible Hunters with missing reserve slots
+  retain their local iron for workshop opportunities.
+- Actual Java 21 execution: 400,000 randomized armor allocation scenarios
+  and 100,000 funding checks passed, plus recipe grid, owned-slot and
+  duplicate-ID boundaries. The compiled pure helper blob
+  `c8d0d8f6ce6a56a01ed9199c6b7236ba3d7cace3` matches the committed source.
+  Recompiled all pure commerce helper sources and reran 400,000 arrow,
+  600,000 bow/crossbow and 600,000 material-allocation scenarios
+  successfully. Added JUnit coverage and a native fixture for actual
+  funded split iron stock, retirement refund, saved recipe validation,
+  all four native recipes, exact 24-ingot total, duplicate-slot refusal,
+  and preservation of the native weapon loadout. The Minecraft fixture
+  and full Gradle compilation have not been executed on this source.
+- The pinned native profile audit identifies main/off-hand weapon
+  IDs but does not establish an authoritative persisted armor-slot
+  mapping and safe armor equip/capture/removal ownership lifecycle.
+  This slice therefore does not assign worn armor, modify native
+  armor attributes, change existing combat loadouts, or promise combat
+  protection. Native armor equip integration, physical verification,
+  armor upgrades/masterworks, combat ammunition consumption, scheduler
+  performance, Phase 6 content and original equipment inventions
+  remain open. No main merge, published release or Test Studio activation.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

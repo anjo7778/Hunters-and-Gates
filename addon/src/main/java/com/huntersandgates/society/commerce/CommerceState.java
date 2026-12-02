@@ -431,8 +431,8 @@ public final class CommerceState {
                         int firstCount=integer(r,"iron_count",1,NpcCraftRules.MAX_STACK),stickCount=integer(r,"stick_count",1,NpcCraftRules.MAX_STACK);
                         if(multiple){
                             var takes=new ArrayList<NpcMaterialAllocation.Take>();
-                            for(Tag entry:list(r,"primary_lots",NpcMaterialAllocation.MAX_RESERVED_LOTS)){
-                                var t=(CompoundTag)entry;
+                            for(Tag part:list(r,"primary_lots",NpcMaterialAllocation.MAX_RESERVED_LOTS)){
+                                var t=(CompoundTag)part;
                                 if(!t.getAllKeys().equals(java.util.Set.of("lot","count","units")))
                                     throw new IllegalArgumentException("Invalid primary lot fields");
                                 takes.add(new NpcMaterialAllocation.Take(uuid(t,"lot"),integer(t,"count",1,NpcCraftRules.MAX_STACK),

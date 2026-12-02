@@ -96,6 +96,14 @@ final class HistoryArchiveScreen extends Screen {
         PacketDistributor.sendToServer(new HistoryArchiveNetwork.Request(pending, query));
     }
 
+    void replace(View replacement) {
+        view = replacement;
+        pending = null;
+        scroll = 0;
+        notice = "";
+        update();
+    }
+
     void receive(HistoryArchiveNetwork.Reply reply) {
         if (reply.open() || pending == null || !pending.equals(reply.requestId())) return;
         pending = null;

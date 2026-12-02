@@ -706,6 +706,95 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=150)
+    @SuppressWarnings("unchecked")
+    public static void npcDiamondAndStoneCraftingPreserveRecipeIdentityAndMaterialCustody(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            var cache=(java.util.Map<MinecraftServer,com.huntersandgates.country.CountrySavedData>)field.get(null);
+            var prior=com.huntersandgates.country.CountryServer.data(f.server);
+            var countries=new com.huntersandgates.country.CountryState(316,new com.huntersandgates.country.CountryConfig(2,8192,1));
+            cache.put(f.server,new com.huntersandgates.country.CountrySavedData(countries));
+            try{
+                var city=countries.country(0).cities().getFirst();
+                var smith=f.hunter("Multi-recipe blacksmith",50);
+                helper.assertTrue(LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH),"Actual native smith");
+                var life=SocietyServices.state(f.server).life();
+                smith.professionalReputation=85;
+                for(int i=0;i<60;i++)helper.assertTrue(life.recordProfessionalWork(smith.hunterId,f.cycle+i),
+                        "Controlled historical qualification evidence");
+                countries.enroll(seller.player.getUUID(),true,"",city.x(),city.z(),true,null,f.cycle);
+                countries.enroll(smith.hunterId,false,"Test",city.x(),city.z(),true,null,f.cycle);
+                long day=f.cycle+60,smithGold=smith.marketGold;
+                var recipes=List.of(com.huntersandgates.society.commerce.NpcCraftRules.Recipe.STONE,
+                        com.huntersandgates.society.commerce.NpcCraftRules.Recipe.DIAMOND);
+                var master=com.huntersandgates.society.commerce.NpcCraftRules.Quality.MASTERWORK;
+                for(var recipe:recipes){
+                    boolean diamond=recipe==com.huntersandgates.society.commerce.NpcCraftRules.Recipe.DIAMOND;
+                    var buyer=f.hunter("Reviewed recipe customer "+recipe.name(),10_000_000);
+                    buyer.mainWeaponId=diamond?"minecraft:iron_sword":"minecraft:wooden_sword";
+                    buyer.weaponLoadoutAssigned=true;
+                    countries.enroll(buyer.hunterId,false,"Test",city.x(),city.z(),true,null,f.cycle);
+                    f.state.autonomousWorkshops(true);
+                    seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(diamond?Items.DIAMOND:Items.COBBLESTONE,5));
+                    var materialSale=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
+                    seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.STICK,2));
+                    var stickSale=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
+                    helper.assertTrue(materialSale.ok()&&stickSale.ok()
+                                    &&CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,materialSale.id(),20).ok()
+                                    &&CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,stickSale.id(),20).ok(),
+                            "Real material stacks and funded bids");
+                    f.state.autonomousWorkshops(false);
+                    for(int pass=0;pass<=f.state.lots().size();pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                    var primary=f.state.lot(materialSale.id());var wood=f.state.lot(stickSale.id());
+                    helper.assertTrue(primary.status==CommerceState.LotStatus.STORED&&wood.status==CommerceState.LotStatus.STORED,
+                            "Both actual lots arrive before booking");
+                    f.state.autonomousWorkshops(true);
+                    long wallet=buyer.marketGold;
+                    helper.assertTrue(!CommerceService.commissionNpcCraft(f.server,f.data,f.state,buyer.hunterId,
+                                    smith.hunterId,primary.id,wood.id,day,master,
+                                    com.huntersandgates.society.commerce.NpcCraftRules.Recipe.IRON_SWORD).ok()
+                                    &&buyer.marketGold==wallet&&primary.status==CommerceState.LotStatus.STORED,
+                            "Wrong native material cannot fund or reserve a recipe");
+                    var placed=CommerceService.commissionNpcCraft(f.server,f.data,f.state,buyer.hunterId,
+                            smith.hunterId,primary.id,wood.id,day,master,recipe);
+                    helper.assertTrue(placed.ok(),"Actual reviewed native recipe funds masterwork");
+                    var order=f.state.order(placed.id());long funded=buyer.marketGold;
+                    helper.assertTrue(order.npcCraft().recipe()==recipe&&funded==wallet-order.fee
+                                    &&primary.status==CommerceState.LotStatus.IN_WORKSHOP&&wood.status==CommerceState.LotStatus.IN_WORKSHOP,
+                            "Recipe identity and exclusive material reservations are authoritative");
+                    var saved=f.state.toTag();
+                    helper.assertTrue(saved.equals(CommerceState.fromTag(saved).toTag())
+                                    &&CommerceState.fromTag(saved).order(order.id).npcCraft().recipe()==recipe,
+                            "The exact recipe survives saved order decoding");
+                    f.state.autonomousWorkshops(false);
+                    for(int work=1;work<=order.requiredWork;work++)
+                        for(int pass=0;pass<=f.state.orders().size();pass++)CommerceService.advance(f.server,f.data,f.state,day+work,8);
+                    day+=order.requiredWork;
+                    var products=f.state.lots().stream().filter(l->l.owner.equals(CommerceState.Owner.hunter(buyer.hunterId))
+                            &&l.status==CommerceState.LotStatus.STORED&&!l.stack.isEmpty()
+                            &&ItemStack.parseOptional(f.server.registryAccess(),l.stack).is(diamond?Items.DIAMOND_SWORD:Items.STONE_SWORD)).toList();
+                    helper.assertTrue(products.size()==1&&order.status==CommerceState.OrderStatus.CLAIMED
+                                    &&buyer.marketGold==funded&&ItemStack.parseOptional(f.server.registryAccess(),primary.stack).getCount()==1
+                                    &&ItemStack.parseOptional(f.server.registryAccess(),wood.stack).getCount()==1,
+                            "Exactly four real primary materials and one stick produce one owned item");
+                    var product=ItemStack.parseOptional(f.server.registryAccess(),products.getFirst().stack);
+                    int base=new ItemStack(diamond?Items.DIAMOND_SWORD:Items.STONE_SWORD).getMaxDamage();
+                    smithGold+=order.fee;
+                    var book=com.huntersandgates.society.commerce.MasterworkDesigns.load(f.state.toTag().getByteArray("masterwork_designs"));
+                    var key=new com.huntersandgates.society.commerce.MasterworkDesigns.Key(smith.hunterId,recipe.id,recipe.id);
+                    helper.assertTrue(product.getMaxDamage()==master.durability(base)&&smith.marketGold==smithGold
+                                    &&book.evidence(key).completions()==1
+                                    &&book.evidence(new com.huntersandgates.society.commerce.MasterworkDesigns.Key(
+                                        smith.hunterId,"minecraft:iron_sword","minecraft:iron_sword"))==null,
+                            "Each exact recipe contributes its own paid design evidence, never an unrelated iron design");
+                    day++;
+                }
+            }finally{cache.put(f.server,prior);}
+        }
+        helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void escrowValidationPrecedesNativeDebitsAndPreservesLongNamedItems(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){

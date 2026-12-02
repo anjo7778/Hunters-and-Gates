@@ -8585,7 +8585,7 @@
       "grade": "D",
       "rarity": "COMMON",
       "status": "prototype_registered",
-      "moveset": "native_axe_pending_epic_fight_validation",
+      "moveset": "epicfight:axe",
       "effects": [],
       "damage": 8,
       "attack_speed": 0.9,
@@ -8624,7 +8624,8 @@
           "slrforge:handle_d",
           "sololeveling:mana_crystal_d"
         ]
-      }
+      },
+      "moveset_runtime_verified": false
     },
     {
       "id": "huntersgates:argentite_battleaxe_haft",
@@ -8654,7 +8655,7 @@
       "grade": "C",
       "rarity": "UNCOMMON",
       "status": "prototype_registered",
-      "moveset": "native_axe_pending_epic_fight_validation",
+      "moveset": "epicfight:axe",
       "effects": [],
       "damage": 9,
       "attack_speed": 0.95,
@@ -8693,7 +8694,8 @@
           "slrforge:handle_c",
           "sololeveling:mana_crystal_c"
         ]
-      }
+      },
+      "moveset_runtime_verified": false
     },
     {
       "id": "huntersgates:mithril_waraxe_haft",
@@ -8723,7 +8725,7 @@
       "grade": "B",
       "rarity": "RARE",
       "status": "prototype_registered",
-      "moveset": "native_axe_pending_epic_fight_validation",
+      "moveset": "epicfight:axe",
       "effects": [],
       "damage": 11,
       "attack_speed": 0.85,
@@ -8762,7 +8764,8 @@
           "slrforge:handle_b",
           "sololeveling:mana_crystal_b"
         ]
-      }
+      },
+      "moveset_runtime_verified": false
     },
     {
       "id": "huntersgates:adamantite_cleaver_haft",
@@ -8792,7 +8795,7 @@
       "grade": "A",
       "rarity": "RARE",
       "status": "prototype_registered",
-      "moveset": "native_axe_pending_epic_fight_validation",
+      "moveset": "epicfight:axe",
       "effects": [],
       "damage": 12,
       "attack_speed": 0.9,
@@ -8831,7 +8834,8 @@
           "slrforge:handle_a",
           "sololeveling:mana_crystal_a"
         ]
-      }
+      },
+      "moveset_runtime_verified": false
     },
     {
       "id": "huntersgates:orichalcum_executioner_haft",
@@ -8861,7 +8865,7 @@
       "grade": "S",
       "rarity": "EPIC",
       "status": "prototype_registered",
-      "moveset": "native_axe_pending_epic_fight_validation",
+      "moveset": "epicfight:axe",
       "effects": [],
       "damage": 14,
       "attack_speed": 0.95,
@@ -8900,7 +8904,8 @@
           "slrforge:handle_s",
           "sololeveling:mana_crystal_s"
         ]
-      }
+      },
+      "moveset_runtime_verified": false
     },
     {
       "id": "huntersgates:aetherium_battleaxe_haft",
@@ -8930,7 +8935,7 @@
       "grade": "SS",
       "rarity": "EPIC",
       "status": "prototype_registered",
-      "moveset": "native_axe_pending_epic_fight_validation",
+      "moveset": "epicfight:axe",
       "effects": [],
       "damage": 16,
       "attack_speed": 0.85,
@@ -8974,7 +8979,8 @@
         ],
         "ranked_crystal": "huntersgates:mana_crystal_ss",
         "crystal_refinement_included": true
-      }
+      },
+      "moveset_runtime_verified": false
     },
     {
       "id": "huntersgates:abyssium_waraxe_haft",
@@ -9004,7 +9010,7 @@
       "grade": "SSS",
       "rarity": "EPIC",
       "status": "prototype_registered",
-      "moveset": "native_axe_pending_epic_fight_validation",
+      "moveset": "epicfight:axe",
       "effects": [],
       "damage": 17,
       "attack_speed": 0.9,
@@ -9048,7 +9054,8 @@
         ],
         "ranked_crystal": "huntersgates:mana_crystal_sss",
         "crystal_refinement_included": true
-      }
+      },
+      "moveset_runtime_verified": false
     },
     {
       "id": "huntersgates:astralite_cleaver_haft",
@@ -9078,7 +9085,7 @@
       "grade": "EX",
       "rarity": "LEGENDARY",
       "status": "prototype_registered",
-      "moveset": "native_axe_pending_epic_fight_validation",
+      "moveset": "epicfight:axe",
       "effects": [],
       "damage": 19,
       "attack_speed": 0.85,
@@ -9122,7 +9129,8 @@
         ],
         "ranked_crystal": "huntersgates:mana_crystal_ex",
         "crystal_refinement_included": true
-      }
+      },
+      "moveset_runtime_verified": false
     },
     {
       "id": "huntersgates:voidsteel_executioner_haft",
@@ -9152,7 +9160,7 @@
       "grade": "X",
       "rarity": "MYTHICAL",
       "status": "prototype_registered",
-      "moveset": "native_axe_pending_epic_fight_validation",
+      "moveset": "epicfight:axe",
       "effects": [],
       "damage": 22,
       "attack_speed": 0.8,
@@ -9196,7 +9204,8 @@
         ],
         "ranked_crystal": "huntersgates:mana_crystal_x",
         "crystal_refinement_included": true
-      }
+      },
+      "moveset_runtime_verified": false
     },
     {
       "id": "huntersgates:primordium_worldsplitter_haft",
@@ -9217,6 +9226,863 @@
         "tier": 6,
         "mana": 1440,
         "time_ticks": 1440
+      }
+    },
+    {
+      "id": "huntersgates:argentite_spear",
+      "kind": "weapon",
+      "weapon_family": "polearm",
+      "grade": "D",
+      "rarity": "COMMON",
+      "status": "prototype_registered",
+      "moveset": "epicfight:spear",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 6,
+      "attack_speed": 1.3,
+      "reach_bonus": 1,
+      "durability": 340,
+      "enchantability": 16,
+      "role": "reach_melee_polearm",
+      "repair": "huntersgates:argentite_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/argentite_spear",
+        "fallback": "huntersgates:argentite_spear",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_d",
+        "tier": 2,
+        "mana": 165,
+        "time_ticks": 165,
+        "metal_count": 2,
+        "metal": "huntersgates:argentite_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_d",
+          "minecraft:flint"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/argentite_spear_tip_focus",
+          "huntersgates:forgeworks/preparation/argentite_spear_shaft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_spear_shaft"
+        ],
+        "raw_inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "slrforge:handle_d",
+          "minecraft:flint",
+          "sololeveling:mana_crystal_d"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:argentite_spear_tip_focus",
+      "kind": "component",
+      "grade": "D",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/argentite_spear_tip_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_d",
+          "minecraft:flint"
+        ],
+        "tier": 2,
+        "mana": 55,
+        "time_ticks": 55
+      }
+    },
+    {
+      "id": "huntersgates:argentite_spear_shaft",
+      "kind": "component",
+      "grade": "D",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/argentite_spear_shaft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_d",
+          "huntersgates:argentite_spear_tip_focus"
+        ],
+        "tier": 2,
+        "mana": 55,
+        "time_ticks": 55
+      }
+    },
+    {
+      "id": "huntersgates:mithril_lance",
+      "kind": "weapon",
+      "weapon_family": "polearm",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "moveset": "epicfight:spear",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 7,
+      "attack_speed": 1.35,
+      "reach_bonus": 1,
+      "durability": 740,
+      "enchantability": 18,
+      "role": "reach_melee_polearm",
+      "repair": "huntersgates:mithril_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/mithril_lance",
+        "fallback": "huntersgates:mithril_lance",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_c",
+        "tier": 3,
+        "mana": 255,
+        "time_ticks": 255,
+        "metal_count": 2,
+        "metal": "huntersgates:mithril_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_c",
+          "minecraft:flint"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/mithril_lance_tip_focus",
+          "huntersgates:forgeworks/preparation/mithril_lance_shaft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_lance_shaft"
+        ],
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:handle_c",
+          "minecraft:flint",
+          "sololeveling:mana_crystal_c"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:mithril_lance_tip_focus",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/mithril_lance_tip_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_c",
+          "minecraft:flint"
+        ],
+        "tier": 3,
+        "mana": 85,
+        "time_ticks": 85
+      }
+    },
+    {
+      "id": "huntersgates:mithril_lance_shaft",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/mithril_lance_shaft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_c",
+          "huntersgates:mithril_lance_tip_focus"
+        ],
+        "tier": 3,
+        "mana": 85,
+        "time_ticks": 85
+      }
+    },
+    {
+      "id": "huntersgates:adamantite_halberd",
+      "kind": "weapon",
+      "weapon_family": "polearm",
+      "grade": "B",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "moveset": "epicfight:spear",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 9,
+      "attack_speed": 1.15,
+      "reach_bonus": 1,
+      "durability": 1020,
+      "enchantability": 18,
+      "role": "reach_melee_polearm",
+      "repair": "huntersgates:adamantite_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/adamantite_halberd",
+        "fallback": "huntersgates:adamantite_halberd",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_b",
+        "tier": 4,
+        "mana": 480,
+        "time_ticks": 480,
+        "metal_count": 2,
+        "metal": "huntersgates:adamantite_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_b",
+          "minecraft:flint"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/adamantite_halberd_tip_focus",
+          "huntersgates:forgeworks/preparation/adamantite_halberd_shaft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_halberd_shaft"
+        ],
+        "raw_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "slrforge:handle_b",
+          "minecraft:flint",
+          "sololeveling:mana_crystal_b"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:adamantite_halberd_tip_focus",
+      "kind": "component",
+      "grade": "B",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/adamantite_halberd_tip_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_b",
+          "minecraft:flint"
+        ],
+        "tier": 4,
+        "mana": 160,
+        "time_ticks": 160
+      }
+    },
+    {
+      "id": "huntersgates:adamantite_halberd_shaft",
+      "kind": "component",
+      "grade": "B",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/adamantite_halberd_shaft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_b",
+          "huntersgates:adamantite_halberd_tip_focus"
+        ],
+        "tier": 4,
+        "mana": 160,
+        "time_ticks": 160
+      }
+    },
+    {
+      "id": "huntersgates:orichalcum_glaive",
+      "kind": "weapon",
+      "weapon_family": "polearm",
+      "grade": "A",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "moveset": "epicfight:spear",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 10,
+      "attack_speed": 1.25,
+      "reach_bonus": 1,
+      "durability": 1180,
+      "enchantability": 20,
+      "role": "reach_melee_polearm",
+      "repair": "huntersgates:orichalcum_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/orichalcum_glaive",
+        "fallback": "huntersgates:orichalcum_glaive",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_a",
+        "tier": 5,
+        "mana": 780,
+        "time_ticks": 780,
+        "metal_count": 2,
+        "metal": "huntersgates:orichalcum_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_a",
+          "minecraft:flint"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/orichalcum_glaive_tip_focus",
+          "huntersgates:forgeworks/preparation/orichalcum_glaive_shaft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_glaive_shaft"
+        ],
+        "raw_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "slrforge:handle_a",
+          "minecraft:flint",
+          "sololeveling:mana_crystal_a"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:orichalcum_glaive_tip_focus",
+      "kind": "component",
+      "grade": "A",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/orichalcum_glaive_tip_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_a",
+          "minecraft:flint"
+        ],
+        "tier": 5,
+        "mana": 260,
+        "time_ticks": 260
+      }
+    },
+    {
+      "id": "huntersgates:orichalcum_glaive_shaft",
+      "kind": "component",
+      "grade": "A",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/orichalcum_glaive_shaft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_a",
+          "huntersgates:orichalcum_glaive_tip_focus"
+        ],
+        "tier": 5,
+        "mana": 260,
+        "time_ticks": 260
+      }
+    },
+    {
+      "id": "huntersgates:aetherium_spear",
+      "kind": "weapon",
+      "weapon_family": "polearm",
+      "grade": "S",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "moveset": "epicfight:spear",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 12,
+      "attack_speed": 1.3,
+      "reach_bonus": 1,
+      "durability": 1400,
+      "enchantability": 20,
+      "role": "reach_melee_polearm",
+      "repair": "huntersgates:aetherium_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/aetherium_spear",
+        "fallback": "huntersgates:aetherium_spear",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 1440,
+        "time_ticks": 1440,
+        "metal_count": 2,
+        "metal": "huntersgates:aetherium_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_s",
+          "minecraft:flint"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/aetherium_spear_tip_focus",
+          "huntersgates:forgeworks/preparation/aetherium_spear_shaft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_spear_shaft"
+        ],
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "slrforge:handle_s",
+          "minecraft:flint",
+          "sololeveling:mana_crystal_s"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:aetherium_spear_tip_focus",
+      "kind": "component",
+      "grade": "S",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/aetherium_spear_tip_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_s",
+          "minecraft:flint"
+        ],
+        "tier": 6,
+        "mana": 480,
+        "time_ticks": 480
+      }
+    },
+    {
+      "id": "huntersgates:aetherium_spear_shaft",
+      "kind": "component",
+      "grade": "S",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/aetherium_spear_shaft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:aetherium_spear_tip_focus"
+        ],
+        "tier": 6,
+        "mana": 480,
+        "time_ticks": 480
+      }
+    },
+    {
+      "id": "huntersgates:abyssium_lance",
+      "kind": "weapon",
+      "weapon_family": "polearm",
+      "grade": "SS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "moveset": "epicfight:spear",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 14,
+      "attack_speed": 1.2,
+      "reach_bonus": 1,
+      "durability": 1600,
+      "enchantability": 22,
+      "role": "reach_melee_polearm",
+      "repair": "huntersgates:abyssium_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/abyssium_lance",
+        "fallback": "huntersgates:abyssium_lance",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 2440,
+        "time_ticks": 2440,
+        "metal_count": 2,
+        "metal": "huntersgates:abyssium_ingot",
+        "catalysts": [
+          "huntersgates:mana_crystal_ss",
+          "minecraft:flint"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ss",
+          "huntersgates:forgeworks/preparation/abyssium_lance_tip_focus",
+          "huntersgates:forgeworks/preparation/abyssium_lance_shaft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_lance_shaft"
+        ],
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "slrforge:handle_s",
+          "minecraft:flint",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_ss",
+        "crystal_refinement_included": true
+      }
+    },
+    {
+      "id": "huntersgates:abyssium_lance_tip_focus",
+      "kind": "component",
+      "grade": "SS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/abyssium_lance_tip_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:mana_crystal_ss",
+          "minecraft:flint"
+        ],
+        "tier": 6,
+        "mana": 600,
+        "time_ticks": 600
+      }
+    },
+    {
+      "id": "huntersgates:abyssium_lance_shaft",
+      "kind": "component",
+      "grade": "SS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/abyssium_lance_shaft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:abyssium_lance_tip_focus"
+        ],
+        "tier": 6,
+        "mana": 600,
+        "time_ticks": 600
+      }
+    },
+    {
+      "id": "huntersgates:astralite_halberd",
+      "kind": "weapon",
+      "weapon_family": "polearm",
+      "grade": "SSS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "moveset": "epicfight:spear",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 15,
+      "attack_speed": 1.25,
+      "reach_bonus": 1,
+      "durability": 1800,
+      "enchantability": 24,
+      "role": "reach_melee_polearm",
+      "repair": "huntersgates:astralite_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/astralite_halberd",
+        "fallback": "huntersgates:astralite_halberd",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 3240,
+        "time_ticks": 3240,
+        "metal_count": 2,
+        "metal": "huntersgates:astralite_ingot",
+        "catalysts": [
+          "huntersgates:mana_crystal_sss",
+          "minecraft:flint"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_sss",
+          "huntersgates:forgeworks/preparation/astralite_halberd_tip_focus",
+          "huntersgates:forgeworks/preparation/astralite_halberd_shaft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_halberd_shaft"
+        ],
+        "raw_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "slrforge:handle_s",
+          "minecraft:flint",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_sss",
+        "crystal_refinement_included": true
+      }
+    },
+    {
+      "id": "huntersgates:astralite_halberd_tip_focus",
+      "kind": "component",
+      "grade": "SSS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/astralite_halberd_tip_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:mana_crystal_sss",
+          "minecraft:flint"
+        ],
+        "tier": 6,
+        "mana": 760,
+        "time_ticks": 760
+      }
+    },
+    {
+      "id": "huntersgates:astralite_halberd_shaft",
+      "kind": "component",
+      "grade": "SSS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/astralite_halberd_shaft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:astralite_halberd_tip_focus"
+        ],
+        "tier": 6,
+        "mana": 760,
+        "time_ticks": 760
+      }
+    },
+    {
+      "id": "huntersgates:voidsteel_glaive",
+      "kind": "weapon",
+      "weapon_family": "polearm",
+      "grade": "EX",
+      "rarity": "LEGENDARY",
+      "status": "prototype_registered",
+      "moveset": "epicfight:spear",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 17,
+      "attack_speed": 1.2,
+      "reach_bonus": 1,
+      "durability": 2000,
+      "enchantability": 24,
+      "role": "reach_melee_polearm",
+      "repair": "huntersgates:voidsteel_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/voidsteel_glaive",
+        "fallback": "huntersgates:voidsteel_glaive",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 4130,
+        "time_ticks": 4130,
+        "metal_count": 2,
+        "metal": "huntersgates:voidsteel_ingot",
+        "catalysts": [
+          "huntersgates:mana_crystal_ex",
+          "minecraft:flint"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ex",
+          "huntersgates:forgeworks/preparation/voidsteel_glaive_tip_focus",
+          "huntersgates:forgeworks/preparation/voidsteel_glaive_shaft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_glaive_shaft"
+        ],
+        "raw_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "slrforge:handle_s",
+          "minecraft:flint",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_ex",
+        "crystal_refinement_included": true
+      }
+    },
+    {
+      "id": "huntersgates:voidsteel_glaive_tip_focus",
+      "kind": "component",
+      "grade": "EX",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/voidsteel_glaive_tip_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:mana_crystal_ex",
+          "minecraft:flint"
+        ],
+        "tier": 6,
+        "mana": 950,
+        "time_ticks": 950
+      }
+    },
+    {
+      "id": "huntersgates:voidsteel_glaive_shaft",
+      "kind": "component",
+      "grade": "EX",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/voidsteel_glaive_shaft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:voidsteel_glaive_tip_focus"
+        ],
+        "tier": 6,
+        "mana": 950,
+        "time_ticks": 950
+      }
+    },
+    {
+      "id": "huntersgates:primordium_skyspike",
+      "kind": "weapon",
+      "weapon_family": "polearm",
+      "grade": "X",
+      "rarity": "MYTHICAL",
+      "status": "prototype_registered",
+      "moveset": "epicfight:spear",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "damage": 19,
+      "attack_speed": 1.15,
+      "reach_bonus": 1,
+      "durability": 2500,
+      "enchantability": 26,
+      "role": "reach_melee_polearm",
+      "repair": "huntersgates:primordium_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/primordium_skyspike",
+        "fallback": "huntersgates:primordium_skyspike",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 5520,
+        "time_ticks": 5520,
+        "metal_count": 2,
+        "metal": "huntersgates:primordium_ingot",
+        "catalysts": [
+          "huntersgates:mana_crystal_x",
+          "minecraft:flint"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_x",
+          "huntersgates:forgeworks/preparation/primordium_skyspike_tip_focus",
+          "huntersgates:forgeworks/preparation/primordium_skyspike_shaft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_skyspike_shaft"
+        ],
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "slrforge:handle_s",
+          "minecraft:flint",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_x",
+        "crystal_refinement_included": true
+      }
+    },
+    {
+      "id": "huntersgates:primordium_skyspike_tip_focus",
+      "kind": "component",
+      "grade": "X",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/primordium_skyspike_tip_focus",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:mana_crystal_x",
+          "minecraft:flint"
+        ],
+        "tier": 6,
+        "mana": 1200,
+        "time_ticks": 1200
+      }
+    },
+    {
+      "id": "huntersgates:primordium_skyspike_shaft",
+      "kind": "component",
+      "grade": "X",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/primordium_skyspike_shaft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:primordium_skyspike_tip_focus"
+        ],
+        "tier": 6,
+        "mana": 1200,
+        "time_ticks": 1200
       }
     }
   ],
@@ -12362,6 +13228,339 @@
         "tier": 6,
         "mana": 1440,
         "time_ticks": 1440
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/argentite_spear_tip_focus",
+        "output": "huntersgates:argentite_spear_tip_focus",
+        "inputs": [
+          "sololeveling:mana_crystal_d",
+          "minecraft:flint"
+        ],
+        "pattern": null,
+        "tier": 2,
+        "mana": 55,
+        "time_ticks": 55
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/argentite_spear_shaft",
+        "output": "huntersgates:argentite_spear_shaft",
+        "inputs": [
+          "slrforge:handle_d",
+          "huntersgates:argentite_spear_tip_focus"
+        ],
+        "pattern": null,
+        "tier": 2,
+        "mana": 55,
+        "time_ticks": 55
+      },
+      {
+        "recipe": "huntersgates:forgeworks/argentite_spear",
+        "output": "huntersgates:argentite_spear",
+        "inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_spear_shaft"
+        ],
+        "pattern": null,
+        "tier": 2,
+        "mana": 55,
+        "time_ticks": 55
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/mithril_lance_tip_focus",
+        "output": "huntersgates:mithril_lance_tip_focus",
+        "inputs": [
+          "sololeveling:mana_crystal_c",
+          "minecraft:flint"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 85,
+        "time_ticks": 85
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/mithril_lance_shaft",
+        "output": "huntersgates:mithril_lance_shaft",
+        "inputs": [
+          "slrforge:handle_c",
+          "huntersgates:mithril_lance_tip_focus"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 85,
+        "time_ticks": 85
+      },
+      {
+        "recipe": "huntersgates:forgeworks/mithril_lance",
+        "output": "huntersgates:mithril_lance",
+        "inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_lance_shaft"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 85,
+        "time_ticks": 85
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/adamantite_halberd_tip_focus",
+        "output": "huntersgates:adamantite_halberd_tip_focus",
+        "inputs": [
+          "sololeveling:mana_crystal_b",
+          "minecraft:flint"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 160,
+        "time_ticks": 160
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/adamantite_halberd_shaft",
+        "output": "huntersgates:adamantite_halberd_shaft",
+        "inputs": [
+          "slrforge:handle_b",
+          "huntersgates:adamantite_halberd_tip_focus"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 160,
+        "time_ticks": 160
+      },
+      {
+        "recipe": "huntersgates:forgeworks/adamantite_halberd",
+        "output": "huntersgates:adamantite_halberd",
+        "inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_halberd_shaft"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 160,
+        "time_ticks": 160
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/orichalcum_glaive_tip_focus",
+        "output": "huntersgates:orichalcum_glaive_tip_focus",
+        "inputs": [
+          "sololeveling:mana_crystal_a",
+          "minecraft:flint"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 260,
+        "time_ticks": 260
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/orichalcum_glaive_shaft",
+        "output": "huntersgates:orichalcum_glaive_shaft",
+        "inputs": [
+          "slrforge:handle_a",
+          "huntersgates:orichalcum_glaive_tip_focus"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 260,
+        "time_ticks": 260
+      },
+      {
+        "recipe": "huntersgates:forgeworks/orichalcum_glaive",
+        "output": "huntersgates:orichalcum_glaive",
+        "inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_glaive_shaft"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 260,
+        "time_ticks": 260
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/aetherium_spear_tip_focus",
+        "output": "huntersgates:aetherium_spear_tip_focus",
+        "inputs": [
+          "sololeveling:mana_crystal_s",
+          "minecraft:flint"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 480,
+        "time_ticks": 480
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/aetherium_spear_shaft",
+        "output": "huntersgates:aetherium_spear_shaft",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:aetherium_spear_tip_focus"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 480,
+        "time_ticks": 480
+      },
+      {
+        "recipe": "huntersgates:forgeworks/aetherium_spear",
+        "output": "huntersgates:aetherium_spear",
+        "inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_spear_shaft"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 480,
+        "time_ticks": 480
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/abyssium_lance_tip_focus",
+        "output": "huntersgates:abyssium_lance_tip_focus",
+        "inputs": [
+          "huntersgates:mana_crystal_ss",
+          "minecraft:flint"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 600,
+        "time_ticks": 600
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/abyssium_lance_shaft",
+        "output": "huntersgates:abyssium_lance_shaft",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:abyssium_lance_tip_focus"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 600,
+        "time_ticks": 600
+      },
+      {
+        "recipe": "huntersgates:forgeworks/abyssium_lance",
+        "output": "huntersgates:abyssium_lance",
+        "inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_lance_shaft"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 600,
+        "time_ticks": 600
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/astralite_halberd_tip_focus",
+        "output": "huntersgates:astralite_halberd_tip_focus",
+        "inputs": [
+          "huntersgates:mana_crystal_sss",
+          "minecraft:flint"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 760,
+        "time_ticks": 760
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/astralite_halberd_shaft",
+        "output": "huntersgates:astralite_halberd_shaft",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:astralite_halberd_tip_focus"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 760,
+        "time_ticks": 760
+      },
+      {
+        "recipe": "huntersgates:forgeworks/astralite_halberd",
+        "output": "huntersgates:astralite_halberd",
+        "inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_halberd_shaft"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 760,
+        "time_ticks": 760
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/voidsteel_glaive_tip_focus",
+        "output": "huntersgates:voidsteel_glaive_tip_focus",
+        "inputs": [
+          "huntersgates:mana_crystal_ex",
+          "minecraft:flint"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 950,
+        "time_ticks": 950
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/voidsteel_glaive_shaft",
+        "output": "huntersgates:voidsteel_glaive_shaft",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:voidsteel_glaive_tip_focus"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 950,
+        "time_ticks": 950
+      },
+      {
+        "recipe": "huntersgates:forgeworks/voidsteel_glaive",
+        "output": "huntersgates:voidsteel_glaive",
+        "inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_glaive_shaft"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 950,
+        "time_ticks": 950
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/primordium_skyspike_tip_focus",
+        "output": "huntersgates:primordium_skyspike_tip_focus",
+        "inputs": [
+          "huntersgates:mana_crystal_x",
+          "minecraft:flint"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1200,
+        "time_ticks": 1200
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/primordium_skyspike_shaft",
+        "output": "huntersgates:primordium_skyspike_shaft",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:primordium_skyspike_tip_focus"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1200,
+        "time_ticks": 1200
+      },
+      {
+        "recipe": "huntersgates:forgeworks/primordium_skyspike",
+        "output": "huntersgates:primordium_skyspike",
+        "inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_skyspike_shaft"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1200,
+        "time_ticks": 1200
       }
     ],
     "routes": [
@@ -14643,6 +15842,189 @@
           "huntersgates:forgeworks/preparation/primordium_worldsplitter_haft",
           "huntersgates:forgeworks/primordium_worldsplitter"
         ]
+      },
+      {
+        "output": "huntersgates:argentite_spear",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/argentite_spear",
+        "raw_inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "slrforge:handle_d",
+          "minecraft:flint",
+          "sololeveling:mana_crystal_d"
+        ],
+        "mana": 165,
+        "time_ticks": 165,
+        "stages": [
+          "huntersgates:forgeworks/preparation/argentite_spear_tip_focus",
+          "huntersgates:forgeworks/preparation/argentite_spear_shaft",
+          "huntersgates:forgeworks/argentite_spear"
+        ]
+      },
+      {
+        "output": "huntersgates:mithril_lance",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/mithril_lance",
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:handle_c",
+          "minecraft:flint",
+          "sololeveling:mana_crystal_c"
+        ],
+        "mana": 255,
+        "time_ticks": 255,
+        "stages": [
+          "huntersgates:forgeworks/preparation/mithril_lance_tip_focus",
+          "huntersgates:forgeworks/preparation/mithril_lance_shaft",
+          "huntersgates:forgeworks/mithril_lance"
+        ]
+      },
+      {
+        "output": "huntersgates:adamantite_halberd",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/adamantite_halberd",
+        "raw_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "slrforge:handle_b",
+          "minecraft:flint",
+          "sololeveling:mana_crystal_b"
+        ],
+        "mana": 480,
+        "time_ticks": 480,
+        "stages": [
+          "huntersgates:forgeworks/preparation/adamantite_halberd_tip_focus",
+          "huntersgates:forgeworks/preparation/adamantite_halberd_shaft",
+          "huntersgates:forgeworks/adamantite_halberd"
+        ]
+      },
+      {
+        "output": "huntersgates:orichalcum_glaive",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/orichalcum_glaive",
+        "raw_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "slrforge:handle_a",
+          "minecraft:flint",
+          "sololeveling:mana_crystal_a"
+        ],
+        "mana": 780,
+        "time_ticks": 780,
+        "stages": [
+          "huntersgates:forgeworks/preparation/orichalcum_glaive_tip_focus",
+          "huntersgates:forgeworks/preparation/orichalcum_glaive_shaft",
+          "huntersgates:forgeworks/orichalcum_glaive"
+        ]
+      },
+      {
+        "output": "huntersgates:aetherium_spear",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/aetherium_spear",
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "slrforge:handle_s",
+          "minecraft:flint",
+          "sololeveling:mana_crystal_s"
+        ],
+        "mana": 1440,
+        "time_ticks": 1440,
+        "stages": [
+          "huntersgates:forgeworks/preparation/aetherium_spear_tip_focus",
+          "huntersgates:forgeworks/preparation/aetherium_spear_shaft",
+          "huntersgates:forgeworks/aetherium_spear"
+        ]
+      },
+      {
+        "output": "huntersgates:abyssium_lance",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/abyssium_lance",
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "slrforge:handle_s",
+          "minecraft:flint",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "mana": 2440,
+        "time_ticks": 2440,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ss",
+          "huntersgates:forgeworks/preparation/abyssium_lance_tip_focus",
+          "huntersgates:forgeworks/preparation/abyssium_lance_shaft",
+          "huntersgates:forgeworks/abyssium_lance"
+        ]
+      },
+      {
+        "output": "huntersgates:astralite_halberd",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/astralite_halberd",
+        "raw_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "slrforge:handle_s",
+          "minecraft:flint",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "mana": 3240,
+        "time_ticks": 3240,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_sss",
+          "huntersgates:forgeworks/preparation/astralite_halberd_tip_focus",
+          "huntersgates:forgeworks/preparation/astralite_halberd_shaft",
+          "huntersgates:forgeworks/astralite_halberd"
+        ]
+      },
+      {
+        "output": "huntersgates:voidsteel_glaive",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/voidsteel_glaive",
+        "raw_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "slrforge:handle_s",
+          "minecraft:flint",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "mana": 4130,
+        "time_ticks": 4130,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ex",
+          "huntersgates:forgeworks/preparation/voidsteel_glaive_tip_focus",
+          "huntersgates:forgeworks/preparation/voidsteel_glaive_shaft",
+          "huntersgates:forgeworks/voidsteel_glaive"
+        ]
+      },
+      {
+        "output": "huntersgates:primordium_skyspike",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/primordium_skyspike",
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "slrforge:handle_s",
+          "minecraft:flint",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "mana": 5520,
+        "time_ticks": 5520,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_x",
+          "huntersgates:forgeworks/preparation/primordium_skyspike_tip_focus",
+          "huntersgates:forgeworks/preparation/primordium_skyspike_shaft",
+          "huntersgates:forgeworks/primordium_skyspike"
+        ]
       }
     ],
     "status": "two_slot_native_and_physical_test_pending_verification"
@@ -15988,6 +17370,22 @@
       },
       {
         "weapon": "huntersgates:primordium_worldsplitter",
+        "crystal": "huntersgates:mana_crystal_x"
+      },
+      {
+        "weapon": "huntersgates:abyssium_lance",
+        "crystal": "huntersgates:mana_crystal_ss"
+      },
+      {
+        "weapon": "huntersgates:astralite_halberd",
+        "crystal": "huntersgates:mana_crystal_sss"
+      },
+      {
+        "weapon": "huntersgates:voidsteel_glaive",
+        "crystal": "huntersgates:mana_crystal_ex"
+      },
+      {
+        "weapon": "huntersgates:primordium_skyspike",
         "crystal": "huntersgates:mana_crystal_x"
       }
     ],
@@ -20028,6 +21426,40 @@
     ],
     "native_item_class": "AxeItem",
     "exact_metal_repair": true,
+    "epic_fight_verified": false,
+    "npc_weapon_selection_enabled": false,
+    "tournament_enabled": false,
+    "exceptional_discovery_only_unchanged": true,
+    "epic_fight_preset": "epicfight:axe"
+  },
+  "polearm_contract": {
+    "status": "native_polearm_prototypes_pending_compile_and_gameplay",
+    "count": 9,
+    "grades": [
+      "D",
+      "C",
+      "B",
+      "A",
+      "S",
+      "SS",
+      "SSS",
+      "EX",
+      "X"
+    ],
+    "items": [
+      "huntersgates:argentite_spear",
+      "huntersgates:mithril_lance",
+      "huntersgates:adamantite_halberd",
+      "huntersgates:orichalcum_glaive",
+      "huntersgates:aetherium_spear",
+      "huntersgates:abyssium_lance",
+      "huntersgates:astralite_halberd",
+      "huntersgates:voidsteel_glaive",
+      "huntersgates:primordium_skyspike"
+    ],
+    "native_item_class": "SwordItem subclass with bounded mainhand entity reach",
+    "reach_bonus": 1,
+    "epic_fight_preset": "epicfight:spear",
     "epic_fight_verified": false,
     "npc_weapon_selection_enabled": false,
     "tournament_enabled": false,

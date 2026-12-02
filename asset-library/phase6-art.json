@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "3157825050f3f3b70b56ff4102de0d9a801e70b36cdeb6beb933920b2fcd20df",
+      "sha256": "12f7ea240cbdcce54f078308e50a9f0608a3cd1568f7541cb45940892ce5739d",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -4065,6 +4065,168 @@
       "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
       "provenance": "First-party definition referencing existing Minecraft textures.",
       "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_spear.json",
+      "sha256": "b91d96ceb1c0c4b00d11c63545391adf0cdfafb4cbc5bfa11d3385384b3e0937",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional polearm geometry; visual runtime not yet verified"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_spear_tip_focus.json",
+      "sha256": "6f0551e5e78ca90cdfcd66ee7f2ac439fd7abeb499fdbfb14f383157f4a03bfb",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_spear_shaft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_lance.json",
+      "sha256": "2a29441576c41e3cf183e12458a6cc433d7858334d43dcab9760813db83add67",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional polearm geometry; visual runtime not yet verified"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_lance_tip_focus.json",
+      "sha256": "6f0551e5e78ca90cdfcd66ee7f2ac439fd7abeb499fdbfb14f383157f4a03bfb",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_lance_shaft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_halberd.json",
+      "sha256": "3584220d8e0c361677d473cd5007de313037d2fa2323ae99f293f5107db67ec5",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional polearm geometry; visual runtime not yet verified"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_halberd_tip_focus.json",
+      "sha256": "6f0551e5e78ca90cdfcd66ee7f2ac439fd7abeb499fdbfb14f383157f4a03bfb",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_halberd_shaft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_glaive.json",
+      "sha256": "7045ec3f56cdf331491d81c85b219bd21601dd98b36c126d397ca13ed3c489f9",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional polearm geometry; visual runtime not yet verified"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_glaive_tip_focus.json",
+      "sha256": "6f0551e5e78ca90cdfcd66ee7f2ac439fd7abeb499fdbfb14f383157f4a03bfb",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_glaive_shaft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_spear.json",
+      "sha256": "2a29441576c41e3cf183e12458a6cc433d7858334d43dcab9760813db83add67",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional polearm geometry; visual runtime not yet verified"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_spear_tip_focus.json",
+      "sha256": "6f0551e5e78ca90cdfcd66ee7f2ac439fd7abeb499fdbfb14f383157f4a03bfb",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_spear_shaft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_lance.json",
+      "sha256": "735165aab764f4451152c4098b8a321247b110e6a0c762a9644b782093d18c2b",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional polearm geometry; visual runtime not yet verified"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_lance_tip_focus.json",
+      "sha256": "6f0551e5e78ca90cdfcd66ee7f2ac439fd7abeb499fdbfb14f383157f4a03bfb",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_lance_shaft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_halberd.json",
+      "sha256": "73856f1d5dcf6db764aa0fce564378dad31002b3a2d86bd16e88b467dcefdda6",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional polearm geometry; visual runtime not yet verified"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_halberd_tip_focus.json",
+      "sha256": "6f0551e5e78ca90cdfcd66ee7f2ac439fd7abeb499fdbfb14f383157f4a03bfb",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_halberd_shaft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_glaive.json",
+      "sha256": "588e076d0863adb6a61ecd38732742a05abe1e3fd7a0f19a44220231c6c6d53e",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional polearm geometry; visual runtime not yet verified"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_glaive_tip_focus.json",
+      "sha256": "6f0551e5e78ca90cdfcd66ee7f2ac439fd7abeb499fdbfb14f383157f4a03bfb",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_glaive_shaft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_skyspike.json",
+      "sha256": "0f110ccafd972988374344015b5d8d8fffc80816e81630f8beae1f1800ee6668",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Original provisional polearm geometry; visual runtime not yet verified"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_skyspike_tip_focus.json",
+      "sha256": "6f0551e5e78ca90cdfcd66ee7f2ac439fd7abeb499fdbfb14f383157f4a03bfb",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_skyspike_shaft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
     }
   ]
 }

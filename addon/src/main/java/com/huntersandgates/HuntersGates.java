@@ -22,6 +22,7 @@ public final class HuntersGates {
         PowerEntities.TYPES.register(modBus);
         com.huntersandgates.equipment.EquipmentContent.register(modBus);
         com.huntersandgates.equipment.BattleAxeContent.register(modBus);
+        com.huntersandgates.equipment.PolearmContent.register(modBus);
         com.huntersandgates.equipment.ArmorContent.register(modBus);
         com.huntersandgates.equipment.AdvancedMetalContent.register(modBus);
         com.huntersandgates.equipment.SpecialtyArmorContent.register(modBus);

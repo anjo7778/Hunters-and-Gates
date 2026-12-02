@@ -138,7 +138,16 @@ public final class GearProfiles {
         new Profile("huntersgates:abyssium_waraxe","weapon","SS","EPIC","huntersgates:abyssium_ingot"),
         new Profile("huntersgates:astralite_cleaver","weapon","SSS","EPIC","huntersgates:astralite_ingot"),
         new Profile("huntersgates:voidsteel_executioner","weapon","EX","LEGENDARY","huntersgates:voidsteel_ingot"),
-        new Profile("huntersgates:primordium_worldsplitter","weapon","X","MYTHICAL","huntersgates:primordium_ingot")
+        new Profile("huntersgates:primordium_worldsplitter","weapon","X","MYTHICAL","huntersgates:primordium_ingot"),
+        new Profile("huntersgates:argentite_spear","weapon","D","COMMON","huntersgates:argentite_ingot"),
+        new Profile("huntersgates:mithril_lance","weapon","C","UNCOMMON","huntersgates:mithril_ingot"),
+        new Profile("huntersgates:adamantite_halberd","weapon","B","RARE","huntersgates:adamantite_ingot"),
+        new Profile("huntersgates:orichalcum_glaive","weapon","A","RARE","huntersgates:orichalcum_ingot"),
+        new Profile("huntersgates:aetherium_spear","weapon","S","EPIC","huntersgates:aetherium_ingot"),
+        new Profile("huntersgates:abyssium_lance","weapon","SS","EPIC","huntersgates:abyssium_ingot"),
+        new Profile("huntersgates:astralite_halberd","weapon","SSS","EPIC","huntersgates:astralite_ingot"),
+        new Profile("huntersgates:voidsteel_glaive","weapon","EX","LEGENDARY","huntersgates:voidsteel_ingot"),
+        new Profile("huntersgates:primordium_skyspike","weapon","X","MYTHICAL","huntersgates:primordium_ingot")
     );
     private static final Map<String,Profile> INDEX=build();
     private static Map<String,Profile> build(){

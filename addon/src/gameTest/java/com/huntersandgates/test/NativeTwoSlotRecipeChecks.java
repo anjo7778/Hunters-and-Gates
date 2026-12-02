@@ -242,6 +242,33 @@ final class NativeTwoSlotRecipeChecks {
         new Stage("huntersgates:forgeworks/voidsteel_executioner","huntersgates:voidsteel_executioner",List.of("huntersgates:voidsteel_ingot","huntersgates:voidsteel_ingot","huntersgates:voidsteel_ingot","huntersgates:voidsteel_executioner_haft"),null,6,1100,1100),
         new Stage("huntersgates:forgeworks/preparation/primordium_worldsplitter_haft","huntersgates:primordium_worldsplitter_haft",List.of("slrforge:handle_s","huntersgates:mana_crystal_x"),null,6,1440,1440),
         new Stage("huntersgates:forgeworks/primordium_worldsplitter","huntersgates:primordium_worldsplitter",List.of("huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:primordium_worldsplitter_haft"),null,6,1440,1440),
+        new Stage("huntersgates:forgeworks/preparation/argentite_spear_tip_focus","huntersgates:argentite_spear_tip_focus",List.of("sololeveling:mana_crystal_d","minecraft:flint"),null,2,55,55),
+        new Stage("huntersgates:forgeworks/preparation/argentite_spear_shaft","huntersgates:argentite_spear_shaft",List.of("slrforge:handle_d","huntersgates:argentite_spear_tip_focus"),null,2,55,55),
+        new Stage("huntersgates:forgeworks/argentite_spear","huntersgates:argentite_spear",List.of("huntersgates:argentite_ingot","huntersgates:argentite_ingot","huntersgates:argentite_spear_shaft"),null,2,55,55),
+        new Stage("huntersgates:forgeworks/preparation/mithril_lance_tip_focus","huntersgates:mithril_lance_tip_focus",List.of("sololeveling:mana_crystal_c","minecraft:flint"),null,3,85,85),
+        new Stage("huntersgates:forgeworks/preparation/mithril_lance_shaft","huntersgates:mithril_lance_shaft",List.of("slrforge:handle_c","huntersgates:mithril_lance_tip_focus"),null,3,85,85),
+        new Stage("huntersgates:forgeworks/mithril_lance","huntersgates:mithril_lance",List.of("huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_lance_shaft"),null,3,85,85),
+        new Stage("huntersgates:forgeworks/preparation/adamantite_halberd_tip_focus","huntersgates:adamantite_halberd_tip_focus",List.of("sololeveling:mana_crystal_b","minecraft:flint"),null,4,160,160),
+        new Stage("huntersgates:forgeworks/preparation/adamantite_halberd_shaft","huntersgates:adamantite_halberd_shaft",List.of("slrforge:handle_b","huntersgates:adamantite_halberd_tip_focus"),null,4,160,160),
+        new Stage("huntersgates:forgeworks/adamantite_halberd","huntersgates:adamantite_halberd",List.of("huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_halberd_shaft"),null,4,160,160),
+        new Stage("huntersgates:forgeworks/preparation/orichalcum_glaive_tip_focus","huntersgates:orichalcum_glaive_tip_focus",List.of("sololeveling:mana_crystal_a","minecraft:flint"),null,5,260,260),
+        new Stage("huntersgates:forgeworks/preparation/orichalcum_glaive_shaft","huntersgates:orichalcum_glaive_shaft",List.of("slrforge:handle_a","huntersgates:orichalcum_glaive_tip_focus"),null,5,260,260),
+        new Stage("huntersgates:forgeworks/orichalcum_glaive","huntersgates:orichalcum_glaive",List.of("huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_glaive_shaft"),null,5,260,260),
+        new Stage("huntersgates:forgeworks/preparation/aetherium_spear_tip_focus","huntersgates:aetherium_spear_tip_focus",List.of("sololeveling:mana_crystal_s","minecraft:flint"),null,6,480,480),
+        new Stage("huntersgates:forgeworks/preparation/aetherium_spear_shaft","huntersgates:aetherium_spear_shaft",List.of("slrforge:handle_s","huntersgates:aetherium_spear_tip_focus"),null,6,480,480),
+        new Stage("huntersgates:forgeworks/aetherium_spear","huntersgates:aetherium_spear",List.of("huntersgates:aetherium_ingot","huntersgates:aetherium_ingot","huntersgates:aetherium_spear_shaft"),null,6,480,480),
+        new Stage("huntersgates:forgeworks/preparation/abyssium_lance_tip_focus","huntersgates:abyssium_lance_tip_focus",List.of("huntersgates:mana_crystal_ss","minecraft:flint"),null,6,600,600),
+        new Stage("huntersgates:forgeworks/preparation/abyssium_lance_shaft","huntersgates:abyssium_lance_shaft",List.of("slrforge:handle_s","huntersgates:abyssium_lance_tip_focus"),null,6,600,600),
+        new Stage("huntersgates:forgeworks/abyssium_lance","huntersgates:abyssium_lance",List.of("huntersgates:abyssium_ingot","huntersgates:abyssium_ingot","huntersgates:abyssium_lance_shaft"),null,6,600,600),
+        new Stage("huntersgates:forgeworks/preparation/astralite_halberd_tip_focus","huntersgates:astralite_halberd_tip_focus",List.of("huntersgates:mana_crystal_sss","minecraft:flint"),null,6,760,760),
+        new Stage("huntersgates:forgeworks/preparation/astralite_halberd_shaft","huntersgates:astralite_halberd_shaft",List.of("slrforge:handle_s","huntersgates:astralite_halberd_tip_focus"),null,6,760,760),
+        new Stage("huntersgates:forgeworks/astralite_halberd","huntersgates:astralite_halberd",List.of("huntersgates:astralite_ingot","huntersgates:astralite_ingot","huntersgates:astralite_halberd_shaft"),null,6,760,760),
+        new Stage("huntersgates:forgeworks/preparation/voidsteel_glaive_tip_focus","huntersgates:voidsteel_glaive_tip_focus",List.of("huntersgates:mana_crystal_ex","minecraft:flint"),null,6,950,950),
+        new Stage("huntersgates:forgeworks/preparation/voidsteel_glaive_shaft","huntersgates:voidsteel_glaive_shaft",List.of("slrforge:handle_s","huntersgates:voidsteel_glaive_tip_focus"),null,6,950,950),
+        new Stage("huntersgates:forgeworks/voidsteel_glaive","huntersgates:voidsteel_glaive",List.of("huntersgates:voidsteel_ingot","huntersgates:voidsteel_ingot","huntersgates:voidsteel_glaive_shaft"),null,6,950,950),
+        new Stage("huntersgates:forgeworks/preparation/primordium_skyspike_tip_focus","huntersgates:primordium_skyspike_tip_focus",List.of("huntersgates:mana_crystal_x","minecraft:flint"),null,6,1200,1200),
+        new Stage("huntersgates:forgeworks/preparation/primordium_skyspike_shaft","huntersgates:primordium_skyspike_shaft",List.of("slrforge:handle_s","huntersgates:primordium_skyspike_tip_focus"),null,6,1200,1200),
+        new Stage("huntersgates:forgeworks/primordium_skyspike","huntersgates:primordium_skyspike",List.of("huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:primordium_skyspike_shaft"),null,6,1200,1200),
         new Stage("huntersgates:forgeworks/preparation/soul_anchor_focus","huntersgates:soul_anchor_focus",List.of("huntersgates:mana_crystal_x","minecraft:echo_shard"),null,6,960,960),
         new Stage("huntersgates:forgeworks/soul_anchor","huntersgates:soul_anchor",List.of("huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:soul_anchor_focus"),null,6,960,960),
         new Stage("huntersgates:forgeworks/preparation/winterheart_ward_focus","huntersgates:winterheart_ward_focus",List.of("huntersgates:mana_crystal_ss","minecraft:snowball"),null,6,400,400),
@@ -274,7 +301,8 @@ final class NativeTwoSlotRecipeChecks {
             boolean preparation=path.contains("/preparation/"),shaping=path.contains("/shaping/");
             String output=ResourceLocation.parse(stage.output()).getPath();
             boolean weapon=Set.of("argentite_sword","argentite_dagger","mithril_sword","adamantite_greatsword","orichalcum_runeblade","aetherium_blade","abyssium_reaver","astralite_edge","voidsteel_saber","primordium_greatblade").contains(output)
-                ||com.huntersandgates.equipment.BattleAxeContent.ownsRecipeOutput(output);
+                ||com.huntersandgates.equipment.BattleAxeContent.ownsRecipeOutput(output)
+                ||com.huntersandgates.equipment.PolearmContent.ownsRecipeOutput(output);
             boolean artifact=Set.of("guardian_pendant","regeneration_ring","phantom_cloak","mana_heart","aegis_frame","corrupted_crystal").contains(output)
                 ||com.huntersandgates.equipment.CatalogArtifactContent.isArtifactId(output)
                 ||com.huntersandgates.equipment.CatalogArtifactContent.isFocusId(output);

@@ -7,7 +7,7 @@ from pathlib import Path
 import packlib
 
 
-REQUIRED_PROJECTS = frozenset({1003429, 388172, 405076, 1686831, 269024})  # Native gameplay and optional Lost Cities compile APIs.
+REQUIRED_PROJECTS = frozenset({1003429, 388172, 405076, 1686831, 269024, 482378})  # Native gameplay and optional Lost Cities/ParCool compile APIs.
 
 
 def dependencies(root: Path, lock: dict) -> list[dict]:
@@ -38,7 +38,7 @@ def prepare(root: Path, full_pack: bool = False) -> list[Path]:
     _, lock = packlib.validate(root)
     selected = [m for m in dependencies(root, lock) if full_pack or m["projectID"] in REQUIRED_PROJECTS]
     if not REQUIRED_PROJECTS.issubset({m["projectID"] for m in selected}):
-        raise packlib.PackError("Pinned native gameplay and optional city compile dependencies are required for development.")
+        raise packlib.PackError("Pinned native gameplay and optional city/traversal compile dependencies are required for development.")
 
     destination = packlib.inside(root, root / "addon" / ".runtime-libs")
     cache = packlib.inside(root, root / "addon" / ".runtime-cache")

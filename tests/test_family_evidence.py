@@ -38,3 +38,16 @@ class FamilyEvidenceTests(unittest.TestCase):
             with self.subTest(changed=changed.keys()),self.assertRaises(ValueError):
                 verify_gameplay(self.catalog,changed,"test",with_npcs=False)
         with self.assertRaises(ValueError):verify_gameplay(self.catalog,evidence,"other",with_npcs=False)
+
+    def test_osteoforge_requires_player_gameplay_and_rejects_npc_evidence(self):
+        self.assertIn("sans_osteoforge", PLAYER_ONLY_ADDITIONS)
+        self.assertIn("sans_osteoforge", self.evidence["players"]["sans"])
+        self.assertNotIn("sans_osteoforge", self.evidence["npcs"]["sans"])
+        missing = deepcopy(self.evidence)
+        missing["players"]["sans"].remove("sans_osteoforge")
+        with self.assertRaisesRegex(ValueError, "Incomplete native gameplay coverage for sans"):
+            verify_gameplay(self.catalog, missing, "test")
+        invalid = deepcopy(self.evidence)
+        invalid["npcs"]["sans"].append("sans_osteoforge")
+        with self.assertRaisesRegex(ValueError, "Incomplete native gameplay coverage for sans"):
+            verify_gameplay(self.catalog, invalid, "test")

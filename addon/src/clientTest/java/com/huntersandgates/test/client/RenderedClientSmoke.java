@@ -679,6 +679,26 @@ public final class RenderedClientSmoke {
             action("live terrain reads never confirm a dispatch",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&!operations.confirmingDispatch(),"Opening live terrain must not confirm an emergency request"));
             screenCapture("society_command_live_terrain");
+            waitFor("owner can request reinforcement on the observed native incident",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.dispatchAvailable()&&!operations.pending());
+            action("open emergency dispatch confirmation",()->clickWidget("Request reinforcement"));
+            action("verify the request is only a local confirmation",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.confirmingDispatch()&&!operations.pending(),"Opening a dispatch confirmation must not submit a request"));
+            screenCapture("society_command_dispatch_review");
+            action("dismiss the unsubmitted reinforcement request",()->clickWidget("Cancel request"));
+            serverAction("dismissed confirmation leaves the native queue untouched",NativeSocietyMonsterClientProbe::reviewDismissed);
+            waitFor("dispatch is still available after dismissal",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.dispatchAvailable()&&!operations.pending());
+            action("review emergency dispatch again",()->clickWidget("Request reinforcement"));
+            action("submit owner-confirmed native reinforcement request",()->clickWidget("Confirm request"));
+            waitFor("owner request receives actual native status",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.received()&&!operations.pending()
+                    &&java.util.Set.of("QUEUED","DISPATCHED","NO_ADDITIONAL_TEAM").contains(operations.dispatchStatus()));
+            serverFixture("native callback consumes authenticated owner request",NativeSocietyMonsterClientProbe::consumeOwnerRequest);
+            waitFor("live client receives native dispatch receipt",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.received()&&!operations.pending()
+                    &&java.util.Set.of("DISPATCHED","NO_ADDITIONAL_TEAM").contains(operations.dispatchStatus()));
+            screenCapture("society_command_dispatch_receipt");
             action("read the current native response telemetry",()->clickWidget("Details"));
             action("verify live report details",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.showingDetails()&&operations.received(),"Live operations detail lost the server observation"));
@@ -2458,6 +2478,8 @@ public final class RenderedClientSmoke {
                         capture.put("screen","huntersgates_incident_live_operations");
                         capture.put("details",operations.showingDetails());capture.put("terrain_samples",operations.sampleCount());
                         capture.put("physical_responders",operations.responderCount());capture.put("dispatch_status",operations.dispatchStatus());
+                        capture.put("assigned_hunters",operations.assignedCount());capture.put("sampled_tick",operations.sampledTick());
+                        capture.put("confirming_dispatch",operations.confirmingDispatch());
                         capture.put("gui_width",operations.width);capture.put("gui_height",operations.height);
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.IncidentCommandScreen command){
                         capture.put("screen","huntersgates_incident_command");

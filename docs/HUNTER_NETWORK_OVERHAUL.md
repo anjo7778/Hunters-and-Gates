@@ -672,3 +672,22 @@ becd95ccbaceb9766f9db7e386f342cf6d3a7aa2 against a minimal Card interface.
 The previous harness plus cancellation/expiry checks passed 285,033
 assertions. Native compilation, rendered validation and release remain
 pending for this checkpoint. Do not replace an existing release.
+
+### Rendered owner-command acceptance
+
+Extend the disposable native escape scene with the pinned actual native
+Incident constructor, observing its response context before any command.
+The rendered client must open the real confirmation, dismiss it without
+queuing a command, reopen it, and send the owner-authenticated request.
+The server fixture must observe a queued or already-consumed command
+from that packet; if still queued, it runs the existing native
+ensureResponse callback. Require a genuine terminal DISPATCHED or
+NO_ADDITIONAL_TEAM receipt, consistent with its actual added count, and
+forbid cancellation/replay of that completed command. Capture the
+confirmation and the actual result. This integrated fixture proves
+owner request and native consumption; it does not manufacture eligible
+Hunters to guarantee a successful additional assignment. The separate
+native regional fixture retains the positive lawful additional-Hunter
+assignment, closed-border exclusion, and actual loaded-body position
+assertions. Both suites must pass before acceptance. Native compilation
+and client execution of these new tests are pending.

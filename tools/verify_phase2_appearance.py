@@ -87,9 +87,13 @@ def verify_parkour(result,evidence):
     for case in ("fast_run","slide","crawl_under_roof","stairs"):
         row=p.get(case,{})
         check(row.get("file")=="phase2_parkour_"+case+".png","Wrong parkour framebuffer")
-        data=(evidence/row["file"]).read_bytes()
+        path=evidence/row["file"]
+        check(path.is_file() and not path.is_symlink(),"Missing or linked parkour framebuffer")
+        data=path.read_bytes()
         check(len(data)>1000 and data[:8]==b"\x89PNG\r\n\x1a\n" and hashlib.sha256(data).hexdigest()==row.get("sha256"),
             "Parkour framebuffer checksum mismatch")
+        width,height=struct.unpack(">II",data[16:24])
+        check(width>=640 and height>=360,"Parkour screenshot too small")
         check(row.get("native_torso_draws_this_frame",0)>0,"No shaped geometry submitted during traversal")
         check(len(row.get("position",[]))==3 and all(type(x) in (int,float) and math.isfinite(x) for x in row["position"]),"Invalid native player position")
         check(row.get("camera")=="THIRD_PERSON_BACK","Unexpected traversal camera")

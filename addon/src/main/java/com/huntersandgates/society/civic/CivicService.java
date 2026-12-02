@@ -152,7 +152,12 @@ public final class CivicService {
         };
         for (Office office : state.offices()) if (office.staff().contains(profile.hunterId)
                 && (target != office.department() || office.country() != person.country())) { state.removeStaff(profile.hunterId); break; }
-        if (target != null && person.status() == LicenseStatus.ACTIVE) state.assignStaff(person.country(), target, profile.hunterId);
+        if (target != null && person.status() == LicenseStatus.ACTIVE) {
+            if (state.assignStaff(person.country(), target, profile.hunterId))
+                com.huntersandgates.history.NativeChronicleRuntime.observeInstitution(server, SocietyServices.nativeData(server),
+                        person.country(), Math.max(0, state.workCycle()),
+                        com.huntersandgates.history.WorldChronicle.Kind.ASSOCIATION_STAFFED_OBSERVED);
+        }
     }
     public static String registerPlayer(ServerPlayer player) {
         MinecraftServer server = player.getServer(); requireThread(server);

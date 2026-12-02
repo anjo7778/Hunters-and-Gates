@@ -92,55 +92,73 @@ final class CityHistoryRuntime {
     private static void memorial(ServerLevel level,CityLifeState state,InfrastructurePlan plan,CityLifeState.Incident incident,
                                  Context ctx,long cycle) {
         var park=parks(plan).get(site(incident.country(),incident.city()));
-        if(park==null||!InfrastructureServer.isReady(level,park.id()))return;
+        if(park==null)return;
+        retain(ctx,placeMemorial(level,state,park,ctx.history(),ctx.region(),
+                CityChronicleSource.closureId(incident.id()),incident.kind(),cycle),cycle);
+    }
+
+    private static CityChronicleSource.Update noPlacement() { return new CityChronicleSource.Update(false,null); }
+
+    /** Shared physical placement path; native callers must supply an already verified city closure. */
+    static CityChronicleSource.Update placeMemorial(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility park,
+            WorldChronicle history,UUID region,UUID closure,CityLifeState.IncidentKind type,long cycle) {
+        if(!level.getServer().isSameThread()||!level.dimension().equals(Level.OVERWORLD)||
+                park.kind()!=FacilityKind.PARK||!InfrastructureServer.isReady(level,park.id()))return noPlacement();
         var property=state.property(park.id());
         if(property==null||property.owner().kind()!=CityLifeState.OwnerKind.PUBLIC||property.renter()!=null||
-                property.locked()||!property.kind().equals("PARK"))return;
-        UUID closure=CityChronicleSource.closureId(incident.id());
-        if(!CityChronicleSource.canCommemorate(ctx.history(),park.identity(),ctx.region(),closure,cycle))return;
+                property.locked()||!property.kind().equals("PARK")||
+                !region.equals(CivicChronicleSource.countryRegion(history.seed(),park.countryId())))return noPlacement();
+        if(!CityChronicleSource.canCommemorate(history,park.identity(),region,closure,cycle))return noPlacement();
         // This corner is outside the template's central cross-path, benches, trees and entrance.
         var pos=new BlockPos(park.footprint().minX()+7,park.groundY()+1,park.footprint().minZ()+7);
         var signPos=pos.above();
-        if(!level.hasChunkAt(pos.below())||!level.hasChunkAt(pos)||!level.hasChunkAt(signPos))return;
-        if(!level.getWorldBorder().isWithinBounds(pos)||!level.getWorldBorder().isWithinBounds(signPos))return;
-        if(!level.getBlockState(pos.below()).equals(ModernFacilityTemplates.block(park,pos.getX(),pos.getY()-1,pos.getZ())))return;
+        if(!level.hasChunkAt(pos.below())||!level.hasChunkAt(pos)||!level.hasChunkAt(signPos))return noPlacement();
+        if(!level.getWorldBorder().isWithinBounds(pos)||!level.getWorldBorder().isWithinBounds(signPos))return noPlacement();
+        if(!level.getBlockState(pos.below()).equals(ModernFacilityTemplates.block(park,pos.getX(),pos.getY()-1,pos.getZ())))return noPlacement();
         var pedestal=Blocks.POLISHED_DEEPSLATE.defaultBlockState();
         var sign=Blocks.OAK_SIGN.defaultBlockState();
+        String label=switch(type){
+            case GATE_BREAK -> "Gate break";
+            case ESCAPED_MONSTER -> "Monster escape";
+            case FIRE -> "City fire";
+            case ROAD_ACCIDENT -> "Road accident";
+        };
+        var closed=history.retainedEvent(closure).orElseThrow();
+        var root=history.retainedEvent(closed.causes().getFirst()).orElseThrow();
+        var expectedRoot=switch(type){
+            case GATE_BREAK -> WorldChronicle.Kind.CITY_GATE_BREAK_REPORTED;
+            case ESCAPED_MONSTER -> WorldChronicle.Kind.CITY_ESCAPE_REPORTED;
+            case FIRE -> WorldChronicle.Kind.CITY_FIRE_REPORTED;
+            case ROAD_ACCIDENT -> WorldChronicle.Kind.CITY_ACCIDENT_REPORTED;
+        };
+        if(root.kind()!=expectedRoot)return noPlacement();
+        List<String> lines=List.of("City remembrance",label,"Response closed","Cycle "+closed.cycle());
         // Replay only an exact previously placed tagged memorial, never adopt an arbitrary sign.
         if(level.getBlockState(pos).equals(pedestal)&&level.getBlockState(signPos).is(Blocks.OAK_SIGN)&&
-                level.getBlockEntity(signPos) instanceof SignBlockEntity existing&&
-                existing.getPersistentData().hasUUID(MARKER)&&closure.equals(existing.getPersistentData().getUUID(MARKER))) {
-            retain(ctx,CityChronicleSource.memorial(ctx.history(),park.identity(),ctx.region(),closure,cycle),cycle);
-            return;
-        }
+                level.getBlockEntity(signPos) instanceof SignBlockEntity existing&&existing.isWaxed()&&
+                existing.getPersistentData().hasUUID(MARKER)&&closure.equals(existing.getPersistentData().getUUID(MARKER))&&
+                exactText(existing.getFrontText(),lines)&&exactText(existing.getBackText(),lines))
+            return CityChronicleSource.memorial(history,park.identity(),region,closure,cycle);
         if(!level.getBlockState(pos).isAir()||!level.getBlockState(signPos).isAir()||
                 level.getBlockEntity(pos)!=null||level.getBlockEntity(signPos)!=null||
                 !ModernFacilityTemplates.block(park,pos.getX(),pos.getY(),pos.getZ()).isAir()||
                 !ModernFacilityTemplates.block(park,signPos.getX(),signPos.getY(),signPos.getZ()).isAir()||
-                !level.getEntities((Entity)null,new AABB(pos).minmax(new AABB(signPos)),Entity::isAlive).isEmpty())return;
+                !level.getEntities((Entity)null,new AABB(pos).minmax(new AABB(signPos)),Entity::isAlive).isEmpty())return noPlacement();
         boolean basePlaced=false, signPlaced=false, recorded=false;
         try {
             basePlaced=level.setBlock(pos,pedestal,3);
-            if(!basePlaced||!sign.canSurvive(level,signPos))return;
+            if(!basePlaced||!sign.canSurvive(level,signPos))return noPlacement();
             signPlaced=level.setBlock(signPos,sign,3);
-            if(!signPlaced||!(level.getBlockEntity(signPos) instanceof SignBlockEntity plaque))return;
-            String label=switch(incident.kind()){
-                case GATE_BREAK -> "Gate break";
-                case ESCAPED_MONSTER -> "Monster escape";
-                case FIRE -> "City fire";
-                case ROAD_ACCIDENT -> "Road accident";
-            };
-            long observed=ctx.history().retainedEvent(closure).orElseThrow().cycle();
-            SignText text=new SignText().setMessage(0,Component.literal("City remembrance"))
-                    .setMessage(1,Component.literal(label))
-                    .setMessage(2,Component.literal("Response closed"))
-                    .setMessage(3,Component.literal("Cycle "+observed));
-            plaque.setText(text,true);plaque.setText(text,false);plaque.setWaxed(true);
+            if(!signPlaced||!(level.getBlockEntity(signPos) instanceof SignBlockEntity plaque))return noPlacement();
+            SignText signText=new SignText();
+            for(int i=0;i<lines.size();i++)signText=signText.setMessage(i,Component.literal(lines.get(i)));
+            plaque.setText(signText,true);plaque.setText(signText,false);plaque.setWaxed(true);
             plaque.getPersistentData().putUUID(MARKER,closure);plaque.setChanged();
             level.sendBlockUpdated(signPos,sign,sign,3);
-            var result=CityChronicleSource.memorial(ctx.history(),park.identity(),ctx.region(),closure,cycle);
+            if(!plaque.isWaxed()||!exactText(plaque.getFrontText(),lines)||!exactText(plaque.getBackText(),lines))return noPlacement();
+            var result=CityChronicleSource.memorial(history,park.identity(),region,closure,cycle);
             recorded=result.blocked()==null;
-            retain(ctx,result,cycle);
+            return result;
         } finally {
             if(!recorded){
                 if(signPlaced&&level.getBlockState(signPos).is(Blocks.OAK_SIGN))level.setBlock(signPos,Blocks.AIR.defaultBlockState(),3);
@@ -148,4 +166,11 @@ final class CityHistoryRuntime {
             }
         }
     }
+
+    private static boolean exactText(SignText text,List<String> lines){
+        for(int i=0;i<lines.size();i++)if(!text.getMessage(i,false).getString().equals(lines.get(i))||
+                !text.getMessage(i,true).getString().equals(lines.get(i)))return false;
+        return true;
+    }
+
 }

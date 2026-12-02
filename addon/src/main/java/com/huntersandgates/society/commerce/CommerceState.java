@@ -215,7 +215,7 @@ public final class CommerceState {
             tag.putString("status", contract.status.name()); contractTags.add(tag);
         }
         root.put("contracts", contractTags); root.put("organizations",organizations.toTag());
-        root.putByteArray("masterwork_designs",designs.save());return root;
+        if(designs.size()>0)root.putByteArray("masterwork_designs",designs.save());return root;
     }
 
     /** Invalid/future records must be quarantined by the enclosing native carrier. */

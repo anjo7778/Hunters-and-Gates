@@ -58,6 +58,9 @@ OPERATIONS_CHECKS = {
     "owner request receives actual native status",
     "native callback consumes authenticated owner request",
     "live client receives native dispatch receipt",
+    "native responder positions visible on the live terrain map",
+    "actual native response settles before ending fixture protection",
+    "resolved response actors leave the independent survivor test area",
 }
 FLAT_DASHBOARDS = set(OPERATIONS_PAGES) | {"society_monster_response"} | set(SETTINGS_PAGES) | set(COUNTRY_PAGES) | set(SOCIETY_PAGES) | {"hunter_tablet_home", "hunter_tablet_home_wide"}
 MONSTER_SPECIES = {"INSECTOID", "GOBLIN", "ORC", "UNDEAD", "DRAGON", "FUNGAL", "DEMON", "BEAST"}
@@ -186,31 +189,33 @@ def verify_projectile_gallery(result, screenshots, diagnostics):
 
 def verify_incident_operations(response, screenshots, checks):
     """Require actual owner packet, native consumption and matching live-screen evidence."""
-    flags = ("dispatch_review_dismissed", "owner_dispatch_packet", "native_request_consumed")
+    flags = ("dispatch_review_dismissed", "owner_dispatch_packet", "native_request_consumed", "response_scene_isolated")
     assigned, physical = (response.get(key) for key in ("additional_hunters", "physical_responders"))
     outcome = response.get("dispatch_outcome")
     if (any(response.get(flag) is not True for flag in flags)
             or not OPERATIONS_CHECKS.issubset(checks)
             or type(assigned) is not int or not 0 <= assigned <= 24
-            or type(physical) is not int or not 0 <= physical <= 32
+            or type(physical) is not int or not 1 <= physical <= 32
             or outcome not in ("DISPATCHED", "NO_ADDITIONAL_TEAM")
             or (assigned > 0) != (outcome == "DISPATCHED")):
         raise ValueError("Missing authenticated emergency dispatch and actual native response evidence.")
     ticks = []
     for name, (details, confirming) in OPERATIONS_PAGES.items():
         frame = screenshots.get(name, {})
-        samples, tracked, tick = (frame.get(key) for key in ("terrain_samples", "physical_responders", "sampled_tick"))
+        samples, tracked, on_map, tick = (frame.get(key) for key in ("terrain_samples", "physical_responders", "on_map_responders", "sampled_tick"))
         if (frame.get("screen") != "huntersgates_incident_live_operations"
                 or frame.get("construct_kind") != -2 or frame.get("details") is not details
                 or frame.get("confirming_dispatch") is not confirming
                 or type(samples) is not int or not 1 <= samples <= 121
                 or type(tracked) is not int or not 0 <= tracked <= 32
+                or type(on_map) is not int or not 0 <= on_map <= tracked
                 or type(tick) is not int or tick < 0):
             raise ValueError("Missing actual emergency operations framebuffer evidence: " + name)
         ticks.append(tick)
     receipt = screenshots["society_command_dispatch_receipt"]
     if (screenshots["society_command_dispatch_review"].get("dispatch_status") != "READY"
             or receipt.get("dispatch_status") != outcome
+            or receipt.get("on_map_responders", 0) < 1
             or type(receipt.get("assigned_hunters")) is not int or receipt["assigned_hunters"] != assigned
             or ticks != sorted(ticks)):
         raise ValueError("Emergency dispatch receipt contradicts the native command or sample chronology.")

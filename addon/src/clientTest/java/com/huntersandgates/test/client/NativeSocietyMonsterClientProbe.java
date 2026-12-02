@@ -20,7 +20,7 @@ public final class NativeSocietyMonsterClientProbe {
     private static UUID incident;
     private static boolean reported,shown,reviewDismissed,ownerRequestObserved,nativeRequestConsumed;
     private static Object nativeIncident;
-    private static boolean droveFixtureResponse;
+    private static boolean droveFixtureResponse, responseSceneActive, responseSceneIsolated;
     private static int assigned,physical;
     private static String outcome="";
     private static final int RANK=5;
@@ -30,9 +30,10 @@ public final class NativeSocietyMonsterClientProbe {
             "native_escape_observed",reported,"public_association_card_rendered",shown,
             "dispatch_review_dismissed",reviewDismissed,"owner_dispatch_packet",ownerRequestObserved,
             "native_request_consumed",nativeRequestConsumed,"dispatch_outcome",outcome,
-            "additional_hunters",assigned,"physical_responders",physical); }
+            "additional_hunters",assigned,"physical_responders",physical,
+            "response_scene_isolated",responseSceneIsolated); }
     public static void prepare(ServerPlayer player) {
-        incident=UUID.randomUUID();
+        incident=UUID.randomUUID();responseSceneActive=true;responseSceneIsolated=false;
         escapee=SololevelingModEntities.GOBLIN_CLUB.get().create(player.serverLevel());
         if(escapee==null)throw new IllegalStateException("Missing pinned native escaped goblin");
         escapee.setNoAi(true);escapee.setNoGravity(true);escapee.setInvulnerable(true);
@@ -57,6 +58,35 @@ public final class NativeSocietyMonsterClientProbe {
         if(!reported)throw new IllegalStateException("A witnessed actual native escape must reach public Association reports");
     }
     public static void shown() { shown=true; }
+    /** Exempt only real native actors with this exact fixture's response provenance.
+     * The exemption ends before the separate Orc survival scene; it changes no game rules. */
+    public static boolean protectsResponder(net.solocraft.entity.HunterEntity hunter){
+        if(!responseSceneActive||incident==null)return false;
+        var tag=hunter.getPersistentData();
+        return tag.getBoolean(NativeMonsterGateBridge.RESPONDER)&&tag.hasUUID(NativeMonsterGateBridge.INCIDENT)
+                &&incident.equals(tag.getUUID(NativeMonsterGateBridge.INCIDENT));
+    }
+    public static boolean responseSceneSettled(ServerPlayer player){
+        var saved=MonsterSocietyServer.existingData(player.server);
+        if(saved==null)return false;
+        var ledger=saved.state().disasters();
+        if(!ledger.incident(incident).map(i->i.nativeResolved()).orElse(false)||!ledger.canResolve(saved.state(),incident))return false;
+        responseSceneActive=false;
+        return true;
+    }
+    public static boolean responseSceneIsolated(ServerPlayer player){
+        if(responseSceneActive)return false;
+        // Observe the existing generic test-only background cleanup, rather
+        // than deleting native responder profiles or altering their result.
+        boolean clear=player.serverLevel().getEntitiesOfClass(net.solocraft.entity.HunterEntity.class,
+                player.getBoundingBox().inflate(96),hunter->{
+                    var tag=hunter.getPersistentData();
+                    return tag.getBoolean(NativeMonsterGateBridge.RESPONDER)&&tag.hasUUID(NativeMonsterGateBridge.INCIDENT)
+                            &&incident.equals(tag.getUUID(NativeMonsterGateBridge.INCIDENT));
+                }).isEmpty();
+        if(clear)responseSceneIsolated=true;
+        return clear;
+    }
     private static EmergencyDispatchQueue.View response(ServerPlayer player){
         return NativeMonsterGateBridge.responseView(player.server,incident);
     }
@@ -103,6 +133,7 @@ public final class NativeSocietyMonsterClientProbe {
                 HunterSocietySavedData.get(player.server.overworld()),incident,after.roster()).size();
         require((assigned>0)==(after.status()==EmergencyDispatchQueue.Status.DISPATCHED),
                 "Dispatch receipt must reflect the actual additional roster assignments");
+        require(physical>0,"The native command scene must contain actual loaded responder bodies for visual tracking");
     }
     public static void cleanup(ServerPlayer player) {
         if(escapee!=null) {

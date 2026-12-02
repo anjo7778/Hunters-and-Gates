@@ -703,3 +703,32 @@ removed. If the real scheduler has already consumed the request, the
 rendered fixture leaves that scheduler's incident and clearance
 lifecycle intact; only a fixture-driven native response is explicitly
 settled by its test cleanup after confirmed death.
+
+## Revision 16 — real receipt and independent survivor fixture isolation
+
+Revision 15 rendered job 143858287513 reached the confirmed owner command,
+actual native callback, terminal DISPATCHED receipt and all four live
+operations captures. The retained original artifact 15666627151 records
+one additional native assignment, six physical responders at command
+consumption, and 36 real terrain samples; later captured roster snapshots
+contained zero physical bodies. The full run correctly failed after
+these steps: a native Hunter from the response scene killed the separate
+Orc persistence fixture before save (NoSuchElementException in
+MonsterClientProbe.beforeSave). This is not a completed rendered gate.
+
+Replace the generic permanently protected serverFixture exemption for
+the emergency callback with an explicit test-only exemption restricted
+to actual native responder tags matching this one breach. Refresh the
+live packet after the native callback and require a populated, in-bounds
+responder map before capturing its receipt. After confirmed defeat, wait
+for actual native resolution and clearance, end that precise exemption,
+then observe the ordinary test-only background cleanup before starting
+the independent survivor fixture. Do not disable combat, fabricate
+responses, remove native profiles or change production dispatch logic.
+Strengthen the strict framebuffer verifier to require positive physical
+and in-map observations, actual settlement and scene isolation. The
+original native combat, injury, save/rejoin, and verification deadlines
+are unchanged.
+
+New exact-source native and rendered verification remains necessary.
+The older independent city gates and compatibility remain mandatory.

@@ -238,7 +238,8 @@ public final class RenderedClientSmoke {
             if(finished||playerId==null)return;
             var player=event.getServer().getPlayerList().getPlayer(playerId);if(player==null)return;
             player.serverLevel().getEntitiesOfClass(net.solocraft.entity.HunterEntity.class, player.getBoundingBox().inflate(96),
-                    hunter -> !hunter.getUUID().equals(galleryOpponent) && !protectedNativeHunters.contains(hunter.getUUID()))
+                    hunter -> !hunter.getUUID().equals(galleryOpponent) && !protectedNativeHunters.contains(hunter.getUUID())
+                            && !NativeSocietyMonsterClientProbe.protectsResponder(hunter))
                     .forEach(net.minecraft.world.entity.Entity::discard);
         });
         plan();
@@ -694,10 +695,15 @@ public final class RenderedClientSmoke {
             waitFor("owner request receives actual native status",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.received()&&!operations.pending()
                     &&java.util.Set.of("QUEUED","DISPATCHED","NO_ADDITIONAL_TEAM").contains(operations.dispatchStatus()));
-            serverFixture("native callback consumes authenticated owner request",NativeSocietyMonsterClientProbe::consumeOwnerRequest);
+            serverAction("native callback consumes authenticated owner request",NativeSocietyMonsterClientProbe::consumeOwnerRequest);
+            waitFor("live client can refresh native dispatch receipt",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&!operations.pending());
+            action("refresh current native responder positions",()->clickWidget("Refresh"));
             waitFor("live client receives native dispatch receipt",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
                     &&operations.received()&&!operations.pending()
                     &&java.util.Set.of("DISPATCHED","NO_ADDITIONAL_TEAM").contains(operations.dispatchStatus()));
+            waitFor("native responder positions visible on the live terrain map",()->mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
+                    &&operations.received()&&operations.responderCount()>0&&operations.onMapResponderCount()>0);
             screenCapture("society_command_dispatch_receipt");
             action("read the current native response telemetry",()->clickWidget("Details"));
             action("verify live report details",()->check(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations
@@ -717,6 +723,8 @@ public final class RenderedClientSmoke {
             action("verify retained Association response",()->check(societyReady(SocietyView.Page.ASSOCIATION),"Command view changed the directory request"));
             action("close monster response page",() -> mc.setScreen(null));
             serverAction("confirmed defeat closes disposable response fixture",NativeSocietyMonsterClientProbe::cleanup);
+            serverAwait("actual native response settles before ending fixture protection",NativeSocietyMonsterClientProbe::responseSceneSettled);
+            serverAwait("resolved response actors leave the independent survivor test area",NativeSocietyMonsterClientProbe::responseSceneIsolated);
         }
         serverAction("prepare production monster owner command and persistence fixture",MonsterClientProbe::preparePersistence);
         if (ModList.get().isLoaded("hunter_society"))
@@ -2477,7 +2485,8 @@ public final class RenderedClientSmoke {
                     } else if(mc.screen instanceof com.huntersandgates.client.settings.IncidentOperationsScreen operations){
                         capture.put("screen","huntersgates_incident_live_operations");
                         capture.put("details",operations.showingDetails());capture.put("terrain_samples",operations.sampleCount());
-                        capture.put("physical_responders",operations.responderCount());capture.put("dispatch_status",operations.dispatchStatus());
+                        capture.put("physical_responders",operations.responderCount());capture.put("on_map_responders",operations.onMapResponderCount());
+                        capture.put("dispatch_status",operations.dispatchStatus());
                         capture.put("assigned_hunters",operations.assignedCount());capture.put("sampled_tick",operations.sampledTick());
                         capture.put("confirming_dispatch",operations.confirmingDispatch());
                         capture.put("gui_width",operations.width);capture.put("gui_height",operations.height);

@@ -39,6 +39,7 @@ public final class IncidentOperationsScreen extends Screen {
     public boolean received(){return fresh();}
     public int sampleCount(){return view==null?0:view.terrain().size();}
     public int responderCount(){return view==null?0:view.responders().size();}
+    public int onMapResponderCount(){return fresh()?view.onMapCount():0;}
     public boolean showingDetails(){return details;}
     public boolean pending(){return requestId>=0;}
     public boolean confirmingDispatch(){return confirming;}

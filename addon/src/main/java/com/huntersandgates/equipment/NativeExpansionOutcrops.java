@@ -24,6 +24,9 @@ public final class NativeExpansionOutcrops {
     private record Site(String room,BlockPos pos,List<BlockPos> column,Set<BlockPos> air,Set<BlockPos> floors){
         Set<BlockPos> footprint(){var result=new HashSet<>(air);result.addAll(floors);return result;}
     }
+    private record SurveyRoom(String key,DungeonInstanceSavedData.PlacedRoom room,
+            NativeUpperRoomTemplates.Snapshot snapshot,DungeonTemplatePlacer.PreparedTemplate template){}
+    private record SurveyResult(List<Site> sites,int blocks){}
     public static void generated(DatapackGateEntity gate,NativeExpansionDepositContext.Binding before,ServerLevel level,
             ResourceLocation dungeon,Collection<ServerPlayer> entrants,DungeonRuntimeGenerator.GenerationResult generation){
         if(before==null||generation==null||!generation.success()||generation.instanceId()==null)return;
@@ -81,7 +84,7 @@ public final class NativeExpansionOutcrops {
         var rooms=new ArrayList<>(instance.rooms());rooms.sort(Comparator.comparing(NativeExpansionOutcrops::placedRoomKey));
         var seen=new LinkedHashMap<String,DungeonInstanceSavedData.PlacedRoom>();
         var snapshots=new HashMap<ResourceLocation,Optional<NativeUpperRoomTemplates.Snapshot>>();
-        var candidates=new ArrayList<Site>();var ore=new HashSet<BlockPos>();var reserved=new HashSet<BlockPos>();
+        var surveyRooms=new ArrayList<SurveyRoom>();
         for(var room:rooms){
             // A native room ID may identify a reusable definition, not an
             // occurrence in this instance. Separate repeated templates by
@@ -106,25 +109,22 @@ public final class NativeExpansionOutcrops {
                 if(Boolean.getBoolean("huntersgates.clientSmoke"))LogUtils.getLogger().info("HG_PHASE6_UPPER_ROOM_SKIPPED key={} reason=transform_bounds",roomKey);
                 continue;
             }
-            var transformed=new HashMap<UpperOreOutcropPlan.Node,Site>();
-            var nodes=UpperOreOutcropPlan.survey(size,snapshot.blocks(),snapshot.exclusions(),
-                instance.seed()^id.getMostSignificantBits()^roomKey.hashCode(),node->{
-                var site=transform(roomKey,template,node);
-                if(site.column().stream().anyMatch(reserved::contains)||site.footprint().stream().anyMatch(ore::contains)
-                    ||ore.stream().anyMatch(p->UpperOreOutcropPlan.near(cell(p),cell(site.pos())))
-                    ||!safe(level,instance,room,protectedPositions,site))return false;
-                transformed.put(node,site);return true;
-            });
-            if(Boolean.getBoolean("huntersgates.clientSmoke"))LogUtils.getLogger().info("HG_PHASE6_UPPER_LIVE_ROOM key={} columns={} blocks={}",
-                roomKey,nodes.size(),nodes.stream().mapToInt(UpperOreOutcropPlan.Node::height).sum());
-            for(var node:nodes){
-                var site=transformed.get(node);
-                if(site==null||site.column().stream().anyMatch(ore::contains))return rejected("duplicate_mineral_column");
-                ore.addAll(site.column());candidates.add(site);reserved.addAll(site.footprint());
-            }
+            surveyRooms.add(new SurveyRoom(roomKey,room,snapshot,template));
         }
+        var survey=surveySites(level,instance,protectedPositions,surveyRooms,false);
+        if(survey==null)return rejected("duplicate_mineral_column");
+        if(survey.blocks()<count){
+            // A greedy order can strand capacity (e.g. 21 safe cells for an
+            // SS quota of 22). Retry planning, never block writes or admission.
+            var retry=surveySites(level,instance,protectedPositions,surveyRooms,true);
+            if(retry==null)return rejected("duplicate_retry_mineral_column");
+            if(retry.blocks()>survey.blocks())survey=retry;
+            LogUtils.getLogger().info("HG_PHASE6_UPPER_CAPACITY_RETRY rank={} instance={} candidates={} quota={}",
+                before.pilot().rank(),id,survey.blocks(),count);
+        }
+        var candidates=survey.sites();
         LogUtils.getLogger().info("HG_PHASE6_UPPER_CAPACITY rank={} instance={} columns={} candidates={} quota={}",
-            before.pilot().rank(),id,candidates.size(),ore.size(),count);
+            before.pilot().rank(),id,candidates.size(),survey.blocks(),count);
         var plan=UpperOreOutcropPlan.allocateClusters(instance.seed(),id,threat,candidates.stream()
             .map(s->new UpperOreOutcropPlan.Cluster(s.room(),s.column().stream().map(NativeExpansionOutcrops::cell).toList())).toList());
         if(plan.isEmpty())return result(GateDepositService.Status.DEFERRED,count,0);
@@ -153,6 +153,37 @@ public final class NativeExpansionOutcrops {
             }
         }
         return result(placed==count?GateDepositService.Status.PLACED:GateDepositService.Status.PARTIAL,count,placed);
+    }
+    /** A planning-only pass. Each chosen layout has its own exclusion sets. */
+    private static SurveyResult surveySites(ServerLevel level,DungeonInstanceSavedData.Instance instance,
+            List<BlockPos> protectedPositions,List<SurveyRoom> rooms,boolean retry){
+        var candidates=new ArrayList<Site>();var ore=new HashSet<BlockPos>();var reserved=new HashSet<BlockPos>();
+        for(var input:rooms){
+            var room=input.room();var roomKey=input.key();var snapshot=input.snapshot();var template=input.template();
+            // Only cache the live predicate during this room's survey. The
+            // previously selected rooms and the live world are immutable here.
+            var accepted=new HashMap<UpperOreOutcropPlan.Node,Site>();
+            var checked=new HashMap<UpperOreOutcropPlan.Node,Boolean>();
+            java.util.function.Predicate<UpperOreOutcropPlan.Node> live=node->checked.computeIfAbsent(node,n->{
+                var site=transform(roomKey,template,n);
+                if(site.column().stream().anyMatch(reserved::contains)||site.footprint().stream().anyMatch(ore::contains)
+                    ||ore.stream().anyMatch(p->UpperOreOutcropPlan.near(cell(p),cell(site.pos())))
+                    ||!safe(level,instance,room,protectedPositions,site))return false;
+                accepted.put(n,site);return true;
+            });
+            long seed=instance.seed()^instance.id().getMostSignificantBits()^roomKey.hashCode();
+            var nodes=retry?UpperOreOutcropPlan.surveyBest(snapshot.size(),snapshot.blocks(),snapshot.exclusions(),seed,live)
+                :UpperOreOutcropPlan.survey(snapshot.size(),snapshot.blocks(),snapshot.exclusions(),seed,live);
+            if(Boolean.getBoolean("huntersgates.clientSmoke"))LogUtils.getLogger().info(
+                "HG_PHASE6_UPPER_LIVE_ROOM key={} retry={} columns={} blocks={}",
+                roomKey,retry,nodes.size(),nodes.stream().mapToInt(UpperOreOutcropPlan.Node::height).sum());
+            for(var node:nodes){
+                var site=accepted.get(node);
+                if(site==null||site.column().stream().anyMatch(ore::contains))return null;
+                ore.addAll(site.column());candidates.add(site);reserved.addAll(site.footprint());
+            }
+        }
+        return new SurveyResult(List.copyOf(candidates),ore.size());
     }
     /** Geometry identity within one already-validated native instance. */
     public static String placedRoomKey(DungeonInstanceSavedData.PlacedRoom room){

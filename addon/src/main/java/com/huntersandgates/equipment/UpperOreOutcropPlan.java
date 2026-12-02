@@ -106,6 +106,23 @@ public final class UpperOreOutcropPlan {
         }
         return List.copyOf(selected);
     }
+    /**
+     * Try four deterministic traversal orders only during a capacity retry.
+     * Every pass uses the same static and live safety predicate. Keep a single
+     * complete mutually compatible layout; never union competing surveys.
+     * The original traversal wins ties, and maximum capacity ends the search.
+     */
+    public static List<Node> surveyBest(Size size,Map<Cell,Kind> blocks,List<Exclusion> exclusions,long seed,Predicate<Node> live){
+        Objects.requireNonNull(live);
+        var best=List.<Node>of();int bestCount=-1;
+        for(int attempt=0;attempt<4;attempt++){
+            var nodes=survey(size,blocks,exclusions,seed^(0x9e3779b97f4a7c15L*attempt),live);
+            int count=nodes.stream().mapToInt(Node::height).sum();
+            if(count>bestCount){best=nodes;bestCount=count;}
+            if(bestCount==MAX_PER_ROOM*MAX_HEIGHT)break;
+        }
+        return best;
+    }
     /** Complete finite allocation across separately bounded rooms, or no allocation. */
     public static Optional<List<GateDepositPlan.Placement>> allocate(long seed,UUID instance,int threat,List<Candidate> candidates){
         Objects.requireNonNull(instance);Objects.requireNonNull(candidates);

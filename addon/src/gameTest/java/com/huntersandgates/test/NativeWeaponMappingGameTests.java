@@ -31,21 +31,17 @@ public final class NativeWeaponMappingGameTests {
         try (var fixture = TestHunters.awakened(helper)) {
             var patch=EpicFightCapabilities.getServerPlayerPatch(fixture.player);
             helper.assertTrue(patch!=null,"Native player patch required");
-            var method=EpicFightCapabilities.class.getMethod("getItemStackCapability",ItemStack.class);
             for (String name : List.of("agony","moonless")) {
                 var id=ResourceLocation.fromNamespaceAndPath("wom",name);
                 helper.assertTrue(BuiltInRegistries.ITEM.containsKey(id),"WoM registry missing "+id);
                 var stack=new ItemStack(BuiltInRegistries.ITEM.get(id));
-                var capability=method.invoke(null,stack);
+                var capability=EpicFightCapabilities.getItemStackCapability(stack);
                 helper.assertTrue(capability!=null,"Missing native capability for "+id);
-                var combo=java.util.Arrays.stream(capability.getClass().getMethods())
-                        .filter(m->m.getName().equals("getAutoAttackMotion") && m.getParameterCount()==1
-                                && m.getParameterTypes()[0].isInstance(patch))
-                        .findFirst().orElseThrow(()->new IllegalStateException("Native combo API absent for "+id));
-                Object motions=combo.invoke(capability,patch);
-                helper.assertTrue(motions instanceof List<?> list && !list.isEmpty(),"Empty native attack mapping for "+id);
+                // Direct server-compatible API: reflective method enumeration resolves client-only types.
+                var motions=capability.getAutoAttackMotion(patch);
+                helper.assertTrue(motions!=null && !motions.isEmpty(),"Empty native attack mapping for "+id);
             }
-        } catch (ReflectiveOperationException ex) { throw new IllegalStateException("Pinned native weapon mapping API changed",ex); }
+        }
         helper.succeed();
     }
 }

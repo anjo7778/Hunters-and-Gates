@@ -1,4 +1,15 @@
-# Phase 5 — release handoff and delivery guide
+# Current branch: Phase 2 continuation
+
+This branch continues combat, movement and appearance in PR #54. Start with
+[`docs/PHASE2_NEXT_CHAT_HANDOFF.md`](docs/PHASE2_NEXT_CHAT_HANDOFF.md) and the
+[source-specific development record](docs/PHASE2_COMBAT_MOVEMENT_APPEARANCE.md).
+Inspect the latest remote head and Actions results before editing. Phase 2 is
+not yet published or activated; the managed pack still selects `0.5.0-alpha.5`.
+
+The previous Phase 5 delivery record is retained below as historical release
+evidence. It is not the acceptance record for this branch's new source.
+
+# Phase 5 — historical release handoff and delivery guide
 
 ## Completed implementation and publication
 

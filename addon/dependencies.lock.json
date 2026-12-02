@@ -35,6 +35,28 @@
       "side": "both",
       "runtimeGroup": "cities",
       "source": "https://www.curseforge.com/minecraft/mc-mods/the-lost-cities/files/9730707"
+    },
+    {
+      "name": "ParCool",
+      "projectID": 482378,
+      "fileID": 7760593,
+      "filename": "ParCool-1.21.1-3.4.3.3-NF.jar",
+      "url": "https://edge.forgecdn.net/files/7760/593/ParCool-1.21.1-3.4.3.3-NF.jar",
+      "sha256": "023774b63cbacf9f17ea6404a212ec2e4e4f9777f1b7bbaea8fbb62f3f0463db",
+      "size": 1146864,
+      "side": "both",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/parcool/files/7760593"
+    },
+    {
+      "name": "Epic ParCool",
+      "projectID": 1259252,
+      "fileID": 7490217,
+      "filename": "epic x parcool-neoforge-21.0.0-1.21.1.jar",
+      "url": "https://edge.forgecdn.net/files/7490/217/epic%20x%20parcool-neoforge-21.0.0-1.21.1.jar",
+      "sha256": "cb8cd4f6d95f2a0b6e82beab117e36aa1933bdc4693d686395ccd4640e02929d",
+      "size": 387088,
+      "side": "both",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/official-epic-fight-x-parcool/files/7490217"
     }
   ]
 }

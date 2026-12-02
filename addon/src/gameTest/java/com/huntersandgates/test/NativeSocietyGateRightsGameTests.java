@@ -73,6 +73,10 @@ public final class NativeSocietyGateRightsGameTests {
     private static final String BATCH = "huntersgates_gate_rights";
     private static final Map<Long, Boolean> ORIGINAL_FORCED_CHUNKS = new LinkedHashMap<>();
 
+    // Loading FULL chunk data is not a guarantee that its forced-ticket
+    // entity visibility promotion has happened. Each test has a setup window
+    // before inserting a native portal; its original UUID lookup assertion
+    // remains mandatory. Never change production permission checks.
     @BeforeBatch(batch = BATCH)
     public static void loadTheActualCivicFixtureRegion(ServerLevel level) {
         var city = new CountryState(56, new CountryConfig(1, 65_536, 0)).country(0).cities().getFirst();
@@ -98,7 +102,7 @@ public final class NativeSocietyGateRightsGameTests {
         ORIGINAL_FORCED_CHUNKS.clear();
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, setupTicks = 40, timeoutTicks = 60)
     public static void publicUnclaimedGatePreservesNaturalFreeIndependentSolo(GameTestHelper helper) throws Exception {
         try (Fixture f = new Fixture(helper)) {
             var visitor = f.player(true);
@@ -123,7 +127,7 @@ public final class NativeSocietyGateRightsGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, setupTicks = 40, timeoutTicks = 60)
     public static void foreignDirectActionsCannotSpendGoldOrAllocateNativeRaidState(GameTestHelper helper) throws Exception {
         try (Fixture f = new Fixture(helper)) {
             var owner = f.player(false);
@@ -158,7 +162,7 @@ public final class NativeSocietyGateRightsGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, setupTicks = 40, timeoutTicks = 60)
     public static void explicitGuildGrantOpensNativePromptWithoutConveyingOwnership(GameTestHelper helper) throws Exception {
         try (Fixture f = new Fixture(helper)) {
             var owner = f.player(false);
@@ -190,7 +194,7 @@ public final class NativeSocietyGateRightsGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, setupTicks = 40, timeoutTicks = 60)
     public static void nativeGuildlessSoloEntryCommitAndRecordedClearBoundariesPreserveOwnership(GameTestHelper helper) throws Exception {
         try (Fixture f = new Fixture(helper)) {
             var owner = f.player(false);
@@ -240,7 +244,7 @@ public final class NativeSocietyGateRightsGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, setupTicks = 40, timeoutTicks = 60)
     public static void allowedPaidSoloRetainsNativePendingDebitAndAbortRefund(GameTestHelper helper) throws Exception {
         try (Fixture f = new Fixture(helper)) {
             var owner = f.player(false);
@@ -273,7 +277,7 @@ public final class NativeSocietyGateRightsGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, setupTicks = 40, timeoutTicks = 60)
     public static void revokedExpiredAndChangedNativeOwnershipCannotReuseAnOldGrant(GameTestHelper helper) throws Exception {
         try (Fixture f = new Fixture(helper)) {
             var owner = f.player(false);
@@ -321,7 +325,7 @@ public final class NativeSocietyGateRightsGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, setupTicks = 40, timeoutTicks = 60)
     public static void nativePartyReadinessDistanceAndEveryMembersGrantRemainRequired(GameTestHelper helper) throws Exception {
         try (Fixture f = new Fixture(helper)) {
             var owner = f.player(false);
@@ -373,7 +377,7 @@ public final class NativeSocietyGateRightsGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, setupTicks = 40, timeoutTicks = 60)
     public static void oneMemberNativeLobbyRequiresSoloPermissionDespiteItsPartyActionName(GameTestHelper helper) throws Exception {
         try (Fixture f = new Fixture(helper)) {
             var owner = f.player(false);
@@ -408,7 +412,7 @@ public final class NativeSocietyGateRightsGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, setupTicks = 40, timeoutTicks = 60)
     public static void actualNativeSaveReloadRetainsGateIdentityModeAndOverlappingAuthority(GameTestHelper helper) throws Exception {
         try (Fixture f = new Fixture(helper)) {
             var owner = f.player(false);
@@ -465,7 +469,7 @@ public final class NativeSocietyGateRightsGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, setupTicks = 40, timeoutTicks = 60)
     public static void nativeAutonomousSelectorsAndClaimsRespectCivicRestrictionsBeforeCost(GameTestHelper helper) throws Exception {
         try (Fixture f = new Fixture(helper)) {
             var owner = f.player(false);
@@ -495,7 +499,7 @@ public final class NativeSocietyGateRightsGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, setupTicks = 40, timeoutTicks = 60)
     public static void publicPermissionDoesNotEraseNativeReservationOrGrantManagementAuthority(GameTestHelper helper) throws Exception {
         try (Fixture f = new Fixture(helper)) {
             var owner = f.player(false);
@@ -521,7 +525,7 @@ public final class NativeSocietyGateRightsGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    @GameTest(template = "empty", batch = BATCH, setupTicks = 40, timeoutTicks = 60)
     public static void otherDimensionCannotReserveAnOverworldRaidWhileCommittedReturnAndExitRemainOpen(GameTestHelper helper) throws Exception {
         try (Fixture f = new Fixture(helper)) {
             var owner = f.player(false);

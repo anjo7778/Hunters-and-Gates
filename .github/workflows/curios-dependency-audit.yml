@@ -26,6 +26,8 @@ jobs:
           jar = pathlib.Path(sys.argv[1])
           assert 0 < jar.stat().st_size <= 4194304
           raw = jar.read_bytes()
+          assert len(raw) == 410690
+          assert hashlib.sha256(raw).hexdigest() == "a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde"
           with zipfile.ZipFile(jar) as archive:
               info = archive.getinfo("META-INF/neoforge.mods.toml")
               assert info.file_size <= 65536
@@ -34,6 +36,8 @@ jobs:
               assert len(mods) == 1
               assert mods[0]["version"] == "9.5.1+1.21.1"
               deps = metadata["dependencies"]["curios"]
+              ranges = {d["modId"]: d["versionRange"] for d in deps}
+              assert ranges == {"neoforge":"[21.1.60,)","minecraft":"[1.21, 1.22)"}
               for name in ("CuriosApi", "type/capability/ICuriosItemHandler", "type/inventory/ICurioStacksHandler", "type/inventory/IDynamicStackHandler"):
                   archive.getinfo("top/theillusivec4/curios/api/" + name + ".class")
           print("HG_CURIOS_AUDIT " + json.dumps({

@@ -3634,7 +3634,7 @@
     "changes_durability": false
   },
   "curios_contract": {
-    "status": "optional_integration_pending_native_verification",
+    "status": "official_release_pinned_gameplay_pending",
     "target": "9.5.1+1.21.1",
     "projectID": 309927,
     "fileID": 6529130,

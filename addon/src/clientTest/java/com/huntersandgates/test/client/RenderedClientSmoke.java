@@ -648,8 +648,7 @@ public final class RenderedClientSmoke {
         });
         serverAction("native authored ore gallery placement and finite extraction", NativeGateDepositClientProbe::run);
         serverAction("actual SLR generators allocate exact D-S ore budgets without refill", NativeOreTrialClientProbe::run);
-        if(ModList.get().isLoaded("curios"))
-            serverAction("actual Curios equipped artifact activation and shared cooldown",CuriosArtifactClientProbe::run);
+        serverAction("actual Curios equipped artifact activation and shared cooldown",CuriosArtifactClientProbe::run);
         serverAction("actual upper-rank Expansion gate binding and native layout survey", NativeExpansionLayoutClientProbe::run);
         serverAction("native upper generation and explicit finite outcrop allocator replay", NativeUpperGeneratedOreProbe::run);
         // Native entry is an asynchronous donor transaction. Run it in the
@@ -2225,6 +2224,7 @@ public final class RenderedClientSmoke {
             evidence.put("phase6_expansion_layouts", NativeExpansionLayoutClientProbe.evidence());
             evidence.put("phase6_upper_outcrops", NativeExpansionOutcropClientProbe.evidence());
             evidence.put("phase6_upper_generated_ores", NativeUpperGeneratedOreProbe.evidence());
+            evidence.put("phase6_curios_artifacts",CuriosArtifactClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("gate_access", NativeGateRightsClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) {

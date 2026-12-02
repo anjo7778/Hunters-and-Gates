@@ -202,6 +202,13 @@ class ClientEvidenceTests(unittest.TestCase):
              "instances_unchanged":True,"receipts_unchanged":True,"gate_removed":True,
              "actual_portal_entry":False,"physical_ore_placement":False}
             for rank,(threat,dungeon) in client.UPPER_EXPANSION_PILOTS.items()]
+        self.result["phase6_curios_artifacts"] = {
+            "version":"9.5.1+1.21.1","ring_slots":2,"necklace_slots":1,"ring_charges_after":5,
+            "second_ring_charges_after":6,"pendant_charges_after":7,"regeneration_cooldown_ticks":1800,
+            "guardian_cooldown_ticks":900,"native_slot_validation":True,"authenticated_player_command":True,
+            "unequipped_denied":True,"equipped_copy_denied":True,"hand_copy_denied":True,
+            "main_hand_preserved":True,"actual_reconnect":False}
+        self.result["checks"].append("actual Curios equipped artifact activation and shared cooldown")
         self.result["phase6_upper_generated_ores"] = [
             {"rank":rank,"dungeon":client.UPPER_EXPANSION_PILOTS[rank][1],
              "dimension":"sololeveling:dungeon_dimension_s","gate_uuid":f"30000000-0000-4000-8000-{i:012d}",
@@ -425,6 +432,22 @@ class ClientEvidenceTests(unittest.TestCase):
         self.result=deepcopy(original)
         self.result["phase6_expansion_layouts"][0]["ore_face_survey"]=[];self.save()
         with self.assertRaisesRegex(ValueError,"Expansion ore survey"):
+            client.verify(self.evidence,"abc123")
+        self.result=original;self.save()
+
+    def test_curios_requires_real_paid_equipped_artifact_evidence(self):
+        original=deepcopy(self.result)
+        for field,bad in (("version","9.6.1"),("ring_slots",1),("necklace_slots",True),
+                          ("ring_charges_after",6),("second_ring_charges_after",5),("pendant_charges_after",8),
+                          ("guardian_cooldown_ticks",0),("regeneration_cooldown_ticks",True),
+                          ("native_slot_validation",False),("authenticated_player_command",False),
+                          ("unequipped_denied",False),("equipped_copy_denied",False),("hand_copy_denied",False),
+                          ("main_hand_preserved",False),("actual_reconnect",True)):
+            self.result=deepcopy(original);self.result["phase6_curios_artifacts"][field]=bad;self.save()
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,"Curios artifact"):
+                client.verify(self.evidence,"abc123")
+        self.result=deepcopy(original);self.result["checks"].remove("actual Curios equipped artifact activation and shared cooldown");self.save()
+        with self.assertRaisesRegex(ValueError,"Curios artifact"):
             client.verify(self.evidence,"abc123")
         self.result=original;self.save()
 

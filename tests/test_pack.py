@@ -39,7 +39,7 @@ class PackTests(unittest.TestCase):
     def sync(self,commit='a'*40):return p.sync(self.root,self.source,commit,lambda _:self.data)
     def test_real_definition_is_complete_and_does_not_bundle_mod_jars(self):
         source=Path(__file__).resolve().parents[1];m,lock=p.validate(source)
-        self.assertEqual(len(lock['mods']),6 if lock['schema']==1 else 7)
+        self.assertEqual(len(lock['mods']),7 if lock['schema']==1 else 8)
         if lock['schema']==2:
             self.assertEqual(len(lock['first_party']),1)
             self.assertEqual(lock['first_party'][0]['modId'],'huntersgates')

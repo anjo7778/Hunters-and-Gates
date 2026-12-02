@@ -21,3 +21,15 @@ class CuriosContractTests(unittest.TestCase):
             entry=entries["huntersgates:"+item]
             self.assertEqual(entry["curios_slot"],slot)
             self.assertTrue(entry["effects"][0]["persistent_player_cooldown"])
+
+    def test_official_curios_binary_is_locked_in_actual_pack_and_manifest(self):
+        root=Path(__file__).resolve().parents[1]
+        lock=json.loads((root/"pack.lock.json").read_text())
+        manifest=json.loads((root/"manifest.json").read_text())
+        self.assertEqual(lock["minecraft"],"1.21.1")
+        self.assertEqual(lock["neoforge"],"21.1.259")
+        mods=[m for m in lock["mods"] if m["projectID"]==309927]
+        self.assertEqual(len(mods),1)
+        self.assertEqual(mods[0],{"name":"Curios API","projectID":309927,"fileID":6529130,"filename":"curios-neoforge-9.5.1+1.21.1.jar","url":"https://edge.forgecdn.net/files/6529/130/curios-neoforge-9.5.1%2B1.21.1.jar","sha256":"a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde","size":410690,"side":"both","source":"https://www.curseforge.com/minecraft/mc-mods/curios/files/6529130"})
+        self.assertEqual([m for m in manifest["files"] if m["projectID"]==309927],
+            [{"projectID":309927,"fileID":6529130,"required":True}])

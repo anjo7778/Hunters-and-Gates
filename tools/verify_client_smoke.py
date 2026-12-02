@@ -509,6 +509,26 @@ def verify_projectile_gallery(result, screenshots, diagnostics):
             raise ValueError("Projectile capture lacks its matching live source, renderer or age evidence: " + key)
 
 
+def verify_curios_artifacts(result):
+    """Require evidence from the actual pinned equipped accessory inventory."""
+    proof=result.get("phase6_curios_artifacts")
+    if not isinstance(proof,dict) or proof.get("version")!="9.5.1+1.21.1":
+        raise ValueError("Curios artifact proof requires the actual locked release.")
+    for field,want in (("ring_slots",2),("necklace_slots",1),("ring_charges_after",5),
+                       ("second_ring_charges_after",6),("pendant_charges_after",7),
+                       ("regeneration_cooldown_ticks",1800),("guardian_cooldown_ticks",900)):
+        if type(proof.get(field)) is not int or proof[field]!=want:
+            raise ValueError("Curios artifact incorrect finite inventory or cooldown: "+field)
+    for field in ("native_slot_validation","authenticated_player_command","unequipped_denied",
+                  "equipped_copy_denied","hand_copy_denied","main_hand_preserved"):
+        if proof.get(field) is not True:
+            raise ValueError("Curios artifact missing native behavior: "+field)
+    if proof.get("actual_reconnect") is not False:
+        raise ValueError("Curios artifact proof cannot claim untested reconnect.")
+    if "actual Curios equipped artifact activation and shared cooldown" not in result.get("checks",[]):
+        raise ValueError("Curios artifact missing mandatory integrated execution step.")
+
+
 def verify(evidence=EVIDENCE, expected=None):
     expected = expected if expected is not None else os.environ.get("GITHUB_SHA", "local")
     result = json.loads((evidence / "result.json").read_text(encoding="utf-8"))
@@ -520,6 +540,7 @@ def verify(evidence=EVIDENCE, expected=None):
     verify_live_ore_trial(result)
     verify_ranked_live_trials(result)
     verify_expansion_layouts(result)
+    verify_curios_artifacts(result)
     verify_upper_generated_ores(result)
     verify_upper_outcrops(result)
     if result.get("observed_render_types") != [0, 1, 2, 3, 4] or result.get("world_frames", 0) < 20:

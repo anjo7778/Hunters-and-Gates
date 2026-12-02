@@ -3,6 +3,9 @@ package com.huntersandgates.test.client;
 import com.huntersandgates.equipment.*;
 import com.mojang.logging.LogUtils;
 import java.util.Optional;
+import java.util.Map;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.neoforged.fml.ModList;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
@@ -13,6 +16,12 @@ import net.neoforged.neoforge.items.IItemHandlerModifiable;
 
 /** Actual optional Curios inventory integration in the disposable client world only. */
 final class CuriosArtifactClientProbe {
+    private static volatile Map<String,Object> evidence=Map.of();
+    static Map<String,Object> evidence(){return evidence;}
+    private static int command(ServerPlayer player,String action){
+        try{return player.getServer().getCommands().getDispatcher().execute("hgartifact "+action,player.createCommandSourceStack().withPermission(0));}
+        catch(CommandSyntaxException failure){throw new IllegalStateException("Actual authenticated artifact command",failure);}
+    }
     private record Slots(Object inventory,IItemHandlerModifiable items,java.lang.reflect.Method active,java.lang.reflect.Method setActive,String id){
         boolean active(int index)throws ReflectiveOperationException{return Boolean.TRUE.equals(active.invoke(inventory,id,index));}
     }
@@ -30,11 +39,14 @@ final class CuriosArtifactClientProbe {
         check(player.getServer()!=null&&player.getServer().isSameThread()
             &&Boolean.getBoolean("huntersgates.clientSmoke")&&"hunters-gates-client-smoke".equals(player.getServer().getWorldData().getLevelName()),
             "Disposable integrated client only");
+        evidence=Map.of();
+        String version=ModList.get().getModContainerById("curios").orElseThrow().getModInfo().getVersion().toString();
+        check(version.equals("9.5.1+1.21.1"),"Exact locked Curios loaded: "+version);
         var hand=player.getMainHandItem().copy();var off=player.getOffhandItem().copy();float health=player.getHealth();
         Slots rings=null,necklace=null;boolean wrote=false;
         try{
             rings=slots(player,"ring");necklace=slots(player,"necklace");
-            check(rings.items().getSlots()>=2&&necklace.items().getSlots()>=1,"Actual registered Curios accessory slots");
+            check(rings.items().getSlots()==2&&necklace.items().getSlots()==1,"Actual registered two ring slots and one necklace slot");
             check(rings.active(0)&&rings.active(1)&&necklace.active(0),"Actual active Curios slots");
             check(rings.items().getStackInSlot(0).isEmpty()&&rings.items().getStackInSlot(1).isEmpty()
                 &&necklace.items().getStackInSlot(0).isEmpty(),"Test accessory slots start empty");
@@ -42,15 +54,19 @@ final class CuriosArtifactClientProbe {
                 &&player.getAbsorptionAmount()==0F,"No pre-existing healing or ward effect");
             var ring=new ItemStack(ArtifactContent.REGENERATION_RING.get());
             var pendant=new ItemStack(ArtifactContent.GUARDIAN_PENDANT.get());
-            check(rings.items().isItemValid(0,ring)&&necklace.items().isItemValid(0,pendant),"Native slot validators accept both artifacts");
+            check(rings.items().isItemValid(0,ring)&&necklace.items().isItemValid(0,pendant)
+                &&!rings.items().isItemValid(0,pendant)&&!necklace.items().isItemValid(0,ring),
+                "Native slot validators accept the correct artifact and reject the other type");
+            check(CuriosArtifactAccess.activate(player,ArtifactActivation.Kind.REGENERATION)==ArtifactActivation.Result.NOT_EQUIPPED,
+                "No inventory or cosmetic artifact can substitute for an actual equipped ring");
             wrote=true;
             check(rings.items().insertItem(0,ring.copy(),false).isEmpty()&&rings.items().insertItem(1,ring.copy(),false).isEmpty()
                 &&necklace.items().insertItem(0,pendant.copy(),false).isEmpty(),"Actual Curios inventory inserts");
             player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.IRON_SWORD));
             player.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
             player.setHealth(Math.max(1F,player.getMaxHealth()-6F));
-            var result=CuriosArtifactAccess.activate(player,ArtifactActivation.Kind.REGENERATION);
-            check(result==ArtifactActivation.Result.ACTIVATED&&player.hasEffect(MobEffects.REGENERATION)
+            int result=command(player,"regeneration");
+            check(result==1&&player.hasEffect(MobEffects.REGENERATION)
                 &&RegenerationRingItem.remaining(rings.items().getStackInSlot(0))==5
                 &&RegenerationRingItem.remaining(rings.items().getStackInSlot(1))==6,"Equipped ring activates and only one real slot pays");
             player.removeEffect(MobEffects.REGENERATION);
@@ -64,8 +80,19 @@ final class CuriosArtifactClientProbe {
             check(CuriosArtifactAccess.activate(player,ArtifactActivation.Kind.GUARDIAN)==ArtifactActivation.Result.ACTIVATED
                 &&player.hasEffect(MobEffects.ABSORPTION)&&necklace.items().getStackInSlot(0).getDamageValue()==1
                 &&player.getMainHandItem().is(Items.IRON_SWORD),"Equipped necklace activates without consuming weapon hand");
-            LogUtils.getLogger().info("HG_CURIOS_ARTIFACTS_PASS ring_slots={} necklace_slots={} finiteCharges=true sharedCooldown=true mainHandPreserved=true",
-                rings.items().getSlots(),necklace.items().getSlots());
+            check(ArtifactCooldowns.remaining(player,ArtifactCooldowns.REGENERATION_RING)==1800
+                &&ArtifactCooldowns.remaining(player,ArtifactCooldowns.GUARDIAN_PENDANT)==900,
+                "Both native equipped artifacts use their exact separate persisted player deadlines");
+            evidence=Map.ofEntries(
+                Map.entry("version",version),Map.entry("ring_slots",rings.items().getSlots()),
+                Map.entry("necklace_slots",necklace.items().getSlots()),Map.entry("native_slot_validation",true),
+                Map.entry("authenticated_player_command",true),Map.entry("ring_charges_after",5),
+                Map.entry("second_ring_charges_after",6),Map.entry("pendant_charges_after",7),
+                Map.entry("regeneration_cooldown_ticks",1800),Map.entry("guardian_cooldown_ticks",900),
+                Map.entry("unequipped_denied",true),Map.entry("equipped_copy_denied",true),
+                Map.entry("hand_copy_denied",true),Map.entry("main_hand_preserved",true),
+                Map.entry("actual_reconnect",false));
+            LogUtils.getLogger().info("HG_CURIOS_ARTIFACTS_PASS {}",evidence);
         }catch(ReflectiveOperationException failure){throw new IllegalStateException("Pinned native Curios API",failure);}
         finally{
             if(wrote){

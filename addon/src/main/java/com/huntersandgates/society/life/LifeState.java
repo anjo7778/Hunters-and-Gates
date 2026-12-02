@@ -154,7 +154,7 @@ public final class LifeState {
     /** Conservative UTF-8 bound for every simultaneously valid logical record; never allocates a maximum-sized save. */
     public static long maximumValidJsonBytes() {
         // Printable narrative text uses at most 3 UTF-8 bytes per UTF-16 character; metadata is ASCII.
-        // 3,072 bytes cover all biography scalar fields, the frozen academy evidence
+        // 3,072 bytes cover all biography scalar fields, both frozen academy evidence checkpoints
         // and all sixteen player-conversation checkpoints.
         long biographies = (long) MAX_PEOPLE * (3_072 + MAX_MEMORIES * 736L);
         long bonds = (long) MAX_RELATIONSHIPS * (256 + 12 * (96 + 32L));
@@ -343,7 +343,8 @@ public final class LifeState {
                 || nativeTraining < p.lessons || nativeRaids < p.observedRaids || nativeWins < 0 || nativeWins > nativeRaids
                 || p.country < 0 || p.country != t.country || t.career != Career.INSTRUCTOR || p.specialty != t.specialty
                 || p.credential != null && p.credential.cycle() >= cycle) return null;
-        var assessed = AcademyQualifications.assess(p.credential, cycle, teacher, p.country, p.lessons,
+        var assessed = AcademyQualifications.assess(p.credential, AcademyQualifications.Track.valueOf(p.specialty.name()),
+                cycle, teacher, p.country, p.lessons,
                 nativeTraining, nativeRaids, nativeWins);
         if (assessed == p.credential) return null;
         p.credential = assessed;
@@ -555,12 +556,25 @@ public final class LifeState {
             person.lessons = (int) number(p, "lessons", 0, Integer.MAX_VALUE); person.workDays = (int) number(p, "workDays", 0, Integer.MAX_VALUE);
             if (p.has("credential")) {
                 JsonObject c = p.getAsJsonObject("credential");
+                AcademyQualifications.Specialization specialization = null;
+                if (c.has("specialization")) {
+                    JsonObject s = c.getAsJsonObject("specialization");
+                    var track = AcademyQualifications.Track.valueOf(string(s, "track", 32));
+                    if (!track.name().equals(person.specialty.name()))
+                        throw new IllegalArgumentException("Credential specialty does not match saved biography");
+                    specialization = new AcademyQualifications.Specialization(track,
+                            number(s, "fieldCycle", enrolled, person.lessonCycle),
+                            (int) number(s, "fieldLessons", 1, person.lessons),
+                            number(s, "fieldTraining", 0, Long.MAX_VALUE),
+                            number(s, "fieldRaids", 0, Long.MAX_VALUE),
+                            number(s, "fieldWins", 0, Long.MAX_VALUE));
+                }
                 person.credential = new AcademyQualifications.Credential(
                         AcademyQualifications.Tier.valueOf(string(c, "tier", 32)),
                         number(c, "cycle", enrolled, person.lessonCycle), uuid(c, "instructor", false),
                         (int) number(c, "country", 0, 63), (int) number(c, "paidLessons", 1, person.lessons),
                         number(c, "nativeTraining", 0, Long.MAX_VALUE), number(c, "nativeRaids", 0, Long.MAX_VALUE),
-                        number(c, "nativeWins", 0, Long.MAX_VALUE));
+                        number(c, "nativeWins", 0, Long.MAX_VALUE), specialization);
             }
             person.lastWorkCycle = number(p, "lastWorkCycle", -1, Long.MAX_VALUE);
             person.active = bool(p, "active"); person.dead = bool(p, "dead");

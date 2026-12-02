@@ -14,6 +14,12 @@ import static com.huntersandgates.equipment.EquipmentPriceRules.*;
 public final class EquipmentMarketValue {
     // Explicitly reviewed IDs only. No suffix-based pricing of another mod's items.
     private static final Map<String,Profile> COMPONENTS=Map.ofEntries(
+        Map.entry("huntersgates:mana_crystal_ss",new Profile(Grade.SS,Rarity.EPIC,Kind.COMPONENT)),
+        Map.entry("huntersgates:mana_crystal_sss",new Profile(Grade.SSS,Rarity.EPIC,Kind.COMPONENT)),
+        Map.entry("huntersgates:mana_crystal_ex",new Profile(Grade.EX,Rarity.LEGENDARY,Kind.COMPONENT)),
+        Map.entry("huntersgates:mana_crystal_x",new Profile(Grade.X,Rarity.MYTHICAL,Kind.COMPONENT)),
+        Map.entry("huntersgates:mana_crystal_omega",new Profile(Grade.OMEGA,Rarity.MYTHICAL,Kind.COMPONENT)),
+        Map.entry("huntersgates:mana_crystal_god",new Profile(Grade.GOD,Rarity.DIVINE,Kind.COMPONENT)),
         Map.entry("huntersgates:aegis_core",new Profile(Grade.OMEGA,Rarity.UNIQUE,Kind.COMPONENT)),
         Map.entry("huntersgates:argentite_ore",new Profile(Grade.D,Rarity.COMMON,Kind.ORE)),
         Map.entry("huntersgates:raw_argentite",new Profile(Grade.D,Rarity.COMMON,Kind.RAW)),

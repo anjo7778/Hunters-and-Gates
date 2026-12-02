@@ -238,6 +238,50 @@ public final class NativeChronicleRuntime {
         }
     }
 
+    /** First observed operation of a real institution, not an invented founding date. */
+    public static void observeInstitution(MinecraftServer server, HunterSocietySavedData data,
+                                          int country, long cycle, WorldChronicle.Kind kind) {
+        var archive = carrier(data).hg$getChronicleSnapshot();
+        if (archive.status() != ChronicleStorage.Status.CONFIGURED) return;
+        var history = archive.chronicle();
+        if (cycle < history.startCycle() || cycle > data.getSimulationCycle()) return;
+        try {
+            CountryServer.requireThread(server);
+            if (kind != WorldChronicle.Kind.GUILD_FUNCTIONAL_OBSERVED &&
+                    kind != WorldChronicle.Kind.ASSOCIATION_STAFFED_OBSERVED &&
+                    kind != WorldChronicle.Kind.ACADEMY_STAFFED_OBSERVED &&
+                    kind != WorldChronicle.Kind.MARKET_TRADE_OBSERVED) return;
+            var countries = CountryServer.data(server);
+            if (!countries.healthy() || countries.state().seed() != history.seed() ||
+                    country < 0 || country >= countries.state().config().countryCount()) return;
+            UUID region = CivicChronicleSource.countryRegion(history.seed(), country);
+            if (!history.containsRegion(region)) return;
+            UUID id = UUID.nameUUIDFromBytes(("huntersgates:history:institution:v1:" + region + ":" + kind)
+                    .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            if (history.retainedEvent(id).isPresent()) return;
+            capture(data, history, new WorldChronicle.Event(id, cycle, region, kind,
+                    WorldChronicle.Origin.COMMITTED, WorldChronicle.Visibility.PUBLIC, java.util.List.of(), java.util.List.of()));
+        } catch (RuntimeException failure) {
+            LogUtils.getLogger().warn("Historical institution observation failed; native operation retained", failure);
+        }
+    }
+
+    public static void observeGuild(MinecraftServer server, HunterSocietySavedData data, UUID guild, long cycle) {
+        if (carrier(data).hg$getChronicleSnapshot().status() != ChronicleStorage.Status.CONFIGURED) return;
+        var countries = CountryServer.data(server);
+        if (!countries.healthy()) return;
+        Integer country = countries.state().guildCountry(guild);
+        if (country != null) observeInstitution(server, data, country, cycle, WorldChronicle.Kind.GUILD_FUNCTIONAL_OBSERVED);
+    }
+
+    public static void observeMarketSale(MinecraftServer server, HunterSocietySavedData data, UUID seller, long cycle) {
+        if (carrier(data).hg$getChronicleSnapshot().status() != ChronicleStorage.Status.CONFIGURED) return;
+        var countries = CountryServer.data(server);
+        if (!countries.healthy()) return;
+        var citizen = countries.state().citizen(seller);
+        if (citizen != null) observeInstitution(server, data, citizen.residence(), cycle, WorldChronicle.Kind.MARKET_TRADE_OBSERVED);
+    }
+
     /** Actual succession in the committed guild organization transaction, never bootstrap adoption. */
     public static void guildSuccession(MinecraftServer server, HunterSocietySavedData data,
                                        UUID guild, UUID former, UUID successor, long cycle) {

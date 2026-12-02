@@ -1,0 +1,9 @@
+name: Phase 2 camera and obstacle audit
+on:
+  push:
+    branches: ['phase2/camera-obstacles']
+permissions:
+  contents: read
+jobs:
+  camera-obstacles:
+    uses: ./.github/workflows/client.yml

@@ -224,12 +224,12 @@ public final class RenderedClientSmoke {
             // Normal desktop mouse movement must not steer an unattended fixture.
             mc.mouseHandler.releaseMouse();
             if(holdNativeUse)mc.options.keyUse.setDown(true);if(holdPhaseForward)mc.options.keyUp.setDown(true);if(galleryInput!=null)mc.options.keyHotbarSlots[0].setDown((tick-galleryInputStart)%8<2);
-            NativeParkourProbe.input(mc);
+            NativeParkourProbe.input(mc);NativeCameraProbe.input(mc);
         }});
         NeoForge.EVENT_BUS.addListener(this::worldRendered);
         NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->{
             FamilyRenderAudit.beginFrame(); SansFacingAudit.beginFrame();
-            Phase2AppearanceProbe.frame();NativeParkourProbe.frameStart();
+            Phase2AppearanceProbe.frame();NativeParkourProbe.frameStart();NativeCameraProbe.frameStart();
             com.huntersandgates.client.MonsterRenderAudit.beginFrame();
         });
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
@@ -419,6 +419,7 @@ public final class RenderedClientSmoke {
             resetPosition(p);
         });
         parkourPlan();
+        cameraPlan();
         action("switch shaped avatar to first-person",()->{Phase2AppearanceProbe.camera(mc,true);Phase2AppearanceProbe.beginShape();});
         waitFor("native first-person weighted arms submitted",Phase2AppearanceProbe::shapedFirst);
         waitTicks("render shaped first-person arms",30);
@@ -1781,12 +1782,43 @@ public final class RenderedClientSmoke {
         action("walk up stairs using native movement only",()->NativeParkourProbe.stairs(mc));
         waitFor("stair ascent on client and server with shaped mesh",()->NativeParkourProbe.stairsReady(mc));
         action("retain stair evidence and release native walk",()->NativeParkourProbe.finishStairs(mc));
+        serverAction("build one-block solid vault obstacle",NativeParkourProbe::prepareVault);
+        waitFor("solid vault obstacle synchronized",()->NativeParkourProbe.atVaultStart(mc));
+        action("enter native battle mode and approach obstacle at fast run",()->Phase2AppearanceProbe.nativeMode(mc));
+        waitTicks("native battle movement settles",10);
+        action("approach actual obstacle with native fast-run inputs",()->NativeParkourProbe.vault(mc));
+        waitFor("native vault action and bridge animation cross the physical obstacle",()->NativeParkourProbe.vaultReady(mc));
+        action("release native vault inputs",()->NativeParkourProbe.finishVault(mc));
+        waitFor("native landing and combat recovery after vault",()->NativeParkourProbe.recovered(mc));
         action("restore original crawl key in disposable client",()->NativeParkourProbe.cleanup(mc));
         serverAction("remove temporary course geometry and restore native equipment position",p->{
             NativeParkourProbe.restoreCourse(p);resetPosition(p);
         });
         action("restore native combat mode after traversal",()->Phase2AppearanceProbe.nativeMode(mc));
         waitFor("normal native combat readiness after parkour",()->Phase2AppearanceProbe.recovered(mc));
+    }
+
+    private void cameraPlan(){
+        serverAction("prepare disposable actual camera obstruction course",NativeCameraProbe::prepare);
+        waitFor("camera course start synchronized",()->NativeCameraProbe.ready(mc));
+        action("show unobstructed native third person",()->Phase2AppearanceProbe.camera(mc,false));
+        waitTicks("settle unobstructed camera",30);
+        action("request actual unobstructed camera framebuffer",()->NativeCameraProbe.request("camera_open"));
+        waitFor("native open camera frame",()->NativeCameraProbe.captured("camera_open"));
+        serverAction("build solid wall behind player camera",p->NativeCameraProbe.wall(p,true));
+        waitFor("camera wall block synchronized",()->NativeCameraProbe.wallSynced(mc,true));
+        waitTicks("allow native camera to respond to physical wall",30);
+        action("request obstructed native third-person camera frame",()->NativeCameraProbe.request("camera_wall"));
+        waitFor("native camera moved inward without entering wall",()->NativeCameraProbe.captured("camera_wall"));
+        serverAction("remove temporary wall",p->NativeCameraProbe.wall(p,false));
+        waitFor("camera wall removed",()->NativeCameraProbe.wallSynced(mc,false));
+        action("switch to first-person and turn using native player input method",()->{
+            Phase2AppearanceProbe.camera(mc,true);NativeCameraProbe.turnAndWalk(mc);NativeCameraProbe.request("camera_first");
+        });
+        serverAwait("native turn synchronized to actual server",NativeCameraProbe::serverTurn);
+        waitFor("first-person walking with actual weighted arms and camera position",()->NativeCameraProbe.captured("camera_first"));
+        action("release camera course movement",()->NativeCameraProbe.cleanup(mc));
+        serverAction("restore native test origin",RenderedClientSmoke::resetPosition);
     }
 
     private void pressSlot(int slot, String name) { pressMapping(name, () -> mc.options.keyHotbarSlots[slot - 1]); }
@@ -2116,7 +2148,7 @@ public final class RenderedClientSmoke {
 
     private void frameRendered(RenderFrameEvent.Post event) {
         renderedFrames++;
-        if(!finished){try{NativeParkourProbe.frame(mc,output);}catch(RuntimeException ex){fail(ex);return;}}
+        if(!finished){try{NativeParkourProbe.frame(mc,output);NativeCameraProbe.frame(mc,output);}catch(RuntimeException ex){fail(ex);return;}}
         boolean guiCapture = captureKind == -2;
         if (finished || captureName == null) return;
         var diagnostic=captureDiagnostics.get(captureName);
@@ -2452,7 +2484,7 @@ public final class RenderedClientSmoke {
         } catch (Throwable captureError) { LOG.warn("Cannot retain failed client framebuffer", captureError); }
         restoreLootCamera();
         restoreArenaCamera();
-        NativeParkourProbe.cleanup(mc);
+        NativeParkourProbe.cleanup(mc);NativeCameraProbe.cleanup(mc);
         galleryInput=null;holdNativeUse=false;holdPhaseForward=false;mc.options.keyHotbarSlots[0].setDown(false);mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);
         LOG.error("HUNTERS_GATES_CLIENT_SMOKE_FAILED at {}", current == null ? "startup" : current.name(), error);
         report("failed", error.toString());
@@ -2487,6 +2519,7 @@ public final class RenderedClientSmoke {
             evidence.put("family_native_models",galleryNativeModels);
             evidence.put("phase2_appearance", Phase2AppearanceProbe.evidence());
             evidence.put("phase2_parkour",NativeParkourProbe.evidence());
+            evidence.put("phase2_camera",NativeCameraProbe.evidence());
             evidence.put("checks", passed);
             evidence.put("screenshots", screenshots);
             if (mc.screen instanceof SocietyScreen society && society.snapshot() != null)

@@ -37,7 +37,7 @@ import java.util.concurrent.atomic.AtomicReference;
  */
 final class NativeParkourProbe {
     private static final String ROOT="com.alrex.parcool.";
-    private enum Stage { IDLE, RUN, SLIDE, TUNNEL, STAIRS }
+    private enum Stage { IDLE, RUN, SLIDE, TUNNEL, STAIRS, VAULT }
     private record ActionState(boolean doing,int ticks){}
     private record Api(Method attachment, Method action, Method doing, Method ticks,Map<String,Class<?>> types){}
     private record ServerSample(String stage,boolean doing,int ticks,double x,double y,double z,
@@ -148,6 +148,31 @@ final class NativeParkourProbe {
     static boolean atStairsStart(Minecraft mc){
         return mc.player!=null&&mc.player.onGround()&&mc.player.position().distanceToSqr(new Vec3(-11.5,81,.5))<.25;
     }
+    static void prepareVault(ServerPlayer p){
+        var level=p.serverLevel();
+        for(int x=14;x<=16;x++)for(int z=-1;z<=18;z++){
+            level.setBlockAndUpdate(new BlockPos(x,80,z),Blocks.SMOOTH_STONE.defaultBlockState());
+            for(int y=81;y<=85;y++)level.setBlockAndUpdate(new BlockPos(x,y,z),Blocks.AIR.defaultBlockState());
+            if(z==8)level.setBlockAndUpdate(new BlockPos(x,81,z),Blocks.STONE_BRICKS.defaultBlockState());
+        }
+        p.connection.teleport(15.5,81,.5,0,0);p.setDeltaMovement(Vec3.ZERO);p.fallDistance=0;
+    }
+    static boolean atVaultStart(Minecraft mc){
+        return mc.player!=null&&mc.player.onGround()&&mc.player.position().distanceToSqr(new Vec3(15.5,81,.5))<.25
+            &&mc.level.getBlockState(new BlockPos(15,81,8)).is(Blocks.STONE_BRICKS);
+    }
+    static void vault(Minecraft mc){
+        begin(mc,Stage.VAULT);holdingRun=true;holdingForward=true;holdingCrawl=false;input(mc);
+    }
+    static boolean vaultReady(Minecraft mc){
+        checkFailure();return stage==Stage.VAULT&&captured&&serverSeen!=null&&serverSeen.stage.equals("VAULT")
+            &&serverExit!=null&&maximumY>=81.8&&mc.player.getZ()>9.3;
+    }
+    static void finishVault(Minecraft mc){
+        if(!vaultReady(mc))throw new IllegalStateException("Vault did not establish obstacle crossing on both sides");
+        report.put("vault_server",serverSeen);report.put("vault_exit_server",serverExit);
+        report.put("vault_height_delta",maximumY-start.y);stop(mc);
+    }
     static void restoreCourse(ServerPlayer p){
         var level=p.serverLevel();
         for(int z=3;z<=6;z++){
@@ -157,6 +182,7 @@ final class NativeParkourProbe {
         }
         for(int x=-13;x<=-11;x++)for(int z=3;z<=8;z++)
             level.setBlockAndUpdate(new BlockPos(x,81,z),Blocks.AIR.defaultBlockState());
+        for(int x=14;x<=16;x++)level.setBlockAndUpdate(new BlockPos(x,81,8),Blocks.AIR.defaultBlockState());
         p.getFoodData().setFoodLevel(oldFood);p.getFoodData().setSaturation(oldSaturation);
     }
     private static void begin(Minecraft mc,Stage next){
@@ -225,10 +251,11 @@ final class NativeParkourProbe {
         Stage s=stage;
         if(s==Stage.IDLE||api==null)return;
         try{
-            String name=s==Stage.RUN?"FastRun":s==Stage.SLIDE?"Slide":"Crawl";
+            String name=s==Stage.RUN?"FastRun":s==Stage.SLIDE?"Slide":s==Stage.VAULT?"Vault":"Crawl";
             ActionState state=action(p,name);
             var sample=new ServerSample(s.name(),state.doing,state.ticks,p.getX(),p.getY(),p.getZ(),p.getPose().name(),p.getBbHeight());
-            if((s==Stage.RUN||s==Stage.SLIDE)&&state.doing)serverSeen=sample;
+            if((s==Stage.RUN||s==Stage.SLIDE||s==Stage.VAULT)&&state.doing)serverSeen=sample;
+            if(s==Stage.VAULT&&p.getZ()>9.3&&!state.doing&&p.onGround())serverExit=sample;
             if(s==Stage.TUNNEL&&releasedUnderRoof&&insideTunnel(p)&&state.doing&&low(p))serverUnderRoof=sample;
             if(s==Stage.TUNNEL&&releasedUnderRoof&&p.getZ()>7.35&&!state.doing&&p.getPose()==Pose.STANDING)serverExit=sample;
             if(s==Stage.STAIRS&&p.getY()>=81.9&&p.getZ()>4&&!state.doing)serverSeen=sample;
@@ -263,6 +290,11 @@ final class NativeParkourProbe {
                 state=action(mc.player,"Crawl");
                 if(mc.player.getY()<81.9||mc.player.getZ()<4||state.doing)return;
                 id="stairs";
+            }
+            case VAULT->{
+                state=action(mc.player,"Vault");
+                if(!state.doing||!nativeAnimation(mc).startsWith("epicparcool:biped/vault_"))return;
+                id="vault";
             }
             default->{return;}
         }

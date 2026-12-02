@@ -69,7 +69,7 @@ public final class CommerceService {
         if (state.lots.values().stream().filter(l -> l.owner.equals(Owner.player(player.getUUID())) && l.status == LotStatus.AUCTION).count() >= 8)
             return fail("You already have eight open auctions.");
         ItemStack held = player.getMainHandItem();
-        if (held.isEmpty() || !HunterMarketManager.isPersonalMarketSellable(held)&&!(state.autonomousWorkshops()&&repairSupply(held))) return fail("Hold an item eligible for the native Hunter market or an enabled ordinary workshop supply.");
+        if (held.isEmpty() || !HunterMarketManager.isPersonalMarketSellable(held)&&!(state.autonomousWorkshops()&&(repairSupply(held)||craftSupply(held)))) return fail("Hold an item eligible for the native Hunter market or an enabled ordinary workshop supply.");
         ItemStack stack = held.copy();
         CompoundTag encoded = encode(stack, player.server);
         if (encoded.toString().length() > 65_536) return fail("This item's data is too large for the auction warehouse.");
@@ -788,7 +788,7 @@ public final class CommerceService {
 
     private static void autonomousBid(MinecraftServer server, HunterSocietySavedData data, CommerceState state, SocietyHunterProfile hunter, long cycle,
                                       RegionalAuctionMarket market) {
-        if (!canWork(server, hunter) || hunter.marketGold < 4) return;
+        if (!canWork(server, hunter) || hunter.marketGold < 4 || hasRepairOrder(state,Owner.hunter(hunter.hunterId))) return;
         for (Lot lot : state.lots.values()) {
             Owner owner = Owner.hunter(hunter.hunterId);
             if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle || lot.owner.equals(owner) || owner.equals(lot.bidder)) continue;
@@ -815,6 +815,7 @@ public final class CommerceService {
         if (lot.equipped && !BuiltInRegistries.ITEM.getKey(item.getItem()).toString().equals(hunter.mainWeaponId)) lot.equipped = false;
         if(!lot.equipped&&tryAutonomousRepair(server,data,state,hunter,lot,item,cycle,market))return;
         if(state.autonomousWorkshops()&&!lot.equipped&&repairSupply(item)&&neededRepairSupply(server,state,hunter,lot,item))return;
+        if(!lot.equipped&&craftSupply(item)&&tryAutonomousCraft(server,data,state,hunter,lot,cycle,market))return;
         if (canWork(server, hunter) && weapon(item) && roleCompatible(hunter, item) && !lot.equipped) {
             boolean alreadyEquipped = state.lots.values().stream().anyMatch(other -> other != lot && other.equipped && other.owner.equals(lot.owner));
             if (!alreadyEquipped) {
@@ -828,6 +829,195 @@ public final class CommerceService {
             lot.stockCountry = RegionalFreightService.residence(server, lot.owner);
             startAuction(lot, reserve, 3, cycle); state.changed();
         }
+    }
+
+    private static boolean craftSupply(ItemStack item){
+        return !item.isEmpty()&&NpcCraftRules.ingredient(BuiltInRegistries.ITEM.getKey(item.getItem()).toString())
+                &&item.getCount()<=NpcCraftRules.MAX_STACK
+                &&ItemStack.isSameItemSameComponents(item,new ItemStack(item.getItem()));
+    }
+
+    private static boolean wantsFirstCraftedWeapon(MinecraftServer server,CommerceState state,SocietyHunterProfile customer){
+        String equipped=customer.mainWeaponId;
+        // Do not automatically buy an iron sword to replace a stronger native loadout.
+        if(equipped!=null&&!equipped.isBlank()&&!equipped.equals("minecraft:wooden_sword")
+                &&!equipped.equals("minecraft:stone_sword"))return false;
+        var owner=Owner.hunter(customer.hunterId);
+        for(var lot:state.lots.values()){
+            if(lot.status==LotStatus.CLAIMED||!owner.equals(lot.owner)&&!owner.equals(lot.bidder))continue;
+            var stack=decode(lot.stack,server);
+            if(stack.isEmpty())return false; // Unknown owned or funded property: defer.
+            if(weapon(stack)&&roleCompatible(customer,stack))return false;
+        }
+        return true;
+    }
+
+    /** This first automatic recipe is intentionally narrow and uses the actual registered recipe. */
+    private static ItemStack assembleNpcSword(MinecraftServer server,ItemStack iron,ItemStack sticks){
+        if(!craftSupply(iron)||!craftSupply(sticks)
+                ||!iron.is(net.minecraft.world.item.Items.IRON_INGOT)||!sticks.is(net.minecraft.world.item.Items.STICK)
+                ||!NpcCraftRules.validStock(iron.getCount(),sticks.getCount()))return ItemStack.EMPTY;
+        try{
+            var holder=server.getRecipeManager().byKey(ResourceLocation.withDefaultNamespace("iron_sword"));
+            if(holder.isEmpty()||!(holder.get().value() instanceof CraftingRecipe recipe)||recipe.isSpecial())return ItemStack.EMPTY;
+            var input=CraftingInput.of(1,3,List.of(iron.copyWithCount(1),iron.copyWithCount(1),sticks.copyWithCount(1)));
+            if(!recipe.matches(input,server.overworld())||recipe.getRemainingItems(input).stream().anyMatch(s->!s.isEmpty()))
+                return ItemStack.EMPTY;
+            ItemStack output=recipe.assemble(input,server.registryAccess());
+            if(output.getCount()!=1||!ItemStack.isSameItemSameComponents(output,new ItemStack(net.minecraft.world.item.Items.IRON_SWORD))
+                    ||!weapon(output))return ItemStack.EMPTY;
+            return output;
+        }catch(RuntimeException unavailable){return ItemStack.EMPTY;}
+    }
+
+    private static boolean tryAutonomousCraft(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                              SocietyHunterProfile customer,Lot trigger,long cycle,RegionalAuctionMarket market){
+        if(!state.autonomousWorkshops()||!repairCustomer(server,data,customer)||cycle<0
+                ||state.orders.size()>=CommerceState.MAX_ORDERS)return false;
+        var owner=Owner.hunter(customer.hunterId);
+        int country=RegionalFreightService.residence(server,owner);
+        if(!workshopStock(trigger,owner,country)||hasRepairOrder(state,owner)||!wantsFirstCraftedWeapon(server,state,customer)
+                ||!roleCompatible(customer,new ItemStack(net.minecraft.world.item.Items.IRON_SWORD)))return false;
+        Lot iron=null,sticks=null;
+        for(var lot:state.lots.values()){
+            if(!workshopStock(lot,owner,country))continue;
+            var stack=decode(lot.stack,server);
+            if(!craftSupply(stack))continue;
+            if(iron==null&&stack.is(net.minecraft.world.item.Items.IRON_INGOT)&&stack.getCount()>=NpcCraftRules.IRON_UNITS)iron=lot;
+            if(sticks==null&&stack.is(net.minecraft.world.item.Items.STICK))sticks=lot;
+            if(iron!=null&&sticks!=null)break;
+        }
+        // Begin with an actual sufficient ingredient lot; do not stockpile an unbounded number of partial lots.
+        if(iron==null&&sticks==null)return false;
+        SocietyHunterProfile provider=null;int size=state.pendingHunters.size();
+        if(size>0){
+            int start=(int)Math.floorMod((long)customer.hunterId.hashCode()+Math.floorMod(cycle,size)*64L,size);
+            for(int i=0;i<Math.min(size,64);i++){
+                var candidate=data.getHunterProfile(state.pendingHunters.get((start+i)%size));
+                if(candidate==null||candidate==customer||!workshopActor(server,data,candidate)
+                        ||!"BLACKSMITH".equals(profession(server,candidate))||activeOrders(state,candidate.hunterId)>=3
+                        ||RegionalFreightService.residence(server,Owner.hunter(candidate.hunterId))!=country)continue;
+                provider=candidate;break;
+            }
+        }
+        if(provider==null)return false;
+        if(iron!=null&&sticks!=null)
+            return commissionNpcCraft(server,data,state,customer.hunterId,provider.hunterId,iron.id,sticks.id,cycle).ok();
+        var missing=iron==null?net.minecraft.world.item.Items.IRON_INGOT:net.minecraft.world.item.Items.STICK;
+        int units=iron==null?NpcCraftRules.IRON_UNITS:NpcCraftRules.STICK_UNITS;
+        // An actual native-compatible recipe is needed before any new supply purchase.
+        var expected=assembleNpcSword(server,new ItemStack(net.minecraft.world.item.Items.IRON_INGOT,2),
+                new ItemStack(net.minecraft.world.item.Items.STICK));
+        if(expected.isEmpty())return false;
+        long fee=CommerceRules.workFee(nativeValue(expected,data),CommerceRules.workDays(provider.professionalReputation,expected.getRarity().ordinal()));
+        if(!NpcRepairRules.affordable(customer.marketGold,fee))return false;
+        for(var lot:state.lots.values()){
+            if(lot.status!=LotStatus.AUCTION||!owner.equals(lot.bidder))continue;
+            var stack=decode(lot.stack,server);
+            if(craftSupply(stack))return lot.stockCountry==country&&stack.is(missing)&&stack.getCount()>=units;
+        }
+        for(var lot:state.lots.values()){
+            if(lot.status!=LotStatus.AUCTION||lot.stockCountry!=country||cycle>=lot.endsCycle||owner.equals(lot.owner))continue;
+            var stack=decode(lot.stack,server);
+            if(!craftSupply(stack)||!stack.is(missing)||stack.getCount()<units)continue;
+            long next=CommerceRules.nextBid(lot.reserve,lot.bid);
+            long maximum=CommerceRules.npcBidLimit(customer.marketGold,market.quote(owner,stack,nativeValue(stack,data)),customer.greed);
+            if(next<1||next>maximum||next>customer.marketGold-fee||!NpcRepairRules.affordable(customer.marketGold,next+fee))continue;
+            return placeBid(server,data,state,lot,owner,next,cycle).ok();
+        }
+        return false;
+    }
+
+    /** A funded ordinary crafting order reserves the actual input lots and has no speculative owned output. */
+    public static Result commissionNpcCraft(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                            UUID customerId,UUID providerId,UUID ironId,UUID stickId,long cycle){
+        thread(server);var services=SocietyServices.state(server);
+        if(services==null||services.commerce()!=state||data!=HunterSocietySavedData.get(server.overworld())
+                ||!state.autonomousWorkshops()||cycle<0||customerId==null||providerId==null||customerId.equals(providerId)
+                ||ironId==null||stickId==null||ironId.equals(stickId))return fail("NPC workshop is unavailable.");
+        var customer=data.getHunterProfile(customerId);var provider=data.getHunterProfile(providerId);
+        var owner=Owner.hunter(customerId);int country=RegionalFreightService.residence(server,owner);
+        if(!repairCustomer(server,data,customer)||!workshopActor(server,data,provider)||!"BLACKSMITH".equals(profession(server,provider))
+                ||country<0||RegionalFreightService.residence(server,Owner.hunter(providerId))!=country
+                ||hasRepairOrder(state,owner)||state.orders.size()>=CommerceState.MAX_ORDERS||activeOrders(state,providerId)>=3
+                ||!wantsFirstCraftedWeapon(server,state,customer))return fail("A local customer or blacksmith does not qualify.");
+        var iron=state.lots.get(ironId);var sticks=state.lots.get(stickId);
+        if(!workshopStock(iron,owner,country)||!workshopStock(sticks,owner,country))
+            return fail("Both exact ingredient lots must belong to the customer in this region.");
+        var metal=decode(iron.stack,server);var wood=decode(sticks.stack,server);
+        var output=assembleNpcSword(server,metal,wood);
+        if(output.isEmpty()||!roleCompatible(customer,output))return fail("The supported native iron-sword recipe is unavailable.");
+        if(NpcCraftRules.plan(metal.getCount(),wood.getCount(),state.lots.size(),CommerceState.MAX_LOTS)==null)
+            return fail("Insufficient ingredients or warehouse capacity.");
+        int days=CommerceRules.workDays(provider.professionalReputation,output.getRarity().ordinal());
+        long fee=CommerceRules.workFee(nativeValue(output,data),days);
+        if(!NpcRepairRules.affordable(customer.marketGold,fee))return fail("Native crafting budget is insufficient.");
+        var order=new Order(UUID.randomUUID(),owner,providerId,trim("NPC commission "+name(output),160),List.of(),List.of(),fee,days,cycle);
+        order.profession="BLACKSMITH";
+        order.npcCraft=new NpcCraft(ironId,stickId,country,metal.getCount(),wood.getCount());
+        if(!spend(server,data,owner,fee))return fail("Native crafting fee could not be reserved.");
+        iron.status=LotStatus.IN_WORKSHOP;sticks.status=LotStatus.IN_WORKSHOP;
+        iron.lastActionCycle=cycle;sticks.lastActionCycle=cycle;
+        state.orders.put(order.id,order);state.changed();data.setDirty();
+        return ok("NPC crafting funded with actual owned ingredient lots.",order.id);
+    }
+
+    private static void finishCraftInput(MinecraftServer server,CommerceState state,Lot lot,CompoundTag remaining,long cycle){
+        lot.stack=remaining;
+        if(remaining.isEmpty()){
+            // Release exhausted slots only after making their old references unclaimable.
+            lot.status=LotStatus.CLAIMED;lot.lastActionCycle=cycle;
+            state.lots.remove(lot.id);
+        }else releaseRepairLot(server,lot,cycle);
+    }
+
+    private static void workNpcCraft(MinecraftServer server,HunterSocietySavedData data,CommerceState state,Order order,long cycle){
+        var craft=order.npcCraft;if(craft==null)return;
+        var iron=state.lots.get(craft.iron());var sticks=state.lots.get(craft.sticks());
+        if(!reservedFor(iron,order,craft.country())||!reservedFor(sticks,order,craft.country()))return;
+        var customer=data.getHunterProfile(order.customer.id());var provider=data.getHunterProfile(order.specialist);
+        int customerCountry=RegionalFreightService.residence(server,order.customer);
+        int providerCountry=RegionalFreightService.residence(server,Owner.hunter(order.specialist));
+        boolean cancel=gone(customer)||gone(provider)||!"BLACKSMITH".equals(profession(server,provider))
+                ||customerCountry>=0&&customerCountry!=craft.country()||providerCountry>=0&&providerCountry!=craft.country()
+                ||!customer.isIndependent()||!provider.isIndependent()||customer.slrGuildId!=null||provider.slrGuildId!=null
+                ||!"HUNTER".equals(profession(server,customer));
+        if(!cancel&&(customerCountry<0||providerCountry<0))return;
+        if(cancel){
+            payment(state,order.customer,order.fee,"Cancelled NPC crafting refund");
+            releaseRepairLot(server,iron,cycle);releaseRepairLot(server,sticks,cycle);
+            order.npcCraft=null;order.lastWorkCycle=cycle;order.status=OrderStatus.CLAIMED;
+            state.changed();return;
+        }
+        if(!repairCustomer(server,data,customer)||!workshopActor(server,data,provider))return;
+        ItemStack metal,wood;
+        try{metal=decode(iron.stack,server);wood=decode(sticks.stack,server);}
+        catch(RuntimeException unavailable){return;}
+        if(metal.getCount()!=craft.ironCount()||wood.getCount()!=craft.stickCount())return;
+        var output=assembleNpcSword(server,metal,wood);
+        if(output.isEmpty())return;
+        var plan=NpcCraftRules.plan(metal.getCount(),wood.getCount(),state.lots.size(),CommerceState.MAX_LOTS);
+        if(plan==null)return;
+        if(order.completedWork+1<order.requiredWork){
+            order.completedWork++;order.lastWorkCycle=cycle;state.changed();
+            var services=SocietyServices.state(server);if(services!=null)services.life().recordProfessionalWork(provider.hunterId,cycle);
+            return;
+        }
+        var productId=UUID.randomUUID();
+        if(state.lots.containsKey(productId))return;
+        var product=new Lot(productId,order.customer,encode(output,server),name(output),cycle);
+        product.stockCountry=craft.country();product.lastActionCycle=cycle;
+        var leftIron=plan.ironLeft()==0?new CompoundTag():encode(metal.copyWithCount(plan.ironLeft()),server);
+        var leftSticks=plan.sticksLeft()==0?new CompoundTag():encode(wood.copyWithCount(plan.sticksLeft()),server);
+        // Precompute every stack and ensure output capacity before consuming any actual stock.
+        payment(state,Owner.hunter(provider.hunterId),order.fee,"Completed NPC crafting labor");
+        finishCraftInput(server,state,iron,leftIron,cycle);finishCraftInput(server,state,sticks,leftSticks,cycle);
+        state.lots.put(product.id,product);
+        order.completedWork=order.requiredWork;order.npcCraft=null;order.lastWorkCycle=cycle;order.status=OrderStatus.CLAIMED;
+        var services=SocietyServices.state(server);if(services!=null)services.life().recordProfessionalWork(provider.hunterId,cycle);
+        provider.professionalReputation=Math.min(100,provider.professionalReputation+1);
+        provider.addCareerEvent("Completed a funded NPC equipment commission.");
+        state.changed();
     }
 
     private static boolean repairSupply(ItemStack item){
@@ -1019,7 +1209,10 @@ public final class CommerceService {
 
     private static void workOrder(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Order order, long cycle) {
         if (order.status != OrderStatus.WORKING || cycle <= order.lastWorkCycle || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return;
-        if(order.customer.kind()==Kind.HUNTER){workNpcRepair(server,data,state,order,cycle);return;}
+        if(order.customer.kind()==Kind.HUNTER){
+            if(order.npcCraft!=null)workNpcCraft(server,data,state,order,cycle);else workNpcRepair(server,data,state,order,cycle);
+            return;
+        }
         SocietyHunterProfile provider = data.getHunterProfile(order.specialist);
         if (provider == null || provider.status == HunterLifeStatus.DEAD || provider.status == HunterLifeStatus.RETIRED) {
             payment(state, order.customer, order.fee, "Cancelled commission labor refund");

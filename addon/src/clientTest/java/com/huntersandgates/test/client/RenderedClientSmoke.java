@@ -223,7 +223,10 @@ public final class RenderedClientSmoke {
             if(holdNativeUse)mc.options.keyUse.setDown(true);if(holdPhaseForward)mc.options.keyUp.setDown(true);if(galleryInput!=null)mc.options.keyHotbarSlots[0].setDown((tick-galleryInputStart)%8<2);
         }});
         NeoForge.EVENT_BUS.addListener(this::worldRendered);
-        NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->{FamilyRenderAudit.beginFrame();SansFacingAudit.beginFrame();});
+        NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->{
+            FamilyRenderAudit.beginFrame(); SansFacingAudit.beginFrame();
+            com.huntersandgates.client.MonsterRenderAudit.beginFrame();
+        });
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
         NeoForge.EVENT_BUS.addListener(this::captureView);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Pre event)->{
@@ -661,6 +664,30 @@ public final class RenderedClientSmoke {
             serverAwait("upper native "+rank+" Society raid cleanup",NativeExpansionOutcropClientProbe::awaitRaidCleanup);
         }
         serverAction("native upper generation and explicit finite outcrop allocator replay", NativeUpperGeneratedOreProbe::run);
+        for (var species : com.huntersandgates.monster.MonsterSocietyState.Species.values()) {
+            serverAction("prepare monster species gallery " + species.name(),p -> MonsterClientProbe.prepareSpecies(p,species));
+            waitFor("monster species synchronized " + species.name(),MonsterClientProbe::clientReady);
+            waitFor("monster species rendered " + species.name(),MonsterClientProbe::frameReady);
+            screenshot("monster_" + species.name().toLowerCase(java.util.Locale.ROOT),-1);
+        }
+        action("all monster species and living cores rendered",MonsterClientProbe::observeGallery);
+        serverAction("prepare exceptional monster renderer",MonsterClientProbe::prepareExceptional);
+        waitFor("exceptional monster synchronized",MonsterClientProbe::clientReady);
+        waitFor("exceptional monster rendered",MonsterClientProbe::frameReady);
+        screenshot("monster_exceptional",-1);
+        action("exceptional monster native model rendered",MonsterClientProbe::observeExceptionalGallery);
+        serverAction("remove monster gallery bodies",MonsterClientProbe::cleanupGallery);
+        if (ModList.get().isLoaded("hunter_society")) {
+            serverAction("native gate escape supplies public Association report",NativeSocietyMonsterClientProbe::prepare);
+            openSocietyPlan("monster response"); societyPage(SocietyView.Page.ASSOCIATION);
+            action("show actual native monster response card",() -> scrollSocietyRow(NativeSocietyMonsterClientProbe.rowId()));
+            waitTicks("render public monster response card",3);
+            screenCapture("society_monster_response");
+            action("native monster response card rendered",NativeSocietyMonsterClientProbe::shown);
+            action("close monster response page",() -> mc.setScreen(null));
+            serverAction("confirmed defeat closes disposable response fixture",NativeSocietyMonsterClientProbe::cleanup);
+        }
+        serverAction("prepare production monster owner command and persistence fixture",MonsterClientProbe::preparePersistence);
         if (ModList.get().isLoaded("hunter_society"))
             serverAction("owner gate commands prepare persisted entry permissions", NativeGateRightsClientProbe::beforeSave);
         serverAction("save native progress before reconnect", p -> {
@@ -682,6 +709,7 @@ public final class RenderedClientSmoke {
             if (ModList.get().isLoaded("hunter_society")) NativeSocietyServicesClientProbe.beforeSave(p);
         });
         castWithCapture("gaster_blaster", 3, PowerConstructEntity.BLASTER, "reconnect_gaster_fixture");
+        serverAction("monster survivor injury saved before actual disconnect",MonsterClientProbe::beforeSave);
         action("save and disconnect actual singleplayer session", () -> {
             reloading = true;
             disconnectTestWorld();
@@ -706,6 +734,7 @@ public final class RenderedClientSmoke {
             serverAction("society services survive actual reconnect", NativeSocietyServicesClientProbe::afterReconnect);
             serverAwait("gate access survives actual reconnect", NativeGateRightsClientProbe::afterReconnect);
         }
+        serverAction("monster survivor identity and injury survive actual reconnect",MonsterClientProbe::afterReconnect);
         serverAction("world power settings survive actual reconnect", p -> {
             var snapshot = PowerPolicyServer.snapshot(p);
             check(savedPolicy.equals(snapshot.policy()) && snapshot.revision() >= savedPolicyRevision,
@@ -1777,6 +1806,7 @@ public final class RenderedClientSmoke {
     private void worldRendered(RenderLevelStageEvent event) {
         if (finished || event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || mc.level == null || mc.player == null) return;
         worldFrames++;
+        MonsterClientProbe.frame(event.getFrustum());
         long now=System.nanoTime();
         if(previousFrame!=0&&frameIntervals.size()<20000)frameIntervals.add((now-previousFrame)/1e6);
         previousFrame=now;
@@ -1888,6 +1918,7 @@ public final class RenderedClientSmoke {
         }
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.TRANSFORMATION&&s.parameters().containsKey("scale")).anyMatch(s->Math.abs(mc.player.getAttributeValue(Attributes.SCALE)-galleryBaseScale*s.number("scale",1))>.01)){captureRejected(CaptureBlocker.TRANSFORMATION_NOT_SYNCED);return;}
         if(captureSource!=null&&PowerCatalog.get().abilities().get(captureSource).steps().stream().filter(s->s.type()==PowerCatalog.Operator.SUMMON).anyMatch(s->!galleryNativeModels.getOrDefault(captureSource,Set.of()).contains(s.text("entity","")))){captureRejected(CaptureBlocker.SUMMON_NOT_VISIBLE);return;}
+        if (captureName.startsWith("monster_") && !MonsterClientProbe.frameReady()) {captureRejected(CaptureBlocker.SOURCE_NOT_DRAWN);return;}
         if (captureMinimumAge > frameConstructAge) {captureRejected(CaptureBlocker.CONSTRUCT_TOO_YOUNG);return;}
         if(directionalCapture(captureName)){
             if(directionalSkull==null||SansFacingAudit.current(directionalSkull).isEmpty()){captureRejected(CaptureBlocker.DIRECTIONAL_POSE_NOT_READY);return;}
@@ -2225,6 +2256,8 @@ public final class RenderedClientSmoke {
             evidence.put("phase6_upper_outcrops", NativeExpansionOutcropClientProbe.evidence());
             evidence.put("phase6_upper_generated_ores", NativeUpperGeneratedOreProbe.evidence());
             evidence.put("phase6_curios_artifacts",CuriosArtifactClientProbe.evidence());
+            evidence.put("monster_society",MonsterClientProbe.evidence());
+            if (ModList.get().isLoaded("hunter_society")) evidence.put("monster_response",NativeSocietyMonsterClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("society_services", NativeSocietyServicesClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) evidence.put("gate_access", NativeGateRightsClientProbe.evidence());
             if (ModList.get().isLoaded("hunter_society")) {

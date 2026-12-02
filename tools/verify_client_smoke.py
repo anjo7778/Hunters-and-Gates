@@ -38,11 +38,13 @@ COUNTRY_PAGES = {"countries_creation": "CREATION", "countries_overview": "OVERVI
                  "countries_registered_rankings": "RANKINGS", "countries_overview_wide": "OVERVIEW"}
 REQUIRED |= COUNTRY_PAGES.keys()
 SOCIETY_PAGES = {"society_overview": "OVERVIEW", "society_hunters": "HUNTERS", "society_academy": "ACADEMY",
-                 "society_association": "ASSOCIATION", "society_news": "NEWS", "society_market": "MARKET",
+                 "society_association": "ASSOCIATION", "society_monster_response": "ASSOCIATION", "society_news": "NEWS", "society_market": "MARKET",
                  "society_services": "SERVICES", "society_quote": "SERVICES", "society_settings": "SETTINGS",
                  "society_conflict": "SETTINGS", "society_rejoined_claim": "MARKET", "society_overview_wide": "OVERVIEW"}
 REQUIRED |= SOCIETY_PAGES.keys()
-FLAT_DASHBOARDS = set(SETTINGS_PAGES) | set(COUNTRY_PAGES) | set(SOCIETY_PAGES) | {"hunter_tablet_home", "hunter_tablet_home_wide"}
+FLAT_DASHBOARDS = {"society_monster_response"} | set(SETTINGS_PAGES) | set(COUNTRY_PAGES) | set(SOCIETY_PAGES) | {"hunter_tablet_home", "hunter_tablet_home_wide"}
+MONSTER_SPECIES = {"INSECTOID", "GOBLIN", "ORC", "UNDEAD", "DRAGON", "FUNGAL", "DEMON", "BEAST"}
+REQUIRED |= {"monster_" + species.lower() for species in MONSTER_SPECIES} | {"society_monster_response", "monster_exceptional"}
 REQUIRED |= FLAT_DASHBOARDS
 REQUIRED.add("gate_access_status")
 REQUIRED |= {"npc_squad_heal", "npc_squad_beam", "npc_squad_defeat", "npc_squad_loot",
@@ -548,6 +550,15 @@ def verify(evidence=EVIDENCE, expected=None):
     screenshots = result.get("screenshots", {})
     if not REQUIRED.issubset(screenshots):
         raise ValueError("Client evidence is missing an ability, beam, or reconnect screenshot.")
+    response = result.get("monster_response", {})
+    if response.get("native_escape_observed") is not True or response.get("public_association_card_rendered") is not True:
+        raise ValueError("Missing rendered public Association report from a witnessed native escaped mob.")
+    monsters = result.get("monster_society", {})
+    if (set(monsters.get("rendered_species", [])) != MONSTER_SPECIES
+            or any(monsters.get(key) is not True for key in ("distinct_species_models", "exceptional_model_rendered", "owner_found_command",
+                "owner_projection_command", "save_rejoin_verified", "same_survivor_identity", "injury_retained_after_reprojection"))
+            or not 0 < monsters.get("saved_health_fraction", 0) < 1):
+        raise ValueError("Missing actual colony models, owner commands, or wounded survivor save/rejoin evidence.")
     if set(result.get("family_native_casts",[]))!=set(GALLERY):
         raise ValueError("Every family ability must cast through the native skill interface.")
     audit=result.get("family_render_audit",{})

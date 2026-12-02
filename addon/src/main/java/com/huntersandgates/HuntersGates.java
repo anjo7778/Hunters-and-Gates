@@ -29,6 +29,7 @@ public final class HuntersGates {
         com.huntersandgates.equipment.ArtifactContent.register(modBus);
         com.huntersandgates.equipment.MonsterMaterialContent.register(modBus);
         com.huntersandgates.bestiary.MonsterEntities.register(modBus);
+        com.huntersandgates.monster.MonsterEntities.TYPES.register(modBus);
         com.huntersandgates.entity.PowerSounds.SOUNDS.register(modBus);
         modBus.addListener(this::commonSetup);
         com.huntersandgates.worldgen.lostcities.LostCitiesIntegration.init(modBus);

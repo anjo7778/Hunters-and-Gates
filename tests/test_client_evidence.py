@@ -30,6 +30,10 @@ class ClientEvidenceTests(unittest.TestCase):
         data = png_fixture()
         self.result = {"schema": 1, "status": "passed", "source_commit": "abc123", "world_frames": 300,
             "catalog_sha256":client.CATALOG_SHA,
+            "monster_response": {"native_escape_observed": True, "public_association_card_rendered": True},
+            "monster_society": {"rendered_species": list(client.MONSTER_SPECIES), "distinct_species_models": True, "exceptional_model_rendered": True,
+                "owner_found_command": True, "owner_projection_command": True, "save_rejoin_verified": True,
+                "same_survivor_identity": True, "injury_retained_after_reprojection": True, "saved_health_fraction": .75},
             "compatibility_mods": {"epicfight": True, "wom": True}, "observed_beam_geometry": {"length": 24, "direction": [0, 0, 1]},
             "observed_render_types": [0, 1, 2, 3, 4], "family_native_casts":list(client.GALLERY),
             "family_gameplay":{key:{"mana_before":1000,"mana_after":900,"evolution_eligible":True,"base_scale":1} for key in client.GALLERY},
@@ -693,6 +697,21 @@ class ClientEvidenceTests(unittest.TestCase):
                 client.verify(self.evidence, "abc123")
         self.result = deepcopy(good); self.result["screenshots"]["society_conflict"]["result_status"] = "loaded"; self.save()
         with self.assertRaisesRegex(ValueError, "Society"):
+            client.verify(self.evidence, "abc123")
+
+    def test_monsters_require_actual_models_owner_commands_and_wounded_rejoin(self):
+        original = deepcopy(self.result)
+        for field in ("distinct_species_models", "exceptional_model_rendered", "owner_found_command", "owner_projection_command",
+                      "save_rejoin_verified", "same_survivor_identity", "injury_retained_after_reprojection"):
+            self.result = deepcopy(original)
+            self.result["monster_society"][field] = False
+            self.save()
+            with self.assertRaises(ValueError):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(original)
+        self.result["monster_society"]["rendered_species"] = ["GOBLIN"]
+        self.save()
+        with self.assertRaises(ValueError):
             client.verify(self.evidence, "abc123")
 
     def test_gate_access_rejects_missing_owner_commands_or_substitute_persistence(self):

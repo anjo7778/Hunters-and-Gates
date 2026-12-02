@@ -34,7 +34,9 @@
     "HunterPresentationMixin",
     "HunterSocietyHubPresentationMixin",
     "HunterCountryOperationMixin",
-    "HunterCountryEmergencyMixin"
+    "HunterCountryEmergencyMixin",
+    "MonsterGateIncidentAccessor",
+    "MonsterGateBreakMixin"
   ],
   "injectors": {
     "defaultRequire": 1

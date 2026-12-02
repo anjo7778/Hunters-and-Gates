@@ -44,3 +44,5 @@ jobs:
           java -Xmx512m -cp "$out" ChronicleCapacitySmoke
           javac --release 21 -cp "$out" -d "$out" tools/history-smoke/ChronicleMigrationSmoke.java
           java -cp "$out" ChronicleMigrationSmoke
+          javac --release 21 -cp "$out" -d "$out" "$src/StoryDefense.java" tools/history-smoke/StoryDefenseSmoke.java
+          java -cp "$out" StoryDefenseSmoke

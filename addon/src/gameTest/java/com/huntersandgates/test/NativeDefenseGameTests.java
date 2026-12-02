@@ -193,7 +193,7 @@ public final class NativeDefenseGameTests {
             d.patch.setStamina(0);
             var before=d.patch.getAnimator().getPlayerFor(null).getRealAnimation().registryName();
             helper.assertTrue(!slot.requestCasting(d.patch,args),"Native Roll must reject empty stamina");
-            helper.assertTrue(d.patch.getStamina()==0&&before.equals(d.patch.getAnimator().getPlayerFor(null).getRealAnimation().registryName()),
+            helper.assertTrue(d.patch.getStamina()==0&&java.util.Objects.equals(before,d.patch.getAnimator().getPlayerFor(null).getRealAnimation().registryName()),
                     "Rejected dodge must not debit or start an animation");
             d.patch.setStamina(d.patch.getMaxStamina());
             float stamina=d.patch.getStamina();

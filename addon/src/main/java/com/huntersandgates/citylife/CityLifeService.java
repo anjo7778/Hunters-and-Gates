@@ -203,6 +203,7 @@ public final class CityLifeService {
     private static void processPerson(MinecraftServer server, CityLifeState state, Civilian person, long cycle,
                                       long now, InfrastructurePlan plan) {
         if (person.health <= 0) { person.routine = Routine.DECEASED; discardView(server, person); return; }
+        if(CityMedicalResponse.reserved(server,state,person))return;
         if (person.workplace.isEmpty()&&person.job!=Job.STUDENT&&person.job!=Job.RETIRED) {
             state.businesses.values().stream().filter(b -> b.country == person.country && b.employees.size() < 8)
                     .sorted(Comparator.comparingInt((Business b) -> state.property(b.facility).city == person.city ? 0 : 1)
@@ -583,7 +584,7 @@ public final class CityLifeService {
         player.heal(Math.min(8,player.getMaxHealth()-player.getHealth()));state.changed();SocietyServices.changed(player.server);
         return ok("Medical care restored up to eight health. The treatment is recorded for this society day.",id);
     }
-    private static boolean nearService(ServerPlayer player,String id){
+    static boolean nearService(ServerPlayer player,String id){
         var facility=InfrastructureServer.facility(player.serverLevel(),id).orElse(null);
         return facility!=null&&InfrastructureServer.isReady(player.serverLevel(),id)
                 &&(facility.usableBounds().contains(player.position())||player.distanceToSqr(Vec3.atCenterOf(facility.terminal()))<=16*16);
@@ -680,7 +681,7 @@ public final class CityLifeService {
     public static boolean spendPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.spendPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static boolean creditPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.creditPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static long cycle(MinecraftServer server) { return Math.max(0,SocietyServices.nativeData(server).getSimulationCycle()); }
-    public static void stopped(MinecraftServer server) { LAST_TICK.remove(server); MATERIALIZED.remove(server); CityPropertyAccess.stopped(server);TrainingService.stopped(server); }
+    public static void stopped(MinecraftServer server) { LAST_TICK.remove(server); MATERIALIZED.remove(server); CityPropertyAccess.stopped(server);TrainingService.stopped(server);CityMedicalResponse.stopped(server); }
     private static long safeAdd(long value,long amount) { return value>Long.MAX_VALUE-amount?Long.MAX_VALUE:value+amount; }
     static Outcome fail(String message) { return new Outcome(false,message,null); }
     static Outcome ok(String message,String id) { return new Outcome(true,message,id); }

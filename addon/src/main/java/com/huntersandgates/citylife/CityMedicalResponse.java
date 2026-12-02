@@ -1,0 +1,174 @@
+package com.huntersandgates.citylife;
+
+import com.huntersandgates.city.infrastructure.FacilityKind;
+import com.huntersandgates.city.infrastructure.InfrastructurePlan;
+import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.ModernWorldServer;
+import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.tournament.TournamentSuppression;
+import com.huntersandgates.transport.roads.RoadFurnitureServer;
+import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.UUID;
+import java.util.WeakHashMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Local on-duty medical attendance. No spawned responder, chunk ticket,
+ * arbitrary incident, offscreen healing, teleport or new currency.
+ * Pending reservations are deliberately online-only; disconnect/restart
+ * releases them without a fee. Completed care uses the existing saved ledger.
+ */
+public final class CityMedicalResponse {
+    public static final long FARE=40,TIMEOUT=1200;
+    private static final int MAX_ACTIVE=32,RANGE=24;
+    public record Quote(String facility,UUID medic,long propertyVersion,long fare,String address){}
+    public record Pending(UUID id,String facility,long started,long expires){}
+    private record Request(UUID id,ServerPlayer patient,Quote quote,long start,BlockPos anchor){}
+    private static final Map<MinecraftServer,Map<UUID,Request>> ACTIVE=new WeakHashMap<>();
+    private CityMedicalResponse(){}
+    private static Map<UUID,Request> requests(MinecraftServer server){return ACTIVE.computeIfAbsent(server,s->new LinkedHashMap<>());}
+    private static boolean readyPatient(ServerPlayer p,CityLifeState s){
+        return p!=null&&p.level().dimension().equals(Level.OVERWORLD)&&ModernWorldServer.enabled(p.serverLevel())
+                &&p.isAlive()&&!p.isRemoved()&&!p.isSpectator()&&!p.isPassenger()&&!TrainingService.active(p)
+                &&!TournamentSuppression.limited(p)&&p.getHealth()<p.getMaxHealth()
+                &&s.recoveryUsedCycle.getOrDefault(p.getUUID(),-1L)<CityLifeService.cycle(p.server)
+                &&PlayerGuildFunds.balance(p)>=FARE;
+    }
+    private static boolean validFacility(ServerPlayer p,CityLifeState s,InfrastructurePlan.Facility f){
+        if(f==null||(f.kind()!=FacilityKind.HOSPITAL&&f.kind()!=FacilityKind.CLINIC)
+                ||!InfrastructureServer.isReady(p.serverLevel(),f.id())||!p.serverLevel().hasChunkAt(f.terminal()))return false;
+        var property=s.property(f.id());
+        return property!=null&&property.owner().kind()==CityLifeState.OwnerKind.PUBLIC
+                &&property.mayEnter(p.getUUID(),CityLifeService.cycle(p.server))&&CityLifeService.nearService(p,f.id());
+    }
+    private static boolean medicAvailable(CityLifeState s,CityLifeState.Civilian c,String facility){
+        if(c==null||c.health()<16||c.trip()!=null||!c.destination().isEmpty()||c.routine()!=CityLifeState.Routine.WORKING
+                ||(c.job()!=CityLifeState.Job.DOCTOR&&c.job()!=CityLifeState.Job.NURSE)
+                ||!facility.equals(c.workplace())||!facility.equals(c.location()))return false;
+        var business=s.business(facility);
+        return business!=null&&business.employees().contains(c.id())
+                &&s.incidents().stream().noneMatch(i->i.status()!=CityLifeState.IncidentStatus.CLOSED
+                &&(i.affected().contains(c.id())||i.workers().contains(c.id())));
+    }
+    private static Villager body(ServerPlayer patient,CityLifeState state,Quote q){
+        var c=state.civilian(q.medic());
+        if(!medicAvailable(state,c,q.facility()))return null;
+        var body=CityLifeService.transitBody(patient.serverLevel(),q.medic());
+        return body!=null&&!body.isRemoved()&&!body.isPassenger()&&body.getHealth()>=16
+                &&patient.serverLevel().hasChunkAt(body.blockPosition())
+                &&body.distanceToSqr(patient)<=RANGE*RANGE?body:null;
+    }
+    private static boolean inUse(MinecraftServer server,UUID medic){
+        return requests(server).values().stream().anyMatch(r->r.quote().medic().equals(medic));
+    }
+    /** Select only real nearby, already materialized on-duty clinicians. */
+    public static Quote quote(ServerPlayer patient){
+        CountryServer.requireThread(patient.server);
+        var state=CityLifeService.state(patient.server);
+        if(state==null||!readyPatient(patient,state)||requests(patient.server).containsKey(patient.getUUID())
+                ||requests(patient.server).size()>=MAX_ACTIVE)return null;
+        var plan=InfrastructureServer.planFor(patient.serverLevel()).orElse(null);
+        if(plan==null||!plan.fingerprint().equals(state.infrastructureFingerprint()))return null;
+        // The bounded physical search avoids scanning all doctors or loading any remote medical facility.
+        return patient.serverLevel().getEntitiesOfClass(Villager.class,patient.getBoundingBox().inflate(RANGE),
+                v->v.isAlive()&&!v.isRemoved()&&v.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)
+                        &&v.distanceToSqr(patient)<=RANGE*RANGE)
+                .stream().sorted(Comparator.comparingDouble((Villager v)->v.distanceToSqr(patient)).thenComparing(Villager::getUUID))
+                .limit(32).map(v->{
+                    var person=state.civilian(v.getUUID());
+                    if(person==null||inUse(patient.server,person.id())||!medicAvailable(state,person,person.workplace()))return null;
+                    var facility=plan.facility(person.workplace()).orElse(null);
+                    if(!validFacility(patient,state,facility))return null;
+                    var p=state.property(facility.id());
+                    var q=new Quote(facility.id(),person.id(),p.version(),FARE,facility.address());
+                    return body(patient,state,q)!=null?q:null;
+                }).filter(java.util.Objects::nonNull).findFirst().orElse(null);
+    }
+    public static Pending pending(ServerPlayer patient){
+        CountryServer.requireThread(patient.server);
+        var request=requests(patient.server).get(patient.getUUID());
+        return request==null||request.patient()!=patient?null:new Pending(request.id(),request.quote().facility(),request.start(),request.start()+TIMEOUT);
+    }
+    public static CityLifeState.Outcome request(ServerPlayer patient,Quote expected){
+        CountryServer.requireThread(patient.server);
+        var current=quote(patient);
+        if(current==null||!current.equals(expected))return CityLifeService.fail("No matching available on-duty local medic. No payment taken.");
+        long now=patient.server.overworld().getGameTime();
+        if(now<0||now>Long.MAX_VALUE-TIMEOUT)return CityLifeService.fail("Local medical clock unavailable.");
+        UUID id=UUID.randomUUID();
+        requests(patient.server).put(patient.getUUID(),new Request(id,patient,current,now,patient.blockPosition()));
+        return CityLifeService.ok("Local medic requested. Remain near the clinic; 40 gold is charged only when actual treatment is performed.",id.toString());
+    }
+    public static CityLifeState.Outcome cancel(ServerPlayer patient,UUID expected){
+        CountryServer.requireThread(patient.server);
+        var current=requests(patient.server).get(patient.getUUID());
+        if(current==null||current.patient()!=patient||!current.id().equals(expected))return CityLifeService.fail("Medical request is no longer active.");
+        release(patient.server,current);
+        return CityLifeService.ok("Local medical request cancelled. No treatment or payment.",current.id().toString());
+    }
+    private static void release(MinecraftServer server,Request r){
+        var active=ACTIVE.get(server);
+        if(active==null||!active.remove(r.patient().getUUID(),r))return;
+        var medic=CityLifeService.transitBody(server.overworld(),r.quote().medic());
+        if(medic!=null&&!medic.isPassenger())medic.getNavigation().stop();
+    }
+    private static void finish(Request r,String message){
+        release(r.patient().server,r);
+        if(!r.patient().isRemoved())r.patient().sendSystemMessage(Component.literal("Medical SOS · "+message));
+    }
+    /** A real incident always wins; ordinary routine scheduling pauses only this on-duty worker. */
+    static boolean reserved(MinecraftServer server,CityLifeState state,CityLifeState.Civilian worker){
+        var active=ACTIVE.get(server);
+        if(active==null||active.isEmpty()||worker.trip()!=null)return false;
+        for(var r:active.values()){
+            if(!r.quote().medic().equals(worker.id()))continue;
+            if(!medicAvailable(state,worker,r.quote().facility()))return false;
+            var b=CityLifeService.transitBody(server.overworld(),worker.id());
+            if(b==null||!b.isAlive()||b.isPassenger())return false;
+            worker.position=new CityLifeState.Position(b.getBlockX(),b.getBlockY(),b.getBlockZ());
+            worker.health=Math.clamp((int)Math.ceil(b.getHealth()),1,20);
+            return true;
+        }
+        return false;
+    }
+    public static void tick(ServerPlayer patient){
+        if(patient.tickCount%10!=0)return;
+        var active=ACTIVE.get(patient.server);if(active==null)return;
+        var r=active.get(patient.getUUID());if(r==null||r.patient()!=patient)return;
+        var state=CityLifeService.state(patient.server);
+        long now=patient.server.overworld().getGameTime();
+        if(state==null||!readyPatient(patient,state)||now<r.start()||now-r.start()>=TIMEOUT
+                ||patient.blockPosition().distSqr(r.anchor())>RANGE*RANGE){
+            finish(r,"Request ended before treatment; no fee charged.");return;
+        }
+        var f=InfrastructureServer.facility(patient.serverLevel(),r.quote().facility()).orElse(null);
+        var p=state.property(r.quote().facility());
+        var medic=body(patient,state,r.quote());
+        if(p==null||p.version()!=r.quote().propertyVersion()||!validFacility(patient,state,f)||medic==null){
+            finish(r,"The assigned medic or treatment site is unavailable. No fee charged.");return;
+        }
+        if(medic.distanceToSqr(patient)<=9&&medic.hasLineOfSight(patient)){
+            // Use the same native hospital treatment, daily limit and public account settlement.
+            var result=CityLifeService.medicalCare(patient,r.quote().facility());
+            finish(r,result.message());return;
+        }
+        if(!RoadFurnitureServer.mayCross(patient.serverLevel(),medic.position(),patient.position())){
+            medic.getNavigation().stop();return;
+        }
+        medic.setNoAi(false);medic.getNavigation().moveTo(patient,0.8);
+    }
+    static void logout(ServerPlayer patient){
+        var map=ACTIVE.get(patient.server);if(map==null)return;
+        var r=map.get(patient.getUUID());if(r!=null&&r.patient()==patient)release(patient.server,r);
+    }
+    static void stopped(MinecraftServer server){ACTIVE.remove(server);}
+}

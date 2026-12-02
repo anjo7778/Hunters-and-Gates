@@ -44,4 +44,16 @@ final class PhoneSafetyTest{
         assertFalse(lease.permits(actor,token,11,0,PhoneSafety.Action.RECOVER,new PhoneSafety.Evidence("car|garage","owner:generation:changed:40",row)));
         assertFalse(lease.permits(UUID.randomUUID(),token,11,0,PhoneSafety.Action.RECOVER,quote));
     }
+
+    @Test void medicalActionsRequireTheExactNativeMedicalEvidence(){
+        var actor=UUID.randomUUID();var token=UUID.randomUUID();
+        var row=new PhoneSafety.Row(PhoneSafety.Kind.MEDICAL,"Local SOS","40 gold on treatment",PhoneSafety.Action.REQUEST_MEDIC);
+        var proof=new PhoneSafety.Evidence("clinic","medic:propertyVersion:40",row);
+        var lease=new PhoneSafety.Lease(actor,token,100,List.of(proof));
+        assertTrue(lease.permits(actor,token,101,0,PhoneSafety.Action.REQUEST_MEDIC,proof));
+        assertFalse(lease.permits(actor,token,101,0,PhoneSafety.Action.CANCEL_MEDIC,proof));
+        assertFalse(lease.permits(actor,token,101,0,PhoneSafety.Action.REQUEST_MEDIC,
+                new PhoneSafety.Evidence("clinic","otherMedic:propertyVersion:40",row)));
+        assertThrows(IllegalArgumentException.class,()->new PhoneSafety.Row(PhoneSafety.Kind.INCIDENT,"Fire","Response",PhoneSafety.Action.REQUEST_MEDIC));
+    }
 }

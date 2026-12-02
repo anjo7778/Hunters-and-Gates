@@ -135,9 +135,9 @@ public final class PhoneScreen extends Screen {
                 ||tab!=Tab.SAFETY||count()==0)return;
         var action=safety.rows().get(page).action();
         if(action==PhoneSafety.Action.NONE)return;
-        if(action==PhoneSafety.Action.RECOVER){
+        if(action==PhoneSafety.Action.RECOVER||action==PhoneSafety.Action.REQUEST_MEDIC){
             var row=safety.rows().get(page);
-            minecraft.setScreen(new PhoneTransactionScreen(this,"Confirm roadside recovery",List.of(),
+            minecraft.setScreen(new PhoneTransactionScreen(this,action==PhoneSafety.Action.RECOVER?"Confirm roadside recovery":"Confirm local medical request",List.of(),
                     v->row.detail(),v->sendSafety(action)));
         }else sendSafety(action);
     }
@@ -276,7 +276,7 @@ public final class PhoneScreen extends Screen {
         safetyAction.visible=tab==Tab.SAFETY;
         var safetyOffer=safetyAction.visible&&count()>0?safety.rows().get(page).action():PhoneSafety.Action.NONE;
         safetyAction.setMessage(Component.literal(switch(safetyOffer){
-            case REPORT_FIRE->"Report fire";case LOCK->"Lock vehicle";case UNLOCK->"Unlock vehicle";case RECOVER->"Review recovery";case OPEN_TERMINAL->"Open terminal";case NONE->"No action";
+            case REPORT_FIRE->"Report fire";case LOCK->"Lock vehicle";case UNLOCK->"Unlock vehicle";case RECOVER->"Review recovery";case OPEN_TERMINAL->"Open terminal";case REQUEST_MEDIC->"Request medic";case CANCEL_MEDIC->"Cancel SOS";case NONE->"No action";
         }));
         safetyAction.active=safetyAction.visible&&safetyOffer!=PhoneSafety.Action.NONE&&safety.token()!=null
                 &&!safetyPending&&!travelPending&&!credentialPending&&!estatePending&&!marketPending&&!collecting;

@@ -6,6 +6,7 @@ import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.citylife.CityDisasterService;
 import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.citylife.CityLifeService;
+import com.huntersandgates.citylife.CityMedicalResponse;
 import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.society.SocietyServices;
@@ -76,6 +77,8 @@ final class PhoneSafetyService {
         var services=state(player);
         if(services==null)return PhoneSafety.unavailable("Modern emergency and vehicle records unavailable.");
         var evidence=new ArrayList<PhoneSafety.Evidence>();
+        var medical=medicalEvidence(player,authorize);
+        if(medical!=null)evidence.add(medical);
         var fire=fireEvidence(player,services);
         if(fire!=null)evidence.add(fire);
         var level=player.server.overworld();
@@ -219,6 +222,17 @@ final class PhoneSafetyService {
         return evidence(v.id().toString(),identity,PhoneSafety.Kind.VEHICLE,v.model(),
                 (own?"Owner":"Current renter")+" · "+v.status()+" · "+(v.locked()?"Locked":"Unlocked")+" · "+location,action);
     }
+    private static PhoneSafety.Evidence medicalEvidence(ServerPlayer player,boolean allowNew){
+        var pending=CityMedicalResponse.pending(player);
+        if(pending!=null)return evidence(pending.id().toString(),"medical:"+pending.started(),PhoneSafety.Kind.MEDICAL,
+                "Local medical assistance","An on-duty medic is assigned. Stay near the clinic; treatment is not guaranteed. No charge before care.",
+                PhoneSafety.Action.CANCEL_MEDIC);
+        if(!allowNew)return null;
+        var quote=CityMedicalResponse.quote(player);
+        return quote==null?null:evidence(quote.facility(),quote.medic()+":"+quote.propertyVersion()+":"+quote.fare(),
+                PhoneSafety.Kind.MEDICAL,"Request local medic","At "+quote.address()+" · "+quote.fare()+" gold only on treatment. Stay near clinic; medic must reach you.",
+                PhoneSafety.Action.REQUEST_MEDIC);
+    }
     private static boolean nearTerminal(ServerPlayer player,SocietyServicesState services,String id){
         if(!player.level().dimension().equals(Level.OVERWORLD))return false;
         var level=player.serverLevel();
@@ -267,7 +281,8 @@ final class PhoneSafetyService {
         if(services==null)return new PhoneNetwork.SafetyReply(request.token(),PhoneSafety.unavailable("Native safety records unavailable."));
         PhoneSafety.Evidence current=null;
         if(expected!=null){
-            if(expected.row().kind()==PhoneSafety.Kind.FIRE_REPORT)current=fireEvidence(player,services);
+            if(expected.row().kind()==PhoneSafety.Kind.MEDICAL)current=medicalEvidence(player,true);
+            else if(expected.row().kind()==PhoneSafety.Kind.FIRE_REPORT)current=fireEvidence(player,services);
             else if(expected.row().kind()==PhoneSafety.Kind.VEHICLE){
                 var v=services.transport().vehicle(UUID.fromString(expected.target()));
                 if(v!=null)current=vehicleEvidence(player,v);
@@ -284,6 +299,13 @@ final class PhoneSafetyService {
         String message;
         if(!lease.permits(player.getUUID(),request.token(),player.server.overworld().getGameTime(),request.index(),request.action(),current))
             message="Safety observation or authorization changed. Reopen the phone.";
+        else if(request.action()==PhoneSafety.Action.REQUEST_MEDIC){
+            var quote=CityMedicalResponse.quote(player);
+            if(quote==null||!expected.equals(medicalEvidence(player,true)))message="Medical availability changed; no payment taken.";
+            else message=CityMedicalResponse.request(player,quote).message();
+        }else if(request.action()==PhoneSafety.Action.CANCEL_MEDIC){
+            message=CityMedicalResponse.cancel(player,UUID.fromString(expected.target())).message();
+        }
         else if(request.action()==PhoneSafety.Action.OPEN_TERMINAL){
             // Native network rechecks its own facility and range; no crafted terminal requests.
             CityTerminalNetwork.open(player,expected.target());

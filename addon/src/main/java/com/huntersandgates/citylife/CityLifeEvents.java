@@ -125,10 +125,10 @@ public final class CityLifeEvents {
         }
     }
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event){
-        if(available()&&event.getEntity() instanceof ServerPlayer player){CityPropertyAccess.forget(player);if(TrainingService.active(player))TrainingService.stop(player,false,"Participant disconnected");}
+        if(available()&&event.getEntity() instanceof ServerPlayer player){CityPropertyAccess.forget(player);CityMedicalResponse.logout(player);if(TrainingService.active(player))TrainingService.stop(player,false,"Participant disconnected");}
     }
     @SubscribeEvent public static void playerTick(PlayerTickEvent.Post event){
-        if(available()&&event.getEntity() instanceof ServerPlayer player)CityPropertyAccess.enforce(player);
+        if(available()&&event.getEntity() instanceof ServerPlayer player){CityPropertyAccess.enforce(player);CityMedicalResponse.tick(player);}
     }
     @SubscribeEvent public static void stopping(ServerStoppingEvent event){if(available())CityLifeService.stopped(event.getServer());}
 }

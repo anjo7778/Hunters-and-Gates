@@ -78,7 +78,8 @@ public final class CommerceService {
         // Exact first-party reviewed stacks may be auctioned even if the
         // native market does not yet list them. No other foreign whitelist
         // or direct native buyback behavior is changed.
-        if(reviewed!=null?marketValue(held,data)<=0:!HunterMarketManager.isPersonalMarketSellable(held))
+        long suggested=reviewed==null?0:marketValue(held,data);
+        if(reviewed!=null?suggested<=0:!HunterMarketManager.isPersonalMarketSellable(held))
             return fail("This item has no valid ordinary market appraisal.");
         ItemStack stack = held.copy();
         CompoundTag encoded = encode(stack, player.server);
@@ -89,7 +90,7 @@ public final class CommerceService {
         startAuction(lot, reserve, days, cycle);
         state.lots.put(lot.id, lot); held.shrink(stack.getCount()); state.changed(); data.setDirty();
         return ok("Auction opened. The exact held item is in escrow; your native gold wallet is unchanged."
-            +(reviewed!=null?" Suggested appraisal: "+marketValue(stack,data)+" gold (not a guaranteed sale).":""), lot.id);
+            +(reviewed!=null?" Suggested appraisal: "+suggested+" gold (not a guaranteed sale).":""), lot.id);
     }
 
     /** Player bids are prepaid. Being outbid produces a refundable payment, even when offline. */

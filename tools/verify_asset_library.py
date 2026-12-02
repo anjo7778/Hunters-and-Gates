@@ -17,10 +17,12 @@ MODERN_PATHS = {PREFIX + "assets/huntersgates/automobile_models/frame/" + name +
                 for name in ("city_car", "city_taxi", "city_bus", "ambulance", "delivery_van", "freight_truck")}
 MODERN_PATHS.add(PREFIX + "assets/huntersgates/textures/entity/automobile/city_palette.png")
 PHONE_SOURCE = "Hunters & Gates original smartphone resources"
-PHONE_PATHS = {PREFIX + "assets/huntersgates/lang/en_us.json",
-               PREFIX + "assets/huntersgates/models/item/smartphone.json"}
-PROJECT_ORIGINALS = {ORIGINAL_SOURCE: ORIGINAL_PATHS, MODERN_SOURCE: MODERN_PATHS, PHONE_SOURCE: PHONE_PATHS}
-NOTICES = {PHONE_SOURCE: "Smartphone-Original.txt", ORIGINAL_SOURCE: "Civic-Original.txt", MODERN_SOURCE: "Modern-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
+PHONE_PATHS = {PREFIX + "assets/huntersgates/models/item/smartphone.json"}
+LOCALIZATION_SOURCE = "Hunters & Gates original appearance and smartphone localization"
+LOCALIZATION_PATH = PREFIX + "assets/huntersgates/lang/en_us.json"
+PROJECT_ORIGINALS = {ORIGINAL_SOURCE: ORIGINAL_PATHS, MODERN_SOURCE: MODERN_PATHS, PHONE_SOURCE: PHONE_PATHS,
+                     LOCALIZATION_SOURCE: {LOCALIZATION_PATH}}
+NOTICES = {LOCALIZATION_SOURCE: ("Appearance-Original.txt", "Smartphone-Original.txt"), PHONE_SOURCE: "Smartphone-Original.txt", ORIGINAL_SOURCE: "Civic-Original.txt", MODERN_SOURCE: "Modern-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt"}
 
 
 def verify(root=ROOT, jar=None):
@@ -40,6 +42,7 @@ def verify(root=ROOT, jar=None):
         tracked.add(path.lower())
         original = item.get("source") in PROJECT_ORIGINALS
         if (item.get("license_verified") is not True or item.get("source") not in NOTICES
+                or (path == LOCALIZATION_PATH and item.get("source") != LOCALIZATION_SOURCE)
                 or (original and (path not in PROJECT_ORIGINALS[item["source"]] or item.get("license") != "PROJECT-ORIGINAL"))
                 or (not original and item.get("license") not in {"MIT", "CC0-1.0"})):
             raise ValueError("Unverified redistribution permission")
@@ -60,12 +63,13 @@ def verify(root=ROOT, jar=None):
             raise ValueError("Asset integrity mismatch: " + path)
         if path.startswith(PREFIX):
             packaged[path.removeprefix(PREFIX)] = data
-        notice = NOTICES[item["source"]]
-        source_notice = root / "asset-library/licenses" / notice
-        packed_notice = root / PREFIX / "META-INF/licenses" / notice
-        if not source_notice.is_file() or source_notice.read_bytes() != packed_notice.read_bytes():
-            raise ValueError("License notice must be retained verbatim in the addon")
-        packaged["META-INF/licenses/" + notice] = packed_notice.read_bytes()
+        notices = NOTICES[item["source"]]
+        for notice in (notices if isinstance(notices, tuple) else (notices,)):
+            source_notice = root / "asset-library/licenses" / notice
+            packed_notice = root / PREFIX / "META-INF/licenses" / notice
+            if not source_notice.is_file() or not packed_notice.is_file() or source_notice.read_bytes() != packed_notice.read_bytes():
+                raise ValueError("License notice must be retained verbatim in the addon")
+            packaged["META-INF/licenses/" + notice] = packed_notice.read_bytes()
     for folder in (root / PREFIX / "assets/huntersgates", root / "asset-library/sources"):
         for file in folder.rglob("*"):
             if file.is_file() and file.name != "sounds.json" and file.relative_to(root).as_posix().lower() not in tracked:

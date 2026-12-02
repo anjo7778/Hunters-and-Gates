@@ -732,17 +732,19 @@
       "purpose": "Original road vehicle appearance; Automobility retains native physics, components, collision and passenger handling."
     },
     {
-      "id": "huntersgates/phone/en_us.json",
-      "source": "Hunters & Gates original smartphone resources",
-      "source_path": "First-party smartphone foundation, PR #56; exact source tracked in this repository.",
+      "id": "huntersgates/lang/en_us.json",
+      "source": "Hunters & Gates original appearance and smartphone localization",
+      "source_path": "Combined original English appearance key/category labels from Phase 2 and smartphone item label from PR #56; exact parent resources are retained in the repository.",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
       "license_verified": true,
-      "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
+      "attribution": "Project-original localization text from both development lanes; no donor material. Preserve both Appearance-Original.txt and Smartphone-Original.txt verbatim.",
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "486a2515681053af62e8831afd2da24ba48ef97f6803de94d451de7851465001",
-      "modifications": [],
-      "purpose": "English name for the first-party smartphone item."
+      "sha256": "33f4256fa0eef002a42a5e0e3582670b75fa043f755570b1f401b47e59eb569b",
+      "modifications": [
+        "Combined the three original localization keys without altering their values."
+      ],
+      "purpose": "Configurable native appearance control/category and first-party smartphone item label."
     },
     {
       "id": "huntersgates/phone/smartphone.json",

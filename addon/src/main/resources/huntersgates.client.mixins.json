@@ -5,7 +5,12 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "CreateWorldScreenMixin",
-    "NativeHubThemeMixin"
+    "NativeHubThemeMixin",
+    "LocalAvatarSkinMixin",
+    "EpicBodyContourMixin",
+    "EpicAppearanceModelMixin",
+    "CameraPositionInvoker",
+    "CameraClearanceMixin"
   ],
   "injectors": {
     "defaultRequire": 1

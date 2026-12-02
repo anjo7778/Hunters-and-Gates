@@ -1,0 +1,52 @@
+{
+  "commit": "157e0c2c566b0ee88dc69f3dda47adcf1ecad189",
+  "schema": 1,
+  "fixture": "native_phase3_population",
+  "loaded_hunters": 48,
+  "hostile_limit": 24,
+  "offscreen_profiles": 1024,
+  "native_registered_rank": "B",
+  "native_mastery_level": 61,
+  "warmup_ticks": 120,
+  "active_ticks": 1200,
+  "sampled_active_ticks": 1200,
+  "warmup_ms": {
+    "max": 42.63378,
+    "p50": 3.368763,
+    "p95": 9.069556
+  },
+  "active_ms": {
+    "max": 67.817939,
+    "p50": 6.861912,
+    "p95": 18.270757
+  },
+  "native_daily_cycle_ms": 112.020732,
+  "native_daily_cycle_budgeted": false,
+  "max_offscreen_enrollments_per_tick": 32,
+  "country_profile_budget_per_tick": 16,
+  "max_country_registrations_per_tick": 16,
+  "offscreen_country_citizens": 1024,
+  "loaded_country_citizens": 48,
+  "loaded_uuid_and_country_location_proofs": 48,
+  "loaded_fixture_country": 15,
+  "duplicate_country_identities": 0,
+  "loaded_min": 48,
+  "loaded_max": 48,
+  "hostile_replacements": 29,
+  "native_guard_credits": 70,
+  "observed_custom_cooldown_advances": {
+    "sans": 47,
+    "lightning": 36,
+    "spirit_arsenal": 32,
+    "kinetic": 24
+  },
+  "peak_constructs": 47,
+  "peak_effects": 31,
+  "peak_runtime": 25,
+  "arena_preloaded_chunks": 25,
+  "additional_forced_chunks": 0,
+  "duplicate_presence_identities": 0,
+  "unearned_offscreen_outcomes": 0,
+  "npc_resource_refills": 0,
+  "fabricated_guard_charge": false
+}

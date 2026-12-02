@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "com.huntersandgates.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["PlayerPhaseMixin", "CityFireObservationMixin", "TournamentManaMixin", "TournamentNativeStatsMixin", "TournamentTargetMixin", "TournamentSkillDispatchMixin", "TournamentSkillRegistryMixin"],
+  "mixins": ["PlayerPhaseMixin", "CityFireObservationMixin", "TournamentManaMixin", "TournamentNativeStatsMixin", "TournamentTargetMixin", "TournamentSkillDispatchMixin", "TournamentSkillRegistryMixin", "NativeActionCastMixin"],
   "injectors": {"defaultRequire": 1}
 }

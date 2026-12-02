@@ -34,6 +34,8 @@ jobs:
         run: timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true runClientSmoke
       - name: Require current successful client evidence
         run: python tools/verify_client_smoke.py
+      - name: Require current weighted body geometry and appearance evidence
+        run: python tools/verify_phase2_appearance.py
       - name: Require current Phase 3.17 history gameplay and archive evidence
         run: python tools/verify_history_client.py
       - name: Collect bounded scrubbed client diagnostics

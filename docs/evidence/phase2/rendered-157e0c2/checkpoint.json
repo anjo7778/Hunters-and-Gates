@@ -1,0 +1,468 @@
+{
+  "schema": 1,
+  "kind": "source-bound-rendered-structural-pass-with-rejected-controls",
+  "source_commit": "157e0c2c566b0ee88dc69f3dda47adcf1ecad189",
+  "source_tree": "d463dea528490c71141900ca2d1d5970485f6f6e",
+  "run_id": 46948313681,
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46948313681",
+  "job_id": 143702541932,
+  "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46948313681/job/143702541932",
+  "job_conclusion": "success",
+  "artifact_id": 15643198402,
+  "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46948313681/artifacts/15643198402",
+  "artifact_name": "huntersgates-rendered-client-157e0c2c566b0ee88dc69f3dda47adcf1ecad189",
+  "archive_bytes": 60042398,
+  "archive_sha256": "337477c0fc76134e0749b61e6de6dde36122fe2471aef5522c4f9341f2fefd0c",
+  "archive_size_and_digest_verified": true,
+  "archive_members": 355,
+  "archive_expanded_bytes": 66055776,
+  "report_file": "result.json",
+  "report_schema": 1,
+  "report_recorded_at": "2026-12-02T19:26:26.373209450Z",
+  "report_sha256": "7d600760a66ed6592ef4e8d5200e0f5d07fceb24f5efa1d60d5fd3e65bf41d37",
+  "report_status": "passed",
+  "automated_verification": {
+    "general_client_verifier": "passed",
+    "phase2_verifier": "passed",
+    "expected_source": "157e0c2c566b0ee88dc69f3dda47adcf1ecad189",
+    "verifier_source_commit": "157e0c2c566b0ee88dc69f3dda47adcf1ecad189",
+    "verifier_sha256": {
+      "verify_client_smoke.py": "2e98f64fb239d20e6f49bf51729983d971307e59cf21233f9e52b504bdc8fc22",
+      "verify_phase2_appearance.py": "48f945dba7f147436b3308e0777cf50b2732597607fd2ca07fbc51678e9ab4b6",
+      "verify_phase2_controls.py": "96108f85ea429d416c69a12a2eaf4dce11067e678c2b8e1f5e729beb3f46aee7",
+      "verify_phase2_render_budget.py": "0ca7a33316bdebc5699073624cdf97350acef4ac2f5b80f9f6160c0d24b0d55e"
+    },
+    "checks": 2729,
+    "world_frames": 7588,
+    "general_framebuffer_captures": 309,
+    "phase2_framebuffer_captures": 38,
+    "total_framebuffer_captures": 347,
+    "synthetic_fixture_pngs": 5,
+    "total_png_files": 352,
+    "scope": "Both exact-source independent verifiers were run against the complete original artifact before this compact subset was retained. A structural pass does not certify readable text, sensible binding recommendations, physical input or subjective feel."
+  },
+  "acceptance": {
+    "phase2_complete": false,
+    "release_accepted": false,
+    "controls_visual_review": "rejected",
+    "controls_recommendation_review": "rejected",
+    "budget_capture_review": "cleared_for_recorded_synthetic_cases",
+    "human_visual_acceptance": false,
+    "physical_input_acceptance": false,
+    "private_profile_tested": false,
+    "corrective_source_native_verification": "pending",
+    "scope": "Assistant inspection of the seven original captures. No user or human playtest, private Kuro rendering, post-fix result, city acceptance, merge, publication or managed-pack activation is established."
+  },
+  "controls": {
+    "registered_bindings": 94,
+    "proposed_changes": 17,
+    "original_snapshot_restored": true,
+    "native_editor_returned": true,
+    "appearance_returned": true,
+    "screenshots": {
+      "wide": {
+        "gui_scale": 1,
+        "visible_rows": 8,
+        "pages": 3,
+        "sha256": "dee16d9cd5709250be2ca8824ccd640d917ed66a7c6f72477f1c72ace27dc346",
+        "fits": true,
+        "gui_width": 960,
+        "page": 0,
+        "file": "phase2_controls_wide.png",
+        "gui_height": 540
+      },
+      "compact": {
+        "gui_scale": 2,
+        "visible_rows": 2,
+        "pages": 9,
+        "sha256": "3a82cd408bc9b8d9c19a69b471dd0826678ed80dae7efad4c1c7b621f1365e3e",
+        "fits": true,
+        "gui_width": 480,
+        "page": 0,
+        "file": "phase2_controls_compact.png",
+        "gui_height": 270
+      },
+      "compact_page2": {
+        "gui_scale": 2,
+        "visible_rows": 2,
+        "pages": 9,
+        "sha256": "9539ef3d82d06e08bce620d007b8d87de9adec9288f8daf9ede3ce0133fef911",
+        "fits": true,
+        "gui_width": 480,
+        "page": 1,
+        "file": "phase2_controls_compact_page2.png",
+        "gui_height": 270
+      }
+    },
+    "original_relevant_bindings": [
+      {
+        "id": "key.parcool.Enable",
+        "label": "Enable Parcool",
+        "chord": {
+          "key": "key.keyboard.p",
+          "modifier": "CONTROL"
+        },
+        "context": "net.neoforged.neoforge.client.settings.KeyConflictContext$1:UNIVERSAL"
+      },
+      {
+        "id": "key.parcool.FastRun",
+        "label": "Fast Run",
+        "chord": {
+          "key": "key.keyboard.left.control",
+          "modifier": "NONE"
+        },
+        "context": "net.neoforged.neoforge.client.settings.KeyConflictContext$1:UNIVERSAL"
+      },
+      {
+        "id": "key.socialInteractions",
+        "label": "Social Interactions Screen",
+        "chord": {
+          "key": "key.keyboard.p",
+          "modifier": "NONE"
+        },
+        "context": "net.neoforged.neoforge.client.settings.KeyConflictContext$1:UNIVERSAL"
+      },
+      {
+        "id": "key.sprint",
+        "label": "Sprint",
+        "chord": {
+          "key": "key.keyboard.left.control",
+          "modifier": "NONE"
+        },
+        "context": "net.neoforged.neoforge.client.settings.KeyConflictContext$3:IN_GAME"
+      }
+    ],
+    "rejected_proposal": {
+      "ids": [
+        "key.parcool.FastRun"
+      ],
+      "label": "Fast Run",
+      "before": {
+        "key": "key.keyboard.left.control",
+        "modifier": "NONE"
+      },
+      "after": {
+        "key": "key.keyboard.end",
+        "modifier": "NONE"
+      },
+      "reason": "Shares input with Enable Parcool"
+    },
+    "review_findings": [
+      "The title, explanatory text and proposal descriptions are blurred; native widget labels remain crisp at both captured GUI scales. The double-blur/render-order defect is rejected despite the older fits/hash assertions passing.",
+      "The actual proposal moves Fast Run from left Control to End because of Enable Parcool on Ctrl+P, breaking the deliberate Sprint/FastRun carrier relationship. Preserve the shared running pair and review the Enable Parcool primary-key overlap with Social Interactions; unrelated native modifier conflicts must remain detected."
+    ],
+    "next_gate": "Apply the rendering-order/flush and narrowly scoped modifier-carrier fixes, then require new source-matched native receipts and readable wide/compact/paginated captures. These old controls captures must never be accepted as fixed evidence."
+  },
+  "render_budget": {
+    "fixture": "original 1024 PNG with four-texel alternating alpha cells; native ALEX mesh",
+    "fallback": {
+      "before": {
+        "draws": 1374,
+        "torsoDraws": 1159,
+        "jacketDraws": 1159,
+        "armDraws": 1291,
+        "armoredDraws": 83,
+        "firstPersonDraws": 164,
+        "lastVertices": 29004,
+        "edgeTriangles": 1538506,
+        "jacketEdgeDraws": 1150,
+        "hatEdgeDraws": 1150,
+        "armEdgeDraws": 2564,
+        "lastEdgeTriangles": 1292,
+        "preparations": 3,
+        "wallFallbacks": 0,
+        "failedPreparations": 0,
+        "layersHiddenDraws": 0,
+        "lastOuterVertices": 16440
+      },
+      "after": {
+        "draws": 1375,
+        "torsoDraws": 1160,
+        "jacketDraws": 1160,
+        "armDraws": 1292,
+        "armoredDraws": 83,
+        "firstPersonDraws": 164,
+        "lastVertices": 25128,
+        "edgeTriangles": 1538506,
+        "jacketEdgeDraws": 1150,
+        "hatEdgeDraws": 1150,
+        "armEdgeDraws": 2564,
+        "lastEdgeTriangles": 0,
+        "preparations": 4,
+        "wallFallbacks": 1,
+        "failedPreparations": 0,
+        "layersHiddenDraws": 0,
+        "lastOuterVertices": 12564
+      },
+      "native_draws_this_frame": 1,
+      "native_torso_draws_this_frame": 1,
+      "observed_frames": 1,
+      "camera": "THIRD_PERSON_FRONT",
+      "resolution": 1024,
+      "model": "slim",
+      "shape": {
+        "enabled": true,
+        "layers": true,
+        "connectedLayers": true,
+        "chestProjection": 0.85,
+        "chestWidth": 1.0,
+        "chestHeight": 7.85,
+        "waistContour": 0.06,
+        "hipWidth": 1.075,
+        "shoulderWidth": 1.025,
+        "limbTaper": 0.12,
+        "layerGap": 0.08,
+        "clothShell": 0.14
+      },
+      "native_override": true,
+      "exploration_mode": false,
+      "file": "phase2_render_budget_fallback.png",
+      "sha256": "930a6bdddc554e05e255785956831339d3deaa48974d2190baa23109dac12482"
+    },
+    "cached": {
+      "before": {
+        "draws": 1374,
+        "torsoDraws": 1159,
+        "jacketDraws": 1159,
+        "armDraws": 1291,
+        "armoredDraws": 83,
+        "firstPersonDraws": 164,
+        "lastVertices": 29004,
+        "edgeTriangles": 1538506,
+        "jacketEdgeDraws": 1150,
+        "hatEdgeDraws": 1150,
+        "armEdgeDraws": 2564,
+        "lastEdgeTriangles": 1292,
+        "preparations": 3,
+        "wallFallbacks": 0,
+        "failedPreparations": 0,
+        "layersHiddenDraws": 0,
+        "lastOuterVertices": 16440
+      },
+      "after": {
+        "draws": 1405,
+        "torsoDraws": 1190,
+        "jacketDraws": 1190,
+        "armDraws": 1322,
+        "armoredDraws": 83,
+        "firstPersonDraws": 164,
+        "lastVertices": 25128,
+        "edgeTriangles": 1538506,
+        "jacketEdgeDraws": 1150,
+        "hatEdgeDraws": 1150,
+        "armEdgeDraws": 2564,
+        "lastEdgeTriangles": 0,
+        "preparations": 4,
+        "wallFallbacks": 1,
+        "failedPreparations": 0,
+        "layersHiddenDraws": 0,
+        "lastOuterVertices": 12564
+      },
+      "native_draws_this_frame": 1,
+      "native_torso_draws_this_frame": 1,
+      "observed_frames": 30,
+      "camera": "THIRD_PERSON_FRONT",
+      "resolution": 1024,
+      "model": "slim",
+      "shape": {
+        "enabled": true,
+        "layers": true,
+        "connectedLayers": true,
+        "chestProjection": 0.85,
+        "chestWidth": 1.0,
+        "chestHeight": 7.85,
+        "waistContour": 0.06,
+        "hipWidth": 1.075,
+        "shoulderWidth": 1.025,
+        "limbTaper": 0.12,
+        "layerGap": 0.08,
+        "clothShell": 0.14
+      },
+      "native_override": true,
+      "exploration_mode": false,
+      "file": "phase2_render_budget_cached.png",
+      "sha256": "3889ba5e0d60544f907fd086912ecd8bdfa3dd5c5f0b68229a6ab480c691a230"
+    },
+    "hidden_layers": {
+      "before": {
+        "draws": 1407,
+        "torsoDraws": 1192,
+        "jacketDraws": 1192,
+        "armDraws": 1324,
+        "armoredDraws": 83,
+        "firstPersonDraws": 164,
+        "lastVertices": 25128,
+        "edgeTriangles": 1538506,
+        "jacketEdgeDraws": 1150,
+        "hatEdgeDraws": 1150,
+        "armEdgeDraws": 2564,
+        "lastEdgeTriangles": 0,
+        "preparations": 4,
+        "wallFallbacks": 1,
+        "failedPreparations": 0,
+        "layersHiddenDraws": 0,
+        "lastOuterVertices": 12564
+      },
+      "after": {
+        "draws": 1412,
+        "torsoDraws": 1192,
+        "jacketDraws": 1192,
+        "armDraws": 1324,
+        "armoredDraws": 83,
+        "firstPersonDraws": 164,
+        "lastVertices": 708,
+        "edgeTriangles": 1538506,
+        "jacketEdgeDraws": 1150,
+        "hatEdgeDraws": 1150,
+        "armEdgeDraws": 2564,
+        "lastEdgeTriangles": 0,
+        "preparations": 5,
+        "wallFallbacks": 1,
+        "failedPreparations": 0,
+        "layersHiddenDraws": 5,
+        "lastOuterVertices": 0
+      },
+      "native_draws_this_frame": 1,
+      "native_torso_draws_this_frame": 0,
+      "observed_frames": 5,
+      "camera": "THIRD_PERSON_FRONT",
+      "resolution": 1024,
+      "model": "slim",
+      "shape": {
+        "enabled": false,
+        "layers": false,
+        "connectedLayers": true,
+        "chestProjection": 0.85,
+        "chestWidth": 1.0,
+        "chestHeight": 7.85,
+        "waistContour": 0.06,
+        "hipWidth": 1.075,
+        "shoulderWidth": 1.025,
+        "limbTaper": 0.12,
+        "layerGap": 0.08,
+        "clothShell": 0.14
+      },
+      "native_override": true,
+      "exploration_mode": true,
+      "file": "phase2_render_budget_hidden_layers.png",
+      "sha256": "4c972a48416bfdc378e97dbb85ef08283c856e9428dcf0eee147e63c6c48915a"
+    },
+    "recovered": {
+      "before": {
+        "draws": 1414,
+        "torsoDraws": 1192,
+        "jacketDraws": 1192,
+        "armDraws": 1324,
+        "armoredDraws": 83,
+        "firstPersonDraws": 164,
+        "lastVertices": 708,
+        "edgeTriangles": 1538506,
+        "jacketEdgeDraws": 1150,
+        "hatEdgeDraws": 1150,
+        "armEdgeDraws": 2564,
+        "lastEdgeTriangles": 0,
+        "preparations": 5,
+        "wallFallbacks": 1,
+        "failedPreparations": 0,
+        "layersHiddenDraws": 7,
+        "lastOuterVertices": 0
+      },
+      "after": {
+        "draws": 1419,
+        "torsoDraws": 1197,
+        "jacketDraws": 1197,
+        "armDraws": 1329,
+        "armoredDraws": 83,
+        "firstPersonDraws": 164,
+        "lastVertices": 29004,
+        "edgeTriangles": 1544966,
+        "jacketEdgeDraws": 1155,
+        "hatEdgeDraws": 1155,
+        "armEdgeDraws": 2574,
+        "lastEdgeTriangles": 1292,
+        "preparations": 6,
+        "wallFallbacks": 1,
+        "failedPreparations": 0,
+        "layersHiddenDraws": 7,
+        "lastOuterVertices": 16440
+      },
+      "native_draws_this_frame": 1,
+      "native_torso_draws_this_frame": 1,
+      "observed_frames": 5,
+      "camera": "THIRD_PERSON_BACK",
+      "resolution": 1024,
+      "model": "slim",
+      "shape": {
+        "enabled": true,
+        "layers": true,
+        "connectedLayers": true,
+        "chestProjection": 0.85,
+        "chestWidth": 1.0,
+        "chestHeight": 7.85,
+        "waistContour": 0.06,
+        "hipWidth": 1.075,
+        "shoulderWidth": 1.025,
+        "limbTaper": 0.12,
+        "layerGap": 0.08,
+        "clothShell": 0.14
+      },
+      "native_override": true,
+      "exploration_mode": false,
+      "file": "phase2_render_budget_recovered.png",
+      "sha256": "64a2e2191a7dcdbf48c64218008f7744c705bab6f15225195512af57d0c45700"
+    },
+    "review_scope": "Four original synthetic captures cleared for bounded dense-mask fallback, continued cached body/clothing rendering, disabled outer layers and restoration of the ordinary selected synthetic project. The native receipt proves 30 cached frames, 5 hidden-layer frames and 5 recovered frames; no private artwork or subjective feel acceptance."
+  },
+  "screenshots": {
+    "phase2_controls_wide.png": {
+      "sha256": "dee16d9cd5709250be2ca8824ccd640d917ed66a7c6f72477f1c72ace27dc346",
+      "bytes": 214514,
+      "width": 960,
+      "height": 540
+    },
+    "phase2_controls_compact.png": {
+      "sha256": "3a82cd408bc9b8d9c19a69b471dd0826678ed80dae7efad4c1c7b621f1365e3e",
+      "bytes": 225879,
+      "width": 960,
+      "height": 540
+    },
+    "phase2_controls_compact_page2.png": {
+      "sha256": "9539ef3d82d06e08bce620d007b8d87de9adec9288f8daf9ede3ce0133fef911",
+      "bytes": 221237,
+      "width": 960,
+      "height": 540
+    },
+    "phase2_render_budget_fallback.png": {
+      "sha256": "930a6bdddc554e05e255785956831339d3deaa48974d2190baa23109dac12482",
+      "bytes": 109041,
+      "width": 960,
+      "height": 540
+    },
+    "phase2_render_budget_cached.png": {
+      "sha256": "3889ba5e0d60544f907fd086912ecd8bdfa3dd5c5f0b68229a6ab480c691a230",
+      "bytes": 108929,
+      "width": 960,
+      "height": 540
+    },
+    "phase2_render_budget_hidden_layers.png": {
+      "sha256": "4c972a48416bfdc378e97dbb85ef08283c856e9428dcf0eee147e63c6c48915a",
+      "bytes": 103240,
+      "width": 960,
+      "height": 540
+    },
+    "phase2_render_budget_recovered.png": {
+      "sha256": "64a2e2191a7dcdbf48c64218008f7744c705bab6f15225195512af57d0c45700",
+      "bytes": 94972,
+      "width": 960,
+      "height": 540
+    }
+  },
+  "retention": {
+    "retained_original_framebuffers": 7,
+    "image_processing": "none; byte-identical copies verified against original report hashes",
+    "full_archive_retained_in_git": false,
+    "full_report_retained_in_git": false,
+    "raw_logs_retained_in_git": false,
+    "reverification": "This seven-image subset cannot rerun the complete client verifiers. Retrieve original artifact 15643198402 while available, verify its recorded archive digest, and use tools from exact source 157e0c2c566b0ee88dc69f3dda47adcf1ecad189 with that exact expected source. Later verifiers must not be retroactively applied or attributed to this run."
+  }
+}

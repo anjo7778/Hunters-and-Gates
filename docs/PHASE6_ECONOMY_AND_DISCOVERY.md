@@ -58,4 +58,4 @@ The new Aegis provenance and restoration contract is described in [PHASE6_UNIQUE
 
 ## Ranked crystal continuation
 
-[PHASE6_RANKED_CRYSTALS.md](PHASE6_RANKED_CRYSTALS.md) specifies the six new upper-grade mana catalyst IDs, paid native SS–X refinement, and discovery-only Omega/God constraints. Ordinary native E–S crystal values and rewards stay unchanged. The exceptional sources and downstream advanced recipes are not implemented yet. The appraisal catalogue expands to 107 reviewed types.
+[PHASE6_RANKED_CRYSTALS.md](PHASE6_RANKED_CRYSTALS.md) specifies the six new upper-grade mana catalyst IDs, paid native SS–X refinement, and discovery-only Omega/God constraints. Ordinary native E–S crystal values and rewards stay unchanged. The current candidate also integrates the four matching SS–X weapon routes and a saved one-roll-per-God-instance rare discovery source for Omega/God crystals. Natural discovery, actual station gameplay and NPC acquisition are still unverified. The appraisal catalogue covers 107 reviewed types.

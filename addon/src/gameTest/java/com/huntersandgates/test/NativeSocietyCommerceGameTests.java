@@ -364,6 +364,82 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void signatureDesignRequiresDistinctCompletedMasterworks(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){
+            customer.state().golds=100_000;
+            var smith=f.hunter("Signature smith",50);
+            LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH);
+            smith.professionalReputation=85;
+            var life=SocietyServices.state(f.server).life();
+            for(int day=0;day<60;day++)
+                helper.assertTrue(life.recordProfessionalWork(smith.hunterId,f.cycle+day),"Seed distinct fixture work-day evidence");
+            var recipe=ResourceLocation.withDefaultNamespace("iron_sword");
+            var inv=customer.player.getInventory();
+            inv.setItem(0,new ItemStack(Items.IRON_INGOT,8));
+            inv.setItem(1,new ItemStack(Items.STICK,2));
+            helper.assertTrue(!CommerceService.quoteSignature(customer.player,f.data,f.state,smith.hunterId,recipe).available(),
+                    "A qualified master cannot sell an undiscovered design");
+            var first=CommerceService.commissionMasterwork(customer.player,f.data,f.state,smith.hunterId,recipe);
+            var sameDay=CommerceService.commissionMasterwork(customer.player,f.data,f.state,smith.hunterId,recipe);
+            helper.assertTrue(first.ok()&&sameDay.ok(),"Two distinct paid orders reserve real ingredients");
+            var saved=f.state.toTag();
+            helper.assertTrue(saved.equals(CommerceState.fromTag(saved).toTag()),
+                    "Pending studies round-trip with their exact recipe and item identities");
+            long day=f.cycle+60;
+            var a=f.state.order(first.id());var b=f.state.order(sameDay.id());
+            for(int work=0;work<a.requiredWork;work++){
+                for(int pass=0;pass<2;pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                day++;
+            }
+            helper.assertTrue(a.status==CommerceState.OrderStatus.READY&&b.status==CommerceState.OrderStatus.READY
+                            &&a.lastWorkCycle==b.lastWorkCycle&&f.state.learnedDesigns(smith.hunterId).isEmpty(),
+                    "Parallel completed orders on one day cannot unlock a signature");
+            var key=new com.huntersandgates.society.commerce.MasterworkDesigns.Key(smith.hunterId,recipe.toString(),"minecraft:iron_sword");
+            var ledger=com.huntersandgates.society.commerce.MasterworkDesigns.load(f.state.toTag().getByteArray("masterwork_designs"));
+            helper.assertTrue(ledger.evidence(key).completions()==1,"Only one completion on the same day is counted");
+            for(int expected=2;expected<=3;expected++){
+                inv.setItem(0,new ItemStack(Items.IRON_INGOT,4));inv.setItem(1,new ItemStack(Items.STICK));
+                var paid=CommerceService.commissionMasterwork(customer.player,f.data,f.state,smith.hunterId,recipe);
+                helper.assertTrue(paid.ok(),"Further research consumes full ordinary masterwork escrow");
+                var order=f.state.order(paid.id());
+                for(int work=0;work<order.requiredWork;work++){
+                    for(int pass=0;pass<f.state.orders().size();pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                    day++;
+                }
+                helper.assertTrue(order.status==CommerceState.OrderStatus.READY,"Actual paid labor finished");
+                var checkpoint=f.state.toTag();
+                var book=com.huntersandgates.society.commerce.MasterworkDesigns.load(checkpoint.getByteArray("masterwork_designs"));
+                helper.assertTrue(book.evidence(key).completions()==expected&&book.unlocked(key)==(expected==3)
+                                &&checkpoint.equals(CommerceState.fromTag(checkpoint).toTag()),
+                        "Distinct completion receipts and unlock state survive save/reload");
+            }
+            inv.setItem(0,new ItemStack(Items.IRON_INGOT,6));inv.setItem(1,new ItemStack(Items.STICK));
+            var quote=CommerceService.quoteSignature(customer.player,f.data,f.state,smith.hunterId,recipe);
+            var normal=CommerceService.quoteRecipe(customer.player,f.data,f.state,smith.hunterId,recipe);
+            helper.assertTrue(quote.available()&&normal.available()&&quote.days()==normal.days()+4,
+                    "A learned design is a separately funded four-extra-day commission");
+            var signature=CommerceService.commissionSignature(customer.player,f.data,f.state,smith.hunterId,recipe);
+            helper.assertTrue(signature.ok()&&inv.getItem(0).isEmpty()&&inv.getItem(1).isEmpty(),
+                    "Signature consumes six iron ingots and one stick into native escrow");
+            var order=f.state.order(signature.id());
+            for(int work=0;work<order.requiredWork;work++){
+                for(int pass=0;pass<f.state.orders().size();pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                day++;
+            }
+            helper.assertTrue(order.status==CommerceState.OrderStatus.READY
+                            &&CommerceService.claimOrder(customer.player,f.data,f.state,signature.id()).ok()
+                            &&!CommerceService.claimOrder(customer.player,f.data,f.state,signature.id()).ok(),
+                    "Signature delivery is a single existing escrow claim");
+            var result=customer.player.getMainHandItem();int base=new ItemStack(Items.IRON_SWORD).getMaxDamage();
+            helper.assertTrue(result.is(Items.IRON_SWORD)&&result.getMaxDamage()==base+base/4
+                            &&result.getHoverName().getString().contains("Signature Masterwork")
+                            &&smith.xp==0&&f.state.learnedDesigns(smith.hunterId).size()==1,
+                    "The learned technique improves durability once without a new rarity or XP award");
+        }
+        helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void escrowValidationPrecedesNativeDebitsAndPreservesLongNamedItems(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){

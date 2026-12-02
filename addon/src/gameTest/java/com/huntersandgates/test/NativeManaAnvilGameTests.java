@@ -4,11 +4,16 @@ import java.util.*;
 import java.util.function.BooleanSupplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.fml.ModList;
@@ -35,6 +40,44 @@ public final class NativeManaAnvilGameTests {
         catch(ReflectiveOperationException e){throw new IllegalStateException("Native Mana Anvil mode API",e);}
     }
 
+    private static boolean flag(Object owner,String name){
+        try{return (Boolean)owner.getClass().getMethod(name).invoke(owner);}
+        catch(ReflectiveOperationException e){throw new IllegalStateException("Audited native boolean API: "+name,e);}
+    }
+
+    // Read only: resolve the *actual physical inventory* with the pinned donor
+    // recipe and report whether the same recipe is visible in its native cache.
+    // This never assembles a result, ticks a machine, or writes a donor field.
+    @SuppressWarnings("unchecked")
+    private static String inspectRecipe(GameTestHelper helper,IItemHandler inventory,int patternSlot,
+            NativeTwoSlotRecipeChecks.Stage stage){
+        try{
+            var level=helper.getLevel();
+            var recipe=(Recipe<RecipeInput>)level.getRecipeManager().byKey(ResourceLocation.parse(stage.recipe()))
+                .orElseThrow().value();
+            var inputType=Class.forName("net.slrforge.recipe.StationRecipeInput");
+            var input=(RecipeInput)inputType.getConstructor(List.class,ItemStack.class)
+                .newInstance(List.of(inventory.getStackInSlot(0).copy(),inventory.getStackInSlot(1).copy()),
+                    inventory.getStackInSlot(patternSlot).copy());
+            boolean matches=recipe.matches(input,level);
+            var resolve=(int[])recipe.getClass().getMethod("resolve",inputType).invoke(recipe,input);
+            var cache=(List<?>)Class.forName("net.slrforge.util.StationRecipes")
+                .getMethod("of",Level.class,RecipeType.class).invoke(null,level,recipe.getType());
+            var matchingOutputs=new ArrayList<String>();
+            for(var candidate:cache){
+                var nativeRecipe=(Recipe<RecipeInput>)candidate;
+                if(nativeRecipe.matches(input,level)){
+                    matchingOutputs.add(nativeRecipe.getResultItem(level.registryAccess()).toString());
+                }
+            }
+            String details="recipe="+stage.recipe()+", matches="+matches+", resolved="+Arrays.toString(resolve)
+                +", nativeCacheSize="+cache.size()+", cacheContainsRecipe="+cache.contains(recipe)
+                +", matchingOutputs="+matchingOutputs;
+            helper.assertTrue(matches,"Actual station stacks must match the exact registered recipe: "+details);
+            return details;
+        }catch(ReflectiveOperationException e){throw new IllegalStateException("Audited native recipe inspection API",e);}
+    }
+
     private static final class Fixture {
         final GameTestHelper helper;
         final TestHunters actor;
@@ -45,6 +88,7 @@ public final class NativeManaAnvilGameTests {
         final int output,patternSlot;
         final Map<String,ItemStack> components=new LinkedHashMap<>();
         final List<NativeTwoSlotRecipeChecks.Stage> stages;
+        final Set<String> expectedFinished;
         // The donor decides the yield of a real crystal; do not assume one
         // crystal covers an entire multi-stage route or write its mana fields.
         private static final int MAX_FUEL_CRYSTALS=9;
@@ -52,12 +96,15 @@ public final class NativeManaAnvilGameTests {
         int fuelCount,storedBeforeFuel;
         int initialMana,previousMana,charged;
         long started;
-        int totalCost;
+        int totalCost,peakProgress,peakMaxProgress;
+        boolean observedCanCraft;
+        String recipeInspection;
         ItemStack pattern=ItemStack.EMPTY;
 
         Fixture(GameTestHelper helper,TestHunters actor,BlockEntity station,
-                BlockPos fuelPos,List<NativeTwoSlotRecipeChecks.Stage> stages)throws Exception{
+                BlockPos fuelPos,List<NativeTwoSlotRecipeChecks.Stage> stages,Set<String> expectedFinished)throws Exception{
             this.helper=helper;this.actor=actor;this.station=station;this.stages=stages;
+            this.expectedFinished=Set.copyOf(expectedFinished);
             this.fuelPos=fuelPos;
             pylon=helper.getLevel().getBlockEntity(fuelPos);
             helper.assertTrue(Class.forName("net.slrforge.block.entity.ManaPylonTileEntity").isInstance(pylon),
@@ -142,11 +189,24 @@ public final class NativeManaAnvilGameTests {
             previousMana=integer(menu,"mana");
             helper.assertTrue(previousMana>=stage.mana(),"Enough actual network mana for current stage");
             started=helper.getLevel().getGameTime();
+            peakProgress=0;peakMaxProgress=0;observedCanCraft=false;
+            recipeInspection=inspectRecipe(helper,inventory,patternSlot,stage);
         }
         void awaitOutput(NativeTwoSlotRecipeChecks.Stage stage){
+            int progress=integer(menu,"progress"),maxProgress=integer(menu,"maxProgress");
+            peakProgress=Math.max(peakProgress,progress);
+            peakMaxProgress=Math.max(peakMaxProgress,maxProgress);
+            observedCanCraft|=flag(menu,"canCraft");
+            String details=" ["+recipeInspection+", mode="+mode(station)+", usesPattern="+flag(station,"usesPattern")
+                +", manual="+flag(menu,"isManual")+", elapsed="+(helper.getLevel().getGameTime()-started)
+                +", progress="+progress+"/"+maxProgress+", peak="+peakProgress+"/"+peakMaxProgress
+                +", everCanCraft="+observedCanCraft+", mana="+integer(menu,"mana")+", pylon="+integer(pylon,"storedMana")
+                +", startMana="+previousMana+", input0="+inventory.getStackInSlot(0)
+                +", input1="+inventory.getStackInSlot(1)+", pattern="+inventory.getStackInSlot(patternSlot)
+                +", output="+inventory.getStackInSlot(output)+"]";
             helper.assertTrue(ItemStack.matches(inventory.getStackInSlot(output),stack(helper,stage.output())),
-                "Native timed station output: "+stage.output());
-            helper.assertTrue(previousMana-integer(menu,"mana")==stage.mana(),"Exact mana debit: "+stage.output());
+                "Native timed station output: "+stage.output()+details);
+            helper.assertTrue(previousMana-integer(menu,"mana")==stage.mana(),"Exact mana debit: "+stage.output()+details);
         }
         void collect(NativeTwoSlotRecipeChecks.Stage stage){
             long elapsed=helper.getLevel().getGameTime()-started;
@@ -173,11 +233,13 @@ public final class NativeManaAnvilGameTests {
                 "Exact cumulative mana debit across all four timed native stages, measured at station and physical pylon");
             var actual=new TreeSet<String>();
             components.forEach((id,item)->{if(!item.isEmpty())actual.add(id);});
-            helper.assertTrue(actual.equals(Set.of("huntersgates:argentite_sword","huntersgates:runefrost_chestplate")),
-                "Only actual finished sword and wearable chestplate remain");
-            helper.assertTrue(components.get("huntersgates:argentite_sword").getCount()==1
-                &&components.get("huntersgates:runefrost_chestplate").getCount()==1
-                &&inventory.getStackInSlot(output).isEmpty(),"No duplicate output or leftover manufacturing component");
+            helper.assertTrue(actual.equals(expectedFinished),"Only actual expected finished products remain: "+actual);
+            for(String id:expectedFinished){
+                helper.assertTrue(components.get(id).getCount()==1,"Exactly one finished product: "+id);
+            }
+            helper.assertTrue(inventory.getStackInSlot(0).isEmpty()&&inventory.getStackInSlot(1).isEmpty()
+                &&inventory.getStackInSlot(patternSlot).isEmpty()&&inventory.getStackInSlot(output).isEmpty(),
+                "No duplicate output or leftover manufacturing component");
             actor.close();
         }
     }
@@ -185,6 +247,41 @@ public final class NativeManaAnvilGameTests {
     @GameTest(template="empty",batch="equipment_content",timeoutTicks=1100)
     public static void nativeTwoSlotAnvilProducesSwordAndInfusedArmor(GameTestHelper helper)throws Exception{
         if(!ModList.get().isLoaded("slrforge")){helper.succeed();return;}
+        var stages=RECIPE_ORDER.stream().map(id->NativeTwoSlotRecipeChecks.STAGES.stream()
+            .filter(s->s.recipe().equals(id)).findFirst().orElseThrow()).toList();
+        runRoute(helper,stages,Set.of("huntersgates:argentite_sword","huntersgates:runefrost_chestplate"));
+    }
+
+    // Controls intentionally keep the original addon test mandatory. They
+    // distinguish native assembly itself from repeated stacks and custom inputs.
+    @GameTest(template="empty",batch="equipment_anvil_controls",timeoutTicks=1100)
+    public static void nativeDonorAnvilAssemblesCrystalAlloySword(GameTestHelper helper)throws Exception{
+        if(!ModList.get().isLoaded("slrforge")){helper.succeed();return;}
+        var stage=donorStage(helper,"slrforge:assembly_d_crystal_alloy_sword","slrforge:crystal_alloy_sword_d",
+            List.of("slrforge:crystal_alloy_sword_blade_d","slrforge:handle_d"));
+        runRoute(helper,List.of(stage),Set.of(stage.output()));
+    }
+
+    @GameTest(template="empty",batch="equipment_anvil_controls",timeoutTicks=1100)
+    public static void nativeDonorAnvilAssemblesPackedCrystalAlloyBow(GameTestHelper helper)throws Exception{
+        if(!ModList.get().isLoaded("slrforge")){helper.succeed();return;}
+        var stage=donorStage(helper,"slrforge:assembly_d_crystal_alloy_bow","slrforge:crystal_alloy_bow_d",
+            List.of("slrforge:crystal_alloy_bow_limb_d","slrforge:crystal_alloy_bow_limb_d","slrforge:handle_d"));
+        runRoute(helper,List.of(stage),Set.of(stage.output()));
+    }
+
+    private static NativeTwoSlotRecipeChecks.Stage donorStage(GameTestHelper helper,String id,String result,List<String> inputs){
+        var level=helper.getLevel();
+        var recipe=level.getRecipeManager().byKey(ResourceLocation.parse(id)).orElseThrow().value();
+        int tier=integer(recipe,"tier"),mana=integer(recipe,"mana"),time=integer(recipe,"time");
+        helper.assertTrue(tier==2&&mana>0&&time>0&&!flag(recipe,"usesPattern")
+            &&ItemStack.matches(recipe.getResultItem(level.registryAccess()),stack(helper,result)),
+            "Pinned native D assembly control contract: "+id);
+        return new NativeTwoSlotRecipeChecks.Stage(id,result,inputs,null,tier,mana,time);
+    }
+
+    private static void runRoute(GameTestHelper helper,List<NativeTwoSlotRecipeChecks.Stage> stages,
+            Set<String> expectedFinished)throws Exception{
         var level=helper.getLevel();
         var actor=TestHunters.awakened(helper);
         try{
@@ -204,9 +301,7 @@ public final class NativeManaAnvilGameTests {
             }
             helper.assertTrue(pylon!=null,"Adjacent native Mana Pylon");
             place(helper,player,pylon,"slrforge:mana_pylon");
-            var stages=RECIPE_ORDER.stream().map(id->NativeTwoSlotRecipeChecks.STAGES.stream()
-                .filter(s->s.recipe().equals(id)).findFirst().orElseThrow()).toList();
-            var fixture=new Fixture(helper,actor,station,pylon,stages);
+            var fixture=new Fixture(helper,actor,station,pylon,stages,expectedFinished);
             var sequence=helper.startSequence().thenWaitUntil(fixture::ensureReady).thenIdle(3).thenExecute(fixture::begin);
             for(var stage:stages){
                 sequence.thenExecute(()->fixture.start(stage))

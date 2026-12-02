@@ -51,6 +51,8 @@ public final class BoneFieldGameTests {
             var actor=fixture.player;var target=FormationGameTests.enemy(h);
             try{
                 String id="sans_skeletal_cataclysm";
+                var center=h.absolutePos(new net.minecraft.core.BlockPos(8,2,11));
+                target.setPos(center.getX()+.5,center.getY(),center.getZ()+.5);
                 fixture.state().Level=87;fixture.state().prevLevel=87;PowerProfiles.ensureAwakening(actor);
                 fixture.state().MP=HunterMana.maximum(actor);
                 double before=HunterMana.current(actor);
@@ -64,6 +66,7 @@ public final class BoneFieldGameTests {
                 var first=formation.visualNodes().subList(0,8).stream().filter(n->n.enabled()).findFirst().orElseThrow();
                 h.assertTrue(first.length()==0,"First cell is marked, not damaging");
                 target.setPos(first.position().x,first.position().y,first.position().z);
+                target.setDeltaMovement(Vec3.ZERO);
                 for(int i=0;i<19;i++)formation.tick();
                 h.assertTrue(target.getHealth()==target.getMaxHealth(),"Precharge cannot damage an occupant");
                 formation.tick();
@@ -85,5 +88,40 @@ public final class BoneFieldGameTests {
     }
     private static long activeCells(PowerFormationEntity formation){
         return formation.visualNodes().stream().filter(n->n.enabled()&&n.length()>0).count();
+    }
+
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=140)
+    public static void cataclysmLeavesCentreSafeAndDoesNotReenableObstructedMarkers(GameTestHelper h){
+        try(var fixture=FormationGameTests.prepare(h,PowerMastery.MASTER)){
+            var actor=fixture.player;var target=FormationGameTests.enemy(h);
+            net.minecraft.core.BlockPos obstruction=null;
+            net.minecraft.world.level.block.state.BlockState original=null;
+            try{
+                var center=h.absolutePos(new net.minecraft.core.BlockPos(8,2,11));
+                target.setPos(center.getX()+.5,center.getY(),center.getZ()+.5);
+                target.setDeltaMovement(Vec3.ZERO);
+                fixture.state().Level=87;fixture.state().prevLevel=87;PowerProfiles.ensureAwakening(actor);
+                fixture.state().MP=HunterMana.maximum(actor);
+                HunterAbilityRegistry.cast(actor,PowerAbilities.byId("sans_skeletal_cataclysm").name());
+                var formation=FormationGameTests.only(h,actor);
+                int index=-1;
+                for(int i=8;i<16;i++)if(formation.visualNodes().get(i).enabled()){index=i;break;}
+                h.assertTrue(index>=8,"Second wave has a real marked cell");
+                obstruction=net.minecraft.core.BlockPos.containing(formation.visualNodes().get(index).position());
+                original=h.getLevel().getBlockState(obstruction);
+                h.getLevel().setBlockAndUpdate(obstruction,net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+                formation.tick();formation.tick();
+                h.assertTrue(!formation.visualNodes().get(index).enabled(),"New cover permanently cancels that marked cell");
+                h.getLevel().setBlockAndUpdate(obstruction,original);
+                for(int i=2;i<36;i++)formation.tick();
+                h.assertTrue(!formation.visualNodes().get(index).enabled(),"Removing cover cannot reactivate an unmarked cell");
+                for(int i=36;i<60;i++)formation.tick();
+                h.assertTrue(target.getHealth()==target.getMaxHealth(),"Standing in the centre gap avoids all three actual eruption rings");
+            }finally{
+                if(obstruction!=null&&original!=null)h.getLevel().setBlockAndUpdate(obstruction,original);
+                target.discard();PowerCombat.clear(actor);
+            }
+        }
+        h.succeed();
     }
 }

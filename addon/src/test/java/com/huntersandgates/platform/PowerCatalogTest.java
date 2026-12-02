@@ -51,6 +51,28 @@ class PowerCatalogTest {
         }
         assertThrows(IllegalArgumentException.class,()->PowerCatalog.parse(shortWindow));
     }
+    private JsonObject cataclysmOperator(JsonObject data){
+        for(var element:data.getAsJsonArray("abilities")){
+            var ability=element.getAsJsonObject();
+            if(ability.get("id").getAsString().equals("sans_skeletal_cataclysm"))
+                return ability.getAsJsonArray("operators").get(0).getAsJsonObject();
+        }
+        throw new AssertionError("Missing Cataclysm entry");
+    }
+    @Test void cataclysmRejectsMissingAllocationAndForeignPattern(){
+        for(String missing:new String[]{"node_count","charge_ticks","duration_ticks","bone_pattern"}){
+            var data=catalog();cataclysmOperator(data).remove(missing);
+            assertThrows(IllegalArgumentException.class,()->PowerCatalog.parse(data),missing);
+        }
+        for(String field:new String[]{"node_count","charge_ticks","duration_ticks"}){
+            var data=catalog();var op=cataclysmOperator(data);op.addProperty(field,op.get(field).getAsInt()+1);
+            assertThrows(IllegalArgumentException.class,()->PowerCatalog.parse(data),field);
+        }
+        var foreign=catalog();firstOperator(foreign).addProperty("bone_pattern","cataclysm");
+        assertThrows(IllegalArgumentException.class,()->PowerCatalog.parse(foreign));
+        var wrongType=catalog();cataclysmOperator(wrongType).addProperty("type","beam");
+        assertThrows(IllegalArgumentException.class,()->PowerCatalog.parse(wrongType));
+    }
     @Test void supportsTwoHundredFamiliesWithoutJavaEnums(){
         var data=catalog();var families=data.getAsJsonArray("families");
         while(families.size()<200){var f=families.get(0).deepCopy().getAsJsonObject();f.addProperty("id","future_"+families.size());f.addProperty("enabled",false);families.add(f);}

@@ -38,3 +38,24 @@ class FamilyEvidenceTests(unittest.TestCase):
             with self.subTest(changed=changed.keys()),self.assertRaises(ValueError):
                 verify_gameplay(self.catalog,changed,"test",with_npcs=False)
         with self.assertRaises(ValueError):verify_gameplay(self.catalog,evidence,"other",with_npcs=False)
+
+    def test_new_sans_player_only_casts_remain_mandatory_for_players(self):
+        new_ids = {"sans_skeletal_reconstruction", "sans_soul_dominion",
+                   "sans_blastermination", "sans_skeletal_cataclysm"}
+        self.assertTrue(new_ids <= PLAYER_ONLY_ADDITIONS)
+        self.assertTrue(new_ids <= set(self.evidence["players"]["sans"]))
+        self.assertFalse(new_ids & set(self.evidence["npcs"]["sans"]))
+        for ability in new_ids:
+            missing = deepcopy(self.evidence)
+            missing["players"]["sans"].remove(ability)
+            with self.assertRaisesRegex(ValueError, "Incomplete native gameplay coverage for sans"):
+                verify_gameplay(self.catalog, missing, "test")
+            denied = deepcopy(self.evidence)
+            denied["npcs"]["sans"].append(ability)
+            with self.assertRaisesRegex(ValueError, "Incomplete native gameplay coverage for sans"):
+                verify_gameplay(self.catalog, denied, "test")
+        # Ordinary NPC coverage and the legacy Authority denial are unchanged.
+        missing = deepcopy(self.evidence)
+        missing["npcs"]["sans"].remove("sans_blue_bones")
+        with self.assertRaisesRegex(ValueError, "Incomplete native gameplay coverage for sans"):
+            verify_gameplay(self.catalog, missing, "test")

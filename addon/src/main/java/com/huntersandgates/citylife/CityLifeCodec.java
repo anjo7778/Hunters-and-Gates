@@ -97,7 +97,7 @@ public final class CityLifeCodec {
         }
         for (JsonElement raw : array(root,"civilians",CityLifeState.MAX_CIVILIANS)) {
             JsonObject row = object(raw);
-            optionalFields(row,Set.of("trip","position","serviceItem","lastServiceSupplyCycle"),"id","household","name","home","country","city","adultAge","job","workplace","location","destination","gold","lastPaidCycle","lastNeedsCycle","lastRoutineSlot","nextTravelTick","routine","health","recoveryUntil");
+            optionalFields(row,Set.of("trip","position"),"id","household","name","home","country","city","adultAge","job","workplace","location","destination","gold","lastPaidCycle","lastNeedsCycle","lastRoutineSlot","nextTravelTick","routine","health","recoveryUntil");
             Civilian c = new Civilian(uuid(row,"id"),uuid(row,"household"),text(row,"name",80,false),text(row,"home",128,false),
                     integer(row,"country",0,31),integer(row,"city",0,8),integer(row,"adultAge",18,100),enumeration(row,"job",Job.class),number(row,"gold",0,CityLifeState.MAX_MONEY));
             c.workplace = text(row,"workplace",128,true); c.location = text(row,"location",128,false); c.destination = text(row,"destination",128,true);
@@ -106,13 +106,6 @@ public final class CityLifeCodec {
             c.nextTravelTick=number(row,"nextTravelTick",0,Long.MAX_VALUE);
             c.health = integer(row,"health",0,20); c.recoveryUntil = number(row,"recoveryUntil",-1,Long.MAX_VALUE);
             c.trip = optionalUuid(row,"trip"); c.position = row.has("position") ? position(object(row.get("position"))) : null;
-            if(row.has("serviceItem")!=row.has("lastServiceSupplyCycle"))throw invalid();
-            if(row.has("serviceItem")){
-                c.serviceItem=text(row,"serviceItem",CityLifeState.MAX_SERVICE_ITEM_BYTES,true);
-                c.lastServiceSupplyCycle=number(row,"lastServiceSupplyCycle",-1,Long.MAX_VALUE);
-                if(c.serviceItem.isEmpty()?c.lastServiceSupplyCycle!=-1
-                        :c.lastServiceSupplyCycle<0||!CityLifeState.validServiceItem(c.serviceItem))throw invalid();
-            }
             put(s.civilians,c.id,c);
         }
         for (JsonElement raw : array(root,"businesses",CityLifeState.MAX_BUSINESSES)) {
@@ -196,7 +189,6 @@ public final class CityLifeCodec {
         for (Property p : s.properties.values()) {
             if (!s.publicFunds.containsKey(p.country) || p.owner.kind() == OwnerKind.CIVILIAN && !s.civilians.containsKey(p.owner.id())) throw invalid();
         }
-        if(s.civilians.values().stream().filter(c->!c.serviceItem.isEmpty()).count()>CityLifeState.MAX_SERVICE_EQUIPMENT)throw invalid();
         for (Civilian c : s.civilians.values()) {
             Household h = s.households.get(c.household); Property home = s.properties.get(c.home);
             if (h == null || home == null || !h.home().equals(c.home) || !h.members().contains(c.id) || home.country != c.country || home.city != c.city

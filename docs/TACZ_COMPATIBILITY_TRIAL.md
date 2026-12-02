@@ -4,8 +4,13 @@
 
 Selected candidate: [TaCZ 1.2.0-hotfix for Minecraft 1.21.1 NeoForge](https://modrinth.com/mod/timeless-and-classics-zero/version/tJiZL0He), Modrinth version `tJiZL0He`, upstream source tag [1.2.0-hotfix-neoforge-mc1.21.1](https://github.com/MCModderAnchor/TACZ/tree/1.2.0-hotfix-neoforge-mc1.21.1).
 The exact download filename is `tacz-neoforge-1.21.1-1.2.0-hotfix.jar`.
-This checkout has no independently verified publisher artifact SHA-256, so it does not
-add an entry to the distributable lock or pretend to have verified its binary.
+The isolated trial for commit `415f54400cd199d7183365325bace29c5eea8c66` verified the actual
+68,558,038-byte candidate and recorded SHA-256
+`f07dc9cab8c3baa27bbbb740e38c30512cae38972d5d4792a3c0d21bc82ad601`.
+All 506 required tests passed, including the optional pre-hit fixture. See
+[run 46990443723](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46990443723).
+The trial now requires the same SHA-256, publisher SHA-512, SHA-1 and size.
+The newer NPC use implementation needs separate verification; the candidate is not yet a released pack dependency.
 
 ## Isolated development verification
 

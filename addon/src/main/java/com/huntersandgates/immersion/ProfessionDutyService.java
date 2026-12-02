@@ -85,17 +85,18 @@ public final class ProfessionDutyService {
                                     UUID id, long cycle) {
         var services = existingServices(data);
         var duty = publicDuty(services,id);
-        if (duty != Duty.GATE_INSPECTION && duty != Duty.MEDICAL_CARE && duty != Duty.PORTER) return;
+        if (duty != Duty.GATE_INSPECTION && duty != Duty.MEDICAL_CARE
+                && duty != Duty.PORTER && duty != Duty.GATE_RESOURCES) return;
         int country = services.civic().registration(id).country();
         var profile = data.getHunterProfile(id);
         var body = availableBody(server, data, profile, country);
         if (body == null) return;
-        if (duty == Duty.MEDICAL_CARE) {
-            MedicalDutyService.observeDaily(data,services,id,body,country,cycle);
+        if(duty==Duty.PORTER||duty==Duty.GATE_RESOURCES){
+            NativeMiningWork.observeWorker(server,data,services,profile,body,country,cycle);
             return;
         }
-        if(duty == Duty.PORTER){
-            GateWorkforceService.collectAutonomous(server,data,services,profile,body,country,cycle);
+        if (duty == Duty.MEDICAL_CARE) {
+            MedicalDutyService.observeDaily(data,services,id,body,country,cycle);
             return;
         }
         var reading = GateScannerService.forInspector(body, CountryServer.data(server).state(), country);

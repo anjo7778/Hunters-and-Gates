@@ -37,30 +37,6 @@ final class CityLifeStateTest {
         assertFalse(state.payWork(person.id(),5));assertFalse(state.payWork(person.id(),4));assertEquals(total,state.totalGold());
         var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));assertFalse(restored.payWork(person.id(),5));assertEquals(total,restored.totalGold());
     }
-    @Test void serviceEquipmentConsumesEmployerBudgetAndPreservesOriginalIdentityAcrossCheckpoint(){
-        var s=populated();String station="f/0/0/police/0";
-        s.registerFacility(station,"POLICE",0,0,"Police");
-        var c=s.civilians().stream().filter(p->p.job()!=Job.STUDENT&&p.workplace().isEmpty()).findFirst().orElseThrow();
-        assertTrue(s.employ(c.id(),station));
-        long total=s.totalGold(),cash=s.business(station).cash(),funds=s.publicBalance(0);
-        // Pure persisted transaction fixture; native item decoding and ammunition
-        // are covered separately by the actual optional-runtime GameTests.
-        assertFalse(s.purchaseServiceEquipment(c.id(),"","{item:fixture}",1));
-        c.routine=Routine.WORKING;c.location=station;
-        assertTrue(s.purchaseServiceEquipment(c.id(),"","{item:fixture}",1));
-        assertEquals(cash-CityLifeState.SERVICE_ISSUE_COST,s.business(station).cash());
-        assertEquals(funds+CityLifeState.SERVICE_ISSUE_COST,s.publicBalance(0));
-        assertEquals(total,s.totalGold());
-        assertFalse(s.purchaseServiceEquipment(c.id(),"{item:fixture}","{item:other}",1));
-        assertTrue(s.updateServiceEquipment(c.id(),"{item:fixture}","{item:spent}"));
-        assertFalse(s.updateServiceEquipment(c.id(),"{item:fixture}","{item:duplicate}"));
-        var loaded=CityLifeCodec.decode(CityLifeCodec.encode(s));
-        assertEquals("{item:spent}",loaded.civilian(c.id()).serviceItem());
-        assertEquals(1,loaded.civilian(c.id()).lastServiceSupplyCycle());
-        assertTrue(loaded.purchaseServiceEquipment(c.id(),"{item:spent}","{item:supplied}",2));
-        assertEquals(total,loaded.totalGold());
-        assertEquals(cash-CityLifeState.SERVICE_ISSUE_COST-CityLifeState.SERVICE_RESUPPLY_COST,loaded.business(station).cash());
-    }
     @Test void printSuppliesUseOnlyFundedShopStockAndConserveBothWalletPaths(){
         var state=populated();String shop="f/0/0/shop/0",restaurant="f/0/0/restaurant/0";
         state.registerFacility(restaurant,"RESTAURANT",0,0,"Dining hall");

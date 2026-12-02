@@ -21,6 +21,7 @@
     "NativeCampRewardCellMixin",
     "CivicPartyStartMixin",
     "GateRightsOwnershipMixin",
+    "NativeMiningWorkMixin",
     "GateRightsNpcSelectionMixin",
     "GateRightsIndependentSelectionMixin",
     "CivicReportedIncidentMixin",

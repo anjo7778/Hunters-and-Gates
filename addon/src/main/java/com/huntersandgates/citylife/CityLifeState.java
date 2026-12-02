@@ -20,8 +20,6 @@ public final class CityLifeState {
     public static final int MAX_INCIDENTS = 512;
     public static final int MAX_REPORTS = 1_024;
     public static final long MAX_MONEY = 1_000_000_000_000_000L;
-    public static final int MAX_SERVICE_EQUIPMENT = 128, MAX_SERVICE_ITEM_BYTES = 8192;
-    public static final long SERVICE_ISSUE_COST = 250, SERVICE_RESUPPLY_COST = 20;
     public static final Set<String> RESIDENTIAL = Set.of("APARTMENT", "HOUSE", "PENTHOUSE", "MANSION", "ISLAND_ESTATE");
     public static final Set<String> PURCHASABLE = Set.of("APARTMENT", "HOUSE", "PENTHOUSE", "MANSION", "ISLAND_ESTATE", "GARAGE", "HANGAR", "HELIPAD", "TRAINING_CENTER", "LABORATORY");
     public static final Set<String> BUSINESS = Set.of("HOTEL", "SHOP", "SUPERMARKET", "RESTAURANT", "CINEMA", "WORKSHOP", "BANK", "DEALERSHIP", "CLINIC", "HOSPITAL", "TRAINING_CENTER", "LABORATORY", "SCHOOL", "UNIVERSITY", "POLICE", "FIRE_STATION", "GOVERNMENT", "ACADEMY", "MILITARY_BASE", "RESOURCE_DEPOT");
@@ -124,9 +122,6 @@ public final class CityLifeState {
         Position position;
         int health = 20;
         long recoveryUntil = -1;
-        // Exact native issued item, not a second entity-owned inventory.
-        String serviceItem = "";
-        long lastServiceSupplyCycle = -1;
         Civilian(UUID id, UUID household, String name, String home, int country, int city, int age, Job job, long gold) {
             this.id = Objects.requireNonNull(id); this.household = Objects.requireNonNull(household);
             this.name = text(name, 80); this.home = key(home); geography(country, city);
@@ -150,8 +145,6 @@ public final class CityLifeState {
         public UUID trip() { return trip; }
         public Position position() { return position; }
         public int health() { return health; }
-        public String serviceItem(){return serviceItem;}
-        public long lastServiceSupplyCycle(){return lastServiceSupplyCycle;}
     }
     public record Household(UUID id, String home, List<UUID> members) {
         public Household {
@@ -431,36 +424,6 @@ public final class CityLifeState {
         for (Civilian c : civilians.values()) total = Math.addExact(total, c.gold);
         for (Business b : businesses.values()) total = Math.addExact(total, b.cash);
         return total;
-    }
-    static boolean serviceJob(Job job){return job==Job.POLICE||job==Job.SOLDIER;}
-    static boolean validServiceItem(String item){
-        return item!=null&&!item.isBlank()&&item.getBytes(StandardCharsets.UTF_8).length<=MAX_SERVICE_ITEM_BYTES
-                &&item.chars().noneMatch(ch->ch<32);
-    }
-    /** Abstract paid supplier, matching the existing city stock economy.
-     * The caller must first build and verify the actual native game item. */
-    boolean purchaseServiceEquipment(UUID id,String previous,String replacement,long cycle){
-        Civilian c=civilians.get(id);
-        if(c==null||!serviceJob(c.job)||c.health<16||c.trip!=null||c.routine!=Routine.WORKING
-                ||!c.location.equals(c.workplace)||!c.serviceItem.equals(previous)
-                ||!validServiceItem(replacement)||replacement.equals(previous)||cycle<0||cycle<=c.lastServiceSupplyCycle)
-            return false;
-        Business b=businesses.get(c.workplace);Property p=properties.get(c.workplace);
-        if(b==null||p==null||p.owner.kind()!=OwnerKind.PUBLIC||p.renter!=null||b.job!=c.job||!b.employees.contains(id)
-                ||!p.kind.equals(c.job==Job.POLICE?"POLICE":"MILITARY_BASE"))return false;
-        if(previous.isEmpty()&&civilians.values().stream().filter(other->!other.serviceItem.isEmpty()).count()>=MAX_SERVICE_EQUIPMENT)
-            return false;
-        long price=previous.isEmpty()?SERVICE_ISSUE_COST:SERVICE_RESUPPLY_COST;
-        if(b.cash<price||publicBalance(c.country)>MAX_MONEY-price)return false;
-        b.cash-=price;publicFunds.put(c.country,publicBalance(c.country)+price);
-        c.serviceItem=replacement;c.lastServiceSupplyCycle=cycle;changed();return true;
-    }
-    /** Only the native body adapter can synchronize consumption of the same issued item. */
-    boolean updateServiceEquipment(UUID id,String previous,String replacement){
-        Civilian c=civilians.get(id);
-        if(c==null||previous.isEmpty()||!c.serviceItem.equals(previous)||!validServiceItem(replacement))return false;
-        if(!previous.equals(replacement)){c.serviceItem=replacement;changed();}
-        return true;
     }
     /** Each actual completed work day pays once, from an existing funded employer. */
     public boolean payWork(UUID id, long cycle) {

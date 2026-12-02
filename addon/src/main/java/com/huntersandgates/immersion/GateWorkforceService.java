@@ -2,13 +2,6 @@ package com.huntersandgates.immersion;
 
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.society.SocietyServicesState;
-import com.huntersandgates.society.civic.CivicService;
-import com.huntersandgates.society.gate.GateAccessService;
-import com.huntersandgates.society.commerce.CommerceService;
-import com.nexshey.huntersociety.data.GateMiningOperation;
-import com.nexshey.huntersociety.economy.GuildTreasuryManager;
-import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.item.ItemStack;
 import com.huntersandgates.society.life.LifeState;
 import com.nexshey.huntersociety.compat.DungeonExpansionCompatibility;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
@@ -28,80 +21,10 @@ import net.solocraft.guild.GuildSavedData;
  * The caller must first establish the available public native worker/body.
  * All material movement stays with the existing native guild operation.
  */
-public final class GateWorkforceService {
+final class GateWorkforceService {
     private GateWorkforceService() {}
 
     private record Context(GuildData guild, GuildSavedData guilds, GateScannerService.Measurement gate) {}
-
-    /** Uses the pinned native mining ledger and guild warehouse; never creates
-     * an extraction event, changes the native crew, or runs another mining tick. */
-    static void collectAutonomous(MinecraftServer server,HunterSocietySavedData data,SocietyServicesState services,
-                                  SocietyHunterProfile profile,HunterEntity body,int country,long cycle){
-        if(server==null||!server.isSameThread()||data==null||profile==null||body==null
-                ||profile.canonical||cycle<0||cycle!=data.getSimulationCycle()
-                ||!services.life().canRecordProfessionalWork(profile.hunterId,cycle)
-                ||ProfessionDutyService.publicDuty(services,profile.hunterId)!=ProfessionDutyService.Duty.PORTER
-                ||profile.slrGuildId==null||CommerceService.securityReserved(profile.hunterId)
-                ||!CivicService.authorizeHunter(server,profile))return;
-        var journey=services.cityLife().hunterJourney(profile.hunterId);
-        if(journey!=null&&!journey.terminal())return;
-        var guilds=GuildSavedData.get(server.overworld());
-        var guild=guilds.getGuild(profile.slrGuildId);
-        if(!autonomousGuild(server,data,guild)||guild.hunters.stream().noneMatch(h->h!=null&&profile.hunterId.equals(h.id)))return;
-        var countries=CountryServer.data(server);
-        if(!countries.healthy()||!java.util.Objects.equals(countries.state().guildCountry(guild.id),country))return;
-        var measurement=GateScannerService.forInspector(body,countries.state(),country);
-        if(measurement==null)return;
-        var gate=measurement.gate();
-        if(!GateAccessService.autonomousAccess(server,gate)||GateEntryManager.isOccupied(gate)
-                ||GuildGateHelper.isGateInteracted(gate)||gate.getPersistentData().getBoolean("hs_gate_entry_pending"))return;
-        GateMiningOperation operation=data.getGateMiningOperation(gate.getUUID());
-        if(operation==null||!guild.id.equals(operation.guildId)||operation.stored<=0
-                ||operation.gateRank!=measurement.threat()||!GateOperationsManager.isOwnedBy(gate,guild))return;
-        // The body, live native guild, claim and warehouse are all revalidated
-        // on the owning server thread. The native operation remains the source.
-        int moved=transferStored(server,data,guild,operation);
-        if(moved>0){
-            if(!services.life().recordProfessionalWork(profile.hunterId,cycle))
-                throw new IllegalStateException("Native porter work receipt changed during collection");
-            data.setDirty();
-        }
-    }
-
-    private static boolean autonomousGuild(MinecraftServer server,HunterSocietySavedData data,GuildData guild){
-        return guild!=null&&data.getProfile(guild.id)!=null&&!GuildTreasuryManager.isPlayerOwned(guild.id,data)
-                &&(guild.ownerUUID==null||data.getPlayerProfile(guild.ownerUUID)==null
-                    &&server.getPlayerList().getPlayer(guild.ownerUUID)==null);
-    }
-
-    /** One bounded stack from previously extracted native crystals. The native
-     * storage count is measured before and after, rather than guessing the
-     * meaning of the upstream insert return value. */
-    private static int transferStored(MinecraftServer server,HunterSocietySavedData data,GuildData guild,GateMiningOperation operation){
-        if(!server.isSameThread()||!autonomousGuild(server,data,guild)||operation==null
-                ||data.getGateMiningOperation(operation.gateId)!=operation||!guild.id.equals(operation.guildId)
-                ||operation.stored<=0)return 0;
-        var crystal=GuildStorageManager.crystalForRank(operation.gateRank);
-        if(crystal==Items.AIR)return 0;
-        ItemStack stack=new ItemStack(crystal);
-        int count=Math.min(operation.stored,Math.min(64,stack.getMaxStackSize()));
-        if(count<=0)return 0;
-        stack.setCount(count);
-        int rank=GuildStorageManager.crystalRank(stack);
-        if(rank<1)return 0;
-        int before=GuildStorageManager.countCrystals(server,guild,rank);
-        if(before<0||before>Integer.MAX_VALUE-count)return 0;
-        GuildStorageManager.insert(server,guild,stack);
-        int after=GuildStorageManager.countCrystals(server,guild,rank);
-        long accepted=(long)after-before;
-        if(accepted<0||accepted>count)throw new IllegalStateException("Unexpected native crystal storage delta");
-        if(accepted>0){
-            operation.stored-=(int)accepted;
-            data.setDirty();
-            GuildSavedData.get(server.overworld()).markDirty();
-        }
-        return (int)accepted;
-    }
 
     private static Context localOperation(ServerPlayer viewer, HunterSocietySavedData data,
                                           SocietyHunterProfile profile, HunterEntity body, int country) {
@@ -167,17 +90,17 @@ public final class GateWorkforceService {
         String role = ImmersionCareers.publicLabel(career);
         String nativeCrystal = crystal.getDescription().getString();
         // Base table values are estimates, never the current remaining stock.
-        var current = data.getGateMiningOperation(gate.getUUID());
-        if(current==null||!context.guild().id.equals(current.guildId))return no("The native claim is no longer available.");
         String message = role + " · native guild claim verified. "
                 + (occupied ? "An active or pending raid prevents new collection here. " : "No active or pending raid was observed. ")
-                + "Native Gate crystal: " + nativeCrystal + ". "
-                + "Remaining reserve: "+current.reserve+"; extracted stock awaiting collection: "+current.stored+". ";
+                + "Native Gate crystal: " + nativeCrystal + ". ";
         if (career == LifeState.Career.MATERIAL_COLLECTOR)
             message += "Monster drops require actual secured encounters; this mining claim does not create essence stones.";
         else if (career == LifeState.Career.GATE_MINER)
             message += "Native base reserve: " + GateOperationsManager.reserveForRank(rank)
-                    + " (not remaining stock). Extraction and operating costs stay in the native mining system.";
+                    + " (not remaining stock). Current native reserve: "
+                    +data.getGateMiningOperation(gate.getUUID()).reserve
+                    +"; extracted stock awaiting collection: "+data.getGateMiningOperation(gate.getUUID()).stored
+                    +". Extraction and operating costs stay in the native mining system.";
         else
             message += "An authorized operator may request native crystal collection through this porter.";
         return new ProfessionDutyService.Result(true,message);

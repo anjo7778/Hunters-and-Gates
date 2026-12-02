@@ -58,8 +58,6 @@ public final class CityLifeEvents {
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void drops(LivingDropsEvent event){
-        if(!event.getEntity().level().isClientSide&&event.getEntity().getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG))
-            event.getDrops().removeIf(drop->CityServiceArms.isView(drop.getItem()));
         if(event.getEntity().getPersistentData().getBoolean(TrainingService.SIMULATION)){event.getDrops().clear();event.setCanceled(true);}
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
@@ -107,11 +105,6 @@ public final class CityLifeEvents {
     public static void interact(PlayerInteractEvent.RightClickBlock event){
         if(!available()||!(event.getEntity() instanceof ServerPlayer player))return;
         if(!CityLifeService.mayUse(player,event.getPos(),false)){event.setCanceled(true);player.displayClientMessage(Component.literal("This property requires its owner's keycard or permission."),true);return;}
-    }
-    @SubscribeEvent(priority=EventPriority.HIGHEST)
-    public static void preventIssuedViewDrop(EntityJoinLevelEvent event){
-        if(!event.getLevel().isClientSide&&event.getEntity() instanceof net.minecraft.world.entity.item.ItemEntity drop
-                &&CityServiceArms.isView(drop.getItem()))event.setCanceled(true);
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void joined(EntityJoinLevelEvent event){

@@ -23,7 +23,7 @@ public final class CommerceState {
     public static final int MAX_ACTORS = 16_384;
     public static final long MAX_PRICE = 1_000_000_000_000L;
 
-    public enum Kind { PLAYER, HUNTER, GUILD }
+    public enum Kind { PLAYER, HUNTER, GUILD, CIVILIAN }
     public enum LotStatus { STORED, AUCTION, CLAIMED }
     public enum OrderStatus { WORKING, READY, CANCELLED, CLAIMED }
     public enum ContractKind { MANAGER, SPONSORSHIP, INSURANCE, SECURITY }
@@ -33,6 +33,7 @@ public final class CommerceState {
         public static Owner player(UUID id) { return new Owner(Kind.PLAYER, id); }
         public static Owner hunter(UUID id) { return new Owner(Kind.HUNTER, id); }
         public static Owner guild(UUID id) { return new Owner(Kind.GUILD, id); }
+        public static Owner civilian(UUID id) { return new Owner(Kind.CIVILIAN, id); }
     }
 
     /** A lot is the sole stored copy; a loaded NPC's equipment is its view. */
@@ -50,6 +51,10 @@ public final class CommerceState {
         public Owner bidder;
         public int bids;
         public boolean equipped;
+        /** Exact conventional duty item. Never a native magical weapon loadout. */
+        public boolean dutyArmament;
+        /** A real supply stack in the same warehouse, never a hand projection. */
+        public boolean dutySupply;
         // A fixed-price consignment remains the original NPC-owned exact item lot.
         public String pressShop = "";
         public String precedingWeapon = "";
@@ -170,6 +175,8 @@ public final class CommerceState {
             if (lot.bidder != null) tag.put("bidder", ownerTag(lot.bidder));
             tag.putBoolean("equipped", lot.equipped); tag.putString("previous_weapon", lot.precedingWeapon);
             if(!lot.pressShop.isEmpty())tag.putString("press_shop",lot.pressShop);
+            if(lot.dutyArmament)tag.putBoolean("duty_armament",true);
+            if(lot.dutySupply)tag.putBoolean("duty_supply",true);
             tag.putLong("last_action", lot.lastActionCycle); lotTags.add(tag);
         }
         root.put("lots", lotTags);
@@ -241,6 +248,12 @@ public final class CommerceState {
             if ((lot.bidder == null) != (lot.bid == 0) || lot.owner.equals(lot.bidder)) throw new IllegalArgumentException("Invalid auction escrow");
             lot.equipped = flag(tag, "equipped"); lot.precedingWeapon = string(tag, "previous_weapon", 256);
             lot.pressShop=tag.contains("press_shop")?string(tag,"press_shop",96):"";
+            lot.dutyArmament=tag.contains("duty_armament")&&flag(tag,"duty_armament");
+            lot.dutySupply=tag.contains("duty_supply")&&flag(tag,"duty_supply");
+            if(lot.dutySupply&&!lot.dutyArmament)throw new IllegalArgumentException("Supply has no duty ownership");
+            if(lot.dutyArmament&&(lot.equipped||!lot.pressShop.isEmpty())
+                    ||(lot.owner.kind()==Kind.CIVILIAN||lot.bidder!=null&&lot.bidder.kind()==Kind.CIVILIAN)&&!lot.dutyArmament)
+                throw new IllegalArgumentException("Invalid civilian duty equipment ownership");
             if(!lot.pressShop.isEmpty()&&(!lot.pressShop.matches("f/[0-9]{1,2}/[0-9]/shop/[0-9]{1,2}")
                     ||lot.owner.kind()!=Kind.HUNTER||lot.status!=LotStatus.STORED||lot.equipped||lot.reserve<1))
                 throw new IllegalArgumentException("Invalid press shelf lot");
@@ -286,6 +299,7 @@ public final class CommerceState {
                     tag.contains("specialist") ? uuid(tag, "specialist") : null,
                     number(tag, "created", 0, Long.MAX_VALUE), number(tag, "ends", 0, Long.MAX_VALUE),
                     number(tag, "escrow", 0, MAX_PRICE), number(tag, "checkpoint", 0, Long.MAX_VALUE), number(tag, "rate", 0, MAX_PRICE));
+            if(contract.customer.kind()==Kind.CIVILIAN)throw new IllegalArgumentException("Civilian equipment owners cannot create Hunter contracts");
             contract.lastWorkCycle = number(tag, "last_work", contract.createdCycle, Long.MAX_VALUE);
             contract.sponsorGuild=tag.contains("sponsor_guild")?uuid(tag,"sponsor_guild"):null;
             contract.claimObserved = flag(tag, "claim_observed"); contract.addedAlliance = flag(tag, "added_alliance");

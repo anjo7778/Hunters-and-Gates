@@ -35,33 +35,6 @@ import net.solocraft.init.SololevelingModEntities;
 @PrefixGameTestTemplate(false)
 public final class OptionalTaczGameTests {
     @GameTest(template="empty",batch="huntersgates_manhwa_immersion",timeoutTicks=60)
-    public static void actualOptionalServiceItemAndNonplayerAmmoOwner(GameTestHelper helper) {
-        var item=com.huntersandgates.immersion.OptionalTaczServiceItems.create();
-        if(!ModList.get().isLoaded("tacz")){
-            helper.assertTrue(item.isEmpty(),"Absent optional runtime never manufactures placeholder equipment");
-            helper.succeed();return;
-        }
-        var body=EntityType.VILLAGER.create(helper.getLevel());
-        try{
-            helper.assertTrue(body!=null&&!item.isEmpty()
-                            &&com.huntersandgates.immersion.OptionalTaczServiceItems.valid(item),
-                    "Live optional native index produces an actual compatible game item");
-            int ammo=com.huntersandgates.immersion.OptionalTaczServiceItems.rounds(item);
-            helper.assertTrue(ammo>0&&ammo<=8
-                            &&com.huntersandgates.immersion.OptionalTaczServiceItems.nativeOperatorConsumes(body),
-                    "Ordinary actual NPC uses the native finite-ammunition operator");
-            var encoded=item.save(helper.getLevel().registryAccess());
-            var loaded=net.minecraft.world.item.ItemStack.parseOptional(helper.getLevel().registryAccess(),(net.minecraft.nbt.CompoundTag)encoded);
-            helper.assertTrue(net.minecraft.world.item.ItemStack.matches(item,loaded)
-                            &&com.huntersandgates.immersion.OptionalTaczServiceItems.rounds(loaded)==ammo,
-                    "Native equipment retains all actual components and supply across serialization");
-            helper.assertTrue(com.huntersandgates.immersion.OptionalTaczServiceItems.replenish(item).isEmpty(),
-                    "Already loaded item cannot receive another supply");
-        }finally{if(body!=null)body.discard();}
-        helper.succeed();
-    }
-
-    @GameTest(template="empty",batch="huntersgates_manhwa_immersion",timeoutTicks=60)
     public static void actualOptionalTaczEventAndDamageProvenance(GameTestHelper helper) throws Exception {
         boolean loaded=ModList.get().isLoaded("tacz");
         if(!loaded){

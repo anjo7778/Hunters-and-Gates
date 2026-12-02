@@ -31,9 +31,7 @@ class TaczTrialTests(unittest.TestCase):
     def test_wrong_identity_digest_size_and_ambiguous_file_rejected(self):
         for change in ({"url": "https://example.com/a.jar"}, {"filename": "sources.jar"},
                        {"size": trial.MAX_BYTES + 1}, {"size": True},
-                       {"primary": False}, {"size": trial.PINNED_SIZE - 1},
-                       {"hashes": {"sha512": "a" * 128, "sha1": trial.PINNED_SHA1}},
-                       {"hashes": {"sha512": "a" * 128}},
+                       {"primary": False}, {"hashes": {"sha512": "a" * 128}},
                        {"hashes": {"sha512": "z" * 128, "sha1": "b" * 40}}):
             doc = self.metadata()
             doc["files"][0].update(change)

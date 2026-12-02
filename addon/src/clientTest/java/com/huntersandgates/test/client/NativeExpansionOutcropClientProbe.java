@@ -28,20 +28,23 @@ final class NativeExpansionOutcropClientProbe {
     private static final Map<String,BlockPos> GATE_POSITIONS=Map.of(
         "SS",new BlockPos(8,81,8),"NATIONAL",new BlockPos(-8,81,24),"GOD",new BlockPos(8,81,40));
     private static Fixture active;
+    private static Exit pendingExit;
+    private record Exit(Fixture fixture,Map<String,Object> row,long deadline){}
     private static volatile List<Map<String,Object>> evidence=List.of();
     static List<Map<String,Object>> evidence(){return evidence;}
     private record Fixture(NativeExpansionDepositContext.Pilot pilot,ServerLevel home,Vec3 position,float yaw,float pitch,
-                           ItemStack held,DatapackGateEntity gate,Method unbind,Method isBound,int priorReceipts,Set<UUID> priorInstances,long deadline){}
+                           ItemStack held,DatapackGateEntity gate,Method unbind,Method isBound,NativeUpperRaidFixture raid,int priorReceipts,Set<UUID> priorInstances,long deadline){}
     static void begin(ServerPlayer player,String rank){
         var server=player.getServer();
         check(server!=null&&server.isSameThread()&&Boolean.getBoolean("huntersgates.clientSmoke")
             &&"hunters-gates-client-smoke".equals(server.getWorldData().getLevelName()),"Upper outcrop disposable test only");
-        check(active==null&&player.serverLevel()==server.overworld()&&player.gameMode.getGameModeForPlayer()==GameType.SURVIVAL,"Unbound survival entrant");
+        check(active==null&&pendingExit==null&&player.serverLevel()==server.overworld()&&player.gameMode.getGameModeForPlayer()==GameType.SURVIVAL,"Unbound survival entrant");
         var pilot=NativeExpansionDepositContext.pilots().stream().filter(p->p.rank().equals(rank)).findFirst().orElseThrow();
         check(evidence.stream().noneMatch(r->rank.equals(r.get("rank"))),"Rank tested once");
         var home=player.serverLevel();var gatePos=Objects.requireNonNull(GATE_POSITIONS.get(rank));
         var area=new AABB(gatePos).inflate(4);
         var prior=new HashSet<UUID>();for(var gate:home.getEntitiesOfClass(DatapackGateEntity.class,area))prior.add(gate.getUUID());
+        NativeUpperRaidFixture raid=null;
         try{
             var rankClass=Class.forName("fr.saruki.slrdungeons.api.DungeonRank");
             var nativeRank=rankClass.getMethod("fromNumeric",int.class).invoke(null,pilot.threat());
@@ -75,15 +78,20 @@ final class NativeExpansionOutcropClientProbe {
             var gate=gates.getFirst();
             check(NativeExpansionDepositContext.resolve(gate).filter(b->b.pilot().equals(pilot)).isPresent(),"Real eligible gate");
             var previous=new HashSet<UUID>();for(var view:DungeonInstanceSavedData.get(server).views())previous.add(view.id());
+            raid=NativeUpperRaidFixture.prepare(player,rankClass,compat);
             active=new Fixture(pilot,home,player.position(),player.getYRot(),player.getXRot(),player.getMainHandItem().copy(),
-                gate,unbind,isBound,GateDepositLedger.get(server).size(),Set.copyOf(previous),home.getGameTime()+1200);
+                gate,unbind,isBound,raid,GateDepositLedger.get(server).size(),Set.copyOf(previous),home.getGameTime()+1200);
             player.connection.teleport(gatePos.getX()+.5,gatePos.getY(),gatePos.getZ()-1.5,0,0);
-            // Native public admission, not a direct generator invocation or
-            // test-only rank write. The exact wrapper must run on its own.
-            DatapackDungeonGateHandler.enter(player,gate);
+            // Actual native Society confirmation then its public Solo action.
+            // The original SLR generator wrapper must run on its own.
+            raid.request(player,gate,pilot.threat(),nativeRank,rankClass);
             LogUtils.getLogger().info("HG_PHASE6_UPPER_ENTRY_REQUEST rank={} gate={} generated={} bound={}",rank,gate.getUUID(),
                 DatapackDungeonGateHandler.isGenerated(gate),isBound.invoke(null,player));
-        }catch(ReflectiveOperationException e){throw new IllegalStateException("Pinned native admission API",e);}
+        }catch(ReflectiveOperationException|RuntimeException|Error failure){
+            if(active!=null){try{abort(player);}catch(RuntimeException suppressed){failure.addSuppressed(suppressed);}}
+            else if(raid!=null)raid.restore(player);
+            throw new IllegalStateException("Pinned native admission API",failure);
+        }
     }
     static boolean awaitAndMine(ServerPlayer player){
         var f=Objects.requireNonNull(active,"Native upper entry fixture");
@@ -92,7 +100,8 @@ final class NativeExpansionOutcropClientProbe {
                 +" generated="+DatapackDungeonGateHandler.isGenerated(f.gate())
                 +" dimension="+player.serverLevel().dimension().location()
                 +" binding="+player.getPersistentData().getString("slr_dungeon_instance"));
-            if(player.serverLevel()==f.home()||!DatapackDungeonGateHandler.isGenerated(f.gate()))return false;
+            if(player.serverLevel()==f.home()||!DatapackDungeonGateHandler.isGenerated(f.gate())
+                ||!NativeUpperRaidFixture.confirmed(player,f.gate()))return false;
             var level=player.serverLevel();
             check(level.dimension().location().equals(ResourceLocation.parse("sololeveling:dungeon_dimension_s")),"Native entry reached S carrier");
             var id=UUID.fromString(player.getPersistentData().getString("slr_dungeon_instance"));
@@ -154,26 +163,51 @@ final class NativeExpansionOutcropClientProbe {
                 Map.entry("rank",f.pilot().rank()),Map.entry("dungeon",instance.dungeonId().toString()),
                 Map.entry("dimension",level.dimension().location().toString()),Map.entry("native_threat",f.pilot().threat()),
                 Map.entry("gate_uuid",f.gate().getUUID().toString()),Map.entry("instance_uuid",id.toString()),
-                Map.entry("native_entry",true),Map.entry("physical_outcrops",true),Map.entry("automatic_blocks",receipt.plannedBlocks()),
+                Map.entry("native_entry",true),Map.entry("society_solo_confirmed",true),Map.entry("physical_outcrops",true),Map.entry("automatic_blocks",receipt.plannedBlocks()),
                 Map.entry("ore_counts",Map.copyOf(counts)),Map.entry("raw_mined",Map.copyOf(mined)),Map.entry("remaining_ores",Map.copyOf(remaining)),
                 Map.entry("one_receipt",true),Map.entry("native_completion_unchanged",true),Map.entry("survival_break",true),
                 Map.entry("actual_return_portal",false),Map.entry("save_rejoin",false),Map.entry("native_binding_cleared",true));
-            leave(player);var rows=new ArrayList<>(evidence);rows.add(row);evidence=List.copyOf(rows);return true;
-        }catch(RuntimeException|Error failure){try{leave(player);}catch(RuntimeException suppressed){failure.addSuppressed(suppressed);}throw failure;}
+            returnToGate(player,f);
+            pendingExit=new Exit(f,row,f.home().getGameTime()+400);
+            active=null;
+            return true;
+        }catch(RuntimeException|Error failure){try{abort(player);}catch(RuntimeException suppressed){failure.addSuppressed(suppressed);}throw failure;}
     }
-    private static void leave(ServerPlayer player){
-        var f=active;active=null;if(f==null)return;
+    private static void returnToGate(ServerPlayer player,Fixture f){
         try{
             f.unbind().invoke(null,player);
             check(!(Boolean)f.isBound().invoke(null,player)
                 &&player.getPersistentData().getString("slr_dungeon_instance").isBlank(),
                 "Native unbind clears the test entrant, not its occupied site");
-            player.teleportTo(f.home(),f.position().x,f.position().y,f.position().z,f.yaw(),f.pitch());
+            // Test-controlled exit, not a completed dungeon or return portal.
+            // Society's native tick settles the active raid near its origin.
+            var pos=GATE_POSITIONS.get(f.pilot().rank());
+            player.teleportTo(f.home(),pos.getX()+.5,pos.getY(),pos.getZ()-1.5,f.yaw(),f.pitch());
             player.setItemInHand(InteractionHand.MAIN_HAND,f.held());
-            check(player.serverLevel()==f.home(),"Test-only return to original arena completed");
-            LogUtils.getLogger().info("HG_PHASE6_UPPER_ENTRY_CLEAN rank={} nativeBindingCleared=true",f.pilot().rank());
-            // Leave native instance/site ownership untouched in the disposable world.
+            check(player.serverLevel()==f.home(),"Test-only return to original world completed");
         }catch(ReflectiveOperationException e){throw new IllegalStateException("Pinned native unbinding API",e);}
+    }
+    static boolean awaitRaidCleanup(ServerPlayer player){
+        var exit=Objects.requireNonNull(pendingExit,"Native raid cleanup fixture");
+        var f=exit.fixture();
+        if(f.home().getGameTime()>exit.deadline()){
+            pendingExit=null;f.raid().restore(player);
+            throw new IllegalStateException("Native Society raid cleanup timed out: "+f.pilot().rank());
+        }
+        if(NativeUpperRaidFixture.hasRaid(player))return false;
+        check(player.serverLevel()==f.home(),"Society cleanup occurred in the original world");
+        f.raid().restore(player);
+        player.teleportTo(f.home(),f.position().x,f.position().y,f.position().z,f.yaw(),f.pitch());
+        var row=new LinkedHashMap<String,Object>(exit.row());row.put("society_raid_finished",true);
+        var rows=new ArrayList<>(evidence);rows.add(Map.copyOf(row));evidence=List.copyOf(rows);
+        pendingExit=null;
+        LogUtils.getLogger().info("HG_PHASE6_UPPER_ENTRY_CLEAN rank={} nativeBindingCleared=true societyRaidFinished=true",f.pilot().rank());
+        return true;
+    }
+    private static void abort(ServerPlayer player){
+        var f=active;active=null;
+        if(f==null)return;
+        try{returnToGate(player,f);}finally{f.raid().restore(player);}
     }
     private static void check(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
     private NativeExpansionOutcropClientProbe(){}

@@ -204,15 +204,15 @@ class ClientEvidenceTests(unittest.TestCase):
             {"rank":rank,"dungeon":client.UPPER_EXPANSION_PILOTS[rank][1],
              "dimension":"sololeveling:dungeon_dimension_s","native_threat":client.UPPER_EXPANSION_PILOTS[rank][0],
              "gate_uuid":f"10000000-0000-4000-8000-{i:012d}","instance_uuid":f"20000000-0000-4000-8000-{i:012d}",
-             "native_entry":True,"physical_outcrops":True,"automatic_blocks":sum(quota.values()),
+             "native_entry":True,"society_solo_confirmed":True,"physical_outcrops":True,"automatic_blocks":sum(quota.values()),
              "ore_counts":{"huntersgates:"+m+"_ore":n for m,n in quota.items()},
              "raw_mined":{"huntersgates:raw_"+m:1 for m in quota},
              "remaining_ores":{"huntersgates:"+m+"_ore":n-1 for m,n in quota.items()},
              "one_receipt":True,"native_completion_unchanged":True,"survival_break":True,
-             "actual_return_portal":False,"save_rejoin":False,"native_binding_cleared":True}
+             "actual_return_portal":False,"save_rejoin":False,"native_binding_cleared":True,"society_raid_finished":True}
             for i,(rank,quota) in enumerate(client.UPPER_OUTCROP_QUOTAS.items(),1)]
         self.result["checks"] += ["upper native "+rank+" "+step for rank in client.UPPER_OUTCROP_QUOTAS
-            for step in ("begin gate entry","automatic outcrops and survival extraction")]
+            for step in ("begin gate entry","automatic outcrops and survival extraction","Society raid cleanup")]
         self.result["phase6_live_ore_trial"] = {"native_generator": True, "live_native_waves": 2,
             "normal_deaths": 2, "boss_deaths": 1, "slime_materials": 2, "orc_materials": 1,
             "actual_player_block_break": True, "native_completed": True, "native_return_portal": True,
@@ -368,7 +368,8 @@ class ClientEvidenceTests(unittest.TestCase):
                           ("native_threat",True),("instance_uuid",rows[1]["instance_uuid"]),("gate_uuid",rows[0]["instance_uuid"]),
                           ("raw_mined",{}),("remaining_ores",{}),("ore_counts",{"huntersgates:abyssium_ore":22}),
                           ("one_receipt",False),("native_completion_unchanged",False),("actual_return_portal",True),
-                          ("save_rejoin",True),("survival_break",False),("native_binding_cleared",False)):
+                          ("save_rejoin",True),("survival_break",False),("native_binding_cleared",False),
+                          ("society_solo_confirmed",False),("society_raid_finished",False)):
             self.result=deepcopy(original);self.result["phase6_upper_outcrops"][0][field]=bad;self.save()
             with self.subTest(field=field),self.assertRaisesRegex(ValueError,"Upper outcrop"):
                 client.verify(self.evidence,"abc123")

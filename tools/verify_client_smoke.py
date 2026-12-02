@@ -344,7 +344,7 @@ def verify_upper_outcrops(result):
             seen.add(value)
         if gates & instances:
             raise ValueError("Upper outcrop gate and instance identities conflated.")
-        for field in ("native_entry","physical_outcrops","one_receipt","native_completion_unchanged","survival_break","native_binding_cleared"):
+        for field in ("native_entry","society_solo_confirmed","physical_outcrops","one_receipt","native_completion_unchanged","survival_break","native_binding_cleared","society_raid_finished"):
             if row.get(field) is not True:
                 raise ValueError("Upper outcrop missing behavior: "+rank+"/"+field)
         for field in ("actual_return_portal","save_rejoin"):
@@ -359,7 +359,7 @@ def verify_upper_outcrops(result):
             actual=row.get(field)
             if not isinstance(actual,dict) or actual!=wanted or any(type(n) is not int for n in actual.values()):
                 raise ValueError("Upper outcrop exact material mismatch: "+rank+"/"+field)
-        for step in ("begin gate entry","automatic outcrops and survival extraction"):
+        for step in ("begin gate entry","automatic outcrops and survival extraction","Society raid cleanup"):
             if "upper native "+rank+" "+step not in result.get("checks",[]):
                 raise ValueError("Upper outcrop missing execution step: "+rank+"/"+step)
 

@@ -1245,6 +1245,50 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcAccessorySelectionPersistsAndRestrictsSameSlotReserveSwaps(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Accessory loadout owner",1000,"Fighter");
+            var heal=com.huntersandgates.equipment.CatalogArtifactContent.find("mercy_pendant").orElseThrow();
+            var cleanse=com.huntersandgates.equipment.CatalogArtifactContent.find("clarity_pendant").orElseThrow();
+            var ring=com.huntersandgates.equipment.ArtifactActivation.Kind.REGENERATION;
+            var pendant=f.sellToNpc(seller,buyer,new ItemStack(heal.item()));
+            var reserve=f.sellToNpc(seller,buyer,new ItemStack(cleanse.item()));
+            var hunter=f.materialize(buyer);hunter.setHealth(1);
+            helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                &&pendant.accessorySlot.equals("necklace")&&reserve.accessorySlot.isEmpty(),
+                "The actual paid first-use necklace occupies one logical slot");
+            hunter.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS,200,0));
+            var before=reserve.stack.copy();
+            helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                &&reserve.stack.equals(before)&&hunter.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS),
+                "Another necklace cannot swap immediately and consume a different family in the occupied slot");
+            var second=f.sellToNpc(seller,buyer,new ItemStack(ring.item()));
+            hunter.setHealth(1);
+            helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                &&second.accessorySlot.equals("ring_1")&&pendant.accessorySlot.equals("necklace"),
+                "Independent ring and necklace selections coexist");
+            var slots=com.huntersandgates.society.commerce.NpcArtifactUse.selectedSlots(f.state,buyer.hunterId);
+            helper.assertTrue(slots.size()==2&&slots.get("necklace").equals(pendant.id)&&slots.get("ring_1").equals(second.id),
+                "Logical slots reference only the actual original lots");
+            var restored=CommerceState.fromTag(f.state.toTag());
+            helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.selectedSlots(restored,buyer.hunterId).equals(slots)
+                &&restored.lot(pendant.id).stack.equals(pendant.stack),"Loadout and exact charged item persist together");
+            var malformed=f.state.toTag();
+            var rows=malformed.getList("lots",net.minecraft.nbt.Tag.TAG_COMPOUND);
+            for(int i=0;i<rows.size();i++){
+                var row=rows.getCompound(i);
+                if(row.getUUID("id").equals(reserve.id)){
+                    row.putString("accessory_slot","necklace");row.putLong("accessory_selected_at",0);
+                }
+            }
+            boolean rejected=false;
+            try{CommerceState.fromTag(malformed);}catch(IllegalArgumentException expected){rejected=true;}
+            helper.assertTrue(rejected,"Duplicate saved accessory slots fail closed");
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

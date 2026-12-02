@@ -34,8 +34,55 @@ public final class NpcArtifactUse {
         int remaining(ItemStack stack){return spec.remaining(stack);}
         ItemStack spent(ItemStack stack){return spec.spent(stack);}
     }
+    private record SlotPlan(String slot,Lot displaced){}
     private record Choice(Lot lot,NpcDefinition definition,ItemStack stack,LivingEntity recipient,
-                          java.util.List<LivingEntity> summons,Vec3 destination,double score){}
+                          java.util.List<LivingEntity> summons,Vec3 destination,SlotPlan loadout,double score){}
+    // Mirror the reviewed pack accessory layout; no native Curios entity
+    // inventory or render copy is created by this logical ownership selection.
+    private static java.util.List<String> slots(NpcDefinition d){
+        return switch(d.spec().slot()){
+            case "necklace" -> java.util.List.of("necklace");
+            case "ring" -> java.util.List.of("ring_1","ring_2");
+            case "back" -> java.util.List.of("back");
+            default -> java.util.List.of();
+        };
+    }
+    static void releaseSelection(Lot lot){lot.accessorySlot="";lot.accessorySelectedAt=-1;}
+    private static Lot occupant(CommerceState state,Owner owner,String slot){
+        for(var lot:state.lots.values())
+            if(lot.owner.equals(owner)&&lot.status==LotStatus.STORED&&lot.accessorySlot.equals(slot))return lot;
+        return null;
+    }
+    private static SlotPlan planSlot(MinecraftServer server,CommerceState state,HunterEntity actor,Lot lot,NpcDefinition d,long now){
+        var permitted=slots(d);
+        if(!lot.accessorySlot.isEmpty())
+            return permitted.contains(lot.accessorySlot)&&occupant(state,lot.owner,lot.accessorySlot)==lot
+                &&lot.accessorySelectedAt>=0&&lot.accessorySelectedAt<=now?new SlotPlan(lot.accessorySlot,null):null;
+        for(var slot:permitted)
+            if(occupant(state,lot.owner,slot)==null)return new SlotPlan(slot,null);
+        // An unused reserve can replace a selected accessory after ten seconds
+        // outside combat. Never swap repeatedly in a fight to evade slot limits.
+        if(actor.getTarget()!=null||actor.getHealth()<=0)return null;
+        Lot oldest=null;
+        for(var slot:permitted){
+            var current=occupant(state,lot.owner,slot);
+            if(current==null||!stored(current,lot.owner)||current.accessorySelectedAt<0
+                    ||now<current.accessorySelectedAt||now-current.accessorySelectedAt<200)continue;
+            var original=supported(decode(server,current));
+            if(original==null||!slots(original).contains(slot))continue;
+            if(oldest==null||current.accessorySelectedAt<oldest.accessorySelectedAt
+                    ||current.accessorySelectedAt==oldest.accessorySelectedAt&&current.id.compareTo(oldest.id)<0)oldest=current;
+        }
+        return oldest==null?null:new SlotPlan(oldest.accessorySlot,oldest);
+    }
+    /** No inventory copy; inspect only the persisted selection of this exact owner. */
+    public static java.util.Map<String,UUID> selectedSlots(CommerceState state,UUID hunter){
+        var result=new java.util.LinkedHashMap<String,UUID>();
+        var owner=Owner.hunter(hunter);
+        for(var lot:state.lots.values())
+            if(stored(lot,owner)&&!lot.accessorySlot.isEmpty())result.put(lot.accessorySlot,lot.id);
+        return java.util.Map.copyOf(result);
+    }
     private static boolean stored(Lot lot,Owner owner){
         return lot.owner.equals(owner)&&lot.status==LotStatus.STORED&&!lot.equipped
             &&lot.armorSlot.isEmpty()&&lot.armorViewEntity==null&&lot.bidder==null&&!lot.stack.isEmpty();
@@ -70,6 +117,7 @@ public final class NpcArtifactUse {
     /** Keep one best finite reserve per supported family, not every purchased duplicate. */
     static boolean retainReserve(MinecraftServer server,CommerceState state,Lot lot){
         if(!stored(lot,lot.owner)||lot.owner.kind()!=Kind.HUNTER)return false;
+        if(!lot.accessorySlot.isEmpty())return true;
         var stack=decode(server,lot);var d=supported(stack);
         if(d==null)return false;
         double value=reserveValue(d,stack);
@@ -196,14 +244,18 @@ public final class NpcArtifactUse {
                     ?NpcArtifactMobility.prepare(hunter,effect,recipient).orElse(null):null;
                 double score=urgency(hunter,effect,recipient,recipients,destination);
                 if(score<=0)continue;
+                SlotPlan loadout=planSlot(server,state,hunter,lot,definition,now);
+                if(loadout==null)continue;
                 if(choice==null||score>choice.score||score==choice.score&&lot.id.compareTo(choice.lot.id)<0)
-                    choice=new Choice(lot,definition,stack,recipient,recipients,destination,score);
+                    choice=new Choice(lot,definition,stack,recipient,recipients,destination,loadout,score);
             }
             if(choice==null||!eligible(hunter))return false;
             var lot=choice.lot;var d=choice.definition;var expected=choice.stack;var recipient=choice.recipient;
             if(!stored(lot,owner)||!ItemStack.matches(expected,decode(server,lot))
                     ||urgency(hunter,d.effect(),recipient,choice.summons,choice.destination)<=0||d.cooldown()<1||d.cooldown()>3600
                     ||now>Long.MAX_VALUE-d.cooldown())return false;
+            SlotPlan loadout=planSlot(server,state,hunter,lot,d,now);
+            if(loadout==null||!loadout.equals(choice.loadout))return false;
             var key=new ArtifactDeadline(profile.hunterId,d.key());
             if(state.npcArtifactDeadlines.getOrDefault(key,0L)>now)return false;
             if(state.npcArtifactDeadlines.size()>=MAX_ARTIFACT_DEADLINES){
@@ -215,8 +267,17 @@ public final class NpcArtifactUse {
             if(next.isEmpty()&&d.remaining(expected)!=1)return false;
             var original=lot.stack.copy();var replacement=next.isEmpty()?new CompoundTag():(CompoundTag)next.save(server.registryAccess());
             long deadline=now+d.cooldown();
+            // Record the selected original and, when allowed, release the old
+            // logical accessory. The same paid transaction owns all mutations.
+            String oldSlot=lot.accessorySlot;long oldSelected=lot.accessorySelectedAt;
+            Lot displaced=loadout.displaced;
+            long displacedAt=displaced==null?-1:displaced.accessorySelectedAt;
+            if(displaced!=null)releaseSelection(displaced);
+            if(oldSlot.isEmpty()){lot.accessorySlot=loadout.slot;lot.accessorySelectedAt=now;}
             state.npcArtifactDeadlines.put(key,deadline);
-            lot.stack=replacement.copy();if(next.isEmpty())lot.status=LotStatus.CLAIMED;
+            lot.stack=replacement.copy();
+            if(next.isEmpty()){lot.status=LotStatus.CLAIMED;releaseSelection(lot);}
+            String committedSlot=lot.accessorySlot;long committedAt=lot.accessorySelectedAt;
             state.changed();data.setDirty();
             // Debit the exact original and reserve the shared family deadline
             // before a native effect can invoke other callbacks.
@@ -229,9 +290,15 @@ public final class NpcArtifactUse {
             if(!applied){
                 if(state.lots.get(lot.id)==lot&&lot.owner.equals(owner)&&!lot.equipped
                         &&lot.status==(next.isEmpty()?LotStatus.CLAIMED:LotStatus.STORED)
-                        &&lot.stack.equals(replacement)&&state.npcArtifactDeadlines.getOrDefault(key,0L)==deadline){
-                    lot.stack=original;lot.status=LotStatus.STORED;state.npcArtifactDeadlines.remove(key);
-                    state.changed();data.setDirty();
+                        &&lot.stack.equals(replacement)&&lot.accessorySlot.equals(committedSlot)
+                        &&lot.accessorySelectedAt==committedAt
+                        &&(displaced==null||state.lots.get(displaced.id)==displaced
+                            &&stored(displaced,owner)&&displaced.accessorySlot.isEmpty()&&displaced.accessorySelectedAt==-1)
+                        &&state.npcArtifactDeadlines.getOrDefault(key,0L)==deadline){
+                    lot.stack=original;lot.status=LotStatus.STORED;
+                    lot.accessorySlot=oldSlot;lot.accessorySelectedAt=oldSelected;
+                    if(displaced!=null){displaced.accessorySlot=loadout.slot;displaced.accessorySelectedAt=displacedAt;}
+                    state.npcArtifactDeadlines.remove(key);state.changed();data.setDirty();
                 }
                 return false;
             }

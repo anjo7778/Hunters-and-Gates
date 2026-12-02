@@ -54,6 +54,9 @@ public final class CommerceState {
         // and a lease on exactly one physical entity.
         public String armorSlot="";
         public UUID armorViewEntity;
+        // Logical accessory slot references the original stored lot; no physical copy.
+        public String accessorySlot="";
+        public long accessorySelectedAt=-1;
         public String precedingWeapon = "";
         public long lastActionCycle = -1;
         public Lot(UUID id, Owner owner, CompoundTag stack, String title, long cycle) {
@@ -194,6 +197,8 @@ public final class CommerceState {
             tag.putBoolean("equipped", lot.equipped); tag.putString("previous_weapon", lot.precedingWeapon);
             tag.putString("armor_slot",lot.armorSlot);
             if(lot.armorViewEntity!=null)tag.putUUID("armor_view_entity",lot.armorViewEntity);
+            tag.putString("accessory_slot",lot.accessorySlot);
+            tag.putLong("accessory_selected_at",lot.accessorySelectedAt);
             tag.putLong("last_action", lot.lastActionCycle); lotTags.add(tag);
         }
         root.put("lots", lotTags);
@@ -255,6 +260,7 @@ public final class CommerceState {
                 uniquePut(state.npcArtifactDeadlines,key,number(tag,"ready_at",1,Long.MAX_VALUE));
             }
         var armorSlots=new java.util.HashSet<String>();
+        var accessorySlots=new java.util.HashSet<String>();
         for (Tag entry : list(root, "lots", MAX_LOTS)) {
             CompoundTag tag = (CompoundTag) entry;
             Lot lot = new Lot(uuid(tag, "id"), owner(tag, "owner"), compound(tag, "stack"),
@@ -278,6 +284,16 @@ public final class CommerceState {
                         ||!armorSlots.add(lot.owner.id()+"/"+lot.armorSlot))
                     throw new IllegalArgumentException("Invalid or duplicate owned armor slot");
             }else if(lot.armorViewEntity!=null)throw new IllegalArgumentException("Armor lease without slot");
+            lot.accessorySlot=tag.contains("accessory_slot")?string(tag,"accessory_slot",16):"";
+            lot.accessorySelectedAt=tag.contains("accessory_selected_at")
+                ?number(tag,"accessory_selected_at",-1,Long.MAX_VALUE):-1;
+            if(!lot.accessorySlot.isEmpty()){
+                if(!List.of("necklace","ring_1","ring_2","back").contains(lot.accessorySlot)
+                        ||lot.accessorySelectedAt<0||lot.equipped||!lot.armorSlot.isEmpty()
+                        ||lot.status!=LotStatus.STORED||lot.owner.kind()!=Kind.HUNTER
+                        ||!accessorySlots.add(lot.owner.id()+"/"+lot.accessorySlot))
+                    throw new IllegalArgumentException("Invalid or duplicate NPC accessory slot");
+            }else if(lot.accessorySelectedAt!=-1)throw new IllegalArgumentException("Accessory selection clock without slot");
             lot.lastActionCycle = number(tag, "last_action", -1, Long.MAX_VALUE);
             if (lot.status == LotStatus.AUCTION && (lot.reserve < 1 || lot.endsCycle <= lot.openedCycle || lot.equipped))
                 throw new IllegalArgumentException("Invalid active auction");

@@ -499,7 +499,8 @@ public final class CommerceService {
         thread(server);Lot lot=state.lots.get(lotId);
         var sellingHunter=data.getHunterProfile(seller);
         if(sellingHunter==null||sellingHunter.status!=HunterLifeStatus.ACTIVE
-                ||lot==null||lot.status!=LotStatus.STORED||lot.equipped||!lot.owner.equals(Owner.hunter(seller))||buyer.equals(seller))
+                ||lot==null||lot.status!=LotStatus.STORED||lot.equipped||!lot.accessorySlot.isEmpty()
+                ||state.activatingArtifacts.contains(seller)||!lot.owner.equals(Owner.hunter(seller))||buyer.equals(seller))
             return fail("This private lot is not available from that seller.");
         ItemStack item=decode(lot.stack,server); if(item.isEmpty())return fail("The lot's native item is unavailable.");
         long appraisal=marketValue(item,data);
@@ -788,13 +789,17 @@ public final class CommerceService {
         SocietyHunterProfile hunter = data.getHunterProfile(lot.owner.id());
         lot.lastActionCycle = cycle; state.changed();
         if (hunter == null) return; // retain lost identity's exact property for recovery; never invent a new owner
+        if(state.activatingArtifacts.contains(hunter.hunterId))return;
         if(hunter.status==HunterLifeStatus.DEAD){
+            // Logical accessories have no physical view to recover.
+            NpcArtifactUse.releaseSelection(lot);
             // Unknown physical equipment is retained, never automatically released
             // from an unresolved unloaded presence by a calendar-only death.
             if(!lot.equipped)inheritStoredLot(server,data,state,lot,hunter,cycle);
             return;
         }
-        if(hunter.status==HunterLifeStatus.RETIRED)return;
+        if(hunter.status==HunterLifeStatus.RETIRED){NpcArtifactUse.releaseSelection(lot);return;}
+        if(!lot.accessorySlot.isEmpty())return; // Selected original cannot be relisted.
         ItemStack item = decode(lot.stack, server);
         if (item.isEmpty()) return;
         // Never auto-equip or relist an unauthenticated unique or malformed
@@ -950,6 +955,7 @@ public final class CommerceService {
     private static void startAuction(Lot lot, long reserve, int days, long cycle) {
         lot.status = LotStatus.AUCTION; lot.reserve = reserve; lot.openedCycle = cycle; lot.endsCycle = cycle + days;
         lot.bid = 0; lot.bidder = null; lot.bids = 0; lot.equipped = false;
+        NpcArtifactUse.releaseSelection(lot);
     }
     private static HunterEntity nearbyGuard(ServerPlayer player,SocietyHunterProfile profile) {
         if(profile==null||profile.presenceEntityId==null)return null;

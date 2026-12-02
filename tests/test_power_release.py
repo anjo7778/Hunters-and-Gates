@@ -199,10 +199,9 @@ class ReleaseTests(unittest.TestCase):
     def test_only_exact_additive_curios_artifact_tags_are_allowed(self):
         ring="data/curios/tags/item/ring.json"
         necklace="data/curios/tags/item/necklace.json"
-        release.inspect_jar(make_jar({
-            ring:b'{"replace":false,"values":["huntersgates:regeneration_ring","huntersgates:dimensional_ring","huntersgates:voidstep_ring","huntersgates:suppression_bracelet","huntersgates:nullstrike_bracelet","huntersgates:kinetic_gauntlet","huntersgates:titan_gauntlet","huntersgates:windstep_ring","huntersgates:gale_strider_ring","huntersgates:miners_seal","huntersgates:deepforge_seal"]}',
-            necklace:b'{"replace":false,"values":["huntersgates:guardian_pendant","huntersgates:eternal_aegis","huntersgates:mana_heart","huntersgates:spatial_compass","huntersgates:astral_compass","huntersgates:ember_ward","huntersgates:inferno_ward","huntersgates:tidal_pendant","huntersgates:abyss_diver_pendant","huntersgates:clarity_pendant","huntersgates:purifying_amulet","huntersgates:mercy_pendant","huntersgates:lifeweaver_pendant","huntersgates:frost_ward","huntersgates:winterheart_ward"]}',
-            "data/curios/tags/item/back.json":b'{"replace":false,"values":["huntersgates:phantom_cloak","huntersgates:feather_charm","huntersgates:skyfall_cloak"]}'}),VERSION)
+        root = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
+        release.inspect_jar(make_jar({name:(root/name).read_bytes()
+            for name in (ring,necklace,"data/curios/tags/item/back.json")}),VERSION)
         for data in (b'{"replace":true,"values":["huntersgates:phantom_cloak"]}',
                      b'{"replace":false,"values":["minecraft:elytra"]}'):
             with self.subTest(data=data),self.assertRaisesRegex(release.ReleaseError,"Curios artifact"):
@@ -213,6 +212,16 @@ class ReleaseTests(unittest.TestCase):
                      b'[]'):
             with self.subTest(data=data),self.assertRaisesRegex(release.ReleaseError,"Curios artifact"):
                 release.inspect_jar(make_jar({ring:data}),VERSION)
+
+    def test_only_exact_additive_native_battleaxe_tag_is_allowed(self):
+        name = "data/minecraft/tags/item/axes.json"
+        root = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
+        actual = (root/name).read_bytes()
+        release.inspect_jar(make_jar({name:actual}), VERSION)
+        for payload in (b'{"replace":true,"values":[]}', b'{"replace":false,"values":["minecraft:iron_axe"]}',
+                        b'{"replace":false,"values":["huntersgates:argentite_battleaxe"]}'):
+            with self.subTest(payload=payload),self.assertRaisesRegex(release.ReleaseError,"battleaxe"):
+                release.inspect_jar(make_jar({name:payload}), VERSION)
 
     def test_archive_accepts_our_native_society_mixin_configuration(self):
         name = "huntersgates.society.mixins.json"

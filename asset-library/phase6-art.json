@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "1195a7a4473404601b5ad8a07c86f8f60c60c85ce3b4d6abba58b61875591bbb",
+      "sha256": "3157825050f3f3b70b56ff4102de0d9a801e70b36cdeb6beb933920b2fcd20df",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -3957,6 +3957,114 @@
       "sha256": "721f9604ceaa676676422e4fed0a1b59da771f474566b26ed1124ae9b0c67e27",
       "provenance": "First-party definition referencing existing Minecraft textures.",
       "purpose": "Finite-charge artifact or native preparation focus model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_battleaxe.json",
+      "sha256": "73c3b00e5c80b0c66ae014e269c421762e07c49f6aebce725575c2214d70abb4",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_battleaxe_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_waraxe.json",
+      "sha256": "73c3b00e5c80b0c66ae014e269c421762e07c49f6aebce725575c2214d70abb4",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_waraxe_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_cleaver.json",
+      "sha256": "73c3b00e5c80b0c66ae014e269c421762e07c49f6aebce725575c2214d70abb4",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_cleaver_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_executioner.json",
+      "sha256": "fc4d2504376250c44746783e3375041ab033c674e6e3700a083d25beb6d4d7e9",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_executioner_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_battleaxe.json",
+      "sha256": "99eadc43f28e3ebff7d18f7088a22e59766c1478bd9eba6f1e11472f3af72293",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_battleaxe_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_waraxe.json",
+      "sha256": "829c33f105d8c9564dac5a04c871c0c6c09acee37180a43de650ee011a607428",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_waraxe_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_cleaver.json",
+      "sha256": "99eadc43f28e3ebff7d18f7088a22e59766c1478bd9eba6f1e11472f3af72293",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_cleaver_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_executioner.json",
+      "sha256": "829c33f105d8c9564dac5a04c871c0c6c09acee37180a43de650ee011a607428",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_executioner_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_worldsplitter.json",
+      "sha256": "829c33f105d8c9564dac5a04c871c0c6c09acee37180a43de650ee011a607428",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_worldsplitter_haft.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft textures.",
+      "purpose": "Provisional native battleaxe or haft model"
     }
   ]
 }

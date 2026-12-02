@@ -8577,6 +8577,647 @@
         }
       ],
       "discovery_only": true
+    },
+    {
+      "id": "huntersgates:argentite_battleaxe",
+      "kind": "weapon",
+      "weapon_family": "battleaxe",
+      "grade": "D",
+      "rarity": "COMMON",
+      "status": "prototype_registered",
+      "moveset": "native_axe_pending_epic_fight_validation",
+      "effects": [],
+      "damage": 8,
+      "attack_speed": 0.9,
+      "durability": 320,
+      "enchantability": 16,
+      "role": "heavy_melee_axe",
+      "repair": "huntersgates:argentite_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/argentite_battleaxe",
+        "fallback": "huntersgates:argentite_battleaxe",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_d",
+        "tier": 2,
+        "mana": 120,
+        "time_ticks": 120,
+        "metal_count": 3,
+        "metal": "huntersgates:argentite_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_d"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/argentite_battleaxe_haft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_battleaxe_haft"
+        ],
+        "raw_inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "slrforge:handle_d",
+          "sololeveling:mana_crystal_d"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:argentite_battleaxe_haft",
+      "kind": "component",
+      "grade": "D",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/argentite_battleaxe_haft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_d",
+          "sololeveling:mana_crystal_d"
+        ],
+        "tier": 2,
+        "mana": 60,
+        "time_ticks": 60
+      }
+    },
+    {
+      "id": "huntersgates:mithril_waraxe",
+      "kind": "weapon",
+      "weapon_family": "battleaxe",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "moveset": "native_axe_pending_epic_fight_validation",
+      "effects": [],
+      "damage": 9,
+      "attack_speed": 0.95,
+      "durability": 720,
+      "enchantability": 18,
+      "role": "heavy_melee_axe",
+      "repair": "huntersgates:mithril_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/mithril_waraxe",
+        "fallback": "huntersgates:mithril_waraxe",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_c",
+        "tier": 3,
+        "mana": 200,
+        "time_ticks": 200,
+        "metal_count": 3,
+        "metal": "huntersgates:mithril_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_c"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/mithril_waraxe_haft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_waraxe_haft"
+        ],
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:handle_c",
+          "sololeveling:mana_crystal_c"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:mithril_waraxe_haft",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/mithril_waraxe_haft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_c",
+          "sololeveling:mana_crystal_c"
+        ],
+        "tier": 3,
+        "mana": 100,
+        "time_ticks": 100
+      }
+    },
+    {
+      "id": "huntersgates:adamantite_cleaver",
+      "kind": "weapon",
+      "weapon_family": "battleaxe",
+      "grade": "B",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "moveset": "native_axe_pending_epic_fight_validation",
+      "effects": [],
+      "damage": 11,
+      "attack_speed": 0.85,
+      "durability": 1000,
+      "enchantability": 18,
+      "role": "heavy_melee_axe",
+      "repair": "huntersgates:adamantite_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/adamantite_cleaver",
+        "fallback": "huntersgates:adamantite_cleaver",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_b",
+        "tier": 4,
+        "mana": 400,
+        "time_ticks": 400,
+        "metal_count": 3,
+        "metal": "huntersgates:adamantite_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_b"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/adamantite_cleaver_haft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_cleaver_haft"
+        ],
+        "raw_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "slrforge:handle_b",
+          "sololeveling:mana_crystal_b"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:adamantite_cleaver_haft",
+      "kind": "component",
+      "grade": "B",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/adamantite_cleaver_haft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_b",
+          "sololeveling:mana_crystal_b"
+        ],
+        "tier": 4,
+        "mana": 200,
+        "time_ticks": 200
+      }
+    },
+    {
+      "id": "huntersgates:orichalcum_executioner",
+      "kind": "weapon",
+      "weapon_family": "battleaxe",
+      "grade": "A",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "moveset": "native_axe_pending_epic_fight_validation",
+      "effects": [],
+      "damage": 12,
+      "attack_speed": 0.9,
+      "durability": 1150,
+      "enchantability": 20,
+      "role": "heavy_melee_axe",
+      "repair": "huntersgates:orichalcum_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/orichalcum_executioner",
+        "fallback": "huntersgates:orichalcum_executioner",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_a",
+        "tier": 5,
+        "mana": 640,
+        "time_ticks": 640,
+        "metal_count": 3,
+        "metal": "huntersgates:orichalcum_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_a"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/orichalcum_executioner_haft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_executioner_haft"
+        ],
+        "raw_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "slrforge:handle_a",
+          "sololeveling:mana_crystal_a"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:orichalcum_executioner_haft",
+      "kind": "component",
+      "grade": "A",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/orichalcum_executioner_haft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_a",
+          "sololeveling:mana_crystal_a"
+        ],
+        "tier": 5,
+        "mana": 320,
+        "time_ticks": 320
+      }
+    },
+    {
+      "id": "huntersgates:aetherium_battleaxe",
+      "kind": "weapon",
+      "weapon_family": "battleaxe",
+      "grade": "S",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "moveset": "native_axe_pending_epic_fight_validation",
+      "effects": [],
+      "damage": 14,
+      "attack_speed": 0.95,
+      "durability": 1350,
+      "enchantability": 20,
+      "role": "heavy_melee_axe",
+      "repair": "huntersgates:aetherium_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/aetherium_battleaxe",
+        "fallback": "huntersgates:aetherium_battleaxe",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 1280,
+        "time_ticks": 1280,
+        "metal_count": 3,
+        "metal": "huntersgates:aetherium_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_s"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/aetherium_battleaxe_haft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_battleaxe_haft"
+        ],
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "slrforge:handle_s",
+          "sololeveling:mana_crystal_s"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:aetherium_battleaxe_haft",
+      "kind": "component",
+      "grade": "S",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/aetherium_battleaxe_haft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "sololeveling:mana_crystal_s"
+        ],
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      }
+    },
+    {
+      "id": "huntersgates:abyssium_waraxe",
+      "kind": "weapon",
+      "weapon_family": "battleaxe",
+      "grade": "SS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "moveset": "native_axe_pending_epic_fight_validation",
+      "effects": [],
+      "damage": 16,
+      "attack_speed": 0.85,
+      "durability": 1550,
+      "enchantability": 22,
+      "role": "heavy_melee_axe",
+      "repair": "huntersgates:abyssium_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/abyssium_waraxe",
+        "fallback": "huntersgates:abyssium_waraxe",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 2080,
+        "time_ticks": 2080,
+        "metal_count": 3,
+        "metal": "huntersgates:abyssium_ingot",
+        "catalysts": [
+          "huntersgates:mana_crystal_ss"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ss",
+          "huntersgates:forgeworks/preparation/abyssium_waraxe_haft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_waraxe_haft"
+        ],
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "slrforge:handle_s",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_ss",
+        "crystal_refinement_included": true
+      }
+    },
+    {
+      "id": "huntersgates:abyssium_waraxe_haft",
+      "kind": "component",
+      "grade": "SS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/abyssium_waraxe_haft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:mana_crystal_ss"
+        ],
+        "tier": 6,
+        "mana": 720,
+        "time_ticks": 720
+      }
+    },
+    {
+      "id": "huntersgates:astralite_cleaver",
+      "kind": "weapon",
+      "weapon_family": "battleaxe",
+      "grade": "SSS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "moveset": "native_axe_pending_epic_fight_validation",
+      "effects": [],
+      "damage": 17,
+      "attack_speed": 0.9,
+      "durability": 1750,
+      "enchantability": 24,
+      "role": "heavy_melee_axe",
+      "repair": "huntersgates:astralite_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/astralite_cleaver",
+        "fallback": "huntersgates:astralite_cleaver",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 2720,
+        "time_ticks": 2720,
+        "metal_count": 3,
+        "metal": "huntersgates:astralite_ingot",
+        "catalysts": [
+          "huntersgates:mana_crystal_sss"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_sss",
+          "huntersgates:forgeworks/preparation/astralite_cleaver_haft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_cleaver_haft"
+        ],
+        "raw_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "slrforge:handle_s",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_sss",
+        "crystal_refinement_included": true
+      }
+    },
+    {
+      "id": "huntersgates:astralite_cleaver_haft",
+      "kind": "component",
+      "grade": "SSS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/astralite_cleaver_haft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:mana_crystal_sss"
+        ],
+        "tier": 6,
+        "mana": 880,
+        "time_ticks": 880
+      }
+    },
+    {
+      "id": "huntersgates:voidsteel_executioner",
+      "kind": "weapon",
+      "weapon_family": "battleaxe",
+      "grade": "EX",
+      "rarity": "LEGENDARY",
+      "status": "prototype_registered",
+      "moveset": "native_axe_pending_epic_fight_validation",
+      "effects": [],
+      "damage": 19,
+      "attack_speed": 0.85,
+      "durability": 1950,
+      "enchantability": 24,
+      "role": "heavy_melee_axe",
+      "repair": "huntersgates:voidsteel_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/voidsteel_executioner",
+        "fallback": "huntersgates:voidsteel_executioner",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 3480,
+        "time_ticks": 3480,
+        "metal_count": 3,
+        "metal": "huntersgates:voidsteel_ingot",
+        "catalysts": [
+          "huntersgates:mana_crystal_ex"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ex",
+          "huntersgates:forgeworks/preparation/voidsteel_executioner_haft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_executioner_haft"
+        ],
+        "raw_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "slrforge:handle_s",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_ex",
+        "crystal_refinement_included": true
+      }
+    },
+    {
+      "id": "huntersgates:voidsteel_executioner_haft",
+      "kind": "component",
+      "grade": "EX",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/voidsteel_executioner_haft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:mana_crystal_ex"
+        ],
+        "tier": 6,
+        "mana": 1100,
+        "time_ticks": 1100
+      }
+    },
+    {
+      "id": "huntersgates:primordium_worldsplitter",
+      "kind": "weapon",
+      "weapon_family": "battleaxe",
+      "grade": "X",
+      "rarity": "MYTHICAL",
+      "status": "prototype_registered",
+      "moveset": "native_axe_pending_epic_fight_validation",
+      "effects": [],
+      "damage": 22,
+      "attack_speed": 0.8,
+      "durability": 2400,
+      "enchantability": 26,
+      "role": "heavy_melee_axe",
+      "repair": "huntersgates:primordium_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/primordium_worldsplitter",
+        "fallback": "huntersgates:primordium_worldsplitter",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 4800,
+        "time_ticks": 4800,
+        "metal_count": 3,
+        "metal": "huntersgates:primordium_ingot",
+        "catalysts": [
+          "huntersgates:mana_crystal_x"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_x",
+          "huntersgates:forgeworks/preparation/primordium_worldsplitter_haft"
+        ],
+        "assembly_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_worldsplitter_haft"
+        ],
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "slrforge:handle_s",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_x",
+        "crystal_refinement_included": true
+      }
+    },
+    {
+      "id": "huntersgates:primordium_worldsplitter_haft",
+      "kind": "component",
+      "grade": "X",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/primordium_worldsplitter_haft",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:mana_crystal_x"
+        ],
+        "tier": 6,
+        "mana": 1440,
+        "time_ticks": 1440
+      }
     }
   ],
   "worldgen_enabled": false,
@@ -11487,6 +12128,240 @@
         "tier": 6,
         "mana": 960,
         "time_ticks": 960
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/argentite_battleaxe_haft",
+        "output": "huntersgates:argentite_battleaxe_haft",
+        "inputs": [
+          "slrforge:handle_d",
+          "sololeveling:mana_crystal_d"
+        ],
+        "pattern": null,
+        "tier": 2,
+        "mana": 60,
+        "time_ticks": 60
+      },
+      {
+        "recipe": "huntersgates:forgeworks/argentite_battleaxe",
+        "output": "huntersgates:argentite_battleaxe",
+        "inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_battleaxe_haft"
+        ],
+        "pattern": null,
+        "tier": 2,
+        "mana": 60,
+        "time_ticks": 60
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/mithril_waraxe_haft",
+        "output": "huntersgates:mithril_waraxe_haft",
+        "inputs": [
+          "slrforge:handle_c",
+          "sololeveling:mana_crystal_c"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 100,
+        "time_ticks": 100
+      },
+      {
+        "recipe": "huntersgates:forgeworks/mithril_waraxe",
+        "output": "huntersgates:mithril_waraxe",
+        "inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_waraxe_haft"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 100,
+        "time_ticks": 100
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/adamantite_cleaver_haft",
+        "output": "huntersgates:adamantite_cleaver_haft",
+        "inputs": [
+          "slrforge:handle_b",
+          "sololeveling:mana_crystal_b"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 200,
+        "time_ticks": 200
+      },
+      {
+        "recipe": "huntersgates:forgeworks/adamantite_cleaver",
+        "output": "huntersgates:adamantite_cleaver",
+        "inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_cleaver_haft"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 200,
+        "time_ticks": 200
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/orichalcum_executioner_haft",
+        "output": "huntersgates:orichalcum_executioner_haft",
+        "inputs": [
+          "slrforge:handle_a",
+          "sololeveling:mana_crystal_a"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/orichalcum_executioner",
+        "output": "huntersgates:orichalcum_executioner",
+        "inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_executioner_haft"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 320,
+        "time_ticks": 320
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/aetherium_battleaxe_haft",
+        "output": "huntersgates:aetherium_battleaxe_haft",
+        "inputs": [
+          "slrforge:handle_s",
+          "sololeveling:mana_crystal_s"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/aetherium_battleaxe",
+        "output": "huntersgates:aetherium_battleaxe",
+        "inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_battleaxe_haft"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/abyssium_waraxe_haft",
+        "output": "huntersgates:abyssium_waraxe_haft",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:mana_crystal_ss"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 720,
+        "time_ticks": 720
+      },
+      {
+        "recipe": "huntersgates:forgeworks/abyssium_waraxe",
+        "output": "huntersgates:abyssium_waraxe",
+        "inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_waraxe_haft"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 720,
+        "time_ticks": 720
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/astralite_cleaver_haft",
+        "output": "huntersgates:astralite_cleaver_haft",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:mana_crystal_sss"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 880,
+        "time_ticks": 880
+      },
+      {
+        "recipe": "huntersgates:forgeworks/astralite_cleaver",
+        "output": "huntersgates:astralite_cleaver",
+        "inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_cleaver_haft"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 880,
+        "time_ticks": 880
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/voidsteel_executioner_haft",
+        "output": "huntersgates:voidsteel_executioner_haft",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:mana_crystal_ex"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1100,
+        "time_ticks": 1100
+      },
+      {
+        "recipe": "huntersgates:forgeworks/voidsteel_executioner",
+        "output": "huntersgates:voidsteel_executioner",
+        "inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_executioner_haft"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1100,
+        "time_ticks": 1100
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/primordium_worldsplitter_haft",
+        "output": "huntersgates:primordium_worldsplitter_haft",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:mana_crystal_x"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1440,
+        "time_ticks": 1440
+      },
+      {
+        "recipe": "huntersgates:forgeworks/primordium_worldsplitter",
+        "output": "huntersgates:primordium_worldsplitter",
+        "inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_worldsplitter_haft"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1440,
+        "time_ticks": 1440
       }
     ],
     "routes": [
@@ -13594,6 +14469,180 @@
           "huntersgates:forgeworks/preparation/soul_anchor_focus",
           "huntersgates:forgeworks/soul_anchor"
         ]
+      },
+      {
+        "output": "huntersgates:argentite_battleaxe",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/argentite_battleaxe",
+        "raw_inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "slrforge:handle_d",
+          "sololeveling:mana_crystal_d"
+        ],
+        "mana": 120,
+        "time_ticks": 120,
+        "stages": [
+          "huntersgates:forgeworks/preparation/argentite_battleaxe_haft",
+          "huntersgates:forgeworks/argentite_battleaxe"
+        ]
+      },
+      {
+        "output": "huntersgates:mithril_waraxe",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/mithril_waraxe",
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:handle_c",
+          "sololeveling:mana_crystal_c"
+        ],
+        "mana": 200,
+        "time_ticks": 200,
+        "stages": [
+          "huntersgates:forgeworks/preparation/mithril_waraxe_haft",
+          "huntersgates:forgeworks/mithril_waraxe"
+        ]
+      },
+      {
+        "output": "huntersgates:adamantite_cleaver",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/adamantite_cleaver",
+        "raw_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "slrforge:handle_b",
+          "sololeveling:mana_crystal_b"
+        ],
+        "mana": 400,
+        "time_ticks": 400,
+        "stages": [
+          "huntersgates:forgeworks/preparation/adamantite_cleaver_haft",
+          "huntersgates:forgeworks/adamantite_cleaver"
+        ]
+      },
+      {
+        "output": "huntersgates:orichalcum_executioner",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/orichalcum_executioner",
+        "raw_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "slrforge:handle_a",
+          "sololeveling:mana_crystal_a"
+        ],
+        "mana": 640,
+        "time_ticks": 640,
+        "stages": [
+          "huntersgates:forgeworks/preparation/orichalcum_executioner_haft",
+          "huntersgates:forgeworks/orichalcum_executioner"
+        ]
+      },
+      {
+        "output": "huntersgates:aetherium_battleaxe",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/aetherium_battleaxe",
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "slrforge:handle_s",
+          "sololeveling:mana_crystal_s"
+        ],
+        "mana": 1280,
+        "time_ticks": 1280,
+        "stages": [
+          "huntersgates:forgeworks/preparation/aetherium_battleaxe_haft",
+          "huntersgates:forgeworks/aetherium_battleaxe"
+        ]
+      },
+      {
+        "output": "huntersgates:abyssium_waraxe",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/abyssium_waraxe",
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "slrforge:handle_s",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "mana": 2080,
+        "time_ticks": 2080,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ss",
+          "huntersgates:forgeworks/preparation/abyssium_waraxe_haft",
+          "huntersgates:forgeworks/abyssium_waraxe"
+        ]
+      },
+      {
+        "output": "huntersgates:astralite_cleaver",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/astralite_cleaver",
+        "raw_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "slrforge:handle_s",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "mana": 2720,
+        "time_ticks": 2720,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_sss",
+          "huntersgates:forgeworks/preparation/astralite_cleaver_haft",
+          "huntersgates:forgeworks/astralite_cleaver"
+        ]
+      },
+      {
+        "output": "huntersgates:voidsteel_executioner",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/voidsteel_executioner",
+        "raw_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "slrforge:handle_s",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "mana": 3480,
+        "time_ticks": 3480,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ex",
+          "huntersgates:forgeworks/preparation/voidsteel_executioner_haft",
+          "huntersgates:forgeworks/voidsteel_executioner"
+        ]
+      },
+      {
+        "output": "huntersgates:primordium_worldsplitter",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/primordium_worldsplitter",
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "slrforge:handle_s",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "mana": 4800,
+        "time_ticks": 4800,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_x",
+          "huntersgates:forgeworks/preparation/primordium_worldsplitter_haft",
+          "huntersgates:forgeworks/primordium_worldsplitter"
+        ]
       }
     ],
     "status": "two_slot_native_and_physical_test_pending_verification"
@@ -14923,6 +15972,22 @@
       },
       {
         "weapon": "huntersgates:primordium_greatblade",
+        "crystal": "huntersgates:mana_crystal_x"
+      },
+      {
+        "weapon": "huntersgates:abyssium_waraxe",
+        "crystal": "huntersgates:mana_crystal_ss"
+      },
+      {
+        "weapon": "huntersgates:astralite_cleaver",
+        "crystal": "huntersgates:mana_crystal_sss"
+      },
+      {
+        "weapon": "huntersgates:voidsteel_executioner",
+        "crystal": "huntersgates:mana_crystal_ex"
+      },
+      {
+        "weapon": "huntersgates:primordium_worldsplitter",
         "crystal": "huntersgates:mana_crystal_x"
       }
     ],
@@ -18935,5 +20000,37 @@
     ],
     "manufacturable_count": 53,
     "discovery_only_count": 2
+  },
+  "battleaxe_contract": {
+    "status": "native_axe_prototypes_pending_compile_and_gameplay",
+    "count": 9,
+    "grades": [
+      "D",
+      "C",
+      "B",
+      "A",
+      "S",
+      "SS",
+      "SSS",
+      "EX",
+      "X"
+    ],
+    "items": [
+      "huntersgates:argentite_battleaxe",
+      "huntersgates:mithril_waraxe",
+      "huntersgates:adamantite_cleaver",
+      "huntersgates:orichalcum_executioner",
+      "huntersgates:aetherium_battleaxe",
+      "huntersgates:abyssium_waraxe",
+      "huntersgates:astralite_cleaver",
+      "huntersgates:voidsteel_executioner",
+      "huntersgates:primordium_worldsplitter"
+    ],
+    "native_item_class": "AxeItem",
+    "exact_metal_repair": true,
+    "epic_fight_verified": false,
+    "npc_weapon_selection_enabled": false,
+    "tournament_enabled": false,
+    "exceptional_discovery_only_unchanged": true
   }
 }

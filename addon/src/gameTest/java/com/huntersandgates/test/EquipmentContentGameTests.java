@@ -54,7 +54,7 @@ public final class EquipmentContentGameTests {
             "Exactly one finite-trophy corrupted crystal manufacturing route");
         // Existing mandatory equipment acceptance also covers the integrated Phase 5
         // admission boundary. Query the real registered stacks, not catalogue mocks.
-        int reviewed=0, artifacts=0, upperArmor=0, exceptionalGear=0;
+        int reviewed=0, artifacts=0, upperArmor=0, exceptionalGear=0, axes=0;
         for (var profile : GearProfiles.all()) {
             var item=BuiltInRegistries.ITEM.get(ResourceLocation.parse(profile.id()));
             helper.assertTrue(item!=Items.AIR, "Profile is backed by a registered item: "+profile.id());
@@ -63,6 +63,16 @@ public final class EquipmentContentGameTests {
                 artifacts++;
                 helper.assertTrue(!TournamentSuppression.itemIssue(stack, EquipmentSlot.MAINHAND, Rank.GOD).isEmpty(),
                     "Active artifact must not be admitted as ordinary tournament equipment: "+profile.id());
+                continue;
+            }
+            if(com.huntersandgates.equipment.BattleAxeContent.isBattleAxe(stack)){
+                axes++;
+                helper.assertTrue(item instanceof net.minecraft.world.item.AxeItem&&profile.weapon()
+                    &&GearProfiles.find(stack).filter(profile::equals).isPresent(),
+                    "Exact real native battleaxe profile");
+                helper.assertTrue(EquipmentRunestones.eligible(stack),"Native battleaxe supports the existing paid weapon sockets");
+                helper.assertTrue(!TournamentSuppression.itemIssue(stack,EquipmentSlot.MAINHAND,Rank.GOD).isEmpty(),
+                    "New axe family remains excluded pending explicit combat review");
                 continue;
             }
             if(com.huntersandgates.equipment.ExceptionalGearContent.isExceptional(stack)){
@@ -102,7 +112,7 @@ public final class EquipmentContentGameTests {
             helper.assertTrue(!TournamentSuppression.itemIssue(stack,slot,Rank.GOD).isEmpty(),
                 "Malformed reinforcement is rejected even in highest division: "+profile.id());
         }
-        helper.assertTrue(reviewed==26 && artifacts==60 && upperArmor==20 && exceptionalGear==10, "Explicitly review every new profile before expanding admission");
+        helper.assertTrue(reviewed==26 && artifacts==60 && upperArmor==20 && exceptionalGear==10 && axes==9, "Explicitly review every new profile before expanding admission");
         helper.succeed();
     }
 }

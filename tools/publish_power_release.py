@@ -92,14 +92,15 @@ def inspect_jar(data: bytes, version: str) -> None:
                                  "data/minecraft/tags/block/mineable/pickaxe.json",
                                  "data/minecraft/tags/block/needs_iron_tool.json",
                                  "data/minecraft/tags/block/needs_diamond_tool.json",
+                                 "data/minecraft/tags/item/axes.json",
                                  "data/curios/tags/item/ring.json", "data/curios/tags/item/necklace.json", "data/curios/tags/item/back.json"}:
                     if not name.startswith(("assets/huntersgates/", "data/huntersgates/")) or name.lower().endswith(".jar"):
                         raise ReleaseError("Production JAR contains an unexpected bundled file.")
             # Curios is an external dependency. Permit only our three exact,
             # additive compatibility tags, never its implementation or overrides.
             allowed_curios = {
-                "data/curios/tags/item/ring.json": {"huntersgates:regeneration_ring", "huntersgates:dimensional_ring", "huntersgates:voidstep_ring", "huntersgates:suppression_bracelet", "huntersgates:nullstrike_bracelet", "huntersgates:kinetic_gauntlet", "huntersgates:titan_gauntlet", "huntersgates:windstep_ring", "huntersgates:gale_strider_ring", "huntersgates:miners_seal", "huntersgates:deepforge_seal"},
-                "data/curios/tags/item/necklace.json": {"huntersgates:guardian_pendant", "huntersgates:eternal_aegis", "huntersgates:mana_heart", "huntersgates:spatial_compass", "huntersgates:astral_compass", "huntersgates:ember_ward", "huntersgates:inferno_ward", "huntersgates:tidal_pendant", "huntersgates:abyss_diver_pendant", "huntersgates:clarity_pendant", "huntersgates:purifying_amulet", "huntersgates:mercy_pendant", "huntersgates:lifeweaver_pendant", "huntersgates:frost_ward", "huntersgates:winterheart_ward"},
+                "data/curios/tags/item/ring.json": {"huntersgates:regeneration_ring", "huntersgates:dimensional_ring", "huntersgates:voidstep_ring", "huntersgates:suppression_bracelet", "huntersgates:nullstrike_bracelet", "huntersgates:kinetic_gauntlet", "huntersgates:titan_gauntlet", "huntersgates:windstep_ring", "huntersgates:gale_strider_ring", "huntersgates:miners_seal", "huntersgates:deepforge_seal", "huntersgates:bastion_ring", "huntersgates:citadel_ring", "huntersgates:springheel_ring", "huntersgates:skyrunner_band", "huntersgates:valor_band", "huntersgates:warheart_band", "huntersgates:hunters_mark", "huntersgates:truthseeker_eye", "huntersgates:snare_seal", "huntersgates:gravitic_binding", "huntersgates:frostbind_sigil", "huntersgates:winters_grasp", "huntersgates:emberfang_seal", "huntersgates:dragonfire_signet", "huntersgates:nullstone_relic"},
+                "data/curios/tags/item/necklace.json": {"huntersgates:guardian_pendant", "huntersgates:eternal_aegis", "huntersgates:mana_heart", "huntersgates:spatial_compass", "huntersgates:astral_compass", "huntersgates:ember_ward", "huntersgates:inferno_ward", "huntersgates:tidal_pendant", "huntersgates:abyss_diver_pendant", "huntersgates:clarity_pendant", "huntersgates:purifying_amulet", "huntersgates:mercy_pendant", "huntersgates:lifeweaver_pendant", "huntersgates:frost_ward", "huntersgates:winterheart_ward", "huntersgates:nightglass_charm", "huntersgates:eclipse_lens", "huntersgates:cinderbreak_seal", "huntersgates:ashen_refuge", "huntersgates:breathstone", "huntersgates:abyssal_lung", "huntersgates:field_medic_charm", "huntersgates:lifebond_pendant", "huntersgates:purity_seal", "huntersgates:sanctum_relic", "huntersgates:scouts_beacon", "huntersgates:pathfinder_standard", "huntersgates:iron_covenant", "huntersgates:bulwark_emblem", "huntersgates:soul_anchor", "huntersgates:monarchs_crown"},
                 "data/curios/tags/item/back.json": {"huntersgates:phantom_cloak", "huntersgates:feather_charm", "huntersgates:skyfall_cloak"},
             }
             for name, allowed in allowed_curios.items():
@@ -117,6 +118,20 @@ def inspect_jar(data: bytes, version: str) -> None:
                         raise ValueError("non-additive or foreign accessory tag")
                 except (ValueError, KeyError, TypeError) as error:
                     raise ReleaseError("Invalid Curios artifact compatibility tag: " + name) from error
+            # Only this exact additive vanilla axe tag is authorized.
+            axe_tag = "data/minecraft/tags/item/axes.json"
+            if axe_tag in seen:
+                try:
+                    raw = jar.read(axe_tag)
+                    allowed_axes = {"huntersgates:argentite_battleaxe", "huntersgates:mithril_waraxe", "huntersgates:adamantite_cleaver", "huntersgates:orichalcum_executioner", "huntersgates:aetherium_battleaxe", "huntersgates:abyssium_waraxe", "huntersgates:astralite_cleaver", "huntersgates:voidsteel_executioner", "huntersgates:primordium_worldsplitter"}
+                    tag = json.loads(raw)
+                    if (len(raw) > 2048 or type(tag) is not dict or set(tag) != {"replace", "values"}
+                            or tag["replace"] is not False or not isinstance(tag["values"], list)
+                            or any(type(v) is not str for v in tag["values"])
+                            or set(tag["values"]) != allowed_axes or len(tag["values"]) != len(allowed_axes)):
+                        raise ValueError("non-additive or foreign axe tag")
+                except (ValueError, KeyError, TypeError) as error:
+                    raise ReleaseError("Invalid native battleaxe compatibility tag.") from error
             if "com/huntersandgates/huntersgates.class" not in seen:
                 raise ReleaseError("Production addon entrypoint is missing.")
             metadata = tomllib.loads(jar.read("META-INF/neoforge.mods.toml").decode("utf-8"))

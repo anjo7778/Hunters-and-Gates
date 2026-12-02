@@ -14,6 +14,15 @@ import static com.huntersandgates.equipment.EquipmentPriceRules.*;
 public final class EquipmentMarketValue {
     // Explicitly reviewed IDs only. No suffix-based pricing of another mod's items.
     private static final Map<String,Profile> COMPONENTS=Map.ofEntries(
+        Map.entry("huntersgates:argentite_battleaxe_haft",new Profile(Grade.D,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:mithril_waraxe_haft",new Profile(Grade.C,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:adamantite_cleaver_haft",new Profile(Grade.B,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:orichalcum_executioner_haft",new Profile(Grade.A,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:aetherium_battleaxe_haft",new Profile(Grade.S,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:abyssium_waraxe_haft",new Profile(Grade.SS,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:astralite_cleaver_haft",new Profile(Grade.SSS,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:voidsteel_executioner_haft",new Profile(Grade.EX,Rarity.UNCOMMON,Kind.COMPONENT)),
+        Map.entry("huntersgates:primordium_worldsplitter_haft",new Profile(Grade.X,Rarity.UNCOMMON,Kind.COMPONENT)),
         Map.entry("huntersgates:soul_anchor_focus",new Profile(Grade.X,Rarity.UNCOMMON,Kind.COMPONENT)),
         Map.entry("huntersgates:scouts_beacon_focus",new Profile(Grade.C,Rarity.UNCOMMON,Kind.COMPONENT)),
         Map.entry("huntersgates:pathfinder_standard_focus",new Profile(Grade.SS,Rarity.UNCOMMON,Kind.COMPONENT)),

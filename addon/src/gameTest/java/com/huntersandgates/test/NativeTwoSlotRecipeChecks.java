@@ -224,6 +224,24 @@ final class NativeTwoSlotRecipeChecks {
         new Stage("huntersgates:forgeworks/emberfang_seal","huntersgates:emberfang_seal",List.of("huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:emberfang_seal_focus"),null,4,160,160),
         new Stage("huntersgates:forgeworks/preparation/dragonfire_signet_focus","huntersgates:dragonfire_signet_focus",List.of("huntersgates:mana_crystal_ss","minecraft:fire_charge"),null,6,400,400),
         new Stage("huntersgates:forgeworks/dragonfire_signet","huntersgates:dragonfire_signet",List.of("huntersgates:abyssium_ingot","huntersgates:abyssium_ingot","huntersgates:dragonfire_signet_focus"),null,6,400,400),
+        new Stage("huntersgates:forgeworks/preparation/argentite_battleaxe_haft","huntersgates:argentite_battleaxe_haft",List.of("slrforge:handle_d","sololeveling:mana_crystal_d"),null,2,60,60),
+        new Stage("huntersgates:forgeworks/argentite_battleaxe","huntersgates:argentite_battleaxe",List.of("huntersgates:argentite_ingot","huntersgates:argentite_ingot","huntersgates:argentite_ingot","huntersgates:argentite_battleaxe_haft"),null,2,60,60),
+        new Stage("huntersgates:forgeworks/preparation/mithril_waraxe_haft","huntersgates:mithril_waraxe_haft",List.of("slrforge:handle_c","sololeveling:mana_crystal_c"),null,3,100,100),
+        new Stage("huntersgates:forgeworks/mithril_waraxe","huntersgates:mithril_waraxe",List.of("huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_waraxe_haft"),null,3,100,100),
+        new Stage("huntersgates:forgeworks/preparation/adamantite_cleaver_haft","huntersgates:adamantite_cleaver_haft",List.of("slrforge:handle_b","sololeveling:mana_crystal_b"),null,4,200,200),
+        new Stage("huntersgates:forgeworks/adamantite_cleaver","huntersgates:adamantite_cleaver",List.of("huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_cleaver_haft"),null,4,200,200),
+        new Stage("huntersgates:forgeworks/preparation/orichalcum_executioner_haft","huntersgates:orichalcum_executioner_haft",List.of("slrforge:handle_a","sololeveling:mana_crystal_a"),null,5,320,320),
+        new Stage("huntersgates:forgeworks/orichalcum_executioner","huntersgates:orichalcum_executioner",List.of("huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_executioner_haft"),null,5,320,320),
+        new Stage("huntersgates:forgeworks/preparation/aetherium_battleaxe_haft","huntersgates:aetherium_battleaxe_haft",List.of("slrforge:handle_s","sololeveling:mana_crystal_s"),null,6,640,640),
+        new Stage("huntersgates:forgeworks/aetherium_battleaxe","huntersgates:aetherium_battleaxe",List.of("huntersgates:aetherium_ingot","huntersgates:aetherium_ingot","huntersgates:aetherium_ingot","huntersgates:aetherium_battleaxe_haft"),null,6,640,640),
+        new Stage("huntersgates:forgeworks/preparation/abyssium_waraxe_haft","huntersgates:abyssium_waraxe_haft",List.of("slrforge:handle_s","huntersgates:mana_crystal_ss"),null,6,720,720),
+        new Stage("huntersgates:forgeworks/abyssium_waraxe","huntersgates:abyssium_waraxe",List.of("huntersgates:abyssium_ingot","huntersgates:abyssium_ingot","huntersgates:abyssium_ingot","huntersgates:abyssium_waraxe_haft"),null,6,720,720),
+        new Stage("huntersgates:forgeworks/preparation/astralite_cleaver_haft","huntersgates:astralite_cleaver_haft",List.of("slrforge:handle_s","huntersgates:mana_crystal_sss"),null,6,880,880),
+        new Stage("huntersgates:forgeworks/astralite_cleaver","huntersgates:astralite_cleaver",List.of("huntersgates:astralite_ingot","huntersgates:astralite_ingot","huntersgates:astralite_ingot","huntersgates:astralite_cleaver_haft"),null,6,880,880),
+        new Stage("huntersgates:forgeworks/preparation/voidsteel_executioner_haft","huntersgates:voidsteel_executioner_haft",List.of("slrforge:handle_s","huntersgates:mana_crystal_ex"),null,6,1100,1100),
+        new Stage("huntersgates:forgeworks/voidsteel_executioner","huntersgates:voidsteel_executioner",List.of("huntersgates:voidsteel_ingot","huntersgates:voidsteel_ingot","huntersgates:voidsteel_ingot","huntersgates:voidsteel_executioner_haft"),null,6,1100,1100),
+        new Stage("huntersgates:forgeworks/preparation/primordium_worldsplitter_haft","huntersgates:primordium_worldsplitter_haft",List.of("slrforge:handle_s","huntersgates:mana_crystal_x"),null,6,1440,1440),
+        new Stage("huntersgates:forgeworks/primordium_worldsplitter","huntersgates:primordium_worldsplitter",List.of("huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:primordium_worldsplitter_haft"),null,6,1440,1440),
         new Stage("huntersgates:forgeworks/preparation/soul_anchor_focus","huntersgates:soul_anchor_focus",List.of("huntersgates:mana_crystal_x","minecraft:echo_shard"),null,6,960,960),
         new Stage("huntersgates:forgeworks/soul_anchor","huntersgates:soul_anchor",List.of("huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:soul_anchor_focus"),null,6,960,960),
         new Stage("huntersgates:forgeworks/preparation/winterheart_ward_focus","huntersgates:winterheart_ward_focus",List.of("huntersgates:mana_crystal_ss","minecraft:snowball"),null,6,400,400),
@@ -255,7 +273,8 @@ final class NativeTwoSlotRecipeChecks {
             String path=ResourceLocation.parse(stage.recipe()).getPath();
             boolean preparation=path.contains("/preparation/"),shaping=path.contains("/shaping/");
             String output=ResourceLocation.parse(stage.output()).getPath();
-            boolean weapon=Set.of("argentite_sword","argentite_dagger","mithril_sword","adamantite_greatsword","orichalcum_runeblade","aetherium_blade","abyssium_reaver","astralite_edge","voidsteel_saber","primordium_greatblade").contains(output);
+            boolean weapon=Set.of("argentite_sword","argentite_dagger","mithril_sword","adamantite_greatsword","orichalcum_runeblade","aetherium_blade","abyssium_reaver","astralite_edge","voidsteel_saber","primordium_greatblade").contains(output)
+                ||com.huntersandgates.equipment.BattleAxeContent.ownsRecipeOutput(output);
             boolean artifact=Set.of("guardian_pendant","regeneration_ring","phantom_cloak","mana_heart","aegis_frame","corrupted_crystal").contains(output)
                 ||com.huntersandgates.equipment.CatalogArtifactContent.isArtifactId(output)
                 ||com.huntersandgates.equipment.CatalogArtifactContent.isFocusId(output);

@@ -129,7 +129,16 @@ public final class GearProfiles {
         new Profile("huntersgates:dragonfire_signet","artifact","SS","EPIC",null),
         new Profile("huntersgates:soul_anchor","artifact","X","MYTHICAL",null),
         new Profile("huntersgates:monarchs_crown","artifact","GOD","DIVINE",null),
-        new Profile("huntersgates:nullstone_relic","artifact","OMEGA","MYTHICAL",null)
+        new Profile("huntersgates:nullstone_relic","artifact","OMEGA","MYTHICAL",null),
+        new Profile("huntersgates:argentite_battleaxe","weapon","D","COMMON","huntersgates:argentite_ingot"),
+        new Profile("huntersgates:mithril_waraxe","weapon","C","UNCOMMON","huntersgates:mithril_ingot"),
+        new Profile("huntersgates:adamantite_cleaver","weapon","B","RARE","huntersgates:adamantite_ingot"),
+        new Profile("huntersgates:orichalcum_executioner","weapon","A","RARE","huntersgates:orichalcum_ingot"),
+        new Profile("huntersgates:aetherium_battleaxe","weapon","S","EPIC","huntersgates:aetherium_ingot"),
+        new Profile("huntersgates:abyssium_waraxe","weapon","SS","EPIC","huntersgates:abyssium_ingot"),
+        new Profile("huntersgates:astralite_cleaver","weapon","SSS","EPIC","huntersgates:astralite_ingot"),
+        new Profile("huntersgates:voidsteel_executioner","weapon","EX","LEGENDARY","huntersgates:voidsteel_ingot"),
+        new Profile("huntersgates:primordium_worldsplitter","weapon","X","MYTHICAL","huntersgates:primordium_ingot")
     );
     private static final Map<String,Profile> INDEX=build();
     private static Map<String,Profile> build(){
@@ -141,7 +150,7 @@ public final class GearProfiles {
     public static Optional<Profile> find(ItemStack stack){
         if(stack==null||stack.isEmpty())return Optional.empty();
         var profile=INDEX.get(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
-        if(profile==null||profile.weapon()&&!(stack.getItem() instanceof SwordItem)
+        if(profile==null||profile.weapon()&&!(stack.getItem() instanceof SwordItem)&&!BattleAxeContent.isBattleAxe(stack)
             ||profile.armor()&&!(stack.getItem() instanceof ArmorItem))return Optional.empty();
         return Optional.of(profile);
     }

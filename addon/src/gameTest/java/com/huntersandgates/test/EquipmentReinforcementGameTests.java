@@ -55,12 +55,47 @@ public final class EquipmentReinforcementGameTests {
         helper.assertTrue(modifiers.containsAll(baseline),"Original native gear attributes retained");
     }
 
+    @GameTest(template="empty",batch="equipment_enhancement",timeoutTicks=100)
+    public static void battleaxesHaveNativeAttributesRepairAndPaidRunes(GameTestHelper helper){
+        try(var actor=TestHunters.awakened(helper)){
+            var player=actor.player;
+            player.giveExperienceLevels(100);
+            var axeTag=net.minecraft.tags.TagKey.create(Registries.ITEM,ResourceLocation.withDefaultNamespace("axes"));
+            helper.assertTrue(BattleAxeContent.all().size()==9,"Nine real axe definitions");
+            for(var d:BattleAxeContent.all()){
+                var item=stack("huntersgates:"+d.id());
+                var profile=GearProfiles.find(item).orElseThrow();
+                helper.assertTrue(item.getItem() instanceof AxeItem&&item.is(axeTag)&&BattleAxeContent.isBattleAxe(item)
+                    &&profile.weapon()&&profile.grade().equals(d.grade())&&profile.rarity().equals(d.rarity())
+                    &&item.getMaxDamage()==d.durability(),"Native axe identity, tag, grade and durability");
+                helper.assertTrue(item.getItem().isValidRepairItem(item,stack(d.repair()))
+                    &&!item.getItem().isValidRepairItem(item,new ItemStack(Items.IRON_INGOT)),"Exact real repair material");
+                var modifiers=item.getAttributeModifiers().modifiers();
+                double damage=1+modifiers.stream().filter(e->e.attribute().equals(Attributes.ATTACK_DAMAGE)&&e.slot().test(EquipmentSlot.MAINHAND))
+                    .mapToDouble(e->e.modifier().amount()).sum();
+                double speed=4+modifiers.stream().filter(e->e.attribute().equals(Attributes.ATTACK_SPEED)&&e.slot().test(EquipmentSlot.MAINHAND))
+                    .mapToDouble(e->e.modifier().amount()).sum();
+                helper.assertTrue(Math.abs(damage-d.damage())<.001&&Math.abs(speed-d.speed())<.001,"Exact provisional native attack attributes");
+            }
+            var axe=stack("huntersgates:mithril_waraxe");
+            var rune=stack("huntersgates:precision_runestone");
+            var m=menu(helper,player,axe,rune);
+            var result=m.getSlot(2).getItem().copy();int cost=m.getCost(),xp=player.experienceLevel;
+            helper.assertTrue(result.is(axe.getItem())&&EquipmentRunestones.socket(result).rune()==EquipmentRunestones.Rune.PRECISION
+                &&cost==EquipmentRunestones.BASE_XP,"Real axe uses native paid weapon socket");
+            m.clicked(2,0,ClickType.PICKUP,player);
+            helper.assertTrue(ItemStack.matches(result,m.getCarried())&&m.getSlot(1).getItem().isEmpty()
+                &&player.experienceLevel==xp-cost,"Paid axe socket consumes exact rune and XP");
+        }
+        helper.succeed();
+    }
+
     @GameTest(template="empty",batch="equipment_enhancement",timeoutTicks=120)
     public static void actualAnvilReinforcementChargesCrystalsAndXpAndRetainsItem(GameTestHelper helper){
         var enchantment=helper.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.UNBREAKING);
         try(var actor=TestHunters.awakened(helper)){
             var player=actor.player;
-            for(String id:List.of("huntersgates:argentite_sword","huntersgates:adamantite_guardian_chestplate")){
+            for(String id:List.of("huntersgates:argentite_sword","huntersgates:adamantite_guardian_chestplate","huntersgates:mithril_waraxe")){
                 var item=stack(id);int damage=item.getMaxDamage()/2;item.setDamageValue(damage);
                 item.set(DataComponents.CUSTOM_NAME,Component.literal("Persistent test item"));
                 item.enchant(enchantment,1);
@@ -106,7 +141,7 @@ public final class EquipmentReinforcementGameTests {
         try(var actor=TestHunters.awakened(helper)){
             var player=actor.player;
             var enchantment=helper.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.UNBREAKING);
-            for(String id:List.of("huntersgates:argentite_sword","huntersgates:adamantite_guardian_chestplate")){
+            for(String id:List.of("huntersgates:argentite_sword","huntersgates:adamantite_guardian_chestplate","huntersgates:mithril_waraxe")){
                 var item=stack(id);
                 var reagent=new ItemStack(EquipmentContent.CORRUPTED_CRYSTAL.get(),8);
                 helper.assertTrue(menu(helper,player,item,reagent).getSlot(2).getItem().isEmpty(),
@@ -186,7 +221,7 @@ public final class EquipmentReinforcementGameTests {
             var artifact=menu(helper,player,new ItemStack(ArtifactContent.GUARDIAN_PENDANT.get()),crystals(64));
             helper.assertTrue(artifact.getSlot(2).getItem().isEmpty(),"No finite-charge artifact enhancement");
             // Every listed item is real and type-checked, including the two endgame weapons.
-            helper.assertTrue(GearProfiles.all().size()==85,"Exact finished gear catalogue");
+            helper.assertTrue(GearProfiles.all().size()==125,"Exact finished gear catalogue");
             for(var p:GearProfiles.all())helper.assertTrue(GearProfiles.find(stack(p.id())).filter(p::equals).isPresent(),"Real registered gear metadata "+p.id());
         }
         helper.succeed();

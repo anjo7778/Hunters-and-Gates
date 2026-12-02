@@ -85,6 +85,15 @@ public final class CommerceState {
         }
     }
 
+    /** Exact ordinary iron-sword stock; no speculative output stack is saved. */
+    public record NpcCraft(UUID iron,UUID sticks,int country,int ironCount,int stickCount) {
+        public NpcCraft {
+            Objects.requireNonNull(iron);Objects.requireNonNull(sticks);
+            if(iron.equals(sticks)||country<0||country>31||!NpcCraftRules.validStock(ironCount,stickCount))
+                throw new IllegalArgumentException("Invalid NPC craft reservation");
+        }
+    }
+
     public static final class Order {
         public final UUID id;
         public final UUID player;
@@ -99,6 +108,8 @@ public final class CommerceState {
         MasterworkDesigns.Key designStudy;
         NpcRepair npcRepair;
         public NpcRepair npcRepair(){return npcRepair;}
+        NpcCraft npcCraft;
+        public NpcCraft npcCraft(){return npcCraft;}
         public int completedWork;
         public long lastWorkCycle;
         public OrderStatus status = OrderStatus.WORKING;
@@ -226,6 +237,12 @@ public final class CommerceState {
             tag.put("inputs", stackTags(order.inputs)); tag.put("outputs", stackTags(order.outputs));
             tag.putLong("fee", order.fee); tag.putInt("required", order.requiredWork); tag.putInt("completed", order.completedWork);
             tag.putString("profession",order.profession);
+            if(order.npcCraft!=null){
+                var craft=order.npcCraft;var reservation=new CompoundTag();
+                reservation.putUUID("iron",craft.iron());reservation.putUUID("sticks",craft.sticks());
+                reservation.putInt("country",craft.country());reservation.putInt("iron_count",craft.ironCount());
+                reservation.putInt("stick_count",craft.stickCount());tag.put("npc_craft",reservation);
+            }
             if(order.designStudy!=null&&order.status==OrderStatus.WORKING){
                 var study=new CompoundTag();study.putString("recipe",order.designStudy.recipe());study.putString("item",order.designStudy.item());
                 tag.put("design_study",study);
@@ -343,28 +360,44 @@ public final class CommerceState {
                         string(study,"item",MasterworkDesigns.MAX_ID));
             }
             if(order.customer.kind()==Kind.HUNTER){
-                if(order.requiredWork!=1||!order.inputs.isEmpty()||!order.outputs.isEmpty()||order.designStudy!=null
+                if(order.requiredWork>8||!order.inputs.isEmpty()||!order.outputs.isEmpty()||order.designStudy!=null
                         ||order.customer.id().equals(order.specialist)
                         ||!(order.profession.equals("BLACKSMITH")||order.profession.equals("ENGINEER")))
                     throw new IllegalArgumentException("Invalid NPC workshop order");
                 if(order.status==OrderStatus.WORKING){
-                    var r=compound(tag,"npc_repair");
-                    if(!r.getAllKeys().equals(java.util.Set.of("equipment","material","country","max_damage","from_damage","to_damage","units"))
-                            ||order.completedWork!=0||!repairCustomers.add(order.customer.id()))
-                        throw new IllegalArgumentException("Invalid or duplicate NPC repair");
-                    order.npcRepair=new NpcRepair(uuid(r,"equipment"),uuid(r,"material"),integer(r,"country",0,31),
-                            integer(r,"max_damage",4,NpcRepairRules.MAX_DURABILITY),
-                            integer(r,"from_damage",1,NpcRepairRules.MAX_DURABILITY),
-                            integer(r,"to_damage",0,NpcRepairRules.MAX_DURABILITY),integer(r,"units",1,NpcRepairRules.MAX_UNITS));
-                    for(UUID id:List.of(order.npcRepair.equipment(),order.npcRepair.material())){
+                    boolean repair=tag.contains("npc_repair"),craft=tag.contains("npc_craft");
+                    if(repair==craft||order.completedWork>=order.requiredWork||!repairCustomers.add(order.customer.id()))
+                        throw new IllegalArgumentException("Invalid or duplicate NPC workshop reservation");
+                    List<UUID> stock;int country;
+                    if(repair){
+                        var r=compound(tag,"npc_repair");
+                        if(!r.getAllKeys().equals(java.util.Set.of("equipment","material","country","max_damage","from_damage","to_damage","units"))
+                                ||order.requiredWork!=1||order.completedWork!=0)
+                            throw new IllegalArgumentException("Invalid NPC repair");
+                        order.npcRepair=new NpcRepair(uuid(r,"equipment"),uuid(r,"material"),integer(r,"country",0,31),
+                                integer(r,"max_damage",4,NpcRepairRules.MAX_DURABILITY),
+                                integer(r,"from_damage",1,NpcRepairRules.MAX_DURABILITY),
+                                integer(r,"to_damage",0,NpcRepairRules.MAX_DURABILITY),integer(r,"units",1,NpcRepairRules.MAX_UNITS));
+                        stock=List.of(order.npcRepair.equipment(),order.npcRepair.material());country=order.npcRepair.country();
+                    }else{
+                        var r=compound(tag,"npc_craft");
+                        if(!r.getAllKeys().equals(java.util.Set.of("iron","sticks","country","iron_count","stick_count"))
+                                ||!order.profession.equals("BLACKSMITH"))
+                            throw new IllegalArgumentException("Invalid NPC craft");
+                        order.npcCraft=new NpcCraft(uuid(r,"iron"),uuid(r,"sticks"),integer(r,"country",0,31),
+                                integer(r,"iron_count",2,NpcCraftRules.MAX_STACK),integer(r,"stick_count",1,NpcCraftRules.MAX_STACK));
+                        stock=List.of(order.npcCraft.iron(),order.npcCraft.sticks());country=order.npcCraft.country();
+                    }
+                    for(UUID id:stock){
                         var lot=state.lots.get(id);
                         if(lot==null||lot.status!=LotStatus.IN_WORKSHOP||!lot.owner.equals(order.customer)
-                                ||lot.stockCountry!=order.npcRepair.country()||!reservedLots.add(id))
+                                ||lot.stockCountry!=country||!reservedLots.add(id))
                             throw new IllegalArgumentException("Missing or multiply reserved workshop lot");
                     }
-                }else if(order.status!=OrderStatus.CLAIMED||tag.contains("npc_repair"))
+                }else if(order.status!=OrderStatus.CLAIMED||tag.contains("npc_repair")||tag.contains("npc_craft"))
                     throw new IllegalArgumentException("Invalid finished NPC order");
-            }else if(tag.contains("npc_repair"))throw new IllegalArgumentException("Player order contains NPC repair");
+            }else if(tag.contains("npc_repair")||tag.contains("npc_craft"))
+                throw new IllegalArgumentException("Player order contains NPC workshop reservation");
             if (order.status == OrderStatus.CLAIMED && (!order.inputs.isEmpty() || !order.outputs.isEmpty()))
                 throw new IllegalArgumentException("Claimed order retains items");
             if (order.status == OrderStatus.READY && (!order.inputs.isEmpty() || order.completedWork != order.requiredWork))

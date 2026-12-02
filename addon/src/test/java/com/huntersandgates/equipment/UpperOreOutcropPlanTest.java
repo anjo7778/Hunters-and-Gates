@@ -86,4 +86,38 @@ class UpperOreOutcropPlanTest {
         var duplicate=new ArrayList<>(sites);duplicate.add(sites.getFirst());
         assertThrows(IllegalArgumentException.class,()->UpperOreOutcropPlan.allocate(12,id,7,duplicate));
     }
+
+    @Test void fourHighColumnsRecoverOneCellShortBudgetWithoutRemovingOverhead(){
+        var tall=new HashMap<>(floor());
+        for(int x=1;x<18;x++)for(int z=1;z<18;z++)for(int y=4;y<=5;y++)
+            tall.put(new Cell(x,y,z),Kind.AIR);
+        var checked=new HashSet<UpperOreOutcropPlan.Node>();
+        var columns=UpperOreOutcropPlan.survey(SIZE,tall,List.of(),913,n->{
+            assertTrue(checked.add(n),"A candidate is live-checked at most once across all search orders");
+            return true;
+        });
+        assertEquals(8,columns.size());
+        assertTrue(columns.stream().allMatch(n->n.height()==4));
+        var seven=columns.subList(0,7).stream()
+            .map(n->new UpperOreOutcropPlan.Cluster("reviewed_normal_room",n.oreCells())).toList();
+        var shortBudget=seven.stream().map(c->new UpperOreOutcropPlan.Cluster(c.room(),c.blocks().subList(0,3))).toList();
+        assertEquals(21,shortBudget.stream().mapToInt(c->c.blocks().size()).sum());
+        assertTrue(UpperOreOutcropPlan.allocateClusters(913,new UUID(5,7),7,shortBudget).isEmpty());
+        var plan=UpperOreOutcropPlan.allocateClusters(913,new UUID(5,7),7,seven).orElseThrow();
+        assertEquals(22,plan.size());
+        assertEquals(10,plan.stream().filter(p->p.metal()==GateDepositPlan.Metal.AETHERIUM).count());
+        assertEquals(12,plan.stream().filter(p->p.metal()==GateDepositPlan.Metal.ABYSSIUM).count());
+        var written=new HashSet<Cell>();
+        for(var p:plan){
+            if(p.cell().y()>1)assertTrue(written.contains(new Cell(p.cell().x(),p.cell().y()-1,p.cell().z())));
+            assertTrue(written.add(p.cell()));
+        }
+        for(var a:columns)for(var b:columns)if(!a.equals(b))
+            assertTrue(a.oreCells().stream().noneMatch(b.footprint()::contains));
+        var column=columns.getFirst();
+        var ceiling=new Cell(column.cell().x(),column.cell().y()+column.height(),column.cell().z());
+        tall.put(ceiling,Kind.FULL_SUPPORT);
+        assertFalse(UpperOreOutcropPlan.valid(SIZE,tall,List.of(),column),"Overhead clearance must remain explicit air");
+        assertFalse(UpperOreOutcropPlan.valid(SIZE,tall,List.of(new Exclusion(column.cell(),column.cell())),column));
+    }
 }

@@ -67,8 +67,12 @@ public final class NativeRefiningCommission {
     }
     /** The same exact native recipe contract, using real NPC-owned input and fuel. */
     public static Optional<ItemStack> refine(net.minecraft.server.level.ServerLevel level,ResourceLocation id,ItemStack raw,ItemStack fuel){
-        if(level==null||!level.getServer().isSameThread()||raw==null||fuel==null
-                ||raw.getCount()!=1||fuel.isEmpty()||!fuel.is(Items.COAL))return Optional.empty();
+        if(fuel==null||fuel.isEmpty()||!fuel.is(Items.COAL))return Optional.empty();
+        return preview(level,id,raw);
+    }
+    /** Read-only exact recipe check for procurement; never reserves or creates stock. */
+    public static Optional<ItemStack> preview(net.minecraft.server.level.ServerLevel level,ResourceLocation id,ItemStack raw){
+        if(level==null||!level.getServer().isSameThread()||raw==null||raw.getCount()!=1)return Optional.empty();
         var metal=metal(id).orElse(null);
         if(metal==null||!raw.is(BuiltInRegistries.ITEM.get(ResourceLocation.parse(metal.rawId()))))return Optional.empty();
         var recipe=recipe(level,metal);if(recipe==null)return Optional.empty();

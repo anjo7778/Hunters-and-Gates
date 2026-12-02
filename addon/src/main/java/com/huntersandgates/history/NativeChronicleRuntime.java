@@ -160,6 +160,41 @@ public final class NativeChronicleRuntime {
         }
     }
 
+    /** Called only after LifeState commits a professional succession, not a guild leadership transfer. */
+    public static void professionalSuccession(MinecraftServer server, HunterSocietySavedData data,
+                                             UUID predecessor, UUID successor, int country, long cycle) {
+        var archive = carrier(data).hg$getChronicleSnapshot();
+        if (archive.status() != ChronicleStorage.Status.CONFIGURED) return;
+        var history = archive.chronicle();
+        if (cycle < history.startCycle()) return;
+        UUID source = UUID.nameUUIDFromBytes(("huntersgates:history:professional-succession:v1:" +
+                predecessor + ":" + successor).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        try {
+            CountryServer.requireThread(server);
+            var services = (SocietyServicesCarrier) (Object) data;
+            if (services.hg$getQuarantinedServices() != null || services.hg$getServices() == null) return;
+            var civic = services.hg$getServices().civic();
+            var former = civic.registration(predecessor);
+            var next = civic.registration(successor);
+            if (former == null || next == null || former.concealed() || next.concealed() ||
+                    former.status() == CivicState.LicenseStatus.UNREGISTERED ||
+                    next.status() == CivicState.LicenseStatus.UNREGISTERED) return;
+            var countries = CountryServer.data(server);
+            if (!countries.healthy() || country < 0 || country >= countries.state().config().countryCount() ||
+                    cycle > data.getSimulationCycle()) {
+                gap(data, history, source, cycle);
+                return;
+            }
+            var region = CivicChronicleSource.countryRegion(countries.state().seed(), country);
+            capture(data, history, new WorldChronicle.Event(source, cycle, region,
+                    WorldChronicle.Kind.PROFESSIONAL_SUCCESSION, WorldChronicle.Origin.COMMITTED,
+                    WorldChronicle.Visibility.PUBLIC, java.util.List.of(predecessor, successor), java.util.List.of()));
+        } catch (RuntimeException failure) {
+            gap(data, history, source, cycle);
+            LogUtils.getLogger().error("World history could not capture a committed professional succession", failure);
+        }
+    }
+
     /** Shared capture contract, exercised with the native civic save in GameTests. */
     public static WorldChronicle.Offer capture(HunterSocietySavedData data, WorldChronicle history,
                                                WorldChronicle.Event event) {

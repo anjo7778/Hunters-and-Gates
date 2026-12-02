@@ -296,6 +296,75 @@ public final class NativeSocietyCommerceGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void masterworkRequiresExtraRealMaterialsAndCompletesOnlyOnce(GameTestHelper helper) {
+        try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){
+            customer.state().golds=10_000;
+            var smith=f.hunter("Masterwork smith",50);
+            LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH);
+            var life=SocietyServices.state(f.server).life();
+            smith.professionalReputation=85;
+            var recipe=ResourceLocation.withDefaultNamespace("iron_sword");
+            var inventory=customer.player.getInventory();
+            inventory.setItem(0,new ItemStack(Items.IRON_INGOT,4));
+            inventory.setItem(1,new ItemStack(Items.STICK));
+            helper.assertTrue(!CommerceService.quoteMasterwork(customer.player,f.data,f.state,smith.hunterId,recipe).available(),
+                    "Native reputation without recorded professional work does not unlock masterwork");
+            // Controlled historical work-day fixture: not a gameplay award or world-clock advance.
+            for(int day=0;day<60;day++)
+                helper.assertTrue(life.recordProfessionalWork(smith.hunterId,f.cycle+day),"Distinct fixture work-day evidence");
+            inventory.setItem(0,new ItemStack(Items.IRON_INGOT,3));
+            helper.assertTrue(!CommerceService.commissionMasterwork(customer.player,f.data,f.state,smith.hunterId,recipe).ok()
+                            &&inventory.getItem(0).getCount()==3&&inventory.getItem(1).getCount()==1
+                            &&PlayerGuildFunds.balance(customer.player)==10_000&&f.state.orders().isEmpty(),
+                    "Missing extra repair material leaves actual inventory and native payment unchanged");
+            inventory.setItem(0,new ItemStack(Items.IRON_INGOT,4));
+            var ordinary=CommerceService.quoteRecipe(customer.player,f.data,f.state,smith.hunterId,recipe);
+            var quote=CommerceService.quoteMasterwork(customer.player,f.data,f.state,smith.hunterId,recipe);
+            helper.assertTrue(ordinary.available()&&quote.available()&&quote.days()==ordinary.days()+2
+                            &&quote.fee()>ordinary.fee(),"Masterwork quotes actual extra labor, not a free equipment bonus");
+            var accepted=CommerceService.commissionMasterwork(customer.player,f.data,f.state,smith.hunterId,recipe);
+            helper.assertTrue(accepted.ok()&&inventory.getItem(0).isEmpty()&&inventory.getItem(1).isEmpty()
+                            &&PlayerGuildFunds.balance(customer.player)==10_000-quote.fee(),
+                    "Four iron ingots, one stick and quoted native gold enter real escrow");
+            var order=f.state.order(accepted.id());
+            helper.assertTrue(order.inputs.size()==5&&order.outputs.size()==1
+                            &&!CommerceService.claimOrder(customer.player,f.data,f.state,accepted.id()).ok(),
+                    "Unfinished masterwork remains in the existing commission escrow");
+            var restored=CommerceState.fromTag(f.state.toTag()).order(order.id);
+            var preview=ItemStack.parseOptional(f.server.registryAccess(),restored.outputs.getFirst());
+            int base=new ItemStack(Items.IRON_SWORD).getMaxDamage();
+            helper.assertTrue(preview.is(Items.IRON_SWORD)&&preview.getMaxDamage()==base+base*15/100
+                            &&preview.getDamageValue()==0&&!preview.isEnchanted()
+                            &&preview.getHoverName().getString().contains("Masterwork"),
+                    "Saved ordinary equipment carries the bounded durability improvement and visible technique label");
+            helper.assertTrue(CommerceService.cancelOrder(customer.player,f.data,f.state,accepted.id()).ok()
+                            &&CommerceService.claimProceeds(customer.player,f.data,f.state).ok()
+                            &&CommerceService.claimOrder(customer.player,f.data,f.state,accepted.id()).ok()
+                            &&PlayerGuildFunds.balance(customer.player)==10_000,
+                    "Cancellation restores all original material and unused labor escrow, not the improved output");
+            int iron=inventory.items.stream().filter(i->i.is(Items.IRON_INGOT)).mapToInt(ItemStack::getCount).sum();
+            int sticks=inventory.items.stream().filter(i->i.is(Items.STICK)).mapToInt(ItemStack::getCount).sum();
+            helper.assertTrue(iron==4&&sticks==1&&inventory.items.stream().noneMatch(i->i.is(Items.IRON_SWORD)),
+                    "Cancellation conserves the exact original ingredient counts without producing equipment");
+            var second=CommerceService.commissionMasterwork(customer.player,f.data,f.state,smith.hunterId,recipe);
+            helper.assertTrue(second.ok(),"Recovered ingredients can fund a new independent commission");
+            var working=f.state.order(second.id());
+            for(int day=1;day<=working.requiredWork;day++)
+                CommerceService.advance(f.server,f.data,f.state,f.cycle+day,8);
+            helper.assertTrue(working.status==CommerceState.OrderStatus.READY&&smith.marketGold==50+working.fee
+                            &&CommerceService.claimOrder(customer.player,f.data,f.state,second.id()).ok()
+                            &&!CommerceService.claimOrder(customer.player,f.data,f.state,second.id()).ok(),
+                    "Finite work pays once and produces one claimable equipment stack");
+            var finished=customer.player.getMainHandItem();
+            helper.assertTrue(finished.is(Items.IRON_SWORD)&&finished.getMaxDamage()==base+base*15/100
+                            &&inventory.items.stream().filter(i->i.is(Items.IRON_SWORD)).mapToInt(ItemStack::getCount).sum()==1
+                            &&smith.xp==0,
+                    "Exactly one improved sword is delivered with no extra combat progression");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void escrowValidationPrecedesNativeDebitsAndPreservesLongNamedItems(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){
             var smith=f.hunter("Validation smith",50);LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH);

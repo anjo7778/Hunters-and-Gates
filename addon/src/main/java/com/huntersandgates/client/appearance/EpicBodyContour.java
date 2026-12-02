@@ -4,6 +4,7 @@ import com.huntersandgates.appearance.BodyShape;
 import com.huntersandgates.appearance.BodyShape.Point;
 import com.huntersandgates.appearance.BodyShape.Part;
 import com.huntersandgates.appearance.SkinShellEdges;
+import com.huntersandgates.appearance.MeshPreparationCache;
 import com.huntersandgates.appearance.SkinShellEdges.Uv;
 import com.huntersandgates.appearance.SkinShellEdges.Bary;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -34,16 +35,19 @@ import java.util.*;
  */
 public final class EpicBodyContour {
     private static final org.slf4j.Logger LOG=LogUtils.getLogger();
-    private static final Map<SkinnedMesh,Cached> CACHE=new WeakHashMap<>();
+    private static final MeshPreparationCache<SkinnedMesh,Key,List<PreparedPart>> CACHE=new MeshPreparationCache<>();
     private static long draws,torsoDraws,jacketDraws,armDraws,armoredDraws,firstPersonDraws;
     private static int lastVertices,lastEdgeTriangles;
     private static long edgeTriangles,jacketEdgeDraws,hatEdgeDraws,armEdgeDraws;
+    private static long preparations,wallFallbacks,failedPreparations;
+    private static long layersHiddenDraws;
+    private static int lastOuterVertices;
     private static boolean warned;
     private EpicBodyContour(){}
-    public record Audit(long draws,long torsoDraws,long jacketDraws,long armDraws,long armoredDraws,long firstPersonDraws,int lastVertices,long edgeTriangles,long jacketEdgeDraws,long hatEdgeDraws,long armEdgeDraws,int lastEdgeTriangles){}
-    public static Audit audit(){return new Audit(draws,torsoDraws,jacketDraws,armDraws,armoredDraws,firstPersonDraws,lastVertices,edgeTriangles,jacketEdgeDraws,hatEdgeDraws,armEdgeDraws,lastEdgeTriangles);}
+    public record Audit(long draws,long torsoDraws,long jacketDraws,long armDraws,long armoredDraws,long firstPersonDraws,int lastVertices,long edgeTriangles,long jacketEdgeDraws,long hatEdgeDraws,long armEdgeDraws,int lastEdgeTriangles,long preparations,long wallFallbacks,long failedPreparations,long layersHiddenDraws,int lastOuterVertices){}
+    public static Audit audit(){return new Audit(draws,torsoDraws,jacketDraws,armDraws,armoredDraws,firstPersonDraws,lastVertices,edgeTriangles,jacketEdgeDraws,hatEdgeDraws,armEdgeDraws,lastEdgeTriangles,preparations,wallFallbacks,failedPreparations,layersHiddenDraws,lastOuterVertices);}
+    public static void clearPreparedMeshes(){CACHE.clear();}
     private record Key(BodyShape shape,boolean chestArmor,boolean legArmor,boolean headArmor,boolean slim,SkinShellEdges.Mask mask){}
-    private record Cached(Key key,List<PreparedPart> parts){}
     private record Bounds(Point min,Point max){
         Point center(){return new Point((min.x()+max.x())/2,(min.y()+max.y())/2,(min.z()+max.z())/2);}
     }
@@ -56,7 +60,7 @@ public final class EpicBodyContour {
                                int light,float r,float g,float b,float a,int overlay,Armature armature,OpenMatrix4f[] poses){
         var mc=Minecraft.getInstance();
         var shape=LocalAvatarSkins.shape();
-        if(!shape.enabled()||LocalAvatarSkins.texture()==null||!LocalAvatarSkins.allowed(mc)||poses==null||armature==null)return false;
+        if(!shape.requiresNativeMesh()||LocalAvatarSkins.texture()==null||!LocalAvatarSkins.allowed(mc)||poses==null||armature==null)return false;
         var player=mc.player;
         // The armature is the actual local patch's (not an NPC or another player).
         var patch=EpicFightCapabilities.getLocalPlayerPatch(player);
@@ -68,11 +72,19 @@ public final class EpicBodyContour {
         var key=new Key(shape,chestArmor,legArmor,headArmor,mesh==Meshes.ALEX.get(),LocalAvatarSkins.edgeMask());
         List<DrawPart> parts=new ArrayList<>();
         try{
-            var cached=CACHE.get(mesh);
-            if(cached==null||!cached.key.equals(key)){
-                cached=new Cached(key,build(mesh,key));CACHE.put(mesh,cached);
+            var cached=CACHE.get(mesh,key);
+            if(cached==null){
+                preparations++;
+                cached=CACHE.resolve(mesh,key,()->build(mesh,key,true),()->build(mesh,key,false),List.of());
+                if(cached.outcome()==MeshPreparationCache.Outcome.WITHOUT_CONNECTED_WALLS){
+                    wallFallbacks++;
+                    LOG.warn("Local skin exceeds the connected-wall budget; retaining body contour and textured layers without side walls");
+                }else if(cached.outcome()==MeshPreparationCache.Outcome.UNAVAILABLE){
+                    failedPreparations++;
+                    LOG.warn("Native body contour unavailable for this appearance; using the original player mesh",cached.failure());
+                }
             }
-            for(var part:cached.parts){
+            for(var part:cached.value()){
                 var nativePart=mesh.getPart(part.name);
                 if(nativePart==null||nativePart.isHidden())continue;
                 if(part.vertices.isEmpty())continue;
@@ -100,9 +112,10 @@ public final class EpicBodyContour {
         Vector3f[] innerPoints={new Vector3f(),new Vector3f(),new Vector3f()};
         var wa=new Vector3f();var wb=new Vector3f();var ia=new Vector3f();var ib=new Vector3f();
         var normal=new Vector3f();var scratch=new Vector3f();
-        int vertices=0,walls=0;boolean torso=false,jacket=false,arms=false;
+        int vertices=0,walls=0,outerVertices=0;boolean torso=false,jacket=false,arms=false;
         for(var section:parts){
             var part=section.part;
+            int partStart=vertices;
             torso|=part.shaped&&part.name.equals("torso");
             jacket|=part.shaped&&part.name.equals("jacket");
             arms|=part.shaped&&(part.name.endsWith("Arm")||part.name.endsWith("Sleeve"));
@@ -155,6 +168,7 @@ public final class EpicBodyContour {
                 }
             }
             walls+=partWalls;
+            if(!part.name.equals(base(part.name)))outerVertices+=vertices-partStart;
             if(partWalls>0){
                 if(part.name.equals("jacket"))jacketEdgeDraws++;
                 if(part.name.equals("hat"))hatEdgeDraws++;
@@ -164,7 +178,9 @@ public final class EpicBodyContour {
         draws++;if(torso)torsoDraws++;if(jacket)jacketDraws++;if(arms)armDraws++;
         if(chestArmor||legArmor)armoredDraws++;
         if(mc.options.getCameraType().isFirstPerson())firstPersonDraws++;
+        if(!shape.layers())layersHiddenDraws++;
         lastVertices=vertices;lastEdgeTriangles=walls;edgeTriangles+=walls;
+        lastOuterVertices=outerVertices;
         return true;
     }
     private static void skinPoint(Vertex v,Point point,OpenMatrix4f[] transforms,Vec4f input,Vec4f scratch,Vector4f dest){
@@ -192,7 +208,7 @@ public final class EpicBodyContour {
         draw.draw(out,p.x,p.y,p.z,n.x,n.y,n.z,light,r,g,b,a,u,v,overlay);
     }
 
-    private static List<PreparedPart> build(SkinnedMesh mesh,Key key){
+    private static List<PreparedPart> build(SkinnedMesh mesh,Key key,boolean connectedWalls){
         List<PreparedPart> prepared=new ArrayList<>();
         int boundSegments=0;
         for(var entry:mesh.getPartEntry()){
@@ -200,13 +216,13 @@ public final class EpicBodyContour {
             boolean outer=!name.equals(base);
             if(outer&&!key.shape.layers())continue;
             Part part=part(base);
-            boolean shape=part!=Part.HEAD&&((part==Part.LEG&&!key.legArmor)||(part!=Part.LEG&&!key.chestArmor));
+            boolean shape=key.shape.enabled()&&part!=Part.HEAD&&((part==Part.LEG&&!key.legArmor)||(part!=Part.LEG&&!key.chestArmor));
             var list=entry.getValue().getVertices();
             if(list.isEmpty())continue;
             if(list.size()%3!=0)throw new IllegalArgumentException("Native mesh is not triangular: "+name);
             Bounds own=bounds(mesh,list),rest=own;
             var edgePart=edgePart(name);
-            boolean close=outer&&key.shape.connectedLayers()&&key.mask!=null&&edgePart!=null&&
+            boolean close=connectedWalls&&outer&&key.shape.connectedLayers()&&key.mask!=null&&edgePart!=null&&
                     (part==Part.HEAD?!key.headArmor:part==Part.LEG?!key.legArmor:!key.chestArmor);
             if(outer&&(shape||close)){
                 var basePart=mesh.getPart(base);
@@ -234,7 +250,7 @@ public final class EpicBodyContour {
             if(result.size()>100_000)throw new IllegalArgumentException("Unexpected native mesh complexity");
             List<BoundWall> walls=close?bindWalls(result,key.mask.edges(edgePart,key.slim)):List.of();
             boundSegments+=walls.size();
-            if(boundSegments>SkinShellEdges.MAX_BOUND_SEGMENTS)throw new IllegalArgumentException("Native skin shell geometry exceeds budget");
+            SkinShellEdges.requireBoundSegmentBudget(boundSegments);
             prepared.add(new PreparedPart(name,shape,List.copyOf(result),walls));
         }
         return List.copyOf(prepared);
@@ -252,7 +268,7 @@ public final class EpicBodyContour {
             for(var edge:edges){
                 var segment=SkinShellEdges.bind(edge,u,v,w);
                 if(segment!=null)result.add(new BoundWall(i,segment,edge.sample()));
-                if(result.size()>SkinShellEdges.MAX_BOUND_SEGMENTS)throw new IllegalArgumentException("Native UV wall budget exceeded");
+                SkinShellEdges.requireBoundSegmentBudget(result.size());
             }
         }
         return List.copyOf(result);

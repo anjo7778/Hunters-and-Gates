@@ -24,6 +24,11 @@ public record BodyShape(boolean enabled, boolean layers, boolean connectedLayers
     public BodyShape enabled(boolean value) {
         return new BodyShape(value,layers,connectedLayers,chestProjection,chestWidth,chestHeight,waistContour,hipWidth,shoulderWidth,limbTaper,layerGap,clothShell);
     }
+    public BodyShape layers(boolean value) {
+        return new BodyShape(enabled,value,connectedLayers,chestProjection,chestWidth,chestHeight,waistContour,hipWidth,shoulderWidth,limbTaper,layerGap,clothShell);
+    }
+    /** Hiding imported clothing layers is independent of body deformation. */
+    public boolean requiresNativeMesh(){return enabled||!layers;}
     public BodyShape chest(double value) {
         return new BodyShape(enabled,layers,connectedLayers,Math.clamp(value,0,1.8),chestWidth,chestHeight,waistContour,hipWidth,shoulderWidth,limbTaper,layerGap,clothShell);
     }

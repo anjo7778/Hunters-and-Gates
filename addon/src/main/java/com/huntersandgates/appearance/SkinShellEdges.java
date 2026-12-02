@@ -18,7 +18,14 @@ public final class SkinShellEdges {
     private record FaceKey(Part part,boolean slim){}
     public static final int MAX_EDGES=20_000;
     public static final int MAX_BOUND_SEGMENTS=32_000;
+    public static final class BudgetExceededException extends IllegalArgumentException {
+        public BudgetExceededException(String message){super(message);}
+    }
     private SkinShellEdges(){}
+
+    public static void requireBoundSegmentBudget(int count){
+        if(count>MAX_BOUND_SEGMENTS)throw new BudgetExceededException("Native skin shell geometry exceeds budget");
+    }
 
     /** At most 256^2 cells, each with at most sixteen reads. No NativeImage reference retained.
      * Stores an actual opaque source texel center for wall sampling, never an invented color.
@@ -88,7 +95,7 @@ public final class SkinShellEdges {
                 if(x==right-1||!m.opaque(x+1,y))out.add(new Edge(new Uv(c,d),new Uv(c,b),color));
                 if(y==top||!m.opaque(x,y-1))out.add(new Edge(new Uv(c,b),new Uv(a,b),color));
                 if(y==bottom-1||!m.opaque(x,y+1))out.add(new Edge(new Uv(a,d),new Uv(c,d),color));
-                if(out.size()>MAX_EDGES)throw new IllegalArgumentException("Skin shell edge budget exceeded");
+                if(out.size()>MAX_EDGES)throw new BudgetExceededException("Skin shell edge budget exceeded");
             }
         }
         return List.copyOf(out);

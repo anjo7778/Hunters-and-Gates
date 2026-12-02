@@ -166,6 +166,7 @@ public final class LocalAvatarSkins {
     }
 
     private static void release(Minecraft mc) {
+        if(net.neoforged.fml.ModList.get().isLoaded("epicfight"))NativeContourCache.clear();
         if (texture != null) mc.getTextureManager().release(texture);
         texture = null;
         current = null;
@@ -173,5 +174,9 @@ public final class LocalAvatarSkins {
         model = PlayerSkin.Model.WIDE;
         shape=BodyShape.DEFAULT;
         edgeMask=null;
+    }
+    /** Keep optional native renderer classes out of the ordinary texture path. */
+    private static final class NativeContourCache {
+        static void clear(){EpicBodyContour.clearPreparedMeshes();}
     }
 }

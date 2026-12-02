@@ -229,7 +229,7 @@ public final class RenderedClientSmoke {
         NeoForge.EVENT_BUS.addListener(this::worldRendered);
         NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event)->{
             FamilyRenderAudit.beginFrame(); SansFacingAudit.beginFrame();
-            Phase2AppearanceProbe.frame();NativeParkourProbe.frameStart();NativeCameraProbe.frameStart();LiveDefenseProbe.frameStart();NativeHandLifecycleProbe.frameStart();
+            Phase2AppearanceProbe.frame();NativeParkourProbe.frameStart();NativeCameraProbe.frameStart();LiveDefenseProbe.frameStart();NativeHandLifecycleProbe.frameStart();Phase2RenderBudgetProbe.frameStart();
             com.huntersandgates.client.MonsterRenderAudit.beginFrame();
         });
         NeoForge.EVENT_BUS.addListener(this::frameRendered);
@@ -358,6 +358,7 @@ public final class RenderedClientSmoke {
         countryPlan();
         waitTicks("settle native startup and tutorial before short-lived casts", 160);
         action("audit actual native key mappings", () -> Phase2AppearanceProbe.auditControls(mc));
+        controlReviewPlan();
         action("import classic 64px fixture", () -> Phase2AppearanceProbe.install(mc, output, 64, false));
         waitTicks("render 64px appearance", 30);
         action("capture classic 64px appearance", () -> Phase2AppearanceProbe.capture(mc, output, "phase2_64_classic"));
@@ -375,7 +376,7 @@ public final class RenderedClientSmoke {
         serverAction("restore original equipment", Phase2AppearanceProbe::restore);
         serverAction("prepare flat disposable appearance movement arena",this::prepareArena);
         serverAction("equip unarmored contour fixture and native sword", p -> Phase2AppearanceProbe.equipContour(p,false));
-        action("import shaped slim Studio appearance project through native screen", () -> Phase2AppearanceProbe.installProject(mc,output));
+        action("import selected shaped Studio appearance project through native screen", () -> Phase2AppearanceProbe.installProject(mc,output));
         waitFor("native weighted torso and jacket geometry submitted",Phase2AppearanceProbe::shapedTorso);
         waitTicks("render shaped body using native skeleton",30);
         action("capture shaped third-person body",() -> Phase2AppearanceProbe.captureShape(mc,output,"phase2_shaped_third"));
@@ -469,6 +470,7 @@ public final class RenderedClientSmoke {
         waitFor("native armor preserves original covered silhouette",Phase2AppearanceProbe::armorFallback);
         waitTicks("render armor fallback",30);
         action("capture armored shape fallback",()->Phase2AppearanceProbe.captureShape(mc,output,"phase2_shaped_armor"));
+        renderBudgetPlan();
         serverAction("restore original armor and held equipment",Phase2AppearanceProbe::restore);
         action("restore account skin and initial camera", () -> Phase2AppearanceProbe.reset(mc));
         serverAction("unawakened command rejects assignment", p -> {
@@ -806,7 +808,7 @@ public final class RenderedClientSmoke {
         });
         castWithCapture("gaster_blaster", 3, PowerConstructEntity.BLASTER, "reconnect_gaster_fixture");
         serverAction("monster survivor injury saved before actual disconnect",MonsterClientProbe::beforeSave);
-        action("persist a slim appearance before actual disconnect", () -> {
+        action("persist selected appearance before actual disconnect", () -> {
             Phase2AppearanceProbe.installProject(mc, output);
             Phase2AppearanceProbe.beforeDisconnect();
         });
@@ -817,12 +819,12 @@ public final class RenderedClientSmoke {
         waitFor("world fully disconnected", () -> mc.player == null && mc.level == null && mc.getSingleplayerServer() == null);
         action("reopen saved test world", () -> mc.createWorldOpenFlows().openWorld(savedWorldFolder, () -> fail(new IllegalStateException("Saved client test world did not reopen"))));
         waitFor("saved singleplayer rejoins", () -> mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null);
-        waitFor("saved slim appearance reloaded", () -> Phase2AppearanceProbe.rejoined(mc));
+        waitFor("saved selected appearance reloaded", () -> Phase2AppearanceProbe.rejoined(mc));
         serverAction("equip rejoined unarmored contour fixture",p->Phase2AppearanceProbe.equipContour(p,false));
         waitTicks("allow rejoined equipment to synchronize",20);
         action("restore native renderer mode after rejoin",()->{Phase2AppearanceProbe.nativeMode(mc);Phase2AppearanceProbe.beginShape();});
         waitFor("rejoined native weighted body geometry submitted",Phase2AppearanceProbe::shapedTorso);
-        waitTicks("render rejoined slim appearance", 30);
+        waitTicks("render rejoined selected appearance", 30);
         action("capture rejoined appearance and restore account skin", () -> {
             Phase2AppearanceProbe.captureShape(mc, output, "phase2_rejoined");
             Phase2AppearanceProbe.reset(mc);
@@ -1813,6 +1815,41 @@ public final class RenderedClientSmoke {
         waitFor(captureId + " rendered screenshot", () -> screenshots.containsKey(captureId));
     }
 
+    private void controlReviewPlan(){
+        action("open settings for native control review",()->ControlReviewProbe.begin(mc));
+        waitFor("control review settings receive native world snapshot",()->mc.screen instanceof PowerSettingsScreen screen
+                &&!screen.pending()&&screen.resultStatus().equals("loaded"));
+        action("enter control review through native settings button",()->ControlReviewProbe.enter(mc));
+        action("keep native control editors usable with duplicate mod bindings",()->ControlReviewProbe.duplicateInventory(mc));
+        action("show control review at desktop GUI scale",()->ControlReviewProbe.scale(mc,1));
+        waitTicks("render desktop control suggestions",3);
+        action("capture desktop control suggestions",()->ControlReviewProbe.capture(mc,output,"wide"));
+        action("show control review at ordinary GUI scale",()->ControlReviewProbe.scale(mc,2));
+        waitTicks("render compact control suggestions",3);
+        action("capture compact control suggestions",()->ControlReviewProbe.capture(mc,output,"compact"));
+        action("page native control suggestions",()->ControlReviewProbe.nextPage(mc));
+        waitTicks("render second control suggestion page",3);
+        action("capture second control suggestion page",()->ControlReviewProbe.capture(mc,output,"compact_page2"));
+        action("return to first control suggestion page",()->ControlReviewProbe.previousPage(mc));
+        action("reject stale control proposal without replacing personal edit",()->ControlReviewProbe.rejectStale(mc));
+        action("apply reviewed native controls and verify saved options",()->ControlReviewProbe.apply(mc));
+        action("undo reviewed controls while retaining later personal edit",()->ControlReviewProbe.undoWithPersonalEdit(mc));
+        action("open native Key Binds and Appearance from control review",()->ControlReviewProbe.nativeLinks(mc));
+        action("restore all original disposable controls and GUI scale",()->ControlReviewProbe.finish(mc));
+    }
+
+    private void renderBudgetPlan(){
+        serverAction("remove armor for detailed native skin fixture",Phase2RenderBudgetProbe::equipUnarmored);
+        waitFor("unarmored native client synchronized for render budget",()->Phase2RenderBudgetProbe.unarmored(mc));
+        action("import bounded detailed synthetic skin into actual renderer",()->Phase2RenderBudgetProbe.installDetailed(mc,output));
+        waitFor("native body retained without repeating over-budget wall preparation",Phase2RenderBudgetProbe::cachedFallback);
+        action("hide outer layers with body contour disabled",()->Phase2RenderBudgetProbe.hideFlatLayers(mc));
+        waitFor("ordinary native exploration respects independent layer visibility",Phase2RenderBudgetProbe::layersHidden);
+        action("restore selected project after detailed skin fixture",()->Phase2RenderBudgetProbe.restoreProject(mc,output));
+        waitFor("ordinary connected skin edges recover after fallback",Phase2RenderBudgetProbe::recovered);
+        serverAction("restore saved armor after render-budget proof",Phase2RenderBudgetProbe::restoreEquipment);
+    }
+
     private void parkourPlan(){
         action("configure disposable unused native crawl key",()->NativeParkourProbe.setup(mc));
         serverAction("build flat native fast-run track",NativeParkourProbe::prepareRun);
@@ -2282,7 +2319,7 @@ public final class RenderedClientSmoke {
 
     private void frameRendered(RenderFrameEvent.Post event) {
         renderedFrames++;
-        if(!finished){try{NativeParkourProbe.frame(mc,output);NativeCameraProbe.frame(mc,output);LiveDefenseProbe.frame(mc,output);NativeHandLifecycleProbe.frame(mc,output);}catch(RuntimeException ex){fail(ex);return;}}
+        if(!finished){try{NativeParkourProbe.frame(mc,output);NativeCameraProbe.frame(mc,output);LiveDefenseProbe.frame(mc,output);NativeHandLifecycleProbe.frame(mc,output);Phase2RenderBudgetProbe.frame(mc,output);}catch(RuntimeException ex){fail(ex);return;}}
         boolean guiCapture = captureKind == -2;
         if (finished || captureName == null) return;
         var diagnostic=captureDiagnostics.get(captureName);
@@ -2618,7 +2655,7 @@ public final class RenderedClientSmoke {
         } catch (Throwable captureError) { LOG.warn("Cannot retain failed client framebuffer", captureError); }
         restoreLootCamera();
         restoreArenaCamera();
-        NativeParkourProbe.cleanup(mc);NativeCameraProbe.cleanup(mc);LiveDefenseProbe.cleanupKeys();NativeHandLifecycleProbe.cleanup(mc);
+        NativeParkourProbe.cleanup(mc);NativeCameraProbe.cleanup(mc);LiveDefenseProbe.cleanupKeys();NativeHandLifecycleProbe.cleanup(mc);ControlReviewProbe.cleanup(mc);
         galleryInput=null;holdNativeUse=false;holdPhaseForward=false;mc.options.keyHotbarSlots[0].setDown(false);mc.options.keyUse.setDown(false);mc.options.keyUp.setDown(false);
         LOG.error("HUNTERS_GATES_CLIENT_SMOKE_FAILED at {}", current == null ? "startup" : current.name(), error);
         report("failed", error.toString());
@@ -2656,6 +2693,8 @@ public final class RenderedClientSmoke {
             evidence.put("phase2_camera",NativeCameraProbe.evidence());
             evidence.put("phase2_live_defense",LiveDefenseProbe.evidence());
             evidence.put("phase2_hand_lifecycle",NativeHandLifecycleProbe.evidence());
+            evidence.put("phase2_controls",ControlReviewProbe.evidence());
+            evidence.put("phase2_render_budget",Phase2RenderBudgetProbe.evidence());
             evidence.put("checks", passed);
             evidence.put("screenshots", screenshots);
             if (mc.screen instanceof SocietyScreen society && society.snapshot() != null)

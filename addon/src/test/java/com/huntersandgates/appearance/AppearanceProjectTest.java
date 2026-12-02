@@ -41,6 +41,16 @@ class AppearanceProjectTest {
         assertThrows(IllegalArgumentException.class,()->AppearanceProject.parse(project("\"bodyContour\":\"true\"")));
         assertThrows(IllegalArgumentException.class,()->AppearanceProject.parse(project("").replace("data:image/png;base64,","https://example.invalid/")));
     }
+    @Test void layerVisibilityRemainsIndependentOfContourAndPreservesOrdinaryFastPath(){
+        var flat=AppearanceProject.parse(project("\"body\":\"slim\",\"artworkFirst\":true,\"bodyContour\":false,\"layers\":false")).shape();
+        assertFalse(flat.enabled());assertFalse(flat.layers());assertTrue(flat.requiresNativeMesh());
+        var point=new BodyShape.Point(1.58,7.8,2);
+        assertEquals(point,flat.deform(BodyShape.Part.TORSO,point));
+        assertFalse(flat.layers(true).requiresNativeMesh());
+        assertFalse(BodyShape.DEFAULT.requiresNativeMesh());
+        assertTrue(BodyShape.DEFAULT.enabled(true).requiresNativeMesh());
+        assertTrue(flat.enabled(true).requiresNativeMesh());
+    }
     @Test void studioContourDisplacesOnlyFrontAndMaintainsFiniteNormal(){
         var s=BodyShape.DEFAULT.enabled(true);
         var front=new BodyShape.Point(1.58,7.8,2);

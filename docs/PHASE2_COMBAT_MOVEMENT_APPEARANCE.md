@@ -1,7 +1,12 @@
 # Phase 2 — development checkpoint (not release acceptance)
 
 Base: `0ee7d04ae382e763f98d4ac86c9cdd319c1bb141`. Active pack/release remains 0.5.0-alpha.5.
-Branch: `feature/phase2-combat-appearance`; branch version `0.5.0-phase2-dev.1` is a development identifier, not a reserved publication version.
+Branch: `feature/phase2-combat-appearance`; current branch version `0.5.0-phase2-dev.2` is a development identifier, not a reserved publication version. Historical results below used their own recorded source version.
+
+For the current continuation and remaining gates, read
+[`PHASE2_NEXT_CHAT_HANDOFF.md`](PHASE2_NEXT_CHAT_HANDOFF.md). The chronological
+records below retain their original source identities; later definitions are
+not automatically passing results.
 
 ## Implemented in this candidate
 
@@ -25,10 +30,10 @@ Parkour investigation: CurseForge ParCool 3.4.3.3 NeoForge file 7760593 (project
 
 ## Still required before marking complete
 
-- Native input: real combo execution, guard/parry/dodge, innate costs/cooldowns, weapon and offhand switching, interruption/recovery, NPC combat, existing powers and tournament suppression. Retain native ownership.
-- Parkour: verify the newly pinned development runtime with client traversal and combat transitions, resolve warnings and physical input conflicts including SLR/Tablet and movement keys, then promote the tested versions to the managed pack.
-- Appearance: reuse the recovered HD Skin Studio 3.1 continuous torso/chest/body deformation formulas and recover or reproduce the exact accepted settings; bind them to actual Epic Fight skeleton and slim mesh; validate armor/first-person arms, clipping, holes, attachments, high-resolution performance, reset and persistence. Blinking optional.
-- Real first/third-person gameplay including stairs, low ceilings, tight corridors, obstacles, weapon transitions and casting. Review original captures; distinguish automated assertions and human feel.
+- Re-run the combined native client after the controls review, bounded renderer fallback and exact private-profile verification changes. The preceding combined baseline already passed native combos, guard/parry/dodge, initial innate costs, weapon/offhand switching, interruption/recovery, parkour, NPC/power/tournament regression and appearance reset/rejoin.
+- Review the new controls screen at both tested GUI scales, native Apply/Undo persistence and dense-mask fallback/recovery captures. Keep the actual registered native controls and personal edits authoritative.
+- Run the original private Classic/Cinematic model in a display-capable local runtime and inspect its chest/body, armor, first-person arms, clothing edges and animated poses. The weighted native renderer and recovered Studio formulas are implemented; synthetic native evidence does not certify the private artwork.
+- Complete physical keyboard/mouse and subjective first-/third-person camera/combat acceptance, including stairs, low ceilings, tight corridors, obstacles, weapon transitions and casting. Preserve the distinction from automated native-widget and KeyMapping tests.
 - Run unit/native/optional/rendered/city-regression gates against reconciled source; publish only a new unused version through RELEASING.md; verify public JAR/checksum; activate only after published-pack compatibility and Windows install/update/rollback/resync/repair checks. Preserve saves, personal settings and other instance.
 
 No Phase 2 completion or publication is claimed by this checkpoint.
@@ -170,3 +175,31 @@ New isolated client tests use a temporary unused vanilla swap KeyMapping, native
 ### Consolidated client regression diagnosis
 
 Run 46935558361 at `269801c5702e19519ec48170fcb6244521a5eebe` passed build/native/optional gates and reached all new innate, camera, traversal and logged-in defense checks. It later timed out on the existing `weapon_projection_authority` gallery framebuffer, despite native mana payment (11000→9020) and actual source sword/barrier draws. Failed artifact 15635199579 shows a maximum visible sword age of 4 against the unchanged minimum of 6; no assertion is relaxed. The disposable formation target is moved to 12 blocks within the original 70-tick lifetime/8-tick charge/1.6 speed, with a synchronized native origin and aim check and additional real server construct diagnostics. This is test-only placement, not production balance/geometry or effect lifetime. New source must demonstrate the original gallery capture and all other checks.
+
+### Explicit native control review candidate
+
+The existing pause-menu **Hunters & Gates Settings → Controls** entry opens a paginated review of real current native bindings. It also links to Minecraft's native **Key Binds** editor (keyboard, mouse and modifiers) and the existing **Appearance** screen. Opening or refreshing the review does not change controls. Each suggestion displays its current and proposed input and the overlapping action; the player selects suggestions and presses **Apply**. Defaults are not silently changed.
+
+The planner reads every registered binding, actual NeoForge modifier, and pairwise conflict-context relation. It retains the native attack/innate, guard/use, jump/mover, sprint/FastRun and contextual ParCool traversal groups; independently customized traversal bindings stay separate. Specific C/Crawl/HideInBlock, R/mode/cycle/traversal, Alt/dodge/exchange and right-mouse/guard/traversal collisions receive reviewed alternatives when free inputs exist. Existing custom and unrelated mod bindings are never taken. Suggestions avoid hardcoded game keys, modifiers, F10 and occupied inputs; exhausted/ambiguous cases remain visible for native Key Binds customization.
+
+Apply revalidates the complete preview snapshot and every selected destination before mutation. It preserves the original options bytes, invokes Minecraft's native options writer and verifies all current bindings, prior unrelated option rows and the native sound/model/fullscreen tail. A failed or incomplete write restores both the changed bindings and the original file, with exact byte verification; a failed disk rollback retains a local recovery copy and reports that failure accurately. Undo applies only to unchanged groups from the latest Apply; it preserves later personal edits and skips an old input that has acquired a new conflicting occupant. A duplicate native mapping registration disables the unavailable review while retaining the native Key Binds, Appearance, Refresh and Done controls.
+
+The pure planner, seven file-transaction regressions and responsive settings-layout tests pass locally. The separate `ControlReviewProbe` defines real native-widget checks at wide and compact scales, pagination, duplicate-inventory recovery, stale-preview rejection, complete native file persistence, safe Undo, return navigation and original framebuffer captures. These definitions require actual hosted rendered-client execution before acceptance; no physical keyboard/mouse or completed release is claimed.
+
+### Combined saved baseline verified during continuation
+
+The combined client in [run 46939163785](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46939163785), job `143668955394`, passed 2,701 checks and 7,610 rendered world frames. Its actual source was PR merge `3dcabbfa1addc1b275627daa2f2e24d8dc5d1145`; GitHub's Git objects confirm that this and branch head `e144dcb72121b14441acb6cdfe679b14264391a1` share tree `aa15f9185d0b29d0ac4783d3df693947b60f7fcd`. Downloaded artifact `15640239088` passed the original strict Phase 2 verifier and all 31 Phase 2 framebuffer hashes. The [durable receipt and selected original frames](evidence/phase2/combined-e144dcb/checkpoint.json) retain the source boundary. Native hand swapping, damage interruption/recovery, camera obstruction, initial innates, parkour, save/rejoin and the previously failing power gallery all passed together. Full native and optional-absence jobs at the same branch source passed 440 and 288 required tests respectively. These results precede the new control-review and renderer-budget changes.
+
+### Bounded dense-overlay rendering candidate
+
+A valid 1024 PNG with four-texel alternating alpha cells produced 68,457 bound wall segments against the existing 32,000-segment limit when tested against the pinned native slim mesh UVs. Previously, the thrown limit exception prevented caching, so visible frames repeated the expensive preparation and fell back to an unshaped native body. The current cache preserves the chosen body contour and textured clothing surfaces while omitting connected side walls when their budget is exceeded. Both the bounded fallback and unsupported-preparation failures are cached for the selected mesh/skin/settings/armor. Changed selections permit a new preparation; reset, import and world disconnect release cached geometry.
+
+Imported `layers=false` now also hides the outer layers when body contour is disabled. Contour-off profiles with ordinary enabled layers keep the previous native rendering path. No hitbox, armor item geometry, weapon skill, native animation or resource cost changes.
+
+The new `Phase2RenderBudgetProbe` imports the dense synthetic image through the real importer, requires shaped native body/clothing submission and 30 subsequent rendered frames without another preparation, then checks contour-off layer hiding and recovery to ordinary connected clothing edges after restoring the selected project. Four original framebuffers and same-frame geometry/caching counters are required. Unit checks and client-test compilation have passed; these new native definitions still require their own successful combined runtime before acceptance.
+
+### Exact private-profile verification support
+
+The local native fixture now preserves a selected Classic or Slim project and records only its file/embedded-PNG hashes, byte counts, dimensions and effective body settings. It checks the actual saved appearance envelope after import and real reconnect, rejects a profile changed during the run, and retains every earlier native geometry, edge, combat, traversal and camera assertion. The original user's Classic 1024 Cinematic file was compared through the production Java parser and independent Python parser: both identity hashes, model, resolution and all 12 effective body fields agreed. That is parser evidence, not a Minecraft render of the private artwork.
+
+`verify_phase2_appearance.py --local-profile --expected-source <commit>` requires the exact locally selected `HG_PHASE2_APPEARANCE_PROJECT`, a real 40-character tested source identity and private source/hash/settings correspondence. It refuses any presence of `CI` or `GITHUB_ACTIONS`. Ordinary CI remains fixed to the original synthetic project; the private mode cannot substitute for its baseline texture tests. The new independent controls and render-budget validators reject incomplete native receipts. The 35 focused Phase 2 verifier tests passed before integration; their synthetic receipts are tests of the verifiers, not Minecraft evidence. See the [private local test handoff](PHASE2_NEXT_CHAT_HANDOFF.md#local-private-profile-verification-command).

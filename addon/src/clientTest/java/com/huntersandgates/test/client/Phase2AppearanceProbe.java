@@ -4,6 +4,7 @@ import com.huntersandgates.client.appearance.LocalAvatarSkins;
 import com.huntersandgates.appearance.SkinPngRules;
 import com.huntersandgates.appearance.AppearanceProject;
 import com.huntersandgates.appearance.BodyShape;
+import com.huntersandgates.appearance.LocalSkinFile;
 import com.huntersandgates.client.appearance.AppearanceScreen;
 import com.huntersandgates.client.appearance.EpicBodyContour;
 import yesman.epicfight.world.capabilities.EpicFightCapabilities;
@@ -19,6 +20,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import yesman.epicfight.skill.SkillSlots;
@@ -26,6 +28,7 @@ import yesman.epicfight.client.events.engine.ControlEngine;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.*;
 
@@ -44,6 +47,8 @@ final class Phase2AppearanceProbe {
     private static boolean slim;
     private static String beforeDisconnect;
     private static BodyShape expectedShape=BodyShape.DEFAULT;
+    private static Map<String,Object> projectIdentity;
+    private static String expectedProjectPngHash;
     private static EpicBodyContour.Audit beforeShape;
     private static PlayerPatch.PlayerMode originalMode;
     private static Vec3 movementStart;
@@ -155,10 +160,10 @@ final class Phase2AppearanceProbe {
         }
     }
     static void installProject(Minecraft mc,Path output){
+        String external=System.getenv("HG_PHASE2_APPEARANCE_PROJECT");
+        boolean privateFixture=external!=null&&!external.isBlank();
         try{
             if(originalCamera==null)originalCamera=mc.options.getCameraType();
-            String external=System.getenv("HG_PHASE2_APPEARANCE_PROJECT");
-            boolean privateFixture=external!=null&&!external.isBlank();
             Path file;
             if(privateFixture){
                 if(System.getenv("GITHUB_ACTIONS")!=null||System.getenv("CI")!=null)
@@ -191,10 +196,18 @@ final class Phase2AppearanceProbe {
                 Files.writeString(file,new Gson().toJson(Map.of("schema","hd-skin-studio","version",2,"mode","cinematic",
                         "settings",s,"sourcePNG","data:image/png;base64,"+Base64.getEncoder().encodeToString(png))));
             }
-            var selection=AppearanceProject.read(file);
-            if(!selection.shape().enabled()||!selection.slim()||!selection.shape().layers())
-                throw new IllegalStateException("Use a shaped slim profile with clothing layers enabled");
+            byte[] projectBytes=readProjectBytes(file);
+            var selection=AppearanceProject.parse(new String(projectBytes,StandardCharsets.UTF_8));
+            if(!selection.shape().enabled()||!selection.shape().layers()||!selection.shape().connectedLayers())
+                throw new IllegalStateException("Use a shaped profile with connected clothing layers and visible alpha edges");
             expected=SkinPngRules.dimension(selection.png());slim=selection.slim();expectedShape=selection.shape();
+            String selectedPngHash=sha256(selection.png());
+            var selectedIdentity=Map.<String,Object>of("source_mode",privateFixture?"local":"synthetic",
+                    "project_sha256",sha256(projectBytes),"png_sha256",selectedPngHash,
+                    "project_bytes",projectBytes.length,"png_bytes",selection.png().length,
+                    "resolution",expected,"model",slim?"slim":"classic");
+            if(projectIdentity!=null&&!projectIdentity.equals(selectedIdentity))
+                throw new IllegalStateException("The selected appearance project changed during the test");
             var screen=new AppearanceScreen(null);
             mc.setScreen(screen);
             long start=System.nanoTime();
@@ -202,11 +215,40 @@ final class Phase2AppearanceProbe {
             importNanos=System.nanoTime()-start;
             screen.onClose();
             verify(mc);camera(mc,false);
+            if(!selectedIdentity.get("project_sha256").equals(sha256(readProjectBytes(file))))
+                throw new IllegalStateException("The appearance project changed during native import");
+            requireSavedSelection(mc,selectedPngHash);
+            projectIdentity=selectedIdentity;expectedProjectPngHash=selectedPngHash;
             nativeMode(mc);
             report.put("project_source",privateFixture?"local user fixture":"original synthetic PNG in Studio v2 format");
             report.put("project_settings",new Gson().toJsonTree(expectedShape));
+            report.put("project_identity",projectIdentity);
             beginShape();
-        }catch(Exception ex){throw new IllegalStateException("Phase 2 appearance-project import",ex);}
+        }catch(Exception ex){
+            // Local file exceptions can contain a private filename or path. Keep
+            // private input out of the disposable report and its console stack.
+            if(privateFixture)throw new IllegalStateException("Local Phase 2 appearance-project import failed ("+ex.getClass().getSimpleName()+")");
+            throw new IllegalStateException("Phase 2 appearance-project import",ex);
+        }
+    }
+    private static byte[] readProjectBytes(Path file)throws java.io.IOException{
+        if(!Files.isRegularFile(file)||!file.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".json"))
+            throw new java.io.IOException("Select a local HD Skin Studio JSON project");
+        try(var input=Files.newInputStream(file)){
+            byte[] bytes=input.readNBytes(AppearanceProject.MAX_PROJECT_BYTES+1);
+            if(bytes.length>AppearanceProject.MAX_PROJECT_BYTES)throw new java.io.IOException("Appearance project exceeds 100 MiB");
+            return bytes;
+        }
+    }
+    private static String sha256(byte[] bytes)throws java.security.NoSuchAlgorithmException{
+        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
+    }
+    private static void requireSavedSelection(Minecraft mc,String pngHash)throws Exception{
+        var file=mc.getSingleplayerServer().getWorldPath(LevelResource.ROOT)
+                .resolve("huntersgates-appearance").resolve(mc.player.getUUID()+".avatar");
+        var saved=LocalSkinFile.read(file);
+        if(saved.slim()!=slim||!saved.shape().equals(expectedShape)||!pngHash.equals(sha256(saved.png())))
+            throw new IllegalStateException("Saved appearance does not match the exact selected PNG, model and body settings");
     }
     static void beginShape(){beforeShape=EpicBodyContour.audit();}
     static boolean shapedTorso(){
@@ -422,8 +464,15 @@ final class Phase2AppearanceProbe {
     static boolean rejoined(Minecraft mc) {
         if (!matches(mc) || beforeDisconnect==null || beforeDisconnect.equals(LocalAvatarSkins.texture().toString())) return false;
         if (!report.containsKey("fresh_texture_after_rejoin")) {
+            try{
+                if(expectedProjectPngHash==null)throw new IllegalStateException("Missing selected appearance identity");
+                requireSavedSelection(mc,expectedProjectPngHash);
+            }catch(Exception ex){throw new IllegalStateException("Saved appearance identity did not survive reconnect");}
             report.put("fresh_texture_after_rejoin", true);
             report.put("body_settings_after_rejoin",new Gson().toJsonTree(LocalAvatarSkins.shape()));
+            report.put("model_after_rejoin",LocalAvatarSkins.model()==PlayerSkin.Model.SLIM?"slim":"classic");
+            report.put("resolution_after_rejoin",LocalAvatarSkins.size());
+            report.put("png_sha256_after_rejoin",expectedProjectPngHash);
             frames.clear();
             previousFrame=0;
         }

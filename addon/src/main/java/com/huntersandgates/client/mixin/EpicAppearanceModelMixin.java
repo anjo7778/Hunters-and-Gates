@@ -18,7 +18,7 @@ public abstract class EpicAppearanceModelMixin {
     @Inject(method="overrideRender",at=@At("RETURN"),cancellable=true,remap=false,require=1)
     private void huntersgates$keepShapedPlayer(CallbackInfoReturnable<Boolean> result){
         var mc=Minecraft.getInstance();
-        if(LocalAvatarSkins.allowed(mc)&&LocalAvatarSkins.texture()!=null&&LocalAvatarSkins.shape().enabled()
+        if(LocalAvatarSkins.allowed(mc)&&LocalAvatarSkins.texture()!=null&&LocalAvatarSkins.shape().requiresNativeMesh()
                 &&((AbstractClientPlayerPatch<?>)(Object)this).getOriginal()==mc.player)result.setReturnValue(true);
     }
 }

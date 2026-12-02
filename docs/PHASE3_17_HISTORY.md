@@ -277,3 +277,45 @@ This fixture binds the capture primitive to fixture data; actual owner command,
 integrated scheduler, game-produced event and rendered archive acceptance
 still require a real game run. No production release or managed pack
 activation has been made.
+
+## Native individual achievements and historical recognition checkpoint
+
+The native civic transaction now emits a separate runtime-only typed history
+fact for an accepted, disclosed individual successful raid, rescue or discovery,
+and for published registered rank changes, retirement and death observations.
+This does not treat an anonymous or generic news item, a failed operation,
+initial NPC enrollment or a rank assignment as a successful individual
+achievement or a new awakening. A concealed or unregistered identity emits no
+actor-linked fact. Replay remains governed by the native civic receipt. Both
+native facts and anonymous publication records are stored in their distinct
+source namespaces.
+
+A provisional historical distinction is issued on an exact committed civic
+counter crossing: 100 disclosed successful raids, 20 rescues or 10 verified
+discoveries. It references the typed individual achievement, is unique per
+Hunter and achievement category, and is accepted only after that achievement
+enters the retained history. These are initial balancing candidates, not final
+legend eligibility or a separate strength, rank, reward or XP system. Existing
+civic totals may contribute to reaching the threshold, but no already crossed
+threshold is awarded retrospectively on loading or enabling history. Concealed
+crossings do not grant actor-linked recognition. Current public disclosure
+still controls access to historical legacy. `/hunterhistory legacy [public Hunter
+name]` reads the currently disclosed record; duplicate names do not select an
+arbitrary Hunter. The command with no name selects the viewing player.
+
+Two new unit tests cover the source identities and exact recognition thresholds.
+The eighth native GameTest fixture uses the existing civic receipt, achievement
+and status transitions with supplied native civic inputs; it verifies duplicate
+denial, no history for failed/private/anonymous individual events, one recognition,
+native save/reload, preserved counters and current disclosure. It is not a
+physical raid or rescue playtest. The lightweight read-only Java 21 history
+rules workflow compiles the independent models and exercises representative
+replay, save, privacy and causal story behavior without fetching native mods.
+Both it and the full addon workflow require actual passing results before
+acceptance. No exact-head test success is asserted here.
+
+Actual new-world awakening provenance, guild succession and international
+policy hooks, native crises/monster event producers, archival compaction and
+rendered UI remain outstanding. The native awakening-family assignment hook is
+not used as proof of a first awakening: it can adopt a pre-existing awakened
+player. Main and the managed pack remain unchanged.

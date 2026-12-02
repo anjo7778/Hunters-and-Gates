@@ -304,21 +304,51 @@ public final class GuildOrganizationService {
             if(citizen==null||!citizen.active()||citizen.residence()!=branch.country||data.findOpenRecruitmentOffer(guild.id,candidate.hunterId)!=null)continue;
             long signing=Math.clamp(FreeAgentMarket.askingPrice(candidate),1,CommerceState.MAX_PRICE);
             long salary=HunterRecruitmentContractManager.expectedSalary(guild,candidate,GuildMemberGrade.MEMBER,data);
-            if(salary<1||salary>CommerceState.MAX_PRICE||!GuildTreasuryManager.canSpend(guild,signing,data)
-                    ||!permitsDiscretionarySpending(server,data,guild,signing+salary)
-                    ||GuildEconomyRules.contractHealth(guild,data,salary)==GuildEconomyRules.ContractHealth.UNSUSTAINABLE)continue;
+            if(salary<1||salary>CommerceState.MAX_PRICE)continue;
+            var base=new AgentRecruitmentTerms(signing,salary);
+            if(!canFundOffer(server,data,guild,base))continue;
+            var agent=availableAgent(server,data,guild,cycle);
+            var terms=base;
+            if(agent!=null){
+                var proposed=base.propose(candidate.ambition,candidate.greed,candidate.salarySatisfaction,agent.reliability);
+                if(!proposed.equals(base)&&canFundOffer(server,data,guild,proposed))terms=proposed;
+            }
+            boolean negotiated=!terms.equals(base);
             UUID oldOffer=branch.offer;
             if(previous!=null&&!previous.isOpen())branch.offer=null;
             if(!makeOfferRoom(data,commerce.organizations)){branch.offer=oldOffer;return;}
             HunterRecruitmentOffer offer=new HunterRecruitmentOffer(UUID.randomUUID(),candidate.hunterId,guild.id);
             offer.createdCycle=cycle;offer.updatedCycle=cycle;offer.decisionCycle=cycle+HunterRecruitmentContractManager.thinkingDays(candidate);
-            offer.expiresCycle=offer.decisionCycle+7;offer.signingBonus=signing;offer.salaryOffer=salary;offer.proposedGrade=GuildMemberGrade.MEMBER;
+            offer.expiresCycle=offer.decisionCycle+7;offer.signingBonus=terms.signingBonus();offer.salaryOffer=terms.salaryOffer();offer.proposedGrade=GuildMemberGrade.MEMBER;
             offer.status=HunterRecruitmentOfferStatus.THINKING;offer.lastAction="regional_office_offer";
             offer.addHistory("Paid regional office offered a native contract in "+countries.country(branch.country).name());
+            if(negotiated)offer.addHistory("Available guild contract manager negotiated funded terms; native acceptance is still pending.");
             data.putHunterRecruitmentOffer(offer);commerce.organizations.ownedOffers.add(offer.id);
-            branch.offer=offer.id;branch.lastOfferCycle=cycle;branch.outcome="Funded native offer: "+candidate.name;return;
+            if(negotiated){
+                var services=SocietyServices.state(server);
+                if(services!=null)services.life().recordProfessionalWork(agent.hunterId,cycle);
+            }
+            branch.offer=offer.id;branch.lastOfferCycle=cycle;
+            branch.outcome=negotiated?"Agent-negotiated native recruitment offer":"Funded native offer: "+candidate.name;return;
         }
         branch.outcome="Office operating; seeking eligible local recruits";
+    }
+    private static boolean canFundOffer(MinecraftServer server,HunterSocietySavedData data,GuildData guild,AgentRecruitmentTerms terms){
+        return GuildTreasuryManager.canSpend(guild,terms.signingBonus(),data)
+                &&permitsDiscretionarySpending(server,data,guild,terms.firstPayrollCommitment())
+                &&GuildEconomyRules.contractHealth(guild,data,terms.salaryOffer())!=GuildEconomyRules.ContractHealth.UNSUSTAINABLE;
+    }
+    private static SocietyHunterProfile availableAgent(MinecraftServer server,HunterSocietySavedData data,GuildData guild,long cycle){
+        var services=SocietyServices.state(server);if(services==null)return null;
+        return members(guild,data).stream().filter(p->{
+            var person=services.life().person(p.hunterId);
+            if(person==null||p.canonical||p.status!=HunterLifeStatus.ACTIVE||p.injuryDaysRemaining>0
+                    ||!p.isOperationallyIdle()||p.hasIndependentWorldActivity()
+                    ||p.hasActivePublicContractReservation(server.overworld().getGameTime())
+                    ||!services.life().canRecordProfessionalWork(p.hunterId,cycle))return false;
+            return switch(person.career()){case CIVILIAN,RESEARCHER->true;default->false;};
+        }).sorted(Comparator.comparingInt((SocietyHunterProfile p)->p.reliability).reversed()
+                .thenComparing(p->p.hunterId)).findFirst().orElse(null);
     }
     private static boolean makeOfferRoom(HunterSocietySavedData data,OrganizationsState state){
         if(state.ownedOffers.size()<MAX_OWNED_OFFERS)return true;

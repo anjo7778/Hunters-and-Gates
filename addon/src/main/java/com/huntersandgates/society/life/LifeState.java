@@ -278,9 +278,13 @@ public final class LifeState {
         p.routine = p.career == Career.INSTRUCTOR ? Routine.INSTRUCTING : Routine.WORKING; changes++;
     }
     /** Called after actual native/commission/department work, never merely for an idle day. */
-    public boolean recordProfessionalWork(UUID id, long cycle) {
+    public boolean canRecordProfessionalWork(UUID id, long cycle) {
         Person p = people.get(id);
-        if (p == null || !p.active || p.career.combat() || cycle <= p.lastWorkCycle) return false;
+        return p != null && p.active && !p.career.combat() && cycle > p.lastWorkCycle;
+    }
+    public boolean recordProfessionalWork(UUID id, long cycle) {
+        if (!canRecordProfessionalWork(id, cycle)) return false;
+        Person p = people.get(id);
         p.lastWorkCycle = cycle;
         if (p.workDays < Integer.MAX_VALUE) p.workDays++;
         changes++; return true;

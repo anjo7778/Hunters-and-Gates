@@ -411,6 +411,23 @@ The active pack remains 0.5.0-alpha.5.
   actual civic/country owners, explicit refusals, replay and reload. Native
   integration and rendered settings testing remain pending.
 
+## Twentieth slice: native agent-assisted recruitment (3.16.6)
+
+- Available affiliated civilian/researcher contract managers may propose a
+  bounded premium on native signing and salary terms, using the applicant's
+  native preferences and the manager's reliability. Native affordability,
+  salary health and the existing payroll protection must approve the actual
+  proposal; otherwise the funded native baseline is retained.
+- Only the registered native offer consumes the agent's professional work
+  checkpoint. Existing contract acceptance, gold transfer, membership and
+  payroll remain the native manager's responsibility. No additional agent
+  wallet, invented staff, immediate acceptance or duplicate award.
+- Java 21 standalone smoke passed 1,028,196 cases including cap, extreme
+  preference, stable proposal and arithmetic checks. Added JUnit coverage
+  and an actual native regional-offer GameTest; full native execution of
+  this source remains unverified. Player/guild contract negotiation beyond
+  this native recruiting path and exceptional craftsmanship remain open.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

@@ -235,6 +235,42 @@ public final class NativeSocietyCountryGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 60)
+    public static void newlyReconciledHunterAppearsInActualCivicRegistryWithoutChangingExistingLicense(GameTestHelper helper){
+        try(var f=new Fixture(helper)){
+            var owner=(com.huntersandgates.society.SocietyServicesCarrier)(Object)f.society;
+            var previous=owner.hg$getServices();var quarantine=owner.hg$getQuarantinedServices();
+            var services=new com.huntersandgates.society.SocietyServicesState();
+            owner.hg$setQuarantinedServices(null);owner.hg$setServices(services);
+            try{
+                var profile=f.strong.members.getFirst();var civic=services.civic();
+                long previousCycle=civic.completedCycle(),previousWork=civic.workCycle();
+                helper.assertTrue(civic.registration(profile.hunterId)==null,"New native profile has not yet received civic observation");
+                NativeSocietyCountryBridge.reconcile(f.server,f.state,profile,f.cycle);
+                var record=civic.registration(profile.hunterId);
+                helper.assertTrue(record!=null&&!record.player()&&!record.concealed()
+                                &&record.status()==com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE
+                                &&record.country()==f.state.citizen(profile.hunterId).residence()
+                                &&record.rank().equals(com.huntersandgates.society.NativeSocietyPresentationBridge.publicStatus(f.server,profile.hunterId)
+                                    .orElseThrow().registeredRank().name()),
+                        "The actual reconciled country identity receives its disclosed native registration");
+                helper.assertTrue(civic.completedCycle()==previousCycle&&civic.workCycle()==previousWork,
+                        "Initial enrollment does not replay the daily civic review");
+                civic.conceal(profile.hunterId,true);
+                var concealed=civic.registration(profile.hunterId);
+                NativeSocietyCountryBridge.reconcile(f.server,f.state,profile,f.cycle);
+                helper.assertTrue(concealed.equals(civic.registration(profile.hunterId)),
+                        "Subsequent country observations cannot overwrite existing private registration or license");
+                var next=f.strong.members.get(1);
+                owner.hg$setQuarantinedServices(new CompoundTag());
+                NativeSocietyCountryBridge.reconcile(f.server,f.state,next,f.cycle);
+                helper.assertTrue(civic.registration(next.hunterId)==null,
+                        "Quarantined native society services never create a new registration");
+            }finally{owner.hg$setServices(previous);owner.hg$setQuarantinedServices(quarantine);}
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
     public static void nativeRegistrationKeepsNationalitySeparateFromGuildAndProgress(GameTestHelper helper) {
         NativeSocietyEncounterGameTests.prepareNativeBridge(helper);

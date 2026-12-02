@@ -112,7 +112,7 @@ public final class RoadTrafficServer {
                 if (Math.abs(auto.getHSpeed()) < 0.08) arrive(level, state, auto, trip, cycle);
                 continue;
             }
-            var target = drive.path.sample(Math.min(drive.path.distance(), progress + 10), 2);
+            var target = lookAhead(drive.path, progress, auto);
             BlockPos targetBlock = BlockPos.containing(target.x(), target.y(), target.z());
             if (!loadedAhead(level, auto.blockPosition(), targetBlock) || !pavementAhead(level, drive.path, progress, Math.max(1.25, auto.getBbWidth()/2.0)) || !AutomobilityAdapter.clearRoad(level,
                     RoadConstructionServer.planFor(level).orElse(null),
@@ -545,6 +545,14 @@ public final class RoadTrafficServer {
         } finally { REMOVING.remove(auto.getUUID()); }
     }
     private static boolean nearPlayer(ServerLevel level, Vec3 position, int radius) { return level.players().stream().anyMatch(p -> !p.isSpectator() && p.position().distanceToSqr(position) < radius * radius); }
+    /** Keep the entire checked footprint inside a terminal-only road's end.
+     * Terminal pavement ends at the reserved entrance, while the native vehicle
+     * brakes earlier using its existing physical parking approach. */
+    public static RoadVehicleRoute.Sample lookAhead(RoadVehicleRoute.Path path, double progress, AutomobileEntity auto) {
+        double halfWidth = Math.max(2.5, auto.getBbWidth()) / 2;
+        double finalTarget = Math.max(0, path.distance() - halfWidth);
+        return path.sample(Math.min(finalTarget, progress + 10), 2);
+    }
     private static boolean loadedAhead(ServerLevel level, BlockPos from, BlockPos to) {
         for (int x = Math.floorDiv(Math.min(from.getX(), to.getX()) - 4, 16); x <= Math.floorDiv(Math.max(from.getX(), to.getX()) + 4, 16); x++)
             for (int z = Math.floorDiv(Math.min(from.getZ(), to.getZ()) - 4, 16); z <= Math.floorDiv(Math.max(from.getZ(), to.getZ()) + 4, 16); z++) if (!level.hasChunk(x, z)) return false;
@@ -579,7 +587,7 @@ public final class RoadTrafficServer {
         if(drive==null){result.put("state","not_in_active_driver_registry");return Map.copyOf(result);}
         Trip trip=state.trip(drive.tripId());Route route=trip==null?null:state.route(trip.currentRoute());
         double progress=drive.path.project(auto.getX(),auto.getZ(),Math.max(0,auto.getPersistentData().getDouble(PROGRESS)));
-        var target=drive.path.sample(Math.min(drive.path.distance(),progress+10),2);Vec3 targetPos=new Vec3(target.x(),target.y(),target.z());
+        var target=lookAhead(drive.path,progress,auto);Vec3 targetPos=new Vec3(target.x(),target.y(),target.z());
         result.put("progress",progress+"/"+drive.path.distance());result.put("target",targetPos.toString());
         result.put("routeAvailable",Boolean.toString(state.available(route)));
         result.put("loadedAhead",Boolean.toString(loadedAhead(level,auto.blockPosition(),BlockPos.containing(targetPos))));

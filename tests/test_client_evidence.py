@@ -531,6 +531,27 @@ class ClientEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "bounded frame observations"):
             client.verify(self.evidence, "abc123")
 
+    def test_legacy_directional_beam_diagnostics_use_server_age_and_account_for_rejections(self):
+        name = "gaster_aim_0"
+        record = {"construct_kind": 2, "source_ability": "gaster_blaster",
+                  "frames_considered": 3, "frame_limit": 20_000, "saturated": False,
+                  "captured": True, "first_rejection_counts": {
+                      "DIRECTIONAL_POSE_NOT_READY": 1, "DIRECTIONAL_PHASE_NOT_READY": 1},
+                  "last_rejection": "DIRECTIONAL_PHASE_NOT_READY", "minimum_construct_age": 4,
+                  "max_construct_age": 5, "max_source_client_age": 9,
+                  "max_source_server_age": 5, "max_visible_source_client_age": 9,
+                  "source_draw_frames": 3, "source_visible_frames": 3}
+        result = {"capture_diagnostics": {name: record}}
+        screenshots = {name: {"construct_kind": 2}}
+        self.assertEqual(client.verify_capture_diagnostics(result, screenshots)[name], record)
+        record["max_source_server_age"] = 4
+        with self.assertRaisesRegex(ValueError, "bounded frame observations"):
+            client.verify_capture_diagnostics(result, screenshots)
+        record["max_source_server_age"] = 5
+        record["first_rejection_counts"].pop("DIRECTIONAL_POSE_NOT_READY")
+        with self.assertRaisesRegex(ValueError, "completed frame accounting"):
+            client.verify_capture_diagnostics(result, screenshots)
+
     def test_projectile_diagnostics_still_require_consistent_client_age(self):
         self.reject_projectile_change(lambda result: result["capture_diagnostics"]["family_fire_1"].update({
             "max_source_client_age": 4, "max_visible_source_client_age": 4}), "bounded frame observations")

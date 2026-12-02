@@ -23,7 +23,8 @@ PROJECTILES={key for key,a in GALLERY.items() if any(s["type"]=="projectile" for
 CAPTURE_BLOCKERS = {"GUI_SCREEN", "GUI_SETTLING", "WORLD_ABSENT", "SCREEN_OPEN", "WORLD_SETTLING",
                     "KIND_NOT_VISIBLE", "CAMERA_NOT_APPLIED", "SOURCE_NOT_DRAWN", "TRANSFORMATION_NOT_SYNCED",
                     "SUMMON_NOT_VISIBLE", "CONSTRUCT_TOO_YOUNG", "NPC_BEAM_NOT_FIRING", "NPC_WAVE_NOT_READY",
-                    "NAMEPLATES_NOT_READY", "NATIVE_LOOT_NOT_READY"}
+                    "NAMEPLATES_NOT_READY", "NATIVE_LOOT_NOT_READY",
+                    "DIRECTIONAL_POSE_NOT_READY", "DIRECTIONAL_PHASE_NOT_READY"}
 REQUIRED = LEGACY | {"gaster_beam","reconnected","phase_wall_passage"} | {"family_"+key for key in GALLERY} | {"firing_"+key for key in BEAMS}
 REQUIRED |= {"bone_barrage", "gaster_blaster", "gaster_beam", "shortcut", "lightning_mantle", "arc_lightning", "spirit_arsenal", "kinetic_release", "reconnected", "npc_gaster_blaster"}
 SETTINGS_PAGES = {"settings_creation": "MASTERY", "settings_availability": "AVAILABILITY",
@@ -95,7 +96,11 @@ def verify_capture_diagnostics(result, screenshots):
         source = record.get("source_ability")
         # Beam charge/firing follows synchronized server age; projectile capture
         # still follows client age. Neither clock is ordered against the other.
-        server_age = source in BEAMS and record["construct_kind"] == (2 if GALLERY[source]["family"] == "sans" else 4)
+        # The legacy Gaster Blaster is excluded from the expanded gallery, but
+        # directional captures use its same synchronized beam age (visualAge).
+        kind = record["construct_kind"]
+        server_age = (source == "gaster_blaster" and kind == 2
+                      or source in BEAMS and kind == (2 if GALLERY[source]["family"] == "sans" else 4))
         if (type(counts) is not dict or not set(counts).issubset(CAPTURE_BLOCKERS)
                 or any(type(value) is not int or not 1 <= value <= frames for value in counts.values())
                 or sum(counts.values()) > frames

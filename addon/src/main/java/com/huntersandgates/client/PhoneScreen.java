@@ -126,7 +126,9 @@ public final class PhoneScreen extends Screen {
         if(action.requiresConfirmation()){
             var row=travel.rows().get(page);
             minecraft.setScreen(new PhoneTransactionScreen(this,action==PhoneTravel.Action.BOOK?"Confirm travel fare":"Confirm vehicle transaction",
-                    List.of(),v->row.title()+" · "+row.detail(),v->sendTravel(action)));
+                    List.of(),v->row.title()+" · "+(action==PhoneTravel.Action.BOOK
+                            ?row.fare()+" gold · Departure "+row.departure()+" · estimated arrival "+row.arrival()+" game seconds. ":"")
+                            +row.detail(),v->sendTravel(action)));
         }else sendTravel(action);
     }
     private void sendTravel(PhoneTravel.Action action){

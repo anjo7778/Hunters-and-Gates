@@ -112,6 +112,11 @@ public final class CommerceState {
         }
     }
 
+    /** Ordinary bow recipe: two independent, exact material groups in the same regional custody. */
+    public record NpcBow(int country,NpcBowRules.Plan plan){
+        public NpcBow{Objects.requireNonNull(plan);if(country<0||country>31)throw new IllegalArgumentException("Invalid bow region");}
+    }
+
     public static final class Order {
         public final UUID id;
         public final UUID player;
@@ -128,6 +133,8 @@ public final class CommerceState {
         public NpcRepair npcRepair(){return npcRepair;}
         NpcCraft npcCraft;
         public NpcCraft npcCraft(){return npcCraft;}
+        NpcBow npcBow;
+        public NpcBow npcBow(){return npcBow;}
         public int completedWork;
         public long lastWorkCycle;
         public OrderStatus status = OrderStatus.WORKING;
@@ -255,6 +262,12 @@ public final class CommerceState {
             tag.put("inputs", stackTags(order.inputs)); tag.put("outputs", stackTags(order.outputs));
             tag.putLong("fee", order.fee); tag.putInt("required", order.requiredWork); tag.putInt("completed", order.completedWork);
             tag.putString("profession",order.profession);
+            if(order.npcBow!=null){
+                var bow=order.npcBow;var reservation=new CompoundTag();
+                reservation.putInt("country",bow.country());
+                reservation.put("sticks",bowTakes(bow.plan().sticks()));reservation.put("string",bowTakes(bow.plan().string()));
+                tag.put("npc_bow",reservation);
+            }
             if(order.npcCraft!=null){
                 var craft=order.npcCraft;var reservation=new CompoundTag();
                 reservation.putUUID("iron",craft.iron());reservation.putUUID("sticks",craft.sticks());
@@ -397,8 +410,8 @@ public final class CommerceState {
                         ||!(order.profession.equals("BLACKSMITH")||order.profession.equals("ENGINEER")))
                     throw new IllegalArgumentException("Invalid NPC workshop order");
                 if(order.status==OrderStatus.WORKING){
-                    boolean repair=tag.contains("npc_repair"),craft=tag.contains("npc_craft");
-                    if(repair==craft||order.completedWork>=order.requiredWork||!repairCustomers.add(order.customer.id()))
+                    boolean repair=tag.contains("npc_repair"),craft=tag.contains("npc_craft"),bow=tag.contains("npc_bow");
+                    if((repair?1:0)+(craft?1:0)+(bow?1:0)!=1||order.completedWork>=order.requiredWork||!repairCustomers.add(order.customer.id()))
                         throw new IllegalArgumentException("Invalid or duplicate NPC workshop reservation");
                     List<UUID> stock;int country;
                     if(repair){
@@ -411,6 +424,14 @@ public final class CommerceState {
                                 integer(r,"from_damage",1,NpcRepairRules.MAX_DURABILITY),
                                 integer(r,"to_damage",0,NpcRepairRules.MAX_DURABILITY),integer(r,"units",1,NpcRepairRules.MAX_UNITS));
                         stock=List.of(order.npcRepair.equipment(),order.npcRepair.material());country=order.npcRepair.country();
+                    }else if(bow){
+                        var r=compound(tag,"npc_bow");
+                        if(!r.getAllKeys().equals(java.util.Set.of("country","sticks","string"))
+                                ||!order.profession.equals("BLACKSMITH")||order.requiredWork>8)
+                            throw new IllegalArgumentException("Invalid NPC bow order");
+                        var plan=new NpcBowRules.Plan(readBowTakes(r,"sticks"),readBowTakes(r,"string"));
+                        order.npcBow=new NpcBow(integer(r,"country",0,31),plan);
+                        stock=plan.all().stream().map(NpcMaterialAllocation.Take::id).toList();country=order.npcBow.country();
                     }else{
                         var r=compound(tag,"npc_craft");
                         var fields=new java.util.HashSet<>(r.getAllKeys());
@@ -450,9 +471,9 @@ public final class CommerceState {
                                 ||lot.stockCountry!=country||!reservedLots.add(id))
                             throw new IllegalArgumentException("Missing or multiply reserved workshop lot");
                     }
-                }else if(order.status!=OrderStatus.CLAIMED||tag.contains("npc_repair")||tag.contains("npc_craft"))
+                }else if(order.status!=OrderStatus.CLAIMED||tag.contains("npc_repair")||tag.contains("npc_craft")||tag.contains("npc_bow"))
                     throw new IllegalArgumentException("Invalid finished NPC order");
-            }else if(tag.contains("npc_repair")||tag.contains("npc_craft"))
+            }else if(tag.contains("npc_repair")||tag.contains("npc_craft")||tag.contains("npc_bow"))
                 throw new IllegalArgumentException("Player order contains NPC workshop reservation");
             if (order.status == OrderStatus.CLAIMED && (!order.inputs.isEmpty() || !order.outputs.isEmpty()))
                 throw new IllegalArgumentException("Claimed order retains items");
@@ -491,6 +512,23 @@ public final class CommerceState {
     private static List<CompoundTag> copyStacks(List<CompoundTag> values) {
         if (values.size() > 32) throw new IllegalArgumentException("Too many commission stacks");
         var result = new ArrayList<CompoundTag>(); for (var value : values) result.add(Objects.requireNonNull(value).copy()); return result;
+    }
+    private static ListTag bowTakes(List<NpcMaterialAllocation.Take> takes){
+        var list=new ListTag();
+        for(var t:takes){
+            var tag=new CompoundTag();tag.putUUID("lot",t.id());tag.putInt("count",t.count());tag.putInt("units",t.units());list.add(tag);
+        }
+        return list;
+    }
+    private static List<NpcMaterialAllocation.Take> readBowTakes(CompoundTag root,String key){
+        var result=new ArrayList<NpcMaterialAllocation.Take>();
+        for(Tag part:list(root,key,NpcBowRules.UNITS)){
+            var t=(CompoundTag)part;
+            if(!t.getAllKeys().equals(java.util.Set.of("lot","count","units")))throw new IllegalArgumentException("Invalid bow stock fields");
+            result.add(new NpcMaterialAllocation.Take(uuid(t,"lot"),integer(t,"count",1,NpcCraftRules.MAX_STACK),
+                    integer(t,"units",1,NpcBowRules.UNITS)));
+        }
+        return result;
     }
     private static ListTag stackTags(List<CompoundTag> stacks) { ListTag list = new ListTag(); stacks.forEach(stack -> list.add(stack.copy())); return list; }
     private static List<CompoundTag> readStacks(CompoundTag root, String key) {

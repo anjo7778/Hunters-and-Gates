@@ -675,6 +675,76 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=180)
+    public static void rescueUsesExactNativeCivilianJourneyAndSafeArrival(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var actor=TestHunters.awakened(helper)){
+            var level=fixture.level;var server=level.getServer();long cycle=CityLifeService.cycle(server);
+            actor.state().golds=100;
+            var person=fixture.state.civilians().stream().filter(c->c.home().equals(fixture.apartment.id())).findFirst().orElseThrow();
+            setCityField(person,"location",fixture.apartment.id());
+            setCityField(person,"routine",CityLifeState.Routine.EVACUATING);
+            setCityField(person,"health",8);
+            setCityField(person,"nextTravelTick",0L);
+            var start=fixture.apartment.entrance();var finish=fixture.hospital.entrance();
+            UUID incidentId=UUID.randomUUID();
+            var incident=fixture.state.reportIncident(incidentId,CityLifeState.IncidentKind.GATE_BREAK,0,0,"disposable-rescue-fixture",
+                    new CityLifeState.Position(start.getX(),start.getY(),start.getZ()),cycle);
+            setCityField(incident,"status",CityLifeState.IncidentStatus.EVACUATING);
+            setCityField(incident,"hospital",fixture.hospital.id());
+            setCityField(incident,"shelter",fixture.hotel.id());
+            var affected=CityLifeState.Incident.class.getDeclaredField("affected");affected.setAccessible(true);
+            @SuppressWarnings("unchecked") var ids=(java.util.Set<UUID>)affected.get(incident);ids.add(person.id());
+            var transport=SocietyServices.state(server).transport();
+            transport.register(new TransportState.Route("fixture/evacuation_walk",fixture.apartment.id(),fixture.hospital.id(),
+                    TransportState.Mode.WALK,0,160,0,1,1,TransportState.ServiceStatus.READY,"explicit_native_rescue_fixture",List.of()));
+            for(var pos:List.of(start,finish))for(int x=0;x<=4;x++)for(int y=0;y<=2;y++)
+                level.setBlock(pos.offset(x,y,0),Blocks.AIR.defaultBlockState(),3);
+            var body=EntityType.VILLAGER.create(level);body.setUUID(person.id());body.setNoAi(true);body.setNoGravity(true);
+            body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
+            body.setPos(Vec3.atBottomCenterOf(start));body.setHealth(8);
+            helper.assertTrue(level.addFreshEntity(body),"The actual original civilian body is present at the source");
+            actor.player.setPos(Vec3.atBottomCenterOf(start.offset(3,0,0)));
+            var prepare=CityLifeService.class.getDeclaredMethod("rescueTarget",net.minecraft.server.level.ServerPlayer.class,
+                    CityLifeState.class,CityLifeState.Incident.class);prepare.setAccessible(true);
+            var target=prepare.invoke(null,actor.player,fixture.state,incident);
+            helper.assertTrue(target!=null,"Nearby affected living civilian is eligible for real dispatch");
+            var dispatch=CityLifeService.class.getDeclaredMethod("dispatchRescue",net.minecraft.server.level.ServerPlayer.class,
+                    CityLifeState.class,target.getClass());dispatch.setAccessible(true);
+            long wallet=PlayerGuildFunds.balance(actor.player),civilianGold=person.gold();
+            var trip=(TransportState.Trip)dispatch.invoke(null,actor.player,fixture.state,target);
+            helper.assertTrue(trip!=null&&trip.actor().id().equals(person.id())&&trip.id().equals(person.trip())&&
+                    trip.purpose()==TransportState.Purpose.EMERGENCY&&trip.destination().equals(fixture.hospital.id())&&
+                    PlayerGuildFunds.balance(actor.player)==wallet&&person.gold()==civilianGold&&trip.paid()==0,
+                    "Dispatch books the exact civilian through the ordinary free emergency route, not a second ticket");
+            helper.assertTrue(prepare.invoke(null,actor.player,fixture.state,incident)==null,"A booked civilian cannot be dispatched again");
+            var claim=new com.huntersandgates.history.StoryObjectives.RescueTicket(person.id(),trip.id(),
+                    com.huntersandgates.history.StoryObjectives.rescueDestination(trip.destination()));
+            var confirm=CityLifeService.class.getDeclaredMethod("rescueArrival",net.minecraft.server.level.ServerPlayer.class,
+                    CityLifeState.class,CityLifeState.Incident.class,com.huntersandgates.history.StoryObjectives.RescueTicket.class);
+            confirm.setAccessible(true);
+            helper.assertTrue(!(boolean)confirm.invoke(null,actor.player,fixture.state,incident,claim)&&
+                    !com.huntersandgates.transport.service.TransportService.completeWalk(server,trip.actor(),trip.id()),
+                    "A reservation and an actor at the wrong physical stop cannot complete evacuation");
+            // Explicit fixture relocation exercises the existing real arrival predicate; this is not proof of walked routing.
+            body.setPos(Vec3.atBottomCenterOf(finish));
+            actor.player.setPos(Vec3.atBottomCenterOf(finish.offset(3,0,0)));
+            helper.assertTrue(com.huntersandgates.transport.service.TransportService.completeWalk(server,trip.actor(),trip.id()),
+                    "Native arrival predicate accepts the original living civilian at the exact destination");
+            var update=CityLifeService.class.getDeclaredMethod("updateTrip",net.minecraft.server.MinecraftServer.class,
+                    CityLifeState.class,CityLifeState.Civilian.class);update.setAccessible(true);
+            update.invoke(null,server,fixture.state,person);
+            helper.assertTrue(person.trip()==null&&person.location().equals(fixture.hospital.id())&&
+                    person.routine()==CityLifeState.Routine.SHELTERED,"Native civilian owner records actual arrival");
+            helper.assertTrue((boolean)confirm.invoke(null,actor.player,fixture.state,incident,claim),
+                    "Player beside the original living body can confirm its retained arrived ticket");
+            var incorrect=new com.huntersandgates.history.StoryObjectives.RescueTicket(person.id(),UUID.randomUUID(),claim.destination());
+            helper.assertTrue(!(boolean)confirm.invoke(null,actor.player,fixture.state,incident,incorrect),"Unrelated journey never qualifies");
+            actor.player.setPos(Vec3.atBottomCenterOf(start));
+            helper.assertTrue(!(boolean)confirm.invoke(null,actor.player,fixture.state,incident,claim),"Remote confirmation never qualifies");
+            body.discard();
+        }helper.succeed();
+    }
+
     private static void setCityField(Object target,String name,Object value)throws Exception{
         var field=target.getClass().getDeclaredField(name);field.setAccessible(true);field.set(target,value);
     }

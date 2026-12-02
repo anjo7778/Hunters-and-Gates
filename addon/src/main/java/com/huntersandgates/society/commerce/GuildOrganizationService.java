@@ -82,6 +82,8 @@ public final class GuildOrganizationService {
         }
         for(Branch branch:org.branches.values())workBranch(server,data,commerce,guild,branch,cycle);
         org.lastCycle=cycle;commerce.changed();data.setDirty();guilds.markDirty();
+        if (org.leader != null && data.getProfile(guildId) != null)
+            com.huntersandgates.history.NativeChronicleRuntime.observeGuild(server, data, guildId, cycle);
         if (sameNativeOwner && priorLeader != null && org.leader != null && !priorLeader.equals(org.leader))
             com.huntersandgates.history.NativeChronicleRuntime.guildSuccession(
                     server, data, guild.id, priorLeader, org.leader, cycle);

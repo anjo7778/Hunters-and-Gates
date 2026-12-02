@@ -23,11 +23,11 @@ public final class NativeRefiningCommission {
         return Arrays.stream(GateDepositPlan.Metal.values()).filter(m->recipeId(m).equals(recipe)).findFirst();
     }
     public static boolean approved(ResourceLocation recipe){return metal(recipe).isPresent();}
-    private static AbstractCookingRecipe recipe(ServerPlayer player,GateDepositPlan.Metal metal){
-        var holder=player.getServer().getRecipeManager().byKey(recipeId(metal)).orElse(null);
+    private static AbstractCookingRecipe recipe(net.minecraft.server.level.ServerLevel level,GateDepositPlan.Metal metal){
+        var holder=level.getServer().getRecipeManager().byKey(recipeId(metal)).orElse(null);
         if(holder==null||!(holder.value() instanceof AbstractCookingRecipe r)||r.getType()!=RecipeType.SMELTING
             ||r.isSpecial()||r.getIngredients().size()!=1)return null;
-        var output=r.getResultItem(player.registryAccess());
+        var output=r.getResultItem(level.registryAccess());
         int ticks=switch(metal){case ARGENTITE,MITHRIL,ADAMANTITE,ORICHALCUM->200;
             case AETHERIUM,ABYSSIUM,ASTRALITE->240;case VOIDSTEEL,PRIMORDIUM->300;};
         if(output.isEmpty()||output.getCount()!=1||!BuiltInRegistries.ITEM.getKey(output.getItem()).equals(recipeId(metal))
@@ -38,7 +38,7 @@ public final class NativeRefiningCommission {
         if(player==null||player.getServer()==null||query==null||query.isBlank())return Optional.empty();
         String value=query.trim();
         for(var metal:GateDepositPlan.Metal.values()){
-            var r=recipe(player,metal);
+            var r=recipe(player.serverLevel(),metal);
             if(r!=null&&(recipeId(metal).toString().equals(value)
                 ||r.getResultItem(player.registryAccess()).getHoverName().getString().equalsIgnoreCase(value)))return Optional.of(recipeId(metal));
         }
@@ -47,7 +47,7 @@ public final class NativeRefiningCommission {
     public static Optional<Plan> prepare(ServerPlayer player,ResourceLocation recipeId){
         if(player==null||player.getServer()==null||!player.getServer().isSameThread())return Optional.empty();
         var metal=metal(recipeId).orElse(null);if(metal==null)return Optional.empty();
-        var recipe=recipe(player,metal);if(recipe==null)return Optional.empty();
+        var recipe=recipe(player.serverLevel(),metal);if(recipe==null)return Optional.empty();
         var raw=BuiltInRegistries.ITEM.get(ResourceLocation.parse(metal.rawId()));
         int size=player.getInventory().items.size(),rawSlot=-1,fuelSlot=-1;
         for(int i=0;i<size;i++){
@@ -64,6 +64,19 @@ public final class NativeRefiningCommission {
         if(!ItemStack.matches(result,recipe.getResultItem(player.registryAccess()))||result.getCount()!=1)return Optional.empty();
         int[] used=new int[size];used[rawSlot]=1;used[fuelSlot]=1;
         return Optional.of(new Plan(result,List.of(input,fuel),used,recipe.getCookingTime()));
+    }
+    /** The same exact native recipe contract, using real NPC-owned input and fuel. */
+    public static Optional<ItemStack> refine(net.minecraft.server.level.ServerLevel level,ResourceLocation id,ItemStack raw,ItemStack fuel){
+        if(level==null||!level.getServer().isSameThread()||raw==null||fuel==null
+                ||raw.getCount()!=1||fuel.isEmpty()||!fuel.is(Items.COAL))return Optional.empty();
+        var metal=metal(id).orElse(null);
+        if(metal==null||!raw.is(BuiltInRegistries.ITEM.get(ResourceLocation.parse(metal.rawId()))))return Optional.empty();
+        var recipe=recipe(level,metal);if(recipe==null)return Optional.empty();
+        var input=new SingleRecipeInput(raw.copy());
+        if(!recipe.matches(input,level))return Optional.empty();
+        var result=recipe.assemble(input,level.registryAccess());
+        return !result.isEmpty()&&result.getCount()==1&&ItemStack.matches(result,recipe.getResultItem(level.registryAccess()))
+            ?Optional.of(result):Optional.empty();
     }
     private NativeRefiningCommission(){}
 }

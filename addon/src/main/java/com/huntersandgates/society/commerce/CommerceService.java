@@ -61,7 +61,8 @@ public final class CommerceService {
     public record Snapshot(List<AuctionView> auctions, List<LotView> lots, List<OrderView> orders,
                            List<SpecialistView> specialists, List<String> contracts, long pendingProceeds, int backlog,
                            List<ContractView> contractRows) {}
-    private record PreparedCraft(Quote quote,String title,List<CompoundTag> inputs,List<CompoundTag> outputs,int[] used) {}
+    private record PreparedCraft(Quote quote,String title,List<CompoundTag> inputs,List<CompoundTag> outputs,int[] used,
+                                 IndustrialKnowledge.Key production) {}
     private record PreparedHands(Quote quote,String title,List<CompoundTag> inputs,List<CompoundTag> outputs,int fuelSlot) {}
     private static final long MAX_WALLET = 1_000_000_000_000_000L;
     private static final String OWNED_VIEW = "huntersgates:commerce_owned_view";
@@ -91,10 +92,12 @@ public final class CommerceService {
         long cycle = data.getSimulationCycle();
         if (cycle > Long.MAX_VALUE - days) return fail("The society clock cannot schedule this auction.");
         Lot lot = new Lot(UUID.randomUUID(), Owner.player(player.getUUID()), encoded, name(stack), cycle);
+        lot.stockCountry=RegionalFreightService.residence(player.server,lot.owner);
+        long regionalSuggestion=suggested>0?regionalMarketValue(player.server,data,state,lot.owner,stack,cycle):0;
         startAuction(lot, reserve, days, cycle);
         state.lots.put(lot.id, lot); held.shrink(stack.getCount()); state.changed(); data.setDirty();
         return ok("Auction opened. The exact held item is in escrow; your native gold wallet is unchanged."
-            +(reviewed!=null?" Suggested appraisal: "+suggested+" gold (not a guaranteed sale).":""), lot.id);
+            +(reviewed!=null?" Suggested regional appraisal: "+regionalSuggestion+" gold (not a guaranteed sale).":""), lot.id);
     }
 
     /** Player bids are prepaid. Being outbid produces a refundable payment, even when offline. */
@@ -179,6 +182,7 @@ public final class CommerceService {
         long fee=prepared.quote.fee();int days=prepared.quote.days();
         Order order=new Order(UUID.randomUUID(),player.getUUID(),specialistId,prepared.title,prepared.inputs,prepared.outputs,fee,days,data.getSimulationCycle());
         order.profession=profession(player.server,data.getHunterProfile(specialistId));
+        order.production=prepared.production;
         if(!PlayerGuildFunds.spend(player,fee))return fail("This commission costs "+fee+" gold in labor, plus its ingredients.");
         for(int slot=0;slot<prepared.used.length;slot++)if(prepared.used[slot]>0)player.getInventory().getItem(slot).shrink(prepared.used[slot]);
         state.orders.put(order.id,order);state.changed();data.setDirty();
@@ -191,7 +195,8 @@ public final class CommerceService {
     private static PreparedCraft prepareCraft(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId,ResourceLocation recipeId) {
         SocietyHunterProfile specialist=data.getHunterProfile(specialistId);
         if (!canWork(player.server, specialist) || !specialist(player.server, specialist)) return craftFailure("Choose an available specialist.");
-        if (state.orders.size() >= CommerceState.MAX_ORDERS || activeOrders(state, specialistId) >= 3) return craftFailure("This workshop's commission queue is full.");
+        if (state.orders.size() >= CommerceState.MAX_ORDERS || activeOrders(state, specialistId) >= 3
+                ||NpcRefining.working(state,specialistId))return craftFailure("This workshop's commission queue is full or busy refining its own stock.");
         if(NativeRefiningCommission.approved(recipeId)){
             if(!canRepair(player.server,specialist))return craftFailure("Choose an available blacksmith or equipment engineer for metal refining.");
             var plan=NativeRefiningCommission.prepare(player,recipeId).orElse(null);
@@ -199,11 +204,13 @@ public final class CommerceService {
             var result=plan.output();int rarity=result.getRarity().ordinal();
             if(rarity>0&&specialist.professionalReputation<rarity*15)
                 return craftFailure("This specialist needs more earned professional reputation for that metal.");
-            int days=CommerceRules.workDays(specialist.professionalReputation,rarity);
+            var industry=NativeIndustrialContext.quote(player.server,data,state,specialist,recipeId,result);
+            if(!state.canReserveProduction(industry.key()))return craftFailure("Regional production evidence capacity is full.");
+            int days=Math.min(30,CommerceRules.workDays(specialist.professionalReputation,rarity)+industry.terms().extraDays());
             long fee=CommerceRules.workFee(nativeValue(result,data),days);
             var inputs=plan.inputs().stream().map(stack->encode(stack,player.server)).toList();
-            return new PreparedCraft(new Quote(true,"Refining one actual raw mineral with one coal, plus labor. Native smelting: "+plan.cookingTicks()+" ticks; offscreen work uses normal society days.",
-                fee,days),trim("Refine "+name(result),160),inputs,List.of(encode(result,player.server)),plan.used());
+            return new PreparedCraft(new Quote(true,"Refining one actual raw mineral with one coal, plus labor. Native smelting: "+plan.cookingTicks()+" ticks; offscreen work uses normal society days."+industryLabel(industry),
+                fee,days),trim("Refine "+name(result),160),inputs,List.of(encode(result,player.server)),plan.used(),industry.key());
         }
         var holder = player.server.getRecipeManager().byKey(recipeId);
         if (holder.isEmpty() || !(holder.get().value() instanceof CraftingRecipe recipe) || recipe.isSpecial())
@@ -236,11 +243,17 @@ public final class CommerceService {
         if (rarity > 0 && specialist.professionalReputation < rarity * 15) return craftFailure("This specialist needs more earned professional reputation for that item.");
         List<CompoundTag> outputs = new ArrayList<>(); outputs.add(encode(result, player.server));
         for (ItemStack remainder : recipe.getRemainingItems(input)) if (!remainder.isEmpty()) outputs.add(encode(remainder, player.server));
-        int days = CommerceRules.workDays(specialist.professionalReputation, rarity);
-        long fee = CommerceRules.workFee(nativeValue(result, data), days);
-        return new PreparedCraft(new Quote(true,"Labor plus the selected native recipe's real ingredients.",fee,days),name(result),inputs,outputs,used);
+        var industry=NativeIndustrialContext.quote(player.server,data,state,specialist,recipeId,result);
+        if(!state.canReserveProduction(industry.key()))return craftFailure("Regional production evidence capacity is full.");
+        int days=Math.min(30,CommerceRules.workDays(specialist.professionalReputation,rarity)+industry.terms().extraDays());
+        long fee=CommerceRules.workFee(nativeValue(result,data),days);
+        return new PreparedCraft(new Quote(true,"Labor plus the selected native recipe's real ingredients."+industryLabel(industry),fee,days),name(result),inputs,outputs,used,industry.key());
     }
-    private static PreparedCraft craftFailure(String message){return new PreparedCraft(new Quote(false,message,0,0),"",List.of(),List.of(),new int[0]);}
+    private static String industryLabel(NativeIndustrialContext.Quote quote){
+        return quote.key()==null?"":" Regional production: "+quote.terms().status().name().toLowerCase(Locale.ROOT).replace('_',' ')
+            +(quote.terms().extraDays()>0?" (+"+quote.terms().extraDays()+" experimental work days).":".");
+    }
+    private static PreparedCraft craftFailure(String message){return new PreparedCraft(new Quote(false,message,0,0),"",List.of(),List.of(),new int[0],null);}
 
     public static Quote quoteEnchant(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialist){
         thread(player.server);return prepareEnchant(player,data,state,specialist).quote();
@@ -502,12 +515,18 @@ public final class CommerceService {
                 ||lot==null||lot.status!=LotStatus.STORED||lot.equipped||!lot.accessorySlot.isEmpty()
                 ||state.activatingArtifacts.contains(seller)||!lot.owner.equals(Owner.hunter(seller))||buyer.equals(seller))
             return fail("This private lot is not available from that seller.");
+        int buyerCountry=RegionalFreightService.residence(server,Owner.hunter(buyer));
+        int sellerCountry=RegionalFreightService.residence(server,Owner.hunter(seller));
+        if(buyerCountry>=0&&sellerCountry>=0&&buyerCountry!=sellerCountry
+                ||lot.stockCountry>=0&&(buyerCountry!=lot.stockCountry||sellerCountry!=lot.stockCountry))
+            return fail("A local private purchase requires both Hunters and the actual stock in the same region.");
         ItemStack item=decode(lot.stack,server); if(item.isEmpty())return fail("The lot's native item is unavailable.");
-        long appraisal=marketValue(item,data);
+        long appraisal=regionalMarketValue(server,data,state,lot.owner,item,data.getSimulationCycle());
         if(appraisal<=0||amount<Math.max(1,appraisal/2)||amount>CommerceState.MAX_PRICE||state.payments.size()>=CommerceState.MAX_PAYMENTS-2)
             return fail("The private sale does not meet its reserve or payment capacity.");
         if(!spend(server,data,Owner.hunter(buyer),amount))return fail("The buyer cannot fund the private purchase.");
         payment(state,lot.owner,amount,"Private lot sale");lot.owner=Owner.hunter(buyer);
+        lot.stockCountry=buyerCountry;
         lot.ownedSinceCycle=Math.max(lot.ownedSinceCycle,data.getSimulationCycle());lot.lastActionCycle=-1;
         SocietyHunterProfile buyerProfile=data.getHunterProfile(buyer),sellerProfile=data.getHunterProfile(seller);
         if(buyerProfile!=null)buyerProfile.marketPurchases++;if(sellerProfile!=null)sellerProfile.marketSales++;
@@ -527,12 +546,15 @@ public final class CommerceService {
         }
         List<Lot> lots = List.copyOf(state.lots.values()); List<Order> orders = List.copyOf(state.orders.values());
         List<Contract> contracts = List.copyOf(state.contracts.values());
+        var market=RegionalAuctionMarket.capture(server,state,cycle);
         for (int work = 0; work < limit && (work == 0 || System.nanoTime() < deadline); work++) {
             if (!lots.isEmpty()) {
                 Lot lot = lots.get(state.lotCursor++ % lots.size());
                 if (state.lotCursor >= lots.size()) state.lotCursor = 0;
                 if (lot.status == LotStatus.AUCTION && cycle >= lot.endsCycle) settle(server, data, state, lot, cycle);
-                else if (lot.owner.kind() == Kind.HUNTER && lot.status == LotStatus.STORED && lot.lastActionCycle < cycle) maintainOwnedLot(server, data, state, lot, cycle);
+                else if(lot.status==LotStatus.IN_TRANSIT)RegionalFreightService.advance(server,state,lot,cycle);
+                else if(lot.status==LotStatus.REFINING&&lot.refining!=null)NpcRefining.advance(server,data,state,lot,cycle);
+                else if (lot.owner.kind() == Kind.HUNTER && lot.status == LotStatus.STORED && lot.lastActionCycle < cycle) maintainOwnedLot(server, data, state, lot, cycle,market);
             }
             if (!orders.isEmpty()) {
                 Order order = orders.get(state.orderCursor++ % orders.size()); if (state.orderCursor >= orders.size()) state.orderCursor = 0;
@@ -545,7 +567,7 @@ public final class CommerceService {
             GuildOrganizationService.advanceOne(server,data,state,cycle);
             if (state.hunterCursor < state.pendingHunters.size()) {
                 SocietyHunterProfile hunter = data.getHunterProfile(state.pendingHunters.get(state.hunterCursor++));
-                if (hunter != null) autonomousBid(server, data, state, hunter, state.pendingCycle);
+                if (hunter != null) autonomousBid(server, data, state, hunter, state.pendingCycle,market);
                 state.changed();
             }
         }
@@ -726,12 +748,14 @@ public final class CommerceService {
         long required = CommerceRules.nextBid(lot.reserve, lot.bid);
         if (required < 0 || amount < required || amount > CommerceState.MAX_PRICE) return fail("The next bid must be at least " + (required < 0 ? "the market limit" : required) + " gold.");
         if (lot.bids >= 1_000_000 || state.payments.size() >= CommerceState.MAX_PAYMENTS - 2) return fail("The auction needs to settle existing payments first.");
+        var freightCheck=RegionalFreightService.checkBid(server,lot,bidder);
+        if(!freightCheck.allowed())return fail("No lawful regional freight route is available for this purchase.");
         long debit = bidder.equals(lot.bidder) ? amount - lot.bid : amount;
         boolean funded=presentPlayer!=null&&bidder.equals(Owner.player(presentPlayer.getUUID()))
                 ? PlayerGuildFunds.balance(presentPlayer)<=MAX_WALLET&&PlayerGuildFunds.spend(presentPlayer,debit):spend(server,data,bidder,debit);
         if (!funded) return fail("Insufficient available native funds for that bid.");
         if (lot.bidder != null && !bidder.equals(lot.bidder)) payment(state, lot.bidder, lot.bid, "Auction outbid refund");
-        lot.bidder = bidder; lot.bid = amount; lot.bids++; state.changed(); data.setDirty();
+        lot.bidder = bidder; lot.bid = amount; lot.bids++; lot.regionalBid=freightCheck.regional();state.changed(); data.setDirty();
         return ok("Bid funded and held in escrow.", lot.id);
     }
 
@@ -745,24 +769,35 @@ public final class CommerceService {
             lot.ownedSinceCycle=Math.max(lot.ownedSinceCycle,cycle);
             if (lot.owner.kind() == Kind.HUNTER) { var buyer = data.getHunterProfile(lot.owner.id()); if (buyer != null) buyer.marketPurchases++; }
             lot.bidder = null; lot.bid = 0;
+            RegionalFreightService.receive(server,lot,lot.regionalBid,cycle);
+        }else{
+            lot.status=LotStatus.STORED;lot.lastActionCycle=-1;
         }
-        lot.status = LotStatus.STORED; lot.lastActionCycle = -1; state.changed(); data.setDirty();
+        state.changed();data.setDirty();
     }
 
-    private static void autonomousBid(MinecraftServer server, HunterSocietySavedData data, CommerceState state, SocietyHunterProfile hunter, long cycle) {
+    // Retain the controlled actor fixture entry point; production uses a shared book.
+    private static void autonomousBid(MinecraftServer server,HunterSocietySavedData data,CommerceState state,SocietyHunterProfile hunter,long cycle){
+        autonomousBid(server,data,state,hunter,cycle,RegionalAuctionMarket.capture(server,state,cycle));
+    }
+    private static void autonomousBid(MinecraftServer server, HunterSocietySavedData data, CommerceState state, SocietyHunterProfile hunter, long cycle,RegionalAuctionMarket market) {
         if (!canWork(server, hunter) || hunter.marketGold < 4) return;
         Owner owner = Owner.hunter(hunter.hunterId);
         // Do not reserve several equipment purchases while an earlier bid is unsettled.
-        if(state.lots.values().stream().anyMatch(l->l.status==LotStatus.AUCTION&&owner.equals(l.bidder)))return;
+        if(state.lots.values().stream().anyMatch(l->l.status==LotStatus.AUCTION&&owner.equals(l.bidder)
+                ||l.status==LotStatus.IN_TRANSIT&&owner.equals(l.owner)))return;
         Lot equipped=equippedLot(state,owner,null);
         for (Lot lot : state.lots.values()) {
             if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle || lot.owner.equals(owner) || owner.equals(lot.bidder)) continue;
             ItemStack item = decode(lot.stack, server);
             if(item.isEmpty())continue;
+            boolean refiningCandidate=NpcRefining.isInput(item);
             boolean armorCandidate=item.getItem() instanceof ArmorItem;
             boolean artifactCandidate=EquipmentMarketValue.profile(item)
                 .filter(p->p.kind()==com.huntersandgates.equipment.EquipmentPriceRules.Kind.ARTIFACT).isPresent();
-            if(armorCandidate){
+            if(refiningCandidate){
+                if(!NpcRefining.wantsPurchase(server,data,state,hunter,item))continue;
+            }else if(armorCandidate){
                 if(!OwnedArmor.wantsPurchase(server,data,state,hunter,item))continue;
             }else if(artifactCandidate){
                 if(!NpcArtifactUse.wantsPurchase(server,data,state,hunter,item))continue;
@@ -770,9 +805,10 @@ public final class CommerceService {
             long next = CommerceRules.nextBid(lot.reserve, lot.bid);
             long appraisal=marketValue(item,data);
             if(appraisal<=0)continue;
-            long maximum = CommerceRules.npcBidLimit(hunter.marketGold, appraisal, hunter.greed);
+            // Phase 3.16 pressure composes once with the reviewed Phase 6 base appraisal.
+            long maximum=CommerceRules.npcBidLimit(hunter.marketGold,market.quote(owner,item,appraisal),hunter.greed);
             if (next < 0 || next > maximum || next < 1) continue;
-            if(!armorCandidate&&!artifactCandidate){
+            if(!armorCandidate&&!artifactCandidate&&!refiningCandidate){
                 if(equipped!=null&&!prefersSword(item,decode(equipped.stack,server)))continue;
                 // Wait for an already owned compatible weapon to be evaluated.
                 if(state.lots.values().stream().anyMatch(own->own.owner.equals(owner)&&own.status==LotStatus.STORED
@@ -781,11 +817,11 @@ public final class CommerceService {
                         &&(equipped==null||prefersSword(decode(own.stack,server),decode(equipped.stack,server)))))continue;
             }
             // One offer per native identity and committed cycle, in the persisted queue.
-            placeBid(server, data, state, lot, owner, next, cycle); break;
+            if(placeBid(server,data,state,lot,owner,next,cycle).ok())break;
         }
     }
 
-    private static void maintainOwnedLot(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot, long cycle) {
+    private static void maintainOwnedLot(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot, long cycle,RegionalAuctionMarket market) {
         SocietyHunterProfile hunter = data.getHunterProfile(lot.owner.id());
         lot.lastActionCycle = cycle; state.changed();
         if (hunter == null) return; // retain lost identity's exact property for recovery; never invent a new owner
@@ -826,11 +862,15 @@ public final class CommerceService {
                 state.changed();data.setDirty();return;
             }
         }
+        if(!lot.equipped&&NpcRefining.retainOrStart(server,data,state,hunter,lot,item,cycle))return;
         if(!lot.equipped&&NpcArtifactUse.retainReserve(server,data,state,hunter,lot))return;
         long heldSince=Math.max(lot.ownedSinceCycle,lot.endsCycle);
         if (!lot.equipped && canWork(server, hunter) && cycle>=heldSince && cycle-heldSince>=7 && cycle <= Long.MAX_VALUE - 3) {
-            long reserve = appraisal;
-            startAuction(lot, reserve, 3, cycle); state.changed();
+            int residence=RegionalFreightService.residence(server,lot.owner);
+            if(lot.stockCountry>=0&&lot.stockCountry!=residence)return; // Do not teleport stored stock.
+            lot.stockCountry=residence;
+            long reserve=market.quote(lot.owner,item,appraisal);
+            startAuction(lot,reserve,3,cycle);state.changed();
         }
     }
 
@@ -872,6 +912,7 @@ public final class CommerceService {
         lot.owner=Owner.hunter(heir.hunterId);
         lot.ownedSinceCycle=Math.max(lot.ownedSinceCycle,cycle);
         lot.precedingWeapon="";lot.lastActionCycle=cycle;
+        if(lot.stockCountry>=0)RegionalFreightService.receive(server,lot,true,cycle);
         heir.addCareerEvent("Inherited "+trim(lot.title,80)+" from "+trim(safeName(deceased),48)+".");
         life.familyMemory(heir.hunterId,cycle,"INHERITANCE",deceased.hunterId,
                 "Received an original equipment item from a deceased parent's estate.");
@@ -886,15 +927,32 @@ public final class CommerceService {
             order.outputs.clear(); order.status = OrderStatus.CANCELLED; order.lastWorkCycle = cycle; state.changed(); return;
         }
         if (!canWork(server, provider) || !specialist(server, provider)||!order.profession.isEmpty()&&!order.profession.equals(profession(server,provider))) return;
-        order.lastWorkCycle = cycle; order.completedWork++;
-        var services=SocietyServices.state(server);if(services!=null)services.life().recordProfessionalWork(provider.hunterId,cycle);
-        if (order.completedWork >= order.requiredWork) {
-            order.inputs.clear(); order.status = OrderStatus.READY;
-            payment(state, Owner.hunter(provider.hunterId), order.fee, "Completed commission labor");
-            provider.professionalReputation=Math.min(100,provider.professionalReputation+1);
-            provider.addCareerEvent("Completed paid commission: " + trim(order.description, 80));
+        if(order.production!=null){
+            if(!NativeIndustrialContext.sameWorkshopRegion(server,provider,order.production))return;
+            if(order.completedWork+1>=order.requiredWork){
+                // Observe only the actual reserved, paid native recipe result at completion.
+                if(order.inputs.isEmpty()||order.outputs.isEmpty())return;
+                var output=decode(order.outputs.getFirst(),server);
+                var reviewed=EquipmentMarketValue.profile(output).orElse(null);
+                if(reviewed==null||reviewed.unique()||reviewed.discoveryOnly()
+                        ||!BuiltInRegistries.ITEM.getKey(output.getItem()).toString().equals(order.production.item())
+                        ||!state.recordProduction(order.production,cycle))return;
+            }
         }
-        state.changed();
+        order.lastWorkCycle = cycle; order.completedWork++;
+        boolean completed=order.completedWork>=order.requiredWork;
+        if(completed){
+            // Finalize the original order and labor escrow before calling
+            // career/life observation code; a retry cannot count it again.
+            order.inputs.clear();order.status=OrderStatus.READY;
+            payment(state,Owner.hunter(provider.hunterId),order.fee,"Completed commission labor");
+        }
+        state.changed();data.setDirty();
+        var services=SocietyServices.state(server);if(services!=null)services.life().recordProfessionalWork(provider.hunterId,cycle);
+        if(completed){
+            provider.professionalReputation=Math.min(100,provider.professionalReputation+1);
+            provider.addCareerEvent("Completed paid commission: "+trim(order.description,80));
+        }
     }
 
     private static void workContract(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Contract contract, long cycle) {
@@ -956,6 +1014,7 @@ public final class CommerceService {
         lot.status = LotStatus.AUCTION; lot.reserve = reserve; lot.openedCycle = cycle; lot.endsCycle = cycle + days;
         lot.bid = 0; lot.bidder = null; lot.bids = 0; lot.equipped = false;
         NpcArtifactUse.releaseSelection(lot);
+        lot.regionalBid=false;lot.freight=null;
     }
     private static HunterEntity nearbyGuard(ServerPlayer player,SocietyHunterProfile profile) {
         if(profile==null||profile.presenceEntityId==null)return null;
@@ -1026,8 +1085,8 @@ public final class CommerceService {
         if (state.pendingCycle >= 60) changed |= state.contracts.values().removeIf(c -> c.status != ContractStatus.ACTIVE && state.pendingCycle - c.createdCycle > 60);
         if (changed) state.changed();
     }
-    private static int activeOrders(CommerceState state, UUID specialist) { return (int) state.orders.values().stream().filter(o -> o.specialist.equals(specialist) && o.status == OrderStatus.WORKING).count(); }
-    private static boolean canWork(MinecraftServer server, SocietyHunterProfile profile) { return profile != null && profile.status == HunterLifeStatus.ACTIVE && !profile.retirementRequested && profile.injuryDaysRemaining <= 0 && profile.isOperationallyIdle(); }
+    static int activeOrders(CommerceState state, UUID specialist) { return (int) state.orders.values().stream().filter(o -> o.specialist.equals(specialist) && o.status == OrderStatus.WORKING).count(); }
+    static boolean canWork(MinecraftServer server, SocietyHunterProfile profile) { return profile != null && profile.status == HunterLifeStatus.ACTIVE && !profile.retirementRequested && profile.injuryDaysRemaining <= 0 && profile.isOperationallyIdle(); }
     private static String profession(MinecraftServer server, SocietyHunterProfile profile) {
         var services = SocietyServices.state(server);
         if (services != null) {
@@ -1037,7 +1096,7 @@ public final class CommerceService {
         return profile.staffRole == null ? "HUNTER" : profile.staffRole.toUpperCase(Locale.ROOT);
     }
     private static boolean specialist(MinecraftServer server, SocietyHunterProfile profile) { return List.of("BLACKSMITH", "ENCHANTER", "ALCHEMIST", "ENGINEER", "RESEARCHER").contains(profession(server,profile)); }
-    private static boolean canRepair(MinecraftServer server, SocietyHunterProfile profile) { return List.of("BLACKSMITH", "ENGINEER").contains(profession(server,profile)); }
+    static boolean canRepair(MinecraftServer server, SocietyHunterProfile profile) { return List.of("BLACKSMITH", "ENGINEER").contains(profession(server,profile)); }
     private static boolean canManage(MinecraftServer server, SocietyHunterProfile profile) { return List.of("ASSOCIATION", "CIVILIAN", "RESEARCHER").contains(profession(server,profile)); }
     private static boolean professionAllows(MinecraftServer server, SocietyHunterProfile specialist, ItemStack output) {
         String career = profession(server,specialist);
@@ -1176,6 +1235,12 @@ public final class CommerceService {
         return previous.equipped&&previous.status==LotStatus.STORED;
     }
 
+    /** Positive base appraisal only; regional pressure cannot revive a forbidden quote. */
+    public static long regionalMarketValue(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                           Owner actor,ItemStack stack,long cycle){
+        long base=marketValue(stack,data);
+        return base<=0?0:RegionalAuctionMarket.capture(server,state,cycle).quote(actor,stack,base);
+    }
     /** Read-only ordinary market appraisal; no stock, currency, or ownership mutation. */
     public static long marketValue(ItemStack stack,HunterSocietySavedData data){
         if(stack==null||stack.isEmpty()||data==null||OwnedArmor.hasViewToken(stack))return 0;

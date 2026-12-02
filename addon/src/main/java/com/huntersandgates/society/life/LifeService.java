@@ -201,7 +201,12 @@ public final class LifeService {
                 || teacher.combatFatigue > 85 || teacher.level < pupil.level + 5
                 || country < 0 || residence(server, teacher.hunterId) != country
                 || pupil.trainingSessions == Long.MAX_VALUE
-                || !state.canCompleteLesson(pupil.hunterId, teacher.hunterId, cycle)) return false;
+                || specialty(pupil.hunterClass) != biography.specialty()
+                || specialty(teacher.hunterClass) != biography.specialty()
+                || !state.canCompleteLesson(pupil.hunterId, teacher.hunterId, cycle)
+                || AcademyQualifications.deferTuition(biography.credential(),
+                    AcademyQualifications.Track.valueOf(biography.specialty().name()), biography.lessons(),
+                    pupil.trainingSessions, pupil.raids, pupil.wins)) return false;
         long fee = 5L + Math.clamp(teacher.level, 1, 100);
         if (pupil.marketGold < fee || teacher.marketGold < 0 || teacher.marketGold > Long.MAX_VALUE - fee) return false;
         pupil.marketGold -= fee; teacher.marketGold += fee;

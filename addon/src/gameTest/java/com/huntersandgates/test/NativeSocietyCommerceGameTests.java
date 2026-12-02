@@ -1740,6 +1740,66 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
+    @SuppressWarnings("unchecked")
+    public static void autonomousRefiningConsumesOneUnitFromMultistackOwnedLots(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            var cache=(java.util.Map<MinecraftServer,com.huntersandgates.country.CountrySavedData>)field.get(null);
+            var prior=com.huntersandgates.country.CountryServer.data(f.server);
+            var countries=new com.huntersandgates.country.CountryState(606,new com.huntersandgates.country.CountryConfig(2,8192,1));
+            cache.put(f.server,new com.huntersandgates.country.CountrySavedData(countries));
+            try{
+                var smith=f.hunter("Multistack refining specialist",1000);smith.professionalReputation=100;
+                helper.assertTrue(LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH),"Real specialist career");
+                var capital=countries.country(0).cities().getFirst();
+                countries.enroll(smith.hunterId,false,"Test",capital.x(),capital.z(),true,null,f.cycle);
+                var metal=com.huntersandgates.equipment.GateDepositPlan.Metal.ARGENTITE;
+                var registry=net.minecraft.core.registries.BuiltInRegistries.ITEM;
+                var rawItem=registry.get(ResourceLocation.parse(metal.rawId()));
+                var ingot=registry.get(com.huntersandgates.equipment.NativeRefiningCommission.recipeId(metal));
+                var raw=f.sellToNpc(seller,smith,new ItemStack(rawItem,3));
+                seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.COAL,2));
+                var opened=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
+                helper.assertTrue(opened.ok()&&CommerceService.bidHunter(f.server,f.data,f.state,smith.hunterId,opened.id(),20).ok(),"Real raw stock and fuel purchased");
+                var fuel=f.state.lot(opened.id());
+                for(int i=0;i<64&&raw.refining==null;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+2,8);
+                helper.assertTrue(raw.refining!=null&&fuel.refiningFor!=null,"Actual multi-unit originals reserved");
+                var key=raw.refining.production();
+                int work=raw.refining.required();long start=raw.lastActionCycle;
+                for(int day=1;day<=work;day++)for(int i=0;i<16;i++)CommerceService.advance(f.server,f.data,f.state,start+day,8);
+                helper.assertTrue(raw.status==CommerceState.LotStatus.STORED&&raw.refining==null
+                    &&ItemStack.parseOptional(f.server.registryAccess(),raw.stack).getCount()==2
+                    &&ItemStack.parseOptional(f.server.registryAccess(),fuel.stack).getCount()==1,
+                    "One actual raw unit and one coal consumed, remaining originals preserved");
+                long first=raw.lastActionCycle;
+                var owner=CommerceState.Owner.hunter(smith.hunterId);
+                java.util.function.ToIntFunction<CommerceState.Lot> countIngot=lot->{
+                    if(!lot.owner.equals(owner)||lot.status==CommerceState.LotStatus.CLAIMED)return 0;
+                    var stack=ItemStack.parseOptional(f.server.registryAccess(),lot.stack);return stack.is(ingot)?stack.getCount():0;
+                };
+                helper.assertTrue(f.state.lots().stream().mapToInt(countIngot).sum()==1
+                    &&f.state.productionEvidence(key).orElseThrow().completedOrders()==1,"Only one actual ingot, not three");
+                for(int i=0;i<16;i++)CommerceService.advance(f.server,f.data,f.state,first,8);
+                helper.assertTrue(raw.refining==null&&f.state.lots().stream().mapToInt(countIngot).sum()==1,"No second job on the same native day");
+                for(int i=0;i<16&&raw.refining==null;i++)CommerceService.advance(f.server,f.data,f.state,first+1,8);
+                helper.assertTrue(raw.refining!=null,"Next real job starts with remaining inputs");
+                int secondWork=raw.refining.required();long secondStart=raw.lastActionCycle;
+                for(int day=1;day<=secondWork;day++)for(int i=0;i<16;i++)CommerceService.advance(f.server,f.data,f.state,secondStart+day,8);
+                helper.assertTrue(ItemStack.parseOptional(f.server.registryAccess(),raw.stack).getCount()==1
+                    &&f.state.lots().stream().mapToInt(countIngot).sum()==2
+                    &&f.state.productionEvidence(key).orElseThrow().completedOrders()==2
+                    &&smith.marketGold==960,"Two paid outputs, one unused raw unit, no extra money");
+                long end=raw.lastActionCycle;
+                for(int day=1;day<=3;day++)for(int i=0;i<16;i++)CommerceService.advance(f.server,f.data,f.state,end+day,8);
+                helper.assertTrue(raw.refining==null&&f.state.lots().stream().mapToInt(countIngot).sum()==2
+                    &&CommerceState.fromTag(f.state.toTag()).productionEvidence(key).orElseThrow().completedOrders()==2,
+                    "No fuel means no third ingot; saved evidence is exact");
+            }finally{cache.put(f.server,prior);}
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

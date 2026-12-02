@@ -368,6 +368,9 @@ public final class TournamentSuppression {
                 return stack.getHoverName().getString() + " has invalid enhancement data.";
             if (evolution > 0)
                 return stack.getHoverName().getString() + " is evolved gear pending tournament balance review.";
+            var socket = com.huntersandgates.equipment.EquipmentRunestones.socket(stack);
+            if (!socket.valid() || socket.rune() != null)
+                return stack.getHoverName().getString() + " has unreviewed runestone enhancement.";
             try { needed = Rank.valueOf(profile.grade()); }
             catch (IllegalArgumentException invalid) {
                 return stack.getHoverName().getString() + " has no supported tournament division.";

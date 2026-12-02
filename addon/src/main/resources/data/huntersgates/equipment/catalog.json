@@ -2194,7 +2194,7 @@
       "grade": "OMEGA",
       "rarity": "UNIQUE",
       "status": "prototype_registered",
-      "acquisition": "first_world_attunement_from_paid_aegis_frame",
+      "acquisition": "restore_authentic_discovered_core_with_x_grade_frame",
       "curios_slot": "necklace",
       "effects": [
         {
@@ -2255,6 +2255,16 @@
         ]
       },
       "curios_slot": "back"
+    },
+    {
+      "id": "huntersgates:aegis_core",
+      "kind": "component",
+      "grade": "OMEGA",
+      "rarity": "UNIQUE",
+      "status": "prototype_registered",
+      "acquisition": "authenticated_native_god_boss_room_discovery_pending_verification",
+      "effects": [],
+      "ordinary_trade_enabled": false
     }
   ],
   "worldgen_enabled": false,
@@ -3875,7 +3885,7 @@
     "unique_ownership": true
   },
   "unique_contract": {
-    "status": "single_world_unique_prototype_pending_verification",
+    "status": "authentic_discovery_restoration_candidate_pending_verification",
     "items": [
       "huntersgates:eternal_aegis"
     ],
@@ -3886,7 +3896,17 @@
     "cooldown_owner": "world_artifact_identity",
     "ordinary_auction_enabled": false,
     "npc_transfer_enabled": false,
-    "loss_allows_reissue": false
+    "loss_allows_reissue": false,
+    "discovery_core": "huntersgates:aegis_core",
+    "discovery_source": {
+      "dungeon": "slrdungeons:the_absolute_being",
+      "room": "slrdungeons:the_absolute_being_lair",
+      "native_threat": 9,
+      "requires_tracked_native_boss_room_encounter_death": true,
+      "one_core_per_world": true,
+      "original_finder_bound": true,
+      "live_discovery_verified": false
+    }
   },
   "specialist_refining_contract": {
     "status": "native_recipe_offscreen_commissions_pending_verification",
@@ -4058,7 +4078,7 @@
     "ordinary_specialist_discovery_only_output_denial": true,
     "unique_requires_authoritative_world_identity": true,
     "unique_npc_auction_and_inheritance_enabled": false,
-    "eternal_aegis_discovery_core_enforced": false,
+    "eternal_aegis_discovery_core_enforced": true,
     "era_availability_enabled": false
   }
 }

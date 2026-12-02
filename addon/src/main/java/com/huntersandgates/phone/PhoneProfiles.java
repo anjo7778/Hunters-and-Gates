@@ -21,6 +21,10 @@ public final class PhoneProfiles {
             () -> AttachmentType.builder(() -> "").serialize(Codec.STRING).copyOnDeath().build());
     public static final Supplier<AttachmentType<String>> SAVINGS = ATTACHMENTS.register("bank_savings",
             () -> AttachmentType.builder(() -> "").serialize(Codec.STRING).copyOnDeath().build());
+    public static final Supplier<AttachmentType<String>> CHATS=ATTACHMENTS.register("phone_chats",
+            ()->AttachmentType.builder(()->"").serialize(Codec.STRING).copyOnDeath().build());
+    public static final Supplier<AttachmentType<String>> CRISES=ATTACHMENTS.register("phone_crisis_checkpoint",
+            ()->AttachmentType.builder(()->"").serialize(Codec.STRING).copyOnDeath().build());
     private PhoneProfiles() {}
     static Optional<PhoneInbox.State> read(ServerPlayer player) {
         return PhoneProfileCodec.read(player.hasData(HISTORY) ? player.getData(HISTORY) : "");
@@ -34,25 +38,26 @@ public final class PhoneProfiles {
             player.displayClientMessage(Component.literal("Phone alerts " + (state.alerts() ? "off" : "on")), true);
         }, () -> player.displayClientMessage(Component.literal("Saved phone history is unreadable; left unchanged."), true));
     }
-    static void apply(ServerPlayer player, PhoneInbox.State before, PhoneInbox.Update update) {
+    static int apply(ServerPlayer player, PhoneInbox.State before, PhoneInbox.Update update) {
         if (!before.equals(update.state())) save(player, update.state());
-        if (update.alerts() > 0) player.displayClientMessage(Component.literal(
-                "Smartphone: " + update.alerts() + " update(s). Open your inbox."), true);
+        return update.alerts();
     }
 
-    /** Opt-in only; no whole-world enumeration, no forced loading, no offline progression. */
+    /** Poll only carried owned phones on actual active player ticks; opt-in controls popups, not delivery. */
     @SubscribeEvent public static void tick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !player.isAlive() || player.isSpectator()
-                || player.tickCount % 200 != 0 || !player.hasData(HISTORY)
-                || !ModList.get().isLoaded("hunter_society")) return;
-        var state = read(player);
-        if (state.isEmpty() || !state.get().alerts()) return;
-        var inventory = player.getInventory();
-        for (int i = 0; i < inventory.getContainerSize(); i++) {
-            if (SmartphoneItem.ownedBy(inventory.getItem(i), player)) {
-                PhoneSociety.poll(player, state.get());
-                return;
-            }
+                || player.tickCount % 200 != 0 || !ModList.get().isLoaded("hunter_society")) return;
+        var state=read(player);
+        boolean notify=state.map(PhoneInbox.State::alerts).orElse(false);
+        var inventory=player.getInventory();
+        for(int i=0;i<inventory.getContainerSize();i++){
+            if(!SmartphoneItem.ownedBy(inventory.getItem(i),player))continue;
+            int service=state.isPresent()?PhoneSociety.poll(player,state.get()):0;
+            int messages=PhoneChatService.poll(player);
+            int crises=PhoneCrisisAlerts.poll(player,notify);
+            if(notify&&(service+messages+crises)>0)
+                player.displayClientMessage(Component.literal("Phone · "+service+" service / "+messages+" message / "+crises+" public crisis update(s)"),true);
+            return;
         }
     }
 }

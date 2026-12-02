@@ -31,7 +31,9 @@ public final class PhoneWireGameTests {
                 new PhoneCredentials.View(true,1,List.of(new PhoneCredentials.Row(PhoneCredentials.Kind.HUNTER_LICENSE,"Hunter license","Rank B",true)),token,"Current identity"),
                 new PhoneSafety.View(true,List.of(new PhoneSafety.Row(PhoneSafety.Kind.VEHICLE,"Car","Stored",PhoneSafety.Action.LOCK)),token,"Safety"),
                 new PhoneTravel.View(true,List.of(new PhoneTravel.Row("Bus","Registered route",10,20,40,PhoneTravel.Action.BOOK)),token,"Native travel"),
-                new PhoneFinance.View(true,true,100,40,List.of(new PhoneFinance.Row(PhoneFinance.Action.DEPOSIT,"Deposit","Reserve native gold",1,100)),token,"Native banking"));
+                new PhoneFinance.View(true,true,100,40,List.of(new PhoneFinance.Row(PhoneFinance.Action.DEPOSIT,"Deposit","Reserve native gold",1,100)),token,"Native banking"),
+                new PhoneChat.View(true,List.of(new PhoneChat.Contact("Known Hunter","Met in person")),
+                        List.of(new PhoneChat.Message("Known Hunter",PhoneChat.Topic.GREETING,PhoneChat.Status.ANSWERED,"Hello",100)),token,"Messages"));
         var wire=new RegistryFriendlyByteBuf(Unpooled.buffer(),helper.getLevel().registryAccess());
         try{
             PhoneNetwork.Open.CODEC.encode(wire,snapshot);

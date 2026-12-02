@@ -31,9 +31,9 @@ final class PhoneSociety {
         PhoneProfiles.apply(viewer, before, update);
         return new PhoneNetwork.Open(feed, view(viewer, services, update.state()), publicView, bank, market);
     }
-    static void poll(ServerPlayer viewer, PhoneInbox.State before) {
-        var services = SocietyServices.state(viewer.server);
-        if (services != null) PhoneProfiles.apply(viewer, before, observe(viewer, before, services));
+    static int poll(ServerPlayer viewer, PhoneInbox.State before) {
+        var services=SocietyServices.state(viewer.server);
+        return services==null?0:PhoneProfiles.apply(viewer,before,observe(viewer,before,services));
     }
     private static PhoneInbox.Update observe(ServerPlayer viewer, PhoneInbox.State before, SocietyServicesState services) {
         UUID id = viewer.getUUID();

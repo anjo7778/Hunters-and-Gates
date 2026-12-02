@@ -1689,6 +1689,102 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
+    @SuppressWarnings("unchecked")
+    public static void concurrentNpcOrdersShareOneNativeProfessionalDayWithPlayerPriority(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            var cache=(java.util.Map<MinecraftServer,com.huntersandgates.country.CountrySavedData>)field.get(null);
+            var prior=com.huntersandgates.country.CountryServer.data(f.server);
+            var countries=new com.huntersandgates.country.CountryState(316,new com.huntersandgates.country.CountryConfig(2,8192,1));
+            cache.put(f.server,new com.huntersandgates.country.CountrySavedData(countries));
+            try{
+                var city=countries.country(0).cities().getFirst();
+                var smith=f.hunter("Finite daily blacksmith",50);
+                var first=f.hunter("First queued armor customer",10_000_000);
+                var second=f.hunter("Second queued armor customer",10_000_000);
+                helper.assertTrue(LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH),"Native workshop profession");
+                smith.professionalReputation=60;
+                for(var buyer:List.of(first,second)){
+                    buyer.mainWeaponId="minecraft:iron_sword";buyer.weaponLoadoutAssigned=true;
+                }
+                countries.enroll(seller.player.getUUID(),true,"",city.x(),city.z(),true,null,f.cycle);
+                for(var p:List.of(smith,first,second))
+                    countries.enroll(p.hunterId,false,"Test",city.x(),city.z(),true,null,f.cycle);
+                f.state.autonomousWorkshops(true);
+                var ids=new ArrayList<UUID>();
+                for(var buyer:List.of(first,second)){
+                    seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.IRON_INGOT,5));
+                    var sale=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
+                    helper.assertTrue(sale.ok()&&CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,sale.id(),20).ok(),
+                            "Each customer purchases an independent real material lot");
+                    ids.add(sale.id());
+                }
+                f.state.autonomousWorkshops(false);long day=f.cycle+1;
+                for(int pass=0;pass<8;pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                helper.assertTrue(ids.stream().map(f.state::lot).allMatch(l->l.status==CommerceState.LotStatus.STORED),
+                        "Both finite inputs arrive before booking");
+                f.state.autonomousWorkshops(true);
+                var boots=com.huntersandgates.society.commerce.NpcArmorRules.Piece.FEET;
+                var a=CommerceService.commissionNpcArmor(f.server,f.data,f.state,first.hunterId,smith.hunterId,boots,List.of(ids.getFirst()),day);
+                var b=CommerceService.commissionNpcArmor(f.server,f.data,f.state,second.hunterId,smith.hunterId,boots,List.of(ids.getLast()),day);
+                helper.assertTrue(a.ok()&&b.ok(),"Two customers can fund distinct queued jobs");
+                var x=f.state.order(a.id());var y=f.state.order(b.id());
+                helper.assertTrue(x.requiredWork==1&&y.requiredWork==1,"Ordinary experienced-smith orders each need one real work day");
+                long firstFunded=first.marketGold,secondFunded=second.marketGold;
+                // The third native queue slot belongs to a real player order, with real inputs and fee.
+                seller.state().golds=100_000;
+                seller.player.getInventory().setItem(0,new ItemStack(Items.IRON_INGOT,2));
+                seller.player.getInventory().setItem(1,new ItemStack(Items.STICK));
+                var playerBooking=CommerceService.commissionRecipe(seller.player,f.data,f.state,smith.hunterId,
+                        ResourceLocation.withDefaultNamespace("iron_sword"));
+                helper.assertTrue(playerBooking.ok(),"Existing player commission uses the same native workshop");
+                var playerOrder=f.state.order(playerBooking.id());
+                helper.assertTrue(playerOrder.requiredWork==1,"The experienced smith's ordinary player job needs one work day");
+                f.state.autonomousWorkshops(false);day++;
+                var life=SocietyServices.state(f.server).life();
+                int startingWork=life.person(smith.hunterId).workDays();
+                for(int pass=0;pass<12;pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                helper.assertTrue(playerOrder.status==CommerceState.OrderStatus.READY
+                                &&x.completedWork==0&&y.completedWork==0
+                                &&smith.marketGold==50+playerOrder.fee
+                                &&life.person(smith.hunterId).workDays()==startingWork+1,
+                        "Funded player work takes priority and uses the actual professional day");
+                helper.assertTrue(!LifeState.fromJson(life.toJson()).canRecordProfessionalWork(smith.hunterId,day),
+                        "The existing saved life clock cannot reset the consumed work day");
+                day++;
+                for(int pass=0;pass<12;pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                var done=x.status==CommerceState.OrderStatus.CLAIMED?x:y;
+                var pending=done==x?y:x;
+                helper.assertTrue(done.status==CommerceState.OrderStatus.CLAIMED
+                                &&pending.status==CommerceState.OrderStatus.WORKING&&pending.completedWork==0
+                                &&smith.marketGold==50+playerOrder.fee+done.fee
+                                &&life.person(smith.hunterId).workDays()==startingWork+2,
+                        "One native professional day advances exactly one NPC job even under repeated scheduler callbacks");
+                var saved=f.state.toTag();
+                helper.assertTrue(saved.equals(CommerceState.fromTag(saved).toTag())
+                                &&!LifeState.fromJson(life.toJson()).canRecordProfessionalWork(smith.hunterId,day),
+                        "Pending order custody and the consumed professional day both survive their existing codecs");
+                day++;
+                for(int pass=0;pass<12;pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                helper.assertTrue(x.status==CommerceState.OrderStatus.CLAIMED&&y.status==CommerceState.OrderStatus.CLAIMED
+                                &&smith.marketGold==50+playerOrder.fee+x.fee+y.fee
+                                &&life.person(smith.hunterId).workDays()==startingWork+3
+                                &&first.marketGold==firstFunded&&second.marketGold==secondFunded,
+                        "The other customer completes on a later actual work day without another debit");
+                for(int i=0;i<2;i++){
+                    var buyer=i==0?first:second;
+                    var owner=CommerceState.Owner.hunter(buyer.hunterId);
+                    helper.assertTrue(ItemStack.parseOptional(f.server.registryAccess(),f.state.lot(ids.get(i)).stack).getCount()==1
+                                    &&f.state.lots().stream().filter(l->l.owner.equals(owner)&&l.status==CommerceState.LotStatus.STORED
+                                        &&ItemStack.matches(ItemStack.parseOptional(f.server.registryAccess(),l.stack),new ItemStack(Items.IRON_BOOTS))).count()==1,
+                            "Every actual customer receives only their own paid reserve piece and original material remainder");
+                }
+            }finally{cache.put(f.server,prior);}
+        }
+        helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void escrowValidationPrecedesNativeDebitsAndPreservesLongNamedItems(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){

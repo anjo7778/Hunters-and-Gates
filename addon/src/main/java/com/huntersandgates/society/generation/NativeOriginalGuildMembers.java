@@ -52,5 +52,28 @@ public final class NativeOriginalGuildMembers {
         return true;
     }
 
+    /**
+     * Native seedNewGuild return boundary. Only experimental full-manifest
+     * founding saves opt in. Reject an unsuitable roster before subsequent
+     * registration rather than silently registering the native template names.
+     * Keep prior native reservations (including temporary names); the native
+     * used-name set must also know the projected names before the next guild.
+     */
+    public static void afterNativeSeed(HunterSocietySavedData owner, GuildData guild,
+                                       String definitionId, Set<String> usedNames) {
+        var snapshot = ((SocietyGenerationCarrier) (Object) owner).hg$getGenerationSnapshot();
+        if (snapshot.guildMembers() == null || owner.isWorldAgeInitialized()
+                || owner.getSimulationCycle() != 0) return;
+        Objects.requireNonNull(usedNames);
+        if (!projectUnregistered(owner, guild, definitionId))
+            throw new IllegalStateException("Original guild seed did not match its reserved unregistered roster: " + definitionId);
+        // The native registry may use normalized strings. Retain both forms,
+        // and never remove another native reservation on this experimental path.
+        for (var member : guild.hunters) {
+            usedNames.add(member.name);
+            usedNames.add(normalize(member.name));
+        }
+    }
+
     private static String normalize(String name) { return name.strip().toLowerCase(Locale.ROOT); }
 }

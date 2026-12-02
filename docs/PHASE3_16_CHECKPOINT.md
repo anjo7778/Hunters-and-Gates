@@ -261,6 +261,29 @@ The active pack remains 0.5.0-alpha.5.
   name-bookkeeping/registration order must be confirmed before wiring it in.
   Original-world activation remains disabled and the active pack is unchanged.
 
+## Thirteenth slice: native founding guild-member hook
+
+- Two full addon workflows passed for 727fb53
+  ([run 46926901262](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46926901262),
+  [run 46926136091](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46926136091)).
+  Those runs cover the earlier elite-vacancy factory. The later independent
+  scheduler, guard and member manifest commits are not yet verified.
+- Added a return hook at the audited native seedNewGuild signature. It uses
+  the existing pre-registration projection only for experimental full-manifest
+  founding worlds, rejects mismatched or already-registered rosters before
+  subsequent native registration, and reserves projected names in the native
+  used-name set. It does not alter legacy/post-founding seeding.
+- Added a native GameTest that measures a real guild-only control's member
+  count (rather than assuming rosterSize semantics), then runs the actual
+  ensureDefinition path with the complete experimental roster, verifies native
+  profile and guild identities, name bookkeeping and repeat repair after save.
+  This is authored coverage, not executed evidence. The exact ordering and
+  normalization behavior still require the native test and targeted audit.
+- A rejected experimental seed may leave a partially created native guild;
+  that is not a supported world state. The activation guard remains in place
+  until the full bootstrap can preflight all quotas and recover safely.
+  No release or Test Studio update is proposed.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

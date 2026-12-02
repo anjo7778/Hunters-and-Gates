@@ -3,6 +3,14 @@ package com.huntersandgates.test;
 import com.huntersandgates.society.generation.*;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import com.nexshey.huntersociety.guild.NpcGuildBootstrap;
+import com.nexshey.huntersociety.guild.NpcGuildDefinition;
+import com.nexshey.huntersociety.guild.NpcGuildRegistry;
+import com.nexshey.huntersociety.hunter.HunterNameGenerator;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.Set;
+import net.minecraft.server.level.ServerLevel;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -63,6 +71,73 @@ public final class NativeSocietyOriginalGuildMemberGameTests {
                         && corrupt.get(SocietyGenerationStorage.TAG_KEY).equals(bad.save(new CompoundTag(),
                                 helper.getLevel().registryAccess()).get(SocietyGenerationStorage.TAG_KEY)),
                 "Unreadable member reservations are preserved without replacing native people");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 80)
+    public static void actualNativeSeedUsesReservedMemberNamesBeforeProfileRegistration(GameTestHelper helper) throws Exception {
+        long worldSeed = helper.getLevel().getSeed();
+        var definition = NpcGuildRegistry.definitionsFor(worldSeed).stream()
+                .filter(d -> !d.official() && d.guildMaster() != null && !d.guildMaster().isBlank())
+                .min(Comparator.comparingInt(NpcGuildDefinition::rosterSize)).orElseThrow();
+        var plan = SocietyGenerationPlan.original(316, null, SocietyGenerationPlan.Era.DEVELOPING,
+                SocietyGenerationPlan.Population.NORMAL);
+        var settings = new SocietyGenerationSettings(plan, true, true, true,
+                SocietyGenerationSettings.EventIntensity.NORMAL, true);
+        var guildManifest = NativeOriginalGuildDefinitions.prepare(plan, List.of(definition), List.of(), List.of());
+        var identity = guildManifest.require(definition.id());
+        var ensure = NpcGuildBootstrap.class.getDeclaredMethod("ensureDefinition", ServerLevel.class,
+                GuildSavedData.class, HunterSocietySavedData.class, NpcGuildDefinition.class, Set.class);
+        ensure.setAccessible(true);
+
+        // Measure the real native template in a detached, guild-only control.
+        // Do not assume rosterSize includes its leader or invent a fixture count.
+        var control = new HunterSocietySavedData();
+        var controlGuilds = new GuildSavedData();
+        helper.assertTrue(((SocietyGenerationCarrier) (Object) control).hg$initializeGeneration(settings, guildManifest),
+                "Guild-only control preserves native member seeding");
+        ensure.invoke(null, helper.getLevel(), controlGuilds, control, definition, new HashSet<String>());
+        var seededControl = controlGuilds.allGuilds().iterator().next();
+        long leaders = seededControl.hunters.stream().filter(h -> identity.leader().equals(h.name)).count();
+        helper.assertTrue(leaders == 1 && seededControl.hunters.size() > 1,
+                "Native template has exactly one projected leader and ordinary members");
+        int ordinarySlots = seededControl.hunters.size() - 1;
+
+        var independents = NativeOriginalIndependentFactory.prepare(plan, guildManifest, 0, List.of());
+        var members = NativeOriginalGuildMembers.prepare(plan, guildManifest, independents,
+                Map.of(definition.id(), ordinarySlots), List.of());
+        var owner = new HunterSocietySavedData();
+        var guilds = new GuildSavedData();
+        helper.assertTrue(((SocietyGenerationCarrier) (Object) owner).hg$initializeGeneration(settings, guildManifest, independents, members),
+                "Fresh native owner accepts the measured founding roster");
+        var used = new HashSet<String>();
+        ensure.invoke(null, helper.getLevel(), guilds, owner, definition, used);
+        helper.assertTrue(guilds.allGuilds().size() == 1, "Native creation still owns the guild");
+        var guild = guilds.allGuilds().iterator().next();
+        var expected = new HashSet<>(members.require(definition.id()));
+        expected.add(identity.leader());
+        var actual = new HashSet<String>();
+        for (var hunter : guild.hunters) {
+            var profile = owner.getHunterProfile(hunter.id);
+            helper.assertTrue(actual.add(hunter.name) && profile != null
+                            && hunter.name.equals(profile.name) && hunter.rank.equals(profile.rank)
+                            && hunter.hunterClass.equals(profile.hunterClass) && guild.id.equals(profile.slrGuildId),
+                    "Real native profile creation registers each projected name on the matching native identity");
+        }
+        helper.assertTrue(expected.equals(actual) && owner.allHunterProfiles().size() == guild.hunters.size(),
+                "Native seeding uses precisely the original reserved roster without extra people");
+        helper.assertTrue(used.containsAll(HunterNameGenerator.usedNames(owner)),
+                "Subsequent native seeding sees the projected names in its own reservation set");
+        var ids = guild.hunters.stream().map(h -> h.id).collect(java.util.stream.Collectors.toSet());
+        var saved = owner.save(new CompoundTag(), helper.getLevel().registryAccess());
+        var load = HunterSocietySavedData.class.getDeclaredMethod("load", CompoundTag.class, HolderLookup.Provider.class);
+        load.setAccessible(true);
+        var restored = (HunterSocietySavedData) load.invoke(null, saved, helper.getLevel().registryAccess());
+        ensure.invoke(null, helper.getLevel(), guilds, restored, definition, used);
+        helper.assertTrue(guilds.allGuilds().size() == 1 && ids.equals(guild.hunters.stream()
+                        .map(h -> h.id).collect(java.util.stream.Collectors.toSet()))
+                        && expected.equals(guild.hunters.stream().map(h -> h.name).collect(java.util.stream.Collectors.toSet())),
+                "Repeat native repair retains the saved guild and member identities");
         helper.succeed();
     }
 }

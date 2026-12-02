@@ -94,7 +94,7 @@ public final class WorldChronicle {
                 boolean evidence = kind == Kind.STORY_SCOUT_COMPLETED || kind == Kind.STORY_RECOVERY_COMPLETED ||
                         kind == Kind.STORY_CASE_FUNDED || kind == Kind.STORY_CASE_COMPLETED;
                 if (origin != Origin.COMMITTED || visibility != Visibility.PRIVATE ||
-                        subjects.size() != (evidence ? 2 : 1) || causes.size() != 1)
+                        subjects.size() != (evidence ? 2 : 1) || causes.size() != (kind == Kind.STORY_RECOVERY_COMPLETED ? 2 : 1))
                     throw new IllegalArgumentException("Invalid private contextual objective");
             }
             if ((kind == Kind.GUILD_COOPERATION_OBSERVED || kind == Kind.GUILD_CONTEST_OBSERVED) &&

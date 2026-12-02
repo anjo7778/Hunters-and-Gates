@@ -53,7 +53,7 @@ public final class MonsterSocietyAssertions {
         check(advanced.summary().colonies() == 2, "Noncolonizing species expanded");
         check(advanced.colony(undead).orElseThrow().population() == 9, "Undead reproduced without supported mechanic");
         check(advanced.colony(dragon).orElseThrow().population() <= 12, "Dragon capacity");
-        byte[] bytes = advanced.encode(); byte[] future = bytes.clone(); future[3] = 8;
+        byte[] bytes = advanced.encode(); byte[] future = bytes.clone(); future[3] = 9;
         rejects(() -> MonsterSocietyState.decode(future));
         rejects(() -> MonsterSocietyState.decode(Arrays.copyOf(bytes, bytes.length - 1)));
         rejects(() -> MonsterSocietyState.decode(Arrays.copyOf(bytes, bytes.length + 1)));
@@ -99,7 +99,7 @@ public final class MonsterSocietyAssertions {
         var original = migrated.colony(west).orElseThrow();
         check(original.population() == 9 && original.stock() == 24 && migrated.strategy(west).orElseThrow().faction().equals(original.id()), "Legacy colony retained without invented lineage");
         check(MonsterSocietyState.decode(migrated.encode()).colony(west).orElseThrow().equals(original), "Migrated record round-trip");
-        byte[] invalid = migrated.encode(); invalid[invalid.length - 42] = 127; // alert high byte (no rival)
+        byte[] invalid = migrated.encode(); invalid[invalid.length - 58] = 127; // alert high byte (no rival)
         rejects(() -> MonsterSocietyState.decode(invalid));
     }
     private static byte[] legacyCheckpoint(long seed) {
@@ -163,7 +163,7 @@ public final class MonsterSocietyAssertions {
         check(fallen.elite(region).orElseThrow().id().equals(original.id()) && fallen.elite(region).orElseThrow().fallen() == 63, "Death keeps the historical identity");
         var later = run(fallen, 90, 32, true);
         check(later.elite(region).orElseThrow().equals(fallen.elite(region).orElseThrow()), "Dead exceptional monster never respawns");
-        byte[] invalid = later.encode(); invalid[invalid.length - 13] = 127;
+        byte[] invalid = later.encode(); invalid[invalid.length - 29] = 127;
         rejects(() -> MonsterSocietyState.decode(invalid));
     }
     private static byte[] eliteFixture(long seed, boolean starving) {
@@ -217,7 +217,7 @@ public final class MonsterSocietyAssertions {
                 check(!history.getLast().id().equals(prior.id()) && history.getLast().emerged() == 77, "Successor is a new identity");
                 check(candidate.castes(west).exceptional() == 1 && candidate.colony(west).orElseThrow().population() == 22, "One existing guard promoted");
                 check(Arrays.equals(candidate.encode(), MonsterSocietyState.decode(candidate.encode()).encode()), "History round-trip");
-                byte[] invalid = candidate.encode(); invalid[invalid.length - 21] = 70;
+                byte[] invalid = candidate.encode(); invalid[invalid.length - 37] = 70;
                 byte[] corrupt = invalid; rejects(() -> MonsterSocietyState.decode(corrupt));
                 successor = candidate;
             }
@@ -329,7 +329,7 @@ public final class MonsterSocietyAssertions {
         scout = run(scout, 33, 1, true);
         check(scout.expedition(home).orElseThrow().status() == MonsterExpeditions.Status.SCOUTED && scout.travelingGuards() == 0
                 && scout.colony(home).orElseThrow().guards() == 8, "Scouts return to the existing roster");
-        byte[] invalid = scout.encode(); invalid[invalid.length - 5] = 127;
+        byte[] invalid = scout.encode(); invalid[invalid.length - 21] = 127;
         rejects(() -> MonsterSocietyState.decode(invalid));
     }
     private static byte[] expeditionFixture(boolean allied, boolean starving) {
@@ -379,7 +379,7 @@ public final class MonsterSocietyAssertions {
         check(completed.equals(state.expedition(home).orElseThrow()) && completed.status() == MonsterExpeditions.Status.RAIDED, "Completed operation archived");
         var retained = run(state, 50, 1, true);
         check(retained.lastRaid(home).orElseThrow().equals(completed), "Archive survives later days and reloads");
-        byte[] invalid = retained.encode(); invalid[invalid.length - 5] = 127;
+        byte[] invalid = retained.encode(); invalid[invalid.length - 21] = 127;
         rejects(() -> MonsterSocietyState.decode(invalid));
 
         var strong = run(MonsterSocietyState.decode(raidFixture(1, 1, 16, false, false)), 45, 32, false);
@@ -488,7 +488,7 @@ public final class MonsterSocietyAssertions {
         int moved = supply.shareSupplies(donor,recipient);
         check(moved == 12 && supply.colony(west).orElseThrow().stock() == donor.stock()-moved
                 && supply.colony(east).orElseThrow().stock() == recipient.stock()+moved, "Cross-species compatible food transfer is conserved");
-        byte[] invalid = state.encode(); invalid[invalid.length-8] = 127;
+        byte[] invalid = state.encode(); invalid[invalid.length - 24] = 127;
         rejects(() -> MonsterSocietyState.decode(invalid));
     }
     private static byte[] diplomacyFixture(boolean four) {
@@ -514,8 +514,71 @@ public final class MonsterSocietyAssertions {
             return bytes.toByteArray();
         } catch (java.io.IOException impossible) { throw new java.io.UncheckedIOException(impossible); }
     }
+    public static void physicalGuardLeases() {
+        Region home = new Region(0,0);
+        var state = new MonsterSocietyState(17,0);
+        state.found(home, Species.ORC,0);
+        int population = state.summary().population();
+        var lease = state.reservePresence(home).orElseThrow();
+        check(state.physicalGuards() == 1 && state.colony(home).orElseThrow().guards() == 1, "Projection reserves one real guard");
+        check(state.summary().population() == population && state.reservePresence(home).isEmpty(), "No extra population or duplicate lease");
+        check(state.observePresence(home,lease.id(),12,12) && !state.observePresence(home,lease.id(),12,12), "A verified guard is reported once");
+        var restored = MonsterSocietyState.decode(state.encode());
+        check(restored.knownSightings().size() == 1 && restored.knownSightings().getFirst().outcome() == MonsterPresences.SeenOutcome.ACTIVE, "Only actual observed guards are reported");
+        check(restored.presence(home).orElseThrow().equals(lease), "Active lease survives checkpoint");
+        check(!restored.settlePresence(home,java.util.UUID.randomUUID(),true), "Wrong identity cannot release a guard");
+        check(restored.recoverPresences() == 1 && restored.recoverPresences() == 0, "Restart returns unsaved representatives exactly once");
+        check(restored.colony(home).orElseThrow().guards() == 2 && restored.summary().population() == population, "Return restores only the reserved slot");
+        check(restored.knownSightings().getFirst().outcome() == MonsterPresences.SeenOutcome.RETURNED, "Restart closes the observed projection, not the colony");
+        var next = restored.reservePresence(home).orElseThrow();
+        check(next.serial() > lease.serial() && !next.id().equals(lease.id()), "Stale projection identity cannot be reused");
+        check(!restored.settlePresence(home,lease.id(),false), "Old death cannot remove a new guard");
+        check(restored.observePresence(home,next.id(),12,13), "A distinct physical guard can be observed");
+        check(restored.settlePresence(home,next.id(),false) && !restored.settlePresence(home,next.id(),false), "One observed death settles once");
+        check(restored.physicalGuards() == 0 && restored.summary().population() == population - 1
+                && restored.strategy(home).orElseThrow().alert() == 12, "Death debits the population and raises alert");
+        var again = MonsterSocietyState.decode(restored.encode());
+        check(again.summary().population() == population - 1 && again.recoverPresences() == 0, "Saved death is not resurrected");
+        var report = again.knownSightings().getFirst();
+        check(report.sightings() == 2 && report.defeats() == 1 && report.outcome() == MonsterPresences.SeenOutcome.DEFEATED, "Observed defeat history is independent from unseen colony strength");
+        // All projected guards remain excluded from the ecological roster while time advances.
+        var grown = new MonsterSocietyState(0,0);
+        grown.found(home,Species.INSECTOID,0);
+        var held = grown.reservePresence(home).orElseThrow();
+        var copy = MonsterSocietyState.decode(grown.encode());
+        grown = run(grown,120,32,false); copy = run(copy,120,1,true);
+        check(Arrays.equals(grown.encode(),copy.encode()), "Active projections conserve deterministic ecology and reserved capacity");
+        check(grown.presence(home).orElseThrow().equals(held), "Abstract battles cannot kill or replace an active physical guard");
+        for (var c : grown.colonies()) check(c.population() + grown.reservedGuardSlots(c.region()) <= c.species().capacity, "Returning guards retain capacity");
+        int before = grown.summary().population();
+        check(grown.settlePresence(home,held.id(),true) && grown.summary().population() == before, "Surviving guard returns without duplication");
+        var cap = new MonsterSocietyState(2,0);
+        for (int i=0;i<MonsterPresences.MAX_ACTIVE+1;i++) cap.found(new Region(i,0),Species.UNDEAD,0);
+        for (int i=0;i<MonsterPresences.MAX_ACTIVE;i++) check(cap.reservePresence(new Region(i,0)).isPresent(), "Projection capacity");
+        check(cap.reservePresence(new Region(MonsterPresences.MAX_ACTIVE,0)).isEmpty(), "World-wide projection cap");
+        check(MonsterSocietyState.decode(cap.encode()).physicalGuards() == MonsterPresences.MAX_ACTIVE, "Maximum active leases round-trip");
+        byte[] invalid = cap.encode(); invalid[invalid.length-1] = 127;
+        rejects(() -> MonsterSocietyState.decode(invalid));
+        check(MonsterPresences.profile(Species.ORC,MonsterPresences.Role.DEFENDER).health() > MonsterPresences.profile(Species.GOBLIN,MonsterPresences.Role.SCOUT).health(), "Species and roles affect provisional physical capabilities");
+    }
+    public static void longRunBoundedEcology() {
+        var state = new MonsterSocietyState(123,0);
+        for (int i=0;i<MAX_COLONIES;i++) state.found(new Region(i%32,i/32),Species.values()[i%Species.values().length],0);
+        for (int i=0;i<MonsterPresences.MAX_ACTIVE;i++) state.reservePresence(new Region(i,0)).orElseThrow();
+        var other = MonsterSocietyState.decode(state.encode());
+        for (long day=30;day<=360;day+=30) {
+            state = run(state,day,32,false);
+            other = run(other,day,17,false);
+            other = MonsterSocietyState.decode(other.encode());
+            check(Arrays.equals(state.encode(),other.encode()), "Bounded long-run resume changed outcomes");
+        }
+        check(state.summary().colonies() == MAX_COLONIES && state.physicalGuards() == MonsterPresences.MAX_ACTIVE, "Long-run caps and reservations");
+        for (var c : state.colonies()) check(c.population()+state.reservedGuardSlots(c.region()) <= c.species().capacity, "Long-run capacity");
+        check(state.encode().length < MAX_BYTES, "Long-run checkpoint bound");
+        System.out.println("360-day stress: " + state.summary().colonies() + " region records, " + state.summary().population() + " population, " + state.encode().length + " checkpoint bytes");
+    }
     public static void main(String[] args) {
-        ecologyAndPersistence(); speciesAndValidation(); futureFounderAndCap(); neighboringFactionsAndMigration(); exceptionalMonstersAndCastes(); successionAndAlliedLogistics(); factionExpeditions(); organizedRaids(); autonomousDiplomacy();
-        System.out.println("PASS: ecology, lineage, border conflict, deterministic interrupted checkpoints, species limits, migration, malformed saves, clock, region cap, exceptional emergence/death, castes, succession, allied logistics faction expeditions organized raids and autonomous diplomacy");
+        ecologyAndPersistence(); speciesAndValidation(); futureFounderAndCap(); neighboringFactionsAndMigration(); exceptionalMonstersAndCastes(); successionAndAlliedLogistics(); factionExpeditions(); organizedRaids(); autonomousDiplomacy(); physicalGuardLeases(); longRunBoundedEcology();
+        System.out.println("PASS: ecology, lineage, border conflict, deterministic interrupted checkpoints, species limits, migration, malformed saves, clock, region cap, exceptional emergence/death, castes, succession, allied logistics faction expeditions organized raids autonomous diplomacy and physical guard leases");
     }
 }

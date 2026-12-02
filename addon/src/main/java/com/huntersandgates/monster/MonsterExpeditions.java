@@ -73,7 +73,7 @@ public final class MonsterExpeditions {
         var c = state.colony(target).orElse(null);
         if (c == null || c.founded() >= day || c.extinct() || observe(state, home, target, day) != Observation.ALLY) return false;
         int alert = state.strategy(target).orElseThrow().alert();
-        return c.population() + away(target) + MEMBERS <= c.species().capacity
+        return c.population() + state.reservedGuardSlots(target) + MEMBERS <= c.species().capacity
                 && (c.guards() < Math.max(3, c.population() / 6) || (alert >= 35 && c.guards() < c.population() / 3));
     }
     private static boolean raidHostile(MonsterSocietyState state, Colony home, Colony target) {

@@ -187,6 +187,52 @@ public final class MonsterSocietyGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
+    public static void monsterEcologyPhysicalDeathDebitsExistingGuard(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var pos = helper.absolutePos(net.minecraft.core.BlockPos.ZERO).above();
+        var region = Region.atBlock(pos.getX(),pos.getZ());
+        var state = new MonsterSocietyState(level.getSeed(),0);
+        state.found(region,Species.ORC,0);
+        int population = state.summary().population();
+        var lease = state.reservePresence(region).orElseThrow();
+        var guard = com.huntersandgates.monster.MonsterGuardEntity.create(level,lease);
+        guard.setNoAi(true); guard.setPos(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
+        try {
+            helper.assertTrue(level.addFreshEntity(guard) && guard.getUUID().equals(lease.id()), "Real projected entity owns the reserved guard identity");
+            helper.assertTrue(state.summary().population() == population && state.colony(region).orElseThrow().guards() == 1, "Native admission does not add population");
+            var profile = com.huntersandgates.monster.MonsterPresences.profile(lease.species(),lease.role());
+            helper.assertTrue(Math.abs(guard.getMaxHealth()-profile.health()) < .01, "Real native attributes use the role profile");
+            guard.setHealth(1);
+            helper.assertTrue(guard.retreating(), "Low-health guard chooses its retreat condition");
+            guard.hurt(level.damageSources().generic(),1000);
+            helper.assertTrue(guard.isDeadOrDying(), "Actual native damage kills the guard");
+            helper.assertTrue(com.huntersandgates.monster.MonsterGuardRuntime.finish(state,guard)
+                    && !com.huntersandgates.monster.MonsterGuardRuntime.finish(state,guard), "The actual death settles only once");
+            helper.assertTrue(state.physicalGuards() == 0 && state.summary().population() == population-1,
+                    "Actual physical death consumes the reserved abstract member");
+        } finally { guard.discard(); }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void monsterEcologyNativeCheckpointRecoversGuardAndSighting(GameTestHelper helper) {
+        var level = helper.getLevel(); var region = new Region(0,0);
+        var state = new MonsterSocietyState(level.getSeed(),0);
+        state.found(region,Species.INSECTOID,0);
+        var lease = state.reservePresence(region).orElseThrow();
+        helper.assertTrue(state.observePresence(region,lease.id(),8,8), "Fixture commits a trusted observation");
+        var registries = level.registryAccess();
+        var encoded = new MonsterSocietySavedData(state).save(new CompoundTag(),registries);
+        var restored = MonsterSocietySavedData.load(encoded,registries);
+        helper.assertTrue(restored.healthy(level.getSeed()) && Arrays.equals(state.encode(),restored.state().encode()), "Schema 8 native NBT retains active guard and sighting");
+        helper.assertTrue(restored.state().recoverPresences() == 1 && restored.state().recoverPresences() == 0,
+                "Unsaved surviving entity returns exactly once at restart");
+        helper.assertTrue(restored.state().knownSightings().getFirst().outcome() == com.huntersandgates.monster.MonsterPresences.SeenOutcome.RETURNED
+                && restored.state().summary().population() == 9,"Recovery retains report, not a false defeat or new population");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
     public static void monsterEcologyPreservesUnreadableSavedData(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
         var corrupt = new CompoundTag();

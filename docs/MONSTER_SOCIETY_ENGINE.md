@@ -380,3 +380,66 @@ save/reload. A new native GameTest exercises the actual NBT adapter with
 a cooperative relation and partial work; full Minecraft verification of
 this increment remains pending. No new dependencies, assets, physical
 entities, gate integration, block changes or pack changes are introduced.
+
+## Revision 8 — first physical guard integration and observed regional reports
+
+Revision 7's branch build/native/rendered and PR workflows passed
+(46797426983, 46797435163); compatibility passed (46797434996).
+The new inner schema 8 stores a bounded physical-presence ledger alongside
+the existing population. Each projection reserves one ordinary guard from
+its colony, never a champion. A lease derives a unique UUID from the colony
+and a monotonic serial. At most one projection per region and sixteen
+worldwide are admitted. Traveling and physical guards reserve capacity
+against births and reinforcement arrivals, and both count exactly once in
+the total population. Old schemas migrate without invented guards or
+reports. Settlement accepts only the matching active lease; stale or
+replayed death/release callbacks cannot alter a replacement.
+
+The native candidate registers an explicitly noSave/noSummon colony guard
+entity, with provisional species/role health, attack, speed and armor,
+ordinary melee targeting of players and native Hunters, and low-health
+retreat conditions. A placeholder vanilla humanoid model and zombie
+texture are used only for the prototype; this is not the final monster
+art or abilities. The integrated world owner may use /hgmobs project in
+an existing local overworld colony on a non-Peaceful world. It attempts a
+safe nearby loaded spawn, returns the reserved guard on failed admission,
+and does not create natural spawn placements, chunk tickets, loot tables
+or XP awards. Ordinary native combat and navigation still need actual
+gameplay validation. The runtime returns surviving guards to the abstract
+pool when they are removed without death, leave the region, lose their
+nearby observer or reach 6,000 ticks. An observed death removes the guard
+and raises alert. On a fresh server session surviving noSave leases are
+recovered exactly once. A surviving guard whose colony is extinct leaves
+the managed population; no resurrection. Ordinary aggregate guards are
+not persistent individual health/appearance records after release.
+This remains ordinary world-save persistence, not cross-file crash
+atomicity.
+
+The server records a sighting only from a live admitted guard with a
+nearby owner's actual loaded-terrain line of sight. Save the coordinates,
+ecology day, lease identity, count of witnessed projections and confirmed
+defeats. Repeated observations of the same lease do not create another
+record. The owner's Association page exposes up to twenty actual test
+reports and their country mapping. No hidden colony strengths or public
+gate disaster claims are fabricated. Releasing or defeating one guard
+does not declare a territory reclaimed. Real gate breach origins,
+automatic Association response and coalition dispatch, native gate
+settlement, evacuation and Jeju-style world crises are still open work;
+the test sighting is only a first integration step.
+
+OpenJDK 21 compiled the exact domain, expedition, diplomacy, presence and
+assertion files. All eleven standalone regression groups passed. The new
+cases cover reserve/return/death, stale and duplicate lease rejection,
+restart recovery, observed counts, active-lease capacity across ecology
+updates, schema/byte bounds and species/role profiles. A 360-day stress
+test with 1,024 regions and sixteen reserved guard records finished with
+30,415 abstract monsters and 215,842 checkpoint bytes, byte-identical
+between 17- and 32-unit scheduler partitions with periodic reload.
+These measurements are Java simulation evidence, not Minecraft FPS or
+native physical capacity evidence. Two new GameTests exercise the actual
+registered entity/damage settlement and the native NBT observation
+adapter; exact-pack compilation, native execution, rendered tests, actual
+pathfinding/retreat, owner command and full save/rejoin verification remain
+pending. The candidate is dormant until explicitly seeded and projected
+by the world owner. Do not release or claim M1–M10 complete. No dependency,
+third-party asset or active pack pin changes.

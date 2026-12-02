@@ -381,6 +381,19 @@ public final class SocietyPortal {
                 for (var sanction : CivicService.guildSanctions(viewer.server, state.civic())) result.add(row("sanction-" + sanction.guild(),
                         "Guild sanction · " + sanction.name(), List.of(sanction.reason(), sanction.cases() + " supported cases across "
                                 + sanction.members() + " members", countryName(viewer, sanction.country())), List.of()));
+                // Only the owner can see this experimental diagnostic. Do not publish debug colonies as real gate crises.
+                if (edit) for (var sighting : com.huntersandgates.monster.MonsterSocietyServer.knownSightings(viewer)) {
+                    var countries = CountryServer.data(viewer.getServer());
+                    int country = countries.healthy() ? countries.state().countryAt(sighting.x(),sighting.z()) : -1;
+                    String outcome = switch (sighting.outcome()) {
+                        case ACTIVE -> "Projected guard active"; case RETURNED -> "Projection released"; case DEFEATED -> "Observed guard defeated";
+                    };
+                    result.add(row("monster-" + sighting.guardId(), "Experimental monster sighting · " + display(sighting.species()),
+                            List.of(countryName(viewer,country) + " · " + sighting.x() + ", " + sighting.z(),
+                                    "Ecology day " + sighting.lastDay() + " · " + outcome,
+                                    sighting.sightings() + " observed projections · " + sighting.defeats() + " defeats",
+                                    "Owner test report; not a confirmed gate break or territory clearance."), List.of()));
+                }
             }
             case NEWS -> {
                 var civic = CivicService.snapshot(viewer, state.civic());

@@ -7,7 +7,7 @@ import java.util.*;
 /** First-party abstract ecology. No entity, item, raid, terrain or chunk ownership. */
 public final class MonsterSocietyState {
     public static final int REGION_SIZE = 256, MAX_COLONIES = 1024, MAX_VISITS = 32, MAX_BYTES = 1_000_000;
-    private static final int SCHEMA = 7, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
+    private static final int SCHEMA = 8, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
     public enum Species {
         INSECTOID(256, 3, 64, 3, true), GOBLIN(128, 3, 32, 2, true),
         ORC(128, 4, 28, 1, true), UNDEAD(128, 2, 12, 0, false),
@@ -106,6 +106,7 @@ public final class MonsterSocietyState {
     private final NavigableMap<Region, List<Elite>> predecessors = new TreeMap<>();
     private final MonsterExpeditions expeditions = new MonsterExpeditions();
     private final MonsterDiplomacy diplomacy = new MonsterDiplomacy();
+    private final MonsterPresences presences = new MonsterPresences();
 
     public MonsterSocietyState(long seed, long completedDay) {
         if (completedDay < 0) throw new IllegalArgumentException("Negative world day");
@@ -121,6 +122,15 @@ public final class MonsterSocietyState {
     public int factionRelations() { return diplomacy.size(); }
     public List<MonsterDiplomacy.Relation> relationsFor(UUID faction) { return diplomacy.forFaction(faction); }
     public int travelingGuards() { return expeditions.traveling(); }
+    public int physicalGuards() { return presences.size(); }
+    public List<MonsterPresences.Sighting> knownSightings() { return presences.sightings(); }
+    public boolean observePresence(Region home, UUID id, int x, int z) { return presences.observe(this, home, id, x, z); }
+    public Optional<MonsterPresences.Lease> presence(Region home) { return presences.lease(home); }
+    public Optional<MonsterPresences.Lease> reservePresence(Region home) { return presences.reserve(this, home); }
+    public boolean settlePresence(Region home, UUID id, boolean survived) { return presences.settle(this, home, id, survived); }
+    /** The native prototype entities are deliberately unsaved; only on a new server session return surviving leases. */
+    public int recoverPresences() { return presences.recover(this); }
+    int reservedGuardSlots(Region home) { return expeditions.away(home) + (presences.lease(home).isPresent() ? 1 : 0); }
     public Optional<MonsterExpeditions.Mission> lastRaid(Region home) { return expeditions.lastRaid(home); }
     /** Internal transaction helper: ordinary guards and finite supplies only. */
     void adjustExpeditionRoster(Region region, int guards, int stock) {
@@ -232,7 +242,7 @@ public final class MonsterSocietyState {
     public Summary summary() {
         int population = 0, extinct = 0;
         for (Colony c : colonies.values()) { population += c.population(); if (c.extinct()) extinct++; }
-        return new Summary(colonies.size(), extinct, population + travelingGuards(), completedDay, cursor != null);
+        return new Summary(colonies.size(), extinct, population + travelingGuards() + physicalGuards(), completedDay, cursor != null);
     }
     /** Explicit owner-created debug seed, not a claimed gate-break event. Regions are reserved even after extinction. */
     public Colony found(Region region, Species species, long day) {
@@ -262,7 +272,7 @@ public final class MonsterSocietyState {
             if (c.lastDay >= day) continue; // includes new founders and migrants created during this day
             Strategy memory = strategies.get(cursor).quiet();
             strategies.put(cursor, memory);
-            Colony updated = step(c, day, suitability(c.region, c.species), memory.alert, expeditions.away(cursor));
+            Colony updated = step(c, day, suitability(c.region, c.species), memory.alert, reservedGuardSlots(cursor));
             colonies.put(cursor, updated);
             if (updated.guards == 0) loseElite(cursor, day);
             if (day % 7 == 0) borderContacts(cursor, day);
@@ -432,6 +442,7 @@ public final class MonsterSocietyState {
                 }
                 expeditions.write(out);
                 diplomacy.write(out);
+                presences.write(out);
             }
             byte[] result = bytes.toByteArray();
             if (result.length > MAX_BYTES) throw new IllegalStateException("Ecology checkpoint too large");
@@ -507,6 +518,7 @@ public final class MonsterSocietyState {
             }
             if (schema >= 5) state.expeditions.read(in, state, schema);
             if (schema >= 7) state.diplomacy.read(in, state, identities, state.cursor == null ? state.completedDay : Math.addExact(state.completedDay, 1));
+            if (schema >= 8) state.presences.read(in, state);
             if (in.read() != -1) throw new IllegalArgumentException("Trailing ecology bytes");
             return state;
         } catch (IOException | ArithmeticException malformed) { throw new IllegalArgumentException("Unreadable ecology checkpoint", malformed); }

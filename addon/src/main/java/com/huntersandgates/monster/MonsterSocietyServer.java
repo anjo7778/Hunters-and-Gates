@@ -6,6 +6,8 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.logging.LogUtils;
 import java.nio.file.Files;
 import java.util.Locale;
+import java.util.List;
+import java.util.Comparator;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.commands.CommandSourceStack;
@@ -22,7 +24,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
-/** Experimental owner-only abstract colony sandbox. No native gate, AI or worldgen hooks yet. */
+/** Experimental owner-only ecology and physical guard sandbox. No automatic gate or worldgen hooks yet. */
 @EventBusSubscriber(modid = HuntersGates.ID)
 public final class MonsterSocietyServer {
     private static final Map<MinecraftServer, MonsterSocietySavedData> ACTIVE = new WeakHashMap<>();
@@ -49,7 +51,21 @@ public final class MonsterSocietyServer {
                 storage.set(MonsterSocietySavedData.NAME, result);
             }
         }
+        // Physical representatives are noSave; a fresh server session cannot retain their live entities.
+        if (result != null && result.healthy(seed(server)) && result.state().recoverPresences() > 0) result.setDirty();
         ACTIVE.put(server, result); return result;
+    }
+    public static List<MonsterPresences.Sighting> knownSightings(ServerPlayer viewer) {
+        if (viewer == null || !CountryServer.canEdit(viewer) || !viewer.getServer().isSameThread()) return List.of();
+        var saved = data(viewer.getServer(),false);
+        if (saved == null || !saved.healthy(seed(viewer.getServer()))) return List.of();
+        return saved.state().knownSightings().stream().sorted(Comparator.comparingLong(MonsterPresences.Sighting::serial).reversed()).limit(20).toList();
+    }
+    private static int project(CommandSourceStack source) {
+        if (!owner(source) || !(source.getEntity() instanceof ServerPlayer player)) return 0;
+        String message = MonsterGuardRuntime.project(player,data(source.getServer(),false));
+        if (message.startsWith("Projected ")) { source.sendSuccess(() -> Component.literal(message),false); return 1; }
+        source.sendFailure(Component.literal(message)); return 0;
     }
     private static boolean owner(CommandSourceStack source) {
         return source.getEntity() instanceof ServerPlayer player && CountryServer.canEdit(player);
@@ -62,11 +78,12 @@ public final class MonsterSocietyServer {
         if (saved == null) { source.sendSuccess(() -> Component.literal("Monster society prototype is dormant. Use /hgmobs found <species> in the overworld to create an abstract test colony."), false); return 1; }
         if (!saved.healthy(seed(server))) { source.sendFailure(Component.literal("Monster society checkpoint is read-only or belongs to another seed.")); return 0; }
         var state = saved.state(); var summary = state.summary();
-        source.sendSuccess(() -> Component.literal("Abstract ecology: " + summary.colonies() + " regions, " + summary.extinct() + " extinct, " + summary.population() + " monsters (" + state.travelingGuards() + " traveling guards), " + state.livingElites() + " living exceptional individuals, " + state.factionRelations() + " faction relations; day " + summary.completedDay() + (summary.pending() ? " (work pending)" : "")), false);
+        source.sendSuccess(() -> Component.literal("Abstract ecology: " + summary.colonies() + " regions, " + summary.extinct() + " extinct, " + summary.population() + " monsters (" + state.travelingGuards() + " traveling guards, " + state.physicalGuards() + " physical test guards), " + state.livingElites() + " living exceptional individuals, " + state.factionRelations() + " faction relations; day " + summary.completedDay() + (summary.pending() ? " (work pending)" : "")), false);
         if (source.getEntity() instanceof ServerPlayer player && player.level().dimension().equals(Level.OVERWORLD)) {
             state.colony(region(player)).ifPresent(c -> {
                 var memory = state.strategy(c.region()).orElseThrow();
                 var roles = state.castes(c.region());
+                state.presence(c.region()).ifPresent(lease -> source.sendSuccess(() -> Component.literal("Physical test guard " + lease.id() + " " + lease.role()), false));
                 source.sendSuccess(() -> Component.literal("Guard assignments: scouts=" + roles.scouts() + " defenders=" + roles.defenders() + " strikers=" + roles.strikers() + " exceptional=" + roles.exceptional()), false);
                 state.expedition(c.region()).ifPresent(mission -> source.sendSuccess(() -> Component.literal("Expedition " + mission.kind() + " " + mission.status() + " target=" + mission.target() + " departed day=" + mission.departed() + " transition/outcome day=" + mission.due() + " observation=" + mission.observation() + (mission.observedDay() < 0 ? "" : " observed day=" + mission.observedDay()) + " id=" + mission.id()), false));
                 state.expedition(c.region()).filter(m -> m.kind() == MonsterExpeditions.Kind.RAID).ifPresent(m -> source.sendSuccess(() -> Component.literal("Raid intel day=" + m.intelDay() + " survivors=" + m.survivors() + " result=" + m.raidOutcome() + " attacker losses=" + m.attackerLosses() + " defender losses=" + m.defenderLosses() + " stock disrupted=" + m.stockDisrupted()), false));
@@ -102,12 +119,14 @@ public final class MonsterSocietyServer {
         LiteralArgumentBuilder<CommandSourceStack> found = Commands.literal("found");
         for (var species : MonsterSocietyState.Species.values()) found.then(Commands.literal(species.name().toLowerCase(Locale.ROOT)).executes(ctx -> found(ctx.getSource(), species)));
         event.getDispatcher().register(Commands.literal("hgmobs").requires(MonsterSocietyServer::owner)
-                .then(Commands.literal("status").executes(ctx -> status(ctx.getSource()))).then(found));
+                .then(Commands.literal("status").executes(ctx -> status(ctx.getSource())))
+                .then(Commands.literal("project").executes(ctx -> project(ctx.getSource()))).then(found));
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event) {
         var server = event.getServer(); if (server.overworld() == null) return;
         var saved = data(server, false);
+        MonsterGuardRuntime.tick(server,saved);
         if (saved != null && saved.healthy(seed(server)) && saved.state().advance(day(server), 16) != 0) saved.setDirty();
     }
-    @SubscribeEvent public static void stopped(ServerStoppedEvent event) { ACTIVE.remove(event.getServer()); }
+    @SubscribeEvent public static void stopped(ServerStoppedEvent event) { MonsterGuardRuntime.stopped(event.getServer()); ACTIVE.remove(event.getServer()); }
 }

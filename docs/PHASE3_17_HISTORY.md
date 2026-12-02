@@ -451,3 +451,60 @@ Long-term lossless retention remains unfinished. This UI pages the existing
 bounded 8,192-event archive, and warns of known incompleteness rather than
 pretending the archive contains every historical event. Paging is not
 compaction; no records are evicted to simulate unlimited capacity.
+
+## Expanded lossless archive and sealed-block checkpoint
+
+The archive retention ceiling is now 32,768 exact events (four times the
+previous 8,192), plus the unchanged 1,024 pending records. Schema five
+stores archived and pending records in independently framed batches of up
+to 1,024 events. Each block has a validated raw/stored length, compression
+mode and CRC32. A block uses raw storage when compression is not smaller;
+a compressed block cannot expand beyond its declared size or 512 KiB.
+The entire codec retains a conservative hard byte bound derived from the
+maximum number of blocks. Corrupt, truncated, oversized or trailing
+payloads are rejected, never silently replaced. The existing native save
+carrier and quarantine policy remain the owner; no second archive file
+or cross-file commit is introduced.
+
+Completed archive blocks are immutable and cached per live chronicle with
+weak keys. Subsequent checkpoints reuse their encoded bytes and encode the
+partial tail and pending queue; the cache is disposable and does not own
+any history. All event identities, causal references, privacy flags,
+ordering and replay checks remain intact. There is no deletion or
+aggregation of existing facts. Schemas one through four remain readable
+with their original bounds and migrate on the next write. Public archive
+and command pagination follow the expanded capacity.
+
+### Executed local Java 21 verification
+
+The standalone block, full-capacity, migration, and existing archive
+paging smoke programs all passed. The full-capacity fixture retained
+32,768 archived events with eight distinct random subjects and up to
+eight causal references per event, plus 1,024 queued events. It exercised
+references across blocks, exact replay rejection, complete save/reload,
+cache reuse and block-boundary checkpoints. Its encoded payload was
+5,166,097 bytes. This is one synthetic workload, not a prediction of
+every world's disk footprint. The migration fixture independently
+constructs flat schemas one through four and verifies metadata, queue,
+causal replay and truncated-input rejection. The local tested Java source
+blob hashes match the committed files:
+
+- WorldChronicle.java: eeb1dd9b58308a8cf658a6abf735b704788b2f3a
+- ChronicleCodec.java: d31c4e0b30352c6040dca9c5ca2e240d531c67ae
+- ChronicleBlockCodec.java: d263fdb12f658ef5dc2924474eb7a608ed1d0434
+- HistoryArchiveView.java: 90c241d69dd05d12cc4a9da81213f876c7976c92
+- ChronicleBlockSmoke.java: bbc7125c6b9b0d6ea51a23df53a4ccd0155f5fde
+- ChronicleCapacitySmoke.java: 45eb80069962bc83a70efb6719af84d388e52e3c
+- ChronicleMigrationSmoke.java: 5a9f5649a3a4f992cd0406b23531b9c0dcf05bc6
+- HistoryArchiveSmoke.java: d7cf7efc9a7ad8ab7058361d746e5397fc47bec6
+
+The independent workflow now runs these programs. The full addon
+build, native NBT save/rejoin at expanded capacity, UI performance,
+long-running simulation and rendered acceptance remain unverified.
+The hard archive and producer journal caps still exist; this is lossless
+storage expansion and checkpoint optimization, not unlimited historical
+retention or semantic compaction. A future long-lived archive must address
+bounded hot indexes and durable overflow without losing provenance.
+New-world founding, actual awakening/guild leadership hooks, optional
+story objectives and Tablet/phone integration remain separate unfinished
+work. Main, release version and active pack are unchanged.

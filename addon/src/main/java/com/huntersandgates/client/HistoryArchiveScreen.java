@@ -16,6 +16,7 @@ final class HistoryArchiveScreen extends Screen {
     private static final int ROW_HEIGHT = 29;
     private static final int INK = 0xffe7f1ff, MUTED = 0xffa4b7cc, CYAN = 0xff79d6e8;
     private View view;
+    private final Screen parent;
     private UUID pending;
     private int waitingTicks, scroll;
     private String notice = "";
@@ -23,8 +24,13 @@ final class HistoryArchiveScreen extends Screen {
     private Button filter, refresh, previous, next, up, down;
 
     HistoryArchiveScreen(View view) {
+        this(view, null);
+    }
+
+    HistoryArchiveScreen(View view, Screen parent) {
         super(Component.literal("World History"));
         this.view = view;
+        this.parent = parent;
     }
 
     @Override protected void init() {
@@ -166,6 +172,10 @@ final class HistoryArchiveScreen extends Screen {
         String footer = !notice.isEmpty() ? notice : view.incomplete() ? "Warning: retained history may be incomplete." :
                 "Observed dates record disclosure, not exact event time.";
         text(g, footer, left + 8, top + frameHeight - 34, frameWidth - 16, view.incomplete() ? 0xffffc77a : MUTED);
+    }
+
+    @Override public void onClose() {
+        if (minecraft != null) minecraft.setScreen(parent);
     }
 
     @Override public boolean isPauseScreen() { return false; }

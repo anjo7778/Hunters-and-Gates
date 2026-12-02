@@ -96,6 +96,9 @@ final class PhoneTravelService {
             detail="From "+from.address()+" · "+String.join(" → ",parts)+". Board each leg.";
             if(detail.length()>PhoneTravel.MAX_DETAIL)return null; // never hide a quoted transfer
         }else detail="From "+from.address()+" · native direct service · "+legs.getFirst().distance()+" blocks. Fare and route rechecked.";
+        if(TransportService.state(viewer.server).passportChecks()&&legs.stream().anyMatch(r->com.huntersandgates.transport.service.TravelBorder.crosses(viewer,r))){
+            detail+=" Passport required.";if(detail.length()>PhoneTravel.MAX_DETAIL)return null;
+        }
         var action=transfer?PhoneTravel.Action.BOOK_TRANSFER:PhoneTravel.Action.BOOK;
         return new Offer(row((transfer?"Transfer ("+legs.size()+" legs)":legs.getFirst().mode().name().replace('_',' '))+" · "+to.address(),
                 detail,q.fare(),q.departure(),q.arrival(),action),from.id(),to.id(),legs.getFirst(),null,null,List.copyOf(legs),null);
@@ -154,6 +157,10 @@ final class PhoneTravelService {
         var plan=InfrastructureServer.planFor(viewer.server.overworld()).orElseThrow();
         var state=services.transport();var actor=new TransportState.Actor(TransportState.ActorKind.PLAYER,viewer.getUUID());
         var offers=new ArrayList<Offer>();
+        if(state.passportChecks())offers.add(new Offer(row("International passport checks",
+                PhoneCredentialService.carriesPassport(viewer)?"Current personal passport carried. International public services remain subject to world policy."
+                        :"Carry a current personal passport for international public tickets. Issue it in ID. Domestic services are unaffected.",
+                0,-1,-1,PhoneTravel.Action.NONE),"","",null,null));
         if(CityNavigationService.active(viewer))offers.add(new Offer(row("Active road navigation","Stop current native road guidance.",0,-1,-1,
                 PhoneTravel.Action.STOP_NAVIGATION),"","",null,null));
         for(var t:state.trips().stream().filter(t->actor.equals(t.actor())&&!t.terminal()&&(t.purpose()==TransportState.Purpose.PERSONAL||t.purpose()==TransportState.Purpose.EMERGENCY))

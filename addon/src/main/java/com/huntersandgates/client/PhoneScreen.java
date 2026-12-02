@@ -13,6 +13,7 @@ import com.huntersandgates.phone.PhonePreferences;
 import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -29,6 +30,9 @@ public final class PhoneScreen extends Screen {
     private PhoneChat.View chat;
     private PhonePreferences.View preferences;
     private PhoneMarket.View market;
+    private PhoneMarket.Category marketCategory=PhoneMarket.Category.ALL;
+    private String marketQuery="";
+    private List<Integer> marketMatches=List.of();
     private PhoneEstate.View estate;
     private PhoneCredentials.View credentials;
     private PhoneSafety.View safety;
@@ -41,7 +45,7 @@ public final class PhoneScreen extends Screen {
     private boolean collecting;
     private Tab tab = Tab.INBOX;
     private int page, scroll;
-    private Button previous, next, up, down, collect, marketAction, mapOpen, buyProperty, rentProperty, issueCredential, safetyAction, travelAction, payments, messages, settings;
+    private Button previous, next, up, down, collect, marketAction, marketBrowse, mapOpen, buyProperty, rentProperty, issueCredential, safetyAction, travelAction, payments, messages, settings;
     private int left, top, frameWidth, frameHeight, contentTop, contentBottom;
     private List<Line> lines = List.of();
     PhoneScreen(PhoneNetwork.Open view) { super(Component.literal("Smartphone")); this.view = view; this.bank = view.bank(); this.market = view.market(); this.estate=view.estate(); this.credentials=view.credentials(); this.safety=view.safety(); this.travel=view.travel(); this.finance=view.finance(); this.chat=view.chat(); this.preferences=view.preferences(); if(view.safety().available()&&!view.inbox().available()&&!view.feed().available()&&!view.map().available())tab=Tab.SAFETY; }
@@ -99,8 +103,12 @@ public final class PhoneScreen extends Screen {
         settings=addRenderableWidget(Button.builder(Component.literal("Preferences"),ignored->{
             if(!busy())minecraft.setScreen(new PhonePreferencesScreen(this,preferences));
         }).bounds(left+frameWidth-112,top+frameHeight-51,104,20).build());
+        marketBrowse=addRenderableWidget(Button.builder(Component.literal("Search / filter"),ignored->{
+            if(!busy()&&tab==Tab.MARKET)
+                minecraft.setScreen(new PhoneMarketBrowseScreen(this,marketCategory,marketQuery));
+        }).bounds(left+8,top+frameHeight-51,bankW,20).build());
         marketAction = addRenderableWidget(Button.builder(Component.literal("Auction action"), ignored -> actMarket())
-                .bounds(left + frameWidth - 128, top + frameHeight - 51, 120, 20).build());
+                .bounds(left+12+bankW,top+frameHeight-51,bankW,20).build());
         mapOpen = addRenderableWidget(Button.builder(Component.literal("Open map"), ignored -> {
             if (!travelPending && !safetyPending && !credentialPending && !estatePending && !marketPending && !collecting && !view.map().sites().isEmpty())
                 minecraft.setScreen(new PhoneMapScreen(this, view.map(), page));
@@ -149,10 +157,10 @@ public final class PhoneScreen extends Screen {
         if(action==PhoneSafety.Action.NONE)return;
         if(action==PhoneSafety.Action.RECOVER||action==PhoneSafety.Action.REQUEST_MEDIC||action==PhoneSafety.Action.REQUEST_HUNTER
                 ||action==PhoneSafety.Action.REQUEST_AMBULANCE||action==PhoneSafety.Action.DISPATCH_AMBULANCE
-                ||action==PhoneSafety.Action.TREAT_ON_SCENE||action==PhoneSafety.Action.ASSIST_BOARDING){
+                ||action==PhoneSafety.Action.TREAT_ON_SCENE||action==PhoneSafety.Action.ASSIST_BOARDING||action.propertyGuest()){
             var row=safety.rows().get(page);
-            minecraft.setScreen(new PhoneTransactionScreen(this,action==PhoneSafety.Action.RECOVER?"Confirm roadside recovery":action==PhoneSafety.Action.REQUEST_HUNTER?"Confirm Hunter SOS":action==PhoneSafety.Action.ASSIST_BOARDING?"Confirm assisted boarding":action==PhoneSafety.Action.TREAT_ON_SCENE?"Confirm on-scene medical care":action==PhoneSafety.Action.DISPATCH_AMBULANCE?"Confirm ambulance dispatch":action==PhoneSafety.Action.REQUEST_AMBULANCE?"Confirm ambulance fare":"Confirm local medical request",List.of(),
-                    v->row.detail(),v->sendSafety(action)));
+            minecraft.setScreen(new PhoneTransactionScreen(this,action.propertyGuest()?"Confirm property guest permission":action==PhoneSafety.Action.RECOVER?"Confirm roadside recovery":action==PhoneSafety.Action.REQUEST_HUNTER?"Confirm Hunter SOS":action==PhoneSafety.Action.ASSIST_BOARDING?"Confirm assisted boarding":action==PhoneSafety.Action.TREAT_ON_SCENE?"Confirm on-scene medical care":action==PhoneSafety.Action.DISPATCH_AMBULANCE?"Confirm ambulance dispatch":action==PhoneSafety.Action.REQUEST_AMBULANCE?"Confirm ambulance fare":"Confirm local medical request",List.of(),
+                    v->row.title()+" · "+row.detail(),v->sendSafety(action)));
         }else sendSafety(action);
     }
     private void sendSafety(PhoneSafety.Action action){
@@ -206,25 +214,43 @@ public final class PhoneScreen extends Screen {
     }
     private void actMarket() {
         if(busy()||market.token()==null||tab!=Tab.MARKET||count()==0)return;
-        var row=market.rows().get(page);var action=row.action();
+        int originalIndex=marketMatches.get(page); UUID token=market.token();
+        var row=market.rows().get(originalIndex);var action=row.action();
         if(action==PhoneMarket.Action.NONE)return;
         if(action==PhoneMarket.Action.BID_MINIMUM){
             minecraft.setScreen(new PhoneTransactionScreen(this,"Bid on "+row.title(),List.of(
                     new PhoneTransactionScreen.Field("Bid gold (min "+row.nextBid()+")",row.nextBid(),PhoneMarket.MAX_PRICE,row.nextBid())),
                     v->"Escrow bid: "+v[0]+" gold. Native wallet debit: "+PhoneMarket.bidDebit(row,v[0])+" gold.",
-                    v->sendMarket(PhoneMarket.Action.BID_CUSTOM,v[0],0)));
-        }else if(action==PhoneMarket.Action.OPEN_AUCTION){
-            minecraft.setScreen(new PhoneTransactionScreen(this,"List "+row.title()+" ×"+row.quantity(),List.of(
-                    new PhoneTransactionScreen.Field("Reserve price (gold)",1,PhoneMarket.MAX_PRICE,100),
+                    v->sendMarket(originalIndex,token,PhoneMarket.Action.BID_CUSTOM,v[0],0)));
+        }else if(action==PhoneMarket.Action.BUY_SHOP){
+            var shop=row.shop();
+            minecraft.setScreen(new PhoneTransactionScreen(this,"Buy "+row.title(),List.of(
+                    new PhoneTransactionScreen.Field("Quantity",1,shop.maximum(),1)),
+                    v->shop.address()+" · "+v[0]+" item(s) for "+shop.cost(v[0])+" native gold. Actual stock and bank card rechecked.",
+                    v->sendMarket(originalIndex,token,action,v[0],0)));
+        }else if(action==PhoneMarket.Action.OPEN_AUCTION||action==PhoneMarket.Action.OPEN_FIXED_PRICE){
+            boolean fixed=action==PhoneMarket.Action.OPEN_FIXED_PRICE;
+            minecraft.setScreen(new PhoneTransactionScreen(this,(fixed?"Fixed price · ":"Auction · ")+row.title()+" ×"+row.quantity(),List.of(
+                    new PhoneTransactionScreen.Field(fixed?"Total asking price (gold)":"Reserve price (gold)",1,PhoneMarket.MAX_PRICE,100),
                     new PhoneTransactionScreen.Field("Society days (1–7)",1,7,2)),
-                    v->"List the entire held stack at "+v[0]+" gold for "+v[1]+" days. Original item moves to native escrow.",
-                    v->sendMarket(action,v[0],(int)v[1])));
-        }else sendMarket(action,0,0);
+                    v->"List the entire held stack "+(fixed?"at a fixed total of ":"with reserve ")+v[0]+" gold for "+v[1]+" days. Original item moves to native escrow.",
+                    v->sendMarket(originalIndex,token,action,v[0],(int)v[1])));
+        }else if(action==PhoneMarket.Action.BUY_FIXED_PRICE||action==PhoneMarket.Action.CANCEL_FIXED_PRICE){
+            boolean buy=action==PhoneMarket.Action.BUY_FIXED_PRICE;
+            minecraft.setScreen(new PhoneTransactionScreen(this,buy?"Confirm fixed-price purchase":"Cancel fixed-price listing",List.of(),
+                    v->row.title()+" ×"+row.quantity()+" · "+(buy?"Pay "+row.reserve()+" gold for the entire original stack. Claim it from Market.":"Return the original stack to your claimable warehouse; no fee."),
+                    v->sendMarket(originalIndex,token,action,0,0)));
+        }else sendMarket(originalIndex,token,action,0,0);
     }
-    private void sendMarket(PhoneMarket.Action action,long amount,int days){
-        if(busy()||market.token()==null||tab!=Tab.MARKET||count()==0)return;
+    private void sendMarket(int originalIndex,UUID token,PhoneMarket.Action action,long amount,int days){
+        if(busy()||token==null||!token.equals(market.token())||tab!=Tab.MARKET||count()==0
+                ||marketMatches.get(page)!=originalIndex)return;
         marketPending=true;update();
-        PacketDistributor.sendToServer(new PhoneNetwork.MarketRequest(market.token(),page,action,amount,days));
+        PacketDistributor.sendToServer(new PhoneNetwork.MarketRequest(token,originalIndex,action,amount,days));
+    }
+    void marketFilter(PhoneMarket.Category category,String query){
+        if(busy()||tab!=Tab.MARKET)return;
+        marketCategory=category;marketQuery=query;page=scroll=0;update();
     }
     void receiveMarket(PhoneNetwork.MarketReply reply) {
         if (!marketPending || market.token() == null || !market.token().equals(reply.token())) return;
@@ -248,7 +274,7 @@ public final class PhoneScreen extends Screen {
             case RANKINGS -> view.publicView().ranks().size();
             case ALERTS -> view.publicView().crises().size();
             case BANK -> bank.available() ? 1 : 0;
-            case MARKET -> market.rows().size();
+            case MARKET -> marketMatches.size();
             case MAP -> view.map().sites().size();
             case ESTATE -> estate.rows().size();
             case IDENTITY -> credentials.rows().size();
@@ -263,6 +289,7 @@ public final class PhoneScreen extends Screen {
     }
     private void update() {
         if(up==null)return;
+        marketMatches=PhoneMarket.matchingRows(market,marketCategory,marketQuery);
         page = Math.max(0, Math.min(page, count() - 1));
         previous.active = page > 0; next.active = page + 1 < count();
         collect.visible = tab == Tab.BANK; collect.active = collect.visible && !collecting && !marketPending && !estatePending && !credentialPending && !safetyPending && !travelPending && bank.token() != null;
@@ -272,10 +299,13 @@ public final class PhoneScreen extends Screen {
         mapOpen.visible = tab == Tab.MAP;
         mapOpen.active = mapOpen.visible && count() > 0 && !collecting && !marketPending && !estatePending && !credentialPending && !safetyPending && !travelPending;
         marketAction.visible = tab == Tab.MARKET;
-        var offered = marketAction.visible && count() > 0 ? market.rows().get(page).action() : PhoneMarket.Action.NONE;
+        marketBrowse.visible=marketAction.visible;
+        marketBrowse.active=marketBrowse.visible&&!busy()&&market.available();
+        var offered = marketAction.visible && count() > 0 ? market.rows().get(marketMatches.get(page)).action() : PhoneMarket.Action.NONE;
         marketAction.setMessage(Component.literal(switch (offered) {
             case BID_MINIMUM,BID_CUSTOM -> "Place bid"; case OPEN_AUCTION -> "Create auction";
-            case CANCEL -> "Cancel auction"; case CLAIM -> "Claim item"; case NONE -> "No action";
+            case OPEN_FIXED_PRICE -> "List fixed price";case BUY_FIXED_PRICE -> "Review purchase";case CANCEL_FIXED_PRICE -> "Cancel listing";
+            case CANCEL -> "Cancel auction"; case CLAIM -> "Claim item"; case BUY_SHOP -> "Review purchase"; case NONE -> "No action";
         }));
         marketAction.active = marketAction.visible && !marketPending && !collecting && !estatePending && !credentialPending && !safetyPending && !travelPending && market.token() != null && offered != PhoneMarket.Action.NONE;
         buyProperty.visible=rentProperty.visible=tab==Tab.ESTATE;
@@ -290,7 +320,7 @@ public final class PhoneScreen extends Screen {
         safetyAction.visible=tab==Tab.SAFETY;
         var safetyOffer=safetyAction.visible&&count()>0?safety.rows().get(page).action():PhoneSafety.Action.NONE;
         safetyAction.setMessage(Component.literal(switch(safetyOffer){
-            case REPORT_FIRE->"Report fire";case LOCK->"Lock vehicle";case UNLOCK->"Unlock vehicle";case RECOVER->"Review recovery";case OPEN_TERMINAL->"Open terminal";case REQUEST_MEDIC->"Request medic";case CANCEL_MEDIC,CANCEL_HUNTER->"Cancel SOS";case REQUEST_HUNTER->"Hunter SOS";case REQUEST_AMBULANCE->"Review ambulance";case DISPATCH_AMBULANCE->"Dispatch ambulance";case TREAT_ON_SCENE->"Review treatment";case ASSIST_BOARDING->"Use stretcher";case NONE->"No action";
+            case REPORT_FIRE->"Report fire";case LOCK->"Lock vehicle";case UNLOCK->"Unlock vehicle";case RECOVER->"Review recovery";case OPEN_TERMINAL->"Open terminal";case REQUEST_MEDIC->"Request medic";case CANCEL_MEDIC,CANCEL_HUNTER->"Cancel SOS";case REQUEST_HUNTER->"Hunter SOS";case REQUEST_AMBULANCE->"Review ambulance";case DISPATCH_AMBULANCE->"Dispatch ambulance";case TREAT_ON_SCENE->"Review treatment";case ASSIST_BOARDING->"Use stretcher";case GRANT_PROPERTY_GUEST->"Grant access";case REVOKE_PROPERTY_GUEST->"Revoke access";case NONE->"No action";
         }));
         safetyAction.active=safetyAction.visible&&safetyOffer!=PhoneSafety.Action.NONE&&safety.token()!=null
                 &&!safetyPending&&!travelPending&&!credentialPending&&!estatePending&&!marketPending&&!collecting;
@@ -312,7 +342,7 @@ public final class PhoneScreen extends Screen {
         var content = new ArrayList<Line>();
         add(content, switch (tab) {
             case NEWS -> "PUBLIC NEWS"; case INBOX -> "MESSAGE INBOX"; case CONTACTS -> "KNOWN CONTACTS";
-            case RANKINGS -> "PUBLIC ACHIEVEMENTS"; case ALERTS -> "REPORTED GATE CRISES"; case BANK -> "NATIVE WALLET"; case MARKET -> "HUNTER AUCTIONS"; case MAP -> "REGIONAL DIRECTORY"; case ESTATE -> "PROPERTY LISTINGS"; case IDENTITY -> "IDENTITY & ACCESS"; case SAFETY -> "EMERGENCY & VEHICLE SECURITY"; case TRAVEL -> "NATIVE TRAVEL";
+            case RANKINGS -> "PUBLIC ACHIEVEMENTS"; case ALERTS -> "REPORTED GATE CRISES"; case BANK -> "NATIVE WALLET"; case MARKET -> "MARKET & LOCAL SHOPS"; case MAP -> "REGIONAL DIRECTORY"; case ESTATE -> "PROPERTY LISTINGS"; case IDENTITY -> "IDENTITY & ACCESS"; case SAFETY -> "EMERGENCY & VEHICLE SECURITY"; case TRAVEL -> "NATIVE TRAVEL";
         }, 0xff77d9e9);
         boolean available = switch (tab) {
             case NEWS -> view.feed().available();
@@ -335,7 +365,7 @@ public final class PhoneScreen extends Screen {
             case RANKINGS -> "No recorded public achievements yet.";
             case ALERTS -> "No known crisis reports. This does not mean the world is safe.";
             case BANK -> "No available wallet records.";
-            case MARKET -> market.message() + " No displayable listings.";
+            case MARKET -> market.message() + " No matching listings in this preview. Change search/filter to browse again.";
             case MAP -> "No saved regional sites.";
             case ESTATE -> estate.message()+" No ready available or owned properties.";
             case IDENTITY -> credentials.message();
@@ -385,21 +415,33 @@ public final class PhoneScreen extends Screen {
                     add(content, "Showing " + bank.payments().size() + " of " + bank.count() + " payable records.", 0xffafbed0);
             }
             case MARKET -> {
-                var r = market.rows().get(page);
+                var r = market.rows().get(marketMatches.get(page));
+                add(content,marketCategory.label()+" · "+(page+1)+" / "+count()+" matches",0xffa8bdd5);
+                if(!marketQuery.isBlank())add(content,"Search: "+marketQuery,0xffa8bdd5);
                 add(content, r.title() + " ×" + r.quantity(), 0xffe5f1ff);
                 add(content, r.item(), 0xffa8bdd5);
                 add(content, r.status() + (r.owned() ? " · Your item" : r.leading() ? " · Leading bidder" : ""), 0xff77d9e9);
                 if (r.maxDamage() > 0) add(content, "Durability " + (r.maxDamage() - r.damage()) + "/" + r.maxDamage(), 0xffa8bdd5);
-                if(r.action()==PhoneMarket.Action.OPEN_AUCTION){
-                    add(content,"Main-hand item. Set reserve price and 1–7 society day duration.",0xffffca85);
+                if(r.action()==PhoneMarket.Action.BUY_SHOP){
+                    add(content,r.shop().address(),0xffa8bdd5);
+                    add(content,r.shop().unitPrice()+" gold each · "+r.quantity()+" in stock",0xffffca85);
+                    add(content,"Purchase up to "+r.shop().maximum()+" with your native bank card. Collect here.",0xffd2deed);
+                }else if(r.action()==PhoneMarket.Action.OPEN_AUCTION||r.action()==PhoneMarket.Action.OPEN_FIXED_PRICE){
+                    add(content,r.action()==PhoneMarket.Action.OPEN_FIXED_PRICE
+                            ?"Main-hand item. Set total asking price and 1–7 society day duration."
+                            :"Main-hand item. Set reserve price and 1–7 society day duration.",0xffffca85);
+                }else if(r.status().startsWith("FIXED_PRICE")){
+                    add(content,"Fixed total price "+r.reserve()+" gold · entire stack",0xffffca85);
+                    add(content,"Ends society day "+r.endsCycle()+" · original item in native escrow.",0xffa8bdd5);
+                }else if(r.action()==PhoneMarket.Action.CLAIM){
+                    add(content,"Claim your exact original item from the warehouse.",0xffd2deed);
                 }else{
                     add(content,"Reserve "+r.reserve()+" · funded bid "+r.bid()+" gold",0xffd2deed);
                     if(r.nextBid()>0)add(content,"Minimum bid "+r.nextBid()+" · debit "+r.debit()+" gold",0xffffca85);
                     add(content,"Ends society day "+r.endsCycle(),0xffa8bdd5);
                 }
                 add(content, marketPending ? "Requesting native settlement..." : market.message(), 0xffafbed0);
-                if (market.total() > market.rows().size())
-                    add(content, "Showing " + market.rows().size() + " of " + market.total() + " records.", 0xffafbed0);
+                add(content,"Filtered from "+market.rows().size()+" displayed of "+market.total()+" native records. Search covers only this preview.",0xffafbed0);
             }
             case MAP -> {
                 var site = view.map().sites().get(page);
@@ -473,7 +515,9 @@ public final class PhoneScreen extends Screen {
             // Both action buttons occupy this footer; pagination is in the content controls.
         } else if (tab == Tab.BANK) {
             // The two native banking actions occupy this footer.
-        } else if (tab == Tab.MARKET || tab == Tab.MAP || tab == Tab.IDENTITY || tab == Tab.SAFETY || tab == Tab.TRAVEL || tab == Tab.INBOX || tab == Tab.CONTACTS || tab == Tab.ALERTS) {
+        } else if (tab == Tab.MARKET) {
+            // Both market buttons occupy the footer; matching position is displayed in the content.
+        } else if (tab == Tab.MAP || tab == Tab.IDENTITY || tab == Tab.SAFETY || tab == Tab.TRAVEL || tab == Tab.INBOX || tab == Tab.CONTACTS || tab == Tab.ALERTS) {
             if (count() > 0) g.drawString(font, (page + 1) + " / " + count(), left + 8, bottom + 6, 0xffa8bdd5, false);
         } else {
             if (count() > 0) g.drawString(font, (page + 1) + " / " + count(), left + 8, bottom, 0xffa8bdd5, false);

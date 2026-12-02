@@ -37,6 +37,13 @@ def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoo
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
 def transportRuntime = providers.gradleProperty('transportRuntime').map { it.toBoolean() }.getOrElse(false)
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
+// Isolated optional-currency trial only. The active pack/dependency locks are unchanged.
+def currencyCandidate = providers.gradleProperty('currencyCandidate').map { it.toBoolean() }.getOrElse(false)
+def currencyFile = file('.runtime-libs/lightmanscurrency-1.21-2.3.0.6.jar')
+def currencyHash = providers.gradleProperty('currencyCandidateSha256').getOrElse('')
+if(currencyCandidate && (withoutSociety || !(currencyHash ==~ /[0-9a-f]{64}/))) {
+    throw new GradleException('An isolated currency trial requires Hunter Society and its verified candidate SHA-256.')
+}
 // Test holders are discovered from compiled mod output, not from Gradle's source
 // filters. Keep every optional-runtime combination in its own output directory
 // so a full-runtime compilation cannot leak stale holders into a later absence
@@ -44,7 +51,7 @@ def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoole
 def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
         (cityRuntime ? '-cities' : '-no-cities') +
         (transportRuntime ? '-transport' : '-no-transport') +
-        (withoutSociety ? '-no-society' : '-society')
+        (withoutSociety ? '-no-society' : '-society') + (currencyCandidate ? '-currency-candidate' : '')
 def modernClientHeapMiB = providers.gradleProperty('modernClientHeapMiB').map { it.toInteger() }.getOrElse(4096)
 if (modernClientHeapMiB < 3072 || modernClientHeapMiB > 8192) {
     throw new GradleException('modernClientHeapMiB must be between 3072 and 8192.')
@@ -140,7 +147,7 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
             systemProperty 'huntersgates.gameTestFilter', providers.gradleProperty('gameTestFilter').getOrElse('')
             systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')
-            gameDirectory = layout.buildDirectory.dir(withoutSociety ? 'gametest-without-society' : 'gametest-world').get().asFile
+            gameDirectory = layout.buildDirectory.dir(currencyCandidate ? 'gametest-currency-candidate' : withoutSociety ? 'gametest-without-society' : 'gametest-world').get().asFile
         }
         clientSmoke {
             client()
@@ -241,6 +248,7 @@ dependencies {
     compileOnly files(".runtime-libs/${lockedPack.mods.find { it.projectID == 388172 }.filename}")
     transportMods.each { mod -> compileOnly files(".runtime-libs/${mod.filename}") }
     runtimeMods.each { mod -> localRuntime files(".runtime-libs/${mod.filename}") }
+    if(currencyCandidate) localRuntime files(currencyFile)
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'com.google.code.gson:gson:2.10.1'
@@ -251,6 +259,11 @@ def verifyPinnedDependencies = tasks.register('verifyPinnedDependencies') {
     group = 'verification'
     description = 'Checks external runtime mod bytes against the committed pack lock.'
     doLast {
+        if(currencyCandidate){
+            if(!currencyFile.isFile()||MessageDigest.getInstance('SHA-256').digest(currencyFile.bytes).encodeHex().toString()!=currencyHash
+                    ||MessageDigest.getInstance('SHA-1').digest(currencyFile.bytes).encodeHex().toString()!='bb16d428902b6d83c5203e9cf50984ef4b9f769a')
+                throw new GradleException('Isolated LC candidate integrity mismatch.')
+        }
         (runtimeMods + [hunterSociety, slrDungeons, lostCities] + transportMods).unique { it.projectID }.each { mod ->
             def artifact = file(".runtime-libs/${mod.filename}")
             if (!artifact.isFile()) {
@@ -274,7 +287,7 @@ def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
     group = 'verification'
     description = 'Prepares only the disposable GameTest directory and its pinned configuration.'
     doLast {
-        def directory = layout.buildDirectory.dir(withoutSociety ? 'gametest-without-society' : 'gametest-world').get().asFile
+        def directory = layout.buildDirectory.dir(currencyCandidate ? 'gametest-currency-candidate' : withoutSociety ? 'gametest-without-society' : 'gametest-world').get().asFile
         directory.mkdirs()
         // A prior successful report must never be mistaken for a crashed rerun.
         new File(directory, 'gametest-results.xml').delete()

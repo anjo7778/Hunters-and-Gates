@@ -747,106 +747,122 @@
     {
       "id": "huntersgates/phone/smartphone.json",
       "source": "Hunters & Gates original smartphone resources",
-      "source_path": "First-party smartphone foundation, PR #56; exact source tracked in this repository.",
+      "source_path": "Original Phase 7 device cuboid geometry and first-party device palette",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
       "license_verified": true,
       "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
       "path": "addon/src/main/resources/assets/huntersgates/models/item/smartphone.json",
-      "sha256": "e53f844abbe186683395a77923673ee33b119b292adcb9fafe7cc25158e9fb74",
-      "modifications": [],
-      "purpose": "Original cuboid item geometry referencing only vanilla Minecraft block textures by resource ID."
+      "sha256": "32bc15abc9d3f2c67517a7a3a016de18e244e06f6bd5bd3aff3debc7b89ef5ea",
+      "modifications": [
+        "Replaces provisional vanilla-reference item presentation with original detailed cuboid art."
+      ],
+      "purpose": "Distinct original 3D device model, with inventory, dropped, fixed and both-hand transforms."
     },
     {
       "id": "huntersgates/phone/hunter_license.json",
       "source": "Hunters & Gates original smartphone resources",
-      "source_path": "Phase 7.9 first-party credential item definition",
+      "source_path": "Original Phase 7 device cuboid geometry and first-party device palette",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
       "license_verified": true,
       "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
       "path": "addon/src/main/resources/assets/huntersgates/models/item/hunter_license.json",
-      "sha256": "553e8695a1881deb6d51a235bd96c2b09c86b2e2d1dd7b1d746f5fa36f110756",
-      "modifications": [],
-      "purpose": "Development item model referencing a vanilla texture identifier only."
+      "sha256": "68d278742901525b5ce19839cefb1d5e255c07ca101d057b4f357c653900b4ee",
+      "modifications": [
+        "Replaces provisional vanilla-reference item presentation with original detailed cuboid art."
+      ],
+      "purpose": "Distinct original 3D device model, with inventory, dropped, fixed and both-hand transforms."
     },
     {
       "id": "huntersgates/phone/passport.json",
       "source": "Hunters & Gates original smartphone resources",
-      "source_path": "Phase 7.9 first-party credential item definition",
+      "source_path": "Original Phase 7 device cuboid geometry and first-party device palette",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
       "license_verified": true,
       "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
       "path": "addon/src/main/resources/assets/huntersgates/models/item/passport.json",
-      "sha256": "3224b129bdc2232108c5495694caac7b4cffc9969925d53e047df45851eeb685",
-      "modifications": [],
-      "purpose": "Development item model referencing a vanilla texture identifier only."
+      "sha256": "f64b5438a3c7d57f524f3874af32b684df6fc4ce2a7163c730578a05e27bdcd3",
+      "modifications": [
+        "Replaces provisional vanilla-reference item presentation with original detailed cuboid art."
+      ],
+      "purpose": "Distinct original 3D device model, with inventory, dropped, fixed and both-hand transforms."
     },
     {
       "id": "huntersgates/phone/bank_card.json",
       "source": "Hunters & Gates original smartphone resources",
-      "source_path": "Phase 7.9 first-party credential item definition",
+      "source_path": "Original Phase 7 device cuboid geometry and first-party device palette",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
       "license_verified": true,
       "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
       "path": "addon/src/main/resources/assets/huntersgates/models/item/bank_card.json",
-      "sha256": "45b0419e238596fa8d034fd4df0a79134d85d9475120995bbff6dcdae4a6940e",
-      "modifications": [],
-      "purpose": "Development item model referencing a vanilla texture identifier only."
+      "sha256": "4f481171a87ebd07b02612da4d4fc2999823dae9388bea66f612bb489963626f",
+      "modifications": [
+        "Replaces provisional vanilla-reference item presentation with original detailed cuboid art."
+      ],
+      "purpose": "Distinct original 3D device model, with inventory, dropped, fixed and both-hand transforms."
     },
     {
       "id": "huntersgates/phone/vehicle_key.json",
       "source": "Hunters & Gates original smartphone resources",
-      "source_path": "Phase 7.9 first-party credential item definition",
+      "source_path": "Original Phase 7 device cuboid geometry and first-party device palette",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
       "license_verified": true,
       "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
       "path": "addon/src/main/resources/assets/huntersgates/models/item/vehicle_key.json",
-      "sha256": "33fa1ab03b9625cc025ee14e797c3d76a9a2cfc15ee382a4bee5d0e7df2ce467",
-      "modifications": [],
-      "purpose": "Development item model referencing a vanilla texture identifier only."
+      "sha256": "b3513bb5ccf375504daf912385d99f2653730e7e0f461ca69e5c39a60d982016",
+      "modifications": [
+        "Replaces provisional vanilla-reference item presentation with original detailed cuboid art."
+      ],
+      "purpose": "Distinct original 3D device model, with inventory, dropped, fixed and both-hand transforms."
     },
     {
       "id": "huntersgates/phone/smartwatch.json",
       "source": "Hunters & Gates original smartphone resources",
-      "source_path": "Phase 7.10 first-party device item definition",
+      "source_path": "Original Phase 7 device cuboid geometry and first-party device palette",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
       "license_verified": true,
       "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
       "path": "addon/src/main/resources/assets/huntersgates/models/item/smartwatch.json",
-      "sha256": "27e5d69c38522cf5cba2fa0c23ff251e21525333a376928d1994f23d7ed9a3a7",
-      "modifications": [],
-      "purpose": "Development device item model referencing a vanilla item texture identifier only."
+      "sha256": "8f8d8dcd5aea45b1366de0defcc5b9e6288c6f3040bc6f53102bae0865c51622",
+      "modifications": [
+        "Replaces provisional vanilla-reference item presentation with original detailed cuboid art."
+      ],
+      "purpose": "Distinct original 3D device model, with inventory, dropped, fixed and both-hand transforms."
     },
     {
       "id": "huntersgates/phone/hunter_scanner.json",
       "source": "Hunters & Gates original smartphone resources",
-      "source_path": "Phase 7.10 first-party device item definition",
+      "source_path": "Original Phase 7 device cuboid geometry and first-party device palette",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
       "license_verified": true,
       "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
       "path": "addon/src/main/resources/assets/huntersgates/models/item/hunter_scanner.json",
-      "sha256": "1606ed7283fd2d346d647afabb27f60e339a8386da4992e65dc722eb07957d4f",
-      "modifications": [],
-      "purpose": "Development device item model referencing a vanilla item texture identifier only."
+      "sha256": "a104a4f2f18307f32e2dd8bfaa289ce2233dee30da44cef3d47fe181ccc8530f",
+      "modifications": [
+        "Replaces provisional vanilla-reference item presentation with original detailed cuboid art."
+      ],
+      "purpose": "Distinct original 3D device model, with inventory, dropped, fixed and both-hand transforms."
     },
     {
       "id": "huntersgates/phone/gate_detector.json",
       "source": "Hunters & Gates original smartphone resources",
-      "source_path": "Phase 7.10 first-party device item definition",
+      "source_path": "Original Phase 7 device cuboid geometry and first-party device palette",
       "author": "Hunters & Gates project",
       "license": "PROJECT-ORIGINAL",
       "license_verified": true,
       "attribution": "First-party authored resource definition. No donor files copied; vanilla texture references remain external.",
       "path": "addon/src/main/resources/assets/huntersgates/models/item/gate_detector.json",
-      "sha256": "cd337fa785d3ef97059de3e608764290f0ebf7eec1ba43e9e0e1cbd2dfa6eeb4",
-      "modifications": [],
-      "purpose": "Development device item model referencing a vanilla item texture identifier only."
+      "sha256": "31d01c1edee75b645f479f3aa96f933a0b22db4e9bea720f461aac697fa0ec4b",
+      "modifications": [
+        "Replaces provisional vanilla-reference item presentation with original detailed cuboid art."
+      ],
+      "purpose": "Distinct original 3D device model, with inventory, dropped, fixed and both-hand transforms."
     },
     {
       "id": "huntersgates/modern/ambulance_siren.ogg",
@@ -860,6 +876,19 @@
       "sha256": "b4b9e3d3f0ef7285ae395289c79c9471b2a69e69465c79f2ebc91a4ea6a6a3c9",
       "modifications": [],
       "purpose": "Spatial emergency warning for actual player medical road journeys."
+    },
+    {
+      "id": "huntersgates/phone/device_palette.png",
+      "source": "Hunters & Gates original smartphone resources",
+      "source_path": "Original 32x32 solid-color 16-swatch RGB palette generated for the device models",
+      "author": "Hunters & Gates project",
+      "license": "PROJECT-ORIGINAL",
+      "license_verified": true,
+      "attribution": "Original first-party color palette; no donor textures or external binaries copied.",
+      "path": "addon/src/main/resources/assets/huntersgates/textures/item/device_palette.png",
+      "sha256": "e4b46e22c82fb4004152868205b9a5af91fd2bf29e4c8dd602ae15084ee717db",
+      "modifications": [],
+      "purpose": "Original opaque palette used by the eight detailed smartphone and accessory model definitions."
     }
   ]
 }

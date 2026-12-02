@@ -19,7 +19,7 @@ public final class PhoneCredentials {
         public Row {
             Objects.requireNonNull(kind);
             checked(title,MAX_LABEL);checked(detail,MAX_DETAIL);
-            if(kind==Kind.PROPERTY_KEYCARD&&issueable)throw new IllegalArgumentException("Native property cards are issued by the property service");
+            // The phone requests replacement cards from the native property service.
         }
     }
     public record View(boolean available,int total,List<Row> rows,UUID token,String message) {
@@ -51,6 +51,9 @@ public final class PhoneCredentials {
         return personal&&viewer.equals(owner)||viewer.equals(renter)&&until>day||guest;
     }
     static boolean holderMatches(UUID viewer,UUID holder){return viewer!=null&&viewer.equals(holder);}
+    static boolean passportMatches(UUID viewer,UUID holder,boolean active,boolean player,int nationality,String target){
+        return active&&player&&nationality>=0&&holderMatches(viewer,holder)&&("country/"+nationality).equals(target);
+    }
     private static void checked(String value,int max){
         if(value==null||value.isBlank()||value.length()>max)throw new IllegalArgumentException("Invalid credential text");
     }

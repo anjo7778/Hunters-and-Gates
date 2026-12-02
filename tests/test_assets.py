@@ -41,6 +41,30 @@ class AssetTests(unittest.TestCase):
         self.assertEqual(sound["sounds"], ["huntersgates:medical/ambulance_siren"])
         self.assertIn(sound["subtitle"], json.loads((base / "lang/en_us.json").read_text()))
 
+    def test_original_device_models_have_distinct_geometry_and_valid_palette_faces(self):
+        base = ROOT / "addon/src/main/resources/assets/huntersgates"
+        palette = (base / "textures/item/device_palette.png").read_bytes()
+        self.assertEqual(palette[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(int.from_bytes(palette[16:20], "big"), 32)
+        self.assertEqual(int.from_bytes(palette[20:24], "big"), 32)
+        names = ("smartphone", "smartwatch", "hunter_license", "passport", "bank_card",
+                 "vehicle_key", "hunter_scanner", "gate_detector")
+        geometries = set()
+        for name in names:
+            model = json.loads((base / "models/item" / (name + ".json")).read_text())
+            self.assertEqual(model["textures"]["palette"], "huntersgates:item/device_palette")
+            self.assertGreaterEqual(len(model["elements"]), 10)
+            self.assertIn("firstperson_lefthand", model["display"])
+            self.assertIn("thirdperson_lefthand", model["display"])
+            geometries.add(json.dumps(model["elements"], sort_keys=True))
+            for part in model["elements"]:
+                self.assertTrue(all(0 <= lo < hi <= 16 for lo, hi in zip(part["from"], part["to"])))
+                self.assertEqual(set(part["faces"]), {"north","south","east","west","up","down"})
+                for face in part["faces"].values():
+                    self.assertEqual(face["texture"], "#palette")
+                    self.assertTrue(all(0 <= v <= 16 for v in face["uv"]))
+        self.assertEqual(len(geometries), len(names))
+
     def test_weapon_meshes_are_reproducible(self):
         for i,name in enumerate(("sword_golden","claymore","sword_2")):
             source=ROOT/"asset-library/sources/quaternius"

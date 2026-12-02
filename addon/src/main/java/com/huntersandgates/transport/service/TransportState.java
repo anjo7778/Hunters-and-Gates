@@ -124,6 +124,14 @@ public final class TransportState {
     final LinkedHashSet<String> closedRoadEdges = new LinkedHashSet<>();
     private Set<String> effectiveClosures;
     Options options = Options.defaults();
+    boolean passportChecks;
+    public boolean passportChecks(){return passportChecks;}
+    public void configurePassportChecks(boolean enabled){
+        if(passportChecks!=enabled){passportChecks=enabled;changed();}
+    }
+    public static boolean borderAdmission(boolean international,boolean checks,int from,int to,boolean passport){
+        return from>=0&&to>=0&&(from==to||international&&(!checks||passport));
+    }
     long changes, workCycle = -1;
     int cursor;
 

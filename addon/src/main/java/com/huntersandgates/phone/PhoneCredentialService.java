@@ -116,7 +116,8 @@ public final class PhoneCredentialService {
                 p.renter(),p.rentalUntil(),day,guest))return null;
         return row(PhoneCredentials.Kind.PROPERTY_KEYCARD,p.id(),p.address(),
                 (own?"Owner":rented?"Rental access until society day "+p.rentalUntil():"Named guest")
-                        +" · Native deed/lease access; existing property keycards are issued by the property service.",false);
+                        +" · Native deed version "+p.version()+". "+(CityLifeService.carriesCurrentKeycard(viewer,p)?"Current keycard carried.":"Request current native keycard."),
+                !CityLifeService.carriesCurrentKeycard(viewer,p));
     }
     private static PhoneCredentials.Evidence vehicle(ServerPlayer viewer,TransportState.Vehicle v){
         var id=viewer.getUUID();long day=CityLifeService.cycle(viewer.server);
@@ -147,13 +148,18 @@ public final class PhoneCredentialService {
             message="Credential changed or quote expired. Reopen the phone.";
         else{
             var kind=current.row().kind();
+            if(kind==PhoneCredentials.Kind.PROPERTY_KEYCARD){
+                var city=readyCity(viewer,services);var p=city==null?null:city.property(current.target());
+                message=p==null?"Property no longer available.":CityLifeService.replaceKeycard(viewer,p.id(),p.version()).message();
+                return new PhoneNetwork.CredentialReply(request.token(),snapshot(viewer,false,message));
+            }
             var credential=PhoneItems.credential(kind);
             var inventory=viewer.getInventory();boolean already=false;
             for(int i=0;i<inventory.getContainerSize();i++){
                 var stack=inventory.getItem(i);
                 if(!stack.is(credential))continue;
                 var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
-                if(tag.hasUUID("holder")&&viewer.getUUID().equals(tag.getUUID("holder"))
+                if(tag.getInt("credential_schema")==1&&tag.hasUUID("holder")&&viewer.getUUID().equals(tag.getUUID("holder"))
                         &&current.target().equals(tag.getString("credential_target"))){already=true;break;}
             }
             if(already)message="You already carry this credential.";
@@ -165,6 +171,22 @@ public final class PhoneCredentialService {
             }
         }
         return new PhoneNetwork.CredentialReply(request.token(),snapshot(viewer,false,message));
+    }
+    /** Current physical passport must belong to this active native citizen and current nationality. */
+    public static boolean carriesPassport(ServerPlayer viewer){
+        CountryServer.requireThread(viewer.server);
+        var saved=CountryServer.data(viewer.server);
+        if(!saved.healthy())return false;
+        var c=saved.state().citizen(viewer.getUUID());
+        if(c==null||c.nationality()>=saved.state().countries().size())return false;
+        for(int i=0;i<viewer.getInventory().getContainerSize();i++){
+            var stack=viewer.getInventory().getItem(i);
+            if(!stack.is(PhoneItems.PASSPORT.get()))continue;
+            var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
+            if(tag.getInt("credential_schema")==1&&tag.hasUUID("holder")
+                    &&PhoneCredentials.passportMatches(viewer.getUUID(),tag.getUUID("holder"),c.active(),c.player(),c.nationality(),tag.getString("credential_target")))return true;
+        }
+        return false;
     }
     /** A card is only a linked identity check; actual native wallet and merchant rules still authorize each debit. */
     static boolean carriesBankCard(ServerPlayer viewer){

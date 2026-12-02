@@ -4,6 +4,7 @@ import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureSavedData;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.citylife.CityLifeCodec;
 import com.huntersandgates.citylife.CityFreightService;
 import com.huntersandgates.citylife.CityLifeService;
@@ -102,9 +103,25 @@ public final class NativeSocietyCityLifeGameTests {
                     "A stale competing listing cannot charge a second buyer or duplicate ownership");
             BlockPos privateRoom=fixture.home.entrance().relative(Direction.SOUTH,2).atY(fixture.home.privateFloorY());
             helper.assertTrue(CityLifeService.mayUse(buyer.player,privateRoom,true)&&!CityLifeService.mayUse(stranger.player,privateRoom,false),"Actual world-volume access checks use registered owner identity");
-            helper.assertTrue(CityLifeService.access(buyer.player,id,stranger.player.getUUID(),true).ok()&&CityLifeService.mayUse(stranger.player,privateRoom,false)
-                    &&!CityLifeService.mayUse(stranger.player,privateRoom,true),"A guest may use the property without acquiring building alteration rights");
-            helper.assertTrue(CityLifeService.access(buyer.player,id,stranger.player.getUUID(),false).ok()&&!CityLifeService.mayUse(stranger.player,privateRoom,false),"Revoking access immediately invalidates copied or retained cards");
+            fixture.registerPlayer(buyer.player);fixture.registerPlayer(stranger.player);
+            long beforeGrant=property.version();
+            helper.assertTrue(CityLifeService.accessQuoted(buyer.player,id,beforeGrant,stranger.player.getUUID(),true).ok()
+                    &&CityLifeService.mayUse(stranger.player,privateRoom,false)&&!CityLifeService.mayUse(stranger.player,privateRoom,true),
+                    "An exact owner guest quote grants native entry, never building alteration");
+            helper.assertTrue(!CityLifeService.accessQuoted(buyer.player,id,beforeGrant,stranger.player.getUUID(),false).ok(),
+                    "Stale guest direction cannot revoke a later deed version");
+            helper.assertTrue(CityLifeService.replaceKeycard(stranger.player,id,property.version()).ok()
+                    &&CityLifeService.carriesCurrentKeycard(stranger.player,property)
+                    &&!CityLifeService.replaceKeycard(stranger.player,id,property.version()).ok(),"Named guest receives one current native keycard");
+            helper.assertTrue(CityLifeService.accessQuoted(buyer.player,id,property.version(),stranger.player.getUUID(),false).ok()
+                    &&!CityLifeService.mayUse(stranger.player,privateRoom,false)&&!CityLifeService.carriesCurrentKeycard(stranger.player,property)
+                    &&!CityLifeService.replaceKeycard(stranger.player,id,property.version()).ok(),"Revoked guest cannot reuse or replace a retained card");
+            var transport=SocietyServices.state(fixture.level.getServer()).transport();
+            transport.configurePassportChecks(true);
+            var nbt=com.huntersandgates.transport.service.TransportCodec.encode(transport);
+            helper.assertTrue(com.huntersandgates.transport.service.TransportCodec.decode(nbt).passportChecks(),"Opt-in passport policy survives native NBT");
+            nbt.getCompound("options").remove("passports");
+            helper.assertTrue(!com.huntersandgates.transport.service.TransportCodec.decode(nbt).passportChecks(),"Legacy transport saves retain their original permissive policy");
             String hotel=fixture.hotel.id();long original=PlayerGuildFunds.balance(buyer.player);
             helper.assertTrue(CityLifeService.rent(buyer.player,hotel,2,fixture.state.property(hotel).version()).ok()
                     &&PlayerGuildFunds.balance(buyer.player)==original-60,"An actual hotel stay pays the native wallet for its bounded society-cycle duration");
@@ -353,6 +370,77 @@ public final class NativeSocietyCityLifeGameTests {
                     TransportState.ActorKind.PLAYER,fixture.shop.id(),fixture.hospital.id(),TransportState.Purpose.EMERGENCY,1000);
             helper.assertTrue(!generic.ok()&&PlayerGuildFunds.balance(patient.player)==1000&&patient.player.getHealth()==5,
                     "A generic player emergency request cannot bypass the medical admission or heal a patient");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
+    public static void phoneFixedPriceCheckoutSharesNativeStockAndRejectsStaleQuotes(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper);var other=TestHunters.unawakened(helper)){
+            fixture.registerPlayer(customer.player);fixture.registerPlayer(other.player);
+            customer.state().golds=1000;other.state().golds=1000;
+            customer.player.setPos(Vec3.atCenterOf(fixture.shop.terminal()));other.player.setPos(customer.player.position());
+            var field=ModernWorldServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            @SuppressWarnings("unchecked") var active=(Map<ServerLevel,Boolean>)field.get(null);
+            Boolean previous=active.put(fixture.level,true);
+            try{
+                helper.assertTrue(com.huntersandgates.phone.PhoneShopService.offers(customer.player).isEmpty(),"No bank card, no phone checkout");
+                var card=new ItemStack(com.huntersandgates.phone.PhoneItems.BANK_CARD.get());var tag=new CompoundTag();
+                tag.putInt("credential_schema",1);tag.putUUID("holder",customer.player.getUUID());tag.putString("credential_target","wallet");
+                card.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(tag));
+                customer.player.getInventory().setItem(8,card);
+                // Bind a disposable test device without opening unrelated apps.
+                var phone=new ItemStack(com.huntersandgates.phone.PhoneItems.SMARTPHONE.get());
+                var phoneTag=new CompoundTag();phoneTag.putUUID("hg_phone_owner",customer.player.getUUID());
+                phone.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(phoneTag));
+                customer.player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,phone);
+                helper.assertTrue(com.huntersandgates.phone.SmartphoneItem.ownedBy(customer.player.getMainHandItem(),customer.player),
+                        "The checkout fixture holds its owner-bound device");
+                var offer=com.huntersandgates.phone.PhoneShopService.offers(customer.player).stream()
+                        .filter(q->q.stock().id().equals("bread")).findFirst().orElseThrow();
+                var services=SocietyServices.state(fixture.level.getServer());
+                var market=com.huntersandgates.phone.PhoneMarketService.open(customer.player,services);
+                int marketIndex=-1;
+                for(int i=0;i<market.rows().size();i++){
+                    var row=market.rows().get(i);
+                    if(row.action()==com.huntersandgates.phone.PhoneMarket.Action.BUY_SHOP
+                            &&row.shop().unitPrice()==4&&row.item().equals("minecraft:bread")){marketIndex=i;break;}
+                }
+                var banking=com.huntersandgates.phone.PhoneFinanceService.open(customer.player);
+                int bankingIndex=-1;
+                for(int i=0;i<banking.rows().size();i++){
+                    var row=banking.rows().get(i);
+                    if(row.action()==com.huntersandgates.phone.PhoneFinance.Action.BUY_GOODS
+                            &&row.title().equals("Buy Bread")&&row.unitPrice()==4){bankingIndex=i;break;}
+                }
+                helper.assertTrue(marketIndex>=0&&bankingIndex>=0&&market.token()!=null&&banking.token()!=null,
+                        "Both phone apps expose the same actual local native stock");
+                var request=new com.huntersandgates.phone.PhoneNetwork.MarketRequest(market.token(),marketIndex,
+                        com.huntersandgates.phone.PhoneMarket.Action.BUY_SHOP,3,0);
+                var staleBank=new com.huntersandgates.phone.PhoneNetwork.FinanceRequest(banking.token(),bankingIndex,
+                        com.huntersandgates.phone.PhoneFinance.Action.BUY_GOODS,1);
+                int before=fixture.state.business(fixture.shop.id()).stock().get(CityLifeState.Good.BREAD);
+                long cash=fixture.state.business(fixture.shop.id()).cash();
+                helper.assertTrue(!com.huntersandgates.phone.PhoneShopService.purchase(other.player,offer,3).ok()
+                        &&!com.huntersandgates.phone.PhoneShopService.purchase(customer.player,offer,17).ok(),"Reject foreign and oversized checkout");
+                helper.assertTrue(!com.huntersandgates.phone.PhoneMarketService.act(other.player,request).market().available(),
+                        "A foreign actor cannot consume the owner's phone checkout lease");
+                var reply=com.huntersandgates.phone.PhoneMarketService.act(customer.player,request);
+                helper.assertTrue(reply.market().message().startsWith("Purchased")
+                        &&PlayerGuildFunds.balance(customer.player)==988&&customer.player.getInventory().countItem(Items.BREAD)==3
+                        &&fixture.state.business(fixture.shop.id()).stock().get(CityLifeState.Good.BREAD)==before-3
+                        &&fixture.state.business(fixture.shop.id()).cash()==cash+12,"Exact native stock, wallet, items and shop proceeds settle once through Market");
+                helper.assertTrue(!com.huntersandgates.phone.PhoneMarketService.act(customer.player,request).market().available()
+                        &&!com.huntersandgates.phone.PhoneFinanceService.act(customer.player,staleBank).finance().available()
+                        &&PlayerGuildFunds.balance(customer.player)==988,
+                        "The consumed market token and the older banking token cannot settle a second purchase");
+                helper.assertTrue(!com.huntersandgates.phone.PhoneShopService.purchase(customer.player,offer,3).ok()
+                        &&PlayerGuildFunds.balance(customer.player)==988,"A changed stock quote cannot replay");
+                var fresh=com.huntersandgates.phone.PhoneShopService.offers(customer.player).stream()
+                        .filter(q->q.stock().id().equals("bread")).findFirst().orElseThrow();
+                customer.player.getInventory().setItem(8,ItemStack.EMPTY);
+                helper.assertTrue(!com.huntersandgates.phone.PhoneShopService.purchase(customer.player,fresh,1).ok()
+                        &&PlayerGuildFunds.balance(customer.player)==988,"Removing the actual card invalidates the quote");
+            }finally{if(previous==null)active.remove(fixture.level);else active.put(fixture.level,previous);}
         }helper.succeed();
     }
 

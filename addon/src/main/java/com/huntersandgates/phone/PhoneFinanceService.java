@@ -1,10 +1,5 @@
 package com.huntersandgates.phone;
 
-import com.huntersandgates.city.infrastructure.InfrastructurePlan;
-import com.huntersandgates.city.infrastructure.InfrastructureServer;
-import com.huntersandgates.city.infrastructure.ModernWorldServer;
-import com.huntersandgates.citylife.CityLifeService;
-import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesState;
@@ -20,12 +15,12 @@ import java.util.OptionalLong;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 
 /** Saved principal, funded recipient escrow and actual native shop settlement. */
 public final class PhoneFinanceService {
-    private record Offer(String target,String item,PhoneFinance.Row row){}
+    private record Offer(String target,String item,PhoneFinance.Row row,PhoneShopService.Quote shop){
+        Offer(String target,String item,PhoneFinance.Row row){this(target,item,row,null);}
+    }
     private record Lease(UUID actor,UUID token,long tick,long wallet,OptionalLong savings,List<Offer> offers){}
     private static final Map<ServerPlayer,Lease> LEASES=new WeakHashMap<>();
     private PhoneFinanceService(){}
@@ -46,7 +41,7 @@ public final class PhoneFinanceService {
             token=UUID.randomUUID();LEASES.put(player,new Lease(player.getUUID(),token,player.server.overworld().getGameTime(),wallet,saved,offers));
         }
         return new PhoneFinance.View(true,saved.isPresent(),wallet,saved.orElse(0),offers.stream().map(Offer::row).toList(),token,
-                PhoneInbox.clean(message,PhoneFinance.MAX_DETAIL));
+                PhoneInbox.clean(message,PhoneFinance.MAX_DETAIL),PhoneCurrencyService.snapshot(player));
     }
     private static Offer row(String target,String item,PhoneFinance.Action action,String title,String detail,long unit,long maximum){
         return new Offer(target,item,new PhoneFinance.Row(action,PhoneInbox.clean(title,PhoneFinance.MAX_TITLE),
@@ -74,24 +69,12 @@ public final class PhoneFinanceService {
                     .sorted(Comparator.comparing(CivicState.Registration::id))
                     .map(r->offlineRecipient(player,r.id(),wallet)).filter(Objects::nonNull)
                     .limit(remaining).forEach(result::add);
-            if(PhoneCredentialService.carriesBankCard(player)&&player.level().dimension().equals(Level.OVERWORLD)
-                    &&ModernWorldServer.enabled(player.server.overworld())){
-                var plan=InfrastructureServer.planFor(player.server.overworld()).orElse(null);
-                if(plan!=null&&plan.fingerprint().equals(services.cityLife().infrastructureFingerprint())){
-                    var nearby=services.cityLife().businesses().stream().map(b->plan.facility(b.facility()).orElse(null))
-                            .filter(f->f!=null&&nearPublicShop(player,services,f))
-                            .sorted(Comparator.comparingDouble((InfrastructurePlan.Facility f)->player.distanceToSqr(Vec3.atCenterOf(f.terminal())))
-                                    .thenComparing(InfrastructurePlan.Facility::id)).limit(3).toList();
-                    for(var facility:nearby){
-                        for(var offer:CityLifeService.shopOffers(player.server,facility.id()).stream().sorted(Comparator.comparing(CityLifeService.ShopOffer::id)).toList()){
-                            if(offer.price()<1||offer.available()<1)continue;
-                            long max=Math.min(Math.min(16,offer.available()),wallet/offer.price());
-                            if(max>0)result.add(row(facility.id(),offer.id(),PhoneFinance.Action.BUY_GOODS,
-                                    "Buy "+offer.label(),facility.address()+" · "+offer.price()+" gold each · stock "+offer.available()+" · "+offer.item(),
-                                    offer.price(),max));
-                        }
-                    }
-                }
+            for(var quote:PhoneShopService.offers(player)){
+                var s=quote.stock();
+                var r=row(quote.facility(),s.id(),PhoneFinance.Action.BUY_GOODS,"Buy "+s.label(),
+                        quote.address()+" · "+s.price()+" gold each · stock "+s.available()+" · "+s.item(),
+                        s.price(),quote.maximum());
+                result.add(new Offer(r.target(),r.item(),r.row(),quote));
             }
         }
         return List.copyOf(result.subList(0,Math.min(result.size(),PhoneFinance.MAX_ROWS)));
@@ -119,12 +102,6 @@ public final class PhoneFinanceService {
         return row(id.toString(),"",PhoneFinance.Action.TRANSFER,"Send to "+r.name(),
                 "Offline registered player · "+country+" · funded recipient escrow; collect after login.",
                 1,Math.min(wallet,PhoneFinance.MAX_TRANSFER));
-    }
-    private static boolean nearPublicShop(ServerPlayer player,SocietyServicesState services,InfrastructurePlan.Facility f){
-        var p=services.cityLife().property(f.id());
-        return p!=null&&p.owner().kind()==CityLifeState.OwnerKind.PUBLIC&&p.mayEnter(player.getUUID(),CityLifeService.cycle(player.server))
-                &&InfrastructureServer.isReady(player.serverLevel(),f.id())
-                &&(f.usableBounds().contains(player.position())||player.distanceToSqr(Vec3.atCenterOf(f.terminal()))<=16*16);
     }
     public static PhoneNetwork.FinanceReply act(ServerPlayer player,PhoneNetwork.FinanceRequest request){
         CountryServer.requireThread(player.server);
@@ -156,10 +133,10 @@ public final class PhoneFinanceService {
                     yield (online==null?CommerceService.queueOfflinePlayerTransfer(player,target,data,services.commerce(),amount)
                             :CommerceService.queuePlayerTransfer(player,online,data,services.commerce(),amount)).message();
                 }
-                case BUY_GOODS->CityLifeService.buyGoods(player,expected.target(),expected.item(),(int)request.quantity()).message();
+                case BUY_GOODS->PhoneShopService.purchase(player,expected.shop(),request.quantity()).message();
             };
         }
-        PhoneBankSessions.invalidate(player);
+        PhoneBankSessions.invalidate(player);PhoneMarketService.invalidate(player);
         return new PhoneNetwork.FinanceReply(request.token(),snapshot(player,services,false,message),
                 PhoneBankService.refreshed(player,services,"Reopen the phone before collecting proceeds."));
     }

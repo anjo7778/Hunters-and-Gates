@@ -524,6 +524,19 @@ public final class CityLifeService {
         state.changed(); SocietyServices.changed(player.server); giveKeycard(player,p);
         return ok("Rental access lasts until society day " + p.rentalUntil + ". Stored belongings are never deleted when the stay ends.",id);
     }
+    /** Exact property version and explicit membership change from a phone quote. */
+    public static Outcome accessQuoted(ServerPlayer player,String id,long version,UUID guest,boolean allow){
+        CountryServer.requireThread(player.server);
+        var state=state(player.server);var p=state==null?null:state.property(id);
+        var plan=InfrastructureServer.planFor(player.server.overworld()).orElse(null);
+        if(player.server.getPlayerList().getPlayer(player.getUUID())!=player||!player.isAlive()||player.isRemoved()||player.isSpectator()
+                ||p==null||plan==null||!plan.fingerprint().equals(state.infrastructureFingerprint())
+                ||!InfrastructureServer.isReady(player.server.overworld(),id)||plan.facility(id).isEmpty()
+                ||p.version!=version||version==Long.MAX_VALUE||!p.mayManage(player.getUUID())||guest==null||guest.equals(player.getUUID())
+                ||p.guests.contains(guest)==allow||allow&&player.server.getPlayerList().getPlayer(guest)==null)
+            return fail("The property owner, version or named guest permission changed.");
+        return access(player,id,guest,allow);
+    }
     public static Outcome access(ServerPlayer player,String id,UUID guest,boolean allow) {
         CityLifeState state = state(player.server);
         if (state == null || !state.grant(player.getUUID(),id,guest,allow)) return fail("Only the property owner can change a guest's access; at most 32 guests are supported.");
@@ -563,12 +576,19 @@ public final class CityLifeService {
         return shop.stock.entrySet().stream().map(e->new ShopOffer(e.getKey().name().toLowerCase(Locale.ROOT),e.getKey().label(),e.getKey().item(),e.getKey().price(),e.getValue())).toList();
     }
     public static Outcome buyGoods(ServerPlayer player,String id,String offer,int count){
+        CountryServer.requireThread(player.server);
         CityLifeState state=state(player.server);Business shop=state==null?null:state.business(id);Good good;
+        Property property=state==null?null:state.property(id);
         try{good=Good.valueOf(offer.toUpperCase(Locale.ROOT));}catch(IllegalArgumentException ex){return fail("Choose an advertised shop item.");}
-        if(shop==null||!nearService(player,id)||count<1||count>16||shop.stock.getOrDefault(good,0)<count)return fail("That shop does not have the requested stock available.");
-        int slot=player.getInventory().getFreeSlot();if(slot<0)return fail("Keep one inventory slot empty for the complete purchase.");
-        long cost=good.price()*count;if(shop.cash>CityLifeState.MAX_MONEY-cost||state.externalInflow>CityLifeState.MAX_MONEY-cost||!PlayerGuildFunds.spend(player,cost))return fail("This purchase costs "+cost+" native gold.");
+        if(!player.isAlive()||player.isRemoved()||player.isSpectator()||shop==null||property==null
+                ||!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(property.kind)
+                ||!property.mayEnter(player.getUUID(),cycle(player.server))||!nearService(player,id)
+                ||count<1||count>16||shop.stock.getOrDefault(good,0)<count)return fail("That shop does not have the requested stock available.");
         var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(good.item()));
+        if(item==Items.AIR||count>new ItemStack(item).getMaxStackSize())return fail("The original shop item is unavailable.");
+        int slot=player.getInventory().getFreeSlot();if(slot<0)return fail("Keep one inventory slot empty for the complete purchase.");
+        long cost=good.price()*count;if(shop.cash>CityLifeState.MAX_MONEY-cost||shop.totalSales>Long.MAX_VALUE-cost
+                ||state.externalInflow>CityLifeState.MAX_MONEY-cost||!PlayerGuildFunds.spend(player,cost))return fail("This purchase costs "+cost+" native gold.");
         player.getInventory().setItem(slot,new ItemStack(item,count));shop.stock.put(good,shop.stock.get(good)-count);shop.cash+=cost;shop.totalSales+=cost;
         state.externalInflow+=cost;state.changed();SocietyServices.changed(player.server);
         return ok("Purchased "+count+" "+good.label()+" for "+cost+" native gold.",id);
@@ -607,11 +627,52 @@ public final class CityLifeService {
         return facility!=null&&InfrastructureServer.isReady(player.serverLevel(),id)
                 &&(facility.usableBounds().contains(player.position())||player.distanceToSqr(Vec3.atCenterOf(facility.terminal()))<=16*16);
     }
+    private static ItemStack keycard(ServerPlayer player,Property property){
+        ItemStack card=new ItemStack(Items.PAPER);card.set(DataComponents.CUSTOM_NAME,Component.literal("Keycard · "+property.address));
+        CompoundTag tag=new CompoundTag();tag.putString("facility",property.id);tag.putUUID("holder",player.getUUID());
+        tag.putLong("version",property.version);card.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));return card;
+    }
+    public static boolean explicitKeycardAccess(ServerPlayer player,Property p){
+        return p!=null&&(p.mayManage(player.getUUID())||player.getUUID().equals(p.renter)&&cycle(player.server)<p.rentalUntil
+                ||p.guests.contains(player.getUUID()));
+    }
+    public static boolean carriesCurrentKeycard(ServerPlayer player,Property p){
+        if(!explicitKeycardAccess(player,p))return false;
+        for(int i=0;i<player.getInventory().getContainerSize();i++){
+            var stack=player.getInventory().getItem(i);
+            if(!stack.is(Items.PAPER))continue;
+            var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
+            if(tag.hasUUID("holder")&&player.getUUID().equals(tag.getUUID("holder"))&&p.id.equals(tag.getString("facility"))
+                    &&tag.contains("version",net.minecraft.nbt.Tag.TAG_LONG)&&tag.getLong("version")==p.version)return true;
+        }
+        return false;
+    }
+    public static Outcome replaceKeycard(ServerPlayer player,String id,long version){
+        CountryServer.requireThread(player.server);
+        var state=state(player.server);var p=state==null?null:state.property(id);
+        var plan=InfrastructureServer.planFor(player.server.overworld()).orElse(null);
+        if(player.server.getPlayerList().getPlayer(player.getUUID())!=player||!player.isAlive()||player.isRemoved()||player.isSpectator()
+                ||p==null||p.version!=version||!explicitKeycardAccess(player,p)||plan==null
+                ||!plan.fingerprint().equals(state.infrastructureFingerprint())||plan.facility(id).isEmpty()
+                ||!InfrastructureServer.isReady(player.server.overworld(),id))return fail("No current named property access.");
+        if(carriesCurrentKeycard(player,p))return fail("You already carry the current native keycard.");
+        // Refresh a matching obsolete card in place instead of repeatedly minting paper.
+        for(int i=0;i<player.getInventory().getContainerSize();i++){
+            var stack=player.getInventory().getItem(i);
+            if(!stack.is(Items.PAPER)||stack.getCount()!=1)continue;
+            var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
+            if(tag.hasUUID("holder")&&player.getUUID().equals(tag.getUUID("holder"))&&p.id.equals(tag.getString("facility"))
+                    &&tag.contains("version",net.minecraft.nbt.Tag.TAG_LONG)){
+                player.getInventory().setItem(i,keycard(player,p));return ok("Refreshed your existing native keycard; actual access is checked against the deed.",id);
+            }
+        }
+        var card=keycard(player,p);
+        if(!player.getInventory().add(card))return fail("No inventory space; no keycard issued.");
+        return ok("Issued a current native keycard; the deed, guest or rental record remains the actual access authority.",id);
+    }
     private static void giveKeycard(ServerPlayer player,Property property) {
-        ItemStack card = new ItemStack(Items.PAPER); card.set(DataComponents.CUSTOM_NAME,Component.literal("Keycard · " + property.address));
-        CompoundTag tag = new CompoundTag(); tag.putString("facility",property.id); tag.putUUID("holder",player.getUUID());
-        tag.putLong("version",property.version); card.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
-        if (!player.getInventory().add(card)) player.drop(card,false);
+        ItemStack card=keycard(player,property);
+        if(!player.getInventory().add(card))player.drop(card,false);
     }
 
     public static void observedGateBreak(ServerLevel level,UUID incident,BlockPos origin){

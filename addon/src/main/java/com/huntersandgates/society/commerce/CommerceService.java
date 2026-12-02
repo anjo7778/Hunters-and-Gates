@@ -65,22 +65,124 @@ public final class CommerceService {
 
     public static Result openAuction(ServerPlayer player, HunterSocietySavedData data, CommerceState state,
                                      long reserve, int days) {
+        return openListing(player,data,state,reserve,days,false);
+    }
+    public static Result openFixedPrice(ServerPlayer player,HunterSocietySavedData data,CommerceState state,long price,int days){
+        return openListing(player,data,state,price,days,true);
+    }
+    private static Result openListing(ServerPlayer player,HunterSocietySavedData data,CommerceState state,long reserve,int days,boolean fixed){
         thread(player.server); prune(state);
-        if (reserve < 1 || reserve > CommerceState.MAX_PRICE || days < 1 || days > 7) return fail("Choose a reserve of at least 1 gold and a duration of 1–7 society days.");
-        if (state.lots.size() >= CommerceState.MAX_LOTS) return fail("The auction warehouse is full. Claim completed lots first.");
-        if (state.lots.values().stream().filter(l -> l.owner.equals(Owner.player(player.getUUID())) && l.status == LotStatus.AUCTION).count() >= 8)
-            return fail("You already have eight open auctions.");
+        if(!player.isAlive()||player.isRemoved()||player.isSpectator())return fail("Return to active play before listing an item.");
+        if (reserve < 1 || reserve > CommerceState.MAX_PRICE || days < 1 || days > 7) return fail("Choose a price of at least 1 gold and a duration of 1–7 society days.");
+        if (state.lots.size() >= CommerceState.MAX_LOTS) return fail("The marketplace warehouse is full. Claim completed lots first.");
+        if (state.lots.values().stream().filter(l -> l.owner.equals(Owner.player(player.getUUID())) 
+                && (l.status == LotStatus.AUCTION||l.status==LotStatus.FIXED_PRICE)).count() >= 8)
+            return fail("You already have eight open marketplace listings.");
         ItemStack held = player.getMainHandItem();
         if (held.isEmpty() || !HunterMarketManager.isPersonalMarketSellable(held)) return fail("Hold an item eligible for the native Hunter market.");
         ItemStack stack = held.copy();
         CompoundTag encoded = encode(stack, player.server);
         if (encoded.toString().length() > 65_536) return fail("This item's data is too large for the auction warehouse.");
         long cycle = data.getSimulationCycle();
-        if (cycle > Long.MAX_VALUE - days) return fail("The society clock cannot schedule this auction.");
+        if (cycle < 0 || cycle > Long.MAX_VALUE - days) return fail("The society clock cannot schedule this listing.");
         Lot lot = new Lot(UUID.randomUUID(), Owner.player(player.getUUID()), encoded, name(stack), cycle);
+        if(state.lots.containsKey(lot.id))return fail("Listing identity unavailable; no item taken.");
         startAuction(lot, reserve, days, cycle);
+        if(fixed)lot.status=LotStatus.FIXED_PRICE;
         state.lots.put(lot.id, lot); held.shrink(stack.getCount()); state.changed(); data.setDirty();
-        return ok("Auction opened. The exact held item is in escrow; your native gold wallet is unchanged.", lot.id);
+        return ok((fixed?"Fixed-price listing opened.":"Auction opened.")+" The exact held item is in escrow; your native gold wallet is unchanged.", lot.id);
+    }
+
+    /** Purchase the entire original escrowed stack at its exact advertised
+     * total price. The native lot and payable are the sole ownership records. */
+    public static Result buyFixedPrice(ServerPlayer buyer,HunterSocietySavedData data,CommerceState state,UUID id,long expected){
+        thread(buyer.server);
+        if(!buyer.isAlive()||buyer.isRemoved()||buyer.isSpectator())return fail("Return to active play before purchasing.");
+        return placeFixedPurchase(buyer.server,data,state,state.lot(id),Owner.player(buyer.getUUID()),expected,data.getSimulationCycle(),buyer);
+    }
+    public static Result buyFixedPriceHunter(MinecraftServer server,HunterSocietySavedData data,CommerceState state,UUID hunterId,UUID id,long expected){
+        thread(server);var hunter=data.getHunterProfile(hunterId);var lot=state.lot(id);
+        if(!canWork(server,hunter)||lot==null||lot.status!=LotStatus.FIXED_PRICE
+                ||expected!=lot.reserve||expected<1||data.getSimulationCycle()>=lot.endsCycle)
+            return fail("The Hunter or listing is unavailable.");
+        ItemStack item;
+        try{item=decode(lot.stack,server);}catch(RuntimeException unavailable){return fail("The original item is unavailable.");}
+        if(item.isEmpty()||!weapon(item)||!roleCompatible(hunter,item)
+                ||expected>CommerceRules.npcBidLimit(hunter.marketGold,nativeValue(item,data),hunter.greed)
+                ||state.lots.values().stream().anyMatch(own->own.owner.equals(Owner.hunter(hunterId))
+                &&own.status==LotStatus.STORED&&own.equipped&&sameItem(own,item,server)))
+            return fail("The Hunter does not need or cannot afford the listed equipment.");
+        return placeFixedPurchase(server,data,state,lot,Owner.hunter(hunterId),expected,data.getSimulationCycle(),null);
+    }
+    private static Result placeFixedPurchase(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                             Lot lot,Owner buyer,long expected,long cycle,ServerPlayer present){
+        if(lot==null||lot.status!=LotStatus.FIXED_PRICE||cycle<lot.openedCycle||cycle>=lot.endsCycle
+                ||(lot.owner.kind()!=Kind.PLAYER&&lot.owner.kind()!=Kind.HUNTER)
+                ||lot.owner.equals(buyer)||lot.equipped||lot.bidder!=null||lot.bid!=0||lot.bids!=0
+                ||expected<1||expected!=lot.reserve||expected>CommerceState.MAX_PRICE)
+            return fail("The exact fixed-price listing is no longer available.");
+        if(state.payments.size()>=CommerceState.MAX_PAYMENTS-2)return fail("The marketplace must settle existing payments first.");
+        ItemStack original;
+        try{original=decode(lot.stack,server);}catch(RuntimeException unavailable){return fail("The original item is unavailable; no charge.");}
+        if(original.isEmpty())return fail("The original item is unavailable; no charge.");
+        // Prepare the payable and seller record before the only debit.
+        var seller=lot.owner;
+        var hunterSeller=seller.kind()==Kind.HUNTER?data.getHunterProfile(seller.id()):null;
+        if(seller.kind()==Kind.HUNTER&&hunterSeller==null)return fail("The original Hunter seller's account is unavailable; no charge.");
+        var sellerProfile=seller.kind()==Kind.PLAYER?data.getOrCreatePlayerProfile(seller.id()):null;
+        var payable=new Payment(UUID.randomUUID(),seller,expected,"Fixed-price sale: "+trim(lot.title,72));
+        if(state.payments.containsKey(payable.id))return fail("Payment identity unavailable; no charge.");
+        boolean funded=present!=null&&buyer.equals(Owner.player(present.getUUID()))
+                ?PlayerGuildFunds.balance(present)<=MAX_WALLET&&PlayerGuildFunds.spend(present,expected):spend(server,data,buyer,expected);
+        if(!funded)return fail("Insufficient native gold for the exact price.");
+        state.payments.put(payable.id,payable);
+        lot.owner=buyer;lot.status=LotStatus.STORED;lot.lastActionCycle=-1;
+        if(hunterSeller!=null)hunterSeller.marketSales++;
+        else if(sellerProfile!=null){sellerProfile.marketSales++;sellerProfile.marketEarnings=cappedAdd(sellerProfile.marketEarnings,expected);}
+        if(buyer.kind()==Kind.HUNTER){var profile=data.getHunterProfile(buyer.id());if(profile!=null)profile.marketPurchases++;}
+        state.changed();data.setDirty();
+        return ok("Purchased for "+expected+" native gold. Claim the original item from the warehouse; the seller has funded proceeds.",lot.id);
+    }
+    public static Result cancelFixedPrice(ServerPlayer seller,HunterSocietySavedData data,CommerceState state,UUID id,long expected){
+        thread(seller.server);var lot=state.lot(id);
+        if(!seller.isAlive()||seller.isRemoved()||seller.isSpectator()
+                ||lot==null||lot.status!=LotStatus.FIXED_PRICE||!lot.owner.equals(Owner.player(seller.getUUID()))
+                ||lot.reserve!=expected||lot.bidder!=null||lot.bid!=0||lot.bids!=0)
+            return fail("Only the current seller can cancel the exact fixed-price listing.");
+        lot.status=LotStatus.STORED;lot.lastActionCycle=-1;state.changed();data.setDirty();
+        return ok("Listing cancelled. Claim your original item from the warehouse.",id);
+    }
+
+    /** Internal native NPC decision; no player packet can nominate a seller or set its price.
+     * List only the actual unused warehouse lot, never a generated loadout or an equipped view. */
+    public static Result openHunterFixedPrice(MinecraftServer server,HunterSocietySavedData data,CommerceState state,UUID hunterId,UUID id){
+        thread(server);
+        return openHunterFixedPrice(server,data,state,data.getHunterProfile(hunterId),state.lot(id),data.getSimulationCycle());
+    }
+    private static Result openHunterFixedPrice(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                               SocietyHunterProfile hunter,Lot lot,long cycle){
+        if(!canWork(server,hunter)||lot==null||!lot.owner.equals(Owner.hunter(hunter.hunterId))
+                ||lot.status!=LotStatus.STORED||lot.equipped||lot.bidder!=null||lot.bid!=0
+                ||cycle<lot.createdCycle||cycle>Long.MAX_VALUE-3)
+            return fail("The Hunter does not have an available stored item.");
+        if(hunter.presenceEntityId!=null){
+            for(ServerLevel level:server.getAllLevels()){
+                if(level.getEntity(hunter.presenceEntityId) instanceof HunterEntity entity
+                        &&entity.getPersistentData().hasUUID(OWNED_VIEW)
+                        &&lot.id.equals(entity.getPersistentData().getUUID(OWNED_VIEW)))
+                    return fail("The original item still has a live equipped view.");
+            }
+        }
+        if(state.lots.values().stream().filter(l->l.owner.equals(lot.owner)
+                &&(l.status==LotStatus.AUCTION||l.status==LotStatus.FIXED_PRICE)).count()>=8)
+            return fail("The Hunter already has eight active marketplace listings.");
+        ItemStack original;
+        try{original=decode(lot.stack,server);}catch(RuntimeException unavailable){return fail("The original item is unavailable.");}
+        if(original.isEmpty()||!HunterMarketManager.isPersonalMarketSellable(original))
+            return fail("The native item is not eligible for the marketplace.");
+        startAuction(lot,nativeValue(original,data),3,cycle);lot.status=LotStatus.FIXED_PRICE;
+        lot.lastActionCycle=cycle;state.changed();data.setDirty();
+        return ok("Hunter's original stored item is listed at its native resale value.",lot.id);
     }
 
     /** Player bids are prepaid. Being outbid produces a refundable payment, even when offline. */
@@ -535,6 +637,10 @@ public final class CommerceService {
                 Lot lot = lots.get(state.lotCursor++ % lots.size());
                 if (state.lotCursor >= lots.size()) state.lotCursor = 0;
                 if (lot.status == LotStatus.AUCTION && cycle >= lot.endsCycle) settle(server, data, state, lot);
+                else if(lot.status==LotStatus.FIXED_PRICE&&cycle>=lot.endsCycle){
+                    // Expiry never takes a fee or needs available payment capacity.
+                    lot.status=LotStatus.STORED;lot.lastActionCycle=-1;state.changed();
+                }
                 else if (lot.owner.kind() == Kind.HUNTER && lot.status == LotStatus.STORED && lot.lastActionCycle < cycle) maintainOwnedLot(server, data, state, lot, cycle);
             }
             if (!orders.isEmpty()) {
@@ -741,15 +847,22 @@ public final class CommerceService {
         if (!canWork(server, hunter) || hunter.marketGold < 4) return;
         for (Lot lot : state.lots.values()) {
             Owner owner = Owner.hunter(hunter.hunterId);
-            if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle || lot.owner.equals(owner) || owner.equals(lot.bidder)) continue;
+            if ((lot.status != LotStatus.AUCTION&&lot.status!=LotStatus.FIXED_PRICE) || cycle >= lot.endsCycle || lot.owner.equals(owner) || owner.equals(lot.bidder)) continue;
             ItemStack item = decode(lot.stack, server);
             if (item.isEmpty() || !weapon(item) || !roleCompatible(hunter, item)) continue;
-            long next = CommerceRules.nextBid(lot.reserve, lot.bid);
+            long next = lot.status==LotStatus.FIXED_PRICE?lot.reserve:CommerceRules.nextBid(lot.reserve, lot.bid);
             long maximum = CommerceRules.npcBidLimit(hunter.marketGold, nativeValue(item, data), hunter.greed);
             if (next < 0 || next > maximum || next < 1) continue;
             if (state.lots.values().stream().anyMatch(own -> own.owner.equals(owner) && own.status == LotStatus.STORED && own.equipped && sameItem(own, item, server))) continue;
             // One offer per native identity and committed cycle, in the persisted queue.
-            placeBid(server, data, state, lot, owner, next, cycle); break;
+            if(lot.status==LotStatus.FIXED_PRICE){
+                // The pending Hunter queue may represent an older society day.
+                // Never let that old decision buy an already expired listing.
+                if(Math.max(cycle,data.getSimulationCycle())>=lot.endsCycle)continue;
+                buyFixedPriceHunter(server,data,state,hunter.hunterId,lot.id,next);
+            }
+            else placeBid(server, data, state, lot, owner, next, cycle);
+            break;
         }
     }
 
@@ -769,9 +882,16 @@ public final class CommerceService {
                 lot.equipped = true; hunter.addCareerEvent("Bought and equipped " + trim(lot.title, 80) + " through a funded auction."); return;
             }
         }
-        if (!lot.equipped && canWork(server, hunter) && cycle - lot.createdCycle >= 7 && cycle <= Long.MAX_VALUE - 3) {
-            long reserve = Math.max(1, Math.min(CommerceState.MAX_PRICE, nativeValue(item, data)));
-            startAuction(lot, reserve, 3, cycle); state.changed();
+        if (!lot.equipped && canWork(server, hunter) && cycle >= lot.createdCycle && cycle - lot.createdCycle >= 7
+                && cycle <= Long.MAX_VALUE - 3 && (lot.endsCycle==0||cycle>lot.endsCycle)) {
+            // Keep the existing auction lane. Less price-seeking Hunters prefer a direct sale at native value.
+            // A returned listing gets at least one society-day of rest; never immediately re-open an expired offer.
+            if(hunter.greed<50){
+                openHunterFixedPrice(server,data,state,hunter,lot,cycle);
+            }else{
+                long reserve = Math.max(1, Math.min(CommerceState.MAX_PRICE, nativeValue(item, data)));
+                startAuction(lot, reserve, 3, cycle); state.changed();
+            }
         }
     }
 

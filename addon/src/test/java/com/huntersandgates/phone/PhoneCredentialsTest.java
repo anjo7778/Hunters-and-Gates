@@ -28,6 +28,10 @@ final class PhoneCredentialsTest {
         assertFalse(lease.permits(OWNER,TOKEN,100,0,suspended));
         assertFalse(lease.permits(OWNER,TOKEN,1301,0,good));
         assertFalse(lease.permits(OWNER,TOKEN,100,1,good));
-        assertThrows(IllegalArgumentException.class,()->new PhoneCredentials.Row(PhoneCredentials.Kind.PROPERTY_KEYCARD,"Property","Native card",true));
+        assertTrue(new PhoneCredentials.Row(PhoneCredentials.Kind.PROPERTY_KEYCARD,"Property","Native replacement",true).issueable());
+        assertTrue(PhoneCredentials.passportMatches(OWNER,OWNER,true,true,1,"country/1"));
+        assertFalse(PhoneCredentials.passportMatches(OWNER,OTHER,true,true,1,"country/1"));
+        assertFalse(PhoneCredentials.passportMatches(OWNER,OWNER,false,true,1,"country/1"));
+        assertFalse(PhoneCredentials.passportMatches(OWNER,OWNER,true,true,2,"country/1"));
     }
 }

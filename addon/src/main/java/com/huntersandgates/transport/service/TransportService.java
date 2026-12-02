@@ -132,7 +132,9 @@ public final class TransportService {
         if(player.server.getPlayerList().getPlayer(player.getUUID())!=player)return fail("No authenticated traveler.");
         var quote=quoteRegisteredPassenger(player,expected);
         if(!quote.available()||quote.fare()!=expectedFare)return fail("The exact public itinerary or fare changed; no charge.");
-        var state=state(player.server);var actor=new Actor(ActorKind.PLAYER,player.getUUID());long now=clock(player.server);
+        var state=state(player.server);
+        if(quote.legs().stream().anyMatch(r->!TravelBorder.permits(player,state,r)))return fail(TravelBorder.denial());
+        var actor=new Actor(ActorKind.PLAYER,player.getUUID());long now=clock(player.server);
         UUID id=UUID.randomUUID();
         if(state.trip(id)!=null||!state.canBook(actor,quote.legs(),now)||!PlayerGuildFunds.spend(player,quote.fare()))
             return fail("Finish your existing journey or fund the exact fare.");
@@ -302,6 +304,7 @@ public final class TransportService {
             var entrance = InfrastructureServer.facility(server.overworld(), origin).orElseThrow().entrance();
             if (player == null || player.serverLevel() != server.overworld() || !InfrastructureServer.isReady(server.overworld(), origin) || player.distanceToSqr(Vec3.atCenterOf(entrance)) > 24 * 24)
                 return fail("Buy the ticket at the departure facility.");
+            if(purpose==Purpose.PERSONAL&&quote.legs().stream().anyMatch(r->!TravelBorder.permits(player,state,r)))return fail(TravelBorder.denial());
         }
         if (!spend(server, actor, quote.fare())) return fail("The native gold account cannot pay that fare.");
         UUID id = UUID.randomUUID(); state.book(id, actor, purpose, quote.legs(), cycle, cargo); data.setDirty();
@@ -327,6 +330,7 @@ public final class TransportService {
         var state = state(player.server); Trip trip = state == null ? null : state.trip(tripId);
         if (trip == null || !trip.actor().equals(new Actor(ActorKind.PLAYER, player.getUUID()))) return fail("That ticket does not belong to you.");
         Route route=state.route(trip.currentRoute());
+        if(!trip.materialized()&&!TravelBorder.permitsNewBoarding(player,state,trip))return fail(TravelBorder.denial());
         if(trip.dispatching())return fail("The ambulance has not reached your pickup entrance yet.");
         if(trip.purpose()==Purpose.EMERGENCY&&!trip.materialized()&&trip.elapsed()==0
                 &&!CityMedicalResponse.canBoardAmbulance(player,trip,route))return fail("Medical boarding is no longer eligible. Cancel the unused ticket to recover its fare.");

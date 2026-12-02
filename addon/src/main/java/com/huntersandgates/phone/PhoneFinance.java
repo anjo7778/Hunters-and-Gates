@@ -22,16 +22,20 @@ public final class PhoneFinance {
             return quantity*unitPrice;
         }
     }
-    public record View(boolean available,boolean savingsAvailable,long wallet,long savings,List<Row> rows,UUID token,String message){
+    public record View(boolean available,boolean savingsAvailable,long wallet,long savings,List<Row> rows,UUID token,String message,PhoneCurrency.View external){
+        public View(boolean available,boolean savingsAvailable,long wallet,long savings,List<Row> rows,UUID token,String message){
+            this(available,savingsAvailable,wallet,savings,rows,token,message,PhoneCurrency.unavailable(PhoneCurrency.Status.UNAVAILABLE));
+        }
         public View{
+            Objects.requireNonNull(external);
             rows=List.copyOf(rows);text(message,MAX_DETAIL);
             if(wallet<0||wallet>MAX_WALLET||savings<0||savings>MAX_WALLET||rows.size()>MAX_ROWS
                     ||!savingsAvailable&&(savings!=0||rows.stream().anyMatch(r->r.action()==Action.DEPOSIT||r.action()==Action.WITHDRAW))
                     ||!available&&(wallet!=0||savings!=0||savingsAvailable||!rows.isEmpty()||token!=null)
-                    ||token!=null&&rows.isEmpty())
+                    ||token!=null&&rows.isEmpty()||!available&&external.status()==PhoneCurrency.Status.READ_ONLY)
                 throw new IllegalArgumentException("Invalid finance view");
         }
-        public View expired(){return new View(available,savingsAvailable,wallet,savings,rows,null,"Quote expired. Reopen the phone for current balances and offers.");}
+        public View expired(){return new View(available,savingsAvailable,wallet,savings,rows,null,"Quote expired. Reopen the phone for current balances and offers.",external);}
     }
     private PhoneFinance(){}
     public static View unavailable(String message){return new View(false,false,0,0,List.of(),null,PhoneInbox.clean(message,MAX_DETAIL));}

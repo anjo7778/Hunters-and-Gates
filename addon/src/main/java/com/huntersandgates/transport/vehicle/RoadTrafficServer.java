@@ -48,6 +48,8 @@ public final class RoadTrafficServer {
 
     public static TransportService.TripResult board(ServerPlayer player, TransportState state, Trip trip) {
         if (trip.terminal()) return fail("This ticket has already completed or been cancelled.");
+        if((!trip.materialized()||!player.isPassenger())&&!com.huntersandgates.transport.service.TravelBorder.permitsNewBoarding(player,state,trip))
+            return fail(com.huntersandgates.transport.service.TravelBorder.denial());
         if(trip.dispatching())return fail("Wait at your pickup until the actual ambulance arrives.");
         Route route = state.route(trip.currentRoute());
         if (route == null || !roadMode(route.mode())) return fail("Board this service at its native platform or terminal.");
@@ -573,7 +575,8 @@ public final class RoadTrafficServer {
         var state = TransportService.state(player.server); Vehicle v = state == null ? null : state.vehicle(auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG));
         if (v == null || v.status() == VehicleStatus.RECOVERING) return false;
         if (v.owner().kind() == ActorKind.PUBLIC && v.renter() == null) {
-            return state.passengers(v.id()).stream().anyMatch(t->t.actor().equals(new Actor(ActorKind.PLAYER,player.getUUID())));
+            return state.passengers(v.id()).stream().anyMatch(t->t.actor().equals(new Actor(ActorKind.PLAYER,player.getUUID()))
+                    &&(player.getVehicle()==auto||com.huntersandgates.transport.service.TravelBorder.permitsNewBoarding(player,state,t)));
         }
         return com.huntersandgates.transport.service.VehicleOwnershipService.mayUse(player, v);
     }

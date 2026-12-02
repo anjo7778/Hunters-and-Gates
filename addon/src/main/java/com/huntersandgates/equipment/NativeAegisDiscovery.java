@@ -22,13 +22,13 @@ import net.solocraft.dungeon.data.DungeonDataManager;
 import net.solocraft.dungeon.runtime.DungeonInstanceSavedData;
 import net.solocraft.dungeon.runtime.DungeonMobLevelAdapter;
 
-/** One authentic discovered core from a real God-pilot boss-room encounter. */
+/** Authenticated God-pilot boss-room discoveries: one unique core and a separately bounded rare crystal roll. */
 public final class NativeAegisDiscovery {
     private static final ResourceLocation DUNGEON=ResourceLocation.parse("slrdungeons:the_absolute_being");
     private static final ResourceLocation BOSS_ROOM=ResourceLocation.parse("slrdungeons:the_absolute_being_lair");
     private static final String CARRIER="sololeveling:dungeon_dimension_s";
     public static final String CORE_TOKEN="huntersgates:aegis_core";
-    private record Pending(UUID instance,String encounter,String marker,UUID finder,long tick){}
+    private record Pending(UUID instance,long seed,String encounter,String marker,UUID finder,long tick){}
     private static final Map<LivingEntity,Pending> PENDING=new WeakHashMap<>();
     private static Pending authorize(LivingEntity mob,ServerPlayer killer){
         if(!(mob.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
@@ -42,7 +42,7 @@ public final class NativeAegisDiscovery {
         catch(IllegalArgumentException invalid){return null;}
         if(!id.toString().equals(killer.getPersistentData().getString("slr_dungeon_instance")))return null;
         var ledger=UniqueAegisLedger.get(level.getServer());
-        if(ledger.discovered())return null;
+        if(ledger.discovered()&&!ExceptionalCrystalLedger.get(level.getServer()).available(id))return null;
         var deposits=GateDepositLedger.get(level.getServer());
         if(!deposits.healthy()||deposits.receipt(id).filter(r->r.nativeThreat()==9
             &&r.dimension().equals(CARRIER)&&r.plannedBlocks()==GateDepositPlan.count(9)).isEmpty())return null;
@@ -62,7 +62,7 @@ public final class NativeAegisDiscovery {
             &&definition.structure().equals(room.structureId())&&room.bounds().contains(marker.position())
             &&room.bounds().contains(mob.blockPosition())).count();
         if(bossRooms!=1||instance.rooms().stream().noneMatch(room->room.bounds().contains(killer.blockPosition())))return null;
-        return new Pending(id,encounterId,markerId,killer.getUUID(),level.getGameTime());
+        return new Pending(id,instance.seed(),encounterId,markerId,killer.getUUID(),level.getGameTime());
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST)
     public static void beforeDeath(LivingDeathEvent event){
@@ -83,8 +83,21 @@ public final class NativeAegisDiscovery {
             ||!mob.isDeadOrDying()||!level.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT))return;
         var discovery=UniqueAegisLedger.get(level.getServer()).discover(approved.finder(),approved.instance(),
             approved.encounter(),approved.marker()).orElse(null);
-        if(discovery==null)return;
-        var drop=new ItemEntity(level,mob.getX(),mob.getY()+.2,mob.getZ(),core(discovery));
+        if(discovery!=null)addDrop(event,level,mob,core(discovery));
+        // This is independent of whether the one world-unique core already exists.
+        // Even a NONE outcome is permanently recorded for the native instance.
+        var receipt=ExceptionalCrystalLedger.get(level.getServer()).discover(approved.instance(),approved.seed(),
+            approved.finder(),approved.encounter(),approved.marker()).orElse(null);
+        if(receipt==null)return;
+        var crystal=switch(receipt.outcome()){
+            case NONE -> ItemStack.EMPTY;
+            case OMEGA -> new ItemStack(RankedCrystalContent.OMEGA.item().get());
+            case GOD -> new ItemStack(RankedCrystalContent.GOD.item().get());
+        };
+        if(!crystal.isEmpty())addDrop(event,level,mob,crystal);
+    }
+    private static void addDrop(LivingDropsEvent event,ServerLevel level,LivingEntity mob,ItemStack stack){
+        var drop=new ItemEntity(level,mob.getX(),mob.getY()+.2,mob.getZ(),stack);
         drop.setDefaultPickUpDelay();event.getDrops().add(drop);
     }
     static ItemStack core(UniqueAegisLedger.Discovery discovery){

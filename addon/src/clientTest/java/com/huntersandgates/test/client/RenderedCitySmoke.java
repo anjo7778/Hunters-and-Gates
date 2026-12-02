@@ -705,11 +705,13 @@ public final class RenderedCitySmoke {
             var colors = new HashSet<Integer>();
             for (int y = 0; y < image.getHeight(); y += 11) for (int x = 0; x < image.getWidth(); x += 11)
                 colors.add(image.getPixelRGBA(x, y));
-            check(colors.size() > 32, "City framebuffer lacks rendered scene detail");
             Files.createDirectories(output);
             String name = captureName;
             Path path = output.resolve(name + ".png");
+            // Retain failing screenshots for diagnostics as well as successful frames.
             image.writeToFile(path);
+            check(captureGui ? CityFramebufferDetail.hasDashboardDetail(image) : colors.size() > 32,
+                    "City framebuffer lacks rendered scene detail" + ": " + name + ", sampled colors=" + colors.size());
             Map<String, Object> captured = new LinkedHashMap<>();
             captured.put("filename", name + ".png"); captured.put("width", image.getWidth()); captured.put("height", image.getHeight());
             captured.put("sampled_colors", colors.size()); captured.put("world_frame", worldFrames);

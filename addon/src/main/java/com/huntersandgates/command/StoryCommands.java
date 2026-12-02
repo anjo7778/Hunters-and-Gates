@@ -2,6 +2,9 @@ package com.huntersandgates.command;
 
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.history.NativeStoryRuntime;
+import com.huntersandgates.history.NativeStoryObjectives;
+import com.huntersandgates.history.StoryObjectives;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import java.util.UUID;
@@ -27,6 +30,15 @@ public final class StoryCommands {
                 .executes(context -> offers(context.getSource()))
                 .then(Commands.literal("list").executes(context -> offers(context.getSource())))
                 .then(Commands.literal("journal").executes(context -> journal(context.getSource())))
+                .then(Commands.literal("field")
+                        .then(fieldAction("accept")).then(fieldAction("survey")).then(fieldAction("abandon")))
+                .then(Commands.literal("case")
+                        .then(Commands.literal("accept")
+                                .then(Commands.argument("case", StringArgumentType.word())
+                                        .executes(ctx -> caseAction(ctx.getSource(),StringArgumentType.getString(ctx,"case"),true))))
+                        .then(Commands.literal("abandon")
+                                .then(Commands.argument("case", StringArgumentType.word())
+                                        .executes(ctx -> caseAction(ctx.getSource(),StringArgumentType.getString(ctx,"case"),false)))))
                 .then(Commands.literal("accept")
                         .then(Commands.argument("incident", StringArgumentType.word())
                                 .then(Commands.argument("episode", IntegerArgumentType.integer(0))
@@ -54,6 +66,14 @@ public final class StoryCommands {
             if (row.status() == com.huntersandgates.history.StoryDefense.Status.ACCEPTED)
                 say(source, "/hunterstory abandon " + row.incident() + " " + row.episode());
         }
+        for (var row : NativeStoryObjectives.offers(player)) {
+            String key = row.type().name().toLowerCase(java.util.Locale.ROOT) + " " + row.incident() + " " + row.episode();
+            say(source, row.type() + " | " + row.name() + " | " + row.country() + " | " + row.x() + ", " + row.z() + " | " + row.status());
+            if (row.available()) say(source, "/hunterstory field accept " + key);
+            if (row.surveyable()) say(source, "/hunterstory field survey " + key);
+            if (row.status() == StoryObjectives.Status.ACCEPTED) say(source, "/hunterstory field abandon " + key);
+        }
+        say(source, "Track authorized investigation stories in the Association page before using native funding.");
         say(source, "Use /hunterstory journal for your own saved participation. No extra native rewards.");
         return 1;
     }
@@ -62,10 +82,52 @@ public final class StoryCommands {
         if (!(source.getEntity() instanceof ServerPlayer player)) return 0;
         say(source, "Your private story journal | latest eight accepted objectives");
         var rows = NativeStoryRuntime.journal(player);
-        if (rows.isEmpty()) say(source, "No readable personal participation records yet.");
+        var contextual = NativeStoryObjectives.journal(player);
+        if (rows.isEmpty() && contextual.isEmpty()) say(source, "No readable personal participation records yet.");
         for (var row : rows)
             say(source, row.name() + " | accepted cycle " + row.cycle() + " | " + row.status());
+        for (var row : contextual)
+            say(source, row.type() + " | " + row.name() + " | accepted cycle " + row.cycle() + " | " + row.status());
         return 1;
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> fieldAction(String action) {
+        return Commands.literal(action)
+                .then(Commands.argument("type", StringArgumentType.word())
+                        .suggests((ctx,builder) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                java.util.List.of("scout","recovery"),builder))
+                        .then(Commands.argument("incident", StringArgumentType.word())
+                                .then(Commands.argument("episode", IntegerArgumentType.integer(0))
+                                        .executes(ctx -> {
+                                            var source = ctx.getSource();
+                                            if (!(source.getEntity() instanceof ServerPlayer player)) return 0;
+                                            try {
+                                                var type = StoryObjectives.Type.valueOf(StringArgumentType.getString(ctx,"type").toUpperCase(java.util.Locale.ROOT));
+                                                var result = NativeStoryObjectives.field(player,UUID.fromString(StringArgumentType.getString(ctx,"incident")),
+                                                        IntegerArgumentType.getInteger(ctx,"episode"),type,action);
+                                                return report(source,result);
+                                            } catch (IllegalArgumentException invalid) {
+                                                source.sendFailure(Component.literal("Use a listed scout or recovery objective and exact episode."));
+                                                return 0;
+                                            }
+                                        }))));
+    }
+
+    private static int caseAction(CommandSourceStack source, String value, boolean accept) {
+        if (!(source.getEntity() instanceof ServerPlayer player)) return 0;
+        try {
+            UUID id = UUID.fromString(value);
+            return report(source,accept ? NativeStoryObjectives.acceptCase(player,id) : NativeStoryObjectives.abandonCase(player,id));
+        } catch (IllegalArgumentException invalid) {
+            source.sendFailure(Component.literal("Choose a valid authorized investigation."));
+            return 0;
+        }
+    }
+
+    private static int report(CommandSourceStack source, NativeStoryRuntime.Result result) {
+        if (result.ok()) say(source,result.message());
+        else source.sendFailure(Component.literal(result.message()));
+        return result.ok() ? 1 : 0;
     }
 
     private static int change(CommandSourceStack source, String value, int episode, boolean accept) {

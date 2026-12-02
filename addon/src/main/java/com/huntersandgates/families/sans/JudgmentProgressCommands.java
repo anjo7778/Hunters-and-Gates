@@ -1,0 +1,56 @@
+package com.huntersandgates.families.sans;
+
+import com.huntersandgates.power.PowerCombat;
+import com.huntersandgates.power.PowerFamily;
+import com.huntersandgates.progression.ChallengeProgress;
+import com.huntersandgates.progression.PowerProgression;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+
+/** Owner-only readout, no entry into a dungeon and no native reward or job grant. */
+public final class JudgmentProgressCommands {
+    private JudgmentProgressCommands(){}
+    @SubscribeEvent public static void register(RegisterCommandsEvent event){
+        event.getDispatcher().register(Commands.literal("hunterjudgment")
+                .executes(c->status(c.getSource()))
+                .then(Commands.literal("status").executes(c->status(c.getSource()))));
+    }
+    private static int status(CommandSourceStack source)throws CommandSyntaxException{
+        var owner=source.getPlayerOrException();
+        if(!PowerCombat.eligible(owner,PowerFamily.SANS)){
+            source.sendFailure(Component.literal("An awakened Sans owner is required."));return 0;
+        }
+        var progress=PowerProgression.get(owner).map(p->p.families().get("sans"));
+        var trial=JudgmentTrialStore.read(owner);
+        var nativeJob=JudgmentNativeAccess.view(owner);
+        if(progress.isEmpty()||trial.isEmpty()||nativeJob.isEmpty()){
+            source.sendFailure(Component.literal("Judgment progression is unavailable; original saved data preserved."));return 0;
+        }
+        var value=progress.get();
+        int mask=SansBranchMastery.mask(value);
+        tell(source,"Judgment: "+Integer.bitCount(mask)+"/6 Master branch certifications. Ordinary mastery: "+value.earned().displayName());
+        if(!SansBranchMastery.eligible(value))tell(source,"Branch certifications become available after ordinary Master mastery.");
+        for(var branch:SansBranchMastery.Branch.values()){
+            var required=SansBranchMastery.requirements(branch);
+            if(required.isEmpty()){tell(source,branch.label()+": locked pending native weapon integration.");continue;}
+            tell(source,branch.label()+": "+((mask&branch.bit())!=0?"certified":"not certified"));
+            for(var goal:required){
+                if(value.completed().contains(goal.id())){tell(source,"  "+goal.id()+": completed");continue;}
+                var evidence=value.evidence().getOrDefault(goal.id(),ChallengeProgress.EMPTY);
+                tell(source,"  "+goal.id()+": outcomes "+evidence.outcomes()+"/"+goal.outcomes()
+                        +", targets "+evidence.targets().size()+"/"+goal.distinctTargets()
+                        +", encounters "+evidence.encounters().size()+"/"+goal.distinctEncounters());
+            }
+        }
+        var save=trial.get();var job=nativeJob.get();
+        tell(source,"Native job threshold: level "+job.jobLevel()+" (current "+job.level()+"); selection pending="+job.selectionPending()+", native points met="+job.nativePointsMet());
+        tell(source,"Trial certificates: "+save.certified()+"/3; completed chambers in current attempt: "+save.chambers()+"/6.");
+        tell(source,"Trial encounters and new native job claims are not enabled by this development checkpoint.");
+        return 1;
+    }
+    private static void tell(CommandSourceStack source,String text){source.sendSuccess(()->Component.literal(text),false);}
+}

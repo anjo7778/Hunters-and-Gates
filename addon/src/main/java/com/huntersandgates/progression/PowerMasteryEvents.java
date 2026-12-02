@@ -99,7 +99,15 @@ public final class PowerMasteryEvents {
         var previous=encounter.sequences.put(ability.family(),new Sequence(ability.id(),now));
         if(previous!=null&&!previous.ability().equals(ability.id())&&now>=previous.tick()&&now-previous.tick()<=80)tactics.add(Tactic.COMBINATION);
         var evidence=new MasteryEvidence(UUID.randomUUID(),encounter.id,target.getUUID(),ability.id(),kind,now,Math.min(1_000_000,magnitude),hostile,false,false,tactics);
-        PowerProgression.observe(actor,ability.family(),PowerMasteryCatalog.challenges(ability.family()),evidence);
+        var challenges=PowerMasteryCatalog.challenges(ability.family());
+        // Optional Sans branch certifications use the same real, filtered outcomes
+        // and durable progression owner, and cannot advance ordinary Master.
+        if(actor instanceof net.minecraft.server.level.ServerPlayer player&&ability.family().equals("sans")
+                &&PowerCombat.eligible(player,com.huntersandgates.power.PowerFamily.SANS)){
+            var progress=PowerProgression.get(player).map(portfolio->portfolio.families().get("sans")).orElse(null);
+            challenges=com.huntersandgates.families.sans.SansBranchMastery.withCertificates(progress,challenges);
+        }
+        PowerProgression.observe(actor,ability.family(),challenges,evidence);
         encounter.lastUseful=now;
     }
     private static Encounter encounter(LivingEntity actor){

@@ -896,6 +896,108 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=150)
+    @SuppressWarnings("unchecked")
+    public static void npcSplitStockMasterworkConservesLotsAndRefunds(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            var cache=(java.util.Map<MinecraftServer,com.huntersandgates.country.CountrySavedData>)field.get(null);
+            var prior=com.huntersandgates.country.CountryServer.data(f.server);
+            var countries=new com.huntersandgates.country.CountryState(316,new com.huntersandgates.country.CountryConfig(2,8192,1));
+            cache.put(f.server,new com.huntersandgates.country.CountrySavedData(countries));
+            try{
+                var city=countries.country(0).cities().getFirst();
+                var buyer=f.hunter("Split stock workshop customer",10_000_000);
+                buyer.mainWeaponId="minecraft:wooden_sword";buyer.weaponLoadoutAssigned=true;
+                var smith=f.hunter("Split stock blacksmith",50);
+                var replacement=f.hunter("Replacement split stock blacksmith",50);
+                var life=SocietyServices.state(f.server).life();
+                for(var p:List.of(smith,replacement)){
+                    helper.assertTrue(LifeService.changeCareer(f.server,p.hunterId,LifeState.Career.BLACKSMITH),"Native workshop career");
+                    p.professionalReputation=85;
+                    for(int i=0;i<60;i++)helper.assertTrue(life.recordProfessionalWork(p.hunterId,f.cycle+i),"Controlled historical qualification evidence");
+                }
+                countries.enroll(seller.player.getUUID(),true,"",city.x(),city.z(),true,null,f.cycle);
+                for(var p:List.of(buyer,smith,replacement))
+                    countries.enroll(p.hunterId,false,"Test",city.x(),city.z(),true,null,f.cycle);
+                f.state.autonomousWorkshops(true);
+                var ids=new ArrayList<UUID>();
+                for(var stack:List.of(new ItemStack(Items.IRON_INGOT),new ItemStack(Items.IRON_INGOT,4),new ItemStack(Items.STICK,2))){
+                    seller.player.setItemSlot(EquipmentSlot.MAINHAND,stack);
+                    var offer=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
+                    helper.assertTrue(offer.ok()&&CommerceService.bidHunter(f.server,f.data,f.state,buyer.hunterId,offer.id(),20).ok(),
+                            "Actual local supply enters funded auction escrow");
+                    ids.add(offer.id());
+                }
+                f.state.autonomousWorkshops(false);long day=f.cycle+60;
+                for(int pass=0;pass<6;pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                var small=f.state.lot(ids.get(0));var large=f.state.lot(ids.get(1));var sticks=f.state.lot(ids.get(2));
+                var lots=List.of(small,large,sticks);
+                var original=lots.stream().map(l->l.stack.copy()).toList();
+                helper.assertTrue(lots.stream().allMatch(l->l.status==CommerceState.LotStatus.STORED
+                                &&l.owner.equals(CommerceState.Owner.hunter(buyer.hunterId)))&&buyer.marketGold==9_999_940,
+                        "All three actual material lots belong to one customer");
+                var master=com.huntersandgates.society.commerce.NpcCraftRules.Quality.MASTERWORK;
+                var recipe=com.huntersandgates.society.commerce.NpcCraftRules.Recipe.IRON_SWORD;
+                f.state.autonomousWorkshops(true);
+                helper.assertTrue(!CommerceService.commissionNpcCraft(f.server,f.data,f.state,buyer.hunterId,smith.hunterId,
+                                List.of(small.id,small.id),sticks.id,day,master,recipe).ok()
+                                &&buyer.marketGold==9_999_940,
+                        "Duplicate material identities cannot manufacture stock or debit gold");
+                var first=CommerceService.commissionNpcCraft(f.server,f.data,f.state,buyer.hunterId,smith.hunterId,
+                        List.of(large.id,small.id),sticks.id,day,master,recipe);
+                helper.assertTrue(first.ok(),"Split material stock can fund one actual masterwork order");
+                var order=f.state.order(first.id());var allocation=order.npcCraft().primaryLots();
+                helper.assertTrue(allocation.size()==2&&allocation.getFirst().id().equals(small.id)
+                                &&allocation.getFirst().units()==1&&allocation.getLast().units()==3
+                                &&lots.stream().allMatch(l->l.status==CommerceState.LotStatus.IN_WORKSHOP),
+                        "Freeze the exact original stock counts and consumption quantities");
+                var saved=f.state.toTag();
+                helper.assertTrue(saved.equals(CommerceState.fromTag(saved).toTag())
+                                &&CommerceState.fromTag(saved).order(order.id).npcCraft().primaryLots().equals(allocation),
+                        "The multi-lot reservation survives save decoding");
+                var corrupt=saved.copy();var orders=corrupt.getList("orders",Tag.TAG_COMPOUND);
+                for(Tag entry:orders){
+                    var tag=(CompoundTag)entry;
+                    if(tag.getUUID("id").equals(order.id)){
+                        var parts=tag.getCompound("npc_craft").getList("primary_lots",Tag.TAG_COMPOUND);
+                        parts.getCompound(1).putUUID("lot",small.id);
+                    }
+                }
+                boolean rejected=false;
+                try{CommerceState.fromTag(corrupt);}catch(IllegalArgumentException expected){rejected=true;}
+                helper.assertTrue(rejected,"Duplicate reserved lot in a save is rejected");
+                smith.status=HunterLifeStatus.RETIRED;f.state.autonomousWorkshops(false);day++;
+                for(int pass=0;pass<6;pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                helper.assertTrue(order.status==CommerceState.OrderStatus.CLAIMED&&buyer.marketGold==9_999_940
+                                &&smith.marketGold==50&&lots.stream().allMatch(l->l.status==CommerceState.LotStatus.STORED)
+                                &&lots.stream().map(l->l.stack).toList().equals(original),
+                        "Provider retirement refunds the full fee and releases every original input");
+                f.state.autonomousWorkshops(true);
+                var placed=CommerceService.commissionNpcCraft(f.server,f.data,f.state,buyer.hunterId,replacement.hunterId,
+                        List.of(small.id,large.id),sticks.id,day,master,recipe);
+                helper.assertTrue(placed.ok(),"Refunded materials support a distinct real commission");
+                var working=f.state.order(placed.id());long funded=buyer.marketGold;
+                f.state.autonomousWorkshops(false);
+                for(int work=1;work<=working.requiredWork;work++)
+                    for(int pass=0;pass<6;pass++)CommerceService.advance(f.server,f.data,f.state,day+work,8);
+                day+=working.requiredWork;
+                var products=f.state.lots().stream().filter(l->l.owner.equals(CommerceState.Owner.hunter(buyer.hunterId))
+                        &&l.status==CommerceState.LotStatus.STORED&&!l.stack.isEmpty()
+                        &&ItemStack.parseOptional(f.server.registryAccess(),l.stack).is(Items.IRON_SWORD)).toList();
+                helper.assertTrue(working.status==CommerceState.OrderStatus.CLAIMED&&products.size()==1
+                                &&f.state.lot(small.id)==null&&ItemStack.parseOptional(f.server.registryAccess(),large.stack).getCount()==1
+                                &&ItemStack.parseOptional(f.server.registryAccess(),sticks.stack).getCount()==1
+                                &&buyer.marketGold==funded&&replacement.marketGold==50+working.fee,
+                        "Exactly four original iron units and one stick produce one item and one fee");
+                for(int pass=0;pass<6;pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                helper.assertTrue(replacement.marketGold==50+working.fee&&f.state.lot(products.getFirst().id)!=null,
+                        "Repeating the native work day cannot spend or deliver twice");
+            }finally{cache.put(f.server,prior);}
+        }
+        helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void escrowValidationPrecedesNativeDebitsAndPreservesLongNamedItems(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){

@@ -7,7 +7,7 @@ The prior Phase 5 release history below remains valid and must be preserved.
 ## Current Phase 4 checkpoint
 
 Canonical candidate: `feature/phase4-final-acceptance`,
-[PR #52](https://github.com/anjo7778/Hunters-and-Gates/pull/52). Latest tested head
+[PR #52](https://github.com/anjo7778/Hunters-and-Gates/pull/52). Latest hosted head
 is `eeb523da0e06df2914b4a4a32ac2a83f8225ca80`, tree
 `e606be19086f3973cb01b42d3f052697aa5a0979`. The older PR #38 contains the
 preceding bus fix and replay history; PR #52 continues it. Main at this
@@ -27,22 +27,43 @@ The equal-tree PR checkout `f601ecdf0e4111867f8b7067bc6a93b8691e3fbc` passed the
 complete coastal return and save/reopen: 174 checks, nine original PNGs, two
 paid native tickets. Artifact `15580788728`, SHA-256
 `fe90bb472264be129c9fef9d6f71a8f8b4352b285352678fb51f12502a474dfd`.
-The following separate failures remain open and recorded:
+The reviewed corrections and exact-source local results are now retained on
+`checkpoint/phase4-final-20261202` at
+`ca256a30fe2d6ec7257f8e71be71ea593aa3c3c7`, tree
+`93e03f8eedc29a09b42ce16d1def79c886c433a7`. This checkpoint is separate from
+the canonical PR head and does not claim complete hosted acceptance.
 
-1. Both normal replays completed bus, border taxi and all six road models, then
-   failed the international-train purchase check. The old fixture counted all
-   actors' new trips and omitted the actual count/reply. Correct current-player
-   transaction observation and retain the authenticated response; do not invent
-   a measured historical cause. Complete every later train/metro/flight/charter,
-   private plane/helicopter and common save/reopen step in the new replay.
-2. Push coastal return failed passenger/vehicle continuity after a 23.606-second
-   server stall. Pinned native bytecode shows the client renderer advances its
-   simulation from wall time while the existing server adapter uses 50 ms per
-   Minecraft tick. Synchronize the native clock without replacing vehicle
-   physics, moving the passenger artificially or relaxing evidence thresholds.
-3. PR full native failed one of 559 cases: retreat-lane entity readiness 2/4
-   during accelerated fixture setup. Native combat assertions never started.
-   Correct bounded native preparation and retain all actual AI assertions.
+1. The normal observer now binds ticket purchases to the actual current player
+   and keeps the authenticated reply, exact mode/target and wallet evidence.
+   The earlier failure's precise cause remains unproven because its report
+   omitted these facts. Private hangar/helipad discovery now explores its real
+   footprint before awaiting normal property registration. The complete new
+   train/metro/flight/charter/private-aircraft journey and common reopen remain
+   required; the old bus/taxi/gallery success does not substitute for them.
+2. Native client prediction now follows the completed server clock and each
+   vehicle's actual snapshot timestamp. Exact source `ca196f1` passed the full
+   coastal replay: 176 checks, both paid rides, original frames and save/reopen.
+   A deliberate 24,001 ms server pause while aboard produced 456 rendered
+   frames with maximum native-vessel separation 0.417 m and passenger separation
+   2.923 m, retaining the original 48 m coastal allowance. All original evidence
+   is committed in `docs/evidence/phase4-native-client-clock-rendered-ca196f1.zip`
+   with a source/hash/measurement receipt alongside it. It also survived a
+   separately logged 61,475 ms ordinary server stall after boarding.
+3. The native retreat fixture prepares its complete actual entity-ticking lane
+   before the original test clock starts. Exact `a8aaeb1` passed 12 focused and
+   all 559 native cases, retaining the unchanged AI decision method and native
+   assertions. Its full original XML/logs are committed under `docs/evidence/`.
+4. The scope audit found the GPS path/plan fingerprint mismatch and missing
+   closure handling. The correction passed 380 Java cases and the native
+   terminal/tick/connection regression at `0a1e65b`. The added short apron
+   closure guard needs its final focused check. The normal rendered gate now
+   exercises real terminal directions across actual ticks before the bus trip.
+5. Native gate expiry and surprise-red-gate entry/return need controlled native
+   owner observations in addition to the existing downstream disaster tests.
+   The GameTest server omits mod dimensions by design; any fixture preparation
+   must use the shipped native dimension definition and normal native entry,
+   instance, combat-clear and return owners. It must not claim a natural random
+   distribution or a rendered combat playthrough.
 
 After reviewed fixes and all source gates pass, merge PR #52 and create
 `release/huntersgates-v0.6.0-alpha.1` at reviewed main. The existing publication

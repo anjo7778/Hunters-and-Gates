@@ -626,7 +626,7 @@ public final class NativeSocietyGateRightsGameTests {
     }
 
     /** Scoped real-native fixtures; private access only registers test identities or controls native completion boundaries. */
-    private static final class Fixture implements AutoCloseable {
+    static final class Fixture implements AutoCloseable {
         final GameTestHelper helper;
         final MinecraftServer server;
         final HunterSocietySavedData data;

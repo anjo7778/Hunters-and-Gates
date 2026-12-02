@@ -32,6 +32,7 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.solocraft.entity.HunterEntity;
 import net.solocraft.guild.GuildData;
+import net.solocraft.guild.GuildGateHelper;
 import net.solocraft.guild.GuildSavedData;
 
 /** Connects verified native escapes and native response rosters to persistent ecology. */
@@ -51,6 +52,7 @@ public final class NativeMonsterGateBridge {
 
     private static boolean escaped(Entity entity) {
         return entity instanceof Mob && !(entity instanceof HunterEntity)
+                && !entity.getType().is(GuildGateHelper.PORTAL_TAG)
                 && entity.getPersistentData().hasUUID(INCIDENT)
                 && !entity.getPersistentData().getBoolean(RESPONDER);
     }

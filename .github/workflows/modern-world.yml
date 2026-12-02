@@ -125,11 +125,11 @@ jobs:
         run: python tools/fetch_addon_dependencies.py --full-pack
       # Native normal-noise calibration admits a real port/island water link
       # here. The client must independently generate and operate it.
-      - name: Exercise generated coastal docks, paid return ferry and native reopen
+      - name: Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen
         working-directory: addon
-        run: timeout --signal=TERM --kill-after=30s 35m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=70 -PmodernCountries=8 -PmodernCountrySize=4096 -PmodernRegionals=3 -PmodernFerrySmoke=true runModernClientSmoke
-      - name: Require actual paid ferry motion, original frames and same-world reload
-        run: python tools/verify_modern_ferry.py --evidence addon/build/modern-test-world/modern-evidence --expected-source "$GITHUB_SHA" --expected-seed 70 --countries 8 --country-size 4096 --regionals 3
+        run: timeout --signal=TERM --kill-after=30s 35m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=70 -PmodernCountries=8 -PmodernCountrySize=4096 -PmodernRegionals=3 -PmodernFerrySmoke=true -PnativeClockPauseProbe=true runModernClientSmoke
+      - name: Require actual paid ferry motion, native pause continuity, original frames and same-world reload
+        run: python tools/verify_modern_ferry.py --evidence addon/build/modern-test-world/modern-evidence --expected-source "$GITHUB_SHA" --expected-seed 70 --countries 8 --country-size 4096 --regionals 3 --require-clock-pause
       - name: Collect bounded scrubbed client diagnostics
         if: always()
         run: python tools/verify_modern_smoke.py --collect-only

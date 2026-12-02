@@ -13,18 +13,20 @@ consequences and transport to committed native events.
 | `SLHS-1.0.11.jar` | `f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd` |
 | `slrdungeons-0.34.1-beta.jar` | `e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197` |
 
-Evidence below comes from the actual class files, inspected with JDK 21
-`javap -p -c`, including the invoked methods and persisted field names. Merely
-finding a class name or a text string was not treated as proof of a feature.
+The source audit below uses the actual class files, inspected with JDK 21
+`javap -p -c`, including the invoked methods and persisted field names. The
+retained native lifecycle execution below adds actual saved-age ticks, generated
+instance entry, combat death events and return. Merely finding a class name or a
+text string was not treated as execution proof.
 
 ## Coverage matrix
 
 | Accepted requirement | Verified native implementation | Addon connection / acceptance boundary |
 |---|---|---|
-| Lifespans and deadlines | SLHS `compat.GateTimeCompatibility.gateLifetimeTicks()` multiplies the resolved server-tick day length by **10**. Its `PortalPerTickProcedureMixin` replaces the SLR lifetime constant and checks persisted `PortalLife` against that lifetime. Better Days configuration is explicitly interpreted by the native compatibility class. | Preserve that clock. The addon does not add a wall-clock expiry or another daily scheduler. Source audit confirms behavior; a fresh-world deadline playthrough is a separate acceptance item. |
+| Lifespans and deadlines | SLHS `compat.GateTimeCompatibility.gateLifetimeTicks()` multiplies the resolved server-tick day length by **10**. Its `PortalPerTickProcedureMixin` replaces the SLR lifetime constant and checks persisted `PortalLife` against that lifetime. Better Days configuration is explicitly interpreted by the native compatibility class. | Preserve that clock. The addon does not add a wall-clock expiry or another daily scheduler. The retained native lifecycle test saves and restores an actual portal at age 239998, then observes its original 240000-tick deadline after exactly two ordinary entity ticks, eight actual spawned escapees and one native incident/operation. The separate started gate correctly pauses its age. This is a controlled saved-age regression, not a ten-day elapsed playthrough. |
 | Native dungeon breaks | SLR `procedures.PortalPerTickProcedure` calls `GateBreakChanceProcedure.shouldBreak`. SLHS `PortalPerTickProcedureMixin` calls `GateBreakResponseManager.observeExpiredGate` at expiration. Expansion `DungeonBreakHandler.onGateTick` handles `DatapackGateEntity`, checks `PortalLife`, and guards repeated handling with `slrdungeons_broken`. | `CityGateBreakMixin` observes the native `tagEscapedMob` return, creating one idempotent city incident for the native incident UUID. It observes `resolveIncident` only after native resolution. No addon-generated duplicate gate or artificial win is introduced. |
 | Actual break response | SLHS `GateBreakResponseManager.ensureResponse`, `driveCombat`, `resolveIncident`, operation recording and injury processing are native. Escapees carry `hs_gate_break_id`, rank, gate name and origin coordinates. `discoverPersistedBreaks` reconstructs incident membership from those entity tags. | Existing employees evacuate/treat civilians and dispatch finite zero-fare emergency trips. Source-owned road closures, native resolution and reconstruction are connected. `CityHunterEmergencyTravelMixin` makes selected native responders travel before the native anchor/targeting step proceeds. |
-| Red gates | SLR has the native `RedGateEntity` and `SnowRedGateArenaManager`. Expansion `world.event.SurpriseRedGates` persists a `Decision` under a gate/dungeon key through `Answers`; `RedGateRuntime` applies native modifiers to dungeon mobs. Native gamerules include `slrSurpriseRedGates`, `slrSurpriseRedGatePercent`, and red-gate modifier controls. | Existing native generation/access/progression remains authoritative. A chance-based surprise decision is not replaced with a second addon roll. Source audit establishes the paths; a naturally generated surprise/red-gate journey is still separate rendered acceptance. |
+| Red gates | SLR has the native `RedGateEntity` and `SnowRedGateArenaManager`. Expansion `world.event.SurpriseRedGates` persists a `Decision` under a gate/dungeon key through `Answers`; `RedGateRuntime` applies native modifiers to dungeon mobs. Native gamerules include `slrSurpriseRedGates`, `slrSurpriseRedGatePercent`, and red-gate modifier controls. | Existing native generation/access/progression remains authoritative. A chance-based surprise decision is not replaced with a second addon roll. The retained native lifecycle test performs real native entry, native chance selection, persisted lockout, blocked early escape, actual native boss death, one native exit and return/occupancy cleanup. It sets the native chance gamerule to 100% for this controlled fixture; natural 3% frequency and rendered combat are not inferred from that run. |
 | Mistaken rank evaluations | SLHS `GateEntryManager.buildSnapshot` computes actual-rank power, readiness and fare before returning the public snapshot. `confirmActiveEntry` commits the existing native occupancy and entry before returning. There was no separate upstream public-assessment record. | `GateAssessmentMixin` projects the separate persisted `huntersgates:gate_assessment` record after the native calculation. An eligible newly assessed gate has a deterministic 1-in-32 chance to be reported one rank lower. Native confirmation records the actual rank, observing player and tick once; native rank, fee, readiness and reward state remain authoritative. The new native regression covers this transition and native entity save/load; execution status is recorded below. |
 | Hidden double dungeons | SLR's actual `DungeonDataManager`, `DungeonRuntimeGenerator`, `DatapackDungeonGateHandler` and `DungeonEncounterRuntime` support format-3 sequenced encounters and require **all** boss encounters to complete before native completion. The expansion's statue trial remains separate story/puzzle content. | The original `huntersgates:buried_annex` definition and generated structure contain two ordinary combat chambers. The existing native `GateSeeding.seedNear` operation substitutes it at 1-in-24 admitted D-rank locations; native frequency, cap, site allocation, gate binding and entry remain the owners. After the actual first boss death, the observer removes twelve authored seal blocks; the second native combat encounter and boss remain required. No statue puzzle, duplicate dungeon scheduler, custom clear or extra reward payment is used. |
 | Escaped monsters and persistent threats | Expansion `DungeonBreakHandler` tags actual escapees and their escape time. Its `forgetOldEscapees` checks age 144,000 ticks and proximity within 160 blocks; camp members are excluded from that ordinary cleanup. `world.event.EscapeeCamps.noteBreak`, `pendingTick`, `form`, `enlist`, `campTick`, `grow`, `raid`, `reconcile`, `onJoin` and saved `CampData` implement bounded persistent camps and raids. | This is more than a one-time decorative spawn. It establishes native escape-to-camp persistence and subsequent raids. It does **not** prove arbitrary intercontinental migration or an addon country-wide monster population simulator. Native camp construction/protection behavior needs the same fresh-world protected-property review as other native world events. |
@@ -38,6 +40,64 @@ Story-introduction grace can prevent a break. SLHS also has a single-use
 `hs_force_gate_break` override in its native mixin. The addon did not invent or
 silently change these policies. They are not evidence that gate generation or
 the whole world's rank distribution scales with the player.
+
+## Executed native deadline and red-gate owners
+
+Source commit `5e4dfdfdcdffabc87f4d0141e7144613128b99e7` passed the two
+new lifecycle cases and the final GPS native case together: **3 required cases,
+zero failures/errors**, with **381 Java tests** and client/GameTest compilation
+passing. The [identity and scope manifest](evidence/phase4-native-gate-lifecycle.json),
+[native XML](evidence/phase4-native-gate-lifecycle-focused.xml),
+[complete compressed log](evidence/phase4-native-gate-lifecycle-focused.log.gz)
+and [all Java result XML files](evidence/phase4-native-gate-lifecycle-unit-reports.zip)
+retain exact source, compiled-class and artifact hashes. This focused run selected
+3 of 563 registered native tests; it does not replace the complete suite or final
+rendered acceptance.
+
+| Actual owner path | Observed result |
+|---|---|
+| Native deadline and real break | Actual `Portal1Entity` NBT saved/restored the same UUID at `PortalLife=239998`. Two ordinary native entity ticks reached the unchanged 240000 deadline and produced eight real native monsters. The real expiry-tail observer created one incident and one operation; repeating observation did not duplicate either. A separate started ordinary portal kept its age paused. No `hs_force_gate_break` flag was used. |
+| Native dungeon entry | The registered survival Hunter used the real gate interaction and `GateEntryManager` action on the shipped ordinary `slrdungeons:blood_catacombs` definition. Native entry generated and bound exactly one instance and moved the actual player into the real `sololeveling:dungeon_dimension_d` level. The test did not assign player instance or ownership tags. |
+| Native surprise decision and hold | Native arrival/spawn events selected the surprise under the native 100% fixture gamerule. The native `Answers` save/load preserved the decision. Reducing the chance to 0 did not reroll it, and the actual `/slr escape` hook blocked return before the boss died. |
+| Actual native completion and return | Ten actual native encounter bodies received lethal native damage events, including the actual boss. Native completion released the red hold and produced exactly one scoped `Portal12Entity`. Interacting with that real portal returned the Hunter near the original entrance, removed the participant, recorded the original gate-clear ID once, retired the completed empty native instance and released native raid occupancy. The observed journey used 46 native ticks and six fixture chunk tickets. |
+
+The controlled fixture supplies an invulnerable test participant and lethal
+combat actions to exercise the native death/return contract; it is not a claim
+about player combat skill or balance. The native chance policy, actual gate rank,
+instance generation, encounter ownership, completion and return remain unchanged.
+
+Minecraft's `GameTestServer` bakes its flat preset against an empty `LevelStem`
+registry and therefore omits mod dimensions. This test alone prepares the missing
+D-dungeon level by decoding the shipped dimension JSON with Minecraft's registry
+codec and using the ordinary secondary `ServerLevel` constructor. It closes and
+removes that level afterward. It does not install a replacement dungeon runtime.
+Before actors are created, nine already forced capital chunks must report actual
+entity readiness. Dungeon requests are limited to 64 chunks before each request.
+Finite wall-clock guards are 45 seconds for deadline preparation/execution and
+120 seconds for the red journey. Cleanup independently restores every resource,
+including on failure: native player/session state, fixture entities and matching
+records, isolated monster saved/transient state, original ticket flags, terrain,
+gamerules and the temporary native dimension.
+
+### Upstream young-gate classification discovered during fixture development
+
+The retained [initial collision log](evidence/phase4-native-gate-lifecycle-young-gate-collision.log.gz)
+records a native break with **nine** classified bodies: the eight real spawned
+monsters and an adjacent newly created `sololeveling:portal_1` control. The pinned
+SLHS `GateBreakResponseManager.escapedMobsNear` initial scan accepts every alive
+non-Hunter, non-responder SLR `Mob` no older than ten ticks within 18 blocks. It has
+no gate exclusion. The addon observes the tags after that native classification.
+The successful deadline fixture places its independent paused-age control 23
+blocks away and retains the exact eight-monster assertion.
+
+Source inspection does **not** justify dismissing this as a fixture-only
+possibility: native `GateSpawnerUtil` checks dry ground, `PortalSpawnProcedure`
+reserves the remote destination, and expansion `GateSeeding` checks player
+distance and `SiteClaims`. Those checks do not guarantee 18-block entrance
+separation. Random natural coexistence was not reproduced. This evidence commit
+records the measured classification and reachable source preconditions; it does
+not contain a production selector correction. Any subsequent narrow correction
+and its adjacent-gate regression must carry separate execution evidence.
 
 ## Dispatch integration
 

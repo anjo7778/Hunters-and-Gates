@@ -34,7 +34,7 @@ def endpoint(value, countries, regionals):
     return country
 
 
-def validate(result, source, seed, countries=2, size=1024, regionals=1):
+def validate(result, source, seed, countries=2, size=1024, regionals=1, *, require_clock_pause=False):
     require(type(source) is str and re.fullmatch(r"[0-9a-f]{40}", source), "Exact source commit required.")
     require(result.get("schema") == 1 and result.get("fixture") == "coastal_ferry"
             and result.get("source_commit") == source and result.get("status") == "passed"
@@ -91,8 +91,11 @@ def validate(result, source, seed, countries=2, size=1024, regionals=1):
         boarding = integer(leg.get("start_tick"), start, finish, "Native ferry boarding")
         verify_native_timetable.validate(leg.get("native_wait"), leg, start, fleet)
         integer(leg.get("arrival_tick"), boarding + 1, finish, "Native ferry alighting")
+        if name == "return_ferry" and require_clock_pause:
+            require("native_clock_pause_probe" in leg,
+                    "The required native clock pause was not observed on the actual return ferry.")
         if "native_clock_pause_probe" in leg:
-            require(name == "return_ferry", "The optional native clock pause belongs to the return ferry.")
+            require(name == "return_ferry", "The native clock pause belongs to the return ferry.")
             verify_native_clock_pause.validate(leg["native_clock_pause_probe"], leg, ticket)
         number(leg.get("travelled_metres"), 8, 32768, "Observed ferry movement")
         door = mapping(leg.get("door"), "Native open ferry door")
@@ -124,10 +127,10 @@ def validate(result, source, seed, countries=2, size=1024, regionals=1):
     return {"ferry_journeys": 2, "source": source, "seed": seed, "expected_images": images}
 
 
-def verify(directory, source, seed, countries=2, size=1024, regionals=1):
+def verify(directory, source, seed, countries=2, size=1024, regionals=1, *, require_clock_pause=False):
     directory = Path(directory)
     result = json.loads(_read_file(directory / "result.json", 64, 2_000_000), object_pairs_hook=_unique_object, parse_constant=_invalid_constant)
-    facts = validate(result, source, seed, countries, size, regionals)
+    facts = validate(result, source, seed, countries, size, regionals, require_clock_pause=require_clock_pause)
     captures = mapping(result.get("screenshots"), "Actual ferry client captures")
     for name, view in facts.pop("expected_images").items():
         capture = _capture(directory, captures.get(name), name)
@@ -145,8 +148,11 @@ def main():
     parser.add_argument("--countries", type=int, default=2)
     parser.add_argument("--country-size", type=int, default=1024)
     parser.add_argument("--regionals", type=int, default=1)
+    parser.add_argument("--require-clock-pause", action="store_true",
+                        help="Require the actual 24-second server pause with ongoing native rendering on the return ferry.")
     args = parser.parse_args()
-    print(json.dumps(verify(args.evidence, args.expected_source, args.expected_seed, args.countries, args.country_size, args.regionals), sort_keys=True))
+    print(json.dumps(verify(args.evidence, args.expected_source, args.expected_seed, args.countries, args.country_size,
+                           args.regionals, require_clock_pause=args.require_clock_pause), sort_keys=True))
 
 
 if __name__ == "__main__":

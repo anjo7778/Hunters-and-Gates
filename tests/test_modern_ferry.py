@@ -1,7 +1,10 @@
 """Contract tests only; these synthetic dictionaries are never runtime evidence."""
 import copy
+import json
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
@@ -115,6 +118,18 @@ class FerryEvidenceContractTest(unittest.TestCase):
         del value["journeys"]["coastal_ferry_journey"]["legs"][0]["native_wait"]
         with self.assertRaisesRegex(ValueError, "Frozen native ferry wait"):
             gate.validate(value, "a" * 40, 23)
+
+    def test_ci_cli_rejects_missing_clock_pause_before_inspecting_images(self):
+        # All ordinary journey/reopen metadata passes, but this run never
+        # performed the pause. Exercise the real CLI flag through both layers.
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / "result.json").write_text(json.dumps(fixture()))
+            result = subprocess.run(
+                [sys.executable, gate.__file__, "--evidence", directory,
+                 "--expected-source", "a" * 40, "--expected-seed", "23", "--require-clock-pause"],
+                capture_output=True, text=True, check=False)
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("The required native clock pause was not observed", result.stderr)
 
     def test_native_origin_binds_to_the_actual_return_alighting_platform(self):
         value = fixture()

@@ -227,9 +227,14 @@ def release_body(record: dict) -> str:
             f"Source commit: `{record['source_sha']}`\n\n"
             f"SHA-256: `{record['sha256']}`\n\nSize: {record['size']} bytes.\n\n"
             f"Passed {record['tests']['unit_tests']} unit tests and {record['tests']['native_integration']} native Minecraft GameTests. "
-            "Publication also requires the rendered singleplayer client job to pass on this source. "
-            "Its separate artifact records native keybinding/network checks and framebuffer captures. "
+            "Publication also requires ordinary rendered singleplayer, city native/rendered checks, "
+            "complete modern paid passenger and private-aircraft journeys, the coastal ferry with its native clock-pause check, "
+            "and independent city/modern generation-order jobs on this source. "
+            "Their separate artifacts retain native identities, actual save/reopen records and original framebuffer captures. "
             "Physical combat input and visual polish remain separate playtests.\n\n"
+            f"[Phase 4 player guide](https://github.com/{REPOSITORY}/blob/{record['source_sha']}/docs/PHASE4_PLAYER_GUIDE.md) "
+            f"and [current acceptance and activation record](https://github.com/{REPOSITORY}/blob/main/docs/PHASE4_ACCEPTANCE.md). "
+            "Managed installation uses the separately accepted pack manifest and lock on main.\n\n"
             "Licensed visual asset notices are included in META-INF/licenses; the repository asset library records provenance.\n\n"
             "This download contains only the Hunters & Gates addon. Its third-party dependencies are separate downloads.")
 

@@ -52,7 +52,7 @@ public final class HistoricalLegacy {
             if (event.origin() != Origin.COMMITTED || event.visibility() != Visibility.PUBLIC ||
                     !event.subjects().equals(List.of(hunter))) continue;
             switch (event.kind()) {
-                case HUNTER_ACHIEVEMENT -> achievements.put(event.id(), event);
+                case HUNTER_ACHIEVEMENT, HUNTER_RAID_CLEAR, HUNTER_RESCUE, HUNTER_DISCOVERY -> achievements.put(event.id(), event);
                 case LEGEND_RECOGNIZED, HUNTER_RETIRED, HUNTER_DECEASED -> records.add(event);
                 default -> { }
             }

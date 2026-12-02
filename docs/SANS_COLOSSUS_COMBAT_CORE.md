@@ -15,3 +15,13 @@ This PR adds a dependency-free Java 21 combat scheduler, not a registered Minecr
 ## Verification
 
 The two Java files were compiled directly with Java 21 and the standalone checks executed: 3,665 passing assertions, including 3,600 simulated tick checks over three minutes of funded idle upkeep, plus physical versus beam payment, limits, cancellation, stale tickets, stagger, failed payment and invalid numeric inputs. The same checks are wired into JUnit. These are component checks using a mock native balance, not Minecraft gameplay or native payment acceptance. Full Gradle build, native server/client integration and Test Studio release remain pending.
+
+## Second implementation checkpoint
+
+- The prepared `ColossusNativeRuntime` adapter calls the repository's existing native `HunterMana.current/maximum/spend` API. It accepts only a live, exact, funded Sans controller belonging to the same player, world and cast session; it rejects free-cast mode, unrelated sources and invalid ownership. It is not registered or invoked yet. The existing finite anchor must be replaced with a reviewed sustained admission/lifecycle before use.
+- `ColossusBeamGeometry` computes a bounded world-space ray from a supplied animated mouth position, clips it to the supplied unobstructed distance and checks actual target bounds against the same centerline. Unloaded/unknown geometry must supply zero. The entity and renderer must supply the real mouth transform and server block trace; this helper does not perform them.
+- The native runtime requires a single owner-session instance, server-thread tick ordering, real earned capacity, and entity-managed health, persistence, AI and movement. Neither a new ability ID nor an unlocked summon is introduced. No global combat or enemy-scaling change.
+
+### Local verification receipt
+
+Java 21 standalone compilation and execution: combat controller 3,665 assertions, beam geometry 319 assertions (26 directions, origin/range, target bounds, blocked endpoints, invalid numeric inputs). Geometry checks are also wired into JUnit. The native adapter is source-reviewed against the existing API but not compiled against Minecraft/SoloCraft here. No in-game verification, native payment proof, merged build or Test Studio activation is claimed.

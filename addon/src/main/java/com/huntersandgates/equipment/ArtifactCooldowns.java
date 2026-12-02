@@ -12,7 +12,8 @@ public final class ArtifactCooldowns {
     private static final String COOLDOWNS="huntersgates_artifact_cooldowns";
     private static final long INVALID=Long.MAX_VALUE;
     public static final String REGENERATION_RING="regeneration_ring";
-    private static boolean supported(String key){return REGENERATION_RING.equals(key);}
+    public static final String GUARDIAN_PENDANT="guardian_pendant";
+    private static boolean supported(String key){return REGENERATION_RING.equals(key)||GUARDIAN_PENDANT.equals(key);}
     private static CompoundTag get(CompoundTag root){
         if(root.contains(PERSISTED)&&!root.contains(PERSISTED,Tag.TAG_COMPOUND))return null;
         var p=root.getCompound(PERSISTED);

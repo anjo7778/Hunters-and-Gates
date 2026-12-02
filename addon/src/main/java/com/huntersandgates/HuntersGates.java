@@ -39,6 +39,7 @@ public final class HuntersGates {
         NeoForge.EVENT_BUS.register(com.huntersandgates.bestiary.NativeMonsterMaterialDrops.class);
         NeoForge.EVENT_BUS.register(PowerCombat.class);
         NeoForge.EVENT_BUS.register(PowerCommands.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.command.ArtifactCommands.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.platform.PowerRuntime.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.platform.NpcPowerProfiles.class);
         NeoForge.EVENT_BUS.register(com.huntersandgates.policy.PowerPolicyServer.class);

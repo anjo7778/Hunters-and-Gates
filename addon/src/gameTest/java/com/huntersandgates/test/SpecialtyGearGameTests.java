@@ -62,7 +62,7 @@ public final class SpecialtyGearGameTests {
     }
     @GameTest(template="empty",batch="equipment_content",timeoutTicks=40)
     public static void guardianPendantUsesRealNativeEffectAndFiniteCharges(GameTestHelper helper){
-        try(var fixture=TestHunters.awakened(helper)){
+        try(var fixture=TestHunters.awakened(helper);var recipient=TestHunters.awakened(helper)){
             var player=fixture.player;
             var pendant=ArtifactContent.GUARDIAN_PENDANT.get();
             var first=new ItemStack(pendant);
@@ -75,21 +75,28 @@ public final class SpecialtyGearGameTests {
             helper.assertTrue(first.getMaxDamage()==GuardianPendantItem.CHARGES&&first.getMaxStackSize()==1,"Finite single-stack artifact");
             pendant.use(helper.getLevel(),player,InteractionHand.MAIN_HAND);
             helper.assertTrue(player.hasEffect(MobEffects.ABSORPTION)&&player.getAbsorptionAmount()>=4F,"Actual native protection");
-            helper.assertTrue(first.getDamageValue()==1&&player.getCooldowns().isOnCooldown(pendant),"Exactly one charge and shared cooldown");
+            helper.assertTrue(player.getMainHandItem().getDamageValue()==1&&player.getCooldowns().isOnCooldown(pendant),"Exactly one charge and shared cooldown");
             pendant.use(helper.getLevel(),player,InteractionHand.OFF_HAND);
-            helper.assertTrue(second.getDamageValue()==0,"Other pendant cannot bypass cooldown");
+            helper.assertTrue(player.getOffhandItem().getDamageValue()==0,"Other pendant cannot bypass cooldown");
             player.getCooldowns().removeCooldown(pendant);
             var existing=player.getEffect(MobEffects.ABSORPTION);
             pendant.use(helper.getLevel(),player,InteractionHand.OFF_HAND);
-            helper.assertTrue(second.getDamageValue()==0&&player.getEffect(MobEffects.ABSORPTION)==existing,"Cannot refresh an existing ward");
+            helper.assertTrue(player.getOffhandItem().getDamageValue()==0&&player.getEffect(MobEffects.ABSORPTION)==existing,"Cannot refresh an existing ward");
             player.removeEffect(MobEffects.ABSORPTION);player.setAbsorptionAmount(0);
-            player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,400,2));
+            player.getCooldowns().removeCooldown(pendant);
             pendant.use(helper.getLevel(),player,InteractionHand.OFF_HAND);
-            helper.assertTrue(second.getDamageValue()==0&&player.getEffect(MobEffects.ABSORPTION).getAmplifier()==2,"Stronger native absorption preserved");
-            player.removeEffect(MobEffects.ABSORPTION);player.setAbsorptionAmount(0);
-            first.setDamageValue(GuardianPendantItem.CHARGES-1);
-            pendant.use(helper.getLevel(),player,InteractionHand.MAIN_HAND);
-            helper.assertTrue(first.isEmpty()&&player.hasEffect(MobEffects.ABSORPTION),"Last charge consumes the pendant");
+            helper.assertTrue(!player.hasEffect(MobEffects.ABSORPTION)&&player.getOffhandItem().getDamageValue()==0
+                &&ArtifactCooldowns.remaining(player,ArtifactCooldowns.GUARDIAN_PENDANT)==900,
+                "Saved cooldown prevents reactivation even if transient cooldown is cleared");
+            var last=player.getMainHandItem().copy();last.setDamageValue(GuardianPendantItem.CHARGES-1);
+            var other=recipient.player;other.setItemInHand(InteractionHand.MAIN_HAND,last);
+            other.addEffect(new MobEffectInstance(MobEffects.ABSORPTION,400,2));
+            pendant.use(helper.getLevel(),other,InteractionHand.MAIN_HAND);
+            helper.assertTrue(other.getMainHandItem().getDamageValue()==GuardianPendantItem.CHARGES-1
+                &&other.getEffect(MobEffects.ABSORPTION).getAmplifier()==2,"Stronger native absorption preserved");
+            other.removeEffect(MobEffects.ABSORPTION);other.setAbsorptionAmount(0);
+            pendant.use(helper.getLevel(),other,InteractionHand.MAIN_HAND);
+            helper.assertTrue(other.getMainHandItem().isEmpty()&&other.hasEffect(MobEffects.ABSORPTION),"Last charge consumes the transferred pendant");
         }
         helper.succeed();
     }

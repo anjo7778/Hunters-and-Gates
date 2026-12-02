@@ -99,5 +99,16 @@
   "item.huntersgates.adamantite_guardian_lining": "Adamantite Guardian Infused Lining",
   "item.huntersgates.orichalcum_arcanist_lining": "Orichalcum Arcanist Infused Lining",
   "item.huntersgates.resonant_a_core": "A-Rank Resonant Core",
-  "item.huntersgates.dragon_scale_matrix": "Dragon Scale Matrix"
+  "item.huntersgates.dragon_scale_matrix": "Dragon Scale Matrix",
+  "key.categories.huntersgates.artifacts": "Hunters & Gates: Artifacts",
+  "key.huntersgates.artifact.guardian": "Activate Guardian Pendant",
+  "key.huntersgates.artifact.regeneration": "Activate Regeneration Ring",
+  "item.huntersgates.artifact.necklace_hint": "Equip in a Curios necklace slot. Assign Activate Guardian Pendant in Controls.",
+  "item.huntersgates.artifact.ring_hint": "Equip in a Curios ring slot. Assign Activate Regeneration Ring in Controls.",
+  "message.huntersgates.artifact.help": "Use /hgartifact guardian or /hgartifact regeneration to activate an equipped artifact.",
+  "message.huntersgates.artifact.activated": "%s activated.",
+  "message.huntersgates.artifact.not_equipped": "Equip a charged %s in its active Curios slot.",
+  "message.huntersgates.artifact.ineligible": "%s cannot activate in your current condition.",
+  "message.huntersgates.artifact.cooldown": "%s is on cooldown.",
+  "message.huntersgates.artifact.unavailable": "%s is unavailable; check Curios and the equipped slot."
 }

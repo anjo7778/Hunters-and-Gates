@@ -1264,7 +1264,8 @@
           "cooldown_ticks": 900,
           "charges": 8,
           "activation": "use_in_hand",
-          "reject_existing_absorption": true
+          "reject_existing_absorption": true,
+          "persistent_player_cooldown": true
         }
       ],
       "manufacturing": {
@@ -1292,7 +1293,8 @@
           "huntersgates:orichalcum_ingot",
           "huntersgates:resonant_a_core"
         ]
-      }
+      },
+      "curios_slot": "necklace"
     },
     {
       "id": "huntersgates:mithril_helmet_blank",
@@ -2086,7 +2088,8 @@
           "huntersgates:aetherium_ingot",
           "huntersgates:resonant_a_core"
         ]
-      }
+      },
+      "curios_slot": "ring"
     }
   ],
   "worldgen_enabled": false,
@@ -3629,5 +3632,20 @@
     "rank_enforcement": false,
     "unique_ownership": false,
     "changes_durability": false
+  },
+  "curios_contract": {
+    "status": "optional_integration_pending_native_verification",
+    "target": "9.5.1+1.21.1",
+    "projectID": 309927,
+    "fileID": 6529130,
+    "slots": {
+      "ring": 2,
+      "necklace": 1
+    },
+    "activation": "manual_configurable_keys_or_native_player_command",
+    "hand_fallback": true,
+    "active_equipped_slots_only": true,
+    "shared_player_cooldown": true,
+    "unique_ownership": false
   }
 }

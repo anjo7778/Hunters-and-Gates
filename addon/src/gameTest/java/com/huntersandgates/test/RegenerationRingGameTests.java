@@ -34,6 +34,7 @@ public final class RegenerationRingGameTests {
             player.removeEffect(MobEffects.REGENERATION);
             player.getPersistentData().putString("unrelated_fixture","keep");
             ring.use(helper.getLevel(),player,InteractionHand.MAIN_HAND);
+            stack=player.getMainHandItem();
             var effect=player.getEffect(MobEffects.REGENERATION);
             helper.assertTrue(effect!=null&&effect.getAmplifier()==1&&effect.getDuration()==200
                 &&RegenerationRingItem.remaining(stack)==5&&player.getCooldowns().isOnCooldown(ring),"Real native healing effect and one charge consumed");
@@ -42,7 +43,7 @@ public final class RegenerationRingGameTests {
                 "Exact saved cooldown and unrelated data preserved");
             player.removeEffect(MobEffects.REGENERATION);player.getCooldowns().removeCooldown(ring);
             ring.use(helper.getLevel(),player,InteractionHand.OFF_HAND);
-            helper.assertTrue(!player.hasEffect(MobEffects.REGENERATION)&&RegenerationRingItem.remaining(copy)==6,
+            helper.assertTrue(!player.hasEffect(MobEffects.REGENERATION)&&RegenerationRingItem.remaining(player.getOffhandItem())==6,
                 "Clearing transient cooldown cannot reactivate another copy");
             var saved=player.getPersistentData().copy();long now=helper.getLevel().getServer().overworld().getGameTime();
             helper.assertTrue(ArtifactCooldowns.remaining(saved,key,now)==1800
@@ -58,7 +59,7 @@ public final class RegenerationRingGameTests {
             recipient.player.setHealth(Math.max(1F,recipient.player.getMaxHealth()-6F));
             recipient.player.setItemInHand(InteractionHand.MAIN_HAND,last);
             ring.use(helper.getLevel(),recipient.player,InteractionHand.MAIN_HAND);
-            helper.assertTrue(last.isEmpty()&&recipient.player.hasEffect(MobEffects.REGENERATION),"Final charge consumes item");
+            helper.assertTrue(recipient.player.getMainHandItem().isEmpty()&&recipient.player.hasEffect(MobEffects.REGENERATION),"Final charge consumes item");
             var malformed=new ItemStack(ring);CustomData.update(DataComponents.CUSTOM_DATA,malformed,t->t.putInt(RegenerationRingItem.SPENT,-1));
             helper.assertTrue(RegenerationRingItem.remaining(malformed)==0,"Malformed charge count fails closed");
         }

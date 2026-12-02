@@ -620,6 +620,8 @@ public final class RenderedClientSmoke {
         });
         serverAction("native authored ore gallery placement and finite extraction", NativeGateDepositClientProbe::run);
         serverAction("actual SLR generators allocate exact D-S ore budgets without refill", NativeOreTrialClientProbe::run);
+        if(ModList.get().isLoaded("curios"))
+            serverAction("actual Curios equipped artifact activation and shared cooldown",CuriosArtifactClientProbe::run);
         serverAction("actual upper-rank Expansion gate binding and native layout survey", NativeExpansionLayoutClientProbe::run);
         serverAction("native upper generation and explicit finite outcrop allocator replay", NativeUpperGeneratedOreProbe::run);
         // Native entry is an asynchronous donor transaction. Run it in the

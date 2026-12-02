@@ -36,6 +36,9 @@ public final class ColossusCombatController {
     private final Slot[] slots={new Slot(),new Slot(),new Slot()};
     private final LinkedHashMap<UUID,Slot> active=new LinkedHashMap<>();
     private long lastTick=-1,nextBeamStrike;
+    private List<UUID> paidUpkeep=List.of();
+    /** Consume the exact successful upkeep receipts once; not an admission or damage token. */
+    public List<UUID> takePaidUpkeep(){var result=paidUpkeep;paidUpkeep=List.of();return result;}
 
     public int size(){return active.size();}
     public List<UUID> bodies(){return List.copyOf(active.keySet());}
@@ -43,11 +46,15 @@ public final class ColossusCombatController {
     public boolean admitPaid(UUID body,int earnedLimit,long now){
         if(body==null||!safeTick(now)||now<lastTick||earnedLimit<1||earnedLimit>MAX_SUMMONS
                 ||active.size()>=earnedLimit||active.containsKey(body))return false;
-        for(var slot:slots)if(slot.body==null){
-            slot.body=body;slot.upkeepAt=now+UPKEEP_TICKS;slot.command=Command.FOLLOW;slot.pending=null;
-            active.put(body,slot);return true;
-        }
+        for(int i=0;i<earnedLimit;i++)if(slots[i].body==null)return admitPaid(body,earnedLimit,i,now);
         return false;
+    }
+    /** Durable roster index and transient cooldown index must agree. */
+    public boolean admitPaid(UUID body,int earnedLimit,int index,long now){
+        if(body==null||!safeTick(now)||now<lastTick||earnedLimit<1||earnedLimit>MAX_SUMMONS||index<0||index>=earnedLimit
+                ||active.size()>=earnedLimit||active.containsKey(body)||slots[index].body!=null)return false;
+        var slot=slots[index];slot.body=body;slot.upkeepAt=now+UPKEEP_TICKS;slot.command=Command.FOLLOW;slot.pending=null;
+        active.put(body,slot);return true;
     }
     public boolean dismiss(UUID body){
         Slot slot=active.remove(body);if(slot==null)return false;
@@ -72,6 +79,7 @@ public final class ColossusCombatController {
      */
     public List<UUID> advance(long now,Set<UUID> retained,int earnedLimit,Mana mana){
         Objects.requireNonNull(retained);
+        paidUpkeep=List.of();
         var removed=new ArrayList<UUID>();
         if(!safeTick(now)||now<lastTick||earnedLimit<0||earnedLimit>MAX_SUMMONS){retireAll(removed);return List.copyOf(removed);}
         if(now==lastTick)return List.of();
@@ -81,6 +89,7 @@ public final class ColossusCombatController {
             if(!retained.contains(id)||now-slot.upkeepAt>=UPKEEP_TICKS)retire(id,removed);
             else if(slot.pending!=null&&now>slot.pending.strikeTick)slot.pending=null;
         }
+        for(int index=slots.length-1;index>=earnedLimit;index--)if(slots[index].body!=null)retire(slots[index].body,removed);
         while(size()>earnedLimit)retire(newest(),removed);
         if(active.isEmpty())return List.copyOf(removed);
         int unit=mana==null?-1:cost(mana.maximum(),1);
@@ -91,7 +100,11 @@ public final class ColossusCombatController {
         }
         if(due>0){
             if(!mana.spend((int)due)||!usable(mana)){retireAll(removed);return List.copyOf(removed);}
-            for(Slot slot:active.values())if(slot.upkeepAt<=now)slot.upkeepAt+=UPKEEP_TICKS;
+            var receipts=new ArrayList<UUID>();
+            for(var entry:active.entrySet())if(entry.getValue().upkeepAt<=now){
+                entry.getValue().upkeepAt+=UPKEEP_TICKS;receipts.add(entry.getKey());
+            }
+            paidUpkeep=List.copyOf(receipts);
         }
         return List.copyOf(removed);
     }

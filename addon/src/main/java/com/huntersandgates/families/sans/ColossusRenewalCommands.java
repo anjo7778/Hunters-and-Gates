@@ -22,6 +22,11 @@ public final class ColossusRenewalCommands {
     @SubscribeEvent public static void register(RegisterCommandsEvent event){
         var command=Commands.literal("huntercolossus").executes(c->status(c.getSource()));
         command.then(Commands.literal("status").executes(c->status(c.getSource())));
+        command.then(Commands.literal("select").then(Commands.argument("slot",IntegerArgumentType.integer(1,3)).executes(c->{
+            int slot=IntegerArgumentType.getInteger(c,"slot");
+            return result(c.getSource(),ColossusSessions.select(c.getSource().getPlayerOrException(),slot-1),"Selected Colossus "+slot);
+        })));
+        command.then(Commands.literal("menu").executes(c->openMenu(c.getSource())));
         command.then(Commands.literal("repair").then(Commands.argument("enabled",BoolArgumentType.bool()).executes(c->
                 edit(c.getSource(),s->new Settings(BoolArgumentType.getBool(c,"enabled"),s.rebuild(),s.reserve(),s.priority(),s.beam())))));
         command.then(Commands.literal("reconstruct").then(Commands.argument("enabled",BoolArgumentType.bool()).executes(c->
@@ -46,6 +51,9 @@ public final class ColossusRenewalCommands {
                         java.util.Arrays.stream(ColossusCombatController.Attack.values()).map(a->a.name().toLowerCase(Locale.ROOT)).toList(),b))
                 .executes(c->strike(c.getSource(),StringArgumentType.getString(c,"attack")))));
         event.getDispatcher().register(command);
+    }
+    private static int openMenu(CommandSourceStack source)throws CommandSyntaxException{
+        return result(source,ColossusMenuNetwork.open(source.getPlayerOrException()),"Colossus management opened");
     }
     private static int control(CommandSourceStack source,ColossusCombatController.Command next)throws CommandSyntaxException{
         var owner=source.getPlayerOrException();var active=ColossusSessions.current(owner);
@@ -73,6 +81,7 @@ public final class ColossusRenewalCommands {
         if(!PowerCombat.eligible(owner,PowerFamily.SANS)){source.sendFailure(Component.literal("An awakened Sans owner is required."));return 0;}
         var result=ColossusRecoveryStore.settings(owner);
         if(result.isEmpty()){source.sendFailure(Component.literal("Unknown saved settings; original preserved."));return 0;}
+        source.sendSuccess(()->Component.literal(ColossusSessions.status(owner)),false);
         var s=result.get();source.sendSuccess(()->Component.literal("Colossus: repair="+s.repair()+"; reconstruct="+s.rebuild()
                 +"; reserve="+s.reserve()+"%; priority="+s.priority()+"; beam="+s.beam()),false);return 1;
     }

@@ -4,6 +4,7 @@ import com.huntersandgates.families.sans.SansTechniqueRules;
 import com.huntersandgates.platform.*;
 import com.huntersandgates.policy.PowerMastery;
 import com.huntersandgates.power.*;
+import com.huntersandgates.progression.PowerProgression;
 import com.huntersandgates.integration.NativeHunterAccess;
 import net.minecraft.gametest.framework.*;
 import net.neoforged.neoforge.gametest.*;
@@ -13,6 +14,49 @@ import java.util.ArrayList;
 
 @GameTestHolder("huntersgates") @PrefixGameTestTemplate(false)
 public final class SansTechniqueNativeGameTests {
+    @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
+    public static void techniquesRequirePlayerNativeLevelAndEarnedMastery(GameTestHelper h){
+        var gates=java.util.Map.of("sans_bone_lance",15,"sans_soul_impact",35,"sans_soul_restoration",38,
+                "sans_soul_grip",41,"sans_bone_vortex",55,"sans_soul_crush",55);
+        var npc=FormationGameTests.enemy(h);
+        try{
+            for(var entry:gates.entrySet()){
+                var a=PowerCatalog.get().abilities().get(entry.getKey());int level=entry.getValue();
+                h.assertTrue(PowerEvolution.playerOnly(a),a.id()+" must remain player-only");
+                h.assertTrue(PowerEvolution.minimumLevel(a)==level,a.id()+" must retain its native level gate");
+                h.assertTrue(!PowerEvolution.canUse(npc,a),a.id()+" must reject non-player actors");
+                var required=a.requiredMastery();
+                var lower=PowerMastery.values()[Math.max(0,required.ordinal()-1)];
+                try(var f=FormationGameTests.prepare(h,lower)){
+                    var p=f.player;
+                    if(required!=PowerMastery.BEGINNER){
+                        f.state().Level=level;f.state().prevLevel=level;PowerProfiles.ensureAwakening(p);
+                        h.assertTrue(!PowerEvolution.canUse(p,a)&&!NativeHunterAccess.hasLearned(p,a.name()),
+                                a.id()+" must require earned mastery even at its native level");
+                    }
+                    f.state().Level=level-1;f.state().prevLevel=level-1;
+                    var portfolio=PowerProgression.get(p).orElseThrow();var progress=portfolio.families().get("sans");
+                    var next=portfolio.progress("sans",progress.preserveLegacy(required,progress.legacyAbilities()));
+                    h.assertTrue(next.equals(portfolio)||PowerProgression.updatePlayer(p,portfolio.revision(),next),
+                            "Cannot seed fixture mastery for "+a.id());
+                    PowerProfiles.ensureAwakening(p);
+                    h.assertTrue(!PowerEvolution.canUse(p,a)&&!NativeHunterAccess.hasLearned(p,a.name()),
+                            a.id()+" must reject a hunter one level below its gate despite earned mastery");
+                    f.state().Level=level;f.state().prevLevel=level;PowerProfiles.ensureAwakening(p);
+                    h.assertTrue(PowerEvolution.canUse(p,a)&&NativeHunterAccess.hasLearned(p,a.name()),
+                            a.id()+" must unlock at its exact native level with earned mastery");
+                }
+            }
+            for(String id:new String[]{"bone_barrage","shortcut"}){
+                var a=PowerCatalog.get().abilities().get(id);
+                h.assertTrue(!PowerEvolution.playerOnly(a)&&PowerEvolution.minimumLevel(a)==1,
+                        id+" must retain its legacy scope and level");
+                h.assertTrue(PowerEvolution.canUse(npc,a),id+" must retain legacy non-player eligibility");
+            }
+        }finally{npc.discard();}
+        h.succeed();
+    }
+
     @GameTest(template="formation_arena",setupTicks=4,timeoutTicks=80)
     public static void soulRestorationNeedsNativePaymentAndHealsActualHealth(GameTestHelper h){
         try(var f=FormationGameTests.prepare(h,PowerMastery.INTERMEDIATE)){

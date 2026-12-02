@@ -1,4 +1,31 @@
-# Sans Colossus combat core — component checkpoint
+# Sans Colossus combat core — integration status and checkpoint history
+
+## Current integration status — 2026-12-02
+
+Local integration source `f61ff9cff119f035f1fce68c9b8e011cc14961cc` combines
+the registered native Colossus, earned three-slot roster, owner management menu,
+and six additional Sans techniques. Sans has 43 registered abilities; the
+three Colossus slots are instances of one ability. The management screen has
+four pages: Roster, Orders, Attacks and Recovery.
+
+On that source, the full-pack Java 21 Gradle build, production/GameTest/client-test
+compilation, **234 JVM tests**, and **489 required Minecraft GameTests** passed.
+The native suite includes paid roster snapshot/selection, independent health,
+selected-source Hold/Dismiss, no redirection after dismissal, and preservation
+of unknown saved data. All **178 Python tests** and generated-content verification
+also passed; the generated catalogue contains 74 families and 296 abilities.
+
+Actual management-menu packet exchange and rendered GUI interaction remain
+unverified on this combined source. Full natural mastery-challenge playthrough,
+multi-body rendered acceptance, final balance and release/Test Studio promotion
+remain pending. The verified work is local; no remote update is claimed.
+
+Earlier checkpoints below record the state at each original implementation
+stage. Their one-body limits, unregistered components, separate branches and
+pending local compilation describe those stages, not the current integration.
+Checkpoint ten and the current verification receipt supersede those statuses.
+
+## First implementation checkpoint — historical
 
 This PR adds a dependency-free Java 21 combat scheduler, not a registered Minecraft summon or a completed Colossus. It is scoped to the Sans lead branch. The existing shared wolf/stag summon bodies and family extension controllers have finite lifetimes; the latter also have a four-block registration bound. Do not reuse those finite lifetimes for a sustained dragon or weaken the bounds of unrelated families.
 
@@ -67,3 +94,65 @@ Owner-only commands now reach live paid sources: follow, guard, attack, hold, ri
 Added native survival GameTest for level 49/50, actual exact payment, insufficient mana, idle upkeep and cleanup; generic player matrix and rendered-client probe require actual owned body and renderer. The new ability is intentionally not used by NPCs; existing legacy NPC regression cases remain intact. Native gallery fixtures set the appropriate level instead of bypassing the gate.
 
 **Actual local verification:** Java 21 compiled and executed `ColossusSkillRules.java` and `ColossusSkillRulesChecks.java`, 60,009 assertions passed; expected Git blob hashes bd13e083965a314651d1124c2383e39c1e8ee1d2 and 4598bf755c1a24b278614a3aeb9fbb94c2f39bb8. These are pure numeric and eligibility checks only. No native compilation or in-game evidence is claimed. The full Minecraft build is not executable in the local container because the pinned dependencies are absent and GitHub cannot resolve there. Do not merge, publish, or activate this candidate until exact hosted native and rendered-client gates succeed.
+
+## Eighth checkpoint — owner management interface (stacked development PR)
+
+This follow-up branches from the exact seventh checkpoint c5bc344d8e289cfee9cfc6377b863f21a7b5b52f without changing its running workflow. It adds `/huntercolossus menu` on compatible clients: three pages for orders, explicit aimed attacks (including riding) and recovery preferences, real server health/mana percentage/status refreshed every two seconds, and an explicit Apply/Revert settings draft. The server rejects stale settings baselines, unknown save versions, non-Sans users, foreign menu tokens, replayed requests, arbitrary action/target strings and excessive request cadence. The existing owner anchor and native scheduler remain the sole execution and payment owners. No packet creates a summon, grants mana, changes mastery or accepts client damage/positions. The menu supports the current one-body runtime only; no additional summon challenge is granted.
+
+The dependency-free menu protocol and its checks were compiled and executed in Java 21: **4,065 assertions passed**, exact local Git blobs 88037ada74370c61a43f6f5a2391861e04e63749 and e8b98cc077fd5bfb0dfe9eb69391630e1bebbc52. This validates parsing, bounded fields, sequencing, replay, rate limiting and expiry; it does not prove actual networking or GUI rendering. Native compilation, actual menu save, denied-owner packet and rendered-client checks on this follow-up remain required. Neither the current Colossus PR nor this branch has been merged or released by this checkpoint.
+
+## Ninth checkpoint — earned simultaneous Colossus capacity
+
+Stacked on the verified one-body commit c5bc344d8e289cfee9cfc6377b863f21a7b5b52f (workflow 46933472020 passed native and rendered gates). The new roster preserves v1/v2 health as slot 1, independently saves up to three health fractions and permanent sequential certificates, never saves live entities or native payment tokens, and fails closed on unknown versions. Effective capacity above one requires earned Transcendent mastery. Pending slots reserve before native join callbacks; every additional body is a distinct full native 18% paid cast using the existing native cooldown and the shared construct budgets. The sole capacity exception is scoped to the exact funded Colossus handler, not other families. A shared scheduler debits 1% per body per second and staggers beams, retains stable slot cooldowns, and retires newest bodies when combined upkeep cannot be paid.
+
+Proposed certificate objectives: first, 60 actual paid combat seconds plus 10 confirmed hits against 3 distinct naturally encountered hostile targets; second, 120 paid combat seconds per dragon with both alive and recently fighting, at least 20 confirmed hits (minimum 5 per dragon) across 5 distinct hostiles. Idle casts, neutral targets, farm-tagged targets, other summons, and repeated same-tick receipts do not count. Unfinished progress is session-local and resets on relevant dismissal/logout; earned certificates persist. The owner can view all slot health/status and select an active slot with `/huntercolossus select <1|2|3>`. Menu branch #62 is deliberately separate and will need a roster-aware selector when integrated.
+
+Local Java 21 actual checks: 5,211 roster/certificate checks and 3,665 original combat-controller checks passed; exact committed roster, mastery and checks blobs bd0eb4bbfd34cc54f5deaa802c7c6efe3e943572, 7f7b24a9a5c0dfdf741e803bd3f1d5afc40443a8, 5e1a8d4fc0e48ada007a870c237d92393cd76976; changed combat controller blob 94b175ef3cc4eb73ee327bfb0b71a56138113a21. Native multi-body GameTest uses a restored earned-certificate save fixture, not manufactured runtime payment. Full native challenge playthrough, menu integration, save/rejoin and actual multi-body rendered acceptance remain unverified. No release or Test Studio changes.
+
+## Tenth checkpoint — management of the earned roster
+
+The management and mastery sources are reconciled. `/huntercolossus menu` now
+shows a Roster page with the three stable slots, each slot's own saved health and
+live phase, the earned simultaneous capacity, and the server-owned selection.
+Earned dormant slots can be inspected; locked slots cannot be selected. Orders,
+aimed attacks, riding and dismissal use only the selected active paid source.
+A dormant selection does not silently redirect commands to a sibling. Recovery
+preferences retain their existing owner-wide scope and are labeled as shared.
+
+Menu protocol version 2 sends exactly three bounded display records. The
+server remembers the selected slot and source UUID it last showed, and refuses
+an order if external selection, dismissal or replacement changed that source.
+Client packets cannot supply a target/source UUID, arbitrary slot index, health, capacity,
+damage or payment. Existing menu tokens, sequence/rate checks, settings baseline,
+owner/eligibility checks and the native anchor's execution/payment checks remain
+in force. Opening or selecting a roster slot grants no summon or certificate.
+
+Actual local Java 21 compilation and execution: **4,096 menu protocol checks
+passed**, including source replacement, stale selection, dormant targets,
+capacity/order/health bounds and the existing replay/expiry cases. The native
+paid multi-body fixture now additionally checks the roster snapshot, locked
+selection, independent third-source Hold/Dismiss, no redirect after dismissal,
+unchanged native mana and preservation of an unknown save version. Those new
+Minecraft assertions passed in the combined 489-test run at the source recorded
+above. Actual menu packets and rendered GUI interaction remain unverified;
+current client acceptance is required before release. No release pins or Test
+Studio instance are changed.
+
+### Combined verification commands
+
+Run with Java 21, Gradle 9.2.1 and the hash-pinned full-pack dependencies:
+
+```text
+# From addon/; the local run used an isolated populated Gradle cache and --offline.
+gradle --no-daemon -PfullPackRuntime=true build compileGameTestJava compileClientTestJava runGameTestServer
+# From the repository root.
+python -m unittest discover -s tests -v
+python tools/family_content.py generate --check
+```
+
+The JVM XML reports 234 tests with zero failures, errors or skips. The fresh
+`addon/build/gametest-world/gametest-results.xml` contains 489 cases with zero
+failures or errors; the server reported all 489 required tests passed. Generated
+content verification reported no changed outputs. The rendered client was not
+run locally because this environment has no Xvfb display runner; hosted or
+interactive client verification must still exercise the current source.

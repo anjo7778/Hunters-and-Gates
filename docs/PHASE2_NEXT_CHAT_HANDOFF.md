@@ -45,27 +45,44 @@ physical playtest feel. The old `157e0c2` controls evidence remains rejected.
 |---|---|
 | Local build and tests | 347 Java, 302 Python, client-test compilation; 440 full native and 288 optional-absence cases, both persisted process exits 0 |
 | Hosted PR build | 302 Python, 347 Java, 440 full native, 288 optional-absence; collector/package/upload succeeded |
+| Hosted exact-e00 build | 302 Python, 347 Java, 440 full native, 288 optional-absence; original log, collector and packaging corroborated |
 | Rendered cities | 474 native city tests; 58 client checks, 839 frames, five original captures; same saved world/profile/geometry/terrain, five block hashes and road topology preserved |
+| Independent city-order seed 3 | Two fresh worlds; 98 matching full-height chunks, 196 FULL requests, six captures, 467 checks and 5,366 frames; strict verifier passed |
+| Independent city-order seed 23 | Two fresh worlds; 98 matching full-height chunks, 196 FULL requests, six captures, 467 checks and 5,431 frames; strict verifier passed |
 | City-disabled order control | Diagnostic only: 98 compared chunks, 97 differing block hashes/counts; `city_audit_acceptance=false` |
 
 Original local reports remain in the
 [local checkpoint](evidence/phase2/local-e00aa1e/README.md). The hosted
-[build receipt](evidence/phase2/rendered-e00aa1e/build-checkpoint.json),
+[PR build receipt](evidence/phase2/rendered-e00aa1e/build-checkpoint.json),
+[exact-e00 build receipt](evidence/phase2/rendered-e00aa1e/build-e00aa1e-checkpoint.json),
 [rendered-city receipt](evidence/phase2/rendered-e00aa1e/city-checkpoint.json)
 and [city-disabled diagnostic](evidence/phase2/rendered-e00aa1e/city-disabled-diagnostic.json)
 retain their separate boundaries. PR build job `143731216044` in run
 `46956181459` used actual merge checkout
 `933baf9aaf2585b31d09913721c8cc9aa3c8bf1c`; its tree independently matches `e00aa1e`.
 
-At **20:15:25 UTC on December 2**, the push client, rendered-city and
-city-disabled jobs had succeeded; push build and both independent seed jobs
-were queued. The PR build had succeeded, its other five jobs were queued,
-and no powers job was running. No failures or cancellations were reported.
-At **20:16:30 UTC**, push build started; **all independent seed jobs remained
-queued**. Seeds **3 and 23 are still pending in this checkpoint**. The
-fixed-seed rendered city explicitly does not compare independent generation
-orders, and the city-disabled diagnostic cannot replace that acceptance.
-Query fresh exact-source status before continuing.
+The [seed-3 receipt](evidence/phase2/rendered-e00aa1e/city-order-seed3-checkpoint.json)
+and [seed-23 receipt](evidence/phase2/rendered-e00aa1e/city-order-seed23-checkpoint.json)
+retain that same actual PR merge source, with independently verified tree
+equivalence to `e00aa1e`. In PR run `46956181459`, seed 3 used job
+`143731216715` / artifact `15650400567`; seed 23 used job `143731216539` /
+artifact `15652020038`. Their strict source/seed checks exited 0 and left the
+original files unchanged. This proves the recorded reversed regional discovery
+and explicit FULL request orders, not every internal scheduler ordering or
+human transport/visual acceptance. The city-disabled diagnostic retains its
+97 differences and false audit acceptance.
+
+By the independent verifications at **20:32:40 UTC** and **20:33:25 UTC on
+December 2, 2026**, **all distinct automated development gates had passing
+evidence**. The direct feature build also succeeded in push job `143731200505`,
+run `46956167716`, at exact `e00aa1e`. Its package is development metadata;
+neither it nor the PR package proves a published/downloaded release JAR.
+The full exact-source push workflow subsequently completed successfully:
+at the **20:44:26 UTC** final check, all six required jobs in run `46956167716`
+were successful and `publish-prerelease` was skipped as expected for a feature
+branch. The [workflow status snapshot](evidence/phase2/rendered-e00aa1e/workflow-status.json)
+records that result and the separately pending duplicate PR jobs. No release
+was published by this workflow.
 
 [Compatibility run 46956181451](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46956181451),
 job `143731006991`, succeeded for the selected published **0.5.0-alpha.5** pack.
@@ -195,8 +212,9 @@ Corrected source `e00aa1e` passed the local build, **347 Java tests**, the compl
 with both process exits retained. Those results are recorded in the
 [source-bound local checkpoint](evidence/phase2/local-e00aa1e/checkpoint.json).
 Its combined native client run and original screenshot review subsequently
-passed, as recorded in the accepted rendered checkpoint above. The independent
-city-order seeds and private/physical acceptance remain pending. The new
+passed, as recorded in the accepted rendered checkpoint above. Both independent
+city-order seeds subsequently passed at the identical-tree PR merge source;
+private/physical acceptance remains pending. The new
 rendered result comes from original corrected-source evidence, not from these
 headless server results or historical `157e0c2` evidence.
 
@@ -205,6 +223,8 @@ headless server results or historical `157e0c2` evidence.
 The original user file is
 `Kuro_Crimson_Techwear_1024_crown_fixed.appearance (1).json`. It is a Studio v2
 Cinematic project with Classic arms, `artworkFirst=false`, and a 1024 PNG.
+Its original file SHA-256 is
+`f922fdf728c6acc6c8e188be822930f593ae794dd91aa3e418f20245b1202993`.
 The original Studio Cinematic rule enables its contour even though the stored
 `bodyContour` checkbox is false. Chest depth is 0.85, width 1.0 and position 7.85.
 Preserve the selected arm model; do not silently turn this original into Slim.
@@ -223,22 +243,20 @@ captures should be called approval of the user's model in Minecraft.
 
 ## Completion gates
 
-1. Obtain and independently verify both current-source city-generation-order
-   seeds, **3 and 23**, with their original source-bound artifacts. They were
-   queued at the latest recorded observation. Keep the 97-difference
-   city-disabled diagnostic separate; it explicitly cannot pass the city audit.
-   Retain the accepted exact-source client/build/rendered-city evidence above.
-2. Run the private model in a display-capable local Minecraft runtime. Review
+1. Run the original private model in a display-capable local Minecraft runtime
+   using the [Windows quickstart](PHASE2_PRIVATE_WINDOWS_CHECK.md). Review
    actual armor, clothing edges, body/chest, first-person arms and animation
    frames without publishing the private artwork or captures.
-3. Complete physical keyboard/mouse and subjective camera/combat acceptance.
+2. Complete physical keyboard/mouse and subjective camera/combat acceptance.
    Keep it distinct from the passed synthetic native-widget/KeyMapping proof.
    Eye blinking is optional, not an acceptance blocker.
-4. Promote the tested WoM, ParCool and Epic ParCool dependency pins only as
+3. Promote the tested WoM, ParCool and Epic ParCool dependency pins only as
    part of accepted pack work. Choose a new unused release version and
    reconcile with current `main`; do not claim another phase's reserved version.
-   If implementation changes, rerun the affected gates against that source.
-5. Follow source merge, immutable publication and public-JAR/checksum
+   Retain the accepted client/build/rendered-city and both strict seed receipts.
+   If implementation changes, rerun the affected gates against that source;
+   duplicate queued jobs do not make already evidenced distinct gates pending.
+4. Follow source merge, immutable publication and public-JAR/checksum
    verification, then installed-pack compatibility and Windows
    install/update/rollback/resync/repair checks before activating the pack pin.
    A committed pin does not prove the user's local Studio has synchronized it.
@@ -248,10 +266,17 @@ by this handoff.
 
 ## Local private-profile verification command
 
+Use the [reviewed Windows quickstart](PHASE2_PRIVATE_WINDOWS_CHECK.md) for the
+real batch wrapper, pinned dependencies, exact `e00aa1e` checkout, original
+project checksum and complete commands. Its preparation creates a separate
+checkout and leaves the managed Test Studio instance untouched. This procedure
+has been reviewed against the source; private native execution is still pending.
+
 In a separate display-capable local checkout, select the original project with
 `HG_PHASE2_APPEARANCE_PROJECT` and set `GITHUB_SHA` to the exact clean checkout
-commit before starting the disposable `runClientSmoke` Gradle task. Do not set
-`CI` or `GITHUB_ACTIONS`; private fixtures are refused whenever either exists.
+commit before starting the disposable `runClientSmoke` Gradle task. If `CI` or
+`GITHUB_ACTIONS` exists, stop: private fixtures are refused even when the value
+is empty or false. Do not remove those markers to bypass the guard.
 The probe does not upload files, and its local output contains private captures
 that must remain on that machine.
 

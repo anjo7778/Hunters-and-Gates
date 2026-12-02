@@ -865,50 +865,147 @@
     "hosted_build": "build-checkpoint.json",
     "rendered_city": "city-checkpoint.json",
     "city_disabled_diagnostic": "city-disabled-diagnostic.json",
-    "local_native": "../local-e00aa1e/checkpoint.json"
-  },
-  "hosted_observation": {
-    "observed_at_utc": "2026-12-02T20:15:25Z",
-    "push_run": 46956167716,
-    "push": {
-      "client": "success",
-      "rendered_city": "success",
-      "city_disabled_control": "success",
-      "build": "queued",
-      "independent_city_seed_3": "queued",
-      "independent_city_seed_23": "queued"
-    },
-    "pr_run": 46956181459,
-    "pr": {
-      "build": "success",
-      "client": "queued",
-      "rendered_city": "queued",
-      "city_disabled_control": "queued",
-      "independent_city_seed_3": "queued",
-      "independent_city_seed_23": "queued"
-    },
-    "published_pack_compatibility_run": 46956181451,
-    "published_pack_compatibility": "success",
-    "running_jobs": 0,
-    "failures_or_cancellations": 0
+    "local_native": "../local-e00aa1e/checkpoint.json",
+    "hosted_build_actual_e00aa1e": "build-e00aa1e-checkpoint.json",
+    "independent_city_order_seed_3": "city-order-seed3-checkpoint.json",
+    "independent_city_order_seed_23": "city-order-seed23-checkpoint.json",
+    "completed_exact_source_workflow": "workflow-status.json"
   },
   "remaining_gates": {
-    "independent_city_order_seeds": [
-      3,
-      23
-    ],
-    "independent_city_order_acceptance": false,
     "private_Kuro_native_render": false,
     "physical_input_and_subjective_camera_combat_acceptance": false,
     "blinking": "optional; not a blocker",
     "release_published": false,
-    "managed_pack_activated": false
+    "managed_pack_activated": false,
+    "source_merge_accepted": false,
+    "published_jar_checksum_and_installed_pack_acceptance": false
   },
-  "scope": "Accepted original synthetic controls/Appearance/budget captures plus strict combined native-client assertions at the recorded source. Does not certify private artwork, physical gameplay feel, independent city-order worlds or an installed/public release.",
-  "hosted_followup_observation": {
-    "observed_at_utc": "2026-12-02T20:16:30Z",
-    "push_build": "in_progress",
-    "all_independent_city_seed_jobs": "queued",
-    "independent_seed_acceptance": false
-  }
+  "scope": "Accepted original synthetic controls/Appearance/budget captures plus strict combined native-client assertions at the recorded feature source, and separately source-bound build/rendered-city/independent city-order gates. PR reports retain their actual merge source identity with verified equal-tree mapping. Does not certify private artwork, physical gameplay feel, arbitrary internal scheduler orders, an installed/public release or completion of every duplicate workflow job.",
+  "added_gate_receipt_hashes": {
+    "city-order-seed3-checkpoint.json": {
+      "bytes": 8539,
+      "sha256": "b1dbda50eb3e6b6b16128f2750704edfe2577dc474659711e9e6b73811f7dcf0",
+      "original_receipt_retained_byte_identical": true
+    },
+    "city-order-seed23-checkpoint.json": {
+      "bytes": 5146,
+      "sha256": "5fe633d6eec7eecaade215944efac30c2356fe81b59ff194c2130dd05572a0b0",
+      "original_receipt_retained_byte_identical": true
+    },
+    "build-e00aa1e-checkpoint.json": {
+      "bytes": 3124,
+      "sha256": "9894dd91ad7cad811a430cb6bba2415e03a907310141851b26c87d28bb1c0e25",
+      "original_receipt_retained_byte_identical": false,
+      "scope": "bounded original hosted log/collector/package metadata; original receipt hash retained"
+    },
+    "workflow-status.json": {
+      "bytes": 2587,
+      "sha256": "96372716ea0e56453739da6b254b09153d4ca4c099f0d4d3f9970ae6ae1fc4f7",
+      "provenance": "Original GitHub run and job metadata read by root; bounded status snapshot."
+    }
+  },
+  "historical_hosted_observations": [
+    {
+      "observed_at_utc": "2026-12-02T20:15:25Z",
+      "push_run": 46956167716,
+      "push": {
+        "client": "success",
+        "rendered_city": "success",
+        "city_disabled_control": "success",
+        "build": "queued",
+        "independent_city_seed_3": "queued",
+        "independent_city_seed_23": "queued"
+      },
+      "pr_run": 46956181459,
+      "pr": {
+        "build": "success",
+        "client": "queued",
+        "rendered_city": "queued",
+        "city_disabled_control": "queued",
+        "independent_city_seed_3": "queued",
+        "independent_city_seed_23": "queued"
+      },
+      "published_pack_compatibility_run": 46956181451,
+      "published_pack_compatibility": "success",
+      "running_jobs": 0,
+      "failures_or_cancellations": 0
+    },
+    {
+      "observed_at_utc": "2026-12-02T20:16:30Z",
+      "push_build": "in_progress",
+      "all_independent_city_seed_jobs": "queued",
+      "independent_seed_acceptance": false
+    }
+  ],
+  "completed_automated_gates": {
+    "evidence_verified_through_utc": "2026-12-02T20:33:25.837723+00:00",
+    "all_distinct_automated_development_gates_have_passing_evidence": true,
+    "whole_workflow_completion_claimed": true,
+    "duplicate_workflow_jobs": "Separate PR jobs were still pending at the20:44:26 UTC observation; no whole-PR-workflow completion is inferred.",
+    "feature_source_commit": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+    "pr_actual_source_commit": "933baf9aaf2585b31d09913721c8cc9aa3c8bf1c",
+    "shared_source_tree": "5d9a2fbef1e1b1b8b8995d32e5e95bd7d8af5745",
+    "source_identity_rule": "The PR merge source remains its actual report identity; its Git tree independently matches the feature commit.",
+    "feature_build": {
+      "workflow_run": 46956167716,
+      "job_id": 143731200505,
+      "status": "success",
+      "java": 347,
+      "python": 302,
+      "full_native": 440,
+      "without_optional_society": 288,
+      "release_acceptance": false
+    },
+    "independent_city_order_seeds": [
+      {
+        "seed": 3,
+        "workflow_run": 46956181459,
+        "job_id": 143731216715,
+        "artifact_id": 15650400567,
+        "actual_source_commit": "933baf9aaf2585b31d09913721c8cc9aa3c8bf1c",
+        "verification_status": "passed",
+        "worlds": 2,
+        "matched_full_height_chunks": 98,
+        "explicit_full_requests": 196,
+        "screenshots": 6,
+        "checks": 467,
+        "world_frames": 5366,
+        "receipt": "city-order-seed3-checkpoint.json"
+      },
+      {
+        "seed": 23,
+        "workflow_run": 46956181459,
+        "job_id": 143731216539,
+        "artifact_id": 15652020038,
+        "actual_source_commit": "933baf9aaf2585b31d09913721c8cc9aa3c8bf1c",
+        "verification_status": "passed",
+        "worlds": 2,
+        "matched_full_height_chunks": 98,
+        "explicit_full_requests": 196,
+        "screenshots": 6,
+        "checks": 467,
+        "world_frames": 5431,
+        "receipt": "city-order-seed23-checkpoint.json"
+      }
+    ],
+    "city_order_scope": "Two fresh normal worlds per seed with opposite regional discovery and explicit FULL request orders. Complete build-height block registry-ID hashes/counts match for 98 sampled chunks per seed; mutable state properties and every internal scheduler ordering are outside the assertion.",
+    "city_disabled_diagnostic": {
+      "compared_chunks": 98,
+      "differing_block_hash_and_count_chunks": 97,
+      "city_audit_acceptance": false
+    },
+    "published_pack_compatibility": {
+      "workflow_run": 46956181451,
+      "version": "0.5.0-alpha.5",
+      "status": "success",
+      "development_release_acceptance": false
+    },
+    "completed_workflow_run": 46956167716,
+    "completed_workflow_source_commit": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+    "completed_workflow_conclusion": "success",
+    "required_jobs_successful": 6,
+    "publication_job": "skipped for feature branch",
+    "workflow_status_receipt": "workflow-status.json"
+  },
+  "private_windows_procedure": "../../../PHASE2_PRIVATE_WINDOWS_CHECK.md"
 }

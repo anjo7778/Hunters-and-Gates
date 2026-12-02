@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "corrected-feature-source-hosted-build-checkpoint",
+  "original_verification_receipt": {
+    "bytes": 3860,
+    "sha256": "9791a9e5b1811b047ad67e6026178ea9d6f97c03b6e456a661c6391edb2375a6"
+  },
+  "source_commit": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+  "source_tree": "5d9a2fbef1e1b1b8b8995d32e5e95bd7d8af5745",
+  "run_id": 46956167716,
+  "job_id": 143731200505,
+  "job_conclusion": "success",
+  "log_bytes": 512143,
+  "log_sha256": "e2bcf6ccfb6180755711d133a6466f8cf79a319a226b1c433905f1937ece0721",
+  "python_tests": 302,
+  "java_unit_tests": 347,
+  "required_native_tests": 440,
+  "native_tests_without_optional_society": 288,
+  "collector_summary": {
+    "schema": 1,
+    "commit": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+    "unit_tests": {
+      "status": "pass",
+      "tests": 347,
+      "failed": 0,
+      "skipped": 0
+    },
+    "native_integration": {
+      "status": "pass",
+      "tests": 440,
+      "failed": 0,
+      "skipped": 0
+    },
+    "without_optional_society": {
+      "status": "pass",
+      "tests": 288,
+      "failed": 0,
+      "skipped": 0
+    },
+    "client_visuals": "not_tested_in_this_job",
+    "rendered_client_evidence": "Separate required rendered-client job and artifact; do not infer its outcome from this report."
+  },
+  "package_receipt": {
+    "schema": 1,
+    "repository": "anjo7778/Hunters-and-Gates",
+    "source_sha": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+    "version": "0.5.0-phase2-dev.2",
+    "tag": "huntersgates-v0.5.0-phase2-dev.2",
+    "filename": "huntersgates-0.5.0-phase2-dev.2.jar",
+    "size": 2793475,
+    "sha256": "55a26bf78972eff78a800301af89b992bab503c6d6f00cc69a15eedb6c8dea87",
+    "tests": {
+      "unit_tests": 347,
+      "native_integration": 440,
+      "society_coverage": {
+        "services": 3,
+        "portal": 4,
+        "life": 7,
+        "lineage": 2,
+        "civic": 11,
+        "commerce": 14,
+        "guild": 5,
+        "wire": 6,
+        "tournament": 10,
+        "tournament_sponsorship": 1,
+        "tournament_suppression": 13,
+        "wire_without_optional_society": 6,
+        "tournament_suppression_without_optional_society": 13
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "id": 15650230298,
+      "name": "huntersgates-e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+      "bytes": 2685056,
+      "sha256": "sha256:4a9b28e156a0c392432a5c1138f7d615f6d6f5b83cdbe53d77374d30c9b06229",
+      "source_commit": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d"
+    },
+    {
+      "id": 15648088860,
+      "name": "huntersgates-test-results-e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+      "bytes": 117407,
+      "sha256": "sha256:6786fb3ad436b1e2f5ed84f5dc834a52e8af20d10de5dd8b399501462dc2e7b8",
+      "source_commit": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d"
+    }
+  ],
+  "artifact_archives_downloaded_for_this_check": false,
+  "scope": "Original hosted log corroborates checkout, successful tests, collector and packaging. No duplicate unit report download and no distributable Phase 2 release acceptance.",
+  "private_profile_tested": false,
+  "public_jar_downloaded_or_release_accepted": false
+}

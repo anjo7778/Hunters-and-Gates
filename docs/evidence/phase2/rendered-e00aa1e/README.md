@@ -78,31 +78,50 @@ approval of combat, camera feel or clothing in every possible pose.
 |---|---|
 | Local build and tests | 347 Java, 302 Python, client-test compilation, 440 full native and 288 optional-absence tests; [original local checkpoint](../local-e00aa1e/README.md) |
 | Hosted PR build | 302 Python, 347 Java, 440 full native and 288 optional-absence tests; collector/package/upload succeeded; [build receipt](build-checkpoint.json) |
+| Hosted exact-e00 build | 302 Python, 347 Java, 440 full native and 288 optional-absence tests; original job log, collector and package metadata corroborated; [exact-source build receipt](build-e00aa1e-checkpoint.json) |
 | Rendered cities | 474 native city tests; 58 client checks, 839 world frames, five original captures and same-world save/rejoin; [city receipt](city-checkpoint.json) |
+| Independent city-order seed 3 | Two fresh worlds, 98 matching full-height chunks, 196 explicit FULL requests, six captures, 467 checks and 5,366 frames; [strict verification receipt](city-order-seed3-checkpoint.json) |
+| Independent city-order seed 23 | Two fresh worlds, 98 matching full-height chunks, 196 explicit FULL requests, six captures, 467 checks and 5,431 frames; [strict verification receipt](city-order-seed23-checkpoint.json) |
 | City-disabled order control | Diagnostic completed: 98 compared chunks, **97 differing block hashes and counts**; **`city_audit_acceptance=false`**; [diagnostic receipt](city-disabled-diagnostic.json) |
 
-The hosted build used actual PR merge checkout
+The PR build and both independent seeds used actual merge checkout
 `933baf9aaf2585b31d09913721c8cc9aa3c8bf1c`, independently confirmed to have the
-same tree as `e00aa1e`. Its addon artifact was inspected through original
-packaging logs and provider metadata only; no public release/JAR installation
-acceptance is inferred. The rendered-city verifier independently checked the
+same tree as `e00aa1e`. Their original report source identities are preserved;
+they are not relabeled as the feature commit. The direct push build used
+`e00aa1e` itself in job `143731200505`, run `46956167716`. Its original log
+corroborates all four test totals and successful collection/packaging. The
+addon artifacts were inspected through packaging logs and provider metadata;
+no public release/JAR installation acceptance is inferred.
+
+The rendered-city verifier independently checked the
 fixed seed 9 world, frozen terrain, profile, geometry, all five saved block
 hashes and road topology. It explicitly reports generation-order comparison
-`not_run`; the city-disabled diagnostic does not substitute for that gate.
+`not_run`. The two separate strict seed artifacts now establish opposite
+regional discovery and explicit FULL request orders in two fresh normal
+worlds per seed. Their complete build-height block registry-ID hashes/counts
+match across 98 sampled chunks. This does not test every internal scheduler
+ordering, mutable block-state properties, complete foundations/shorelines,
+outside-rim smoothing or human transport/visual acceptance. The city-disabled
+diagnostic remains separate and does not substitute for either strict seed.
 
 ## Remaining acceptance and release limits
 
-At **20:15:25 UTC on December 2, 2026**, the push client, rendered-city and
-city-disabled jobs had succeeded; its build and both independent city-order
-seeds were queued. The PR build had succeeded and its other five jobs were
-queued. Published-pack compatibility succeeded. No powers job was running and
-no failure/cancellation was reported at that observation. At **20:16:30 UTC**,
-the push build started; all independent seed jobs remained queued. Query fresh
-status before continuing. **Independent seeds 3 and 23 remain pending here.**
+By the independent verification receipts at **20:32:40 UTC** (seed 3) and
+**20:33:25 UTC** (seed 23) on December 2, 2026, **all distinct automated
+development gates had passing evidence**. PR run `46956181459` produced seed-3
+job/artifact `143731216715` / `15650400567` and seed-23 job/artifact
+`143731216539` / `15652020038`. Both exact-source strict verifications exited
+0 and left every original artifact file unchanged. The earlier queued
+observations are retained as history in the checkpoint. At the **20:44:26 UTC**
+final check, the complete exact-source push workflow `46956167716` had succeeded:
+all six required jobs were successful and publication was skipped for this
+feature branch. The [final workflow snapshot](workflow-status.json) preserves
+that result separately from duplicate PR jobs that were still pending.
 
 The private Classic/Cinematic Kuro model still needs a display-capable private
-native run. Physical keyboard/mouse and subjective camera/combat acceptance are
-also separate. Eye blinking remains optional under the user's acceptance and
+native run using the [reviewed Windows procedure](../../../PHASE2_PRIVATE_WINDOWS_CHECK.md)
+and exact original project checksum. Physical keyboard/mouse and subjective
+camera/combat acceptance are also separate. Eye blinking remains optional under the user's acceptance and
 is not a blocker. The active managed pack is still **0.5.0-alpha.5**; its
 successful compatibility run `46956181451` does not certify publication or
 activation of development **0.5.0-phase2-dev.2**. No source merge, release

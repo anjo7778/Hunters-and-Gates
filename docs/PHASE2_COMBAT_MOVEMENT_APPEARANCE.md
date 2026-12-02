@@ -15,10 +15,14 @@ records 347 Java tests, 302 Python tests, client-test compilation and fresh
 The [accepted corrected rendered checkpoint](evidence/phase2/rendered-e00aa1e/README.md)
 adds 2,733 checks / 8,495 world frames, 309 general + 39 Phase 2 captures,
 readable controls/Appearance and bounded synthetic rendering review. Hosted
-PR build independently confirms 347/302/440/288; rendered cities add 474 native
-city tests and same-world save/rejoin. Independent city-order seeds 3 and 23
-remain queued at the latest recorded observation; private Kuro and physical
-feel are also pending. Eye blinking is optional, not a completion blocker.
+PR and direct-e00 builds independently confirm 347/302/440/288; rendered cities
+add 474 native city tests and same-world save/rejoin. Both strict independent
+city-order seeds, 3 and 23, passed at actual PR merge source `933baf9`, whose
+tree independently matches `e00aa1e`. All distinct automated development gates
+now have passing evidence, and the complete exact-source push workflow passed
+all six required jobs at the final 20:44:26 UTC check. Duplicate PR jobs may
+still run. Private Kuro
+and physical feel remain pending. Eye blinking is optional, not a completion blocker.
 
 ## Implemented in this candidate
 
@@ -42,9 +46,8 @@ Parkour investigation: CurseForge ParCool 3.4.3.3 NeoForge file 7760593 (project
 
 ## Still required before marking complete
 
-- Verify both corrected-source independent city-order seeds, 3 and 23, when their original artifacts are available. All seed jobs remained queued at 20:16:30 UTC. The accepted fixed-seed rendered-city save/rejoin does not compare independent worlds, and the city-disabled control preserves 97 differing chunks with `city_audit_acceptance=false`.
-- Retain the accepted `e00aa1e` client, controls/Appearance, shared Sprint/FastRun, options persistence and render-budget evidence. If reconciled implementation changes, verify the affected source again; do not reuse rejected `157e0c2` controls captures as evidence of the fix.
-- Run the original private Classic/Cinematic model in a display-capable local runtime and inspect its chest/body, armor, first-person arms, clothing edges and animated poses. The weighted native renderer and recovered Studio formulas are implemented; synthetic native evidence does not certify the private artwork.
+- Retain the accepted `e00aa1e` client/build/rendered-city and identical-tree PR seed-3/seed-23 receipts, readable controls/Appearance, shared Sprint/FastRun, options persistence and render-budget evidence. If reconciled implementation changes, verify the affected source again; do not reuse rejected `157e0c2` controls captures as evidence of the fix. The city-disabled control remains a separate diagnostic with 97 differing chunks and `city_audit_acceptance=false`.
+- Run the original private Classic/Cinematic model with the [reviewed Windows procedure](PHASE2_PRIVATE_WINDOWS_CHECK.md) and inspect its chest/body, armor, first-person arms, clothing edges and animated poses. The weighted native renderer and recovered Studio formulas are implemented; synthetic native evidence does not certify the private artwork.
 - Complete physical keyboard/mouse and subjective first-/third-person camera/combat acceptance, including stairs, low ceilings, tight corridors, obstacles, weapon transitions and casting. Preserve the distinction from automated native-widget and KeyMapping tests.
 - Run unit/native/optional/rendered/city-regression gates against reconciled source; publish only a new unused version through RELEASING.md; verify public JAR/checksum; activate only after published-pack compatibility and Windows install/update/rollback/resync/repair checks. Preserve saves, personal settings and other instance.
 
@@ -95,7 +98,7 @@ The local importer now accepts `.appearance.json` alongside PNG. It reads the em
 
 The client-only Epic Fight draw hook uses the native ALEX/BIPED triangles, subdivides each shaped triangle, interpolates the original native joint weights, applies the Studio 3.1 body formula in bind space (pixel units and verified forward axis), recalculates surface normals, and uses the native pose matrices. It does not change joint ownership, poses, camera transforms or held-item layers. Native clothing overlays use the same contour and imported shell spacing; alpha-edge side walls/relief are not yet implemented. Covered parts retain their native silhouette when chest/leg armor is equipped to avoid protruding through unmodified armor. This is a CPU mesh path for the selected local profile only; original GPU rendering remains for other actors and shapes off. Ordinary vanilla-model rendering is not deformed; use Epic Fight's native model option. No claim of completed clipping/animation acceptance before actual evidence.
 
-Client smoke now imports a Studio-format project via the Appearance screen and requires native submitted shaped torso/jacket, first-person arms, armor fallback and saved body settings on reconnect. CI uses original synthetic texture. To test a private skin locally, set environment variable `HG_PHASE2_APPEARANCE_PROJECT` to an absolute `.appearance.json` path with shaped slim mode and layers enabled, run the documented disposable client smoke (never in CI); its captures remain on the local machine. No private texture is committed or uploaded to Actions.
+At this historical checkpoint, client smoke imported a Studio-format project via the Appearance screen and required native submitted shaped torso/jacket, first-person arms, armor fallback and saved body settings on reconnect. CI used the original synthetic Slim texture, and the early local instructions also targeted shaped Slim mode. That historical restriction does not apply to the current local verifier. Use the [original Classic/Cinematic Windows procedure](PHASE2_PRIVATE_WINDOWS_CHECK.md), which checks the known project checksum and preserves its selected model/settings. Private captures remain on the local machine; no private texture is committed or uploaded to Actions.
 
 The exact committed BodyShape.java (Git blob `4242bcbebd668f3dd9c25f06d9dc74ff7403a57f`) was compiled locally with Java 21 and compared to the recovered Studio 3.1 fullBodyDeformer/shapedQuad normal formula on 2306 sampled torso/arm/leg surface points at the user's supplied profile dimensions. Maximum absolute coordinate error 4.45e-16 model pixels and normal error 1.12e-13; chest-center forward displacement approximately 0.85 model pixels. This is a numerical comparison, not an in-game private texture test. The earlier back-face assertion was corrected to distinguish the chest projection from the tiny original hip term. A separate CI verifier checks the actual current-source framebuffer hashes, native mesh draw counter deltas, imported settings and save/rejoin. Original JSON copies with Windows duplicate suffixes are accepted by schema, not filename alone.
 
@@ -256,7 +259,25 @@ tests plus collector/package/upload success. Rendered-city job `143731201118`
 passed **474 city native tests**, 58 client checks and same-world save/rejoin,
 with all five saved block hashes and road topology retained. The city-disabled
 control is diagnostic only: **97 of 98 chunk hashes/counts differ** and
-**`city_audit_acceptance=false`**. Independent seeds **3 and 23** remain pending
-at the latest **20:16:30 UTC** observation. Private Kuro and physical feel still
-need separate acceptance; blinking is optional. No merge, publication or
-managed-pack activation is established by these development results.
+**`city_audit_acceptance=false`**. The direct-e00 build subsequently confirmed
+the same 347/302/440/288 totals in job `143731200505`, with original log,
+collector and development-package metadata corroborated.
+
+Both independent city-order seeds subsequently passed strict downloaded-artifact
+verification at **20:32:40 / 20:33:25 UTC on December 2**. Their actual checkout
+is PR merge `933baf9aaf2585b31d09913721c8cc9aa3c8bf1c`, with the same Git tree as
+`e00aa1e`; source identities remain separate. Seed 3 job/artifact
+`143731216715` / `15650400567` and seed 23 job/artifact `143731216539` /
+`15652020038` each establish two fresh worlds, 98 matching full-height chunks,
+196 FULL requests, six captures and 467 checks, with 5,366 / 5,431 frames.
+These compare the recorded reversed regional discovery/request orders, not
+every internal scheduler order or human transport/visual acceptance. All
+distinct automated development gates now have passing evidence. The subsequent
+20:44:26 UTC check confirmed the entire exact-source push workflow `46956167716`
+succeeded with all six required jobs successful and publication skipped.
+Duplicate PR jobs remained separate and partly pending at that observation.
+
+Private Kuro and physical feel still need separate acceptance using the
+[current Windows handoff](PHASE2_PRIVATE_WINDOWS_CHECK.md); blinking is optional.
+No merge, publication or managed-pack activation is established by these
+development results.

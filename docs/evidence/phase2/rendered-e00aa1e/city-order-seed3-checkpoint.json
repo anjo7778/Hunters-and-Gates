@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "kind": "independent-corrected-source-city-order-seed3-verification",
+  "verified_at_utc": "2026-12-02T20:32:40.639456+00:00",
+  "source_commit": "933baf9aaf2585b31d09913721c8cc9aa3c8bf1c",
+  "source_tree": "5d9a2fbef1e1b1b8b8995d32e5e95bd7d8af5745",
+  "equivalent_feature_head": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+  "source_equivalence": {
+    "source_commit": "933baf9aaf2585b31d09913721c8cc9aa3c8bf1c",
+    "source_tree": "5d9a2fbef1e1b1b8b8995d32e5e95bd7d8af5745",
+    "parents": [
+      "0ee7d04ae382e763f98d4ac86c9cdd319c1bb141",
+      "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d"
+    ],
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/933baf9aaf2585b31d09913721c8cc9aa3c8bf1c",
+    "verified_by": "GitHub Git commit endpoint",
+    "git_signature_verified": true
+  },
+  "workflow_run": 46956181459,
+  "job_id": 143731216715,
+  "artifact": {
+    "id": 15650400567,
+    "name": "huntersgates-city-order-3-933baf9aaf2585b31d09913721c8cc9aa3c8bf1c",
+    "bytes": 2516135,
+    "sha256": "010f7441c77665a7fd4305685318056f362770b8120a3d37bcf52425dd0c10ca",
+    "created_at": "2026-12-02T20:29:04Z",
+    "run": {
+      "id": 46956181459,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "feature/phase2-combat-appearance",
+      "head_sha": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d"
+    },
+    "archive_file": "corrected-pr-933baf9-city-order-seed3-46956181459.zip",
+    "zip_paths_checked": true,
+    "zip_crc_checked": true,
+    "files": 9,
+    "expanded_bytes": 12990776
+  },
+  "verification": {
+    "status": "passed",
+    "exit_code": 0,
+    "entry_point": "tools/verify_city_terrain_audit.py:verify",
+    "expected_source": "933baf9aaf2585b31d09913721c8cc9aa3c8bf1c",
+    "expected_seed": 3,
+    "diagnostic_collection_invoked": false,
+    "all_original_files_unchanged": true,
+    "sources": {
+      "tools/verify_city_terrain_audit.py": {
+        "sha256": "30ea3083da610fc43daec2a3b198d0d3c22144932f2df3fb13a6da0382b617b2",
+        "git_blob": "92dce9695a6922b485e1f6c3bf85564d82776fcf"
+      },
+      "tools/city_terrain_evidence.py": {
+        "sha256": "e5f5256bc421af26ed79da6ab4151cff6d5ecff31c12457c108e9de999aedeb5",
+        "git_blob": "8bb4be3b4167bff66d6fc28abbbe78d0cc292c83"
+      },
+      "tools/city_physical_evidence.py": {
+        "sha256": "8766f4e9f59ecdcc90909cb23e64b748050a4ceb8ae2b74b1809aa83ccc01b44",
+        "git_blob": "f51b52aa8844fe98021234ae5847cd07f6daae34"
+      },
+      "tools/verify_city_smoke.py": {
+        "sha256": "5c2603b122ba4bd5657b660f790f5b47ad1efc2bde968e412ef6f23a65f56f7f",
+        "git_blob": "603c6747ec12a09076285c9c6bc19f2c9866a2f3"
+      },
+      "tools/road_topology_evidence.py": {
+        "sha256": "2f7385684b92b14b87bf356c60cd587b4fecd61866ea48b2c0aebc9bbcb208ff",
+        "git_blob": "2f3cc1d0162e079346355be223f3875e120194d2"
+      }
+    }
+  },
+  "observed": {
+    "worlds": 2,
+    "matched_chunks": 98,
+    "explicit_full_requests": 196,
+    "screenshots": 6,
+    "checks": 467,
+    "world_frames": 5366
+  },
+  "recorded_at": "2026-12-02T20:28:57.760703656Z",
+  "comparison": {
+    "feature_pipeline_equal": true,
+    "native_event_sets_complete": true,
+    "all_native_metadata_equal": true,
+    "manifest_equal": true,
+    "geometry_equal": true,
+    "all_block_hashes_equal": true,
+    "generation_policy_equal": true,
+    "matched_chunks": 98,
+    "representatives_equal": true,
+    "survey_equal": true,
+    "profile_equal": true,
+    "all_block_counts_equal": true,
+    "request_order_reversed": true,
+    "scope": "two fresh normal worlds with opposite regional discovery and FULL request orders; not every internal scheduler order",
+    "worlds_distinct": true,
+    "native_site_order_reversed": true,
+    "explicit_full_requests": 196
+  },
+  "worlds": [
+    {
+      "label": "forward",
+      "folder": "hunters-gates-city-audit-3-forward",
+      "seed": 3,
+      "actual_level_seed": 3,
+      "fresh_save_path": true,
+      "profile": "huntersgates_modern_v1",
+      "selected_site_ids": [
+        5,
+        7
+      ],
+      "native_first_site_order": [
+        5,
+        7
+      ],
+      "scanned_chunks": 98,
+      "explicit_full_requests": 98,
+      "scan_height": [
+        -64,
+        319
+      ],
+      "blocks_hashed_per_chunk": 98304,
+      "retained_tickets": 0,
+      "scans_complete": true,
+      "lifecycle": {
+        "provider_fresh": true,
+        "own_plan_removed_after_close": true,
+        "provider_matches_level": true,
+        "previous_world_plan_removed": false
+      },
+      "physical_output_status": "passed"
+    },
+    {
+      "label": "reverse",
+      "folder": "hunters-gates-city-audit-3-reverse",
+      "seed": 3,
+      "actual_level_seed": 3,
+      "fresh_save_path": true,
+      "profile": "huntersgates_modern_v1",
+      "selected_site_ids": [
+        5,
+        7
+      ],
+      "native_first_site_order": [
+        7,
+        5
+      ],
+      "scanned_chunks": 98,
+      "explicit_full_requests": 98,
+      "scan_height": [
+        -64,
+        319
+      ],
+      "blocks_hashed_per_chunk": 98304,
+      "retained_tickets": 0,
+      "scans_complete": true,
+      "lifecycle": {
+        "provider_fresh": true,
+        "own_plan_removed_after_close": true,
+        "provider_matches_level": true,
+        "previous_world_plan_removed": true
+      },
+      "physical_output_status": "passed"
+    }
+  ],
+  "native_lifecycle_lines": [
+    "[02Dec2026 20:25:50.982] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved",
+    "[02Dec2026 20:28:57.132] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved",
+    "[02Dec2026 20:28:57.824] [Render thread/INFO] [com.huntersandgates.test.client.RenderedCityTerrainAudit/]: HUNTERS_GATES_CITY_AUDIT_PASSED: seed 3, 467 checks, 6 screenshots, 196 ordered FULL requests"
+  ],
+  "original_files": {
+    "diagnostic-latest.log.txt": {
+      "bytes": 262054,
+      "sha256": "690e3751c1f3af35cf7d6f714896ecb3c044bccf015ae71a50c64ac4827187d0"
+    },
+    "forward_creation.png": {
+      "bytes": 27438,
+      "sha256": "a18ca36bc1436b35e12ed221c060222127eea52015b2733de59562fddce505f4"
+    },
+    "forward_regional_1.png": {
+      "bytes": 556021,
+      "sha256": "6f6d0b2127f0a40199892699981211e37db4c372ec7a4fc2b6134acde4b2aef2"
+    },
+    "forward_regional_2.png": {
+      "bytes": 590499,
+      "sha256": "e111007934a9744fc7e7a8e7361df22e0f013701f8dddccca374b734969f822d"
+    },
+    "generation-diagnostics.json": {
+      "bytes": 9639,
+      "sha256": "faa33092b04f499748c038e3d2481d0b975bd59b14febc8088ee2bb840a73df0"
+    },
+    "result.json": {
+      "bytes": 10360266,
+      "sha256": "4d192da5361180e595c5817798be5e3a323fd4ad226a4b2018442389cfe6095f"
+    },
+    "reverse_creation.png": {
+      "bytes": 27458,
+      "sha256": "f5a431efae10ecc531b817336db1dd0a1a519326a7dea95183e46a153272b8a6"
+    },
+    "reverse_regional_1.png": {
+      "bytes": 566308,
+      "sha256": "8d1ad2aab5787dd293381b4754db1b68e80b6163c0aceb89239642913f5067ea"
+    },
+    "reverse_regional_2.png": {
+      "bytes": 591093,
+      "sha256": "874522f98d87e9e675e0b0c542a9283f0437735f2096b37489e0cd249d003ecd"
+    }
+  },
+  "scope": {
+    "fixture": "two independent fresh normal-noise worlds; actual creation/Apply; spectator stays at spawn until ordered generation and all comparison scans finish; no fixture block writes",
+    "input": "synthetic real native-screen clicks/edits and test-only spectator positioning",
+    "site_selection": "lowest two naturally admitted regional IDs from the full nine-site survey; no production reroll or admission override",
+    "hash_scope": "all block registry IDs in the complete build-height 16x16 chunk, ordered y/z/x; mutable state properties excluded",
+    "generation_order_comparison": "reversed_regional_discovery_and_full_requests",
+    "generation_order_limit": "not every internal scheduler order; native dependency chunks and spawn/client loading are separate from explicit request counts",
+    "terrain_limit": "admission survey plus actual sampled blocks; no matched city-disabled control, complete foundation/shoreline acceptance or outside-rim smoothing proof",
+    "human_visual_acceptance": "not_claimed",
+    "transport_acceptance": "not_tested"
+  },
+  "other_gates": {
+    "seed_23": "not_verified_by_this_receipt",
+    "private_appearance": "not_tested",
+    "release_or_activation": "not_accepted_by_this_receipt"
+  }
+}

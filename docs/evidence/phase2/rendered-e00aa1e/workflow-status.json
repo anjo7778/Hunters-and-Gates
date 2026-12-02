@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "kind": "exact-source-hosted-workflow-completion",
+  "observed_at_utc": "2026-12-02T20:44:26Z",
+  "workflow_run": 46956167716,
+  "event": "push",
+  "source_commit": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+  "source_tree": "5d9a2fbef1e1b1b8b8995d32e5e95bd7d8af5745",
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46956167716",
+  "jobs": [
+    {
+      "id": 143731200505,
+      "name": "build-and-test",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143731200949,
+      "name": "client-smoke / rendered-client",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143731200969,
+      "name": "city-smoke / city-disabled-order-control",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143731201056,
+      "name": "city-smoke / independent-city-orders (23)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143731201118,
+      "name": "city-smoke / rendered-cities",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143731201250,
+      "name": "city-smoke / independent-city-orders (3)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 143766829152,
+      "name": "publish-prerelease",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ],
+  "separate_pr_run": {
+    "id": 46956181459,
+    "jobs": [
+      {
+        "id": 143731216044,
+        "name": "build-and-test",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143731216539,
+        "name": "city-smoke / independent-city-orders (23)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143731216715,
+        "name": "city-smoke / independent-city-orders (3)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143731216847,
+        "name": "city-smoke / city-disabled-order-control",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 143731217236,
+        "name": "client-smoke / rendered-client",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 143731217262,
+        "name": "city-smoke / rendered-cities",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "release_published": false,
+  "private_profile_rendered": false,
+  "physical_input_accepted": false
+}

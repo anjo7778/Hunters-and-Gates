@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "kind": "independent-corrected-source-seed23-verification",
+  "verified_at_utc": "2026-12-02T20:33:25.837723+00:00",
+  "actual_checkout": "933baf9aaf2585b31d09913721c8cc9aa3c8bf1c",
+  "branch_source": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+  "identical_tree": "5d9a2fbef1e1b1b8b8995d32e5e95bd7d8af5745",
+  "source_mapping_provenance": "GitHub Git commit endpoint independently read by root",
+  "workflow_run": 46956181459,
+  "job_id": 143731216539,
+  "artifact": {
+    "id": 15652020038,
+    "bytes": 2552820,
+    "sha256": "df618b5ec1426d81308969a16f9ecee5ca34de457df1aa6f9013b9d5681767e4",
+    "files": 9,
+    "expanded_bytes": 12629601,
+    "paths_types_bounds_crc_verified": true
+  },
+  "verification": {
+    "entry_point": "tools/verify_city_terrain_audit.py:verify",
+    "expected_source": "933baf9aaf2585b31d09913721c8cc9aa3c8bf1c",
+    "expected_seed": 23,
+    "status": "passed",
+    "seconds": 3.249,
+    "diagnostic_collection_invoked": false,
+    "all_original_files_unchanged": true,
+    "process_exit_code": 0
+  },
+  "report_sha256": "55cd16a8dc014832779f1b0c7d412463e576190989f1b102f768eaddefcdd734",
+  "original_files": {
+    "generation-diagnostics.json": {
+      "bytes": 34712,
+      "sha256": "504a73fdfe30d7a9546187ad99da87a66050bba475b6874ede36d11a6cc80146"
+    },
+    "reverse_regional_2.png": {
+      "bytes": 597171,
+      "sha256": "0eb3bf3ce68bcd422cdf790c1dcab44056d871e2411f4dc5fd5d811ab9a5405d"
+    },
+    "diagnostic-latest.log.txt": {
+      "bytes": 262054,
+      "sha256": "bd1b4f79d7c20e4a66343bdbdd874c1fc3c3fafc523943ea24035478dc2a35d3"
+    },
+    "reverse_creation.png": {
+      "bytes": 27458,
+      "sha256": "f5a431efae10ecc531b817336db1dd0a1a519326a7dea95183e46a153272b8a6"
+    },
+    "forward_regional_1.png": {
+      "bytes": 569315,
+      "sha256": "56bb69a9e6a4352f84545944c47372c23f90016b81fc41cd8df1a2f9dd7be9a2"
+    },
+    "forward_creation.png": {
+      "bytes": 27438,
+      "sha256": "a18ca36bc1436b35e12ed221c060222127eea52015b2733de59562fddce505f4"
+    },
+    "result.json": {
+      "bytes": 9941707,
+      "sha256": "55cd16a8dc014832779f1b0c7d412463e576190989f1b102f768eaddefcdd734"
+    },
+    "reverse_regional_1.png": {
+      "bytes": 570719,
+      "sha256": "b5b97287259bd2bea27afdb2790688978098fdf12b0241001b569bc08f006333"
+    },
+    "forward_regional_2.png": {
+      "bytes": 599027,
+      "sha256": "206d8b78e15b0256871376d5b6e95bbaae83bb99f5e955fb20d4e0db93359f63"
+    }
+  },
+  "report_summary": {
+    "status": "passed",
+    "seed": 23,
+    "world_frames": 5431,
+    "comparison": {
+      "explicit_full_requests": 196,
+      "native_site_order_reversed": true,
+      "worlds_distinct": true,
+      "scope": "two fresh normal worlds with opposite regional discovery and FULL request orders; not every internal scheduler order",
+      "request_order_reversed": true,
+      "all_block_counts_equal": true,
+      "profile_equal": true,
+      "survey_equal": true,
+      "representatives_equal": true,
+      "matched_chunks": 98,
+      "generation_policy_equal": true,
+      "all_block_hashes_equal": true,
+      "geometry_equal": true,
+      "manifest_equal": true,
+      "all_native_metadata_equal": true,
+      "native_event_sets_complete": true,
+      "feature_pipeline_equal": true
+    },
+    "source_commit": "933baf9aaf2585b31d09913721c8cc9aa3c8bf1c",
+    "explicit_full_requests": 196,
+    "generation_order_comparison": "reversed_regional_discovery_and_full_requests",
+    "generation_order_limit": "not every internal scheduler order; native dependency chunks and spawn/client loading are separate from explicit request counts",
+    "terrain_limit": "admission survey plus actual sampled blocks; no matched city-disabled control, complete foundation/shoreline acceptance or outside-rim smoothing proof",
+    "transport_acceptance": "not_tested",
+    "human_visual_acceptance": "not_claimed"
+  },
+  "checks": 467,
+  "screenshots": 6,
+  "private_profile_tested": false,
+  "physical_input_acceptance": false,
+  "release_acceptance": false,
+  "verifier_sha256": {
+    "tools/city_terrain_evidence.py": "e5f5256bc421af26ed79da6ab4151cff6d5ecff31c12457c108e9de999aedeb5",
+    "tools/city_physical_evidence.py": "8766f4e9f59ecdcc90909cb23e64b748050a4ceb8ae2b74b1809aa83ccc01b44",
+    "tools/verify_city_terrain_audit.py": "30ea3083da610fc43daec2a3b198d0d3c22144932f2df3fb13a6da0382b617b2",
+    "tools/packlib.py": "8608289b1af4f7f88c4ee9fb61ea63f65c180e67917339a688d4dbb7d08ec264",
+    "tools/compatibility.py": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d",
+    "tools/verify_client_smoke.py": "2e98f64fb239d20e6f49bf51729983d971307e59cf21233f9e52b504bdc8fc22",
+    "tools/road_topology_evidence.py": "2f7385684b92b14b87bf356c60cd587b4fecd61866ea48b2c0aebc9bbcb208ff",
+    "tools/verify_city_smoke.py": "5c2603b122ba4bd5657b660f790f5b47ad1efc2bde968e412ef6f23a65f56f7f"
+  },
+  "worlds_count": 2,
+  "scope": {
+    "independent_seed_3_covered": false,
+    "arbitrary_internal_scheduler_orders_covered": false,
+    "private_profile_rendered": false,
+    "physical_playtest_accepted": false,
+    "release_or_activation_accepted": false
+  }
+}

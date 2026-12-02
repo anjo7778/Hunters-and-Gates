@@ -230,6 +230,7 @@ public final class SocietyPortal {
             case "repair" -> CommerceService.quoteRepair(viewer, data, state.commerce(), specialist);
             case "commission" -> CommerceService.quoteRecipe(viewer, data, state.commerce(), specialist, recipe);
             case "masterwork" -> CommerceService.quoteMasterwork(viewer, data, state.commerce(), specialist, recipe);
+            case "signature" -> CommerceService.quoteSignature(viewer, data, state.commerce(), specialist, recipe);
             case "enchant" -> CommerceService.quoteEnchant(viewer, data, state.commerce(), specialist);
             case "brew" -> CommerceService.quoteBrew(viewer, data, state.commerce(), specialist);
             case "manager" -> CommerceService.quoteManager(viewer.server, data, specialist, 7);
@@ -240,11 +241,15 @@ public final class SocietyPortal {
     }
     private static Outcome offer(ServerPlayer viewer, SocietyServicesState state, String verb, String target, String value) {
         UUID specialist = verb.equals("insurance") ? null : uuid(target);
-        ResourceLocation recipe = verb.equals("commission") || verb.equals("masterwork") ? recipe(viewer, value) : null;
+        // Reuse the existing masterwork input action and its four-button wire budget.
+        if(verb.equals("masterwork")&&value.regionMatches(true,0,"Signature:",0,10)){
+            verb="signature";value=value.substring(10).strip();
+        }
+        ResourceLocation recipe = List.of("commission","masterwork","signature").contains(verb) ? recipe(viewer, value) : null;
         var quoted = quote(viewer, state, verb, specialist, recipe);
         if (!quoted.available()) return new Outcome(false, quoted.message());
         String subject = List.of("repair", "enchant", "brew").contains(verb) ? viewer.getMainHandItem().getHoverName().getString()
-                : (verb.equals("commission") || verb.equals("masterwork")) ? viewer.server.getRecipeManager().byKey(recipe).orElseThrow().value()
+                : List.of("commission","masterwork","signature").contains(verb) ? viewer.server.getRecipeManager().byKey(recipe).orElseThrow().value()
                     .getResultItem(viewer.registryAccess()).getHoverName().getString() : display(verb);
         OFFERS.put(viewer, new Offer(UUID.randomUUID(), verb, specialist, recipe, quoted.fee(), quoted.days(),
                 viewer.server.overworld().getGameTime() + 1200, subject + ": " + quoted.message(),
@@ -257,7 +262,7 @@ public final class SocietyPortal {
         if (offered == null || !offered.id().equals(id)) return new Outcome(false, "This offer is no longer available.");
         OFFERS.remove(viewer);
         if (viewer.server.overworld().getGameTime() > offered.expires()) return new Outcome(false, "The offer expired. Request a current quote.");
-        if (List.of("repair", "commission", "masterwork", "enchant", "brew").contains(offered.verb())) {
+        if (List.of("repair", "commission", "masterwork", "signature", "enchant", "brew").contains(offered.verb())) {
             boolean same = ItemStack.matches(offered.held(), viewer.getMainHandItem()) && ItemStack.matches(offered.material(), viewer.getOffhandItem())
                     && offered.inventory().size() == viewer.getInventory().items.size();
             for (int i = 0; same && i < offered.inventory().size(); i++) same = ItemStack.matches(offered.inventory().get(i), viewer.getInventory().getItem(i));
@@ -271,6 +276,7 @@ public final class SocietyPortal {
             case "repair" -> CommerceService.commissionRepair(viewer, data, state.commerce(), offered.specialist());
             case "commission" -> CommerceService.commissionRecipe(viewer, data, state.commerce(), offered.specialist(), offered.recipe());
             case "masterwork" -> CommerceService.commissionMasterwork(viewer, data, state.commerce(), offered.specialist(), offered.recipe());
+            case "signature" -> CommerceService.commissionSignature(viewer, data, state.commerce(), offered.specialist(), offered.recipe());
             case "enchant" -> CommerceService.commissionEnchant(viewer, data, state.commerce(), offered.specialist());
             case "brew" -> CommerceService.commissionBrew(viewer, data, state.commerce(), offered.specialist());
             case "manager" -> CommerceService.hireManager(viewer, data, state.commerce(), offered.specialist(), 7);
@@ -560,7 +566,7 @@ public final class SocietyPortal {
                 if (specialist.canRepair()) actions.add(action("repair", "Repair quote", "Hold a damaged item and its repair material in your off hand."));
                 if (specialist.canCraft()) actions.add(action("commission", "Commission quote", "Enter the output item's name. Bring the recipe ingredients."));
                 if (CommerceService.masterworkQualified(viewer.server, data.getHunterProfile(specialist.id())))
-                    actions.add(action("masterwork", "Masterwork quote", "Enter a supported ordinary equipment recipe. Bring its ingredients and two extra repair materials."));
+                    actions.add(action("masterwork", "Masterwork quote", "Enter a recipe name or ID. For a discovered design, enter Signature: followed by its recipe. Ordinary masterwork needs two extra repair materials; signature needs four."));
                 if (specialist.canManage()) actions.add(action("manager", "Manager quote", "Review the cost of seven society days of management."));
                 if (specialist.canSponsor()) actions.add(action("sponsor", "Request sponsor", "Ask for a funded sponsorship tied to a future recorded gate clear."));
                 if (specialist.canGuard()) actions.add(action("security", "Escort quote", "Meet this independent Hunter nearby and review seven society days of local escort duty."));
@@ -574,6 +580,13 @@ public final class SocietyPortal {
                             : days >= 20 && provider.professionalReputation >= 60 ? "Established specialist"
                             : "Practicing specialist";
                     work.add(distinction + " · " + days + " recorded professional work days");
+                    if(CommerceService.masterworkQualified(viewer.server,provider)){
+                        var designs=state.commerce().learnedDesigns(specialist.id());
+                        work.add(designs.isEmpty()?"Signature designs require three completed masterworks of one recipe on different days.":
+                                designs.size()+" discovered signature designs · "+String.join(", ",designs.stream()
+                                        .limit(2).map(e->e.key().recipe()).toList()));
+                        if(!designs.isEmpty())work.add("Masterwork quote: enter Signature: followed by a discovered recipe ID.");
+                    }
                 }
                 result.add(row(specialist.id().toString(), specialist.name(), work, actions));
             }

@@ -243,7 +243,7 @@ public final class CommerceService {
     private static PreparedCraft prepareCraft(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId,ResourceLocation recipeId) {
         SocietyHunterProfile specialist=data.getHunterProfile(specialistId);
         if (!canWork(player.server, specialist) || !specialist(player.server, specialist)) return craftFailure("Choose an available specialist.");
-        if (state.orders.size() >= CommerceState.MAX_ORDERS || activeOrders(state, specialistId) >= 3
+        if (state.orders.size() >= CommerceState.MAX_ORDERS || (activeOrders(state, specialistId) >= 3||WorkshopReservations.working(state,specialistId))
                 ||NpcRefining.working(state,specialistId))return craftFailure("This workshop's commission queue is full or busy refining its own stock.");
         if(NativeRefiningCommission.approved(recipeId)){
             if(!canRepair(player.server,specialist))return craftFailure("Choose an available blacksmith or equipment engineer for metal refining.");
@@ -312,7 +312,7 @@ public final class CommerceService {
     private static PreparedHands prepareEnchant(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId){
         var specialist=data.getHunterProfile(specialistId);
         if(!canWork(player.server,specialist)||!profession(player.server,specialist).equals("ENCHANTER"))return handsFailure("Choose an available enchanter.");
-        if(state.orders.size()>=CommerceState.MAX_ORDERS||activeOrders(state,specialistId)>=3)return handsFailure("This workshop's commission queue is full.");
+        if(state.orders.size()>=CommerceState.MAX_ORDERS||(activeOrders(state,specialistId)>=3||WorkshopReservations.working(state,specialistId)))return handsFailure("This workshop's commission queue is full.");
         ItemStack original=player.getMainHandItem(),book=player.getOffhandItem();
         if(original.isEmpty()||original.getCount()!=1||!book.is(net.minecraft.world.item.Items.ENCHANTED_BOOK))return handsFailure("Hold one equipment item and an enchanted book in the other hand.");
         var stored=book.getOrDefault(net.minecraft.core.component.DataComponents.STORED_ENCHANTMENTS,net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY);
@@ -342,7 +342,7 @@ public final class CommerceService {
     private static PreparedHands prepareBrew(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId){
         var specialist=data.getHunterProfile(specialistId);
         if(!canWork(player.server,specialist)||!profession(player.server,specialist).equals("ALCHEMIST"))return handsFailure("Choose an available alchemist.");
-        if(state.orders.size()>=CommerceState.MAX_ORDERS||activeOrders(state,specialistId)>=3)return handsFailure("This workshop's commission queue is full.");
+        if(state.orders.size()>=CommerceState.MAX_ORDERS||(activeOrders(state,specialistId)>=3||WorkshopReservations.working(state,specialistId)))return handsFailure("This workshop's commission queue is full.");
         ItemStack base=player.getMainHandItem(),reagent=player.getOffhandItem();var brewing=player.server.potionBrewing();
         if(base.isEmpty()||base.getCount()!=1||reagent.isEmpty()||!brewing.hasMix(base,reagent))return handsFailure("Hold one native brewing input and its valid reagent in the other hand.");
         int fuel=-1;for(int slot=0;slot<player.getInventory().items.size();slot++)
@@ -376,7 +376,7 @@ public final class CommerceService {
         ItemStack item=player.getMainHandItem(),material=player.getOffhandItem();
         if(item.isEmpty()||!item.isDamaged()||item.getCount()!=1||material.isEmpty()||!item.getItem().isValidRepairItem(item,material))
             return new Quote(false,"Hold a damaged item and its native repair material in the other hand.",0,0);
-        if(state.orders.size()>=CommerceState.MAX_ORDERS||activeOrders(state,specialistId)>=3)return new Quote(false,"Workshop queue full.",0,0);
+        if(state.orders.size()>=CommerceState.MAX_ORDERS||(activeOrders(state,specialistId)>=3||WorkshopReservations.working(state,specialistId)))return new Quote(false,"Workshop queue full.",0,0);
         return new Quote(true,"Native repair materials are required in addition to labor.",CommerceRules.workFee(nativeValue(item,data),1),1);
     }
     public static Quote quoteManager(MinecraftServer server,HunterSocietySavedData data,UUID specialistId,int days) {
@@ -397,7 +397,7 @@ public final class CommerceService {
     public static Result commissionRepair(ServerPlayer player, HunterSocietySavedData data, CommerceState state, UUID specialistId) {
         thread(player.server); prune(state); SocietyHunterProfile specialist = data.getHunterProfile(specialistId);
         if (!canWork(player.server, specialist) || !canRepair(player.server, specialist)) return fail("Choose an available blacksmith or equipment engineer.");
-        if (state.orders.size() >= CommerceState.MAX_ORDERS || activeOrders(state, specialistId) >= 3) return fail("This workshop's commission queue is full.");
+        if (state.orders.size() >= CommerceState.MAX_ORDERS || (activeOrders(state, specialistId) >= 3||WorkshopReservations.working(state,specialistId))) return fail("This workshop's commission queue is full.");
         ItemStack item = player.getMainHandItem(), material = player.getOffhandItem();
         if (item.isEmpty() || !item.isDamaged() || item.getCount() != 1) return fail("Hold one damaged item in your main hand.");
         if (material.isEmpty() || !item.getItem().isValidRepairItem(item, material)) return fail("Hold the item's native repair material in your off hand.");

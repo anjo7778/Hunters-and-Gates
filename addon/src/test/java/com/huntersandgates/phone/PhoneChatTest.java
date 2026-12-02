@@ -40,4 +40,23 @@ final class PhoneChatTest{
         assertEquals(0,quiet.alerts());
         assertEquals(0,PhoneCrisisCheckpoint.observe(quiet.state(),quiet.state().marks(),true).alerts());
     }
+
+    @Test void incomingFollowupsRequireNewNativeEncounterAndDoNotReplay(){
+        var state=PhoneChat.empty(OWNER);
+        assertTrue(PhoneChat.incoming(state,PEER,5,5,1000,MSG).isEmpty());
+        assertTrue(PhoneChat.incoming(state,PEER,1,5,1000,MSG).isEmpty());
+        var sent=PhoneChat.incoming(state,PEER,5,6,1000,MSG).orElseThrow();
+        assertEquals(PhoneChat.Topic.FOLLOW_UP,sent.entries().getFirst().topic());
+        assertEquals(PhoneChat.Status.ANSWERED,sent.entries().getFirst().status());
+        assertFalse(PhoneChat.Topic.FOLLOW_UP.outgoing());
+        assertTrue(PhoneChat.send(sent,PEER,PhoneChat.Topic.FOLLOW_UP,3000,new UUID(0,8)).isEmpty());
+        assertTrue(PhoneChat.incoming(sent,PEER,5,7,3000,new UUID(0,8)).isEmpty());
+        assertTrue(PhoneChat.incoming(sent,new UUID(0,9),5,6,3000,new UUID(0,8)).isEmpty());
+        var loaded=PhoneChat.read(OWNER,PhoneChat.encode(sent)).orElseThrow();
+        assertEquals(sent,loaded);
+        assertTrue(PhoneChat.incoming(loaded,PEER,5,7,3000,new UUID(0,8)).isEmpty());
+        var pruned=new PhoneChat.State(1,OWNER,List.of(),loaded.followups(),loaded.lastIncomingCycle());
+        assertTrue(PhoneChat.incoming(pruned,PEER,5,7,3000,new UUID(0,8)).isEmpty());
+        assertTrue(PhoneChat.incoming(pruned,PEER,6,7,3000,new UUID(0,8)).isPresent());
+    }
 }

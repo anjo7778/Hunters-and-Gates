@@ -572,7 +572,7 @@ public final class PhoneNetwork {
         public static final StreamCodec<RegistryFriendlyByteBuf,ChatRequest> CODEC=new StreamCodec<>(){
             public ChatRequest decode(RegistryFriendlyByteBuf b){
                 UUID token=b.readUUID();int index=b.readVarInt();var topic=chatTopic(b);
-                if(index<0||index>=PhoneChat.MAX_CONTACTS)throw new DecoderException("Invalid chat contact");
+                if(index<0||index>=PhoneChat.MAX_CONTACTS||!topic.outgoing())throw new DecoderException("Invalid chat contact or outgoing topic");
                 return new ChatRequest(token,index,topic);
             }
             public void encode(RegistryFriendlyByteBuf b,ChatRequest p){b.writeUUID(p.token());b.writeVarInt(p.index());b.writeByte(p.topic().ordinal());}

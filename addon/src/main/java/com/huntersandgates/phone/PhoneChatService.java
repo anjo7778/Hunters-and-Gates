@@ -52,18 +52,37 @@ final class PhoneChatService {
             case SERVICES->"My recorded career is "+person.career().name().replace('_',' ').toLowerCase(java.util.Locale.ROOT)
                     +". Use the native Society service to request eligible work.";
             case RECRUITMENT->"Recruitment decisions and contracts are handled through the native Guild office. No membership change is reserved here.";
+            case FOLLOW_UP->throw new IllegalStateException("Incoming follow-ups cannot be sent by a player");
         };
         return new PhoneChat.Answer(PhoneChat.Status.ANSWERED,answer);
     }
     private static PhoneChat.Update update(ServerPlayer viewer,SocietyServicesState services,PhoneChat.State before){
-        var result=PhoneChat.advance(before,viewer.server.overworld().getGameTime(),e->reply(viewer,services,e));
-        if(!result.state().equals(before))save(viewer,result.state());
-        return result;
+        var data=SocietyServices.nativeData(viewer.server);
+        long now=viewer.server.overworld().getGameTime(),cycle=Math.max(0,data.getSimulationCycle());
+        var result=PhoneChat.advance(before,now,e->reply(viewer,services,e));
+        var state=result.state();int delivered=result.answered();
+        // Discover only the player's own recent native conversation checkpoints.
+        // At most one new follow-up per day; no arbitrary private memory export.
+        if(cycle>state.lastIncomingCycle()){
+            for(var person:services.life().people().stream()
+                    .filter(p->{long met=p.lastConversationWith(viewer.getUUID());return met>=0&&met<cycle&&cycle-met<=3;})
+                    .sorted(Comparator.comparingLong((com.huntersandgates.society.life.LifeState.Person p)->p.lastConversationWith(viewer.getUUID()))
+                            .reversed().thenComparing(com.huntersandgates.society.life.LifeState.Person::id)).limit(24).toList()){
+                var peer=known(viewer,services,person.id());
+                if(peer==null)continue;
+                var p=data.getHunterProfile(peer.id());
+                if(p.status!=HunterLifeStatus.ACTIVE||p.injuryDaysRemaining>0
+                        ||p.operationalState!=null&&p.operationalState!=HunterOperationalState.IDLE)continue;
+                var incoming=PhoneChat.incoming(state,peer.id(),peer.met(),cycle,now,UUID.randomUUID());
+                if(incoming.isPresent()){state=incoming.get();delivered++;break;}
+            }
+        }
+        if(!state.equals(before))save(viewer,state);
+        return new PhoneChat.Update(state,delivered);
     }
     static int poll(ServerPlayer viewer){
-        if(!viewer.hasData(PhoneProfiles.CHATS))return 0;
         var before=read(viewer);
-        if(before.isEmpty()||before.get().entries().stream().noneMatch(e->e.status()==PhoneChat.Status.PENDING))return 0;
+        if(before.isEmpty())return 0;
         var services=SocietyServices.state(viewer.server);
         return services==null?0:update(viewer,services,before.get()).answered();
     }
@@ -71,7 +90,7 @@ final class PhoneChatService {
         CountryServer.requireThread(viewer.server);invalidate(viewer);
         var services=SocietyServices.state(viewer.server);var before=read(viewer);
         if(services==null||before.isEmpty())return PhoneChat.unavailable("Message records unavailable; preserved saved data was not replaced.");
-        return snapshot(viewer,services,update(viewer,services,before.get()).state(),true,"Choose a Hunter you have met. Replies wait for actual availability. Reopen to refresh.");
+        return snapshot(viewer,services,update(viewer,services,before.get()).state(),true,"Known Hunters may follow up after a real conversation. Replies wait for availability. Reopen to refresh.");
     }
     private static PhoneChat.View snapshot(ServerPlayer viewer,SocietyServicesState services,PhoneChat.State state,boolean authorize,String notice){
         var contacts=services.life().people().stream().filter(p->p.lastConversationWith(viewer.getUUID())>=0)
@@ -103,7 +122,7 @@ final class PhoneChatService {
         if(!lease.actor().equals(viewer.getUUID())||now<lease.issued()||now-lease.issued()>PhoneChat.LEASE_TICKS
                 ||!viewer.isAlive()||viewer.isRemoved()||viewer.isSpectator()
                 ||!(SmartphoneItem.ownedBy(viewer.getMainHandItem(),viewer)||SmartphoneItem.ownedBy(viewer.getOffhandItem(),viewer))
-                ||request.index()<0||request.index()>=lease.contacts().size())return denied(request,"Hold your own phone and reopen the contact list.");
+                ||!request.topic().outgoing()||request.index()<0||request.index()>=lease.contacts().size())return denied(request,"Hold your own phone and reopen the contact list.");
         var services=SocietyServices.state(viewer.server);var saved=read(viewer);
         if(services==null||saved.isEmpty())return denied(request,"Message records unavailable.");
         var expected=lease.contacts().get(request.index());

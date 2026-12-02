@@ -28,7 +28,7 @@ final class PhoneChatScreen extends Screen {
                 .bounds(left+8,top+19,Math.max(1,frameWidth-16),20).build());
         int bw=Math.max(1,(frameWidth-24)/2),y=top+frameHeight-48;
         topicButton=addRenderableWidget(Button.builder(Component.literal(topic.label()),b->{
-            topic=PhoneChat.Topic.values()[(topic.ordinal()+1)%PhoneChat.Topic.values().length];update();
+            do{topic=PhoneChat.Topic.values()[(topic.ordinal()+1)%PhoneChat.Topic.values().length];}while(!topic.outgoing());update();
         }).bounds(left+8,y,bw,20).build());
         send=addRenderableWidget(Button.builder(Component.literal("Send"),b->send()).bounds(left+12+bw,y,bw,20).build());
         int w=Math.max(1,(frameWidth-28)/3);y=top+frameHeight-24;
@@ -56,7 +56,7 @@ final class PhoneChatScreen extends Screen {
         if(count()>0){
             if(history){
                 var r=view.messages().get(page);add(out,r.name()+" · "+r.status());
-                add(out,"You: "+r.topic().label());
+                add(out,r.topic().outgoing()?"You: "+r.topic().label():"Incoming · "+r.topic().label());
                 add(out,r.status()==PhoneChat.Status.PENDING?"Waiting for an available Hunter.":r.reply());
             }else{
                 var r=view.contacts().get(page);add(out,r.name());add(out,r.connection());add(out,"Selected message: "+topic.label());

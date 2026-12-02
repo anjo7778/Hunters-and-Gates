@@ -1580,6 +1580,99 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
+    @SuppressWarnings("unchecked")
+    public static void npcFragmentedSupplyAuctionsFundOneLotAtATimeAndCraft(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            var cache=(java.util.Map<MinecraftServer,com.huntersandgates.country.CountrySavedData>)field.get(null);
+            var prior=com.huntersandgates.country.CountryServer.data(f.server);
+            var countries=new com.huntersandgates.country.CountryState(316,new com.huntersandgates.country.CountryConfig(2,8192,1));
+            cache.put(f.server,new com.huntersandgates.country.CountrySavedData(countries));
+            try{
+                var city=countries.country(0).cities().getFirst();
+                var buyer=f.hunter("Fragmented stock customer",1_000_000);
+                buyer.mainWeaponId="minecraft:wooden_sword";buyer.weaponLoadoutAssigned=true;
+                var smith=f.hunter("Fragmented stock smith",50);smith.professionalReputation=0;
+                helper.assertTrue(LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH),"Native blacksmith");
+                countries.enroll(seller.player.getUUID(),true,"",city.x(),city.z(),true,null,f.cycle);
+                for(var p:List.of(buyer,smith))
+                    countries.enroll(p.hunterId,false,"Test",city.x(),city.z(),true,null,f.cycle);
+                var marketType=com.huntersandgates.society.commerce.RegionalAuctionMarket.class;
+                var starter=CommerceService.class.getDeclaredMethod("tryStarterProcurement",MinecraftServer.class,
+                        HunterSocietySavedData.class,CommerceState.class,SocietyHunterProfile.class,long.class,marketType);
+                var craft=CommerceService.class.getDeclaredMethod("tryAutonomousCraft",MinecraftServer.class,
+                        HunterSocietySavedData.class,CommerceState.class,SocietyHunterProfile.class,CommerceState.Lot.class,long.class,marketType);
+                starter.setAccessible(true);craft.setAccessible(true);
+                f.controlledActors(buyer,smith);f.state.autonomousWorkshops(true);long day=f.cycle;
+                seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.IRON_INGOT));
+                var firstSale=CommerceService.openAuction(seller.player,f.data,f.state,1,1);
+                seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.STICK));
+                var woodSale=CommerceService.openAuction(seller.player,f.data,f.state,1,6);
+                helper.assertTrue(firstSale.ok()&&woodSale.ok(),"Actual local partial stock listings");
+                var first=f.state.lot(firstSale.id());var wood=f.state.lot(woodSale.id());
+                helper.assertTrue(!(Boolean)starter.invoke(null,f.server,f.data,f.state,buyer,day,
+                                com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(f.server,f.state,day))
+                                &&first.bidder==null&&wood.bidder==null&&buyer.marketGold==1_000_000,
+                        "Insufficient combined material supply prevents speculative spending");
+                seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.IRON_INGOT));
+                var secondSale=CommerceService.openAuction(seller.player,f.data,f.state,2,3);
+                helper.assertTrue(secondSale.ok(),"Second independent real one-ingot listing");
+                var second=f.state.lot(secondSale.id());
+                // The price comparison is for entire listings; only the cheapest first lot is funded.
+                var owner=CommerceState.Owner.hunter(buyer.hunterId);
+                helper.assertTrue((Boolean)starter.invoke(null,f.server,f.data,f.state,buyer,day,
+                                com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(f.server,f.state,day))
+                                &&owner.equals(first.bidder)&&second.bidder==null&&wood.bidder==null
+                                &&buyer.marketGold==999_999,
+                        "Two fragmented primary lots and one stick support a complete current quote");
+                helper.assertTrue((Boolean)starter.invoke(null,f.server,f.data,f.state,buyer,day,
+                                com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(f.server,f.state,day))
+                                &&buyer.marketGold==999_999&&second.bidder==null&&wood.bidder==null,
+                        "Funded material prevents another bid before settlement");
+                f.state.autonomousWorkshops(false);day++;
+                for(int pass=0;pass<8;pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                helper.assertTrue(first.status==CommerceState.LotStatus.STORED&&owner.equals(first.owner),"Actual first lot arrives");
+                f.controlledActors(buyer,smith);f.state.autonomousWorkshops(true);day++;
+                helper.assertTrue((Boolean)craft.invoke(null,f.server,f.data,f.state,buyer,first,day,
+                                com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(f.server,f.state,day))
+                                &&owner.equals(second.bidder)&&wood.bidder==null&&buyer.marketGold==999_997,
+                        "Partial primary stock without sticks can quote both missing groups and fund the second real ingot");
+                f.state.autonomousWorkshops(false);day++;
+                for(int pass=0;pass<8;pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                helper.assertTrue(second.status==CommerceState.LotStatus.STORED&&owner.equals(second.owner),"Actual second lot arrives");
+                f.controlledActors(buyer,smith);f.state.autonomousWorkshops(true);day++;
+                helper.assertTrue((Boolean)craft.invoke(null,f.server,f.data,f.state,buyer,first,day,
+                                com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(f.server,f.state,day))
+                                &&owner.equals(wood.bidder)&&buyer.marketGold==999_996,
+                        "Complete primary stock now funds the last real ingredient");
+                f.state.autonomousWorkshops(false);day=f.cycle+6;
+                for(int pass=0;pass<8;pass++)CommerceService.advance(f.server,f.data,f.state,day,8);
+                helper.assertTrue(wood.status==CommerceState.LotStatus.STORED&&owner.equals(wood.owner),"Actual stick arrives");
+                f.controlledActors(buyer,smith);f.state.autonomousWorkshops(true);day++;
+                helper.assertTrue((Boolean)craft.invoke(null,f.server,f.data,f.state,buyer,first,day,
+                                com.huntersandgates.society.commerce.RegionalAuctionMarket.capture(f.server,f.state,day)),
+                        "Complete actual split stock books one native sword commission");
+                var order=f.state.orders().stream().filter(o->o.customer.equals(owner)&&o.status==CommerceState.OrderStatus.WORKING)
+                        .findFirst().orElseThrow();
+                long funded=buyer.marketGold;
+                helper.assertTrue(order.npcCraft().primaryLots().size()==2&&funded==999_996-order.fee
+                                &&first.status==CommerceState.LotStatus.IN_WORKSHOP&&second.status==CommerceState.LotStatus.IN_WORKSHOP
+                                &&wood.status==CommerceState.LotStatus.IN_WORKSHOP,
+                        "Native escrow freezes both distinct original ingots and the stick");
+                f.state.autonomousWorkshops(false);
+                for(int work=1;work<=order.requiredWork;work++)
+                    for(int pass=0;pass<8;pass++)CommerceService.advance(f.server,f.data,f.state,day+work,8);
+                helper.assertTrue(order.status==CommerceState.OrderStatus.CLAIMED&&buyer.marketGold==funded&&smith.marketGold==50+order.fee
+                                &&f.state.lot(first.id)==null&&f.state.lot(second.id)==null&&f.state.lot(wood.id)==null
+                                &&f.state.lots().stream().filter(l->l.owner.equals(owner)&&l.status==CommerceState.LotStatus.STORED
+                                    &&ItemStack.matches(ItemStack.parseOptional(f.server.registryAccess(),l.stack),new ItemStack(Items.IRON_SWORD))).count()==1,
+                        "Only the three real purchased units and paid labor produce exactly one native ordinary sword");
+            }finally{cache.put(f.server,prior);}
+        }
+        helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void escrowValidationPrecedesNativeDebitsAndPreservesLongNamedItems(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){

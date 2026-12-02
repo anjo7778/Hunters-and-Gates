@@ -446,7 +446,14 @@ public final class CivicState {
         if (pending == null) return false;
         List<UUID> voters = council.members().stream().filter(availableCouncil::contains).filter(id -> !id.equals(pending.subject())).toList();
         if (voters.size() < 2) return false;
-        directives.put(country,new CouncilDirective(country,cycle,pending.id(),voters)); changes++; return true;
+        directives.put(country,new CouncilDirective(country,cycle,pending.id(),voters)); changes++;
+        // Report only the actual decision, not the case identity, witnesses,
+        // secret evidence or a claim that a conviction/paid outcome occurred.
+        UUID councilId=UUID.nameUUIDFromBytes(("huntersgates:association-council:"+country).getBytes(StandardCharsets.UTF_8));
+        UUID event=derived(councilId,"recorded_directive",cycle);
+        if(receipt(event,cycle))appendNews(new News(event,Topic.COUNCIL,councilId,country,cycle,
+                "Hunter Association "+(country+1),"Council voted to prioritize an existing investigation with available staff. No finding of guilt was issued.",false,true));
+        return true;
     }
     public boolean beginCycle(long cycle, List<UUID> currentIds) {
         if (cycle < 0 || workCycle >= 0 || cycle <= completedCycle) return false;

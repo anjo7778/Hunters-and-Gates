@@ -17,6 +17,7 @@ import com.nexshey.huntersociety.market.FreeAgentMarket;
 import com.nexshey.huntersociety.market.HunterRecruitmentContractManager;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -57,7 +58,9 @@ public final class GuildOrganizationService {
         Organization org=state.organizations.get(guildId);
         if(org==null){if(state.organizations.size()>=MAX_GUILDS)return;org=new Organization(guildId);state.organizations.put(guildId,org);}
         if(cycle<=org.lastCycle)return;
-        if(!Objects.equals(org.observedOwner,guild.ownerUUID)){
+        UUID previousLeader=org.leader;
+        boolean sameOwner=Objects.equals(org.observedOwner,guild.ownerUUID);
+        if(!sameOwner){
             org.observedOwner=guild.ownerUUID;org.leader=null;org.challenger=null;org.resolveChallenge=-1;
         }
         List<SocietyHunterProfile> members=members(guild,data);
@@ -79,7 +82,23 @@ public final class GuildOrganizationService {
             maybeOpenAutonomousBranch(server,data,commerce,guild,org,cycle);
         }
         for(Branch branch:org.branches.values())workBranch(server,data,commerce,guild,branch,cycle);
+        if(sameOwner&&previousLeader!=null&&org.leader!=null&&!previousLeader.equals(org.leader))
+            publishLeadership(server,guild,org,cycle);
         org.lastCycle=cycle;commerce.changed();data.setDirty();guilds.markDirty();
+    }
+
+    private static void publishLeadership(MinecraftServer server,GuildData guild,Organization org,long cycle){
+        var services=SocietyServices.state(server);var regions=countries(server);
+        Integer home=regions==null?null:regions.guildCountry(guild.id);
+        if(services==null||home==null)return;
+        // Do not expose the new leader's private identity or internal political motives.
+        String name=guild.name==null?"Hunter Guild":guild.name.replaceAll("[\\p{Cntrl}§]"," ").strip();
+        if(name.isBlank())name="Hunter Guild";
+        name=name.substring(0,Math.min(80,name.length()));
+        var civic=services.civic();
+        civic.publishOrganization(com.huntersandgates.society.civic.CivicState.derived(guild.id,"native_leadership:"+org.leader,cycle),
+                com.huntersandgates.society.civic.CivicState.Topic.GUILD_LEADERSHIP,guild.id,name,home,cycle,
+                "A new guild master was appointed through the recorded native leadership process.");
     }
 
     /** Read-only identity for civic policy; a synthetic native owner UUID is never mistaken for a hunter. */
@@ -195,9 +214,31 @@ public final class GuildOrganizationService {
                 ||profile.strategy!=GuildStrategy.COMPETITIVE&&profile.strategy!=GuildStrategy.ECONOMIC
                 ||GuildTreasuryManager.balance(guild,data)<25_000)return;
         CountryState countries=countries(server);if(countries==null)return;Integer home=countries.guildCountry(guild.id);if(home==null)return;
-        for(var country:countries.countries())if(country.id()!=home&&!org.branches.containsKey(country.id())&&lawful(countries,home,country.id())){
-            openBranch(server,data,commerce,guild,country.id(),cycle);return;
+        // Choose an actual recruitment opportunity, not the first lawful country.
+        // The existing saved candidate queue bounds this read to 64 native people.
+        var candidates=commerce.pendingHunters;
+        if(candidates.isEmpty())return;
+        var opportunities=new HashMap<Integer,Integer>();
+        int start=Math.floorMod(guild.id.hashCode()^Long.hashCode(cycle),candidates.size());
+        for(int i=0;i<Math.min(64,candidates.size());i++){
+            var candidate=data.getHunterProfile(candidates.get((start+i)%candidates.size()));
+            if(candidate==null||candidate.canonical||!candidate.isFreeAgent()||!candidate.isAvailable()||candidate.retirementRequested)continue;
+            var citizen=countries.citizen(candidate.hunterId);
+            if(citizen!=null&&citizen.active()&&citizen.residence()!=home
+                    &&data.findOpenRecruitmentOffer(guild.id,candidate.hunterId)==null)
+                opportunities.merge(citizen.residence(),1,Integer::sum);
         }
+        var competingOffices=new HashMap<Integer,Integer>();
+        for(var other:commerce.organizations.organizations.values())if(!other.guildId.equals(guild.id))
+            for(var branch:other.branches.values())if(branch.funded)competingOffices.merge(branch.country,1,Integer::sum);
+        int selected=-1,best=Integer.MIN_VALUE;
+        for(var country:countries.countries()){
+            int id=country.id(),available=opportunities.getOrDefault(id,0);
+            if(id==home||available==0||org.branches.containsKey(id)||!lawful(countries,home,id))continue;
+            int score=8*available-2*competingOffices.getOrDefault(id,0);
+            if(score>best||(score==best&&id<selected)){best=score;selected=id;}
+        }
+        if(selected>=0)openBranch(server,data,commerce,guild,selected,cycle);
     }
     private static void workBranch(MinecraftServer server,HunterSocietySavedData data,CommerceState commerce,GuildData guild,Branch branch,long cycle){
         if(cycle<=branch.lastWorkCycle)return;branch.lastWorkCycle=cycle;CountryState countries=countries(server);Integer home=countries==null?null:countries.guildCountry(guild.id);

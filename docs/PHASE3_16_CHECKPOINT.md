@@ -348,6 +348,31 @@ The active pack remains 0.5.0-alpha.5.
   discovery and agent contract negotiations are not complete. Original-world
   generation remains disabled; no release or Test Studio activation.
 
+## Seventeenth slice: guild recruitment strategy, verified governance news and raid planning (3.16.3 / 3.16.7–8 / 3.16.10b)
+
+- NPC regional-office expansion now samples a bounded portion of the actual
+  native free-agent queue and prefers lawful regions with available recruits
+  relative to funded competing offices. Existing treasury and recruitment
+  acceptance rules still own every transaction. No automatic hostility or
+  merger, insolvency or monopoly settlement is introduced.
+- Verified guild leadership changes and actual council investigation directives
+  now produce public civic reports via the existing event receipt/history
+  owner. Initial guild reconciliation is not news. Reports disclose neither
+  private motives nor investigation evidence and do not assert convictions.
+- Added a provisional tactical planning rubric over actual native power,
+  class, availability and fatigue, with separate offensive, endurance and
+  reach axes and explicit unknown-intelligence cautions. Java 21 standalone
+  smoke passed 74,235 scenarios including fatigue monotonicity, role
+  matchups, capable solo and duplicate-participant rejection.
+- Guild masters may use /huntergates raidplan <1-9> for their current native
+  NPC roster. The server checks actual native ownership; outputs omit
+  individual private values. The roster is not a committed team, and the
+  native threat power is only a planning anchor. No admission rule, enemy
+  mechanics, action scheduler, physical/abstract handoff or reward
+  settlement is changed. Actual content-aware tactics are still required.
+- Added JUnit coverage. The native command, guild and rendered integrations
+  remain unverified at this source. Full 3.16.3/7/8/10 acceptance is not met.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

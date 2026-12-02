@@ -237,7 +237,11 @@ final class CivicStateTest {
         assertEquals(1,state.investigate(2,Set.of(OFFICER),1));
         assertEquals(CaseStatus.WARRANT,state.investigation(severe).status());assertEquals(CaseStatus.REPORTED,state.investigation(lesser).status());
         assertEquals(policy,state.law(0));assertEquals(1,state.directives().size());
+        var reports=state.news().stream().filter(n->n.topic()==Topic.COUNCIL).toList();
+        assertEquals(1,reports.size());assertTrue(reports.getFirst().verified());
+        assertFalse(reports.getFirst().detail().contains(severe.toString()));
         state=CivicState.fromJson(state.toJson());assertFalse(state.deliberate(0,Set.of(elder,secondElder),Set.of(OFFICER),2));
+        assertEquals(1,state.news().stream().filter(n->n.topic()==Topic.COUNCIL).count());
     }
     @Test void fundedInvestigationEscrowCannotSettleOrRefundTwiceAfterReload() {
         var state=enabled();UUID event=new UUID(36,1),contract=new UUID(36,2);

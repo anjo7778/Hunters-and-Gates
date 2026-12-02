@@ -371,18 +371,25 @@ public final class SocietyPortal {
         for(var offer:com.huntersandgates.citylife.CityStoryWork.offers(viewer)){
             var actions=new ArrayList<Action>();
             if(offer.available())actions.add(action("city_story_accept","Accept objective","Track the real native opportunity."));
-            if(offer.actionable())actions.add(action("city_story_work","Sponsor ("+offer.fee()+" gold)",
-                    "Pay the existing provider for one actual verified contribution."));
-            if(offer.status()==StoryObjectives.Status.ACCEPTED)
-                actions.add(action("city_story_abandon","Abandon objective","Only stop personal tracking."));
+            if(offer.actionable()){
+                boolean rescue=offer.type()==StoryObjectives.Type.CIVILIAN_RESCUE;
+                String label=rescue?(offer.status()==StoryObjectives.Status.DISPATCHED?"Confirm arrival":"Dispatch evacuee")
+                        :"Sponsor ("+offer.fee()+" gold)";
+                actions.add(action("city_story_work",label,rescue?"Use the existing emergency journey and verify the living civilian."
+                        :"Pay the existing provider for one actual verified contribution."));
+            }
+            if(offer.status()==StoryObjectives.Status.ACCEPTED||offer.status()==StoryObjectives.Status.DISPATCHED)
+                actions.add(action("city_story_abandon","Abandon objective","Only stop personal tracking; native journeys continue."));
             result.add(row(offer.source()+"/"+offer.type().name(),offer.name(),
                     List.of(offer.address(),display(offer.status()),
-                            "Actual native work costs "+offer.fee()+" gold; no extra reward."),actions));
+                            offer.type()==StoryObjectives.Type.CIVILIAN_RESCUE?"No new player fee. Confirm arrival at the actual safe facility."
+                                    :"Actual native work costs "+offer.fee()+" gold; no extra reward."),actions));
         }
         for (var entry : NativeStoryObjectives.journal(viewer))
             result.add(row(entry.root() + "/" + entry.type().name(), "Your story · " + display(entry.type()) + " · " + entry.name(),
                     List.of("Accepted cycle " + entry.cycle(), display(entry.status()), "Private participation record."),
-                    entry.status() == StoryObjectives.Status.ACCEPTED || entry.status() == StoryObjectives.Status.FUNDED
+                    entry.status() == StoryObjectives.Status.ACCEPTED || entry.status() == StoryObjectives.Status.FUNDED ||
+                            entry.status() == StoryObjectives.Status.DISPATCHED
                             ? List.of(action("context_abandon","Abandon story","Stop tracking your own objective without changing native activity or escrow."))
                             : List.of()));
         int index = 0;

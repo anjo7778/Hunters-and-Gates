@@ -371,6 +371,23 @@ public final class RenderedClientSmoke {
         action("capture slim 8192px third person", () -> Phase2AppearanceProbe.capture(mc, output, "phase2_8192_slim_third"));
         action("reject malformed replacement without losing selection", () -> Phase2AppearanceProbe.rejectMalformed(mc, output));
         serverAction("restore original equipment", Phase2AppearanceProbe::restore);
+        serverAction("equip unarmored contour fixture and native sword", p -> Phase2AppearanceProbe.equipContour(p,false));
+        action("import shaped slim Studio appearance project through native screen", () -> Phase2AppearanceProbe.installProject(mc,output));
+        waitFor("native weighted torso and jacket geometry submitted",Phase2AppearanceProbe::shapedTorso);
+        waitTicks("render shaped body using native skeleton",30);
+        action("capture shaped third-person body",() -> Phase2AppearanceProbe.captureShape(mc,output,"phase2_shaped_third"));
+        action("switch shaped avatar to first-person",()->{Phase2AppearanceProbe.camera(mc,true);Phase2AppearanceProbe.beginShape();});
+        waitFor("native first-person weighted arms submitted",Phase2AppearanceProbe::shapedFirst);
+        waitTicks("render shaped first-person arms",30);
+        action("capture shaped first person",()->Phase2AppearanceProbe.captureShape(mc,output,"phase2_shaped_first"));
+        serverAction("restore previous contour equipment",Phase2AppearanceProbe::restore);
+        serverAction("equip armor for contour fallback",p->Phase2AppearanceProbe.equipContour(p,true));
+        waitTicks("allow armor equipment synchronization",20);
+        action("audit armored native geometry",()->{Phase2AppearanceProbe.camera(mc,false);Phase2AppearanceProbe.beginShape();});
+        waitFor("native armor preserves original covered silhouette",Phase2AppearanceProbe::armorFallback);
+        waitTicks("render armor fallback",30);
+        action("capture armored shape fallback",()->Phase2AppearanceProbe.captureShape(mc,output,"phase2_shaped_armor"));
+        serverAction("restore original armor and held equipment",Phase2AppearanceProbe::restore);
         action("restore account skin and initial camera", () -> Phase2AppearanceProbe.reset(mc));
         serverAction("unawakened command rejects assignment", p -> {
             check(!NativeHunterAccess.isAwakened(p), "Fresh survival fixture must be unawakened");
@@ -708,7 +725,7 @@ public final class RenderedClientSmoke {
         castWithCapture("gaster_blaster", 3, PowerConstructEntity.BLASTER, "reconnect_gaster_fixture");
         serverAction("monster survivor injury saved before actual disconnect",MonsterClientProbe::beforeSave);
         action("persist a slim appearance before actual disconnect", () -> {
-            Phase2AppearanceProbe.install(mc, output, 1024, true);
+            Phase2AppearanceProbe.installProject(mc, output);
             Phase2AppearanceProbe.beforeDisconnect();
         });
         action("save and disconnect actual singleplayer session", () -> {
@@ -719,9 +736,11 @@ public final class RenderedClientSmoke {
         action("reopen saved test world", () -> mc.createWorldOpenFlows().openWorld(savedWorldFolder, () -> fail(new IllegalStateException("Saved client test world did not reopen"))));
         waitFor("saved singleplayer rejoins", () -> mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null);
         waitFor("saved slim appearance reloaded", () -> Phase2AppearanceProbe.rejoined(mc));
+        action("restore native renderer mode after rejoin",()->{Phase2AppearanceProbe.nativeMode(mc);Phase2AppearanceProbe.beginShape();});
+        waitFor("rejoined native weighted body geometry submitted",Phase2AppearanceProbe::shapedTorso);
         waitTicks("render rejoined slim appearance", 30);
         action("capture rejoined appearance and restore account skin", () -> {
-            Phase2AppearanceProbe.capture(mc, output, "phase2_rejoined");
+            Phase2AppearanceProbe.captureShape(mc, output, "phase2_rejoined");
             Phase2AppearanceProbe.reset(mc);
         });
         serverAction("family and native progress survive actual reconnect", p -> {

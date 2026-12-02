@@ -6,7 +6,8 @@
   "client": [
     "CreateWorldScreenMixin",
     "NativeHubThemeMixin",
-    "LocalAvatarSkinMixin"
+    "LocalAvatarSkinMixin",
+    "EpicBodyContourMixin"
   ],
   "injectors": {
     "defaultRequire": 1

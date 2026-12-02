@@ -2,6 +2,13 @@ package com.huntersandgates.test.client;
 
 import com.huntersandgates.client.appearance.LocalAvatarSkins;
 import com.huntersandgates.appearance.SkinPngRules;
+import com.huntersandgates.appearance.AppearanceProject;
+import com.huntersandgates.appearance.BodyShape;
+import com.huntersandgates.client.appearance.AppearanceScreen;
+import com.huntersandgates.client.appearance.EpicBodyContour;
+import yesman.epicfight.world.capabilities.EpicFightCapabilities;
+import yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch;
+import com.google.gson.Gson;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
@@ -31,6 +38,9 @@ final class Phase2AppearanceProbe {
     private static int expected;
     private static boolean slim;
     private static String beforeDisconnect;
+    private static BodyShape expectedShape=BodyShape.DEFAULT;
+    private static EpicBodyContour.Audit beforeShape;
+    private static PlayerPatch.PlayerMode originalMode;
 
     private Phase2AppearanceProbe() {}
 
@@ -92,6 +102,7 @@ final class Phase2AppearanceProbe {
             importNanos = System.nanoTime() - start;
             expected = size;
             slim = useSlim;
+            expectedShape=BodyShape.DEFAULT;
             verify(mc);
             camera(mc, false);
         } catch (Exception ex) { throw new IllegalStateException("Phase 2 texture import " + size, ex); }
@@ -104,7 +115,83 @@ final class Phase2AppearanceProbe {
     private static boolean matches(Minecraft mc) {
         return mc.player != null && LocalAvatarSkins.size() == expected && LocalAvatarSkins.texture() != null
                 && LocalAvatarSkins.texture().equals(mc.player.getSkin().texture())
-                && mc.player.getSkin().model() == (slim ? PlayerSkin.Model.SLIM : PlayerSkin.Model.WIDE);
+                && mc.player.getSkin().model() == (slim ? PlayerSkin.Model.SLIM : PlayerSkin.Model.WIDE)
+                && LocalAvatarSkins.shape().equals(expectedShape);
+    }
+
+    static void equipContour(ServerPlayer p,boolean armor) {
+        equip(p);
+        if(!armor)for(var slot:List.of(EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET))
+            p.setItemSlot(slot,ItemStack.EMPTY);
+    }
+    static void nativeMode(Minecraft mc){
+        var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
+        if(patch==null)throw new IllegalStateException("Missing native local player patch");
+        if(originalMode==null)originalMode=patch.getPlayerMode();
+        patch.toMode(PlayerPatch.PlayerMode.EPICFIGHT,true);
+    }
+    static void restoreMode(Minecraft mc){
+        if(originalMode!=null){
+            var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);
+            if(patch!=null)patch.toMode(originalMode,true);
+            originalMode=null;
+        }
+    }
+    static void installProject(Minecraft mc,Path output){
+        try{
+            if(originalCamera==null)originalCamera=mc.options.getCameraType();
+            String external=System.getenv("HG_PHASE2_APPEARANCE_PROJECT");
+            boolean privateFixture=external!=null&&!external.isBlank();
+            Path file;
+            if(privateFixture){
+                if(System.getenv("GITHUB_ACTIONS")!=null||System.getenv("CI")!=null)
+                    throw new IllegalStateException("Private appearance fixtures are only permitted in local disposable tests");
+                file=Path.of(external);
+            }else{
+                // Original synthetic skin from the existing 1024 fixture; Studio-format numeric settings.
+                file=output.resolve("phase2_synthetic.appearance.json");
+                byte[] png=Files.readAllBytes(output.resolve("phase2_fixture_1024.png"));
+                var s=new LinkedHashMap<String,Object>();
+                s.put("body","slim");s.put("bodyContour",true);s.put("layers",true);s.put("connectedLayers",true);
+                s.put("chestProjection","0.85");s.put("chestWidth","1");s.put("chestHeight","7.85");
+                s.put("waistContour","0.06");s.put("hipWidth","1.075");s.put("shoulderWidth","1.025");
+                s.put("limbTaper","0.12");s.put("layerGap","0.08");s.put("clothShell","0.14");
+                Files.writeString(file,new Gson().toJson(Map.of("schema","hd-skin-studio","version",2,"mode","cinematic",
+                        "settings",s,"sourcePNG","data:image/png;base64,"+Base64.getEncoder().encodeToString(png))));
+            }
+            var selection=AppearanceProject.read(file);
+            if(!selection.shape().enabled()||!selection.slim()||!selection.shape().layers())
+                throw new IllegalStateException("Use a shaped slim profile with clothing layers enabled");
+            expected=SkinPngRules.dimension(selection.png());slim=selection.slim();expectedShape=selection.shape();
+            var screen=new AppearanceScreen(null);
+            mc.setScreen(screen);
+            long start=System.nanoTime();
+            screen.onFilesDrop(List.of(file));
+            importNanos=System.nanoTime()-start;
+            screen.onClose();
+            verify(mc);camera(mc,false);
+            nativeMode(mc);
+            report.put("project_source",privateFixture?"local user fixture":"original synthetic PNG in Studio v2 format");
+            report.put("project_settings",new Gson().toJsonTree(expectedShape));
+            beginShape();
+        }catch(Exception ex){throw new IllegalStateException("Phase 2 appearance-project import",ex);}
+    }
+    static void beginShape(){beforeShape=EpicBodyContour.audit();}
+    static boolean shapedTorso(){
+        var a=EpicBodyContour.audit();
+        return beforeShape!=null&&a.torsoDraws()>beforeShape.torsoDraws()&&a.jacketDraws()>beforeShape.jacketDraws()&&a.lastVertices()>0;
+    }
+    static boolean shapedFirst(){
+        var a=EpicBodyContour.audit();
+        return beforeShape!=null&&a.firstPersonDraws()>beforeShape.firstPersonDraws()&&a.armDraws()>beforeShape.armDraws();
+    }
+    static boolean armorFallback(){
+        var a=EpicBodyContour.audit();
+        return beforeShape!=null&&a.armoredDraws()>beforeShape.armoredDraws()&&a.torsoDraws()==beforeShape.torsoDraws();
+    }
+    static void captureShape(Minecraft mc,Path output,String name){
+        capture(mc,output,name);
+        report.put(name+"_native_mesh",new Gson().toJsonTree(EpicBodyContour.audit()));
     }
 
     static void beforeDisconnect() {
@@ -118,6 +205,7 @@ final class Phase2AppearanceProbe {
         if (!matches(mc) || beforeDisconnect==null || beforeDisconnect.equals(LocalAvatarSkins.texture().toString())) return false;
         if (!report.containsKey("fresh_texture_after_rejoin")) {
             report.put("fresh_texture_after_rejoin", true);
+            report.put("body_settings_after_rejoin",new Gson().toJsonTree(LocalAvatarSkins.shape()));
             frames.clear();
             previousFrame=0;
         }
@@ -176,7 +264,9 @@ final class Phase2AppearanceProbe {
             LocalAvatarSkins.reset(mc);
             if (LocalAvatarSkins.texture()!=null || LocalAvatarSkins.size()!=0) throw new IllegalStateException("Reset did not release local texture");
             if (originalCamera != null) mc.options.setCameraType(originalCamera);
+            restoreMode(mc);
             expected=0;
+            expectedShape=BodyShape.DEFAULT;
             previousFrame=0;
             frames.clear();
             report.put("account_fallback_restored",true);

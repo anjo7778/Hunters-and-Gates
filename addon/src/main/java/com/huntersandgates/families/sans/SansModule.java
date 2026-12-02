@@ -21,6 +21,7 @@ public final class SansModule implements FamilyModule {
     }
     @Override public void bootstrap(net.neoforged.bus.api.IEventBus bus){
         SansCastMotions.register(bus);ColossusRegistration.register(bus);ColossusRecoveryStore.register(bus);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(ColossusRenewalCommands.class);
     }
     /** No catalogue skill references this handler until native acceptance is available. */
     private static final class ColossusHandler implements Handler {

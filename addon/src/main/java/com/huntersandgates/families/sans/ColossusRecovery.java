@@ -2,36 +2,39 @@ package com.huntersandgates.families.sans;
 
 import java.util.Optional;
 
-/** Durable health fraction; a removed or resummoned body is never a free heal. */
-public record ColossusRecovery(float health,long recoveryAt) {
-    public static final int DEFEAT_RECOVERY_TICKS=1200;
-    public static final float RECOVERED_HEALTH=.25f;
-    public static final ColossusRecovery INITIAL=new ColossusRecovery(1,0);
+/** Durable health only; defeat never recovers merely because time passes. */
+public record ColossusRecovery(float health) {
+    public static final float RECONSTRUCTED_HEALTH=.25f;
+    public static final ColossusRecovery INITIAL=new ColossusRecovery(1);
     public ColossusRecovery {
-        if(!Float.isFinite(health)||health<0||health>1||recoveryAt<0
-                ||(health==0)!=(recoveryAt>0))throw new IllegalArgumentException("Invalid recovery state");
+        if(!Float.isFinite(health)||health<0||health>1||Float.floatToRawIntBits(health)==0x80000000)
+            throw new IllegalArgumentException("Invalid health fraction");
     }
-    public float available(long now){
-        if(now<0)return 0;
-        return health>0?health:now>=recoveryAt?RECOVERED_HEALTH:0;
+    public boolean defeated(){return health==0;}
+    public ColossusRecovery observe(float fraction){
+        var next=new ColossusRecovery(fraction);
+        return defeated()?this:next;
     }
-    /** Call only with the actual health of an admitted body. */
-    public ColossusRecovery observe(float fraction,long now){
-        if(!Float.isFinite(fraction)||fraction<0||fraction>1||now<0||now>Long.MAX_VALUE-DEFEAT_RECOVERY_TICKS)
-            throw new IllegalArgumentException("Invalid health observation");
-        if(fraction==0)return health==0?this:new ColossusRecovery(0,now+DEFEAT_RECOVERY_TICKS);
-        // A stale body cannot make a defeated summon recover early.
-        if(available(now)==0)return this;
-        return new ColossusRecovery(fraction,0);
+    /** Only the owning server may call after a paid, completed reconstruction and admitted body. */
+    public ColossusRecovery reconstructed(){
+        if(!defeated())throw new IllegalStateException("Not defeated");
+        return new ColossusRecovery(RECONSTRUCTED_HEALTH);
     }
-    public String encode(){return "1:"+Float.toHexString(health)+":"+recoveryAt;}
+    public String encode(){return "2:"+Float.toHexString(health);}
     public static Optional<ColossusRecovery> decode(String raw){
         if(raw==null||raw.length()>64)return Optional.empty();
         String[] parts=raw.split(":",-1);
-        if(parts.length!=3||!parts[0].equals("1"))return Optional.empty();
         try{
-            ColossusRecovery value=new ColossusRecovery(Float.parseFloat(parts[1]),Long.parseLong(parts[2]));
-            return value.encode().equals(raw)?Optional.of(value):Optional.empty();
+            if(parts.length==2&&parts[0].equals("2")){
+                var state=new ColossusRecovery(Float.parseFloat(parts[1]));
+                return state.encode().equals(raw)?Optional.of(state):Optional.empty();
+            }
+            if(parts.length==3&&parts[0].equals("1")){
+                var state=new ColossusRecovery(Float.parseFloat(parts[1]));long deadline=Long.parseLong(parts[2]);
+                if(deadline<0||(state.defeated()!=(deadline>0))||!("1:"+Float.toHexString(state.health)+":"+deadline).equals(raw))return Optional.empty();
+                return Optional.of(state); // The legacy timer is never permission for free resurrection.
+            }
         }catch(IllegalArgumentException invalid){return Optional.empty();}
+        return Optional.empty();
     }
 }

@@ -58,6 +58,11 @@ public final class NativeCastCommits {
         private Funding(Frame frame,FamilyExecution source,LeasedFamilyController controller){this.frame=frame;this.source=source;this.controller=controller;}
         public boolean pending(){return state==State.PENDING;}
         public boolean active(){return state==State.ACTIVE&&!controller.isRemoved()&&valid(frame);}
+        /** Read-only actual paid amount for this exact, completed player controller admission. */
+        public int committedPlayerMana(LeasedFamilyController value){
+            return controller==value&&active()&&!frame.open&&frame.payment==PaymentKind.PLAYER_MANA
+                    &&frame.spent&&frame.cooldown?frame.paid:0;
+        }
         public boolean retained(LeasedFamilyController value){return controller==value&&pending()&&frame.open&&valid(frame);}
         public boolean authorizes(LivingEntity actor,PowerEngine.StepLease root){return pending()&&frame.open&&current()==frame
                 &&source.actor()==actor&&source.lease()==root&&valid(frame)&&source.planningValid();}

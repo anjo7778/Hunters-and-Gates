@@ -48,6 +48,7 @@ public abstract class LeasedFamilyController extends Entity implements BoundedFa
             &&execution!=null&&execution.planningValid()&&execution.loaded(getBoundingBox())&&validateFundedPlan(execution);}
     public final boolean pendingFunding(){return funding!=null&&funding.pending();}
     public final boolean fundedActive(){return funding!=null&&funding.active();}
+    protected final int committedPlayerMana(){return funding==null?0:funding.committedPlayerMana(this);}
     /** Native admission only: neither a family nor a client can present a still-pending token. */
     public final boolean admitFundedPresentation(com.huntersandgates.power.NativeCastCommits.Funding token){
         if(token==null||funding!=token||!token.active()||!leaseValid())return false;

@@ -85,12 +85,26 @@ final class ColossusNativeRuntime {
     boolean command(UUID id,ColossusCombatController.Command command){
         return !advancing&&validSource(id)&&combat.command(id,command,level.getGameTime());
     }
+    private boolean beamAllowed(boolean manual){
+        return ColossusRecoveryStore.settings(owner).map(s->s.permitsBeam(manual)
+                &&ColossusRenewal.debit(mana.current(),mana.maximum(),4,s.reserve(),combat.size())>0).orElse(false);
+    }
     Optional<ColossusCombatController.Ticket> begin(UUID id,ColossusCombatController.Attack attack,boolean manual){
-        return !advancing&&validSource(id)?combat.begin(id,attack,manual,level.getGameTime(),mana):Optional.empty();
+        return !advancing&&validSource(id)&&(attack!=ColossusCombatController.Attack.GASTER_BEAM||beamAllowed(manual))
+                ?combat.begin(id,attack,manual,level.getGameTime(),mana):Optional.empty();
     }
     boolean resolve(ColossusCombatController.Ticket ticket,boolean geometryAndTargetValid){
         if(advancing||ticket==null||!validSource(ticket.body))return false;
-        return combat.resolve(ticket,level.getGameTime(),geometryAndTargetValid,mana)&&validSource(ticket.body);
+        boolean permitted=geometryAndTargetValid&&(ticket.attack!=ColossusCombatController.Attack.GASTER_BEAM||beamAllowed(ticket.manual));
+        return combat.resolve(ticket,level.getGameTime(),permitted,mana)&&validSource(ticket.body);
+    }
+    /** Only the active anchor's repair/rebuild scheduler may call this path. */
+    boolean spendRenewal(UUID id,int percent){
+        if(advancing||!validSource(id)||(percent!=ColossusRenewal.REPAIR_PERCENT&&percent!=ColossusRenewal.REBUILD_PERCENT))return false;
+        var settings=ColossusRecoveryStore.settings(owner);
+        if(settings.isEmpty())return false;
+        int amount=ColossusRenewal.debit(mana.current(),mana.maximum(),percent,settings.get().reserve(),combat.size());
+        return amount>0&&mana.spend(amount)&&validSource(id);
     }
     boolean dismiss(UUID id){return thread()&&!advancing&&retire(id);}
     /** Called by the source's cleanup, without recursively discarding the same source. */

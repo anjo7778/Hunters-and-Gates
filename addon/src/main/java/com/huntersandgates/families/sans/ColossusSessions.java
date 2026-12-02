@@ -25,7 +25,8 @@ public final class ColossusSessions {
     }
     static boolean canAdmit(ServerPlayer owner){
         Session s=ACTIVE.get(owner);
-        return ColossusRecoveryStore.health(owner)>0&&(s==null||valid(owner,s)&&s.anchor==null);
+        return ColossusRecoveryStore.read(owner).isPresent()&&ColossusRecoveryStore.settings(owner).isPresent()
+                &&(s==null||valid(owner,s)&&s.anchor==null);
     }
     static Optional<ColossusNativeRuntime> admit(ServerPlayer owner,ColossusLeaseAnchor anchor){
         if(!canAdmit(owner))return Optional.empty();
@@ -40,6 +41,9 @@ public final class ColossusSessions {
     static void rememberHealth(ServerPlayer owner,ColossusLeaseAnchor source,float value){
         Session s=ACTIVE.get(owner);
         if(s!=null&&s.anchor==source&&Float.isFinite(value))ColossusRecoveryStore.observe(owner,Math.max(0,Math.min(1,value)));
+    }
+    static boolean reconstructed(ServerPlayer owner,ColossusLeaseAnchor source){
+        Session s=ACTIVE.get(owner);return s!=null&&s.anchor==source&&valid(owner,s)&&ColossusRecoveryStore.reconstructed(owner);
     }
     static void release(ServerPlayer owner,ColossusLeaseAnchor anchor){
         Session s=ACTIVE.get(owner);if(s==null||s.anchor!=anchor)return;

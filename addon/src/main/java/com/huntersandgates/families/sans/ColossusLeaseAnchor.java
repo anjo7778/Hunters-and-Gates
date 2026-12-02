@@ -20,6 +20,8 @@ public final class ColossusLeaseAnchor extends LeasedFamilyController {
     private ColossusBody body;
     private ColossusNativeRuntime runtime;
     private boolean closing,bodyCommitted;
+    private final ColossusRenewal renewal=new ColossusRenewal();
+    private int initialCost;
     public ColossusLeaseAnchor(EntityType<? extends LeasedFamilyController> type,Level level,Supplier<EntityType<ColossusBody>> bodyType){
         super(type,level);this.bodyType=Objects.requireNonNull(bodyType);
     }
@@ -33,13 +35,19 @@ public final class ColossusLeaseAnchor extends LeasedFamilyController {
         if(!eligible(e))return false;
         execution=e;var actor=(ServerPlayer)e.actor();
         if(!ColossusSessions.canAdmit(actor))return false;
+        initialCost=ColossusCombatController.cost(net.solocraft.api.HunterMana.maximum(actor),18);
+        if(initialCost<=0||net.solocraft.api.HunterMana.isFree(actor)||net.solocraft.api.HunterMana.current(actor)<initialCost)return false;
+        planned=findPosition(e,actor);
+        return planned!=null;
+    }
+    private Vec3 findPosition(FamilyExecution e,ServerPlayer actor){
         Vec3 direction=actor.getLookAngle().multiply(1,0,1).normalize();
         if(direction.lengthSqr()<.1)direction=new Vec3(0,0,1);
         for(int distance:new int[]{5,7,9}){
             Vec3 p=actor.position().add(direction.scale(distance)).add(0,.5,0);
-            if(e.loaded(ColossusBody.boundsAt(p))&&ColossusBody.available(e.level(),actor,p)){planned=p;break;}
+            if(e.loaded(ColossusBody.boundsAt(p))&&ColossusBody.available(e.level(),actor,p))return p;
         }
-        return planned!=null;
+        return null;
     }
     @Override protected boolean validateFundedPlan(FamilyExecution e){
         return eligible(e)&&planned!=null&&ColossusSessions.canAdmit((ServerPlayer)e.actor())
@@ -54,20 +62,59 @@ public final class ColossusLeaseAnchor extends LeasedFamilyController {
     @Override protected void serverTick(FamilyExecution e,int age){
         if(closing||!eligible(e)||!fundedActive()||!leaseValid()){discard();return;}
         var actor=(ServerPlayer)e.actor();setPos(actor.position());
-        if(body==null){
-            // The preflight is repeated immediately before joining the attackable body.
-            if(!validateFundedPlan(e)){discard();return;}
+        long now=e.level().getGameTime();
+        var options=ColossusRecoveryStore.settings(actor);
+        if(options.isEmpty()){discard();return;}
+        if(runtime==null){
+            // The future catalogue cast must debit exactly 18% of native maximum.
+            // No unpriced/cheaper native band can activate this dormant source.
+            if(committedPlayerMana()!=initialCost||!validateFundedPlan(e)){discard();return;}
             var claim=ColossusSessions.admit(actor,this);
             if(claim.isEmpty()){discard();return;}runtime=claim.get();
-            var dragon=new ColossusBody(bodyType.get(),e.level());body=dragon;
-            if(!dragon.bind(this,actor,planned,ColossusSessions.health(actor))||!e.level().addFreshEntity(dragon)
-                    ||!leaseValid()||dragon.isRemoved()){dragon.discard();discard();return;}
-            bodyCommitted=true;
-            snapshotHealth(dragon);
+            if(ColossusSessions.health(actor)==0){
+                // Manual recast has already paid reconstruction's 18%; never debit it twice.
+                if(!renewal.startPaid(now)){discard();return;}
+            }else if(!joinBody(e,actor,planned,ColossusSessions.health(actor),false)){discard();return;}
         }
-        if(body.isRemoved()||!body.isAlive()||body.distanceToSqr(actor)>40*40){discard();return;}
-        runtime.advance(1); // Extra bodies stay locked until the earned higher-Transcendent challenges exist.
-        if(!isRemoved()&&body.isAlive()&&leaseValid())body.drive(e,runtime,getUUID());
+        runtime.advance(1);
+        if(isRemoved()||closing||!leaseValid())return;
+        if(body!=null&&(body.isRemoved()||!body.isAlive())){
+            boolean defeated=body.getHealth()<=0;
+            Vec3 destroyedAt=body.position();snapshotHealth(body);
+            body.prepareDismiss();if(!body.isRemoved())body.discard();
+            body=null;bodyCommitted=false;
+            if(!defeated||ColossusSessions.health(actor)!=0||!runtime.command(getUUID(),ColossusCombatController.Command.HOLD)
+                    ||!renewal.startAutomatic(now,options.get(),percent->runtime.spendRenewal(getUUID(),percent))){
+                discard();return;
+            }
+            planned=destroyedAt;
+        }
+        if(renewal.rebuilding()){
+            if(!renewal.finish(now))return;
+            Vec3 p=planned;
+            if(p==null||p.distanceToSqr(actor.position())>36*36||!e.loaded(ColossusBody.boundsAt(p))
+                    ||!ColossusBody.available(e.level(),actor,p))p=findPosition(e,actor);
+            if(p==null||!joinBody(e,actor,p,ColossusRecovery.RECONSTRUCTED_HEALTH,true)
+                    ||!runtime.command(getUUID(),ColossusCombatController.Command.FOLLOW)){discard();return;}
+        }
+        if(body==null||body.distanceToSqr(actor)>40*40){discard();return;}
+        if(body.isAlive()&&leaseValid()){
+            float repair=renewal.repair(body.getHealth()/Math.max(1,body.getMaxHealth()),now,options.get(),
+                    percent->runtime.spendRenewal(getUUID(),percent));
+            if(repair>0&&!isRemoved()&&body.isAlive()&&leaseValid()){
+                body.heal(repair*body.getMaxHealth());snapshotHealth(body);
+            }
+            if(!isRemoved()&&body.isAlive()&&leaseValid())body.drive(e,runtime,getUUID());
+        }
+    }
+    private boolean joinBody(FamilyExecution e,ServerPlayer actor,Vec3 p,float fraction,boolean rebuilt){
+        var dragon=new ColossusBody(bodyType.get(),e.level());body=dragon;
+        if(!dragon.bind(this,actor,p,fraction)||!e.level().addFreshEntity(dragon)
+                ||!leaseValid()||dragon.isRemoved()||!dragon.isAlive()
+                ||rebuilt&&!ColossusSessions.reconstructed(actor,this)){
+            dragon.discard();body=null;return false;
+        }
+        bodyCommitted=true;snapshotHealth(dragon);return true;
     }
     public boolean command(ServerPlayer requester,ColossusCombatController.Command next,LivingEntity target,Vec3 location){
         if(execution==null||requester!=execution.actor()||runtime==null||body==null||closing||!leaseValid()

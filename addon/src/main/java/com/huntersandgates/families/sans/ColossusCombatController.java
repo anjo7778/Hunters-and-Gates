@@ -22,7 +22,8 @@ public final class ColossusCombatController {
         public final UUID body;
         public final Attack attack;
         public final long strikeTick;
-        private Ticket(UUID body,Attack attack,long strikeTick){this.body=body;this.attack=attack;this.strikeTick=strikeTick;}
+        public final boolean manual;
+        private Ticket(UUID body,Attack attack,long strikeTick,boolean manual){this.body=body;this.attack=attack;this.strikeTick=strikeTick;this.manual=manual;}
     }
     private static final class Slot {
         UUID body;
@@ -120,7 +121,7 @@ public final class ColossusCombatController {
         }
         slot.cooldowns[attack.ordinal()]=now+attack.cooldownTicks;
         slot.readyAt=strike+10;
-        Ticket ticket=new Ticket(body,attack,strike);slot.pending=ticket;
+        Ticket ticket=new Ticket(body,attack,strike,manual);slot.pending=ticket;
         return Optional.of(ticket);
     }
     /** Caller revalidates target, geometry and lease. True admits one strike, not guaranteed damage.

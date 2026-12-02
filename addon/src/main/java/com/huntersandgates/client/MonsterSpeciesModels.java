@@ -89,8 +89,9 @@ final class MonsterSpeciesModels {
             }
             case GOBLIN,ORC -> {
                 box(root,"floor",-21,-3,-21,42,3,42);
-                for(int i=0;i<4;i++)box(root,"post"+i,-20+(i%2)*37,-27,-20+(i/2)*37,3,24,3);
-                box(root,"canopy",-22,-29,-22,44,3,44); box(root,"back",-20,-18,18,40,15,3);
+                // The scaled Orc core reaches 2.1 blocks; leave its head clear below the 2.25-block roof underside.
+                for(int i=0;i<4;i++)box(root,"post"+i,-20+(i%2)*37,-37,-20+(i/2)*37,3,34,3);
+                box(root,"canopy",-22,-39,-22,44,3,44); box(root,"back",-20,-18,18,40,15,3);
             }
             case UNDEAD,DEMON -> {
                 box(root,"dais",-21,-5,-21,42,5,42); box(root,"altar",-14,-10,-14,28,5,28);

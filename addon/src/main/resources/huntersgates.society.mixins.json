@@ -36,7 +36,13 @@
     "HunterCountryOperationMixin",
     "HunterCountryEmergencyMixin",
     "MonsterGateIncidentAccessor",
-    "MonsterGateBreakMixin"
+    "MonsterGateBreakMixin",
+    "TournamentReservationMixin",
+    "TournamentThreatMixin",
+    "TournamentHunterTargetMixin",
+    "TournamentSocietyEventsMixin",
+    "TournamentRelationMixin",
+    "TournamentNpcSkillsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

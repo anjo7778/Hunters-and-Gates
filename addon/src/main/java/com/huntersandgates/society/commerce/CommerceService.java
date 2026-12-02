@@ -341,8 +341,10 @@ public final class CommerceService {
         thread(player.server); prune(state); SocietyHunterProfile sponsor = data.getHunterProfile(sponsorId);
         if (!canWork(player.server, sponsor) || !specialist(player.server, sponsor)) return fail("Choose an available specialist sponsor.");
         var applicant = data.getOrCreatePlayerProfile(player.getUUID()); long cycle = data.getSimulationCycle();
-        if (applicant.publicReputation < 10 || applicant.soloGateClears + applicant.partyGateClears < 1) return fail("Sponsors require an already recorded gate clear and 10 public reputation.");
-        if (state.contracts.size() >= CommerceState.MAX_CONTRACTS || state.contracts.values().stream().anyMatch(c -> c.kind == ContractKind.SPONSORSHIP && Objects.equals(c.specialist, sponsorId) && cycle - c.createdCycle < 14)) return fail("This sponsor already funded a recent campaign.");
+        boolean arenaEligible = com.huntersandgates.tournament.TournamentService.sponsorshipEligible(player.server, player.getUUID());
+        if (!arenaEligible && (applicant.publicReputation < 10 || applicant.soloGateClears + applicant.partyGateClears < 1))
+            return fail("Sponsors require a recorded gate clear and 10 public reputation, or three verified official arena wins and a title.");
+        if (cycle > Long.MAX_VALUE - 14 || state.contracts.size() >= CommerceState.MAX_CONTRACTS || state.contracts.values().stream().anyMatch(c -> c.kind == ContractKind.SPONSORSHIP && Objects.equals(c.specialist, sponsorId) && cycle - c.createdCycle < 14)) return fail("This sponsor already funded a recent campaign.");
         long funding = Math.min(5000, Math.max(0, sponsor.marketGold) / 20);
         if (funding < 100) return fail("This sponsor cannot currently fund a campaign.");
         Contract contract = new Contract(UUID.randomUUID(), ContractKind.SPONSORSHIP, Owner.player(player.getUUID()), sponsorId,
@@ -356,7 +358,9 @@ public final class CommerceService {
         thread(player.server);prune(state);
         if(!canGuildSponsor(player.server,data,guildId))return fail("This native guild business is not currently funding sponsorships.");
         var applicant=data.getOrCreatePlayerProfile(player.getUUID());long cycle=data.getSimulationCycle();
-        if(applicant.publicReputation<20||applicant.soloGateClears+applicant.partyGateClears<1)return fail("Guild business sponsors require a recorded gate clear and 20 public reputation.");
+        boolean arenaEligible=com.huntersandgates.tournament.TournamentService.sponsorshipEligible(player.server,player.getUUID());
+        if(!arenaEligible&&(applicant.publicReputation<20||applicant.soloGateClears+applicant.partyGateClears<1))
+            return fail("Guild business sponsors require a recorded gate clear and 20 public reputation, or three verified official arena wins and a title.");
         if(cycle>Long.MAX_VALUE-14||state.contracts.size()>=CommerceState.MAX_CONTRACTS
                 ||state.contracts.values().stream().anyMatch(c->c.kind==ContractKind.SPONSORSHIP&&guildId.equals(c.sponsorGuild)&&cycle-c.createdCycle<14))
             return fail("This guild business has already funded a recent campaign.");

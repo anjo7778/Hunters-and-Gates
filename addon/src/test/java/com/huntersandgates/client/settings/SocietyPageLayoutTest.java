@@ -1,5 +1,6 @@
 package com.huntersandgates.client.settings;
 
+import com.huntersandgates.society.network.SocietyView.Page;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -7,7 +8,7 @@ final class SocietyPageLayoutTest {
     @Test void commonGuiScalesRetainUsableRecordViewport(){
         for(int[] screen:new int[][]{{480,270},{640,360},{960,540},{1920,1080},{320,240}}){
             var layout=new CivicLayout(screen[0],screen[1],true,79,16,false);
-            var tabs=new CivicTabs(layout.left,layout.width,8,72);
+            var tabs=CivicTabs.directory(layout.left,layout.width,Page.values().length);
             for(boolean metrics:new boolean[]{false,layout.wide}){
                 var d=new SocietyPageLayout(tabs.bodyTop(),layout.bottom,screen[1],metrics);
                 assertTrue(d.listHeight>=48);
@@ -21,7 +22,7 @@ final class SocietyPageLayoutTest {
 
     @Test void ordinaryCompactViewportCanReachFirstRecordActions(){
         var layout=new CivicLayout(480,270,true,79,16,false);
-        var tabs=new CivicTabs(layout.left,layout.width,8,72);
+        var tabs=CivicTabs.directory(layout.left,layout.width,Page.values().length);
         var d=new SocietyPageLayout(tabs.bodyTop(),layout.bottom,270,false);
         assertFalse(d.searchInBody);
         assertTrue(d.listHeight>=90);

@@ -34,3 +34,9 @@ variables. The strict Git check still requires exit zero and now retains stderr
 on failure. Whole-suite combined-source and Linux hosted acceptance remain
 required. No Minecraft generation, transport,
 boarding, timetable, fare, vehicle, deadline or gameplay assertion changed.
+
+The final local whole suite at `9366637` executed323 cases:321 passed, no
+failures/errors, and two explicit Windows symlink-privilege skips. This includes
+the unchanged strict Git source-set check after the source-mismatch test. Linux
+hosted execution of the symlink assertions and final combined gameplay gates
+remain separate requirements.

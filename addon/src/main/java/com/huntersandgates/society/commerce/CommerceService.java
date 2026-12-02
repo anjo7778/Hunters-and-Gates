@@ -853,11 +853,22 @@ public final class CommerceService {
         if(key==null||!key.smith().equals(provider.hunterId)||!"BLACKSMITH".equals(order.profession)
                 ||order.status!=OrderStatus.READY||order.completedWork!=order.requiredWork||order.outputs.isEmpty())return;
         // Missing or changed item registries must not fabricate a discovery or prevent delivery of the saved output.
-        ItemStack result=decode(order.outputs.getFirst(),server);
-        if(result.isEmpty()||result.getCount()!=1||result.isDamaged()
-                ||!key.item().equals(BuiltInRegistries.ITEM.getKey(result.getItem()).toString())
-                ||result.getMaxDamage()!=MasterworkRules.improvedDurability(new ItemStack(result.getItem()).getMaxDamage())
-                ||result.getMaxDamage()==0)return;
+        ItemStack result;
+        try{
+            result=decode(order.outputs.getFirst(),server);
+            if(result.isEmpty()||result.getCount()!=1||result.isDamaged()
+                    ||!key.item().equals(BuiltInRegistries.ITEM.getKey(result.getItem()).toString()))return;
+            var expected=new ItemStack(result.getItem());
+            int durability=MasterworkRules.improvedDurability(expected.getMaxDamage());
+            if(durability==0||result.getMaxDamage()!=durability)return;
+            expected.set(net.minecraft.core.component.DataComponents.MAX_DAMAGE,durability);
+            expected.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
+                    net.minecraft.network.chat.Component.literal("Masterwork ").append(expected.getHoverName()));
+            if(!ItemStack.isSameItemSameComponents(expected,result))return;
+        }catch(RuntimeException unreadable){
+            // An optional discovery must never interrupt the existing paid order's settlement.
+            return;
+        }
         if(state.designs.completed(key,order.id,cycle)==MasterworkDesigns.Result.DISCOVERED)
             provider.addCareerEvent("Discovered a signature masterwork design: "+trim(key.recipe(),72));
     }

@@ -114,7 +114,7 @@ class WorldChronicleTest {
         assertThrows(IllegalArgumentException.class, () -> h.observe(event(2, 421, SOUTH, Kind.GUILD_FORMED)));
         var bytes = ChronicleCodec.encode(h);
         var future = bytes.clone();
-        future[7] = 2;
+        future[7] = (byte) (ChronicleCodec.SCHEMA + 1);
         assertThrows(IllegalArgumentException.class, () -> ChronicleCodec.decode(future));
         assertThrows(IllegalArgumentException.class, () -> ChronicleCodec.decode(Arrays.copyOf(bytes, bytes.length - 1)));
         assertThrows(IllegalArgumentException.class, () -> ChronicleCodec.decode(Arrays.copyOf(bytes, bytes.length + 1)));

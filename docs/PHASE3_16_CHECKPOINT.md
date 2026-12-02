@@ -581,6 +581,38 @@ The active pack remains 0.5.0-alpha.5.
   require verified native contracts. Do not create a fabricated retreat or
   second settlement path.
 
+## Twenty-sixth slice: native emergency responder readiness (3.16.10)
+
+- Extend the existing tested country emergency selection path, rather than
+  create another rescue scheduler. An invocation-scoped context captures the
+  actual native open incident and gate threat. The native resolver is called
+  once, and the context is cleared even if its invocation throws.
+- With the opt-in tactical policy active, review the actual saved squads of
+  already-lawful responder candidates. If at least one reviewed, fully ready
+  and compatible squad has a guarded-or-better assessment, exclude reviewed
+  high-risk or unavailable candidates from this dispatch's selection. Existing
+  unreviewed/player/active-deployment/financially distressed/native-recovery
+  candidates retain native eligibility. If there is no reviewed ready
+  alternative, retain the original lawful candidate list, because emergency
+  response is not ordinary optional raid preparation. The native chooser still
+  applies all its own eligibility, composition, costs and outcome rules.
+- Native emergency operation ownership, existing international response
+  attribution, rescue mastery and payments are unchanged. No fabricated
+  incident, second random roll, refund or second completion is introduced.
+- Java 21 standalone smoke passed 87,381 exhaustive ordered candidate-list
+  cases, the 512-candidate cap and duplicate rejection. Exact helper source
+  hash verified. Added matching JUnit and a real native emergency fixture
+  covering a recently failed strongest guild, rested lawful alternative,
+  real settlement, debrief and replay. The native integration has not run.
+- This is a provisional preference: native admission may still reject the
+  preferred list; fallback applies when there is no reviewed ready alternative
+  before native selection, not a second native dispatch after a failure.
+  Native fixture acceptance and long-run emergency balance remain mandatory.
+  Extraction, reinforcements inside an ongoing encounter, multi-stage
+  simulation and physical/offscreen handoff are not implemented by this slice.
+  Latest confirmed full addon CI remains 82b8813 (46934708230); subsequent
+  builds have been cancelled or are not yet visible. No production release.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

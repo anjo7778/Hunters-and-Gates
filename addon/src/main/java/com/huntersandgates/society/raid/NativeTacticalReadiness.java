@@ -79,6 +79,35 @@ public final class NativeTacticalReadiness {
         return TacticalRaidReadiness.prepareThreat(teams,nativeThreat,HunterProgressionRules::gateTeamPower);
     }
 
+    /**
+     * Review only the actual saved squad of a lawful potential responder.
+     * Unknown, player-managed, financially distressed and active-deployment
+     * candidates stay subject to the original emergency manager's eligibility.
+     * A ready alternative needs a fully available, compatible native squad.
+     */
+    public static EmergencyResponderPolicy.Readiness emergencyReadiness(GuildData guild,HunterSocietySavedData data,int threat) {
+        if(guild==null||data==null||threat<1||threat>9)return EmergencyResponderPolicy.Readiness.UNKNOWN;
+        var profile=data.getProfile(guild.id);
+        if(profile==null||profile.recoveryDaysRemaining>0
+                ||com.nexshey.huntersociety.economy.GuildEconomyRules.isFinancialEmergency(guild,profile,data))
+            return EmergencyResponderPolicy.Readiness.UNKNOWN;
+        var teams=squads(guild,data);
+        if(teams.isEmpty())return EmergencyResponderPolicy.Readiness.UNKNOWN;
+        long required=HunterProgressionRules.gateTeamPower(threat);
+        Risk best=Risk.UNAVAILABLE;
+        for(var squad:teams){
+            if(squad.isEmpty())continue;
+            var report=assess(squad,required,Context.UNKNOWN);
+            if(report.ready()==report.rosterSize()&&report.risk().ordinal()<=Risk.GUARDED.ordinal())
+                return EmergencyResponderPolicy.Readiness.READY;
+            if(report.risk().ordinal()<best.ordinal())best=report.risk();
+        }
+        // A partial but otherwise strong squad is not a confirmed ready
+        // alternative; leave it to native selection rather than rejecting it.
+        if(best.ordinal()<=Risk.GUARDED.ordinal())return EmergencyResponderPolicy.Readiness.UNKNOWN;
+        return best==Risk.UNAVAILABLE?EmergencyResponderPolicy.Readiness.UNAVAILABLE:EmergencyResponderPolicy.Readiness.HIGH_RISK;
+    }
+
     /** Only the same native selector's returned party is reviewed. No substitute IDs are inserted. */
     public static boolean approveIndependent(List<SocietyHunterProfile> selected,int threat) {
         var server = ServerLifecycleHooks.getCurrentServer();

@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "kind": "independent-corrected-source-rendered-city-verification",
+  "verified_at_utc": "2026-12-02T20:06:59.113687+00:00",
+  "source_commit": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+  "source_tree": "5d9a2fbef1e1b1b8b8995d32e5e95bd7d8af5745",
+  "workflow_run": 46956167716,
+  "job_id": 143731201118,
+  "artifact": {
+    "id": 15648291526,
+    "name": "huntersgates-rendered-cities-e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+    "bytes": 2383961,
+    "sha256": "6b9efefdcdaba74f46c7694be201a3e050e790644af1f4d2ec84c575f52669b3",
+    "created_at_utc": "2026-12-02T20:03:49Z",
+    "archive_file": "corrected-e00aa1e-rendered-city.zip",
+    "zip_paths_checked": true,
+    "zip_crc_checked": true,
+    "files": 9,
+    "expanded_bytes": 8452383
+  },
+  "verification": {
+    "status": "passed",
+    "entry_point": "tools/verify_city_smoke.py:verify",
+    "expected_source": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+    "diagnostic_collection_invoked": false,
+    "all_original_files_unchanged": true,
+    "sources": {
+      "tools/city_physical_evidence.py": {
+        "sha256": "8766f4e9f59ecdcc90909cb23e64b748050a4ceb8ae2b74b1809aa83ccc01b44",
+        "git_blob": "f51b52aa8844fe98021234ae5847cd07f6daae34"
+      },
+      "tools/city_terrain_evidence.py": {
+        "sha256": "e5f5256bc421af26ed79da6ab4151cff6d5ecff31c12457c108e9de999aedeb5",
+        "git_blob": "8bb4be3b4167bff66d6fc28abbbe78d0cc292c83"
+      },
+      "tools/compatibility.py": {
+        "sha256": "b8145f755da03524b0d30846dd9c30f1d89467fad4e2f3b3a972d8d211c9ce9d",
+        "git_blob": "a0b8837c2bd983e88f77b5c51f0abb7febec9206"
+      },
+      "tools/packlib.py": {
+        "sha256": "8608289b1af4f7f88c4ee9fb61ea63f65c180e67917339a688d4dbb7d08ec264",
+        "git_blob": "7edd67c4c077ccfea5130717a804e76966a2a945"
+      },
+      "tools/road_topology_evidence.py": {
+        "sha256": "2f7385684b92b14b87bf356c60cd587b4fecd61866ea48b2c0aebc9bbcb208ff",
+        "git_blob": "2f3cc1d0162e079346355be223f3875e120194d2"
+      },
+      "tools/verify_city_smoke.py": {
+        "sha256": "5c2603b122ba4bd5657b660f790f5b47ad1efc2bde968e412ef6f23a65f56f7f",
+        "git_blob": "603c6747ec12a09076285c9c6bc19f2c9866a2f3"
+      },
+      "tools/verify_city_terrain_audit.py": {
+        "sha256": "30ea3083da610fc43daec2a3b198d0d3c22144932f2df3fb13a6da0382b617b2",
+        "git_blob": "92dce9695a6922b485e1f6c3bf85564d82776fcf"
+      },
+      "tools/verify_client_smoke.py": {
+        "sha256": "2e98f64fb239d20e6f49bf51729983d971307e59cf21233f9e52b504bdc8fc22",
+        "git_blob": "242408bbb051cc1cd4f1e35ec528c3a272dd9b9c"
+      }
+    }
+  },
+  "native_city_tests": {
+    "tests": 474,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "report": "native-city-tests.xml",
+    "sha256": "e5574017447dd827c63c1392613116ad8a2a3e6e40dd689eb1f8fc5bf58cf33e",
+    "suite_metadata": [
+      {
+        "time": "40.71",
+        "timestamp": "2026-12-02T20:00:25.158680875Z"
+      }
+    ]
+  },
+  "rendered_city": {
+    "status": "passed",
+    "recorded_at": "2026-12-02T20:03:44.633476378Z",
+    "checks": 58,
+    "world_frames": 839,
+    "screenshots": 5,
+    "explicit_chunk_requests": 15,
+    "explicit_chunk_request_limit": 104,
+    "world": {
+      "seed": 9,
+      "country_count": 1,
+      "country_size": 1024,
+      "folder": "hunters-gates-city-smoke",
+      "regional_cities": 1,
+      "preset": "minecraft:normal"
+    },
+    "profile": "huntersgates_modern_v1",
+    "save_rejoin": {
+      "plan_fingerprint": "4c0b3523ae6a5aafe7f40e99a6b1535a9f965b7b4523e00ef56e521822de1db3",
+      "hashes_unchanged": true,
+      "terrain_resampled": false,
+      "hashes": {
+        "regional_street": "2b832b50b3c9bb2a7ffd40475832346e3d11173b98e4339eeb0a1a4822862b04",
+        "regional_building": "020e52a0e384736608306f9cd4335d02602397d0c41c726c37103dec2fac89e0",
+        "capital_building": "82eb2f0193fa3998cd343d00110b8da4b635343a4da529d43dd991943c64ce64",
+        "outside": "e23f79fec2be7282b438392fff81fd9c143e3bf260d20a1ed0192711754f33a0",
+        "capital_street": "9db402ef1c80dba4fce8c298878d72ac2da90122465d16528e6b46f985653c77"
+      },
+      "profile_unchanged": true,
+      "geometry_unchanged": true,
+      "terrain_unchanged": true,
+      "world_folder": "hunters-gates-city-smoke",
+      "profile": "huntersgates_modern_v1",
+      "terrain_fingerprint": "9e428a6f3e0199449da306f50a9cd7ad3df4bd93951079869c675303b6284556"
+    },
+    "road_save_rejoin_verified": true,
+    "road_checkpoint_unchanged": true,
+    "generation_policy_rejoin_unchanged": true,
+    "retained_structure_domains": 2
+  },
+  "native_lifecycle_lines": [
+    "[02Dec2026 20:03:26.737] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server",
+    "[02Dec2026 20:03:28.076] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved",
+    "[02Dec2026 20:03:28.327] [Render thread/INFO] [com.huntersandgates.test.client.RenderedCitySmoke/]: City verification: reopen exact saved city world",
+    "[02Dec2026 20:03:35.552] [Render thread/INFO] [com.huntersandgates.test.client.RenderedCitySmoke/]: City verification: saved city world joined",
+    "[02Dec2026 20:03:44.063] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server",
+    "[02Dec2026 20:03:44.453] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved",
+    "[02Dec2026 20:03:44.543] [Render thread/INFO] [com.huntersandgates.test.client.RenderedCitySmoke/]: City verification: final city server fully closed",
+    "[02Dec2026 20:03:44.681] [Render thread/INFO] [com.huntersandgates.test.client.RenderedCitySmoke/]: HUNTERS_GATES_CITY_SMOKE_PASSED: 58 checks, 5 screenshots, 15 explicit chunk requests"
+  ],
+  "original_files": {
+    "native-city-tests.xml": {
+      "bytes": 53104,
+      "sha256": "e5574017447dd827c63c1392613116ad8a2a3e6e40dd689eb1f8fc5bf58cf33e"
+    },
+    "diagnostic-latest.log.txt": {
+      "bytes": 262024,
+      "sha256": "3b0bacaf4d37c590dfa6209d81b11055d4ed4610f7ad250af395843c6b3a7af0"
+    },
+    "capital_skyline.png": {
+      "bytes": 563308,
+      "sha256": "e54ffcb011e46ac8c44ee7ab0b04b1bcbe2c37578ebb8b9f82bc7df6d3f8a2e5"
+    },
+    "roads_status.png": {
+      "bytes": 563941,
+      "sha256": "c4e68d95db73076fa0a034dd6d3520843c86bfee2659709b185a5a350230c7f9"
+    },
+    "regional_skyline.png": {
+      "bytes": 603393,
+      "sha256": "1721c74917021e169079cca2a927b8282d14c971e587c74c6ef64801ee2b7ad3"
+    },
+    "result.json": {
+      "bytes": 5680990,
+      "sha256": "f6afa0d56f7aabf317005e4da3cd735461fd13bafa58aa61144613f5a218357b"
+    },
+    "terrain-calibration.json": {
+      "bytes": 133143,
+      "sha256": "a354b0c824fe15527142faa55269fed37ba4a8b2dcc9535eaa6b199b264fa443"
+    },
+    "cities_creation.png": {
+      "bytes": 27438,
+      "sha256": "a18ca36bc1436b35e12ed221c060222127eea52015b2733de59562fddce505f4"
+    },
+    "city_rejoined.png": {
+      "bytes": 565042,
+      "sha256": "008a32517f06aeb3ff5b2c46b1797a2edbe19844a8e6189b41cbabb95aea19d8"
+    }
+  },
+  "scope": {
+    "generation_order_comparison": "not_run",
+    "generation_order_limit": "one world plus same-world save/rejoin; capital can generate during native spawn preparation",
+    "human_visual_acceptance": "not_claimed",
+    "vehicle_driveability": "not_tested",
+    "intercity_connectivity": "not_tested",
+    "separate_city_order_seeds_accepted": false,
+    "city_disabled_control_rechecked": false,
+    "phase2_combat_controls_client_accepted": false,
+    "release_or_activation_accepted": false,
+    "note": "This receipt belongs to the rendered-city job only; the separate combined Phase 2 client is accepted in checkpoint.json."
+  },
+  "original_local_receipt": {
+    "sha256": "f6337ca200fb96e1e521270564ab253efe3b767847ef9218fbd1f4a7573b8d96",
+    "bytes": 7613,
+    "retained_in_git": false
+  }
+}

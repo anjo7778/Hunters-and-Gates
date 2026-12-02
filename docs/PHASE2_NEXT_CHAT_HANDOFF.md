@@ -19,37 +19,60 @@ authorization does not make an unverified candidate a completed release.
 Eye blinking remains optional under the user's existing acceptance. It is not
 a Phase 2 completion or publication blocker.
 
-## Current corrected source and local gates
+## Current corrected source and accepted synthetic gates
 
 The corrected implementation is
 `e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d`, tree
-`5d9a2fbef1e1b1b8b8995d32e5e95bd7d8af5745`. Its full build and client-test
-compilation passed with **347 Java tests**; the complete **302-test Python
-suite** also passed. The clean corrected checkout then passed **440 full
-native GameTests** and **288 native tests without optional Hunter Society**.
-Both native processes have persisted exit code **0**, zero failures or skipped
-cases, complete saved dimensions and normal shutdown. The collector's native
-society/family coverage checks passed. Read the
-[corrected local receipt and original reports](evidence/phase2/local-e00aa1e/README.md).
+`5d9a2fbef1e1b1b8b8995d32e5e95bd7d8af5745`. The
+[accepted rendered checkpoint and eight original captures](evidence/phase2/rendered-e00aa1e/README.md)
+record **2,733 checks / 8,495 world frames**, **309 general + 39 Phase 2 captures**,
+and both independent exact-source verifier passes. Push run `46956167716`,
+client job `143731200949`, produced original artifact `15648228361`.
 
-At **19:52 UTC on December 2**, all six jobs in each corrected-source
-[push powers run 46956167716](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46956167716)
-and [PR powers run 46956181459](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46956181459)
-were queued. Their client jobs are `143731200949` and `143731217236`,
-respectively. PR merge checkout `933baf9aaf2585b31d09913721c8cc9aa3c8bf1c`
-has the identical source tree. Query fresh exact-source status before
-continuing; these observations are not current rendered results. At the
-**19:54:28 UTC** follow-up, push city-disabled job `143731200969` was running;
-the other five push jobs and all six PR jobs were still queued.
+The original controls text is sharp at both recorded GUI scales and on the
+second compact page. Native receipts preserve shared Left Ctrl for Sprint and
+Fast Run through review, Apply and Undo. Enable ParCool is reviewed as
+Ctrl+P → Ctrl+End for its native P overlap, then restored on Undo. All original
+bindings are restored after the disposable fixture. Stale rejection, native
+options persistence, personal-edit preservation and manual editor recovery
+passed. The Appearance panel and four render-budget captures also passed
+bounded assistant visual review. The budget proof includes one preparation /
+one fallback, 30 cached torso frames, five hidden-layer frames and five
+recovery frames. These synthetic cases do not certify private artwork or
+physical playtest feel. The old `157e0c2` controls evidence remains rejected.
+
+| Corrected-source gate | Verified result |
+|---|---|
+| Local build and tests | 347 Java, 302 Python, client-test compilation; 440 full native and 288 optional-absence cases, both persisted process exits 0 |
+| Hosted PR build | 302 Python, 347 Java, 440 full native, 288 optional-absence; collector/package/upload succeeded |
+| Rendered cities | 474 native city tests; 58 client checks, 839 frames, five original captures; same saved world/profile/geometry/terrain, five block hashes and road topology preserved |
+| City-disabled order control | Diagnostic only: 98 compared chunks, 97 differing block hashes/counts; `city_audit_acceptance=false` |
+
+Original local reports remain in the
+[local checkpoint](evidence/phase2/local-e00aa1e/README.md). The hosted
+[build receipt](evidence/phase2/rendered-e00aa1e/build-checkpoint.json),
+[rendered-city receipt](evidence/phase2/rendered-e00aa1e/city-checkpoint.json)
+and [city-disabled diagnostic](evidence/phase2/rendered-e00aa1e/city-disabled-diagnostic.json)
+retain their separate boundaries. PR build job `143731216044` in run
+`46956181459` used actual merge checkout
+`933baf9aaf2585b31d09913721c8cc9aa3c8bf1c`; its tree independently matches `e00aa1e`.
+
+At **20:15:25 UTC on December 2**, the push client, rendered-city and
+city-disabled jobs had succeeded; push build and both independent seed jobs
+were queued. The PR build had succeeded, its other five jobs were queued,
+and no powers job was running. No failures or cancellations were reported.
+At **20:16:30 UTC**, push build started; **all independent seed jobs remained
+queued**. Seeds **3 and 23 are still pending in this checkpoint**. The
+fixed-seed rendered city explicitly does not compare independent generation
+orders, and the city-disabled diagnostic cannot replace that acceptance.
+Query fresh exact-source status before continuing.
 
 [Compatibility run 46956181451](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46956181451),
 job `143731006991`, succeeded for the selected published **0.5.0-alpha.5** pack.
-The downloaded original report passed all five compatibility stages; its
-server log identifies the loaded alpha.5 addon and normal tick/save/shutdown.
-Its addon hash matches the selected pack lock, and client gameplay was not tested.
-Keep that boundary separate from development Phase 2 publication, installation
-and activation acceptance. This checkpoint contains no accepted corrected
-client captures, current city-render acceptance or private-model render.
+Its original report and log verify all five stages, the pinned alpha.5 addon,
+and native tick/save/shutdown; client gameplay was not tested. Keep this
+separate from publication, installation and activation of the development
+candidate. Private Kuro and physical camera/combat acceptance remain pending.
 
 ## Verified source before this continuation
 
@@ -131,9 +154,8 @@ Sprint/FastRun carrier relationship. The planner correction must preserve that
 running pair and review the Enable Parcool primary-key overlap with native
 Social Interactions, while retaining unrelated modifier-conflict detection.
 The passing native Apply/Undo, persistence, stale-preview and restoration
-assertions did not catch these two defects. New corrective-source combined
-client receipts and readable captures are required; no post-fix rendered
-result is recorded here.
+assertions did not catch these two defects. The subsequent `e00aa1e` combined client receipts and readable original
+captures now establish those corrections; they are retained separately above.
 
 **The four render-budget captures were visually cleared for their recorded
 synthetic cases.** Native receipts show the bounded fallback, **30 subsequent
@@ -172,9 +194,11 @@ Corrected source `e00aa1e` passed the local build, **347 Java tests**, the compl
 **302-test Python suite**, and fresh **440/288 full/optional native-server gates**
 with both process exits retained. Those results are recorded in the
 [source-bound local checkpoint](evidence/phase2/local-e00aa1e/checkpoint.json).
-Its combined native client run, original screenshot review and remaining hosted
-gates are still pending here. No corrected rendered success is inferred from
-either these headless server results or historical `157e0c2` evidence.
+Its combined native client run and original screenshot review subsequently
+passed, as recorded in the accepted rendered checkpoint above. The independent
+city-order seeds and private/physical acceptance remain pending. The new
+rendered result comes from original corrected-source evidence, not from these
+headless server results or historical `157e0c2` evidence.
 
 ## Private profile and local-render limitation
 
@@ -199,23 +223,21 @@ captures should be called approval of the user's model in Minecraft.
 
 ## Completion gates
 
-1. Run the implemented controls text-rendering and narrowly scoped
-   modifier-carrier corrections in the combined native client at the
-   exact corrective source with strengthened readability and proposal checks.
-   Preserve existing runtime assertions and normal combat/parkour ownership.
-2. Review new readable controls captures at supported GUI scales and on later
-   pages; verify the shared Sprint/FastRun binding stays intact. Do not reuse
-   the rejected `157e0c2` controls captures as proof of a fix. Confirm the native
-   mesh fallback/recovery remains correct in that source. Check both
-   independent city-generation seeds, city-disabled control, rendered city
-   save/rejoin, full native tests and optional-Society absence.
-3. Run the private model in a display-capable local Minecraft runtime. Review
+1. Obtain and independently verify both current-source city-generation-order
+   seeds, **3 and 23**, with their original source-bound artifacts. They were
+   queued at the latest recorded observation. Keep the 97-difference
+   city-disabled diagnostic separate; it explicitly cannot pass the city audit.
+   Retain the accepted exact-source client/build/rendered-city evidence above.
+2. Run the private model in a display-capable local Minecraft runtime. Review
    actual armor, clothing edges, body/chest, first-person arms and animation
-   frames. Keep physical keyboard/mouse and subjective camera/combat acceptance
-   distinct from synthetic native KeyMapping evidence.
+   frames without publishing the private artwork or captures.
+3. Complete physical keyboard/mouse and subjective camera/combat acceptance.
+   Keep it distinct from the passed synthetic native-widget/KeyMapping proof.
+   Eye blinking is optional, not an acceptance blocker.
 4. Promote the tested WoM, ParCool and Epic ParCool dependency pins only as
-   part of the accepted pack work. Choose a new unused release version and
+   part of accepted pack work. Choose a new unused release version and
    reconcile with current `main`; do not claim another phase's reserved version.
+   If implementation changes, rerun the affected gates against that source.
 5. Follow source merge, immutable publication and public-JAR/checksum
    verification, then installed-pack compatibility and Windows
    install/update/rollback/resync/repair checks before activating the pack pin.

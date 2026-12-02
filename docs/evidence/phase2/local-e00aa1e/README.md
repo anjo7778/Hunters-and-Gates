@@ -1,5 +1,9 @@
 # Corrected Phase 2 local evidence — e00aa1e
 
+Later corrected-source client, bounded visual review, hosted build and rendered-city
+results are retained in the [accepted rendered checkpoint](../rendered-e00aa1e/README.md).
+The observations below remain the original local-only checkpoint.
+
 This checkpoint belongs to implementation commit
 `e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d`, tree
 `5d9a2fbef1e1b1b8b8995d32e5e95bd7d8af5745`.

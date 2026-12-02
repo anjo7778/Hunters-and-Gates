@@ -1,0 +1,914 @@
+{
+  "schema": 1,
+  "kind": "accepted-corrected-source-synthetic-rendered-checkpoint",
+  "source_commit": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+  "source_tree": "5d9a2fbef1e1b1b8b8995d32e5e95bd7d8af5745",
+  "development_version": "0.5.0-phase2-dev.2",
+  "active_managed_release": "0.5.0-alpha.5",
+  "workflow_run": 46956167716,
+  "job_id": 143731200949,
+  "recorded_at": "2026-12-02T20:09:47.983728602Z",
+  "artifact": {
+    "id": 15648228361,
+    "bytes": 60360902,
+    "sha256": "bc56222210116289b77aeab7c8be0fb661662cdaefffdf69e09e70fd0d5ea48a",
+    "entries": 356,
+    "expanded_bytes": 66380134,
+    "retained_in_git": false
+  },
+  "original_report": {
+    "sha256": "8c7b94b60352f2333573b7f773713c15fdd33d79eeb71e8143d01f54a7912d02",
+    "bytes": 842823,
+    "retained_in_git": false
+  },
+  "original_independent_verification_receipt": {
+    "sha256": "6d8c6e492070eab87e32bd164a9c76d2b73440f1c01af35730b97702d82e3d6b",
+    "bytes": 5640,
+    "retained_in_git": false,
+    "note": "This compact checkpoint adds the subsequent bounded visual-review outcome to the earlier structural/pixel verification."
+  },
+  "verifier_source_commit": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+  "independent_verifiers": {
+    "general_client": {
+      "status": "passed"
+    },
+    "phase2": {
+      "status": "passed"
+    }
+  },
+  "verifier_sha256": {
+    "verify_client_smoke.py": "2e98f64fb239d20e6f49bf51729983d971307e59cf21233f9e52b504bdc8fc22",
+    "verify_phase2_appearance.py": "48f945dba7f147436b3308e0777cf50b2732597607fd2ca07fbc51678e9ab4b6",
+    "verify_phase2_controls.py": "933e5d351afe68d198ce15942ea914f5bbb89b4dd136704f1c25a69611622931",
+    "verify_phase2_render_budget.py": "0ca7a33316bdebc5699073624cdf97350acef4ac2f5b80f9f6160c0d24b0d55e",
+    "verify_native_gui_text.py": "354e55467d58639e1769a34d63af614920428e88dfe5885bd58dbeb12d63298f"
+  },
+  "checks": 2733,
+  "world_frames": 8495,
+  "general_framebuffer_captures": 309,
+  "phase2_framebuffer_captures": 39,
+  "synthetic_fixture_pngs": 5,
+  "retained_original_framebuffers": {
+    "phase2_controls_wide.png": {
+      "sha256": "2e2f12a8dec75a07928c440e0af5e7a75a574ebf362e7493248cabea2ad20da5",
+      "bytes": 234781,
+      "pixels": [
+        960,
+        540
+      ],
+      "byte_identical_original": true
+    },
+    "phase2_controls_compact.png": {
+      "sha256": "7e777fd5f988cd0c123acb720614efec764f2143bf18fe88a8eaf80cfcde6e49",
+      "bytes": 216904,
+      "pixels": [
+        960,
+        540
+      ],
+      "byte_identical_original": true
+    },
+    "phase2_controls_compact_page2.png": {
+      "sha256": "350e325d51581de1fae3fcb54660f27f6be2e15e9fd903ccfdd6615455fdcbd6",
+      "bytes": 215634,
+      "pixels": [
+        960,
+        540
+      ],
+      "byte_identical_original": true
+    },
+    "phase2_appearance_panel.png": {
+      "sha256": "99ef76000e859be6cd5f1d848bbef11994a10059c3cd7f91a2412e851fb29d59",
+      "bytes": 223560,
+      "pixels": [
+        960,
+        540
+      ],
+      "byte_identical_original": true
+    },
+    "phase2_render_budget_fallback.png": {
+      "sha256": "3458f6073a4f5ed911faeb3375b46df33597a537634bcd4cb4db57dd246840e7",
+      "bytes": 108865,
+      "pixels": [
+        960,
+        540
+      ],
+      "byte_identical_original": true
+    },
+    "phase2_render_budget_cached.png": {
+      "sha256": "8f8e8136d68655e188eca8a1f17c282bd1f754a7c1b4b7431e5b74e811a37b8a",
+      "bytes": 109155,
+      "pixels": [
+        960,
+        540
+      ],
+      "byte_identical_original": true
+    },
+    "phase2_render_budget_hidden_layers.png": {
+      "sha256": "d771b5241fc4c9f0dbabfa8368e4bbd838115020d8aebb90f23819d4f594d0e2",
+      "bytes": 103118,
+      "pixels": [
+        960,
+        540
+      ],
+      "byte_identical_original": true
+    },
+    "phase2_render_budget_recovered.png": {
+      "sha256": "e196613cf6d958fce0edf44f7346a12b06d23526ca66fb26abc049ad2d0c7e43",
+      "bytes": 94514,
+      "pixels": [
+        960,
+        540
+      ],
+      "byte_identical_original": true
+    }
+  },
+  "project_source": "original synthetic PNG in Studio v2 format",
+  "project_identity": {
+    "project_sha256": "868538cb9814c88eff2442e78c01ba23f52d741d1f93c6dc0dd147d333528334",
+    "source_mode": "synthetic",
+    "model": "slim",
+    "png_bytes": 42262,
+    "resolution": 1024,
+    "png_sha256": "1fcc7603b8e472d0204317ae06d5bc541ab3b211b6e034fe53a4370d06585d3f",
+    "project_bytes": 56725
+  },
+  "controls": {
+    "registered_bindings": 94,
+    "proposed_changes": 17,
+    "affected_mappings": 23,
+    "review_changes": [
+      {
+        "ids": [
+          "key.slrdungeons.journal"
+        ],
+        "label": "Open the Journal",
+        "before": {
+          "key": "key.keyboard.h",
+          "modifier": "NONE"
+        },
+        "after": {
+          "key": "key.keyboard.grave.accent",
+          "modifier": "NONE"
+        },
+        "reason": "Shares input with Open Hunter Tablet"
+      },
+      {
+        "ids": [
+          "key.slrdungeons.legion"
+        ],
+        "label": "Open the Shadow Legion",
+        "before": {
+          "key": "key.keyboard.g",
+          "modifier": "NONE"
+        },
+        "after": {
+          "key": "key.keyboard.left.bracket",
+          "modifier": "NONE"
+        },
+        "reason": "Shares input with Alliance Mode"
+      },
+      {
+        "ids": [
+          "key.slrdungeons.power_exchange"
+        ],
+        "label": "Shadow Exchange",
+        "before": {
+          "key": "key.keyboard.left.alt",
+          "modifier": "NONE"
+        },
+        "after": {
+          "key": "key.keyboard.right.bracket",
+          "modifier": "NONE"
+        },
+        "reason": "Shares input with Dodge Skill"
+      },
+      {
+        "ids": [
+          "key.sololeveling.quest_info"
+        ],
+        "label": "Quest Info",
+        "before": {
+          "key": "key.keyboard.tab",
+          "modifier": "NONE"
+        },
+        "after": {
+          "key": "key.keyboard.comma",
+          "modifier": "NONE"
+        },
+        "reason": "Shares input with List Players"
+      },
+      {
+        "ids": [
+          "key.sololeveling.skill_cycle_button"
+        ],
+        "label": "Toggle Combat Mode",
+        "before": {
+          "key": "key.keyboard.r",
+          "modifier": "NONE"
+        },
+        "after": {
+          "key": "key.keyboard.period",
+          "modifier": "NONE"
+        },
+        "reason": "Shares input with Toggle EpicFight/Vanilla Mode"
+      },
+      {
+        "ids": [
+          "key.epicfight.emote"
+        ],
+        "label": "Open Emote Wheel",
+        "before": {
+          "key": "key.keyboard.y",
+          "modifier": "NONE"
+        },
+        "after": {
+          "key": "key.keyboard.semicolon",
+          "modifier": "NONE"
+        },
+        "reason": "Shares input with Cast Arise"
+      },
+      {
+        "ids": [
+          "key.epicfight.lock_on"
+        ],
+        "label": "Lock-on",
+        "before": {
+          "key": "key.keyboard.g",
+          "modifier": "NONE"
+        },
+        "after": {
+          "key": "key.keyboard.apostrophe",
+          "modifier": "NONE"
+        },
+        "reason": "Shares input with Alliance Mode"
+      },
+      {
+        "ids": [
+          "key.epicfight.skill_gui"
+        ],
+        "label": "Open Skill Editor",
+        "before": {
+          "key": "key.keyboard.k",
+          "modifier": "NONE"
+        },
+        "after": {
+          "key": "key.keyboard.backslash",
+          "modifier": "NONE"
+        },
+        "reason": "Shares input with Open the Status window"
+      },
+      {
+        "ids": [
+          "key.sls.close_system"
+        ],
+        "label": "Close System",
+        "before": {
+          "key": "key.keyboard.u",
+          "modifier": "NONE"
+        },
+        "after": {
+          "key": "key.keyboard.minus",
+          "modifier": "NONE"
+        },
+        "reason": "Shares input with Shadow Step"
+      },
+      {
+        "ids": [
+          "key.sls.radial_menu"
+        ],
+        "label": "Open System Radial",
+        "before": {
+          "key": "key.keyboard.f",
+          "modifier": "NONE"
+        },
+        "after": {
+          "key": "key.keyboard.equal",
+          "modifier": "NONE"
+        },
+        "reason": "Shares input with Swap Item With Off Hand"
+      },
+      {
+        "ids": [
+          "key.sls.toggle_free_view"
+        ],
+        "label": "Toggle Free View",
+        "before": {
+          "key": "key.keyboard.h",
+          "modifier": "NONE"
+        },
+        "after": {
+          "key": "key.keyboard.f6",
+          "modifier": "NONE"
+        },
+        "reason": "Shares input with Open Hunter Tablet"
+      },
+      {
+        "ids": [
+          "key.sls.toggle_menu_visibility"
+        ],
+        "label": "Hide / Show System Windows",
+        "before": {
+          "key": "key.keyboard.g",
+          "modifier": "NONE"
+        },
+        "after": {
+          "key": "key.keyboard.f7",
+          "modifier": "NONE"
+        },
+        "reason": "Shares input with Alliance Mode"
+      },
+      {
+        "ids": [
+          "key.parcool.Breakfall",
+          "key.parcool.Dodge",
+          "key.parcool.HorizontalWallRun"
+        ],
+        "label": "Parkour evade / breakfall / wall run",
+        "before": {
+          "key": "key.keyboard.r",
+          "modifier": "NONE"
+        },
+        "after": {
+          "key": "key.keyboard.f8",
+          "modifier": "NONE"
+        },
+        "reason": "Shares input with Toggle EpicFight/Vanilla Mode"
+      },
+      {
+        "ids": [
+          "key.parcool.ClingToCliff",
+          "key.parcool.HangDown",
+          "key.parcool.RideZipline",
+          "key.parcool.Vault",
+          "key.parcool.WallSlide"
+        ],
+        "label": "Parkour climb / vault / zipline",
+        "before": {
+          "key": "key.mouse.right",
+          "modifier": "NONE"
+        },
+        "after": {
+          "key": "key.keyboard.f9",
+          "modifier": "NONE"
+        },
+        "reason": "Shares input with Use Item/Place Block, Sword Enhance, Guard"
+      },
+      {
+        "ids": [
+          "key.parcool.Crawl"
+        ],
+        "label": "Crawl",
+        "before": {
+          "key": "key.keyboard.c",
+          "modifier": "NONE"
+        },
+        "after": {
+          "key": "key.keyboard.home",
+          "modifier": "NONE"
+        },
+        "reason": "Shares input with Save Hotbar Activator, Quick Skill: Ruler's Authority"
+      },
+      {
+        "ids": [
+          "key.parcool.Enable"
+        ],
+        "label": "Enable Parcool",
+        "before": {
+          "key": "key.keyboard.p",
+          "modifier": "CONTROL"
+        },
+        "after": {
+          "key": "key.keyboard.end",
+          "modifier": "CONTROL"
+        },
+        "reason": "Shares input with Social Interactions Screen"
+      },
+      {
+        "ids": [
+          "key.parcool.HideInBlock"
+        ],
+        "label": "Hide In Block",
+        "before": {
+          "key": "key.keyboard.c",
+          "modifier": "NONE"
+        },
+        "after": {
+          "key": "key.keyboard.page.up",
+          "modifier": "NONE"
+        },
+        "reason": "Shares input with Save Hotbar Activator, Quick Skill: Ruler's Authority"
+      }
+    ],
+    "running_pair_by_stage": {
+      "original": {
+        "key.sprint": {
+          "key": "key.keyboard.left.control",
+          "modifier": "NONE"
+        },
+        "key.parcool.FastRun": {
+          "key": "key.keyboard.left.control",
+          "modifier": "NONE"
+        }
+      },
+      "applied": {
+        "key.sprint": {
+          "key": "key.keyboard.left.control",
+          "modifier": "NONE"
+        },
+        "key.parcool.FastRun": {
+          "key": "key.keyboard.left.control",
+          "modifier": "NONE"
+        }
+      },
+      "after_personal_edit": {
+        "key.sprint": {
+          "key": "key.keyboard.left.control",
+          "modifier": "NONE"
+        },
+        "key.parcool.FastRun": {
+          "key": "key.keyboard.left.control",
+          "modifier": "NONE"
+        }
+      },
+      "undone": {
+        "key.sprint": {
+          "key": "key.keyboard.left.control",
+          "modifier": "NONE"
+        },
+        "key.parcool.FastRun": {
+          "key": "key.keyboard.left.control",
+          "modifier": "NONE"
+        }
+      },
+      "restored": {
+        "key.sprint": {
+          "key": "key.keyboard.left.control",
+          "modifier": "NONE"
+        },
+        "key.parcool.FastRun": {
+          "key": "key.keyboard.left.control",
+          "modifier": "NONE"
+        }
+      },
+      "stale_before": {
+        "key.sprint": {
+          "key": "key.keyboard.left.control",
+          "modifier": "NONE"
+        },
+        "key.parcool.FastRun": {
+          "key": "key.keyboard.left.control",
+          "modifier": "NONE"
+        }
+      },
+      "stale_after": {
+        "key.sprint": {
+          "key": "key.keyboard.left.control",
+          "modifier": "NONE"
+        },
+        "key.parcool.FastRun": {
+          "key": "key.keyboard.left.control",
+          "modifier": "NONE"
+        }
+      }
+    },
+    "enable_parcool_by_stage": {
+      "original": {
+        "key": "key.keyboard.p",
+        "modifier": "CONTROL"
+      },
+      "applied": {
+        "key": "key.keyboard.end",
+        "modifier": "CONTROL"
+      },
+      "after_personal_edit": {
+        "key": "key.keyboard.end",
+        "modifier": "CONTROL"
+      },
+      "undone": {
+        "key": "key.keyboard.p",
+        "modifier": "CONTROL"
+      },
+      "restored": {
+        "key": "key.keyboard.p",
+        "modifier": "CONTROL"
+      },
+      "stale_before": {
+        "key": "key.keyboard.p",
+        "modifier": "CONTROL"
+      },
+      "stale_after": {
+        "key": "key.keyboard.p",
+        "modifier": "CONTROL"
+      }
+    },
+    "actual_saved_bindings": {
+      "applied": {
+        "key.sprint": "key.keyboard.left.control",
+        "key.parcool.FastRun": "key.keyboard.left.control",
+        "key.parcool.Enable": "key.keyboard.end:CONTROL"
+      },
+      "undone": {
+        "key.sprint": "key.keyboard.left.control",
+        "key.parcool.FastRun": "key.keyboard.left.control",
+        "key.parcool.Enable": "key.keyboard.p:CONTROL"
+      },
+      "restored": {
+        "key.sprint": "key.keyboard.left.control",
+        "key.parcool.FastRun": "key.keyboard.left.control",
+        "key.parcool.Enable": "key.keyboard.p:CONTROL"
+      }
+    },
+    "original_snapshot_restored": true,
+    "snapshot_sha256": {
+      "original": "6e332c553df7772f8de2b24ed8d2f690067d6f9c2b066c4fdd4298b3eb5cb564",
+      "applied": "458c985df8cf7ba3c103b65a933154a8848c469af8825480446ac398e90cc340",
+      "after_personal_edit": "7240b230f0df0c6ce8e9ea78bd1f323993340669178eb03367fd0dc2268457f1",
+      "undone": "b1024a305403fee9293e87bd7838f68dd22bee0dbd0eca8ab26244517c0d8a68",
+      "restored": "6e332c553df7772f8de2b24ed8d2f690067d6f9c2b066c4fdd4298b3eb5cb564",
+      "stale_before": "39b53980799388883bc64dc53057e9e406ffc0fe74456100d661e9d61141e9de",
+      "stale_after": "39b53980799388883bc64dc53057e9e406ffc0fe74456100d661e9d61141e9de"
+    },
+    "snapshot_hash_format": "UTF-8 JSON with recursively sorted keys and comma/colon separators",
+    "stale_rejection": "Bindings changed. Refresh the review before applying.",
+    "personal_edit_id": "key.slrdungeons.journal",
+    "personal_edit_chord": {
+      "key": "key.keyboard.unknown",
+      "modifier": "NONE"
+    },
+    "skipped_personal_group": [
+      "key.slrdungeons.journal"
+    ],
+    "screenshots": {
+      "wide": {
+        "gui_scale": 1,
+        "visible_rows": 8,
+        "pages": 3,
+        "sha256": "2e2f12a8dec75a07928c440e0af5e7a75a574ebf362e7493248cabea2ad20da5",
+        "fits": true,
+        "gui_width": 960,
+        "page": 0,
+        "file": "phase2_controls_wide.png",
+        "gui_height": 540
+      },
+      "compact": {
+        "gui_scale": 2,
+        "visible_rows": 2,
+        "pages": 9,
+        "sha256": "7e777fd5f988cd0c123acb720614efec764f2143bf18fe88a8eaf80cfcde6e49",
+        "fits": true,
+        "gui_width": 480,
+        "page": 0,
+        "file": "phase2_controls_compact.png",
+        "gui_height": 270
+      },
+      "compact_page2": {
+        "gui_scale": 2,
+        "visible_rows": 2,
+        "pages": 9,
+        "sha256": "350e325d51581de1fae3fcb54660f27f6be2e15e9fd903ccfdd6615455fdcbd6",
+        "fits": true,
+        "gui_width": 480,
+        "page": 1,
+        "file": "phase2_controls_compact_page2.png",
+        "gui_height": 270
+      }
+    },
+    "duplicate_inventory_recovery": {
+      "appearance_accessible": true,
+      "done_returned": true,
+      "native_editor_accessible": true,
+      "apply_disabled": true,
+      "review_unavailable": true
+    },
+    "duplicate_inventory_restored": true,
+    "native_editor_returned": true,
+    "appearance_returned": true
+  },
+  "appearance_panel": {
+    "gui_height": 270,
+    "sha256": "99ef76000e859be6cd5f1d848bbef11994a10059c3cd7f91a2412e851fb29d59",
+    "file": "phase2_appearance_panel.png",
+    "gui_width": 480,
+    "gui_scale": 2,
+    "title": "Hunters & Gates | Appearance"
+  },
+  "render_budget": {
+    "fixture": "original 1024 PNG with four-texel alternating alpha cells; native ALEX mesh",
+    "cached": {
+      "before": {
+        "draws": 1457,
+        "torsoDraws": 1240,
+        "jacketDraws": 1240,
+        "armDraws": 1372,
+        "armoredDraws": 85,
+        "firstPersonDraws": 164,
+        "lastVertices": 29004,
+        "edgeTriangles": 1641694,
+        "jacketEdgeDraws": 1230,
+        "hatEdgeDraws": 1230,
+        "armEdgeDraws": 2724,
+        "lastEdgeTriangles": 1292,
+        "preparations": 3,
+        "wallFallbacks": 0,
+        "failedPreparations": 0,
+        "layersHiddenDraws": 0,
+        "lastOuterVertices": 16440
+      },
+      "after": {
+        "draws": 1488,
+        "torsoDraws": 1271,
+        "jacketDraws": 1271,
+        "armDraws": 1403,
+        "armoredDraws": 85,
+        "firstPersonDraws": 164,
+        "lastVertices": 25128,
+        "edgeTriangles": 1641694,
+        "jacketEdgeDraws": 1230,
+        "hatEdgeDraws": 1230,
+        "armEdgeDraws": 2724,
+        "lastEdgeTriangles": 0,
+        "preparations": 4,
+        "wallFallbacks": 1,
+        "failedPreparations": 0,
+        "layersHiddenDraws": 0,
+        "lastOuterVertices": 12564
+      },
+      "native_draws_this_frame": 1,
+      "native_torso_draws_this_frame": 1,
+      "observed_frames": 30,
+      "camera": "THIRD_PERSON_FRONT",
+      "resolution": 1024,
+      "model": "slim",
+      "shape": {
+        "enabled": true,
+        "layers": true,
+        "connectedLayers": true,
+        "chestProjection": 0.85,
+        "chestWidth": 1.0,
+        "chestHeight": 7.85,
+        "waistContour": 0.06,
+        "hipWidth": 1.075,
+        "shoulderWidth": 1.025,
+        "limbTaper": 0.12,
+        "layerGap": 0.08,
+        "clothShell": 0.14
+      },
+      "native_override": true,
+      "exploration_mode": false,
+      "file": "phase2_render_budget_cached.png",
+      "sha256": "8f8e8136d68655e188eca8a1f17c282bd1f754a7c1b4b7431e5b74e811a37b8a"
+    },
+    "hidden_layers": {
+      "before": {
+        "draws": 1489,
+        "torsoDraws": 1272,
+        "jacketDraws": 1272,
+        "armDraws": 1404,
+        "armoredDraws": 85,
+        "firstPersonDraws": 164,
+        "lastVertices": 25128,
+        "edgeTriangles": 1641694,
+        "jacketEdgeDraws": 1230,
+        "hatEdgeDraws": 1230,
+        "armEdgeDraws": 2724,
+        "lastEdgeTriangles": 0,
+        "preparations": 4,
+        "wallFallbacks": 1,
+        "failedPreparations": 0,
+        "layersHiddenDraws": 0,
+        "lastOuterVertices": 12564
+      },
+      "after": {
+        "draws": 1494,
+        "torsoDraws": 1272,
+        "jacketDraws": 1272,
+        "armDraws": 1404,
+        "armoredDraws": 85,
+        "firstPersonDraws": 164,
+        "lastVertices": 708,
+        "edgeTriangles": 1641694,
+        "jacketEdgeDraws": 1230,
+        "hatEdgeDraws": 1230,
+        "armEdgeDraws": 2724,
+        "lastEdgeTriangles": 0,
+        "preparations": 5,
+        "wallFallbacks": 1,
+        "failedPreparations": 0,
+        "layersHiddenDraws": 5,
+        "lastOuterVertices": 0
+      },
+      "native_draws_this_frame": 1,
+      "native_torso_draws_this_frame": 0,
+      "observed_frames": 5,
+      "camera": "THIRD_PERSON_FRONT",
+      "resolution": 1024,
+      "model": "slim",
+      "shape": {
+        "enabled": false,
+        "layers": false,
+        "connectedLayers": true,
+        "chestProjection": 0.85,
+        "chestWidth": 1.0,
+        "chestHeight": 7.85,
+        "waistContour": 0.06,
+        "hipWidth": 1.075,
+        "shoulderWidth": 1.025,
+        "limbTaper": 0.12,
+        "layerGap": 0.08,
+        "clothShell": 0.14
+      },
+      "native_override": true,
+      "exploration_mode": true,
+      "file": "phase2_render_budget_hidden_layers.png",
+      "sha256": "d771b5241fc4c9f0dbabfa8368e4bbd838115020d8aebb90f23819d4f594d0e2"
+    },
+    "recovered": {
+      "before": {
+        "draws": 1495,
+        "torsoDraws": 1272,
+        "jacketDraws": 1272,
+        "armDraws": 1404,
+        "armoredDraws": 85,
+        "firstPersonDraws": 164,
+        "lastVertices": 708,
+        "edgeTriangles": 1641694,
+        "jacketEdgeDraws": 1230,
+        "hatEdgeDraws": 1230,
+        "armEdgeDraws": 2724,
+        "lastEdgeTriangles": 0,
+        "preparations": 5,
+        "wallFallbacks": 1,
+        "failedPreparations": 0,
+        "layersHiddenDraws": 6,
+        "lastOuterVertices": 0
+      },
+      "after": {
+        "draws": 1500,
+        "torsoDraws": 1277,
+        "jacketDraws": 1277,
+        "armDraws": 1409,
+        "armoredDraws": 85,
+        "firstPersonDraws": 164,
+        "lastVertices": 29004,
+        "edgeTriangles": 1648154,
+        "jacketEdgeDraws": 1235,
+        "hatEdgeDraws": 1235,
+        "armEdgeDraws": 2734,
+        "lastEdgeTriangles": 1292,
+        "preparations": 6,
+        "wallFallbacks": 1,
+        "failedPreparations": 0,
+        "layersHiddenDraws": 6,
+        "lastOuterVertices": 16440
+      },
+      "native_draws_this_frame": 1,
+      "native_torso_draws_this_frame": 1,
+      "observed_frames": 5,
+      "camera": "THIRD_PERSON_BACK",
+      "resolution": 1024,
+      "model": "slim",
+      "shape": {
+        "enabled": true,
+        "layers": true,
+        "connectedLayers": true,
+        "chestProjection": 0.85,
+        "chestWidth": 1.0,
+        "chestHeight": 7.85,
+        "waistContour": 0.06,
+        "hipWidth": 1.075,
+        "shoulderWidth": 1.025,
+        "limbTaper": 0.12,
+        "layerGap": 0.08,
+        "clothShell": 0.14
+      },
+      "native_override": true,
+      "exploration_mode": false,
+      "file": "phase2_render_budget_recovered.png",
+      "sha256": "e196613cf6d958fce0edf44f7346a12b06d23526ca66fb26abc049ad2d0c7e43"
+    },
+    "fallback": {
+      "before": {
+        "draws": 1457,
+        "torsoDraws": 1240,
+        "jacketDraws": 1240,
+        "armDraws": 1372,
+        "armoredDraws": 85,
+        "firstPersonDraws": 164,
+        "lastVertices": 29004,
+        "edgeTriangles": 1641694,
+        "jacketEdgeDraws": 1230,
+        "hatEdgeDraws": 1230,
+        "armEdgeDraws": 2724,
+        "lastEdgeTriangles": 1292,
+        "preparations": 3,
+        "wallFallbacks": 0,
+        "failedPreparations": 0,
+        "layersHiddenDraws": 0,
+        "lastOuterVertices": 16440
+      },
+      "after": {
+        "draws": 1458,
+        "torsoDraws": 1241,
+        "jacketDraws": 1241,
+        "armDraws": 1373,
+        "armoredDraws": 85,
+        "firstPersonDraws": 164,
+        "lastVertices": 25128,
+        "edgeTriangles": 1641694,
+        "jacketEdgeDraws": 1230,
+        "hatEdgeDraws": 1230,
+        "armEdgeDraws": 2724,
+        "lastEdgeTriangles": 0,
+        "preparations": 4,
+        "wallFallbacks": 1,
+        "failedPreparations": 0,
+        "layersHiddenDraws": 0,
+        "lastOuterVertices": 12564
+      },
+      "native_draws_this_frame": 1,
+      "native_torso_draws_this_frame": 1,
+      "observed_frames": 1,
+      "camera": "THIRD_PERSON_FRONT",
+      "resolution": 1024,
+      "model": "slim",
+      "shape": {
+        "enabled": true,
+        "layers": true,
+        "connectedLayers": true,
+        "chestProjection": 0.85,
+        "chestWidth": 1.0,
+        "chestHeight": 7.85,
+        "waistContour": 0.06,
+        "hipWidth": 1.075,
+        "shoulderWidth": 1.025,
+        "limbTaper": 0.12,
+        "layerGap": 0.08,
+        "clothShell": 0.14
+      },
+      "native_override": true,
+      "exploration_mode": false,
+      "file": "phase2_render_budget_fallback.png",
+      "sha256": "3458f6073a4f5ed911faeb3375b46df33597a537634bcd4cb4db57dd246840e7"
+    }
+  },
+  "visual_review": {
+    "status": "accepted_within_recorded_synthetic_scope",
+    "review": "Root and independent controls and appearance/render-budget reviewers inspected the eight original captures after independent verifier success.",
+    "controls": "Custom title, labels, keys, reasons and status text are sharp at both recorded GUI scales and the second compact page; no observed clipping or overlap.",
+    "appearance_panel": "Custom title, active-skin line, chest depth and status remain readable after the native background pass.",
+    "render_budget": "The four synthetic frames visually agree with bounded connected-wall fallback, cached contour, hidden outer layers and restored connected clothing edges.",
+    "human_playtest_acceptance": false,
+    "physical_keyboard_mouse_acceptance": false,
+    "private_profile_acceptance": false
+  },
+  "other_gate_receipts": {
+    "hosted_build": "build-checkpoint.json",
+    "rendered_city": "city-checkpoint.json",
+    "city_disabled_diagnostic": "city-disabled-diagnostic.json",
+    "local_native": "../local-e00aa1e/checkpoint.json"
+  },
+  "hosted_observation": {
+    "observed_at_utc": "2026-12-02T20:15:25Z",
+    "push_run": 46956167716,
+    "push": {
+      "client": "success",
+      "rendered_city": "success",
+      "city_disabled_control": "success",
+      "build": "queued",
+      "independent_city_seed_3": "queued",
+      "independent_city_seed_23": "queued"
+    },
+    "pr_run": 46956181459,
+    "pr": {
+      "build": "success",
+      "client": "queued",
+      "rendered_city": "queued",
+      "city_disabled_control": "queued",
+      "independent_city_seed_3": "queued",
+      "independent_city_seed_23": "queued"
+    },
+    "published_pack_compatibility_run": 46956181451,
+    "published_pack_compatibility": "success",
+    "running_jobs": 0,
+    "failures_or_cancellations": 0
+  },
+  "remaining_gates": {
+    "independent_city_order_seeds": [
+      3,
+      23
+    ],
+    "independent_city_order_acceptance": false,
+    "private_Kuro_native_render": false,
+    "physical_input_and_subjective_camera_combat_acceptance": false,
+    "blinking": "optional; not a blocker",
+    "release_published": false,
+    "managed_pack_activated": false
+  },
+  "scope": "Accepted original synthetic controls/Appearance/budget captures plus strict combined native-client assertions at the recorded source. Does not certify private artwork, physical gameplay feel, independent city-order worlds or an installed/public release.",
+  "hosted_followup_observation": {
+    "observed_at_utc": "2026-12-02T20:16:30Z",
+    "push_build": "in_progress",
+    "all_independent_city_seed_jobs": "queued",
+    "independent_seed_acceptance": false
+  }
+}

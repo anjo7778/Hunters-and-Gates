@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "kind": "independent-corrected-pr-build-corroboration",
+  "verified_at_utc": "2026-12-02T20:11:44.186453+00:00",
+  "workflow_run": 46956181459,
+  "job_id": 143731216044,
+  "actual_checkout": "933baf9aaf2585b31d09913721c8cc9aa3c8bf1c",
+  "branch_source": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+  "identical_tree": "5d9a2fbef1e1b1b8b8995d32e5e95bd7d8af5745",
+  "merge_parents": [
+    "0ee7d04ae382e763f98d4ac86c9cdd319c1bb141",
+    "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d"
+  ],
+  "source_mapping_provenance": "Original job checkout log and GitHub Git commit object; tree independently matched to local e00 source object.",
+  "original_job_log": {
+    "file": "job-143731216044.log",
+    "sha256": "8b95ed659cc8dccda1a45fd761f5cf3d90d46fed8c665d269b559394f97d9317",
+    "bytes": 494133,
+    "preservation": "Complete decoded original text returned by the GitHub job-log API."
+  },
+  "test_results_artifact": {
+    "id": 15647312495,
+    "name": "huntersgates-test-results-933baf9aaf2585b31d09913721c8cc9aa3c8bf1c",
+    "bytes": 116649,
+    "sha256": "d47db5e4809bd46efbefa088fc079e7bd5364429cff19ee9d4c1ee0d84cf6cee",
+    "created_at_utc": "2026-12-02T20:07:43Z",
+    "archive_file": "original-test-results.zip",
+    "zip_paths_checked": true,
+    "zip_crc_checked": true,
+    "entries": 67
+  },
+  "python": {
+    "tests": 302,
+    "status": "passed",
+    "provenance": "Original job log: Ran 302 tests in 59.664s; OK"
+  },
+  "collector": {
+    "status": "passed",
+    "file": "original-test-results/result.json",
+    "sha256": "d19494e2583b23f807bb414aa742eb0c162248a9d16135d1e7fe1567dc9097a3",
+    "bytes": 12087,
+    "source_commit": "933baf9aaf2585b31d09913721c8cc9aa3c8bf1c",
+    "society_coverage": "pass",
+    "family_coverage": {
+      "status": "pass",
+      "families": 74,
+      "player_abilities": 223,
+      "npc_abilities": 149,
+      "npc_authority_denied": 74
+    }
+  },
+  "package": {
+    "step_status": "success",
+    "metadata_declared_by_workflow": {
+      "schema": 1,
+      "repository": "anjo7778/Hunters-and-Gates",
+      "source_sha": "933baf9aaf2585b31d09913721c8cc9aa3c8bf1c",
+      "version": "0.5.0-phase2-dev.2",
+      "tag": "huntersgates-v0.5.0-phase2-dev.2",
+      "filename": "huntersgates-0.5.0-phase2-dev.2.jar",
+      "size": 2793475,
+      "sha256": "55a26bf78972eff78a800301af89b992bab503c6d6f00cc69a15eedb6c8dea87",
+      "tests": {
+        "unit_tests": 347,
+        "native_integration": 440,
+        "society_coverage": {
+          "services": 3,
+          "portal": 4,
+          "life": 7,
+          "lineage": 2,
+          "civic": 11,
+          "commerce": 14,
+          "guild": 5,
+          "wire": 6,
+          "tournament": 10,
+          "tournament_sponsorship": 1,
+          "tournament_suppression": 13,
+          "wire_without_optional_society": 6,
+          "tournament_suppression_without_optional_society": 13
+        }
+      }
+    },
+    "jar_downloaded": false,
+    "jar_bytes_locally_verified": false,
+    "uploaded_artifact": {
+      "id": 15648151676,
+      "name": "huntersgates-933baf9aaf2585b31d09913721c8cc9aa3c8bf1c",
+      "zip_bytes": 2685058,
+      "zip_sha256": "4c5fba809cfbedc64326ca383e5635acd113f1ebfcc6d0929f56bfb401d3f17d",
+      "created_at_utc": "2026-12-02T20:07:42Z"
+    },
+    "inspection_scope": "Original packaging log and provider artifact metadata only; the addon ZIP/JAR was not downloaded."
+  },
+  "scope": {
+    "client_visuals": "not_tested_in_this_job",
+    "release_branch_gate": "skipped",
+    "release_published": false,
+    "pack_activated": false,
+    "separate_rendered_client": "Accepted in checkpoint.json; not established by the build job."
+  },
+  "java_unit": {
+    "status": "passed",
+    "tests": 347,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xml_files": 58
+  },
+  "native_full": {
+    "status": "passed",
+    "tests": 440,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xml_files": 1
+  },
+  "without_optional_society": {
+    "status": "passed",
+    "tests": 288,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xml_files": 1
+  },
+  "successful_steps": [
+    "Set up job",
+    "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+    "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+    "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+    "Validate pack definition",
+    "Prepare verified native dependencies",
+    "Verify asset permissions, source hashes and required notices",
+    "Build addon and run unit tests",
+    "Test native System integration in a disposable game world",
+    "Verify player powers with optional Hunter Society absent",
+    "Collect scrubbed test evidence",
+    "Package verified first-party addon and checksums",
+    "Upload addon",
+    "Upload test results",
+    "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+    "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+    "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+    "Complete job"
+  ],
+  "original_local_receipt": {
+    "sha256": "5cd83b77ec7b09961d6cc4db41a0bc39da4f637fafea0431a6e8aea64c5fe163",
+    "bytes": 21207,
+    "retained_in_git": false
+  }
+}

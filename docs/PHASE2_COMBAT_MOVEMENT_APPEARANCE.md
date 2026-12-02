@@ -12,8 +12,13 @@ Current corrected implementation: `e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d`.
 The [source-bound local checkpoint](evidence/phase2/local-e00aa1e/README.md)
 records 347 Java tests, 302 Python tests, client-test compilation and fresh
 440/288 full/optional native-server passes with both process exits retained.
-Corrected rendered captures and visual acceptance remain pending. Eye blinking
-is optional under the user's existing acceptance, not a completion blocker.
+The [accepted corrected rendered checkpoint](evidence/phase2/rendered-e00aa1e/README.md)
+adds 2,733 checks / 8,495 world frames, 309 general + 39 Phase 2 captures,
+readable controls/Appearance and bounded synthetic rendering review. Hosted
+PR build independently confirms 347/302/440/288; rendered cities add 474 native
+city tests and same-world save/rejoin. Independent city-order seeds 3 and 23
+remain queued at the latest recorded observation; private Kuro and physical
+feel are also pending. Eye blinking is optional, not a completion blocker.
 
 ## Implemented in this candidate
 
@@ -37,8 +42,8 @@ Parkour investigation: CurseForge ParCool 3.4.3.3 NeoForge file 7760593 (project
 
 ## Still required before marking complete
 
-- Verify the implemented corrections to the rejected `157e0c2` controls results: blurred descriptive text and the Fast Run left-Control-to-End proposal caused by Enable Parcool's Ctrl+P carrier. Corrected source `e00aa1e` passes 347 Java tests, client-test compilation, 302 Python tests and fresh 440/288 full/optional native-server gates. Run its exact source in the combined native client with strengthened proposal and actual-pixel readability checks, including the Appearance panel. The `157e0c2` automated pass does not establish either fix.
-- Review fresh readable controls captures at both tested GUI scales and later pages, preserve the shared Sprint/FastRun binding and personal edits, and recheck native Apply/Undo persistence. The four `157e0c2` dense-mask fallback/recovery captures were cleared for their synthetic scope; preserve that behavior in the corrected source.
+- Verify both corrected-source independent city-order seeds, 3 and 23, when their original artifacts are available. All seed jobs remained queued at 20:16:30 UTC. The accepted fixed-seed rendered-city save/rejoin does not compare independent worlds, and the city-disabled control preserves 97 differing chunks with `city_audit_acceptance=false`.
+- Retain the accepted `e00aa1e` client, controls/Appearance, shared Sprint/FastRun, options persistence and render-budget evidence. If reconciled implementation changes, verify the affected source again; do not reuse rejected `157e0c2` controls captures as evidence of the fix.
 - Run the original private Classic/Cinematic model in a display-capable local runtime and inspect its chest/body, armor, first-person arms, clothing edges and animated poses. The weighted native renderer and recovered Studio formulas are implemented; synthetic native evidence does not certify the private artwork.
 - Complete physical keyboard/mouse and subjective first-/third-person camera/combat acceptance, including stairs, low ceilings, tight corridors, obstacles, weapon transitions and casting. Preserve the distinction from automated native-widget and KeyMapping tests.
 - Run unit/native/optional/rendered/city-regression gates against reconciled source; publish only a new unused version through RELEASING.md; verify public JAR/checksum; activate only after published-pack compatibility and Windows install/update/rollback/resync/repair checks. Preserve saves, personal settings and other instance.
@@ -226,3 +231,32 @@ The delayed [push run 46948313681](https://github.com/anjo7778/Hunters-and-Gates
 **The four budget captures were cleared for the recorded synthetic cases.** The native bounded fallback preserved shaped body/clothing surfaces with no connected side walls, then rendered 30 additional cached torso frames without another preparation or fallback. Five contour-off/layers-hidden frames submitted no outer vertices; five recovery frames restored the selected synthetic project and connected clothing edges without another failure or fallback. All four original hashes and same-frame native draw deltas passed. This is a limited assistant visual review, not human camera/combat feel, physical keyboard/mouse testing or private Kuro acceptance.
 
 At the final read-only poll at 19:30:24 UTC, all four push city jobs remained queued; replacement PR run `46949307695` had seed-3 city comparison running, and its other jobs and compatibility run `46949308030` remained queued. This checkpoint does not claim current-source city completion or any result from the controls fixes. The [current handoff](PHASE2_NEXT_CHAT_HANDOFF.md#rendered-157e0c2-automated-pass-controls-rejected) records the pending corrective-source gate. No merge, publication or managed-pack activation is claimed.
+
+
+### Accepted corrected e00aa1e native client and bounded visual review
+
+Exact-source push client job `143731200949` in run `46956167716` passed **2,733
+checks / 8,495 world frames**. Artifact `15648228361` (60,360,902 bytes,
+SHA-256 `bc56222210116289b77aeab7c8be0fb661662cdaefffdf69e09e70fd0d5ea48a`)
+passed both independent source-matched verifiers. It contains **309 general +
+39 Phase 2 original captures** and five separate synthetic input PNGs. The
+[eight retained original controls/Appearance/budget captures](evidence/phase2/rendered-e00aa1e/README.md)
+passed bounded assistant visual review. Text remains sharp at both recorded
+scales and the second compact page. Sprint/FastRun retain Left Ctrl throughout
+all native snapshots and saved options; Enable ParCool alone moves Ctrl+P to
+Ctrl+End for its primary-key conflict. Personal edits, stale rejection,
+original restoration and native navigation passed. Rendering retains the
+one-preparation/one-fallback bound, 30 cached torso frames, five hidden-layer
+frames and five restored-project recovery frames.
+
+The independently downloaded PR build used `933baf9aaf2585b31d09913721c8cc9aa3c8bf1c`,
+whose tree matches corrected `e00aa1e`; original XMLs confirm **347 Java / 440
+full native / 288 optional-absence** tests and the job log confirms **302 Python**
+tests plus collector/package/upload success. Rendered-city job `143731201118`
+passed **474 city native tests**, 58 client checks and same-world save/rejoin,
+with all five saved block hashes and road topology retained. The city-disabled
+control is diagnostic only: **97 of 98 chunk hashes/counts differ** and
+**`city_audit_acceptance=false`**. Independent seeds **3 and 23** remain pending
+at the latest **20:16:30 UTC** observation. Private Kuro and physical feel still
+need separate acceptance; blinking is optional. No merge, publication or
+managed-pack activation is established by these development results.

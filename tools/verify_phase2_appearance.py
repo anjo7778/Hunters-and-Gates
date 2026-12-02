@@ -75,6 +75,7 @@ def verify(evidence=EVIDENCE,expected=None):
             else:
                 check(after["armoredDraws"]>before["armoredDraws"] and after["torsoDraws"]==before["torsoDraws"] and after["jacketEdgeDraws"]==before["jacketEdgeDraws"] and after["armEdgeDraws"]==before["armEdgeDraws"],"Armor-covered contour/edges were not suppressed")
     verify_parkour(result,evidence)
+    verify_live_defense(result,evidence)
     print("Verified source-matched Studio import, native contour submissions, first/third person, armor fallback, fresh saved texture/shape and native traversal.")
     return phase
 
@@ -111,6 +112,32 @@ def verify_parkour(result,evidence):
     check(exit.get("doing") is False and exit.get("pose")=="STANDING" and exit.get("z",0)>7.35,
         "Server crawl exit did not recover standing")
     check(3.35<p.get("crawl_released_under_roof",{}).get("z",0)<6.65,"Crawl input was not released under roof")
+
+def verify_live_defense(result,evidence):
+    data=result.get("phase2_live_defense",{})
+    binding=data.get("bindings",{})
+    check(binding.get("distinct_unused") is True and data.get("bindings_restored") is True
+        and binding.get("guard_temporary")!=binding.get("dodge_temporary"),"Native live defense bindings missing or not restored")
+    for name,view in (("guard","THIRD_PERSON_FRONT"),("parry","FIRST_PERSON"),("rear","THIRD_PERSON_FRONT"),("dodge","THIRD_PERSON_FRONT")):
+        row=data.get(name,{})
+        s=row.get("server",{})
+        check(s.get("stage")==name.upper() and row.get("camera")==view and row.get("native_draws_this_frame",0)>0,"Missing live defense rendered state")
+        file=evidence/("phase2_live_"+name+".png")
+        check(row.get("file")==file.name and file.is_file() and not file.is_symlink(),"Missing live defense screenshot")
+        image=file.read_bytes()
+        check(len(image)>1000 and image[:8]==b"\x89PNG\r\n\x1a\n" and hashlib.sha256(image).hexdigest()==row.get("sha256"),"Bad live defense screenshot")
+        check(abs(row.get("client_health",-999)-s.get("healthAfter",999))<.01,"Client health does not match actual server result")
+        if name=="rear":
+            incoming=s.get("incoming",{})
+            check(incoming.get("result")=="SUCCESS" and incoming.get("canceled") is False and s.get("hurtReturned") is True
+                and s.get("healthAfter",999)<s.get("healthBefore",0),"Rear hit not applied in actual health pipeline")
+        else:
+            check(s.get("animation") and row.get("client_animation")==s["animation"] and s.get("staminaAfter",999)<s.get("staminaBefore",0),
+                "Native defense animation/cost not observed")
+            if name in ("guard","parry"):
+                incoming=s.get("incoming",{})
+                check(incoming.get("result")=="BLOCKED" and incoming.get("canceled") is True and incoming.get("parried")== (name=="parry")
+                    and s.get("hurtReturned") is False and s.get("healthBefore")==s.get("healthAfter"),"Actual logged-in guard/parry health result missing")
 
 if __name__=="__main__":
     verify(expected=os.environ.get("GITHUB_SHA","local"))

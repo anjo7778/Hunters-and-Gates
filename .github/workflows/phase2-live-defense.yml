@@ -1,0 +1,9 @@
+name: Phase 2 logged-in defense audit
+on:
+  push:
+    branches: ['phase2/live-defense']
+permissions:
+  contents: read
+jobs:
+  live-defense:
+    uses: ./.github/workflows/client.yml

@@ -25,6 +25,7 @@ public final class HuntersGates {
         com.huntersandgates.equipment.PolearmContent.register(modBus);
         com.huntersandgates.equipment.KatanaContent.register(modBus);
         com.huntersandgates.equipment.BluntWeaponContent.register(modBus);
+        com.huntersandgates.equipment.RangedWeaponContent.register(modBus);
         com.huntersandgates.equipment.ArmorContent.register(modBus);
         com.huntersandgates.equipment.AdvancedMetalContent.register(modBus);
         com.huntersandgates.equipment.SpecialtyArmorContent.register(modBus);

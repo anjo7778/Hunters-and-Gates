@@ -21,7 +21,7 @@ class PolearmTests(unittest.TestCase):
             for id in family["items"]:
                 self.assertEqual(json.loads((caps/(id.split(":")[1]+".json")).read_text()),{"type":preset})
         self.assertEqual({p.stem for p in caps.glob("*.json")},
-            {id.split(":")[1] for family in (spec,catalog["battleaxe_contract"],catalog["katana_contract"],catalog["blunt_contract"]) for id in family["items"]})
+            {id.split(":")[1] for family in (spec,catalog["battleaxe_contract"],catalog["katana_contract"],catalog["blunt_contract"],catalog["ranged_contract"]) for id in family["items"]})
         stages={s["recipe"]:s for s in contract["recipes"]}
         routes={r["output"]:r for r in contract["routes"]}
         for item in entries:

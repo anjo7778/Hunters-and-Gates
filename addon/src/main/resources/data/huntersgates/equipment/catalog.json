@@ -11828,6 +11828,889 @@
         "mana": 1500,
         "time_ticks": 1500
       }
+    },
+    {
+      "id": "huntersgates:argentite_shortbow",
+      "kind": "weapon",
+      "weapon_family": "ranged",
+      "weapon_form": "bow",
+      "grade": "D",
+      "rarity": "COMMON",
+      "status": "prototype_registered",
+      "moveset": "epicfight:bow",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "arrow_base_damage_bonus": 0.25,
+      "durability": 400,
+      "enchantability": 16,
+      "role": "native_bow",
+      "repair": "huntersgates:argentite_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/argentite_shortbow",
+        "fallback": "huntersgates:argentite_shortbow",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_d",
+        "tier": 2,
+        "mana": 225,
+        "time_ticks": 225,
+        "metal_count": 2,
+        "metal": "huntersgates:argentite_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_d",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/argentite_shortbow_tension_core",
+          "huntersgates:forgeworks/preparation/argentite_shortbow_tension_frame"
+        ],
+        "assembly_inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_shortbow_tension_frame"
+        ],
+        "raw_inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "slrforge:handle_d",
+          "minecraft:string",
+          "minecraft:string",
+          "sololeveling:mana_crystal_d"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:argentite_shortbow_tension_core",
+      "kind": "component",
+      "grade": "D",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/argentite_shortbow_tension_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_d",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "tier": 2,
+        "mana": 75,
+        "time_ticks": 75
+      }
+    },
+    {
+      "id": "huntersgates:argentite_shortbow_tension_frame",
+      "kind": "component",
+      "grade": "D",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/argentite_shortbow_tension_frame",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_d",
+          "huntersgates:argentite_shortbow_tension_core"
+        ],
+        "tier": 2,
+        "mana": 75,
+        "time_ticks": 75
+      }
+    },
+    {
+      "id": "huntersgates:mithril_repeater",
+      "kind": "weapon",
+      "weapon_family": "ranged",
+      "weapon_form": "crossbow",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "moveset": "epicfight:crossbow",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "arrow_base_damage_bonus": 0.5,
+      "durability": 750,
+      "enchantability": 18,
+      "role": "native_crossbow",
+      "repair": "huntersgates:mithril_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/mithril_repeater",
+        "fallback": "huntersgates:mithril_repeater",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_c",
+        "tier": 3,
+        "mana": 330,
+        "time_ticks": 330,
+        "metal_count": 3,
+        "metal": "huntersgates:mithril_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_c",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/mithril_repeater_tension_core",
+          "huntersgates:forgeworks/preparation/mithril_repeater_tension_frame"
+        ],
+        "assembly_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_repeater_tension_frame"
+        ],
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:handle_c",
+          "minecraft:string",
+          "minecraft:string",
+          "sololeveling:mana_crystal_c"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:mithril_repeater_tension_core",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/mithril_repeater_tension_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_c",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "tier": 3,
+        "mana": 110,
+        "time_ticks": 110
+      }
+    },
+    {
+      "id": "huntersgates:mithril_repeater_tension_frame",
+      "kind": "component",
+      "grade": "C",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/mithril_repeater_tension_frame",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_c",
+          "huntersgates:mithril_repeater_tension_core"
+        ],
+        "tier": 3,
+        "mana": 110,
+        "time_ticks": 110
+      }
+    },
+    {
+      "id": "huntersgates:adamantite_longbow",
+      "kind": "weapon",
+      "weapon_family": "ranged",
+      "weapon_form": "bow",
+      "grade": "B",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "moveset": "epicfight:bow",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "arrow_base_damage_bonus": 0.8,
+      "durability": 1050,
+      "enchantability": 18,
+      "role": "native_bow",
+      "repair": "huntersgates:adamantite_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/adamantite_longbow",
+        "fallback": "huntersgates:adamantite_longbow",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_b",
+        "tier": 4,
+        "mana": 600,
+        "time_ticks": 600,
+        "metal_count": 2,
+        "metal": "huntersgates:adamantite_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_b",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/adamantite_longbow_tension_core",
+          "huntersgates:forgeworks/preparation/adamantite_longbow_tension_frame"
+        ],
+        "assembly_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_longbow_tension_frame"
+        ],
+        "raw_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "slrforge:handle_b",
+          "minecraft:string",
+          "minecraft:string",
+          "sololeveling:mana_crystal_b"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:adamantite_longbow_tension_core",
+      "kind": "component",
+      "grade": "B",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/adamantite_longbow_tension_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_b",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "tier": 4,
+        "mana": 200,
+        "time_ticks": 200
+      }
+    },
+    {
+      "id": "huntersgates:adamantite_longbow_tension_frame",
+      "kind": "component",
+      "grade": "B",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/adamantite_longbow_tension_frame",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_b",
+          "huntersgates:adamantite_longbow_tension_core"
+        ],
+        "tier": 4,
+        "mana": 200,
+        "time_ticks": 200
+      }
+    },
+    {
+      "id": "huntersgates:orichalcum_arbalest",
+      "kind": "weapon",
+      "weapon_family": "ranged",
+      "weapon_form": "crossbow",
+      "grade": "A",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "moveset": "epicfight:crossbow",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "arrow_base_damage_bonus": 1.1,
+      "durability": 1200,
+      "enchantability": 20,
+      "role": "native_crossbow",
+      "repair": "huntersgates:orichalcum_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/orichalcum_arbalest",
+        "fallback": "huntersgates:orichalcum_arbalest",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_a",
+        "tier": 5,
+        "mana": 990,
+        "time_ticks": 990,
+        "metal_count": 3,
+        "metal": "huntersgates:orichalcum_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_a",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/orichalcum_arbalest_tension_core",
+          "huntersgates:forgeworks/preparation/orichalcum_arbalest_tension_frame"
+        ],
+        "assembly_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_arbalest_tension_frame"
+        ],
+        "raw_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "slrforge:handle_a",
+          "minecraft:string",
+          "minecraft:string",
+          "sololeveling:mana_crystal_a"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:orichalcum_arbalest_tension_core",
+      "kind": "component",
+      "grade": "A",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/orichalcum_arbalest_tension_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_a",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "tier": 5,
+        "mana": 330,
+        "time_ticks": 330
+      }
+    },
+    {
+      "id": "huntersgates:orichalcum_arbalest_tension_frame",
+      "kind": "component",
+      "grade": "A",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/orichalcum_arbalest_tension_frame",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_a",
+          "huntersgates:orichalcum_arbalest_tension_core"
+        ],
+        "tier": 5,
+        "mana": 330,
+        "time_ticks": 330
+      }
+    },
+    {
+      "id": "huntersgates:aetherium_windbow",
+      "kind": "weapon",
+      "weapon_family": "ranged",
+      "weapon_form": "bow",
+      "grade": "S",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "moveset": "epicfight:bow",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "arrow_base_damage_bonus": 1.5,
+      "durability": 1400,
+      "enchantability": 20,
+      "role": "native_bow",
+      "repair": "huntersgates:aetherium_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/aetherium_windbow",
+        "fallback": "huntersgates:aetherium_windbow",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 1800,
+        "time_ticks": 1800,
+        "metal_count": 2,
+        "metal": "huntersgates:aetherium_ingot",
+        "catalysts": [
+          "sololeveling:mana_crystal_s",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/preparation/aetherium_windbow_tension_core",
+          "huntersgates:forgeworks/preparation/aetherium_windbow_tension_frame"
+        ],
+        "assembly_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_windbow_tension_frame"
+        ],
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "slrforge:handle_s",
+          "minecraft:string",
+          "minecraft:string",
+          "sololeveling:mana_crystal_s"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:aetherium_windbow_tension_core",
+      "kind": "component",
+      "grade": "S",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/aetherium_windbow_tension_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "sololeveling:mana_crystal_s",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "tier": 6,
+        "mana": 600,
+        "time_ticks": 600
+      }
+    },
+    {
+      "id": "huntersgates:aetherium_windbow_tension_frame",
+      "kind": "component",
+      "grade": "S",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/aetherium_windbow_tension_frame",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:aetherium_windbow_tension_core"
+        ],
+        "tier": 6,
+        "mana": 600,
+        "time_ticks": 600
+      }
+    },
+    {
+      "id": "huntersgates:abyssium_boltcaster",
+      "kind": "weapon",
+      "weapon_family": "ranged",
+      "weapon_form": "crossbow",
+      "grade": "SS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "moveset": "epicfight:crossbow",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "arrow_base_damage_bonus": 1.9,
+      "durability": 1620,
+      "enchantability": 22,
+      "role": "native_crossbow",
+      "repair": "huntersgates:abyssium_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/abyssium_boltcaster",
+        "fallback": "huntersgates:abyssium_boltcaster",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 2860,
+        "time_ticks": 2860,
+        "metal_count": 3,
+        "metal": "huntersgates:abyssium_ingot",
+        "catalysts": [
+          "huntersgates:mana_crystal_ss",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ss",
+          "huntersgates:forgeworks/preparation/abyssium_boltcaster_tension_core",
+          "huntersgates:forgeworks/preparation/abyssium_boltcaster_tension_frame"
+        ],
+        "assembly_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_boltcaster_tension_frame"
+        ],
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "slrforge:handle_s",
+          "minecraft:string",
+          "minecraft:string",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_ss",
+        "crystal_refinement_included": true
+      }
+    },
+    {
+      "id": "huntersgates:abyssium_boltcaster_tension_core",
+      "kind": "component",
+      "grade": "SS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/abyssium_boltcaster_tension_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:mana_crystal_ss",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "tier": 6,
+        "mana": 740,
+        "time_ticks": 740
+      }
+    },
+    {
+      "id": "huntersgates:abyssium_boltcaster_tension_frame",
+      "kind": "component",
+      "grade": "SS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/abyssium_boltcaster_tension_frame",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:abyssium_boltcaster_tension_core"
+        ],
+        "tier": 6,
+        "mana": 740,
+        "time_ticks": 740
+      }
+    },
+    {
+      "id": "huntersgates:astralite_starbow",
+      "kind": "weapon",
+      "weapon_family": "ranged",
+      "weapon_form": "bow",
+      "grade": "SSS",
+      "rarity": "EPIC",
+      "status": "prototype_registered",
+      "moveset": "epicfight:bow",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "arrow_base_damage_bonus": 2.4,
+      "durability": 1800,
+      "enchantability": 24,
+      "role": "native_bow",
+      "repair": "huntersgates:astralite_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/astralite_starbow",
+        "fallback": "huntersgates:astralite_starbow",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 3660,
+        "time_ticks": 3660,
+        "metal_count": 2,
+        "metal": "huntersgates:astralite_ingot",
+        "catalysts": [
+          "huntersgates:mana_crystal_sss",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_sss",
+          "huntersgates:forgeworks/preparation/astralite_starbow_tension_core",
+          "huntersgates:forgeworks/preparation/astralite_starbow_tension_frame"
+        ],
+        "assembly_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_starbow_tension_frame"
+        ],
+        "raw_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "slrforge:handle_s",
+          "minecraft:string",
+          "minecraft:string",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_sss",
+        "crystal_refinement_included": true
+      }
+    },
+    {
+      "id": "huntersgates:astralite_starbow_tension_core",
+      "kind": "component",
+      "grade": "SSS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/astralite_starbow_tension_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:mana_crystal_sss",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "tier": 6,
+        "mana": 900,
+        "time_ticks": 900
+      }
+    },
+    {
+      "id": "huntersgates:astralite_starbow_tension_frame",
+      "kind": "component",
+      "grade": "SSS",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/astralite_starbow_tension_frame",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:astralite_starbow_tension_core"
+        ],
+        "tier": 6,
+        "mana": 900,
+        "time_ticks": 900
+      }
+    },
+    {
+      "id": "huntersgates:voidsteel_voidcaster",
+      "kind": "weapon",
+      "weapon_family": "ranged",
+      "weapon_form": "crossbow",
+      "grade": "EX",
+      "rarity": "LEGENDARY",
+      "status": "prototype_registered",
+      "moveset": "epicfight:crossbow",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "arrow_base_damage_bonus": 3,
+      "durability": 2050,
+      "enchantability": 24,
+      "role": "native_crossbow",
+      "repair": "huntersgates:voidsteel_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/voidsteel_voidcaster",
+        "fallback": "huntersgates:voidsteel_voidcaster",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 4880,
+        "time_ticks": 4880,
+        "metal_count": 3,
+        "metal": "huntersgates:voidsteel_ingot",
+        "catalysts": [
+          "huntersgates:mana_crystal_ex",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_ex",
+          "huntersgates:forgeworks/preparation/voidsteel_voidcaster_tension_core",
+          "huntersgates:forgeworks/preparation/voidsteel_voidcaster_tension_frame"
+        ],
+        "assembly_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_voidcaster_tension_frame"
+        ],
+        "raw_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "slrforge:handle_s",
+          "minecraft:string",
+          "minecraft:string",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_ex",
+        "crystal_refinement_included": true
+      }
+    },
+    {
+      "id": "huntersgates:voidsteel_voidcaster_tension_core",
+      "kind": "component",
+      "grade": "EX",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/voidsteel_voidcaster_tension_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:mana_crystal_ex",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "tier": 6,
+        "mana": 1200,
+        "time_ticks": 1200
+      }
+    },
+    {
+      "id": "huntersgates:voidsteel_voidcaster_tension_frame",
+      "kind": "component",
+      "grade": "EX",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/voidsteel_voidcaster_tension_frame",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:voidsteel_voidcaster_tension_core"
+        ],
+        "tier": 6,
+        "mana": 1200,
+        "time_ticks": 1200
+      }
+    },
+    {
+      "id": "huntersgates:primordium_horizonbow",
+      "kind": "weapon",
+      "weapon_family": "ranged",
+      "weapon_form": "bow",
+      "grade": "X",
+      "rarity": "MYTHICAL",
+      "status": "prototype_registered",
+      "moveset": "epicfight:bow",
+      "moveset_runtime_verified": false,
+      "effects": [],
+      "arrow_base_damage_bonus": 4,
+      "durability": 2500,
+      "enchantability": 26,
+      "role": "native_bow",
+      "repair": "huntersgates:primordium_ingot",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/primordium_horizonbow",
+        "fallback": "huntersgates:primordium_horizonbow",
+        "requires_mod": "slrforge",
+        "native_handle": "slrforge:handle_s",
+        "tier": 6,
+        "mana": 6270,
+        "time_ticks": 6270,
+        "metal_count": 2,
+        "metal": "huntersgates:primordium_ingot",
+        "catalysts": [
+          "huntersgates:mana_crystal_x",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "station": "slrforge:mana_anvil",
+        "preparation": [
+          "huntersgates:forgeworks/mana_crystal_x",
+          "huntersgates:forgeworks/preparation/primordium_horizonbow_tension_core",
+          "huntersgates:forgeworks/preparation/primordium_horizonbow_tension_frame"
+        ],
+        "assembly_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_horizonbow_tension_frame"
+        ],
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "slrforge:handle_s",
+          "minecraft:string",
+          "minecraft:string",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "ranked_crystal": "huntersgates:mana_crystal_x",
+        "crystal_refinement_included": true
+      }
+    },
+    {
+      "id": "huntersgates:primordium_horizonbow_tension_core",
+      "kind": "component",
+      "grade": "X",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/primordium_horizonbow_tension_core",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "huntersgates:mana_crystal_x",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "tier": 6,
+        "mana": 1450,
+        "time_ticks": 1450
+      }
+    },
+    {
+      "id": "huntersgates:primordium_horizonbow_tension_frame",
+      "kind": "component",
+      "grade": "X",
+      "rarity": "UNCOMMON",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "optional_native_preparation",
+      "manufacturing": {
+        "preferred": "huntersgates:forgeworks/preparation/primordium_horizonbow_tension_frame",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:primordium_horizonbow_tension_core"
+        ],
+        "tier": 6,
+        "mana": 1450,
+        "time_ticks": 1450
+      }
     }
   ],
   "worldgen_enabled": false,
@@ -15986,6 +16869,352 @@
         "tier": 6,
         "mana": 1500,
         "time_ticks": 1500
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/argentite_shortbow_tension_core",
+        "output": "huntersgates:argentite_shortbow_tension_core",
+        "inputs": [
+          "sololeveling:mana_crystal_d",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "pattern": null,
+        "tier": 2,
+        "mana": 75,
+        "time_ticks": 75
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/argentite_shortbow_tension_frame",
+        "output": "huntersgates:argentite_shortbow_tension_frame",
+        "inputs": [
+          "slrforge:handle_d",
+          "huntersgates:argentite_shortbow_tension_core"
+        ],
+        "pattern": null,
+        "tier": 2,
+        "mana": 75,
+        "time_ticks": 75
+      },
+      {
+        "recipe": "huntersgates:forgeworks/argentite_shortbow",
+        "output": "huntersgates:argentite_shortbow",
+        "inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_shortbow_tension_frame"
+        ],
+        "pattern": null,
+        "tier": 2,
+        "mana": 75,
+        "time_ticks": 75
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/mithril_repeater_tension_core",
+        "output": "huntersgates:mithril_repeater_tension_core",
+        "inputs": [
+          "sololeveling:mana_crystal_c",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 110,
+        "time_ticks": 110
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/mithril_repeater_tension_frame",
+        "output": "huntersgates:mithril_repeater_tension_frame",
+        "inputs": [
+          "slrforge:handle_c",
+          "huntersgates:mithril_repeater_tension_core"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 110,
+        "time_ticks": 110
+      },
+      {
+        "recipe": "huntersgates:forgeworks/mithril_repeater",
+        "output": "huntersgates:mithril_repeater",
+        "inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_repeater_tension_frame"
+        ],
+        "pattern": null,
+        "tier": 3,
+        "mana": 110,
+        "time_ticks": 110
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/adamantite_longbow_tension_core",
+        "output": "huntersgates:adamantite_longbow_tension_core",
+        "inputs": [
+          "sololeveling:mana_crystal_b",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 200,
+        "time_ticks": 200
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/adamantite_longbow_tension_frame",
+        "output": "huntersgates:adamantite_longbow_tension_frame",
+        "inputs": [
+          "slrforge:handle_b",
+          "huntersgates:adamantite_longbow_tension_core"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 200,
+        "time_ticks": 200
+      },
+      {
+        "recipe": "huntersgates:forgeworks/adamantite_longbow",
+        "output": "huntersgates:adamantite_longbow",
+        "inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_longbow_tension_frame"
+        ],
+        "pattern": null,
+        "tier": 4,
+        "mana": 200,
+        "time_ticks": 200
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/orichalcum_arbalest_tension_core",
+        "output": "huntersgates:orichalcum_arbalest_tension_core",
+        "inputs": [
+          "sololeveling:mana_crystal_a",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 330,
+        "time_ticks": 330
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/orichalcum_arbalest_tension_frame",
+        "output": "huntersgates:orichalcum_arbalest_tension_frame",
+        "inputs": [
+          "slrforge:handle_a",
+          "huntersgates:orichalcum_arbalest_tension_core"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 330,
+        "time_ticks": 330
+      },
+      {
+        "recipe": "huntersgates:forgeworks/orichalcum_arbalest",
+        "output": "huntersgates:orichalcum_arbalest",
+        "inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_arbalest_tension_frame"
+        ],
+        "pattern": null,
+        "tier": 5,
+        "mana": 330,
+        "time_ticks": 330
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/aetherium_windbow_tension_core",
+        "output": "huntersgates:aetherium_windbow_tension_core",
+        "inputs": [
+          "sololeveling:mana_crystal_s",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 600,
+        "time_ticks": 600
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/aetherium_windbow_tension_frame",
+        "output": "huntersgates:aetherium_windbow_tension_frame",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:aetherium_windbow_tension_core"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 600,
+        "time_ticks": 600
+      },
+      {
+        "recipe": "huntersgates:forgeworks/aetherium_windbow",
+        "output": "huntersgates:aetherium_windbow",
+        "inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_windbow_tension_frame"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 600,
+        "time_ticks": 600
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/abyssium_boltcaster_tension_core",
+        "output": "huntersgates:abyssium_boltcaster_tension_core",
+        "inputs": [
+          "huntersgates:mana_crystal_ss",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 740,
+        "time_ticks": 740
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/abyssium_boltcaster_tension_frame",
+        "output": "huntersgates:abyssium_boltcaster_tension_frame",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:abyssium_boltcaster_tension_core"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 740,
+        "time_ticks": 740
+      },
+      {
+        "recipe": "huntersgates:forgeworks/abyssium_boltcaster",
+        "output": "huntersgates:abyssium_boltcaster",
+        "inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_boltcaster_tension_frame"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 740,
+        "time_ticks": 740
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/astralite_starbow_tension_core",
+        "output": "huntersgates:astralite_starbow_tension_core",
+        "inputs": [
+          "huntersgates:mana_crystal_sss",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 900,
+        "time_ticks": 900
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/astralite_starbow_tension_frame",
+        "output": "huntersgates:astralite_starbow_tension_frame",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:astralite_starbow_tension_core"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 900,
+        "time_ticks": 900
+      },
+      {
+        "recipe": "huntersgates:forgeworks/astralite_starbow",
+        "output": "huntersgates:astralite_starbow",
+        "inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_starbow_tension_frame"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 900,
+        "time_ticks": 900
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/voidsteel_voidcaster_tension_core",
+        "output": "huntersgates:voidsteel_voidcaster_tension_core",
+        "inputs": [
+          "huntersgates:mana_crystal_ex",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1200,
+        "time_ticks": 1200
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/voidsteel_voidcaster_tension_frame",
+        "output": "huntersgates:voidsteel_voidcaster_tension_frame",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:voidsteel_voidcaster_tension_core"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1200,
+        "time_ticks": 1200
+      },
+      {
+        "recipe": "huntersgates:forgeworks/voidsteel_voidcaster",
+        "output": "huntersgates:voidsteel_voidcaster",
+        "inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_voidcaster_tension_frame"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1200,
+        "time_ticks": 1200
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/primordium_horizonbow_tension_core",
+        "output": "huntersgates:primordium_horizonbow_tension_core",
+        "inputs": [
+          "huntersgates:mana_crystal_x",
+          "minecraft:string",
+          "minecraft:string"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1450,
+        "time_ticks": 1450
+      },
+      {
+        "recipe": "huntersgates:forgeworks/preparation/primordium_horizonbow_tension_frame",
+        "output": "huntersgates:primordium_horizonbow_tension_frame",
+        "inputs": [
+          "slrforge:handle_s",
+          "huntersgates:primordium_horizonbow_tension_core"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1450,
+        "time_ticks": 1450
+      },
+      {
+        "recipe": "huntersgates:forgeworks/primordium_horizonbow",
+        "output": "huntersgates:primordium_horizonbow",
+        "inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_horizonbow_tension_frame"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 1450,
+        "time_ticks": 1450
       }
     ],
     "routes": [
@@ -18831,6 +20060,202 @@
           "huntersgates:forgeworks/preparation/primordium_earthshaker_balanced_haft",
           "huntersgates:forgeworks/primordium_earthshaker"
         ]
+      },
+      {
+        "output": "huntersgates:argentite_shortbow",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/argentite_shortbow",
+        "raw_inputs": [
+          "huntersgates:argentite_ingot",
+          "huntersgates:argentite_ingot",
+          "slrforge:handle_d",
+          "minecraft:string",
+          "minecraft:string",
+          "sololeveling:mana_crystal_d"
+        ],
+        "mana": 225,
+        "time_ticks": 225,
+        "stages": [
+          "huntersgates:forgeworks/preparation/argentite_shortbow_tension_core",
+          "huntersgates:forgeworks/preparation/argentite_shortbow_tension_frame",
+          "huntersgates:forgeworks/argentite_shortbow"
+        ]
+      },
+      {
+        "output": "huntersgates:mithril_repeater",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/mithril_repeater",
+        "raw_inputs": [
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "huntersgates:mithril_ingot",
+          "slrforge:handle_c",
+          "minecraft:string",
+          "minecraft:string",
+          "sololeveling:mana_crystal_c"
+        ],
+        "mana": 330,
+        "time_ticks": 330,
+        "stages": [
+          "huntersgates:forgeworks/preparation/mithril_repeater_tension_core",
+          "huntersgates:forgeworks/preparation/mithril_repeater_tension_frame",
+          "huntersgates:forgeworks/mithril_repeater"
+        ]
+      },
+      {
+        "output": "huntersgates:adamantite_longbow",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/adamantite_longbow",
+        "raw_inputs": [
+          "huntersgates:adamantite_ingot",
+          "huntersgates:adamantite_ingot",
+          "slrforge:handle_b",
+          "minecraft:string",
+          "minecraft:string",
+          "sololeveling:mana_crystal_b"
+        ],
+        "mana": 600,
+        "time_ticks": 600,
+        "stages": [
+          "huntersgates:forgeworks/preparation/adamantite_longbow_tension_core",
+          "huntersgates:forgeworks/preparation/adamantite_longbow_tension_frame",
+          "huntersgates:forgeworks/adamantite_longbow"
+        ]
+      },
+      {
+        "output": "huntersgates:orichalcum_arbalest",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/orichalcum_arbalest",
+        "raw_inputs": [
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "huntersgates:orichalcum_ingot",
+          "slrforge:handle_a",
+          "minecraft:string",
+          "minecraft:string",
+          "sololeveling:mana_crystal_a"
+        ],
+        "mana": 990,
+        "time_ticks": 990,
+        "stages": [
+          "huntersgates:forgeworks/preparation/orichalcum_arbalest_tension_core",
+          "huntersgates:forgeworks/preparation/orichalcum_arbalest_tension_frame",
+          "huntersgates:forgeworks/orichalcum_arbalest"
+        ]
+      },
+      {
+        "output": "huntersgates:aetherium_windbow",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/aetherium_windbow",
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "slrforge:handle_s",
+          "minecraft:string",
+          "minecraft:string",
+          "sololeveling:mana_crystal_s"
+        ],
+        "mana": 1800,
+        "time_ticks": 1800,
+        "stages": [
+          "huntersgates:forgeworks/preparation/aetherium_windbow_tension_core",
+          "huntersgates:forgeworks/preparation/aetherium_windbow_tension_frame",
+          "huntersgates:forgeworks/aetherium_windbow"
+        ]
+      },
+      {
+        "output": "huntersgates:abyssium_boltcaster",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/abyssium_boltcaster",
+        "raw_inputs": [
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot",
+          "slrforge:handle_s",
+          "minecraft:string",
+          "minecraft:string",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:abyssium_ingot",
+          "huntersgates:abyssium_ingot"
+        ],
+        "mana": 2860,
+        "time_ticks": 2860,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ss",
+          "huntersgates:forgeworks/preparation/abyssium_boltcaster_tension_core",
+          "huntersgates:forgeworks/preparation/abyssium_boltcaster_tension_frame",
+          "huntersgates:forgeworks/abyssium_boltcaster"
+        ]
+      },
+      {
+        "output": "huntersgates:astralite_starbow",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/astralite_starbow",
+        "raw_inputs": [
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot",
+          "slrforge:handle_s",
+          "minecraft:string",
+          "minecraft:string",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:astralite_ingot",
+          "huntersgates:astralite_ingot"
+        ],
+        "mana": 3660,
+        "time_ticks": 3660,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_sss",
+          "huntersgates:forgeworks/preparation/astralite_starbow_tension_core",
+          "huntersgates:forgeworks/preparation/astralite_starbow_tension_frame",
+          "huntersgates:forgeworks/astralite_starbow"
+        ]
+      },
+      {
+        "output": "huntersgates:voidsteel_voidcaster",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/voidsteel_voidcaster",
+        "raw_inputs": [
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot",
+          "slrforge:handle_s",
+          "minecraft:string",
+          "minecraft:string",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:voidsteel_ingot",
+          "huntersgates:voidsteel_ingot"
+        ],
+        "mana": 4880,
+        "time_ticks": 4880,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_ex",
+          "huntersgates:forgeworks/preparation/voidsteel_voidcaster_tension_core",
+          "huntersgates:forgeworks/preparation/voidsteel_voidcaster_tension_frame",
+          "huntersgates:forgeworks/voidsteel_voidcaster"
+        ]
+      },
+      {
+        "output": "huntersgates:primordium_horizonbow",
+        "kind": "weapon",
+        "recipe": "huntersgates:forgeworks/primordium_horizonbow",
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "slrforge:handle_s",
+          "minecraft:string",
+          "minecraft:string",
+          "sololeveling:mana_crystal_s",
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot"
+        ],
+        "mana": 6270,
+        "time_ticks": 6270,
+        "stages": [
+          "huntersgates:forgeworks/mana_crystal_x",
+          "huntersgates:forgeworks/preparation/primordium_horizonbow_tension_core",
+          "huntersgates:forgeworks/preparation/primordium_horizonbow_tension_frame",
+          "huntersgates:forgeworks/primordium_horizonbow"
+        ]
       }
     ],
     "status": "two_slot_native_and_physical_test_pending_verification"
@@ -20224,6 +21649,22 @@
       },
       {
         "weapon": "huntersgates:primordium_earthshaker",
+        "crystal": "huntersgates:mana_crystal_x"
+      },
+      {
+        "weapon": "huntersgates:abyssium_boltcaster",
+        "crystal": "huntersgates:mana_crystal_ss"
+      },
+      {
+        "weapon": "huntersgates:astralite_starbow",
+        "crystal": "huntersgates:mana_crystal_sss"
+      },
+      {
+        "weapon": "huntersgates:voidsteel_voidcaster",
+        "crystal": "huntersgates:mana_crystal_ex"
+      },
+      {
+        "weapon": "huntersgates:primordium_horizonbow",
         "crystal": "huntersgates:mana_crystal_x"
       }
     ],
@@ -24380,6 +25821,67 @@
     },
     "knockback_mainhand_max": 0.9,
     "vanilla_mace_smash_enabled": false,
+    "epic_fight_verified": false,
+    "npc_weapon_selection_enabled": false,
+    "tournament_enabled": false,
+    "exceptional_discovery_only_unchanged": true
+  },
+  "ranged_contract": {
+    "status": "native_bow_and_crossbow_prototypes_pending_compile_and_gameplay",
+    "count": 9,
+    "grades": [
+      "D",
+      "C",
+      "B",
+      "A",
+      "S",
+      "SS",
+      "SSS",
+      "EX",
+      "X"
+    ],
+    "items": [
+      "huntersgates:argentite_shortbow",
+      "huntersgates:mithril_repeater",
+      "huntersgates:adamantite_longbow",
+      "huntersgates:orichalcum_arbalest",
+      "huntersgates:aetherium_windbow",
+      "huntersgates:abyssium_boltcaster",
+      "huntersgates:astralite_starbow",
+      "huntersgates:voidsteel_voidcaster",
+      "huntersgates:primordium_horizonbow"
+    ],
+    "bows": [
+      "huntersgates:argentite_shortbow",
+      "huntersgates:adamantite_longbow",
+      "huntersgates:aetherium_windbow",
+      "huntersgates:astralite_starbow",
+      "huntersgates:primordium_horizonbow"
+    ],
+    "crossbows": [
+      "huntersgates:mithril_repeater",
+      "huntersgates:orichalcum_arbalest",
+      "huntersgates:abyssium_boltcaster",
+      "huntersgates:voidsteel_voidcaster"
+    ],
+    "native_item_classes": [
+      "BowItem",
+      "CrossbowItem"
+    ],
+    "epic_fight_presets": {
+      "bow": "epicfight:bow",
+      "crossbow": "epicfight:crossbow"
+    },
+    "native_ammunition": true,
+    "native_draw_and_loading": true,
+    "firework_damage_unchanged": true,
+    "arrow_base_damage_bonus_max": 8,
+    "paid_reinforcement_factor": 0.5,
+    "paid_evolution_factor": 0.5,
+    "precision_rune_factor": 0.5,
+    "supported_socket_families": [
+      "precision"
+    ],
     "epic_fight_verified": false,
     "npc_weapon_selection_enabled": false,
     "tournament_enabled": false,

@@ -86,7 +86,7 @@ public final class EquipmentReinforcement {
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void attributes(ItemAttributeModifierEvent event){
         var stack=event.getItemStack();var profile=GearProfiles.find(stack).orElse(null);
-        if(profile==null||!eligible(stack))return;
+        if(profile==null||!eligible(stack)||RangedWeaponContent.isRangedWeapon(stack))return;
         int level=level(stack),stage=evolution(stack);
         if(level<1||stage<0||!EquipmentRunestones.socket(stack).valid())return;
         var id=modifierId(profile);
@@ -124,13 +124,13 @@ public final class EquipmentReinforcement {
         int stage=evolution(stack);
         if(level<0||stage<0){lines.add(Component.literal("Invalid equipment enhancement data").withStyle(ChatFormatting.RED));return;}
         lines.add(Component.literal("Resonance reinforcement +"+level+" / +"+ReinforcementRules.MAX_LEVEL).withStyle(ChatFormatting.GRAY));
-        if(level>0)lines.add(Component.literal(profile.weapon()?("+"+ReinforcementRules.weaponBonus(level)+" attack damage")
+        if(level>0)lines.add(Component.literal(profile.weapon()?("+"+(RangedWeaponContent.isRangedWeapon(stack)?ReinforcementRules.weaponBonus(level)*RangedWeaponContent.UPGRADE_FACTOR+" arrow base damage":ReinforcementRules.weaponBonus(level)+" attack damage"))
             :("+"+ReinforcementRules.armorToughness(level)+" armor toughness")).withStyle(ChatFormatting.GREEN));
         ReinforcementRules.next(level,ReinforcementRules.MAX_LEVEL,0).ifPresent(next->
             lines.add(Component.literal("Anvil: "+next.crystals()+" Resonance Crystal(s), "+next.experienceLevels()+"+ levels")
                 .withStyle(ChatFormatting.DARK_GRAY)));
         lines.add(Component.literal("Evolution: "+EvolutionRules.Stage.values()[stage].name()).withStyle(ChatFormatting.LIGHT_PURPLE));
-        if(stage>0)lines.add(Component.literal(profile.weapon()?("+"+EvolutionRules.weaponBonus(stage)+" evolution attack damage")
+        if(stage>0)lines.add(Component.literal(profile.weapon()?("+"+(RangedWeaponContent.isRangedWeapon(stack)?EvolutionRules.weaponBonus(stage)*RangedWeaponContent.UPGRADE_FACTOR+" evolution arrow base damage":EvolutionRules.weaponBonus(stage)+" evolution attack damage"))
             :("+"+EvolutionRules.armorToughness(stage)+" evolution armor toughness")).withStyle(ChatFormatting.GREEN));
         EvolutionRules.next(stage,level,64,0).ifPresent(next->
             lines.add(Component.literal("Anvil: "+next.crystals()+" Corrupted Crystal(s), "+next.experienceLevels()+"+ levels")

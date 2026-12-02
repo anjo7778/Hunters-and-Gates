@@ -323,6 +323,33 @@ final class NativeTwoSlotRecipeChecks {
         new Stage("huntersgates:forgeworks/preparation/primordium_earthshaker_impact_core","huntersgates:primordium_earthshaker_impact_core",List.of("huntersgates:mana_crystal_x","minecraft:iron_nugget"),null,6,1500,1500),
         new Stage("huntersgates:forgeworks/preparation/primordium_earthshaker_balanced_haft","huntersgates:primordium_earthshaker_balanced_haft",List.of("slrforge:handle_s","huntersgates:primordium_earthshaker_impact_core"),null,6,1500,1500),
         new Stage("huntersgates:forgeworks/primordium_earthshaker","huntersgates:primordium_earthshaker",List.of("huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:primordium_earthshaker_balanced_haft"),null,6,1500,1500),
+        new Stage("huntersgates:forgeworks/preparation/argentite_shortbow_tension_core","huntersgates:argentite_shortbow_tension_core",List.of("sololeveling:mana_crystal_d","minecraft:string","minecraft:string"),null,2,75,75),
+        new Stage("huntersgates:forgeworks/preparation/argentite_shortbow_tension_frame","huntersgates:argentite_shortbow_tension_frame",List.of("slrforge:handle_d","huntersgates:argentite_shortbow_tension_core"),null,2,75,75),
+        new Stage("huntersgates:forgeworks/argentite_shortbow","huntersgates:argentite_shortbow",List.of("huntersgates:argentite_ingot","huntersgates:argentite_ingot","huntersgates:argentite_shortbow_tension_frame"),null,2,75,75),
+        new Stage("huntersgates:forgeworks/preparation/mithril_repeater_tension_core","huntersgates:mithril_repeater_tension_core",List.of("sololeveling:mana_crystal_c","minecraft:string","minecraft:string"),null,3,110,110),
+        new Stage("huntersgates:forgeworks/preparation/mithril_repeater_tension_frame","huntersgates:mithril_repeater_tension_frame",List.of("slrforge:handle_c","huntersgates:mithril_repeater_tension_core"),null,3,110,110),
+        new Stage("huntersgates:forgeworks/mithril_repeater","huntersgates:mithril_repeater",List.of("huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_ingot","huntersgates:mithril_repeater_tension_frame"),null,3,110,110),
+        new Stage("huntersgates:forgeworks/preparation/adamantite_longbow_tension_core","huntersgates:adamantite_longbow_tension_core",List.of("sololeveling:mana_crystal_b","minecraft:string","minecraft:string"),null,4,200,200),
+        new Stage("huntersgates:forgeworks/preparation/adamantite_longbow_tension_frame","huntersgates:adamantite_longbow_tension_frame",List.of("slrforge:handle_b","huntersgates:adamantite_longbow_tension_core"),null,4,200,200),
+        new Stage("huntersgates:forgeworks/adamantite_longbow","huntersgates:adamantite_longbow",List.of("huntersgates:adamantite_ingot","huntersgates:adamantite_ingot","huntersgates:adamantite_longbow_tension_frame"),null,4,200,200),
+        new Stage("huntersgates:forgeworks/preparation/orichalcum_arbalest_tension_core","huntersgates:orichalcum_arbalest_tension_core",List.of("sololeveling:mana_crystal_a","minecraft:string","minecraft:string"),null,5,330,330),
+        new Stage("huntersgates:forgeworks/preparation/orichalcum_arbalest_tension_frame","huntersgates:orichalcum_arbalest_tension_frame",List.of("slrforge:handle_a","huntersgates:orichalcum_arbalest_tension_core"),null,5,330,330),
+        new Stage("huntersgates:forgeworks/orichalcum_arbalest","huntersgates:orichalcum_arbalest",List.of("huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_ingot","huntersgates:orichalcum_arbalest_tension_frame"),null,5,330,330),
+        new Stage("huntersgates:forgeworks/preparation/aetherium_windbow_tension_core","huntersgates:aetherium_windbow_tension_core",List.of("sololeveling:mana_crystal_s","minecraft:string","minecraft:string"),null,6,600,600),
+        new Stage("huntersgates:forgeworks/preparation/aetherium_windbow_tension_frame","huntersgates:aetherium_windbow_tension_frame",List.of("slrforge:handle_s","huntersgates:aetherium_windbow_tension_core"),null,6,600,600),
+        new Stage("huntersgates:forgeworks/aetherium_windbow","huntersgates:aetherium_windbow",List.of("huntersgates:aetherium_ingot","huntersgates:aetherium_ingot","huntersgates:aetherium_windbow_tension_frame"),null,6,600,600),
+        new Stage("huntersgates:forgeworks/preparation/abyssium_boltcaster_tension_core","huntersgates:abyssium_boltcaster_tension_core",List.of("huntersgates:mana_crystal_ss","minecraft:string","minecraft:string"),null,6,740,740),
+        new Stage("huntersgates:forgeworks/preparation/abyssium_boltcaster_tension_frame","huntersgates:abyssium_boltcaster_tension_frame",List.of("slrforge:handle_s","huntersgates:abyssium_boltcaster_tension_core"),null,6,740,740),
+        new Stage("huntersgates:forgeworks/abyssium_boltcaster","huntersgates:abyssium_boltcaster",List.of("huntersgates:abyssium_ingot","huntersgates:abyssium_ingot","huntersgates:abyssium_ingot","huntersgates:abyssium_boltcaster_tension_frame"),null,6,740,740),
+        new Stage("huntersgates:forgeworks/preparation/astralite_starbow_tension_core","huntersgates:astralite_starbow_tension_core",List.of("huntersgates:mana_crystal_sss","minecraft:string","minecraft:string"),null,6,900,900),
+        new Stage("huntersgates:forgeworks/preparation/astralite_starbow_tension_frame","huntersgates:astralite_starbow_tension_frame",List.of("slrforge:handle_s","huntersgates:astralite_starbow_tension_core"),null,6,900,900),
+        new Stage("huntersgates:forgeworks/astralite_starbow","huntersgates:astralite_starbow",List.of("huntersgates:astralite_ingot","huntersgates:astralite_ingot","huntersgates:astralite_starbow_tension_frame"),null,6,900,900),
+        new Stage("huntersgates:forgeworks/preparation/voidsteel_voidcaster_tension_core","huntersgates:voidsteel_voidcaster_tension_core",List.of("huntersgates:mana_crystal_ex","minecraft:string","minecraft:string"),null,6,1200,1200),
+        new Stage("huntersgates:forgeworks/preparation/voidsteel_voidcaster_tension_frame","huntersgates:voidsteel_voidcaster_tension_frame",List.of("slrforge:handle_s","huntersgates:voidsteel_voidcaster_tension_core"),null,6,1200,1200),
+        new Stage("huntersgates:forgeworks/voidsteel_voidcaster","huntersgates:voidsteel_voidcaster",List.of("huntersgates:voidsteel_ingot","huntersgates:voidsteel_ingot","huntersgates:voidsteel_ingot","huntersgates:voidsteel_voidcaster_tension_frame"),null,6,1200,1200),
+        new Stage("huntersgates:forgeworks/preparation/primordium_horizonbow_tension_core","huntersgates:primordium_horizonbow_tension_core",List.of("huntersgates:mana_crystal_x","minecraft:string","minecraft:string"),null,6,1450,1450),
+        new Stage("huntersgates:forgeworks/preparation/primordium_horizonbow_tension_frame","huntersgates:primordium_horizonbow_tension_frame",List.of("slrforge:handle_s","huntersgates:primordium_horizonbow_tension_core"),null,6,1450,1450),
+        new Stage("huntersgates:forgeworks/primordium_horizonbow","huntersgates:primordium_horizonbow",List.of("huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:primordium_horizonbow_tension_frame"),null,6,1450,1450),
         new Stage("huntersgates:forgeworks/preparation/soul_anchor_focus","huntersgates:soul_anchor_focus",List.of("huntersgates:mana_crystal_x","minecraft:echo_shard"),null,6,960,960),
         new Stage("huntersgates:forgeworks/soul_anchor","huntersgates:soul_anchor",List.of("huntersgates:primordium_ingot","huntersgates:primordium_ingot","huntersgates:soul_anchor_focus"),null,6,960,960),
         new Stage("huntersgates:forgeworks/preparation/winterheart_ward_focus","huntersgates:winterheart_ward_focus",List.of("huntersgates:mana_crystal_ss","minecraft:snowball"),null,6,400,400),
@@ -358,7 +385,8 @@ final class NativeTwoSlotRecipeChecks {
                 ||com.huntersandgates.equipment.BattleAxeContent.ownsRecipeOutput(output)
                 ||com.huntersandgates.equipment.PolearmContent.ownsRecipeOutput(output)
                 ||com.huntersandgates.equipment.KatanaContent.ownsRecipeOutput(output)
-                ||com.huntersandgates.equipment.BluntWeaponContent.ownsRecipeOutput(output);
+                ||com.huntersandgates.equipment.BluntWeaponContent.ownsRecipeOutput(output)
+                ||com.huntersandgates.equipment.RangedWeaponContent.ownsRecipeOutput(output);
             boolean artifact=Set.of("guardian_pendant","regeneration_ring","phantom_cloak","mana_heart","aegis_frame","corrupted_crystal").contains(output)
                 ||com.huntersandgates.equipment.CatalogArtifactContent.isArtifactId(output)
                 ||com.huntersandgates.equipment.CatalogArtifactContent.isFocusId(output);

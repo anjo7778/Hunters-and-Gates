@@ -134,6 +134,7 @@ public final class EquipmentRunestones {
         public AttributeModifier.Operation operation(){return family.operation;}
         public boolean supports(GearProfiles.Profile profile){
             if(profile==null||!profile.reinforceable())return false;
+            if(RangedWeaponContent.isRangedId(profile.id())&&family!=Family.PRECISION)return false;
             boolean kind=family.kind.equals("weapon")?profile.weapon():
                 profile.armor()&&(!family.kind.equals("boots")||profile.id().endsWith("_boots"));
             if(!kind)return false;
@@ -250,7 +251,7 @@ public final class EquipmentRunestones {
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void attributes(ItemAttributeModifierEvent event){
         var stack=event.getItemStack();
-        if(!eligible(stack)||EquipmentReinforcement.level(stack)<0||EquipmentReinforcement.evolution(stack)<0)return;
+        if(!eligible(stack)||RangedWeaponContent.isRangedWeapon(stack)||EquipmentReinforcement.level(stack)<0||EquipmentReinforcement.evolution(stack)<0)return;
         var socket=socket(stack);
         if(!socket.valid()||socket.runes().isEmpty())return;
         var profile=GearProfiles.find(stack).orElseThrow();
@@ -275,7 +276,12 @@ public final class EquipmentRunestones {
         var socket=socket(stack);
         if(!socket.valid()){event.getToolTip().add(Component.literal("Invalid runestone data").withStyle(ChatFormatting.RED));return;}
         event.getToolTip().add(Component.literal("Rune sockets: "+socket.runes().size()+" / "+capacity(GearProfiles.find(stack).orElseThrow())).withStyle(ChatFormatting.GRAY));
-        for(var installed:socket.runes())event.getToolTip().add(Component.literal(installed.description()).withStyle(ChatFormatting.AQUA));
+        for(var installed:socket.runes()){
+            String text=RangedWeaponContent.isRangedWeapon(stack)
+                ?installed.name().replace('_',' ')+": +"+installed.bonus()*RangedWeaponContent.UPGRADE_FACTOR+" arrow base damage"
+                :installed.description();
+            event.getToolTip().add(Component.literal(text).withStyle(ChatFormatting.AQUA));
+        }
     }
     private EquipmentRunestones(){}
 }

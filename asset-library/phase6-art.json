@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "70953692ab68f5eaff7b62e8d0fee2224a2f37354a4aae37a77bf76a196a78b4",
+      "sha256": "df0312a57febc8239ac490f8fca85b683c3f254b2ad0da1f98a1a3008a3ab55c",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -4550,6 +4550,168 @@
       "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_earthshaker_balanced_haft.json",
       "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
       "provenance": "First-party model definition using existing Minecraft textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_shortbow.json",
+      "sha256": "2224fd6e38060ac051cd646c551035ae0ea97b167c6101248f1bb59f7e922963",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional native ranged model with explicit vanilla draw and loading state overrides"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_shortbow_tension_core.json",
+      "sha256": "c07515e0db8f08cb7cd52d668e8a0da365642e96d08a94922e6e8548225b5af0",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/argentite_shortbow_tension_frame.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_repeater.json",
+      "sha256": "e89e53468b398530e857f5ff9e303af0479fae416bf6ec0cdcdd8ae9c5ccf448",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional native ranged model with explicit vanilla draw and loading state overrides"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_repeater_tension_core.json",
+      "sha256": "c07515e0db8f08cb7cd52d668e8a0da365642e96d08a94922e6e8548225b5af0",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/mithril_repeater_tension_frame.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_longbow.json",
+      "sha256": "2224fd6e38060ac051cd646c551035ae0ea97b167c6101248f1bb59f7e922963",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional native ranged model with explicit vanilla draw and loading state overrides"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_longbow_tension_core.json",
+      "sha256": "c07515e0db8f08cb7cd52d668e8a0da365642e96d08a94922e6e8548225b5af0",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/adamantite_longbow_tension_frame.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_arbalest.json",
+      "sha256": "e89e53468b398530e857f5ff9e303af0479fae416bf6ec0cdcdd8ae9c5ccf448",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional native ranged model with explicit vanilla draw and loading state overrides"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_arbalest_tension_core.json",
+      "sha256": "c07515e0db8f08cb7cd52d668e8a0da365642e96d08a94922e6e8548225b5af0",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/orichalcum_arbalest_tension_frame.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_windbow.json",
+      "sha256": "2224fd6e38060ac051cd646c551035ae0ea97b167c6101248f1bb59f7e922963",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional native ranged model with explicit vanilla draw and loading state overrides"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_windbow_tension_core.json",
+      "sha256": "c07515e0db8f08cb7cd52d668e8a0da365642e96d08a94922e6e8548225b5af0",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aetherium_windbow_tension_frame.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_boltcaster.json",
+      "sha256": "e89e53468b398530e857f5ff9e303af0479fae416bf6ec0cdcdd8ae9c5ccf448",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional native ranged model with explicit vanilla draw and loading state overrides"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_boltcaster_tension_core.json",
+      "sha256": "c07515e0db8f08cb7cd52d668e8a0da365642e96d08a94922e6e8548225b5af0",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/abyssium_boltcaster_tension_frame.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_starbow.json",
+      "sha256": "2224fd6e38060ac051cd646c551035ae0ea97b167c6101248f1bb59f7e922963",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional native ranged model with explicit vanilla draw and loading state overrides"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_starbow_tension_core.json",
+      "sha256": "c07515e0db8f08cb7cd52d668e8a0da365642e96d08a94922e6e8548225b5af0",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/astralite_starbow_tension_frame.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_voidcaster.json",
+      "sha256": "e89e53468b398530e857f5ff9e303af0479fae416bf6ec0cdcdd8ae9c5ccf448",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional native ranged model with explicit vanilla draw and loading state overrides"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_voidcaster_tension_core.json",
+      "sha256": "c07515e0db8f08cb7cd52d668e8a0da365642e96d08a94922e6e8548225b5af0",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/voidsteel_voidcaster_tension_frame.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_horizonbow.json",
+      "sha256": "2224fd6e38060ac051cd646c551035ae0ea97b167c6101248f1bb59f7e922963",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional native ranged model with explicit vanilla draw and loading state overrides"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_horizonbow_tension_core.json",
+      "sha256": "c07515e0db8f08cb7cd52d668e8a0da365642e96d08a94922e6e8548225b5af0",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
+      "purpose": "Provisional preparation icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/primordium_horizonbow_tension_frame.json",
+      "sha256": "d832e0ba84db1f77e86f212db567990e593c220d8aa4d262de6a706b043d54d2",
+      "provenance": "First-party definition referencing existing Minecraft models and textures.",
       "purpose": "Provisional preparation icon"
     }
   ]

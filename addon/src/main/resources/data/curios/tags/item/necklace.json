@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "huntersgates:guardian_pendant"
+    "huntersgates:guardian_pendant",
+    "huntersgates:eternal_aegis"
   ]
 }

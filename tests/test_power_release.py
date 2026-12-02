@@ -201,7 +201,7 @@ class ReleaseTests(unittest.TestCase):
         necklace="data/curios/tags/item/necklace.json"
         release.inspect_jar(make_jar({
             ring:b'{"replace":false,"values":["huntersgates:regeneration_ring"]}',
-            necklace:b'{"replace":false,"values":["huntersgates:guardian_pendant"]}'}),VERSION)
+            necklace:b'{"replace":false,"values":["huntersgates:guardian_pendant","huntersgates:eternal_aegis"]}'}),VERSION)
         for data in (b'{"replace":true,"values":["huntersgates:regeneration_ring"]}',
                      b'{"replace":false,"values":["minecraft:diamond"]}',
                      b'{"replace":false,"values":["huntersgates:regeneration_ring","huntersgates:regeneration_ring"]}',

@@ -2,6 +2,8 @@ package com.huntersandgates.command;
 
 import com.huntersandgates.equipment.ArtifactActivation;
 import com.huntersandgates.equipment.CuriosArtifactAccess;
+import com.huntersandgates.equipment.UniqueAegisService;
+import net.minecraft.commands.arguments.EntityArgument;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.commands.CommandSourceStack;
@@ -21,7 +23,21 @@ public final class ArtifactCommands {
                 return 1;
             })
             .then(Commands.literal("guardian").executes(c->use(c.getSource(),ArtifactActivation.Kind.GUARDIAN)))
-            .then(Commands.literal("regeneration").executes(c->use(c.getSource(),ArtifactActivation.Kind.REGENERATION))));
+            .then(Commands.literal("regeneration").executes(c->use(c.getSource(),ArtifactActivation.Kind.REGENERATION)))
+            .then(Commands.literal("aegis").executes(c->use(c.getSource(),ArtifactActivation.Kind.AEGIS)))
+            .then(Commands.literal("offer").then(Commands.argument("recipient",EntityArgument.player()).executes(c->{
+                var owner=c.getSource().getPlayerOrException();var recipient=EntityArgument.getPlayer(c,"recipient");
+                boolean ok=UniqueAegisService.offer(owner,recipient);
+                owner.displayClientMessage(Component.translatable(ok?"message.huntersgates.aegis.offer_sent":"message.huntersgates.aegis.transfer_denied"),true);
+                return ok?1:0;
+            })))
+            .then(Commands.literal("accept").then(Commands.argument("owner",EntityArgument.player()).executes(c->{
+                var recipient=c.getSource().getPlayerOrException();var owner=EntityArgument.getPlayer(c,"owner");
+                boolean ok=UniqueAegisService.accept(recipient,owner);
+                recipient.displayClientMessage(Component.translatable(ok?"message.huntersgates.aegis.transferred":"message.huntersgates.aegis.transfer_denied"),true);
+                if(ok)owner.displayClientMessage(Component.translatable("message.huntersgates.aegis.transferred"),true);
+                return ok?1:0;
+            }))));
     }
     private static int use(CommandSourceStack source,ArtifactActivation.Kind kind){
         if(!(source.getEntity() instanceof ServerPlayer player)||player.getServer()==null||!player.getServer().isSameThread())return 0;

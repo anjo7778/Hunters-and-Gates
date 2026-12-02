@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "slrforge"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " M ",
+    "C N",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "item": "huntersgates:primordium_ingot"
+    },
+    "C": {
+      "item": "huntersgates:resonance_crystal"
+    },
+    "N": {
+      "item": "sololeveling:mana_crystal_a"
+    }
+  },
+  "result": {
+    "id": "huntersgates:aegis_frame",
+    "count": 1
+  }
+}

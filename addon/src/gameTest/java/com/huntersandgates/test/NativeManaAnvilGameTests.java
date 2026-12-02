@@ -280,6 +280,14 @@ public final class NativeManaAnvilGameTests {
         runRoute(helper,stages,Set.of("huntersgates:regeneration_ring"));
     }
 
+    @GameTest(template="empty",batch="equipment_artifact_anvil",timeoutTicks=1700)
+    public static void nativeAnvilManufacturesUniqueAegisPrecursor(GameTestHelper helper)throws Exception{
+        if(!ModList.get().isLoaded("slrforge")){helper.succeed();return;}
+        var stages=List.of("huntersgates:forgeworks/preparation/resonant_a_core","huntersgates:forgeworks/aegis_frame").stream()
+            .map(id->NativeTwoSlotRecipeChecks.STAGES.stream().filter(q->q.recipe().equals(id)).findFirst().orElseThrow()).toList();
+        runRoute(helper,stages,Set.of("huntersgates:aegis_frame"));
+    }
+
     // Controls intentionally keep the original addon test mandatory. They
     // distinguish native assembly itself from repeated stacks and custom inputs.
     @GameTest(template="empty",batch="equipment_anvil_controls",timeoutTicks=1100)

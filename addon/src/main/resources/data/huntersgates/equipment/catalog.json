@@ -2090,12 +2090,67 @@
         ]
       },
       "curios_slot": "ring"
+    },
+    {
+      "id": "huntersgates:aegis_frame",
+      "kind": "component",
+      "grade": "OMEGA",
+      "rarity": "MYTHICAL",
+      "status": "prototype_registered",
+      "effects": [],
+      "acquisition": "native_precursor_manufacturing",
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/aegis_frame",
+        "fallback": "huntersgates:aegis_frame",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "tier": 6,
+        "mana": 960,
+        "time_ticks": 960,
+        "ingredients": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_a"
+        ],
+        "preparation": [
+          "huntersgates:forgeworks/preparation/resonant_a_core"
+        ],
+        "assembly_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:resonant_a_core"
+        ]
+      }
+    },
+    {
+      "id": "huntersgates:eternal_aegis",
+      "kind": "artifact",
+      "grade": "OMEGA",
+      "rarity": "UNIQUE",
+      "status": "prototype_registered",
+      "acquisition": "first_world_attunement_from_paid_aegis_frame",
+      "curios_slot": "necklace",
+      "effects": [
+        {
+          "type": "native_absorption",
+          "absorption_points": 8,
+          "duration_ticks": 200,
+          "cooldown_ticks": 3600,
+          "renewable": true,
+          "activation": "hand_or_equipped",
+          "reject_existing_absorption": true,
+          "persistent_world_cooldown": true
+        }
+      ],
+      "unique": true
     }
   ],
   "worldgen_enabled": false,
   "gate_rewards_enabled": false,
   "rank_enforcement_enabled": false,
-  "unique_ownership_enabled": false,
+  "unique_ownership_enabled": true,
   "native_gallery_trial": {
     "id": "huntersgates:ore_gallery_trial",
     "native_threat": 2,
@@ -3024,6 +3079,19 @@
         "tier": 6,
         "mana": 640,
         "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/aegis_frame",
+        "output": "huntersgates:aegis_frame",
+        "inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:resonant_a_core"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
       }
     ],
     "routes": [
@@ -3604,6 +3672,23 @@
           "huntersgates:forgeworks/preparation/resonant_a_core",
           "huntersgates:forgeworks/regeneration_ring"
         ]
+      },
+      {
+        "output": "huntersgates:aegis_frame",
+        "kind": "artifact",
+        "recipe": "huntersgates:forgeworks/aegis_frame",
+        "raw_inputs": [
+          "huntersgates:primordium_ingot",
+          "huntersgates:primordium_ingot",
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_a"
+        ],
+        "mana": 960,
+        "time_ticks": 960,
+        "stages": [
+          "huntersgates:forgeworks/preparation/resonant_a_core",
+          "huntersgates:forgeworks/aegis_frame"
+        ]
       }
     ],
     "status": "two_slot_native_and_physical_test_pending_verification"
@@ -3646,6 +3731,20 @@
     "hand_fallback": true,
     "active_equipped_slots_only": true,
     "shared_player_cooldown": true,
-    "unique_ownership": false
+    "unique_ownership": true
+  },
+  "unique_contract": {
+    "status": "single_world_unique_prototype_pending_verification",
+    "items": [
+      "huntersgates:eternal_aegis"
+    ],
+    "max_per_world": 1,
+    "precursor": "huntersgates:aegis_frame",
+    "identity": "saved_world_uuid_and_rotating_bearer_token",
+    "transfer": "nearby_authenticated_offer_accept",
+    "cooldown_owner": "world_artifact_identity",
+    "ordinary_auction_enabled": false,
+    "npc_transfer_enabled": false,
+    "loss_allows_reissue": false
   }
 }

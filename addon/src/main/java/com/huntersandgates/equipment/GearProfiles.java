@@ -40,6 +40,7 @@ public final class GearProfiles {
         new Profile("huntersgates:orichalcum_arcanist_boots","armor","A","RARE","huntersgates:orichalcum_ingot"),
         new Profile("huntersgates:guardian_pendant","artifact","A","RARE",null),
         new Profile("huntersgates:regeneration_ring","artifact","S","RARE",null),
+        new Profile("huntersgates:eternal_aegis","artifact","OMEGA","UNIQUE",null),
         new Profile("huntersgates:voidsteel_saber","weapon","EX","LEGENDARY","huntersgates:voidsteel_ingot"),
         new Profile("huntersgates:primordium_greatblade","weapon","X","MYTHICAL","huntersgates:primordium_ingot")
     );

@@ -120,7 +120,7 @@ public final class EquipmentReinforcementGameTests {
             var artifact=menu(helper,player,new ItemStack(ArtifactContent.GUARDIAN_PENDANT.get()),crystals(64));
             helper.assertTrue(artifact.getSlot(2).getItem().isEmpty(),"No finite-charge artifact enhancement");
             // Every listed item is real and type-checked, including the two endgame weapons.
-            helper.assertTrue(GearProfiles.all().size()==28,"Exact finished gear catalogue");
+            helper.assertTrue(GearProfiles.all().size()==29,"Exact finished gear catalogue");
             for(var p:GearProfiles.all())helper.assertTrue(GearProfiles.find(stack(p.id())).filter(p::equals).isPresent(),"Real registered gear metadata "+p.id());
         }
         helper.succeed();

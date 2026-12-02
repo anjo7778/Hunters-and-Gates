@@ -69,6 +69,8 @@ public final class CommerceService {
         if (state.lots.values().stream().filter(l -> l.owner.equals(Owner.player(player.getUUID())) && l.status == LotStatus.AUCTION).count() >= 8)
             return fail("You already have eight open auctions.");
         ItemStack held = player.getMainHandItem();
+        if(held.is(com.huntersandgates.equipment.ArtifactContent.ETERNAL_AEGIS.get()))
+            return fail("The world-unique Eternal Aegis requires the explicit owner/recipient transfer until audited auction settlement is supported.");
         if (held.isEmpty() || !HunterMarketManager.isPersonalMarketSellable(held)) return fail("Hold an item eligible for the native Hunter market.");
         ItemStack stack = held.copy();
         CompoundTag encoded = encode(stack, player.server);

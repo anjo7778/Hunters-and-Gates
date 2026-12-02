@@ -18,23 +18,29 @@ import net.minecraft.world.level.Level;
 public final class ArtifactActivation {
     public enum Kind {
         GUARDIAN("necklace",ArtifactCooldowns.GUARDIAN_PENDANT,GuardianPendantItem.COOLDOWN_TICKS),
-        REGENERATION("ring",ArtifactCooldowns.REGENERATION_RING,RegenerationRingItem.COOLDOWN_TICKS);
+        REGENERATION("ring",ArtifactCooldowns.REGENERATION_RING,RegenerationRingItem.COOLDOWN_TICKS),
+        AEGIS("necklace","eternal_aegis",UniqueAegisService.COOLDOWN);
         private final String slot,key;
         private final int cooldown;
         Kind(String slot,String key,int cooldown){this.slot=slot;this.key=key;this.cooldown=cooldown;}
         public String slot(){return slot;}
         public String key(){return key;}
         public int cooldown(){return cooldown;}
-        public Item item(){return this==GUARDIAN?ArtifactContent.GUARDIAN_PENDANT.get():ArtifactContent.REGENERATION_RING.get();}
+        public Item item(){return switch(this){
+            case GUARDIAN -> ArtifactContent.GUARDIAN_PENDANT.get();
+            case REGENERATION -> ArtifactContent.REGENERATION_RING.get();
+            case AEGIS -> ArtifactContent.ETERNAL_AEGIS.get();
+        };}
         public int remaining(ItemStack stack){
             if(stack==null||!stack.is(item())||stack.getCount()!=1)return 0;
             if(this==REGENERATION)return RegenerationRingItem.remaining(stack);
+            if(this==AEGIS)return UniqueAegisService.hasToken(stack)?1:0;
             int damage=stack.getDamageValue();
             return damage>=0&&damage<GuardianPendantItem.CHARGES?GuardianPendantItem.CHARGES-damage:0;
         }
         private boolean available(Player player,ItemStack stack){
             if(remaining(stack)==0||!player.isAlive()||player.isSpectator())return false;
-            if(this==GUARDIAN)return !player.hasEffect(MobEffects.ABSORPTION)&&player.getAbsorptionAmount()<=0F;
+            if(this!=REGENERATION)return !player.hasEffect(MobEffects.ABSORPTION)&&player.getAbsorptionAmount()<=0F;
             return player.getHealth()<player.getMaxHealth()&&!player.hasEffect(MobEffects.REGENERATION);
         }
         private MobEffectInstance effect(){
@@ -76,6 +82,7 @@ public final class ArtifactActivation {
 
     public static Result activate(ServerPlayer player,Kind kind,Access slot){
         if(player==null||kind==null||slot==null||player.getServer()==null||!player.getServer().isSameThread())return Result.UNAVAILABLE;
+        if(kind==Kind.AEGIS)return UniqueAegisService.activate(player,slot);
         var current=Objects.requireNonNull(slot.read()).copy();
         if(!kind.available(player,current))return Result.INELIGIBLE;
         long remaining=ArtifactCooldowns.remaining(player,kind.key());

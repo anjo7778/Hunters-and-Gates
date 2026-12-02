@@ -199,3 +199,22 @@ and other actors' separate trip IDs. Earlier failures did not retain enough
 information to establish their precise cause. Private hangar/helipad discovery
 now explores the admitted real footprint before awaiting normal native property
 registration; it never manufactures a listing or commissions a building itself.
+
+The [native gate lifecycle evidence](evidence/phase4-native-gate-lifecycle.json)
+executes actual saved-age expiry, break spawning and a complete native red-gate
+entry/hold/completion/return sequence. The subsequent
+[portal identity correction](PHASE4_NATIVE_PORTAL_IDENTITY.md) excludes native
+portal-tag entities from both initial and persisted monster discovery, while
+retaining the genuine escaped mobs and leaving old portal data intact. The
+[fresh full native run](evidence/phase4-native-full-1150c5e.json) passed all
+564 cases with unchanged source inputs, including these cases and the GPS/clock
+corrections. Its exact source precedes the separate camp protection change.
+
+Native camp writes now use existing deed/lease authority and retain occupied or
+unknown block entities and changed recorded block states before native undo can
+clear or replace them. The controlled native regression exercises original
+build/undo operations, actual campfire items and cauldron fluid, real property
+payments, and the existing camp reward selector/drop fallback. Native camp
+planning, combat outcomes, timing, loot and cleanup remain authoritative. The
+guard does not invent ownership for an identical empty replacement on unclaimed
+land or rewrite ambiguous historical monster-ledger entries.

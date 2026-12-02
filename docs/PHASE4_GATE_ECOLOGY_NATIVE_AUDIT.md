@@ -29,7 +29,7 @@ text string was not treated as execution proof.
 | Red gates | SLR has the native `RedGateEntity` and `SnowRedGateArenaManager`. Expansion `world.event.SurpriseRedGates` persists a `Decision` under a gate/dungeon key through `Answers`; `RedGateRuntime` applies native modifiers to dungeon mobs. Native gamerules include `slrSurpriseRedGates`, `slrSurpriseRedGatePercent`, and red-gate modifier controls. | Existing native generation/access/progression remains authoritative. A chance-based surprise decision is not replaced with a second addon roll. The retained native lifecycle test performs real native entry, native chance selection, persisted lockout, blocked early escape, actual native boss death, one native exit and return/occupancy cleanup. It sets the native chance gamerule to 100% for this controlled fixture; natural 3% frequency and rendered combat are not inferred from that run. |
 | Mistaken rank evaluations | SLHS `GateEntryManager.buildSnapshot` computes actual-rank power, readiness and fare before returning the public snapshot. `confirmActiveEntry` commits the existing native occupancy and entry before returning. There was no separate upstream public-assessment record. | `GateAssessmentMixin` projects the separate persisted `huntersgates:gate_assessment` record after the native calculation. An eligible newly assessed gate has a deterministic 1-in-32 chance to be reported one rank lower. Native confirmation records the actual rank, observing player and tick once; native rank, fee, readiness and reward state remain authoritative. The new native regression covers this transition and native entity save/load; execution status is recorded below. |
 | Hidden double dungeons | SLR's actual `DungeonDataManager`, `DungeonRuntimeGenerator`, `DatapackDungeonGateHandler` and `DungeonEncounterRuntime` support format-3 sequenced encounters and require **all** boss encounters to complete before native completion. The expansion's statue trial remains separate story/puzzle content. | The original `huntersgates:buried_annex` definition and generated structure contain two ordinary combat chambers. The existing native `GateSeeding.seedNear` operation substitutes it at 1-in-24 admitted D-rank locations; native frequency, cap, site allocation, gate binding and entry remain the owners. After the actual first boss death, the observer removes twelve authored seal blocks; the second native combat encounter and boss remain required. No statue puzzle, duplicate dungeon scheduler, custom clear or extra reward payment is used. |
-| Escaped monsters and persistent threats | Expansion `DungeonBreakHandler` tags actual escapees and their escape time. Its `forgetOldEscapees` checks age 144,000 ticks and proximity within 160 blocks; camp members are excluded from that ordinary cleanup. `world.event.EscapeeCamps.noteBreak`, `pendingTick`, `form`, `enlist`, `campTick`, `grow`, `raid`, `reconcile`, `onJoin` and saved `CampData` implement bounded persistent camps and raids. | This is more than a one-time decorative spawn. It establishes native escape-to-camp persistence and subsequent raids. It does **not** prove arbitrary intercontinental migration or an addon country-wide monster population simulator. Native camp construction/protection behavior needs the same fresh-world protected-property review as other native world events. |
+| Escaped monsters and persistent threats | Expansion `DungeonBreakHandler` tags actual escapees and their escape time. Its `forgetOldEscapees` checks age 144,000 ticks and proximity within 160 blocks; camp members are excluded from that ordinary cleanup. `world.event.EscapeeCamps.noteBreak`, `pendingTick`, `form`, `enlist`, `campTick`, `grow`, `raid`, `reconcile`, `onJoin` and saved `CampData` implement bounded persistent camps and raids. | This establishes native escape-to-camp persistence and subsequent raids. It does **not** prove arbitrary intercontinental migration or an addon country-wide monster population simulator. The narrow camp writer adapter and executed regression below protect registered deeds/leases, occupied campfires, other block entities and changes to the native recorded block state while retaining native planning, cleanup and rewards. |
 
 ### Native chance policy that must remain explicit
 
@@ -140,6 +140,68 @@ private chest with possessions and a public replacement block explicitly.
 The native gate-break lifecycle, actual native fire ticks, and actual native
 vehicle collision transitions now supply distinct incident producers. An enum
 or an elapsed civic cycle does not resolve any of these incidents.
+
+### Native camp write protection
+
+The pinned expansion's `CampLayout.build` writes only loaded, dry air or
+replaceable cells within its native height limit. `EventSupport.chestSpot` also
+selects loaded air/replaceable cells. Neither native writer consulted the addon
+property authority. Native `CampLayout.undo` accepted the same block type or
+cauldron family, called `Clearable.tryClear`, then restored the saved previous
+block. The actual layout includes a campfire, whose four food slots implement
+`Clearable`. That source path could erase later contents; the existing player
+interaction and explosion hooks do not intercept a direct native `setBlock`.
+
+`NativeCampProtection` now checks the existing infrastructure volume and matching
+CityLife record before a camp placement or restoration. Private ownership and
+leases are protected. Missing, quarantined or mismatched authority for a planned
+property cannot authorize a write or be rebound by this guard. With no optional
+Society runtime or no infrastructure plan, it creates no property claim.
+
+The undo guard runs at the native loaded-cell check, **before** inventory
+clearing. The current block state must still equal the native `Placed` record;
+an occupied campfire is retained, and other block entities are preserved
+conservatively. Empty unchanged native campfires still use the original reverse
+restoration. Identical empty replacements on unclaimed land remain subject to
+the native recorded-state rule; this adapter does not invent ownership history.
+
+A scoped wrapper around `EscapeeCamps.cleared`'s reward invocation makes the
+existing native chest candidate loop skip protected cells. The native loot roll,
+candidate order and item-drop fallback remain unchanged. Other event reward
+calls do not acquire this camp scope. No camp formation, spawn, raid, scheduler
+or persistent ledger is replaced.
+
+Source `9514ba366e6bc5e1ad1a296c329e2a1335f48eb9` passed the actual native writer
+case, all **381 Java tests**, and client/GameTest compilation. The focused
+selection ran **1 of 565 registered native tests**, with zero failures. The
+separate no-Society compilation and runtime-isolation check linked **50**
+eligible holders and excluded this Society-dependent property fixture. The
+[scope and hash manifest](evidence/phase4-native-camp-property.json),
+[native XML](evidence/phase4-native-camp-property-focused.xml),
+[original compressed native log](evidence/phase4-native-camp-property-focused.log.gz),
+[all 59 Java result XMLs](evidence/phase4-native-camp-property-unit-reports.zip),
+[absence compile log](evidence/phase4-native-camp-property-without-society-compile.log.gz)
+and [absence linkage log](evidence/phase4-native-camp-property-without-society-link.log.gz)
+retain the original results and exact compiled-class identities.
+
+The controlled test exercises the real native writers on three disposable,
+already loaded pads. All **18 native pieces** are placed on valid public ground.
+One actual food item is inserted through the campfire's own API; native undo
+restores the other 17 pieces while preserving the same campfire and full saved
+contents. After the fixture removes its food, the native owner restores the
+last piece. A native saved/loadable cauldron record additionally proves that
+added water survives and that the original empty state still restores; the
+current eighteen-piece layout does not itself place a cauldron.
+
+Actual paid deed and lease transactions occur after two native camps are built.
+Their current property records then block both native cleanup and new placement.
+Controlled completed camp records invoke the actual native reward completion:
+both protected sites yield **seven real item entities** through native fallback,
+while the public site receives its actual native reward chest and loot. The
+fixture restores its terrain and isolated native news state and discards only
+its own rewards. This is writer and reward-boundary execution evidence, not a
+claim of natural camp formation, real monster combat, or a replacement for the
+final combined suite.
 
 ### Actual fire response
 

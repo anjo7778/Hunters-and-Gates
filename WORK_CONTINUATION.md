@@ -7,79 +7,90 @@ The prior Phase 5 release history below remains valid and must be preserved.
 ## Current Phase 4 checkpoint
 
 Canonical candidate: `feature/phase4-final-acceptance`,
-[PR #52](https://github.com/anjo7778/Hunters-and-Gates/pull/52). Latest hosted head
-is `eeb523da0e06df2914b4a4a32ac2a83f8225ca80`, tree
-`e606be19086f3973cb01b42d3f052697aa5a0979`. The older PR #38 contains the
-preceding bus fix and replay history; PR #52 continues it. Main at this
-checkpoint is `0ee7d04ae382e763f98d4ac86c9cdd319c1bb141`. Preserve its merged UI,
-Monster Society and Phase 5 changes. Source version is **0.6.0-alpha.1**; the
-active root manifest/lock still select **0.5.0-alpha.5 / schema 2**.
+[PR #52](https://github.com/anjo7778/Hunters-and-Gates/pull/52). Source version is
+**0.6.0-alpha.1**. Main still preserves the merged UI, Monster Society and Phase 5
+work at `0ee7d04ae382e763f98d4ac86c9cdd319c1bb141`; active manifest/lock still
+select **0.5.0-alpha.5 / schema 2**. Complete the final hosted gates before merging
+source, publishing, or promoting the separate active pack definition.
 
-[Exact CI checkpoint](docs/evidence/phase4-ci-eeb523/checkpoint.json): 367 unit,
-481 ordinary native, 310 ordinary Society-absence, 559 modern native, 375 modern
-Society-absence and 522 city native tests pass in the push run. Ordinary rendered
-acceptance passes 2,462 checks/309 original PNGs; city rendering passes 58/5.
-Independent modern seeds 24/29 pass all 225/238 full-height target chunks with
-zero differences. City seeds 3/23 and the disabled control also pass CI. These
-are source-specific checkpoints, not permission to omit final-source gates.
+The old `eeb523` hosted results are retained in
+[the historical CI checkpoint](docs/evidence/phase4-ci-eeb523/checkpoint.json).
+They established ordinary/city rendering, both city/modern order seeds and
+compatibility, but exposed the normal-ticket observer, intermittent native
+retreat preparation and coastal client-clock failures. Those results do not
+substitute for final-source acceptance.
 
-The equal-tree PR checkout `f601ecdf0e4111867f8b7067bc6a93b8691e3fbc` passed the
-complete coastal return and save/reopen: 174 checks, nine original PNGs, two
-paid native tickets. Artifact `15580788728`, SHA-256
-`fe90bb472264be129c9fef9d6f71a8f8b4352b285352678fb51f12502a474dfd`.
-The reviewed corrections and exact-source local results are now retained on
-`checkpoint/phase4-final-20261202` at
-`ca256a30fe2d6ec7257f8e71be71ea593aa3c3c7`, tree
-`93e03f8eedc29a09b42ce16d1def79c886c433a7`. This checkpoint is separate from
-the canonical PR head and does not claim complete hosted acceptance.
+### Corrected and independently exercised
 
-1. The normal observer now binds ticket purchases to the actual current player
-   and keeps the authenticated reply, exact mode/target and wallet evidence.
-   The earlier failure's precise cause remains unproven because its report
-   omitted these facts. Private hangar/helipad discovery now explores its real
-   footprint before awaiting normal property registration. The complete new
-   train/metro/flight/charter/private-aircraft journey and common reopen remain
-   required; the old bus/taxi/gallery success does not substitute for them.
-2. Native client prediction now follows the completed server clock and each
-   vehicle's actual snapshot timestamp. Exact source `ca196f1` passed the full
-   coastal replay: 176 checks, both paid rides, original frames and save/reopen.
-   A deliberate 24,001 ms server pause while aboard produced 456 rendered
-   frames with maximum native-vessel separation 0.417 m and passenger separation
-   2.923 m, retaining the original 48 m coastal allowance. All original evidence
-   is committed in `docs/evidence/phase4-native-client-clock-rendered-ca196f1.zip`
-   with a source/hash/measurement receipt alongside it. It also survived a
-   separately logged 61,475 ms ordinary server stall after boarding.
-3. The native retreat fixture prepares its complete actual entity-ticking lane
-   before the original test clock starts. Exact `a8aaeb1` passed 12 focused and
-   all 559 native cases, retaining the unchanged AI decision method and native
-   assertions. Its full original XML/logs are committed under `docs/evidence/`.
-4. The scope audit found the GPS path/plan fingerprint mismatch and missing
-   closure handling. The correction passed 380 Java cases and the native
-   terminal/tick/connection regression at `0a1e65b`. The added short apron
-   closure guard needs its final focused check. The normal rendered gate now
-   exercises real terminal directions across actual ticks before the bus trip.
-5. Native gate expiry and surprise-red-gate entry/return need controlled native
-   owner observations in addition to the existing downstream disaster tests.
-   The GameTest server omits mod dimensions by design; any fixture preparation
-   must use the shipped native dimension definition and normal native entry,
-   instance, combat-clear and return owners. It must not claim a natural random
-   distribution or a rendered combat playthrough.
+- The normal journey observer now binds purchases to the actual current player
+  and retains the authenticated mode/target/reply/wallet evidence. The precise
+  cause of the earlier failure remains unproven because its report omitted
+  these facts. Private hangar/helipad discovery explores the actual admitted
+  footprint before awaiting normal native registration.
+- Native client prediction follows the completed server clock and each native
+  vehicle's actual snapshot timestamp. Exact `ca196f1` passed the full coastal
+  return, 176 checks, nine original frames and actual save/reopen. Its deliberate
+  24,001 ms server pause produced 456 rendered frames with maximum vessel
+  separation 0.417 m and passenger separation 2.923 m, under the unchanged 48 m
+  coastal allowance. All originals are committed. The coastal CI gate now
+  requires this pause proof explicitly; its original timeouts remain unchanged.
+- Native retreat preparation waits for its complete actual entity-ticking lane
+  before the unchanged test clock/assertions. It passed the 12-case focused,
+  559-case earlier full and 564-case later full runs, including a four-chunk
+  footprint that initially had only two entity-loaded chunks.
+- GPS keeps plan/path identities separate, retains guidance across real ticks,
+  and honors source-owned closures without moving or charging the traveler or
+  loading remote roads. It can backtrack on the actual current road, refuses
+  blocked apron projections and handles arrival independently of distant
+  closure changes. Native/pure tests pass; the normal rendered gate additionally
+  exercises the actual Road directions and End directions controls.
+- Native expiry and red-gate entry/lock/completion/return pass actual owner-path
+  tests. The controlled fixtures preserve native lifetime/chance/instance owners
+  and explicitly disclose saved near-deadline age and the 100% test gamerule.
+  Native portal identity now excludes neighboring entrances/exits and old tagged
+  portals from monster discovery, targeting and addon adoption while preserving
+  their actual saved data and the eight genuine spawned monsters.
+- The new native camp guard preserves deed/lease cells, occupied or unknown block
+  entities, and changed recorded states before native cleanup can clear them.
+  Its actual build/undo/reward regression passes all eighteen original pieces,
+  campfire food, changed cauldron fluid, normal empty cleanup, real deed/lease
+  transactions, native reward fallback and the ordinary public reward chest.
+  Native camp planning, timing, rewards and restoration remain the owners.
 
-After reviewed fixes and all source gates pass, merge PR #52 and create
-`release/huntersgates-v0.6.0-alpha.1` at reviewed main. The existing publication
-workflow requires all native, rendered and independent-generation gates. Verify
-the published JAR's exact emitted pin, hash, size, source, tag and sole mod ID;
-do not activate a CI JAR or guessed placeholder.
+The [fresh 564-case native suite](docs/evidence/phase4-native-full-1150c5e.json)
+passed with zero failures and unchanged source inputs before the separate camp
+follow-up. The final camp source passed **381 Java tests**, client/GameTest
+compilation and its native regression. The current Python validation run passed
+**314 tests**; all **45 licensed asset records** pass. Native fixtures, ordinary
+rendering, modern travel, independent generation and actual installed-pack
+compatibility remain distinct evidence lanes.
 
-Then complete the inactive `docs/release-candidates/0.6.0-alpha.1/` definitions
-and promote schema 3 in a separate activation PR. Require actual installed-pack
+An independent [normal travel diagnostic](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46901588307)
+is exercising the unchanged complete rendered journey on
+`e2b8c0e18cb720f7383c8beeb29f3435b1c49660` while camp verification finishes.
+Its sole extra file is a diagnostic workflow copied from the existing job. It
+is not a replacement for final-source release gates. Complete all later
+train/metro/flight/charter/private-aircraft steps and actual common reopen;
+an old bus/taxi/gallery success alone does not discharge this requirement.
+
+### Complete publication and activation
+
+After the combined source passes every required job, merge PR #52 and create
+`release/huntersgates-v0.6.0-alpha.1` at reviewed main. The existing publisher
+requires all native, rendered and independent-generation gates. Verify the
+published JAR's emitted pin, hash, size, source, tag and sole mod ID; never
+activate a CI JAR or pending template. Preserve the older PR #38 history and
+close it as superseded once the continuing source is accepted.
+
+Complete `docs/release-candidates/0.6.0-alpha.1/` from that actual release and
+promote schema 3 in a separate activation PR. Require actual installed-pack
 server compatibility and Windows alpha.5-to-new-pack upgrade/rollback/resync/
 missing-addon repair before merging. There are twelve managed artifacts: nine
 CurseForge, two reviewed external runtimes and the addon. Studio 0.5.2 is already
-published and verified; no extra Studio release is expected. Update the final
-acceptance, roadmap and user guides to actual results, including cold-generation
-latency and benchmark limits. A published pack pin does not establish that the
-user has synchronized a local installation.
+published and verified. Update acceptance, roadmap, README and player guidance
+to the actual final results, including cold-generation latency, single-track
+capacity and benchmark limits. A published active pin does not establish that
+the user has synchronized a local installation.
 
 ## Prior Phase 5 — release handoff and delivery guide
 

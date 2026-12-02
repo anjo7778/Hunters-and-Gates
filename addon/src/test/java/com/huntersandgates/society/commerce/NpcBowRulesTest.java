@@ -45,6 +45,68 @@ class NpcBowRulesTest {
             assertEquals((stick+string+fee)*4<=wallet,NpcBowRules.affordable(wallet,stick,string,fee));
         }
     }
+    @Test void crossbowRequiresExactFourGroupsAndNeverDuplicatesStock(){
+        var stocks=new EnumMap<NpcBowRules.Material,List<Stock>>(NpcBowRules.Material.class);
+        var recipe=NpcBowRules.Recipe.CROSSBOW;
+        for(var material:NpcBowRules.Material.values()){
+            var group=new ArrayList<Stock>();
+            for(int i=0;i<recipe.units(material);i++)group.add(new Stock(new UUID(material.ordinal(),i),1));
+            stocks.put(material,group);
+        }
+        var plan=NpcBowRules.select(recipe,stocks,512,512);
+        assertNotNull(plan);assertEquals(recipe,plan.recipe());
+        assertEquals(7,plan.all().size());assertEquals(7,plan.freed());
+        for(var material:NpcBowRules.Material.values())
+            assertEquals(recipe.units(material),plan.group(material).stream().mapToInt(Take::units).sum());
+        assertThrows(IllegalArgumentException.class,()->new NpcBowRules.Plan(recipe,plan.sticks(),plan.string(),plan.iron(),plan.iron()));
+        assertThrows(IllegalArgumentException.class,()->new NpcBowRules.Plan(recipe,plan.sticks(),plan.string(),plan.iron(),List.of()));
+        stocks.remove(NpcBowRules.Material.HOOK);
+        assertNull(NpcBowRules.select(recipe,stocks,512,512));
+        assertEquals(1,NpcBowRules.missing(recipe,NpcBowRules.Material.HOOK,0));
+        assertFalse(NpcBowRules.affordable(79,List.of(1L,2L,3L,4L),10));
+        assertTrue(NpcBowRules.affordable(80,List.of(1L,2L,3L,4L),10));
+        assertFalse(NpcBowRules.affordable(Long.MAX_VALUE,List.of(1L,2L,3L,4L,5L),10));
+    }
+
+    @Test void randomizedRangedRecipesAgreeWithIndependentCapacityAndFundingOracle(){
+        var rng=new Random(31641);
+        for(int n=0;n<20_000;n++){
+            var stocks=new EnumMap<NpcBowRules.Material,List<Stock>>(NpcBowRules.Material.class);
+            int[] sums=new int[4],min={65,65,65,65};int total=0;
+            for(var m:NpcBowRules.Material.values()){
+                var group=new ArrayList<Stock>();int count=rng.nextInt(8);total+=count;
+                for(int j=0;j<count;j++){
+                    int units=rng.nextInt(1,65);group.add(new Stock(new UUID(m.ordinal(),j),units));
+                    sums[m.ordinal()]+=units;min[m.ordinal()]=Math.min(min[m.ordinal()],units);
+                }
+                stocks.put(m,group);
+            }
+            int capacity=rng.nextInt(Math.max(2,total),513),lots=rng.nextInt(total,capacity+1);
+            for(var recipe:NpcBowRules.Recipe.values()){
+                boolean enough=true,free=false;
+                for(var m:NpcBowRules.Material.values()){
+                    enough&=sums[m.ordinal()]>=recipe.units(m);
+                    free|=recipe.units(m)>0&&min[m.ordinal()]<=recipe.units(m);
+                }
+                var plan=NpcBowRules.select(recipe,stocks,lots,capacity);
+                assertEquals(enough&&(lots<capacity||free),plan!=null);
+                if(plan!=null){
+                    assertEquals(recipe,plan.recipe());
+                    assertTrue(plan.all().size()<=7&&lots-plan.freed()+1<=capacity);
+                    for(var m:NpcBowRules.Material.values()){
+                        assertEquals(recipe.units(m),plan.group(m).stream().mapToInt(Take::units).sum());
+                        for(var take:plan.group(m))assertTrue(stocks.get(m).contains(new Stock(take.id(),take.count())));
+                        Collections.shuffle(stocks.get(m),rng);
+                    }
+                    assertEquals(plan,NpcBowRules.select(recipe,stocks,lots,capacity));
+                }
+            }
+            var prices=new ArrayList<Long>();long sum=0;
+            for(int i=0;i<4;i++){long p=rng.nextLong(CommerceRules.MAX_PRICE+1);prices.add(p);sum+=p;}
+            long fee=rng.nextLong(1,CommerceRules.MAX_PRICE+1),wallet=rng.nextLong(20_000_000_000_001L);
+            assertEquals((sum+fee)*4<=wallet,NpcBowRules.affordable(wallet,prices,fee));
+        }
+    }
     @Test void onlyKnownRangedRolesAndBasicLoadoutsQualify(){
         assertTrue(NpcBowRules.eligible("Ranger",""));
         assertTrue(NpcBowRules.eligible("ARCHER","minecraft:wooden_sword"));

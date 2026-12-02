@@ -10,8 +10,8 @@ class EndgameWeaponTests(unittest.TestCase):
         items={item["id"]:item for item in catalog["items"]}
         stages={stage["recipe"]:stage for stage in contract["recipes"]}
         routes={route["output"]:route for route in contract["routes"]}
-        for metal,name,grade,count,duration in (("voidsteel","voidsteel_saber","EX",3,1280),
-            ("primordium","primordium_greatblade","X",2,1920)):
+        for metal,name,grade,count,duration in (("voidsteel","voidsteel_saber","EX",5,2560),
+            ("primordium","primordium_greatblade","X",4,3840)):
             item=items["huntersgates:"+name]
             self.assertEqual(item["grade"],grade)
             self.assertEqual(item["repair"],"huntersgates:"+metal+"_ingot")
@@ -20,8 +20,10 @@ class EndgameWeaponTests(unittest.TestCase):
             self.assertEqual(Counter(route["raw_inputs"]),Counter([item["repair"]]*count+
                 ["slrforge:handle_s","sololeveling:mana_crystal_s"]))
             self.assertEqual(expand_route(route,stages),(duration,duration))
-            self.assertEqual(len(route["stages"]),3)
-            self.assertEqual(load_recipe(route["stages"][0])["pattern"],{"item":"slrforge:sword_blade_pattern"})
+            self.assertEqual(len(route["stages"]),4)
+            self.assertEqual(route["stages"][0],"huntersgates:forgeworks/mana_crystal_"+grade.lower())
+            self.assertEqual(item["manufacturing"]["ranked_crystal"],"huntersgates:mana_crystal_"+grade.lower())
+            self.assertEqual(load_recipe(route["stages"][1])["pattern"],{"item":"slrforge:sword_blade_pattern"})
         self.assertFalse((DATA/"recipe/divine_alloy.json").exists())
         self.assertTrue(catalog["unique_ownership_enabled"])
         self.assertEqual(catalog["unique_contract"]["items"],["huntersgates:eternal_aegis"])

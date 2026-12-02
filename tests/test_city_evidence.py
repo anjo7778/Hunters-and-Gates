@@ -339,7 +339,10 @@ class CityEvidenceTests(unittest.TestCase):
         self.assertEqual(city.verify(self.evidence, "abc123")["status"], "passed")
         with self.assertRaisesRegex(ValueError, "current source"):
             city.verify(self.evidence, "different")
-        with patch.dict("os.environ", {"GITHUB_SHA": "different"}):
+        # Replace the consulted mapping rather than clearing/restoring the
+        # process environment. On Windows, restoring an empty Git config value
+        # through putenv deletes it and breaks unrelated later subprocesses.
+        with patch.object(city.os, "environ", {**city.os.environ, "GITHUB_SHA": "different"}):
             with self.assertRaisesRegex(ValueError, "current source"):
                 city.verify(self.evidence)
 

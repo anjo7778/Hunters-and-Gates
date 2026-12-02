@@ -24,7 +24,13 @@ test; its actual symlink-rejection assertion remains unchanged on capable hosts.
 
 The focused local run executed ten cases with zero failures/errors and one
 explicit Windows symlink-privilege skip. The full initial320-case failed run is
-retained, including an intermittent Git subprocess error that did not reproduce
-in the unchanged focused pack-source check. Whole-suite combined-source and
-Linux hosted acceptance remain required. No Minecraft generation, transport,
+retained. The later Git failure was subsequently reproduced with exactly two
+tests: the source-mismatch test passed, then the unmodified source-set check
+failed because `patch.dict(os.environ)` deleted an empty native Git configuration
+value while restoring Windows' process environment. The source-mismatch test now
+temporarily replaces only the mapping consulted by the verifier. It preserves
+the original mismatch assertion without clearing/restoring unrelated process
+variables. The strict Git check still requires exit zero and now retains stderr
+on failure. Whole-suite combined-source and Linux hosted acceptance remain
+required. No Minecraft generation, transport,
 boarding, timetable, fare, vehicle, deadline or gameplay assertion changed.

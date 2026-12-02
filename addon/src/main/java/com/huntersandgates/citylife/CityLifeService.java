@@ -629,10 +629,23 @@ public final class CityLifeService {
         var current=aidTarget(player,state,target.incident(),cycle);
         if(!target.equals(current)||!player.isAlive()||player.isRemoved()||player.isCreative()||
                 player.isSpectator()||TrainingService.active(player)||!PlayerGuildFunds.spend(player,8))return false;
-        target.clinic().cash+=8;state.externalInflow+=8;
-        applyCivilianCare(state,target.person(),target.patient(),cycle,target.person().routine==Routine.SHELTERED);
-        SocietyServices.changed(player.server);
-        return true;
+        var person=target.person();var patient=target.patient();
+        int oldHealth=person.health;float oldBody=patient.getHealth();
+        long oldRecovery=person.recoveryUntil,oldSlot=person.lastRoutineSlot;Routine oldRoutine=person.routine;
+        boolean committed=false;
+        try {
+            applyCivilianCare(state,person,patient,cycle,oldRoutine==Routine.SHELTERED);
+            if(patient.getHealth()<=oldBody||patient.getHealth()!=person.health)return false;
+            target.clinic().cash+=8;state.externalInflow+=8;state.changed();
+            committed=true;SocietyServices.changed(player.server);
+            return true;
+        } finally {
+            if(!committed){
+                person.health=oldHealth;person.recoveryUntil=oldRecovery;person.lastRoutineSlot=oldSlot;person.routine=oldRoutine;
+                patient.setHealth(oldBody);state.changed();SocietyServices.changed(player.server);
+                if(!PlayerGuildFunds.add(player,8))throw new IllegalStateException("Native wallet could not refund failed treatment");
+            }
+        }
     }
 
     private static boolean nearService(ServerPlayer player,String id){

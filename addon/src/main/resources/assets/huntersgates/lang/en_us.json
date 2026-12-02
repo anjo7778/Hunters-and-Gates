@@ -135,5 +135,11 @@
   "item.huntersgates.phantom_cloak.charges": "Charges: %s/%s",
   "item.huntersgates.phantom_cloak.hint": "Equip in a Curios back slot; configure Activate Phantom Cloak.",
   "key.huntersgates.artifact.phantom": "Activate Phantom Cloak",
-  "item.huntersgates.aegis_core": "Dormant Aegis Core"
+  "item.huntersgates.aegis_core": "Dormant Aegis Core",
+  "item.huntersgates.mana_crystal_ss": "SS-grade Mana Crystal",
+  "item.huntersgates.mana_crystal_sss": "SSS-grade Mana Crystal",
+  "item.huntersgates.mana_crystal_ex": "EX-grade Mana Crystal",
+  "item.huntersgates.mana_crystal_x": "X-grade Mana Crystal",
+  "item.huntersgates.mana_crystal_omega": "Omega-grade Mana Crystal",
+  "item.huntersgates.mana_crystal_god": "God-grade Mana Crystal"
 }

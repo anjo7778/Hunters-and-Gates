@@ -101,6 +101,7 @@ public final class NativeSocietyCountryBridge {
                 && (profile.operationalState == null || profile.operationalState == HunterOperationalState.IDLE
                     || profile.operationalState == HunterOperationalState.SEEKING_CONTRACT);
         state.observe(profile.hunterId, profile.slrGuildId, active, available, profile.ambition, location);
+        com.huntersandgates.society.civic.CivicService.observeNewNativeHunter(server,state,profile,cycle);
         if (profile.slrGuildId != null) registerGuild(server, state, profile.slrGuildId);
     }
     public static int registerGuild(MinecraftServer server, CountryState state, UUID id) {

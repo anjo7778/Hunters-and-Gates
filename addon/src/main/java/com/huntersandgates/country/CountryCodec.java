@@ -48,6 +48,18 @@ public final class CountryCodec {
             var guilds = object(root, "guildCountries");
             if (guilds.size() > CountryState.MAX_CITIZENS) throw new IllegalArgumentException("Too many regional guilds");
             guilds.entrySet().forEach(entry -> { UUID.fromString(entry.getKey()); integer(entry.getValue(), true); });
+            // Old schema-one country saves have neither history field. Both must
+            // be present together for a new checkpoint; never coerce a bad list.
+            if (!root.has("diplomaticHistory") && !root.has("diplomaticHistoryOverflow")) {
+                root.add("diplomaticHistory", new JsonArray());
+                root.addProperty("diplomaticHistoryOverflow", 0);
+            }
+            longs(root, "diplomaticHistoryOverflow");
+            for (var raw : array(root, "diplomaticHistory", CountryState.MAX_DIPLOMATIC_HISTORY)) {
+                var transition = raw.getAsJsonObject();
+                longs(transition, "revision", "cycle"); ints(transition, "first", "second");
+                strings(transition, "relation");
+            }
             return CountryState.restore(GSON.fromJson(root, CountryState.Saved.class));
         } catch (RuntimeException invalid) {
             throw new IllegalArgumentException("Invalid country checkpoint: " + invalid.getMessage(), invalid);

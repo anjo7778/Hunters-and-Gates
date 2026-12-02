@@ -197,6 +197,35 @@ public final class NativeChronicleRuntime {
         }
     }
 
+    /** Actual succession in the committed guild organization transaction, never bootstrap adoption. */
+    public static void guildSuccession(MinecraftServer server, HunterSocietySavedData data,
+                                       UUID guild, UUID former, UUID successor, long cycle) {
+        var archive = carrier(data).hg$getChronicleSnapshot();
+        if (archive.status() != ChronicleStorage.Status.CONFIGURED) return;
+        var history = archive.chronicle();
+        if (cycle < history.startCycle()) return;
+        try {
+            CountryServer.requireThread(server);
+            var countries = CountryServer.data(server);
+            var services = (SocietyServicesCarrier) (Object) data;
+            if (!countries.healthy() || services.hg$getQuarantinedServices() != null ||
+                    services.hg$getServices() == null || cycle > data.getSimulationCycle()) return;
+            Integer home = countries.state().guildCountry(guild);
+            if (home == null || home < 0 || home >= countries.state().config().countryCount()) return;
+            var civic = services.hg$getServices().civic();
+            var old = civic.registration(former);
+            var next = civic.registration(successor);
+            boolean disclosed = old != null && next != null && !old.concealed() && !next.concealed() &&
+                    old.status() != CivicState.LicenseStatus.UNREGISTERED &&
+                    next.status() != CivicState.LicenseStatus.UNREGISTERED;
+            var region = CivicChronicleSource.countryRegion(countries.state().seed(), home);
+            GuildHistorySource.succession(guild, former, successor, region, cycle, true, disclosed)
+                    .ifPresent(event -> capture(data, history, event));
+        } catch (RuntimeException failure) {
+            LogUtils.getLogger().error("Could not capture committed guild succession; native change retained", failure);
+        }
+    }
+
     /** Shared capture contract, exercised with the native civic save in GameTests. */
     public static WorldChronicle.Offer capture(HunterSocietySavedData data, WorldChronicle history,
                                                WorldChronicle.Event event) {

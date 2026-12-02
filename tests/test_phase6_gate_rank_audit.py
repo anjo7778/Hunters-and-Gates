@@ -67,6 +67,12 @@ class NativeGateRankAuditTests(unittest.TestCase):
                    gate.replace(".", "/") + "$1.class", "unrelated/Fake.class"]
         self.assertEqual(rank_audit.lifecycle_classes(members, 1679201), (gate, binding))
         self.assertEqual(rank_audit.lifecycle_classes(members, 1003429), ())
+        slr = "net.solocraft.dungeon.DatapackDungeonGateHandler"
+        compat = "fr.saruki.slrdungeons.compat.solocraft.SoloCraftCompat"
+        index = "fr.saruki.slrdungeons.dungeon.definition.ContentIndex"
+        expanded = members + [cls.replace(".", "/") + ".class" for cls in (slr, compat, index)]
+        self.assertEqual(rank_audit.lifecycle_classes(expanded, 1003429), (slr,))
+        self.assertEqual(rank_audit.lifecycle_classes(expanded, 1679201), (gate, binding, compat, index))
         self.assertEqual(audit.detailed_classes(members, 1679201), [gate, binding])
         output = """public final class Fixture {
   public static void enter();

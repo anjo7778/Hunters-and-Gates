@@ -105,6 +105,18 @@ EXPANSION_LIFECYCLE_CLASSES = (
     "fr.saruki.slrdungeons.dungeon.InstanceHousekeeping",
     "fr.saruki.slrdungeons.dungeon.GateSiteReclaim",
     "fr.saruki.slrdungeons.config.DungeonBalance",
+    "fr.saruki.slrdungeons.compat.solocraft.SoloCraftCompat",
+    "fr.saruki.slrdungeons.dungeon.definition.ContentIndex",
+    "fr.saruki.slrdungeons.util.SlrWorlds",
+    "fr.saruki.slrdungeons.dungeon.access.RankAccess",
+    "fr.saruki.slrdungeons.dungeon.DungeonScalingHandler",
+    "fr.saruki.slrdungeons.compat.solocraft.GateAppearance",
+)
+SLR_LIFECYCLE_CLASSES = (
+    "net.solocraft.dungeon.DatapackDungeonGateHandler",
+    "net.solocraft.dungeon.ProceduralDungeonRank",
+    "net.solocraft.dungeon.runtime.DungeonSiteAllocator",
+    "net.solocraft.dungeon.runtime.DungeonRuntimeGenerator",
 )
 MAX_TRACE_REFERENCES = 1024
 MAX_TRACE_CHARS = 2_000_000
@@ -116,11 +128,10 @@ TRACE_COMMENT = re.compile(r"^\s*\d+:\s+[a-z][a-z0-9_]*\b.*?// (Method|Interface
 
 
 def lifecycle_classes(members, project):
-    """Select only present, reviewed expansion classes from the verified JAR."""
-    if project != 1679201:
-        return ()
+    """Select only present, reviewed native classes from the verified JAR."""
+    targets = {1003429: SLR_LIFECYCLE_CLASSES, 1679201: EXPANSION_LIFECYCLE_CLASSES}.get(project, ())
     present = set(members)
-    return tuple(name for name in EXPANSION_LIFECYCLE_CLASSES
+    return tuple(name for name in targets
                  if name.replace(".", "/") + ".class" in present)
 
 

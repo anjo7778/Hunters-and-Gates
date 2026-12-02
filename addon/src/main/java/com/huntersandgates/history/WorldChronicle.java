@@ -52,7 +52,8 @@ public final class WorldChronicle {
         MONSTER_INFESTATION_OBSERVED, MONSTER_EVACUATION_OBSERVED, MONSTER_DISASTER_OBSERVED,
         MONSTER_CONTAINMENT_OBSERVED, MONSTER_RECLAMATION_OBSERVED,
         MONSTER_RECOVERY_OBSERVED, MONSTER_RESOLUTION_OBSERVED,
-        STORY_DEFENSE_ACCEPTED, STORY_DEFENSE_COMPLETED, STORY_DEFENSE_ABANDONED
+        STORY_DEFENSE_ACCEPTED, STORY_DEFENSE_COMPLETED, STORY_DEFENSE_ABANDONED,
+        AWAKENING_WITNESSED_PRIVATE
     }
     public enum Result { ADDED, DUPLICATE, CONFLICT, MISSING_CAUSE, FULL }
     public enum Offer { QUEUED, ALREADY_QUEUED, ALREADY_RECORDED, CONFLICT, FULL }
@@ -69,6 +70,10 @@ public final class WorldChronicle {
             subjects = checkedLinks(subjects);
             causes = checkedLinks(causes);
             if (causes.contains(id)) throw new IllegalArgumentException("Self cause");
+            if (kind == Kind.AWAKENING_WITNESSED_PRIVATE &&
+                    (origin != Origin.COMMITTED || visibility != Visibility.PRIVATE ||
+                            subjects.size() != 1 || !causes.isEmpty()))
+                throw new IllegalArgumentException("Invalid private awakening evidence");
             if (kind == Kind.STORY_DEFENSE_ACCEPTED || kind == Kind.STORY_DEFENSE_COMPLETED ||
                     kind == Kind.STORY_DEFENSE_ABANDONED) {
                 int subjectCount = kind == Kind.STORY_DEFENSE_COMPLETED ? 2 : 1;

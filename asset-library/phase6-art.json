@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "270cd34eef1aa16a6ea2bcd5d4d11b53cfad7265d2b6234052336e94f5a7ec9f",
+      "sha256": "a76fac0f28700b91611f5ee3d13b883682742fcf02716cd0c8e33563c2586c27",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -1989,6 +1989,12 @@
       "sha256": "72a3e217e4140df6ec1722c2d73dff768e96f1eac3d03d5d2d9f21190edc5d60",
       "provenance": "First-party Hunters & Gates item-model definition referencing an existing Minecraft texture; no third-party image copied.",
       "purpose": "Phantom Cloak inventory model"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/aegis_core.json",
+      "sha256": "a751fdecdd85914b902eb46be1ac55e7ac11e4b2ff183d7a49a11e25a74b3f9b",
+      "provenance": "First-party Hunters & Gates item-model definition referencing an existing Minecraft texture; no third-party image copied.",
+      "purpose": "Dormant Aegis Core inventory model"
     }
   ]
 }

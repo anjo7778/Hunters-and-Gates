@@ -96,7 +96,13 @@ public final class CityStoryWork {
                     status==Status.ACCEPTED&&allowed&&CityLifeService.aidTarget(player,ctx.city(),incident,ctx.cycle())!=null,8));
             if(result.size()>=4)break;
         }
-        for(var job:ctx.city().repairs()){
+        // Only inspect a bounded set of nearby candidate jobs; no read loads remote chunks.
+        var nearby=ctx.city().repairs().stream().filter(j->!j.complete())
+                .sorted(Comparator.comparingDouble(j->{
+                    var pos=j.blocks().get(j.cursor()).position();
+                    return player.distanceToSqr(pos.x()+.5,pos.y()+.5,pos.z()+.5);
+                })).limit(32).toList();
+        for(var job:nearby){
             var target=CityReconstruction.sponsorTarget(player.serverLevel(),ctx.city(),job,ctx.cycle());
             if(target==null)continue;
             var status=StoryObjectives.status(ctx.history(),player.getUUID(),repairRoot(job),Type.RECONSTRUCTION);
@@ -164,7 +170,8 @@ public final class CityStoryWork {
             proof=UUID.nameUUIDFromBytes(("huntersgates:city-repair:v1:"+source+":"+target.cursor()).getBytes(StandardCharsets.UTF_8));
         }
         var receipt=StoryObjectives.cityWorkReceipt(ctx.history(),actor,root,type,proof,ctx.cycle());
-        if(receipt.isEmpty())return fail("The exact private completion cannot currently be retained.");
+        if(receipt.isEmpty()||!receipt.get().region().equals(region(ctx,country)))
+            return fail("The exact private completion cannot currently be retained.");
         // Native owner revalidates target, real funds and work before the personal record.
         boolean paid=type==Type.CIVILIAN_AID?CityLifeService.sponsorCivilianCare(player,ctx.city(),patient,ctx.cycle())
                 :CityReconstruction.sponsor(player,ctx.city(),target,ctx.cycle());

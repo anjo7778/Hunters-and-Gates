@@ -35,6 +35,8 @@
     "HunterSocietyHubPresentationMixin",
     "HunterCountryOperationMixin",
     "HunterCountryEmergencyMixin",
+    "MonsterGateIncidentAccessor",
+    "MonsterGateBreakMixin",
     "TournamentReservationMixin",
     "TournamentThreatMixin",
     "TournamentHunterTargetMixin",

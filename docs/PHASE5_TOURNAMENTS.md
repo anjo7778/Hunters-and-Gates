@@ -1,39 +1,45 @@
 # Phase 5 — tournaments and suppression
 
-## Development status
+## Published release and verification
 
-This guide describes `feature/phase5-tournaments`, with source version
-`0.5.0-alpha.5` reserved for this delivery. Final combined native,
-rendered-client and release acceptance is **pending**. The lead must add the
-verified source, complete results and artifact identity before changing this
-status. The managed pack currently selects the published **0.5.0-alpha.4** addon;
-the alpha.5 source reservation does not change that pin. The current source also
-includes the merged Phase 4.1–4.3 city, gate-access and road-planning work.
+**0.5.0-alpha.5 is published, verified and selected by the pack definition.**
+This guide describes the release from
+`e5af6e83639a168f9cc7299a0aeb35e7fe5e845d`, including merged Phase 4.1–4.3 and
+Monster Society. Source PR #46 merged the same verified tree as candidate
+`2281b764cdd2798c8d3dc84de77c1b27dc648867`. The release passed all six
+prerequisite jobs and publication, and its public JAR was independently
+downloaded and rehashed. [Activation PR #50](https://github.com/anjo7778/Hunters-and-Gates/pull/50)
+records the selected pin and requires its delivery checks before merge.
+
+Combined production, unit, GameTest and client-test compilation passed. Local
+verification passed **309 Java tests, 433 native GameTests, 281 GameTests
+without optional Hunter Society, 467 city-native GameTests and 249 Python
+tests**, with **76 required method checks and 38 licensed asset records**.
+The [exact-head hosted workflow](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46817863029)
+passed its core, ordinary rendered and all four city jobs. Seventeen tournament
+domain/codec tests are included in the Java total, covering every bracket size
+2–32 with a reload after each result.
+
+Complete **client8** and its strict verifier passed **2,462 checks, 309 original
+captures and a real save/rejoin**. Real server-to-client lease notifications
+changed native maximum mana and HUD maximum from 11,000 to 1,000 and back,
+effective intelligence from 100 to 5 and back, and fixture movement from 0.6
+to 0.12 and back. Spent mana stayed at 275 during that apply/clear measurement.
+Real entry and withdrawal preserved native/civic S rank and the 10,000-gold
+wallet in an E-ceiling event. The [verification record](PHASE5_VERIFICATION.md)
+contains exact local/hosted source provenance, durable original captures,
+measured observations, published artifact identity and activation check links.
 
 Release packaging requires every current tournament, tournament sponsorship and
 suppression GameTest exactly once in the full native report. Suppression tests
 must also pass exactly once with optional Hunter Society absent. Existing
-per-method Society and wire acceptance remains required. The version reservation
-does not publish a release or activate a new managed-pack download.
-
-Publication also requires the merged city-regression workflow on the same source
-commit: native tests with the optional Lost Cities runtime, rendered city
-generation with save/rejoin, independent generation-order comparisons for seeds
-3 and 23, and the city-disabled diagnostic control. These run alongside the
-ordinary rendered-client gate. Their separate Actions artifacts retain measured
-world evidence, original screenshots and diagnostics; the downloadable release
-still contains the addon and its checksum file. Final integrated acceptance of
-these gates remains pending.
-
-Combined production, unit, GameTest and client-test compilation passed. The
-`a37709afaf01e40a645658e81611212106884ece` tree passed 278 Java tests,
-413 native GameTests, 266 GameTests without optional Hunter Society, and
-247 Python checks locally; the hosted build independently passed the same
-Java/native/absence totals. The evidence collector accepted all 76 required
-method checks, and all 38 licensed asset records passed validation. Seventeen
-tournament domain/codec tests are included in the Java total, covering every
-bracket size 2–32 with a reload after each result. Final rendered-client,
-integrated-city and release acceptance remains pending.
+per-method Society and wire acceptance remains required. The exact release
+source must also pass the ordinary rendered-client gate and all four merged
+city jobs: native tests with the optional Lost Cities runtime and rendered city
+generation/save/rejoin, independent generation-order comparisons for seeds 3
+and 23, and the city-disabled diagnostic control. Separate Actions artifacts
+retain the measured world evidence, original images and diagnostics; the
+downloadable release contains the addon and its checksum file.
 
 Phase 3's voluntary seven-day **raid challenges remain separate**. Their existing
 `CivicCompetitionState` and `CivicCompetitionService` compare real future native
@@ -326,28 +332,31 @@ unreadable existing file cannot become an empty replacement.
 
 ## Acceptance matrix
 
-| Area | Evidence | Status at this checkpoint |
-| --- | --- | --- |
-| Brackets, eligibility, seasons, guild standings, replay, escrow, strict codec | `TournamentStateTest`: 17 tests; every size 2–32 reloads after each result | Passed within the 278-test combined Java run. |
-| Native health/mana/stat/equipment limits | `TournamentSuppressionGameTests` | Local and hosted native verification passed at the source checkpoint above; final release-source verification pending. |
-| Extreme attributes/regen and summon inheritance | `enormousBaseValuesAndResourceRegenerationStayWithinCaps`; `temporarySummonsInheritTheSameHealthAndPopulationLimits` | Local and hosted native verification passed; final release-source verification pending. |
-| Native weapons and forbidden operations | `pinnedEpicFightAndWomWeaponsKeepNativeEquipment`; `authorityAndUnsafeDirectOperationsAreDenied` | Local and hosted native verification passed; final release-source verification pending. |
-| Native Fighter equipment passives | `nativeFighterEquipmentPassivesPermitEntryWithoutAdmittingPrecastBuffs` | Local and hosted native verification passed; final release-source verification pending. Invokes the real passive producer on its natural cadence, checks class/gear/effect shape, bounded admission and cleanup, and rejects stronger, longer, differently flagged or unsupported effects/equipment. |
-| Native callback costs and direct combat-effect cleanup | `unreviewedNativeCallbacksAreBlockedBeforeCostsAndResumeAfterTheBout`; `endingSuppressionClearsNativeCombatEffectsAndPreservesPrematchUtilities` | Local and hosted native verification passed; final release-source verification pending. Checks real native dispatch and direct slowness/resistance without a contributed lease, all three benign effects, and untouched ordinary-world effects. |
-| Incoming instant-heal splash and preexisting cloud exclusion | `outsiderPotionsAndExistingCloudsCannotHealActiveTournamentVenues` | Local and hosted native verification passed; final release-source verification pending. Real native projectile/cloud ticks have positive healing controls; an active venue blocks outsider splash and preexisting cloud healing, while outside clouds and direct native healing remain available. |
-| Real sponsor debit, escrow, cooldown and gate-based payout | `NativeSocietyTournamentSponsorshipGameTests` | Local and hosted native verification passed; final release-source verification pending. Seeded recorded results are fixture setup, not physical fight proof. |
-| Assessed rank preservation and invalid-rank rejection | `godAssessmentAndOpenEntryPreserveRankWhileUnassessedRequestsLeaveRecordsUntouched` | Local and hosted native passed: real-capability GOD assessment, civic save/load, open-E admission, and nonmutation for blank/unassessed/unknown ranks. |
-| Client limiter and native API/HUD restoration | `tournamentLimitLeaseUsesBoundedClientOnlyCodec`; `malformedTournamentLimitsFailBeforeClientMutation`; actual rendered `limited_client` / `restored_client` observations | Native and wire checks passed. Client6 completed real cap/clear and unchanged spent-mana assertions; complete rendered acceptance remains pending. |
-| Authenticated construction, creation, entry, withdrawal | `NativeTournamentClientProbe` via `RenderedClientSmoke` and strict `verify_tournaments` | Final rendered execution pending. The fixture keeps the real native Hunter Tablet in hand and places its disposable pad inside the participant's existing licensed country; citizenship is preserved. |
-| Physical venue and tablet layouts | `tournament_arena` original capture; real tablet app navigation; narrow/wide tournament captures; civic/tab/grid and wire tests | Final rendered execution and original-image inspection pending. The camera stands on a supported platform outside the actual packet-built venue, after client geometry synchronization. |
-| Native pair targeting, nonlethal knockout, bystander and clinic protection | `nativePairKnockoutKeepsLoserAliveAndProtectsBystanders` | Local and hosted native verification passed; final release-source verification pending. Checks normal native target retention, real damage resolution, living profiles, no death/XP/gold rewards, immediate end of hostility and continued medical reservation after bracket completion. |
-| Ordinary native AI produces actual sanctioned damage | `normalNativeAiDealsRealDamageToItsDrawnOpponent` | Local and hosted native verification passed; final release-source verification pending. Enables the real native AI and observes its positive damage event against the drawn opponent; no test hit or injected winner substitutes for that observation. |
-| Player safety and physical conclusions | `playerKnockoutDoesNotBecomeAnAssaultOrDeathReward`; `surrenderUsesTheActiveBoutAndDoesNotRefillResources`; `releasingLimiterDisqualifiesWithoutUncontestedAwards`; `leavingThePhysicalRingRecordsTheObservedResult`; `equipmentChangedAfterEntryIsCheckedAgainDuringTheBout` | Local and hosted native verification passed; final release-source verification pending. Covers native assault/reputation counters, finite resources, result replay, uncontested awards and live equipment changes. |
-| Restart, stale limiter, finite refund and quarantine | `restartCancelsAnUnfinishedSavedBoutAndRestoresEntrants`; `prizeEscrowDebitsNativeGoldAndRefundsAtMostOnce`; strict domain/codec and suppression lifecycle tests | Domain and native restart/refund paths passed; final rendered save/rejoin and release-source results pending. |
-| Optional Hunter Society absence | Every current `TournamentSuppressionGameTests` method plus the established absent-Society wire suite | Local and hosted absence runs passed; final release-source verification pending. Collector requires each source-discovered suppression method exactly once in both native environments. |
-| Integrated Phase 4 city regressions | `city-smoke / rendered-cities`; `independent-city-orders (3)` and `(23)`; `city-disabled-order-control` | Final integrated-source run pending. Requires the optional native runtime, exact-source world reports and original images; the diagnostic control cannot replace either strict generation-order audit. |
-| Distribution | Exact production JAR, checksum, compatibility and Test Studio pin | Not activated by this development document. |
+All checks below passed for the verified integrated candidate described above.
+The [verification record](PHASE5_VERIFICATION.md) links its exact-head hosted
+run and distinguishes source acceptance from publication and activation.
 
-Pending rows must be replaced with exact source and evidence only after their
-checks pass. A state-only fixture, compile or server startup cannot certify
-physical combat, camera feel, original-image quality or deployment.
+| Area | Evidence | Verified behavior |
+| --- | --- | --- |
+| Brackets, eligibility, seasons, guild standings, replay, escrow, strict codec | `TournamentStateTest`: 17 tests; every size 2–32 reloads after each result | Passed within the 309-test Java run. |
+| Native health/mana/stat/equipment limits | `TournamentSuppressionGameTests` | Limits apply through native APIs and actual equipment admission. |
+| Extreme attributes/regen and summon inheritance | `enormousBaseValuesAndResourceRegenerationStayWithinCaps`; `temporarySummonsInheritTheSameHealthAndPopulationLimits` | Extreme bases, regeneration and temporary summons remain bounded. |
+| Native weapons and forbidden operations | `pinnedEpicFightAndWomWeaponsKeepNativeEquipment`; `authorityAndUnsafeDirectOperationsAreDenied` | Reviewed movesets remain available while unsafe operations are refused. |
+| Native Fighter equipment passives | `nativeFighterEquipmentPassivesPermitEntryWithoutAdmittingPrecastBuffs` | The actual native producer runs on its natural cadence. Class, gear, effect shape, bounded admission and cleanup are checked; stronger, longer, differently flagged or unsupported effects remain ineligible. |
+| Native callback costs and direct combat-effect cleanup | `unreviewedNativeCallbacksAreBlockedBeforeCostsAndResumeAfterTheBout`; `endingSuppressionClearsNativeCombatEffectsAndPreservesPrematchUtilities` | Real dispatch is blocked before costs. Direct slowness/resistance cleanup, all three benign effects and ordinary-world behavior are checked. |
+| Incoming instant-heal splash and preexisting cloud exclusion | `outsiderPotionsAndExistingCloudsCannotHealActiveTournamentVenues` | Real projectile/cloud ticks with positive healing controls prove venue exclusion; outside clouds and direct native healing remain available. |
+| Real sponsor debit, escrow, cooldown and gate-based payout | `NativeSocietyTournamentSponsorshipGameTests` | Real wallet and payout paths pass. Seeded recorded results are fixture setup, not physical fight proof. |
+| Assessed rank preservation and invalid-rank rejection | `godAssessmentAndOpenEntryPreserveRankWhileUnassessedRequestsLeaveRecordsUntouched` | Real-capability GOD assessment, civic save/load, open-E admission and nonmutation for blank/unassessed/unknown ranks. |
+| Client limiter and native API/HUD restoration | `tournamentLimitLeaseUsesBoundedClientOnlyCodec`; `malformedTournamentLimitsFailBeforeClientMutation`; rendered `limited_client` / `restored_client` observations | Wire checks and complete client8 prove actual cap/clear, restored native API/HUD maxima and unchanged spent mana during the measurement. |
+| Authenticated construction, creation, entry, withdrawal | `NativeTournamentClientProbe` via `RenderedClientSmoke` and strict `verify_tournaments` | The actual Hunter Tablet and real packets operate inside the existing licensed country; citizenship, S rank and native wallet are preserved. |
+| Physical venue and tablet layouts | Retained arena, tablet, compact and wide originals; civic/tab/grid and wire tests | Client8 passes the full rendered flow. The supported camera sees the packet-built venue after geometry synchronization; originals and hashes are retained. |
+| Native pair targeting, nonlethal knockout, bystander and clinic protection | `nativePairKnockoutKeepsLoserAliveAndProtectsBystanders` | Normal target retention, real damage resolution, living profiles, no death/XP/gold rewards, immediate end of hostility and continued medical reservation. |
+| Ordinary native AI produces actual sanctioned damage | `normalNativeAiDealsRealDamageToItsDrawnOpponent` | Enabled native AI produces positive observed damage against its drawn opponent without a test hit or injected winner substituting for that observation. |
+| Player safety and physical conclusions | `playerKnockoutDoesNotBecomeAnAssaultOrDeathReward`; `surrenderUsesTheActiveBoutAndDoesNotRefillResources`; `releasingLimiterDisqualifiesWithoutUncontestedAwards`; `leavingThePhysicalRingRecordsTheObservedResult`; `equipmentChangedAfterEntryIsCheckedAgainDuringTheBout` | Native assault/reputation counters, finite resources, result replay, uncontested awards and live equipment changes. |
+| Restart, stale limiter, finite refund and quarantine | `restartCancelsAnUnfinishedSavedBoutAndRestoresEntrants`; `prizeEscrowDebitsNativeGoldAndRefundsAtMostOnce`; domain/codec and suppression lifecycle tests | Native restart/refund paths pass; complete client8 also performs real save/rejoin. |
+| Optional Hunter Society absence | Every current `TournamentSuppressionGameTests` method plus the established absent-Society wire suite | All 281 absence tests pass. The collector requires each suppression method exactly once in both native environments. |
+| Integrated Phase 4 city regressions | `city-smoke / rendered-cities`; `independent-city-orders (3)` and `(23)`; `city-disabled-order-control` | All four jobs pass in the exact-head hosted workflow. The disabled-city control does not replace either strict generation-order audit. |
+
+The verification record identifies the published alpha.5 artifact and
+PR #50's required activation checks. A state-only fixture, compile or server
+startup cannot certify physical combat, camera feel or deployment.

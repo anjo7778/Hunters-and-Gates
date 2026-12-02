@@ -19,6 +19,12 @@ public final class RailInfrastructureGeneration {
         if(!chunk.getPos().equals(region.getCenter())||chunk.getPersistedStatus().isOrAfter(ChunkStatus.FEATURES))return;
         var plan=RailInfrastructureServer.planFor(region.getLevel()).orElse(null);
         if(plan==null||!plan.reservesChunk(chunk.getPos().x,chunk.getPos().z))return;
+        build(chunk,plan);
+    }
+    /** The same bounded transaction used by native world generation and collision acceptance. */
+    public static void build(ChunkAccess chunk,RailInfrastructurePlan plan){
+        if(chunk.getPersistedStatus().isOrAfter(ChunkStatus.FEATURES))throw new IllegalStateException("Existing player chunks cannot receive new railway construction");
+        if(!plan.reservesChunk(chunk.getPos().x,chunk.getPos().z))return;
         if(chunk.hasData(RailInfrastructureServer.CHUNK_PROOF))throw new IllegalStateException("A partial rail chunk cannot be rebuilt from changed terrain");
         List<Write> writes=new ArrayList<>();BlockPos.MutableBlockPos pos=new BlockPos.MutableBlockPos();
         for(int z=chunk.getPos().getMinBlockZ();z<=chunk.getPos().getMaxBlockZ();z++)for(int x=chunk.getPos().getMinBlockX();x<=chunk.getPos().getMaxBlockX();x++){

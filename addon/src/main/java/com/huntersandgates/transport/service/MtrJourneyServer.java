@@ -42,7 +42,7 @@ public final class MtrJourneyServer {
                 var destination=plan.stop(route.destination()).orElse(null);Platform platform=destination==null?null:platform(simulator,destination);
                 if(platform!=null&&vehicle.vehicleExtraData.getThisPlatformId()==platform.getId()&&vehicle.vehicleExtraData.getDoorMultiplier()>0
                         &&player.distanceToSqr(Vec3.atCenterOf(destination.boarding()))<64*64
-                        &&InfrastructureServer.isReady(level,destination.id()))state.arrivePhysical(trip.id(),record.id(),cycle);
+                        &&InfrastructureServer.isReady(level,destination.id())&&MtrTicketGuard.exit(player,vehicle,destination))state.arrivePhysical(trip.id(),record.id(),cycle);
             }else{
                 var origin=plan.stop(route.origin()).orElse(null);Platform platform=origin==null?null:platform(simulator,origin);
                 if(platform==null||!InfrastructureServer.isReady(level,origin.id())||cycle<trip.departureCycle())continue;
@@ -62,7 +62,7 @@ public final class MtrJourneyServer {
         }
         // Native fleet records are views of MTR's authoritative IDs, not a second fleet to respawn.
         for(var v:state.vehicles())if(TransportState.shared(v)&&!vehicles.containsKey(nativeVehicleId(v.nativeData()))
-                &&state.trips().stream().noneMatch(t->t.materialized()&&v.id().equals(t.vehicle())))state.vehicles.remove(v.id());
+                &&state.trips().stream().noneMatch(t->t.materialized()&&v.id().equals(t.vehicle()))){state.vehicles.remove(v.id());state.changed();}
         if(before!=state.changes())SocietyServices.changed(level.getServer());
     }
     public static Map<Long,Vehicle> fleet(Simulator simulator,RailInfrastructurePlan plan){

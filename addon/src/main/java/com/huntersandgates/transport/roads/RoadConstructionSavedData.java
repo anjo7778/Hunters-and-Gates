@@ -8,6 +8,7 @@ import com.huntersandgates.worldgen.CityTerrainSurvey;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
 import net.minecraft.core.HolderLookup;
@@ -23,17 +24,23 @@ public final class RoadConstructionSavedData extends SavedData {
     public static final int SCHEMA = 1;
     public static final int MAX_COMPLETED_CHUNKS = 1_048_576;
     private final RoadConstructionPlan.Snapshot snapshot;
+    private final RoadFurniturePlan.Snapshot furniture;
     private final CompoundTag original;
     private final TreeSet<Long> completed;
-    private RoadConstructionSavedData(RoadConstructionPlan.Snapshot snapshot, CompoundTag original, TreeSet<Long> completed) {
-        this.snapshot = snapshot; this.original = original == null ? null : original.copy(); this.completed = completed;
+    private RoadConstructionSavedData(RoadConstructionPlan.Snapshot snapshot, RoadFurniturePlan.Snapshot furniture, CompoundTag original, TreeSet<Long> completed) {
+        this.snapshot = snapshot; this.furniture = furniture; this.original = original == null ? null : original.copy(); this.completed = completed;
     }
     public static RoadConstructionSavedData create(RoadConstructionPlan plan) {
-        var data = new RoadConstructionSavedData(plan.snapshot(), null, new TreeSet<>()); data.setDirty(); return data;
+        return create(plan, null);
     }
-    public static RoadConstructionSavedData unreadableFile() { return new RoadConstructionSavedData(null, null, new TreeSet<>()); }
+    public static RoadConstructionSavedData create(RoadConstructionPlan plan, RoadFurniturePlan furniture) {
+        if (furniture != null && !furniture.snapshot().road().equals(plan.fingerprint())) throw new IllegalArgumentException("Furniture belongs to another road plan");
+        var data = new RoadConstructionSavedData(plan.snapshot(), furniture == null ? null : furniture.snapshot(), null, new TreeSet<>()); data.setDirty(); return data;
+    }
+    public static RoadConstructionSavedData unreadableFile() { return new RoadConstructionSavedData(null, null, null, new TreeSet<>()); }
     public boolean healthy() { return snapshot != null; }
     public RoadConstructionPlan.Snapshot snapshot() { if (!healthy()) throw new IllegalStateException("Construction checkpoint is quarantined"); return snapshot; }
+    public Optional<RoadFurniturePlan.Snapshot> furniture() { return Optional.ofNullable(furniture); }
     public boolean completed(int x, int z) { return healthy() && completed.contains(ChunkPos.asLong(x, z)); }
     public int completedChunks() { return completed.size(); }
     public void markComplete(int x, int z, RoadConstructionPlan plan) {
@@ -54,7 +61,7 @@ public final class RoadConstructionSavedData extends SavedData {
     public static RoadConstructionSavedData load(CompoundTag tag, HolderLookup.Provider registries) {
         CompoundTag original = tag.copy();
         try {
-            keys(tag, "schema", "policy", "dimension", "graph", "geometry", "terrain", "survey_policy", "survey_cell_size", "access", "streets", "samples", "city_grades", "vertices", "spans", "fingerprint", "completed");
+            keys(tag, "schema", "policy", "dimension", "graph", "geometry", "terrain", "survey_policy", "survey_cell_size", "access", "streets", "samples", "city_grades", "vertices", "spans", "fingerprint", "completed", "furniture");
             if (integer(tag, "schema") != SCHEMA || integer(tag, "policy") != RoadConstructionPlan.POLICY
                     || !string(tag, "dimension", 64).equals("minecraft:overworld")) throw new IllegalArgumentException("Unknown road construction schema");
             List<RoadConstructionPlan.AccessSpur> access = new ArrayList<>();
@@ -85,6 +92,9 @@ public final class RoadConstructionSavedData extends SavedData {
                     string(tag, "terrain", 64), new RoadConstructionPlan.SurveyPolicy(string(tag, "survey_policy", 64), integer(tag, "survey_cell_size")),
                     access, streets, samples, grades, vertices, spans, string(tag, "fingerprint", 64));
             RoadConstructionPlan.validate(snapshot);
+            if (!tag.contains("furniture", Tag.TAG_COMPOUND)) throw new IllegalArgumentException("Missing frozen road furniture");
+            var furniture = tag.getCompound("furniture").isEmpty() ? null : RoadFurnitureCodec.read(tag.getCompound("furniture"));
+            if (furniture != null && !furniture.road().equals(snapshot.fingerprint())) throw new IllegalArgumentException("Road furniture changed its physical plan");
             if (!tag.contains("completed", Tag.TAG_LONG_ARRAY)) throw new IllegalArgumentException("Missing road completion array");
             long[] complete = tag.getLongArray("completed");
             if (complete.length > MAX_COMPLETED_CHUNKS) throw new IllegalArgumentException("Oversized road completion ledger");
@@ -95,9 +105,9 @@ public final class RoadConstructionSavedData extends SavedData {
                     throw new IllegalArgumentException("Noncanonical road completion coordinate");
                 completed.add(key); previous = key;
             }
-            return new RoadConstructionSavedData(snapshot, original, completed);
+            return new RoadConstructionSavedData(snapshot, furniture, original, completed);
         } catch (IllegalArgumentException | IndexOutOfBoundsException invalid) {
-            return new RoadConstructionSavedData(null, original, new TreeSet<>());
+            return new RoadConstructionSavedData(null, null, original, new TreeSet<>());
         }
     }
 
@@ -109,6 +119,7 @@ public final class RoadConstructionSavedData extends SavedData {
         tag.putInt("schema", SCHEMA); tag.putInt("policy", snapshot.policy()); tag.putString("dimension", "minecraft:overworld");
         tag.putString("graph", snapshot.graph()); tag.putString("geometry", snapshot.geometry()); tag.putString("terrain", snapshot.terrain());
         tag.putString("survey_policy", snapshot.surveyPolicy().interpolation()); tag.putInt("survey_cell_size", snapshot.surveyPolicy().cellSize());
+        tag.put("furniture", furniture == null ? new CompoundTag() : RoadFurnitureCodec.write(furniture));
         tag.putString("fingerprint", snapshot.fingerprint()); ListTag access = new ListTag();
         for (var spur : snapshot.access()) {
             var item = new CompoundTag(); item.putString("id", spur.id()); item.putInt("country", spur.city().countryId()); item.putInt("city", spur.city().cityId());

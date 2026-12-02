@@ -15,6 +15,16 @@ import net.minecraft.server.level.ServerPlayer;
 
 /** One authenticated boundary for the physical terminals; commands and menus call the same services. */
 public final class CityTerminalPortal {
+    private static final Map<ServerPlayer,TravelChoice> TRAVEL_CHOICES=new WeakHashMap<>();
+    private enum TravelChoice {
+        ALL("All services",EnumSet.of(Mode.TAXI,Mode.BUS,Mode.METRO,Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,Mode.INTERNATIONAL_RAIL,Mode.FERRY,Mode.FLIGHT)),
+        BUS("Bus",EnumSet.of(Mode.BUS)),TAXI("Taxi",EnumSet.of(Mode.TAXI)),
+        RAIL("Rail",EnumSet.of(Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,Mode.INTERNATIONAL_RAIL)),
+        METRO("Metro",EnumSet.of(Mode.METRO)),FERRY("Ferry",EnumSet.of(Mode.FERRY)),FLIGHT("Flight",EnumSet.of(Mode.FLIGHT));
+        final String label;final Set<Mode> modes;
+        TravelChoice(String label,Set<Mode> modes){this.label=label;this.modes=Set.copyOf(modes);}
+        boolean destination(FacilityKind kind){return switch(this){case ALL,TAXI->kind.transit()&&kind!=FacilityKind.RAIL_DEPOT;case BUS->kind==FacilityKind.BUS_STOP||kind==FacilityKind.BUS_TERMINAL;case RAIL->kind==FacilityKind.RAIL_STATION;case METRO->kind==FacilityKind.METRO_STATION;case FERRY->kind==FacilityKind.PORT;case FLIGHT->kind==FacilityKind.AIRPORT;};}
+    }
     private CityTerminalPortal(){}
     public static Snapshot handle(ServerPlayer player,Request request){
         var plan=InfrastructureServer.planFor(player.serverLevel()).orElseThrow();var facility=plan.facility(request.facility()).orElseThrow();
@@ -46,7 +56,8 @@ public final class CityTerminalPortal {
             case "replay" -> TrainingService.replay(player,f.id(),r.target(),Grade.valueOf(r.value())).message();
             case "stop_training" -> TrainingService.stop(player,false,"Participant ended the session at the terminal").message();
             case "install" -> CityLifeService.install(player,f.id(),Equipment.valueOf(r.target()),Grade.valueOf(r.value())).message();
-            case "ticket" -> TransportService.requestTrip(player.server,player.getUUID(),ActorKind.PLAYER,f.id(),r.target(),Purpose.PERSONAL,PlayerGuildFunds.balance(player)).message();
+            case "travel_mode" -> {TravelChoice choice=TravelChoice.valueOf(r.value());TRAVEL_CHOICES.put(player,choice);yield "Showing "+choice.label.toLowerCase(Locale.ROOT)+" departures.";}
+            case "ticket" -> ticket(player,f,r);
             case "board" -> TransportService.board(player,UUID.fromString(r.target())).message();
             case "cancel_ticket" -> TransportService.cancelTrip(player.server,player.getUUID(),UUID.fromString(r.target())).message();
             case "vehicle_buy" -> TransportService.purchaseVehicle(player,f.id(),r.value(),r.target()).message();
@@ -68,6 +79,13 @@ public final class CityTerminalPortal {
             case "international_travel" -> TransportService.configure(player,TransportService.state(player.server).options().trafficDensity(),Boolean.parseBoolean(r.value())).message();
             default -> "Unknown terminal action.";
         };
+    }
+    private static String ticket(ServerPlayer player,InfrastructurePlan.Facility facility,Request request){
+        String[] quote=request.value().split(":",-1);
+        if(quote.length!=2)return "Refresh the departure list before buying this ticket.";
+        TravelChoice choice=TravelChoice.valueOf(quote[0]);long fare=Long.parseLong(quote[1]);
+        if(fare<0||fare>TransportState.MAX_MONEY)return "The quoted fare is no longer valid.";
+        return TransportService.requestPassengerTrip(player,facility.id(),request.target(),choice.modes,Math.min(fare,PlayerGuildFunds.balance(player))).message();
     }
     private static String vehicleGuest(ServerPlayer player,Request request){
         var state=TransportService.state(player.server);var vehicle=state==null?null:state.vehicle(UUID.fromString(request.target()));
@@ -119,14 +137,18 @@ public final class CityTerminalPortal {
         if(state!=null)for(var trip:state.trips())if(trip.actor().equals(new Actor(ActorKind.PLAYER,player.getUUID()))&&!trip.terminal()){
             rows.add(new Row("Your ticket · "+label(trip.status().name()),List.of("Destination "+plan.facility(trip.destination()).map(v->v.kind().label()+" · city "+v.cityId()).orElse(trip.destination()),"Paid "+trip.paid()+" gold · unused fare "+trip.refundable()),List.of(new Action("Board service","board",trip.id().toString(),""),new Action("Cancel ticket","cancel_ticket",trip.id().toString(),""))));
         }
-        Set<Mode> modes=EnumSet.complementOf(EnumSet.of(Mode.WALK,Mode.CAR,Mode.FREIGHT_ROAD,Mode.FREIGHT_RAIL,Mode.FREIGHT_WATER,Mode.FREIGHT_AIR));
+        TravelChoice selected=TRAVEL_CHOICES.getOrDefault(player,TravelChoice.ALL);
+        for(int first=0;first<TravelChoice.values().length;first+=3){
+            List<Action> choices=new ArrayList<>();for(int i=first;i<Math.min(first+3,TravelChoice.values().length);i++){var choice=TravelChoice.values()[i];choices.add(new Action((choice==selected?"Selected: ":"")+choice.label,"travel_mode","",choice.name()));}
+            rows.add(new Row(first==0?"Choose your transport":"More transport choices",List.of(first==0?"Showing "+selected.label.toLowerCase(Locale.ROOT)+" · fares use your gold account.":"Services open when their routes and departure stops are ready."),choices));
+        }
         // One row per relevant destination; the network sends only a five-row page.
-        for(var destination:plan.facilities())if(!destination.id().equals(f.id())&&destination.kind().transit()&&destination.kind()!=FacilityKind.RAIL_DEPOT){
+        for(var destination:plan.facilities())if(!destination.id().equals(f.id())&&selected.destination(destination.kind())){
             if(rows.size()<offset||rows.size()>=offset+CityTerminalNetwork.PAGE_SIZE){rows.add(row(destination.kind().label(),List.of()));continue;}
-            var quote=TransportService.quote(player.server,f.id(),destination.id(),PlayerGuildFunds.balance(player),modes);
+            var quote=TransportService.quote(player.server,f.id(),destination.id(),PlayerGuildFunds.balance(player),selected.modes);
             rows.add(new Row(destination.kind().label()+" · country "+destination.countryId()+", city "+destination.cityId(),
-                    quote.available()?List.of(quote.fare()+" gold · "+quote.message(),"Departure "+quote.departure()+" · arrival "+quote.arrival()):List.of(quote.message()),
-                    quote.available()?List.of(new Action("Buy ticket","ticket",destination.id(),""),new Action("Road directions","navigate",destination.id(),"")):List.of(new Action("Road directions","navigate",destination.id(),""))));
+                    quote.available()?List.of(quote.fare()+" gold · "+quote.message(),quote.legs().stream().map(leg->label(leg.mode().name())).distinct().collect(java.util.stream.Collectors.joining(" → ")),"Departure "+quote.departure()+" · arrival "+quote.arrival()):List.of(quote.message()),
+                    quote.available()?List.of(new Action("Buy · "+quote.fare()+" gold","ticket",destination.id(),selected.name()+":"+quote.fare()),new Action("Road directions","navigate",destination.id(),"")):List.of(new Action("Road directions","navigate",destination.id(),""))));
         }
         return rows.isEmpty()?List.of(row("Departures",List.of("No passenger destinations are registered yet."))):rows;
     }

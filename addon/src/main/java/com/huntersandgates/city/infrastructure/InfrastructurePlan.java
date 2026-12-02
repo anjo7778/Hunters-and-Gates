@@ -259,7 +259,12 @@ public final class InfrastructurePlan {
             }
         }else if(kind==FacilityKind.HOSPITAL||kind==FacilityKind.CLINIC)result.add(new Room("recovery",f.minX+3,y+1,f.minZ+12,f.maxX-3,y+4,f.maxZ-3));
         else if(kind==FacilityKind.RAIL_STATION||kind==FacilityKind.METRO_STATION)result.add(new Room("platform",f.minX+2,y+13,f.minZ+depthHalf(f),f.maxX-2,y+18,f.maxZ-2));
-        else if(kind==FacilityKind.AIRPORT)result.add(new Room("runway",f.minX+16,y+1,f.minZ+48,f.maxX-16,y+24,f.maxZ-16));
+        else if(kind==FacilityKind.AIRPORT){
+            result.add(new Room("terminal",f.minX+9,y+1,f.minZ+6,f.minX+71,y+4,f.minZ+31));
+            result.add(new Room("departures",f.minX+15,y+6,f.minZ+6,f.minX+71,y+9,f.minZ+31));
+            result.add(new Room("control_tower",f.maxX-22,y+13,f.minZ+9,f.maxX-16,y+16,f.minZ+15));
+            result.add(new Room("runway",f.minX+16,y+1,f.minZ+48,f.maxX-16,y+24,f.maxZ-16));
+        }
         return List.copyOf(result);
     }
     private static int depthHalf(Footprint f){return f.depth()/2;}

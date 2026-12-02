@@ -37,6 +37,7 @@ public final class RoadTrafficServer {
     private static final String PROGRESS = "huntersgates_progress";
     private static final String STUCK = "huntersgates_stuck";
     private static final String GENERATION = "huntersgates_generation";
+    private static final String BOARD_UNTIL = "huntersgates_board_until";
     private static final Set<UUID> REMOVING = new java.util.HashSet<>();
     private RoadTrafficServer() {}
 
@@ -57,7 +58,12 @@ public final class RoadTrafficServer {
         }
         AutomobileEntity auto = begin(player.serverLevel(), state, trip);
         if (auto == null) return fail("The departure lane is occupied or the next road sections are not loaded safely.");
-        if (!player.startRiding(auto, true)) { retire(player.serverLevel(), state, auto, trip, cycle); return fail("Boarding was refused by the native vehicle."); }
+        if (!player.startRiding(auto, true)) {
+            Trip current=state.trip(trip.id());
+            if(current!=null&&TransportState.sharedRoad(state.vehicle(current.vehicle()))) {state.dematerialize(current.id(),current.vehicle(),cycle);SocietyServices.changed(player.server);}
+            else retire(player.serverLevel(), state, auto, state.trip(trip.id()), cycle);
+            return fail("Boarding was refused by the native vehicle.");
+        }
         return ok("Boarded. The native vehicle is following the surveyed road to your destination.", trip.id());
     }
 
@@ -72,6 +78,14 @@ public final class RoadTrafficServer {
             if (trip == null || registration == null || !trip.materialized() || !drive.vehicleId.equals(trip.vehicle())) {
                 AutomobilityAdapter.halt(auto); active.remove(entry.getKey()); continue;
             }
+            boolean assignmentLost=state.passengers(registration.id()).stream().anyMatch(t->t.actor().kind()==ActorKind.HUNTER&&!com.huntersandgates.citylife.TransportHunterBridge.assignmentActive(level.getServer(),t.id()));
+            if(assignmentLost){retire(level,state,auto,trip,cycle);continue;}
+            boolean boarded=true;
+            for(Trip passenger:state.passengers(registration.id())){
+                if(passenger.actor().kind()==ActorKind.HUNTER&&!com.huntersandgates.citylife.TransportHunterBridge.materializePassenger(level,passenger.actor().id(),passenger.id(),auto))boarded=false;
+                if(passenger.actor().kind()==ActorKind.CIVILIAN&&!materializeCivilian(level,passenger,auto))boarded=false;
+            }
+            if(!boarded||level.getGameTime()<auto.getPersistentData().getLong(BOARD_UNTIL)){AutomobilityAdapter.halt(auto);continue;}
             Route route = state.route(trip.currentRoute());
             if (!state.available(route)) { AutomobilityAdapter.halt(auto); continue; }
             double previous = Math.max(0, auto.getPersistentData().getDouble(PROGRESS));
@@ -81,12 +95,12 @@ public final class RoadTrafficServer {
             auto.getPersistentData().putInt(STUCK, progress > previous + 0.01 ? 0 : Math.min(1200, stuck + 1));
             boolean player = auto.getPassengers().stream().anyMatch(e -> e instanceof ServerPlayer);
             if (!player && (state.options().trafficDensity() == 0 || !nearPlayer(level, auto.position(), 96))) {
-                state.physicalProgress(trip.id(), (long) (progress * route.duration() / Math.max(1, drive.path.distance())));
+                for(Trip passenger:state.passengers(registration.id()))state.physicalProgress(passenger.id(), (long) (progress * route.duration() / Math.max(1, drive.path.distance())));
                 retire(level, state, auto, trip, cycle); continue;
             }
             var destination = drive.path.sample(drive.path.distance(), 0);
             double remaining = drive.path.distance() - progress;
-            if (remaining <= AutomobilityAdapter.parkingApproach(auto) && auto.position().distanceToSqr(new Vec3(destination.x(), destination.y(), destination.z())) < 64) {
+            if (remaining <= AutomobilityAdapter.parkingApproach(auto) && auto.position().distanceToSqr(new Vec3(destination.x(), destination.y(), destination.z())) < Math.pow(AutomobilityAdapter.parkingApproach(auto)+2,2)) {
                 AutomobilityAdapter.halt(auto);
                 if (Math.abs(auto.getHSpeed()) < 0.08) arrive(level, state, auto, trip, cycle);
                 continue;
@@ -100,8 +114,7 @@ public final class RoadTrafficServer {
                 continue;
             }
             // Stoplights at junctions alternate north/south and east/west, with an all-red clearance phase.
-            boolean crossing = target.segment() != drive.path.sample(progress, 2).segment();
-            if (crossing && !signalAllows(level.getGameTime(), auto.getLookAngle())) { AutomobilityAdapter.halt(auto); continue; }
+            if (com.huntersandgates.transport.roads.RoadFurnitureServer.shouldStop(level, auto.position(), new Vec3(target.x(),target.y(),target.z()), auto.getLookAngle())) { AutomobilityAdapter.halt(auto); continue; }
             AutomobilityAdapter.steer(auto, new Vec3(target.x(), target.y() + 0.5, target.z()), false);
             if (stuck >= 1000 && !player) retire(level, state, auto, trip, cycle);
         }
@@ -110,26 +123,38 @@ public final class RoadTrafficServer {
             for (Trip trip : state.trips()) {
                 if (budget <= 0) break;
                 Route route = state.route(trip.currentRoute());
-                if (trip.terminal() || trip.materialized() || trip.actor().kind() != ActorKind.CIVILIAN
+                if (trip.terminal() || trip.materialized() || trip.actor().kind() != ActorKind.CIVILIAN && trip.actor().kind() != ActorKind.HUNTER
                         || cycle < trip.departureCycle() || route == null || !roadMode(route.mode())) continue;
                 var facility = InfrastructureServer.facility(level, route.origin()).orElse(null);
                 if (facility == null || !nearPlayer(level, Vec3.atCenterOf(facility.entrance()), 64)) continue;
                 AutomobileEntity auto = begin(level, state, trip);
                 if (auto != null) {
-                    Entity old = level.getEntity(trip.actor().id());
-                    if (old == null) {
-                        Villager passenger = EntityType.VILLAGER.create(level);
-                        if (passenger != null) {
-                            passenger.setUUID(trip.actor().id()); passenger.setPos(auto.position()); passenger.setNoAi(true);
-                            passenger.setPersistenceRequired(); passenger.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG, true);
-                            passenger.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG, trip.id());
-                            level.addFreshEntity(passenger); passenger.startRiding(auto, true);
-                        }
+                    if(trip.actor().kind()==ActorKind.HUNTER){
+                        if(!com.huntersandgates.citylife.TransportHunterBridge.materializePassenger(level,trip.actor().id(),trip.id(),auto))AutomobilityAdapter.halt(auto);
+                        budget--;continue;
                     }
+                    if(!materializeCivilian(level,trip,auto))AutomobilityAdapter.halt(auto);
                     budget--;
                 }
             }
         }
+    }
+
+    /** Reuses the authoritative visible civilian instead of creating a second passenger. */
+    private static boolean materializeCivilian(ServerLevel level,Trip trip,AutomobileEntity auto){
+        Entity existing=level.getEntity(trip.actor().id());
+        if(existing!=null){
+            if(!(existing instanceof Villager civilian)||!civilian.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)||!civilian.isAlive())return false;
+            if(civilian.getVehicle()==auto)return true;
+            if(civilian.isPassenger())return false;
+            civilian.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,trip.id());
+            if(civilian.distanceToSqr(auto)>16){civilian.setNoAi(false);civilian.getNavigation().moveTo(auto,1.0);return false;}
+            civilian.getNavigation().stop();civilian.setNoAi(true);return civilian.startRiding(auto,true);
+        }
+        Villager passenger=EntityType.VILLAGER.create(level);if(passenger==null)return false;
+        passenger.setUUID(trip.actor().id());passenger.setPos(auto.position());passenger.setNoAi(true);passenger.setPersistenceRequired();
+        passenger.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);passenger.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,trip.id());
+        return level.addFreshEntity(passenger)&&passenger.startRiding(auto,true);
     }
 
     private static AutomobileEntity begin(ServerLevel level, TransportState state, Trip trip) {
@@ -138,10 +163,16 @@ public final class RoadTrafficServer {
         if (path == null || !state.available(route)) return null;
         var start = path.sample(Math.min(path.distance() - 1, trip.elapsed() * (double) path.distance() / Math.max(1, route.duration())), 2);
         Vec3 position = new Vec3(start.x(), start.y(), start.z());
+        String run=route.mode()==Mode.BUS?route.id()+":"+trip.departureCycle():trip.id()+":"+trip.leg();
+        UUID vehicleId = UUID.nameUUIDFromBytes(("fleet:"+run).getBytes(StandardCharsets.UTF_8));
+        Vehicle registration = state.vehicle(vehicleId);
+        if(registration!=null&&TransportState.sharedRoad(registration)&&level.getEntity(registration.entityId()) instanceof AutomobileEntity existing){
+            if(existing.getPersistentData().getDouble(PROGRESS)>2||level.getGameTime()>=existing.getPersistentData().getLong(BOARD_UNTIL))return null;
+            long cycle=Math.max(0,SocietyServices.nativeData(level.getServer()).getSimulationCycle());
+            if(!state.materialize(trip.id(),vehicleId,cycle))return null;SocietyServices.changed(level.getServer());return existing;
+        }
         if (!level.hasChunkAt(BlockPos.containing(position)) || !AutomobilityAdapter.clear(level, position, 3, 3)) return null;
         if (!level.getEntitiesOfClass(AutomobileEntity.class, new net.minecraft.world.phys.AABB(position, position).inflate(5)).isEmpty()) return null;
-        UUID vehicleId = UUID.nameUUIDFromBytes(("fleet:" + trip.id() + ":" + trip.leg()).getBytes(StandardCharsets.UTF_8));
-        Vehicle registration = state.vehicle(vehicleId);
         if (registration == null) {
             if (state.vehicles().size() >= TransportState.MAX_VEHICLES) return null;
             UUID entityId = UUID.nameUUIDFromBytes(("native:" + vehicleId).getBytes(StandardCharsets.UTF_8));
@@ -166,6 +197,7 @@ public final class RoadTrafficServer {
         auto.getPersistentData().putUUID(AutomobilityAdapter.VEHICLE_TAG, vehicleId);
         auto.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG, trip.id());
         auto.getPersistentData().putDouble(PROGRESS, start.distance()); auto.getPersistentData().putLong(GENERATION, generation);
+        auto.getPersistentData().putLong(BOARD_UNTIL,level.getGameTime()+(route.mode()==Mode.BUS?80:0));
         auto.setCustomName(Component.literal(route.mode() == Mode.BUS ? "City shuttle" : route.mode() == Mode.FREIGHT_ROAD ? "Delivery vehicle" : "City taxi"));
         long cycle = Math.max(0, SocietyServices.nativeData(level.getServer()).getSimulationCycle());
         if (!state.materialize(trip.id(), vehicleId, cycle)) { auto.hitboxes.forEach(Entity::discard); return null; }
@@ -178,30 +210,37 @@ public final class RoadTrafficServer {
     }
 
     private static void arrive(ServerLevel level, TransportState state, AutomobileEntity auto, Trip trip, long cycle) {
-        UUID vehicleId = trip.vehicle();
-        var facility = InfrastructureServer.facility(level, state.route(trip.currentRoute()).destination()).orElse(null);
-        if (facility == null || !InfrastructureServer.isReady(level, facility.id())) return;
-        Vec3 exit = Vec3.atBottomCenterOf(facility.entrance());
-        if (!level.hasChunkAt(facility.entrance()) || !level.noCollision(new net.minecraft.world.phys.AABB(exit, exit.add(0.6, 1.8, 0.6)))) return;
-        for (Entity passenger : List.copyOf(auto.getPassengers())) {
+        UUID vehicleId=trip.vehicle();var facility=InfrastructureServer.facility(level,state.route(trip.currentRoute()).destination()).orElse(null);
+        if(facility==null||!InfrastructureServer.isReady(level,facility.id()))return;
+        Vec3 exit=Vec3.atBottomCenterOf(facility.entrance());
+        if(!level.hasChunkAt(facility.entrance())||!level.noCollision(new net.minecraft.world.phys.AABB(exit,exit.add(.6,1.8,.6)))||!state.canArriveTogether(vehicleId,cycle))return;
+        List<Trip> tickets=state.passengers(vehicleId);
+        for(Trip ticket:tickets)if(!state.arrivePhysical(ticket.id(),vehicleId,cycle))throw new IllegalStateException("Preflighted shared arrival changed on the server thread");
+        for(Entity passenger:List.copyOf(auto.getPassengers())){
+            Trip ticket=ticketForPassenger(level,tickets,passenger);
             passenger.stopRiding();
-            if (passenger instanceof ServerPlayer player) player.teleportTo(level, exit.x, exit.y, exit.z, player.getYRot(), player.getXRot());
-            else passenger.discard();
+            if(ticket==null)continue;
+            if(passenger instanceof ServerPlayer player)player.teleportTo(level,exit.x,exit.y,exit.z,player.getYRot(),player.getXRot());
+            else if(ticket.actor().kind()==ActorKind.HUNTER&&passenger instanceof net.solocraft.entity.HunterEntity)com.huntersandgates.citylife.TransportHunterBridge.retirePassenger(level,passenger,ticket.id(),true);
+            else if(passenger.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG))passenger.discard();
         }
-        if (state.arrivePhysical(trip.id(), vehicleId, cycle)) {
-            removeActive(level, auto.getUUID()); destroyManaged(auto);
-            Vehicle v = state.vehicle(vehicleId); if (v != null) state.captureVehicle(vehicleId, "", v.odometer(), v.condition(), VehicleStatus.STORED);
-            state.removeIdlePublicVehicle(vehicleId); SocietyServices.changed(level.getServer());
-        }
+        removeActive(level,auto.getUUID());destroyManaged(auto);Vehicle vehicle=state.vehicle(vehicleId);
+        if(vehicle!=null)state.captureVehicle(vehicleId,"",vehicle.odometer()+Math.max(1,state.route(trip.currentRoute()).distance()),vehicle.condition(),VehicleStatus.STORED);
+        state.removeIdlePublicVehicle(vehicleId);SocietyServices.changed(level.getServer());
     }
     private static void retire(ServerLevel level, TransportState state, AutomobileEntity auto, Trip trip, long cycle) {
-        if (auto.getPassengers().stream().anyMatch(p -> p instanceof ServerPlayer)) { AutomobilityAdapter.halt(auto); return; }
-        Vehicle v = state.vehicle(trip.vehicle()); if (v == null) return;
-        state.captureVehicle(v.id(), AutomobilityAdapter.capture(auto).toString(), v.odometer(), v.condition(), v.status());
-        for (Entity passenger : List.copyOf(auto.getPassengers())) { passenger.stopRiding(); passenger.discard(); }
-        if (state.dematerialize(trip.id(), v.id(), cycle)) {
-            removeActive(level, auto.getUUID()); destroyManaged(auto); SocietyServices.changed(level.getServer());
+        if(auto.getPassengers().stream().anyMatch(p->p instanceof ServerPlayer)){AutomobilityAdapter.halt(auto);return;}
+        Vehicle vehicle=state.vehicle(trip.vehicle());if(vehicle==null)return;
+        List<Trip> tickets=state.passengers(vehicle.id());
+        state.captureVehicle(vehicle.id(),AutomobilityAdapter.capture(auto).toString(),vehicle.odometer(),vehicle.condition(),vehicle.status());
+        for(Entity passenger:List.copyOf(auto.getPassengers())){
+            Trip ticket=ticketForPassenger(level,tickets,passenger);passenger.stopRiding();if(ticket==null)continue;
+            if(ticket.actor().kind()==ActorKind.HUNTER&&passenger instanceof net.solocraft.entity.HunterEntity)com.huntersandgates.citylife.TransportHunterBridge.retirePassenger(level,passenger,ticket.id(),false);
+            else if(passenger.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG))passenger.discard();
         }
+        for(Trip ticket:tickets)state.dematerialize(ticket.id(),vehicle.id(),cycle);
+        state.captureVehicle(vehicle.id(),AutomobilityAdapter.capture(auto).toString(),vehicle.odometer(),vehicle.condition(),VehicleStatus.STORED);
+        removeActive(level,auto.getUUID());destroyManaged(auto);SocietyServices.changed(level.getServer());
     }
 
     public static TransportService.TripResult collect(ServerPlayer player, UUID id) {
@@ -243,7 +282,7 @@ public final class RoadTrafficServer {
         var state = TransportService.state(player.server); Vehicle v = state == null ? null : state.vehicle(auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG));
         if (v == null) return false;
         if (v.owner().kind() == ActorKind.PUBLIC && v.renter() == null) {
-            Trip trip = v.trip() == null ? null : state.trip(v.trip()); return trip != null && trip.actor().equals(new Actor(ActorKind.PLAYER, player.getUUID()));
+            return state.passengers(v.id()).stream().anyMatch(t->t.actor().equals(new Actor(ActorKind.PLAYER,player.getUUID())));
         }
         return v.canUse(player.getUUID(), Math.max(0, SocietyServices.nativeData(player.server).getSimulationCycle()));
     }
@@ -256,8 +295,9 @@ public final class RoadTrafficServer {
         try {
             if (v.nativeData().isEmpty() || TagParser.parseTag(v.nativeData()).getCompound("NeoForgeData").getLong(GENERATION) != auto.getPersistentData().getLong(GENERATION)) return false;
         } catch (Exception malformed) { return false; }
-        if (v.trip() != null) {
-            Trip trip = state.trip(v.trip()); Route route = trip == null ? null : state.route(trip.currentRoute());
+        List<Trip> passengers=state.passengers(v.id());
+        if (!passengers.isEmpty()) {
+            Trip trip = v.trip()==null?passengers.getFirst():state.trip(v.trip()); Route route = trip == null ? null : state.route(trip.currentRoute());
             var path = route == null ? null : TransportService.roadPath(level, route);
             if (trip == null || !trip.materialized() || !id.equals(trip.vehicle()) || path == null) return false;
             ACTIVE.computeIfAbsent(level, ignored -> new HashMap<>()).put(auto.getUUID(), new Drive(trip.id(), id, path));
@@ -271,11 +311,20 @@ public final class RoadTrafficServer {
         if (v == null) return;
         // Natural chunk unloading keeps the native entity authoritative. It is never respawned as a second view.
         boolean destroyed = entity.getRemovalReason() != null && entity.getRemovalReason().shouldDestroy();
-        if (destroyed && v.trip() != null) state.dematerialize(v.trip(),v.id(),Math.max(0,SocietyServices.nativeData(level.getServer()).getSimulationCycle()));
+        if(destroyed)for(Trip trip:state.passengers(v.id()))state.dematerialize(trip.id(),v.id(),Math.max(0,SocietyServices.nativeData(level.getServer()).getSimulationCycle()));
         state.captureVehicle(v.id(), destroyed ? "" : AutomobilityAdapter.capture(auto).toString(), v.odometer(),
                 entity.getRemovalReason() != null && entity.getRemovalReason().shouldDestroy() ? 0 : v.condition(),
                 entity.getRemovalReason() != null && entity.getRemovalReason().shouldDestroy() ? VehicleStatus.WRECKED : v.status());
         removeActive(level, auto.getUUID()); SocietyServices.changed(level.getServer());
+    }
+    private static Trip ticketForPassenger(ServerLevel level,List<Trip> tickets,Entity passenger){
+        if(passenger instanceof net.solocraft.entity.HunterEntity hunter){
+            var profile=com.nexshey.huntersociety.presence.HunterPresenceManager.profileFor(SocietyServices.nativeData(level.getServer()),hunter);
+            if(profile==null||!passenger.getPersistentData().hasUUID(AutomobilityAdapter.TRIP_TAG))return null;
+            UUID tagged=passenger.getPersistentData().getUUID(AutomobilityAdapter.TRIP_TAG);
+            return tickets.stream().filter(t->t.actor().kind()==ActorKind.HUNTER&&t.actor().id().equals(profile.hunterId)&&t.id().equals(tagged)).findFirst().orElse(null);
+        }
+        return tickets.stream().filter(t->t.actor().kind()!=ActorKind.HUNTER&&t.actor().id().equals(passenger.getUUID())).findFirst().orElse(null);
     }
     private static void removeActive(ServerLevel level, UUID entity) { var active = ACTIVE.get(level); if (active != null) active.remove(entity); }
     private static void destroyManaged(AutomobileEntity auto) { REMOVING.add(auto.getUUID()); try { auto.destroyAutomobile(false, Entity.RemovalReason.DISCARDED); } finally { REMOVING.remove(auto.getUUID()); } }

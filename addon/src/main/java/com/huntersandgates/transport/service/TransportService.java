@@ -99,6 +99,11 @@ public final class TransportService {
                 : kind == ActorKind.PLAYER ? EnumSet.complementOf(EnumSet.of(Mode.WALK, Mode.CAR, Mode.FREIGHT_ROAD, Mode.FREIGHT_RAIL, Mode.FREIGHT_WATER, Mode.FREIGHT_AIR))
                 : EnumSet.complementOf(EnumSet.of(Mode.FREIGHT_ROAD, Mode.FREIGHT_RAIL, Mode.FREIGHT_WATER, Mode.FREIGHT_AIR));
         if(requestedModes!=null)allowed=requestedModes;
+        if((kind==ActorKind.HUNTER||kind==ActorKind.CIVILIAN)&&purpose!=Purpose.FREIGHT){
+            var start=InfrastructureServer.facility(server.overworld(),origin).orElse(null);
+            if(start!=null&&server.overworld().players().stream().anyMatch(p->!p.isSpectator()&&p.distanceToSqr(Vec3.atCenterOf(start.entrance()))<96*96))
+                allowed=EnumSet.of(Mode.WALK,Mode.CAR,Mode.BUS,Mode.TAXI);
+        }
         boolean emergency = purpose == Purpose.EMERGENCY && kind != ActorKind.PLAYER;
         Quote quote = quote(server, origin, destination, emergency ? TransportState.MAX_MONEY : available, allowed);
         if (emergency && quote.available()) {
@@ -152,6 +157,8 @@ public final class TransportService {
             Trip trip = state.trip(id);
             if (trip == null || trip.terminal()) continue;
             if (trip.status() == Status.DISRUPTED) reroute(server, state, trip, cycle);
+            if(trip.actor().kind()==ActorKind.HUNTER&&!com.huntersandgates.citylife.TransportHunterBridge.mayAdvanceOffscreen(server,trip.id()))continue;
+            if(trip.actor().kind()==ActorKind.CIVILIAN&&!com.huntersandgates.citylife.CityLifeService.mayAdvanceOffscreen(server,trip.id()))continue;
             state.advanceOffscreen(id, cycle);
         }
         // Revenue is transferred into the same public gold account as civilian/property services.
@@ -161,6 +168,22 @@ public final class TransportService {
         }
         state.prune(cycle);
         if (before != state.changes()) data.setDirty();
+    }
+
+    /** Called by a native walking owner only after the exact actor reaches the real destination. */
+    public static boolean completeWalk(MinecraftServer server,Actor actor,UUID tripId){
+        CountryServer.requireThread(server);var state=state(server);Trip trip=state==null?null:state.trip(tripId);
+        Route route=trip==null?null:state.route(trip.currentRoute());
+        if(trip==null||!trip.actor().equals(actor)||route==null||route.mode()!=Mode.WALK)return false;
+        var destination=InfrastructureServer.facility(server.overworld(),route.destination()).orElse(null);
+        if(destination==null||!InfrastructureServer.isReady(server.overworld(),destination.id()))return false;
+        net.minecraft.world.entity.Entity entity=null;
+        if(actor.kind()==ActorKind.PLAYER)entity=server.getPlayerList().getPlayer(actor.id());
+        else if(actor.kind()==ActorKind.CIVILIAN){var candidate=server.overworld().getEntity(actor.id());if(candidate!=null&&candidate.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG))entity=candidate;}
+        else if(actor.kind()==ActorKind.HUNTER){var profile=SocietyServices.nativeData(server).getHunterProfile(actor.id());if(profile!=null&&profile.presenceEntityId!=null){var candidate=server.overworld().getEntity(profile.presenceEntityId);if(candidate instanceof net.solocraft.entity.HunterEntity)entity=candidate;}}
+        if(entity==null||entity.level()!=server.overworld()||!entity.isAlive()||entity.isPassenger()||entity.distanceToSqr(Vec3.atBottomCenterOf(destination.entrance()))>16)return false;
+        if(!state.arriveWalking(actor,tripId,Math.max(0,SocietyServices.nativeData(server).getSimulationCycle())))return false;
+        SocietyServices.changed(server);return true;
     }
 
     private static void reroute(MinecraftServer server, TransportState state, Trip trip, long cycle) {
@@ -237,6 +260,7 @@ public final class TransportService {
 
     private static void ensureRoadServices(ServerLevel level, TransportState state, InfrastructurePlan.Facility from, InfrastructurePlan.Facility to) {
         var geometry = geometry(level); if (geometry == null) return;
+        state.trimUnusedRoadServices();
         var path = geometry.router.route(point(from), point(to), state.closedRoadEdges()).orElse(null);
         if (path == null || path.references().size() > 512) return;
         List<Mode> modes = new ArrayList<>(List.of(Mode.TAXI, Mode.FREIGHT_ROAD));

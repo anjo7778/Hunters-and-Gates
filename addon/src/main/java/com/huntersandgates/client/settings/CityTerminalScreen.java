@@ -30,7 +30,7 @@ public final class CityTerminalScreen extends Screen {
                     .bounds(left+12+section.ordinal()*tabWidth,top+52,tabWidth-3,20).build());
             button.active=awaiting<0&&section!=snapshot.section();
         }
-        rowsTop=top+94;visibleRows=Math.min(snapshot.rows().size(),Math.max(1,(panelHeight-144)/54));rowHeight=Math.max(48,(panelHeight-144)/Math.max(1,visibleRows));
+        rowsTop=top+94;visibleRows=Math.min(snapshot.rows().size(),Math.max(1,(panelHeight-144)/76));rowHeight=Math.max(72,(panelHeight-144)/Math.max(1,visibleRows));
         for(int i=0;i<visibleRows;i++){
             Row row=snapshot.rows().get(i);int y=rowsTop+i*rowHeight;
             int buttonWidth=Math.min(178,(panelWidth-48)/Math.max(1,row.actions().size()));
@@ -62,7 +62,7 @@ public final class CityTerminalScreen extends Screen {
         for(int i=0;i<visibleRows;i++){
             Row row=snapshot.rows().get(i);int y=rowsTop+i*rowHeight;CivicTheme.panel(graphics,left+12,y,panelWidth-24,rowHeight-4,false);
             CivicTheme.line(graphics,font,row.title(),left+22,y+8,panelWidth-44,CivicTheme.BLUE);
-            int maxLines=row.actions().isEmpty()?3:Math.min(2,(rowHeight-40)/11);
+            int maxLines=row.actions().isEmpty()?3:Math.min(3,(rowHeight-40)/11);
             for(int j=0;j<Math.min(maxLines,row.lines().size());j++)CivicTheme.line(graphics,font,row.lines().get(j),left+22,y+21+j*11,panelWidth-44,CivicTheme.TEXT);
         }
         int count=visibleRows;String page=count==0?"No entries":(snapshot.offset()+1)+"–"+(snapshot.offset()+count)+" of "+snapshot.total();

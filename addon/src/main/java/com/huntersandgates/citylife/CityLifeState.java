@@ -30,6 +30,8 @@ public final class CityLifeState {
     public enum IncidentKind { GATE_BREAK, ESCAPED_MONSTER, FIRE, ROAD_ACCIDENT }
     public enum IncidentStatus { REPORTED, EVACUATING, RESPONDING, RECOVERY, CLOSED }
     public enum ParcelStatus { IN_TRANSIT, READY, RETURNED, CLAIMED }
+    public enum JourneyKind { GUILD_GATE, INDEPENDENT_GATE, EMERGENCY }
+    public enum JourneyStage { FIRST_MILE, WAITING, TRAVELLING, LAST_MILE, ARRIVED, CANCELLED }
     public enum Equipment { DUMMY, BARRIER, GRAVITY, REFLEX, ENDURANCE, PRECISION, LABORATORY, SIMULATION, RECOVERY, MEASUREMENT, POWER_TEST }
     public enum Grade { E, D, C, B, A, S, SS, SSS, X }
     public enum Good {
@@ -251,6 +253,36 @@ public final class CityLifeState {
         public ParcelStatus status(){return status;}public long openedCycle(){return openedCycle;}public long completedCycle(){return completedCycle;}
     }
 
+    /** A transport attachment to the native Hunter/operation, never another Hunter or raid record. */
+    public static final class HunterJourney {
+        final UUID hunter, operation;
+        final JourneyKind kind;
+        final String origin, destination;
+        final Position target;
+        final long createdCycle;
+        UUID view, trip, previousGroup;
+        JourneyStage stage = JourneyStage.FIRST_MILE;
+        long nextAttemptTick, walkDueCycle, changedCycle;
+        boolean previousNoAi;
+        HunterJourney(UUID hunter, UUID operation, JourneyKind kind, String origin, String destination,
+                      Position target, long cycle) {
+            this.hunter = Objects.requireNonNull(hunter); this.operation = Objects.requireNonNull(operation);
+            this.kind = Objects.requireNonNull(kind); this.origin = key(origin); this.destination = key(destination);
+            this.target = Objects.requireNonNull(target); nonnegative(cycle); createdCycle = changedCycle = cycle;
+            walkDueCycle = cycle;
+        }
+        public UUID hunter() { return hunter; }
+        public UUID operation() { return operation; }
+        public JourneyKind kind() { return kind; }
+        public String origin() { return origin; }
+        public String destination() { return destination; }
+        public Position target() { return target; }
+        public UUID view() { return view; }
+        public UUID trip() { return trip; }
+        public JourneyStage stage() { return stage; }
+        public boolean terminal() { return stage == JourneyStage.ARRIVED || stage == JourneyStage.CANCELLED; }
+    }
+
     String infrastructureFingerprint = "";
     final Map<String, Property> properties = new LinkedHashMap<>();
     final Map<UUID, Civilian> civilians = new LinkedHashMap<>();
@@ -262,11 +294,12 @@ public final class CityLifeState {
     final Map<UUID, TrainingReservation> trainingSessions = new LinkedHashMap<>();
     final Map<UUID,RepairJob> repairs=new LinkedHashMap<>();
     final Map<UUID,Parcel> parcels=new LinkedHashMap<>();
+    final Map<UUID,HunterJourney> hunterJourneys=new LinkedHashMap<>();
     final Map<UUID, Long> recoveryUsedCycle = new LinkedHashMap<>();
     long initialCapital;
     long externalInflow, externalOutflow;
     long changes;
-    int facilityCursor, personCursor, incidentCursor, businessCursor, parcelCursor;
+    int facilityCursor, personCursor, incidentCursor, businessCursor, parcelCursor, hunterCursor;
     int density = 24;
 
     public CityLifeState() {}
@@ -286,6 +319,8 @@ public final class CityLifeState {
     public Collection<RepairJob> repairs(){return List.copyOf(repairs.values());}
     public Collection<Parcel> parcels(){return List.copyOf(parcels.values());}
     public Parcel parcel(UUID id){return parcels.get(id);}
+    public Collection<HunterJourney> hunterJourneys(){return List.copyOf(hunterJourneys.values());}
+    public HunterJourney hunterJourney(UUID id){return hunterJourneys.get(id);}
     public int density() { return density; }
     public long publicBalance(int country) { return publicFunds.getOrDefault(country, 0L); }
     public long initialCapital() { return initialCapital; }

@@ -185,9 +185,14 @@ public final class NativeSocietyCityLifeGameTests {
             BlockPos publicBlock=fixture.workshop.entrance().relative(Direction.SOUTH,4);fixture.level.setBlock(publicBlock,Blocks.BRICKS.defaultBlockState(),3);
             fixture.level.explode(null,publicBlock.getX()+.5,publicBlock.getY()+.5,publicBlock.getZ()+.5,4,Level.ExplosionInteraction.BLOCK);
             helper.assertTrue(fixture.level.getBlockState(publicBlock).isAir()&&!fixture.state.repairs().isEmpty(),"Actual public infrastructure destruction records a bounded original-block reconstruction job");
+            var occupant=EntityType.HUSK.create(fixture.level);occupant.setNoAi(true);occupant.setNoGravity(true);occupant.setPos(Vec3.atBottomCenterOf(publicBlock));fixture.level.addFreshEntity(occupant);
             long balance=fixture.state.totalGold();for(int i=0;i<32;i++)CityReconstruction.advance(fixture.level,fixture.state,CityLifeService.cycle(fixture.level.getServer())+1,8);
+            helper.assertTrue(fixture.level.getBlockState(publicBlock).isAir(),"A real living occupant postpones reconstruction without being entombed");occupant.discard();
+            var loose=new ItemEntity(fixture.level,publicBlock.getX()+.5,publicBlock.getY()+.25,publicBlock.getZ()+.5,new ItemStack(Items.IRON_INGOT,2));fixture.level.addFreshEntity(loose);
+            for(int i=0;i<32;i++)CityReconstruction.advance(fixture.level,fixture.state,CityLifeService.cycle(fixture.level.getServer())+1,8);
             helper.assertTrue(fixture.level.getBlockState(publicBlock).is(Blocks.BRICKS)&&fixture.state.totalGold()==balance,
                     "A funded workshop restores the recorded public block while conserving treasury and employer gold");
+            helper.assertTrue(!loose.isRemoved()&&loose.getItem().getCount()==2,"Loose possessions remain intact while reconstruction resumes after the occupant leaves");loose.discard();
             BlockPos replacement=publicBlock.offset(2,0,0);fixture.level.setBlock(replacement,Blocks.BRICKS.defaultBlockState(),3);
             CityReconstruction.observe(fixture.level,List.of(replacement));fixture.level.setBlock(replacement,Blocks.GOLD_BLOCK.defaultBlockState(),3);
             for(int i=0;i<32;i++)CityReconstruction.advance(fixture.level,fixture.state,CityLifeService.cycle(fixture.level.getServer())+2,8);
@@ -205,6 +210,8 @@ public final class NativeSocietyCityLifeGameTests {
             actor.player.awardStat(net.minecraft.stats.Stats.ENTITY_KILLED.get(EntityType.WITHER));
             helper.assertTrue(TrainingService.discoveredEncounters(actor.player).size()==2,"Replay choices come from actual personal native encounter history and kill statistics");
             helper.assertTrue(TrainingService.replay(actor.player,fixture.training.id(),"minecraft:husk",CityLifeState.Grade.E).ok(),"A personally discovered enemy can be physically replayed");
+            fixture.registerPlayer(actor.player);TrainingService.tick(fixture.level.getServer(),fixture.state);
+            helper.assertTrue(TrainingService.active(actor.player),"Standing on the arena floor remains inside containment after the actual session tick");
             var arena=fixture.training.rooms().stream().filter(r->r.kind().equals("combat_arena")).findFirst().orElseThrow();
             var husk=fixture.level.getEntitiesOfClass(Husk.class,arena.bounds()).getFirst();
             actor.player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.HUNGER,200),husk);
@@ -234,6 +241,8 @@ public final class NativeSocietyCityLifeGameTests {
             com.huntersandgates.power.PowerProfiles.assignForTest(actor.player,com.huntersandgates.power.PowerFamily.SANS);
             actor.state().MP=net.solocraft.api.HunterMana.maximum(actor.player);
             helper.assertTrue(TrainingService.start(actor.player,fixture.training.id(),CityLifeState.Equipment.LABORATORY,CityLifeState.Grade.E).ok(),"The installed laboratory opens a real contained experiment workspace");
+            fixture.registerPlayer(actor.player);TrainingService.tick(fixture.level.getServer(),fixture.state);
+            helper.assertTrue(TrainingService.active(actor.player),"Native laboratory participants are retained while standing on the arena floor");
             double mana=actor.state().MP;
             net.solocraft.api.skill.HunterAbilityRegistry.cast(actor.player,com.huntersandgates.power.PowerAbilities.byId("bone_barrage").name());
             var constructs=fixture.level.getEntitiesOfClass(com.huntersandgates.entity.PowerConstructEntity.class,fixture.training.usableBounds().inflate(16),e->e.ownedBy(actor.player));
@@ -365,7 +374,52 @@ public final class NativeSocietyCityLifeGameTests {
             helper.assertTrue(restored.hg$getServices().cityLife().incident(incident).workers().equals(event.workers()),"Real responder identities and completed disaster outcome survive the native checkpoint");
         }helper.succeed();
     }
-    private static final class Fixture implements AutoCloseable{
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void actualCivilianTripBoardsItsExistingViewAndSurvivesTheRoutineAndNativeReload(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var observer=TestHunters.unawakened(helper)){
+            var server=fixture.level.getServer();var person=fixture.state.civilians().iterator().next();
+            BlockPos origin=fixture.apartment.entrance();
+            for(int dx=-5;dx<=5;dx++)for(int dz=-5;dz<=5;dz++){
+                var at=origin.offset(dx,0,dz);fixture.level.setBlock(at.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                for(int dy=0;dy<4;dy++)fixture.level.setBlock(at.above(dy),Blocks.AIR.defaultBlockState(),3);
+            }
+            observer.player.setPos(Vec3.atBottomCenterOf(origin).add(-4,0,0));fixture.level.addNewPlayer(observer.player);
+            var original=EntityType.VILLAGER.create(fixture.level);original.setUUID(person.id());original.setPos(Vec3.atBottomCenterOf(origin));
+            original.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);original.setNoAi(true);fixture.level.addFreshEntity(original);
+            var transport=SocietyServices.state(server).transport();
+            transport.register(new TransportState.Route("civilian/actual_boarding",fixture.apartment.id(),fixture.hotel.id(),TransportState.Mode.BUS,0,160,9,2,1,
+                    TransportState.ServiceStatus.READY,"Explicit native passenger fixture",List.of()));
+            var travel=CityLifeService.class.getDeclaredMethod("travel",net.minecraft.server.MinecraftServer.class,CityLifeState.class,CityLifeState.Civilian.class,String.class);travel.setAccessible(true);
+            travel.invoke(null,server,fixture.state,person,fixture.hotel.id());UUID tripId=person.trip();
+            helper.assertTrue(tripId!=null&&!original.isRemoved()&&fixture.level.getEntity(person.id())==original,
+                    "Committing the actual paid civilian commute retains the existing visible person");
+            var routine=CityLifeService.class.getDeclaredMethod("materialize",net.minecraft.server.MinecraftServer.class,CityLifeState.class,CityLifeState.Civilian.class,InfrastructurePlan.class);routine.setAccessible(true);
+            routine.invoke(null,server,fixture.state,person,InfrastructureServer.planFor(fixture.level).orElseThrow());
+            helper.assertTrue(!original.isRemoved(),"The ordinary civilian routine retains its waiting traveler instead of discarding the boarding approach");
+            UUID vehicleId=UUID.randomUUID(),entityId=UUID.randomUUID();
+            transport.registerVehicle(new TransportState.Vehicle(vehicleId,new TransportState.Actor(TransportState.ActorKind.PUBLIC,new UUID(0,1)),"huntersgates:city_bus",fixture.apartment.id(),
+                    TransportState.VehicleStatus.STORED,entityId,null,null,-1,0,true,java.util.Set.of(),0,100,""));
+            helper.assertTrue(transport.materialize(tripId,vehicleId,CityLifeService.cycle(server)),"The real transport owner reserves the exact civilian ticket");
+            var bus=com.huntersandgates.transport.vehicle.AutomobilityAdapter.create(fixture.level,entityId,"huntersgates:city_bus",Vec3.atBottomCenterOf(origin).add(2,0,0),0,true);fixture.level.addFreshEntity(bus);
+            try{
+                var board=com.huntersandgates.transport.vehicle.RoadTrafficServer.class.getDeclaredMethod("materializeCivilian",ServerLevel.class,TransportState.Trip.class,io.github.foundationgames.automobility.entity.AutomobileEntity.class);board.setAccessible(true);
+                helper.assertTrue((boolean)board.invoke(null,fixture.level,transport.trip(tripId),bus)&&original.getVehicle()==bus,
+                        "The production RoadTraffic materializer boards the same actual villager into the native bus");
+                routine.invoke(null,server,fixture.state,person,InfrastructureServer.planFor(fixture.level).orElseThrow());
+                helper.assertTrue(!original.isRemoved()&&fixture.level.getEntity(person.id())==original&&fixture.data.getHunterProfile(person.id())==null,
+                        "A boarded civilian survives the next ordinary routine without duplication or a fake Hunter biography");
+                var restored=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),fixture.level.registryAccess()),fixture.level.registryAccess());fixture.carrier.hg$setServices(restored.hg$getServices());
+                var current=CityLifeService.state(server);routine.invoke(null,server,current,current.civilian(person.id()),InfrastructureServer.planFor(fixture.level).orElseThrow());
+                helper.assertTrue(!original.isRemoved()&&current.civilian(person.id()).trip().equals(tripId)&&original.getVehicle()==bus,
+                        "The authoritative native checkpoint reload reconnects the same physical civilian and its unchanged ticket");
+                helper.assertTrue(!CityLifeService.mayAdvanceOffscreen(server,tripId),"Visible passengers cannot complete a waiting journey through abstract movement");
+                SocietyServices.state(server).transport().configure(new TransportState.Options(0,true,false,false,false,false,false));
+                helper.assertTrue(CityLifeService.mayAdvanceOffscreen(server,tripId),"Explicitly disabled traffic preserves the user's choice without freezing the civilian economy");
+            }finally{original.stopRiding();original.discard();bus.destroyAutomobile(false,net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);}
+        }helper.succeed();
+    }
+
+    static final class Fixture implements AutoCloseable{
         final ServerLevel level;final HunterSocietySavedData data;final SocietyServicesCarrier carrier;final SocietyServicesState previous;final Tag quarantine;
         final CityLifeState state;final Map<ServerLevel,InfrastructureSavedData> active;final InfrastructureSavedData oldInfrastructure;
         final List<net.minecraft.server.level.ServerPlayer> registered=new ArrayList<>();

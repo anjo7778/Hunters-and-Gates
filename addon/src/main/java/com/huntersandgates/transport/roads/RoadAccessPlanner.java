@@ -150,7 +150,7 @@ public final class RoadAccessPlanner {
         }
         candidates.sort(Comparator.<List<Point>>comparingInt(RoadAccessPlanner::length).thenComparing(Object::toString));
         for (var candidate : candidates) {
-            if (candidate.stream().anyMatch(p -> !within(p, bounds)) || !simple(candidate)) continue;
+            if (candidate.stream().anyMatch(p -> !within(p, bounds)) || !simple(candidate) || !approachesOutside(candidate, port)) continue;
             boolean clear = true;
             for (int i = 1; i < candidate.size(); i++) if (!clear(candidate.get(i - 1), candidate.get(i), plan,
                     i == candidate.size() - 1 ? port.id() : null)) { clear = false; break; }
@@ -263,13 +263,17 @@ public final class RoadAccessPlanner {
         return List.copyOf(result);
     }
     private static void validateClearance(List<Point> points, InfrastructurePlan plan, InfrastructurePlan.Facility owner) {
+        if (!approachesOutside(points, owner)) throw new IllegalArgumentException("Road must approach its declared entrance from outside: " + owner.id());
+        for (int i = 1; i < points.size(); i++) if (!clear(points.get(i - 1), points.get(i), plan, i == points.size() - 1 ? owner.id() : null))
+            throw new IllegalArgumentException("Road access clips a reserved building away from its entrance: " + owner.id());
+    }
+    private static boolean approachesOutside(List<Point> points, InfrastructurePlan.Facility owner) {
         var entrance = owner.entrance(); Point last = points.get(points.size() - 2);
         if (last.x() - entrance.getX() != 0 && owner.facing().getStepX() == 0
                 || last.z() - entrance.getZ() != 0 && owner.facing().getStepZ() == 0
                 || (last.x() - entrance.getX()) * owner.facing().getStepX() + (last.z() - entrance.getZ()) * owner.facing().getStepZ() <= 0)
-            throw new IllegalArgumentException("Road must approach its declared entrance from outside: " + owner.id());
-        for (int i = 1; i < points.size(); i++) if (!clear(points.get(i - 1), points.get(i), plan, i == points.size() - 1 ? owner.id() : null))
-            throw new IllegalArgumentException("Road access clips a reserved building away from its entrance: " + owner.id());
+            return false;
+        return true;
     }
     private static boolean clear(Point a, Point b, InfrastructurePlan plan, String exempt) {
         int padding = RoadConstructionPlan.HALF_WIDTH + RoadConstructionPlan.SHOULDER;

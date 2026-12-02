@@ -86,6 +86,31 @@ public final class InfrastructureConstructionGameTests {
         var bad=nbt.copy();bad.putLongArray("completed",new long[]{0,0});loaded=InfrastructureSavedData.load(bad,registries);helper.assertTrue(!loaded.healthy()&&bad.equals(loaded.save(new CompoundTag(),registries)),"Duplicate completion receipt was accepted");
         helper.succeed();
     }
+    @GameTest(template="empty",timeoutTicks=100)
+    public static void constructionFailureKeepsItsFirstReceiptAndRejectsReloadedOrUnknownQuarantine(GameTestHelper helper)throws Exception{
+        var registries=helper.getLevel().registryAccess();var clean=new CompoundTag();clean.putInt("schema",1);clean.putBoolean("failed",false);clean.putInt("x",0);clean.putInt("z",0);clean.putString("reason","");
+        var quarantine=ModernGenerationQuarantine.load(clean,registries);
+        var folder=java.nio.file.Files.createTempDirectory("huntersgates-quarantine-proof-");
+        var marker=folder.resolve(ModernGenerationQuarantine.FAILURE_MARKER);
+        var markerField=ModernGenerationQuarantine.class.getDeclaredField("failureMarker");markerField.setAccessible(true);markerField.set(quarantine,marker);
+        var usable=ModernGenerationQuarantine.class.getDeclaredMethod("requireUsable");usable.setAccessible(true);usable.invoke(quarantine);
+        var record=ModernGenerationQuarantine.class.getDeclaredMethod("record",ChunkPos.class,Throwable.class);record.setAccessible(true);
+        record.invoke(quarantine,new ChunkPos(-7,19),new IllegalStateException("Physical asset conflict "+"x".repeat(900)));
+        var first=quarantine.save(new CompoundTag(),registries);
+        byte[] durable=java.nio.file.Files.readAllBytes(marker);
+        helper.assertTrue(durable.length>0&&durable.length<2200&&new String(durable,java.nio.charset.StandardCharsets.UTF_8).contains("-7,19"),"A first-generation failure was not preserved before normal autosave");
+        helper.assertTrue(first.getBoolean("failed")&&first.getInt("x")==-7&&first.getInt("z")==19&&first.getString("reason").length()==512,"The first construction failure was not bounded and preserved");
+        record.invoke(quarantine,new ChunkPos(55,-12),new IllegalArgumentException("Later worker failure"));
+        helper.assertTrue(first.equals(quarantine.save(new CompoundTag(),registries)),"A later failed worker replaced the original quarantined chunk");
+        helper.assertTrue(Arrays.equals(durable,java.nio.file.Files.readAllBytes(marker)),"A later worker overwrote the durable first-failure receipt");
+        var restored=ModernGenerationQuarantine.load(first,registries);boolean stopped=false;
+        try{usable.invoke(restored);}catch(java.lang.reflect.InvocationTargetException expected){stopped=expected.getCause() instanceof IllegalStateException;}
+        helper.assertTrue(stopped&&first.equals(restored.save(new CompoundTag(),registries)),"A saved partial construction was silently retried or changed");
+        var future=first.copy();future.putInt("schema",2);future.putString("future_payload","retain exactly");var unknown=ModernGenerationQuarantine.load(future,registries);stopped=false;
+        try{usable.invoke(unknown);}catch(java.lang.reflect.InvocationTargetException expected){stopped=expected.getCause() instanceof IllegalStateException;}
+        helper.assertTrue(stopped&&future.equals(unknown.save(new CompoundTag(),registries)),"Unknown quarantine data was replaced or allowed generation");
+        java.nio.file.Files.delete(marker);java.nio.file.Files.delete(folder);helper.succeed();
+    }
     private static InfrastructurePlan.Facility facility(FacilityKind kind,Direction facing,int ground){var f=new InfrastructurePlan.Footprint(0,0,kind.width()-1,kind.depth()-1);return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(Locale.ROOT)+"/0",new SiteKey(0,0),kind,f,ground,facing,InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,f,ground));}
     @SuppressWarnings("unchecked") private static InfrastructurePlan plan(InfrastructurePlan.Facility f)throws Exception{
         Constructor<InfrastructurePlan> c=(Constructor<InfrastructurePlan>)InfrastructurePlan.class.getDeclaredConstructors()[0];c.setAccessible(true);return c.newInstance(7L,"a".repeat(64),"b".repeat(64),List.of(f),List.of(),List.of());

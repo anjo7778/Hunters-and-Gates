@@ -1,6 +1,7 @@
 package com.huntersandgates.test;
 
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
+import com.huntersandgates.city.infrastructure.InfrastructureSavedData;
 import com.huntersandgates.city.infrastructure.CoastalSurvey;
 import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.ModernWorldServer;
@@ -13,6 +14,8 @@ import com.huntersandgates.transport.roads.RoadConstructionPlan;
 import com.huntersandgates.transport.roads.RoadConstructionSavedData;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.transport.roads.RoadTerrainSampler;
+import com.huntersandgates.transport.roads.RoadFurniturePlan;
+import com.huntersandgates.transport.roads.HarborAccessAdmission;
 import com.huntersandgates.worldgen.CitySitePlan;
 import com.huntersandgates.worldgen.CityTerrainSampler;
 import com.huntersandgates.worldgen.CityTerrainSurvey;
@@ -87,17 +90,26 @@ public final class LostCitiesRoadConstructionGameTests {
             var access = RoadAccessPlanner.create(f.roads(), streets, infrastructure, f.terrain().countries());
             var sampler = RoadTerrainSampler.fromGenerationInputs(generator, random, settings.value().noiseSettings().minY(), settings.value().noiseSettings().height());
             var plan = RoadConstructionPlan.create(f.roads(), f.cities(), f.terrain(), access, streets, sampler);
+            var furniture = RoadFurniturePlan.create(plan, infrastructure, f.roads(), f.terrain().countries());
             long created = System.nanoTime() - started, nativeNanos = sampler.elapsedNanos();
             helper.assertTrue(sampler.sampledCoordinates() == plan.snapshot().samples().size()
                             && sampler.sampledCoordinates() <= RoadConstructionPlan.MAX_TERRAIN_SAMPLES
                             && sampler.baseHeightCalls() == 2L * sampler.sampledCoordinates(),
                     "Only the bounded, spatially distributed source measurements count as native terrain queries");
             var restored = RoadConstructionPlan.restore(plan.snapshot(), f.roads(), f.cities(), f.terrain(), access, streets);
-            helper.assertTrue(restored.snapshot().equals(plan.snapshot()) && sampler.elapsedNanos() == nativeNanos,
-                    "Reload uses the exact persisted source coordinates and interpolation policy without resampling");
+            var restoredFurniture = RoadFurniturePlan.restore(furniture.snapshot(), restored, infrastructure, f.roads(), f.terrain().countries());
+            helper.assertTrue(restored.snapshot().equals(plan.snapshot()) && restoredFurniture.snapshot().equals(furniture.snapshot()) && sampler.elapsedNanos() == nativeNanos,
+                    "Reload preserves terrain sources, street signs and junction controls without resampling");
+            helper.assertTrue(furniture.snapshot().signs().stream().filter(s -> s.id().startsWith("address/")).count() == infrastructure.facilities().size()
+                            && furniture.snapshot().signs().size() <= RoadFurniturePlan.MAX_SIGNS && furniture.signals().size() <= RoadFurniturePlan.MAX_SIGNALS,
+                    "Every maximum-size service has a native sign within the fixed national furniture bounds");
+            for (var sign : furniture.snapshot().signs()) helper.assertTrue(plan.surface(sign.point().x(), sign.point().z()).orElseThrow().shoulder()
+                            && plan.reserved(sign.point().x(), sign.y(), sign.point().z()),
+                    "Even maximum-size sign volumes use existing reserved shoulders");
             Map<String, Object> row = new java.util.LinkedHashMap<>(); row.put("countries", config.countryCount()); row.put("countrySize", config.countrySize());
             row.put("cities", f.cities().sites().size()); row.put("facilities", infrastructure.facilities().size()); row.put("accesses", access.size());
             row.put("vertices", plan.vertices().size()); row.put("spans", plan.spans().size()); row.put("sourceCoordinates", sampler.sampledCoordinates());
+            row.put("nativeLocalStreets", streets.size()); row.put("signs", furniture.snapshot().signs().size()); row.put("signals", furniture.signals().size());
             row.put("sourceHeightCalls", sampler.baseHeightCalls()); row.put("nativeNanos", nativeNanos); row.put("creationNanos", created);
             row.put("cellSize", plan.snapshot().surveyPolicy().cellSize()); results.add(row);
             com.mojang.logging.LogUtils.getLogger().info("Bounded native road plan calibration: {}", row);
@@ -108,6 +120,38 @@ public final class LostCitiesRoadConstructionGameTests {
         java.nio.file.Files.writeString(report, new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(Map.of(
                 "schema", 1, "seed", 23, "scope", "Actual native road survey and exact registered streets over an admitted synthetic city survey; full-world startup is measured separately",
                 "policy", RoadConstructionPlan.SURVEY_POLICY, "cases", results)));
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 1200, batch = BATCH)
+    public static void harborAdmissionFreezesOnlyReachableWaterfrontsAndPreservesAllExclusionsOnReload(GameTestHelper helper) {
+        for (var config : List.of(new CountryConfig(1, 1024, 8), new CountryConfig(8, 4096, 3))) for (int height : new int[]{72, 116}) {
+            var f = fixture(23, config, height);
+            var streets = LostCitiesStreetReservations.create(23, "minecraft:overworld", LostCitiesIntegration.PROFILE, f.cities(), f.terrain(), f.roads());
+            var raw = CoastalSurvey.survey(f.terrain().countries(), f.cities(), f.terrain(), f.roads(), (x, z) -> new CityTerrainSurvey.Heights(48, 63));
+            var admission = HarborAccessAdmission.admit(23, f.terrain().countries(), f.cities(), f.terrain(), f.roads(), streets, raw);
+            helper.assertTrue(!raw.isEmpty() && admission.passes() <= HarborAccessAdmission.MAX_PASSES
+                            && admission.accepted().size() + admission.rejected().size() == raw.size(),
+                    "A bounded admission records every sampled harbor, including every unavailable route");
+            var replayAdmission = HarborAccessAdmission.admit(23, f.terrain().countries(), f.cities(), f.terrain(), f.roads(), streets, raw.reversed());
+            helper.assertTrue(admission.equals(replayAdmission), "Harbor admission is independent of candidate iteration order");
+            var infrastructure = InfrastructurePlan.create(23, f.terrain().countries(), f.cities(), f.terrain(), f.roads(), admission.accepted())
+                    .withCoastalRejections(admission.rejected().stream().map(HarborAccessAdmission.Rejection::city).toList());
+            var access = RoadAccessPlanner.create(f.roads(), streets, infrastructure, f.terrain().countries());
+            var physical = RoadConstructionPlan.create(f.roads(), f.cities(), f.terrain(), access, streets, (x, z) -> new CityTerrainSurvey.Heights(48, 63));
+            for (var port : infrastructure.facilities().stream().filter(p -> p.kind() == FacilityKind.PORT).toList()) helper.assertTrue(
+                    physical.surface(port.entrance().getX(), port.entrance().getZ()).orElseThrow().halfY() == port.entrance().getY() * 2,
+                    "An accepted waterfront has a physically connected driveable grade at its immutable doorway");
+            for (var rejected : admission.rejected()) helper.assertTrue(infrastructure.omissions().stream().anyMatch(o -> o.site().equals(rejected.city())
+                            && o.kind() == FacilityKind.PORT && o.reason().equals("no_safe_access"))
+                            && infrastructure.facilities().stream().noneMatch(p -> p.site().equals(rejected.city()) && p.kind() == FacilityKind.PORT),
+                    "An unproved waterfront cannot be published as an operational port");
+            var saved = InfrastructureSavedData.create(infrastructure).save(new net.minecraft.nbt.CompoundTag(), helper.getLevel().registryAccess());
+            var restored = InfrastructureSavedData.load(saved, helper.getLevel().registryAccess());
+            helper.assertTrue(restored.healthy() && restored.plan().coasts().equals(admission.accepted()) && restored.plan().omissions().equals(infrastructure.omissions())
+                            && restored.plan().fingerprint().equals(infrastructure.fingerprint()) && saved.equals(restored.save(new net.minecraft.nbt.CompoundTag(), helper.getLevel().registryAccess())),
+                    "Native checkpoint reload preserves admitted coast evidence and explicit exclusions without a new survey");
+        }
         helper.succeed();
     }
 

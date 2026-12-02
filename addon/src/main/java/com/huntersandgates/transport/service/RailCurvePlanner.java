@@ -30,7 +30,7 @@ final class RailCurvePlanner {
             anchors.add(new Anchor(offset,position,heading));
         }
         double[] cost=new double[anchors.size()];Arrays.fill(cost,Double.POSITIVE_INFINITY);cost[0]=0;
-        int[] previous=new int[anchors.size()];Arrays.fill(previous,-1);Rail[] selected=new Rail[anchors.size()];int examined=0;
+        int[] previous=new int[anchors.size()];Arrays.fill(previous,-1);Rail[] selected=new Rail[anchors.size()];int examined=0;Map<String,Integer> blockers=new TreeMap<>();
         for(int i=0;i<anchors.size()-1;i++){
             if(!Double.isFinite(cost[i]))continue;var a=anchors.get(i);
             for(int j=i+1;j<anchors.size()&&anchors.get(j).distance-a.distance<=256;j++){
@@ -40,22 +40,39 @@ final class RailCurvePlanner {
                 double length=rail.railMath.getLength();var radii=rail.railMath.getHorizontalRadii();
                 if(length>256||length>(b.distance-a.distance)*1.6+16||radii.leftDouble()>0&&radii.leftDouble()<RailInfrastructurePlan.RADIUS-.01||radii.rightDouble()>0&&radii.rightDouble()<RailInfrastructurePlan.RADIUS-.01)continue;
                 double candidate=cost[i]+length+16;
-                if(candidate>=cost[j]||!clear(rail,facilities,from.id(),to.id()))continue;
+                if(candidate>=cost[j]||!clear(rail,facilities,from.id(),to.id(),blockers))continue;
                 cost[j]=candidate;previous[j]=i;selected[j]=rail;
             }
         }
-        if(previous[anchors.size()-1]<0)throw new IllegalArgumentException("no_collision_free_native_curve_with_16m_radius");
+        if(previous[anchors.size()-1]<0){
+            int furthest=0;for(int i=1;i<anchors.size();i++)if(Double.isFinite(cost[i]))furthest=i;
+            var at=anchors.get(furthest);String nearby=blockers.entrySet().stream().sorted(Map.Entry.<String,Integer>comparingByValue().reversed()).limit(4).map(e->e.getKey()+"="+e.getValue()).collect(java.util.stream.Collectors.joining(","));
+            throw new IllegalArgumentException("no_collision_free_native_curve_with_16m_radius:reached="+at.distance+"/"+path.distance()+"@"+at.position.getX()+","+at.position.getZ()+":blocked="+nearby);
+        }
         List<Rail> result=new ArrayList<>();for(int i=anchors.size()-1;i>0;i=previous[i])result.add(selected[i]);Collections.reverse(result);return List.copyOf(result);
     }
-    private static boolean clear(Rail rail,InfrastructurePlan facilities,String from,String to){
+    private static boolean clear(Rail rail,InfrastructurePlan facilities,String from,String to,Map<String,Integer> blockers){
         Set<InfrastructurePlan.Facility> nearby=new HashSet<>();var math=rail.railMath;
         for(int z=Math.floorDiv((int)math.minZ-10,16);z<=Math.floorDiv((int)math.maxZ+10,16);z++)
             for(int x=Math.floorDiv((int)math.minX-10,16);x<=Math.floorDiv((int)math.maxX+10,16);x++)
                 for(var facility:facilities.atChunk(x,z))if(!facility.id().equals(from)&&!facility.id().equals(to))nearby.add(facility);
         if(nearby.isEmpty())return true;
-        for(double along=0;along<=math.getLength()+1;along+=2){var p=math.getPosition(Math.min(along,math.getLength()),false);
+        // Test the actual discrete construction footprint. A blanket twenty-block
+        // strip incorrectly rejects the eighteen-block annex approaches even when
+        // every native deck and pier column is clear.
+        for(double along=0;along<=math.getLength()+.5;along+=.5){var p=math.getPosition(Math.min(along,math.getLength()),false);
             for(var facility:nearby){var f=facility.footprint();
-                if(p.x()>=f.minX()-10&&p.x()<=f.maxX()+11&&p.z()>=f.minZ()-10&&p.z()<=f.maxZ()+11)return false;
+                if(p.x()<f.minX()-10||p.x()>f.maxX()+11||p.z()<f.minZ()-10||p.z()>f.maxZ()+11)continue;
+                int y=(int)Math.floor(p.y());
+                int minX=Math.max(f.minX(),(int)Math.floor(p.x()-9)),maxX=Math.min(f.maxX(),(int)Math.floor(p.x()+9));
+                int minZ=Math.max(f.minZ(),(int)Math.floor(p.z()-9)),maxZ=Math.min(f.maxZ(),(int)Math.floor(p.z()+9));
+                for(int z=minZ;z<=maxZ;z++)for(int x=minX;x<=maxX;x++){
+                    double d=Math.hypot(p.x()-x-.5,p.z()-z-.5);boolean cross=Math.floorMod(x,16)<=1||Math.floorMod(z,16)<=1;
+                    boolean deck=d<=4&&y+7>=facility.minimumY()&&y-2<=facility.maximumY();
+                    boolean beam=cross&&d>3.5&&d<=8.5&&y-2>=facility.minimumY()&&y-2<=facility.maximumY();
+                    boolean pier=cross&&d>=7.5&&d<=8.5&&y-2>=facility.minimumY();
+                    if(deck||beam||pier){blockers.merge(facility.id(),1,Integer::sum);return false;}
+                }
             }
         }
         return true;

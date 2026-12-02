@@ -52,9 +52,14 @@ public final class CityReconstruction {
                 if(!level.hasChunkAt(pos))break;
                 inspected++;
                 if(!facility.footprint().contains(point.x(),point.z())||!level.getBlockState(pos).isAir()
-                        ||level.getBlockEntity(pos)!=null||!level.getEntities(null,new net.minecraft.world.phys.AABB(pos)).isEmpty()){
+                        ||level.getBlockEntity(pos)!=null){
                     job.cursor++;state.changed();continue;
                 }
+                // People and native vehicle collision bodies may move away later. Do not
+                // abandon their original block permanently, and do not mistake loose
+                // explosion drops for an occupied room or delete those item entities.
+                if(!level.getEntities((net.minecraft.world.entity.Entity)null,new net.minecraft.world.phys.AABB(pos),entity->
+                        entity instanceof net.minecraft.world.entity.LivingEntity||entity.canBeCollidedWith()).isEmpty())break;
                 BlockState previous=restore(repair);if(previous==null||previous.hasBlockEntity()){job.cursor++;state.changed();continue;}
                 String workshop=CityLifeService.nearest(state,property.country,property.city,java.util.Set.of("WORKSHOP"),"");
                 var company=state.business(workshop);

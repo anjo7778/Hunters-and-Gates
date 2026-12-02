@@ -180,18 +180,33 @@ public final class ModernFacilityTemplates {
     }
     private static BlockState airport(InfrastructurePlan.Facility f,int x,int h,int z,int w,int d){
         // Unobstructed 160-block runway and a separate two-floor passenger terminal.
+        if(x<2||x>w-3||z<2||z>d-3)return forecourt(f,x,h,z,w,d);
         if(z>=40)return AIR;
         if(x>=8&&x<=72&&z>=5&&z<=32){
             if((x==12||x==13)&&z>=12&&z<=16){int stairHeight=z-11;if(h==stairHeight)return Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.SOUTH);if(h>stairHeight&&h<=stairHeight+3)return AIR;}
             if(h==10)return Blocks.SMOOTH_QUARTZ.defaultBlockState();
-            if(h==5&&!(x>=12&&x<=14&&z>=12&&z<=17))return Blocks.SMOOTH_QUARTZ.defaultBlockState();
+            if(h==5)return Blocks.SMOOTH_QUARTZ.defaultBlockState();
             if(h>10)return AIR;
             if(x==8||x==72||z==5||z==32){if(z==32&&x>=36&&x<=43&&h<=3)return AIR;return h%5>=2?Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState():Blocks.WHITE_CONCRETE.defaultBlockState();}
             if(h==1&&z==10&&x%8==0)return Blocks.LECTERN.defaultBlockState();
             if(h==1&&z==22&&x>=20&&x<=50)return Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.SOUTH);
             if(h%5==4&&x%12==0&&z%8==0)return Blocks.SEA_LANTERN.defaultBlockState();
         }
-        if(x>=w-24&&x<=w-16&&z>=8&&z<=16){if(h<=12&&(x==w-24||x==w-16||z==8||z==16))return h>=9?Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState():Blocks.WHITE_CONCRETE.defaultBlockState();if(h==13)return Blocks.GRAY_CONCRETE.defaultBlockState();}
+        if(x>=w-24&&x<=w-16&&z>=8&&z<=16){
+            if(h>17)return AIR;
+            boolean wall=x==w-24||x==w-16||z==8||z==16;
+            if(wall){if(z==8&&x>=w-21&&x<=w-19&&h<=3)return AIR;return h>=9?Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState():Blocks.WHITE_CONCRETE.defaultBlockState();}
+            int stairHeight=-1;Direction up=Direction.SOUTH;
+            if(x==w-23&&z>=10&&z<=13)stairHeight=z-9;
+            else if(z==14&&x>=w-22&&x<=w-19){stairHeight=x-(w-22)+5;up=Direction.EAST;}
+            else if(x==w-18&&z>=10&&z<=13){stairHeight=22-z;up=Direction.NORTH;}
+            if(stairHeight>0){if(h==stairHeight)return Blocks.SMOOTH_QUARTZ_STAIRS.defaultBlockState().setValue(StairBlock.FACING,up);if(h>stairHeight&&h<=stairHeight+3)return AIR;if(h<stairHeight)return Blocks.SMOOTH_STONE.defaultBlockState();}
+            if(z==14&&(x==w-23&&h==4||x==w-18&&h==8))return Blocks.SMOOTH_STONE.defaultBlockState();
+            if(h==12||h==17)return Blocks.SMOOTH_QUARTZ.defaultBlockState();
+            if(h==13&&x==w-20&&z==10)return Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING,Direction.SOUTH);
+            if(h==16&&x==w-20&&z==12)return Blocks.SEA_LANTERN.defaultBlockState();
+            return AIR;
+        }
         return forecourt(f,x,h,z,w,d);
     }
     private static BlockState port(InfrastructurePlan.Facility f,int x,int h,int z,int w,int d){

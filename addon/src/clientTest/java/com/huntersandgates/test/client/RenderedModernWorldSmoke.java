@@ -11,6 +11,7 @@ import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.RoadNetworkServer;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.transport.service.MtrNativeAdapter;
+import com.huntersandgates.transport.service.MtrJourneyServer;
 import com.huntersandgates.transport.service.RailInfrastructureServer;
 import com.huntersandgates.worldgen.WorldCityServer;
 import com.mojang.blaze3d.platform.NativeImage;
@@ -86,13 +87,15 @@ public final class RenderedModernWorldSmoke {
     private Step step;
     private long stepToken;
     private int tick,frames,worldFrames,lastGuiFrame=-1,chunkRequests,captureAfter;
-    private boolean activeTick,finished,creating,reloading,captureGui;
+    private boolean activeTick,finished,creating,reloading,captureGui,stepNeedsStart;
     private String folder=WORLD,captureName;
     private UUID playerId;
     private InfrastructurePlan infrastructure;
     private InfrastructurePlan.Facility observed;
     private volatile Vec3 viewpoint;
     private long walletBefore,walletSaved,betaWarningSeen;
+    private long savedGameTime,savedNativeClock;
+    private Set<Long> savedFleet=Set.of();
     private int breadBefore;
     private String purchased;
 
@@ -194,6 +197,7 @@ public final class RenderedModernWorldSmoke {
         action("leave training menu",()->click("Close"));waitTicks("physical training runs",60);
         serverAction("stop training through its production cleanup",p->check(TrainingService.stop(p,false,"Disposable rendered acceptance stop").ok(),"Training stop failed"));
 
+        serverAction("require complete generated native rail connections",p->check(RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow().omissions().isEmpty(),"Native rail geometry was omitted: "+RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow().omissions()));
         serverAwait("automatic native rail registration and depot paths ready",p->{
             String status=RailInfrastructureServer.status(p.serverLevel());
             if(status.contains("suspended")||status.contains("failed")||status.contains("could not")||status.contains("timed out"))throw new IllegalStateException(status);
@@ -204,21 +208,37 @@ public final class RenderedModernWorldSmoke {
             check(!simulator.stations.isEmpty()&&!simulator.platforms.isEmpty()&&!simulator.routes.isEmpty()&&!simulator.depots.isEmpty()&&!simulator.sidings.isEmpty(),"Native rail registry is incomplete");
             Map<String,Object> updated=new LinkedHashMap<>(serviceEvidence);updated.put("native_stations",simulator.stations.size());updated.put("native_platforms",simulator.platforms.size());updated.put("native_routes",simulator.routes.size());updated.put("native_depots",simulator.depots.size());updated.put("native_sidings",simulator.sidings.size());serviceEvidence=Map.copyOf(updated);
         });
-        serverAction("checkpoint the original wallet and deed",p->{walletSaved=PlayerGuildFunds.balance(p);p.server.saveEverything(false,true,true);});
+        serverAction("checkpoint the original wallet deed and native fleet",p->{
+            walletSaved=PlayerGuildFunds.balance(p);savedGameTime=p.serverLevel().getGameTime();
+            var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();savedNativeClock=simulator.getCurrentMillis();
+            savedFleet=MtrJourneyServer.fleet(simulator,RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow()).keySet();
+            check(!savedFleet.isEmpty(),"The generated operational network has no native fleet");
+            Map<String,Object> updated=new LinkedHashMap<>(serviceEvidence);updated.put("gold_saved",walletSaved);updated.put("game_time_saved",savedGameTime);updated.put("native_clock_saved",savedNativeClock);updated.put("native_fleet_saved",savedFleet.stream().sorted().map(String::valueOf).toList());serviceEvidence=Map.copyOf(updated);
+            p.server.saveEverything(false,true,true);
+        });
         action("save and close the real integrated world",()->{mc.options.hideGui=false;if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
         waitFor("integrated server shut down normally",()->mc.level==null&&mc.player==null&&mc.getSingleplayerServer()==null&&mc.screen instanceof TitleScreen);
         waitTicks("closed-world interval",80);
         action("reopen the same saved world",()->{reloading=true;mc.createWorldOpenFlows().openWorld(folder,()->{throw new IllegalStateException("Native saved world open failed");});});
         waitFor("saved modern world rejoined",this::joined);
         action("retain rejoined customer",()->{playerId=mc.player.getUUID();reloading=false;});
+        serverAwait("saved native operations restored without fleet regeneration",p->RailInfrastructureServer.nativeReady(p.serverLevel()));
         serverAction("verify frozen identities, wallet and deed after actual reload",p->{
             check(ModernWorldServer.enabled(p.serverLevel()),"Saved full-world policy did not restore");
             check(currentIdentities(p).equals(identities),"A frozen physical plan changed on reload");
             check(PlayerGuildFunds.balance(p)==walletSaved&&CityLifeService.state(p.server).property(purchased).mayManage(p.getUUID()),"Wallet or purchased deed changed on reload");
             check(WorldCityServer.terrainDiagnosticsFor(p.serverLevel()).isEmpty(),"Reload resampled city terrain");
             infrastructure=InfrastructureServer.planFor(p.serverLevel()).orElseThrow();
-            reloadEvidence=Map.of("identities_unchanged",true,"wallet_unchanged",true,"deed_preserved",true,"city_terrain_resampled",false);
+            var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();var fleet=MtrJourneyServer.fleet(simulator,RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow()).keySet();
+            check(fleet.equals(savedFleet),"Reopening regenerated or duplicated a managed native fleet");
+            long gameDelta=p.serverLevel().getGameTime()-savedGameTime,nativeDelta=simulator.getCurrentMillis()-savedNativeClock;
+            check(gameDelta>=0&&nativeDelta>=0&&Math.abs(nativeDelta-50*gameDelta)<=500,"Reopened native transport caught up with wall time instead of game ticks: "+gameDelta+" ticks / "+nativeDelta+" ms");
+            reloadEvidence=Map.of("identities",currentIdentities(p),"wallet",PlayerGuildFunds.balance(p),"deed_preserved",true,"city_terrain_resampled",false,
+                    "native_fleet",fleet.stream().sorted().map(String::valueOf).toList(),"game_tick_delta",gameDelta,"native_millis_delta",nativeDelta);
         });
+        serverAction("select the saved furnished property for an exact block comparison",p->select(p,FacilityKind.PENTHOUSE));
+        serverAwait("explore the saved property through ordinary chunk requests",this::explore);
+        serverAwait("compare actual property blocks after reopen",p->verifyFacility(p,FacilityKind.PENTHOUSE));
         openTerminal(FacilityKind.PENTHOUSE);capture("reopened_property",true);action("close reopened terminal",()->click("Close"));
         action("finish with normal world shutdown",()->{if(mc.level!=null)mc.level.disconnect();mc.disconnect(new TitleScreen());});
         waitFor("final native shutdown completed",()->mc.getSingleplayerServer()==null&&mc.level==null);
@@ -236,14 +256,16 @@ public final class RenderedModernWorldSmoke {
         var cities=WorldCityServer.planFor(p.serverLevel()).orElseThrow();var terrain=WorldCityServer.terrainFor(p.serverLevel()).orElseThrow();
         check(cities.sites().stream().filter(s->s.capital()&&terrain.admitted(s.countryId(),s.cityId())).count()==2,"This acceptance world requires two naturally admitted capitals");
         check(cities.sites().stream().anyMatch(s->!s.capital()&&terrain.admitted(s.countryId(),s.cityId())),"This acceptance world requires a naturally admitted regional city");
-        check(infrastructure.omissions().isEmpty(),"Required facility placement was omitted: "+infrastructure.omissions());
-        var rail=RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow();check(rail.omissions().isEmpty(),"Native rail geometry was omitted: "+rail.omissions());
+        check(infrastructure.omissions().stream().allMatch(o->o.kind()==FacilityKind.PORT&&Set.of("no_coastal_water","no_safe_access").contains(o.reason())),"Required facility placement was omitted: "+infrastructure.omissions());
+        var rail=RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow();
         for(FacilityKind kind:FacilityKind.values())infrastructure.facilities().stream().filter(f->f.kind()==kind&&f.countryId()==0&&f.cityId()==0).findFirst().ifPresent(f->selected.put(kind,f));
         p.getCapability(SololevelingModVariables.PLAYER_VARIABLES_CAPABILITY,null).orElseThrow().golds=1_000_000;
         p.setGameMode(GameType.SPECTATOR);
         worldEvidence=Map.of("seed",seed,"countries",2,"country_size",4096,"regional_sites_per_country",1,
                 "identities",Map.copyOf(identities),"facilities",infrastructure.facilities().size(),"coastal_sites",infrastructure.coasts().size(),
-                "road_vertices",RoadConstructionServer.planFor(p.serverLevel()).orElseThrow().vertices().size(),"native_rail_segments",rail.tracks().size());
+                "road_vertices",RoadConstructionServer.planFor(p.serverLevel()).orElseThrow().vertices().size(),"native_rail_segments",rail.tracks().size(),
+                "coastal_exclusions",infrastructure.omissions().stream().map(o->Map.of("country",o.site().countryId(),"city",o.site().cityId(),"reason",o.reason())).toList());
+        var details=new LinkedHashMap<>(worldEvidence);details.put("rail_omissions",rail.omissions());worldEvidence=Map.copyOf(details);
     }
     private void select(ServerPlayer p,FacilityKind kind){
         observed=Optional.ofNullable(selected.get(kind)).orElseThrow(()->new IllegalStateException("No capital facility: "+kind));exploration.clear();var b=observed.footprint();
@@ -259,13 +281,19 @@ public final class RenderedModernWorldSmoke {
         check(level.getBlockState(f.entrance()).getCollisionShape(level,f.entrance()).isEmpty()&&level.getBlockState(f.entrance().above()).getCollisionShape(level,f.entrance().above()).isEmpty(),"Actual entrance is obstructed");
         check(!level.getBlockState(f.entrance().below()).getCollisionShape(level,f.entrance().below()).isEmpty(),"Actual entrance has no foundation");
         Map<String,Integer> palette=new TreeMap<>();var pos=new BlockPos.MutableBlockPos();var b=f.footprint();
+        MessageDigest hash;try{hash=MessageDigest.getInstance("SHA-256");}catch(java.security.NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
+        Map<net.minecraft.world.level.block.state.BlockState,byte[]> encoded=new HashMap<>();int blocks=0;
+        hash.update((f.id()+"|"+b+"|"+f.minimumY()+"|"+f.maximumY()+"\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));
         for(int y=f.minimumY();y<=f.maximumY();y++)for(int z=b.minZ();z<=b.maxZ();z++)for(int x=b.minX();x<=b.maxX();x++){
             pos.set(x,y,z);var state=level.getBlockState(pos);if(!state.isAir())palette.merge(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString(),1,Integer::sum);
+            hash.update(encoded.computeIfAbsent(state,value->(value.toString()+"\n").getBytes(java.nio.charset.StandardCharsets.UTF_8)));blocks++;
         }
         check(palette.size()>=4,"Generated facility lacks its physical palette");
         if(kind==FacilityKind.PENTHOUSE)check(palette.containsKey("minecraft:light_blue_bed")&&palette.containsKey("minecraft:barrel")&&palette.containsKey("minecraft:furnace"),"Residence is not furnished with working native blocks");
         if(kind==FacilityKind.TRAINING_CENTER)check(palette.containsKey("minecraft:reinforced_deepslate")&&palette.containsKey("minecraft:lodestone"),"Training facility lacks containment or installed equipment");
-        facilityScans.put(f.id(),Map.of("kind",kind.name(),"entrance",List.of(f.entrance().getX(),f.entrance().getY(),f.entrance().getZ()),"chunks",b.chunks(),"palette",palette,"complete",true));facilityEvidence=Map.copyOf(facilityScans);return true;
+        String digest=HexFormat.of().formatHex(hash.digest());var previous=facilityScans.get(f.id());
+        if(previous instanceof Map<?,?> scan)check(digest.equals(scan.get("sha256")),"Saved facility blocks changed on actual reopen: "+f.id());
+        facilityScans.put(f.id(),Map.of("kind",kind.name(),"entrance",List.of(f.entrance().getX(),f.entrance().getY(),f.entrance().getZ()),"bounds",List.of(b.minX(),f.minimumY(),b.minZ(),b.maxX(),f.maximumY(),b.maxZ()),"block_count",blocks,"sha256",digest,"chunks",b.chunks(),"palette",palette,"complete",true,"entrance_clear",true));facilityEvidence=Map.copyOf(facilityScans);return true;
     }
     private void observe(ServerPlayer p,FacilityKind kind){
         observed=selected.get(kind);var b=observed.footprint();double cx=(b.minX()+b.maxX())/2.0,cz=(b.minZ()+b.maxZ())/2.0;
@@ -334,10 +362,22 @@ public final class RenderedModernWorldSmoke {
             if(creating&&mc.screen instanceof ConfirmScreen s&&(s.getTitle().equals(Component.translatable("selectWorld.warning.experimental.title"))||s.getTitle().equals(Component.translatable("selectWorld.warning.deprecated.title")))){click(Component.translatable("gui.yes").getString());return;}
             if(dismissTutorial())return;
             if(reloading&&mc.screen instanceof BackupConfirmScreen s){s.children().stream().filter(Button.class::isInstance).map(Button.class::cast).filter(b->b.getMessage().equals(Component.translatable("selectWorld.backupJoinSkipButton"))).findFirst().orElseThrow().onPress();return;}
-            if(step==null){if(mc.screen!=null&&frames==lastGuiFrame)return;step=steps.poll();if(step==null){if(!watchdog.finish())return;finished=true;report("passed",null);LOG.info("HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots",passed.size(),screenshots.size());mc.stop();return;}
-                LOG.info("Modern verification: {}",step.name);stepToken=watchdog.beginStep(step.name,System.nanoTime());if(stepToken<0)return;report("running",null);step.start.run();}
-            if(step.done.getAsBoolean()){if(!watchdog.completeStep(stepToken))return;passed.add(step.name);step=null;if(mc.screen!=null)lastGuiFrame=frames;}
+            if(step==null&&!armNextStep())return;
+            if(stepNeedsStart){if(mc.screen!=null&&frames==lastGuiFrame)return;stepNeedsStart=false;step.start.run();}
+            if(step.done.getAsBoolean()){
+                if(!watchdog.completeStep(stepToken))return;passed.add(step.name);step=null;if(mc.screen!=null)lastGuiFrame=frames;
+                // Arm the next deadline before yielding to rendering or world
+                // startup. A stalled frame between steps must not escape the
+                // per-step limit and run until the much longer suite deadline.
+                armNextStep();
+            }
         }catch(Throwable error){fail(error);}finally{activeTick=false;}
+    }
+    private boolean armNextStep(){
+        step=steps.poll();
+        if(step==null){if(!watchdog.finish())return false;finished=true;report("passed",null);LOG.info("HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots",passed.size(),screenshots.size());mc.stop();return false;}
+        LOG.info("Modern verification: {}",step.name);stepToken=watchdog.beginStep(step.name,System.nanoTime());if(stepToken<0)return false;
+        stepNeedsStart=true;report("running",null);return true;
     }
     private boolean dismissTutorial(){
         String name=mc.screen==null?"":mc.screen.getClass().getName();boolean society=name.equals("com.nexshey.huntersociety.client.HunterSocietyTutorialWelcomeScreen"),system=name.equals("com.nexs.sls.client.SLSTutorialWelcomeScreen");if(!society&&!system)return false;

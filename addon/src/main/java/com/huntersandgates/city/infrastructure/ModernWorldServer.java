@@ -37,10 +37,11 @@ public final class ModernWorldServer {
         if(!(event.getLevel() instanceof ServerLevel level)||!level.dimension().equals(Level.OVERWORLD))return;
         CountryServer.requireThread(level.getServer());ACTIVE.remove(level);NOTICES.remove(level);
         var root=level.getServer().getWorldPath(LevelResource.ROOT);var owner=level.getServer().getSingleplayerProfile();
+        if(Files.exists(root.resolve("data").resolve(ModernGenerationQuarantine.FAILURE_MARKER)))throw new IllegalStateException("A recorded modern construction failure is preserved. Automatic generation cannot resume or fall back to an older policy.");
         Optional<Boolean> request=owner==null?Optional.empty():NewWorldInfrastructureHandoff.consume(root,owner.getId());if(owner==null)NewWorldInfrastructureHandoff.cancel();
         var factory=new SavedData.Factory<ModernWorldSavedData>(ModernWorldSavedData::unreadableFile,ModernWorldSavedData::load,null);
         ModernWorldSavedData saved=level.getDataStorage().get(factory,ModernWorldSavedData.NAME);
-        boolean exists=Files.exists(root.resolve("data").resolve(ModernWorldSavedData.NAME+".dat"));if(saved==null&&exists)saved=ModernWorldSavedData.unreadableFile();
+        boolean exists=Files.exists(root.resolve("data").resolve(ModernWorldSavedData.NAME+".dat"))||Files.exists(root.resolve("data").resolve(ModernWorldSavedData.NAME+".dat_old"));if(saved==null&&exists)saved=ModernWorldSavedData.unreadableFile();
         if(saved!=null&&!saved.healthy())throw new IllegalStateException("Modern-world activation is unreadable. Its data is preserved; generation cannot fall back to a conflicting older policy.");
         boolean fresh=saved==null&&!exists&&request.orElse(false)&&!((ServerLevelData)level.getLevelData()).isInitialized()
                 &&WorldCityServer.terrainDiagnosticsFor(level).isPresent()&&RoadNetworkServer.diagnosticsFor(level).map(d->d.createdDuringLoad()&&d.newCityWorld()).orElse(false);
@@ -58,6 +59,19 @@ public final class ModernWorldServer {
             String rail=com.huntersandgates.transport.service.RailInfrastructureServer.planFor(level).orElseThrow().fingerprint();
             if(saved==null){saved=ModernWorldSavedData.create(true,cities,roads,facilities,construction,rail);level.getDataStorage().set(ModernWorldSavedData.NAME,saved);}
             else if(!saved.matches(cities,roads,facilities,construction,rail))throw new IllegalStateException("Modern-world component identities no longer match the saved activation");
+            if(fresh){
+                // Freeze the activation and its component records before native
+                // spawn preparation can request the first modern FEATURES chunk.
+                // A crash during that first construction must not reopen under
+                // the previous city-only policy merely because autosave had not run.
+                try{
+                    Files.createDirectories(root.resolve("data"));
+                    level.getDataStorage().save();net.neoforged.neoforge.common.IOUtilities.waitUntilIOWorkerComplete();
+                    var tag=net.minecraft.nbt.NbtIo.readCompressed(root.resolve("data").resolve(ModernWorldSavedData.NAME+".dat"),net.minecraft.nbt.NbtAccounter.create(1_048_576));
+                    var durable=ModernWorldSavedData.load(tag.getCompound("data"),level.registryAccess());
+                    if(!durable.healthy()||!durable.enabled()||!durable.matches(cities,roads,facilities,construction,rail))throw new IllegalStateException("Durable modern activation does not match the frozen plans");
+                }catch(java.io.IOException cannotPreserve){throw new IllegalStateException("Modern activation could not be durably saved before construction",cannotPreserve);}
+            }
             LogUtils.getLogger().info("Modern-world policy active: infrastructure {}, construction {}",facilities,construction);
         }catch(RuntimeException|Error failure){ACTIVE.remove(level);InfrastructureServer.clear(level);RoadConstructionServer.clear(level);com.huntersandgates.transport.service.RailInfrastructureServer.clear(level);NOTICES.put(level,"Modern-world data is preserved and generation is stopped.");throw failure;}
     }

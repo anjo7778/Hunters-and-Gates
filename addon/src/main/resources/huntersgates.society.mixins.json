@@ -36,7 +36,12 @@
     "HunterCountryOperationMixin",
     "HunterCountryEmergencyMixin",
     "CityGateBreakMixin",
-    "CityGateIncidentAccessor"
+    "CityGateIncidentAccessor",
+    "CityHunterPresenceInvoker",
+    "CityHunterPresenceMixin",
+    "CityHunterEmergencyTravelMixin",
+    "CityHunterGuildTravelMixin",
+    "CityHunterIndependentTravelMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -21,6 +21,8 @@ public final class RailInfrastructurePlan {
     public static final int HEIGHT = 13, RADIUS = 16, SUPPORT_DEPTH = 272, MAX_RAILS = 131072, MAX_LINKS = 1024;
     public record Stop(String id, InfrastructurePlan.Facility facility, Position inside, Position entrance, Rail track, boolean depot) {
         public BlockPos boarding() {
+            if(track.getTransportMode()==TransportMode.BOAT)return WaterwayPlan.dock(facility).boarding();
+            if(track.getTransportMode()==TransportMode.AIRPLANE)return new BlockPos((int)entrance.getX()-2,(int)inside.getY()+3,(int)inside.getZ()-3);
             long x = (inside.getX() + entrance.getX()) / 2, z = (inside.getZ() + entrance.getZ()) / 2;
             return new BlockPos((int)x + (inside.getZ() != entrance.getZ() ? 3 : 0), (int)inside.getY() + 1,
                     (int)z + (inside.getX() != entrance.getX() ? 3 : 0));
@@ -36,26 +38,33 @@ public final class RailInfrastructurePlan {
     private final Map<String,Track> tracks;
     private final Map<Long,List<Track>> chunks;
     private final Map<String,Stop> byId;
+    private final WaterwayPlan waterways;
     private RailInfrastructurePlan(String fingerprint, List<Stop> stops, List<Link> links, List<String> omissions, Map<String,Track> tracks) {
-        this.fingerprint=fingerprint; this.stops=List.copyOf(stops); this.links=List.copyOf(links); this.omissions=List.copyOf(omissions); this.tracks=Map.copyOf(tracks);
+        this(fingerprint,stops,links,omissions,tracks,null);
+    }
+    private RailInfrastructurePlan(String fingerprint, List<Stop> stops, List<Link> links, List<String> omissions, Map<String,Track> tracks,WaterwayPlan waterways) {
+        this.fingerprint=fingerprint; this.stops=List.copyOf(stops); this.links=List.copyOf(links); this.omissions=List.copyOf(omissions); this.tracks=Map.copyOf(tracks);this.waterways=waterways;
         Map<String,Stop> stopMap=new HashMap<>(); stops.forEach(s->stopMap.put(s.id(),s)); byId=Map.copyOf(stopMap);
         Map<Long,List<Track>> index = new HashMap<>();
         for (Track track:tracks.values()) {
-            var m=track.rail.railMath;
-            for (int z=Math.floorDiv((int)m.minZ-10,16);z<=Math.floorDiv((int)m.maxZ+10,16);z++)
-                for (int x=Math.floorDiv((int)m.minX-10,16);x<=Math.floorDiv((int)m.maxX+10,16);x++)
-                    index.computeIfAbsent(ChunkPos.asLong(x,z),k->new ArrayList<>()).add(track);
+            int radius=track.rail.getTransportMode()==TransportMode.AIRPLANE?19:10;Set<Long> covered=new HashSet<>();
+            for(var p:track.samples)for(int z=Math.floorDiv((int)Math.floor(p.z())-radius,16);z<=Math.floorDiv((int)Math.ceil(p.z())+radius,16);z++)
+                for(int x=Math.floorDiv((int)Math.floor(p.x())-radius,16);x<=Math.floorDiv((int)Math.ceil(p.x())+radius,16);x++)covered.add(ChunkPos.asLong(x,z));
+            for(long key:covered)index.computeIfAbsent(key,k->new ArrayList<>()).add(track);
         }
         Map<Long,List<Track>> frozen=new HashMap<>();index.forEach((k,v)->frozen.put(k,List.copyOf(v)));chunks=Map.copyOf(frozen);
     }
     public String fingerprint(){return fingerprint;} public List<Stop> stops(){return stops;} public List<Link> links(){return links;}
     public List<String> omissions(){return omissions;} public Collection<Track> tracks(){return tracks.values();}
+    public List<String> waterwayExclusions(){return waterways==null?List.of():waterways.exclusions();}
     public Optional<Stop> stop(String id){return Optional.ofNullable(byId.get(id));}
     public List<Track> atChunk(int x,int z){return chunks.getOrDefault(ChunkPos.asLong(x,z),List.of());}
     public boolean reservesChunk(int x,int z){return chunks.containsKey(ChunkPos.asLong(x,z)) || stops.stream().anyMatch(s->s.facility.footprint().intersectsChunk(x,z));}
     public boolean reserved(int x,int y,int z){
-        for (Track track:atChunk(x>>4,z>>4)) for(Vector p:track.samples)
-            if(Math.abs(p.x()-x-.5)<=10&&Math.abs(p.z()-z-.5)<=10&&y>=Math.floor(p.y())-SUPPORT_DEPTH&&y<=Math.ceil(p.y())+7)return true;
+        for (Track track:atChunk(x>>4,z>>4)) for(Vector p:track.samples){
+            var mode=track.rail.getTransportMode();int radius=mode==TransportMode.AIRPLANE?19:10,below=mode==TransportMode.TRAIN?SUPPORT_DEPTH:4,above=mode==TransportMode.AIRPLANE?18:7;
+            if(Math.abs(p.x()-x-.5)<=radius&&Math.abs(p.z()-z-.5)<=radius&&y>=Math.floor(p.y())-below&&y<=Math.ceil(p.y())+above)return true;
+        }
         return false;
     }
     public Optional<Column> column(int x,int z){
@@ -68,7 +77,15 @@ public final class RailInfrastructurePlan {
         if(best>3.5&&!beam)return Optional.empty();
         return Optional.of(new Column((int)Math.floor(near.y()),(int)Math.round(best),support,beam));
     }
+    public OptionalInt waterColumn(int x,int z){
+        for(var track:atChunk(x>>4,z>>4))if(track.rail.getTransportMode()==TransportMode.BOAT)for(var p:track.samples)
+            if(Math.hypot(p.x()-x-.5,p.z()-z-.5)<=3.25)return OptionalInt.of((int)Math.round(p.y()));
+        return OptionalInt.empty();
+    }
     public static RailInfrastructurePlan create(RoadConstructionPlan road, InfrastructurePlan facilities){
+        return create(road,facilities,WaterwayPlan.empty(facilities));
+    }
+    public static RailInfrastructurePlan create(RoadConstructionPlan road, InfrastructurePlan facilities,WaterwayPlan waterways){
         var router=new RoadVehicleRoute(road);List<Stop> stops=new ArrayList<>();Map<String,Track> tracks=new TreeMap<>();
         for(var f:facilities.facilities())if(f.kind()==FacilityKind.RAIL_STATION||f.kind()==FacilityKind.METRO_STATION||f.kind()==FacilityKind.RAIL_DEPOT){
             BlockPos e=f.entrance();var direction=f.facing().getOpposite();
@@ -106,15 +123,22 @@ public final class RailInfrastructurePlan {
         airports.sort(Comparator.comparing(Stop::id));
         for(int i=1;i<airports.size();i++){var a=airports.get(i-1);var b=airports.get(i);String id="mtr/"+UUID.nameUUIDFromBytes(("flight:"+a.id()+">"+b.id()).getBytes(StandardCharsets.UTF_8));
             links.add(new Link(id,a.id(),b.id(),Math.max(1,a.entrance.manhattanDistance(b.entrance)),List.of()));}
+        Set<String> ports=new TreeSet<>();waterways.connections().forEach(c->{ports.add(c.from());ports.add(c.to());});
+        for(String id:ports){var f=facilities.facilities().stream().filter(p->p.id().equals(id)).findFirst().orElseThrow();var dock=WaterwayPlan.dock(f);var nativeRails=dock.rails();
+            stops.add(new Stop(f.id(),f,dock.platformStart(),dock.platformEnd(),nativeRails.get(2),false));
+            stops.add(new Stop("depot/"+f.id(),f,dock.sidingStart(),dock.sidingEnd(),nativeRails.getFirst(),true));nativeRails.forEach(r->put(tracks,r));
+        }
+        for(var connection:waterways.connections()){connection.rails().forEach(r->put(tracks,r));String id="mtr/"+UUID.nameUUIDFromBytes(("ferry:"+connection.from()+">"+connection.to()).getBytes(StandardCharsets.UTF_8));
+            links.add(new Link(id,connection.from(),connection.to(),connection.distance(),connection.rails().stream().map(Rail::getHexId).toList()));}
         stops.sort(Comparator.comparing(Stop::id));
-        String canonical=POLICY+"\n"+road.fingerprint()+"\n"+facilities.fingerprint()+"\n"+links+"\n"+omissions+"\n"+String.join(",",tracks.keySet());
-        try{return new RailInfrastructurePlan(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(canonical.getBytes(StandardCharsets.UTF_8))),stops,links,omissions,tracks);}
+        String canonical=POLICY+"\n"+road.fingerprint()+"\n"+facilities.fingerprint()+"\n"+waterways.fingerprint()+"\n"+links+"\n"+omissions+"\n"+String.join(",",tracks.keySet());
+        try{return new RailInfrastructurePlan(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(canonical.getBytes(StandardCharsets.UTF_8))),stops,links,omissions,tracks,waterways);}
         catch(java.security.NoSuchAlgorithmException impossible){throw new AssertionError(impossible);}
     }
     private static void put(Map<String,Track> tracks,Rail rail){
         if(tracks.size()>=MAX_RAILS&&!tracks.containsKey(rail.getHexId()))throw new IllegalStateException("Rail segment budget exceeded");
         List<Vector> samples=new ArrayList<>();double length=rail.railMath.getLength();
-        if(length>256)throw new IllegalArgumentException("native_span_exceeds_bound");
+        if(length>(rail.getTransportMode()==TransportMode.BOAT?WaterwayPlan.MAX_SPAN:256))throw new IllegalArgumentException("native_span_exceeds_bound");
         for(double p=0;p<length;p++)samples.add(rail.railMath.getPosition(p,false));samples.add(rail.railMath.getPosition(length,false));
         tracks.putIfAbsent(rail.getHexId(),new Track(rail,List.copyOf(samples)));
     }

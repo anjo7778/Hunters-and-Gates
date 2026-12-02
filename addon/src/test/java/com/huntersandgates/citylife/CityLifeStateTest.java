@@ -101,4 +101,18 @@ final class CityLifeStateTest {
         state.trainingReport(report);state.trainingReport(report);assertEquals(1,state.reports().size());assertEquals(money,state.totalGold());
         assertEquals(report,CityLifeCodec.decode(CityLifeCodec.encode(state)).reports().iterator().next());
     }
+    @Test void nativeHunterJourneyKeepsOperationViewAndTicketWithoutDuplicateIdentity(){
+        var state=populated();UUID hunter=UUID.randomUUID(),operation=UUID.randomUUID();
+        var journey=new HunterJourney(hunter,operation,JourneyKind.GUILD_GATE,"f/0/0/house/0","f/0/0/shop/0",new Position(10,71,20),9);
+        journey.view=UUID.randomUUID();journey.trip=UUID.randomUUID();journey.stage=JourneyStage.TRAVELLING;
+        journey.previousGroup=UUID.randomUUID();journey.nextAttemptTick=200;state.hunterJourneys.put(hunter,journey);
+        long gold=state.totalGold();var restored=CityLifeCodec.decode(CityLifeCodec.encode(state)).hunterJourney(hunter);
+        assertEquals(operation,restored.operation());assertEquals(journey.view(),restored.view());assertEquals(journey.trip(),restored.trip());
+        assertEquals(JourneyStage.TRAVELLING,restored.stage());assertEquals(gold,state.totalGold());assertNull(state.civilian(hunter));
+        var duplicate=new HunterJourney(UUID.randomUUID(),operation,JourneyKind.GUILD_GATE,journey.origin(),journey.destination(),journey.target(),9);
+        duplicate.view=journey.view;state.hunterJourneys.put(duplicate.hunter,duplicate);
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(state)));
+        state.hunterJourneys.remove(duplicate.hunter);journey.trip=null;
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(state)));
+    }
 }

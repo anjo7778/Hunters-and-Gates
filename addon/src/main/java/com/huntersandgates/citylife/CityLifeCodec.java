@@ -29,12 +29,14 @@ public final class CityLifeCodec {
         root.addProperty("personCursor", s.personCursor); root.addProperty("incidentCursor", s.incidentCursor); root.addProperty("density", s.density);
         root.addProperty("businessCursor",s.businessCursor);
         root.addProperty("parcelCursor",s.parcelCursor);
+        root.addProperty("hunterCursor",s.hunterCursor);
         root.add("properties", JSON.toJsonTree(s.properties.values())); root.add("civilians", JSON.toJsonTree(s.civilians.values()));
         root.add("households", JSON.toJsonTree(s.households.values())); root.add("businesses", JSON.toJsonTree(s.businesses.values()));
         root.add("incidents", JSON.toJsonTree(s.incidents.values())); root.add("reports", JSON.toJsonTree(s.reports.values()));
         root.add("trainingSessions", JSON.toJsonTree(s.trainingSessions.values()));
         root.add("repairs",JSON.toJsonTree(s.repairs.values()));
         root.add("parcels",JSON.toJsonTree(s.parcels.values()));
+        root.add("hunterJourneys",JSON.toJsonTree(s.hunterJourneys.values()));
         JsonArray funds = new JsonArray(); s.publicFunds.forEach((country, amount) -> {
             JsonObject row = new JsonObject(); row.addProperty("country", country); row.addProperty("amount", amount); funds.add(row);
         }); root.add("publicFunds", funds);
@@ -50,7 +52,7 @@ public final class CityLifeCodec {
         if (json == null || json.isBlank() || json.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES)
             throw new IllegalArgumentException("Invalid civilian save size");
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-        fields(root, "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels");
+        fields(root, "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
         if (number(root, "schema", 1, 1) != 1) throw new IllegalArgumentException("Unsupported civilian schema");
         CityLifeState s = new CityLifeState();
         s.infrastructureFingerprint = text(root, "infrastructure", 64, true);
@@ -63,6 +65,7 @@ public final class CityLifeCodec {
         s.incidentCursor = integer(root, "incidentCursor", 0, CityLifeState.MAX_INCIDENTS);
         s.businessCursor=integer(root,"businessCursor",0,CityLifeState.MAX_BUSINESSES);
         s.parcelCursor=integer(root,"parcelCursor",0,512);
+        s.hunterCursor=integer(root,"hunterCursor",0,512);
         s.density = integer(root, "density", 0, 64);
         for (JsonElement raw : array(root, "publicFunds", 32)) {
             JsonObject row = object(raw); fields(row, "country", "amount");
@@ -154,8 +157,21 @@ public final class CityLifeCodec {
             if(parcelBytes>8*1024*1024)throw invalid();
             Parcel parcel=new Parcel(uuid(row,"id"),uuid(row,"sender"),uuid(row,"recipient"),text(row,"origin",128,false),text(row,"destination",128,false),item.isEmpty()?"{}":item,number(row,"openedCycle",0,Long.MAX_VALUE));
             parcel.item=item;parcel.trip=uuid(row,"trip");parcel.status=enumeration(row,"status",ParcelStatus.class);parcel.completedCycle=number(row,"completedCycle",-1,Long.MAX_VALUE);
-            if(parcel.item.isEmpty()!=(parcel.status==ParcelStatus.CLAIMED)||parcel.completedCycle==-1!=(parcel.status==ParcelStatus.IN_TRANSIT))throw invalid();
+            if(parcel.item.isEmpty()!=(parcel.status==ParcelStatus.CLAIMED)||parcel.completedCycle==-1!=(parcel.status==ParcelStatus.IN_TRANSIT)
+                    ||parcel.completedCycle>=0&&parcel.completedCycle<parcel.openedCycle)throw invalid();
             put(s.parcels,parcel.id,parcel);
+        }
+        for(JsonElement raw:array(root,"hunterJourneys",512)){
+            JsonObject row=object(raw);
+            optionalFields(row,Set.of("view","trip","previousGroup"),"hunter","operation","kind","origin","destination","target","createdCycle","stage","nextAttemptTick","walkDueCycle","changedCycle","previousNoAi");
+            HunterJourney journey=new HunterJourney(uuid(row,"hunter"),uuid(row,"operation"),enumeration(row,"kind",JourneyKind.class),
+                    text(row,"origin",128,false),text(row,"destination",128,false),position(object(row.get("target"))),number(row,"createdCycle",0,Long.MAX_VALUE));
+            journey.view=optionalUuid(row,"view");journey.trip=optionalUuid(row,"trip");journey.previousGroup=optionalUuid(row,"previousGroup");
+            journey.stage=enumeration(row,"stage",JourneyStage.class);journey.nextAttemptTick=number(row,"nextAttemptTick",0,Long.MAX_VALUE);
+            journey.walkDueCycle=number(row,"walkDueCycle",0,Long.MAX_VALUE);journey.changedCycle=number(row,"changedCycle",journey.createdCycle,Long.MAX_VALUE);
+            journey.previousNoAi=flag(row,"previousNoAi");
+            if(journey.stage==JourneyStage.TRAVELLING&&journey.trip==null)throw invalid();
+            put(s.hunterJourneys,journey.hunter,journey);
         }
         validate(s); return s;
     }
@@ -190,6 +206,10 @@ public final class CityLifeCodec {
         for (TrainingReservation reservation:s.trainingSessions.values()) if(!s.properties.containsKey(reservation.facility())||s.reports.containsKey(reservation.id())) throw invalid();
         for(RepairJob job:s.repairs.values())if(!s.properties.containsKey(job.facility))throw invalid();
         for(Parcel parcel:s.parcels.values())if(!s.properties.containsKey(parcel.origin)||!s.properties.containsKey(parcel.destination))throw invalid();
+        Set<UUID> hunterViews=new HashSet<>(),hunterTrips=new HashSet<>();
+        for(HunterJourney journey:s.hunterJourneys.values()){
+            if(journey.view!=null&&!hunterViews.add(journey.view)||journey.trip!=null&&!hunterTrips.add(journey.trip))throw invalid();
+        }
     }
     private static Position position(JsonObject row) { fields(row,"x","y","z"); return new Position(integer(row,"x",-2_000_000,2_000_000),integer(row,"y",-64,319),integer(row,"z",-2_000_000,2_000_000)); }
     private static void fields(JsonObject row,String... names) { if (!row.keySet().equals(Set.of(names))) throw invalid(); }

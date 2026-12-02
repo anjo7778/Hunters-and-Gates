@@ -49,7 +49,7 @@ public final class RoadConstructionServer {
 
     /** Only the full-world coordinator may authorize a missing checkpoint before spawn. */
     public static void initialize(ServerLevel level, boolean freshAuthorized) {
-        CountryServer.requireThread(level.getServer()); ACTIVE.remove(level);
+        CountryServer.requireThread(level.getServer()); ACTIVE.remove(level); RoadFurnitureServer.clear(level);
         if (!Level.OVERWORLD.equals(level.dimension()) || !LostCitiesIntegration.available())
             throw new IllegalStateException("Road construction requires the reviewed city runtime in the Overworld");
         var graph = RoadNetworkServer.planFor(level).orElseThrow(); var geometry = WorldCityServer.planFor(level).orElseThrow();
@@ -63,16 +63,20 @@ public final class RoadConstructionServer {
         var streets = LostCitiesStreetReservations.create(level.getSeed(), level.dimension().location().toString(),
                 LostCitiesIntegration.selectedProfile(level), geometry, terrain, graph);
         var access = RoadAccessPlanner.create(graph, streets, infrastructure, terrain.countries());
-        RoadConstructionPlan plan; Diagnostics diagnostics;
+        RoadConstructionPlan plan; RoadFurniturePlan furniture; Diagnostics diagnostics;
         if (saved == null) {
             var sampler = new RoadTerrainSampler(level);
             plan = RoadConstructionPlan.create(graph, geometry, terrain, access, streets, sampler);
-            saved = RoadConstructionSavedData.create(plan); level.getDataStorage().set(RoadConstructionSavedData.NAME, saved);
+            furniture = RoadFurniturePlan.create(plan, infrastructure, graph, terrain.countries());
+            saved = RoadConstructionSavedData.create(plan, furniture); level.getDataStorage().set(RoadConstructionSavedData.NAME, saved);
             diagnostics = new Diagnostics(true, sampler.sampledCoordinates(), sampler.baseHeightCalls(), sampler.elapsedNanos());
         } else {
             plan = saved.restore(graph, geometry, terrain, access, streets); diagnostics = new Diagnostics(false, 0, 0);
+            furniture = RoadFurniturePlan.restore(saved.furniture().orElseThrow(() -> new IllegalStateException("Frozen road signs and controls are missing")),
+                    plan, infrastructure, graph, terrain.countries());
         }
         ACTIVE.put(level, new Active(plan, saved, diagnostics));
+        RoadFurnitureServer.initialize(level, plan, furniture);
     }
     public static Optional<RoadConstructionPlan> planFor(ServerLevel level) { return Optional.ofNullable(ACTIVE.get(level)).map(Active::plan); }
     public static Optional<RoadConstructionSavedData> checkpointFor(ServerLevel level) {
@@ -94,6 +98,8 @@ public final class RoadConstructionServer {
             return new RoadConstruction.Result(0, 0, 0, 0, 0);
         if (chunk.hasData(CHUNK_PROOF)) throw new IllegalStateException("A partially generated road chunk must not be reconstructed from changed terrain");
         var result = RoadConstruction.build(chunk, active.plan);
+        var furniture = RoadFurnitureServer.planFor(region.getLevel()).orElseThrow(() -> new IllegalStateException("Physical road furniture was not initialized"));
+        RoadFurnitureGeneration.build(chunk, active.plan, furniture, region.registryAccess());
         if (result.columns() > 0) chunk.setData(CHUNK_PROOF, active.plan.fingerprint());
         return result;
     }
@@ -132,9 +138,15 @@ public final class RoadConstructionServer {
         var chunk = event.getChunk(); int x = chunk.getPos().x, z = chunk.getPos().z;
         if (chunk.getPersistedStatus().isBefore(ChunkStatus.FEATURES) || !chunk.hasData(CHUNK_PROOF)
                 || !active.plan.fingerprint().equals(chunk.getData(CHUNK_PROOF)) || !active.plan.reservesChunk(x, z)) return;
-        level.getServer().execute(() -> { if (ACTIVE.get(level) == active) active.data.markComplete(x, z, active.plan); });
+        level.getServer().execute(() -> { if (ACTIVE.get(level) == active) { active.data.markComplete(x, z, active.plan); RoadFurnitureServer.loadedChunk(level, x, z); } });
     }
-    public static void clear(ServerLevel level) { ACTIVE.remove(level); }
+    @SubscribeEvent public static void chunkUnloaded(ChunkEvent.Unload event) {
+        if (event.getLevel() instanceof ServerLevel level) {
+            int x = event.getChunk().getPos().x, z = event.getChunk().getPos().z;
+            level.getServer().execute(() -> RoadFurnitureServer.unloadedChunk(level, x, z));
+        }
+    }
+    public static void clear(ServerLevel level) { ACTIVE.remove(level); RoadFurnitureServer.clear(level); }
     @SubscribeEvent public static void unloaded(LevelEvent.Unload event) { if (event.getLevel() instanceof ServerLevel level) clear(level); }
-    @SubscribeEvent public static void stopped(ServerStoppedEvent event) { ACTIVE.keySet().removeIf(level -> level.getServer() == event.getServer()); }
+    @SubscribeEvent public static void stopped(ServerStoppedEvent event) { ACTIVE.keySet().removeIf(level -> level.getServer() == event.getServer()); RoadFurnitureServer.stopped(event.getServer()); }
 }

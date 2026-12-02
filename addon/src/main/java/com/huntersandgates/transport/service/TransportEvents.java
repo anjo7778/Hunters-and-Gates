@@ -25,6 +25,7 @@ public final class TransportEvents {
     @SubscribeEvent public static void starting(ServerAboutToStartEvent event) { if (ModList.get().isLoaded("mtr")) MtrNativeAdapter.configure(event.getServer()); }
     @SubscribeEvent public static void tick(LevelTickEvent.Post event) {
         if (event.getLevel() instanceof ServerLevel level && level.dimension().equals(Level.OVERWORLD)) {
+            com.huntersandgates.transport.roads.RoadFurnitureServer.tick(level);
             if (enabled()) RoadTrafficServer.tick(level);
             if (ModList.get().isLoaded("mtr")) { RailInfrastructureServer.tick(level); MtrJourneyServer.tick(level); }
         }

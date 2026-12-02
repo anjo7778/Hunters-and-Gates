@@ -7,9 +7,13 @@
   "mixins": [
     "MtrMainAccessor",
     "MtrSimulatorsAccessor",
-    "MtrServerClockMixin"
+    "MtrServerClockMixin",
+    "MtrPassengerPacketMixin"
   ],
   "injectors": {
     "defaultRequire": 1
-  }
+  },
+  "client": [
+    "MtrClientRidingAccessor"
+  ]
 }

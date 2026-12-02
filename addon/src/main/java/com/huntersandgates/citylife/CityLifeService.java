@@ -44,6 +44,20 @@ public final class CityLifeService {
     public static CityLifeState state(MinecraftServer server) {
         CountryServer.requireThread(server); var services = SocietyServices.state(server); return services == null ? null : services.cityLife();
     }
+    /** Visible waiting and boarding cannot be bypassed by a distant-cycle completion. */
+    public static boolean mayAdvanceOffscreen(MinecraftServer server,UUID tripId){
+        var transport=com.huntersandgates.transport.service.TransportService.state(server);
+        var ticket=transport==null?null:transport.trip(tripId);
+        if(ticket==null||ticket.actor().kind()!=com.huntersandgates.transport.service.TransportState.ActorKind.CIVILIAN)return true;
+        if(transport.options().trafficDensity()==0)return true;
+        var city=state(server);var person=city==null?null:city.civilian(ticket.actor().id());
+        if(person==null||!tripId.equals(person.trip))return false;
+        if(city.density()==0)return true;
+        var level=server.overworld();Entity actual=level.getEntity(person.id);
+        Vec3 point=actual!=null?actual.position():person.position!=null?new Vec3(person.position.x()+.5,person.position.y(),person.position.z()+.5):null;
+        if(point==null){var origin=InfrastructureServer.facility(level,ticket.origin()).orElse(null);if(origin==null)return false;point=Vec3.atBottomCenterOf(origin.entrance());}
+        return !HunterCityTravel.nearPlayer(level,point,96);
+    }
     public static void advance(MinecraftServer server, HunterSocietySavedData nativeData, CityLifeState state, long cycle, int budget) {
         CountryServer.requireThread(server);
         ServerLevel level = server.overworld(); long now = level.getGameTime();
@@ -75,6 +89,7 @@ public final class CityLifeService {
         if(now%20==0){processIncidents(server, state, cycle, plan, Math.min(2, work));
             CityReconstruction.advance(level,state,cycle,8);CityFreightService.advance(server,state,cycle,8);}
         TrainingService.tick(server, state);
+        HunterCityTravel.advance(server,nativeData,state,cycle,work);
         state.changed(); // Cursors and actual entity locations are part of the same checkpoint.
     }
     private static void staffEssential(CityLifeState state,String facility){
@@ -149,7 +164,12 @@ public final class CityLifeService {
                         : person.routine == Routine.SHOPPING ? com.huntersandgates.transport.service.TransportState.Purpose.SHOP
                         : com.huntersandgates.transport.service.TransportState.Purpose.COMMUTE,
                 Math.min(person.gold, 100));
-        if (result.ok()) { person.trip = result.tripId(); discardView(server, person); state.changed(); }
+        if (result.ok()) {
+            person.trip=result.tripId();Entity view=server.overworld().getEntity(person.id);
+            if(view!=null&&view.getPersistentData().getBoolean(CIVILIAN_TAG))
+                view.getPersistentData().putUUID(com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG,person.trip);
+            state.changed();
+        }
     }
     private static void updateTrip(MinecraftServer server, CityLifeState state, Civilian person) {
         var trip = com.huntersandgates.transport.service.TransportService.trip(server, person.trip);
@@ -171,8 +191,22 @@ public final class CityLifeService {
         Entity existing = level.getEntity(person.id);
         if (existing != null && (!(existing instanceof Villager) || !existing.getPersistentData().getBoolean(CIVILIAN_TAG))) return;
         var location = plan.facility(person.location).orElse(null);
-        if(person.trip!=null&&existing!=null&&validPassenger(level,existing,person)&&existing.isPassenger()){
-            active.add(person.id);person.position=new Position(existing.getBlockX(),existing.getBlockY(),existing.getBlockZ());return;
+        if(person.trip!=null&&existing instanceof Villager traveler&&validPassenger(level,existing,person)){
+            person.position=new Position(existing.getBlockX(),existing.getBlockY(),existing.getBlockZ());
+            person.health=Math.clamp((int)Math.ceil(traveler.getHealth()),1,20);
+            if(existing.isPassenger()){active.add(person.id);return;}
+            if(state.density==0||!HunterCityTravel.nearPlayer(level,existing.position(),96)){discardView(server,person);return;}
+            active.add(person.id);
+            var ticket=com.huntersandgates.transport.service.TransportService.trip(server,person.trip);
+            if(!ticket.materialized()){
+                var origin=plan.facility(ticket.origin()).orElse(null);
+                if(origin!=null&&level.hasChunkAt(origin.entrance())){
+                    Vec3 point=Vec3.atBottomCenterOf(origin.entrance());
+                    if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,traveler.position(),point))traveler.getNavigation().stop();
+                    else if(traveler.distanceToSqr(point)>4){traveler.setNoAi(false);traveler.getNavigation().moveTo(point.x,point.y,point.z,.8);}
+                }
+            }
+            return;
         }
         if (location == null || person.trip != null || state.density == 0) { discardView(server, person); return; }
         BlockPos destination = location.entrance();
@@ -183,7 +217,8 @@ public final class CityLifeService {
             person.position = new Position(villager.getBlockX(), villager.getBlockY(), villager.getBlockZ());
             person.health = Math.clamp((int)Math.ceil(villager.getHealth()), 1, 20);
             BlockPos workplacePoint=activityPoint(level,location,person.id,villager);
-            if(workplacePoint!=null&&villager.getNavigation().isDone()&&villager.distanceToSqr(Vec3.atBottomCenterOf(workplacePoint))>2*2)
+            if(workplacePoint!=null&&!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,villager.position(),Vec3.atBottomCenterOf(workplacePoint)))villager.getNavigation().stop();
+            else if(workplacePoint!=null&&villager.getNavigation().isDone()&&villager.distanceToSqr(Vec3.atBottomCenterOf(workplacePoint))>2*2)
                 villager.getNavigation().moveTo(workplacePoint.getX()+.5,workplacePoint.getY(),workplacePoint.getZ()+.5,.65);
             return;
         }
@@ -251,7 +286,7 @@ public final class CityLifeService {
         String marker=com.huntersandgates.transport.vehicle.AutomobilityAdapter.TRIP_TAG;
         if(person.trip==null||!entity.getPersistentData().hasUUID(marker)||!person.trip.equals(entity.getPersistentData().getUUID(marker)))return false;
         var trip=com.huntersandgates.transport.service.TransportService.trip(level.getServer(),person.trip);
-        return trip!=null&&trip.materialized()&&!trip.terminal()&&trip.actor().kind()==com.huntersandgates.transport.service.TransportState.ActorKind.CIVILIAN&&trip.actor().id().equals(person.id);
+        return trip!=null&&!trip.terminal()&&trip.actor().kind()==com.huntersandgates.transport.service.TransportState.ActorKind.CIVILIAN&&trip.actor().id().equals(person.id);
     }
     public static void injured(ServerLevel level, net.minecraft.world.entity.LivingEntity entity) {
         if (!entity.getPersistentData().getBoolean(CIVILIAN_TAG)) return;

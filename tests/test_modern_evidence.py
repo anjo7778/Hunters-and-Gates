@@ -1,0 +1,117 @@
+"""Negative controls for the modern-world evidence gate; fixtures are synthetic."""
+from copy import deepcopy
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import verify_modern_smoke as modern
+
+SOURCE = "abc123" + "0" * 34
+
+
+def synthetic_report():
+    identities = {key: str(index + 1) * 64 for index, key in enumerate(sorted(modern.IDENTITIES))}
+    scans = {}
+    for index, kind in enumerate(modern.KINDS):
+        asset = modern.BLUEPRINTS[kind]
+        width, depth = asset["footprint_blocks"]
+        low, high = asset["reserved_y_relative_to_ground"]
+        palette = {"minecraft:smooth_stone": width * depth, "minecraft:lectern": 1,
+                   "minecraft:white_concrete": 5, "minecraft:light_blue_stained_glass": 5}
+        if kind == "PENTHOUSE":
+            palette.update({"minecraft:light_blue_bed": 10, "minecraft:barrel": 5, "minecraft:furnace": 5})
+        if kind == "TRAINING_CENTER":
+            palette.update({"minecraft:reinforced_deepslate": 10, "minecraft:lodestone": 5})
+        scans["f/0/0/" + kind.lower() + "/0"] = {
+            "kind": kind, "complete": True, "entrance_clear": True,
+            "entrance": [width // 2, 72, 0], "bounds": [0, 71 + low, 0, width - 1, 71 + high, depth - 1],
+            "block_count": width * depth * (high - low + 1), "sha256": str(index + 1) * 64,
+            "chunks": width * depth // 256, "palette": palette,
+        }
+    return {
+        "schema": 1, "status": "passed", "error": None, "source_commit": SOURCE,
+        "current_step": "startup", "screen": "net.minecraft.client.gui.screens.TitleScreen",
+        "recorded_at": "2026-12-02T00:00:00Z", "explicit_chunk_requests": 120,
+        "checks": [*modern.CHECKS, *("verify actual completed " + kind for kind in modern.KINDS),
+                   *(name + " screenshot captured" for name in modern.IMAGES)],
+        "world": {"seed": 9, "countries": 2, "country_size": 4096, "regional_sites_per_country": 1,
+                  "identities": identities, "facilities": 136, "coastal_sites": 0,
+                  "road_vertices": 800, "native_rail_segments": 90,
+                  "rail_omissions": [], "coastal_exclusions": []},
+        "facilities": scans,
+        "services": {"purchased_property": "f/0/0/penthouse/0", "price": 90000,
+                     "gold_after_purchase": 910000, "gold_saved": 909952,
+                     "native_stations": 4, "native_platforms": 4, "native_routes": 8,
+                     "native_depots": 2, "native_sidings": 2,
+                     "native_fleet_saved": ["121", "122"], "game_time_saved": 2000,
+                     "native_clock_saved": 1000000},
+        "reload": {"identities": deepcopy(identities), "wallet": 909952, "deed_preserved": True,
+                   "city_terrain_resampled": False, "native_fleet": ["121", "122"],
+                   "game_tick_delta": 30, "native_millis_delta": 1500},
+    }
+
+
+class ModernEvidenceTests(unittest.TestCase):
+    def test_complete_synthetic_metadata_is_not_accepted_as_actual_image_evidence(self):
+        # validate only checks metadata. The public verify entry point additionally
+        # requires every real decoded framebuffer file; these fixtures are not proof.
+        facts = modern.validate(synthetic_report(), SOURCE, 9)
+        self.assertEqual(facts["facilities"], 8)
+        self.assertEqual(facts["native_vehicles"], 2)
+        with tempfile.TemporaryDirectory() as temporary:
+            report=synthetic_report();report["screenshots"]={name:{"filename":name+".png"} for name in modern.IMAGES}
+            evidence=Path(temporary);(evidence/"result.json").write_text(json.dumps(report),encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"Missing regular evidence file"):
+                modern.verify(evidence,SOURCE,9)
+
+    def test_stale_incomplete_or_out_of_order_runs_fail(self):
+        changes = [lambda r: r.update(source_commit="d" * 40),
+                   lambda r: r.update(status="running"),
+                   lambda r: r.update(error="construction failed"),
+                   lambda r: r["checks"].remove("fresh world joined"),
+                   lambda r: r["checks"].reverse(),
+                   lambda r: r["checks"].append("fresh world joined")]
+        for change in changes:
+            with self.subTest(change=change):
+                report = synthetic_report(); change(report)
+                with self.assertRaises(ValueError): modern.validate(report, SOURCE, 9)
+
+    def test_no_duplicate_regenerated_or_offline_catchup_fleet_can_pass(self):
+        changes = [lambda r: r["services"].update(native_fleet_saved=[]),
+                   lambda r: r["reload"].update(native_fleet=["121", "121"]),
+                   lambda r: r["reload"].update(native_fleet=["121", "123"]),
+                   lambda r: r["reload"].update(native_millis_delta=7000),
+                   lambda r: r["reload"].update(native_fleet=[121, 122])]
+        for change in changes:
+            with self.subTest(change=change):
+                report = synthetic_report(); change(report)
+                with self.assertRaises(ValueError): modern.validate(report, SOURCE, 9)
+
+    def test_required_geometry_and_furnished_property_cannot_be_waived(self):
+        changes = [lambda r: r["world"].update(rail_omissions=["unconnected station"]),
+                   lambda r: r["world"].update(coastal_exclusions=[{"country": 0, "city": 0, "reason": "no_reserved_site"}]),
+                   lambda r: r["facilities"]["f/0/0/penthouse/0"]["palette"].pop("minecraft:barrel"),
+                   lambda r: r["facilities"]["f/0/0/airport/0"].update(block_count=1),
+                   lambda r: r["facilities"]["f/0/0/rail_station/0"].update(entrance_clear=False),
+                   lambda r: r["reload"]["identities"].update(rail="b" * 64)]
+        for change in changes:
+            with self.subTest(change=change):
+                report = synthetic_report(); change(report)
+                with self.assertRaises(ValueError): modern.validate(report, SOURCE, 9)
+
+    def test_wallet_and_deed_must_reconcile_to_actual_saved_values(self):
+        changes = [lambda r: r["services"].update(gold_after_purchase=1000000),
+                   lambda r: r["reload"].update(wallet=909953),
+                   lambda r: r["reload"].update(deed_preserved=False),
+                   lambda r: r["reload"].update(city_terrain_resampled=True)]
+        for change in changes:
+            with self.subTest(change=change):
+                report = synthetic_report(); change(report)
+                with self.assertRaises(ValueError): modern.validate(report, SOURCE, 9)
+
+
+if __name__ == "__main__":
+    unittest.main()

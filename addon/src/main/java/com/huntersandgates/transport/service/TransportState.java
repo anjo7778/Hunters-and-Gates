@@ -14,7 +14,7 @@ import java.util.UUID;
 
 /** Server-thread transport extension in the authoritative native society save. No wall-clock progression. */
 public final class TransportState {
-    public static final int MAX_ROUTES = 4096, MAX_TRIPS = 8192, MAX_VEHICLES = 4096, MAX_LEGS = 16;
+    public static final int MAX_ROUTES = 8192, MAX_TRIPS = 8192, MAX_VEHICLES = 4096, MAX_LEGS = 16;
     public static final long MAX_MONEY = 1_000_000_000_000_000L;
     public enum ActorKind { PLAYER, HUNTER, CIVILIAN, GUILD, PUBLIC }
     public enum Mode { WALK, CAR, TAXI, BUS, METRO, REGIONAL_RAIL, INTERCITY_RAIL, INTERNATIONAL_RAIL, FERRY, FLIGHT, HELICOPTER, FREIGHT_ROAD, FREIGHT_RAIL, FREIGHT_WATER, FREIGHT_AIR }
@@ -169,6 +169,16 @@ public final class TransportState {
         return List.of();
     }
 
+    /** On-demand road quotations are a bounded cache. Routes referenced by any saved ticket are never evicted. */
+    public void trimUnusedRoadServices() {
+        if(routes.size()<MAX_ROUTES-8)return;
+        Set<String> used=new LinkedHashSet<>();trips.values().forEach(t->used.addAll(t.routes));int removed=0;
+        var iterator=routes.entrySet().iterator();
+        while(iterator.hasNext()&&removed<32){var entry=iterator.next();String id=entry.getKey();
+            if((id.startsWith("road/")||id.startsWith("rescue/road/"))&&!used.contains(id)){iterator.remove();removed++;}}
+        if(removed>0)changed();
+    }
+
     public boolean canBook(Actor actor, List<Route> itinerary, long cycle) {
         if (actor == null || cycle < 0 || cycle > Long.MAX_VALUE - 1_000_000 || trips.size() >= MAX_TRIPS
                 || itinerary.isEmpty() || itinerary.size() > MAX_LEGS
@@ -251,6 +261,11 @@ public final class TransportState {
         Trip trip = trips.get(tripId); Vehicle vehicle = vehicles.get(vehicleId);
         if (trip == null || trip.terminal() || trip.materialized || vehicle == null || vehicle.trip != null
                 || !available(routes.get(trip.currentRoute())) || cycle < trip.departureCycle) return false;
+        if (sharedRoad(vehicle)) {
+            List<Trip> occupants=passengers(vehicleId);
+            if(occupants.size()>=11||occupants.stream().anyMatch(t->!t.currentRoute().equals(trip.currentRoute())
+                    ||t.departureCycle!=trip.departureCycle||t.elapsed!=trip.elapsed))return false;
+        }
         trips.put(tripId, copy(trip, trip.leg, Status.TRAVELLING, trip.departureCycle, Math.max(cycle, trip.lastCycle), trip.elapsed,
                 trip.refundable, vehicleId, true, -1));
         vehicles.put(vehicleId, vehicleWithTrip(vehicle, shared(vehicle) ? null : tripId, VehicleStatus.TRAVELLING)); changed(); return true;
@@ -273,6 +288,27 @@ public final class TransportState {
         if (route == null || revenue(route.country) > MAX_MONEY - Math.min(trip.refundable, route.fare)) return false;
         vehicles.put(vehicleId, vehicleWithTrip(vehicle, null, shared(vehicle) ? VehicleStatus.TRAVELLING : VehicleStatus.PARKED));
         completeLeg(trip, route, cycle); return true;
+    }
+
+    /** Validate the complete shared arrival before anyone leaves a native vehicle. */
+    public boolean canArriveTogether(UUID vehicleId,long cycle){
+        Vehicle vehicle=vehicles.get(vehicleId);if(vehicle==null)return false;
+        var passengers=passengers(vehicleId);if(passengers.isEmpty())return false;
+        Map<Integer,Long> pending=new HashMap<>();
+        for(Trip trip:passengers){
+            Route route=routes.get(trip.currentRoute());
+            if(route==null||cycle<trip.lastCycle||!shared(vehicle)&&!trip.id.equals(vehicle.trip))return false;
+            long previous=pending.getOrDefault(route.country,revenue(route.country));
+            long fare=Math.min(trip.refundable,route.fare);if(previous>MAX_MONEY-fare)return false;
+            pending.put(route.country,previous+fare);
+        }return true;
+    }
+    public List<Trip> passengers(UUID vehicleId){return trips.values().stream().filter(t->t.materialized&&vehicleId.equals(t.vehicle)).toList();}
+    public boolean arriveWalking(Actor actor,UUID id,long cycle){
+        Trip trip=trips.get(id);Route route=trip==null?null:routes.get(trip.currentRoute());
+        if(trip==null||trip.terminal()||trip.materialized||!trip.actor.equals(actor)||route==null||route.mode!=Mode.WALK
+                ||!available(route)||cycle<trip.lastCycle||cycle<trip.departureCycle||revenue(route.country)>MAX_MONEY-Math.min(trip.refundable,route.fare))return false;
+        completeLeg(trip,route,cycle);return true;
     }
 
     public void registerVehicle(Vehicle vehicle) {
@@ -308,7 +344,7 @@ public final class TransportState {
 
     public void removeIdlePublicVehicle(UUID id) {
         Vehicle v = vehicles.get(id);
-        if (v != null && v.owner.kind == ActorKind.PUBLIC && v.trip == null && v.nativeData.isEmpty()) { vehicles.remove(id); changed(); }
+        if (v != null && v.owner.kind == ActorKind.PUBLIC && v.trip == null && v.nativeData.isEmpty()&&passengers(id).isEmpty()) { vehicles.remove(id); changed(); }
     }
 
     public boolean transferVehicle(UUID id, Actor seller, Actor buyer, String garage) {
@@ -346,7 +382,8 @@ public final class TransportState {
         if (refund(actor) > MAX_MONEY - amount || !refunds.containsKey(actor) && refunds.size() >= MAX_TRIPS) return false;
         if (amount > 0) refunds.put(actor, refund(actor) + amount); return true;
     }
-    public static boolean shared(Vehicle vehicle) { return vehicle.model.startsWith("mtr:"); }
+    public static boolean sharedRoad(Vehicle vehicle){return vehicle.owner.kind==ActorKind.PUBLIC&&vehicle.renter==null&&vehicle.model.equals("huntersgates:city_bus");}
+    public static boolean shared(Vehicle vehicle) { return vehicle.model.startsWith("mtr:")||sharedRoad(vehicle); }
     private static Vehicle vehicleWithTrip(Vehicle v, UUID trip, VehicleStatus status) {
         return new Vehicle(v.id, v.owner, v.model, v.garage, status, v.entityId, trip, v.renter, v.rentalUntil,
                 v.purchasePrice, v.locked, v.keys, v.odometer, v.condition, v.nativeData);

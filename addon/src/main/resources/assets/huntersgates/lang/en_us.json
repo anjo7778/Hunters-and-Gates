@@ -105,7 +105,7 @@
   "key.huntersgates.artifact.regeneration": "Activate Regeneration Ring",
   "item.huntersgates.artifact.necklace_hint": "Equip in a Curios necklace slot. Assign Activate Guardian Pendant in Controls.",
   "item.huntersgates.artifact.ring_hint": "Equip in a Curios ring slot. Assign Activate Regeneration Ring in Controls.",
-  "message.huntersgates.artifact.help": "Activate equipped items with /hgartifact guardian, /hgartifact regeneration or /hgartifact aegis. Unique transfer: offer <recipient> and accept <owner>.",
+  "message.huntersgates.artifact.help": "Activate equipped items with /hgartifact guardian, /hgartifact regeneration /hgartifact aegis or /hgartifact phantom. Unique transfer: offer <recipient> and accept <owner>.",
   "message.huntersgates.artifact.activated": "%s activated.",
   "message.huntersgates.artifact.not_equipped": "Equip a charged %s in its active Curios slot.",
   "message.huntersgates.artifact.ineligible": "%s cannot activate in your current condition.",
@@ -129,5 +129,10 @@
   "item.huntersgates.rune_protection.blaze": "7.5% less native fire health damage per worn piece (30% full set). Disabled in tournaments.",
   "item.huntersgates.precision_runestone": "Precision Runestone",
   "item.huntersgates.protection_runestone": "Protection Runestone",
-  "item.huntersgates.swiftness_runestone": "Swiftness Runestone"
+  "item.huntersgates.swiftness_runestone": "Swiftness Runestone",
+  "item.huntersgates.phantom_cloak": "Phantom Cloak",
+  "item.huntersgates.phantom_cloak.desc": "10 seconds of native invisibility. 90-second cooldown. Does not hide worn armor or grant immunity.",
+  "item.huntersgates.phantom_cloak.charges": "Charges: %s/%s",
+  "item.huntersgates.phantom_cloak.hint": "Equip in a Curios back slot; configure Activate Phantom Cloak.",
+  "key.huntersgates.artifact.phantom": "Activate Phantom Cloak"
 }

@@ -1,0 +1,40 @@
+name: Phase 2 parkour candidate audit
+on:
+  push:
+    branches: ['phase2/parkour-audit']
+permissions:
+  contents: read
+jobs:
+  inspect-and-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Measure candidate bytes and inspect NeoForge metadata
+        run: python tools/phase2_parkour_audit.py
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify complete disposable dependency fixture
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Boot native GameTests with both candidate mods
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true runGameTestServer
+      - name: Collect native regression evidence
+        if: always()
+        run: python tools/collect_addon_results.py
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: phase2-parkour-native-audit
+          path: |
+            test-results/phase2-parkour/
+            test-results/powers/
+          if-no-files-found: warn
+          retention-days: 7

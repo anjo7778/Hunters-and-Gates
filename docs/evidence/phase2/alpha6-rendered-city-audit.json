@@ -1,0 +1,138 @@
+{
+  "status": "rendered_city_gate_passed_other_premerge_gates_pending_at_poll",
+  "version": "0.5.0-alpha.6",
+  "source": "c2a18a19113eb4d1db5c9c222d265e7d2352dea6",
+  "base": "0ee7d04ae382e763f98d4ac86c9cdd319c1bb141",
+  "tree": "a110b4498ace7e8ddfbbf5cefd08014e619ceb81",
+  "job_id": 143819335926,
+  "run_id": 46980337280,
+  "archive": {
+    "id": 15664507655,
+    "size": 2300857,
+    "sha256": "85bb425bdfc690aea0de12f3d4a3c34793abbba61688fcd5bd6f0100943c52f6",
+    "independently_downloaded_size_sha256_zip_crc_verified": true
+  },
+  "native_tests": {
+    "count": 474,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "rendered_client": {
+    "status": "passed",
+    "checks": 58,
+    "world_frames": 865,
+    "explicit_chunk_requests": 15,
+    "explicit_chunk_request_limit": 104,
+    "all_5_png_hashes_dimensions_and_structure_verified": true,
+    "source_identity_matches": true,
+    "road_topology_checkpoint_unchanged": true,
+    "save_rejoin": {
+      "same_profile": true,
+      "geometry_unchanged": true,
+      "terrain_unchanged": true,
+      "five_block_hashes_unchanged": true
+    },
+    "generation_order_comparison": "not_run",
+    "vehicle_driveability": "not_tested",
+    "physical_intercity_connectivity": "not_tested",
+    "human_visual_acceptance": "not_claimed"
+  },
+  "hosted_city_verifier": "success",
+  "runs": [
+    {
+      "id": 46980337280,
+      "jobs": [
+        {
+          "id": 143819335259,
+          "name": "build-and-test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143819335782,
+          "name": "city-smoke / independent-city-orders (3)",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 143819335914,
+          "name": "client-smoke / rendered-client",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143819335926,
+          "name": "city-smoke / rendered-cities",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143819336059,
+          "name": "city-smoke / independent-city-orders (23)",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 143819336130,
+          "name": "city-smoke / city-disabled-order-control",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": 46980349426,
+      "jobs": [
+        {
+          "id": 143819373528,
+          "name": "build-and-test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143819374059,
+          "name": "city-smoke / city-disabled-order-control",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143819374121,
+          "name": "city-smoke / rendered-cities",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 143819374130,
+          "name": "client-smoke / rendered-client",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143819374231,
+          "name": "city-smoke / independent-city-orders (3)",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 143819374275,
+          "name": "city-smoke / independent-city-orders (23)",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": 46980349403,
+      "jobs": [
+        {
+          "id": 143819373677,
+          "name": "compatibility",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "scope": "Verified actual downloaded archive and XML/JSON/PNG structure and hashes; original hosted full verifier passed. Not a new independent order-seed pass, not release acceptance. No merge, release or activation performed."
+}

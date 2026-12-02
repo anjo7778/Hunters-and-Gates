@@ -1031,14 +1031,50 @@ public final class CommerceService {
         if (stack.getItem() instanceof BowItem || stack.getItem() instanceof CrossbowItem) return role.contains("archer") || role.contains("ranger");
         return !role.contains("healer") && !role.contains("mage");
     }
-    private static boolean weapon(ItemStack stack) {
-        String key=BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+    private static boolean weapon(ItemStack stack) { return recognizedMarketWeapon(stack); }
+    /** Exact first-party type check; manufacturing intermediates are not combat loadouts. */
+    public static boolean recognizedMarketWeapon(ItemStack stack) {
+        if(stack==null||stack.isEmpty())return false;
+        var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
+        String key=id.toString();
         if(com.nexshey.huntersociety.equipment.HunterEquipmentManager.isNaturallyBlocked(key)
                 ||com.nexshey.huntersociety.equipment.HunterEquipmentManager.isRenderUnsafe(key))return false;
+        if(id.getNamespace().equals("huntersgates"))return GearProfiles.find(stack).filter(GearProfiles.Profile::weapon).isPresent();
         if (stack.getItem() instanceof SwordItem || stack.getItem() instanceof BowItem || stack.getItem() instanceof CrossbowItem) return true;
-        String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+        String path = id.getPath();
         return path.contains("sword") || path.contains("dagger") || path.contains("spear") || path.contains("katana");
     }
+    /**
+     * Read-only selection from actual paid stored lots for an authenticated loaded NPC.
+     * No bid, physical equip, replacement of native armor, or lot mutation occurs here.
+     */
+    public static java.util.Optional<UUID> preferredStoredArmor(HunterEntity hunter,EquipmentSlot slot){
+        if(hunter==null||!hunter.isAlive()||!(hunter.level() instanceof ServerLevel level)
+                ||!level.getServer().isSameThread()||!HunterPresenceManager.isSocietyCombatant(hunter)
+                ||!com.huntersandgates.equipment.NpcArmorPreference.supportedSlot(slot))return java.util.Optional.empty();
+        var services=SocietyServices.state(level.getServer());
+        if(services==null)return java.util.Optional.empty();
+        var data=HunterSocietySavedData.get(level.getServer().overworld());
+        var profile=HunterPresenceManager.profileFor(data,hunter);
+        if(!canWork(level.getServer(),profile))return java.util.Optional.empty();
+        ItemStack current=hunter.getItemBySlot(slot);
+        Owner owner=Owner.hunter(profile.hunterId);
+        Lot preferred=null;double best=0;
+        for(Lot lot:services.commerce().lots.values()){
+            if(lot.equipped||lot.status!=LotStatus.STORED||!lot.owner.equals(owner))continue;
+            ItemStack candidate=decode(lot.stack,level.getServer());
+            if(!com.huntersandgates.equipment.NpcArmorPreference.prefers(candidate,current,slot))continue;
+            var id=BuiltInRegistries.ITEM.getKey(candidate.getItem()).toString();
+            if(com.nexshey.huntersociety.equipment.HunterEquipmentManager.isRenderUnsafe(id)
+                    ||marketValue(candidate,data)<=0)continue;
+            double score=com.huntersandgates.equipment.NpcArmorPreference.score(candidate,slot);
+            if(preferred==null||score>best||score==best&&lot.id.compareTo(preferred.id)<0){
+                preferred=lot;best=score;
+            }
+        }
+        return preferred==null?java.util.Optional.empty():java.util.Optional.of(preferred.id);
+    }
+
     private static Lot equippedLot(CommerceState state,Owner owner,Lot except){
         for(Lot lot:state.lots.values())
             if(lot!=except&&lot.equipped&&lot.status==LotStatus.STORED&&lot.owner.equals(owner))return lot;

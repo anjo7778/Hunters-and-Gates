@@ -692,6 +692,66 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void reviewedNpcArmorPreferenceUsesActualNativeSlotsAndStoredOwnership(GameTestHelper helper){
+        var registry=net.minecraft.core.registries.BuiltInRegistries.ITEM;
+        var policy=com.huntersandgates.equipment.GearProfiles.all();
+        int checked=0;
+        for(var profile:policy){
+            if(!profile.armor())continue;
+            var item=new ItemStack(registry.get(ResourceLocation.parse(profile.id())));
+            helper.assertTrue(item.getItem() instanceof net.minecraft.world.item.ArmorItem,"Actual registered native armor");
+            var slot=((net.minecraft.world.item.ArmorItem)item.getItem()).getEquipmentSlot();
+            helper.assertTrue(com.huntersandgates.equipment.NpcArmorPreference.reviewedCandidate(item,slot)
+                &&com.huntersandgates.equipment.NpcArmorPreference.score(item,slot)>0
+                &&!com.huntersandgates.equipment.NpcArmorPreference.reviewedCandidate(item,EquipmentSlot.MAINHAND),
+                "Actual native armor attributes and exact slot: "+profile.id());
+            checked++;
+        }
+        helper.assertTrue(checked==44,"All registered armor, including discovery-only exceptional pieces");
+        var component=new ItemStack(registry.get(ResourceLocation.parse("huntersgates:argentite_sword_blade")));
+        var sword=new ItemStack(registry.get(ResourceLocation.parse("huntersgates:argentite_sword")));
+        helper.assertTrue(!component.isEmpty()&&!CommerceService.recognizedMarketWeapon(component)
+            &&CommerceService.recognizedMarketWeapon(sword),"Native gear classification excludes the actual paid sword intermediate");
+        var godChest=new ItemStack(registry.get(ResourceLocation.parse("huntersgates:origin_regalia_chestplate")));
+        var frostChest=new ItemStack(registry.get(ResourceLocation.parse("huntersgates:runefrost_chestplate")));
+        var ironChest=new ItemStack(Items.IRON_CHESTPLATE);
+        helper.assertTrue(com.huntersandgates.equipment.NpcArmorPreference.prefers(godChest,ironChest,EquipmentSlot.CHEST)
+            &&!com.huntersandgates.equipment.NpcArmorPreference.prefers(ironChest,godChest,EquipmentSlot.CHEST)
+            &&!com.huntersandgates.equipment.NpcArmorPreference.prefers(godChest,frostChest,EquipmentSlot.CHEST)
+            &&!com.huntersandgates.equipment.NpcArmorPreference.prefers(godChest,ironChest,EquipmentSlot.LEGS),
+            "Prefer a genuine stronger same-slot piece but preserve elemental protection and reject mismatched slots");
+        var enhanced=new ItemStack(registry.get(ResourceLocation.parse("huntersgates:aetherium_vanguard_chestplate")));
+        CustomData.update(DataComponents.CUSTOM_DATA,enhanced,t->t.putString(com.huntersandgates.equipment.EquipmentRunestones.SOCKET_KEY,"vitality"));
+        helper.assertTrue(com.huntersandgates.equipment.EquipmentRunestones.socket(enhanced).valid()
+            &&!com.huntersandgates.equipment.NpcArmorPreference.prefers(godChest,enhanced,EquipmentSlot.CHEST),
+            "A generic higher grade must not erase an installed useful rune");
+        var enchant=helper.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.PROTECTION);
+        ironChest.enchant(enchant,1);
+        helper.assertTrue(!com.huntersandgates.equipment.NpcArmorPreference.prefers(godChest,ironChest,EquipmentSlot.CHEST),
+            "Unknown contextual enchantment advantage is preserved");
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            seller.state().golds=1000;
+            var buyer=f.hunter("Armor candidate owner",1000,"Mage");
+            var other=f.hunter("Unrelated owner",1000,"Fighter");
+            var actual=godChest.copy();actual.setDamageValue(53);
+            actual.set(DataComponents.CUSTOM_NAME,Component.literal("Recovered chestplate"));
+            var owned=f.sellToNpc(seller,buyer,actual);
+            var unrelated=f.sellToNpc(seller,other,godChest);
+            var hunter=f.materialize(buyer);
+            hunter.setItemSlot(EquipmentSlot.CHEST,new ItemStack(Items.IRON_CHESTPLATE));
+            var original=hunter.getItemBySlot(EquipmentSlot.CHEST).copy();
+            var before=f.state.toTag();long gold=buyer.marketGold;
+            helper.assertTrue(CommerceService.preferredStoredArmor(hunter,EquipmentSlot.CHEST).orElseThrow().equals(owned.id)
+                &&CommerceService.preferredStoredArmor(hunter,EquipmentSlot.HEAD).isEmpty()
+                &&!unrelated.owner.equals(owned.owner),"Select only actual owned stored armor in the requested native slot");
+            helper.assertTrue(before.equals(f.state.toTag())&&buyer.marketGold==gold
+                &&ItemStack.matches(original,hunter.getItemBySlot(EquipmentSlot.CHEST))&&!owned.equipped,
+                "Preference itself never creates, equips, pays or changes a stored item");
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

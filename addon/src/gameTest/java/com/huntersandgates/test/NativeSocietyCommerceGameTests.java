@@ -1800,6 +1800,60 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
+    @SuppressWarnings("unchecked")
+    public static void unqualifiedOwnedMetalDoesNotBlockQualifiedNativeRefining(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            var cache=(java.util.Map<MinecraftServer,com.huntersandgates.country.CountrySavedData>)field.get(null);
+            var prior=com.huntersandgates.country.CountryServer.data(f.server);
+            var countries=new com.huntersandgates.country.CountryState(606,new com.huntersandgates.country.CountryConfig(2,8192,1));
+            cache.put(f.server,new com.huntersandgates.country.CountrySavedData(countries));
+            try{
+                var smith=f.hunter("Training refining specialist",1000);
+                helper.assertTrue(LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH),"Real specialist");
+                smith.professionalReputation=0;
+                var capital=countries.country(0).cities().getFirst();
+                countries.enroll(smith.hunterId,false,"Test",capital.x(),capital.z(),true,null,f.cycle);
+                var metals=com.huntersandgates.equipment.GateDepositPlan.Metal.values();
+                var common=metals[0];var exceptional=metals[metals.length-1];
+                var registry=net.minecraft.core.registries.BuiltInRegistries.ITEM;
+                var exceptionalRaw=new ItemStack(registry.get(ResourceLocation.parse(exceptional.rawId())));
+                var commonRaw=new ItemStack(registry.get(ResourceLocation.parse(common.rawId())));
+                var exceptionalRecipe=com.huntersandgates.equipment.NativeRefiningCommission.recipeId(exceptional);
+                var commonRecipe=com.huntersandgates.equipment.NativeRefiningCommission.recipeId(common);
+                helper.assertTrue(com.huntersandgates.equipment.NativeRefiningCommission.preview(f.server.overworld(),exceptionalRecipe,exceptionalRaw).orElseThrow().getRarity().ordinal()>0
+                    &&com.huntersandgates.equipment.NativeRefiningCommission.preview(f.server.overworld(),commonRecipe,commonRaw).orElseThrow().getRarity().ordinal()==0
+                    &&com.huntersandgates.equipment.NativeRefiningCommission.preview(f.server.overworld(),exceptionalRecipe,commonRaw).isEmpty()
+                    &&com.huntersandgates.equipment.NativeRefiningCommission.refine(f.server.overworld(),commonRecipe,commonRaw,ItemStack.EMPTY).isEmpty(),
+                    "Read-only recipe preview matches real rank, rejects wrong metal, never substitutes fuel for paid work");
+                // Explicit funded purchases exercise an existing reserve acquired before a specialist is qualified.
+                var high=f.sellToNpc(seller,smith,exceptionalRaw);
+                var low=f.sellToNpc(seller,smith,commonRaw);
+                seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.COAL));
+                var opened=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
+                helper.assertTrue(opened.ok()&&CommerceService.bidHunter(f.server,f.data,f.state,smith.hunterId,opened.id(),20).ok(),"Real paid fuel");
+                var fuel=f.state.lot(opened.id());
+                for(int i=0;i<64&&low.refining==null;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+2,8);
+                helper.assertTrue(high.refining==null&&high.status==CommerceState.LotStatus.STORED
+                    &&ItemStack.matches(exceptionalRaw,ItemStack.parseOptional(f.server.registryAccess(),high.stack))
+                    &&low.refining!=null&&fuel.status==CommerceState.LotStatus.REFINING
+                    &&low.id.equals(fuel.refiningFor),"Skip unqualified first stock; reserve exact common raw and coal");
+                var key=low.refining.production();int days=low.refining.required();long start=low.lastActionCycle;
+                long wallet=smith.marketGold;
+                for(int day=1;day<=days;day++)for(int i=0;i<16;i++)CommerceService.advance(f.server,f.data,f.state,start+day,8);
+                helper.assertTrue(ItemStack.parseOptional(f.server.registryAccess(),low.stack).is(registry.get(commonRecipe))
+                    &&high.status==CommerceState.LotStatus.STORED&&high.refining==null
+                    &&ItemStack.matches(exceptionalRaw,ItemStack.parseOptional(f.server.registryAccess(),high.stack))
+                    &&fuel.status==CommerceState.LotStatus.CLAIMED&&fuel.stack.isEmpty()
+                    &&f.state.productionEvidence(key).orElseThrow().completedOrders()==1&&smith.marketGold==wallet,
+                    "One paid native product, no unauthorized high metal conversion or extra gold");
+            }finally{cache.put(f.server,prior);}
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

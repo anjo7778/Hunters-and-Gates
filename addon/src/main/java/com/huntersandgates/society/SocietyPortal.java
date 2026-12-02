@@ -354,8 +354,12 @@ public final class SocietyPortal {
                             .map(status -> status.registeredRank().name()).orElse(safe(profile.rank, 16));
                     String career = publicLife == null ? "Career registration pending" : display(publicLife.career()) + " · " + display(publicLife.specialty());
                     var biographyRecord = state.life().person(profile.hunterId);
-                    if (registration != null && biographyRecord != null && biographyRecord.credential() != null)
-                        career += " · " + biographyRecord.credential().tier().label;
+                    if (registration != null && biographyRecord != null && biographyRecord.credential() != null) {
+                        var certificate = biographyRecord.credential();
+                        career += " · " + certificate.tier().label;
+                        if (certificate.specialization() != null)
+                            career += " (" + display(certificate.specialization().track()) + ")";
+                    }
                     var guild = profile.slrGuildId == null ? null : GuildSavedData.get(viewer.getServer().overworld()).getGuild(profile.slrGuildId);
                     var details = new ArrayList<>(List.of(career, guild == null ? "Independent Hunter" : "Guild: " + safe(guild.name, 160),
                             publicLife == null ? "" : "Current routine: " + display(publicLife.routine())));
@@ -387,8 +391,16 @@ public final class SocietyPortal {
                 result.add(row("academy-programs", "Earned academy qualifications", List.of(
                         "Foundations: 8 paid lessons.",
                         "Field qualification: 20 paid lessons, 5 raids and 2 victories.",
-                        "Advanced specialization: 40 paid lessons, 12 raids and 6 victories.",
-                        "Assessments follow actual paid training; graduation grants no extra rank, XP or gold."), List.of()));
+                        "Advanced specialization: at least 40 paid lessons, 12 raids and 6 victories in total.",
+                        "Additional specialty study and field experience are required after Field qualification.",
+                        "Tuition pauses at the next assessment until its field requirements are met.",
+                        "Graduation grants no extra rank, XP or gold."), List.of()));
+                for (var track : com.huntersandgates.society.life.AcademyQualifications.Track.values())
+                    result.add(row("academy-track-" + track.name().toLowerCase(java.util.Locale.ROOT), display(track) + " curriculum",
+                            List.of("After Field qualification: " + track.lessons + " additional paid lessons, "
+                                    + track.raids + " additional raids and " + track.wins + " additional victories.",
+                                    "Field experience is measured by recorded native outcomes; individual combat skills are not graded yet."),
+                            List.of()));
             }
             case MARKET, SERVICES -> commerceRows(viewer, data, state, page, result);
             case ASSOCIATION -> {

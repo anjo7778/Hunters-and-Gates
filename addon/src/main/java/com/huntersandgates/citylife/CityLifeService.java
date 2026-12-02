@@ -172,6 +172,7 @@ public final class CityLifeService {
             if (InfrastructureServer.isReady(level, facility.id())){
                 state.registerFacility(facility.id(), facility.kind().name(),facility.countryId(), facility.cityId(), facility.address());
                 staffEssential(state,facility.id());
+                if(facility.kind()==FacilityKind.PARK)CityHistoryRuntime.hunterMemorial(level,state,facility,cycle);
             }
         }
         List<Civilian> people = new ArrayList<>(state.civilians.values());

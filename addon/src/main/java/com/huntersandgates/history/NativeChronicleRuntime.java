@@ -1,0 +1,167 @@
+package com.huntersandgates.history;
+
+import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.society.SocietyServicesCarrier;
+import com.huntersandgates.society.civic.CivicState;
+import com.mojang.logging.LogUtils;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.guild.NpcGuildBootstrap;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.stream.IntStream;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+
+/** Configured native-save history only. No second clock, world generator or reward owner. */
+public final class NativeChronicleRuntime {
+    public static final int TICK_BUDGET = 8;
+
+    private NativeChronicleRuntime() {}
+
+    private static ChronicleCarrier carrier(HunterSocietySavedData data) {
+        return (ChronicleCarrier) (Object) data;
+    }
+
+    public static ChronicleStorage.Snapshot snapshot(MinecraftServer server) {
+        CountryServer.requireThread(server);
+        return carrier(SocietyServices.nativeData(server)).hg$getChronicleSnapshot();
+    }
+
+    /**
+     * Existing-world opt-in. This is NOT the new-world founding contract of
+     * Phase 3.16. No past events, native identities or organizations are generated.
+     */
+    public static String enableExisting(ServerPlayer actor, WorldChronicle.Era confirmedEra) {
+        if (actor == null || !CountryServer.canEdit(actor)) return "Only the local world owner may enable existing-world history.";
+        var server = actor.getServer();
+        CountryServer.requireThread(server);
+        var data = SocietyServices.nativeData(server);
+        if (!NpcGuildBootstrap.isComplete(server) || !data.isWorldAgeInitialized())
+            return "Wait until the existing native Hunter Society is initialized.";
+        var owner = carrier(data);
+        if (owner.hg$getChronicleSnapshot().status() != ChronicleStorage.Status.ABSENT)
+            return "History is already configured or quarantined; it cannot be replaced.";
+        var countries = CountryServer.data(server);
+        if (!countries.healthy()) return "Country records are read-only; history was not enabled.";
+        var services = (SocietyServicesCarrier) (Object) data;
+        if (services.hg$getQuarantinedServices() != null)
+            return "Native civic records are read-only; history was not enabled.";
+        long cycle = data.getSimulationCycle();
+        if (cycle < 0) return "The native simulation cycle is not ready.";
+        var countryState = countries.state();
+        long seed = countryState.seed();
+        var regions = IntStream.range(0, countryState.config().countryCount())
+                .mapToObj(id -> CivicChronicleSource.countryRegion(seed, id)).toList();
+        var history = WorldChronicle.existingWorld(seed, cycle, Objects.requireNonNull(confirmedEra), regions);
+        owner.hg$setChronicleSnapshot(ChronicleStorage.Snapshot.configured(history));
+        data.setDirty();
+        // Bind immediately if services already exist; the normal accessor also binds after load.
+        if (services.hg$getServices() != null) bind(server, data, services.hg$getServices().civic());
+        return "History enabled from native cycle " + cycle + " with the confirmed " +
+                confirmedEra.name() + " baseline. Earlier events, native records and world settings are unchanged.";
+    }
+
+    /** Bind to the authoritative native ledger, not fixture or deserialized copies. */
+    public static void bind(MinecraftServer server, HunterSocietySavedData data, CivicState civic) {
+        CountryServer.requireThread(server);
+        var state = carrier(data).hg$getChronicleSnapshot();
+        if (state.status() != ChronicleStorage.Status.CONFIGURED) {
+            civic.bindHistoryPublisher(null);
+            return;
+        }
+        civic.bindHistoryPublisher(report -> captureReport(server, data, report));
+    }
+
+    private static void captureReport(MinecraftServer server, HunterSocietySavedData data, CivicState.News report) {
+        var archive = carrier(data).hg$getChronicleSnapshot();
+        if (archive.status() != ChronicleStorage.Status.CONFIGURED) return;
+        var history = archive.chronicle();
+        if (report.cycle() < history.startCycle()) return;
+        UUID source = CivicChronicleSource.reportId(report.id());
+        try {
+            CountryServer.requireThread(server);
+            // Establish whether the topic is supported before diagnosing unhealthy geography.
+            if (CivicChronicleSource.project(report, 0L).isEmpty()) return;
+            var countries = CountryServer.data(server);
+            if (!countries.healthy() || report.country() >= countries.state().config().countryCount()
+                    || report.cycle() > data.getSimulationCycle()) {
+                gap(data, history, source, report.cycle());
+                return;
+            }
+            var event = CivicChronicleSource.project(report, countries.state().seed()).orElseThrow();
+            capture(data, history, event);
+        } catch (RuntimeException failure) {
+            gap(data, history, source, report.cycle());
+            LogUtils.getLogger().error("World history could not capture a native civic publication", failure);
+        }
+    }
+
+    /**
+     * Called after the authoritative civic competition owner publishes a result.
+     * Absence of public evidence (including concealment) is an intentional exclusion.
+     */
+    public static void completedCompetition(MinecraftServer server, HunterSocietySavedData data,
+                                            CivicState civic, UUID challengeId, long cycle) {
+        var archive = carrier(data).hg$getChronicleSnapshot();
+        if (archive.status() != ChronicleStorage.Status.CONFIGURED) return;
+        var history = archive.chronicle();
+        if (cycle < history.startCycle()) return;
+        UUID source = CompetitionChronicleSource.eventId(challengeId);
+        try {
+            CountryServer.requireThread(server);
+            var countries = CountryServer.data(server);
+            if (!countries.healthy() || cycle > data.getSimulationCycle()) {
+                gap(data, history, source, cycle);
+                return;
+            }
+            var event = CompetitionChronicleSource.project(civic, challengeId, countries.state().seed());
+            if (event.isPresent()) capture(data, history, event.get());
+        } catch (RuntimeException failure) {
+            gap(data, history, source, cycle);
+            LogUtils.getLogger().error("World history could not capture a completed competition", failure);
+        }
+    }
+
+    /** Shared capture contract, exercised with the native civic save in GameTests. */
+    public static WorldChronicle.Offer capture(HunterSocietySavedData data, WorldChronicle history,
+                                               WorldChronicle.Event event) {
+        if (!history.containsRegion(event.region())) {
+            gap(data, history, event.id(), event.cycle());
+            return WorldChronicle.Offer.CONFLICT;
+        }
+        var offer = history.capture(event);
+        if (offer == WorldChronicle.Offer.FULL || offer == WorldChronicle.Offer.CONFLICT)
+            gap(data, history, event.id(), event.cycle());
+        else data.setDirty();
+        return offer;
+    }
+
+    private static void gap(HunterSocietySavedData data, WorldChronicle history, UUID source, long cycle) {
+        boolean first = history.captureGap().count() == 0;
+        history.noteCaptureFailure(source, cycle);
+        data.setDirty();
+        if (first) LogUtils.getLogger().warn(
+                "World history could not retain a supported publication. Native simulation continues; inspect /hunterhistory status.");
+    }
+
+    /** Called by the existing SocietyServices scheduler after its native civic pass. */
+    public static void tick(MinecraftServer server, HunterSocietySavedData data) {
+        if (server.getTickCount() % 20 != 0) return;
+        var archive = carrier(data).hg$getChronicleSnapshot();
+        if (archive.status() != ChronicleStorage.Status.CONFIGURED) return;
+        var history = archive.chronicle();
+        if (history.pendingCount() == 0) return;
+        var result = history.drain(TICK_BUDGET);
+        if (result.examined() > 0 && !result.archiveFull()) data.setDirty();
+        else if (result.recorded() > 0) data.setDirty();
+    }
+
+    /** Actor names and internal IDs are not exposed by the initial public command. */
+    public static Optional<WorldChronicle> configured(MinecraftServer server) {
+        var snapshot = snapshot(server);
+        return snapshot.status() == ChronicleStorage.Status.CONFIGURED ?
+                Optional.of(snapshot.chronicle()) : Optional.empty();
+    }
+}

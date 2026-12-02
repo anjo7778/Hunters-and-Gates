@@ -45,7 +45,7 @@ public final class SmartphoneItem extends Item {
         PhoneNetwork.Open view = ModList.get().isLoaded("hunter_society")
                 ? PhoneSociety.open(owner) : new PhoneNetwork.Open(PhoneFeed.unavailable(),
                 PhoneInbox.unavailable(PhoneProfiles.read(owner).map(PhoneInbox.State::alerts).orElse(false)));
-        PhoneNetwork.open(owner, view);
+        PhoneNetwork.open(owner, view.withMap(PhoneMapService.snapshot(owner)));
         return InteractionResultHolder.sidedSuccess(stack, false);
     }
 }

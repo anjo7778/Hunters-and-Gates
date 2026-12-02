@@ -60,12 +60,17 @@ public final class PhoneNetwork {
         return n;
     }
     public record Open(PhoneFeed.Snapshot feed, PhoneInbox.View inbox, PhonePublic.Snapshot publicView,
-                       PhoneBank.View bank, PhoneMarket.View market) implements CustomPacketPayload {
+                       PhoneBank.View bank, PhoneMarket.View market, PhoneMap.View map) implements CustomPacketPayload {
         public Open(PhoneFeed.Snapshot feed, PhoneInbox.View inbox) {
             this(feed, inbox, PhonePublic.unavailable(), PhoneBank.unavailable("Native economy is unavailable."),
-                    PhoneMarket.unavailable("Native marketplace is unavailable."));
+                    PhoneMarket.unavailable("Native marketplace is unavailable."), PhoneMap.unavailable());
         }
-        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v4"));
+        public Open(PhoneFeed.Snapshot feed, PhoneInbox.View inbox, PhonePublic.Snapshot publicView,
+                    PhoneBank.View bank, PhoneMarket.View market) {
+            this(feed, inbox, publicView, bank, market, PhoneMap.unavailable());
+        }
+        Open withMap(PhoneMap.View map) { return new Open(feed, inbox, publicView, bank, market, map); }
+        public static final Type<Open> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(HuntersGates.ID, "phone_open_v5"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Open> CODEC = new StreamCodec<>() {
             @Override public Open decode(RegistryFriendlyByteBuf b) {
                 boolean available = b.readBoolean();
@@ -103,7 +108,7 @@ public final class PhoneNetwork {
                         b.readUtf(PhonePublic.MAX_LABEL), b.readUtf(PhonePublic.MAX_LABEL), cycle(b), b.readUtf(PhonePublic.MAX_DETAIL)));
                 return new Open(new PhoneFeed.Snapshot(available, reports),
                         new PhoneInbox.View(communications, alerts, contacts, messages),
-                        new PhonePublic.Snapshot(standingsAvailable, crisesAvailable, ranks, crises), readBank(b), readMarket(b));
+                        new PhonePublic.Snapshot(standingsAvailable, crisesAvailable, ranks, crises), readBank(b), readMarket(b), readMap(b));
             }
             @Override public void encode(RegistryFriendlyByteBuf b, Open payload) {
                 b.writeBoolean(payload.feed().available()); b.writeVarInt(payload.feed().reports().size());
@@ -136,11 +141,28 @@ public final class PhoneNetwork {
                 }
                 writeBank(b, payload.bank());
                 writeMarket(b, payload.market());
+                writeMap(b, payload.map());
             }
         };
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    private static PhoneMap.View readMap(RegistryFriendlyByteBuf b) {
+        boolean available = b.readBoolean();
+        int n = count(b, PhoneMap.MAX_SITES, available);
+        var sites = new ArrayList<PhoneMap.Site>(n);
+        for (int i = 0; i < n; i++) sites.add(new PhoneMap.Site(b.readUnsignedByte(), b.readUnsignedByte(),
+                b.readUtf(PhoneMap.MAX_LABEL), b.readUtf(PhoneMap.MAX_LABEL), b.readInt(), b.readInt(), b.readBoolean()));
+        return new PhoneMap.View(available, sites);
+    }
+    private static void writeMap(RegistryFriendlyByteBuf b, PhoneMap.View view) {
+        b.writeBoolean(view.available()); b.writeVarInt(view.sites().size());
+        for (var site : view.sites()) {
+            b.writeByte(site.country()); b.writeByte(site.city());
+            b.writeUtf(site.countryName(), PhoneMap.MAX_LABEL); b.writeUtf(site.name(), PhoneMap.MAX_LABEL);
+            b.writeInt(site.x()); b.writeInt(site.z()); b.writeBoolean(site.capital());
+        }
+    }
     private static PhoneBank.View readBank(RegistryFriendlyByteBuf b) {
         boolean available = b.readBoolean();
         long wallet = b.readVarLong(), pending = b.readVarLong();

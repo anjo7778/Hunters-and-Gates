@@ -14,7 +14,7 @@ import net.minecraft.util.FormattedCharSequence;
 
 /** Phone-specific navigation, including independently scrollable public and private record views. */
 final class PhoneScreen extends Screen {
-    private enum Tab { NEWS, INBOX, CONTACTS, RANKINGS, ALERTS, BANK, MARKET }
+    private enum Tab { NEWS, INBOX, CONTACTS, RANKINGS, ALERTS, BANK, MARKET, MAP }
     private record Line(FormattedCharSequence value, int color) {}
     private final PhoneNetwork.Open view;
     private PhoneBank.View bank;
@@ -23,7 +23,7 @@ final class PhoneScreen extends Screen {
     private boolean collecting;
     private Tab tab = Tab.INBOX;
     private int page, scroll;
-    private Button previous, next, up, down, collect, marketAction;
+    private Button previous, next, up, down, collect, marketAction, mapOpen;
     private int left, top, frameWidth, frameHeight;
     private List<Line> lines = List.of();
     PhoneScreen(PhoneNetwork.Open view) { super(Component.literal("Smartphone")); this.view = view; this.bank = view.bank(); this.market = view.market(); }
@@ -35,7 +35,7 @@ final class PhoneScreen extends Screen {
         for (var value : Tab.values()) {
             addRenderableWidget(Button.builder(Component.literal(switch (value) {
                 case NEWS -> "News"; case INBOX -> "Inbox"; case CONTACTS -> "People";
-                case RANKINGS -> "Ranks"; case ALERTS -> "Alerts"; case BANK -> "Bank"; case MARKET -> "Market";
+                case RANKINGS -> "Ranks"; case ALERTS -> "Alerts"; case BANK -> "Bank"; case MARKET -> "Market"; case MAP -> "Map";
             }), ignored -> { tab = value; page = 0; scroll = 0; update(); })
                     .bounds(left + 8 + (value.ordinal() % columns) * (tw + 4), top + 26 + (value.ordinal() / columns) * 22, tw, 20).build());
         }
@@ -54,6 +54,10 @@ final class PhoneScreen extends Screen {
                 .bounds(left + frameWidth - 107, top + frameHeight - 51, 99, 20).build());
         marketAction = addRenderableWidget(Button.builder(Component.literal("Auction action"), ignored -> actMarket())
                 .bounds(left + frameWidth - 128, top + frameHeight - 51, 120, 20).build());
+        mapOpen = addRenderableWidget(Button.builder(Component.literal("Open map"), ignored -> {
+            if (!marketPending && !collecting && !view.map().sites().isEmpty())
+                minecraft.setScreen(new PhoneMapScreen(this, view.map(), page));
+        }).bounds(left + frameWidth - 107, top + frameHeight - 51, 99, 20).build());
         update();
     }
     private void actMarket() {
@@ -86,6 +90,7 @@ final class PhoneScreen extends Screen {
             case ALERTS -> view.publicView().crises().size();
             case BANK -> bank.available() ? 1 : 0;
             case MARKET -> market.rows().size();
+            case MAP -> view.map().sites().size();
         };
     }
     private int capacity() { return Math.max(1, (frameHeight - 137) / 10); }
@@ -97,6 +102,8 @@ final class PhoneScreen extends Screen {
         page = Math.max(0, Math.min(page, count() - 1));
         previous.active = page > 0; next.active = page + 1 < count();
         collect.visible = tab == Tab.BANK; collect.active = collect.visible && !collecting && !marketPending && bank.token() != null;
+        mapOpen.visible = tab == Tab.MAP;
+        mapOpen.active = mapOpen.visible && count() > 0 && !collecting && !marketPending;
         marketAction.visible = tab == Tab.MARKET;
         var offered = marketAction.visible && count() > 0 ? market.rows().get(page).action() : PhoneMarket.Action.NONE;
         marketAction.setMessage(Component.literal(switch (offered) {
@@ -106,7 +113,7 @@ final class PhoneScreen extends Screen {
         var content = new ArrayList<Line>();
         add(content, switch (tab) {
             case NEWS -> "PUBLIC NEWS"; case INBOX -> "MESSAGE INBOX"; case CONTACTS -> "KNOWN CONTACTS";
-            case RANKINGS -> "PUBLIC ACHIEVEMENTS"; case ALERTS -> "REPORTED GATE CRISES"; case BANK -> "NATIVE WALLET"; case MARKET -> "HUNTER AUCTIONS";
+            case RANKINGS -> "PUBLIC ACHIEVEMENTS"; case ALERTS -> "REPORTED GATE CRISES"; case BANK -> "NATIVE WALLET"; case MARKET -> "HUNTER AUCTIONS"; case MAP -> "REGIONAL DIRECTORY";
         }, 0xff77d9e9);
         boolean available = switch (tab) {
             case NEWS -> view.feed().available();
@@ -115,6 +122,7 @@ final class PhoneScreen extends Screen {
             case ALERTS -> view.publicView().crisesAvailable();
             case BANK -> bank.available();
             case MARKET -> market.available();
+            case MAP -> view.map().available();
         };
         if (!available) add(content, tab == Tab.BANK ? bank.message() : tab == Tab.MARKET ? market.message() : "Records unavailable. No hidden world information is inferred.", 0xffafbed0);
         else if (count() == 0) add(content, switch (tab) {
@@ -125,6 +133,7 @@ final class PhoneScreen extends Screen {
             case ALERTS -> "No known crisis reports. This does not mean the world is safe.";
             case BANK -> "No available wallet records.";
             case MARKET -> market.message() + " No displayable listings.";
+            case MAP -> "No saved regional sites.";
         }, 0xffafbed0);
         else switch (tab) {
             case NEWS -> {
@@ -180,6 +189,14 @@ final class PhoneScreen extends Screen {
                 if (market.total() > market.rows().size())
                     add(content, "Showing " + market.rows().size() + " of " + market.total() + " records.", 0xffafbed0);
             }
+            case MAP -> {
+                var site = view.map().sites().get(page);
+                add(content, site.name() + (site.capital() ? " · Capital" : ""), 0xffe5f1ff);
+                add(content, site.countryName(), 0xff77d9e9);
+                add(content, "Overworld X " + site.x() + " · Z " + site.z(), 0xffa8bdd5);
+                add(content, "Saved city site; physical development is not confirmed.", 0xffd2deed);
+                add(content, "Open map for live straight-line direction. Roads and tickets require modern transport integration.", 0xffafbed0);
+            }
         }
         lines = List.copyOf(content); move(0);
     }
@@ -205,7 +222,7 @@ final class PhoneScreen extends Screen {
         int bottom = top + frameHeight - 54;
         if (tab == Tab.BANK) {
             g.drawString(font, "Native gold", left + 8, bottom + 6, 0xffa8bdd5, false);
-        } else if (tab == Tab.MARKET) {
+        } else if (tab == Tab.MARKET || tab == Tab.MAP) {
             if (count() > 0) g.drawString(font, (page + 1) + " / " + count(), left + 8, bottom + 6, 0xffa8bdd5, false);
         } else {
             if (count() > 0) g.drawString(font, (page + 1) + " / " + count(), left + 8, bottom, 0xffa8bdd5, false);

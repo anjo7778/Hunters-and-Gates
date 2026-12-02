@@ -20,6 +20,13 @@ class ArtifactManufacturingTests(unittest.TestCase):
             else: legacy=[i["item"] for i in fallback["ingredients"]]
             self.assertCountEqual(legacy,ingredients)
             self.assertEqual(load_recipe(route["recipe"])["result"],fallback["result"])
+        ring=routes["huntersgates:regeneration_ring"]
+        self.assertCountEqual(ring["raw_inputs"],["huntersgates:aetherium_ingot"]*2+["huntersgates:resonance_crystal","sololeveling:mana_crystal_a"])
+        self.assertEqual(expand_route(ring,stages),(960,960))
+        fallback=load_recipe(ring["output"])
+        self.assertEqual(fallback["neoforge:conditions"],[{"type":"neoforge:not","value":{"type":"neoforge:mod_loaded","modid":"slrforge"}}])
+        self.assertCountEqual([fallback["key"][c]["item"] for line in fallback["pattern"] for c in line if c!=" "],ring["raw_inputs"])
+        self.assertEqual(load_recipe(ring["recipe"])["result"],fallback["result"])
         self.assertFalse((DATA/"recipe/divine_alloy.json").exists())
         self.assertFalse(catalog["gate_rewards_enabled"])
         self.assertFalse(catalog["unique_ownership_enabled"])

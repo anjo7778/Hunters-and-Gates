@@ -2041,6 +2041,52 @@
         "mana": 640,
         "time_ticks": 640
       }
+    },
+    {
+      "id": "huntersgates:regeneration_ring",
+      "kind": "artifact",
+      "grade": "S",
+      "rarity": "RARE",
+      "status": "prototype_registered",
+      "acquisition": "native_artifact_manufacturing_pending_verification",
+      "effects": [
+        {
+          "type": "native_regeneration",
+          "amplifier": 1,
+          "duration_ticks": 200,
+          "cooldown_ticks": 1800,
+          "charges": 6,
+          "activation": "use_in_hand",
+          "requires_missing_health": true,
+          "reject_existing_regeneration": true,
+          "persistent_player_cooldown": true,
+          "repairable": false
+        }
+      ],
+      "manufacturing": {
+        "status": "two_slot_native_route_pending_verification",
+        "preferred": "huntersgates:forgeworks/regeneration_ring",
+        "fallback": "huntersgates:regeneration_ring",
+        "requires_mod": "slrforge",
+        "station": "slrforge:mana_anvil",
+        "tier": 6,
+        "mana": 960,
+        "time_ticks": 960,
+        "ingredients": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_a"
+        ],
+        "preparation": [
+          "huntersgates:forgeworks/preparation/resonant_a_core"
+        ],
+        "assembly_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:resonant_a_core"
+        ]
+      }
     }
   ],
   "worldgen_enabled": false,
@@ -2962,6 +3008,19 @@
         "tier": 6,
         "mana": 640,
         "time_ticks": 640
+      },
+      {
+        "recipe": "huntersgates:forgeworks/regeneration_ring",
+        "output": "huntersgates:regeneration_ring",
+        "inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:resonant_a_core"
+        ],
+        "pattern": null,
+        "tier": 6,
+        "mana": 640,
+        "time_ticks": 640
       }
     ],
     "routes": [
@@ -3524,6 +3583,23 @@
           "huntersgates:forgeworks/shaping/primordium_greatblade_blade",
           "huntersgates:forgeworks/preparation/primordium_greatblade_tempered_blade",
           "huntersgates:forgeworks/primordium_greatblade"
+        ]
+      },
+      {
+        "output": "huntersgates:regeneration_ring",
+        "kind": "artifact",
+        "recipe": "huntersgates:forgeworks/regeneration_ring",
+        "raw_inputs": [
+          "huntersgates:aetherium_ingot",
+          "huntersgates:aetherium_ingot",
+          "huntersgates:resonance_crystal",
+          "sololeveling:mana_crystal_a"
+        ],
+        "mana": 960,
+        "time_ticks": 960,
+        "stages": [
+          "huntersgates:forgeworks/preparation/resonant_a_core",
+          "huntersgates:forgeworks/regeneration_ring"
         ]
       }
     ],

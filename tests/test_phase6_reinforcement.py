@@ -13,7 +13,7 @@ class ReinforcementContractTests(unittest.TestCase):
         actual=re.findall(r'new Profile\("([^"]+)","([^"]+)","([^"]+)","([^"]+)",(?:"([^"]+)"|null)\)',PROFILES.read_text())
         expected=[(r["id"],r["kind"],r["grade"],r["rarity"],(r.get("repair") or r.get("manufacturing",{}).get("metal") or "") if r["kind"]!="artifact" else "")
                   for r in catalog["items"] if r["kind"] in ("weapon","armor","artifact")]
-        self.assertEqual(len(actual),27)
+        self.assertEqual(len(actual),28)
         self.assertCountEqual(actual,expected)
         self.assertFalse(catalog["rank_enforcement_enabled"])
         self.assertFalse(catalog["unique_ownership_enabled"])

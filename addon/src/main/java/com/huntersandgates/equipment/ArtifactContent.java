@@ -13,9 +13,13 @@ public final class ArtifactContent {
     private static final DeferredRegister<Item> ITEMS=DeferredRegister.create(Registries.ITEM,HuntersGates.ID);
     public static final DeferredHolder<Item,GuardianPendantItem> GUARDIAN_PENDANT=ITEMS.register("guardian_pendant",
         ()->new GuardianPendantItem(new Item.Properties().durability(GuardianPendantItem.CHARGES).rarity(Rarity.RARE)));
+    public static final DeferredHolder<Item,RegenerationRingItem> REGENERATION_RING=ITEMS.register("regeneration_ring",
+        ()->new RegenerationRingItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static void register(IEventBus bus){ITEMS.register(bus);bus.addListener(ArtifactContent::tabs);}
     private static void tabs(BuildCreativeModeTabContentsEvent event){
-        if(event.getTabKey().equals(CreativeModeTabs.COMBAT))event.accept(GUARDIAN_PENDANT.get());
+        if(event.getTabKey().equals(CreativeModeTabs.COMBAT)){
+            event.accept(GUARDIAN_PENDANT.get());event.accept(REGENERATION_RING.get());
+        }
     }
     private ArtifactContent(){}
 }

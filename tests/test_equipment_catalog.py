@@ -19,6 +19,8 @@ class EquipmentCatalogTests(unittest.TestCase):
             self.assertIn(item["rarity"], catalog["rarities"])
             if item["id"] == "huntersgates:guardian_pendant":
                 self.assertEqual(item["effects"][0]["type"], "native_absorption")
+            elif item["id"] == "huntersgates:regeneration_ring":
+                self.assertEqual(item["effects"][0]["type"], "native_regeneration")
             else:
                 self.assertEqual(item["effects"], [])
             name = item["id"].split(":")[1]

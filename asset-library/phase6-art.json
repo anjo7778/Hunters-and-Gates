@@ -1338,7 +1338,7 @@
     },
     {
       "path": "addon/src/main/resources/assets/huntersgates/lang/en_us.json",
-      "sha256": "9529b435fb593b254faa4b295cbb7a5a94fc802739ed278bb27c3c28c00500fe",
+      "sha256": "c038fe64fc1ea5dc84a6269a0780a224ae991c757f9f171abec9d78d25076046",
       "provenance": "First-party Phase 6 Minecraft model, blockstate or translation definition",
       "purpose": "Registered equipment prototype resource mapping"
     },
@@ -1947,6 +1947,12 @@
       "sha256": "a959f3352fb696317f1a1776c9ff7f151ea9f80e5880bae7a0f5d835648473e4",
       "provenance": "First-party Minecraft model mapping using existing verified Phase 6 geometry or textures",
       "purpose": "Temporary mana-tempered blade component icon"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/item/regeneration_ring.json",
+      "sha256": "18a45d81d504e2c9fc699baf3a7a5aaee37209ec2ff008f23b9261a1e4236059",
+      "provenance": "First-party Minecraft model referencing built-in Minecraft texture",
+      "purpose": "Temporary regeneration artifact icon until dedicated ring art"
     }
   ]
 }

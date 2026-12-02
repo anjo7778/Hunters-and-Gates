@@ -1,0 +1,34 @@
+package com.huntersandgates.client;
+
+import com.huntersandgates.HuntersGates;
+import com.huntersandgates.phone.PhoneNetwork;
+import net.minecraft.client.Minecraft;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+
+@EventBusSubscriber(modid = HuntersGates.ID, value = Dist.CLIENT)
+public final class PhoneClient {
+    private PhoneClient() {}
+    @SubscribeEvent public static void login(ClientPlayerNetworkEvent.LoggingIn event) {
+        PhoneNetwork.setEstateReceiver(reply -> { if(Minecraft.getInstance().screen instanceof PhoneScreen phone)phone.receiveEstate(reply); });
+        PhoneNetwork.setMarketReceiver(reply -> {
+            if (Minecraft.getInstance().screen instanceof PhoneScreen phone) phone.receiveMarket(reply);
+        });
+        PhoneNetwork.setBankReceiver(reply -> {
+            if (Minecraft.getInstance().screen instanceof PhoneScreen phone) phone.receiveBank(reply);
+        });
+        PhoneNetwork.setClientReceiver(view -> {
+            var mc = Minecraft.getInstance();
+            if (mc.player != null && mc.level != null && mc.player.isAlive() && mc.screen == null)
+                mc.setScreen(new PhoneScreen(view));
+        });
+    }
+    @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
+        PhoneNetwork.setClientReceiver(null);
+        PhoneNetwork.setBankReceiver(null);
+        PhoneNetwork.setMarketReceiver(null);
+        PhoneNetwork.setEstateReceiver(null);
+    }
+}

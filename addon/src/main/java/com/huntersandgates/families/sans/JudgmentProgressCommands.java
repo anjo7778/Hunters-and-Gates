@@ -17,7 +17,16 @@ public final class JudgmentProgressCommands {
     @SubscribeEvent public static void register(RegisterCommandsEvent event){
         event.getDispatcher().register(Commands.literal("hunterjudgment")
                 .executes(c->status(c.getSource()))
-                .then(Commands.literal("status").executes(c->status(c.getSource()))));
+                .then(Commands.literal("status").executes(c->status(c.getSource())))
+                .then(Commands.literal("enter").executes(c->enter(c.getSource())))
+                .then(Commands.literal("leave").executes(c->leave(c.getSource(),false)))
+                .then(Commands.literal("abandon").executes(c->leave(c.getSource(),true))));
+    }
+    private static int enter(CommandSourceStack source)throws CommandSyntaxException{
+        tell(source,JudgmentHall.enter(source.getPlayerOrException()));return 1;
+    }
+    private static int leave(CommandSourceStack source,boolean abandon)throws CommandSyntaxException{
+        tell(source,JudgmentHall.leave(source.getPlayerOrException(),abandon));return 1;
     }
     private static int status(CommandSourceStack source)throws CommandSyntaxException{
         var owner=source.getPlayerOrException();
@@ -49,7 +58,8 @@ public final class JudgmentProgressCommands {
         var save=trial.get();var job=nativeJob.get();
         tell(source,"Native job threshold: level "+job.jobLevel()+" (current "+job.level()+"); selection pending="+job.selectionPending()+", native points met="+job.nativePointsMet());
         tell(source,"Trial certificates: "+save.certified()+"/3; completed chambers in current attempt: "+save.chambers()+"/6.");
-        tell(source,"Trial encounters and new native job claims are not enabled by this development checkpoint.");
+        tell(source,JudgmentHall.status(owner));
+        tell(source,"/hunterjudgment enter | leave | abandon. Native job claims and higher trials are not enabled by this encounter candidate.");
         return 1;
     }
     private static void tell(CommandSourceStack source,String text){source.sendSuccess(()->Component.literal(text),false);}

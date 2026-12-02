@@ -3,7 +3,8 @@ package com.huntersandgates.families.sans.client;
 import com.huntersandgates.appearance.SansAppearance;
 import com.huntersandgates.client.appearance.ClientVisualSettings;
 import com.huntersandgates.client.appearance.WorldPowerEffects;
-import com.huntersandgates.families.sans.ColossusBody;
+import com.huntersandgates.families.sans.ColossusVisual;
+import net.minecraft.world.entity.Mob;
 import com.huntersandgates.families.sans.ColossusSkillRules;
 import com.huntersandgates.families.sans.ColossusRig;
 import com.huntersandgates.families.sans.ColossusRig.V;
@@ -19,7 +20,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 
 /** Original model, driven by the server-authored body phase and clipped mouth ray. */
-public final class ColossusRenderer extends EntityRenderer<ColossusBody> {
+public final class ColossusRenderer<T extends Mob & ColossusVisual> extends EntityRenderer<T> {
     public ColossusRenderer(EntityRendererProvider.Context context){super(context);shadowRadius=1.4f;}
     private static V v(Vec3 p){return new V(p.x,p.y,p.z);}
     private static Vec3 vec(V p){return new Vec3(p.x(),p.y(),p.z());}
@@ -30,7 +31,7 @@ public final class ColossusRenderer extends EntityRenderer<ColossusBody> {
         if(phase.endsWith("_impact")||phase.equals("beam_fire"))return 6;
         return switch(phase){case "assemble"->22;case "claw"->8;case "bite"->12;case "tail_sweep"->16;case "ground_slam","beam_charge"->20;default->1;};
     }
-    @Override public void render(ColossusBody entity,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
+    @Override public void render(T entity,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
         var frame=entity.visualFrame();
         String phase=frame.getString("phase");
         if(phase.isEmpty())phase="idle";
@@ -82,11 +83,11 @@ public final class ColossusRenderer extends EntityRenderer<ColossusBody> {
             double radius=phase.equals("beam_fire")?.52:.055;
             WorldPowerEffects.sansBeam(pose,buffers,vec(animated.mouth()),vec(end),camera,radius,appearance,quality,light);
         }
-        com.huntersandgates.client.FamilyRenderAudit.drawn(ColossusSkillRules.ID,"sans","colossus_body");
+        com.huntersandgates.client.FamilyRenderAudit.drawn(entity.renderSource(),"sans","colossus_body");
         super.render(entity,yaw,partial,pose,buffers,light);
     }
     private static void vertex(VertexConsumer out,PoseStack pose,V p,int r,int g,int b){
         out.addVertex(pose.last().pose(),(float)p.x(),(float)p.y(),(float)p.z()).setColor(r,g,b,255);
     }
-    @Override public ResourceLocation getTextureLocation(ColossusBody entity){return TextureAtlas.LOCATION_BLOCKS;}
+    @Override public ResourceLocation getTextureLocation(T entity){return TextureAtlas.LOCATION_BLOCKS;}
 }

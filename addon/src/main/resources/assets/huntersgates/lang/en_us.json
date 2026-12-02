@@ -126,5 +126,8 @@
   "message.huntersgates.aegis.transfer_denied": "Unique relic transfer denied. Check owner, recipient, distance, current token and empty receiving hand.",
   "message.huntersgates.aegis.transferred": "Eternal Aegis ownership transferred. Earlier copies are inactive.",
   "item.huntersgates.rune_protection.frost": "7.5% less native freezing health damage per worn piece (30% full set). Disabled in tournaments.",
-  "item.huntersgates.rune_protection.blaze": "7.5% less native fire health damage per worn piece (30% full set). Disabled in tournaments."
+  "item.huntersgates.rune_protection.blaze": "7.5% less native fire health damage per worn piece (30% full set). Disabled in tournaments.",
+  "item.huntersgates.precision_runestone": "Precision Runestone",
+  "item.huntersgates.protection_runestone": "Protection Runestone",
+  "item.huntersgates.swiftness_runestone": "Swiftness Runestone"
 }

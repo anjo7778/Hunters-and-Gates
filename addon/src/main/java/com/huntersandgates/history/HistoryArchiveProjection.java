@@ -39,14 +39,16 @@ public final class HistoryArchiveProjection {
             case MONSTER_INCIDENT_OBSERVED, MONSTER_RESPONDERS_RECORDED,
                  MONSTER_INFESTATION_OBSERVED, MONSTER_EVACUATION_OBSERVED, MONSTER_DISASTER_OBSERVED,
                  MONSTER_CONTAINMENT_OBSERVED, MONSTER_RECLAMATION_OBSERVED,
-                 MONSTER_RECOVERY_OBSERVED, MONSTER_RESOLUTION_OBSERVED -> true;
+                 MONSTER_RECOVERY_OBSERVED, MONSTER_RESOLUTION_OBSERVED,
+                 GUILD_FUNCTIONAL_OBSERVED, ASSOCIATION_STAFFED_OBSERVED, ACADEMY_STAFFED_OBSERVED,
+                 MARKET_TRADE_OBSERVED -> true;
             default -> false;
         };
     }
 
     private static Group group(WorldChronicle.Event event) {
         if (event.origin() == WorldChronicle.Origin.BACKSTORY) return Group.CONTEXT;
-        if (isObservation(event.kind())) return Group.CRISES;
+        if (isObservation(event.kind()) && event.kind().name().startsWith("MONSTER_")) return Group.CRISES;
         return switch (event.kind()) {
             case AWAKENING, RANK_ASSESSMENT, LEGEND_RECOGNIZED, TOURNAMENT_RESULT,
                  HUNTER_ACHIEVEMENT, HUNTER_RETIRED, HUNTER_DECEASED,

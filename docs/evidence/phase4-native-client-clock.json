@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "scope": "Production native client clock correction; pure/native boundary verification complete. Actual corrected rendered return-ferry pause/reopen replay is a separate pending gate.",
+  "scope": "Production native client clock correction; pure/native boundary and exact ca196f1 actual rendered pause/arrival/reopen verification complete. Later combined CI and release are separate gates.",
   "source_base": "06c1bd4ed6fe2f6e348cf95c5bfb7899847d78c1",
   "source_inputs": {
     "addon/build.gradle": {
@@ -95,7 +95,15 @@
     "native_failures": 0,
     "native_runtime_discovered_cases": 560,
     "frozen_java_mixin_input_count": 588,
-    "source_hashes_unchanged": true
+    "source_hashes_unchanged": true,
+    "rendered_replay": {
+      "source_commit": "ca196f195293eee8d4e4587a3aca496d7ebf81da",
+      "status": "passed",
+      "checks": 176,
+      "strict_ferry_validation": "passed",
+      "controlled_pause_present": true,
+      "receipt": "phase4-native-client-clock-rendered.json"
+    }
   },
   "artifacts": {
     "phase4-native-client-clock-focused.xml": {
@@ -105,6 +113,14 @@
     "phase4-native-client-clock-focused.log.gz": {
       "bytes": 10792,
       "sha256": "406f238afa5253695a5225416950eea887ec6e9812aac0a11616042e1ad94d36"
+    },
+    "phase4-native-client-clock-rendered.json": {
+      "bytes": 21997,
+      "sha256": "e272bf06c955ca22ccb2b5cf10aadd06b2de4d41fbe92175617c50c0bb5278c2"
+    },
+    "phase4-native-client-clock-rendered-ca196f1.zip": {
+      "bytes": 3347159,
+      "sha256": "b183f8ae1a6e48e2796ebc13a9f3c6009f748c9bd15e956bad2a034447eb0025"
     }
   },
   "baseline_ferry": {

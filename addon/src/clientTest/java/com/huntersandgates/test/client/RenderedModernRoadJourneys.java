@@ -3,6 +3,7 @@ package com.huntersandgates.test.client;
 import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.ui.CityNavigationService;
 import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.client.settings.CityTerminalScreen;
 import com.huntersandgates.country.CountryServer;
@@ -97,6 +98,12 @@ public final class RenderedModernRoadJourneys {
     private long nextUiClick;
     private Ride riding;
 
+    private static final class NavigationProof {
+        ServerPlayer player;Object session;Vec3 position;long gold,started,observed;int playerTick,observedPlayerTick,requests;
+        volatile CityTerminalNetwork.Snapshot startReply,stopReply;
+        final Map<String,Object> evidence=new LinkedHashMap<>();
+    }
+
     private static final class Ride {
         final String name;
         final TransportState.Mode mode;
@@ -166,6 +173,7 @@ public final class RenderedModernRoadJourneys {
         h.serverAwait("wait for "+ride.name+" endpoint construction receipts",p->ready(p,ride.origin)&&ready(p,ride.destination));
         openTerminal(()->ride.origin,CityTerminalNetwork.Section.TRAVEL,ride.name+" departure");
         uiAction("choose the real "+ride.mode+" ticket filter",a->a.verb().equals("travel_mode")&&a.value().equals(ride.mode.name()));
+        if(ride==bus)appendNavigation(ride);
         h.serverAction("record the actual "+ride.name+" fare and wallet",p->{
             var quote=TransportService.quote(p.server,ride.origin.id(),ride.destination.id(),PlayerGuildFunds.balance(p),Set.of(ride.mode));
             require(quote.available()&&quote.legs().size()==1&&quote.legs().getFirst().mode()==ride.mode,"Chosen road service is unavailable: "+quote.message());
@@ -217,6 +225,65 @@ public final class RenderedModernRoadJourneys {
             riding=null;h.receipt(ride.name+"_journey",journeyReceipt(ride));return true;
         });
         h.action("restore the normal camera after "+ride.name,()->mc.options.setCameraType(CameraType.FIRST_PERSON));
+    }
+
+    private void appendNavigation(Ride ride){
+        var proof=new NavigationProof();
+        h.serverAction("record the original native player before road directions",p->{
+            require(!CityNavigationService.active(p)&&!p.isPassenger(),"Road direction proof requires the original idle native player");
+            proof.player=p;proof.position=p.position();proof.gold=PlayerGuildFunds.balance(p);proof.requests=explicitRequests;
+        });
+        uiAction("start native road directions to the selected bus destination",
+                a->a.verb().equals("navigate")&&a.target().equals(ride.destination.id()),reply->proof.startReply=reply);
+        h.serverAction("verify the authenticated native road direction session",p->{
+            require(proof.startReply!=null&&proof.startReply.message().startsWith("Directions started:"),"Native road direction request failed: "+proof.startReply);
+            proof.session=navigationSession(p);require(proof.session!=null,"Native road direction session disappeared before observation");
+            proof.started=p.serverLevel().getGameTime();proof.playerTick=p.tickCount;
+            assertNavigationPlayer(p,ride,proof);var path=(RoadVehicleRoute.Path)navigationField(proof.session,"path");
+            proof.evidence.put("player_uuid",p.getUUID().toString());proof.evidence.put("origin",ride.origin.id());proof.evidence.put("destination",ride.destination.id());
+            proof.evidence.put("plan_fingerprint",navigationField(proof.session,"planFingerprint"));proof.evidence.put("route_fingerprint",path.fingerprint());
+            proof.evidence.put("road_distance",path.distance());proof.evidence.put("start_reply",proof.startReply.message());
+        });
+        h.serverAwait("observe at least one real 20-tick road guidance cycle",p->{
+            assertNavigationPlayer(p,ride,proof);
+            if(p.serverLevel().getGameTime()<proof.started+20||p.tickCount<proof.playerTick+20)return false;
+            proof.observed=p.serverLevel().getGameTime();proof.observedPlayerTick=p.tickCount;return true;
+        });
+        h.capture("road_directions_active",true,this::terminalReady);
+        h.action("open the actual directory to end road directions",()->h.click("Directory"));
+        h.waitFor("native road direction stop page ready",()->terminalReady()&&((CityTerminalScreen)mc.screen).snapshot().section()==CityTerminalNetwork.Section.DIRECTORY);
+        uiAction("end directions using the real native terminal button",a->a.verb().equals("stop_navigation"),reply->proof.stopReply=reply);
+        h.serverAction("verify native road directions ended without charge or movement",p->{
+            require(p==proof.player&&p.position().distanceToSqr(proof.position)<1e-12&&PlayerGuildFunds.balance(p)==proof.gold,
+                    "Road directions changed the original native player position or wallet");
+            require(!CityNavigationService.active(p)&&proof.stopReply!=null&&proof.stopReply.message().equals("Road directions ended."),"Native stop button did not end the same road session");
+            require(explicitRequests==proof.requests,"Road direction observation requested extra world chunks");
+            proof.evidence.put("start_tick",proof.started);proof.evidence.put("observed_tick",proof.observed);proof.evidence.put("stopped_tick",p.serverLevel().getGameTime());
+            proof.evidence.put("start_player_tick",proof.playerTick);proof.evidence.put("observed_player_tick",proof.observedPlayerTick);
+            proof.evidence.put("position_before",point(proof.position));proof.evidence.put("position_after",point(p.position()));
+            proof.evidence.put("gold_before",proof.gold);proof.evidence.put("gold_after",PlayerGuildFunds.balance(p));
+            proof.evidence.put("same_native_player_and_session",true);proof.evidence.put("active_after_guidance_cycle",true);proof.evidence.put("inactive_after_stop",true);
+            proof.evidence.put("explicit_chunk_requests",explicitRequests-proof.requests);proof.evidence.put("route_corridor_preload_requests",0);
+            proof.evidence.put("stop_reply",proof.stopReply.message());h.receipt("road_navigation",proof.evidence);
+        });
+        h.action("return to the actual bus departure page",()->h.click("Travel"));
+        h.waitFor("native bus departures restored after road directions",()->terminalReady()&&((CityTerminalScreen)mc.screen).snapshot().section()==CityTerminalNetwork.Section.TRAVEL);
+    }
+    private static void assertNavigationPlayer(ServerPlayer p,Ride ride,NavigationProof proof){
+        require(p==proof.player&&p.position().distanceToSqr(proof.position)<1e-12&&PlayerGuildFunds.balance(p)==proof.gold,
+                "Road directions moved or charged the original native player");
+        require(CityNavigationService.active(p)&&navigationSession(p)==proof.session,"The original road direction session did not survive native ticks");
+        require(navigationField(proof.session,"destination").equals(new RoadNetworkPlan.Point(ride.destination.entrance().getX(),ride.destination.entrance().getZ()))
+                        &&navigationField(proof.session,"planFingerprint").equals(RoadConstructionServer.planFor(p.serverLevel()).orElseThrow().fingerprint()),
+                "Road guidance changed the selected destination or physical plan");
+    }
+    private static Object navigationSession(ServerPlayer player){
+        try{var field=CityNavigationService.class.getDeclaredField("ACTIVE");field.setAccessible(true);return ((Map<?,?>)field.get(null)).get(player);}
+        catch(ReflectiveOperationException error){throw new IllegalStateException("Could not observe the native road direction owner",error);}
+    }
+    private static Object navigationField(Object session,String name){
+        try{var field=session.getClass().getDeclaredField(name);field.setAccessible(true);return field.get(session);}
+        catch(ReflectiveOperationException error){throw new IllegalStateException("Could not observe native road direction "+name,error);}
     }
 
     private void selectJourney(ServerPlayer p,Ride ride,boolean crossBorder){

@@ -212,6 +212,35 @@ def samples(values, entity, key, speed, label, allow_alighting=False):
     return travelled
 
 
+def validate_navigation(value, bus, owner):
+    value = mapping(value, "Native terminal road directions")
+    require(uuid(value.get("player_uuid"), "Road direction player") == owner
+            and value.get("origin") == bus["origin"] and value.get("destination") == bus["destination"],
+            "Road directions must belong to the same native player and selected bus endpoints.")
+    plan = digest(value.get("plan_fingerprint"), "Road direction physical plan")
+    route = value.get("route_fingerprint")
+    require(type(route) is str and route.startswith(plan[:32] + "-"), "Road directions lost their exact physical-plan binding.")
+    uuid(route[33:], "Road direction path identity")
+    number(value.get("road_distance"), 32, 16384, "Road direction distance")
+    start = integer(value.get("start_tick"), 0, 2 ** 63 - 1, "Road direction start")
+    observed = integer(value.get("observed_tick"), start + 20, start + 4800, "Road direction observation")
+    integer(value.get("stopped_tick"), observed, start + 4800, "Road direction stop")
+    player_tick = integer(value.get("start_player_tick"), 0, 2 ** 31 - 1, "Original native player tick")
+    integer(value.get("observed_player_tick"), player_tick + 20, player_tick + 4800, "Observed native player tick")
+    require(value.get("same_native_player_and_session") is True and value.get("active_after_guidance_cycle") is True
+            and value.get("inactive_after_stop") is True, "Native road guidance did not survive a full tick cycle or its actual stop action.")
+    before = finite_vector(value.get("position_before"), 3, "Native player before directions")
+    after = finite_vector(value.get("position_after"), 3, "Native player after directions")
+    require(math.dist(before, after) < 1e-6, "Road directions moved the native player.")
+    gold = integer(value.get("gold_before"), 0, 1_000_000, "Native wallet before directions")
+    require(value.get("gold_after") == gold == bus["gold_before"], "Road directions changed native gold before the first bus purchase.")
+    integer(value.get("explicit_chunk_requests"), 0, 0, "Road direction chunk requests")
+    integer(value.get("route_corridor_preload_requests"), 0, 0, "Road direction corridor preloads")
+    message = value.get("start_reply")
+    require(type(message) is str and message.startswith("Directions started:") and len(message) <= 512
+            and value.get("stop_reply") == "Road directions ended.", "Actual authenticated navigation/stop replies are missing.")
+
+
 def validate_journeys(result):
     journeys = mapping(result.get("journeys"), "Native journey receipts")
     require(len(journeys) <= 64, "Journey receipts are unbounded.")
@@ -271,6 +300,8 @@ def validate_journeys(result):
         require(type(renderer.get("native_model_class")) is str and renderer["native_model_class"].startswith("io.github.foundationgames.automobility.automobile.render."), "The pinned native frame renderer is missing.")
         expected_images["vehicle_" + name] = "native gameplay"
     require(len(owners) == 1, "The original gallery belongs to more than one player.")
+    validate_navigation(journeys.get("road_navigation"), road["bus"], next(iter(owners)))
+    expected_images["road_directions_active"] = "CityTerminalScreen"
     reload = mapping(journeys.get("road_vehicle_reload"), "Saved road identities")
     require(reload.get("exact_vehicle_records") == 6 and type(reload.get("registrations")) is list
             and len(reload["registrations"]) == 6 and set(reload["registrations"]) == registrations, "Native vehicle registrations changed at reopen.")
@@ -339,7 +370,7 @@ def validate_journeys(result):
     require(reload.get("arrived_count") == 5 and reload.get("duplicate_ticket_count") == 0 and reload.get("route_preload_requests") == 0
             and type(reload.get("tickets")) is list and len(reload["tickets"]) == 5 and set(reload["tickets"]) == set(native_tickets), "Native arrived tickets changed at reopen.")
     expected_images.update(validate_private_aircraft(journeys, next(iter(owners)), registrations, entities))
-    return {"passenger_journeys": 7, "native_legs": 6, "owned_original_frames": 6, "owned_private_aircraft": 3, "piloted_private_flights": 2, "expected_images": expected_images}
+    return {"passenger_journeys": 7, "native_legs": 6, "owned_original_frames": 6, "owned_private_aircraft": 3, "piloted_private_flights": 2, "road_navigation_verified": True, "expected_images": expected_images}
 
 
 def verify(evidence=foundation.EVIDENCE, expected_source=None, expected_seed=24, expected_country_size=1024):

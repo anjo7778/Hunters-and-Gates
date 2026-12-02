@@ -42,6 +42,17 @@ public final class RoadVehicleRoute {
         public long distance() { return distances[distances.length - 1]; }
         public String fingerprint() { return plan.fingerprint().substring(0,32) + "-" + UUID.nameUUIDFromBytes(points.toString().getBytes(StandardCharsets.UTF_8)); }
         public List<String> cells() { Set<String> cells = new TreeSet<>(); for(int i=1;i<points.size();i++)cells.addAll(RoadVehicleRoute.cells(points.get(i-1),points.get(i))); return List.copyOf(cells); }
+        public List<String> remainingCells(double along) {
+            along = Math.clamp(along, 0, distance()); int segment = 1;
+            while (segment < distances.length - 1 && distances[segment] < along) segment++;
+            Point a = points.get(segment - 1), b = points.get(segment);
+            double fraction = (along - distances[segment - 1]) / Math.max(1, distances[segment] - distances[segment - 1]);
+            Point first = new Point((int) Math.floor(a.x() + (b.x() - a.x()) * fraction + .5),
+                    (int) Math.floor(a.z() + (b.z() - a.z()) * fraction + .5));
+            Set<String> result = new TreeSet<>();
+            for (int i = segment; i < points.size(); i++) result.addAll(RoadVehicleRoute.cells(i == segment ? first : points.get(i - 1), points.get(i)));
+            return List.copyOf(result);
+        }
         /** Frozen corners travel with the ticket, so a detour survives save/reload after the closure is removed. */
         public List<String> references() {
             List<String> result = new ArrayList<>(cells());
@@ -95,10 +106,38 @@ public final class RoadVehicleRoute {
     public Optional<Path> route(Point origin, Point destination, Set<String> closed) {
         Integer start = indices.get(origin), finish = indices.get(destination);
         if (start == null || finish == null || start.equals(finish)) return Optional.empty();
+        return route(origin, finish, List.of(new Visit(start, 0)), closed);
+    }
+    /** Rejoin only the paved span beneath the traveler, including a mid-span
+     * start. The short lane-width projection cannot select a distant road or
+     * cut across a closed part of the current span to reach its next vertex. */
+    public Optional<Path> routeFromRoad(Point position, Point destination, Set<String> closed) {
+        Integer finish = indices.get(destination);
+        if (finish == null || closed.contains(cell(position.x(), position.z()))
+                || plan.surface(position.x(), position.z()).filter(column -> !column.shoulder()).isEmpty()) return Optional.empty();
+        RoadConstructionPlan.Span selected = null; Point origin = null; long nearest = Long.MAX_VALUE;
+        for (var span : plan.spans()) {
+            Point a = plan.vertices().get(span.from()).point(), b = plan.vertices().get(span.to()).point();
+            Point projected = new Point(Math.clamp(position.x(), Math.min(a.x(), b.x()), Math.max(a.x(), b.x())),
+                    Math.clamp(position.z(), Math.min(a.z(), b.z()), Math.max(a.z(), b.z())));
+            long dx = (long) position.x() - projected.x(), dz = (long) position.z() - projected.z(), squared = dx * dx + dz * dz;
+            if (squared < nearest) { nearest = squared; selected = span; origin = projected; }
+        }
+        if (selected == null || nearest > 2L * RoadConstructionPlan.HALF_WIDTH * RoadConstructionPlan.HALF_WIDTH
+                || origin.equals(destination) || cells(position, origin).stream().anyMatch(closed::contains)) return Optional.empty();
+        if (indices.containsKey(origin)) return route(origin, destination, closed);
+        List<Visit> starts = new ArrayList<>(2);
+        for (int vertex : new int[] {selected.from(), selected.to()}) {
+            Point endpoint = plan.vertices().get(vertex).point();
+            if (cells(origin, endpoint).stream().noneMatch(closed::contains)) starts.add(new Visit(vertex, length(origin, endpoint)));
+        }
+        return route(origin, finish, starts, closed);
+    }
+    private Optional<Path> route(Point origin, int finish, List<Visit> starts, Set<String> closed) {
         long[] distance = new long[adjacent.size()]; Arrays.fill(distance, Long.MAX_VALUE);
         int[] previous = new int[adjacent.size()]; Arrays.fill(previous, -1);
         var pending = new PriorityQueue<Visit>(Comparator.comparingLong(Visit::distance).thenComparingInt(Visit::vertex));
-        distance[start] = 0; pending.add(new Visit(start, 0));
+        for (Visit start : starts) { distance[start.vertex] = start.distance; pending.add(start); }
         while (!pending.isEmpty()) {
             Visit current = pending.remove(); if (current.distance != distance[current.vertex]) continue;
             if (current.vertex == finish) break;
@@ -110,8 +149,9 @@ public final class RoadVehicleRoute {
         }
         if (distance[finish] == Long.MAX_VALUE) return Optional.empty();
         List<Point> result = new ArrayList<>();
-        for (int at = finish; at >= 0; at = previous[at]) { result.add(plan.vertices().get(at).point()); if (at == start) break; }
-        Collections.reverse(result); return Optional.of(new Path(result, plan));
+        for (int at = finish; at >= 0; at = previous[at]) result.add(plan.vertices().get(at).point());
+        Collections.reverse(result); if (!result.getFirst().equals(origin)) result.addFirst(origin);
+        return Optional.of(new Path(result, plan));
     }
     public Optional<Path> restore(List<String> references) {
         List<Point> corners = new ArrayList<>();

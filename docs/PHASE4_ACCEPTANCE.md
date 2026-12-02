@@ -165,3 +165,37 @@ scope audit. They still require the final combined evidence runs above.
 Pending: final tested source, all required test results and artifact locations,
 remaining limitations, merge status and active-pack promotion. No completion or
 release claim is granted by this ledger while those fields are pending.
+
+### Verified corrections before the final combined run
+
+The [retained native preparation record](evidence/phase4-native-retreat-preparation.json)
+contains the complete focused 12-case and full 559-case native reports for
+`a8aaeb1428faa3bb6767b2390af3d62b901a3bad`. All passed. The retreat fixture now
+waits for its complete real entity-ticking lane before the native test clock
+starts, with a finite 30-second preparation failure guard. Its actual combat
+decision method and in-test timing/assertions are unchanged.
+
+The [native client-clock record](PHASE4_NATIVE_CLIENT_CLOCK.md) documents the
+observed wall-clock/server-tick mismatch and the production correction. Native
+vehicle snapshots carry their completed simulation timestamp, and each rendered
+body consumes only time not already represented in its snapshot. This retains
+the original native vehicle, timetable, physics and server clock. Pure cursor
+regressions, the actual native serializer/update/copy path, and the independently
+retained rendered coastal pause replay are distinct evidence lanes.
+
+The final GPS correction keeps the construction-plan fingerprint separate from
+the path identity, reads the existing source-owned closure set, and reroutes
+only when a new closure affects the remaining road route. Its native regression
+uses a bounded synthetic frozen road graph through the actual terminal and
+player-tick owners; it does not claim naturally generated roads. The independent
+rendered normal-world gate starts and ends directions through the real terminal,
+observes guidance over actual server/player ticks, and retains an original
+frame. Neither path moves the traveler, charges a fare, clears a closure or
+loads a remote road to manufacture a route.
+
+The normal journey observer now binds newly purchased tickets to the actual
+player and records the authenticated terminal reply, exact mode/target, wallet
+and other actors' separate trip IDs. Earlier failures did not retain enough
+information to establish their precise cause. Private hangar/helipad discovery
+now explores the admitted real footprint before awaiting normal native property
+registration; it never manufactures a listing or commissions a building itself.

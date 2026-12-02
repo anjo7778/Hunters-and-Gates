@@ -38,6 +38,29 @@ The passenger observer retains its original identity, fare, door, movement, jump
 
 Nine pure JUnit regressions cover the observed 23.606-second server stall, duplicate and stale packets, session reset, clock initialization, blocked frames, exact vehicle snapshot debt and ownership acquisition. They passed both independently and within the full 376-test Java suite. Client and GameTest compilation passed. Twenty Python tests cover the existing strict ferry/timetable contract and optional controlled-pause proof.
 
-The native GameTest `nativeVehicleSnapshotClockSurvivesTheActualUpdateAndClientCopyPath` passed in the actual native runtime. It exercises the transformed native serializer, `VehicleUpdate` decoder and client-equivalent `Vehicle` copy while requiring the original ID and timestamp to survive without advancing the live simulator. The focused native run also passed the original retreat case. All 588 Java/mixin input hashes matched before and after this combined check. The new production renderer's actual replay remains a separate gate; these tests alone do not establish it. Exact source and test receipts are in [phase4-native-client-clock.json](evidence/phase4-native-client-clock.json).
+The native GameTest `nativeVehicleSnapshotClockSurvivesTheActualUpdateAndClientCopyPath` passed in the actual native runtime. It exercises the transformed native serializer, `VehicleUpdate` decoder and client-equivalent `Vehicle` copy while requiring the original ID and timestamp to survive without advancing the live simulator. The focused native run also passed the original retreat case. All 588 Java/mixin input hashes matched before and after this combined check. Exact source and test receipts are in [phase4-native-client-clock.json](evidence/phase4-native-client-clock.json).
+
+## Actual rendered replay
+
+The full coastal client replay passed on exact committed source `ca196f195293eee8d4e4587a3aca496d7ebf81da` on December 2, 2026. It used the locked full native runtime and the original seed 70, eight countries, country size 4,096 and three regionals. The real client rendered through authenticated Xorg and Mesa software OpenGL; all 594 captured source/build/mixin input hashes matched before and after execution. The process exited normally, and the original strict ferry verifier accepted all 176 checks, nine original PNGs, both native trips and actual same-world save/reopen. The verification wrapper additionally required the actual pause receipt to be present.
+
+| Observation | Actual result |
+|---|---:|
+| Requested / measured server pause | 24,000 / 24,001 ms |
+| Rendered world frames during the pause | 456 |
+| Recorded client samples | 24, spanning 59–23,684 ms |
+| Maximum rendered vessel separation from paused native head | 0.41666143390655497 m |
+| Maximum client passenger separation from paused native head | 2.9224600739205373 m |
+| Original coastal position allowance | 48 m, unchanged |
+| Outbound / return physical movement | 128.11554945588196 / 127.65075030168431 m |
+| Fare per original ticket | 2 gold |
+| Destination platform distance squared | 0 for both trips |
+| Original arrived tickets restored after reopen | 2, with no duplicates |
+
+During the controlled pause, server tick 4,343, native time `1796218551052`, original native vessel head and original server passenger position remained exactly unchanged. The live renderer stopped at no more than the existing 50 ms prediction allowance. Both paid journeys then completed their original movement, identity, fare and dry-platform alighting checks. The actual reopen retained the same fleet, plan identities and wallet of 999,996 gold. Its 45 active server ticks corresponded to exactly 2,250 native milliseconds, excluding the closed-world interval.
+
+The unmodified log also contains ordinary runtime stalls. One 61,475 ms overload event occurred after authenticated return boarding and before the moving screenshot; the original position check subsequently passed. These costs remain visible in the original runtime observations. The deliberate pause has separate before/after state and frame evidence; its duration is not inferred from Minecraft's overload log.
+
+The [rendered receipt](evidence/phase4-native-client-clock-rendered.json) records the exact source, measurements, identities and hashes. The [original evidence archive](evidence/phase4-native-client-clock-rendered-ca196f1.zip) preserves every original PNG and the complete JSON report, client/Xorg logs, source manifest, launcher, verification output and a per-member hash manifest. This establishes the recorded local source's rendered acceptance. A later combined source revision and final release still require their own CI gates.
 
 For a deterministic rendered reproduction, add `-PnativeClockPauseProbe=true` to the existing coastal `runModernClientSmoke` invocation. This opt-in fixture pauses only its disposable integrated server for 24 seconds during the real return ferry ride. It records original server tick, native clock, vessel head, paid ticket and passenger before/after, along with actual ongoing render frames and native client samples. It never changes a clock, vehicle, ticket or position. The original arrival and save/reopen assertions still run afterward, and watchdog bounds remain unchanged. The strict ferry verifier validates any pause receipt present, including its frame coverage, exact original identity, constant native server state and unchanged 48 m coastal position allowance. The induced pause is explicitly labeled `controlled_integrated_server_pause_v1` and logged separately from ordinary runtime cost.

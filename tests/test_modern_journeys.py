@@ -27,6 +27,14 @@ def synthetic():
                         {"tick": 100, "position": [100, 72, 0], "entity": entity},
                         {"tick": 101, "position": [101, 72, 0], "event": "native destination alighting"}],
         }
+    journeys["road_navigation"] = {"player_uuid": identity(999), "origin": journeys["bus_journey"]["origin"],
+        "destination": journeys["bus_journey"]["destination"], "plan_fingerprint": "a" * 64,
+        "route_fingerprint": "a" * 32 + "-" + identity(600), "road_distance": 100,
+        "start_tick": 0, "observed_tick": 20, "stopped_tick": 25, "start_player_tick": 0, "observed_player_tick": 20,
+        "position_before": [0, 72, 0], "position_after": [0, 72, 0], "gold_before": 900000, "gold_after": 900000,
+        "same_native_player_and_session": True, "active_after_guidance_cycle": True, "inactive_after_stop": True,
+        "explicit_chunk_requests": 0, "route_corridor_preload_requests": 0,
+        "start_reply": "Directions started: 100 blocks to the actual destination.", "stop_reply": "Road directions ended."}
     models = []
     for index, (name, (price, seats)) in enumerate(gate.MODELS.items(), 100):
         model = {"model": "huntersgates:" + name, "registration": identity(index), "native_entity": identity(index + 100),
@@ -115,9 +123,22 @@ class ModernJourneyGateTests(unittest.TestCase):
         self.assertEqual(result["native_legs"], 6)
         self.assertEqual(result["owned_private_aircraft"], 3)
         self.assertEqual(result["piloted_private_flights"], 2)
+        self.assertTrue(result["road_navigation_verified"])
+        self.assertEqual(result["expected_images"]["road_directions_active"], "CityTerminalScreen")
         self.assertIn("metro_transfer_leg2_arrival", result["expected_images"])
         # Actual verify() additionally requires the full foundation report,
         # original source identity and decoded screenshot files.
+
+    def test_missing_cancelled_or_early_navigation_cannot_pass(self):
+        changes = [lambda j: j.pop("road_navigation"),
+            lambda j: j["road_navigation"].update(active_after_guidance_cycle=False),
+            lambda j: j["road_navigation"].update(observed_tick=19),
+            lambda j: j["road_navigation"].update(player_uuid=identity(998)),
+            lambda j: j["road_navigation"].update(position_after=[0, 72, 5])]
+        for change in changes:
+            with self.subTest(change=change):
+                result = synthetic(); change(result["journeys"])
+                with self.assertRaises(ValueError): gate.validate_journeys(result)
 
     def test_missing_fare_vehicle_continuity_or_physical_movement_fails(self):
         changes = [lambda j: j.pop("bus_journey"),

@@ -80,10 +80,30 @@ class NpcCraftRulesTest {
         assertEquals(signature,NpcCraftRules.preferred(true,true,250,6,1,512,512,1,100,10_000).quality());
     }
 
+    @Test void reviewedSwordRecipesNeverDowngradeKnownOrUnknownEquipment(){
+        String[] loadouts={null,"","minecraft:wooden_sword","minecraft:stone_sword",
+                "minecraft:iron_sword","minecraft:diamond_sword","minecraft:netherite_sword","mod:legendary_sword"};
+        for(var recipe:NpcCraftRules.Recipe.values()){
+            assertEquals(recipe,NpcCraftRules.Recipe.fromId(recipe.id));
+            assertTrue(NpcCraftRules.ingredient(recipe.material));
+            for(int i=0;i<loadouts.length;i++)
+                assertEquals(i<3||i<=5&&recipe.ordinal()>i-3,recipe.upgrades(loadouts[i]));
+            for(var quality:NpcCraftRules.Quality.values()){
+                int need=quality.ironUnits();
+                assertNull(NpcCraftRules.plan(need-1,1,2,512,quality));
+                assertEquals(new NpcCraftRules.Plan(0,0,2),NpcCraftRules.plan(need,1,512,512,quality));
+                assertEquals(new NpcCraftRules.Plan(1,1,0),NpcCraftRules.plan(need+1,2,511,512,quality));
+            }
+        }
+        assertThrows(IllegalArgumentException.class,()->NpcCraftRules.Recipe.fromId("mod:legendary_sword"));
+    }
+
     @Test void onlyReviewedOrdinaryIngredientsAreSupported(){
         assertTrue(NpcCraftRules.ingredient("minecraft:iron_ingot"));
         assertTrue(NpcCraftRules.ingredient("minecraft:stick"));
-        assertFalse(NpcCraftRules.ingredient("minecraft:diamond"));
+        assertTrue(NpcCraftRules.ingredient("minecraft:diamond"));
+        assertTrue(NpcCraftRules.ingredient("minecraft:cobblestone"));
+        assertFalse(NpcCraftRules.ingredient("minecraft:netherite_ingot"));
         assertFalse(NpcCraftRules.ingredient("modded:iron_ingot"));
         assertFalse(NpcCraftRules.ingredient(null));
     }

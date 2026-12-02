@@ -63,11 +63,7 @@ public final class CatalogArtifactEffects {
             }
             case KNOCKBACK -> PowerTargets.aimed(player,6)!=null;
             case SELF_STATUS -> !player.hasEffect(e.status());
-            case CLEANSE -> player.getActiveEffects().stream().anyMatch(x->!x.getEffect().value().isBeneficial());
-            case HEAL -> player.getHealth()<player.getMaxHealth();
-            case THAW -> player.getTicksFrozen()>0;
-            case FIRE_REDUCE -> player.getRemainingFireTicks()>0;
-            case AIR_RESTORE -> player.getMaxAirSupply()>0&&player.getAirSupply()<player.getMaxAirSupply();
+            case CLEANSE,HEAL,THAW,FIRE_REDUCE,AIR_RESTORE -> recoveryAvailable(player,e);
             case ALLY_HEAL,ALLY_CLEANSE -> nearestAfflictedAlly(player,e.mode()).isPresent();
             case ALLY_STATUS -> nearestUnbuffedAlly(player,e).isPresent();
             case TARGET_FREEZE,TARGET_IGNITE -> elementalTarget(player,e)!=null;
@@ -106,39 +102,7 @@ public final class CatalogArtifactEffects {
                 yield target.getDeltaMovement().distanceToSqr(before)>1e-8;
             }
             case SELF_STATUS -> !player.hasEffect(e.status())&&player.addEffect(new MobEffectInstance(e.status(),e.ticks(),e.amplifier()));
-            case CLEANSE -> {
-                int removed=0;
-                for(var effect:player.getActiveEffects().stream().filter(x->!x.getEffect().value().isBeneficial())
-                    .sorted(Comparator.comparingInt(MobEffectInstance::getDuration).reversed()).toList()){
-                    if(removed>=(int)e.amount())break;
-                    if(player.removeEffect(effect.getEffect()))removed++;
-                }
-                yield removed>0;
-            }
-            case HEAL -> {
-                float before=player.getHealth();
-                if(before>=player.getMaxHealth())yield false;
-                player.heal((float)e.amount());
-                yield player.getHealth()>before;
-            }
-            case THAW -> {
-                int before=player.getTicksFrozen();
-                if(before<=0)yield false;
-                player.setTicksFrozen(Math.max(0,before-(int)e.amount()));
-                yield player.getTicksFrozen()<before;
-            }
-            case FIRE_REDUCE -> {
-                int before=player.getRemainingFireTicks();
-                if(before<=0)yield false;
-                player.setRemainingFireTicks(Math.max(0,before-(int)e.amount()));
-                yield player.getRemainingFireTicks()<before;
-            }
-            case AIR_RESTORE -> {
-                int before=player.getAirSupply(),maximum=player.getMaxAirSupply();
-                if(maximum<=0||before>=maximum)yield false;
-                player.setAirSupply((int)Math.min((long)maximum,(long)before+(int)e.amount()));
-                yield player.getAirSupply()>before;
-            }
+            case CLEANSE,HEAL,THAW,FIRE_REDUCE,AIR_RESTORE -> applyRecovery(player,e);
             case ALLY_HEAL -> {
                 var ally=nearestAfflictedAlly(player,e.mode()).orElse(null);
                 if(ally==null)yield false;
@@ -200,6 +164,58 @@ public final class CatalogArtifactEffects {
                 }
                 yield removed>0;
             }
+        };
+    }
+    /** Shared native self-recovery effects; caller owns eligibility, charge debit and cooldown. */
+    public static boolean recoveryAvailable(LivingEntity actor,Effect e){
+        if(actor==null||e==null||!actor.isAlive())return false;
+        return switch(e.mode()){
+            case CLEANSE -> actor.getActiveEffects().stream().anyMatch(x->!x.getEffect().value().isBeneficial());
+            case HEAL -> actor.getHealth()<actor.getMaxHealth();
+            case THAW -> actor.getTicksFrozen()>0;
+            case FIRE_REDUCE -> actor.getRemainingFireTicks()>0;
+            case AIR_RESTORE -> actor.getMaxAirSupply()>0&&actor.getAirSupply()<actor.getMaxAirSupply();
+            default -> false;
+        };
+    }
+    public static boolean applyRecovery(LivingEntity actor,Effect e){
+        if(actor==null||actor.level().isClientSide||actor.getServer()==null
+                ||!actor.getServer().isSameThread()||!recoveryAvailable(actor,e))return false;
+        return switch(e.mode()){
+            case CLEANSE -> {
+                int removed=0;
+                for(var effect:actor.getActiveEffects().stream().filter(x->!x.getEffect().value().isBeneficial())
+                    .sorted(Comparator.comparingInt(MobEffectInstance::getDuration).reversed()).toList()){
+                    if(removed>=(int)e.amount())break;
+                    if(actor.removeEffect(effect.getEffect()))removed++;
+                }
+                yield removed>0;
+            }
+            case HEAL -> {
+                float before=actor.getHealth();
+                if(before>=actor.getMaxHealth())yield false;
+                actor.heal((float)e.amount());
+                yield actor.getHealth()>before;
+            }
+            case THAW -> {
+                int before=actor.getTicksFrozen();
+                if(before<=0)yield false;
+                actor.setTicksFrozen(Math.max(0,before-(int)e.amount()));
+                yield actor.getTicksFrozen()<before;
+            }
+            case FIRE_REDUCE -> {
+                int before=actor.getRemainingFireTicks();
+                if(before<=0)yield false;
+                actor.setRemainingFireTicks(Math.max(0,before-(int)e.amount()));
+                yield actor.getRemainingFireTicks()<before;
+            }
+            case AIR_RESTORE -> {
+                int before=actor.getAirSupply(),maximum=actor.getMaxAirSupply();
+                if(maximum<=0||before>=maximum)yield false;
+                actor.setAirSupply((int)Math.min((long)maximum,(long)before+(int)e.amount()));
+                yield actor.getAirSupply()>before;
+            }
+            default -> false;
         };
     }
     private static boolean validHostile(ServerPlayer player,LivingEntity foe){

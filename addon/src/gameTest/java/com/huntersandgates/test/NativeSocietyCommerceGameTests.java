@@ -876,6 +876,45 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcRecoveryArtifactsDebitRealOwnedLotAndShareSavedFamilyDeadline(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Recovery accessory owner",1000,"Fighter");
+            var mercy=com.huntersandgates.equipment.CatalogArtifactContent.find("mercy_pendant").orElseThrow();
+            var greater=com.huntersandgates.equipment.CatalogArtifactContent.find("lifeweaver_pendant").orElseThrow();
+            var low=new ItemStack(mercy.item());var last=new ItemStack(greater.item());
+            while(greater.remaining(last)>1)last=greater.spent(last);
+            var lowLot=f.sellToNpc(seller,buyer,low);var highLot=f.sellToNpc(seller,buyer,last);
+            var hunter=f.materialize(buyer);
+            long balance=buyer.marketGold;
+            hunter.setHealth(hunter.getMaxHealth());
+            var before=f.state.toTag();
+            helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                &&before.equals(f.state.toTag()),"Full health denies payment and cooldown");
+            hunter.setHealth(Math.max(1,hunter.getMaxHealth()-10));
+            float prior=hunter.getHealth();long now=f.server.overworld().getGameTime();
+            helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                &&hunter.getHealth()>prior&&hunter.getHealth()<=prior+8.001F
+                &&highLot.status==CommerceState.LotStatus.CLAIMED&&highLot.stack.isEmpty(),
+                "Real missing-health recovery uses the stronger owned artifact's final charge");
+            helper.assertTrue(ItemStack.matches(low,ItemStack.parseOptional(f.server.registryAccess(),lowLot.stack))
+                &&f.state.npcArtifactReadyAt(buyer.hunterId,greater.key())==now+greater.cooldown()
+                &&greater.key().equals(mercy.key())&&buyer.marketGold==balance,
+                "Other grade shares the same saved family deadline, with no extra money or item grant");
+            hunter.setHealth(Math.max(1,hunter.getMaxHealth()-10));
+            prior=hunter.getHealth();
+            helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                &&hunter.getHealth()==prior&&ItemStack.matches(low,ItemStack.parseOptional(f.server.registryAccess(),lowLot.stack)),
+                "Another grade cannot evade the paid family cooldown");
+            var restored=CommerceState.fromTag(f.state.toTag());
+            helper.assertTrue(restored.npcArtifactReadyAt(buyer.hunterId,mercy.key())==now+greater.cooldown()
+                &&restored.lot(highLot.id).status==CommerceState.LotStatus.CLAIMED
+                &&restored.lot(lowLot.id).stack.equals(lowLot.stack),
+                "Stable character deadline and exact paid inventory survive reload");
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

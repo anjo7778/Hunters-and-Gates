@@ -1,0 +1,141 @@
+package com.huntersandgates.society.commerce;
+
+import com.huntersandgates.equipment.CatalogArtifactContent;
+import com.huntersandgates.equipment.CatalogArtifactEffects;
+import com.huntersandgates.platform.PowerOperations;
+import com.huntersandgates.society.SocietyServices;
+import com.huntersandgates.tournament.TournamentService;
+import com.huntersandgates.tournament.TournamentSuppression;
+import com.nexshey.huntersociety.data.HunterLifeStatus;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.presence.HunterPresenceManager;
+import com.mojang.logging.LogUtils;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.solocraft.entity.HunterEntity;
+import static com.huntersandgates.society.commerce.CommerceState.*;
+
+/** The first NPC accessory path uses a real stored paid reserve; no player Curios inventory or invented mana. */
+public final class NpcArtifactUse {
+    private record Choice(Lot lot,CatalogArtifactContent.Definition definition,ItemStack stack,double score){}
+    private static boolean stored(Lot lot,Owner owner){
+        return lot.owner.equals(owner)&&lot.status==LotStatus.STORED&&!lot.equipped
+            &&lot.armorSlot.isEmpty()&&lot.armorViewEntity==null&&lot.bidder==null&&!lot.stack.isEmpty();
+    }
+    private static ItemStack decode(MinecraftServer server,Lot lot){return ItemStack.parseOptional(server.registryAccess(),lot.stack);}
+    private static CatalogArtifactContent.Definition supported(ItemStack stack){
+        if(OwnedArmor.hasViewToken(stack))return null;
+        var definition=CatalogArtifactContent.find(stack).orElse(null);
+        return definition!=null&&NPC_ARTIFACT_FAMILIES.contains(definition.key())&&definition.remaining(stack)>0?definition:null;
+    }
+    private static double reserveValue(CatalogArtifactContent.Definition d,ItemStack stack){
+        return d.remaining(stack)*d.effect().amount();
+    }
+    /** Keep one best finite recovery reserve per supported family, not every purchased duplicate. */
+    static boolean retainReserve(MinecraftServer server,CommerceState state,Lot lot){
+        if(!stored(lot,lot.owner)||lot.owner.kind()!=Kind.HUNTER)return false;
+        var stack=decode(server,lot);var d=supported(stack);
+        if(d==null)return false;
+        double value=reserveValue(d,stack);
+        for(var other:state.lots.values()){
+            if(other==lot||!stored(other,lot.owner))continue;
+            var alternative=decode(server,other);var alt=supported(alternative);
+            if(alt==null||!alt.key().equals(d.key()))continue;
+            double alternativeValue=reserveValue(alt,alternative);
+            if(alternativeValue>value||alternativeValue==value&&other.id.compareTo(lot.id)<0)return false;
+        }
+        return true;
+    }
+    private static double urgency(HunterEntity actor,CatalogArtifactEffects.Effect e){
+        if(!CatalogArtifactEffects.recoveryAvailable(actor,e))return 0;
+        return switch(e.mode()){
+            case HEAL -> {
+                double missing=actor.getMaxHealth()-actor.getHealth();
+                yield Double.isFinite(missing)&&missing>=Math.min(e.amount(),4)&&actor.getHealth()<=actor.getMaxHealth()*.8
+                    ?60+Math.min(missing,e.amount()):0;
+            }
+            case CLEANSE -> actor.getActiveEffects().stream().anyMatch(x->!x.getEffect().value().isBeneficial()
+                &&(x.getDuration()>=40||x.isInfiniteDuration()))?40+e.amount():0;
+            case THAW -> actor.getTicksFrozen()>=40?30+Math.min(actor.getTicksFrozen(),e.amount())/400:0;
+            case FIRE_REDUCE -> actor.getRemainingFireTicks()>=40?50+Math.min(actor.getRemainingFireTicks(),e.amount())/400:0;
+            case AIR_RESTORE -> actor.getAirSupply()<=Math.max(0,actor.getMaxAirSupply()/3)
+                ?80+Math.min(actor.getMaxAirSupply()-actor.getAirSupply(),e.amount())/400:0;
+            default -> 0;
+        };
+    }
+    private static boolean eligible(HunterEntity hunter){
+        return hunter!=null&&hunter.isAlive()&&!hunter.isRemoved()&&HunterPresenceManager.isSocietyCombatant(hunter)
+            &&!TournamentService.protectedEntity(hunter)&&!TournamentSuppression.limited(hunter)
+            &&!PowerOperations.suppressed(hunter)&&!PowerOperations.phasing(hunter);
+    }
+    /** Called at most once per second by the existing native entity tick. */
+    public static boolean tick(HunterEntity hunter){
+        if(!eligible(hunter)||!(hunter.level() instanceof ServerLevel level)||!level.getServer().isSameThread())return false;
+        // Cheap no-need guard before looking through the bounded commerce warehouse.
+        if(hunter.getHealth()>hunter.getMaxHealth()*.8&&hunter.getActiveEffects().stream().noneMatch(x->!x.getEffect().value().isBeneficial())
+                &&hunter.getTicksFrozen()<40&&hunter.getRemainingFireTicks()<40
+                &&hunter.getAirSupply()>Math.max(0,hunter.getMaxAirSupply()/3))return false;
+        var server=level.getServer();var services=SocietyServices.state(server);
+        if(services==null)return false;
+        var data=HunterSocietySavedData.get(server.overworld());
+        var profile=HunterPresenceManager.profileFor(data,hunter);
+        if(profile==null||profile.status!=HunterLifeStatus.ACTIVE||profile.retirementRequested
+                ||!hunter.getUUID().equals(profile.presenceEntityId))return false;
+        var state=services.commerce();var owner=Owner.hunter(profile.hunterId);
+        if(!state.activatingArtifacts.add(profile.hunterId))return false;
+        try{
+            long now=server.overworld().getGameTime();
+            if(now<0)return false;
+            Choice choice=null;
+            for(var lot:state.lots.values()){
+                if(!stored(lot,owner))continue;
+                var stack=decode(server,lot);var definition=supported(stack);
+                if(definition==null||state.npcArtifactReadyAt(profile.hunterId,definition.key())>now
+                        ||CommerceService.marketValue(stack,data)<=0)continue;
+                double score=urgency(hunter,definition.effect());
+                if(score<=0)continue;
+                if(choice==null||score>choice.score||score==choice.score&&lot.id.compareTo(choice.lot.id)<0)
+                    choice=new Choice(lot,definition,stack,score);
+            }
+            if(choice==null||!eligible(hunter))return false;
+            var lot=choice.lot;var d=choice.definition;var expected=choice.stack;
+            if(!stored(lot,owner)||!ItemStack.matches(expected,decode(server,lot))
+                    ||urgency(hunter,d.effect())<=0||d.cooldown()<1||d.cooldown()>3600
+                    ||now>Long.MAX_VALUE-d.cooldown())return false;
+            var key=new ArtifactDeadline(profile.hunterId,d.key());
+            if(state.npcArtifactDeadlines.getOrDefault(key,0L)>now)return false;
+            if(state.npcArtifactDeadlines.size()>=MAX_ARTIFACT_DEADLINES){
+                if(state.npcArtifactDeadlines.entrySet().removeIf(e->e.getValue()<=now)){state.changed();data.setDirty();}
+                if(state.npcArtifactDeadlines.size()>=MAX_ARTIFACT_DEADLINES)return false;
+            }
+            var next=d.spent(expected);
+            if(!next.isEmpty()&&d.remaining(next)!=d.remaining(expected)-1)return false;
+            if(next.isEmpty()&&d.remaining(expected)!=1)return false;
+            var original=lot.stack.copy();var replacement=next.isEmpty()?new CompoundTag():(CompoundTag)next.save(server.registryAccess());
+            long deadline=now+d.cooldown();
+            state.npcArtifactDeadlines.put(key,deadline);
+            lot.stack=replacement.copy();if(next.isEmpty())lot.status=LotStatus.CLAIMED;
+            state.changed();data.setDirty();
+            // Debit the exact original and reserve the shared family deadline
+            // before a native effect can invoke other callbacks.
+            boolean applied=eligible(hunter)&&CatalogArtifactEffects.applyRecovery(hunter,d.effect());
+            if(!applied){
+                if(state.lots.get(lot.id)==lot&&lot.owner.equals(owner)&&!lot.equipped
+                        &&lot.status==(next.isEmpty()?LotStatus.CLAIMED:LotStatus.STORED)
+                        &&lot.stack.equals(replacement)&&state.npcArtifactDeadlines.getOrDefault(key,0L)==deadline){
+                    lot.stack=original;lot.status=LotStatus.STORED;state.npcArtifactDeadlines.remove(key);
+                    state.changed();data.setDirty();
+                }
+                return false;
+            }
+            return true;
+        }catch(RuntimeException failure){
+            // A callback may already have delivered a benefit; no blind refund.
+            LogUtils.getLogger().error("NPC artifact transaction failed; preserving any committed debit",failure);
+            return false;
+        }finally{state.activatingArtifacts.remove(profile.hunterId);}
+    }
+    private NpcArtifactUse(){}
+}

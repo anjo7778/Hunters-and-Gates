@@ -126,6 +126,16 @@ public final class CommerceState {
         }
     }
 
+    static final int MAX_ARTIFACT_DEADLINES=4096;
+    static final java.util.Set<String> NPC_ARTIFACT_FAMILIES=java.util.Set.of(
+        "catalog_mercy_pendant","catalog_clarity_pendant","catalog_frost_ward","catalog_cinderbreak_seal","catalog_breathstone");
+    record ArtifactDeadline(UUID hunter,String family){}
+    final LinkedHashMap<ArtifactDeadline,Long> npcArtifactDeadlines=new LinkedHashMap<>();
+    final java.util.Set<UUID> activatingArtifacts=new java.util.HashSet<>();
+    public long npcArtifactReadyAt(UUID hunter,String family){
+        return npcArtifactDeadlines.getOrDefault(new ArtifactDeadline(hunter,family),0L);
+    }
+
     final LinkedHashMap<UUID, Lot> lots = new LinkedHashMap<>();
     final LinkedHashMap<UUID, Payment> payments = new LinkedHashMap<>();
     final LinkedHashMap<UUID, Order> orders = new LinkedHashMap<>();
@@ -161,6 +171,13 @@ public final class CommerceState {
         ListTag hunters = new ListTag();
         for (UUID id : pendingHunters) { CompoundTag tag = new CompoundTag(); tag.putUUID("id", id); hunters.add(tag); }
         root.put("pending_hunters", hunters);
+        ListTag artifactTags=new ListTag();
+        for(var entry:npcArtifactDeadlines.entrySet()){
+            var tag=new CompoundTag();tag.putUUID("hunter",entry.getKey().hunter());
+            tag.putString("family",entry.getKey().family());tag.putLong("ready_at",entry.getValue());
+            artifactTags.add(tag);
+        }
+        root.put("npc_artifact_deadlines",artifactTags);
         ListTag lotTags = new ListTag();
         for (Lot lot : lots.values()) {
             CompoundTag tag = new CompoundTag(); tag.putUUID("id", lot.id); tag.put("owner", ownerTag(lot.owner));
@@ -223,6 +240,14 @@ public final class CommerceState {
         state.lotCursor = integer(root, "lot_cursor", 0, MAX_LOTS);
         state.orderCursor = integer(root, "order_cursor", 0, MAX_ORDERS);
         state.contractCursor = integer(root, "contract_cursor", 0, MAX_CONTRACTS);
+        if(root.contains("npc_artifact_deadlines"))
+            for(Tag value:list(root,"npc_artifact_deadlines",MAX_ARTIFACT_DEADLINES)){
+                var tag=(CompoundTag)value;
+                var family=string(tag,"family",64);
+                if(!NPC_ARTIFACT_FAMILIES.contains(family))throw new IllegalArgumentException("Unsupported NPC artifact family");
+                var key=new ArtifactDeadline(uuid(tag,"hunter"),family);
+                uniquePut(state.npcArtifactDeadlines,key,number(tag,"ready_at",1,Long.MAX_VALUE));
+            }
         var armorSlots=new java.util.HashSet<String>();
         for (Tag entry : list(root, "lots", MAX_LOTS)) {
             CompoundTag tag = (CompoundTag) entry;

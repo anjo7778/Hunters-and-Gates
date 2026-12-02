@@ -673,6 +673,7 @@ public final class CommerceService {
         var services=SocietyServices.state(level.getServer());if(services==null)return;
         var data=HunterSocietySavedData.get(level.getServer().overworld());var profile=HunterPresenceManager.profileFor(data,hunter);
         if(profile==null)return;
+        NpcArtifactUse.tick(hunter);
         for(Contract contract:services.commerce().contracts.values()) {
             if(contract.kind!=ContractKind.SECURITY||contract.status!=ContractStatus.ACTIVE||!profile.hunterId.equals(contract.specialist))continue;
             if(profile.status!=HunterLifeStatus.ACTIVE||profile.injuryDaysRemaining>0)return;
@@ -816,6 +817,7 @@ public final class CommerceService {
                 state.changed();data.setDirty();return;
             }
         }
+        if(!lot.equipped&&NpcArtifactUse.retainReserve(server,state,lot))return;
         long heldSince=Math.max(lot.ownedSinceCycle,lot.endsCycle);
         if (!lot.equipped && canWork(server, hunter) && cycle>=heldSince && cycle-heldSince>=7 && cycle <= Long.MAX_VALUE - 3) {
             long reserve = appraisal;

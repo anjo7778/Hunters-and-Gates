@@ -7,6 +7,7 @@ import hashlib
 PLAYER_ONLY_ADDITIONS = frozenset({
     "sans_gaster_colossus", "sans_bone_lance", "sans_bone_vortex",
     "sans_soul_crush", "sans_soul_grip", "sans_soul_impact", "sans_soul_restoration",
+    "sans_osteoforge",
 })
 
 

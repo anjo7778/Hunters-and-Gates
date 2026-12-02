@@ -16,14 +16,21 @@ public final class OsteoforgeSwitchLedgerChecks {
         long generation=1,ready=20;
         int resource=3,mutations,rollbacks;
         boolean safe=true,owned=true,reject,verifyFail,throwAfter,rollbackFail,reenter,revocation,verifyRevocation;
-        boolean changedProvider;
+        boolean changedProvider,changedSpear,driftOnReplace,driftOnVerify,driftActiveOnReplace;
+        String staffId="wom:netherite_staff";
         NativeFixture(OsteoforgeSwitchLedger ledger){this.ledger=ledger;}
         public boolean ownsPaidSource(UUID owner,UUID source,long generation,Form form){return owned&&OWNER.equals(owner)&&SOURCE.equals(source)&&this.generation==generation&&active==form;}
         public boolean safeToSwitch(){return safe;}
-        public String provider(Form form){return changedProvider&&form==Form.STAFF?"other:staff":"wom:"+form.name().toLowerCase(java.util.Locale.ROOT);}
+        public String provider(Form form){return switch(form){
+            case SPEAR -> changedSpear?"other:spear":"wom:agony";
+            case STAFF -> changedProvider?"other:staff":staffId;
+            case ECLIPSE -> "wom:moonless";
+        };}
         public Optional<Snapshot> capture(Form form,long now){return Optional.of(new Snapshot(form,provider(form),now,ByteBuffer.allocate(12).putInt(resource).putLong(ready).array()));}
         public boolean replaceAndRestore(Form from,Form to,Optional<Snapshot> saved,long now){
             mutations++;active=to;
+            if(driftOnReplace)changedProvider=true;
+            if(driftActiveOnReplace)changedSpear=true;
             if(reenter)check(ledger.cycle(OWNER,SOURCE,generation,now,this)==Result.DENIED);
             if(revocation)ledger.retire();
             if(saved.isPresent()){var buf=ByteBuffer.wrap(saved.get().payload());resource=buf.getInt();ready=buf.getLong();if(now>=ready)resource=0;}
@@ -31,7 +38,7 @@ public final class OsteoforgeSwitchLedgerChecks {
             if(throwAfter)throw new IllegalStateException("simulated partial mutation");
             return !reject;
         }
-        public boolean verify(Form expected,Optional<Snapshot> previous,long now){if(verifyRevocation)ledger.retire();if(verifyFail)return false;return active==expected;}
+        public boolean verify(Form expected,Optional<Snapshot> previous,long now){if(verifyRevocation)ledger.retire();if(driftOnVerify)changedProvider=true;if(verifyFail)return false;return active==expected;}
         public boolean rollback(Form from,Snapshot outgoing,long now){rollbacks++;if(rollbackFail)return false;active=from;var buf=ByteBuffer.wrap(outgoing.payload());resource=buf.getInt();ready=buf.getLong();return true;}
         Result cycle(long now){var r=ledger.cycle(OWNER,SOURCE,generation,now,this);if(r==Result.SWITCHED)generation++;return r;}
     }
@@ -63,6 +70,37 @@ public final class OsteoforgeSwitchLedgerChecks {
         check(b.cycle(1)==Result.RETIRE_REQUIRED);check(a.retired()&&b.rollbacks==0);
         var c=new OsteoforgeSwitchLedger(OWNER,SOURCE,Form.SPEAR,0);var d=new NativeFixture(c);d.verifyRevocation=true;
         check(d.cycle(1)==Result.RETIRE_REQUIRED);check(c.retired()&&d.rollbacks==0);
+        // The real manifest still uses the default WoM provider. A new registry
+        // entry must not replace it before its first visit or while dormant.
+        var fallback=new OsteoforgeSwitchLedger(OWNER,SOURCE,Form.SPEAR,0);var fp=new NativeFixture(fallback);
+        fp.staffId="wukong:jingubang";
+        check(fp.cycle(1)==Result.DENIED&&fp.mutations==0&&fallback.generation()==1);
+        fp.staffId="wom:netherite_staff";fp.changedSpear=true;
+        check(fp.cycle(1)==Result.DENIED&&fp.mutations==0);
+        fp.changedSpear=false;fp.driftOnReplace=true;
+        check(fp.cycle(1)==Result.ROLLED_BACK&&fp.rollbacks==1&&fp.active==Form.SPEAR&&fp.resource==3);
+        fp.changedProvider=false;fp.driftOnReplace=false;fp.driftOnVerify=true;
+        check(fp.cycle(2)==Result.ROLLED_BACK&&fp.rollbacks==2&&fallback.generation()==1);
+        fp.changedProvider=false;fp.driftOnVerify=false;
+        check(fp.cycle(3)==Result.SWITCHED);
+        fp.staffId="wukong:jingubang";
+        check(fp.cycle(4)==Result.DENIED&&fallback.active()==Form.STAFF);
+        fp.staffId="wom:netherite_staff";check(fp.cycle(4)==Result.SWITCHED);
+        fp.staffId="wukong:jingubang";
+        check(fp.cycle(5)==Result.DENIED&&fallback.active()==Form.ECLIPSE);
+        fp.staffId="wom:netherite_staff";check(fp.cycle(5)==Result.SWITCHED);
+        var unsafe=new OsteoforgeSwitchLedger(OWNER,SOURCE,Form.SPEAR,0);var up=new NativeFixture(unsafe);
+        up.driftActiveOnReplace=true;
+        check(up.cycle(1)==Result.RETIRE_REQUIRED&&unsafe.retired()&&up.rollbacks==0);
+        // Synthetic future-provider contract only: no Minecraft/Wukong API claim.
+        var wk=new OsteoforgeSwitchLedger(OWNER,SOURCE,Form.SPEAR,0,StaffProvider.JINGUBANG);var wp=new NativeFixture(wk);
+        check(wp.cycle(1)==Result.DENIED&&wp.mutations==0);
+        wp.staffId="wukong:jingubang";check(wp.cycle(1)==Result.SWITCHED);
+        wp.resource=4;wp.ready=50;check(wp.cycle(2)==Result.SWITCHED);check(wp.cycle(3)==Result.SWITCHED);
+        wp.staffId="wom:netherite_staff";check(wp.cycle(4)==Result.DENIED);
+        wp.staffId="wukong:jingubang";check(wp.cycle(4)==Result.SWITCHED&&wp.resource==4&&wp.ready==50);
+        try{new OsteoforgeSwitchLedger(OWNER,SOURCE,Form.SPEAR,0,null);throw new AssertionError();}
+        catch(IllegalArgumentException good){check(true);}
         System.out.println("Osteoforge switch ledger: "+checks+" checks passed");
     }
 }

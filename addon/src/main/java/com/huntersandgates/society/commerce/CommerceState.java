@@ -128,7 +128,9 @@ public final class CommerceState {
 
     static final int MAX_ARTIFACT_DEADLINES=4096;
     static final java.util.Set<String> NPC_ARTIFACT_FAMILIES=java.util.Set.of(
-        "catalog_mercy_pendant","catalog_clarity_pendant","catalog_frost_ward","catalog_cinderbreak_seal","catalog_breathstone");
+        "catalog_mercy_pendant","catalog_clarity_pendant","catalog_frost_ward","catalog_cinderbreak_seal","catalog_breathstone",
+        "catalog_ember_ward","catalog_tidal_pendant","catalog_windstep_ring","catalog_feather_charm","catalog_bastion_ring","catalog_valor_band",
+        "catalog_suppression_bracelet","catalog_snare_seal");
     record ArtifactDeadline(UUID hunter,String family){}
     final LinkedHashMap<ArtifactDeadline,Long> npcArtifactDeadlines=new LinkedHashMap<>();
     final java.util.Set<UUID> activatingArtifacts=new java.util.HashSet<>();

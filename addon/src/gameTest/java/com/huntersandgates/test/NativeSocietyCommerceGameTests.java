@@ -915,6 +915,71 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcDefensiveArtifactsUseNativeStatusAndRespectActualHazards(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Defensive accessory owner",1000,"Fighter");
+            var ward=com.huntersandgates.equipment.CatalogArtifactContent.find("ember_ward").orElseThrow();
+            var greater=com.huntersandgates.equipment.CatalogArtifactContent.find("inferno_ward").orElseThrow();
+            var minor=f.sellToNpc(seller,buyer,new ItemStack(ward.item()));
+            var major=f.sellToNpc(seller,buyer,new ItemStack(greater.item()));
+            var hunter=f.materialize(buyer);
+            var before=f.state.toTag();
+            hunter.setRemainingFireTicks(0);
+            helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                &&before.equals(f.state.toTag()),"No actual fire danger means no finite defensive charge");
+            hunter.setRemainingFireTicks(100);
+            long now=f.server.overworld().getGameTime();
+            helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter),"Actual burning triggers paid fire protection");
+            var effect=hunter.getEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE);
+            helper.assertTrue(effect!=null&&effect.getDuration()==greater.effect().ticks()
+                &&greater.remaining(ItemStack.parseOptional(f.server.registryAccess(),major.stack))==greater.charges()-1
+                &&ward.remaining(ItemStack.parseOptional(f.server.registryAccess(),minor.stack))==ward.charges(),
+                "Stronger native fire-resistance variant spends exactly one original charge");
+            hunter.removeEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE);
+            helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                &&f.state.npcArtifactReadyAt(buyer.hunterId,ward.key())==now+greater.cooldown(),
+                "Removing a buff does not bypass the family deadline");
+            var restored=CommerceState.fromTag(f.state.toTag());
+            helper.assertTrue(restored.npcArtifactReadyAt(buyer.hunterId,ward.key())==now+greater.cooldown(),
+                "New family deadline survives saved-state round trip");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcHostileArtifactsRequireNativeVisibleMonsterTarget(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Hostile accessory owner",1000,"Fighter");
+            var bracelet=com.huntersandgates.equipment.CatalogArtifactContent.find("suppression_bracelet").orElseThrow();
+            var lot=f.sellToNpc(seller,buyer,new ItemStack(bracelet.item()));
+            var hunter=f.materialize(buyer);
+            var foe=EntityType.HUSK.create(helper.getLevel());
+            var sheep=EntityType.SHEEP.create(helper.getLevel());
+            helper.assertTrue(foe!=null&&sheep!=null,"Native monster and passive entity");
+            try{
+                foe.setNoAi(true);foe.setNoGravity(true);
+                sheep.setNoAi(true);sheep.setNoGravity(true);
+                foe.setPos(hunter.getX(),hunter.getY(),hunter.getZ()+3);
+                sheep.setPos(hunter.getX()+1,hunter.getY(),hunter.getZ()+2);
+                helper.assertTrue(helper.getLevel().addFreshEntity(foe)&&helper.getLevel().addFreshEntity(sheep),"Real loaded target entities");
+                hunter.setNoAi(false);hunter.setTarget(sheep);
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&!sheep.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS),"Passive bystander never receives paid hostile effect");
+                hunter.setTarget(foe);
+                hunter.setNoAi(true);
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter),"No-AI actor may not use combat accessory");
+                hunter.setNoAi(false);
+                helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&foe.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS)
+                    &&bracelet.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==bracelet.charges()-1,
+                    "Actual native monster target gets the bounded status after one paid charge");
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter),"No repeated hostile effect or charge");
+            }finally{foe.discard();sheep.discard();}
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

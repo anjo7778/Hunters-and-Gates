@@ -92,7 +92,7 @@ public final class CatalogArtifactEffects {
             }
             case TARGET_STATUS -> {
                 var target=PowerTargets.aimed(player,8);
-                yield target!=null&&!target.hasEffect(e.status())&&target.addEffect(new MobEffectInstance(e.status(),e.ticks(),e.amplifier()));
+                yield applyStatus(target,e);
             }
             case KNOCKBACK -> {
                 var target=PowerTargets.aimed(player,6);
@@ -101,7 +101,7 @@ public final class CatalogArtifactEffects {
                 target.knockback(e.amount(),player.getX()-target.getX(),player.getZ()-target.getZ());
                 yield target.getDeltaMovement().distanceToSqr(before)>1e-8;
             }
-            case SELF_STATUS -> !player.hasEffect(e.status())&&player.addEffect(new MobEffectInstance(e.status(),e.ticks(),e.amplifier()));
+            case SELF_STATUS -> applyStatus(player,e);
             case CLEANSE,HEAL,THAW,FIRE_REDUCE,AIR_RESTORE -> applyRecovery(player,e);
             case ALLY_HEAL -> {
                 var ally=nearestAfflictedAlly(player,e.mode()).orElse(null);
@@ -165,6 +165,17 @@ public final class CatalogArtifactEffects {
                 yield removed>0;
             }
         };
+    }
+    /** Shared finite status operation. Caller must authenticate the recipient and pay the actual item. */
+    public static boolean statusAvailable(LivingEntity recipient,Effect effect){
+        if(recipient==null||effect==null||!recipient.isAlive()||recipient.isRemoved()||effect.status()==null)return false;
+        return (effect.mode()==Mode.SELF_STATUS||effect.mode()==Mode.TARGET_STATUS||effect.mode()==Mode.ALLY_STATUS)
+            &&!recipient.hasEffect(effect.status());
+    }
+    public static boolean applyStatus(LivingEntity recipient,Effect effect){
+        return recipient!=null&&!recipient.level().isClientSide&&recipient.getServer()!=null
+            &&recipient.getServer().isSameThread()&&statusAvailable(recipient,effect)
+            &&recipient.addEffect(new MobEffectInstance(effect.status(),effect.ticks(),effect.amplifier()));
     }
     /** Shared native self-recovery effects; caller owns eligibility, charge debit and cooldown. */
     public static boolean recoveryAvailable(LivingEntity actor,Effect e){

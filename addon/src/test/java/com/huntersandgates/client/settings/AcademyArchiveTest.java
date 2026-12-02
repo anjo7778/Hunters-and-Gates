@@ -34,6 +34,31 @@ final class AcademyArchiveTest {
         assertThrows(IllegalArgumentException.class,()->new NewsArticle(ArticleKind.MEMORIAL,"MEMORIAL","Region",0,false,true,"Record"));
         assertThrows(IllegalArgumentException.class,()->new NewsArticle(ArticleKind.REPORT,"RESCUE","Region",0,false,true,"a".repeat(257)));
     }
+    @Test void compactAcademyCardsKeepSpecialtiesAndActionsReadable(){
+        for(int w=120;w<=680;w++){
+            var card=new AcademyInstructorLayout(w);
+            assertTrue(card.actionX>=14&&card.actionX+card.actionWidth==w-14);
+            assertTrue(card.actionY+18<=card.cardHeight);
+            assertTrue(card.specialtyWidth(true)>=92);
+            assertEquals(w-28,card.specialtyWidth(false));
+            assertTrue(card.compact?card.specialtyY+10<=card.actionY:14+card.specialtyWidth(true)+6<=card.actionX);
+            for(int h=160;h<=1080;h+=17)for(int count:new int[]{0,1,2,3,16,32}){
+                var first=new ReadingLayout(h,64,card.pitch,count,0);
+                int seen=0;
+                for(int p=0;p<first.pages;p++){
+                    var reading=new ReadingLayout(h,64,card.pitch,count,p);
+                    assertEquals(seen,reading.first);
+                    for(int i=reading.first;i<reading.end;i++){
+                        assertTrue(reading.y(i)+card.cardHeight<=reading.footer);
+                        assertTrue(reading.y(i)+card.actionY+18<=reading.footer);
+                        seen++;
+                    }
+                }
+                assertEquals(count,seen);
+            }
+        }
+        assertThrows(IllegalArgumentException.class,()->new AcademyInstructorLayout(119));
+    }
     @Test void readingPagesKeepEveryRecordAboveTheControls(){
         for(int h=184;h<=1080;h+=7)for(int[] mode:new int[][]{{64,48},{108,11},{64,11}})
             for(int count:new int[]{0,1,2,3,16,32,128,512}){

@@ -374,3 +374,25 @@ full guild administration, more complete market previews, terrain
 maps, device typography/unification, and end-to-end visual acceptance.
 No release or installed pack pin has changed. Prefer letting the next
 candidate's full CI finish before superseding it with more revisions.
+
+## Revision 7 follow-up — compact academy and article accessibility
+
+Keep the Revision 6 verification candidate intact. In a separate follow-up,
+academy cards below 290 logical pixels stack the existing assignment
+control under the specialty, rather than reserving almost the entire
+specialty column. Compact academy overview metrics become wrapped reading
+content, not three unreadable tiny metric cards. Shorter navigation labels
+retain full tooltips. News article text repeats its actual publication
+status, date and topic in the pageable reader, so truncation in the header
+does not hide whether a report is unverified or anonymous at publication.
+No new authority, data, packet schema, costs, or enrollment logic.
+
+Standalone OpenJDK 21 compiled AcademyInstructorLayout (blob
+dc6d6c23478d9237f3ccca8d0a24cdaef901986c) with the unchanged ReadingLayout
+(blob 1935a7be0671262b63c94e66dd9c37859131dd6d). A standalone harness passed
+3,954,217 assertions across widths 120–680 and heights 160–1078,
+including empty and 32-instructor pages, card and action bounds and
+specialty separation. Matching JUnit coverage is included. Actual
+NeoForge compilation, font metrics, tooltips, native transactions and
+rendered screenshots still require verification; do not count this as
+full UI.13 or release the candidate based on these checks.

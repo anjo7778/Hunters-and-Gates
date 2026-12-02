@@ -18,6 +18,7 @@ public final class AcademyScreen extends Screen {
     private boolean instructors;
     private int page,x,y,w,h;
     private ReadingLayout layout;
+    private AcademyInstructorLayout instructorLayout;
     private List<FormattedCharSequence> summary=List.of();
     AcademyScreen(SocietyScreen parent,Row row,AcademyPanel academy){
         super(Component.literal("Hunter academy"));this.parent=parent;this.row=row;this.academy=academy;
@@ -29,22 +30,28 @@ public final class AcademyScreen extends Screen {
         if(w<120||h<160){
             button("Back to directory",x+5,y+h-26,w-10,this::onClose,true);return;
         }
+        instructorLayout=new AcademyInstructorLayout(w);
         int half=(w-24)/2,third=(w-24)/3;
         button("Overview",x+8,y+36,half,()->{instructors=false;page=0;rebuildWidgets();},instructors);
         button("Instructors",x+16+half,y+36,half,()->{instructors=true;page=0;rebuildWidgets();},!instructors);
         if(instructors){
-            layout=new ReadingLayout(h,64,48,academy.instructors().size(),page);page=layout.page;
+            layout=new ReadingLayout(h,64,instructorLayout.pitch,academy.instructors().size(),page);page=layout.page;
             for(int i=layout.first;i<layout.end;i++){
                 var instructor=academy.instructors().get(i);
                 if(academy.canAssign()&&!instructor.assignmentTarget().isEmpty()){
-                    int actionWidth=Math.min(142,w-28);
-                    var assignButton=button("Assign "+instructor.name(),x+w-actionWidth-14,y+layout.y(i)+23,actionWidth,
+                    var assignButton=button("Assign "+instructor.name(),x+instructorLayout.actionX,
+                            y+layout.y(i)+instructorLayout.actionY,instructorLayout.actionWidth,
                             ()->assign(instructor),true);
                     assignButton.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Assign an eligible NPC student to "+instructor.name())));
                 }
             }
         }else{
             var lines=new ArrayList<FormattedCharSequence>();
+            if(instructorLayout.compact){
+                for(String metric:List.of("Listed instructors: "+academy.instructors().size(),
+                        "Mentored NPCs: "+academy.students(),"Completed lessons: "+academy.completedLessons()))
+                    lines.addAll(font.split(Component.literal(metric),w-20));
+            }
             for(String text:List.of("Region: "+academy.region(),
                     "This academy records existing NPC mentorships and completed lessons.",
                     "Students need compatible specialties and current residence in the same country. Instructors must be sufficiently experienced and available.",
@@ -52,14 +59,16 @@ public final class AcademyScreen extends Screen {
                     academy.canAssign()?"Select a published instructor to assign a unique, compatible NPC student. Assignment itself does not charge tuition or grant experience.":"NPC mentorship assignments are managed by the world owner.",
                     "Player enrollment, examinations and certificates are not implemented."))
                 lines.addAll(font.split(Component.literal(text),w-20));
-            summary=List.copyOf(lines);layout=new ReadingLayout(h,108,11,summary.size(),page);page=layout.page;
+            summary=List.copyOf(lines);layout=new ReadingLayout(h,instructorLayout.compact?64:108,11,summary.size(),page);page=layout.page;
         }
         button("Previous",x+8,y+h-26,third,()->{page--;rebuildWidgets();},page>0);
         button("More",x+12+third,y+h-26,third,()->{page++;rebuildWidgets();},page+1<layout.pages);
         button("Back to directory",x+w-third-8,y+h-26,third,this::onClose,true);
     }
     private Button button(String label,int xx,int yy,int ww,Runnable run,boolean active){
-        var b=addRenderableWidget(CivicTheme.button(Component.literal(label),ignored->run.run()).bounds(xx,yy,ww,18).build());
+        String visible=w<290?switch(label){case "Back to directory"->"Back";case "Previous"->"Prev";default->label;}:label;
+        var b=addRenderableWidget(CivicTheme.button(Component.literal(visible),ignored->run.run()).bounds(xx,yy,ww,18).build());
+        if(!visible.equals(label))b.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(label)));
         b.active=active;return b;
     }
     private void assign(AcademyInstructor instructor){
@@ -79,18 +88,17 @@ public final class AcademyScreen extends Screen {
             if(layout.count==0)CivicTheme.line(g,font,"No published local instructors.",x+10,y+64,w-20,CivicTheme.MUTED);
             for(int i=layout.first;i<layout.end;i++){
                 var instructor=academy.instructors().get(i);int yy=y+layout.y(i);
-                CivicTheme.surface(g,x+8,yy,w-16,44,CivicStyle.HEADER,CivicStyle.EDGE);
+                CivicTheme.surface(g,x+8,yy,w-16,instructorLayout.cardHeight,CivicStyle.HEADER,CivicStyle.EDGE);
                 CivicTheme.line(g,font,instructor.name(),x+14,yy+6,w-28,CivicTheme.TEXT);
                 boolean action=academy.canAssign()&&!instructor.assignmentTarget().isEmpty();
-                int reserved=action?Math.min(142,w-28)+6:0;
                 CivicTheme.line(g,font,instructor.specialty().toLowerCase(Locale.ROOT).replace('_',' '),
-                        x+14,yy+28,Math.max(1,w-28-reserved),CivicTheme.BLUE);
+                        x+14,yy+instructorLayout.specialtyY,instructorLayout.specialtyWidth(action),CivicTheme.BLUE);
             }
         }else{
             String[] labels={"Listed instructors","Mentored NPCs","Completed lessons"};
             int[] values={academy.instructors().size(),academy.students(),academy.completedLessons()};
             int span=w-16;
-            for(int i=0;i<3;i++)CivicTheme.metric(g,font,x+8+i*span/3,y+58,(i+1)*span/3-i*span/3-4,40,
+            if(!instructorLayout.compact)for(int i=0;i<3;i++)CivicTheme.metric(g,font,x+8+i*span/3,y+58,(i+1)*span/3-i*span/3-4,40,
                     labels[i],String.format(Locale.ROOT,"%,d",values[i]),2,CivicTheme.TEXT);
             for(int i=layout.first;i<layout.end;i++)g.drawString(font,summary.get(i),x+10,y+layout.y(i),CivicTheme.TEXT,false);
         }

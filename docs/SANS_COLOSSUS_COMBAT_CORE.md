@@ -1,0 +1,17 @@
+# Sans Colossus combat core — component checkpoint
+
+This PR adds a dependency-free Java 21 combat scheduler, not a registered Minecraft summon or a completed Colossus. It is scoped to the Sans lead branch. The existing shared wolf/stag summon bodies and family extension controllers have finite lifetimes; the latter also have a four-block registration bound. Do not reuse those finite lifetimes for a sustained dragon or weaken the bounds of unrelated families.
+
+## Rules and integration contract
+
+- Native paid initial admission and world budget must precede admitPaid. The scheduler does not authorize casting, create bodies, or own a resource ledger.
+- The server must call advance once per world tick with currently valid, paid owner leases and the earned concurrent limit. Remove returned bodies immediately. Follow the existing owner/session cleanup on unload, death, logout, dimension change or revocation.
+- Per summon, 1% maximum native mana every 20 ticks, even on Hold. Zero or failed upkeep dismisses; newest first on insufficient combined upkeep. No fixed lifetime while paid and retained. Missing a full payment interval cannot be caught up for free.
+- Claw, bite, tail and physical slam have zero extra mana cost. Only the beam pays 4% native maximum at fire, after one-second telegraph, with the next upkeep reserve retained. Independent cooldowns, shared recovery within a body, and staggered beam starts across bodies. Commands cannot reset committed recovery or replay a strike ticket.
+- Follow, Guard, Attack, Hold, Ride and Land command intent is represented; actual navigation, collisions, target geometry, safe dismount, native damage and animation must be implemented by the entity owner. Ride requires explicit attack input. Dismissal is an owner operation, not a free cast.
+- The future adapter must debit actual HunterMana through the native server-thread authority; no private mana pool. The integer cost path rounds up and fails closed if an amount is unrepresentable. Uncapped-stat native numeric support remains a separate integration check. Recovery survives replacement within the same owner session; persistent health and native resummon cooldown still need the entity/ownership integration.
+- Do not register a usable new ability until exact native paid admission, level 50 + Advanced mastery, sustained attackable body, commands/AI, real hitboxes, dragon model/beam alignment, and cleanup are verified. This PR changes no stable ability IDs, assets, generated catalog or release pins.
+
+## Verification
+
+The two Java files were compiled directly with Java 21 and the standalone checks executed: 3,665 passing assertions, including 3,600 simulated tick checks over three minutes of funded idle upkeep, plus physical versus beam payment, limits, cancellation, stale tickets, stagger, failed payment and invalid numeric inputs. The same checks are wired into JUnit. These are component checks using a mock native balance, not Minecraft gameplay or native payment acceptance. Full Gradle build, native server/client integration and Test Studio release remain pending.

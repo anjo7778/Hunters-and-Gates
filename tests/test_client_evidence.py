@@ -208,6 +208,9 @@ class ClientEvidenceTests(unittest.TestCase):
             "show restored gate status through real command", "connected client receives restored gate status",
             "gate_access_status screenshot saved", "clean gate command fixture without changing native ownership"]
         self.result["checks"] = [name for name in self.result["checks"] if name not in lifecycle] + lifecycle
+        self.result["phone"] = {key: True for key in ("main_hand_use", "off_hand_use", "authenticated_payload",
+            "non_pausing", "foreign_denied", "malformed_denied", "owner_rejoined", "fixture_restored")}
+        self.result["phone"].update({"native_wallet": 10000, "map_sites": 7})
         for name in client.REQUIRED:
             (self.evidence / (name + ".png")).write_bytes(data)
             self.result["screenshots"][name] = {"filename": name + ".png", "width": 640, "height": 360,
@@ -288,6 +291,10 @@ class ClientEvidenceTests(unittest.TestCase):
                 "construct_kind": -2, "page": name, "native_frame_drawn": True, "native_frame_scale": 222/270,
                 "gui_width": 480, "gui_height": 270, "native_theme_surfaces": 12, "native_theme_labels": 4})
         self.result["screenshots"]["countries_registered_rankings"].update({"country_id": 4, "displayed_registered_rank": "X"})
+        for name, page in client.PHONE_OWNER_PAGES.items():
+            self.result["screenshots"][name].update({"screen": "huntersgates_phone", "page": page,
+                "construct_kind": -2, "non_pausing": True, "gui_width": 320, "gui_height": 240,
+                "gui_scale": 0 if name == "phone_map_auto" else 2})
         self.result["checks"] += sorted(client.PHONE_CHECKS)
         for name,page in client.PHONE_PAGES.items():
             self.result["screenshots"][name].update({"screen":"huntersgates_phone","page":page,
@@ -482,6 +489,20 @@ class ClientEvidenceTests(unittest.TestCase):
         sequence[first], sequence[last] = sequence[last], sequence[first]
         self.save()
         with self.assertRaisesRegex(ValueError, "[Gg]ate"):
+            client.verify(self.evidence, "abc123")
+
+    def test_phone_requires_real_owner_and_original_reconnect(self):
+        good = deepcopy(self.result)
+        for key in ("foreign_denied", "owner_rejoined", "authenticated_payload"):
+            self.result = deepcopy(good)
+            self.result["phone"][key] = False
+            self.save()
+            with self.assertRaisesRegex(ValueError, "smartphone"):
+                client.verify(self.evidence, "abc123")
+        self.result = deepcopy(good)
+        self.result["screenshots"]["phone_map_auto"]["gui_scale"] = 2
+        self.save()
+        with self.assertRaisesRegex(ValueError, "smartphone"):
             client.verify(self.evidence, "abc123")
 
     def test_failed_or_incomplete_run_cannot_pass(self):

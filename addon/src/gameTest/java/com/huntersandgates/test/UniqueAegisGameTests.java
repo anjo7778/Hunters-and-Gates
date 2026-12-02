@@ -32,6 +32,8 @@ public final class UniqueAegisGameTests {
                 &&owner.getOffhandItem().is(ArtifactContent.AEGIS_CORE.get()),"Unstamped core does not authenticate");
             // Ordinary attributed deaths, even with copied-looking runtime data,
             // must not establish exceptional provenance or consume the world claim.
+            var crystalLedger=ExceptionalCrystalLedger.get(owner.getServer());
+            int previousCrystalReceipts=crystalLedger.size();
             var ordinary=net.minecraft.world.entity.EntityType.ZOMBIE.create(helper.getLevel());
             helper.assertTrue(ordinary!=null,"Actual ordinary mob fixture");
             var pos=helper.absolutePos(new net.minecraft.core.BlockPos(2,2,2));
@@ -44,10 +46,11 @@ public final class UniqueAegisGameTests {
             try{
                 ordinary.setHealth(.25F);
                 ordinary.hurt(helper.getLevel().damageSources().playerAttack(owner),1000F);
-                helper.assertTrue(!ordinary.isAlive()&&!ledger.discovered()
+                helper.assertTrue(!ordinary.isAlive()&&!ledger.discovered()&&crystalLedger.size()==previousCrystalReceipts
                     &&helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
-                        new net.minecraft.world.phys.AABB(pos).inflate(4),e->e.getItem().is(ArtifactContent.AEGIS_CORE.get())).isEmpty(),
-                    "Ordinary or forged-looking mob death has no authentic core payout");
+                        new net.minecraft.world.phys.AABB(pos).inflate(4),e->e.getItem().is(ArtifactContent.AEGIS_CORE.get())
+                            ||e.getItem().is(RankedCrystalContent.OMEGA.item().get())||e.getItem().is(RankedCrystalContent.GOD.item().get())).isEmpty(),
+                    "Ordinary or forged-looking mob death has no authentic core or exceptional crystal payout");
             }finally{ordinary.discard();}
             // The receipt fixture exercises restoration and ownership, not natural God loot.
             var authentic=AegisGameTestDiscoveryFixture.seed(owner);

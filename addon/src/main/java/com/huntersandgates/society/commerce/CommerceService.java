@@ -752,7 +752,7 @@ public final class CommerceService {
         lot.status = LotStatus.STORED; lot.lastActionCycle = -1; state.changed(); data.setDirty();
     }
 
-    private static boolean eligibleCollectorBid(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+    static boolean eligibleCollectorBid(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
             Lot target,Owner buyer,CollectorMarketPolicy.Print print,long amount,long cycle){
         var hunter=data.getHunterProfile(buyer.id());
         // The persisted auction cursor may be catching up; do not use a
@@ -784,7 +784,7 @@ public final class CommerceService {
                 if(next<1||next>CollectorMarketPolicy.bidLimit(hunter.marketGold,print.edition()))continue;
                 // placeBid repeats all collection and current-clock checks
                 // before native wallet debit. A rejected lot does not block other purchases.
-                if(placeBid(server,data,state,lot,owner,next,cycle).ok())break;
+                if(placeBid(server,data,state,lot,owner,next,cycle).ok())return;
                 continue;
             }
             if (item.isEmpty() || !weapon(item) || !roleCompatible(hunter, item)) continue;
@@ -793,8 +793,9 @@ public final class CommerceService {
             if (next < 0 || next > maximum || next < 1) continue;
             if (state.lots.values().stream().anyMatch(own -> own.owner.equals(owner) && own.status == LotStatus.STORED && own.equipped && sameItem(own, item, server))) continue;
             // One offer per native identity and committed cycle, in the persisted queue.
-            placeBid(server, data, state, lot, owner, next, cycle); break;
+            if(placeBid(server, data, state, lot, owner, next, cycle).ok())return;
         }
+        CityPressService.buyForHunter(server,data,state,hunter,cycle);
     }
 
     private static void maintainOwnedLot(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot, long cycle) {

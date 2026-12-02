@@ -62,7 +62,7 @@ public final class CityPressService {
         var citizen=countries.state().citizen(reporter.hunterId);
         if(citizen==null||!citizen.active()||citizen.residence()!=reg.country())return;
         var workplace=CityInstitutionService.workplace(plan,reporter.hunterId,reg.country(),"REPORTER").orElse(null);
-        if(workplace==null||!InfrastructureServer.isReady(level,workplace.id()))return;
+        if(workplace==null||workplace.cityId()!=citizen.city()||!InfrastructureServer.isReady(level,workplace.id()))return;
         var shop=plan.bySite(workplace.site()).stream().filter(s->publicShop(city,s)&&InfrastructureServer.isReady(level,s.id()))
                 .sorted(Comparator.comparing(InfrastructurePlan.Facility::id)).findFirst().orElse(null);
         if(shop==null)return;
@@ -70,7 +70,7 @@ public final class CityPressService {
         if(features.isEmpty())return;
         // A public, funded display is installed only in actual loaded generated wall space.
         if(installDisplay(level,city,shop,reporter,services,features.getFirst(),cycle)){data.setDirty();return;}
-        commerce.lots.values().removeIf(l->l.status==LotStatus.CLAIMED);
+        if(commerce.lots.values().removeIf(l->l.status==LotStatus.CLAIMED))commerce.changed();
         if(commerce.lots.size()>=MAX_LOTS||commerce.lots.values().stream().filter(l->shop.id().equals(l.pressShop)).count()>=MAX_SHELF)return;
         long marked=commerce.lots.values().stream().filter(l->l.status!=LotStatus.CLAIMED)
                 .filter(l->PrintedCollectible.read(ItemStack.parseOptional(server.registryAccess(),l.stack))!=null).count();
@@ -125,6 +125,40 @@ public final class CityPressService {
         frame.setItem(prepared.finish(level));
         frame.getPersistentData().putString("huntersgates:press_display",shop.id());
         return true;
+    }
+
+    /** One optional local purchase from the ordinary persisted NPC actor cursor.
+     * The caller has not placed an auction bid during this actor's work unit. */
+    static void buyForHunter(MinecraftServer server,HunterSocietySavedData data,CommerceState commerce,
+                             SocietyHunterProfile hunter,long cycle){
+        if(cycle!=data.getSimulationCycle()||hunter.canonical
+                ||!CollectorMarketPolicy.interested(hunter.hunterId)||commerce.payments.size()>=MAX_PAYMENTS)return;
+        var services=SocietyServices.state(server);
+        var plan=InfrastructureServer.planFor(server.overworld()).orElse(null);
+        var saved=CountryServer.data(server);
+        if(services==null||services.commerce()!=commerce||plan==null||!saved.healthy())return;
+        var city=services.cityLife();
+        if(!city.bind(plan.fingerprint()))return;
+        var resident=saved.state().citizen(hunter.hunterId);
+        var journey=city.hunterJourney(hunter.hunterId);
+        if(resident==null||!resident.active()||journey!=null&&!journey.terminal())return;
+        var buyer=Owner.hunter(hunter.hunterId);
+        for(var lot:commerce.lots.values()){
+            if(lot.pressShop.isEmpty()||lot.status!=LotStatus.STORED||lot.owner.equals(buyer)
+                    ||lot.equipped||lot.reserve<1)continue;
+            var shop=plan.facility(lot.pressShop).orElse(null);
+            if(shop==null||shop.countryId()!=resident.residence()||shop.cityId()!=resident.city()
+                    ||!publicShop(city,shop)||!InfrastructureServer.isReady(server.overworld(),shop.id()))continue;
+            var print=PrintedCollectible.read(ItemStack.parseOptional(server.registryAccess(),lot.stack));
+            if(print==null||!CommerceService.eligibleCollectorBid(server,data,commerce,lot,buyer,print,lot.reserve,cycle))continue;
+            var payment=new Payment(UUID.randomUUID(),lot.owner,lot.reserve,"Local print sale");
+            var seller=data.getHunterProfile(lot.owner.id());
+            hunter.marketGold-=lot.reserve;
+            commerce.payments.put(payment.id,payment);
+            lot.owner=buyer;lot.pressShop="";lot.endsCycle=cycle;lot.lastActionCycle=cycle;
+            hunter.marketPurchases++;if(seller!=null)seller.marketSales++;
+            commerce.changed();data.setDirty();return;
+        }
     }
 
     private static boolean atCounter(ServerPlayer player,String shopId,CityLifeState city){

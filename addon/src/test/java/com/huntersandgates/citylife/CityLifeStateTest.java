@@ -37,6 +37,33 @@ final class CityLifeStateTest {
         assertFalse(state.payWork(person.id(),5));assertFalse(state.payWork(person.id(),4));assertEquals(total,state.totalGold());
         var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));assertFalse(restored.payWork(person.id(),5));assertEquals(total,restored.totalGold());
     }
+    @Test void printSuppliesUseOnlyFundedShopStockAndConserveBothWalletPaths(){
+        var state=populated();String shop="f/0/0/shop/0",restaurant="f/0/0/restaurant/0";
+        state.registerFacility(restaurant,"RESTAURANT",0,0,"Dining hall");
+        long before=state.totalGold();
+        assertEquals(-1,state.pressSupplyQuote(shop,Good.PRESS_PAPER,false,false));
+        assertTrue(state.restock(shop,10));assertTrue(state.restock(restaurant,10));
+        assertEquals(before,state.totalGold());assertFalse(state.restock(shop,10));
+        assertTrue(state.business(restaurant).stock().keySet().stream().noneMatch(Good::pressSupply));
+        var stock=state.business(shop).stock();
+        long cost=state.pressSupplyQuote(shop,Good.PRESS_BOOK,false,false);
+        assertEquals(8,cost);
+        assertFalse(state.commitPressSupply(shop,Good.PRESS_BOOK,false,false,cost+1));
+        assertTrue(state.commitPressSupply(shop,Good.PRESS_BOOK,false,false,cost));
+        assertEquals(before+cost,state.totalGold());
+        assertEquals(cost,state.externalInflow());
+        assertEquals(stock.get(Good.PRESS_BOOK)-1,state.business(shop).stock().get(Good.PRESS_BOOK));
+        assertEquals(stock.get(Good.PRESS_INK)-1,state.business(shop).stock().get(Good.PRESS_INK));
+        long publicBefore=state.publicBalance(0),cityBefore=state.totalGold();
+        long display=state.pressSupplyQuote(shop,Good.PRESS_MAP,true,true);
+        assertEquals(16,display);
+        assertTrue(state.commitPressSupply(shop,Good.PRESS_MAP,true,true,display));
+        assertEquals(cityBefore,state.totalGold());assertEquals(publicBefore-display,state.publicBalance(0));
+        assertEquals(stock.get(Good.PRESS_FRAME)-1,state.business(shop).stock().get(Good.PRESS_FRAME));
+        assertEquals(-1,state.pressSupplyQuote(restaurant,Good.PRESS_MAP,true,true));
+        assertEquals(-1,state.pressSupplyQuote(shop,Good.BREAD,false,false));
+        assertEquals(CityLifeCodec.encode(state),CityLifeCodec.encode(CityLifeCodec.decode(CityLifeCodec.encode(state))));
+    }
     @Test void realConsumerPurchasePaysBusinessOncePerDay(){
         var state=populated();var person=state.civilians().iterator().next();long total=state.totalGold();long buyer=person.gold();
         long business=state.business("f/0/0/shop/0").cash();

@@ -1,6 +1,10 @@
 package com.huntersandgates.immersion;
 
 import com.huntersandgates.country.CountryModel.City;
+import com.huntersandgates.city.infrastructure.InfrastructurePlan;
+import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.ui.CityInstitutionService;
+import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.country.CountryState;
 import com.huntersandgates.monster.GateEmergencyAdvisory;
@@ -35,10 +39,13 @@ import net.solocraft.entity.HunterEntity;
 public final class NativeLocalPatrol {
     private record Context(HunterSocietySavedData data,SocietyServicesState services,
                            UUID id,int country,CountryState countries,City city,
-                           List<GateEmergencyAdvisory.Report> reports) {}
+                           InfrastructurePlan.Facility workplace,List<GateEmergencyAdvisory.Report> reports) {
+        String workplaceId(){return workplace==null?"":workplace.id();}
+    }
     private static final class Route {
         final UUID id;
         final int country,city;
+        final String workplace;
         final BlockPos anchor;
         final List<EmergencyStagingPolicy.Site> hazards;
         boolean staged;
@@ -49,7 +56,7 @@ public final class NativeLocalPatrol {
         double startX,startZ;
         long started;
         Route(Context c,HunterEntity body) {
-            id=c.id();country=c.country();city=c.city().id();anchor=body.blockPosition();
+            id=c.id();country=c.country();city=c.city().id();workplace=c.workplaceId();anchor=body.blockPosition();
             hazards=nearbyReportedSites(c.reports(),anchor);
             cursor=Math.floorMod(id.hashCode(),8);
         }
@@ -100,8 +107,28 @@ public final class NativeLocalPatrol {
         long cycle=Math.max(0,data.getSimulationCycle());
         if(services.civic().crimeIntensity()>0&&services.civic().wanted(profile.hunterId,country,countries,cycle))
             return null;
+        // The original city core and Phase 4's physically reserved annexes
+        // share the same city identity. Never fight native transport navigation.
+        var cityState=services.cityLife();
+        var journey=cityState.hunterJourney(profile.hunterId);
+        if(journey!=null&&!journey.terminal())return null;
         City city=countries.country(country).cities().stream().filter(s->inCity(s,body.blockPosition()))
                 .findFirst().orElse(null);
+        InfrastructurePlan.Facility workplace=null;
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        if(plan!=null){
+            var candidate=CityInstitutionService.workplace(plan,profile.hunterId,country,
+                    services.life().person(profile.hunterId).career().name()).orElse(null);
+            if(candidate!=null&&InfrastructureServer.isReady(level,candidate.id())
+                    &&candidate.footprint().contains(body.getBlockX(),body.getBlockZ())){
+                var property=cityState.property(candidate.id());
+                if(property!=null&&property.owner().kind()==CityLifeState.OwnerKind.PUBLIC&&property.renter()==null){
+                    workplace=candidate;
+                    int cityId=candidate.cityId();
+                    city=countries.country(country).cities().stream().filter(site->site.id()==cityId).findFirst().orElse(null);
+                }
+            }
+        }
         if(city==null)return null;
         var monsters=MonsterSocietyServer.existingData(server);
         List<GateEmergencyAdvisory.Report> reports=List.of();
@@ -112,7 +139,7 @@ public final class NativeLocalPatrol {
             if(snapshot.isEmpty())return null;
             reports=snapshot.get();
         }
-        return new Context(data,services,profile.hunterId,country,countries,city,reports);
+        return new Context(data,services,profile.hunterId,country,countries,city,workplace,reports);
     }
 
     /** Only the public witnessed footprint, with a margin covering local route motion. */
@@ -141,7 +168,8 @@ public final class NativeLocalPatrol {
         if(!atStage(body,route)||!route.emergency())return false;
         Context c=context(body,level);
         return c!=null&&route.id.equals(c.id())&&route.country==c.country()
-                &&route.city==c.city().id()&&route.hazards.equals(nearbyReportedSites(c.reports(),route.anchor))
+                &&route.city==c.city().id()&&route.workplace.equals(c.workplaceId())
+                &&route.hazards.equals(nearbyReportedSites(c.reports(),route.anchor))
                 &&safe(c,route,level,body,route.goal);
     }
 
@@ -154,7 +182,8 @@ public final class NativeLocalPatrol {
     private static boolean local(Context c,Route route,BlockPos pos) {
         return LocalPatrolPolicy.within(pos.getX()+.5,pos.getY(),pos.getZ()+.5,
                     route.anchor.getX(),route.anchor.getY(),route.anchor.getZ())
-                &&inCity(c.city(),pos)&&c.countries().countryAt(pos.getX()+.5,pos.getZ()+.5)==c.country();
+                &&(c.workplace()==null?inCity(c.city(),pos):c.workplace().footprint().contains(pos.getX(),pos.getZ()))
+                &&c.countries().countryAt(pos.getX()+.5,pos.getZ()+.5)==c.country();
     }
     private static boolean safe(Context c,Route route,ServerLevel level,HunterEntity body,BlockPos pos) {
         if(!local(c,route,pos)||pos.getY()<=level.getMinBuildHeight()||pos.getY()+2>=level.getMaxBuildHeight()
@@ -192,7 +221,7 @@ public final class NativeLocalPatrol {
         if(c==null){release(body,route);return;}
         long now=level.getGameTime();
         if(route!=null&&(!route.id.equals(c.id())||route.country!=c.country()||route.city!=c.city().id()
-                ||!local(c,route,body.blockPosition())
+                ||!route.workplace.equals(c.workplaceId())||!local(c,route,body.blockPosition())
                 ||!route.hazards.equals(nearbyReportedSites(c.reports(),route.anchor)))){
             release(body,route);route=null;
         }

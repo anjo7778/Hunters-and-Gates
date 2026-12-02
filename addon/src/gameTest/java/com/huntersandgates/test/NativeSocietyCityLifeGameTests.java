@@ -310,6 +310,44 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
+    public static void physicalPressCounterSellsExactExistingConsignmentOnce(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
+            var server=fixture.level.getServer();
+            var services=SocietyServices.state(server);
+            var clerk=fixture.state.civilians().stream().filter(c->c.workplace().isEmpty()
+                    &&c.job()!=CityLifeState.Job.STUDENT&&c.job()!=CityLifeState.Job.RETIRED).findFirst().orElseThrow();
+            helper.assertTrue(fixture.state.employ(clerk.id(),fixture.shop.id()),"Existing city civilian staffs the real shop");
+            var feature=new com.huntersandgates.immersion.HunterPublicityService.Feature(UUID.randomUUID(),"Public fixture","E",
+                    new com.huntersandgates.immersion.PublicityRules.Counts(5,0,0,0),0);
+            var item=com.huntersandgates.immersion.HunterPublicityService.createCommissionEdition(feature,0,
+                    com.huntersandgates.immersion.PublicityOrder.Edition.CARD);
+            // Fixture supplies one already-produced exact consignment. It is not a native raid or production test.
+            var owner=UUID.randomUUID();var id=UUID.randomUUID();
+            CompoundTag row=new CompoundTag();row.putUUID("id",id);
+            CompoundTag seller=new CompoundTag();seller.putUUID("id",owner);seller.putString("kind","HUNTER");row.put("owner",seller);
+            row.put("stack",item.save(server.registryAccess()));row.putString("title","Recorded card");
+            row.putString("status","STORED");row.putLong("created",0);row.putLong("opened",0);row.putLong("ends",0);
+            row.putLong("reserve",12);row.putLong("bid",0);row.putInt("bids",0);row.putBoolean("equipped",false);
+            row.putString("previous_weapon","");row.putLong("last_action",-1);row.putString("press_shop",fixture.shop.id());
+            var tag=services.commerce().toTag();tag.getList("lots",Tag.TAG_COMPOUND).add(row);
+            var commerce=com.huntersandgates.society.commerce.CommerceState.fromTag(tag);
+            fixture.carrier.hg$setServices(new SocietyServicesState(services.life(),commerce,services.civic(),0,fixture.state,services.transport()));
+            customer.state().golds=1000;customer.player.setPos(Vec3.atCenterOf(fixture.hospital.entrance()));
+            helper.assertTrue(!com.huntersandgates.society.commerce.CityPressService.buy(customer.player,fixture.shop.id(),id).ok()
+                            &&PlayerGuildFunds.balance(customer.player)==1000,"Remote requests cannot buy physical stock");
+            customer.player.setPos(Vec3.atCenterOf(fixture.shop.terminal()));
+            helper.assertTrue(com.huntersandgates.society.commerce.CityPressService.buy(customer.player,fixture.shop.id(),id).ok()
+                            &&PlayerGuildFunds.balance(customer.player)==988
+                            &&commerce.payments().stream().anyMatch(p->p.owner.id().equals(owner)&&p.amount==12),
+                    "Physical purchase pays exactly the original owner through native escrow");
+            helper.assertTrue(customer.player.getInventory().items.stream().anyMatch(stack->ItemStack.matches(stack,item))
+                            &&commerce.lot(id).stack.isEmpty()&&commerce.lot(id).pressShop.isEmpty()
+                            &&!com.huntersandgates.society.commerce.CityPressService.buy(customer.player,fixture.shop.id(),id).ok(),
+                    "Original item transfers exactly once with its saved components");
+        }helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
     public static void nativeFreightEscrowMovesExactItemOnlyAfterMatchingTripArrivalAndSurvivesReload(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var sender=TestHunters.unawakened(helper)){

@@ -69,6 +69,18 @@ final class PhoneSafetyTest{
         assertThrows(IllegalArgumentException.class,()->new PhoneSafety.Row(PhoneSafety.Kind.MEDICAL,"Clinic","12 gold",PhoneSafety.Action.REQUEST_AMBULANCE));
     }
 
+    @Test void sceneCareRequiresSeparateExplicitConsentAndUnchangedClinician(){
+        var row=new PhoneSafety.Row(PhoneSafety.Kind.AMBULANCE,"On-scene care","40 gold; daily limit",PhoneSafety.Action.TREAT_ON_SCENE);
+        var evidence=new PhoneSafety.Evidence("ticket","clinician:hospital:version:day:40",row);
+        var lease=new PhoneSafety.Lease(OWNER,TOKEN,20,List.of(evidence));
+        assertTrue(lease.permits(OWNER,TOKEN,21,0,PhoneSafety.Action.TREAT_ON_SCENE,evidence));
+        assertFalse(lease.permits(OWNER,TOKEN,21,0,PhoneSafety.Action.DISPATCH_AMBULANCE,evidence));
+        assertFalse(lease.permits(OTHER,TOKEN,21,0,PhoneSafety.Action.TREAT_ON_SCENE,evidence));
+        assertFalse(lease.permits(OWNER,TOKEN,21,0,PhoneSafety.Action.TREAT_ON_SCENE,
+                new PhoneSafety.Evidence("ticket","other-clinician:hospital:version:day:40",row)));
+        assertThrows(IllegalArgumentException.class,()->new PhoneSafety.Row(PhoneSafety.Kind.MEDICAL,"Care","40 gold",PhoneSafety.Action.TREAT_ON_SCENE));
+    }
+
     @Test void outboundDispatchIsNotAuthorizedByAnOrdinaryRideQuote(){
         var ordinary=new PhoneSafety.Row(PhoneSafety.Kind.AMBULANCE,"Ride","2 gold",PhoneSafety.Action.REQUEST_AMBULANCE);
         var proof=new PhoneSafety.Evidence("road/back","ordinary",ordinary);

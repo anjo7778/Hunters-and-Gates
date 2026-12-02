@@ -9,7 +9,7 @@ public final class PhoneSafety {
     public static final int MAX_ROWS=48,MAX_TITLE=96,MAX_DETAIL=240;
     public static final long LEASE_TICKS=1200;
     public enum Kind { EMERGENCY_CONTACT, INCIDENT, FIRE_REPORT, VEHICLE, RECOVERY, TERMINAL, MEDICAL, HUNTER_SOS, AMBULANCE }
-    public enum Action { NONE, REPORT_FIRE, LOCK, UNLOCK, RECOVER, OPEN_TERMINAL, REQUEST_MEDIC, CANCEL_MEDIC, REQUEST_HUNTER, CANCEL_HUNTER, REQUEST_AMBULANCE, DISPATCH_AMBULANCE }
+    public enum Action { NONE, REPORT_FIRE, LOCK, UNLOCK, RECOVER, OPEN_TERMINAL, REQUEST_MEDIC, CANCEL_MEDIC, REQUEST_HUNTER, CANCEL_HUNTER, REQUEST_AMBULANCE, DISPATCH_AMBULANCE, TREAT_ON_SCENE }
     public record Row(Kind kind,String title,String detail,Action action){
         public Row {
             Objects.requireNonNull(kind);Objects.requireNonNull(action);
@@ -20,7 +20,7 @@ public final class PhoneSafety {
                     ||action==Action.OPEN_TERMINAL&&kind!=Kind.TERMINAL
                     ||(action==Action.REQUEST_MEDIC||action==Action.CANCEL_MEDIC)&&kind!=Kind.MEDICAL
                     ||(action==Action.REQUEST_HUNTER||action==Action.CANCEL_HUNTER)&&kind!=Kind.HUNTER_SOS
-                    ||(action==Action.REQUEST_AMBULANCE||action==Action.DISPATCH_AMBULANCE)&&kind!=Kind.AMBULANCE)
+                    ||(action==Action.REQUEST_AMBULANCE||action==Action.DISPATCH_AMBULANCE||action==Action.TREAT_ON_SCENE)&&kind!=Kind.AMBULANCE)
                 throw new IllegalArgumentException("Invalid safety action");
         }
     }

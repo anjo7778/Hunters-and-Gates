@@ -157,6 +157,9 @@ public final class RoadTrafficServer {
             if(!boarded||level.getGameTime()<auto.getPersistentData().getLong(BOARD_UNTIL)){AutomobilityAdapter.halt(auto);continue;}
             Route route = state.route(trip.currentRoute());
             if (!state.available(route)) { AutomobilityAdapter.halt(auto); continue; }
+            if(trip.actor().kind()==ActorKind.PLAYER&&trip.purpose()==Purpose.EMERGENCY
+                    &&registration.model().equals("huntersgates:ambulance"))
+                medicalWarning(level,auto);
             double previous = Math.max(0, auto.getPersistentData().getDouble(PROGRESS));
             double progress = drive.path.project(auto.getX(), auto.getZ(), previous);
             auto.getPersistentData().putDouble(PROGRESS, progress);
@@ -326,6 +329,20 @@ public final class RoadTrafficServer {
             }
         }
         return null;
+    }
+
+    /** Bounded native warning cues: colored roof particles and a quiet alternating
+     * chime. Not a lighting-engine change, custom siren asset or right-of-way grant. */
+    private static void medicalWarning(ServerLevel level,AutomobileEntity auto){
+        long now=level.getGameTime();
+        if(now%10!=0)return;
+        boolean red=(now/10)%2==0;
+        var tint=new net.minecraft.core.particles.DustParticleOptions(
+                red?new org.joml.Vector3f(1f,.16f,.12f):new org.joml.Vector3f(.12f,.35f,1f),.8f);
+        var side=auto.getLookAngle().cross(new Vec3(0,1,0)).normalize().scale(red?.35:-.35);
+        level.sendParticles(tint,auto.getX()+side.x,auto.getY()+auto.getBbHeight()+.15,auto.getZ()+side.z,2,.07,.03,.07,0);
+        if(now%20==0)level.playSound(null,auto.blockPosition(),net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME,
+                net.minecraft.sounds.SoundSource.NEUTRAL,.4f,(now/20)%2==0?1.15f:.85f);
     }
 
     /** A crew dismount never moves a body beyond a checked local exit or discards an occupant. */

@@ -39,6 +39,7 @@ public final class CityMedicalResponse {
     private static final int MAX_ACTIVE=32,RANGE=24;
     public record Quote(String facility,UUID medic,long propertyVersion,long fare,String address){}
     public record Pending(UUID id,String facility,long started,long expires){}
+    public record SceneQuote(UUID ticket,UUID clinician,String hospital,long propertyVersion,long societyCycle,long fare){}
     /** A local facility-to-facility ticket, not a promise of roadside pickup or medical treatment. */
     public record AmbulanceQuote(TransportState.Route route,long originVersion,long hospitalVersion,UUID clinician,
                                  String originAddress,String hospitalAddress){}
@@ -57,12 +58,22 @@ public final class CityMedicalResponse {
     private static final Map<MinecraftServer,Map<UUID,Request>> ACTIVE=new WeakHashMap<>();
     private CityMedicalResponse(){}
     private static Map<UUID,Request> requests(MinecraftServer server){return ACTIVE.computeIfAbsent(server,s->new LinkedHashMap<>());}
-    private static boolean readyPatient(ServerPlayer p,CityLifeState s){
+    private static boolean presentPatient(ServerPlayer p){
         return p!=null&&p.level().dimension().equals(Level.OVERWORLD)&&ModernWorldServer.enabled(p.serverLevel())
                 &&p.isAlive()&&!p.isRemoved()&&!p.isSpectator()&&!p.isPassenger()&&!TrainingService.active(p)
-                &&!TournamentSuppression.limited(p)&&p.getHealth()<p.getMaxHealth()
+                &&!TournamentSuppression.limited(p);
+    }
+    private static boolean readyPatient(ServerPlayer p,CityLifeState s){
+        return presentPatient(p)&&p.getHealth()<p.getMaxHealth()
                 &&s.recoveryUsedCycle.getOrDefault(p.getUUID(),-1L)<CityLifeService.cycle(p.server)
                 &&PlayerGuildFunds.balance(p)>=FARE;
+    }
+    private static boolean eligibleWaitingPatient(ServerPlayer patient,CityLifeState city,TransportState.Trip ticket){
+        // A completed physical assessment is sufficient to continue the
+        // already-funded return, even if treatment consumed the daily limit
+        // or the actual injury has now healed. It is not a new treatment right.
+        return presentPatient(patient)&&(readyPatient(patient,city)||!ticket.dispatching()
+                &&ticket.clinician()!=null&&pickupAssessed(patient.serverLevel(),ticket));
     }
     private static boolean validFacility(ServerPlayer p,CityLifeState s,InfrastructurePlan.Facility f){
         if(f==null||(f.kind()!=FacilityKind.HOSPITAL&&f.kind()!=FacilityKind.CLINIC)
@@ -248,7 +259,7 @@ public final class CityMedicalResponse {
                 ||!ticket.actor().id().equals(patient.getUUID()))return false;
         CountryServer.requireThread(patient.server);
         var city=CityLifeService.state(patient.server);var transit=TransportService.state(patient.server);
-        if(city==null||transit==null||!readyPatient(patient,city)||requests(patient.server).containsKey(patient.getUUID())
+        if(city==null||transit==null||!eligibleWaitingPatient(patient,city,ticket)||requests(patient.server).containsKey(patient.getUUID())
                 ||ticket.clinician()!=null&&!crewEligible(patient.serverLevel(),ticket))return false;
         long now=TransportService.clock(patient.server);
         long since=ticket.dispatching()?ticket.createdCycle():ticket.departureCycle();
@@ -276,7 +287,8 @@ public final class CityMedicalResponse {
     public static boolean canBoardAmbulance(ServerPlayer patient,TransportState.Trip ticket,TransportState.Route route){
         CountryServer.requireThread(patient.server);
         var city=CityLifeService.state(patient.server);
-        if(city==null||!readyPatient(patient,city)||ticket==null||route==null
+        if(city==null||ticket==null||route==null
+                ||!eligibleWaitingPatient(patient,city,ticket)
                 ||ticket.purpose()!=TransportState.Purpose.EMERGENCY
                 ||ticket.actor().kind()!=TransportState.ActorKind.PLAYER||!ticket.actor().id().equals(patient.getUUID())
                 ||ticket.dispatching()||ticket.medicalDispatch()&&!awaitingDispatch(patient,ticket)
@@ -354,6 +366,34 @@ public final class CityMedicalResponse {
         var body=crewBody(level,ticket);
         return crewEligible(level,ticket)&&assignedCrew(ticket,body)&&body.getPersistentData().getBoolean(ATTENDED);
     }
+    /** Quotes only the caller's current, assessed pickup with the original real clinician at contact. */
+    public static SceneQuote sceneQuote(ServerPlayer patient){
+        CountryServer.requireThread(patient.server);
+        var city=CityLifeService.state(patient.server);var transit=TransportService.state(patient.server);
+        if(city==null||transit==null||!readyPatient(patient,city))return null;
+        var ticket=transit.trips().stream().filter(t->!t.terminal()&&t.medicalDispatch()&&!t.dispatching()
+                &&!t.materialized()&&t.clinician()!=null&&t.actor().id().equals(patient.getUUID())).findFirst().orElse(null);
+        if(ticket==null||!awaitingDispatch(patient,ticket)||!pickupAssessed(patient.serverLevel(),ticket))return null;
+        var medic=crewBody(patient.serverLevel(),ticket);
+        if(medic==null||medic.isPassenger()||medic.distanceToSqr(patient)>9||!medic.hasLineOfSight(patient))return null;
+        var property=city.property(ticket.destination());
+        if(property==null)return null;
+        return new SceneQuote(ticket.id(),ticket.clinician(),ticket.destination(),property.version(),
+                CityLifeService.cycle(patient.server),FARE);
+    }
+    /** Optional, explicit consent to the native daily care transaction at the scene. */
+    public static CityLifeState.Outcome sceneCare(ServerPlayer patient,SceneQuote expected){
+        CountryServer.requireThread(patient.server);
+        if(expected==null||patient.server.getPlayerList().getPlayer(patient.getUUID())!=patient)
+            return CityLifeService.fail("No authenticated on-scene medical quote.");
+        var current=sceneQuote(patient);
+        if(current==null||!current.equals(expected))
+            return CityLifeService.fail("The clinician, patient or treatment quote changed; no charge.");
+        var city=CityLifeService.state(patient.server);
+        var result=CityLifeService.settleMedicalCare(patient,city,city.property(current.hospital()),true);
+        if(result.ok())patient.sendSystemMessage(Component.literal("On-scene care complete. Your existing ambulance ticket remains valid; hospital care shares today's medical limit."));
+        return result;
+    }
     /** Called only after the road owner has physically stopped and verified a safe local exit. */
     public static void crewDismounted(ServerLevel level,TransportState.Trip ticket,Villager body,Vec3 position){
         if(!assignedCrew(ticket,body))return;
@@ -394,7 +434,7 @@ public final class CityMedicalResponse {
                 if(body.distanceToSqr(patient)<=9&&body.hasLineOfSight(patient)){
                     body.getNavigation().stop();body.getLookControl().setLookAt(patient.getX(),patient.getEyeY(),patient.getZ());
                     body.getPersistentData().putBoolean(ATTENDED,true);
-                    patient.sendSystemMessage(Component.literal("The assigned clinician reached you. Reopen Travel and board beside the ambulance. Hospital treatment remains separate."));
+                    patient.sendSystemMessage(Component.literal("The assigned clinician reached you. Reopen Safety to review optional on-scene care, or Travel to board. Medical care shares the hospital daily limit."));
                 }else if(RoadFurnitureServer.mayCross(level,body.position(),patient.position())){
                     body.setNoAi(false);body.getNavigation().moveTo(patient,0.8);
                 }else body.getNavigation().stop();

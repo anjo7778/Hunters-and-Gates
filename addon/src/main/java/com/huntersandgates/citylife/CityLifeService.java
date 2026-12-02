@@ -574,16 +574,33 @@ public final class CityLifeService {
         return ok("Purchased "+count+" "+good.label()+" for "+cost+" native gold.",id);
     }
     public static Outcome medicalCare(ServerPlayer player,String id){
-        CityLifeState state=state(player.server);Property property=state==null?null:state.property(id);long cycle=cycle(player.server);
+        CountryServer.requireThread(player.server);
+        CityLifeState state=state(player.server);Property property=state==null?null:state.property(id);
         if(property==null||!Set.of("HOSPITAL","CLINIC").contains(property.kind)||!nearService(player,id))return fail("Visit a commissioned hospital or clinic for treatment.");
-        if(player.getHealth()>=player.getMaxHealth()||!player.isAlive()||TrainingService.active(player)||state.recoveryUsedCycle.getOrDefault(player.getUUID(),-1L)>=cycle)
+        return settleMedicalCare(player,state,property,false);
+    }
+    /** Only the authenticated on-scene response owner may enter this package-private
+     * settlement without ordinary clinic proximity. Both paths share the same saved daily limit. */
+    static Outcome settleMedicalCare(ServerPlayer player,CityLifeState state,Property property,boolean field){
+        CountryServer.requireThread(player.server);
+        long cycle=cycle(player.server);
+        if(state!=state(player.server)||state.property(property.id)!=property
+                ||!Set.of("HOSPITAL","CLINIC").contains(property.kind))
+            return fail("Medical account unavailable.");
+        if(player.getHealth()>=player.getMaxHealth()||!player.isAlive()||player.isRemoved()||player.isSpectator()
+                ||TrainingService.active(player)||com.huntersandgates.tournament.TournamentSuppression.limited(player)
+                ||state.recoveryUsedCycle.getOrDefault(player.getUUID(),-1L)>=cycle)
             return fail("Medical recovery treats an actual injury once per society day.");
         state.recoveryUsedCycle.entrySet().removeIf(e->e.getValue()<cycle-30);
-        if(state.recoveryUsedCycle.size()>=4_096||state.publicBalance(property.country)>CityLifeState.MAX_MONEY-40
-                ||state.externalInflow>CityLifeState.MAX_MONEY-40||!PlayerGuildFunds.spend(player,40))return fail("Medical treatment costs 40 native gold.");
-        state.creditPublic(property.country,40);state.recoveryUsedCycle.put(player.getUUID(),cycle);
+        long fee=CityMedicalResponse.FARE;
+        if(state.recoveryUsedCycle.size()>=4_096&&!state.recoveryUsedCycle.containsKey(player.getUUID())
+                ||!state.publicFunds.containsKey(property.country)||state.publicBalance(property.country)>CityLifeState.MAX_MONEY-fee
+                ||state.externalInflow>CityLifeState.MAX_MONEY-fee||!PlayerGuildFunds.spend(player,fee))
+            return fail("Medical treatment costs 40 native gold.");
+        if(!state.creditPublic(property.country,fee))throw new IllegalStateException("Preflighted medical settlement changed on the server thread");
+        state.recoveryUsedCycle.put(player.getUUID(),cycle);
         player.heal(Math.min(8,player.getMaxHealth()-player.getHealth()));state.changed();SocietyServices.changed(player.server);
-        return ok("Medical care restored up to eight health. The treatment is recorded for this society day.",id);
+        return ok((field?"On-scene medical care":"Medical care")+" restored up to eight health. The treatment is recorded for this society day.",property.id);
     }
     static boolean nearService(ServerPlayer player,String id){
         var facility=InfrastructureServer.facility(player.serverLevel(),id).orElse(null);

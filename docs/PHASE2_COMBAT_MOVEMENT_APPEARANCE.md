@@ -69,3 +69,7 @@ Shared bindings needing context-aware testing: R (SLR cycle skill / Epic Fight m
 ### Recovered appearance reference
 
 Recovered the original standalone HD Skin Studio 3.1 source (continuous chest, waist, shoulder, hip and limb deformation and separate clothing geometry) and the SAO native weighted mesh renderer branch at the commit identified above. No user skin or appearance profile was committed. The browser geometry is not a native skeletal mesh and no accepted custom-body renderer has been integrated yet.
+
+## Studio v2 project import checkpoint
+
+The local importer now accepts `.appearance.json` alongside PNG. It reads the embedded PNG, arm model and bounded body parameters (including the original Studio 3.1 Cinematic contour rule). The version-2 world appearance envelope stores these atomically alongside the image and migrates v1 with contour off. The Appearance screen exposes contour and chest-depth controls; all other supported dimensions are set via the Studio export. Unsupported browser-only material, eye animation, lighting, scenery, accessories and camera settings are not imported. No personal skin/profile is included in source. Project import and shape changes require new client verification. The packaging allowlist retains the exact new first-party appearance provenance notice rather than accepting arbitrary bundled files.

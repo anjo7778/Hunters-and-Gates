@@ -7,10 +7,13 @@ import java.nio.file.*;
  * The client installs only a fully decoded texture; this class validates its envelope.
  */
 public final class LocalSkinFile {
-    private static final int MAGIC = 0x48474101; // HGA, schema 1
+    private static final int MAGIC_V1 = 0x48474101;
+    private static final int MAGIC = 0x48474102; // HGA, schema 2
     private LocalSkinFile() {}
 
-    public record Selection(byte[] png, boolean slim) {}
+    public record Selection(byte[] png, boolean slim, BodyShape shape) {
+        public Selection(byte[] png,boolean slim){this(png,slim,BodyShape.DEFAULT);}
+    }
 
     public static byte[] readPng(Path path) throws IOException {
         if (!Files.isRegularFile(path) || !path.getFileName().toString().toLowerCase(java.util.Locale.ROOT).endsWith(".png"))
@@ -24,20 +27,28 @@ public final class LocalSkinFile {
 
     public static Selection read(Path path) throws IOException {
         try (var in = new DataInputStream(Files.newInputStream(path))) {
-            if (in.readInt() != MAGIC) throw new IOException("Unknown appearance format");
+            int magic=in.readInt();
+            if (magic != MAGIC && magic != MAGIC_V1) throw new IOException("Unknown appearance format");
             int model = in.readUnsignedByte();
             if (model != 0 && model != 1) throw new IOException("Unknown player model");
             int length = in.readInt();
             if (length < 33 || length > SkinPngRules.MAX_BYTES) throw new IOException("Invalid saved skin length");
             byte[] bytes = in.readNBytes(length);
-            if (bytes.length != length || in.read() != -1) throw new IOException("Truncated or trailing skin data");
+            if (bytes.length != length) throw new IOException("Truncated skin data");
             SkinPngRules.dimension(bytes);
-            return new Selection(bytes, model == 1);
+            BodyShape shape=magic==MAGIC_V1?BodyShape.DEFAULT:readShape(in);
+            if(in.read()!=-1)throw new IOException("Trailing appearance data");
+            return new Selection(bytes, model == 1,shape);
         }
     }
 
     public static void write(Path path, byte[] png, boolean slim) throws IOException {
+        write(path,png,slim,BodyShape.DEFAULT);
+    }
+
+    public static void write(Path path, byte[] png, boolean slim, BodyShape shape) throws IOException {
         SkinPngRules.dimension(png);
+        java.util.Objects.requireNonNull(shape);
         Files.createDirectories(path.getParent());
         Path tmp = Files.createTempFile(path.getParent(), "avatar-", ".tmp");
         try {
@@ -46,6 +57,7 @@ public final class LocalSkinFile {
                 out.writeByte(slim ? 1 : 0);
                 out.writeInt(png.length);
                 out.write(png);
+                writeShape(out,shape);
             }
             try {
                 Files.move(tmp, path, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
@@ -56,5 +68,18 @@ public final class LocalSkinFile {
         } finally {
             Files.deleteIfExists(tmp);
         }
+    }
+    private static boolean flag(DataInputStream in)throws IOException{
+        int b=in.readUnsignedByte();if(b>1)throw new IOException("Invalid appearance flag");return b==1;
+    }
+    private static BodyShape readShape(DataInputStream in)throws IOException{
+        try{return new BodyShape(flag(in),flag(in),flag(in),in.readDouble(),in.readDouble(),in.readDouble(),in.readDouble(),
+                in.readDouble(),in.readDouble(),in.readDouble(),in.readDouble(),in.readDouble());}
+        catch(IllegalArgumentException ex){throw new IOException("Invalid saved body settings",ex);}
+    }
+    private static void writeShape(DataOutputStream out,BodyShape s)throws IOException{
+        out.writeBoolean(s.enabled());out.writeBoolean(s.layers());out.writeBoolean(s.connectedLayers());
+        for(double d:new double[]{s.chestProjection(),s.chestWidth(),s.chestHeight(),s.waistContour(),s.hipWidth(),
+                s.shoulderWidth(),s.limbTaper(),s.layerGap(),s.clothShell()})out.writeDouble(d);
     }
 }

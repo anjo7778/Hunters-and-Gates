@@ -494,3 +494,32 @@ assertions. These are code changes and test fixtures, not verified native result
   pending workflows. No actual native test or compiled build result is claimed.
   Armed NPC behavior, physical patrols, full monster classification and the
   real in-game impact acceptance remain open. Food and Phase 4 unchanged.
+
+## Seventeenth development batch: bounded local walking patrols
+
+- Adds native-navigation walking duties for existing public police officers,
+  soldiers and actually assigned Association responders. Noncanonical, living,
+  available primary bodies only, in their recorded country and an existing city
+  plan footprint. No new population, military bases, building generation,
+  firearms, tactical response, arrests, forced teleportation or chunk tickets.
+- Each loaded incarnation uses a transient local anchor and eight short
+  candidate waypoints. Navigation requires loaded surrounding terrain, full
+  reachable path with at most 32 nodes, nearby clear supported positions, no
+  fluid, obvious hazardous floor or protected tournament area. Conservative
+  path search limits may skip patrols on unavailable/complex terrain or large
+  native follow ranges. Staggered checks, at most four new searches per tick,
+  80-tick rest and 240-tick route timeout. Only stops a path still owned by
+  the adapter; preserves native paths, contracts and combat. Publicly known
+  active emergencies suppress routine walking instead of inventing a dispatch.
+- Records existing once-per-day professional work only after a completed
+  accepted path and observed arrival/displacement, never merely on eligibility,
+  path creation, or a failed search. No new money, XP or resource rewards.
+  No saved route state is required; unloading/rejoining can restart local
+  walking, while the existing daily work checkpoint prevents repeat credit.
+- Adds pure route bounds/progress tests, a native public-career fixture, and
+  fixes a missing SocietyHunterProfile import in the earlier Gate workforce/
+  medical fixtures. Verified Minecraft 1.21.1 PathNavigation and Path names
+  against the public mappings. Full compilation, real walking, interruption,
+  generated-city route and rendered compatibility tests remain required.
+  Prior head had three queued/pending workflow runs; none was a passing result.
+  Active pack, Phase 4 and food unchanged.

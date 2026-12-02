@@ -127,6 +127,35 @@ public final class NativeSocietyCivicGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void localPatrolEligibilityFollowsTheCurrentNativePublicCareer(GameTestHelper helper) {
+        try(Fixture f=new Fixture(helper)){
+            var officer=f.hunter("Patrol fixture",10,false);
+            var services=SocietyServices.state(f.server);
+            helper.assertTrue(!com.huntersandgates.immersion.NativeLocalPatrol.publicPatroller(services,officer.hunterId),
+                    "An ordinary Hunter has no police duty");
+            for(var career:List.of(LifeState.Career.POLICE_OFFICER,LifeState.Career.SOLDIER)){
+                helper.assertTrue(LifeService.changeCareer(f.server,officer.hunterId,career),"Existing native identity changes career");
+                helper.assertTrue(com.huntersandgates.immersion.NativeLocalPatrol.publicPatroller(services,officer.hunterId),
+                        "Eligible professional role can request local walking");
+            }
+            helper.assertTrue(LifeService.changeCareer(f.server,officer.hunterId,LifeState.Career.ASSOCIATION),
+                    "Association still needs a real duty assignment");
+            helper.assertTrue(!com.huntersandgates.immersion.NativeLocalPatrol.publicPatroller(services,officer.hunterId),
+                    "Unassigned Association member is not a responder");
+            helper.assertTrue(f.state.assignStaff(0,CivicState.Department.EMERGENCY_RESPONSE,officer.hunterId),
+                    "Existing civic office owns the real assignment");
+            helper.assertTrue(com.huntersandgates.immersion.NativeLocalPatrol.publicPatroller(services,officer.hunterId),
+                    "Assigned responder has local walking duty");
+            f.state.conceal(officer.hunterId,true);
+            helper.assertTrue(!com.huntersandgates.immersion.NativeLocalPatrol.publicPatroller(services,officer.hunterId),
+                    "Concealed personnel do not acquire a public patrol");
+            helper.assertTrue(services.life().person(officer.hunterId).workDays()==0,
+                    "Eligibility and role changes do not fabricate completed work");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void securityAdvisoriesRequireTheExistingPublicProfession(GameTestHelper helper) {
         try (Fixture f = new Fixture(helper)) {
             var officer = f.hunter("Local security officer", 10, false);

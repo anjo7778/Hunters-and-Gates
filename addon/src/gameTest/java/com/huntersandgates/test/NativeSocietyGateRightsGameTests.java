@@ -22,6 +22,7 @@ import com.nexshey.huntersociety.data.GuildStrategy;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.PlayerGuildRole;
 import com.nexshey.huntersociety.data.SocietyGuildProfile;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
 import com.nexshey.huntersociety.economy.GuildTreasuryManager;
 import com.nexshey.huntersociety.gate.GateEntryManager;
 import com.nexshey.huntersociety.gate.GateOperationsManager;

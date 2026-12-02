@@ -24,7 +24,7 @@ class Phase6MarketContractTests(unittest.TestCase):
                         for rune in catalog["runestone_contract"]["items"])
         self.assertCountEqual(rows,expected)
         self.assertEqual(len(rows),len({row[0] for row in rows}))
-        self.assertEqual(len(rows)+sum(i["kind"] in ("weapon","armor","artifact") for i in catalog["items"]),100)
+        self.assertEqual(len(rows)+sum(i["kind"] in ("weapon","armor","artifact") for i in catalog["items"]),101)
         market=catalog["market_contract"]
         self.assertEqual(market["currency"],"native_hunter_society_gold")
         self.assertTrue(market["native_crystal_pricing_unchanged"])
@@ -42,6 +42,7 @@ class Phase6MarketContractTests(unittest.TestCase):
         self.assertEqual(policy["discovery_only_finished_equipment_grades"],["OMEGA","GOD"])
         exceptional={item["id"] for item in catalog["items"] if item["kind"] in ("weapon","armor","artifact")
                      and (item["grade"] in ("OMEGA","GOD") or item.get("unique"))}
+        exceptional.add("huntersgates:aegis_core")
         for recipe in (DATA/"recipe").rglob("*.json"):
             body=json.loads(recipe.read_text())
             result=body.get("result")
@@ -52,8 +53,7 @@ class Phase6MarketContractTests(unittest.TestCase):
         frame=next(i for i in catalog["items"] if i["id"]=="huntersgates:aegis_frame")
         self.assertEqual(frame["grade"],"X")
         self.assertIn("huntersgates:eternal_aegis",exceptional)
-        # The existing awakening transaction is still an exception to fix;
-        # do not claim the current recipe scan establishes discovery-only acquisition.
-        self.assertFalse(policy["eternal_aegis_discovery_core_enforced"])
+        self.assertTrue(policy["eternal_aegis_discovery_core_enforced"])
+        self.assertFalse(catalog["unique_contract"]["discovery_source"]["live_discovery_verified"])
         self.assertFalse(policy["unique_npc_auction_and_inheritance_enabled"])
         self.assertFalse(policy["era_availability_enabled"])

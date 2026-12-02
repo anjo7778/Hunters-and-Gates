@@ -29,9 +29,14 @@ public final class PrivateAirService {
         if(state==null||from==null||to==null||from.kind()!=FacilityKind.AIRPORT||to.kind()!=FacilityKind.AIRPORT
                 ||!RailInfrastructureServer.nativeReady(level)||!InfrastructureServer.isReady(level,origin))
             return unavailable("Private departures open at completed airports with operating flights.");
-        var quote=TransportService.quote(player.server,origin,destination,TransportState.MAX_MONEY,Set.of(Mode.FLIGHT));
-        if(!quote.available()||quote.legs().size()!=1)return unavailable("A charter requires a direct operating flight to this airport.");
-        var route=quote.legs().getFirst();
+        // Inspect only real registered public flights. Do not generate taxi
+        // routes or accidentally reuse a prior exclusive reservation as stock.
+        var route=state.routes().stream().filter(TransportState::publicPassengerRoute)
+                .filter(r->r.mode()==Mode.FLIGHT&&r.origin().equals(origin)&&r.destination().equals(destination)&&state.available(r))
+                .sorted(Comparator.comparingLong(Route::fare).thenComparing(Route::id)).findFirst().orElse(null);
+        if(route==null||!InfrastructureServer.isReady(level,destination)
+                ||!state.options().internationalTravel()&&from.countryId()!=to.countryId())
+            return unavailable("A charter requires a direct operating public flight to this airport.");
         if(route.fare()>TransportState.MAX_MONEY/8)return unavailable("This aircraft's charter fare exceeds the account limit.");
         var plan=RailInfrastructureServer.planFor(level).orElseThrow();
         var simulator=MtrNativeAdapter.simulator(level).orElse(null);

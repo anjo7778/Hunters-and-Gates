@@ -161,9 +161,26 @@ public final class TransportState {
                 && (options.internationalTravel || route.mode != Mode.INTERNATIONAL_RAIL);
     }
 
+    /** Public passenger routes cannot borrow a private vehicle reservation,
+     * a rescue subsidy, or another customer's exclusive charter. */
+    public static boolean publicPassengerRoute(Route r){
+        return r!=null&&r.status()==ServiceStatus.READY
+                &&Set.of(Mode.TAXI,Mode.BUS,Mode.METRO,Mode.REGIONAL_RAIL,Mode.INTERCITY_RAIL,
+                        Mode.INTERNATIONAL_RAIL,Mode.FERRY,Mode.FLIGHT).contains(r.mode())
+                &&!r.id().startsWith("rescue/")&&!r.id().startsWith("charter/")
+                &&!r.id().startsWith("owned/")&&!r.id().startsWith("ownedwalk/")
+                &&!MedicalPickup.privateRoute(r.id());
+    }
     /** Earliest-arrival planning on registered services. Ties are stable by ID; transfers are explicit legs. */
     public List<Route> itinerary(String origin, String destination, long now, long budget, Set<Mode> allowed) {
+        return itinerary(origin,destination,now,budget,allowed,r->true,MAX_LEGS);
+    }
+    /** The same native planner can restrict a consumer to a bounded subset of
+     * actual services, without inserting any speculative roads or tickets. */
+    public List<Route> itinerary(String origin,String destination,long now,long budget,Set<Mode> allowed,
+                                 java.util.function.Predicate<Route> admitted,int maximumLegs){
         identifier(origin); identifier(destination);
+        if(admitted==null||maximumLegs<1||maximumLegs>MAX_LEGS)return List.of();
         if (now < 0 || now > Long.MAX_VALUE - 1_000_000 || budget < 0 || origin.equals(destination)) return List.of();
         record Label(String stop, long arrival, long fare, List<Route> path) {}
         Comparator<Label> order = Comparator.comparingLong(Label::arrival).thenComparingLong(Label::fare)
@@ -171,14 +188,16 @@ public final class TransportState {
         var queue = new java.util.PriorityQueue<>(order);
         Map<String, List<Label>> labels = new HashMap<>();
         queue.add(new Label(origin, now, 0, List.of()));
-        List<Route> sorted = routes.values().stream().filter(this::available).filter(r -> !MedicalPickup.privateRoute(r.id())).filter(r -> allowed.contains(r.mode))
-                .sorted(Comparator.comparing(Route::id)).toList();
+        var outgoing=new HashMap<String,List<Route>>();
+        routes.values().stream().filter(this::available).filter(r -> !MedicalPickup.privateRoute(r.id()))
+                .filter(r -> allowed.contains(r.mode)).filter(admitted).sorted(Comparator.comparing(Route::id))
+                .forEach(r->outgoing.computeIfAbsent(r.origin,k->new ArrayList<>()).add(r));
         int expanded = 0;
         while (!queue.isEmpty() && expanded++ < MAX_ROUTES * 16) {
             Label current = queue.remove();
             if (current.stop.equals(destination)) return current.path;
-            if (current.path.size() >= MAX_LEGS) continue;
-            for (Route route : sorted) if (route.origin.equals(current.stop)) {
+            if (current.path.size() >= maximumLegs) continue;
+            for (Route route : outgoing.getOrDefault(current.stop,List.of())) {
                 if (current.path.stream().anyMatch(r -> r.origin.equals(route.destination))) continue;
                 long cost = current.fare + route.fare;
                 if (cost < 0 || cost > budget) continue;

@@ -22,6 +22,10 @@ public final class NativeTransportCharterGameTests {
         UUID ticket=UUID.randomUUID();long nativeId=87654321;
         var direct=route("mtr/direct",25);var charter=route("charter/"+nativeId+"/"+ticket,500);
         state.register(direct);state.register(charter);
+        helper.assertTrue(state.itinerary(direct.origin(),direct.destination(),0,500,Set.of(Mode.FLIGHT),
+                TransportState::publicPassengerRoute,3).equals(List.of(direct)),
+                "The registered public itinerary excludes exclusive charter service IDs");
+        helper.assertTrue(!TransportState.publicPassengerRoute(charter),"A charter cannot become public itinerary stock");
         var booked=state.book(ticket,new Actor(ActorKind.PLAYER,customer),Purpose.PERSONAL,List.of(charter),0,"");
         var invited=state.book(UUID.randomUUID(),new Actor(ActorKind.PLAYER,guest),Purpose.PERSONAL,List.of(direct),0,"");
         var foreign=state.book(UUID.randomUUID(),new Actor(ActorKind.PLAYER,stranger),Purpose.PERSONAL,List.of(direct),0,"");

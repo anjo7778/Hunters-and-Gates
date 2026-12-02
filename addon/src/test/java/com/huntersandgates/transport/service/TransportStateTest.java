@@ -39,6 +39,29 @@ final class TransportStateTest {
         s.clearIncidentClosures(one);assertFalse(s.available(s.route("a")));s.closeRoad("cell/0/0",true);s.clearIncidentClosures(two);assertFalse(s.available(s.route("a")));
         s.closeRoad("cell/0/0",false);assertTrue(s.available(s.route("a")));
     }
+    @Test void registeredPassengerPlannerExcludesPrivateSubsidiesAndHonorsExactTransferBounds(){
+        var s=new TransportState();
+        var first=new Route("road/public-a","home","station",Mode.TAXI,0,120,5,15,1,ServiceStatus.READY,"proof",List.of());
+        var second=new Route("mtr/public-b","station","work",Mode.METRO,0,200,7,10,1,ServiceStatus.READY,"proof",List.of());
+        s.register(first);s.register(second);
+        for(String id:List.of("rescue/free","charter/12/private","owned/private","ownedwalk/private"))
+            s.register(new Route(id,"home","work",Mode.TAXI,0,100,0,1,1,ServiceStatus.READY,"private",List.of()));
+        s.register(new Route("road/unbuilt","home","work",Mode.TAXI,0,100,1,1,1,ServiceStatus.PROVISIONED,"planned",List.of()));
+        var modes=Set.of(Mode.TAXI,Mode.METRO);
+        assertEquals(List.of(first,second),s.itinerary("home","work",0,12,modes,TransportState::publicPassengerRoute,3));
+        assertTrue(s.itinerary("home","work",0,11,modes,TransportState::publicPassengerRoute,3).isEmpty());
+        assertTrue(s.itinerary("home","work",0,12,modes,TransportState::publicPassengerRoute,1).isEmpty());
+        var player=new Actor(ActorKind.PLAYER,UUID.randomUUID());
+        var ticket=s.book(UUID.randomUUID(),player,Purpose.PERSONAL,List.of(first,second),0,"");
+        s.advanceOffscreen(ticket.id(),1000);assertEquals(Status.WAITING,s.trip(ticket.id()).status());
+        UUID vehicle=UUID.randomUUID();
+        s.registerVehicle(new Vehicle(vehicle,new Actor(ActorKind.PUBLIC,new UUID(0,1)),"huntersgates:city_taxi","home",
+                VehicleStatus.STORED,UUID.randomUUID(),null,null,-1,0,true,Set.of(),0,100,""));
+        assertTrue(s.materialize(ticket.id(),vehicle,0));assertTrue(s.arrivePhysical(ticket.id(),vehicle,15));
+        assertEquals(Status.TRANSFER,s.trip(ticket.id()).status());assertEquals(second.id(),s.trip(ticket.id()).currentRoute());
+        assertEquals(7,s.trip(ticket.id()).refundable());assertEquals(5,s.revenue(0));
+        assertTrue(s.cancel(player,ticket.id(),15));assertEquals(7,s.refund(player));
+    }
     @Test void oneAuthoritativeTravelerCannotBookTwoActiveTickets(){
         var s=state();s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a")),0,"");assertFalse(s.canBook(ACTOR,List.of(s.route("b")),0));
         assertThrows(IllegalStateException.class,()->s.book(UUID.randomUUID(),ACTOR,Purpose.COMMUTE,List.of(s.route("a")),0,""));

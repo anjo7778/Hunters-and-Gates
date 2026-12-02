@@ -70,6 +70,76 @@ public final class TransportService {
         return new Quote(true, message, total, departure, arrival, routes);
     }
 
+    public static final int PHONE_MAX_LEGS=3;
+    /** Read-only verified public endpoint and route policy for exact phone
+     * reservations. No remote chunk loads or route construction. */
+    public static boolean publicPassengerStop(ServerPlayer player,InfrastructurePlan.Facility facility){
+        if(facility==null||!InfrastructureServer.isReady(player.server.overworld(),facility.id()))return false;
+        var city=CityLifeService.state(player.server);var p=city==null?null:city.property(facility.id());
+        return p!=null&&p.owner().kind()==com.huntersandgates.citylife.CityLifeState.OwnerKind.PUBLIC
+                &&p.mayEnter(player.getUUID(),CityLifeService.cycle(player.server));
+    }
+    public static boolean publicPassengerRoute(ServerPlayer player,TransportState state,InfrastructurePlan plan,Route r){
+        if(!TransportState.publicPassengerRoute(r)||!r.equals(state.route(r.id()))||!state.available(r))return false;
+        if(nativeMode(r.mode())){
+            if(!ModList.get().isLoaded("mtr")||!RailInfrastructureServer.nativeReady(player.server.overworld()))return false;
+        }else if(!ModList.get().isLoaded("automobility"))return false;
+        var from=plan.facility(r.origin()).orElse(null);var to=plan.facility(r.destination()).orElse(null);
+        return publicPassengerStop(player,from)&&publicPassengerStop(player,to)
+                &&(state.options().internationalTravel()||from.countryId()==to.countryId());
+    }
+    /** Validate the exact displayed legs rather than searching a new path
+     * after consent. A public booking never consumes a charter or rescue route. */
+    public static Quote quoteRegisteredPassenger(ServerPlayer player,List<Route> legs){
+        CountryServer.requireThread(player.server);
+        if(player.serverLevel()!=player.server.overworld()||!player.isAlive()||player.isRemoved()||player.isSpectator()
+                ||player.isPassenger()||legs==null||legs.isEmpty()||legs.size()>PHONE_MAX_LEGS)
+            return unavailable("No eligible registered public itinerary.");
+        var state=state(player.server);var plan=InfrastructureServer.planFor(player.serverLevel()).orElse(null);
+        var city=CityLifeService.state(player.server);
+        if(state==null||plan==null||city==null||!plan.fingerprint().equals(city.infrastructureFingerprint()))
+            return unavailable("Transport records unavailable.");
+        var first=legs.getFirst();
+        if(first==null)return unavailable("Invalid departure service.");
+        var from=plan.facility(first.origin()).orElse(null);
+        if(!publicPassengerStop(player,from)||!player.serverLevel().hasChunkAt(from.entrance())
+                ||player.distanceToSqr(Vec3.atCenterOf(from.entrance()))>24*24
+                ||player.distanceToSqr(Vec3.atCenterOf(from.terminal()))>24*24)
+            return unavailable("Visit the real departure facility.");
+        long now=clock(player.server),arrival=now,fare=0,depart=-1;
+        if(now>Long.MAX_VALUE-20_000_000)return unavailable("Transport clock unavailable.");
+        var seen=new java.util.HashSet<String>();seen.add(first.origin());
+        String previous=first.origin();
+        for(var r:legs){
+            if(!publicPassengerRoute(player,state,plan,r)||!previous.equals(r.origin())
+                    ||!seen.add(r.destination())||r.fare()>TransportState.MAX_MONEY-fare)
+                return unavailable("A route, transfer or access permission changed.");
+            // Historical construction proof is checked without generating
+            // or forcing chunks. Actual road movement still owns live safety.
+            if(!nativeMode(r.mode())){
+                var path=roadPath(player.serverLevel(),r);
+                if(path==null||!RoadConstructionServer.isReady(player.serverLevel(),path.points()))
+                    return unavailable("The exact road is not commissioned.");
+            }
+            long next=TransportState.departure(arrival,r.interval());if(depart<0)depart=next;
+            arrival=next+r.duration();fare+=r.fare();previous=r.destination();
+        }
+        return new Quote(true,legs.size()==1?"Direct registered service":(legs.size()-1)+" registered transfer(s)",fare,depart,arrival,List.copyOf(legs));
+    }
+    /** One funded native ticket for the precise registered itinerary. */
+    public static TripResult requestRegisteredPassengerTrip(ServerPlayer player,List<Route> expected,long expectedFare){
+        CountryServer.requireThread(player.server);
+        if(player.server.getPlayerList().getPlayer(player.getUUID())!=player)return fail("No authenticated traveler.");
+        var quote=quoteRegisteredPassenger(player,expected);
+        if(!quote.available()||quote.fare()!=expectedFare)return fail("The exact public itinerary or fare changed; no charge.");
+        var state=state(player.server);var actor=new Actor(ActorKind.PLAYER,player.getUUID());long now=clock(player.server);
+        UUID id=UUID.randomUUID();
+        if(state.trip(id)!=null||!state.canBook(actor,quote.legs(),now)||!PlayerGuildFunds.spend(player,quote.fare()))
+            return fail("Finish your existing journey or fund the exact fare.");
+        state.book(id,actor,Purpose.PERSONAL,quote.legs(),now,"");SocietyServices.changed(player.server);
+        return new TripResult(true,"Ticket reserved for "+quote.fare()+" gold. "+quote.legs().size()+" leg(s); board each actual service in order. Unused fares are refundable.",id);
+    }
+
     /** Preview an ordinary direct road route without registering services or constructing chunks. */
     public static Route previewMedicalRoad(ServerLevel level,InfrastructurePlan.Facility from,InfrastructurePlan.Facility to){
         CountryServer.requireThread(level.getServer());

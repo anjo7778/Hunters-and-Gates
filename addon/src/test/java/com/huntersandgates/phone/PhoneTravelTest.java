@@ -34,6 +34,16 @@ final class PhoneTravelTest{
         assertFalse(PhoneTravel.sameServiceQuote(shown,new PhoneTravel.Row("Bus","Registered route",10,21,50,PhoneTravel.Action.BOOK)));
         assertFalse(PhoneTravel.sameServiceQuote(shown,new PhoneTravel.Row("Bus","Registered route",10,19,39,PhoneTravel.Action.BOOK)));
     }
+    @Test void transferAndCharterRowsHaveDistinctAdmissionAndReview(){
+        var transfer=new PhoneTravel.Row("Two legs","Taxi then metro",12,20,40,PhoneTravel.Action.BOOK_TRANSFER);
+        var charter=new PhoneTravel.Row("Private aircraft","Exact empty aircraft",500,-1,-1,PhoneTravel.Action.BOOK_CHARTER);
+        assertTrue(transfer.action().requiresConfirmation());assertTrue(charter.action().requiresConfirmation());
+        assertFalse(transfer.action().vehicleAction());assertFalse(charter.action().vehicleAction());
+        assertTrue(PhoneTravel.sameServiceQuote(transfer,new PhoneTravel.Row("Two legs","Taxi then metro",12,21,41,PhoneTravel.Action.BOOK_TRANSFER)));
+        assertFalse(PhoneTravel.sameServiceQuote(transfer,new PhoneTravel.Row("Two legs","Taxi then metro",12,21,41,PhoneTravel.Action.BOOK)));
+        assertThrows(IllegalArgumentException.class,()->new PhoneTravel.Row("Charter","Invalid schedule",500,20,40,PhoneTravel.Action.BOOK_CHARTER));
+        assertThrows(IllegalArgumentException.class,()->new PhoneTravel.Row("Transfer","Missing schedule",12,-1,-1,PhoneTravel.Action.BOOK_TRANSFER));
+    }
     @Test void travelLeaseIsOwnerBoundAndExpires(){
         var actor=new UUID(0,1);var token=new UUID(0,2);
         assertTrue(PhoneTravel.validLease(actor,actor,token,token,10,1210));

@@ -214,6 +214,54 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
+    public static void allNineNativeMetalRefiningCommissionsConserveMaterialFuelAndGold(GameTestHelper helper){
+        for(var metal:com.huntersandgates.equipment.GateDepositPlan.Metal.values()){
+            try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){
+                var smith=f.hunter("Metal refining specialist",50);
+                helper.assertTrue(LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH),"Actual specialist career");
+                smith.professionalReputation=100;customer.state().golds=1_000_000_000;
+                var recipe=com.huntersandgates.equipment.NativeRefiningCommission.recipeId(metal);
+                var registry=net.minecraft.core.registries.BuiltInRegistries.ITEM;
+                var raw=registry.get(ResourceLocation.parse(metal.rawId()));var ingot=registry.get(recipe);
+                var original=new ItemStack(raw);
+                customer.player.getInventory().setItem(0,original.copy());
+                long wallet=PlayerGuildFunds.balance(customer.player);
+                helper.assertTrue(!CommerceService.quoteRecipe(customer.player,f.data,f.state,smith.hunterId,recipe).available()
+                    &&!CommerceService.commissionRecipe(customer.player,f.data,f.state,smith.hunterId,recipe).ok()
+                    &&ItemStack.matches(customer.player.getInventory().getItem(0),original)
+                    &&PlayerGuildFunds.balance(customer.player)==wallet&&f.state.orders().isEmpty(),
+                    "No fuel means no order, debit or metal output: "+metal);
+                customer.player.getInventory().setItem(1,new ItemStack(Items.COAL));
+                var quote=CommerceService.quoteRecipe(customer.player,f.data,f.state,smith.hunterId,recipe);
+                helper.assertTrue(quote.available()&&quote.fee()>0&&quote.days()>0
+                    &&customer.player.getInventory().getItem(0).is(raw)&&customer.player.getInventory().getItem(1).is(Items.COAL)
+                    &&PlayerGuildFunds.balance(customer.player)==wallet
+                    &&com.huntersandgates.equipment.NativeRefiningCommission.find(customer.player,new ItemStack(ingot).getHoverName().getString()).filter(recipe::equals).isPresent(),
+                    "Read-only exact native refining quote and output-name selection: "+metal);
+                var placed=CommerceService.commissionRecipe(customer.player,f.data,f.state,smith.hunterId,recipe);
+                helper.assertTrue(placed.ok()&&customer.player.getInventory().getItem(0).isEmpty()
+                    &&customer.player.getInventory().getItem(1).isEmpty()
+                    &&PlayerGuildFunds.balance(customer.player)==wallet-quote.fee(),"Actual raw mineral, coal and exact fee in escrow: "+metal);
+                var order=f.state.order(placed.id());
+                helper.assertTrue(order.inputs.size()==2&&order.outputs.size()==1
+                    &&ItemStack.parseOptional(f.server.registryAccess(),order.inputs.get(0)).is(raw)
+                    &&ItemStack.parseOptional(f.server.registryAccess(),order.inputs.get(1)).is(Items.COAL)
+                    &&ItemStack.parseOptional(f.server.registryAccess(),order.outputs.getFirst()).is(ingot)
+                    &&!CommerceService.claimOrder(customer.player,f.data,f.state,placed.id()).ok()
+                    &&customer.player.getInventory().countItem(ingot)==0,"No early claim; actual native work order: "+metal);
+                for(int day=1;day<=order.requiredWork;day++)CommerceService.advance(f.server,f.data,f.state,f.cycle+day,8);
+                helper.assertTrue(order.status==CommerceState.OrderStatus.READY&&smith.marketGold==50+order.fee
+                    &&CommerceService.claimOrder(customer.player,f.data,f.state,placed.id()).ok()
+                    &&customer.player.getInventory().countItem(ingot)==1
+                    &&customer.player.getInventory().countItem(raw)==0&&customer.player.getInventory().countItem(Items.COAL)==0
+                    &&!CommerceService.claimOrder(customer.player,f.data,f.state,placed.id()).ok()
+                    &&smith.xp==0,"One native refined ingot after paid work, no duplicate claim or combat XP: "+metal);
+            }
+        }
+        helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void escrowValidationPrecedesNativeDebitsAndPreservesLongNamedItems(GameTestHelper helper)throws Exception{
         try(Fixture f=new Fixture(helper);var customer=TestHunters.unawakened(helper)){

@@ -166,6 +166,12 @@ public final class WorldChronicle {
     /** Call only after the shared owner-authorized new-world contract is frozen. */
     public static WorldChronicle newWorld(long seed, long startCycle, Era era,
                                           Collection<UUID> regions) {
+        return newWorld(seed, seed, startCycle, era, regions);
+    }
+
+    /** Country identity and the owner-authorized society seed may be different. */
+    public static WorldChronicle newWorld(long seed, long societySeed, long startCycle, Era era,
+                                          Collection<UUID> regions) {
         var result = new WorldChronicle(GENERATION_VERSION, seed, startCycle, era, false, regions);
         // Contextual archive topics, not fabricated raids, people, loot or native facts.
         // Retain the generated records in saves; never reroll them on rejoin.
@@ -174,7 +180,7 @@ public final class WorldChronicle {
             for (int i = 0; i < era.ordinal(); i++) {
                 Kind kind = Kind.values()[i];
                 UUID id = UUID.nameUUIDFromBytes(("huntersgates:history:backstory:" +
-                        GENERATION_VERSION + ":" + seed + ":" + region + ":" + kind.name())
+                        GENERATION_VERSION + ":" + societySeed + ":" + region + ":" + kind.name())
                         .getBytes(StandardCharsets.UTF_8));
                 long years = switch (era) {
                     case FIRST_AWAKENING -> throw new IllegalStateException("No pre-world history");

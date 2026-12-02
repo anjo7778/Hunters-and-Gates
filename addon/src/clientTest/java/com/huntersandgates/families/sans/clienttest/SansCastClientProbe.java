@@ -60,6 +60,8 @@ public final class SansCastClientProbe implements FamilyClientProbe {
                 var p=Minecraft.getInstance().player;return p!=null&&OsteoforgeManifestation.request(p.getMainHandItem())
                         .filter(r->r.form()==OsteoforgeNativeForms.Form.SPEAR).isPresent();
             });
+            host.await("actual held skeletal spear vertices submitted",()->com.huntersandgates.client.FamilyRenderAudit.snapshot()
+                    .getOrDefault(ability.id(),Set.of()).contains("sans:osteoforge_held_spear"));
             host.action("assert actual native summon renderer and handoff",()->host.check(
                     com.huntersandgates.client.FamilyRenderAudit.snapshot().getOrDefault(ability.id(),Set.of())
                             .contains("sans:osteoforge_summon"),

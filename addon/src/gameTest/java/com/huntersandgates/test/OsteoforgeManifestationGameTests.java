@@ -63,6 +63,17 @@ public final class OsteoforgeManifestationGameTests {
         var p=f.player;
         h.assertTrue(controller.manifested()&&controller.generation()==generation
                 &&controller.form().orElse(null)==form,"Actual paid custody must contain "+form.displayName());
+        var actual=OsteoforgeManifestation.request(p.getMainHandItem()).orElseThrow();
+        h.assertTrue(controller.presentsHeld(actual),"Held visual belongs to the actual current native item generation");
+        h.assertTrue(!controller.presentsHeld(new OsteoforgeManifestation.Request(java.util.UUID.randomUUID(),
+                        actual.source(),actual.generation(),actual.form()))
+                &&!controller.presentsHeld(new OsteoforgeManifestation.Request(actual.owner(),java.util.UUID.randomUUID(),
+                        actual.generation(),actual.form()))
+                &&!controller.presentsHeld(new OsteoforgeManifestation.Request(actual.owner(),actual.source(),
+                        actual.generation()+1,actual.form()))
+                &&!controller.presentsHeld(new OsteoforgeManifestation.Request(actual.owner(),actual.source(),
+                        actual.generation(),actual.form().next())),
+                "Foreign, stale and wrong-form markers never select the original held mesh");
         var nativeState=OsteoforgeNativeSnapshot.inspect(p,form);
         h.assertTrue(nativeState.readout().isPresent(),"Native original weapon and skills: "+nativeState.reason());
         h.assertTrue(p.getMainHandItem().has(DataComponents.UNBREAKABLE)&&HunterMana.current(p)==mana,
@@ -72,7 +83,10 @@ public final class OsteoforgeManifestationGameTests {
         var p=f.player;var sequence=new OsteoforgeNativeForms.Form[]{OsteoforgeNativeForms.Form.STAFF,
                 OsteoforgeNativeForms.Form.ECLIPSE,OsteoforgeNativeForms.Form.SPEAR};
         if(index==sequence.length){
+            var retiredMarker=OsteoforgeManifestation.request(p.getMainHandItem()).orElseThrow();
             h.assertTrue(controller.dismiss(p,controller.getUUID(),controller.generation()),"Native safe dismiss must retire the source");
+            h.assertTrue(!controller.presentsHeld(retiredMarker)&&controller.heldVisualFrame().isEmpty(),
+                    "Retired weapon generation cannot retain its skeletal presentation");
             h.assertTrue(controller.isRemoved()&&OsteoforgeManifestation.current(p).isEmpty()
                     &&ItemStack.matches(original,p.getMainHandItem())&&!p.hasData(OsteoforgeEquipmentEscrow.STATE)
                     &&HunterMana.current(p)==mana,"Dismiss returns exact original item without refund or duplicate");

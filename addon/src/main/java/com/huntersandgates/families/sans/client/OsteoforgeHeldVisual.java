@@ -1,0 +1,49 @@
+package com.huntersandgates.families.sans.client;
+
+import com.huntersandgates.appearance.SansAppearance;
+import com.huntersandgates.client.FamilyRenderAudit;
+import com.huntersandgates.families.sans.OsteoforgeManifestation;
+import com.huntersandgates.families.sans.OsteoforgeSkillRules;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+
+/** Render-only substitution of an authenticated held native item. Neither fake
+ * client markers nor old generations select the bone mesh. Unknown paths retain
+ * their original renderer; no native capability or item stack is modified. */
+public final class OsteoforgeHeldVisual {
+    private OsteoforgeHeldVisual(){}
+    public static boolean render(LivingEntity actor,ItemStack stack,ItemDisplayContext context,boolean left,
+                                 PoseStack pose,MultiBufferSource buffers,int light){
+        if(actor==null||actor.isRemoved()||!actor.isAlive()||actor.isInvisible()||!actor.level().isClientSide
+                ||stack==null||stack.isEmpty()||!ItemStack.matches(actor.getMainHandItem(),stack)
+                ||!heldContext(context))return false;
+        var request=OsteoforgeManifestation.request(stack).filter(r->r.owner().equals(actor.getUUID()));
+        if(request.isEmpty())return false;
+        var req=request.get();
+        var sources=actor.level().getEntitiesOfClass(OsteoforgeManifestation.class,actor.getBoundingBox().inflate(6),
+                e->!e.isRemoved()&&e.presentsHeld(req));
+        if(sources.size()!=1)return false;
+        var palette=SansAppearance.decode(sources.getFirst().heldVisualFrame().getString("palette"));
+        if(palette.isEmpty())return false;
+        // Preserve the original item's display-space rotation, hand mirror, scale
+        // and offset. Epic Fight's ordinary patched hand path supplies its real
+        // tool-joint correction matrix before invoking ItemInHandRenderer.
+        var model=Minecraft.getInstance().getItemRenderer().getModel(stack,actor.level(),actor,actor.getId()+context.ordinal());
+        if(model==null)return false;
+        pose.pushPose();
+        try{
+            model.getTransforms().getTransform(context).apply(left,pose);
+            OsteoforgeRenderer.drawHeld(pose,buffers,req.form().ordinal(),palette.get());
+        }finally{pose.popPose();}
+        FamilyRenderAudit.drawn(OsteoforgeSkillRules.ID,"sans","osteoforge_held_"+req.form().name().toLowerCase(java.util.Locale.ROOT));
+        return true;
+    }
+    private static boolean heldContext(ItemDisplayContext context){
+        return context==ItemDisplayContext.FIRST_PERSON_LEFT_HAND||context==ItemDisplayContext.FIRST_PERSON_RIGHT_HAND
+                ||context==ItemDisplayContext.THIRD_PERSON_LEFT_HAND||context==ItemDisplayContext.THIRD_PERSON_RIGHT_HAND;
+    }
+}

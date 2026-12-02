@@ -16,6 +16,17 @@ final class PhoneTravelTest{
         assertThrows(IllegalArgumentException.class,()->new PhoneTravel.Row("Train","Ready",10,-1,-1,PhoneTravel.Action.BOOK));
         assertThrows(IllegalArgumentException.class,()->new PhoneTravel.View(false,List.of(new PhoneTravel.Row("Train","Ready",10,10,20,PhoneTravel.Action.BOOK)),null,"Offline"));
     }
+    @Test void dealershipActionsUseExplicitReviewAndNeverInventSchedules(){
+        var buy=new PhoneTravel.Row("Buy car","1200 gold",1200,-1,-1,PhoneTravel.Action.BUY_VEHICLE);
+        var sale=new PhoneTravel.Row("Sell car","Receive 600 gold",600,-1,-1,PhoneTravel.Action.SELL_VEHICLE);
+        var collect=new PhoneTravel.Row("Collect car","Stored here",0,-1,-1,PhoneTravel.Action.COLLECT_VEHICLE);
+        assertTrue(buy.action().requiresConfirmation());assertTrue(sale.action().requiresConfirmation());
+        assertTrue(collect.action().requiresConfirmation());assertFalse(PhoneTravel.Action.BOARD.vehicleAction());
+        assertThrows(IllegalArgumentException.class,()->new PhoneTravel.Row("Car","Invalid",0,-1,-1,PhoneTravel.Action.BUY_VEHICLE));
+        assertThrows(IllegalArgumentException.class,()->new PhoneTravel.Row("Car","Invalid",1,-1,-1,PhoneTravel.Action.COLLECT_VEHICLE));
+        assertThrows(IllegalArgumentException.class,()->new PhoneTravel.Row("Car","Invalid",1200,10,20,PhoneTravel.Action.BUY_VEHICLE));
+        assertFalse(PhoneTravel.sameServiceQuote(buy,buy));
+    }
     @Test void scheduledDepartureCanAdvanceButPriceAndDurationCannot(){
         var shown=new PhoneTravel.Row("Bus","Registered route",10,20,40,PhoneTravel.Action.BOOK);
         assertTrue(PhoneTravel.sameServiceQuote(shown,new PhoneTravel.Row("Bus","Registered route",10,21,41,PhoneTravel.Action.BOOK)));

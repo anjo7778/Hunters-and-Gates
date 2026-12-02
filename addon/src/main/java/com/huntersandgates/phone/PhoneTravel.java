@@ -8,12 +8,19 @@ import java.util.UUID;
 public final class PhoneTravel {
     public static final int MAX_ROWS=32,MAX_TITLE=96,MAX_DETAIL=240;
     public static final long MAX_FARE=1_000_000_000_000_000L,LEASE_TICKS=1200;
-    public enum Action { NONE, BOOK, BOARD, CANCEL, NAVIGATE, STOP_NAVIGATION }
+    public enum Action {
+        NONE, BOOK, BOARD, CANCEL, NAVIGATE, STOP_NAVIGATION,
+        BUY_VEHICLE, BUY_USED_VEHICLE, SELL_VEHICLE, RENT_VEHICLE, COLLECT_VEHICLE, STORE_VEHICLE, RETURN_RENTAL, REPAIR_VEHICLE;
+        public boolean vehicleAction(){return ordinal()>=BUY_VEHICLE.ordinal();}
+        public boolean paidVehicle(){return this==BUY_VEHICLE||this==BUY_USED_VEHICLE||this==SELL_VEHICLE||this==RENT_VEHICLE||this==REPAIR_VEHICLE;}
+        public boolean requiresConfirmation(){return this==BOOK||vehicleAction();}
+    }
     public record Row(String title,String detail,long fare,long departure,long arrival,Action action){
         public Row{
             text(title,MAX_TITLE);text(detail,MAX_DETAIL);Objects.requireNonNull(action);
             if(fare<0||fare>MAX_FARE||departure< -1||arrival< -1||departure==-1&&arrival!=-1
-                    ||arrival!=-1&&arrival<departure||action==Action.BOOK&&(departure<0||arrival<0))
+                    ||arrival!=-1&&arrival<departure||action==Action.BOOK&&(departure<0||arrival<0)
+                    ||action.vehicleAction()&&(departure!=-1||arrival!=-1||(action.paidVehicle()?fare<1:fare!=0)))
                 throw new IllegalArgumentException("Invalid travel row");
         }
     }

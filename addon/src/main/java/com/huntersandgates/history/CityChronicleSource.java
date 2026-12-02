@@ -92,11 +92,11 @@ public final class CityChronicleSource {
     public static boolean canCommemorate(WorldChronicle h, UUID park, UUID region, UUID closure, long cycle) {
         if(cycle<h.startCycle()||!h.containsRegion(region)||h.archivedCount()>=MAX_EVENTS||
                 h.retainedEvent(identity(park,Kind.CITY_MEMORIAL_INSTALLED)).isPresent())return false;
-        var e=h.retainedEvent(closure).orElse(null);
+        var e=h.archivedEvent(closure).orElse(null);
         if(e==null||e.kind()!=Kind.CITY_CLOSED_OBSERVED||e.origin()!=Origin.COMMITTED||
                 e.visibility()!=Visibility.PUBLIC||!e.region().equals(region)||e.cycle()>cycle||
                 e.causes().size()!=1||!e.subjects().isEmpty())return false;
-        var root=h.retainedEvent(e.causes().getFirst()).orElse(null);
+        var root=h.archivedEvent(e.causes().getFirst()).orElse(null);
         return root!=null&&rootKind(root.kind())&&root.region().equals(region)&&root.cycle()<=e.cycle()&&
                 root.origin()==Origin.COMMITTED&&root.visibility()==Visibility.PUBLIC&&root.subjects().isEmpty()&&root.causes().isEmpty();
     }

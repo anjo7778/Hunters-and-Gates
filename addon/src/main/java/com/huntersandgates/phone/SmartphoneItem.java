@@ -17,7 +17,7 @@ public final class SmartphoneItem extends Item {
     private static final String OWNER = "hg_phone_owner";
     public SmartphoneItem(Properties properties) { super(properties); }
 
-    static boolean ownedBy(ItemStack stack, ServerPlayer player) {
+    public static boolean ownedBy(ItemStack stack, ServerPlayer player) {
         if (!stack.is(PhoneItems.SMARTPHONE.get())) return false;
         var tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         return tag.hasUUID(OWNER) && player.getUUID().equals(tag.getUUID(OWNER));

@@ -11,9 +11,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.solocraft.guild.GuildSavedData;
 
 /** The authoritative service records, not invented conversations, produce owner-specific notices. */
-final class PhoneSociety {
+public final class PhoneSociety {
     private PhoneSociety() {}
-    static PhoneNetwork.Open open(ServerPlayer viewer) {
+    public static PhoneNetwork.Open open(ServerPlayer viewer) {
         var services = SocietyServices.state(viewer.server);
         var profile = PhoneProfiles.read(viewer);
         if (services == null) return new PhoneNetwork.Open(PhoneFeed.unavailable(),

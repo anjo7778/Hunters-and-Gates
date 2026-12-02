@@ -1,4 +1,6 @@
-package com.huntersandgates.phone;
+package com.huntersandgates.test;
+
+import com.huntersandgates.phone.*;
 
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesCarrier;
@@ -6,7 +8,6 @@ import com.huntersandgates.society.SocietyServicesState;
 import com.huntersandgates.society.civic.CivicState;
 import com.huntersandgates.society.commerce.CommerceService;
 import com.huntersandgates.society.commerce.CommerceState;
-import com.huntersandgates.test.TestHunters;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
 import io.netty.buffer.Unpooled;
 import java.util.List;
@@ -149,9 +150,18 @@ public final class NativeSocietyPhoneGameTests {
             helper.assertTrue(CommerceService.claimProceeds(other.player,data,services.commerce()).ok()
                     &&PlayerGuildFunds.balance(other.player)==300&&services.commerce().payments().isEmpty(),"Recipient receives the same native gold once");
             helper.assertTrue(PlayerGuildFunds.balance(owner.player)+PlayerGuildFunds.balance(other.player)
-                    +PhoneSavingsAccount.read(owner.player).orElseThrow()==1100,"Wallets and reserved savings conserve the original total");
+                    +withdrawn.savings()==1100&&owner.player.getData(PhoneProfiles.SAVINGS).equals("1:"+owner.player.getUUID()+":250"),
+                    "Wallets and persisted reserved savings conserve the original total");
+            // Exercise corruption through the same authenticated request as the client, not a private mutator.
+            var valid=PhoneFinanceService.open(owner.player);
+            int staleDeposit=-1;
+            for(int i=0;i<valid.rows().size();i++)if(valid.rows().get(i).action()==PhoneFinance.Action.DEPOSIT)staleDeposit=i;
+            helper.assertTrue(staleDeposit>=0&&valid.token()!=null,"A valid saved account offers a deposit");
             String corrupt="2:"+owner.player.getUUID()+":250";owner.player.setData(PhoneProfiles.SAVINGS,corrupt);
-            helper.assertTrue(!PhoneSavingsAccount.move(owner.player,false,1)&&!PhoneSavingsAccount.move(owner.player,true,1)
+            PhoneFinanceService.act(owner.player,new PhoneNetwork.FinanceRequest(valid.token(),staleDeposit,PhoneFinance.Action.DEPOSIT,1));
+            var blocked=PhoneFinanceService.open(owner.player);
+            helper.assertTrue(!blocked.savingsAvailable()
+                    &&blocked.rows().stream().noneMatch(r->r.action()==PhoneFinance.Action.DEPOSIT||r.action()==PhoneFinance.Action.WITHDRAW)
                     &&owner.player.getData(PhoneProfiles.SAVINGS).equals(corrupt)&&PlayerGuildFunds.balance(owner.player)==550,
                     "Unknown saved schema preserves the original data and denies both directions");
         }finally{carrier.hg$setServices(previous);carrier.hg$setQuarantinedServices(quarantine);data.setDirty();}

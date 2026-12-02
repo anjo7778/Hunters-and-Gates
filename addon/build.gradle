@@ -515,6 +515,17 @@ def verifyGameTestRuntimeIsolation = tasks.register('verifyGameTestRuntimeIsolat
     inputs.files sourceSets.gameTest.java
     inputs.files sourceSets.gameTest.runtimeClasspath
     doLast {
+        // The test mod and production mod are distinct named modules under NeoForge.
+        // A URLClassLoader link check alone cannot catch JPMS split packages.
+        def packageName = { source ->
+            def match = source.text =~ /(?m)^package\s+([\w.]+)\s*;/
+            if (!match.find()) throw new GradleException("Java source has no package: ${source}")
+            match.group(1)
+        }
+        def productionPackages = sourceSets.main.java.files.collect(packageName) as Set
+        def testPackages = sourceSets.gameTest.java.files.collect(packageName) as Set
+        def sharedPackages = productionPackages.intersect(testPackages)
+        if (!sharedPackages.isEmpty()) throw new GradleException("GameTest module shares production packages: ${sharedPackages}")
         def holders = sourceSets.gameTest.java.files.findAll { it.text.contains('@GameTestHolder(') }.collect { source ->
             def match = source.text =~ /(?m)^package\s+([\w.]+)\s*;/
             if (!match.find()) throw new GradleException("GameTest holder has no package: ${source}")

@@ -10,7 +10,7 @@ import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
 
 /** Only the existing native wallet and existing commerce settlement service may move gold. */
-final class PhoneBankService {
+public final class PhoneBankService {
     private PhoneBankService() {}
     private static PhoneBank.Quote quote(ServerPlayer viewer, SocietyServicesState services) {
         var id = viewer.getUUID();
@@ -21,13 +21,13 @@ final class PhoneBankService {
     static PhoneBank.View refreshed(ServerPlayer viewer,SocietyServicesState services,String message){
         return PhoneBank.view(quote(viewer,services),null,message);
     }
-    static PhoneBank.View open(ServerPlayer viewer, SocietyServicesState services) {
+    public static PhoneBank.View open(ServerPlayer viewer, SocietyServicesState services) {
         CountryServer.requireThread(viewer.getServer());
         var quote = quote(viewer, services);
         return PhoneBank.view(quote, PhoneBankSessions.issue(viewer, quote),
                 "Native wallet. Pending proceeds remain in existing escrow until collected.");
     }
-    static PhoneBank.View collect(ServerPlayer viewer, UUID token) {
+    public static PhoneBank.View collect(ServerPlayer viewer, UUID token) {
         CountryServer.requireThread(viewer.getServer());
         var lease = PhoneBankSessions.consume(viewer, token);
         if (lease == null) return PhoneBank.unavailable("Collection request expired or already used. Reopen your phone.");

@@ -21,11 +21,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 
 /** Reads current native records for every issuance and every inspection. No credential grants an entitlement. */
-final class PhoneCredentialService {
+public final class PhoneCredentialService {
     private static final Map<ServerPlayer,PhoneCredentials.Lease> LEASES=new WeakHashMap<>();
     private PhoneCredentialService(){}
     static void invalidate(ServerPlayer viewer){LEASES.remove(viewer);}
-    static PhoneCredentials.View open(ServerPlayer viewer){
+    public static PhoneCredentials.View open(ServerPlayer viewer){
         CountryServer.requireThread(viewer.getServer());invalidate(viewer);
         return snapshot(viewer,true,"Current native records. Physical copies are owner-bound; possession alone grants no access.");
     }
@@ -129,7 +129,7 @@ final class PhoneCredentialService {
                         " · Native vehicle permission is checked independently.",
                 v.status()!=TransportState.VehicleStatus.WRECKED&&v.status()!=TransportState.VehicleStatus.IMPOUNDED);
     }
-    static PhoneNetwork.CredentialReply issue(ServerPlayer viewer,PhoneNetwork.CredentialRequest request){
+    public static PhoneNetwork.CredentialReply issue(ServerPlayer viewer,PhoneNetwork.CredentialRequest request){
         CountryServer.requireThread(viewer.getServer());
         var lease=LEASES.get(viewer);
         if(lease==null||!lease.token().equals(request.token()))
@@ -193,7 +193,7 @@ final class PhoneCredentialService {
         var current=services==null?null:resolve(viewer,services,PhoneCredentials.Kind.VEHICLE_KEY,target);
         return current!=null&&current.row().issueable()?id:null;
     }
-    static String inspect(ServerPlayer viewer,PhoneCredentials.Kind kind,ItemStack stack){
+    public static String inspect(ServerPlayer viewer,PhoneCredentials.Kind kind,ItemStack stack){
         CountryServer.requireThread(viewer.getServer());
         var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
         if(tag.getInt("credential_schema")!=1||!tag.hasUUID("holder")||!PhoneCredentials.holderMatches(viewer.getUUID(),tag.getUUID("holder")))

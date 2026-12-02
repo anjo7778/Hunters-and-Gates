@@ -21,14 +21,14 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
 /** The native commerce ledger remains the sole owner of lots, bids and items. */
-final class PhoneMarketService {
+public final class PhoneMarketService {
     private record Offer(UUID lot, String seller, String bidder, CompoundTag exactStack, PhoneMarket.Row row) {}
     private record Lease(UUID token, UUID owner, long issued, List<Offer> offers) {}
     private static final Map<ServerPlayer, Lease> LEASES = new WeakHashMap<>();
     private PhoneMarketService() {}
     static void invalidate(ServerPlayer player) { LEASES.remove(player); }
 
-    static PhoneMarket.View open(ServerPlayer viewer, SocietyServicesState services) {
+    public static PhoneMarket.View open(ServerPlayer viewer, SocietyServicesState services) {
         CountryServer.requireThread(viewer.getServer());
         invalidate(viewer);
         return snapshot(viewer, services, true, "Native auctions. Hold an eligible item in your main hand and your phone in the offhand to list it. Inspect full properties in the native market.");
@@ -102,7 +102,7 @@ final class PhoneMarketService {
         return new Offer(lot.id, lot.owner.toString(), Objects.toString(lot.bidder, ""), lot.stack.copy(), row);
     }
 
-    static PhoneNetwork.MarketReply act(ServerPlayer viewer, PhoneNetwork.MarketRequest request) {
+    public static PhoneNetwork.MarketReply act(ServerPlayer viewer, PhoneNetwork.MarketRequest request) {
         CountryServer.requireThread(viewer.getServer());
         var lease = LEASES.get(viewer);
         if (lease == null || !lease.token().equals(request.token()))

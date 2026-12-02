@@ -23,13 +23,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /** Saved principal, funded recipient escrow and actual native shop settlement. */
-final class PhoneFinanceService {
+public final class PhoneFinanceService {
     private record Offer(String target,String item,PhoneFinance.Row row){}
     private record Lease(UUID actor,UUID token,long tick,long wallet,OptionalLong savings,List<Offer> offers){}
     private static final Map<ServerPlayer,Lease> LEASES=new WeakHashMap<>();
     private PhoneFinanceService(){}
     static void invalidate(ServerPlayer player){LEASES.remove(player);}
-    static PhoneFinance.View open(ServerPlayer player){
+    public static PhoneFinance.View open(ServerPlayer player){
         CountryServer.requireThread(player.server);invalidate(player);
         var services=SocietyServices.state(player.server);
         return services==null?PhoneFinance.unavailable("Native banking records unavailable."):snapshot(player,services,true,
@@ -108,7 +108,7 @@ final class PhoneFinanceService {
                 &&InfrastructureServer.isReady(player.serverLevel(),f.id())
                 &&(f.usableBounds().contains(player.position())||player.distanceToSqr(Vec3.atCenterOf(f.terminal()))<=16*16);
     }
-    static PhoneNetwork.FinanceReply act(ServerPlayer player,PhoneNetwork.FinanceRequest request){
+    public static PhoneNetwork.FinanceReply act(ServerPlayer player,PhoneNetwork.FinanceRequest request){
         CountryServer.requireThread(player.server);
         var lease=LEASES.get(player);
         if(lease==null||!lease.token().equals(request.token()))return denied(request,"Banking quote expired or already used.");

@@ -315,6 +315,13 @@ public final class SocietyPortal {
                 if (state.civic().untrackedPopulation() > 0) result.add(row("registry-capacity", "Association registry capacity", List.of(
                         state.civic().untrackedPopulation() + " additional native identities await registry capacity.",
                         "Existing licenses, history and active services continue to be processed."), List.of()));
+                for(var debrief:com.huntersandgates.society.raid.NativeRaidDebriefs.views(viewer,data,state))
+                    result.add(row("debrief-"+debrief.hunter(),"Raid debrief · "+safe(debrief.name(),120),List.of(
+                            display(debrief.outcome())+" · native threat "+debrief.threat()+" · day "+debrief.cycle(),
+                            "Recorded condition: "+display(debrief.condition()),
+                            debrief.resting()?"Rest preferred through day "+(debrief.restUntil()-1)
+                                    :"No additional tactical rest restriction",
+                            "Current guild roster only; observed native result, not a second settlement."),List.of()));
                 for (var organization : GuildOrganizationService.views(viewer, data, state.commerce())) {
                     var nativeGuild = GuildSavedData.get(viewer.server.overworld()).getGuild(organization.guildId());
                     boolean owns = nativeGuild != null && viewer.getUUID().equals(nativeGuild.ownerUUID);

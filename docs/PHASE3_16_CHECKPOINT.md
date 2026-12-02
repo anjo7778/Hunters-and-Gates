@@ -546,6 +546,41 @@ The active pack remains 0.5.0-alpha.5.
   execution and physical/offscreen authority handoff remain unfinished.
   No production release or Test Studio activation is proposed.
 
+## Twenty-fifth slice: committed native debriefs and recovery-aware preparation (3.16.10)
+
+- With the existing opt-in tactics policy enabled, observe the actual native
+  recordRaidProfiles transaction once, before and after its original invocation.
+  Record only an exact one-raid increase with the matching one-win or one-loss
+  increase. Preserve the actual native post-raid condition, fatigue, injury
+  days, threat, affiliation and day. No synthetic outcomes, injury roll,
+  mastery, payment, completion or presence is produced by the observer.
+- The bounded latest-record ledger persists alongside the native society
+  services. A duplicate/stale counter cannot extend recovery. Old saves
+  without the optional ledger load empty; malformed records quarantine the
+  original services envelope. At 16,384 records the encoded size is 1,048,588
+  bytes. Additional new identities beyond the cap retain native behavior.
+- Future autonomous guild preparation and the independent party-selection
+  policy treat recently unsuccessful, fatigued or injured Hunters as resting
+  for a bounded number of native days. Provisional policy is through the
+  next day after failure/high fatigue and through two next days after injury
+  or severe fatigue. Native injury and availability rules remain in force.
+  No current deployment, native recovery timer, NPC salary or status is
+  rewritten. A changed native raid counter supersedes stale recovery evidence.
+- Current authorized guild operators can see the most recent twelve disclosed
+  current-roster debriefs in the existing Society overview. No individual
+  raw fatigue, power, hidden identity, departed-member record or private
+  injury duration is exported.
+- Java 21 smoke passed 29,088 outcome/condition/fatigue/threat combinations,
+  a full 16,384-record capacity encode/decode, malformed data, replay and
+  saturated-clock checks. Added matching JUnit and native transaction
+  save/reload GameTest coverage. The exact native integration has not run.
+- The expanded native raid lifecycle audit result remains unavailable.
+  Direct pinned JAR retrieval failed because the local sandbox cannot
+  resolve the dependency CDN. Retreat/extraction and rescue execution,
+  multi-stage tactical encounters and physical/offscreen authority still
+  require verified native contracts. Do not create a fabricated retreat or
+  second settlement path.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

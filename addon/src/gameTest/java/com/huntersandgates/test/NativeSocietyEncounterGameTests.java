@@ -212,6 +212,52 @@ public final class NativeSocietyEncounterGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
+    public static void committedNativeRaidDebriefPersistsAndDefersNewRisk(GameTestHelper helper)throws Exception{
+        try(var f=fixture(helper)){
+            var owner=(com.huntersandgates.society.SocietyServicesCarrier)(Object)f.society;
+            var prior=owner.hg$getServices();var quarantine=owner.hg$getQuarantinedServices();
+            var services=new com.huntersandgates.society.SocietyServicesState();
+            owner.hg$setQuarantinedServices(null);owner.hg$setServices(services);
+            try{
+                services.autonomousTactics(true);
+                var hunter=f.add("S","Fighter",12000,100);
+                var ids=List.of(hunter.hunterId);
+                long raids=hunter.raids,losses=hunter.losses,wins=hunter.wins;
+                var before=com.huntersandgates.society.raid.NativeRaidDebriefs.begin(f.society,ids,9);
+                HunterLifeSimulation.recordRaidProfiles(ids,f.society,9,false,new Random(0){
+                    @Override public double nextDouble(){return 0;}
+                    @Override public int nextInt(int bound){return 0;}
+                },false);
+                var record=services.raidDebriefs().last(hunter.hunterId);
+                helper.assertTrue(record!=null&&record.raidCounter()==raids+1&&record.guild().equals(f.guild.id)
+                                &&record.outcome()==com.huntersandgates.society.raid.RaidDebriefLedger.Outcome.FAILURE
+                                &&hunter.losses==losses+1&&hunter.wins==wins
+                                &&record.injuryDays()==hunter.injuryDaysRemaining&&record.fatigue()==hunter.combatFatigue
+                                &&com.huntersandgates.society.raid.NativeRaidDebriefs.resting(f.society,hunter),
+                        "Actual native failure creates one debrief with committed counters and recovery preference");
+                byte[] checkpoint=services.raidDebriefs().encode();
+                long xp=hunter.xp;
+                com.huntersandgates.society.raid.NativeRaidDebriefs.committed(f.society,before,9,false);
+                helper.assertTrue(java.util.Arrays.equals(checkpoint,services.raidDebriefs().encode())&&hunter.xp==xp
+                                &&hunter.raids==raids+1&&hunter.losses==losses+1,
+                        "Repeated observer cannot rewrite rest or repeat native progression");
+                var tag=f.society.save(new net.minecraft.nbt.CompoundTag(),helper.getLevel().registryAccess());
+                var load=HunterSocietySavedData.class.getDeclaredMethod("load",net.minecraft.nbt.CompoundTag.class,
+                        net.minecraft.core.HolderLookup.Provider.class);load.setAccessible(true);
+                var restored=(HunterSocietySavedData)load.invoke(null,tag,helper.getLevel().registryAccess());
+                var saved=((com.huntersandgates.society.SocietyServicesCarrier)(Object)restored).hg$getServices();
+                helper.assertTrue(saved.autonomousTactics()&&record.equals(saved.raidDebriefs().last(hunter.hunterId)),
+                        "Native save/reload retains the exact raid and rest evidence");
+                services.autonomousTactics(false);
+                helper.assertTrue(!com.huntersandgates.society.raid.NativeRaidDebriefs.resting(f.society,hunter)
+                                &&services.raidDebriefs().last(hunter.hunterId).equals(record),
+                        "Policy pause releases only additional preparation restrictions, not native injuries or history");
+            }finally{owner.hg$setServices(prior);owner.hg$setQuarantinedServices(quarantine);}
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = BATCH, timeoutTicks = 40)
     public static void nativeFailedRaidRetainsLossInjuryAndReducedEarnedProgress(GameTestHelper helper) {
         try (var fixture = fixture(helper)) {
             var hunter = fixture.add("E", "Fighter", 100, 1);

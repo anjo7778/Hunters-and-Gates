@@ -40,7 +40,7 @@ public final class NativeTacticalReadiness {
             var profile = data.getHunterProfile(entry.id);
             if (profile == null || !guild.id.equals(profile.slrGuildId)
                     || !entry.id.equals(profile.hunterId)
-                    || members.putIfAbsent(entry.id,member(profile)) != null) return List.of();
+                    || members.putIfAbsent(entry.id,member(data,profile)) != null) return List.of();
             profiles.put(entry.id,profile);
         }
         var result = new ArrayList<List<Member>>();
@@ -91,15 +91,16 @@ public final class NativeTacticalReadiness {
         for (var profile : selected) {
             if (profile == null || profile.hunterId == null || !seen.add(profile.hunterId)
                     || data.getHunterProfile(profile.hunterId) != profile) return false;
-            members.add(member(profile));
+            members.add(member(data,profile));
         }
         return TacticalRaidReadiness.approveSelected(members,HunterProgressionRules.gateTeamPower(threat));
     }
 
-    private static Member member(SocietyHunterProfile profile) {
+    private static Member member(HunterSocietySavedData data,SocietyHunterProfile profile) {
         int fatigue = Math.clamp(profile.combatFatigue,0,100);
         boolean ready = profile.status == HunterLifeStatus.ACTIVE && !profile.retirementRequested
-                && profile.injuryDaysRemaining <= 0 && profile.isAvailable() && fatigue < 95;
+                && profile.injuryDaysRemaining <= 0 && profile.isAvailable() && fatigue < 95
+                && !NativeRaidDebriefs.resting(data,profile);
         return new Member(profile.hunterId,role(profile.hunterClass),Math.max(0L,profile.power),fatigue,ready);
     }
 

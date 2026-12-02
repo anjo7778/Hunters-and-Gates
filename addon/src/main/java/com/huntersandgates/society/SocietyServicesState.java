@@ -3,12 +3,14 @@ package com.huntersandgates.society;
 import com.huntersandgates.society.civic.CivicState;
 import com.huntersandgates.society.commerce.CommerceState;
 import com.huntersandgates.society.life.LifeState;
+import com.huntersandgates.society.raid.RaidDebriefLedger;
 
 /** Extensions to the native society, serialized inside its authoritative save. */
 public final class SocietyServicesState {
     private final LifeState life;
     private final CommerceState commerce;
     private final CivicState civic;
+    private final RaidDebriefLedger raidDebriefs;
     private long policyRevision;
     private boolean autonomousSummits;
     private boolean autonomousTactics;
@@ -28,11 +30,17 @@ public final class SocietyServicesState {
 
     public SocietyServicesState(LifeState life,CommerceState commerce,CivicState civic,long policyRevision,
                                 boolean autonomousSummits,boolean autonomousTactics) {
-        if (life == null || commerce == null || civic == null || policyRevision < 0 || policyRevision > Long.MAX_VALUE - civic.revision())
+        this(life,commerce,civic,policyRevision,autonomousSummits,autonomousTactics,new RaidDebriefLedger());
+    }
+
+    public SocietyServicesState(LifeState life,CommerceState commerce,CivicState civic,long policyRevision,
+                                boolean autonomousSummits,boolean autonomousTactics,RaidDebriefLedger raidDebriefs) {
+        if (raidDebriefs==null || life == null || commerce == null || civic == null || policyRevision < 0 || policyRevision > Long.MAX_VALUE - civic.revision())
             throw new IllegalArgumentException("Invalid society service state");
         this.life = life;
         this.commerce = commerce;
         this.civic = civic;
+        this.raidDebriefs = raidDebriefs;
         this.policyRevision = policyRevision;
         this.autonomousSummits = autonomousSummits;
         this.autonomousTactics = autonomousTactics;
@@ -41,6 +49,7 @@ public final class SocietyServicesState {
     public LifeState life() { return life; }
     public CommerceState commerce() { return commerce; }
     public CivicState civic() { return civic; }
+    public RaidDebriefLedger raidDebriefs() { return raidDebriefs; }
     public long policyRevision() { return policyRevision; }
     public boolean autonomousSummits() { return autonomousSummits; }
     public void autonomousSummits(boolean enabled) {

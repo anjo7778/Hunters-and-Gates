@@ -9,6 +9,7 @@ import re
 import subprocess
 import tomllib
 import zipfile
+from phase6_gate_rank_audit import RANK_ENUMS, inspect_gate_resources, rank_constants
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = (1003429, 1673957, 1679201, 1686831)
@@ -53,6 +54,7 @@ def names_for(value) -> list[str]:
 # Exact runtime classes selected from the first hash-pinned audit, not guessed hooks.
 NATIVE_DETAIL_PREFIXES = {
     1003429: (
+        RANK_ENUMS[1003429],
         "net.solocraft.dungeon.runtime.DungeonRuntimeGenerator",
         "net.solocraft.dungeon.runtime.DungeonInstanceSavedData",
         "net.solocraft.dungeon.runtime.DungeonMobLevelAdapter",
@@ -80,6 +82,7 @@ NATIVE_DETAIL_PREFIXES = {
         "net.slrforge.data.MaterialDropChances",
         "net.slrforge.procedures.MonsterMaterialDropProcedure",
     ),
+    1679201: (RANK_ENUMS[1679201],),
 }
 
 def detailed_classes(members, project):
@@ -137,6 +140,7 @@ def inspect(path: Path, pin: dict) -> dict:
         members = jar.namelist()
         if len(members) != len(set(members)):
             raise ValueError("Ambiguous duplicate JAR members")
+        gate_resources = inspect_gate_resources(jar, members, pin["projectID"])
         meta = next((name for name in ("META-INF/neoforge.mods.toml", "META-INF/mods.toml") if name in members), None)
         mods = tomllib.loads(jar.read(meta).decode("utf-8")).get("mods", []) if meta else []
         recipes = []
@@ -192,7 +196,11 @@ def inspect(path: Path, pin: dict) -> dict:
             signatures[cls] = {"available": False}
         else:
             signatures[cls] = {"available": True, "public_signatures": proc.stdout[:12000]}
+    if gate_resources is not None:
+        gate_resources["rank_enum_class"] = RANK_ENUMS[pin["projectID"]]
+        gate_resources["declared_rank_constants"] = rank_constants(pin["projectID"], signatures)
     return {"project_id": pin["projectID"], "filename": path.name, "sha256": pin["sha256"],
+            "gate_rank_resources": gate_resources,
             "mods": [{"mod_id": m.get("modId"), "version": m.get("version")} for m in mods],
             "recipe_types": recipe_types, "forgeworks_recipe_count": len(recipes),
             "forgeworks_recipes": recipes[:MAX_REPORTED_RECIPES],
@@ -222,6 +230,13 @@ def audit(root: Path = ROOT) -> dict:
               f"{item['relevant_class_count']} candidate classes; {len(item['public_api_candidates'])} public signatures inspected")
         if item["project_id"] == 1673957:
             print("PHASE6_FORGE_RECIPE_TYPES " + json.dumps(item["recipe_types"], sort_keys=True))
+        if item["gate_rank_resources"] is not None:
+            rank_report = item["gate_rank_resources"]
+            print("PHASE6_GATE_RANK_METADATA " + json.dumps({
+                "project": item["project_id"], "constants": rank_report["declared_rank_constants"],
+                "dimensions": [d["id"] for d in rank_report["dimension_ids"]],
+                "upper_rank_candidate_counts": {k: len(v) for k, v in rank_report["upper_rank_candidates"].items()},
+                "runtime_routing_verified": False}, sort_keys=True))
         for cls in item["public_api_candidates"]:
             print("PHASE6_API_CANDIDATE " + cls)
     return report

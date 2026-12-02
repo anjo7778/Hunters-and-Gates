@@ -80,25 +80,69 @@ public final class RoadFurnitureServer {
      * center clears it. Both the actual head and phase must authorize motion. */
     public static boolean shouldStop(ServerLevel level, Vec3 from, Vec3 target, Vec3 direction) {
         CountryServer.requireThread(level.getServer());
-        var active = ACTIVE.get(level); if (active == null) return false;
+        return decision(level, from, target, direction, null);
+    }
+
+    /** Bounded, read-only explanation of the same signal decision. This neither
+     * changes a head nor loads a chunk, moves an actor or grants a green phase. */
+    public static Map<String, String> diagnostics(ServerLevel level, Vec3 from, Vec3 target, Vec3 direction) {
+        CountryServer.requireThread(level.getServer());
+        Map<String, String> result = new java.util.LinkedHashMap<>();
+        result.put("signalGameTick", Long.toString(level.getGameTime()));
+        result.put("signalPhase", Long.toString(Math.floorMod(level.getGameTime(), CYCLE_TICKS)));
+        result.put("signalDirection", direction.toString());
+        result.put("signalStop", Boolean.toString(decision(level, from, target, direction, result)));
+        return Map.copyOf(result);
+    }
+
+    private static boolean decision(ServerLevel level, Vec3 from, Vec3 target, Vec3 direction, Map<String, String> details) {
+        var active = ACTIVE.get(level); if (active == null) return decided(details, "unmanaged", false);
         boolean eastWest = Math.abs(direction.x) > Math.abs(direction.z);
-        double forward = Math.signum(eastWest ? direction.x : direction.z); if (forward == 0) return false;
+        double forward = Math.signum(eastWest ? direction.x : direction.z); if (forward == 0) return decided(details, "no_heading", false);
         Direction approach = eastWest ? (forward > 0 ? Direction.WEST : Direction.EAST) : (forward > 0 ? Direction.NORTH : Direction.SOUTH);
-        if ((eastWest ? target.x - from.x : target.z - from.z) * forward <= 0) return false;
+        if (details != null) details.put("signalApproach", approach.getName());
+        if ((eastWest ? target.x - from.x : target.z - from.z) * forward <= 0) return decided(details, "target_not_ahead", false);
         for (var signal : active.plan.near(((int) Math.floor(from.x)) >> 4, ((int) Math.floor(from.z)) >> 4)) {
             double along = ((eastWest ? signal.junction().x() + .5 - from.x : signal.junction().z() + .5 - from.z)) * forward;
             double across = Math.abs(eastWest ? signal.junction().z() + .5 - from.z : signal.junction().x() + .5 - from.x);
             if (along <= 4 || along > 24 || across > 6) continue;
             var head = signal.heads().stream().filter(h -> h.approach() == approach).findFirst().orElse(null); if (head == null) continue;
-            if (!signalAllows(level.getGameTime(), eastWest)) return true;
+            if (details != null) {
+                details.put("signalJunction", signal.junction().toString());
+                details.put("signalHead", head.point().toString());
+                details.put("signalAlong", Double.toString(along));
+                details.put("signalAcross", Double.toString(across));
+            }
+            if (!signalAllows(level.getGameTime(), eastWest)) return decided(details, "red_phase", true);
             var chunk = level.getChunkSource().getChunkNow(head.point().x() >> 4, head.point().z() >> 4);
-            if (chunk == null || !chunk.getBlockState(new BlockPos(head.point().x(), head.groundY() + 4, head.point().z())).is(Blocks.LIME_STAINED_GLASS)) return true;
+            if (chunk == null) return decided(details, "head_chunk_unloaded", true);
+            var headPosition = new BlockPos(head.point().x(), head.groundY() + 4, head.point().z());
+            var physicalHead = chunk.getBlockState(headPosition);
+            if (details != null) {
+                details.put("signalHeadBlock", physicalHead.toString());
+                details.put("signalHeadRegistered", Boolean.toString(active.loaded.containsKey(chunk.getPos().toLong())));
+                details.put("signalHeadEntitiesLoaded", Boolean.toString(level.areEntitiesLoaded(chunk.getPos().toLong())));
+                details.put("signalHeadEntityTicking", Boolean.toString(level.isPositionEntityTicking(headPosition)));
+            }
+            if (!physicalHead.is(Blocks.LIME_STAINED_GLASS)) return decided(details, "physical_head_not_green", true);
             var crossing = new AABB(signal.junction().x() - 12, signal.groundY() + .5, signal.junction().z() - 12,
                     signal.junction().x() + 13, signal.groundY() + 5, signal.junction().z() + 13);
-            if (!level.getEntitiesOfClass(LivingEntity.class, crossing, pedestrian -> !pedestrian.isPassenger() && !pedestrian.isSpectator()
-                    && active.road.surface(pedestrian.getBlockX(), pedestrian.getBlockZ()).filter(c -> !c.shoulder()).isPresent()).isEmpty()) return true;
+            var pedestrians = level.getEntitiesOfClass(LivingEntity.class, crossing, pedestrian -> !pedestrian.isPassenger() && !pedestrian.isSpectator()
+                    && active.road.surface(pedestrian.getBlockX(), pedestrian.getBlockZ()).filter(c -> !c.shoulder()).isPresent());
+            if (details != null) {
+                details.put("signalPedestrianCount", Integer.toString(pedestrians.size()));
+                details.put("signalPedestrians", pedestrians.stream().limit(8).map(pedestrian -> pedestrian.getClass().getSimpleName()
+                        + "/" + pedestrian.getUUID() + "@" + pedestrian.position() + "/alive=" + pedestrian.isAlive()
+                        + "/ticks=" + pedestrian.tickCount + "/motion=" + pedestrian.getDeltaMovement()).toList().toString());
+            }
+            if (!pedestrians.isEmpty()) return decided(details, "pedestrian_in_crossing", true);
         }
-        return false;
+        return decided(details, "clear", false);
+    }
+
+    private static boolean decided(Map<String, String> details, String reason, boolean stop) {
+        if (details != null) details.put("signalReason", reason);
+        return stop;
     }
 
     /** A pedestrian already crossing keeps moving through the clearance phase.

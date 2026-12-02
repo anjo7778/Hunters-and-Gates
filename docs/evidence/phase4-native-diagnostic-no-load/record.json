@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "source_commit": "7e80ed68ee1ca8fbf1e3e83b87df17949c6908ad",
+  "base_checkpoint": "4a43b13adf19fdc373059fe4ef432bd16c6e57f9",
+  "scope": "Actual native ServerLevel execution of the production road diagnostic block sampler. This is a bounded observation regression, not generated passenger travel or full-suite acceptance.",
+  "negative": {
+    "implementation": "Previous unchanged live-level block/shape loop factored into the same private sampler solely to expose it to the native regression.",
+    "tests": 1,
+    "failures": 1,
+    "expected_failure": "Reading actual road diagnostics must not load the absent target chunk",
+    "production_source_sha256": "97d4e002352fb120a203cad8e1554e0b1b7e301ba81add1176728b29eddd9094",
+    "fixture_sha256": "08a3dc1dee8b999f45b174d487295a43105ceec80cf79546f32e52ce49c02abc"
+  },
+  "positive": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "same_fixture_as_negative": true,
+    "repeated_missing_target_observations": 3,
+    "fully_loaded_obstacle_control": true,
+    "actual_native_loaded_chunk": [
+      93100,
+      93100
+    ],
+    "target_chunk_remained_absent": [
+      93101,
+      93100
+    ],
+    "known_obstacle": "minecraft:stone",
+    "loaded_chunk_identity_and_obstacle_preserved": true,
+    "forced_chunk_ownership_preserved": true,
+    "client_and_gametest_compilation": "passed",
+    "runtime_holder_isolation": "passed for full city/transport/Society profile",
+    "production_source_sha256": "b7f3200f257c9d34dd566a13bdffaa7faeb9806e7ae5228c4164d984cd757504"
+  },
+  "correction": {
+    "scope": "Only road diagnostics; chauffeur movement, stopping, signals, route geometry and timing are unchanged.",
+    "preserved_key": "rigidBoxBlocks",
+    "new_keys": [
+      "rigidBoxBlocksAvailable",
+      "rigidBoxUnloadedChunks"
+    ],
+    "shape_neighbor_reads": "Loaded-chunk-only BlockGetter; unloaded cells yield an unavailable diagnostic, not an affirmative clear-road result.",
+    "block_entity_reads": "Existing loaded block-entity map only; no diagnostic creation."
+  },
+  "invalid_setup_attempt": {
+    "result": "Failed the explicit absent-target precondition because ordinary Level.setBlock neighbor-shape notifications had already loaded it.",
+    "fix": "Place and restore only the fixture stone through the known native LevelChunk without neighbor notifications.",
+    "not_production_bug_evidence": true
+  },
+  "remaining": "Integrate with corner controls and perform all canonical final-source native/rendered/generation/release/activation gates.",
+  "files": {
+    "native-fixture.java.gz": {
+      "bytes": 1529,
+      "sha256": "c1bfabf9e0aa1d12c2cd25c8717a7909cac3de4d27fa17f9f27480c98c1ae7c4",
+      "decoded_bytes": 4513,
+      "decoded_sha256": "08a3dc1dee8b999f45b174d487295a43105ceec80cf79546f32e52ce49c02abc"
+    },
+    "negative-RoadTrafficServer.java.gz": {
+      "bytes": 11874,
+      "sha256": "3cfcb1eaa1d1e53036d2cb617f8d05dc102aca1f27bd46d5a3b2fc2a0acc4ca1",
+      "decoded_bytes": 54004,
+      "decoded_sha256": "97d4e002352fb120a203cad8e1554e0b1b7e301ba81add1176728b29eddd9094"
+    },
+    "negative.log.gz": {
+      "bytes": 10582,
+      "sha256": "ab6874782a106413d8227680777b3040b737018a5b510ca9c21f28e062ebc055",
+      "decoded_bytes": 63014,
+      "decoded_sha256": "3bd1484d8a58086ee1dbb79a2d00c179072c190ae2d31cc2916935afb242e515"
+    },
+    "negative.xml": {
+      "bytes": 416,
+      "sha256": "f625d67c4e3d9b756afc2bbd2785bade157e65f2cb031a75a0aaac51481f280b",
+      "decoded_bytes": 416,
+      "decoded_sha256": "f625d67c4e3d9b756afc2bbd2785bade157e65f2cb031a75a0aaac51481f280b"
+    },
+    "positive-RoadTrafficServer.java.gz": {
+      "bytes": 12473,
+      "sha256": "f181419d25c0525964cf89306d4e25a5676264b162d03432b6eeaed9c36ce5b7",
+      "decoded_bytes": 56484,
+      "decoded_sha256": "b7f3200f257c9d34dd566a13bdffaa7faeb9806e7ae5228c4164d984cd757504"
+    },
+    "positive.log.gz": {
+      "bytes": 9707,
+      "sha256": "c2c279dcec3d805b6f849cd4119779727fd32e587ed01b3101beae82ca595b21",
+      "decoded_bytes": 57587,
+      "decoded_sha256": "6558f45be1ef9e7dd99f580698afd9d6e99b311611dfa7788b2cdd2958c090e2"
+    },
+    "positive.xml": {
+      "bytes": 292,
+      "sha256": "6e2a9c41ae2085ac149e33b51508e75c092888ba398de6b62e1d5fec7f6f0cdc",
+      "decoded_bytes": 292,
+      "decoded_sha256": "6e2a9c41ae2085ac149e33b51508e75c092888ba398de6b62e1d5fec7f6f0cdc"
+    },
+    "setup-boundary-loaded.log.gz": {
+      "bytes": 10281,
+      "sha256": "b034aa3cb05870314812c58d7efe3f0deb7ff1c016faf6041d9f934923ded761",
+      "decoded_bytes": 61769,
+      "decoded_sha256": "5f5da160a6d1b171d35dc81233e3f7f9577653375cf9807868060d3096a6b3d4"
+    },
+    "setup-boundary-loaded.xml.gz": {
+      "bytes": 301,
+      "sha256": "c52bf96ed9caa4f3ed094e07020a1266091b78f14678e547c2eb3f29035b7a1b",
+      "decoded_bytes": 423,
+      "decoded_sha256": "1a9bd78778500f8c70c1fd2d86684fcbab6a242f03d48ce80f07117bf8fc98ea"
+    }
+  }
+}

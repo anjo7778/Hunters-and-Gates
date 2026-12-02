@@ -8,6 +8,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /** Bounded first-party driver inputs; all movement, suspension, collision and rendering are Automobility's. */
@@ -16,6 +17,7 @@ public final class CityAutopilotAttachment extends AutopilotFrontAttachment {
     private boolean stop = true;
     private long commandUntil;
     private String stopReason = "no_command";
+    private java.util.UUID blockingVehicle;
     public CityAutopilotAttachment(FrontAttachmentType<?> type, AutomobileEntity vehicle) { super(type, vehicle); }
     public void command(Vec3 destination, boolean stop) {
         if (!Double.isFinite(destination.x + destination.y + destination.z) || destination.distanceToSqr(automobile().position()) > 256*256) return;
@@ -28,6 +30,7 @@ public final class CityAutopilotAttachment extends AutopilotFrontAttachment {
         boolean blocked = target == null || stop || world().getGameTime() > commandUntil || delta.lengthSqr() < .25;
         stopReason = blocked ? target == null ? "no_command" : stop ? "commanded_stop"
                 : world().getGameTime() > commandUntil ? "expired_command" : "at_target" : "clear";
+        blockingVehicle = null;
         Vec3 forward = vehicle.getLookAngle().multiply(1,0,1).normalize();
         double stoppingDistance = 3 + Math.max(0,vehicle.getHSpeed())*9;
         // Sweep the actual native body, rather than a widened square around the reference point.
@@ -35,12 +38,15 @@ public final class CityAutopilotAttachment extends AutopilotFrontAttachment {
         var bodies = vehicle.hitboxes.stream().filter(h -> !h.isRemoved()).map(Entity::getBoundingBox).toList();
         if (bodies.isEmpty()) bodies = java.util.List.of(vehicle.getBoundingBox());
         traffic: for (var body : bodies) {
-            var swept = body.inflate(.12, .1, .12).expandTowards(forward.scale(stoppingDistance));
+            var padded = body.inflate(.12, .1, .12);
+            Vec3 movement = forward.scale(stoppingDistance);
+            var swept = padded.expandTowards(movement);
             for (var hitbox : world().getEntitiesOfClass(HitboxEntity.class, swept)) {
                 var other = hitbox.automobile();
                 if (!hitbox.isRemoved() && other != null && !other.isRemoved()
-                        && !other.getUUID().equals(vehicle.getUUID()) && !vehicle.isOneOfMyHitboxes(hitbox)) {
-                    blocked = true; stopReason = "vehicle:" + other.getUUID(); break traffic;
+                        && !other.getUUID().equals(vehicle.getUUID()) && !vehicle.isOneOfMyHitboxes(hitbox)
+                        && intersectsSweep(padded, movement, hitbox.getBoundingBox())) {
+                    blocked = true; blockingVehicle = other.getUUID(); stopReason = "vehicle:" + blockingVehicle; break traffic;
                 }
             }
         }
@@ -54,10 +60,20 @@ public final class CityAutopilotAttachment extends AutopilotFrontAttachment {
         // Never request acceleration and braking together: native treats that as a stationary burnout.
         if (input.braking) input.accelerating=false;
     }
+    /** The broad rectangle includes empty corners at a diagonal heading.
+     * Translate the same padded native body continuously through its existing
+     * braking distance; only an actual overlap along that sweep is an obstacle. */
+    private static boolean intersectsSweep(AABB body, Vec3 movement, AABB obstacle) {
+        Vec3 center = body.getCenter();
+        var expanded = obstacle.inflate(body.getXsize()/2, body.getYsize()/2, body.getZsize()/2);
+        return expanded.contains(center) || expanded.clip(center, center.add(movement)).isPresent();
+    }
     public String stopReason() { return stopReason; }
+    public java.util.UUID blockingVehicle() { return blockingVehicle; }
+    public String commandDescription() { return "target="+target+"/stop="+stop+"/until="+commandUntil; }
     @Override public void tick() { super.tick(); updateTrackedAnimation(target == null || stop ? 2 : 1); }
     @Override public void writeNbt(CompoundTag tag, HolderLookup.Provider provider) {
         tag.putInt("city_driver_schema",1); // Do not persist a stale command; saved trips supply their next local heading.
     }
-    @Override public void readNbt(CompoundTag tag, HolderLookup.Provider provider) { target=null;stop=true;commandUntil=0; }
+    @Override public void readNbt(CompoundTag tag, HolderLookup.Provider provider) { target=null;stop=true;commandUntil=0;blockingVehicle=null;stopReason="no_command"; }
 }

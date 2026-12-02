@@ -68,6 +68,7 @@ public final class RenderedModernRoadJourneys {
         void nativeWaitFor(String name,BooleanSupplier condition);
         boolean nativeWaitProgress(String name,long entry,long limit,long current,long observedAt);
         void nativeWaitEvidence(String name,Map<String,Object> values);
+        default void nativeJourneyEvidence(String name,Map<String,Object> values) {}
         void serverAction(String name,Consumer<ServerPlayer> action);
         void serverAwait(String name,Function<ServerPlayer,Boolean> condition);
         void waitTicks(String name,int ticks);
@@ -329,8 +330,17 @@ public final class RenderedModernRoadJourneys {
         ride.progress=Math.max(ride.progress,projected);ride.previousPosition=auto.position();ride.lastTick=now;
         if(now-ride.lastDiagnostic>=100){
             ride.lastDiagnostic=now;
-            LOG.info("Native road journey {}: tick={} travelled={} diagnostics={}",ride.name,now,ride.travelled,
-                    com.huntersandgates.transport.vehicle.RoadTrafficServer.diagnostics(p.serverLevel(),ride.vehicle));
+            var diagnostics=com.huntersandgates.transport.vehicle.RoadTrafficServer.diagnostics(p.serverLevel(),ride.vehicle);
+            LOG.info("Native road journey {}: tick={} travelled={} diagnostics={}",ride.name,now,ride.travelled,diagnostics);
+            Map<String,Object> observation=new LinkedHashMap<>();
+            observation.put("kind","native_road");observation.put("observed_tick",now);observation.put("mode",ride.mode.name());
+            observation.put("player",p.getUUID().toString());observation.put("ticket",ride.ticket.toString());
+            observation.put("native_vehicle",ride.vehicle.toString());observation.put("native_entity",auto.getUUID().toString());
+            observation.put("ticket_status",ticket.status().name());observation.put("origin",ride.origin.id());observation.put("destination",ride.destination.id());
+            observation.put("position",point(auto.position()));observation.put("passenger_position",point(p.position()));
+            observation.put("projected_progress",ride.progress);observation.put("observed_distance",ride.travelled);observation.put("road_distance",ride.path.distance());
+            observation.put("fare",ride.paid);observation.put("gold_after_purchase",ride.goldAfter);observation.put("current_gold",PlayerGuildFunds.balance(p));
+            observation.put("diagnostics",diagnostics);h.nativeJourneyEvidence(ride.name+"_road",Map.copyOf(observation));
         }
         ride.countries.add(CountryServer.data(p.server).state().countryAt(auto.getX(),auto.getZ()));
         if(ride.samples.isEmpty()||ride.samples.size()<256&&(now-((Number)ride.samples.getLast().get("tick")).longValue()>=100))sample(p,ride);

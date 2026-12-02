@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "status": "partial_acceptance_checkpoint",
+  "source_commit": "1f9b9114d3ffc38682be0a6b2aadcd5064e204d3",
+  "source_tree": "ffd5e4742fa1e42e40e696a42cfc5b91045186ee",
+  "pr_checkout": "8a3179da4dc5c51a333881abea503f87f615e079",
+  "pr_tree": "ffd5e4742fa1e42e40e696a42cfc5b91045186ee",
+  "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46905261225",
+  "scope": "Independent verification of original ordinary/city/order artifacts; full modern journeys and source/release acceptance remain blocked. All required original PNG bytes were decoded by their strict validators during verification. Only four representative city PNGs are retained here; the complete original rendered collections are in the identified expiring GitHub archives. Both modern-order archives and disabled-control archive are retained in full.",
+  "archives": [
+    {
+      "id": 15618212734,
+      "name": "huntersgates-rendered-client-1f9b9114d3ffc38682be0a6b2aadcd5064e204d3",
+      "digest": "sha256:708df87e8f4063cf2b24bbdb8b6f4fe4dc3cea252c41650c9df071bc19c5d279",
+      "size": 56159952,
+      "expires_at": "2026-12-09T14:46:53Z",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46905261225/artifacts/15618212734"
+    },
+    {
+      "id": 15617183493,
+      "name": "huntersgates-rendered-cities-1f9b9114d3ffc38682be0a6b2aadcd5064e204d3",
+      "digest": "sha256:e49afb20311add0bebb43291c1497ad4559a541146652724ba509fe9e1a0435e",
+      "size": 2356483,
+      "expires_at": "2026-12-09T14:52:07Z",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46905261225/artifacts/15617183493"
+    },
+    {
+      "id": 15618837754,
+      "name": "huntersgates-city-order-3-1f9b9114d3ffc38682be0a6b2aadcd5064e204d3",
+      "digest": "sha256:5b6251b4c830302d9cb04db41b750f0bb5e5c30f86a38126cb61b684116ecc88",
+      "size": 2530874,
+      "expires_at": "2026-12-09T14:48:57Z",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46905261225/artifacts/15618837754"
+    },
+    {
+      "id": 15618188414,
+      "name": "huntersgates-city-order-23-1f9b9114d3ffc38682be0a6b2aadcd5064e204d3",
+      "digest": "sha256:a0399849042bf6908355d4cd2d7178939fe64c032075986c89bd7e974ad78afe",
+      "size": 2543654,
+      "expires_at": "2026-12-09T14:51:15Z",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46905261225/artifacts/15618188414"
+    },
+    {
+      "id": 15617602205,
+      "name": "huntersgates-city-disabled-order-control-1f9b9114d3ffc38682be0a6b2aadcd5064e204d3",
+      "digest": "sha256:91e22189c7a70047f1741a653cf45077250b396998125d2213093165745aafd5",
+      "size": 59582,
+      "expires_at": "2026-12-09T14:44:25Z",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46905261225/artifacts/15617602205"
+    },
+    {
+      "id": 15619223134,
+      "name": "huntersgates-modern-order-24-1f9b9114d3ffc38682be0a6b2aadcd5064e204d3",
+      "digest": "sha256:13198b231c35b309d0351e81ddaa668a2982d85f8aa6bc96e9af5a4e21c39399",
+      "size": 181800,
+      "expires_at": "2026-12-16T14:57:53Z",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46905261225/artifacts/15619223134"
+    },
+    {
+      "id": 15619607711,
+      "name": "huntersgates-modern-order-29-1f9b9114d3ffc38682be0a6b2aadcd5064e204d3",
+      "digest": "sha256:cf2bdeb4700ce4409ba600dc6097e49968e17125bc3c62bbf596eab8f610e4eb",
+      "size": 192483,
+      "expires_at": "2026-12-16T15:06:32Z",
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46905261225/artifacts/15619607711"
+    }
+  ],
+  "validation": {
+    "ordinary-rendered": {
+      "status": "passed",
+      "checks": 2462,
+      "original_pngs": 309,
+      "strict_validator_rechecked": true,
+      "human_playtest": false
+    },
+    "city-rendered": {
+      "status": "passed",
+      "checks": 58,
+      "original_pngs": 5,
+      "strict_validator_rechecked": true,
+      "human_playtest": false
+    },
+    "native-city": {
+      "tests": 527,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "9fc8b1cd7f541fe220d0c5fc652f23050901f987ee2cfd14583b939ac145f225"
+    },
+    "city-order-3": {
+      "status": "passed",
+      "checks": 467,
+      "original_pngs": 6,
+      "strict_validator_rechecked": true,
+      "human_playtest": false,
+      "comparison": {
+        "manifest_equal": true,
+        "all_native_metadata_equal": true,
+        "native_event_sets_complete": true,
+        "feature_pipeline_equal": true,
+        "explicit_full_requests": 196,
+        "native_site_order_reversed": true,
+        "worlds_distinct": true,
+        "scope": "two fresh normal worlds with opposite regional discovery and FULL request orders; not every internal scheduler order",
+        "request_order_reversed": true,
+        "all_block_counts_equal": true,
+        "profile_equal": true,
+        "survey_equal": true,
+        "representatives_equal": true,
+        "matched_chunks": 98,
+        "generation_policy_equal": true,
+        "all_block_hashes_equal": true,
+        "geometry_equal": true
+      }
+    },
+    "city-order-23": {
+      "status": "passed",
+      "checks": 467,
+      "original_pngs": 6,
+      "strict_validator_rechecked": true,
+      "human_playtest": false,
+      "comparison": {
+        "all_block_counts_equal": true,
+        "profile_equal": true,
+        "survey_equal": true,
+        "representatives_equal": true,
+        "matched_chunks": 98,
+        "generation_policy_equal": true,
+        "all_block_hashes_equal": true,
+        "geometry_equal": true,
+        "manifest_equal": true,
+        "all_native_metadata_equal": true,
+        "native_event_sets_complete": true,
+        "feature_pipeline_equal": true,
+        "explicit_full_requests": 196,
+        "native_site_order_reversed": true,
+        "worlds_distinct": true,
+        "scope": "two fresh normal worlds with opposite regional discovery and FULL request orders; not every internal scheduler order",
+        "request_order_reversed": true
+      }
+    },
+    "city-disabled-control": {
+      "status": "diagnostic_completed",
+      "scope": "City-disabled normal-world control only; does not pass or replace the strict city-world audit.",
+      "city_audit_acceptance": false,
+      "captures_validated": true,
+      "matched_manifest_chunks": 98,
+      "base_height_samples_equal": true,
+      "feature_pipeline_equal": true,
+      "all_block_hashes_equal": false
+    },
+    "modern-order-24": {
+      "status": "passed",
+      "seed": 24,
+      "compared_chunks": 225,
+      "full_height_blocks_per_world": 22118400,
+      "differences": [],
+      "slowest_full_request_millis": {
+        "forward": 74287.536823,
+        "reverse": 56945.697864
+      },
+      "strict_validator_rechecked": true
+    },
+    "modern-order-29": {
+      "status": "passed",
+      "seed": 29,
+      "compared_chunks": 238,
+      "full_height_blocks_per_world": 23396352,
+      "differences": [],
+      "slowest_full_request_millis": {
+        "forward": 81886.354958,
+        "reverse": 68213.135965
+      },
+      "strict_validator_rechecked": true
+    }
+  },
+  "retained": {
+    "city-disabled-control-original.zip": {
+      "bytes": 59582,
+      "sha256": "91e22189c7a70047f1741a653cf45077250b396998125d2213093165745aafd5"
+    },
+    "city-order-23-forward_regional_1.png": {
+      "bytes": 576022,
+      "sha256": "80d6d75da496f25147b5ebce57d402240114a4cbfda89eda0dc6f7731be4d283"
+    },
+    "city-order-23-result.json.gz": {
+      "bytes": 205940,
+      "sha256": "9a244e4900851b48dbd69d427e109b5d547f0ac503895d22464df54b09e82f17"
+    },
+    "city-order-3-forward_regional_1.png": {
+      "bytes": 565414,
+      "sha256": "6d3a046d02db3d60ec2013d38e30178bd84c1fbc7642255efd70b05258181ea2"
+    },
+    "city-order-3-result.json.gz": {
+      "bytes": 204565,
+      "sha256": "faa824a463030d0f57d211a93d3fea22cfb30f0385cee7e04e9aef2125ec0d78"
+    },
+    "city-rendered-capital_skyline.png": {
+      "bytes": 564874,
+      "sha256": "4168073b4e60baf6e4d983d0f8a2a1edd919dc7c8771701b9d7e205485fb7b87"
+    },
+    "city-rendered-city_rejoined.png": {
+      "bytes": 567398,
+      "sha256": "c5093e9400a7b6e6723cb5f7d4ed47639570455d1dfd03e4404a38c66908dc0b"
+    },
+    "city-rendered-result.json.gz": {
+      "bytes": 85043,
+      "sha256": "ae3cbb82d3c2169e7c8c8d2687f5f9ed2f882153fd09e820323da4b2af35bc45"
+    },
+    "modern-order-24-comparison.json": {
+      "bytes": 4516,
+      "sha256": "08145a81bf14637198a0055b683c1ecebac82fded4983b0c147a84b111d97ce6"
+    },
+    "modern-order-24-original.zip": {
+      "bytes": 181800,
+      "sha256": "13198b231c35b309d0351e81ddaa668a2982d85f8aa6bc96e9af5a4e21c39399"
+    },
+    "modern-order-29-comparison.json": {
+      "bytes": 4517,
+      "sha256": "e588419e9e82fe4c6a5d2ea84740202629252482f0f01497b203087ca6f0016b"
+    },
+    "modern-order-29-original.zip": {
+      "bytes": 192483,
+      "sha256": "cf2bdeb4700ce4409ba600dc6097e49968e17125bc3c62bbf596eab8f610e4eb"
+    },
+    "native-city-tests.xml.gz": {
+      "bytes": 11993,
+      "sha256": "bcedaaadeb332ae64264c39c5860d8a394f63fbfde0179e34a40afad3d9d47a8"
+    },
+    "ordinary-rendered-result.json.gz": {
+      "bytes": 52759,
+      "sha256": "f2cf81e6c8497c6a0333a35fa69a3743fbd732bff60f4446e076bb78ee63c75b"
+    },
+    "original-file-inventory.json": {
+      "bytes": 57801,
+      "sha256": "f3879f2015b8b3db91773ab1cafbcc87fb5a9887c6949b9505fe2677607e6323"
+    }
+  },
+  "validators": {
+    "verify_client_smoke.py": "2e98f64fb239d20e6f49bf51729983d971307e59cf21233f9e52b504bdc8fc22",
+    "verify_city_smoke.py": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f",
+    "verify_city_terrain_audit.py": "30ea3083da610fc43daec2a3b198d0d3c22144932f2df3fb13a6da0382b617b2",
+    "compare_modern_generation_order.py": "ab57908f3e91be01eda95d94708ba3adddd2677a8a5c9dad5a65c9bbdfa72080",
+    "compare_city_order_control.py": "33ed65c506b9a7d2aeb6d238a89b79a4c39612f9c08ad538364c2d49c966ac40"
+  },
+  "remaining_failures": [
+    "Push and PR normal journeys failed the border-taxi256m checkpoint, with vehicle and signal stop branches respectively.",
+    "Push coastal return leg timed out after its successful pause proof; equal-tree PR coastal fully passed."
+  ]
+}

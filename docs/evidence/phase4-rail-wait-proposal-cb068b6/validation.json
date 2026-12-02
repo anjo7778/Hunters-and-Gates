@@ -1,0 +1,119 @@
+{
+  "acceptance": {
+    "release_granted": false,
+    "rendered_rail_gate_passed": false,
+    "requires_policy_exception_decision": true,
+    "test_studio_activated": false
+  },
+  "base_commit": "77a48087d77b7fca2b4acbb3b1cf0e102160f371",
+  "branch": "proposal/phase4-native-rail-wait",
+  "changed_files": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/NativeTimetableObservation.java": "e2d4c0375232ff9b8c1735153aa91284e13380c926778c594ea26a7e15622b5b",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "b6192fb069bff404cd88f3bd56ebe5e19944c70151bc39141ae086a8e350b926",
+    "addon/src/testSupport/java/com/huntersandgates/test/NativeTimetableBound.java": "20944273bd38c707dc659e8dd1abd288b5ab0f6ec61817087224b850bee9de73",
+    "tests/test_modern_journeys.py": "32931820113ce736da9717e46d83228462f3e5cb890d3b9607f58e5e484d7cef",
+    "tools/verify_modern_journeys.py": "2cf48dda59951ddda5da550fdf17dad210dee48e922752763c95e52f222cdd41",
+    "tools/verify_native_timetable.py": "816ad8394e122af6907c46c157b996975213e4ed3d6314a2f0ddc27391eec886"
+  },
+  "changed_semantics": "RAIL/METRO scheduled boarding can exceed the original 240000ms wall step while actual native clock advances. The existing 240000ms guard now means no native-clock advance, not no vehicle movement. Frozen native deadline and 2700000ms whole-client guard remain authoritative.",
+  "files": {
+    "gradle.log.gz": {
+      "bytes": 1755,
+      "sha256": "804146f181039cd183be984569ed42dcd5eb780eaf37653bd89b8c22f653b91b"
+    },
+    "initial-ferry-label-assertion-failure.log.gz": {
+      "bytes": 9375,
+      "sha256": "d44fc2a4ed2371d87ccd795747a5588d6aab004791006410dd999836fcc414dd"
+    },
+    "initial-launcher-path-failure.log.gz": {
+      "bytes": 594,
+      "sha256": "31cdb9886af7937cb9683ba9b1f72c0e37c490e5a123db8313d8cb4b6ada6d73"
+    },
+    "junit-originals.zip": {
+      "bytes": 42066,
+      "sha256": "44b753c7f790d6cdedd53c6de78a2068adb876569f86f63863394424504316ad"
+    },
+    "original-ferry-compatibility.json": {
+      "bytes": 88,
+      "sha256": "5f638ded2d35e52a58c782f3abf193276f89e01805c269cdf13478d327daf3ad"
+    },
+    "python.log.gz": {
+      "bytes": 9074,
+      "sha256": "2e5875c9de267813826a76534f23bebb78cc519a6b1bd3cf879baf7bdef162e3"
+    },
+    "watchdog-originals.zip": {
+      "bytes": 4181,
+      "sha256": "ef45c745165ff50b1887344267de6aa1099dcee7cb47d7a85cdb61f1c94bd83d"
+    }
+  },
+  "native_rotation_proof": {
+    "elapsed_native_ms": 418800,
+    "evidence_commit": "e258a3d",
+    "original_long_siding_return_ms": 356050,
+    "scope": "Separate real native TRAIN fixture with synthetic line geometry, not the exact generated graph and not rendered acceptance.",
+    "source_commit": "1ea336e"
+  },
+  "policy": "finite_native_train_rotation_v1",
+  "prior_validation_attempts": [
+    {
+      "original": "initial-ferry-label-assertion-failure.log.gz",
+      "outcome": "319 of320 tests passed; old ferry missing-receipt error label was changed to surface. Restored exact ferry error label; semantics unchanged; all320 now pass."
+    },
+    {
+      "original": "initial-launcher-path-failure.log.gz",
+      "outcome": "Launcher resolves relative project path from original addon directory; addon/addon did not exist. No source compiled. Retried with exact absolute proposal project directory."
+    }
+  ],
+  "review": {
+    "agent": "release_readiness",
+    "scope": "Read-only Java watchdog/observer and Python policy/mode/frozen schedule/identity review; no blockers. Independently checked self-consistent per-leg but mismatched transfer/return receipts are rejected by full gate."
+  },
+  "schema": 1,
+  "scope": "Test-only RAIL/METRO boarding observers plus independently validated TRAIN wait receipts. No production, workflow, admission, fleet, native clock, native timetable or runtime watchdog algorithm change.",
+  "source_commit": "cb068b6e6beec7178f125643fe75ea2dfc86d3fd",
+  "source_tree": "461cfbbddae4fdd6a5a35364d8a7e9ea99014ffc",
+  "status": "isolated_reviewable_proposal_not_accepted_or_published",
+  "unchanged_guard_and_workflow_files": {
+    ".github/workflows/modern-world.yml": "d1bb28f356e3301fbf7befc9b7a51fec4838eb99bfe4fd729a762479d2503a51",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdogChecks.java": "64c73f1caba9dbb6bb4ad6e87058ab6baa8a4a69d30f5b3bdb20c7313374b3af",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": "42b3cc514ec301b29bc715f2cae507ba507ba7fd284c1bf6fc1c0b94a58720c8"
+  },
+  "unchanged_limits": {
+    "java_whole_client_ms": 2700000,
+    "native_clock_stall_wall_ms": 240000,
+    "normal_job_minutes": 60,
+    "normal_process_minutes": 48
+  },
+  "validation": {
+    "java": {
+      "command": "python /workspace/scratch/c8e16ef8422a/phase4-gradle.py --project-dir /workspace/scratch/b55fd5baefc3/phase4-rail-wait-proposal/addon --offline --console plain test compileClientTestJava verifyCityFixtureWatchdog",
+      "errors": 0,
+      "failures": 0,
+      "fresh_client_compile": true,
+      "gradle_elapsed_seconds": 42,
+      "gradle_original": "gradle.log.gz",
+      "junit_originals": "junit-originals.zip",
+      "skipped": 0,
+      "suites": 59,
+      "tests": 385,
+      "watchdog_child_jvms": 5,
+      "watchdog_originals": "watchdog-originals.zip"
+    },
+    "original_ferry_compatibility": {
+      "command": "python tools/verify_modern_ferry.py --evidence /workspace/scratch/b55fd5baefc3/ferry-original-526235f/extracted --expected-source 526235f76c6156cf0803050df36533cb706222e6 --expected-seed 70 --countries 8 --country-size 4096 --regionals 3",
+      "original_result": "original-ferry-compatibility.json",
+      "run_id": 46917851087,
+      "scope": "Two original paid ferry journeys, nine original PNG captures and saved reopen; original v1 wait compatibility.",
+      "source_commit": "526235f76c6156cf0803050df36533cb706222e6",
+      "status": "passed"
+    },
+    "python": {
+      "command": "python -m unittest discover -s tests -v",
+      "elapsed_seconds": 56.377,
+      "failures": 0,
+      "original": "python.log.gz",
+      "tests": 320
+    }
+  }
+}

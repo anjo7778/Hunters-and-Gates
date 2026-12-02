@@ -68,3 +68,34 @@ For a deterministic rendered reproduction, add `-PnativeClockPauseProbe=true` to
 The coastal CI lane enables this property on its existing 35-minute invocation and passes `--require-clock-pause` to `tools/verify_modern_ferry.py`. An absent pause receipt now fails that lane even when the ordinary ferry metadata passes. A subprocess regression exercises this exact CLI path. Local historical evidence can still be inspected without requesting the new required probe; the mandatory release lane always requests it.
 
 The [CI gate receipt](evidence/phase4-native-client-clock-ci-gate.json) records the exact workflow/validator hashes, 21 passing ferry/timetable/pause contract tests, and successful revalidation of the unchanged original `ca196f1` artifacts with `--require-clock-pause`.
+
+## Combined-source CI: one pass and one unresolved return trip
+
+The later published source `1f9b9114d3ffc38682be0a6b2aadcd5064e204d3` and PR merge source `8a3179da4dc5c51a333881abea503f87f615e079` were authenticated through GitHub's Git API to the same tree, `ffd5e4742fa1e42e40e696a42cfc5b91045186ee`. Both used the required clock-pause property and the original seed 70 / eight-country coastal configuration. Their different outcomes remain visible in the [combined-source receipt](evidence/phase4-coastal-ci-1f9b911.json).
+
+| Actual observation | PR run `46905279725` | Push run `46905261225` |
+|---|---:|---:|
+| Coastal job | `143545649441` | `143545590810` |
+| Completed checks / original PNGs | 176 / 9 | 125 / 8 |
+| Measured controlled server pause | 24,000 ms | 24,002 ms |
+| Rendered frames during pause | 570 | 558 |
+| Maximum native head separation | 1.1248970060195909 m | 0.41666143390701904 m |
+| Maximum client passenger separation | 3.671886640017201 m | 6.397179613145621 m |
+| Original position allowance | 48 m | 48 m |
+| Independent strict verifier with required pause | Passed | Rejected the failed run |
+| Both arrivals and actual same-world reopen | Passed | Not reached |
+
+The PR's original native boats carried the passenger 128.03362086583087 m outbound and 128.60481527602565 m back. Each distinct ticket cost two gold. Both alighting records show the exact generated dry platform with distance squared zero. Reopen retained all eight original native fleet IDs, both original arrived tickets with no duplicates, the frozen plan identities, and 999,996 gold. Its 62 active ticks corresponded to exactly 3,100 native milliseconds. The four unmodified moving and arrival PNGs were also inspected directly; every required PNG passed the independent hash, pixel and dimension checks.
+
+The push run completed the outbound trip, bought a distinct return ticket, boarded and rendered the actual return boat, then completed its controlled pause. It subsequently timed out at `return_ferry leg 1 native movement checkpoint 256m` after 240,078 ms under the unchanged 240,000 ms step bound. The watchdog captured a live server in `MinecraftServer.waitUntilNextTick`; the last recorded runtime window reached tick 12,164, following pause tick 7,600. No observer death, lost-native-identity assertion, separation exception or failed-ticket outcome was reported. The unfinished leg's actual platform, door and exit-readiness state was not retained, so these originals cannot establish why the return stopped progressing. The successful PR does not erase this failed acceptance run.
+
+Both original ZIP archives are preserved byte for byte, including their original reports, captures and scrubbed diagnostic files:
+
+| Artifact | Bytes | SHA-256 |
+|---|---:|---|
+| [PR original ZIP](evidence/phase4-coastal-ci-1f9b911-pr.zip), artifact `15621575375` | 3,314,642 | `4f1599034f2a9e394d64535f2962e2fc2dc0d5a7a81808d97551c019b923065c` |
+| [Push original ZIP](evidence/phase4-coastal-ci-1f9b911-push.zip), artifact `15620690467` | 2,549,472 | `816e92a7027ddb515ba6b84822e6d3e2702889983707b3d84b487fa2ae0ddd69` |
+
+The receipt also contains authenticated job metadata, decoded-log hashes, each original archive member's hash and CRC, exact verifier inputs/output, the complete observed pause samples, and the distinct success/failure boundaries. ZIP CRC and extracted byte identity checks passed for both archives.
+
+The follow-up fixture adds bounded, read-only server observations while an actual ferry leg is in progress: original ticket and native fleet identity, native serialized speed/progress, passenger position, current/next native platform and door state, and the already-loaded destination's exit conditions. It retains at most 32 observations, sampled at ten-second intervals plus arrival/assertion boundaries, separately from the strict successful journey receipts. The original passenger observation method and all arrival, identity, position and fare assertions are unchanged. The watchdog still uses its last completed report and never queries the world after timeout. Invalid numeric diagnostic values become a finite identity/tick error record before publication. This adds evidence for the next replay; it does not claim to fix an unproven production cause or complete the failed return trip.

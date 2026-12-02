@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "scope": "Read-only verification of declared fields in the exact pinned binary. No Minecraft, Gradle, JVM launch or native state mutation was used for this check.",
+  "source_commit": "49455e28225b0a67b38c60e24f89477fa5ca4d16",
+  "pinned_archive": {
+    "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+    "bytes": 110673298,
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+  },
+  "class": {
+    "name": "org/mtr/core/data/Client",
+    "super": "org/mtr/core/generated/data/ClientSchema",
+    "interfaces": [],
+    "major_version": 65,
+    "sha256": "0c029239bf4952d54886c8d118dcba187acc2422cbf569e7293520748a582c04"
+  },
+  "declared_fields": [
+    {
+      "name": "existingVehicleIds",
+      "descriptor": "Lorg/mtr/libraries/it/unimi/dsi/fastutil/longs/LongAVLTreeSet;",
+      "access_flags": "0x12"
+    },
+    {
+      "name": "keepVehicleIds",
+      "descriptor": "Lorg/mtr/libraries/it/unimi/dsi/fastutil/longs/LongAVLTreeSet;",
+      "access_flags": "0x12"
+    },
+    {
+      "name": "vehicleUpdates",
+      "descriptor": "Lorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectAVLTreeMap;",
+      "access_flags": "0x12",
+      "generic_signature": "Lorg/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectAVLTreeMap<Lorg/mtr/core/operation/VehicleUpdate;>;"
+    }
+  ],
+  "reader_cast_compatibility": {
+    "existingVehicleIds": {
+      "reader_cast": "org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongSet",
+      "verified_inheritance_path": [
+        "org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongAVLTreeSet",
+        "org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongSortedSet",
+        "org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongSet"
+      ]
+    },
+    "keepVehicleIds": {
+      "reader_cast": "org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongSet",
+      "verified_inheritance_path": [
+        "org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongAVLTreeSet",
+        "org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongSortedSet",
+        "org/mtr/libraries/it/unimi/dsi/fastutil/longs/LongSet"
+      ]
+    },
+    "vehicleUpdates": {
+      "reader_cast": "org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectMap",
+      "verified_inheritance_path": [
+        "org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectAVLTreeMap",
+        "org/mtr/libraries/it/unimi/dsi/fastutil/longs/AbstractLong2ObjectSortedMap",
+        "org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectSortedMap",
+        "org/mtr/libraries/it/unimi/dsi/fastutil/longs/Long2ObjectMap"
+      ]
+    }
+  },
+  "shared_boat_initialization": "All three names are declared private final fields on Client itself, so getDeclaredField resolves them. They are in the same pinned org.mtr.core.data package/module as the already exercised Siding reflective accesses. Casts are used only in TRAIN diagnostic reads.",
+  "retained_javap_sha256": "dbccc740c331f7ba2a037a434a0ab9cde996b5a1c81d436514726a8dee6fb9a4"
+}

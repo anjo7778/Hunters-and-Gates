@@ -1,8 +1,8 @@
-"""Independently verify a frozen, finite native ferry boarding wait.
+"""Independently verify a frozen, finite native surface boarding wait.
 
 This validates recorded native inputs and observations. Synthetic test inputs
 exercise this contract; they are never accepted as a substitute for the rendered
-ferry gate, its paid tickets, original PNGs, movement, and native world reopen.
+journey gates, their paid tickets, original PNGs, movement, and native world reopen.
 """
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import re
 from verify_city_smoke import finite_vector, integer, mapping, require
 
 POLICY = "finite_native_ferry_rotation_v1"
+TRAIN_POLICY = "finite_native_train_rotation_v1"
 LONG_MAX = 2**63 - 1
 QUANTUM = 50
 STOP_GRACE = 10_000
@@ -140,14 +141,28 @@ def _entry_fleet(value, schedules):
                 "Native door state is invalid.")
 
 
-def validate(value, leg, ticket_start, fleet):
-    wait = mapping(value, "Frozen native ferry wait")
+def validate(value, leg, ticket_start, fleet, *, expected_mode="BOAT"):
+    wait = mapping(value, "Frozen native train wait" if expected_mode == "TRAIN" else "Frozen native ferry wait")
     for key, expected in {
         "schema": 1, "quantum_millis": QUANTUM, "stop_grace_millis": STOP_GRACE,
         "stall_wall_limit_millis": STALL_LIMIT, "fixture_total_limit_millis": TOTAL_LIMIT,
     }.items():
         require(type(wait.get(key)) is int and wait[key] == expected, "Native wait changed its " + key + " contract.")
-    require(wait.get("policy") == POLICY, "Missing or unknown finite native timetable policy.")
+    require(expected_mode in ("BOAT", "TRAIN"), "Unsupported native surface wait mode.")
+    require(wait.get("policy") == (TRAIN_POLICY if expected_mode == "TRAIN" else POLICY),
+            "Missing or mismatched finite native timetable policy.")
+    if expected_mode == "TRAIN":
+        require(wait.get("native_transport_mode") == "TRAIN"
+                and leg.get("mode") in ("INTERNATIONAL_RAIL", "INTERCITY_RAIL", "REGIONAL_RAIL", "METRO"),
+                "The paid rail leg requires an explicitly bound native TRAIN wait.")
+        require(all(wait.get(key) == identity(leg.get(key), "Paid rail " + key)
+                    for key in ("origin_platform", "destination_platform", "native_route")),
+                "The native TRAIN wait differs from the paid leg's platform or route identity.")
+    else:
+        # Preserve original v1 ferry receipts, which predate the explicit mode
+        # field. A supplied mode can never substitute a TRAIN receipt for BOAT.
+        require(wait.get("native_transport_mode", "BOAT") == "BOAT"
+                and leg.get("mode", "FERRY") == "FERRY", "The paid ferry leg requires a native BOAT wait.")
     origin = identity(wait.get("origin_platform"), "Native wait origin")
     destination = identity(wait.get("destination_platform"), "Native wait destination")
     route = identity(wait.get("native_route"), "Native wait route")
@@ -155,7 +170,7 @@ def validate(value, leg, ticket_start, fleet):
     vehicle = identity(leg.get("native_vehicle"), "Boarded original native vehicle")
     alighting = mapping(leg.get("alighting"), "Actual native destination alighting")
     require(alighting.get("destination_platform") == destination and alighting.get("native_vehicle") == vehicle,
-            "The frozen wait itinerary differs from the actual native destination or vessel.")
+            "The frozen wait itinerary differs from the actual native destination or vehicle.")
     leg_start = integer(leg.get("start_tick"), ticket_start, LONG_MAX, "Authenticated native boarding tick")
     entry_tick = integer(wait.get("entry_server_tick"), ticket_start, leg_start, "Native wait entry server tick")
     entry = integer(wait.get("entry_native_millis"), 0, LONG_MAX, "Native wait entry clock")
@@ -167,7 +182,7 @@ def validate(value, leg, ticket_start, fleet):
     require(final == frozen, "Native schedules, routes, vehicles or component membership changed during the wait.")
     require(len(final_active) == 1 and final_active[0][0] == vehicle
             and any(row["vehicle"] == vehicle and row["serves_itinerary"] for row in frozen),
-            "The boarded vessel is not the actual active vehicle serving this itinerary.")
+            "The boarded vehicle is not the actual active vehicle serving this itinerary.")
     _entry_fleet(wait.get("entry_fleet"), wait["schedules"])
     residual = active[0][1] if active else 0
     total = _long_sum(rotation, residual, context="Native wait allowance")
@@ -204,7 +219,7 @@ def validate(value, leg, ticket_start, fleet):
             last_advance_wall = wall
         riding = sample.get("riding_native_vehicle")
         require(riding == (vehicle if index == len(progress) - 1 else ""),
-                "Final boarding lacks the actual server-confirmed vessel, or an earlier observation was already boarded.")
+                "Final boarding lacks the actual server-confirmed vehicle, or an earlier observation was already boarded.")
         previous_tick, previous_native, previous_wall = tick, native, wall
     require(wait.get("boarded_native_vehicle") == vehicle
             and type(wait.get("boarded_server_tick")) is int and wait["boarded_server_tick"] == previous_tick

@@ -17,6 +17,7 @@ import re
 from uuid import UUID
 
 import verify_modern_smoke as foundation
+import verify_native_timetable
 from verify_city_smoke import _capture, _invalid_constant, _read_file, _unique_object, digest, finite_vector, integer, mapping, require
 
 MODELS = {
@@ -342,6 +343,11 @@ def validate_journeys(result):
             native = leg.get("native_vehicle")
             require(native in saved_fleet, "The passenger native vehicle is absent from the original saved fleet.")
             begin = integer(leg.get("start_tick"), start, end, "Native boarding tick")
+            if mode in ("INTERNATIONAL_RAIL", "METRO"):
+                verify_native_timetable.validate(leg.get("native_wait"), leg, start, saved_fleet, expected_mode="TRAIN")
+                if index:
+                    require(legs[index - 1]["destination_platform"] == leg["origin_platform"],
+                            "The paid native rail transfer changes its actual connecting platform.")
             integer(leg.get("arrival_tick"), begin + 1, end, "Native alighting tick")
             distance = number(leg.get("travelled_metres"), 8, 32768, "Actual native travel distance")
             number(leg.get("maximum_observed_step"), 0, distance, "Native maximum step")
@@ -366,6 +372,11 @@ def validate_journeys(result):
     for forward, reverse in (("international_train", "return_train"), ("passenger_flight", "private_charter")):
         a, b = native_receipts[forward], native_receipts[reverse]
         require(a["origin"] == b["destination"] and a["destination"] == b["origin"], "The required return journey was replaced by another route.")
+        if forward == "international_train":
+            outbound, returning = a["legs"][0], b["legs"][0]
+            require(outbound["origin_platform"] == returning["destination_platform"]
+                    and outbound["destination_platform"] == returning["origin_platform"],
+                    "The paid return train does not reverse the original actual native platforms.")
     reload = mapping(journeys.get("native_passenger_reload"), "Native passenger reload")
     require(reload.get("arrived_count") == 5 and reload.get("duplicate_ticket_count") == 0 and reload.get("route_preload_requests") == 0
             and type(reload.get("tickets")) is list and len(reload["tickets"]) == 5 and set(reload["tickets"]) == set(native_tickets), "Native arrived tickets changed at reopen.")

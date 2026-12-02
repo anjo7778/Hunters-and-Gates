@@ -23,6 +23,64 @@ public final class NativeTransportTrafficSpacingGameTests {
     @GameTest(template="empty", timeoutTicks=4600, batch="huntersgates_native_transport_spacing")
     public static void nativeDriverStillStopsBehindAnOccupiedLane(GameTestHelper helper) { trial(helper, true); }
 
+    @GameTest(template="empty", timeoutTicks=4600, batch="huntersgates_native_transport_spacing")
+    public static void diagonalNativeBodiesPassOutsideTheActualForwardSweep(GameTestHelper helper) { diagonalTrial(helper); }
+
+    private static void diagonalTrial(GameTestHelper helper) {
+        var level=helper.getLevel();int x=803072,z=800000,y=161;
+        int minX=(x-16)>>4,maxX=(x+80)>>4,minZ=(z-16)>>4,maxZ=(z+80)>>4;
+        for(int cx=minX;cx<=maxX;cx++)for(int cz=minZ;cz<=maxZ;cz++)level.setChunkForced(cx,cz,true);
+        for(int xx=x-8;xx<=x+72;xx++)for(int zz=z-8;zz<=z+72;zz++){
+            level.setBlock(new BlockPos(xx,y-1,zz),Blocks.GRAY_CONCRETE.defaultBlockState(),2);
+            for(int up=0;up<5;up++)level.setBlock(new BlockPos(xx,y+up,zz),Blocks.AIR.defaultBlockState(),2);
+        }
+        Vec3 direction=new Vec3(1,0,1).normalize(),across=new Vec3(-direction.z,0,direction.x),origin=new Vec3(x+.5,y,z+.5);
+        AutomobileEntity[] cars=new AutomobileEntity[2];int[] setupTicks={0},ticks={0};boolean[] done={false},broadOverlap={false};
+        var trace=new java.util.ArrayList<String>();long started=System.nanoTime();
+        Runnable cleanup=()->{
+            for(var car:cars)if(car!=null){car.hitboxes.forEach(Entity::discard);car.discard();}
+            for(int cx=minX;cx<=maxX;cx++)for(int cz=minZ;cz<=maxZ;cz++)level.setChunkForced(cx,cz,false);
+        };
+        helper.onEachTick(()->{
+            if(done[0])return;
+            try{
+                if(cars[0]==null){
+                    boolean ready=true;
+                    for(int cx=minX;cx<=maxX;cx++)for(int cz=minZ;cz<=maxZ;cz++)
+                        ready&=level.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(cx,cz))
+                                &&level.isPositionEntityTicking(new BlockPos(cx*16+8,y,cz*16+8));
+                    if(!ready){
+                        if(++setupTicks[0]>=4000||System.nanoTime()-started>=java.util.concurrent.TimeUnit.SECONDS.toNanos(30))helper.fail("Diagonal native traffic entity IO did not become ready");
+                        return;
+                    }
+                    cars[0]=AutomobilityAdapter.create(level,UUID.randomUUID(),"huntersgates:city_taxi",origin.add(direction.scale(4)).add(across.scale(-2)),-45,true);
+                    cars[1]=AutomobilityAdapter.create(level,UUID.randomUUID(),"huntersgates:city_taxi",origin.add(direction.scale(76)).add(across.scale(2)),135,true);
+                    level.addFreshEntity(cars[0]);level.addFreshEntity(cars[1]);
+                }
+                AutomobileEntity a=cars[0],b=cars[1];ticks[0]++;
+                AutomobilityAdapter.steer(a,origin.add(direction.scale(80)).add(across.scale(-2)),false);
+                AutomobilityAdapter.steer(b,origin.add(across.scale(2)),false);
+                for(var own:a.hitboxes)for(var other:b.hitboxes){
+                    var sweep=own.getBoundingBox().inflate(.12,.1,.12).expandTowards(a.getLookAngle().multiply(1,0,1).normalize().scale(3+Math.max(0,a.getHSpeed())*9));
+                    if(sweep.intersects(other.getBoundingBox()))broadOverlap[0]=true;
+                    helper.assertTrue(!own.getBoundingBox().intersects(other.getBoundingBox()),"The real native traffic bodies never overlap while passing");
+                }
+                helper.assertTrue(!a.isRemoved()&&!b.isRemoved(),"Both original diagonal native vehicles remain present");
+                helper.assertTrue(collision(a)==0&&collision(b)==0,"Neither original native vehicle reports a vehicle collision during the pass");
+                double alongA=a.position().subtract(origin).dot(direction),alongB=b.position().subtract(origin).dot(direction);
+                double laneA=a.position().subtract(origin).dot(across),laneB=b.position().subtract(origin).dot(across);
+                helper.assertTrue(Math.abs(laneA+2)<.25&&Math.abs(laneB-2)<.25,"Native passing stays in the original four-metre lanes");
+                if(ticks[0]==1||ticks[0]%20==0)trace.add("tick="+ticks[0]+" a="+state(a,a.getZ())+" b="+state(b,b.getZ())+" lanes="+laneA+","+laneB);
+                if(alongA>70&&alongB<10){
+                    helper.assertTrue(broadOverlap[0],"The actual native broad rectangles must overlap to exercise the diagonal false positive");
+                    com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_DIAGONAL_TAXI_PASSED ticks={} broad_overlap={} trace={}",ticks[0],broadOverlap[0],trace);
+                    done[0]=true;cleanup.run();helper.succeed();
+                }
+                if(ticks[0]>=580)helper.fail("Native diagonal traffic did not pass: broad_overlap="+broadOverlap[0]+" trace="+trace);
+            }catch(RuntimeException|Error failure){done[0]=true;cleanup.run();throw failure;}
+        });
+    }
+
     private static void trial(GameTestHelper helper, boolean blocked) {
         var level=helper.getLevel(); int x=blocked?802048:801536, z=800000, y=161;
         int minX=(x-16)>>4,maxX=(x+112)>>4,minZ=(z-16)>>4,maxZ=(z+16)>>4;
@@ -83,13 +141,14 @@ public final class NativeTransportTrafficSpacingGameTests {
             }catch(RuntimeException|Error failure){done[0]=true;cleanup.run();throw failure;}
         });
     }
-    private static String state(AutomobileEntity car,double lane){
-        int collision;
-        try{var field=AutomobileEntity.class.getDeclaredField("hadVehicleCollision");field.setAccessible(true);collision=field.getInt(car);}
+    private static int collision(AutomobileEntity car){
+        try{var field=AutomobileEntity.class.getDeclaredField("hadVehicleCollision");field.setAccessible(true);return field.getInt(car);}
         catch(ReflectiveOperationException failure){throw new AssertionError(failure);}
+    }
+    private static String state(AutomobileEntity car,double lane){
         var level=(net.minecraft.server.level.ServerLevel)car.level();
         return "{pos="+car.position()+",lane_error="+(car.getZ()-lane)+",yaw="+car.getYRot()+",speed="+car.getHSpeed()
-                +",motion="+car.getDeltaMovement()+",native_ticks="+car.tickCount+",collision="+collision
+                +",motion="+car.getDeltaMovement()+",native_ticks="+car.tickCount+",collision="+collision(car)
                 +",entity_loaded="+level.areEntitiesLoaded(car.chunkPosition().toLong())+",ticking="+level.isPositionEntityTicking(car.blockPosition())
                 +",driver="+((CityAutopilotAttachment)car.getFrontAttachment()).stopReason()+"}";
     }

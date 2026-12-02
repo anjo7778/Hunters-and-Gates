@@ -7,6 +7,7 @@ import java.util.List;
  * It does not advance a clock, reserve a turn, or predict an unadmitted departure. */
 public final class NativeTimetableBound {
     public static final String POLICY="finite_native_ferry_rotation_v1";
+    public static final String TRAIN_POLICY="finite_native_train_rotation_v1";
     public static final long QUANTUM_MILLIS=50,STOP_GRACE_MILLIS=10_000,MAX_BUDGET_MILLIS=2_700_000;
     public static final int MAX_SIDINGS=64,MAX_DEPARTURES=65_536;
     public record Schedule(long siding,long circuitMillis,long repeatMillis,List<Long> departures,

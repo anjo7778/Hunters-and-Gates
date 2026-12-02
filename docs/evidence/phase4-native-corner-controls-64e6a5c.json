@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "source_commit": "64e6a5cf7b5edec9540890644467a4791d893209",
+  "source_tree": "6d51c6eeb7a0d8833f8f1e27961b72b13d24a126",
+  "status": "all_pending_local_road_controls_passed_full_generated_journey_and_release_acceptance_pending",
+  "scope": "Focused pure/native road controls on the unchanged606122a production lane sampler. This is not a completed generated normal journey, final full-suite acceptance, release or activation.",
+  "source_sha256": {
+    "addon/src/main/java/com/huntersandgates/transport/service/RoadVehicleRoute.java": "1c60650812973963d82e968c6f75705a721a93bae84946cff5c9a08805c6e99f",
+    "addon/src/main/java/com/huntersandgates/transport/vehicle/CityAutopilotAttachment.java": "35894c532346b6e45c70f0362eb0043fae9950a0d91d555717b166225a60b458",
+    "addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java": "51d8c4dc40731ffe51cb68126f66555947a4928fb57b5516bc4abeabe6eae33a",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCornerTrafficGameTests.java": "2b224fe5150562105be17e07af80fbc462c2b9608e708c95dc790af390dddb18",
+    "addon/src/test/java/com/huntersandgates/transport/service/RoadVehicleRouteTest.java": "15930adb9dc6eb632db47123a9b9767d460637103c64d9b0416c8f3b42255ca3",
+    "addon/src/gameTest/resources/fixtures/phase4/bank-arena-original-neighborhood.json": "11633710430cbd70eb42431d9a0f73b4c177908937b86398665ac44d1f941438"
+  },
+  "java": {
+    "tests": 385,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "route_tests": 9,
+    "commands": [
+      "test",
+      "compileClientTestJava",
+      "compileGameTestJava"
+    ],
+    "client_compilation": "FROM-CACHE for unchanged exact inputs; Java/GameTest compilation executed",
+    "exit_code": 0,
+    "gradle_result": "BUILD SUCCESSFUL in33s"
+  },
+  "native": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "case_results": [
+      {
+        "name": "compactcarclimbshalfblockgradesandpassescityclearance",
+        "seconds": 2.604
+      },
+      {
+        "name": "citybusclimbstheactualgradeandfitsfourblockclearance",
+        "seconds": 4.043
+      },
+      {
+        "name": "longframeclimbshalfblockgradesandpasseshighwayclearance",
+        "seconds": 2.494
+      },
+      {
+        "name": "citybusfitsbothphysicalroadcornersandparkswithoutteleporting",
+        "seconds": 4.505
+      },
+      {
+        "name": "nativelongframefollowstwophysicalroadcornersandpersistsparked",
+        "seconds": 3.337
+      },
+      {
+        "name": "nativechauffeurcrossesgradedslabswithoutignoringroaddamageorobstacles",
+        "seconds": 1.621
+      },
+      {
+        "name": "nativebusreachesitsactualparkingapproachwithoutextendingroadthroughtheterminal",
+        "seconds": 3.516
+      },
+      {
+        "name": "opposingnativetaxistraversethesavedshortcornerandterminal",
+        "seconds": 1.217
+      },
+      {
+        "name": "opposingnativetaxistraversethesamesurveyedrightangle",
+        "seconds": 2.071
+      },
+      {
+        "name": "opposingnativetaxistraversetheexactsavedgradeduneighborhood",
+        "seconds": 4.02
+      },
+      {
+        "name": "opposingnativetaxistraversethesavedonemetreuturn",
+        "seconds": 2.495
+      },
+      {
+        "name": "nativedriverstillstopsbehindanoccupiedlane",
+        "seconds": 4.209
+      },
+      {
+        "name": "opposingtaxispassintheirownfourmetrelanes",
+        "seconds": 3.238
+      },
+      {
+        "name": "diagonalnativebodiespassoutsidetheactualforwardsweep",
+        "seconds": 3.405
+      }
+    ],
+    "exit_code": 0,
+    "gradle_result": "BUILD SUCCESSFUL in1m",
+    "runtime_isolation": "Linked89 holders in isolated pack-cities-transport-society output",
+    "diagnostic_selection": "14 of 570 registered full-modern native tests selected; this is not a full acceptance run",
+    "original_corner_timeout_ticks": 4600,
+    "original_maximum_driving_ticks": 580,
+    "completed_corner_scenarios": [
+      {
+        "shape": 0,
+        "driving_ticks": 267,
+        "distance_travelled_m": [
+          100.80255973595985,
+          106.69461808089554
+        ],
+        "native_body_height_ranges_m": [
+          [
+            161.0,
+            161.0
+          ],
+          [
+            161.0,
+            161.0
+          ]
+        ]
+      },
+      {
+        "shape": 1,
+        "driving_ticks": 155,
+        "distance_travelled_m": [
+          50.76991420161906,
+          51.738742865189806
+        ],
+        "native_body_height_ranges_m": [
+          [
+            161.0,
+            161.0
+          ],
+          [
+            161.0,
+            161.0
+          ]
+        ]
+      },
+      {
+        "shape": 2,
+        "driving_ticks": 403,
+        "distance_travelled_m": [
+          158.02775848183882,
+          161.36776706095182
+        ],
+        "native_body_height_ranges_m": [
+          [
+            161.0,
+            161.0
+          ],
+          [
+            161.0,
+            161.0
+          ]
+        ]
+      },
+      {
+        "shape": 3,
+        "driving_ticks": 403,
+        "distance_travelled_m": [
+          159.65377087303776,
+          162.7584078342051
+        ],
+        "native_body_height_ranges_m": [
+          [
+            161.0,
+            164.0
+          ],
+          [
+            161.0,
+            164.0
+          ]
+        ]
+      }
+    ],
+    "assertions": [
+      "Original native body identities remain authoritative for every driving tick",
+      "Native vehicle-collision counter stays0",
+      "Native movement is continuous and less than2m per observed tick",
+      "Both body reference positions remain on queried non-shoulder pavement",
+      "Normal existing native parking approach completes",
+      "Opposing and diagonal lane clearance still permit traffic; real occupied same-lane body still stops it",
+      "Native bus physical corner, terminal parking and graded obstacle controls pass unchanged"
+    ],
+    "command": [
+      "python",
+      "/workspace/scratch/c8e16ef8422a/phase4-gradle.py",
+      "--project-dir",
+      "/workspace/scratch/b55fd5baefc3/phase4-road-controls/addon",
+      "--offline",
+      "-PfullPackRuntime=true",
+      "-PcityRuntime=true",
+      "-PtransportRuntime=true",
+      "-PgameTestFilter=opposingNativeTaxisTraverse|opposingTaxisPassInTheirOwnFourMetreLanes|nativeDriverStillStopsBehindAnOccupiedLane|diagonalNativeBodiesPassOutsideTheActualForwardSweep|compactCarClimbsHalfBlockGradesAndPassesCityClearance|longFrameClimbsHalfBlockGradesAndPassesHighwayClearance|nativeLongFrameFollowsTwoPhysicalRoadCornersAndPersistsParked|cityBusClimbsTheActualGradeAndFitsFourBlockClearance|cityBusFitsBothPhysicalRoadCornersAndParksWithoutTeleporting|nativeBusReachesItsActualParkingApproachWithoutExtendingRoadThroughTheTerminal|nativeChauffeurCrossesGradedSlabsWithoutIgnoringRoadDamageOrObstacles",
+      "runGameTestServer"
+    ]
+  },
+  "graded_u": {
+    "scope": "Exact saved U neighborhood translated into a disposable native driving scene; not a naturally generated end-to-end journey.",
+    "original_resource": "docs/evidence/phase4-road-corner-saved-geometry/bank-arena-original-neighborhood.json",
+    "original_resource_sha256": "11633710430cbd70eb42431d9a0f73b4c177908937b86398665ac44d1f941438",
+    "resource_copy_byte_identical": true,
+    "vertices": 18,
+    "spans": 17,
+    "original_origin_xyz": [
+      324,
+      69,
+      -4001
+    ],
+    "native_origin_xyz": [
+      807168,
+      161,
+      800000
+    ],
+    "half_y_translation": 184,
+    "original_bounded_query_xz": [
+      316,
+      -4009,
+      412,
+      -3936
+    ],
+    "native_bounded_query_xz": [
+      807160,
+      799992,
+      807256,
+      800065
+    ],
+    "physical_surface": "Native RoadConstruction.build produces actual slab/full-block collision surfaces from saved halfY grades; every copied queried column must pass traversableColumn. Dry disposable foundation at nativeY159.",
+    "original_approach_m": 56,
+    "original_departure_m": 49,
+    "horizontal_route_m": 190,
+    "both_native_height_ranges_m": [
+      [
+        161,
+        164
+      ],
+      [
+        161,
+        164
+      ]
+    ],
+    "driving_ticks": 403,
+    "geometry_context": "Neighboring spans and all their saved grade breakpoints retained; exact route-points equality asserted before spawning."
+  },
+  "pending": [
+    "Complete rendered generated normal journey on combined final source",
+    "All required final source and publisher gates",
+    "Verify actual public release bytes and separately activate after installed-pack/Windows delivery gates"
+  ],
+  "files": {
+    "phase4-native-corner-controls-64e6a5c-native.log.gz": {
+      "bytes": 17282,
+      "sha256": "6ecee681370bfa95273a378158ca91bb8fdc690b357c1047a6754ec1004467b4"
+    },
+    "phase4-native-corner-controls-64e6a5c-java.log.gz": {
+      "bytes": 1284,
+      "sha256": "48221260e4f2f644ffe5c919951fd3d3773774ff3087bdd9e1e3d532094f8007"
+    },
+    "phase4-native-corner-controls-64e6a5c-native.xml": {
+      "bytes": 1817,
+      "sha256": "d7a82e3cdcd1ba534d6800bc3951fed71f38cab6ecc667b7e5487cd75d37b5d8"
+    },
+    "phase4-native-corner-controls-64e6a5c-java-junit.zip": {
+      "bytes": 42038,
+      "sha256": "d85b0365299793463c57e9158103f81f95e954e099133e69d47f6341472fe9da"
+    }
+  }
+}

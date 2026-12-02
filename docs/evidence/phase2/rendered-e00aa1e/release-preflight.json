@@ -1,0 +1,240 @@
+{
+  "status": "preflight_only_not_approved_for_merge_or_activation",
+  "source": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+  "previously_recorded_tree": "5d9a2fbef1e1b1b8b8995d32e5e95bd7d8af5745",
+  "pr_number": 54,
+  "main_base": "0ee7d04ae382e763f98d4ac86c9cdd319c1bb141",
+  "pr_checkout": "933baf9aaf2585b31d09913721c8cc9aa3c8bf1c",
+  "source_blobs": {
+    "active_pack_lock": "f5f17f4d0557f68f2b605706b5edf74d4cdac120",
+    "active_manifest": "580fb9ccdb32375d15c092253c166626fe3ca8cb",
+    "development_dependencies": "f07ccc2ea761b9d12d9cf5b52e7862cb5f6b8edc"
+  },
+  "workflow_receipts": [
+    {
+      "run_id": 46956167716,
+      "jobs": [
+        {
+          "id": 143731200505,
+          "name": "build-and-test",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": null,
+          "completed_at": null,
+          "url": null
+        },
+        {
+          "id": 143731200949,
+          "name": "client-smoke / rendered-client",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": null,
+          "completed_at": null,
+          "url": null
+        },
+        {
+          "id": 143731200969,
+          "name": "city-smoke / city-disabled-order-control",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": null,
+          "completed_at": null,
+          "url": null
+        },
+        {
+          "id": 143731201056,
+          "name": "city-smoke / independent-city-orders (23)",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": null,
+          "completed_at": null,
+          "url": null
+        },
+        {
+          "id": 143731201118,
+          "name": "city-smoke / rendered-cities",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": null,
+          "completed_at": null,
+          "url": null
+        },
+        {
+          "id": 143731201250,
+          "name": "city-smoke / independent-city-orders (3)",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": null,
+          "completed_at": null,
+          "url": null
+        },
+        {
+          "id": 143766829152,
+          "name": "publish-prerelease",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head_sha": null,
+          "completed_at": null,
+          "url": null
+        }
+      ]
+    },
+    {
+      "run_id": 46956181459,
+      "jobs": [
+        {
+          "id": 143731216044,
+          "name": "build-and-test",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": null,
+          "completed_at": null,
+          "url": null
+        },
+        {
+          "id": 143731216539,
+          "name": "city-smoke / independent-city-orders (23)",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": null,
+          "completed_at": null,
+          "url": null
+        },
+        {
+          "id": 143731216715,
+          "name": "city-smoke / independent-city-orders (3)",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": null,
+          "completed_at": null,
+          "url": null
+        },
+        {
+          "id": 143731216847,
+          "name": "city-smoke / city-disabled-order-control",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": null,
+          "completed_at": null,
+          "url": null
+        },
+        {
+          "id": 143731217236,
+          "name": "client-smoke / rendered-client",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": null,
+          "completed_at": null,
+          "url": null
+        },
+        {
+          "id": 143731217262,
+          "name": "city-smoke / rendered-cities",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": null,
+          "completed_at": null,
+          "url": null
+        },
+        {
+          "id": 143786016003,
+          "name": "publish-prerelease",
+          "status": "completed",
+          "conclusion": "skipped",
+          "head_sha": null,
+          "completed_at": null,
+          "url": null
+        }
+      ]
+    }
+  ],
+  "static_checks": {
+    "source_and_pr_checkout_comparison_has_no_changed_files": true,
+    "managed_pack_and_manifest_unchanged_on_feature": true,
+    "existing_epic_fight_pin_matches_tested": true,
+    "current_lock_manifest_pairs_match": true,
+    "proposed_lock_manifest_pairs_match": true,
+    "unique_proposed_project_ids_and_filenames": true,
+    "proposed_dependency_pin_fields_valid": true,
+    "active_third_party_count": 7,
+    "proposed_third_party_count": 10
+  },
+  "proposed_phase2_only_additions": {
+    "pack_lock_mods": [
+      {
+        "name": "Weapons of Miracles",
+        "projectID": 918614,
+        "fileID": 8829395,
+        "filename": "WeaponsOfMiracles-2.0.178.jar",
+        "url": "https://edge.forgecdn.net/files/8829/395/WeaponsOfMiracles-2.0.178.jar",
+        "sha256": "0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc",
+        "size": 20941584,
+        "side": "both",
+        "source": "https://www.curseforge.com/minecraft/mc-mods/weapons-of-miracles-epicfight/files/8829395"
+      },
+      {
+        "name": "ParCool",
+        "projectID": 482378,
+        "fileID": 7760593,
+        "filename": "ParCool-1.21.1-3.4.3.3-NF.jar",
+        "url": "https://edge.forgecdn.net/files/7760/593/ParCool-1.21.1-3.4.3.3-NF.jar",
+        "sha256": "023774b63cbacf9f17ea6404a212ec2e4e4f9777f1b7bbaea8fbb62f3f0463db",
+        "size": 1146864,
+        "side": "both",
+        "source": "https://www.curseforge.com/minecraft/mc-mods/parcool/files/7760593"
+      },
+      {
+        "name": "Epic ParCool",
+        "projectID": 1259252,
+        "fileID": 7490217,
+        "filename": "epic x parcool-neoforge-21.0.0-1.21.1.jar",
+        "url": "https://edge.forgecdn.net/files/7490/217/epic%20x%20parcool-neoforge-21.0.0-1.21.1.jar",
+        "sha256": "cb8cd4f6d95f2a0b6e82beab117e36aa1933bdc4693d686395ccd4640e02929d",
+        "size": 387088,
+        "side": "both",
+        "source": "https://www.curseforge.com/minecraft/mc-mods/official-epic-fight-x-parcool/files/7490217"
+      }
+    ],
+    "manifest_files": [
+      {
+        "projectID": 918614,
+        "fileID": 8829395,
+        "required": true
+      },
+      {
+        "projectID": 482378,
+        "fileID": 7760593,
+        "required": true
+      },
+      {
+        "projectID": 1259252,
+        "fileID": 7490217,
+        "required": true
+      }
+    ]
+  },
+  "unchanged_active_first_party": {
+    "name": "Hunters & Gates powers",
+    "repository": "anjo7778/Hunters-and-Gates",
+    "modId": "huntersgates",
+    "version": "0.5.0-alpha.5",
+    "tag": "huntersgates-v0.5.0-alpha.5",
+    "filename": "huntersgates-0.5.0-alpha.5.jar",
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/releases/download/huntersgates-v0.5.0-alpha.5/huntersgates-0.5.0-alpha.5.jar",
+    "size": 2676633,
+    "sha256": "922dac72af6c16052c4a89a270d743e6b9c4168fb019317d1550f3ae3768d419",
+    "side": "both"
+  },
+  "release_version": null,
+  "private_profile_native_run": "pending",
+  "private_visual_acceptance": "pending",
+  "physical_playtest": "pending",
+  "published_jar_verification": "pending",
+  "installed_pack_and_windows_delivery": "pending",
+  "activation": "pending",
+  "notes": [
+    "Static metadata consistency only. No JAR downloads, Minecraft run, pack installation or Windows execution occurred in this preflight.",
+    "Reconcile these additions against the current main and release version after local acceptance. Lost Cities and other concurrently developed features remain outside this phase-specific delta.",
+    "Do not apply these entries to the active alpha.5 pack. Publish the accepted new release first; retain every other current pin and override unless independently approved."
+  ]
+}

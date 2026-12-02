@@ -629,7 +629,7 @@ public final class SocietyPortal {
                 "New independent NPC repairs, crafting and supply auctions: "+on(state.commerce().autonomousWorkshops()),
                 "Severely worn spare equipment can fund local repairs; eligible Hunters can commission a reviewed sword upgrade.",
                 "Hunters can begin with no owned supplies when both ordinary ingredients and labor are currently affordable; purchases settle separately.",
-                "Qualified smiths can produce affordable masterwork or learned signature variants from extra owned compatible material.",
+                "Qualified smiths combine up to six owned primary-material lots for ordinary, masterwork or learned signature swords.",
                 "Turning this off stops new orders, not existing funded work or refunds."),
                 edit?List.of(action("workshops_toggle","Toggle workshops","Enable or pause new autonomous NPC workshop orders.")):List.of()));
         result.add(row("raid-tactics","Autonomous raid tactics",List.of(

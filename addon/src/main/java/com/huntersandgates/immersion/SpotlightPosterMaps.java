@@ -11,11 +11,11 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 
 /** Uses the world's existing native map-id and saved-data owners. No custom renderer or chunk reads. */
-final class SpotlightPosterMaps {
+public final class SpotlightPosterMaps {
     private SpotlightPosterMaps() {}
 
-    record Prepared(MapItemSavedData data,ItemStack item) {
-        ItemStack finish(ServerLevel level) {
+    public record Prepared(MapItemSavedData data,ItemStack item) {
+        public ItemStack finish(ServerLevel level) {
             var id=level.getFreeMapId();
             item.set(DataComponents.MAP_ID,id);
             level.setMapData(id,data);
@@ -25,7 +25,7 @@ final class SpotlightPosterMaps {
     }
 
     /** Prepare the complete image before committing the daily print appointment or allocating an ID. */
-    static Prepared prepare(ServerLevel level,HunterPublicityService.Feature feature,long cycle) {
+    public static Prepared prepare(ServerLevel level,HunterPublicityService.Feature feature,long cycle) {
         var counts=feature.counts();
         byte[] pixels=SpotlightPosterArt.render(feature.name(),feature.rank(),counts.raids(),counts.rescues(),
                 counts.discoveries(),counts.wins(),cycle);

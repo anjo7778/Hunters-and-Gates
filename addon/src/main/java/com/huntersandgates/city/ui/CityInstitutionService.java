@@ -28,9 +28,12 @@ public final class CityInstitutionService {
             case GUILD_HQ -> List.of(Page.OVERVIEW, Page.HUNTERS, Page.SERVICES, Page.NEWS);
             case ASSOCIATION, GOVERNMENT, POLICE, CONTAINMENT -> List.of(Page.ASSOCIATION, Page.HUNTERS, Page.NEWS);
             case WORKSHOP, LABORATORY -> List.of(Page.SERVICES, Page.HUNTERS);
-            case AUCTION_HOUSE, BANK, SHOP -> List.of(Page.MARKET);
+            case AUCTION_HOUSE, BANK -> List.of(Page.MARKET);
+            case SHOP -> List.of(Page.MARKET,Page.SERVICES,Page.NEWS);
             case INSURANCE -> List.of(Page.SERVICES);
-            case NEWSROOM, ARENA -> List.of(Page.NEWS);
+            case NEWSROOM -> List.of(Page.NEWS,Page.MARKET,Page.SERVICES,Page.HUNTERS);
+            case ARENA -> List.of(Page.NEWS);
+            case HOSPITAL,CLINIC,FREIGHT_TERMINAL -> List.of(Page.HUNTERS,Page.SERVICES);
             default -> List.of();
         };
     }
@@ -71,6 +74,12 @@ public final class CityInstitutionService {
             case "BLACKSMITH", "ENGINEER" -> Set.of(FacilityKind.WORKSHOP);
             case "ENCHANTER", "ALCHEMIST", "RESEARCHER" -> Set.of(FacilityKind.LABORATORY);
             case "ASSOCIATION", "NATIVE_STAFF" -> Set.of(FacilityKind.ASSOCIATION);
+            case "REPORTER" -> Set.of(FacilityKind.NEWSROOM,FacilityKind.SHOP);
+            case "POLICE_OFFICER" -> Set.of(FacilityKind.POLICE);
+            case "SOLDIER" -> Set.of(FacilityKind.CONTAINMENT);
+            case "GATE_MINER","MATERIAL_COLLECTOR" -> Set.of(FacilityKind.CONTAINMENT,FacilityKind.WORKSHOP);
+            case "PORTER" -> Set.of(FacilityKind.FREIGHT_TERMINAL,FacilityKind.CONTAINMENT);
+            case "MEDICAL_WORKER" -> Set.of(FacilityKind.HOSPITAL,FacilityKind.CLINIC);
             case "HUNTER", "CIVILIAN" -> Set.of(FacilityKind.GUILD_HQ);
             default -> Set.of();
         };
@@ -117,22 +126,28 @@ public final class CityInstitutionService {
             if (!pages.contains(page)) return false;
             if (verb.equals("read") || verb.equals("filter")) return true;
             return switch (page) {
-                case MARKET -> Set.of("auction_open", "auction_bid", "auction_cancel", "lot_claim", "proceeds_claim").contains(verb);
-                case NEWS -> verb.equals("standings_country");
-                case ASSOCIATION -> Set.of("register", "disclosure", "case_fund", "case_refund", "case_bribe").contains(verb);
-                case HUNTERS -> Set.of("talk", "intelligence").contains(verb) && staff.contains(uuid(target));
-                case OVERVIEW -> Set.of("branch_open", "guild_sponsor", "branch_close").contains(verb) && guildTarget(target);
+                case MARKET -> Set.of("auction_open", "auction_bid", "auction_cancel", "lot_claim", "proceeds_claim").contains(verb)
+                        ||pressCounter()&&Set.of("commission_magazine","commission_card").contains(verb);
+                case NEWS -> verb.equals("standings_country")||pressCounter()
+                        &&Set.of("print_spotlight","print_hunter_card","print_hunter_poster").contains(verb);
+                case ASSOCIATION -> Set.of("register", "disclosure", "license_card", "case_fund", "case_refund", "case_bribe").contains(verb);
+                case HUNTERS -> Set.of("talk", "intelligence","profession_duty","porter_collect").contains(verb) && staff.contains(uuid(target));
+                case OVERVIEW -> Set.of("branch_open", "guild_sponsor", "branch_close","guild_banner","guild_notice").contains(verb) && guildTarget(target);
                 case SERVICES -> service(verb, target);
                 default -> false;
             };
         }
+
+        private boolean pressCounter(){return facility.kind()==FacilityKind.SHOP||facility.kind()==FacilityKind.NEWSROOM;}
 
         private boolean service(String verb, String target) {
             if (verb.equals("accept_offer") || verb.equals("decline_offer")) return true;
             if (verb.equals("insurance")) return facility.kind() == FacilityKind.INSURANCE;
             if (verb.equals("order_claim") || verb.equals("order_cancel")) {
                 var order = state.commerce().order(uuid(target));
-                return order != null && workplaces(order.profession).contains(facility.kind());
+                return order != null && (order.publicity!=null
+                        ?pressCounter()&&order.publicity.country()==facility.countryId()
+                        :workplaces(order.profession).contains(facility.kind()));
             }
             if (verb.equals("contract_cancel")) {
                 return state.commerce().contracts().stream().anyMatch(c -> c.id.equals(uuid(target)) && contractHere(c));

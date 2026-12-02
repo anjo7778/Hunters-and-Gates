@@ -203,6 +203,7 @@ public final class CityLifeCodec {
             Property facility = s.properties.get(b.facility);
             if (facility == null || !CityLifeState.BUSINESS.contains(facility.kind) || b.country != facility.country) throw invalid();
             if(!b.stock.isEmpty()&&!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(facility.kind))throw invalid();
+            if(!facility.kind.equals("SHOP")&&b.stock.keySet().stream().anyMatch(Good::pressSupply))throw invalid();
             for (UUID id : b.employees) { Civilian c = s.civilians.get(id); if (c == null || !c.workplace.equals(b.facility) || c.job != b.job) throw invalid(); }
         }
         for (Incident incident : s.incidents.values()) {

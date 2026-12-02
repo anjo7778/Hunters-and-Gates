@@ -509,7 +509,7 @@ public final class CommerceService {
     public static Result purchasePrivateLot(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
                                              UUID buyer,UUID seller,UUID lotId,long amount) {
         thread(server);Lot lot=state.lots.get(lotId);
-        if(lot==null||lot.status!=LotStatus.STORED||lot.equipped||!lot.owner.equals(Owner.hunter(seller))||buyer.equals(seller))
+        if(lot==null||lot.status!=LotStatus.STORED||lot.equipped||!lot.pressShop.isEmpty()||!lot.owner.equals(Owner.hunter(seller))||buyer.equals(seller))
             return fail("This private lot is not available from that seller.");
         ItemStack item=decode(lot.stack,server); if(item.isEmpty())return fail("The lot's native item is unavailable.");
         if(amount<Math.max(1,nativeValue(item,data)/2)||amount>CommerceState.MAX_PRICE||state.payments.size()>=CommerceState.MAX_PAYMENTS-2)
@@ -552,7 +552,10 @@ public final class CommerceService {
             GuildOrganizationService.advanceOne(server,data,state,cycle);
             if (state.hunterCursor < state.pendingHunters.size()) {
                 SocietyHunterProfile hunter = data.getHunterProfile(state.pendingHunters.get(state.hunterCursor++));
-                if (hunter != null) autonomousBid(server, data, state, hunter, state.pendingCycle);
+                if (hunter != null) {
+                    autonomousBid(server, data, state, hunter, state.pendingCycle);
+                    if(state.pendingCycle==cycle)CityPressService.produce(server,data,state,hunter,cycle);
+                }
                 state.changed();
             }
         }
@@ -797,6 +800,7 @@ public final class CommerceService {
     private static void maintainOwnedLot(MinecraftServer server, HunterSocietySavedData data, CommerceState state, Lot lot, long cycle) {
         SocietyHunterProfile hunter = data.getHunterProfile(lot.owner.id());
         lot.lastActionCycle = cycle; state.changed();
+        if(!lot.pressShop.isEmpty())return; // physical counter owns sale of this original stock
         if (hunter == null) return; // retain lost identity's exact property for recovery; never invent a new owner
         if (hunter.status == HunterLifeStatus.DEAD || hunter.status == HunterLifeStatus.RETIRED) { lot.equipped = false; return; }
         ItemStack item = decode(lot.stack, server);

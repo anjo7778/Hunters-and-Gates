@@ -36,7 +36,11 @@ public final class CityLifeState {
     public enum Grade { E, D, C, B, A, S, SS, SSS, X }
     public enum Good {
         BREAD("minecraft:bread","Bread",4), APPLE("minecraft:apple","Apple",3),
-        BAKED_POTATO("minecraft:baked_potato","Baked potato",5), COOKED_BEEF("minecraft:cooked_beef","Cooked beef",9);
+        BAKED_POTATO("minecraft:baked_potato","Baked potato",5), COOKED_BEEF("minecraft:cooked_beef","Cooked beef",9),
+        PRESS_PAPER("minecraft:paper","Printing paper",2), PRESS_BOOK("minecraft:book","Blank book",5),
+        PRESS_INK("minecraft:ink_sac","Printing ink",3), PRESS_MAP("minecraft:map","Blank map",8),
+        PRESS_FRAME("minecraft:item_frame","Display frame",5);
+        public boolean pressSupply(){return name().startsWith("PRESS_");}
         private final String item,label;private final long price;
         Good(String item,String label,long price){this.item=item;this.label=label;this.price=price;}
         public String item(){return item;}public String label(){return label;}public long price(){return price;}
@@ -370,7 +374,8 @@ public final class CityLifeState {
             long capital = Math.min(5_000, publicBalance(country));
             publicFunds.put(country, publicBalance(country) - capital);
             Business business=new Business(id,country,job(kind),capital);
-            if(Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(kind))for(Good good:Good.values())business.stock.put(good,16);
+            if(Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(kind))for(Good good:Good.values())
+                if(!good.pressSupply())business.stock.put(good,16);
             businesses.put(id,business);
         }
         if(kind.equals("TRAINING_CENTER")||kind.equals("ACADEMY")){
@@ -446,11 +451,36 @@ public final class CityLifeState {
         Business b=businesses.get(facility);if(b==null||b.stock.isEmpty()||cycle<=b.lastRestockCycle||cycle<0)return false;
         b.lastRestockCycle=cycle;boolean supplied=false;
         for(Good good:Good.values()){
+            if(good.pressSupply()&&!properties.get(facility).kind.equals("SHOP"))continue;
             int missing=32-b.stock.getOrDefault(good,0);int units=(int)Math.min(8,Math.min(Math.max(0,missing),b.cash/good.supplierPrice()));
             long price=units*good.supplierPrice();if(units==0||publicBalance(b.country)>MAX_MONEY-price)continue;
             b.cash-=price;publicFunds.put(b.country,publicBalance(b.country)+price);b.stock.put(good,b.stock.getOrDefault(good,0)+units);supplied=true;
         }
         changed();return supplied;
+    }
+    /** A ready public shop's real existing stock; no duplicate dynamic-item inventory. */
+    public long pressSupplyQuote(String facility,Good substrate,boolean display,boolean publicFunded){
+        Property p=properties.get(facility);Business b=businesses.get(facility);
+        if(p==null||b==null||!p.kind.equals("SHOP")||p.owner.kind()!=OwnerKind.PUBLIC||p.renter!=null
+                ||(display?substrate!=Good.PRESS_MAP:substrate!=Good.PRESS_PAPER&&substrate!=Good.PRESS_BOOK))return -1;
+        if(b.stock.getOrDefault(substrate,0)<1||b.stock.getOrDefault(Good.PRESS_INK,0)<1
+                ||display&&b.stock.getOrDefault(Good.PRESS_FRAME,0)<1)return -1;
+        long cost=substrate.price()+Good.PRESS_INK.price()+(display?Good.PRESS_FRAME.price():0);
+        if(b.cash>MAX_MONEY-cost||b.totalSales>Long.MAX_VALUE-cost
+                ||(publicFunded?publicBalance(p.country)<cost:externalInflow>MAX_MONEY-cost))return -1;
+        return cost;
+    }
+    /** Server transaction caller has already verified the native reporter's external wallet.
+     * Publicly funded displays transfer within this same city ledger. */
+    public boolean commitPressSupply(String facility,Good substrate,boolean display,boolean publicFunded,long expected){
+        if(expected<=0||pressSupplyQuote(facility,substrate,display,publicFunded)!=expected)return false;
+        Business b=businesses.get(facility);Property p=properties.get(facility);
+        b.stock.put(substrate,b.stock.get(substrate)-1);
+        b.stock.put(Good.PRESS_INK,b.stock.get(Good.PRESS_INK)-1);
+        if(display)b.stock.put(Good.PRESS_FRAME,b.stock.get(Good.PRESS_FRAME)-1);
+        if(publicFunded)publicFunds.put(p.country,publicBalance(p.country)-expected);
+        else externalInflow+=expected;
+        b.cash+=expected;b.totalSales+=expected;changed();return true;
     }
     public boolean grant(UUID owner, String id, UUID guest, boolean allow) {
         Property p = properties.get(id);

@@ -50,6 +50,8 @@ public final class CommerceState {
         public Owner bidder;
         public int bids;
         public boolean equipped;
+        // A fixed-price consignment remains the original NPC-owned exact item lot.
+        public String pressShop = "";
         public String precedingWeapon = "";
         public long lastActionCycle = -1;
         public Lot(UUID id, Owner owner, CompoundTag stack, String title, long cycle) {
@@ -167,6 +169,7 @@ public final class CommerceState {
             tag.putLong("reserve", lot.reserve); tag.putLong("bid", lot.bid); tag.putInt("bids", lot.bids);
             if (lot.bidder != null) tag.put("bidder", ownerTag(lot.bidder));
             tag.putBoolean("equipped", lot.equipped); tag.putString("previous_weapon", lot.precedingWeapon);
+            if(!lot.pressShop.isEmpty())tag.putString("press_shop",lot.pressShop);
             tag.putLong("last_action", lot.lastActionCycle); lotTags.add(tag);
         }
         root.put("lots", lotTags);
@@ -237,6 +240,10 @@ public final class CommerceState {
             lot.bids = integer(tag, "bids", 0, 1_000_000); lot.bidder = tag.contains("bidder") ? owner(tag, "bidder") : null;
             if ((lot.bidder == null) != (lot.bid == 0) || lot.owner.equals(lot.bidder)) throw new IllegalArgumentException("Invalid auction escrow");
             lot.equipped = flag(tag, "equipped"); lot.precedingWeapon = string(tag, "previous_weapon", 256);
+            lot.pressShop=tag.contains("press_shop")?string(tag,"press_shop",96):"";
+            if(!lot.pressShop.isEmpty()&&(!lot.pressShop.matches("f/[0-9]{1,2}/[0-9]/shop/[0-9]{1,2}")
+                    ||lot.owner.kind()!=Kind.HUNTER||lot.status!=LotStatus.STORED||lot.equipped||lot.reserve<1))
+                throw new IllegalArgumentException("Invalid press shelf lot");
             lot.lastActionCycle = number(tag, "last_action", -1, Long.MAX_VALUE);
             if (lot.status == LotStatus.AUCTION && (lot.reserve < 1 || lot.endsCycle <= lot.openedCycle || lot.equipped))
                 throw new IllegalArgumentException("Invalid active auction");

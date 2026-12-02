@@ -1245,6 +1245,56 @@ justify it.
   remain owned while an eligible ranged customer seeks supplies.
   No main merge, release publication or Test Studio activation.
 
+## Forty-first slice: shared bow and crossbow workshop production (3.16.4/6)
+
+- Generalize the existing ordinary ranged workshop path to native bow and
+  crossbow recipes. Crossbows consume three actual sticks, two string,
+  one iron ingot and one tripwire hook from at most seven reserved
+  material lots. Bows retain their three-stick/three-string recipe.
+  Each exact ordinary vanilla item and 3x3 native recipe is revalidated
+  with the registered result and no container remainder. Existing
+  native weapon safety/role checks must pass; no bypass is added.
+- Only eligible independent offscreen Ranger/Archer NPCs with absent or
+  reviewed basic fallback loadouts participate. Existing bows, crossbows
+  or unknown/stronger loadouts are not automatically replaced. The new
+  workshop choice considers bows and crossbows as alternatives, not a
+  universal combat-power ranking. Prefer complete owned stock, then
+  cheaper equivalent labor or complete currently affordable missing
+  ingredient quotes, with ordinary bow first on a tie.
+- The bounded native actor sample and existing lot market supply actual
+  providers and auctions. Missing-material quotes include all still
+  missing recipe groups and labor, capped at one quarter of native gold.
+  Fund only one real auction per decision and defer while supply is
+  already funded/in transit. Later offers and completion remain
+  conditional. Iron and ordinary tripwire hooks may enter real workshop
+  supply auctions; no new supply generation or second wallet.
+- Reuse the typed ranged order and shared final settlement, payment,
+  cancellation and exact per-lot consumption. Preserve the existing
+  two-group bow save shape. Crossbow reservations explicitly persist
+  the recipe and all four groups; malformed, missing or duplicate
+  reservations are rejected by the existing decoder. No speculative
+  inventory or new equipment ownership ledger.
+- Executed Java 21 standalone smoke: 400,000 randomized ranged recipe
+  allocation scenarios (both recipes) and 200,000 complete funding
+  cases passed, plus exact capacity, duplicate and role boundaries.
+  Recompiled all existing pure commerce helper sources; reran the
+  previous bow smoke (200,000 allocation and 200,000 funding cases)
+  successfully. The exact tested ranged rules blob
+  `0e13e5284bff1e6ea2d5f4f614ccb25848af38da` matches the committed source.
+  Added JUnit and a native fixture with actual funded crossbow material
+  auctions, missing-hook refusal, controlled native automatic chooser,
+  four-group persistence, corrupt save rejection, exact finite work
+  and single owned product. Full Gradle compilation and native
+  GameTests are not executed here. The pinned audit log did not establish
+  native crossbow-specific combat acceptance, so crossbow materialization,
+  native attack/reload/ammunition behavior and long-run scheduler
+  performance still require actual Minecraft verification.
+- Still open: arrow and other ammunition production with actual native
+  consumption, armor slot ownership/equipment, physical workshops,
+  wider equipment and Phase 6 material integration, and genuine new
+  equipment invention. No change to main, published release or active
+  Test Studio pack.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

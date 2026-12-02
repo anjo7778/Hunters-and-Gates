@@ -1,0 +1,186 @@
+{
+  "status": "downloaded_premerge_evidence_verified_remaining_gates_pending",
+  "candidate": "c2a18a19113eb4d1db5c9c222d265e7d2352dea6",
+  "base": "0ee7d04ae382e763f98d4ac86c9cdd319c1bb141",
+  "tree": "a110b4498ace7e8ddfbbf5cefd08014e619ceb81",
+  "equivalent_pr_checkout": "6556b7aa277d95c0ee65f638ae933ab5156aee6f",
+  "version": "0.5.0-alpha.6",
+  "windows_acceptance": "https://github.com/anjo7778/Hunters-and-Gates/pull/54#issuecomment-7359822497",
+  "archives": [
+    {
+      "scope": "PR premerge build (not public release)",
+      "id": 15660652519,
+      "size": 2685029,
+      "sha256": "0355bfc5c0b5a9291b8484c44806c6a6b2656acc72de9a33bd61e5f1db7a085d",
+      "downloaded_verified": true,
+      "jar": {
+        "filename": "huntersgates-0.5.0-alpha.6.jar",
+        "size": 2793472,
+        "sha256": "c7b14ec2ff89cc6a7e700d83887e47ec7fc97f83f16e6057c6181311eff186a2",
+        "sole_mod_id": "huntersgates",
+        "version": "0.5.0-alpha.6",
+        "zip_crc_ok": true,
+        "checksum_matches": true
+      }
+    },
+    {
+      "scope": "PR test reports",
+      "id": 15661012247,
+      "size": 118581,
+      "sha256": "3d08e7485a41b5f688c6f8deee2d37f347e34ce15169760a3a0226af0daed9b4",
+      "downloaded_verified": true,
+      "java_testcases": 347,
+      "native_testcases": 440,
+      "optional_absence_testcases": 288,
+      "failures_errors_skips": 0,
+      "native_save_and_shutdown": true
+    },
+    {
+      "scope": "Direct candidate rendered client",
+      "id": 15660623865,
+      "size": 60323519,
+      "sha256": "33148ad643c3cc23d5daf94b41c8715feb47a103c7c4978ce90dd768deb97356",
+      "downloaded_verified": true,
+      "source": "c2a18a19113eb4d1db5c9c222d265e7d2352dea6",
+      "checks": 2733,
+      "world_frames": 7459,
+      "general_framebuffers": 309,
+      "phase2_framebuffers": 39,
+      "all_348_png_hashes_and_structures_verified": true,
+      "synthetic_fixture_pngs": 5,
+      "hosted_verifiers_passed": true,
+      "human_visual_acceptance": "not_claimed_by_synthetic_report"
+    },
+    {
+      "scope": "City-disabled diagnostic, not strict city acceptance",
+      "id": 15661818281,
+      "size": 59276,
+      "sha256": "18273b82a7ee3f3aaca18279e25dcb6080542de4f4b142a3e2803b884a504384",
+      "downloaded_verified": true,
+      "status": "diagnostic_completed",
+      "city_audit_acceptance": false,
+      "differing_hash_chunks": 97,
+      "differing_count_chunks": 97,
+      "different_block_ids": 61
+    },
+    {
+      "scope": "Currently selected alpha.5 installed pack only",
+      "id": 15661399530,
+      "size": 104978,
+      "sha256": "a24ccec26634fbdd0b08dce7af38257e5ffeba84f023e80d1910ee21b9fd2a4c",
+      "downloaded_verified": true,
+      "status": "pass",
+      "stages": [
+        "manifest",
+        "mod_downloads",
+        "loader_install",
+        "startup",
+        "tick_save_shutdown"
+      ],
+      "installed_addon_sha256": "922dac72af6c16052c4a89a270d743e6b9c4168fb019317d1550f3ae3768d419",
+      "client_gameplay": "not_tested",
+      "new_release_compatibility": "not_tested"
+    }
+  ],
+  "runs": [
+    {
+      "id": 46980337280,
+      "jobs": [
+        {
+          "id": 143819335259,
+          "name": "build-and-test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143819335782,
+          "name": "city-smoke / independent-city-orders (3)",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 143819335914,
+          "name": "client-smoke / rendered-client",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143819335926,
+          "name": "city-smoke / rendered-cities",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 143819336059,
+          "name": "city-smoke / independent-city-orders (23)",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 143819336130,
+          "name": "city-smoke / city-disabled-order-control",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": 46980349426,
+      "jobs": [
+        {
+          "id": 143819373528,
+          "name": "build-and-test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143819374059,
+          "name": "city-smoke / city-disabled-order-control",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143819374121,
+          "name": "city-smoke / rendered-cities",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 143819374130,
+          "name": "client-smoke / rendered-client",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143819374231,
+          "name": "city-smoke / independent-city-orders (3)",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 143819374275,
+          "name": "city-smoke / independent-city-orders (23)",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": 46980349403,
+      "jobs": [
+        {
+          "id": 143819373677,
+          "name": "compatibility",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Independent archive size, SHA-256, ZIP structure, JAR version and checksum, XML testcase counts/failure elements, and reported PNG hashes were verified in this session. The full original project verifier suite was not rerun in the container; CI ran it successfully.",
+    "The diagnostic completed as designed, but its 97 differing chunks are not strict city acceptance.",
+    "The compatibility artifact is alpha.5, not the new release.",
+    "No implementation, pack or main branch changed. No merge, publication or activation performed."
+  ]
+}

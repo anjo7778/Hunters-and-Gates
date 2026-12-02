@@ -1592,6 +1592,53 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
+    @SuppressWarnings("unchecked")
+    public static void autonomousRefiningLocksActualMaterialAndFuelUntilCompletedNativeWork(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var field=com.huntersandgates.country.CountryServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
+            var cache=(java.util.Map<MinecraftServer,com.huntersandgates.country.CountrySavedData>)field.get(null);
+            var prior=com.huntersandgates.country.CountryServer.data(f.server);
+            var countries=new com.huntersandgates.country.CountryState(606,new com.huntersandgates.country.CountryConfig(2,8192,1));
+            cache.put(f.server,new com.huntersandgates.country.CountrySavedData(countries));
+            try{
+                var smith=f.hunter("Independent refining specialist",1000);smith.professionalReputation=100;
+                helper.assertTrue(LifeService.changeCareer(f.server,smith.hunterId,LifeState.Career.BLACKSMITH),"Real specialist");
+                var capital=countries.country(0).cities().getFirst();
+                countries.enroll(smith.hunterId,false,"Test",capital.x(),capital.z(),true,null,f.cycle);
+                var metal=com.huntersandgates.equipment.GateDepositPlan.Metal.ARGENTITE;
+                var raw=new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse(metal.rawId())));
+                var ore=f.sellToNpc(seller,smith,raw);
+                helper.assertTrue(ore.status==CommerceState.LotStatus.STORED&&ore.refining==null,"No fuel no production");
+                // Auction the real native fuel; no synthetic stock or credit.
+                seller.player.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.COAL,2));
+                var opened=CommerceService.openAuction(seller.player,f.data,f.state,20,1);
+                helper.assertTrue(opened.ok()&&CommerceService.bidHunter(f.server,f.data,f.state,smith.hunterId,opened.id(),20).ok(),"Actual paid coal");
+                var fuel=f.state.lot(opened.id());
+                for(int i=0;i<64&&ore.refining==null;i++)CommerceService.advance(f.server,f.data,f.state,f.cycle+2,8);
+                helper.assertTrue(ore.refining!=null&&fuel.status==CommerceState.LotStatus.REFINING
+                    &&ore.status==CommerceState.LotStatus.REFINING&&ore.id.equals(fuel.refiningFor)
+                    &&ItemStack.matches(raw,ItemStack.parseOptional(f.server.registryAccess(),ore.stack)),
+                    "Lock the original raw lot and real fuel without making an early ingot");
+                var key=ore.refining.production();
+                int days=ore.refining.required();long start=ore.lastActionCycle;
+                helper.assertTrue(f.state.productionEvidence(key).isEmpty()&&CommerceState.fromTag(f.state.toTag()).lot(ore.id).refining.equals(ore.refining),
+                    "Saved work reservation is not completed evidence");
+                for(int i=0;i<8;i++)CommerceService.advance(f.server,f.data,f.state,start,8);
+                helper.assertTrue(ore.refining.completed()==0,"Same native day cannot accelerate work");
+                long wallet=smith.marketGold;
+                for(int day=1;day<=days;day++)
+                    for(int i=0;i<16;i++)CommerceService.advance(f.server,f.data,f.state,start+day,8);
+                helper.assertTrue(ore.status==CommerceState.LotStatus.STORED&&ore.refining==null&&fuel.refiningFor==null
+                    &&ItemStack.parseOptional(f.server.registryAccess(),ore.stack).is(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse(key.item())))
+                    &&ItemStack.parseOptional(f.server.registryAccess(),fuel.stack).getCount()==1
+                    &&f.state.productionEvidence(key).orElseThrow().completedOrders()==1&&smith.marketGold==wallet,
+                    "Actual native recipe yields one ingot and consumes exactly one coal, with no minted gold");
+            }finally{cache.put(f.server,prior);}
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

@@ -23,7 +23,7 @@ public final class CommerceState {
     public static final long MAX_PRICE = 1_000_000_000_000L;
 
     public enum Kind { PLAYER, HUNTER, GUILD }
-    public enum LotStatus { STORED, AUCTION, CLAIMED, IN_TRANSIT }
+    public enum LotStatus { STORED, AUCTION, CLAIMED, IN_TRANSIT, REFINING }
     public enum OrderStatus { WORKING, READY, CANCELLED, CLAIMED }
     public enum ContractKind { MANAGER, SPONSORSHIP, INSURANCE, SECURITY }
     public enum ContractStatus { ACTIVE, COMPLETED, EXPIRED }
@@ -63,10 +63,21 @@ public final class CommerceState {
         public int stockCountry = -1;
         public boolean regionalBid;
         public RegionalFreightRouting.Transit freight;
+        public RefiningJob refining;
+        public UUID refiningFor;
         public Lot(UUID id, Owner owner, CompoundTag stack, String title, long cycle) {
             this.id = Objects.requireNonNull(id); this.owner = Objects.requireNonNull(owner);
             this.stack = Objects.requireNonNull(stack).copy(); this.title = bounded(title, 160);
             this.createdCycle = nonnegative(cycle); this.ownedSinceCycle=this.createdCycle;
+        }
+    }
+
+    /** Two existing original lots locked together; no duplicate output or inventory. */
+    public record RefiningJob(UUID fuel,IndustrialKnowledge.Key production,int required,int completed){
+        public RefiningJob{
+            Objects.requireNonNull(fuel);Objects.requireNonNull(production);
+            if(required<1||required>30||completed<0||completed>=required)
+                throw new IllegalArgumentException("Invalid refining progress");
         }
     }
 
@@ -173,6 +184,7 @@ public final class CommerceState {
         if(key==null||production.containsKey(key))return true;
         var reserved=new java.util.HashSet<IndustrialKnowledge.Key>(production.keySet());
         for(var order:orders.values())if(order.status==OrderStatus.WORKING&&order.production!=null)reserved.add(order.production);
+        for(var lot:lots.values())if(lot.refining!=null)reserved.add(lot.refining.production());
         return reserved.contains(key)||reserved.size()<MAX_PRODUCTION_KEYS;
     }
     boolean recordProduction(IndustrialKnowledge.Key key,long cycle){
@@ -268,6 +280,12 @@ public final class CommerceState {
                 freight.putInt("days", transit.leg().days()); freight.putInt("worked", transit.workedDays());
                 freight.putLong("last_cycle", transit.lastCycle()); tag.put("freight", freight);
             }
+            if(lot.refining!=null){
+                var work=productionKeyTag(lot.refining.production());
+                work.putUUID("fuel",lot.refining.fuel());work.putInt("required",lot.refining.required());work.putInt("completed",lot.refining.completed());
+                tag.put("refining",work);
+            }
+            if(lot.refiningFor!=null)tag.putUUID("refining_for",lot.refiningFor);
             lotTags.add(tag);
         }
         root.put("lots", lotTags);
@@ -404,12 +422,40 @@ public final class CommerceState {
                 throw new IllegalArgumentException("Invalid regional freight checkpoint");
             if(lot.status==LotStatus.IN_TRANSIT&&(!lot.accessorySlot.isEmpty()||!lot.armorSlot.isEmpty()||lot.armorViewEntity!=null))
                 throw new IllegalArgumentException("Undelivered item cannot have a physical or logical equipment slot");
+            if(tag.contains("refining")){
+                var work=compound(tag,"refining");
+                lot.refining=new RefiningJob(uuid(work,"fuel"),productionKey(work),integer(work,"required",1,30),integer(work,"completed",0,29));
+            }
+            if(tag.contains("refining_for"))lot.refiningFor=uuid(tag,"refining_for");
+            if(lot.status==LotStatus.REFINING){
+                if(lot.owner.kind()!=Kind.HUNTER||lot.stockCountry<0||lot.equipped||!lot.accessorySlot.isEmpty()
+                        ||!lot.armorSlot.isEmpty()||lot.armorViewEntity!=null||lot.lastActionCycle<0
+                        ||(lot.refining==null)==(lot.refiningFor==null))
+                    throw new IllegalArgumentException("Invalid locked refining stock");
+                if(lot.refining!=null&&(lot.refining.fuel().equals(lot.id)||lot.refining.production().country()!=lot.stockCountry
+                        ||!state.canReserveProduction(lot.refining.production())))
+                    throw new IllegalArgumentException("Invalid refining evidence reservation");
+            }else if(lot.refining!=null||lot.refiningFor!=null)throw new IllegalArgumentException("Unlocked lot retains refining state");
             if (lot.status == LotStatus.AUCTION && (lot.reserve < 1 || lot.endsCycle <= lot.openedCycle || lot.equipped))
                 throw new IllegalArgumentException("Invalid active auction");
             if (lot.status != LotStatus.AUCTION && lot.bidder != null) throw new IllegalArgumentException("Closed auction retains escrow");
             if (lot.status == LotStatus.CLAIMED && (!lot.stack.isEmpty() || lot.equipped)) throw new IllegalArgumentException("Claimed lot retains item");
             if (lot.status != LotStatus.CLAIMED && lot.stack.isEmpty()) throw new IllegalArgumentException("Live lot lost its item");
             uniquePut(state.lots, lot.id, lot);
+        }
+        var refiningOwners=new java.util.HashSet<Owner>();
+        for(var lot:state.lots.values()){
+            if(lot.refining!=null){
+                var fuel=state.lots.get(lot.refining.fuel());
+                if(fuel==null||fuel.status!=LotStatus.REFINING||!lot.id.equals(fuel.refiningFor)
+                        ||!lot.owner.equals(fuel.owner)||lot.stockCountry!=fuel.stockCountry||!refiningOwners.add(lot.owner))
+                    throw new IllegalArgumentException("Unmatched or duplicate refining custody");
+            }
+            if(lot.refiningFor!=null){
+                var raw=state.lots.get(lot.refiningFor);
+                if(raw==null||raw.refining==null||!raw.refining.fuel().equals(lot.id))
+                    throw new IllegalArgumentException("Orphan refining fuel");
+            }
         }
         for (Tag entry : list(root, "payments", MAX_PAYMENTS)) {
             CompoundTag tag = (CompoundTag) entry;

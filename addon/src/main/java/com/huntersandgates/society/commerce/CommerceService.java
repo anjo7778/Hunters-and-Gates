@@ -195,7 +195,8 @@ public final class CommerceService {
     private static PreparedCraft prepareCraft(ServerPlayer player,HunterSocietySavedData data,CommerceState state,UUID specialistId,ResourceLocation recipeId) {
         SocietyHunterProfile specialist=data.getHunterProfile(specialistId);
         if (!canWork(player.server, specialist) || !specialist(player.server, specialist)) return craftFailure("Choose an available specialist.");
-        if (state.orders.size() >= CommerceState.MAX_ORDERS || activeOrders(state, specialistId) >= 3) return craftFailure("This workshop's commission queue is full.");
+        if (state.orders.size() >= CommerceState.MAX_ORDERS || activeOrders(state, specialistId) >= 3
+                ||NpcRefining.working(state,specialistId))return craftFailure("This workshop's commission queue is full or busy refining its own stock.");
         if(NativeRefiningCommission.approved(recipeId)){
             if(!canRepair(player.server,specialist))return craftFailure("Choose an available blacksmith or equipment engineer for metal refining.");
             var plan=NativeRefiningCommission.prepare(player,recipeId).orElse(null);
@@ -552,6 +553,7 @@ public final class CommerceService {
                 if (state.lotCursor >= lots.size()) state.lotCursor = 0;
                 if (lot.status == LotStatus.AUCTION && cycle >= lot.endsCycle) settle(server, data, state, lot, cycle);
                 else if(lot.status==LotStatus.IN_TRANSIT)RegionalFreightService.advance(server,state,lot,cycle);
+                else if(lot.status==LotStatus.REFINING&&lot.refining!=null)NpcRefining.advance(server,data,state,lot,cycle);
                 else if (lot.owner.kind() == Kind.HUNTER && lot.status == LotStatus.STORED && lot.lastActionCycle < cycle) maintainOwnedLot(server, data, state, lot, cycle,market);
             }
             if (!orders.isEmpty()) {
@@ -789,10 +791,13 @@ public final class CommerceService {
             if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle || lot.owner.equals(owner) || owner.equals(lot.bidder)) continue;
             ItemStack item = decode(lot.stack, server);
             if(item.isEmpty())continue;
+            boolean refiningCandidate=NpcRefining.isInput(item);
             boolean armorCandidate=item.getItem() instanceof ArmorItem;
             boolean artifactCandidate=EquipmentMarketValue.profile(item)
                 .filter(p->p.kind()==com.huntersandgates.equipment.EquipmentPriceRules.Kind.ARTIFACT).isPresent();
-            if(armorCandidate){
+            if(refiningCandidate){
+                if(!NpcRefining.wantsPurchase(server,data,state,hunter,item))continue;
+            }else if(armorCandidate){
                 if(!OwnedArmor.wantsPurchase(server,data,state,hunter,item))continue;
             }else if(artifactCandidate){
                 if(!NpcArtifactUse.wantsPurchase(server,data,state,hunter,item))continue;
@@ -803,7 +808,7 @@ public final class CommerceService {
             // Phase 3.16 pressure composes once with the reviewed Phase 6 base appraisal.
             long maximum=CommerceRules.npcBidLimit(hunter.marketGold,market.quote(owner,item,appraisal),hunter.greed);
             if (next < 0 || next > maximum || next < 1) continue;
-            if(!armorCandidate&&!artifactCandidate){
+            if(!armorCandidate&&!artifactCandidate&&!refiningCandidate){
                 if(equipped!=null&&!prefersSword(item,decode(equipped.stack,server)))continue;
                 // Wait for an already owned compatible weapon to be evaluated.
                 if(state.lots.values().stream().anyMatch(own->own.owner.equals(owner)&&own.status==LotStatus.STORED
@@ -857,6 +862,7 @@ public final class CommerceService {
                 state.changed();data.setDirty();return;
             }
         }
+        if(!lot.equipped&&NpcRefining.retainOrStart(server,data,state,hunter,lot,item,cycle))return;
         if(!lot.equipped&&NpcArtifactUse.retainReserve(server,data,state,hunter,lot))return;
         long heldSince=Math.max(lot.ownedSinceCycle,lot.endsCycle);
         if (!lot.equipped && canWork(server, hunter) && cycle>=heldSince && cycle-heldSince>=7 && cycle <= Long.MAX_VALUE - 3) {
@@ -1079,8 +1085,8 @@ public final class CommerceService {
         if (state.pendingCycle >= 60) changed |= state.contracts.values().removeIf(c -> c.status != ContractStatus.ACTIVE && state.pendingCycle - c.createdCycle > 60);
         if (changed) state.changed();
     }
-    private static int activeOrders(CommerceState state, UUID specialist) { return (int) state.orders.values().stream().filter(o -> o.specialist.equals(specialist) && o.status == OrderStatus.WORKING).count(); }
-    private static boolean canWork(MinecraftServer server, SocietyHunterProfile profile) { return profile != null && profile.status == HunterLifeStatus.ACTIVE && !profile.retirementRequested && profile.injuryDaysRemaining <= 0 && profile.isOperationallyIdle(); }
+    static int activeOrders(CommerceState state, UUID specialist) { return (int) state.orders.values().stream().filter(o -> o.specialist.equals(specialist) && o.status == OrderStatus.WORKING).count(); }
+    static boolean canWork(MinecraftServer server, SocietyHunterProfile profile) { return profile != null && profile.status == HunterLifeStatus.ACTIVE && !profile.retirementRequested && profile.injuryDaysRemaining <= 0 && profile.isOperationallyIdle(); }
     private static String profession(MinecraftServer server, SocietyHunterProfile profile) {
         var services = SocietyServices.state(server);
         if (services != null) {
@@ -1090,7 +1096,7 @@ public final class CommerceService {
         return profile.staffRole == null ? "HUNTER" : profile.staffRole.toUpperCase(Locale.ROOT);
     }
     private static boolean specialist(MinecraftServer server, SocietyHunterProfile profile) { return List.of("BLACKSMITH", "ENCHANTER", "ALCHEMIST", "ENGINEER", "RESEARCHER").contains(profession(server,profile)); }
-    private static boolean canRepair(MinecraftServer server, SocietyHunterProfile profile) { return List.of("BLACKSMITH", "ENGINEER").contains(profession(server,profile)); }
+    static boolean canRepair(MinecraftServer server, SocietyHunterProfile profile) { return List.of("BLACKSMITH", "ENGINEER").contains(profession(server,profile)); }
     private static boolean canManage(MinecraftServer server, SocietyHunterProfile profile) { return List.of("ASSOCIATION", "CIVILIAN", "RESEARCHER").contains(profession(server,profile)); }
     private static boolean professionAllows(MinecraftServer server, SocietyHunterProfile specialist, ItemStack output) {
         String career = profession(server,specialist);

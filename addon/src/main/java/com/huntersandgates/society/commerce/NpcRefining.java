@@ -1,0 +1,121 @@
+package com.huntersandgates.society.commerce;
+
+import com.huntersandgates.equipment.GateDepositPlan;
+import com.huntersandgates.equipment.NativeRefiningCommission;
+import com.nexshey.huntersociety.data.HunterLifeStatus;
+import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import java.util.Arrays;
+import java.util.UUID;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import static com.huntersandgates.society.commerce.CommerceState.*;
+
+/** Autonomous specialist refining consumes two actual owned lots on the existing finite society scheduler. */
+final class NpcRefining {
+    private static GateDepositPlan.Metal metal(ItemStack raw){
+        if(raw==null||raw.isEmpty()||raw.getCount()!=1)return null;
+        String id=BuiltInRegistries.ITEM.getKey(raw.getItem()).toString();
+        return Arrays.stream(GateDepositPlan.Metal.values()).filter(m->m.rawId().equals(id)).findFirst().orElse(null);
+    }
+    static boolean isInput(ItemStack item){return item!=null&&!item.isEmpty()&&(metal(item)!=null||item.is(Items.COAL));}
+    private static ItemStack decode(MinecraftServer server,Lot lot){return ItemStack.parseOptional(server.registryAccess(),lot.stack);}
+    private static CompoundTag encode(MinecraftServer server,ItemStack stack){return stack.isEmpty()?new CompoundTag():(CompoundTag)stack.save(server.registryAccess());}
+    static boolean working(CommerceState state,UUID hunter){
+        var owner=Owner.hunter(hunter);
+        return state.lots.values().stream().anyMatch(l->l.owner.equals(owner)&&l.refining!=null);
+    }
+    private static boolean specialist(MinecraftServer server,SocietyHunterProfile profile){
+        return CommerceService.canWork(server,profile)&&CommerceService.canRepair(server,profile);
+    }
+    private static boolean available(Lot lot,Owner owner,int region){
+        return lot.status==LotStatus.STORED&&lot.owner.equals(owner)&&!lot.equipped&&lot.accessorySlot.isEmpty()
+            &&lot.armorSlot.isEmpty()&&lot.armorViewEntity==null&&lot.bidder==null
+            &&(lot.stockCountry<0||lot.stockCountry==region);
+    }
+    private static Lot input(MinecraftServer server,CommerceState state,Owner owner,int region,boolean raw){
+        for(var lot:state.lots.values()){
+            if(!available(lot,owner,region))continue;
+            var stack=decode(server,lot);
+            if(raw?metal(stack)!=null:stack.is(Items.COAL))return lot;
+        }
+        return null;
+    }
+    static boolean wantsPurchase(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                 SocietyHunterProfile profile,ItemStack offered){
+        if(!specialist(server,profile)||working(state,profile.hunterId)||CommerceService.activeOrders(state,profile.hunterId)>0)return false;
+        var owner=Owner.hunter(profile.hunterId);int region=RegionalFreightService.residence(server,owner);
+        if(region<0)return false;
+        var raw=input(server,state,owner,region,true);
+        var fuel=input(server,state,owner,region,false);
+        // Acquire only one raw lot and its real fuel; no endless resource stockpiling.
+        if(offered.is(Items.COAL))return raw!=null&&fuel==null;
+        var metal=metal(offered);if(metal==null||raw!=null)return false;
+        var result=new ItemStack(BuiltInRegistries.ITEM.get(NativeRefiningCommission.recipeId(metal)));
+        return !result.isEmpty()&&profile.professionalReputation>=result.getRarity().ordinal()*15;
+    }
+    static boolean retainOrStart(MinecraftServer server,HunterSocietySavedData data,CommerceState state,
+                                 SocietyHunterProfile profile,Lot lot,ItemStack item,long cycle){
+        if(!isInput(item)||!CommerceService.canRepair(server,profile))return false;
+        int region=RegionalFreightService.residence(server,lot.owner);
+        if(region<0||!available(lot,lot.owner,region))return false;
+        var raw=input(server,state,lot.owner,region,true);
+        var fuel=input(server,state,lot.owner,region,false);
+        if(lot!=raw&&lot!=fuel)return false;
+        if(raw==null||fuel==null||!specialist(server,profile)||working(state,profile.hunterId)
+                ||CommerceService.activeOrders(state,profile.hunterId)>0)return true;
+        var original=decode(server,raw);var coal=decode(server,fuel);
+        var metal=metal(original);if(metal==null)return false;
+        var recipe=NativeRefiningCommission.recipeId(metal);
+        var result=NativeRefiningCommission.refine(server.overworld(),recipe,original,coal).orElse(null);
+        if(result==null||profile.professionalReputation<result.getRarity().ordinal()*15)return false;
+        var quote=NativeIndustrialContext.quote(server,data,state,profile,recipe,result);
+        if(quote.key()==null||!state.canReserveProduction(quote.key()))return true;
+        int required=Math.min(30,CommerceRules.workDays(profile.professionalReputation,result.getRarity().ordinal())+quote.terms().extraDays());
+        raw.stockCountry=region;fuel.stockCountry=region;
+        raw.status=LotStatus.REFINING;fuel.status=LotStatus.REFINING;
+        raw.refining=new RefiningJob(fuel.id,quote.key(),required,0);fuel.refiningFor=raw.id;
+        raw.lastActionCycle=cycle;fuel.lastActionCycle=cycle;
+        state.changed();data.setDirty();return true;
+    }
+    private static void unlock(Lot raw,Lot fuel,long cycle){
+        raw.refining=null;raw.status=LotStatus.STORED;raw.lastActionCycle=cycle;
+        fuel.refiningFor=null;fuel.status=LotStatus.STORED;fuel.lastActionCycle=cycle;
+    }
+    static void advance(MinecraftServer server,HunterSocietySavedData data,CommerceState state,Lot raw,long cycle){
+        var job=raw.refining;
+        if(job==null||raw.status!=LotStatus.REFINING||cycle<=raw.lastActionCycle)return;
+        var fuel=state.lots.get(job.fuel());
+        if(fuel==null||fuel.status!=LotStatus.REFINING||!raw.id.equals(fuel.refiningFor)
+                ||!raw.owner.equals(fuel.owner)||raw.stockCountry!=fuel.stockCountry)return;
+        var profile=data.getHunterProfile(raw.owner.id());if(profile==null)return;
+        if(profile.status==HunterLifeStatus.DEAD||profile.status==HunterLifeStatus.RETIRED||!CommerceService.canRepair(server,profile)){
+            unlock(raw,fuel,cycle);state.changed();data.setDirty();return;
+        }
+        if(!specialist(server,profile)||!NativeIndustrialContext.sameWorkshopRegion(server,profile,job.production()))return;
+        var original=decode(server,raw);var coal=decode(server,fuel);
+        var result=NativeRefiningCommission.refine(server.overworld(),ResourceLocation.parse(job.production().recipe()),original,coal).orElse(null);
+        if(result==null||!BuiltInRegistries.ITEM.getKey(result.getItem()).toString().equals(job.production().item()))return;
+        if(job.completed()+1<job.required()){
+            raw.refining=new RefiningJob(job.fuel(),job.production(),job.required(),job.completed()+1);
+            raw.lastActionCycle=cycle;state.changed();data.setDirty();return;
+        }
+        // Prepare exact encoded outputs before the single authoritative commit.
+        coal.shrink(1);var product=encode(server,result);var remaining=encode(server,coal);
+        if(!state.recordProduction(job.production(),cycle))return;
+        unlock(raw,fuel,cycle);
+        raw.stack=product;raw.title=result.getHoverName().getString().substring(0,Math.min(160,result.getHoverName().getString().length()));
+        raw.ownedSinceCycle=Math.max(raw.ownedSinceCycle,cycle);
+        fuel.stack=remaining;if(coal.isEmpty())fuel.status=LotStatus.CLAIMED;
+        state.changed();data.setDirty();
+        var services=com.huntersandgates.society.SocietyServices.state(server);
+        if(services!=null)services.life().recordProfessionalWork(profile.hunterId,cycle);
+        profile.professionalReputation=Math.min(100,profile.professionalReputation+1);
+        profile.addCareerEvent("Refined "+raw.title+" from owned raw material and fuel.");
+    }
+    private NpcRefining(){}
+}

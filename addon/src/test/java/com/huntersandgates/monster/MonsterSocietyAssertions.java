@@ -53,7 +53,7 @@ public final class MonsterSocietyAssertions {
         check(advanced.summary().colonies() == 2, "Noncolonizing species expanded");
         check(advanced.colony(undead).orElseThrow().population() == 9, "Undead reproduced without supported mechanic");
         check(advanced.colony(dragon).orElseThrow().population() <= 12, "Dragon capacity");
-        byte[] bytes = advanced.encode(); byte[] future = bytes.clone(); future[3] = 7;
+        byte[] bytes = advanced.encode(); byte[] future = bytes.clone(); future[3] = 8;
         rejects(() -> MonsterSocietyState.decode(future));
         rejects(() -> MonsterSocietyState.decode(Arrays.copyOf(bytes, bytes.length - 1)));
         rejects(() -> MonsterSocietyState.decode(Arrays.copyOf(bytes, bytes.length + 1)));
@@ -99,7 +99,7 @@ public final class MonsterSocietyAssertions {
         var original = migrated.colony(west).orElseThrow();
         check(original.population() == 9 && original.stock() == 24 && migrated.strategy(west).orElseThrow().faction().equals(original.id()), "Legacy colony retained without invented lineage");
         check(MonsterSocietyState.decode(migrated.encode()).colony(west).orElseThrow().equals(original), "Migrated record round-trip");
-        byte[] invalid = migrated.encode(); invalid[invalid.length - 38] = 127; // alert high byte (no rival)
+        byte[] invalid = migrated.encode(); invalid[invalid.length - 42] = 127; // alert high byte (no rival)
         rejects(() -> MonsterSocietyState.decode(invalid));
     }
     private static byte[] legacyCheckpoint(long seed) {
@@ -163,7 +163,7 @@ public final class MonsterSocietyAssertions {
         check(fallen.elite(region).orElseThrow().id().equals(original.id()) && fallen.elite(region).orElseThrow().fallen() == 63, "Death keeps the historical identity");
         var later = run(fallen, 90, 32, true);
         check(later.elite(region).orElseThrow().equals(fallen.elite(region).orElseThrow()), "Dead exceptional monster never respawns");
-        byte[] invalid = later.encode(); invalid[invalid.length - 9] = 127;
+        byte[] invalid = later.encode(); invalid[invalid.length - 13] = 127;
         rejects(() -> MonsterSocietyState.decode(invalid));
     }
     private static byte[] eliteFixture(long seed, boolean starving) {
@@ -217,7 +217,7 @@ public final class MonsterSocietyAssertions {
                 check(!history.getLast().id().equals(prior.id()) && history.getLast().emerged() == 77, "Successor is a new identity");
                 check(candidate.castes(west).exceptional() == 1 && candidate.colony(west).orElseThrow().population() == 22, "One existing guard promoted");
                 check(Arrays.equals(candidate.encode(), MonsterSocietyState.decode(candidate.encode()).encode()), "History round-trip");
-                byte[] invalid = candidate.encode(); invalid[invalid.length - 17] = 70;
+                byte[] invalid = candidate.encode(); invalid[invalid.length - 21] = 70;
                 byte[] corrupt = invalid; rejects(() -> MonsterSocietyState.decode(corrupt));
                 successor = candidate;
             }
@@ -329,7 +329,7 @@ public final class MonsterSocietyAssertions {
         scout = run(scout, 33, 1, true);
         check(scout.expedition(home).orElseThrow().status() == MonsterExpeditions.Status.SCOUTED && scout.travelingGuards() == 0
                 && scout.colony(home).orElseThrow().guards() == 8, "Scouts return to the existing roster");
-        byte[] invalid = scout.encode(); invalid[invalid.length - 1] = 127;
+        byte[] invalid = scout.encode(); invalid[invalid.length - 5] = 127;
         rejects(() -> MonsterSocietyState.decode(invalid));
     }
     private static byte[] expeditionFixture(boolean allied, boolean starving) {
@@ -379,7 +379,7 @@ public final class MonsterSocietyAssertions {
         check(completed.equals(state.expedition(home).orElseThrow()) && completed.status() == MonsterExpeditions.Status.RAIDED, "Completed operation archived");
         var retained = run(state, 50, 1, true);
         check(retained.lastRaid(home).orElseThrow().equals(completed), "Archive survives later days and reloads");
-        byte[] invalid = retained.encode(); invalid[invalid.length - 1] = 127;
+        byte[] invalid = retained.encode(); invalid[invalid.length - 5] = 127;
         rejects(() -> MonsterSocietyState.decode(invalid));
 
         var strong = run(MonsterSocietyState.decode(raidFixture(1, 1, 16, false, false)), 45, 32, false);
@@ -452,8 +452,70 @@ public final class MonsterSocietyAssertions {
             out.writeUTF(EliteTrait.ABYSSAL_VANGUARD.name()); out.writeLong(28); out.writeLong(-1);
         }
     }
+    public static void autonomousDiplomacy() {
+        Region west = new Region(0,0), east = new Region(1,0);
+        var state = new MonsterSocietyState(0, 0);
+        var a = state.found(west, Species.GOBLIN, 0);
+        var b = state.found(east, Species.ORC, 0);
+        var distant = state.found(new Region(100,100), Species.ORC, 0);
+        var copy = MonsterSocietyState.decode(state.encode());
+        state = run(state, 21, 32, false);
+        var treaty = state.relation(a.id(), b.id()).orElseThrow();
+        check(treaty.stance() == MonsterDiplomacy.Stance.COOPERATIVE && treaty.meetings() == 3, "Three peaceful meetings build cooperation");
+        check(state.relation(b.id(),a.id()).orElseThrow().equals(treaty) && state.relation(a.id(),distant.id()).isEmpty(), "Symmetric local relations, not global alliances");
+        check(!state.strategy(west).orElseThrow().faction().equals(state.strategy(east).orElseThrow().faction()), "Cooperation does not merge independent factions");
+        state = run(state, 70, 32, false); copy = run(copy, 70, 1, true);
+        check(Arrays.equals(state.encode(),copy.encode()), "Diplomacy is deterministic across interrupted work");
+        check(state.relation(a.id(), b.id()).orElseThrow().suppliesShared() > 0, "Natural cross-faction aid transfers actual resources");
+        check(state.strategy(west).orElseThrow().contacts() == 0 && state.lastRaid(west).isEmpty(), "Cooperating factions do not fight each other");
+        var scarce = MonsterSocietyState.decode(diplomacyFixture(false));
+        var scarceA = scarce.colony(west).orElseThrow(); var scarceB = scarce.colony(east).orElseThrow();
+        check(scarce.factionRelations() == 0, "Old schema migrates without invented treaty");
+        scarce = run(scarce, 14, 1, true);
+        check(scarce.relation(scarceA.id(),scarceB.id()).orElseThrow().stance() == MonsterDiplomacy.Stance.WARY, "Repeated scarcity causes tension");
+        check(scarce.strategy(west).orElseThrow().contacts() == 0, "Tension is not immediate combat");
+        scarce = run(scarce, 21, 1, true);
+        check(scarce.relation(scarceA.id(),scarceB.id()).orElseThrow().stance() == MonsterDiplomacy.Stance.HOSTILE, "Sustained scarcity creates hostility");
+        check(scarce.strategy(west).orElseThrow().losses() + scarce.strategy(east).orElseThrow().losses() == 1, "Hostile armed border encounter consumes actual guard");
+        var four = MonsterSocietyState.decode(diplomacyFixture(true));
+        var f1 = four.colony(west).orElseThrow(); var f2 = four.colony(east).orElseThrow();
+        four = run(four, 7, 1, true);
+        check(four.factionRelations() == 1 && four.relation(f1.id(),f2.id()).orElseThrow().meetings() == 1, "Multiple shared borders cannot multiply diplomatic meetings");
+        var supply = MonsterSocietyState.decode(diplomacyFixture(false));
+        var donor = supply.colony(west).orElseThrow(); var recipient = supply.colony(east).orElseThrow();
+        supply.adjustExpeditionRoster(west,0,100);
+        donor = supply.colony(west).orElseThrow();
+        int moved = supply.shareSupplies(donor,recipient);
+        check(moved == 12 && supply.colony(west).orElseThrow().stock() == donor.stock()-moved
+                && supply.colony(east).orElseThrow().stock() == recipient.stock()+moved, "Cross-species compatible food transfer is conserved");
+        byte[] invalid = state.encode(); invalid[invalid.length-8] = 127;
+        rejects(() -> MonsterSocietyState.decode(invalid));
+    }
+    private static byte[] diplomacyFixture(boolean four) {
+        try {
+            var state = new MonsterSocietyState(0,0);
+            var a = state.found(new Region(0,0),Species.GOBLIN,0);
+            var b = state.found(new Region(1,0),Species.ORC,0);
+            var bytes = new java.io.ByteArrayOutputStream();
+            try (var out = new java.io.DataOutputStream(bytes)) {
+                out.writeInt(6); out.writeLong(0); out.writeLong(0); out.writeBoolean(false); out.writeInt(four ? 4 : 2);
+                writeFixtureColony(out,a,0,8,15,24,512,a.id()); out.writeByte(0);
+                if (four) {
+                    var child = state.found(new Region(0,1),Species.GOBLIN,0);
+                    writeFixtureColony(out,child,0,8,15,24,512,a.id()); out.writeByte(0);
+                }
+                writeFixtureColony(out,b,0,6,17,24,512,b.id()); out.writeByte(0);
+                if (four) {
+                    var child = state.found(new Region(1,1),Species.ORC,0);
+                    writeFixtureColony(out,child,0,6,17,24,512,b.id()); out.writeByte(0);
+                }
+                out.writeInt(0); out.writeInt(0);
+            }
+            return bytes.toByteArray();
+        } catch (java.io.IOException impossible) { throw new java.io.UncheckedIOException(impossible); }
+    }
     public static void main(String[] args) {
-        ecologyAndPersistence(); speciesAndValidation(); futureFounderAndCap(); neighboringFactionsAndMigration(); exceptionalMonstersAndCastes(); successionAndAlliedLogistics(); factionExpeditions(); organizedRaids();
-        System.out.println("PASS: ecology, lineage, border conflict, deterministic interrupted checkpoints, species limits, migration, malformed saves, clock, region cap, exceptional emergence/death, castes, succession, allied logistics faction expeditions and organized raids");
+        ecologyAndPersistence(); speciesAndValidation(); futureFounderAndCap(); neighboringFactionsAndMigration(); exceptionalMonstersAndCastes(); successionAndAlliedLogistics(); factionExpeditions(); organizedRaids(); autonomousDiplomacy();
+        System.out.println("PASS: ecology, lineage, border conflict, deterministic interrupted checkpoints, species limits, migration, malformed saves, clock, region cap, exceptional emergence/death, castes, succession, allied logistics faction expeditions organized raids and autonomous diplomacy");
     }
 }

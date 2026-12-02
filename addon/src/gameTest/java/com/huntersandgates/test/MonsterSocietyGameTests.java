@@ -165,6 +165,28 @@ public final class MonsterSocietyGameTests {
     }
 
     @GameTest(template = "empty", timeoutTicks = 40)
+    public static void monsterEcologyPersistsAutonomousFactionRelations(GameTestHelper helper) {
+        var state = new MonsterSocietyState(0, 0);
+        var a = state.found(new Region(0, 0), Species.GOBLIN, 0);
+        var b = state.found(new Region(1, 0), Species.ORC, 0);
+        while (state.completedDay() < 21) state.advance(21, 32);
+        var relation = state.relation(a.id(), b.id()).orElseThrow();
+        helper.assertTrue(relation.stance() == com.huntersandgates.monster.MonsterDiplomacy.Stance.COOPERATIVE
+                && relation.meetings() == 3, "Three real peaceful meetings create cooperation");
+        state.advance(22, 1);
+        var registries = helper.getLevel().registryAccess();
+        var encoded = new MonsterSocietySavedData(state).save(new CompoundTag(), registries);
+        var restored = MonsterSocietySavedData.load(encoded, registries);
+        helper.assertTrue(restored.healthy(0) && Arrays.equals(state.encode(), restored.state().encode()), "Native NBT preserves the relation and pending work");
+        while (state.completedDay() < 70) state.advance(70, 32);
+        while (restored.state().completedDay() < 70) restored.state().advance(70, 1);
+        helper.assertTrue(Arrays.equals(state.encode(), restored.state().encode()), "Reload cannot repeat faction meetings or supplies");
+        helper.assertTrue(restored.state().relation(a.id(), b.id()).orElseThrow().suppliesShared() > 0,
+                "Autonomous cooperating factions share existing resources");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 40)
     public static void monsterEcologyPreservesUnreadableSavedData(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
         var corrupt = new CompoundTag();

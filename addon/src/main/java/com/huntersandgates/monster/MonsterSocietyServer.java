@@ -62,7 +62,7 @@ public final class MonsterSocietyServer {
         if (saved == null) { source.sendSuccess(() -> Component.literal("Monster society prototype is dormant. Use /hgmobs found <species> in the overworld to create an abstract test colony."), false); return 1; }
         if (!saved.healthy(seed(server))) { source.sendFailure(Component.literal("Monster society checkpoint is read-only or belongs to another seed.")); return 0; }
         var state = saved.state(); var summary = state.summary();
-        source.sendSuccess(() -> Component.literal("Abstract ecology: " + summary.colonies() + " regions, " + summary.extinct() + " extinct, " + summary.population() + " monsters (" + state.travelingGuards() + " traveling guards), " + state.livingElites() + " living exceptional individuals; day " + summary.completedDay() + (summary.pending() ? " (work pending)" : "")), false);
+        source.sendSuccess(() -> Component.literal("Abstract ecology: " + summary.colonies() + " regions, " + summary.extinct() + " extinct, " + summary.population() + " monsters (" + state.travelingGuards() + " traveling guards), " + state.livingElites() + " living exceptional individuals, " + state.factionRelations() + " faction relations; day " + summary.completedDay() + (summary.pending() ? " (work pending)" : "")), false);
         if (source.getEntity() instanceof ServerPlayer player && player.level().dimension().equals(Level.OVERWORLD)) {
             state.colony(region(player)).ifPresent(c -> {
                 var memory = state.strategy(c.region()).orElseThrow();
@@ -71,6 +71,12 @@ public final class MonsterSocietyServer {
                 state.expedition(c.region()).ifPresent(mission -> source.sendSuccess(() -> Component.literal("Expedition " + mission.kind() + " " + mission.status() + " target=" + mission.target() + " departed day=" + mission.departed() + " transition/outcome day=" + mission.due() + " observation=" + mission.observation() + (mission.observedDay() < 0 ? "" : " observed day=" + mission.observedDay()) + " id=" + mission.id()), false));
                 state.expedition(c.region()).filter(m -> m.kind() == MonsterExpeditions.Kind.RAID).ifPresent(m -> source.sendSuccess(() -> Component.literal("Raid intel day=" + m.intelDay() + " survivors=" + m.survivors() + " result=" + m.raidOutcome() + " attacker losses=" + m.attackerLosses() + " defender losses=" + m.defenderLosses() + " stock disrupted=" + m.stockDisrupted()), false));
                 state.lastRaid(c.region()).ifPresent(m -> source.sendSuccess(() -> Component.literal("Last completed raid " + m.id() + " against " + m.target() + ": " + m.raidOutcome() + " return=" + m.status() + " attacker losses=" + m.attackerLosses() + " defender losses=" + m.defenderLosses() + " stock disrupted=" + m.stockDisrupted() + " completed day=" + m.due()), false));
+                var relations = state.relationsFor(memory.faction());
+                for (var relation : relations.stream().limit(6).toList()) {
+                    var partner = relation.first().equals(memory.faction()) ? relation.second() : relation.first();
+                    source.sendSuccess(() -> Component.literal("Faction relation " + partner + ": " + relation.stance() + " trust=" + relation.trust() + " meetings=" + relation.meetings() + " supplies shared=" + relation.suppliesShared() + " last meeting day=" + relation.lastDay()), false);
+                }
+                if (relations.size() > 6) source.sendSuccess(() -> Component.literal("Additional relations: " + (relations.size() - 6)), false);
                 var history = state.eliteHistory(c.region());
                 if (!history.isEmpty()) source.sendSuccess(() -> Component.literal("Exceptional generations=" + history.size() + "/" + MonsterSocietyState.MAX_ELITE_GENERATIONS), false);
                 for (var elite : history)

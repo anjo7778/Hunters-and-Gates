@@ -6,8 +6,8 @@ import java.util.*;
 
 /** First-party abstract ecology. No entity, item, raid, terrain or chunk ownership. */
 public final class MonsterSocietyState {
-    public static final int REGION_SIZE = 256, MAX_COLONIES = 1024, MAX_VISITS = 32, MAX_BYTES = 768_000;
-    private static final int SCHEMA = 6, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
+    public static final int REGION_SIZE = 256, MAX_COLONIES = 1024, MAX_VISITS = 32, MAX_BYTES = 1_000_000;
+    private static final int SCHEMA = 7, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
     public enum Species {
         INSECTOID(256, 3, 64, 3, true), GOBLIN(128, 3, 32, 2, true),
         ORC(128, 4, 28, 1, true), UNDEAD(128, 2, 12, 0, false),
@@ -105,6 +105,7 @@ public final class MonsterSocietyState {
     private final NavigableMap<Region, Elite> elites = new TreeMap<>();
     private final NavigableMap<Region, List<Elite>> predecessors = new TreeMap<>();
     private final MonsterExpeditions expeditions = new MonsterExpeditions();
+    private final MonsterDiplomacy diplomacy = new MonsterDiplomacy();
 
     public MonsterSocietyState(long seed, long completedDay) {
         if (completedDay < 0) throw new IllegalArgumentException("Negative world day");
@@ -116,6 +117,9 @@ public final class MonsterSocietyState {
     public List<Colony> colonies() { return List.copyOf(colonies.values()); }
     public Optional<Strategy> strategy(Region region) { return Optional.ofNullable(strategies.get(region)); }
     public Optional<MonsterExpeditions.Mission> expedition(Region home) { return expeditions.mission(home); }
+    public Optional<MonsterDiplomacy.Relation> relation(UUID first, UUID second) { return diplomacy.relation(first, second); }
+    public int factionRelations() { return diplomacy.size(); }
+    public List<MonsterDiplomacy.Relation> relationsFor(UUID faction) { return diplomacy.forFaction(faction); }
     public int travelingGuards() { return expeditions.traveling(); }
     public Optional<MonsterExpeditions.Mission> lastRaid(Region home) { return expeditions.lastRaid(home); }
     /** Internal transaction helper: ordinary guards and finite supplies only. */
@@ -320,10 +324,16 @@ public final class MonsterSocietyState {
                 shareSupplies(current, other);
                 continue;
             }
-            if (current.species == other.species) continue;
-            boolean hostile = inherentlyHostile(current.species, other.species);
             boolean scarcity = current.stock < current.population() * 2 || other.stock < other.population() * 2;
-            if (!hostile && !scarcity) continue;
+            if (MonsterDiplomacy.negotiable(current.species, other.species)) {
+                var relation = diplomacy.meet(this, current, other, day);
+                if (relation == null || relation.stance() != MonsterDiplomacy.Stance.HOSTILE || !scarcity
+                        || current.species == other.species) continue;
+                current = colonies.get(region); other = colonies.get(otherRegion);
+            } else {
+                if (current.species == other.species) continue;
+                if (!inherentlyHostile(current.species, other.species) && !scarcity) continue;
+            }
             // A contact is a warning; an armed skirmish needs both sides to commit actual guards and supplies.
             boolean clash = current.guards > 0 && other.guards > 0 && current.stock >= 2 && other.stock >= 2;
             int lossA = 0, lossB = 0;
@@ -342,17 +352,18 @@ public final class MonsterSocietyState {
         }
     }
     /** One weekly contact can transfer surplus, never create it; no transfer from a starving ally. */
-    private void shareSupplies(Colony a, Colony b) {
-        if (a.species != b.species) throw new IllegalStateException("Inconsistent allied species");
+    int shareSupplies(Colony a, Colony b) {
+        if (resource(a.species) != resource(b.species)) throw new IllegalStateException("Incompatible supplies");
         int surplusA = Math.max(0, a.stock - 3 * a.population());
         int surplusB = Math.max(0, b.stock - 3 * b.population());
         int needA = Math.max(0, 2 * a.population() - a.stock);
         int needB = Math.max(0, 2 * b.population() - b.stock);
         int aToB = Math.min(12, Math.min(surplusA, Math.min(needB, b.species.stockCapacity() - b.stock)));
         int bToA = Math.min(12, Math.min(surplusB, Math.min(needA, a.species.stockCapacity() - a.stock)));
-        if (aToB == 0 && bToA == 0) return;
+        if (aToB == 0 && bToA == 0) return 0;
         colonies.put(a.region, withStock(a, a.stock - aToB + bToA));
         colonies.put(b.region, withStock(b, b.stock + aToB - bToA));
+        return aToB + bToA;
     }
     private static Colony withStock(Colony c, int stock) {
         return new Colony(c.id, c.region, c.species, c.founded, c.lastDay, c.leaders,
@@ -420,6 +431,7 @@ public final class MonsterSocietyState {
                     }
                 }
                 expeditions.write(out);
+                diplomacy.write(out);
             }
             byte[] result = bytes.toByteArray();
             if (result.length > MAX_BYTES) throw new IllegalStateException("Ecology checkpoint too large");
@@ -494,6 +506,7 @@ public final class MonsterSocietyState {
                 }
             }
             if (schema >= 5) state.expeditions.read(in, state, schema);
+            if (schema >= 7) state.diplomacy.read(in, state, identities, state.cursor == null ? state.completedDay : Math.addExact(state.completedDay, 1));
             if (in.read() != -1) throw new IllegalArgumentException("Trailing ecology bytes");
             return state;
         } catch (IOException | ArithmeticException malformed) { throw new IllegalArgumentException("Unreadable ecology checkpoint", malformed); }

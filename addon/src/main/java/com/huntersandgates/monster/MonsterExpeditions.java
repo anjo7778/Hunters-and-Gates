@@ -79,8 +79,10 @@ public final class MonsterExpeditions {
     private static boolean raidHostile(MonsterSocietyState state, Colony home, Colony target) {
         var own = state.strategy(home.region()).orElseThrow();
         var other = state.strategy(target.region()).orElseThrow();
-        return home.species() != target.species() && !own.faction().equals(other.faction())
-                && (inherentlyHostile(home.species(), target.species()) || other.faction().equals(own.lastRival()));
+        if (home.species() == target.species() || own.faction().equals(other.faction())) return false;
+        if (MonsterDiplomacy.negotiable(home.species(), target.species()))
+            return state.relation(own.faction(), other.faction()).map(r -> r.stance() == MonsterDiplomacy.Stance.HOSTILE).orElse(false);
+        return inherentlyHostile(home.species(), target.species()) || other.faction().equals(own.lastRival());
     }
     /** A raid may wait for a later-coordinate target to finish its own ecology. Only adjacent origins can be pending. */
     void resolveIncoming(MonsterSocietyState state, Region target, long day) {

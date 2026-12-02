@@ -334,3 +334,49 @@ work is needed for large-scale campaigns, actual territorial takeover,
 individual AI, physical materialization and gate/Association integration.
 Do not promote this abstract warfare slice as a physical monster invasion
 or a completed release.
+
+## Revision 7 — autonomous monster faction diplomacy
+
+This increment adds a bounded first-party MonsterDiplomacy ledger, initially
+for goblin and orc factions, including independent factions of the same
+eligible species. Other species retain the previous interaction policy.
+The first real eligible border meeting creates a bilateral relation with
+a stable pair of founder IDs. An eligible pair meets at most once per
+seventh world day, even when it has multiple shared borders. The record
+preserves first/latest meeting days, count, bounded trust and cumulative
+supplies shared. Three consistently peaceful meetings earn cooperation;
+persistent unmet scarcity can build wariness and hostility. Trust is
+bounded to -6..6; these are provisional abstract decision values, not
+player-facing RPG levels or a claim of actual negotiations/animation.
+
+Cooperating factions can share compatible food resources through the same
+conserved supply-transfer helper: preserve the donor reserve, debit and
+credit the actual stocks, cap transfer at 12 units and never merge faction
+identities. A successful transfer may build trust; scarcity without aid
+can lower it. No separate trade currency, automatic global alliances,
+distant telepathy or invented deliveries. Different-species negotiable
+factions do not engage in border combat unless hostile and experiencing
+scarcity; an organized raid requires a hostile relationship at departure
+and resolution. Same-species armed conflict remains disabled. Meetings
+are based on committed daily colony records and remain coordinate ordered;
+this is not full simultaneous strategic planning, explicit treaty
+negotiation, diplomacy with humans, territorial conquest or live NPC AI.
+
+The inner checkpoint is schema 7 (outer NBT envelope remains 1). Schemas
+1–6 remain readable without inventing past diplomacy. The ledger caps
+records at 2,048 and total checkpoint bytes at 1,000,000; validates root
+ownership, eligible species, symmetric key uniqueness, contact dates,
+bounded trust, counts and resource totals. A full relation ledger does
+not fabricate further relations; existing ones remain. Owner debug status
+shows the global relation count and up to six local faction relations.
+
+OpenJDK 21 compiled the exact domain/expedition/diplomacy sources and all
+nine standalone regression groups passed, including every prior case.
+New cases exercise naturally earned cooperation and aid, sustained scarcity,
+hostile border encounters, separation of independent factions, distant
+exclusion, once-per-pair meetings, exact compatible resource transfer,
+schema-6 migration, malformed records and byte-identical interrupted
+save/reload. A new native GameTest exercises the actual NBT adapter with
+a cooperative relation and partial work; full Minecraft verification of
+this increment remains pending. No new dependencies, assets, physical
+entities, gate integration, block changes or pack changes are introduced.

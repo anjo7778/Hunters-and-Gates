@@ -6,6 +6,7 @@ final class MonsterSocietyStateTest {
     @Test void ecologyAndPersistence() { MonsterSocietyAssertions.ecologyAndPersistence(); }
     @Test void speciesAndValidation() { MonsterSocietyAssertions.speciesAndValidation(); }
     @Test void futureFounderAndCap() { MonsterSocietyAssertions.futureFounderAndCap(); }
+    @Test void autonomousDiplomacy() { MonsterSocietyAssertions.autonomousDiplomacy(); }
     @Test void organizedRaids() { MonsterSocietyAssertions.organizedRaids(); }
     @Test void factionExpeditions() { MonsterSocietyAssertions.factionExpeditions(); }
     @Test void successionAndAlliedLogistics() { MonsterSocietyAssertions.successionAndAlliedLogistics(); }

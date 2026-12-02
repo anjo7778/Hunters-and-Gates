@@ -1114,6 +1114,83 @@ public final class NativeSocietyCommerceGameTests {
         helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcSoulAnchorPaysForOneNativeFatalHitWard(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Soul ward owner",1000,"Fighter");
+            var d=com.huntersandgates.equipment.CatalogArtifactContent.find("soul_anchor").orElseThrow();
+            var lot=f.sellToNpc(seller,buyer,new ItemStack(d.item()));
+            var hunter=f.materialize(buyer);hunter.setNoAi(false);
+            var foe=EntityType.HUSK.create(helper.getLevel());
+            helper.assertTrue(foe!=null,"Real monster");
+            try{
+                foe.setNoAi(true);foe.setNoGravity(true);foe.setPos(hunter.getX(),hunter.getY(),hunter.getZ()+3);
+                helper.assertTrue(helper.getLevel().addFreshEntity(foe),"Loaded native hostile");
+                hunter.setHealth(1);hunter.setTarget(null);
+                var before=lot.stack.copy();
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)&&before.equals(lot.stack),
+                    "Injured but safe Hunter preserves limited ward charges");
+                hunter.setTarget(foe);
+                helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&com.huntersandgates.equipment.SoulAnchorWard.armedNative(hunter)
+                    &&d.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==d.charges()-1,
+                    "Actual finite paid ward arms against a nearby hostile");
+                hunter.invulnerableTime=0;
+                hunter.hurt(foe.damageSources().mobAttack(foe),10000);
+                helper.assertTrue(hunter.isAlive()&&hunter.getHealth()>=1
+                    &&!com.huntersandgates.equipment.SoulAnchorWard.armedNative(hunter),
+                    "Native eligible fatal hit spends the single ward before death");
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter),
+                    "Shared persistent family deadline denies rearming");
+            }finally{foe.discard();com.huntersandgates.equipment.SoulAnchorWard.forgetNative(hunter);}
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=100)
+    public static void npcMonarchCrownHealsOnlyActualLiveOwnedSummonLeases(GameTestHelper helper){
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper)){
+            var buyer=f.hunter("Crown summoner owner",1000,"Mage");
+            buyer.level=41;
+            var carrier=(com.huntersandgates.society.NativeGrowthCarrier)(Object)buyer;
+            carrier.hg$setGrowth(com.huntersandgates.society.NativeGrowthState.enroll(buyer.hunterId,
+                com.huntersandgates.society.NpcGrowthProfile.HumanRank.E,100,500,50,0,0,0,0));
+            carrier.hg$setPowers(new com.huntersandgates.society.NativePowerState(buyer.hunterId,"necromancy",0,java.util.Map.of())
+                .observeMastery(buyer.level));
+            var crown=com.huntersandgates.equipment.CatalogArtifactContent.find("monarchs_crown").orElseThrow();
+            helper.assertTrue(crown.discoveryOnly(),"God crown retains its discovery-only contract");
+            var lot=f.sellToNpc(seller,buyer,new ItemStack(crown.item()));
+            var hunter=f.materialize(buyer);hunter.setNoAi(false);hunter.setYRot(0);hunter.setXRot(0);
+            var ordinary=EntityType.HUSK.create(helper.getLevel());
+            helper.assertTrue(ordinary!=null,"Actual unrelated wounded entity");
+            try{
+                ordinary.setNoAi(true);ordinary.setNoGravity(true);
+                ordinary.setPos(hunter.getX()+2,hunter.getY(),hunter.getZ()+1);
+                helper.assertTrue(helper.getLevel().addFreshEntity(ordinary),"Unrelated entity is loaded");
+                ordinary.setHealth(1);var before=lot.stack.copy();
+                helper.assertTrue(!com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)&&before.equals(lot.stack),
+                    "No actual owned live summon means no crown activation");
+                var ability=com.huntersandgates.platform.PowerCatalog.get().abilities().get("necromancy_1");
+                helper.assertTrue(ability!=null&&com.huntersandgates.platform.PowerEngine.execute(hunter,ability),
+                    "Real native registered summon operator creates valid leases");
+                var summons=com.huntersandgates.platform.PowerRuntime.liveOwnedSummons(hunter);
+                helper.assertTrue(!summons.isEmpty()&&summons.size()<=4,"Real existing bounded owned summons");
+                summons.forEach(s->s.setHealth(1));
+                int count=com.huntersandgates.platform.PowerRuntime.activeCount(hunter);
+                long xp=buyer.xp;int level=buyer.level;
+                helper.assertTrue(com.huntersandgates.society.commerce.NpcArtifactUse.tick(hunter)
+                    &&summons.stream().allMatch(s->s.getHealth()>1&&s.getHealth()<=9.001F)
+                    &&ordinary.getHealth()==1
+                    &&crown.remaining(ItemStack.parseOptional(f.server.registryAccess(),lot.stack))==crown.charges()-1,
+                    "One finite God charge heals only actual owned wounded summons");
+                helper.assertTrue(com.huntersandgates.platform.PowerRuntime.activeCount(hunter)==count
+                    &&com.huntersandgates.platform.PowerRuntime.liveOwnedSummons(hunter).equals(summons)
+                    &&buyer.xp==xp&&buyer.level==level,"No summon creation, progression or ownership alteration");
+            }finally{ordinary.discard();com.huntersandgates.platform.PowerRuntime.clear(hunter);}
+        }
+        helper.succeed();
+    }
+
     private static ItemStack markedSword() {
         ItemStack item=new ItemStack(Items.DIAMOND_SWORD);item.setDamageValue(73);
         item.set(DataComponents.CUSTOM_NAME,Component.literal("Unique escrow test sword"));

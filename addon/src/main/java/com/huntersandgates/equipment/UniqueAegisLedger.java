@@ -24,17 +24,37 @@ public final class UniqueAegisLedger extends SavedData {
             if(revision<0||readyAt<0||identity.equals(token))throw new IllegalArgumentException("Invalid unique artifact claim");
         }
     }
+    /** The authentic core has one saved world identity, original finder and native provenance. */
+    public record Discovery(UUID identity,UUID finder,UUID token,UUID instance,String encounter,String marker){
+        public Discovery{
+            Objects.requireNonNull(identity);Objects.requireNonNull(finder);Objects.requireNonNull(token);Objects.requireNonNull(instance);
+            if(identity.equals(token)||!valid(encounter)||!valid(marker))throw new IllegalArgumentException("Invalid discovered core");
+        }
+        private static boolean valid(String id){return id!=null&&id.matches("[a-zA-Z0-9_.:/-]{1,160}");}
+    }
     private Claim claim;
+    private Discovery discovery;
     private CompoundTag quarantined;
     private boolean unreadable;
     public boolean healthy(){return quarantined==null&&!unreadable;}
     public Optional<Claim> current(){return healthy()?Optional.ofNullable(claim):Optional.empty();}
     public boolean issued(){return !healthy()||claim!=null;}
-    Optional<Claim> issue(UUID owner){
-        if(issued()||owner==null)return Optional.empty();
+    public Optional<Discovery> discovery(){return healthy()?Optional.ofNullable(discovery):Optional.empty();}
+    public boolean discovered(){return issued()||discovery!=null;}
+    /** Called only after the genuine native God boss-room death was validated. */
+    Optional<Discovery> discover(UUID finder,UUID instance,String encounter,String marker){
+        if(discovered()||finder==null||instance==null)return Optional.empty();
         UUID identity=UUID.randomUUID(),token;
         do{token=UUID.randomUUID();}while(identity.equals(token));
-        claim=new Claim(identity,owner,token,0,0);setDirty();return Optional.of(claim);
+        try{discovery=new Discovery(identity,finder,token,instance,encounter,marker);}
+        catch(IllegalArgumentException invalid){return Optional.empty();}
+        setDirty();return Optional.of(discovery);
+    }
+    Optional<Claim> issue(UUID owner,Discovery expected){
+        if(issued()||owner==null||expected==null||!expected.equals(discovery)||!owner.equals(expected.finder()))return Optional.empty();
+        UUID token;
+        do{token=UUID.randomUUID();}while(expected.identity().equals(token)||expected.token().equals(token));
+        claim=new Claim(expected.identity(),owner,token,0,0);setDirty();return Optional.of(claim);
     }
     Optional<Claim> transition(Claim expected,UUID newOwner,long readyAt){
         if(!healthy()||expected==null||!expected.equals(claim)||newOwner==null
@@ -69,9 +89,20 @@ public final class UniqueAegisLedger extends SavedData {
     }
     public static UniqueAegisLedger load(CompoundTag root,HolderLookup.Provider registries){
         try{
-            if(!root.contains("schema",Tag.TAG_INT)||root.getInt("schema")!=1
+            if(!root.contains("schema",Tag.TAG_INT)||(root.getInt("schema")!=1&&root.getInt("schema")!=2)
                 ||!root.contains("issued",Tag.TAG_BYTE))throw new IllegalArgumentException("Unknown unique artifact schema");
+            int schema=root.getInt("schema");
             var data=new UniqueAegisLedger();
+            if(schema==1&&root.contains("discovery"))throw new IllegalArgumentException("Unexpected legacy discovery");
+            if(schema==2&&root.contains("discovery")){
+                if(!root.contains("discovery",Tag.TAG_COMPOUND))throw new IllegalArgumentException("Malformed discovery");
+                var d=root.getCompound("discovery");
+                if(!d.hasUUID("identity")||!d.hasUUID("finder")||!d.hasUUID("token")||!d.hasUUID("instance")
+                    ||!d.contains("encounter",Tag.TAG_STRING)||!d.contains("marker",Tag.TAG_STRING))
+                    throw new IllegalArgumentException("Incomplete discovered core");
+                data.discovery=new Discovery(d.getUUID("identity"),d.getUUID("finder"),d.getUUID("token"),
+                    d.getUUID("instance"),d.getString("encounter"),d.getString("marker"));
+            }
             if(!root.getBoolean("issued")){
                 if(root.contains("claim"))throw new IllegalArgumentException("Inconsistent issuance state");
                 return data;
@@ -83,6 +114,9 @@ public final class UniqueAegisLedger extends SavedData {
                 throw new IllegalArgumentException("Incomplete unique claim");
             data.claim=new Claim(row.getUUID("identity"),row.getUUID("owner"),row.getUUID("token"),
                 row.getLong("revision"),row.getLong("ready_at"));
+            if(data.discovery!=null&&(!data.claim.identity().equals(data.discovery.identity())
+                ||data.claim.token().equals(data.discovery.token())))throw new IllegalArgumentException("Mismatched restored core identity");
+            // Already-issued schema-1 relics migrate without inventing discovery provenance.
             return data;
         }catch(RuntimeException invalid){
             var data=new UniqueAegisLedger();data.quarantined=root.copy();return data;
@@ -91,7 +125,12 @@ public final class UniqueAegisLedger extends SavedData {
     @Override public CompoundTag save(CompoundTag root,HolderLookup.Provider registries){
         if(quarantined!=null)return quarantined.copy();
         if(unreadable)throw new IllegalStateException("Unreadable unique artifact ledger must not be overwritten");
-        root.putInt("schema",1);root.putBoolean("issued",claim!=null);
+        root.putInt("schema",2);root.putBoolean("issued",claim!=null);
+        if(discovery!=null){
+            var d=new CompoundTag();d.putUUID("identity",discovery.identity());d.putUUID("finder",discovery.finder());
+            d.putUUID("token",discovery.token());d.putUUID("instance",discovery.instance());
+            d.putString("encounter",discovery.encounter());d.putString("marker",discovery.marker());root.put("discovery",d);
+        }else root.remove("discovery");
         if(claim!=null){
             var row=new CompoundTag();row.putUUID("identity",claim.identity());row.putUUID("owner",claim.owner());
             row.putUUID("token",claim.token());row.putLong("revision",claim.revision());row.putLong("ready_at",claim.readyAt());

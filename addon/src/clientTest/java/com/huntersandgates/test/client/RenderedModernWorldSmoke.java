@@ -573,6 +573,7 @@ public final class RenderedModernWorldSmoke {
         if(finished||!watchdog.active()||activeTick)return;activeTick=true;
         try{
             tick++;
+            if(transitJourneys!=null)transitJourneys.observeClientTransport();
             if(generationFailure!=null)throw new IllegalStateException("Modern generation-order load failed",generationFailure);
             if(System.nanoTime()-memorySampleAt>=15_000_000_000L){sampleMemory();report("running",null);}
             if(mc.screen!=null&&mc.screen.getClass().getName().equals("org.mtr.screen.BetaWarningScreen")){

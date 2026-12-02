@@ -56,6 +56,10 @@ final class NativeAirBoardingObservation {
                             body.put("current_platform",Long.toString(extra.getThisPlatformId()));body.put("next_platform",Long.toString(extra.getNextPlatformId()));
                             body.put("current_route",Long.toString(extra.getThisRouteId()));body.put("next_route",Long.toString(extra.getNextRouteId()));
                             body.put("door_multiplier",extra.getDoorMultiplier());body.put("path_sections",extra.immutablePath.size());
+                            var serialized=org.mtr.core.tool.Utilities.getJsonObjectFromData(vehicle);var state=new LinkedHashMap<String,Object>();
+                            for(String key:List.of("speed","railProgress","elapsedDwellTime","nextStoppingIndexAto","sidingDepartureTime"))
+                                if(serialized.has(key)){if(key.equals("speed")||key.equals("railProgress"))state.put(key,serialized.get(key).getAsDouble());else state.put(key,serialized.get(key).getAsLong());}
+                            body.put("native_serialized_state",Map.copyOf(state));
                             body.put("at_booked_origin",extra.getThisPlatformId()==origin);body.put("booked_destination",extra.getNextPlatformId()==destination);
                             body.put("booked_route",extra.getThisRouteId()==route||extra.getNextRouteId()==route);bodies.add(Map.copyOf(body));
                         }

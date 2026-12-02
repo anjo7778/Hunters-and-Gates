@@ -15,7 +15,7 @@ import java.util.UUID;
  */
 public final class ChronicleCodec {
     private static final int MAGIC = 0x48474348; // HGCH
-    public static final int SCHEMA = 1;
+    public static final int SCHEMA = 2;
     public static final int MAX_BYTES = 4 * 1024 * 1024;
     private ChronicleCodec() {}
 
@@ -34,16 +34,9 @@ public final class ChronicleCodec {
                 out.writeInt(saved.regions().size());
                 for (UUID region : saved.regions()) writeUuid(out, region);
                 out.writeInt(saved.events().size());
-                for (var event : saved.events()) {
-                    writeUuid(out, event.id());
-                    out.writeLong(event.cycle());
-                    writeUuid(out, event.region());
-                    out.writeUTF(event.kind().name());
-                    out.writeUTF(event.origin().name());
-                    out.writeUTF(event.visibility().name());
-                    writeLinks(out, event.subjects());
-                    writeLinks(out, event.causes());
-                }
+                for (var event : saved.events()) writeEvent(out, event);
+                out.writeInt(saved.pending().size());
+                for (var event : saved.pending()) writeEvent(out, event);
             }
             if (bytes.size() > MAX_BYTES) throw new IllegalStateException("Chronicle exceeds byte budget");
             return bytes.toByteArray();
@@ -56,7 +49,9 @@ public final class ChronicleCodec {
         if (bytes == null || bytes.length == 0 || bytes.length > MAX_BYTES)
             throw new IllegalArgumentException("Invalid chronicle size");
         try (var in = new DataInputStream(new ByteArrayInputStream(bytes))) {
-            if (in.readInt() != MAGIC || in.readInt() != SCHEMA)
+            if (in.readInt() != MAGIC) throw new IllegalArgumentException("Invalid chronology header");
+            int schema = in.readInt();
+            if (schema != 1 && schema != SCHEMA)
                 throw new IllegalArgumentException("Unsupported chronology schema");
             int version = in.readInt();
             if (version != WorldChronicle.GENERATION_VERSION)
@@ -71,22 +66,38 @@ public final class ChronicleCodec {
             for (int i = 0; i < regionCount; i++) regions.add(readUuid(in));
             int eventCount = bounded(in.readInt(), 0, WorldChronicle.MAX_EVENTS);
             var events = new ArrayList<WorldChronicle.Event>(eventCount);
-            for (int i = 0; i < eventCount; i++) {
-                var id = readUuid(in);
-                long cycle = in.readLong();
-                var region = readUuid(in);
-                var kind = WorldChronicle.Kind.valueOf(in.readUTF());
-                var origin = WorldChronicle.Origin.valueOf(in.readUTF());
-                var visibility = WorldChronicle.Visibility.valueOf(in.readUTF());
-                events.add(new WorldChronicle.Event(id, cycle, region, kind, origin, visibility,
-                        readLinks(in), readLinks(in)));
-            }
+            for (int i = 0; i < eventCount; i++) events.add(readEvent(in));
+            int pendingCount = schema == 1 ? 0 : bounded(in.readInt(), 0, WorldChronicle.MAX_PENDING);
+            var pending = new ArrayList<WorldChronicle.Event>(pendingCount);
+            for (int i = 0; i < pendingCount; i++) pending.add(readEvent(in));
             if (in.read() != -1) throw new IllegalArgumentException("Trailing chronology data");
             return WorldChronicle.restore(new WorldChronicle.Snapshot(
-                    version, seed, start, era, migrated == 1, regions, events));
+                    version, seed, start, era, migrated == 1, regions, events, pending));
         } catch (IOException invalid) {
             throw new IllegalArgumentException("Unreadable chronology", invalid);
         }
+    }
+
+    private static void writeEvent(DataOutputStream out, WorldChronicle.Event event) throws IOException {
+        writeUuid(out, event.id());
+        out.writeLong(event.cycle());
+        writeUuid(out, event.region());
+        out.writeUTF(event.kind().name());
+        out.writeUTF(event.origin().name());
+        out.writeUTF(event.visibility().name());
+        writeLinks(out, event.subjects());
+        writeLinks(out, event.causes());
+    }
+
+    private static WorldChronicle.Event readEvent(DataInputStream in) throws IOException {
+        var id = readUuid(in);
+        long cycle = in.readLong();
+        var region = readUuid(in);
+        var kind = WorldChronicle.Kind.valueOf(in.readUTF());
+        var origin = WorldChronicle.Origin.valueOf(in.readUTF());
+        var visibility = WorldChronicle.Visibility.valueOf(in.readUTF());
+        return new WorldChronicle.Event(id, cycle, region, kind, origin, visibility,
+                readLinks(in), readLinks(in));
     }
 
     private static int bounded(int count, int min, int max) {

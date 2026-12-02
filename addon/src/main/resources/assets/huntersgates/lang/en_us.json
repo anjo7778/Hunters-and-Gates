@@ -112,7 +112,7 @@
   "message.huntersgates.artifact.cooldown": "%s is on cooldown.",
   "message.huntersgates.artifact.unavailable": "%s is unavailable; check Curios and the equipped slot.",
   "item.huntersgates.aegis_frame": "Unawakened Aegis Frame",
-  "item.huntersgates.aegis_frame.desc": "Right-click in Survival to attempt the world's single Eternal Aegis attunement.",
+  "item.huntersgates.aegis_frame.desc": "X-grade restoration frame. Hold the authentic discovered Aegis core in your other hand to restore the one relic.",
   "item.huntersgates.eternal_aegis": "Eternal Aegis",
   "item.huntersgates.eternal_aegis.desc": "World-unique ward: four absorption hearts for 10 seconds. Shared 180-second relic cooldown.",
   "item.huntersgates.eternal_aegis.token": "Bound relic token. Server validates the current bearer.",
@@ -120,7 +120,7 @@
   "item.huntersgates.eternal_aegis.hint": "Equip in a Curios necklace slot; configure Activate Eternal Aegis.",
   "key.huntersgates.artifact.aegis": "Activate Eternal Aegis",
   "message.huntersgates.aegis.awakened": "Eternal Aegis has awakened. Its single world identity is yours.",
-  "message.huntersgates.aegis.unavailable": "The Aegis cannot awaken. The frame was not authorized for issuance.",
+  "message.huntersgates.aegis.unavailable": "Restoration denied. Bring the authentic discovered core and frame; the world relic must not already exist.",
   "message.huntersgates.aegis.offer_received": "%s offers Eternal Aegis. Empty your main hand and use /hgartifact accept <owner> within 30 seconds.",
   "message.huntersgates.aegis.offer_sent": "Offer sent. Keep the current Eternal Aegis in your main hand.",
   "message.huntersgates.aegis.transfer_denied": "Unique relic transfer denied. Check owner, recipient, distance, current token and empty receiving hand.",
@@ -134,5 +134,6 @@
   "item.huntersgates.phantom_cloak.desc": "10 seconds of native invisibility. 90-second cooldown. Does not hide worn armor or grant immunity.",
   "item.huntersgates.phantom_cloak.charges": "Charges: %s/%s",
   "item.huntersgates.phantom_cloak.hint": "Equip in a Curios back slot; configure Activate Phantom Cloak.",
-  "key.huntersgates.artifact.phantom": "Activate Phantom Cloak"
+  "key.huntersgates.artifact.phantom": "Activate Phantom Cloak",
+  "item.huntersgates.aegis_core": "Dormant Aegis Core"
 }

@@ -492,3 +492,36 @@ client/server verification remain pending. No new network or saved-world
 schema, merge, publication, or installed pack pin change. Revision 6
 compatibility was successful and the full addon run remained queued
 when checked; preserve that verification candidate.
+
+## Revision 11 — completed Revision 6 CI audit and return-transition repair
+
+Revision 6 exact-source PR workflow 46958856282 completed. The build
+job 143741027624 passed compilation, unit tests, all 438 required native
+integration tests, and all 282 required tests in the optional-Society-
+absent native suite. All four city jobs succeeded. Compatibility run
+46958856390 succeeded. The rendered-client job 143741028222 failed at
+"open shared settings for after arena inspection society": the native
+pause screen was null when the test attempted to click its widget.
+The log records successful native academy assignment, Association
+registration, real tournament arena construction and actual arena
+screenshot before the failure. The exact cause of screen closure is not
+proven; the test did not previously wait for the client to consume the
+server's return teleport after the arena observation-platform visit.
+
+Add a test-only bounded return observer: require a living client player
+at the actual arena center, on the ground, with no open screen and no
+active or queued native cinematic. Require these observations to remain
+true for ten client ticks and at least four rendered world frames.
+A server task completing alone is no longer sufficient to open the next
+menu. Keep the original two-minute step and twenty-minute total limits;
+do not cancel cinematics, manipulate client position, grant test-only
+gameplay acceptance, retry arbitrary actions, or relax any arena,
+transaction, persistence or screenshot assertions. An unexpectedly
+closed or replaced pause screen now fails with an explicit diagnostic
+rather than a null dereference.
+
+Revisions 7–10 and this correction form the next candidate for the
+existing PR; the Revision 6 logs and artifacts remain available.
+Native compilation and end-to-end verification of the new exact head
+are still required. No release, merge to main or installed pack update
+is authorized by these source changes alone.

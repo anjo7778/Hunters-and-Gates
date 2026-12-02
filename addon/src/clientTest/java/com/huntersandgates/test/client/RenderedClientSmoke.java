@@ -885,6 +885,10 @@ public final class RenderedClientSmoke {
         screenshot("tournament_arena", -1);
         action("restore ordinary camera after arena inspection", this::restoreArenaCamera);
         serverAction("return from temporary arena observation platform", NativeTournamentClientProbe::returnFromArenaView);
+        // Server execution is not an acknowledgement that the client has
+        // consumed the position update or completed native cinematics.
+        // Opening a menu in that interval can cause it to be closed.
+        waitForArenaReturn();
         openSocietyPlan("after arena inspection");
         societyPage(SocietyView.Page.TOURNAMENTS);
         action("scroll to constructed tournament arena", () -> scrollSocietyRow(NativeTournamentClientProbe.arenaId().toString()));
@@ -1085,7 +1089,11 @@ public final class RenderedClientSmoke {
 
     private void openSocietyPlan(String label) {
         action("open pause settings for " + label + " society", () -> mc.setScreen(new PauseScreen(true)));
-        action("open shared settings for " + label + " society", () -> clickWidget(PowerSettingsClient.ENTRY_LABEL));
+        action("open shared settings for " + label + " society", () -> {
+            check(mc.screen instanceof PauseScreen, "Native pause menu closed or changed before opening Society: " + label
+                    + "; screen=" + (mc.screen == null ? "none" : mc.screen.getClass().getName()));
+            clickWidget(PowerSettingsClient.ENTRY_LABEL);
+        });
         waitFor(label + " shared settings loaded", () -> mc.screen instanceof PowerSettingsScreen screen && !screen.pending());
         action("open society through shared native settings", () -> clickWidget("Hunter society"));
         waitFor(label + " society receives public server snapshot", () -> societyReady(SocietyView.Page.OVERVIEW)
@@ -1112,6 +1120,27 @@ public final class RenderedClientSmoke {
             if (Set.of("denied", "invalid", "conflict", "unavailable").contains(snapshot.status()))
                 throw new IllegalStateException("Society " + action + " " + snapshot.status() + ": " + snapshot.message());
             return snapshot.status().equals("applied");
+        });
+    }
+
+    /** Wait for the real return position and uninterrupted, cinematic-free world frames. */
+    private void waitForArenaReturn() {
+        int[] stable = {-1, -1};
+        waitFor("client observes settled return to arena before reopening Society", () -> {
+            var center = NativeTournamentClientProbe.pad();
+            boolean arrived = mc.player != null && mc.level != null && center != null
+                    && mc.player.isAlive() && mc.screen == null
+                    && mc.player.position().distanceToSqr(Vec3.atBottomCenterOf(center)) <= .25
+                    && mc.player.onGround() && nativeCinematicState().clear();
+            if (!arrived) {
+                stable[0] = stable[1] = -1;
+                return false;
+            }
+            if (stable[0] < 0) {
+                stable[0] = tick;
+                stable[1] = worldFrames;
+            }
+            return tick - stable[0] >= 10 && worldFrames - stable[1] >= 4;
         });
     }
 

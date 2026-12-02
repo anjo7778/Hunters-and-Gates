@@ -83,6 +83,47 @@ final class CuriosArtifactClientProbe {
             check(ArtifactCooldowns.remaining(player,ArtifactCooldowns.REGENERATION_RING)==1800
                 &&ArtifactCooldowns.remaining(player,ArtifactCooldowns.GUARDIAN_PENDANT)==900,
                 "Both native equipped artifacts use their exact separate persisted player deadlines");
+            // Exercise the real world-unique accessory through the same actual
+            // Curios slot, not a fake Access implementation. The smoke world is
+            // disposable; its issued ledger is deliberately never reset.
+            player.removeEffect(MobEffects.ABSORPTION);player.setAbsorptionAmount(0);
+            necklace.items().setStackInSlot(0,ItemStack.EMPTY);
+            var ledger=UniqueAegisLedger.get(player.getServer());
+            check(ledger.healthy()&&!ledger.issued(),"Fresh disposable world has no unique Aegis");
+            player.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(ArtifactContent.AEGIS_FRAME.get()));
+            check(UniqueAegisService.awaken(player,InteractionHand.OFF_HAND)==ArtifactActivation.Result.ACTIVATED,
+                "Real survival attunement of the unique precursor");
+            var originalClaim=ledger.current().orElseThrow();
+            var relic=player.getOffhandItem().copy();
+            check(UniqueAegisService.authorized(originalClaim,player.getUUID(),relic)
+                &&necklace.items().isItemValid(0,relic)&&!rings.items().isItemValid(0,relic),
+                "Actual necklace recognizes the authentic relic, but rings reject it");
+            check(CuriosArtifactAccess.activate(player,ArtifactActivation.Kind.AEGIS)==ArtifactActivation.Result.NOT_EQUIPPED,
+                "Holding an authentic Aegis is not equipped activation");
+            player.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
+            check(necklace.items().insertItem(0,relic.copy(),false).isEmpty(),"Native Curios inserts the authentic Aegis");
+            check(CuriosArtifactAccess.activate(player,ArtifactActivation.Kind.AEGIS)==ArtifactActivation.Result.ACTIVATED
+                &&player.hasEffect(MobEffects.ABSORPTION)
+                &&player.getEffect(MobEffects.ABSORPTION).getAmplifier()==UniqueAegisService.AMPLIFIER
+                &&player.getMainHandItem().is(Items.IRON_SWORD),"Real equipped Aegis ward preserves weapon hand");
+            var newClaim=ledger.current().orElseThrow();
+            check(newClaim.identity().equals(originalClaim.identity())&&newClaim.owner().equals(originalClaim.owner())
+                &&newClaim.revision()==originalClaim.revision()+1&&!newClaim.token().equals(originalClaim.token())
+                &&newClaim.readyAt()-player.getServer().overworld().getGameTime()==UniqueAegisService.COOLDOWN
+                &&UniqueAegisService.authorized(newClaim,player.getUUID(),necklace.items().getStackInSlot(0))
+                &&!UniqueAegisService.authorized(newClaim,player.getUUID(),relic),"Same unique lineage and rotated real slot token");
+            player.removeEffect(MobEffects.ABSORPTION);player.setAbsorptionAmount(0);
+            player.getCooldowns().removeCooldown(relic.getItem());
+            check(CuriosArtifactAccess.activate(player,ArtifactActivation.Kind.AEGIS)==ArtifactActivation.Result.COOLDOWN,
+                "Authoritative world deadline cannot be cleared by the native item cooldown");
+            player.setItemInHand(InteractionHand.OFF_HAND,relic.copy());
+            relic.getItem().use(player.level(),player,InteractionHand.OFF_HAND);
+            check(!player.hasEffect(MobEffects.ABSORPTION)&&ledger.current().filter(newClaim::equals).isPresent(),
+                "Old hand copy cannot activate after real equipped token rotation");
+            player.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(ArtifactContent.AEGIS_FRAME.get()));
+            check(UniqueAegisService.awaken(player,InteractionHand.OFF_HAND)==ArtifactActivation.Result.UNAVAILABLE
+                &&player.getOffhandItem().is(ArtifactContent.AEGIS_FRAME.get())
+                &&ledger.current().filter(newClaim::equals).isPresent(),"Second precursor cannot mint another relic");
             evidence=Map.ofEntries(
                 Map.entry("version",version),Map.entry("ring_slots",rings.items().getSlots()),
                 Map.entry("necklace_slots",necklace.items().getSlots()),Map.entry("native_slot_validation",true),
@@ -91,7 +132,10 @@ final class CuriosArtifactClientProbe {
                 Map.entry("regeneration_cooldown_ticks",1800),Map.entry("guardian_cooldown_ticks",900),
                 Map.entry("unequipped_denied",true),Map.entry("equipped_copy_denied",true),
                 Map.entry("hand_copy_denied",true),Map.entry("main_hand_preserved",true),
-                Map.entry("actual_reconnect",false));
+                Map.entry("aegis_equipped_activation",true),Map.entry("aegis_token_rotated",true),
+                Map.entry("aegis_stale_copy_denied",true),Map.entry("aegis_duplicate_mint_denied",true),
+                Map.entry("aegis_unequipped_denied",true),Map.entry("aegis_world_cooldown_denied",true),
+                Map.entry("aegis_cooldown_ticks",UniqueAegisService.COOLDOWN),Map.entry("actual_reconnect",false));
             LogUtils.getLogger().info("HG_CURIOS_ARTIFACTS_PASS {}",evidence);
         }catch(ReflectiveOperationException failure){throw new IllegalStateException("Pinned native Curios API",failure);}
         finally{

@@ -898,6 +898,59 @@ justify it.
   X/Omega/God or modded item registry changes. No change to main, PR #55,
   published release or active Test Studio pack.
 
+## Thirty-fourth slice: funded autonomous local NPC repairs (3.16.4/6)
+
+- Added an owner-authorized, persisted Autonomous local workshops policy in
+  the existing Society Policies page, default off in old and new saves.
+  When enabled, the existing bounded lot cursor can arrange a repair for
+  a severely worn, unequipped, regionally located owned weapon. Eligible
+  independent offscreen NPC customers and blacksmith/engineer providers
+  must be locally registered, idle and uncommitted. A bounded rotating
+  64-identity window of the existing native actor snapshot finds providers.
+- The initial supply market explicitly admits ordinary unmodified iron,
+  gold, diamond and netherite repair materials through existing funded
+  auctions. A damaged spare can bid for an actual locally listed compatible
+  supply if no owned material is available. Native item compatibility
+  checks, regional custody and auction rules remain authoritative.
+  No stock is generated, and existing materials are held for actual repair
+  demand instead of automatically resold.
+- Native repair plans consume up to four compatible material units, each
+  worth a quarter of the item's maximum durability, without consuming
+  unnecessary units. Only equipment at least half worn is eligible for this
+  initial policy. New orders use at most a quarter of the available native
+  customer wallet; combined supply-bid and proposed labor cost are bounded
+  at the time of procurement. These are provisional discretionary-spending
+  and durability thresholds, not complete market balancing.
+- The existing CommerceState order has a typed customer and an exclusive
+  two-lot reservation. Equipment and materials remain their original
+  owned lots in IN_WORKSHOP custody, not duplicate input/output stacks.
+  The native customer pays once; the existing order cursor completes one
+  paid work day, changes only equipment damage, consumes finite material,
+  and releases the original lots. Missing/invalid item registries defer;
+  busy or physically present actors defer. A dead, retiring, removed,
+  migrated or no longer eligible customer/provider can cancel and refund
+  without changing the reserved items. Unreadable regional data alone
+  defers. Existing funded work/refunds remain valid when the policy is
+  disabled. Claims and player UI exclude NPC orders; save decoding rejects
+  orphaned, multiply reserved, inconsistent or wrong-owner workshop lots.
+- Standalone Java 21 smoke passed 2,308,301 independent arithmetic and
+  policy checks over bounded durability/material counts, randomized
+  repair and native-wallet budgets, and extreme values. Exact committed
+  rules blob `ea8aa545c234f613458dcf5afd2c903927c383ba` matches the
+  compiled and tested source. Added equivalent JUnit coverage and a native
+  regional auction/repair fixture exercising actual funded lots, typed
+  ownership, policy pause, exact item components, one-day work, save/load
+  and replay. The fixture, full Gradle compilation and rendered interaction
+  have not executed here. The fixture directly books a native order;
+  autonomous provider selection, cancellation, migration, long-run supply
+  availability and performance still require native acceptance.
+- Scope remains initial repairs of owned, unequipped weapons, not full
+  autonomous recipe production, physically equipped gear servicing,
+  specialist discovery from NPC-crafted equipment, or Phase 6 modded
+  equipment integration. Original Unique, X/Omega/God-rank design and
+  finite material production requirements remain open. No main merge,
+  published artifact or active Test Studio pack change.
+
 ## Next integration gate
 
 Audit pinned SLHS-1.0.11.jar (SHA-256

@@ -230,7 +230,7 @@ public final class CommerceState {
             lot.lastActionCycle = number(tag, "last_action", -1, Long.MAX_VALUE);
             if (lot.status == LotStatus.AUCTION && (lot.reserve < 1 || lot.endsCycle <= lot.openedCycle || lot.equipped))
                 throw new IllegalArgumentException("Invalid active auction");
-            if (lot.status == LotStatus.FIXED_PRICE && (lot.owner.kind()!=Kind.PLAYER||lot.reserve<1
+            if (lot.status == LotStatus.FIXED_PRICE && ((lot.owner.kind()!=Kind.PLAYER&&lot.owner.kind()!=Kind.HUNTER)||lot.reserve<1
                     ||lot.openedCycle<lot.createdCycle||lot.endsCycle<=lot.openedCycle
                     ||lot.endsCycle-lot.openedCycle>7||lot.equipped||lot.bids!=0||lot.bid!=0||lot.bidder!=null))
                 throw new IllegalArgumentException("Invalid active fixed-price listing");

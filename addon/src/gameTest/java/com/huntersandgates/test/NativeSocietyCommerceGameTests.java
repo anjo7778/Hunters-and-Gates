@@ -113,6 +113,50 @@ public final class NativeSocietyCommerceGameTests {
     }
 
     @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
+    public static void npcFixedPriceResaleUsesOriginalLotAndNativeWallet(GameTestHelper helper)throws Exception{
+        try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper);var customer=TestHunters.unawakened(helper)){
+            seller.state().golds=500;customer.state().golds=1_000_000_000_000L;
+            var hunter=f.hunter("Native equipment reseller",1000);
+            var stranger=f.hunter("Other Hunter",1000);
+            var original=markedSword();seller.player.setItemSlot(EquipmentSlot.MAINHAND,original.copy());
+            var acquired=CommerceService.openFixedPrice(seller.player,f.data,f.state,1,3);
+            helper.assertTrue(acquired.ok()&&CommerceService.buyFixedPriceHunter(f.server,f.data,f.state,hunter.hunterId,acquired.id(),1).ok()
+                    &&CommerceService.claimProceeds(seller.player,f.data,f.state).ok(),"Hunter acquires the original item through funded native commerce");
+            var lot=f.state.lot(acquired.id());long total=PlayerGuildFunds.balance(customer.player)+hunter.marketGold;
+            helper.assertTrue(!CommerceService.openHunterFixedPrice(f.server,f.data,f.state,stranger.hunterId,lot.id).ok(),
+                    "Only the native warehouse owner can list this original");
+            lot.equipped=true;
+            helper.assertTrue(!CommerceService.openHunterFixedPrice(f.server,f.data,f.state,hunter.hunterId,lot.id).ok(),
+                    "Equipped originals cannot be listed");
+            lot.equipped=false;
+            var opened=CommerceService.openHunterFixedPrice(f.server,f.data,f.state,hunter.hunterId,lot.id);
+            helper.assertTrue(opened.ok()&&opened.id().equals(acquired.id())&&lot.status==CommerceState.LotStatus.FIXED_PRICE
+                    &&lot.reserve>0&&lot.bidder==null&&lot.bid==0&&lot.endsCycle==f.data.getSimulationCycle()+3
+                    &&f.state.lots().size()==1&&hunter.marketGold==999,"NPC resale reuses the sole stored lot, derives price from native valuation and creates no gold");
+            var restored=load(f.data.save(new CompoundTag(),helper.getLevel().registryAccess()),helper.getLevel().registryAccess());
+            var saved=((SocietyServicesCarrier)(Object)restored).hg$getServices().commerce().lot(lot.id);
+            helper.assertTrue(saved!=null&&saved.owner.equals(CommerceState.Owner.hunter(hunter.hunterId))&&saved.status==CommerceState.LotStatus.FIXED_PRICE
+                    &&saved.reserve==lot.reserve&&saved.stack.equals(lot.stack),"Hunter-owned fixed-price lot survives native save/load");
+            long price=lot.reserve;long sales=hunter.marketSales;
+            helper.assertTrue(!CommerceService.buyFixedPrice(customer.player,f.data,f.state,lot.id,price+1).ok()
+                    &&!CommerceService.buyFixedPriceHunter(f.server,f.data,f.state,hunter.hunterId,lot.id,price).ok()
+                    &&!CommerceService.cancelFixedPrice(customer.player,f.data,f.state,lot.id,price).ok(),"Altered quote, self purchase and foreign cancellation are refused");
+            helper.assertTrue(CommerceService.buyFixedPrice(customer.player,f.data,f.state,lot.id,price).ok()
+                    &&lot.owner.equals(CommerceState.Owner.player(customer.player.getUUID()))&&lot.status==CommerceState.LotStatus.STORED
+                    &&hunter.marketSales==sales+1&&f.state.payments().size()==1
+                    &&f.state.payments().getFirst().owner.equals(CommerceState.Owner.hunter(hunter.hunterId))
+                    &&f.state.payments().getFirst().amount==price&&PlayerGuildFunds.balance(customer.player)+hunter.marketGold+price==total,
+                    "Player funds the native NPC seller payable exactly once");
+            helper.assertTrue(!CommerceService.buyFixedPrice(customer.player,f.data,f.state,lot.id,price).ok()
+                    &&CommerceService.claimLot(customer.player,f.data,f.state,lot.id).ok()
+                    &&ItemStack.matches(original,customer.player.getMainHandItem()),"Original components return through the native warehouse without duplicate purchase");
+            CommerceService.advance(f.server,f.data,f.state,f.cycle,8);
+            helper.assertTrue(f.state.payments().isEmpty()&&PlayerGuildFunds.balance(customer.player)+hunter.marketGold==total,
+                    "Native NPC wallet receives its funded proceeds exactly once");
+        }helper.succeed();
+    }
+
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=60)
     public static void fixedPriceCancellationAndExpiryReturnOriginalWithoutCharge(GameTestHelper helper){
         try(Fixture f=new Fixture(helper);var seller=TestHunters.unawakened(helper);var stranger=TestHunters.unawakened(helper)){
             seller.state().golds=500;stranger.state().golds=500;

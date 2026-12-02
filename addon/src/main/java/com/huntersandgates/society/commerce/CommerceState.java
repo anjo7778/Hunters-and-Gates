@@ -266,6 +266,10 @@ public final class CommerceState {
                 var bow=order.npcBow;var reservation=new CompoundTag();
                 reservation.putInt("country",bow.country());
                 reservation.put("sticks",bowTakes(bow.plan().sticks()));reservation.put("string",bowTakes(bow.plan().string()));
+                if(bow.plan().recipe()==NpcBowRules.Recipe.CROSSBOW){
+                    reservation.putString("recipe","minecraft:crossbow");
+                    reservation.put("iron",bowTakes(bow.plan().iron()));reservation.put("hook",bowTakes(bow.plan().hook()));
+                }
                 tag.put("npc_bow",reservation);
             }
             if(order.npcCraft!=null){
@@ -426,10 +430,14 @@ public final class CommerceState {
                         stock=List.of(order.npcRepair.equipment(),order.npcRepair.material());country=order.npcRepair.country();
                     }else if(bow){
                         var r=compound(tag,"npc_bow");
-                        if(!r.getAllKeys().equals(java.util.Set.of("country","sticks","string"))
-                                ||!order.profession.equals("BLACKSMITH")||order.requiredWork>8)
-                            throw new IllegalArgumentException("Invalid NPC bow order");
-                        var plan=new NpcBowRules.Plan(readBowTakes(r,"sticks"),readBowTakes(r,"string"));
+                        boolean legacy=r.getAllKeys().equals(java.util.Set.of("country","sticks","string"));
+                        if(!order.profession.equals("BLACKSMITH")||order.requiredWork>8
+                                ||!legacy&&(!r.getAllKeys().equals(java.util.Set.of("country","recipe","sticks","string","iron","hook"))
+                                    ||!"minecraft:crossbow".equals(string(r,"recipe",96))))
+                            throw new IllegalArgumentException("Invalid NPC ranged order");
+                        var plan=legacy?new NpcBowRules.Plan(readBowTakes(r,"sticks"),readBowTakes(r,"string")):
+                                new NpcBowRules.Plan(NpcBowRules.Recipe.CROSSBOW,readBowTakes(r,"sticks"),
+                                        readBowTakes(r,"string"),readBowTakes(r,"iron"),readBowTakes(r,"hook"));
                         order.npcBow=new NpcBow(integer(r,"country",0,31),plan);
                         stock=plan.all().stream().map(NpcMaterialAllocation.Take::id).toList();country=order.npcBow.country();
                     }else{

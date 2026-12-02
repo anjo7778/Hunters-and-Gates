@@ -289,6 +289,7 @@ public final class RenderedClientSmoke {
             // background population must not attack/interfere with cast fixtures.
             if(finished||playerId==null)return;
             var player=event.getServer().getPlayerList().getPlayer(playerId);if(player==null)return;
+            com.huntersandgates.families.sans.clienttest.ColossusMenuClientProbe.observeServerTick(player);
             player.serverLevel().getEntitiesOfClass(net.solocraft.entity.HunterEntity.class,player.getBoundingBox().inflate(96),h->!h.getUUID().equals(galleryOpponent)&&!protectedNativeHunters.contains(h.getUUID())
                     &&!(ModList.get().isLoaded("hunter_society")&&(NativeSocietyClientProbe.isFixturePresence(h)||NativeKineticClientProbe.isFixturePresence(h))))
                     .forEach(net.minecraft.world.entity.Entity::discard);

@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "com.huntersandgates.families.sans.clienttest.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["ColossusMenuReceiptMixin", "SansEyeDrawObservationMixin", "SansEpicEyeObservationMixin",
+  "client": ["ColossusMenuReceiptMixin", "ColossusMenuRequestObservationMixin", "SansEyeDrawObservationMixin", "SansEpicEyeObservationMixin",
     "SansEyeBillboardObservationMixin", "SansEyeWireObservationMixin"],
   "injectors": {"defaultRequire": 1}
 }

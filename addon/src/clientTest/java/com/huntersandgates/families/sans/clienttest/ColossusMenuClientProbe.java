@@ -15,15 +15,20 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.PacketDistributor;
 import static com.huntersandgates.families.sans.ColossusMenuProtocol.Action;
 import static com.huntersandgates.families.sans.ColossusMenuProtocol.requiresSource;
+import static com.huntersandgates.families.sans.ColossusMenuProtocol.REQUEST_INTERVAL;
 
 /** Actual command transport, mouse routing and packets in the disposable client-test world. */
 public final class ColossusMenuClientProbe {
     private static final List<ColossusMenuNetwork.State> WIRE=new ArrayList<>();
     private static final Map<String,Field> FIELDS=new LinkedHashMap<>();
-    private static boolean observing;
+    private static volatile boolean observing;
+    private record ServerTiming(UUID owner,long worldTick,long lastRequestTick) {}
+    // Written only by the integrated server while observing (reset before a new probe).
+    private static volatile ServerTiming serverTiming;
     private static final String PREFIX="probe_sans_gaster_colossus_menu_";
     private static final ColossusRenewal.Settings APPLIED=new ColossusRenewal.Settings(false,false,25,
             ColossusRenewal.Priority.NORMAL,ColossusRenewal.Beam.DISABLED);
@@ -40,8 +45,28 @@ public final class ColossusMenuClientProbe {
     public static void observe(ColossusMenuNetwork.State state){
         if(observing){require(WIRE.size()<256,"Menu probe received unbounded replies");WIRE.add(state);}
     }
+    /** Passive test-only observations: use the same server level clock as Gate.admit. */
+    public static void observeServerTick(ServerPlayer player){
+        if(!observing)return;
+        long now=player.serverLevel().getGameTime();
+        var previous=serverTiming;
+        long last=previous!=null&&previous.owner().equals(player.getUUID())&&now>=previous.worldTick()
+                ?previous.lastRequestTick():-1;
+        serverTiming=new ServerTiming(player.getUUID(),now,last);
+    }
+    public static void observeServerRequest(ServerPlayer player){
+        if(!observing||player.getServer()==null||!player.getServer().isSameThread())return;
+        long now=player.serverLevel().getGameTime();
+        serverTiming=new ServerTiming(player.getUUID(),now,now);
+    }
+    private static boolean readyForRequest(){
+        if(!ready())return false;
+        var timing=serverTiming;var player=Minecraft.getInstance().player;
+        return timing!=null&&player!=null&&timing.owner().equals(player.getUUID())
+                &&(timing.lastRequestTick()<0||timing.worldTick()-timing.lastRequestTick()>=REQUEST_INTERVAL);
+    }
     public void beforeCast(Host host){
-        host.action("arm passive Colossus menu packet observation",()->{WIRE.clear();observing=true;});
+        host.action("arm passive Colossus menu packet observation",()->{WIRE.clear();serverTiming=null;observing=true;});
         host.serverAction("seed disposable earned Colossus menu fixture before real native input",fixture::beforeFirstCast);
     }
     public void plan(Host host){
@@ -102,7 +127,7 @@ public final class ColossusMenuClientProbe {
         host.serverAction("Colossus menu Hold reaches only the selected paid source",p->{fixture.expect(p,1,2,"follow","hold");flags.put("selected_hold_packet",true);});
 
         host.await("send actual Colossus packet with foreign menu token",()->{
-            if(!ready())return false;
+            if(!readyForRequest())return false;
             foreignToken=UUID.randomUUID();require(!foreignToken.equals(state().token()),"Foreign token fixture collided");
             PacketDistributor.sendToServer(new ColossusMenuNetwork.Request(foreignToken,state().sequence()+1,Action.DISMISS.name(),"","",state().roster().selected(),state().viewedSource()));
             return true;
@@ -163,7 +188,7 @@ public final class ColossusMenuClientProbe {
     private void request(Host host,String name,String label,Action action,boolean success,Predicate<ColossusMenuNetwork.State> expected){
         ColossusMenuNetwork.Request[] sent={null};int[] start={0};
         host.await("Colossus real screen request: "+name,()->{
-            if(!ready()||!button(label).active)return false;
+            if(!readyForRequest()||!button(label).active)return false;
             var before=state();String base=action==Action.SAVE?baseline().encode():"",draft=action==Action.SAVE?draft().encode():"";
             start[0]=WIRE.size();clickWidget(button(label));int sequence=(Integer)field("pending");
             require(sequence>0,"Screen click did not create its normal pending packet");sent[0]=new ColossusMenuNetwork.Request(before.token(),sequence,action.name(),base,draft,requiresSource(action)?before.roster().selected():-1,requiresSource(action)?before.viewedSource():null);
@@ -179,7 +204,7 @@ public final class ColossusMenuClientProbe {
     private void raw(Host host,String name,Action action,boolean replay,boolean success,Predicate<ColossusMenuNetwork.State> expected){
         ColossusMenuNetwork.Request[] sent={null};int[] start={0};
         host.await("send actual negative Colossus packet: "+name,()->{
-            if(!ready())return false;
+            if(!readyForRequest())return false;
             var current=state();start[0]=WIRE.size();
             int sequence=replay?(Integer)responses.stream().filter(r->r.get("case").equals("foreign_barrier"))
                     .findFirst().orElseThrow().get("response_sequence"):current.sequence()+1;

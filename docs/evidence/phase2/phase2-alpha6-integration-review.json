@@ -1,0 +1,120 @@
+{
+  "status": "versioned_source_ready_for_review_premerge_CI_pending",
+  "pr": 54,
+  "pr_url": "https://github.com/anjo7778/Hunters-and-Gates/pull/54",
+  "main_at_review": "0ee7d04ae382e763f98d4ac86c9cdd319c1bb141",
+  "accepted_implementation": "e00aa1e2f8aa7c28ad411046caeaf0e93f2b2c8d",
+  "accepted_tree": "5d9a2fbef1e1b1b8b8995d32e5e95bd7d8af5745",
+  "windows_report": "https://github.com/anjo7778/Hunters-and-Gates/pull/54#issuecomment-7359822497",
+  "local_verification": {
+    "reported_checks": 2733,
+    "world_frames": 8665,
+    "process_exit": 0,
+    "both_verifier_exits": [
+      0,
+      0
+    ],
+    "source_clean": true,
+    "private_original_passed": true,
+    "physical_feedback": "seems to work; no itemized subjective checklist inferred",
+    "some_combat_parkour_frames_partly_obscured": true,
+    "private_material_retained_locally": true
+  },
+  "candidate": {
+    "version": "0.5.0-alpha.6",
+    "commit": "c2a18a19113eb4d1db5c9c222d265e7d2352dea6",
+    "tree": "a110b4498ace7e8ddfbbf5cefd08014e619ceb81",
+    "changed_paths_from_tested_implementation": [
+      "addon/gradle.properties"
+    ],
+    "version_metadata_only": true
+  },
+  "workflow_runs": [
+    {
+      "id": 46980337280,
+      "name": "Hunter powers addon",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 46980349403,
+      "name": "Minecraft 1.21.1 NeoForge compatibility",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 46980349426,
+      "name": "Hunter powers addon",
+      "status": "queued",
+      "conclusion": null
+    }
+  ],
+  "pack": {
+    "active_version": "0.5.0-alpha.5",
+    "pack_lock_blob": "f5f17f4d0557f68f2b605706b5edf74d4cdac120",
+    "manifest_blob": "580fb9ccdb32375d15c092253c166626fe3ca8cb",
+    "proposed_phase2_additions": [
+      {
+        "name": "Weapons of Miracles",
+        "projectID": 918614,
+        "fileID": 8829395,
+        "filename": "WeaponsOfMiracles-2.0.178.jar",
+        "url": "https://edge.forgecdn.net/files/8829/395/WeaponsOfMiracles-2.0.178.jar",
+        "sha256": "0c36ba17bc812c65f5e37f9227d8b6a5185aac70b82a88d1bf52ee13103592cc",
+        "size": 20941584,
+        "side": "both",
+        "source": "https://www.curseforge.com/minecraft/mc-mods/weapons-of-miracles-epicfight/files/8829395"
+      },
+      {
+        "name": "ParCool",
+        "projectID": 482378,
+        "fileID": 7760593,
+        "filename": "ParCool-1.21.1-3.4.3.3-NF.jar",
+        "url": "https://edge.forgecdn.net/files/7760/593/ParCool-1.21.1-3.4.3.3-NF.jar",
+        "sha256": "023774b63cbacf9f17ea6404a212ec2e4e4f9777f1b7bbaea8fbb62f3f0463db",
+        "size": 1146864,
+        "side": "both",
+        "source": "https://www.curseforge.com/minecraft/mc-mods/parcool/files/7760593"
+      },
+      {
+        "name": "Epic ParCool",
+        "projectID": 1259252,
+        "fileID": 7490217,
+        "filename": "epic x parcool-neoforge-21.0.0-1.21.1.jar",
+        "url": "https://edge.forgecdn.net/files/7490/217/epic%20x%20parcool-neoforge-21.0.0-1.21.1.jar",
+        "sha256": "cb8cd4f6d95f2a0b6e82beab117e36aa1933bdc4693d686395ccd4640e02929d",
+        "size": 387088,
+        "side": "both",
+        "source": "https://www.curseforge.com/minecraft/mc-mods/official-epic-fight-x-parcool/files/7490217"
+      }
+    ],
+    "matching_manifest_entries": [
+      {
+        "projectID": 918614,
+        "fileID": 8829395,
+        "required": true
+      },
+      {
+        "projectID": 482378,
+        "fileID": 7760593,
+        "required": true
+      },
+      {
+        "projectID": 1259252,
+        "fileID": 7490217,
+        "required": true
+      }
+    ],
+    "first_party_candidate": null
+  },
+  "remaining": [
+    "Fresh successful premerge build/client/city gates and review latest main/head.",
+    "Merge PR #54 with expected head; verify main tree equals reviewed candidate, or reconcile and rerun affected gates if not.",
+    "Create release/huntersgates-v0.5.0-alpha.6 only from reviewed main, keep tree matching current main until successful publish.",
+    "Check release asset bytes, version metadata, checksum and pin.",
+    "Create separate activation PR using published pin plus exact tested dependencies, preserving existing overrides and all unrelated pins.",
+    "Require installed-pack compatibility and real Windows delivery workflow checks; merge only after successful exact candidate verification.",
+    "Local actual Test Studio sync/install verification is distinct from remote pin activation."
+  ],
+  "no_merge_or_release_or_activation_performed": true
+}

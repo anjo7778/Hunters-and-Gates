@@ -21,3 +21,7 @@ The synchronized checkpoint 1c43491 passed compatibility and the Curios binary a
 ## Native Curios acceptance observed
 
 Run 46817006207 loaded the exact pin, verified real slot tags, a permission-zero activation command, both effects, charge conservation and duplicate cooldown rejection. It reached HG_CURIOS_ARTIFACTS_PASS before the later upper gate failure. Eternal Aegis adds a third activation key and another supported necklace artifact; that new route has not yet passed CI. See PHASE6_UNIQUE_AEGIS.md.
+
+## Phantom Cloak candidate
+
+One native back slot with exact additive Phantom Cloak tag, no unrelated items or foreign implementation. Shared authoritative finite-charge transaction and separate persisted cooldown, hand fallback, authenticated command and unassigned key. Mandatory integrated evidence now also requires the real back slot, correct slot validation, charge debit and held-copy denial. Full CI remains required.

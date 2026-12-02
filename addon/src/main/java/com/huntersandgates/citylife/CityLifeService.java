@@ -382,9 +382,11 @@ public final class CityLifeService {
         return level.addFreshEntity(villager)?villager:null;
     }
     public static void tickPhysical(Entity entity){
-        if(!(entity instanceof Villager villager)||!(entity.level() instanceof ServerLevel level)||entity.tickCount%10!=0
+        if(!(entity instanceof Villager villager)||!(entity.level() instanceof ServerLevel level)
                 ||!entity.getPersistentData().getBoolean(CIVILIAN_TAG))return;
         var state=state(level.getServer());var person=state==null?null:state.civilian(entity.getUUID());
+        if(person!=null)CityServiceArms.tick(level,state,person,villager);
+        if(entity.tickCount%10!=0)return;
         if(person!=null&&CityDisasterService.physicalResponse(level,state,person,villager)){state.changed();SocietyServices.changed(level.getServer());return;}
         if(person==null||person.health<=0||person.trip==null||!validPassenger(level,entity,person))return;
         if(walkPhysical(level,villager,person)){state.changed();SocietyServices.changed(level.getServer());}
@@ -440,6 +442,7 @@ public final class CityLifeService {
     static void discardView(MinecraftServer server, Civilian person) {
         Entity view = server.overworld().getEntity(person.id);
         if (view != null && view.getPersistentData().getBoolean(CIVILIAN_TAG)) {
+            if(view instanceof Villager villager){var state=state(server);if(state!=null)CityServiceArms.flush(server.overworld(),state,person,villager);}
             if (view instanceof net.minecraft.world.entity.LivingEntity living && living.isAlive()) person.health = Math.clamp((int)Math.ceil(living.getHealth()),1,20);
             person.position = new Position(view.getBlockX(),view.getBlockY(),view.getBlockZ()); view.discard();
         }
@@ -461,7 +464,7 @@ public final class CityLifeService {
     public static void leaving(ServerLevel level,Entity entity){
         if(!(entity instanceof Villager civilian)||!entity.getPersistentData().getBoolean(CIVILIAN_TAG))return;
         var state=state(level.getServer());var person=state==null?null:state.civilian(entity.getUUID());
-        if(person!=null){person.position=new Position(entity.getBlockX(),entity.getBlockY(),entity.getBlockZ());
+        if(person!=null){CityServiceArms.flush(level,state,person,civilian);person.position=new Position(entity.getBlockX(),entity.getBlockY(),entity.getBlockZ());
             person.health=Math.clamp((int)Math.ceil(civilian.getHealth()),0,20);state.changed();SocietyServices.changed(level.getServer());}
         // NeoForge also fires this event on visibility loss, before native section retirement.
         // Retain that ownership in the density cap until the native UUID is actually released.
@@ -477,6 +480,7 @@ public final class CityLifeService {
         if (!entity.getPersistentData().getBoolean(CIVILIAN_TAG)) return;
         CityLifeState state = state(level.getServer()); Civilian person = state == null ? null : state.civilian(entity.getUUID());
         if (person == null) return;
+        if(entity instanceof Villager villager)CityServiceArms.flush(level,state,person,villager);
         person.health = Math.clamp((int)Math.ceil(entity.getHealth()),0,20);
         if (person.health == 0) { person.routine = Routine.DECEASED; person.trip = null; }
         else if (person.health < 16) { person.recoveryUntil = safeAdd(cycle(level.getServer()),1); person.routine = Routine.RECOVERING; person.lastRoutineSlot = -1; }
@@ -684,7 +688,7 @@ public final class CityLifeService {
     public static boolean spendPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.spendPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static boolean creditPublic(MinecraftServer server,int country,long amount) { var state=state(server); boolean ok=state!=null&&state.creditPublic(country,amount); if(ok)SocietyServices.changed(server); return ok; }
     public static long cycle(MinecraftServer server) { return Math.max(0,SocietyServices.nativeData(server).getSimulationCycle()); }
-    public static void stopped(MinecraftServer server) { LAST_TICK.remove(server); MATERIALIZED.remove(server); CityPropertyAccess.stopped(server);TrainingService.stopped(server); }
+    public static void stopped(MinecraftServer server) { LAST_TICK.remove(server); MATERIALIZED.remove(server); CityPropertyAccess.stopped(server);TrainingService.stopped(server);CityServiceArms.stopped(server); }
     private static long safeAdd(long value,long amount) { return value>Long.MAX_VALUE-amount?Long.MAX_VALUE:value+amount; }
     static Outcome fail(String message) { return new Outcome(false,message,null); }
     static Outcome ok(String message,String id) { return new Outcome(true,message,id); }

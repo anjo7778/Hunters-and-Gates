@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import phase6_gate_rank_audit as rank_audit
@@ -58,6 +59,46 @@ class NativeGateRankAuditTests(unittest.TestCase):
         for project, cls in rank_audit.RANK_ENUMS.items():
             self.assertIn(cls, audit.detailed_classes([cls.replace(".", "/") + ".class"], project))
 
+    def test_lifecycle_selection_and_reference_summary(self):
+        gate = "fr.saruki.slrdungeons.compat.solocraft.GateOpener"
+        binding = "fr.saruki.slrdungeons.dungeon.access.DungeonBinding"
+        members = [gate.replace(".", "/") + ".class",
+                   binding.replace(".", "/") + ".class",
+                   gate.replace(".", "/") + "$1.class", "unrelated/Fake.class"]
+        self.assertEqual(rank_audit.lifecycle_classes(members, 1679201), (gate, binding))
+        self.assertEqual(rank_audit.lifecycle_classes(members, 1003429), ())
+        self.assertEqual(audit.detailed_classes(members, 1679201), [gate, binding])
+        output = """public final class Fixture {
+  public static void enter();
+    Code:
+       0: invokestatic  #12 // Method fr/saruki/slrdungeons/dungeon/access/DungeonBinding.rank:()I
+       3: ldc           #16 // String sololeveling:dungeon_dimension_s
+       5: invokestatic  #18 // Method net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.generate:()V
+       8: invokevirtual #19 // Method openNative:()V
+      10: ldc           #22 // String ordinary unrelated message
+      11: invokevirtual #23 // Method java/lang/String.length:()I
+      12: invokestatic  #12 // Method fr/saruki/slrdungeons/dungeon/access/DungeonBinding.rank:()I
+  private static void cleanup();
+    Code:
+       0: invokestatic #25 // Method fr/saruki/slrdungeons/dungeon/OfflineInstances.remove:()V
+}
+"""
+        summary = rank_audit.summarize_lifecycle_references(output)
+        self.assertEqual(summary["reference_count"], 5)
+        self.assertFalse(summary["truncated"])
+        self.assertEqual({x["caller"] for x in summary["references"]},
+                         {"public static void enter();", "private static void cleanup();"})
+        self.assertIn("sololeveling:dungeon_dimension_s", {x["target"] for x in summary["references"]})
+        self.assertNotIn("ordinary unrelated message", str(summary))
+        self.assertNotIn("0: invokestatic", str(summary))
+        with patch.object(rank_audit, "MAX_TRACE_REFERENCES", 2):
+            limited = rank_audit.summarize_lifecycle_references(output)
+            self.assertEqual(limited["reference_count"], 2)
+            self.assertTrue(limited["truncated"])
+        with patch.object(rank_audit, "MAX_TRACE_CHARS", 10):
+            with self.assertRaisesRegex(ValueError, "bound"):
+                rank_audit.summarize_lifecycle_references(output)
+
     def test_pinned_dependency_report_includes_rank_inventory(self):
         with tempfile.TemporaryDirectory() as work:
             path = Path(work) / "fixture.jar"
@@ -71,6 +112,7 @@ class NativeGateRankAuditTests(unittest.TestCase):
             self.assertEqual(result["declared_rank_constants"], [])
             self.assertEqual(result["rank_enum_class"], rank_audit.RANK_ENUMS[1003429])
             self.assertFalse(result["runtime_routing_verified"])
+            self.assertEqual(result["lifecycle_reference_inventory"], {})
             with self.assertRaisesRegex(ValueError, "hash mismatch"):
                 audit.inspect(path, {**pin, "sha256": "0" * 64})
 

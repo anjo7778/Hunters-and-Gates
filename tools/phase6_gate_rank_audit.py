@@ -1,6 +1,7 @@
 """Bounded, read-only inventory of the pinned native dungeon rank contracts."""
 import json
 import re
+import subprocess
 
 MAX_GATE_RESOURCE_FILES = 2048
 MAX_GATE_RESOURCE_BYTES = 128_000
@@ -88,3 +89,105 @@ def inspect_gate_resources(jar, members, project):
                 if any(value.upper() == rank for values in row["rank_fields"].values() for value in values)})
                 for rank in UPPER_RANKS},
             "runtime_routing_verified": False}
+
+# Existing top-level classes found in the exact 0.34.1-beta inventory, artifact
+# 15560741045. Missing classes are not fabricated or treated as working hooks.
+EXPANSION_LIFECYCLE_CLASSES = (
+    "fr.saruki.slrdungeons.api.DungeonRank",
+    "fr.saruki.slrdungeons.compat.solocraft.GateOpener",
+    "fr.saruki.slrdungeons.dungeon.access.DungeonBinding",
+    "fr.saruki.slrdungeons.dungeon.access.GateAccessHandler",
+    "fr.saruki.slrdungeons.dungeon.definition.DungeonEntry",
+    "fr.saruki.slrdungeons.dungeon.GateOffer",
+    "fr.saruki.slrdungeons.dungeon.GateSeeding",
+    "fr.saruki.slrdungeons.mixin.NaturalGateBindMixin",
+    "fr.saruki.slrdungeons.dungeon.OfflineInstances",
+    "fr.saruki.slrdungeons.dungeon.InstanceHousekeeping",
+    "fr.saruki.slrdungeons.dungeon.GateSiteReclaim",
+    "fr.saruki.slrdungeons.config.DungeonBalance",
+)
+MAX_TRACE_REFERENCES = 1024
+MAX_TRACE_CHARS = 2_000_000
+TRACE_PREFIXES = ("fr/saruki/slrdungeons/", "net/solocraft/",
+                  "net/minecraft/server/level/ServerLevel", "net/minecraft/server/level/ServerPlayer",
+                  "net/minecraft/server/MinecraftServer", "net/minecraft/resources/ResourceKey",
+                  "net/minecraft/resources/ResourceLocation", "net/minecraft/nbt/CompoundTag")
+TRACE_COMMENT = re.compile(r"^\s*\d+:\s+[a-z][a-z0-9_]*\b.*?// (Method|InterfaceMethod|Field|String) (.+)$")
+
+
+def lifecycle_classes(members, project):
+    """Select only present, reviewed expansion classes from the verified JAR."""
+    if project != 1679201:
+        return ()
+    present = set(members)
+    return tuple(name for name in EXPANSION_LIFECYCLE_CLASSES
+                 if name.replace(".", "/") + ".class" in present)
+
+
+def summarize_lifecycle_references(output):
+    """Extract bounded method/field references and relevant resource literals.
+
+    Do not retain instructions, offsets, operands, or full donor method bodies.
+    References are possible static dependencies, not proof of runtime routing.
+    """
+    if len(output) > MAX_TRACE_CHARS:
+        raise ValueError("Native lifecycle reference output exceeds bound")
+    method = None
+    references = set()
+    truncated = False
+    for line in output.splitlines():
+        if line.startswith("  ") and not line.startswith("   "):
+            header = line.strip()
+            if header == "static {};":
+                method = "<clinit>"
+            elif "(" in header and header.endswith(";"):
+                method = header
+            elif header.endswith(";"):
+                method = None
+        match = TRACE_COMMENT.match(line)
+        if method is None or match is None:
+            continue
+        kind, target = match.groups()
+        target = target.strip()
+        if len(target) > 768:
+            truncated = True
+            continue
+        if kind == "String":
+            # Only exact resource IDs or compact gate/rank keys, never prose.
+            keep = bool(RESOURCE.fullmatch(target)) or (
+                bool(re.fullmatch(r"[A-Za-z0-9_.:/-]{1,180}", target))
+                and any(word in target.lower() for word in ("gate", "rank", "dungeon", "instance")))
+        else:
+            # javap omits the owner on references to the declaring class.
+            member = target.split(":", 1)[0]
+            keep = target.startswith(TRACE_PREFIXES) or (
+                ":" in target and "/" not in member and "." not in member
+                and bool(re.fullmatch(r'[A-Za-z0-9_$"<>]+', member)))
+        if not keep:
+            continue
+        ref = (method, kind, target)
+        if ref in references:
+            continue
+        if len(references) == MAX_TRACE_REFERENCES:
+            truncated = True
+            continue
+        references.add(ref)
+    return {"reference_count": len(references), "truncated": truncated,
+            "references": [{"caller": caller, "kind": kind, "target": target}
+                           for caller, kind, target in sorted(references)]}
+
+
+def inspect_lifecycle_references(path, classes):
+    """Inspect pinned donor references only; never load or execute donor classes."""
+    result = {}
+    for cls in classes:
+        try:
+            proc = subprocess.run(["javap", "-c", "-p", "-classpath", str(path), cls],
+                                  capture_output=True, text=True, timeout=15)
+            if proc.returncode:
+                result[cls] = {"available": False}
+            else:
+                result[cls] = {"available": True, **summarize_lifecycle_references(proc.stdout)}
+        except (subprocess.TimeoutExpired, ValueError):
+            result[cls] = {"available": False, "bounded_inspection_failed": True}
+    return result

@@ -9,7 +9,8 @@ import re
 import subprocess
 import tomllib
 import zipfile
-from phase6_gate_rank_audit import RANK_ENUMS, inspect_gate_resources, rank_constants
+from phase6_gate_rank_audit import (RANK_ENUMS, EXPANSION_LIFECYCLE_CLASSES, inspect_gate_resources,
+                                    rank_constants, lifecycle_classes, inspect_lifecycle_references)
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = (1003429, 1673957, 1679201, 1686831)
@@ -82,7 +83,7 @@ NATIVE_DETAIL_PREFIXES = {
         "net.slrforge.data.MaterialDropChances",
         "net.slrforge.procedures.MonsterMaterialDropProcedure",
     ),
-    1679201: (RANK_ENUMS[1679201],),
+    1679201: EXPANSION_LIFECYCLE_CLASSES,
 }
 
 def detailed_classes(members, project):
@@ -141,6 +142,7 @@ def inspect(path: Path, pin: dict) -> dict:
         if len(members) != len(set(members)):
             raise ValueError("Ambiguous duplicate JAR members")
         gate_resources = inspect_gate_resources(jar, members, pin["projectID"])
+        lifecycle_targets = lifecycle_classes(members, pin["projectID"])
         meta = next((name for name in ("META-INF/neoforge.mods.toml", "META-INF/mods.toml") if name in members), None)
         mods = tomllib.loads(jar.read(meta).decode("utf-8")).get("mods", []) if meta else []
         recipes = []
@@ -199,6 +201,7 @@ def inspect(path: Path, pin: dict) -> dict:
     if gate_resources is not None:
         gate_resources["rank_enum_class"] = RANK_ENUMS[pin["projectID"]]
         gate_resources["declared_rank_constants"] = rank_constants(pin["projectID"], signatures)
+        gate_resources["lifecycle_reference_inventory"] = inspect_lifecycle_references(path, lifecycle_targets)
     return {"project_id": pin["projectID"], "filename": path.name, "sha256": pin["sha256"],
             "gate_rank_resources": gate_resources,
             "mods": [{"mod_id": m.get("modId"), "version": m.get("version")} for m in mods],
@@ -236,6 +239,7 @@ def audit(root: Path = ROOT) -> dict:
                 "project": item["project_id"], "constants": rank_report["declared_rank_constants"],
                 "dimensions": [d["id"] for d in rank_report["dimension_ids"]],
                 "upper_rank_candidate_counts": {k: len(v) for k, v in rank_report["upper_rank_candidates"].items()},
+                "lifecycle_classes": list(rank_report["lifecycle_reference_inventory"]),
                 "runtime_routing_verified": False}, sort_keys=True))
         for cls in item["public_api_candidates"]:
             print("PHASE6_API_CANDIDATE " + cls)
